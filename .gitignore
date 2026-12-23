@@ -15,3 +15,7 @@ scripts/__pycache__/
 ._*
 .DS_Store
 *.part
+
+# Concept images and recordings stay local
+docs/kickoff/concepts-*/*.png
+/making-of/
