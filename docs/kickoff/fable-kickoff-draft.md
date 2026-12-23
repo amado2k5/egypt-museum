@@ -1,7 +1,7 @@
-# Kickoff prompt for Claude Fable 5.2: draft 1
+# Kickoff prompt for Claude Fable 5.2: draft 2
 
-Draft of 23 December 2026, rewritten the same day for Claude Fable 5.2 at extra-high effort. It is not final:
-the founder's answers to section A below must be filled in first. Figures are from
+Draft of 23 December 2026, rewritten the same day for Claude Fable 5.2 at extra-high effort. The founder's
+answers (section A) were filled in the same evening; the prompt is ready to send once its figures are re-read. Figures are from
 `manifests/harvest_manifest.jsonl` and `index/gazetteer/egypt-summary.json` on 23 December 2026. Re-read them on
 the day the prompt is sent.
 
@@ -62,18 +62,28 @@ Sources: Anthropic's "Prompting Claude Fable 5.2" guide, and the long-running ag
   in section A before the prompt is sent. Anything still open is decided by Fable, recorded with its reasons, and
   kept reversible.
 
-## A. To fill in before sending (the founder's answers)
+## A. The founder's answers (23 December 2026)
 
 | Question | Answer |
 | --- | --- |
-| Repository: `amado2k5/egypt-museum` (the groundwork repo, already public), a new repository, or inside `amado2k5/islam-museum`? | *(to fill)* |
-| Hosting: the same Cloudflare account and R2 bucket as islam.museum, or its own bucket? | *(to fill)* |
-| Deploys: does the founder start every deploy (as in islam.museum), or may Fable start the egypt.islam.museum deploy for this site only? | *(to fill)* |
-| A preferred concept direction among the six mock-ups, if any? | *(to fill)* |
-| Modern Egypt and the extremism block (see prompt section 4): keep the rule as it stands, or a specific ruling? | *(to fill)* |
-| Survey `islam-museum-survey.md` section 6: answers to its ten questions, where the founder has a view | *(to fill)* |
+| Repository | `amado2k5/egypt-museum`, the public groundwork repository |
+| R2 storage | A new top folder in islam.museum's existing bucket, served by its own Worker, as school.islam.museum is |
+| Deploys | The founder starts every deploy; Fable prepares and tests the workflows and asks |
+| Concept direction | Fable decides; the six mock-ups are inspiration only |
+| Modern Egypt and the extremism block | Keep the rule as it stands; no new ruling |
+| Editorial frame | Academic consensus by default for non-Islamic Egypt; where the Qur'an and Egyptology meet (Moses, Joseph, Pharaoh), labelled perspectives with sources and no verdict |
+| Historical art showing prophets | Excluded, as on islam.museum: described and linked, not shown |
+| Human remains | Shown with care: only where needed, behind a notice and a blurred preview the visitor opens |
+| AI illustrations | Allowed, labelled as the model's imagining; never a portrait of a real person or of a prophet |
+| Schema | Its own schema, reusing islam.museum's classes and predicates where they fit; Islamic-era records stay owned by islam.museum and are copied in read-only with links back |
+| Graph service in version 1 | Yes: a Neo4j AuraDB free instance behind a read-only Worker, like islam.museum's graph API |
+| Map | Fable decides after testing |
 
-Fill these into the matching places of the prompt (marked **[FOUNDER]**), then delete this section's marks.
+Decided by me, from the founder's earlier instructions:
+- **Menus are in English too.** The founder said the first version is entirely in English, with no translations of
+  any kind.
+- **islam.museum's non-commercial (VAM-NC) licence exception does not carry over.** The founder's rule for this
+  museum's downloads is open licences only.
 
 ---
 
@@ -113,7 +123,7 @@ Use these as evidence and inspiration, not as templates:
 - `docs/kickoff/digital-egypt-museums-survey.md`: 35 projects worldwide, their 11 common gaps and 14 ways to do
   better;
 - `docs/kickoff/concepts-chatgpt/` and its review `concepts-chatgpt-review.md`: six concepts and 24 mock-ups by
-  ChatGPT. **[FOUNDER: preferred direction, if any.]**
+  ChatGPT. The founder has no preferred direction among them: the design is yours.
 
 Where islam.museum's data, engineering or rules serve your design, reuse them.
 
@@ -180,12 +190,19 @@ These bind this museum. Each has a reason; keep to the reason as well as the wor
   licence and its credit. The reason: the museum is open, and everything in it must be lawful to share.
 - **Qur'an text** is shown only from a frozen source, never typed, completed or corrected. Honorifics are not typed;
   the interface renders them.
-- **No figurative depictions of prophets or Companions, and no AI-generated portrait presented as a real person.**
-  An AI image is the model's imagining and is labelled as such.
+- **No figurative depictions of prophets or Companions,** historical art included: an icon, manuscript or relief
+  that shows Moses, Joseph or another prophet is described and linked, not shown.
+- **AI illustrations are allowed, labelled.** Use them for reconstructions and scenes where no open image exists.
+  Each is labelled as the model's imagining. Never an AI portrait of a real person or of a prophet.
+- **Human remains with care.** Show mummies and other remains only where the exhibit needs them, behind a notice
+  and a blurred preview the visitor chooses to open, with respectful captions.
+- **Editorial frame.** For pharaonic, Coptic, Jewish and other non-Islamic Egypt, academic consensus is the default.
+  Where the Qur'anic accounts and Egyptology meet (Moses, Joseph, Pharaoh), show both as labelled perspectives with
+  their sources and no verdict. For the Islamic era, islam.museum's frame applies.
 - **The hard block on terrorist organisations,** exactly as in islam.museum's `AGENTS.md` and
   `docs/agents/content-safety.md`: no mention, citation or material of any listed organisation or its media. Where a
-  modern event involves one, tell it neutrally ("an armed group") or leave it out. **[FOUNDER: ruling for modern
-  Egypt, if any.]**
+  modern event involves one (for example 1981, the 1990s or Sinai), tell it neutrally ("an armed group") or leave
+  it out. The founder confirmed that the rule stands for this museum as it is.
 - **Voice.** A warm, precise, neutral docent: describe, never prescribe. Contested topics show labelled perspectives
   with their sources and no verdict.
 - **Accessibility.** WCAG 2.2 AA. Every page is readable without JavaScript. Alt text on every image.
@@ -278,7 +295,18 @@ Adapt them; every statement must be true for this museum on the day it goes live
 
 - **The subdomain.** Create egypt.islam.museum the way islam.museum's other subdomains were made. The nearest models
   are ask.islam.museum (`ask/`, `.github/workflows/ask-build.yml`, `ask-deploy.yml`) and theory.islam.museum. Read
-  them, and the main site's `deploy.yml` and `deploy-env.yml`. **[FOUNDER: repository choice.]**
+  them, and the main site's `deploy.yml` and `deploy-env.yml`.
+- **The repository** is `amado2k5/egypt-museum` (public), whose working tree is the LaCie folder itself. Its
+  `.gitignore` admits only listed paths, so the harvested books, images and dumps (tens of gigabytes, much of it
+  not ours to republish) never reach git. Extend that list for the site's code and content; never commit harvested
+  source files. Media reach the site through R2, not git.
+- **The graph.** This museum has its own schema, reusing islam.museum's classes and predicates where they fit.
+  Islamic-era records stay owned by islam.museum: copy them in read-only, with links back, and never fork them.
+  Version 1 includes a graph query service: a Neo4j AuraDB free instance, written only by a sync script from the
+  graph in git, behind a read-only Worker that runs fixed, parameterised queries, as islam.museum's graph API does
+  (`workers/graph-api`, `docs/engineering/93-neo4j-graph-api.md`). Keep it separate from islam.museum's and the
+  Theory site's instances. Check the free tier's size limits against the graph, and design the pages so every one
+  stays readable without the service.
 - **Workflows.** A build workflow and a production deploy workflow. The deploy starts by hand from the Actions tab
   and refuses anyone but the repository owner or an admin, as `deploy-env.yml` does. It ends like the main site's
   deploy: a smoke test of the live pages, a record of what was deployed, and **submission of the changed URLs to
@@ -292,7 +320,8 @@ Adapt them; every statement must be true for this museum on the day it goes live
   `workers/site/wrangler.production.toml` (`run_worker_first`), `deploy-env.yml` from "Deploy R2 sync Workers" to
   "Deploy to Cloudflare Pages", and the subdomain Workers `workers/school`, `workers/ask` and `workers/university`.
   Never write into islam.museum's folders. Upload only what changed: islam.museum's R2 bill came from millions of
-  Class A writes. **[FOUNDER: bucket choice.]**
+  Class A writes. The founder's choice: a new top folder in islam.museum's existing bucket, served by this
+  museum's own Worker, as school.islam.museum is.
 - **Secrets.** islam.museum's deploys use the secrets `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`,
   `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_SYNC_TOKEN`, and the variables `R2_BUCKET`, `PAGES_PROJECT`,
   `SITE_URL`, `WRANGLER_ENV`, `SYNC_WORKER_COUNT` and `INDEXNOW`. GitHub secrets cannot be copied between
@@ -347,8 +376,12 @@ pull requests in this museum's repository once CI passes; reverting your own cha
 
 **Needs the founder** (prepare everything, then ask once, in plain words, and carry on with other work while you
 wait):
-- **Deploying anything.** **[FOUNDER: if the founder allows Fable to start the egypt.islam.museum deploy, say so
-  here, by name, and only for that workflow.]** No agent ever deploys islam.museum itself.
+- **Deploying anything.** The founder starts every deploy, egypt.islam.museum's included. When a deploy is due,
+  make sure the workflow is tested, write down which workflow to run and with what inputs, and ask. While you wait,
+  go on with work that does not depend on it, including the islam.museum pull request of section 10 with its banner
+  switched off.
+- **Creating the Neo4j AuraDB instance** and its credentials. Say what is needed; the founder creates it and adds
+  the credentials as secrets.
 - **Creating a Cloudflare API token or any secret, or entering a secret value anywhere.** Write down exactly what is
   needed (the token's name, its permissions and scopes, and which repository and secret name it goes to); the founder
   creates it on the Cloudflare dashboard and adds it under Settings → Secrets and variables → Actions. Then check by
