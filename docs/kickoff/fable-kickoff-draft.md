@@ -305,8 +305,12 @@ Adapt them; every statement must be true for this museum on the day it goes live
   Version 1 includes a graph query service: a Neo4j AuraDB free instance, written only by a sync script from the
   graph in git, behind a read-only Worker that runs fixed, parameterised queries, as islam.museum's graph API does
   (`workers/graph-api`, `docs/engineering/93-neo4j-graph-api.md`). Keep it separate from islam.museum's and the
-  Theory site's instances. Check the free tier's size limits against the graph, and design the pages so every one
-  stays readable without the service.
+  Theory site's instances. The instance already exists: **`egypt-islam-museum`**, on the AuraDB Free tier, in the
+  Aura account of egypt@islam.museum (created 23 December 2026). Its credentials are in this repository's GitHub
+  secrets `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE`, the same names islam.museum uses;
+  never print them. The Free tier allows up to 200,000 nodes and 400,000 relationships, and Aura deletes a Free
+  instance after 30 days without activity, so run the sync often enough to keep it active and plan what to load if
+  the graph is larger. Design the pages so every one stays readable without the service.
 - **Workflows.** A build workflow and a production deploy workflow. The deploy starts by hand from the Actions tab
   and refuses anyone but the repository owner or an admin, as `deploy-env.yml` does. It ends like the main site's
   deploy: a smoke test of the live pages, a record of what was deployed, and **submission of the changed URLs to
@@ -380,8 +384,8 @@ wait):
   make sure the workflow is tested, write down which workflow to run and with what inputs, and ask. While you wait,
   go on with work that does not depend on it, including the islam.museum pull request of section 10 with its banner
   switched off.
-- **Creating the Neo4j AuraDB instance** and its credentials. Say what is needed; the founder creates it and adds
-  the credentials as secrets.
+- **Changing the Neo4j instance's tier or credentials.** It already exists (section 6); a paid tier is the
+  founder's decision.
 - **Creating a Cloudflare API token or any secret, or entering a secret value anywhere.** Write down exactly what is
   needed (the token's name, its permissions and scopes, and which repository and secret name it goes to); the founder
   creates it on the Cloudflare dashboard and adds it under Settings → Secrets and variables → Actions. Then check by
