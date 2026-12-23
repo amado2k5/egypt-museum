@@ -107,7 +107,43 @@ Everything is on the LaCie drive at `/Volumes/LaCie/egypt-museum-raw/`. Start wi
 3. **A phased build plan,** with a first release that is small but complete and alive.
 4. **The build,** in small, validated commits. You present the deploy to the founder, who decides how it runs.
 
-### 6. Open questions for the founder, before the build
+### 6. Hosting, deploy and crawlers (founder, 23 December 2026)
+
+- **The subdomain.** Create egypt.islam.museum the same way the other subdomains of islam.museum were created. The
+  nearest models are ask.islam.museum (`ask/`, `.github/workflows/ask-build.yml` and `ask-deploy.yml`) and
+  theory.islam.museum. Read them first, and read the main site's `deploy.yml` and `deploy-env.yml`.
+- **GitHub workflows.** Prepare and create a build workflow and a production deploy workflow for egypt.islam.museum.
+  The deploy is started by hand from the Actions tab and refuses anyone but the repository owner or an admin, as in
+  `deploy-env.yml`. End it with the same final steps as the main site's deploy:
+  - a smoke test of the live pages;
+  - a record of what was deployed;
+  - **submission of the changed URLs to IndexNow**, so search engines learn of new and changed pages at once. (The
+    founder called this the "live now" step; in `deploy-env.yml` it is "Submit changed URLs to IndexNow".)
+- **Crawlers: allow everything.**
+  - A `robots.txt` that allows every crawler: search engines, AI crawlers and any other bot.
+  - XML sitemaps, linked from `robots.txt`.
+  - An `llms.txt`.
+  - Response headers that say the same: an `X-Robots-Tag` header of `all`, with no noindex anywhere in production.
+  - No bot blocking or challenge in front of the site.
+- **Who presses deploy.** Under islam.museum's `AGENTS.md`, no agent deploys islam.museum: the founder starts every
+  deploy. Unless the founder rules otherwise for this site, prepare the workflows, test them, and hand the founder
+  the run to start.
+
+### 7. The last step: linking from islam.museum
+
+When egypt.islam.museum is live, add it to islam.museum in one pull request to `amado2k5/islam-museum`, following
+that repository's `AGENTS.md`:
+
+- **A banner on the landing page, right below the "Ask islam.museum" banner.** Model it on `AskFront.astro` and
+  `ask-front.css`, with the address and an on/off switch in one file such as `site/src/lib/egypt.ts`, as
+  `site/src/lib/ask.ts` does.
+- **A link in the top navigation and in the footer.**
+- **Its labels in all seven languages** (`i18n/{ar,en,ur,fr,es,tr,id}.yaml`) and a note under `canary.d/`.
+- **The `rewrites-all-pages` label.** The header and footer are in every page, so this pull request rewrites every
+  page, and the founder batches it into a deploy.
+- **The founder starts the islam.museum deploy.**
+
+### 8. Open questions for the founder, before the build
 
 - Same repository and graph as islam.museum, or a new repository sharing the schema?
 - Hosting for egypt.islam.museum: the same Cloudflare account and R2 bucket, or its own?
