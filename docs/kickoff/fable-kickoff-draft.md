@@ -306,7 +306,9 @@ Adapt them; every statement must be true for this museum on the day it goes live
   graph in git, behind a read-only Worker that runs fixed, parameterised queries, as islam.museum's graph API does
   (`workers/graph-api`, `docs/engineering/93-neo4j-graph-api.md`). Keep it separate from islam.museum's and the
   Theory site's instances. The instance already exists: **`egypt-islam-museum`**, on the AuraDB Free tier, in the
-  Aura account of egypt@islam.museum (created 23 December 2026). Its credentials are in this repository's GitHub
+  Aura account of egypt@islam.museum (created 23 December 2026; instance id `9f3d2ca3`, Neo4j 2026.11; connection URI
+  `neo4j+s://9f3d2ca3.databases.neo4j.io`, database `9f3d2ca3`, Query API
+  `https://9f3d2ca3.databases.neo4j.io/db/9f3d2ca3/query/v2`). Its credentials are in this repository's GitHub
   secrets `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE`, the same names islam.museum uses;
   never print them. The Free tier allows up to 200,000 nodes and 400,000 relationships, and Aura deletes a Free
   instance after 30 days without activity, so run the sync often enough to keep it active and plan what to load if
