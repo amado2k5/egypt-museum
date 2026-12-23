@@ -11,6 +11,7 @@
 !/sources-raw/
 !/manifests/
 !/docs/
+!/.github/
 scripts/__pycache__/
 ._*
 .DS_Store
