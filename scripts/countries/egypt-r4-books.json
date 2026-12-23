@@ -1,0 +1,623 @@
+{
+ "note": "Round 4 (Gemini's third follow-up, 23 Dec 2026); also in egypt-books.json.",
+ "items": [
+  [
+   "AnnalesDuServiceDesAntiquitsDeLegyptevolume1",
+   "Annales du Service des Antiquites de l'Egypte, vol. 01 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice02egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 02 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice03egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 03 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice04egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 04 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice05egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 05 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice06egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 06 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice07egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 07 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice08egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 08 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice09egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 09 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice10egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 10 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice11egyp",
+   "Annales du Service des Antiquites de l'Egypte, vol. 11 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice12egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 12 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice13egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 13 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice14egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 14 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice15egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 15 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice16egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 16 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice17egyp",
+   "Annales du Service des Antiquites de l'Egypte, vol. 17 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice18egyp",
+   "Annales du Service des Antiquites de l'Egypte, vol. 18 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice19egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 19 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice20egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 20 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice2122egyp",
+   "Annales du Service des Antiquites de l'Egypte, vol. 21-22 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice22egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 22 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice1120egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, index volume (Toronto copy)",
+   "pd",
+   "fr"
+  ],
+  [
+   "dli.ministry.15399",
+   "Journal of Egyptian Archaeology, vol. 1 (1914-1930) (catalogued as 1915; may be vol. 1 or 2)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70974",
+   "Journal of Egyptian Archaeology, vol. 2 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70975",
+   "Journal of Egyptian Archaeology, vol. 3 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70976",
+   "Journal of Egyptian Archaeology, vol. 4 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70977",
+   "Journal of Egyptian Archaeology, vol. 5 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70978",
+   "Journal of Egyptian Archaeology, vol. 6 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70979",
+   "Journal of Egyptian Archaeology, vol. 7 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70980",
+   "Journal of Egyptian Archaeology, vol. 8 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70982",
+   "Journal of Egyptian Archaeology, vol. 9 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70983",
+   "Journal of Egyptian Archaeology, vol. 10 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70984",
+   "Journal of Egyptian Archaeology, vol. 11 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70985",
+   "Journal of Egyptian Archaeology, vol. 12 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70986",
+   "Journal of Egyptian Archaeology, vol. 13 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70987",
+   "Journal of Egyptian Archaeology, vol. 14 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70988",
+   "Journal of Egyptian Archaeology, vol. 15 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70989",
+   "Journal of Egyptian Archaeology, vol. 16 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "patrologiaorient01pari",
+   "Patrologia Orientalis, vol. 1 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient02pariuoft",
+   "Patrologia Orientalis, vol. 2 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient03pariuoft",
+   "Patrologia Orientalis, vol. 3 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient06pariuoft",
+   "Patrologia Orientalis, vol. 6 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient07pariuoft",
+   "Patrologia Orientalis, vol. 7 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient08pariuoft",
+   "Patrologia Orientalis, vol. 8 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient09pariuoft",
+   "Patrologia Orientalis, vol. 9 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient10pariuoft",
+   "Patrologia Orientalis, vol. 10 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient11pariuoft",
+   "Patrologia Orientalis, vol. 11 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient12pariuoft",
+   "Patrologia Orientalis, vol. 12 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient13pariuoft",
+   "Patrologia Orientalis, vol. 13 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient14pariuoft",
+   "Patrologia Orientalis, vol. 14 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient15pariuoft",
+   "Patrologia Orientalis, vol. 15 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient16pariuoft",
+   "Patrologia Orientalis, vol. 16 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient17pariuoft",
+   "Patrologia Orientalis, vol. 17 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient18pariuoft",
+   "Patrologia Orientalis, vol. 18 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient19pariuoft",
+   "Patrologia Orientalis, vol. 19 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient21pariuoft",
+   "Patrologia Orientalis, vol. 21 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient22pariuoft",
+   "Patrologia Orientalis, vol. 22 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient23pariuoft",
+   "Patrologia Orientalis, vol. 23 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient25pariuoft",
+   "Patrologia Orientalis, vol. 25 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "historyofpatriar0000beve_d4b4",
+   "History of the Patriarchs of the Coptic Church of Alexandria I-II, ed. Evetts (PO 1904)",
+   "pd",
+   "ar"
+  ],
+  [
+   "historyofpatriar0000beve",
+   "History of the Patriarchs of the Coptic Church of Alexandria III-IV, ed. Evetts (PO 1904-1910)",
+   "pd",
+   "ar"
+  ],
+  [
+   "churchesmonaster00abusuoft",
+   "Abu Salih (Abu al-Makarim), The Churches and Monasteries of Egypt, ed. and tr. Evetts (Oxford 1895)",
+   "pd",
+   "en"
+  ],
+  [
+   "cu31924029634239",
+   "Abu Salih (Abu al-Makarim), The Churches and Monasteries of Egypt, Cornell copy with the Arabic text (1895)",
+   "pd",
+   "ar"
+  ],
+  [
+   "literatureofegyp01ibrauoft",
+   "Ibrahim-Hilmy, The Literature of Egypt and the Soudan, vol. 1 (1886): bibliography",
+   "pd",
+   "en"
+  ],
+  [
+   "literatureofegyp02ibrauoft",
+   "Ibrahim-Hilmy, The Literature of Egypt and the Soudan, vol. 2 (1887): bibliography",
+   "pd",
+   "en"
+  ],
+  [
+   "bulletindelinst10gygoog",
+   "Bulletin de l'Institut egyptien (1905 volume)",
+   "pd",
+   "fr"
+  ],
+  [
+   "bulletindelinsti0000unse",
+   "Bulletin de l'Institut egyptien (1901 volume)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-8-1925-1926",
+   "Bulletin de l'Institut d'Egypte, BIE-8-1925-1926 (published 1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-9-1926-1927",
+   "Bulletin de l'Institut d'Egypte, BIE-9-1926-1927 (published 1927)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-10-1927-1928",
+   "Bulletin de l'Institut d'Egypte, BIE-10-1927-1928 (published 1929)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-11-1928-1929",
+   "Bulletin de l'Institut d'Egypte, BIE-11-1928-1929 (published 1930)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-12-1929-1930",
+   "Bulletin de l'Institut d'Egypte, BIE-12-1929-1930 (published 1930)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-13-1930-1931",
+   "Bulletin de l'Institut d'Egypte, BIE-13-1930-1931 (published 1931); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-14-1931-1932",
+   "Bulletin de l'Institut d'Egypte, BIE-14-1931-1932 (published 1932); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-15-1932-1933",
+   "Bulletin de l'Institut d'Egypte, BIE-15-1932-1933 (published 1932); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE16-1933-1934",
+   "Bulletin de l'Institut d'Egypte, BIE16-1933-1934 (published 1934); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-17-1934-1935",
+   "Bulletin de l'Institut d'Egypte, BIE-17-1934-1935 (published 1935); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-18-1935-1936",
+   "Bulletin de l'Institut d'Egypte, BIE-18-1935-1936 (published 1936); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-19-1936-1937",
+   "Bulletin de l'Institut d'Egypte, BIE-19-1936-1937 (published 1937); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-20-1937-1938",
+   "Bulletin de l'Institut d'Egypte, BIE-20-1937-1938 (published 1938); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-21-1938-1939",
+   "Bulletin de l'Institut d'Egypte, BIE-21-1938-1939 (published 1939); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-22-1939-1940",
+   "Bulletin de l'Institut d'Egypte, BIE-22-1939-1940 (published 1940); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-23-1940-1941",
+   "Bulletin de l'Institut d'Egypte, BIE-23-1940-1941 (published 1941); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-24-1941-1942",
+   "Bulletin de l'Institut d'Egypte, BIE-24-1941-1942 (published 1942); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-25-1942-1943",
+   "Bulletin de l'Institut d'Egypte, BIE-25-1942-1943 (published 1943); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-26-1943-1944",
+   "Bulletin de l'Institut d'Egypte, BIE-26-1943-1944 (published 1944); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-27-1944-1945",
+   "Bulletin de l'Institut d'Egypte, BIE-27-1944-1945 (published 1945); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-28-1945-1946",
+   "Bulletin de l'Institut d'Egypte, BIE-28-1945-1946 (published 1946); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-29-1946-1947",
+   "Bulletin de l'Institut d'Egypte, BIE-29-1946-1947 (published 1947); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-30-1947-1948",
+   "Bulletin de l'Institut d'Egypte, BIE-30-1947-1948 (published 1948); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-31-1948-1949",
+   "Bulletin de l'Institut d'Egypte, BIE-31-1948-1949 (published 1949); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE32",
+   "Bulletin de l'Institut d'Egypte, BIE32 (published 1951); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE33",
+   "Bulletin de l'Institut d'Egypte, BIE33 (published 1952); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE34",
+   "Bulletin de l'Institut d'Egypte, BIE34 (published 1953); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE35",
+   "Bulletin de l'Institut d'Egypte, BIE35 (published 1954); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE36-1",
+   "Bulletin de l'Institut d'Egypte, BIE36-1 (published 1955); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE36-2",
+   "Bulletin de l'Institut d'Egypte, BIE36-2 (published 1955); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE37-1",
+   "Bulletin de l'Institut d'Egypte, BIE37-1 (published 1956); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE37-2",
+   "Bulletin de l'Institut d'Egypte, BIE37-2 (published 1956); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE38-1",
+   "Bulletin de l'Institut d'Egypte, BIE38-1 (published 1957); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE39",
+   "Bulletin de l'Institut d'Egypte, BIE39 (published 1964); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE40",
+   "Bulletin de l'Institut d'Egypte, BIE40 (published 1964); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ]
+ ]
+}

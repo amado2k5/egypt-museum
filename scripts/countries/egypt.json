@@ -1,0 +1,43 @@
+{
+  "country": "egypt",
+  "wikidata": {
+    "country": "Q79",
+    "civilisations": [
+      "Q11768"
+    ],
+    "religions": [
+      "Q447131"
+    ],
+    "states_query": "states (subclass of Q3024240 historical country) whose capital lies in Q79",
+    "states_exclude": [
+      "Q12536"
+    ],
+    "positions": [
+      "Q37110"
+    ],
+    "subjects": [
+      "Q145903"
+    ],
+    "place_name": "Egypt"
+  },
+  "pleiades_bbox": [
+    24.0,
+    21.5,
+    37.5,
+    32.0
+  ],
+  "osm_extract": "https://download.geofabrik.de/africa/egypt-latest.osm.pbf",
+  "museum_filters": {
+    "met_department": 10,
+    "cleveland_department": "Egyptian and Ancient Near Eastern Art",
+    "culture_words": [
+      "egypt",
+      "coptic",
+      "fatimid",
+      "mamluk",
+      "ayyubid",
+      "tulunid",
+      "ptolemaic"
+    ]
+  }
+}

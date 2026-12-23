@@ -1,0 +1,1507 @@
+[
+ [
+  "periodo",
+  "d.json",
+  "https://data.perio.do/d.json",
+  "periods/periodo/periodo-dataset.json",
+  "CC0 1.0 (PeriodO)"
+ ],
+ [
+  "pleiades",
+  "places-csv",
+  "https://atlantides.org/downloads/pleiades/dumps/pleiades-places-latest.csv.gz",
+  "places/pleiades/pleiades-places-latest.csv.gz",
+  "CC BY 3.0 (Pleiades)"
+ ],
+ [
+  "pleiades",
+  "places-json",
+  "https://atlantides.org/downloads/pleiades/json/pleiades-places-latest.json.gz",
+  "places/pleiades/pleiades-places-latest.json.gz",
+  "CC BY 3.0 (Pleiades)"
+ ],
+ [
+  "pleiades",
+  "names-csv",
+  "https://atlantides.org/downloads/pleiades/dumps/pleiades-names-latest.csv.gz",
+  "places/pleiades/pleiades-names-latest.csv.gz",
+  "CC BY 3.0 (Pleiades)"
+ ],
+ [
+  "pleiades",
+  "locations-csv",
+  "https://atlantides.org/downloads/pleiades/dumps/pleiades-locations-latest.csv.gz",
+  "places/pleiades/pleiades-locations-latest.csv.gz",
+  "CC BY 3.0 (Pleiades)"
+ ],
+ [
+  "geofabrik-osm",
+  "egypt-latest",
+  "https://download.geofabrik.de/africa/egypt-latest.osm.pbf",
+  "places/osm/egypt-latest.osm.pbf",
+  "ODbL 1.0 (OpenStreetMap contributors)"
+ ],
+ [
+  "natural-earth",
+  "admin0",
+  "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
+  "places/natural-earth/ne_10m_admin_0_countries.zip",
+  "Public domain (Natural Earth)"
+ ],
+ [
+  "natural-earth",
+  "rivers",
+  "https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip",
+  "places/natural-earth/ne_10m_rivers_lake_centerlines.zip",
+  "Public domain (Natural Earth)"
+ ],
+ [
+  "natural-earth",
+  "populated",
+  "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_populated_places.zip",
+  "places/natural-earth/ne_10m_populated_places.zip",
+  "Public domain (Natural Earth)"
+ ],
+ [
+  "unicode",
+  "U13000",
+  "https://www.unicode.org/charts/PDF/U13000.pdf",
+  "hieroglyphs/unicode-tables/U13000-egyptian-hieroglyphs.pdf",
+  "Unicode License v3"
+ ],
+ [
+  "unicode",
+  "U13460",
+  "https://www.unicode.org/charts/PDF/U13460.pdf",
+  "hieroglyphs/unicode-tables/U13460-egyptian-hieroglyphs-extended-a.pdf",
+  "Unicode License v3"
+ ],
+ [
+  "unicode",
+  "U13430",
+  "https://www.unicode.org/charts/PDF/U13430.pdf",
+  "hieroglyphs/unicode-tables/U13430-egyptian-hieroglyph-format-controls.pdf",
+  "Unicode License v3"
+ ],
+ [
+  "unicode",
+  "Unikemet",
+  "https://www.unicode.org/Public/UCD/latest/ucd/Unikemet.txt",
+  "hieroglyphs/unicode-tables/Unikemet.txt",
+  "Unicode License v3"
+ ],
+ [
+  "unicode",
+  "UnicodeData",
+  "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt",
+  "hieroglyphs/unicode-tables/UnicodeData.txt",
+  "Unicode License v3"
+ ],
+ [
+  "unicode",
+  "license",
+  "https://www.unicode.org/license.txt",
+  "hieroglyphs/unicode-tables/LICENSE-unicode.txt",
+  "Unicode License v3"
+ ],
+ [
+  "google-fonts",
+  "noto-egyptian-hieroglyphs",
+  "https://github.com/google/fonts/raw/main/ofl/notosansegyptianhieroglyphs/NotoSansEgyptianHieroglyphs-Regular.ttf",
+  "hieroglyphs/fonts/NotoSansEgyptianHieroglyphs-Regular.ttf",
+  "SIL Open Font License 1.1"
+ ],
+ [
+  "google-fonts",
+  "noto-egyptian-hieroglyphs-ofl",
+  "https://github.com/google/fonts/raw/main/ofl/notosansegyptianhieroglyphs/OFL.txt",
+  "hieroglyphs/fonts/OFL-NotoSansEgyptianHieroglyphs.txt",
+  "SIL Open Font License 1.1"
+ ],
+ [
+  "google-fonts",
+  "noto-coptic",
+  "https://github.com/google/fonts/raw/main/ofl/notosanscoptic/NotoSansCoptic-Regular.ttf",
+  "hieroglyphs/fonts/NotoSansCoptic-Regular.ttf",
+  "SIL Open Font License 1.1"
+ ],
+ [
+  "google-fonts",
+  "noto-meroitic",
+  "https://github.com/google/fonts/raw/main/ofl/notosansmeroitic/NotoSansMeroitic-Regular.ttf",
+  "hieroglyphs/fonts/NotoSansMeroitic-Regular.ttf",
+  "SIL Open Font License 1.1"
+ ],
+ [
+  "geonames",
+  "EG",
+  "https://download.geonames.org/export/dump/EG.zip",
+  "places/geonames/EG.zip",
+  "CC BY 4.0 (GeoNames)"
+ ],
+ [
+  "penn-museum",
+  "collections-csv",
+  "https://collections.penn.museum/collections/assets/data/Penn_Museum_Collections_Data.csv",
+  "museums/penn/Penn_Museum_Collections_Data.csv",
+  "CC BY 4.0 (Penn Museum; metadata only)"
+ ],
+ [
+  "hindawi-corpus",
+  "corpus-txt",
+  "https://api.researchdata.se/dataset/2024-145/1/file/data/corpus-txt.zip",
+  "texts/hindawi-arabic-ebooks/corpus-txt.zip",
+  "CC BY 4.0 (Hindawi Foundation books; University of Gothenburg snapshot)"
+ ],
+ [
+  "jsesh",
+  "signs_description.xml",
+  "https://raw.githubusercontent.com/rosmord/jsesh/master/jsesh/src/main/resources/jsesh/glyphs/resources/signs_description.xml",
+  "hieroglyphs/jsesh/signs_description.xml",
+  "CC BY 4.0 (Serge Rosmorduc, JSesh)"
+ ],
+ [
+  "jsesh",
+  "namemdc.csv",
+  "https://raw.githubusercontent.com/rosmord/jsesh/master/jsesh/src/main/resources/jsesh/model/unicode/namemdc.csv",
+  "hieroglyphs/mdc-samples/namemdc.csv",
+  "LGPL (Mark-Jan Nederhof, via JSesh)"
+ ],
+ [
+  "al-thurayya",
+  "repo-snapshot",
+  "https://codeload.github.com/althurayya/althurayya.github.io/tar.gz/refs/heads/master",
+  "places/al-thurayya/althurayya-master.tar.gz",
+  "CC BY 4.0 data (DATA-LICENSE.md); code Apache-2.0"
+ ],
+ [
+  "kellia",
+  "coptic-dictionary",
+  "https://codeload.github.com/KELLIA/dictionary/tar.gz/refs/heads/master",
+  "texts/coptic-dictionary/kellia-dictionary-master.tar.gz",
+  "CC BY-SA 4.0 (lexicon data); code Apache-2.0"
+ ],
+ [
+  "awmc",
+  "geodata",
+  "https://codeload.github.com/AWMC/geodata/tar.gz/refs/heads/master",
+  "places/awmc/awmc-geodata-master.tar.gz",
+  "ODbL 1.0 (Ancient World Mapping Center)"
+ ],
+ [
+  "fitzwilliam",
+  "fitz-collection-raw-data",
+  "https://codeload.github.com/FitzwilliamMuseum/fitz-collection-raw-data/tar.gz/refs/heads/main",
+  "museums/fitzwilliam/fitz-collection-raw-data-main.tar.gz",
+  "CC0 1.0 (Fitzwilliam Museum collection metadata; images not included)"
+ ],
+ [
+  "universal-dependencies",
+  "UD_Egyptian-PC",
+  "https://codeload.github.com/UniversalDependencies/UD_Egyptian-PC/tar.gz/refs/heads/master",
+  "texts/treebanks/UD_Egyptian-PC-master.tar.gz",
+  "CC BY-SA 4.0 (UD Egyptian-PC treebank)"
+ ],
+ [
+  "universal-dependencies",
+  "UD_Coptic-Scriptorium",
+  "https://codeload.github.com/UniversalDependencies/UD_Coptic-Scriptorium/tar.gz/refs/heads/master",
+  "texts/treebanks/UD_Coptic-Scriptorium-master.tar.gz",
+  "CC BY 4.0 (UD Coptic-Scriptorium treebank)"
+ ],
+ [
+  "lad-sapienza",
+  "jacotin-1828",
+  "https://codeload.github.com/lad-sapienza/jacotin-1828/tar.gz/refs/heads/master",
+  "maps/jacotin-1828/jacotin-1828-master.tar.gz",
+  "CC BY-SA 4.0 (Bogdani, D'Erasmo, de Leone, Giordano, Digitizing Napoleonic Map of Egypt)"
+ ],
+ [
+  "transport-for-cairo",
+  "GCR-Transit-Data",
+  "https://codeload.github.com/transportforcairo/GCR-Transit-Data/tar.gz/refs/heads/master",
+  "modern/transport-for-cairo/GCR-Transit-Data-master.tar.gz",
+  "CC BY 4.0 (Transport for Cairo, Public Transit in the GCR project, sponsored by the World Bank)"
+ ],
+ [
+  "open-admin-data",
+  "egypt-administrative-divisions",
+  "https://codeload.github.com/open-admin-data/egypt-administrative-divisions/tar.gz/refs/heads/master",
+  "places/admin-divisions/egypt-administrative-divisions-master.tar.gz",
+  "CC BY 4.0 (Open Admin Data, openadmindata.org/eg)"
+ ],
+ [
+  "world-bank",
+  "WDI-EGY",
+  "https://api.worldbank.org/v2/en/country/EGY?downloadformat=csv",
+  "modern/world-bank/wdi-egypt-all-indicators.zip",
+  "CC BY 4.0 (World Bank, World Development Indicators; third-party series keep their own terms)"
+ ],
+ [
+  "frus",
+  "frus1882",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1882.xml",
+  "modern/frus/frus1882.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1914Supp",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1914Supp.xml",
+  "modern/frus/frus1914Supp.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1919v02",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1919v02.xml",
+  "modern/frus/frus1919v02.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1922v02",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1922v02.xml",
+  "modern/frus/frus1922v02.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1936v03",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1936v03.xml",
+  "modern/frus/frus1936v03.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1943CairoTehran",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml",
+  "modern/frus/frus1943CairoTehran.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1945v08",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1945v08.xml",
+  "modern/frus/frus1945v08.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1952-54v09p2",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml",
+  "modern/frus/frus1952-54v09p2.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1955-57v15",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v15.xml",
+  "modern/frus/frus1955-57v15.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1955-57v16",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml",
+  "modern/frus/frus1955-57v16.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1955-57v17",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v17.xml",
+  "modern/frus/frus1955-57v17.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1958-60v13",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1958-60v13.xml",
+  "modern/frus/frus1958-60v13.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1961-63v17",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1961-63v17.xml",
+  "modern/frus/frus1961-63v17.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1964-68v19",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1964-68v19.xml",
+  "modern/frus/frus1964-68v19.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1969-76v23",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v23.xml",
+  "modern/frus/frus1969-76v23.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1969-76v25",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v25.xml",
+  "modern/frus/frus1969-76v25.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1969-76v26",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v26.xml",
+  "modern/frus/frus1969-76v26.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1977-80v08",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v08.xml",
+  "modern/frus/frus1977-80v08.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "frus",
+  "frus1977-80v09Ed2",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v09Ed2.xml",
+  "modern/frus/frus1977-80v09Ed2.xml",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "historyatstate",
+  "visits",
+  "https://codeload.github.com/HistoryAtState/visits/tar.gz/refs/heads/master",
+  "modern/historyatstate/visits-master.tar.gz",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "historyatstate",
+  "travels",
+  "https://codeload.github.com/HistoryAtState/travels/tar.gz/refs/heads/master",
+  "modern/historyatstate/travels-master.tar.gz",
+  "CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)"
+ ],
+ [
+  "openfootball",
+  "world",
+  "https://codeload.github.com/openfootball/world/tar.gz/refs/heads/master",
+  "modern/sport/openfootball-world-master.tar.gz",
+  "Public domain (openfootball README: dedicated to the public domain)"
+ ],
+ [
+  "faostat",
+  "QCL",
+  "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+  "modern/fao/faostat-qcl-crops-livestock-all.zip",
+  "CC BY 4.0 (FAO)"
+ ],
+ [
+  "springer",
+  "10.1007/978-3-031-15670-0",
+  "https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf",
+  "modern/books-open-access/suez-canal-past-lessons-future-challenges-2023.pdf",
+  "CC BY 4.0 (Lutmar and Rubinovitz, eds., Palgrave Macmillan)"
+ ],
+ [
+  "plos",
+  "10.1371/journal.pone.0190148",
+  "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0190148&type=printable",
+  "modern/articles/plos-egypt-fertility-before-after-revolution.pdf",
+  "CC BY 4.0 (PLOS ONE)"
+ ],
+ [
+  "rijksmuseum",
+  "200313698",
+  "https://iiif.micr.io/sCDfT/full/max/0/default.jpg",
+  "images/rijksmuseum/200313698-battle-of-the-pyramids.jpg",
+  "Public Domain Mark 1.0 (Rijksmuseum JSON-LD checked 23 Dec 2026)"
+ ],
+ [
+  "rijksmuseum",
+  "200313698",
+  "https://id.rijksmuseum.nl/200313698",
+  "images/rijksmuseum/200313698-battle-of-the-pyramids.jsonld",
+  "CC0 (Rijksmuseum metadata)"
+ ],
+ [
+  "rijksmuseum",
+  "200339611",
+  "https://iiif.micr.io/tvREZ/full/max/0/default.jpg",
+  "images/rijksmuseum/200339611-arabic-sheikhs-suez-canal-opening-1869.jpg",
+  "Public Domain Mark 1.0 (Rijksmuseum JSON-LD checked 23 Dec 2026)"
+ ],
+ [
+  "rijksmuseum",
+  "200339611",
+  "https://id.rijksmuseum.nl/200339611",
+  "images/rijksmuseum/200339611-arabic-sheikhs-suez-canal-opening-1869.jsonld",
+  "CC0 (Rijksmuseum metadata)"
+ ],
+ [
+  "rijksmuseum",
+  "200635021",
+  "https://iiif.micr.io/OnKIB/full/max/0/default.jpg",
+  "images/rijksmuseum/200635021-pharos-fort-alexandria-1882.jpg",
+  "Public Domain Mark 1.0 (Rijksmuseum JSON-LD checked 23 Dec 2026)"
+ ],
+ [
+  "rijksmuseum",
+  "200635021",
+  "https://id.rijksmuseum.nl/200635021",
+  "images/rijksmuseum/200635021-pharos-fort-alexandria-1882.jsonld",
+  "CC0 (Rijksmuseum metadata)"
+ ],
+ [
+  "rijksmuseum",
+  "200497123",
+  "https://iiif.micr.io/iFRVU/full/max/0/default.jpg",
+  "images/rijksmuseum/200497123-lekegian-village-on-river.jpg",
+  "Public Domain Mark 1.0 (Rijksmuseum JSON-LD checked 23 Dec 2026)"
+ ],
+ [
+  "rijksmuseum",
+  "200497123",
+  "https://id.rijksmuseum.nl/200497123",
+  "images/rijksmuseum/200497123-lekegian-village-on-river.jsonld",
+  "CC0 (Rijksmuseum metadata)"
+ ],
+ [
+  "rijksmuseum",
+  "200503436",
+  "https://iiif.micr.io/Tokye/full/max/0/default.jpg",
+  "images/rijksmuseum/200503436-zangaki-kantara-station.jpg",
+  "Public Domain Mark 1.0 (Rijksmuseum JSON-LD checked 23 Dec 2026)"
+ ],
+ [
+  "rijksmuseum",
+  "200503436",
+  "https://id.rijksmuseum.nl/200503436",
+  "images/rijksmuseum/200503436-zangaki-kantara-station.jsonld",
+  "CC0 (Rijksmuseum metadata)"
+ ],
+ [
+  "awm",
+  "C202918",
+  "https://s3-ap-southeast-2.amazonaws.com/awm-media/collection/A05747/screen/4162316.JPG",
+  "images/awm/C202918-mena-camp-1915.jpg",
+  "Copyright expired - public domain (Australian War Memorial item page checked 23 Dec 2026)"
+ ],
+ [
+  "awm",
+  "C2997",
+  "https://s3-ap-southeast-2.amazonaws.com/awm-media/collection/J02560/screen/4068199.JPG",
+  "images/awm/C2997-gazireh-hospital-1915.jpg",
+  "Copyright expired - public domain (Australian War Memorial item page checked 23 Dec 2026)"
+ ],
+ [
+  "awm",
+  "C1209636",
+  "https://s3-ap-southeast-2.amazonaws.com/awm-media/collection/P05973.001/screen/3812544.JPG",
+  "images/awm/C1209636-nursing-sisters-egypt.jpg",
+  "Copyright expired - public domain (Australian War Memorial item page checked 23 Dec 2026)"
+ ],
+ [
+  "awm",
+  "F07021",
+  "https://s3-ap-southeast-2.amazonaws.com/awm-media/collection/F07021/video/4247840.MP4",
+  "images/awm/F07021-el-alamein-1942-film.mp4",
+  "Copyright expired - public domain (Australian War Memorial item page checked 23 Dec 2026)"
+ ],
+ [
+  "usgs",
+  "cairo-egypt",
+  "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/-%20Cairo%20-%203-15-1987.jpg",
+  "images/usgs/cairo-landsat5-1987-03-15.jpg",
+  "Public domain (USGS media page checked 23 Dec 2026)"
+ ],
+ [
+  "usgs",
+  "cairo-egypt-after",
+  "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/-%20Cairo%20-%203-14-2014.jpg",
+  "images/usgs/cairo-landsat8-2014-03-14.jpg",
+  "Public domain (USGS media page checked 23 Dec 2026)"
+ ],
+ [
+  "usgs",
+  "life-along-nile",
+  "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/AF-Life-Along-the-Nile.jpg",
+  "images/usgs/life-along-the-nile.jpg",
+  "Public domain (USGS media page checked 23 Dec 2026)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_admin_1990.pdf",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_admin_1990.pdf",
+  "maps/pcl/africa/egypt_admin_1990.pdf",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_admin_1997.pdf",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_admin_1997.pdf",
+  "maps/pcl/africa/egypt_admin_1997.pdf",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_admn97.jpg",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_admn97.jpg",
+  "maps/pcl/africa/egypt_admn97.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_division.jpg",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_division.jpg",
+  "maps/pcl/africa/egypt_division.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_pol97.jpg",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_pol97.jpg",
+  "maps/pcl/africa/egypt_pol97.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_pol97.pdf",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_pol97.pdf",
+  "maps/pcl/africa/egypt_pol97.pdf",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_pol_1972.jpg",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_pol_1972.jpg",
+  "maps/pcl/africa/egypt_pol_1972.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_pol_1972.pdf",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_pol_1972.pdf",
+  "maps/pcl/africa/egypt_pol_1972.pdf",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_pol_1979.jpg",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_pol_1979.jpg",
+  "maps/pcl/africa/egypt_pol_1979.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_rel97.jpg",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_rel97.jpg",
+  "maps/pcl/africa/egypt_rel97.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_rel97.pdf",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_rel97.pdf",
+  "maps/pcl/africa/egypt_rel97.pdf",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/africa/egypt_rel_1988.pdf",
+  "https://maps.lib.utexas.edu/maps/africa/egypt_rel_1988.pdf",
+  "maps/pcl/africa/egypt_rel_1988.pdf",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/ams/suez_and_port_taufiq/txu-pclmaps-oclc-6596296-suez-and-port-taufiq.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/suez_and_port_taufiq/txu-pclmaps-oclc-6596296-suez-and-port-taufiq.jpg",
+  "maps/pcl/ams/suez_and_port_taufiq/txu-pclmaps-oclc-6596296-suez-and-port-taufiq.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/historical/suez_1856.jpg",
+  "https://maps.lib.utexas.edu/maps/historical/suez_1856.jpg",
+  "maps/pcl/historical/suez_1856.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/historical/ward_1912/egypt_under_british.jpg",
+  "https://maps.lib.utexas.edu/maps/historical/ward_1912/egypt_under_british.jpg",
+  "maps/pcl/historical/ward_1912/egypt_under_british.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/middle_east_and_asia/sinai.jpg",
+  "https://maps.lib.utexas.edu/maps/middle_east_and_asia/sinai.jpg",
+  "maps/pcl/middle_east_and_asia/sinai.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/middle_east_and_asia/strait_tiran_83.jpg",
+  "https://maps.lib.utexas.edu/maps/middle_east_and_asia/strait_tiran_83.jpg",
+  "maps/pcl/middle_east_and_asia/strait_tiran_83.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/world_cities/txu-oclc-439083692-alexandria1-1959.jpg",
+  "https://maps.lib.utexas.edu/maps/world_cities/txu-oclc-439083692-alexandria1-1959.jpg",
+  "maps/pcl/world_cities/txu-oclc-439083692-alexandria1-1959.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/world_cities/txu-oclc-439083692-alexandria2-1959.jpg",
+  "https://maps.lib.utexas.edu/maps/world_cities/txu-oclc-439083692-alexandria2-1959.jpg",
+  "maps/pcl/world_cities/txu-oclc-439083692-alexandria2-1959.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/world_cities/txu-oclc-439083692-alexandria3-1959.jpg",
+  "https://maps.lib.utexas.edu/maps/world_cities/txu-oclc-439083692-alexandria3-1959.jpg",
+  "maps/pcl/world_cities/txu-oclc-439083692-alexandria3-1959.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/world_cities/txu-oclc-439083692-alexandria4-1959.jpg",
+  "https://maps.lib.utexas.edu/maps/world_cities/txu-oclc-439083692-alexandria4-1959.jpg",
+  "maps/pcl/world_cities/txu-oclc-439083692-alexandria4-1959.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/world_cities/txu-oclc-47175049-cairo1-1958.jpg",
+  "https://maps.lib.utexas.edu/maps/world_cities/txu-oclc-47175049-cairo1-1958.jpg",
+  "maps/pcl/world_cities/txu-oclc-47175049-cairo1-1958.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/world_cities/txu-oclc-47175049-cairo2-1958.jpg",
+  "https://maps.lib.utexas.edu/maps/world_cities/txu-oclc-47175049-cairo2-1958.jpg",
+  "maps/pcl/world_cities/txu-oclc-47175049-cairo2-1958.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "egypt.html/world_cities/txu-oclc-47175049-cairo3-1958.jpg",
+  "https://maps.lib.utexas.edu/maps/world_cities/txu-oclc-47175049-cairo3-1958.jpg",
+  "maps/pcl/world_cities/txu-oclc-47175049-cairo3-1958.jpg",
+  "US government work or published before 1931 (University of Texas Libraries PCL map collection; its FAQ: no permissions needed)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/index_map.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/index_map.jpg",
+  "maps/pcl/ams/egypt/index_map.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-alexandria.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-alexandria.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-alexandria.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-asyut.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-asyut.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-asyut.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-baltim.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-baltim.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-baltim.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-benha.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-benha.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-benha.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-beni-suef.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-beni-suef.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-beni-suef.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-cairo.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-cairo.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-cairo.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-dairut.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-dairut.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-dairut.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-damanhur.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-damanhur.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-damanhur.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-damietta.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-damietta.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-damietta.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-el-faiyum.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-el-faiyum.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-el-faiyum.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-el-gharaq-elsultani.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-el-gharaq-elsultani.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-el-gharaq-elsultani.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-el-ghayata.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-el-ghayata.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-el-ghayata.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-el-hammam.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-el-hammam.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-el-hammam.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-el-kharga.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-el-kharga.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-el-kharga.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-el-mahariq.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-el-mahariq.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-el-mahariq.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-el-mansura.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-el-mansura.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-el-mansura.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-el-minja.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-el-minja.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-el-minja.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-el-qantara.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-el-qantara.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-el-qantara.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-el-wasta.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-el-wasta.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-el-wasta.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-faqus.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-faqus.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-faqus.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-gebel-qatrani.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-gebel-qatrani.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-gebel-qatrani.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-helwan.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-helwan.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-helwan.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-idfu.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-idfu.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-idfu.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-ismailia.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-ismailia.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-ismailia.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-isna.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-isna.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-isna.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-kafr-el-zaiyat.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-kafr-el-zaiyat.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-kafr-el-zaiyat.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-luxor.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-luxor.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-luxor.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-maghagha.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-maghagha.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-maghagha.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-maghra.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-maghra.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-maghra.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-monfalut.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-monfalut.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-monfalut.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-nag-hammadi.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-nag-hammadi.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-nag-hammadi.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-port-said.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-port-said.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-port-said.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-qaret-somara.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-qaret-somara.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-qaret-somara.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-qusur-el-arab.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-qusur-el-arab.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-qusur-el-arab.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-rosetta.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-rosetta.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-rosetta.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-samalut.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-samalut.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-samalut.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-shirbin.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-shirbin.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-shirbin.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-silwa-bahari.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-silwa-bahari.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-silwa-bahari.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-sohag.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-sohag.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-sohag.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-suez-road.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-suez-road.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-suez-road.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-suez.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-suez.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-suez.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-tahta.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-tahta.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-tahta.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-tanta.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-tanta.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-tanta.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-wadi-el-farigh.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-wadi-el-farigh.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-wadi-el-farigh.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-wadi-el-natrun-nw.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-wadi-el-natrun-nw.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-wadi-el-natrun-nw.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-wadi-el-natrun.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-wadi-el-natrun.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-wadi-el-natrun.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "pcl",
+  "ams/egypt/txu-pclmaps-oclc-6559596-zagazig.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/egypt/txu-pclmaps-oclc-6559596-zagazig.jpg",
+  "maps/pcl/ams/egypt/txu-pclmaps-oclc-6559596-zagazig.jpg",
+  "US Army Map Service / GB War Office series 4085, 1941 onwards: US government work; Crown copyright of the 1940s editions expired (50 years)"
+ ],
+ [
+  "chatgpt-3",
+  "army-1991",
+  "https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf",
+  "modern/country-studies/army-1991.pdf",
+  "US Army country study: US government work (17 USC 105) | Egypt : a country study · 1991"
+ ],
+ [
+  "chatgpt-3",
+  "census-1897",
+  "https://archive.org/download/AAlexandrina-199761/199761_%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF_%D8%B3%D9%83%D8%A7%D9%86_%D8%A7%D9%84%D9%82%D8%B7%D8%B1_%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%89_%D8%A7%D9%88%D9%84_%D9%85%D8%AD%D8%B1%D9%85_%D8%B3%D9%86%D9%87_1315_%D8%A7%D9%88%D9%84_%D9%8A_%D9%87_1897.pdf",
+  "modern/census/census-1897.pdf",
+  "Egyptian census published before 1931: public domain; official document (Art. 141) | تعداد سكان القطر المصري · 1897"
+ ],
+ [
+  "chatgpt-3",
+  "census-1907",
+  "https://archive.org/download/teadad-sokan-al-qotr-al-misri/TeadadSokanAlQotrAlMisri.pdf",
+  "modern/census/census-1907.pdf",
+  "Egyptian census published before 1931: public domain; official document (Art. 141) | تعداد سكان القطر المصري · 1907"
+ ],
+ [
+  "chatgpt-3",
+  "ilo-egy-unemployment",
+  "https://rplumber.ilo.org/data/indicator/?id=UNE_DEAP_SEX_AGE_RT_A&ref_area=EGY&type=both&format=csv",
+  "modern/data/ilo-egy-unemployment.csv",
+  "ILOSTAT data: CC BY 4.0 | Unemployment rate by sex and age, annual"
+ ],
+ [
+  "chatgpt-3",
+  "who-egy-life-expectancy",
+  "https://ghoapi.azureedge.net/api/WHOSIS_000001?$filter=SpatialDim%20eq%20%27EGY%27",
+  "modern/data/who-egy-life-expectancy.json",
+  "WHO Global Health Observatory: CC BY 4.0 with WHO's additional terms | GHO WHOSIS_000001 · Life expectancy at birth"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp62s00545a000100090126-8",
+  "https://archive.org/download/CIA-RDP62S00545A000100090126-8/CIA-RDP62S00545A000100090126-8.pdf",
+  "modern/cia/cia-rdp62s00545a000100090126-8.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | RECONCILIATION OF ESTIMATES OF THE VALUE OF ARMAMENTS SHIPPED BY BLOC COUNTRIES TO EGYPT, SYRIA, YEMEN, AND AFGHANISTAN "
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp78s01932a000100130033-8",
+  "https://archive.org/download/CIA-RDP78S01932A000100130033-8/CIA-RDP78S01932A000100130033-8.pdf",
+  "modern/cia/cia-rdp78s01932a000100130033-8.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | ISRAEL - EGYPT - SYRIA - - THE  MILITARY SITUATION 1974-06-11"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp78s01932a000100130035-6",
+  "https://archive.org/download/CIA-RDP78S01932A000100130035-6/CIA-RDP78S01932A000100130035-6.pdf",
+  "modern/cia/cia-rdp78s01932a000100130035-6.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | ISRAEL-SYRIA-EGYPT-THE MILITARY SITUATION 1974-06-12"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp78s01932a000100130043-7",
+  "https://archive.org/download/CIA-RDP78S01932A000100130043-7/CIA-RDP78S01932A000100130043-7.pdf",
+  "modern/cia/cia-rdp78s01932a000100130043-7.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | ISREAL-SYRIA- LEBANON - EGYPT- -THE MILITARY SITUATION 1974-06-14"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp78s01932a000100130047-3",
+  "https://archive.org/download/CIA-RDP78S01932A000100130047-3/CIA-RDP78S01932A000100130047-3.pdf",
+  "modern/cia/cia-rdp78s01932a000100130047-3.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | ISRAEL-SYRIA-LEBANON-EGYPT- -THE MILITARY SITUATION 1974-06-15"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp79r00890a000200040024-5",
+  "https://archive.org/download/CIA-RDP79R00890A000200040024-5/CIA-RDP79R00890A000200040024-5.pdf",
+  "modern/cia/cia-rdp79r00890a000200040024-5.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | THE SITUATION IN  EGYPT 1954-02-25"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp79r00890a000200050026-2",
+  "https://archive.org/download/CIA-RDP79R00890A000200050026-2/CIA-RDP79R00890A000200050026-2.pdf",
+  "modern/cia/cia-rdp79r00890a000200050026-2.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | THE DEVELOPMENTS IN EGYPT 1954-03-30"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp79r00890a000300010008-5",
+  "https://archive.org/download/CIA-RDP79R00890A000300010008-5/CIA-RDP79R00890A000300010008-5.pdf",
+  "modern/cia/cia-rdp79r00890a000300010008-5.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | THE DEVELOPMENTS IN EGYPT 1954-01-01"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp79t00937a000200010053-2",
+  "https://archive.org/download/CIA-RDP79T00937A000200010053-2/CIA-RDP79T00937A000200010053-2.pdf",
+  "modern/cia/cia-rdp79t00937a000200010053-2.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | THE SITUATION IN EGYPT SUBSEQUENT TO THE ARMY COUP 1952-08-04"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp85t00353r000100240012-7",
+  "https://archive.org/download/CIA-RDP85T00353R000100240012-7/CIA-RDP85T00353R000100240012-7.pdf",
+  "modern/cia/cia-rdp85t00353r000100240012-7.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | THE SITUATION IN EGYPT 1976-01-29"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp86t00608r000500180012-6",
+  "https://archive.org/download/CIA-RDP86T00608R000500180012-6/CIA-RDP86T00608R000500180012-6.pdf",
+  "modern/cia/cia-rdp86t00608r000500180012-6.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | INTELLIGENCE MEMORANDUM EGYPT: ECONOMIC OUTLOOK 1975-07-01"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp86t00608r000600150002-9",
+  "https://archive.org/download/CIA-RDP86T00608R000600150002-9/CIA-RDP86T00608R000600150002-9.pdf",
+  "modern/cia/cia-rdp86t00608r000600150002-9.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | INTELLIGENCE REPORT: THE SOVIET MILITARY PRESENCE IN EGYPT 1975-02-01"
+ ],
+ [
+  "chatgpt-3",
+  "cia-readingroom-document-cia-rdp78-01617a003000050002-1",
+  "https://archive.org/download/cia-readingroom-document-cia-rdp78-01617a003000050002-1/cia-rdp78-01617a003000050002-1.pdf",
+  "modern/cia/cia-readingroom-document-cia-rdp78-01617a003000050002-1.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | CIA Reading Room cia-rdp78-01617a003000050002-1: SWNCC COUNTRY STUDY ON LONG-RANGE ASSISTANCE TO EGYPT SUMMARY 1947-08-1"
+ ],
+ [
+  "chatgpt-3",
+  "ib93087-20050413",
+  "https://www.everycrsreport.com/files/20050413_IB93087_20081312d9e5b967de5fcadb7c0966bb4b6e5c22.pdf",
+  "modern/crs/ib93087-20050413.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt–United States Relations · IB93087 · 20050413"
+ ],
+ [
+  "chatgpt-3",
+  "r43053-20130429",
+  "https://www.everycrsreport.com/files/20130429_R43053_64fa556da729e8aa62f994943651ea6aa2f563c1.pdf",
+  "modern/crs/r43053-20130429.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt and the IMF · R43053 · 20130429"
+ ],
+ [
+  "chatgpt-3",
+  "r43183-20130912",
+  "https://www.everycrsreport.com/files/20130912_R43183_50a6b56be773e98752087d486bbd52de1d565a40.pdf",
+  "modern/crs/r43183-20130912.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt in Crisis, Issues for Congress · R43183 · 20130912"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20060208",
+  "https://www.everycrsreport.com/files/20060208_RL33003_33c1b242001438c69634c17c886ce7c82885c45c.pdf",
+  "modern/crs/rl33003-20060208.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20060208"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20060614",
+  "https://www.everycrsreport.com/files/20060614_RL33003_dd4f2db9e4ff098d820daeee1bcbed77e8ef333d.pdf",
+  "modern/crs/rl33003-20060614.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20060614"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20060726",
+  "https://www.everycrsreport.com/files/20060726_RL33003_cb244951b18682758d9fcc82504a714d9b21451c.pdf",
+  "modern/crs/rl33003-20060726.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20060726"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20061004",
+  "https://www.everycrsreport.com/files/20061004_RL33003_e5ab3bfc81786b2254c080084a89dfb68e664a3e.pdf",
+  "modern/crs/rl33003-20061004.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20061004"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20080812",
+  "https://www.everycrsreport.com/files/20080812_RL33003_eb2608abafbafd9c8d5d0e04158f579574bfb7b7.pdf",
+  "modern/crs/rl33003-20080812.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20080812"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20110128",
+  "https://www.everycrsreport.com/files/20110128_RL33003_b7aeb1745fb2b7a93b37773bed2eff3cd4bfb143.pdf",
+  "modern/crs/rl33003-20110128.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20110128"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20110329",
+  "https://www.everycrsreport.com/files/20110329_RL33003_e295df3fa5fa4ac8d189c88f1b660331bd7bd1b6.pdf",
+  "modern/crs/rl33003-20110329.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt in Transition · RL33003 · 20110329"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20110921",
+  "https://www.everycrsreport.com/files/20110921_RL33003_6e411eaf82b4c1fab526581021aeb7ed2accf726.pdf",
+  "modern/crs/rl33003-20110921.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt in Transition · RL33003 · 20110921"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20111118",
+  "https://www.everycrsreport.com/files/20111118_RL33003_207bcd24ee21d7d2effa37d5d0f06d399244aef5.pdf",
+  "modern/crs/rl33003-20111118.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt in Transition · RL33003 · 20111118"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20120208",
+  "https://www.everycrsreport.com/files/20120208_RL33003_437bd712ef30cc8e4c4d1ab62ec1c1a803cc922d.pdf",
+  "modern/crs/rl33003-20120208.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt in Transition · RL33003 · 20120208"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20140605",
+  "https://www.everycrsreport.com/files/20140605_RL33003_856450f5493c3c5d089f810a20a9b0ab98fb1a29.pdf",
+  "modern/crs/rl33003-20140605.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20140605"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20150724",
+  "https://www.everycrsreport.com/files/20150724_RL33003_23d2b4a907416229b98672e653b5526d226a664f.pdf",
+  "modern/crs/rl33003-20150724.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20150724"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20160225",
+  "https://www.everycrsreport.com/files/20160225_RL33003_f78db1068131da87f79a952d04757080df7393b0.pdf",
+  "modern/crs/rl33003-20160225.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20160225"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20161006",
+  "https://www.everycrsreport.com/files/20161006_RL33003_02a90294d1a0f476b0cc52603cfbc7b7c1a9630c.pdf",
+  "modern/crs/rl33003-20161006.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20161006"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20170324",
+  "https://www.everycrsreport.com/files/20170324_RL33003_011a3a6e2964c5af734303647290cf16b6efbfc1.pdf",
+  "modern/crs/rl33003-20170324.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20170324"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-2022-07-13",
+  "https://www.everycrsreport.com/files/2022-07-13_RL33003_016c911408b02d038c1097f0f59ba12259d2cefc.pdf",
+  "modern/crs/rl33003-2022-07-13.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 2022-07-13"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-2023-05-02",
+  "https://www.everycrsreport.com/files/2023-05-02_RL33003_9241865f42286b8359b03512653675efd1d6ac65.pdf",
+  "modern/crs/rl33003-2023-05-02.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 2023-05-02"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-2024-09-12",
+  "https://www.everycrsreport.com/files/2024-09-12_RL33003_56a7a24b48ff3f395a342727f5fdb79aa2ec621f.pdf",
+  "modern/crs/rl33003-2024-09-12.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 2024-09-12"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-2025-06-12",
+  "https://www.everycrsreport.com/files/2025-06-12_RL33003_edab0e9017cf9010d37cd9d0f30f74538ada72b1.pdf",
+  "modern/crs/rl33003-2025-06-12.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 2025-06-12"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-2026-02-25",
+  "https://www.everycrsreport.com/files/2026-02-25_RL33003_9d8cc9b3cb48abcb41d4fd33163c7aabb3c7b8d7.pdf",
+  "modern/crs/rl33003-2026-02-25.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 2026-02-25"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1883",
+  "https://archive.org/download/furthercorrespon01grea/furthercorrespon01grea.pdf",
+  "modern/uk-command-papers/uk-egypt-1883.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Further correspondence respecting the cholera epidemic in Egypt (1883)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1895",
+  "https://archive.org/download/reportonfinances1895egyp/reportonfinances1895egyp.pdf",
+  "modern/uk-command-papers/uk-egypt-1895.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Lord Cromer’s annual report dated 22 February 1895 (1895)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1898",
+  "https://archive.org/download/india.history.resource.106727/106727.pdf",
+  "modern/uk-command-papers/uk-egypt-1898.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 3 · Upper Nile correspondence (1898)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1901",
+  "https://archive.org/download/india.history.resource.106728/106728.pdf",
+  "modern/uk-command-papers/uk-egypt-1901.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 3 · Assault on British officers near Cairo (1901)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1902",
+  "https://archive.org/download/india.history.resource.106729/106729.pdf",
+  "modern/uk-command-papers/uk-egypt-1902.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 1 · Annual reports for 1901 (1902)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1906",
+  "https://archive.org/download/india.history.resource.75435/75435.pdf",
+  "modern/uk-command-papers/uk-egypt-1906.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 1 · Annual reports for 1905 (1906)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1910",
+  "https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf",
+  "modern/uk-command-papers/uk-egypt-1910.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 1 · Annual reports for 1909 (1910)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1920",
+  "https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-1914-1919/1920-023840_01-140.pdf",
+  "modern/uk-command-papers/uk-egypt-1920.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 1 · High Commissioner’s reports for 1914–1919 (1920)"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-1000-es-i",
+  "https://digitallibrary.un.org/nanna/record/208417/files/A_RES_1000%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-1000-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/1000(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-1001-es-i",
+  "https://digitallibrary.un.org/nanna/record/208418/files/A_RES_1001%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-1001-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/1001(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-1002-es-i",
+  "https://digitallibrary.un.org/nanna/record/208419/files/A_RES_1002%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-1002-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/1002(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-997-es-i",
+  "https://digitallibrary.un.org/nanna/record/208414/files/A_RES_997%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-997-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/997(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-998-es-i",
+  "https://digitallibrary.un.org/nanna/record/208415/files/A_RES_998%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-998-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/998(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-999-es-i",
+  "https://digitallibrary.un.org/nanna/record/208416/files/A_RES_999%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-999-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/999(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-118-1956",
+  "https://digitallibrary.un.org/nanna/record/112088/files/S_RES_118%281956%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-118-1956.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/118(1956) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-119-1956",
+  "https://digitallibrary.un.org/nanna/record/112090/files/S_RES_119%281956%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-119-1956.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/119(1956) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-233-1967",
+  "https://digitallibrary.un.org/nanna/record/90711/files/S_RES_233%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-233-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/233(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-234-1967",
+  "https://digitallibrary.un.org/nanna/record/90712/files/S_RES_234%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-234-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/234(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-235-1967",
+  "https://digitallibrary.un.org/nanna/record/90713/files/S_RES_235%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-235-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/235(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-236-1967",
+  "https://digitallibrary.un.org/nanna/record/90714/files/S_RES_236%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-236-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/236(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-237-1967",
+  "https://digitallibrary.un.org/nanna/record/90715/files/S_RES_237%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-237-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/237(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-242-1967",
+  "https://digitallibrary.un.org/nanna/record/90717/files/S_RES_242%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-242-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/242(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-338-1973",
+  "https://digitallibrary.un.org/nanna/record/93466/files/S_RES_338%281973%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-338-1973.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/338(1973) · 1973"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-339-1973",
+  "https://digitallibrary.un.org/nanna/record/93467/files/S_RES_339%281973%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-339-1973.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/339(1973) · 1973"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-340-1973",
+  "https://digitallibrary.un.org/nanna/record/93468/files/S_RES_340%281973%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-340-1973.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/340(1973) · 1973"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-341-1973",
+  "https://digitallibrary.un.org/nanna/record/93469/files/S_RES_341%281973%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-341-1973.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/341(1973) · 1973"
+ ]
+]

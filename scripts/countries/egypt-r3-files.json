@@ -1,0 +1,471 @@
+[
+ [
+  "chatgpt-3",
+  "army-1991",
+  "https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf",
+  "modern/country-studies/army-1991.pdf",
+  "US Army country study: US government work (17 USC 105) | Egypt : a country study · 1991"
+ ],
+ [
+  "chatgpt-3",
+  "census-1897",
+  "https://archive.org/download/AAlexandrina-199761/199761_%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF_%D8%B3%D9%83%D8%A7%D9%86_%D8%A7%D9%84%D9%82%D8%B7%D8%B1_%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%89_%D8%A7%D9%88%D9%84_%D9%85%D8%AD%D8%B1%D9%85_%D8%B3%D9%86%D9%87_1315_%D8%A7%D9%88%D9%84_%D9%8A_%D9%87_1897.pdf",
+  "modern/census/census-1897.pdf",
+  "Egyptian census published before 1931: public domain; official document (Art. 141) | تعداد سكان القطر المصري · 1897"
+ ],
+ [
+  "chatgpt-3",
+  "census-1907",
+  "https://archive.org/download/teadad-sokan-al-qotr-al-misri/TeadadSokanAlQotrAlMisri.pdf",
+  "modern/census/census-1907.pdf",
+  "Egyptian census published before 1931: public domain; official document (Art. 141) | تعداد سكان القطر المصري · 1907"
+ ],
+ [
+  "chatgpt-3",
+  "ilo-egy-unemployment",
+  "https://rplumber.ilo.org/data/indicator/?id=UNE_DEAP_SEX_AGE_RT_A&ref_area=EGY&type=both&format=csv",
+  "modern/data/ilo-egy-unemployment.csv",
+  "ILOSTAT data: CC BY 4.0 | Unemployment rate by sex and age, annual"
+ ],
+ [
+  "chatgpt-3",
+  "who-egy-life-expectancy",
+  "https://ghoapi.azureedge.net/api/WHOSIS_000001?$filter=SpatialDim%20eq%20%27EGY%27",
+  "modern/data/who-egy-life-expectancy.json",
+  "WHO Global Health Observatory: CC BY 4.0 with WHO's additional terms | GHO WHOSIS_000001 · Life expectancy at birth"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp62s00545a000100090126-8",
+  "https://archive.org/download/CIA-RDP62S00545A000100090126-8/CIA-RDP62S00545A000100090126-8.pdf",
+  "modern/cia/cia-rdp62s00545a000100090126-8.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | RECONCILIATION OF ESTIMATES OF THE VALUE OF ARMAMENTS SHIPPED BY BLOC COUNTRIES TO EGYPT, SYRIA, YEMEN, AND AFGHANISTAN "
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp78s01932a000100130033-8",
+  "https://archive.org/download/CIA-RDP78S01932A000100130033-8/CIA-RDP78S01932A000100130033-8.pdf",
+  "modern/cia/cia-rdp78s01932a000100130033-8.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | ISRAEL - EGYPT - SYRIA - - THE  MILITARY SITUATION 1974-06-11"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp78s01932a000100130035-6",
+  "https://archive.org/download/CIA-RDP78S01932A000100130035-6/CIA-RDP78S01932A000100130035-6.pdf",
+  "modern/cia/cia-rdp78s01932a000100130035-6.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | ISRAEL-SYRIA-EGYPT-THE MILITARY SITUATION 1974-06-12"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp78s01932a000100130043-7",
+  "https://archive.org/download/CIA-RDP78S01932A000100130043-7/CIA-RDP78S01932A000100130043-7.pdf",
+  "modern/cia/cia-rdp78s01932a000100130043-7.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | ISREAL-SYRIA- LEBANON - EGYPT- -THE MILITARY SITUATION 1974-06-14"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp78s01932a000100130047-3",
+  "https://archive.org/download/CIA-RDP78S01932A000100130047-3/CIA-RDP78S01932A000100130047-3.pdf",
+  "modern/cia/cia-rdp78s01932a000100130047-3.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | ISRAEL-SYRIA-LEBANON-EGYPT- -THE MILITARY SITUATION 1974-06-15"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp79r00890a000200040024-5",
+  "https://archive.org/download/CIA-RDP79R00890A000200040024-5/CIA-RDP79R00890A000200040024-5.pdf",
+  "modern/cia/cia-rdp79r00890a000200040024-5.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | THE SITUATION IN  EGYPT 1954-02-25"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp79r00890a000200050026-2",
+  "https://archive.org/download/CIA-RDP79R00890A000200050026-2/CIA-RDP79R00890A000200050026-2.pdf",
+  "modern/cia/cia-rdp79r00890a000200050026-2.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | THE DEVELOPMENTS IN EGYPT 1954-03-30"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp79r00890a000300010008-5",
+  "https://archive.org/download/CIA-RDP79R00890A000300010008-5/CIA-RDP79R00890A000300010008-5.pdf",
+  "modern/cia/cia-rdp79r00890a000300010008-5.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | THE DEVELOPMENTS IN EGYPT 1954-01-01"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp79t00937a000200010053-2",
+  "https://archive.org/download/CIA-RDP79T00937A000200010053-2/CIA-RDP79T00937A000200010053-2.pdf",
+  "modern/cia/cia-rdp79t00937a000200010053-2.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | THE SITUATION IN EGYPT SUBSEQUENT TO THE ARMY COUP 1952-08-04"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp85t00353r000100240012-7",
+  "https://archive.org/download/CIA-RDP85T00353R000100240012-7/CIA-RDP85T00353R000100240012-7.pdf",
+  "modern/cia/cia-rdp85t00353r000100240012-7.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | THE SITUATION IN EGYPT 1976-01-29"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp86t00608r000500180012-6",
+  "https://archive.org/download/CIA-RDP86T00608R000500180012-6/CIA-RDP86T00608R000500180012-6.pdf",
+  "modern/cia/cia-rdp86t00608r000500180012-6.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | INTELLIGENCE MEMORANDUM EGYPT: ECONOMIC OUTLOOK 1975-07-01"
+ ],
+ [
+  "chatgpt-3",
+  "cia-rdp86t00608r000600150002-9",
+  "https://archive.org/download/CIA-RDP86T00608R000600150002-9/CIA-RDP86T00608R000600150002-9.pdf",
+  "modern/cia/cia-rdp86t00608r000600150002-9.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | INTELLIGENCE REPORT: THE SOVIET MILITARY PRESENCE IN EGYPT 1975-02-01"
+ ],
+ [
+  "chatgpt-3",
+  "cia-readingroom-document-cia-rdp78-01617a003000050002-1",
+  "https://archive.org/download/cia-readingroom-document-cia-rdp78-01617a003000050002-1/cia-rdp78-01617a003000050002-1.pdf",
+  "modern/cia/cia-readingroom-document-cia-rdp78-01617a003000050002-1.pdf",
+  "US government work (CIA site policy: public domain); federal text only, attached third-party clippings excluded | CIA Reading Room cia-rdp78-01617a003000050002-1: SWNCC COUNTRY STUDY ON LONG-RANGE ASSISTANCE TO EGYPT SUMMARY 1947-08-1"
+ ],
+ [
+  "chatgpt-3",
+  "ib93087-20050413",
+  "https://www.everycrsreport.com/files/20050413_IB93087_20081312d9e5b967de5fcadb7c0966bb4b6e5c22.pdf",
+  "modern/crs/ib93087-20050413.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt–United States Relations · IB93087 · 20050413"
+ ],
+ [
+  "chatgpt-3",
+  "r43053-20130429",
+  "https://www.everycrsreport.com/files/20130429_R43053_64fa556da729e8aa62f994943651ea6aa2f563c1.pdf",
+  "modern/crs/r43053-20130429.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt and the IMF · R43053 · 20130429"
+ ],
+ [
+  "chatgpt-3",
+  "r43183-20130912",
+  "https://www.everycrsreport.com/files/20130912_R43183_50a6b56be773e98752087d486bbd52de1d565a40.pdf",
+  "modern/crs/r43183-20130912.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt in Crisis, Issues for Congress · R43183 · 20130912"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20060208",
+  "https://www.everycrsreport.com/files/20060208_RL33003_33c1b242001438c69634c17c886ce7c82885c45c.pdf",
+  "modern/crs/rl33003-20060208.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20060208"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20060614",
+  "https://www.everycrsreport.com/files/20060614_RL33003_dd4f2db9e4ff098d820daeee1bcbed77e8ef333d.pdf",
+  "modern/crs/rl33003-20060614.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20060614"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20060726",
+  "https://www.everycrsreport.com/files/20060726_RL33003_cb244951b18682758d9fcc82504a714d9b21451c.pdf",
+  "modern/crs/rl33003-20060726.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20060726"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20061004",
+  "https://www.everycrsreport.com/files/20061004_RL33003_e5ab3bfc81786b2254c080084a89dfb68e664a3e.pdf",
+  "modern/crs/rl33003-20061004.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20061004"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20080812",
+  "https://www.everycrsreport.com/files/20080812_RL33003_eb2608abafbafd9c8d5d0e04158f579574bfb7b7.pdf",
+  "modern/crs/rl33003-20080812.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20080812"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20110128",
+  "https://www.everycrsreport.com/files/20110128_RL33003_b7aeb1745fb2b7a93b37773bed2eff3cd4bfb143.pdf",
+  "modern/crs/rl33003-20110128.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20110128"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20110329",
+  "https://www.everycrsreport.com/files/20110329_RL33003_e295df3fa5fa4ac8d189c88f1b660331bd7bd1b6.pdf",
+  "modern/crs/rl33003-20110329.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt in Transition · RL33003 · 20110329"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20110921",
+  "https://www.everycrsreport.com/files/20110921_RL33003_6e411eaf82b4c1fab526581021aeb7ed2accf726.pdf",
+  "modern/crs/rl33003-20110921.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt in Transition · RL33003 · 20110921"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20111118",
+  "https://www.everycrsreport.com/files/20111118_RL33003_207bcd24ee21d7d2effa37d5d0f06d399244aef5.pdf",
+  "modern/crs/rl33003-20111118.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt in Transition · RL33003 · 20111118"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20120208",
+  "https://www.everycrsreport.com/files/20120208_RL33003_437bd712ef30cc8e4c4d1ab62ec1c1a803cc922d.pdf",
+  "modern/crs/rl33003-20120208.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt in Transition · RL33003 · 20120208"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20140605",
+  "https://www.everycrsreport.com/files/20140605_RL33003_856450f5493c3c5d089f810a20a9b0ab98fb1a29.pdf",
+  "modern/crs/rl33003-20140605.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20140605"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20150724",
+  "https://www.everycrsreport.com/files/20150724_RL33003_23d2b4a907416229b98672e653b5526d226a664f.pdf",
+  "modern/crs/rl33003-20150724.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20150724"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20160225",
+  "https://www.everycrsreport.com/files/20160225_RL33003_f78db1068131da87f79a952d04757080df7393b0.pdf",
+  "modern/crs/rl33003-20160225.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20160225"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20161006",
+  "https://www.everycrsreport.com/files/20161006_RL33003_02a90294d1a0f476b0cc52603cfbc7b7c1a9630c.pdf",
+  "modern/crs/rl33003-20161006.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20161006"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-20170324",
+  "https://www.everycrsreport.com/files/20170324_RL33003_011a3a6e2964c5af734303647290cf16b6efbfc1.pdf",
+  "modern/crs/rl33003-20170324.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 20170324"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-2022-07-13",
+  "https://www.everycrsreport.com/files/2022-07-13_RL33003_016c911408b02d038c1097f0f59ba12259d2cefc.pdf",
+  "modern/crs/rl33003-2022-07-13.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 2022-07-13"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-2023-05-02",
+  "https://www.everycrsreport.com/files/2023-05-02_RL33003_9241865f42286b8359b03512653675efd1d6ac65.pdf",
+  "modern/crs/rl33003-2023-05-02.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 2023-05-02"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-2024-09-12",
+  "https://www.everycrsreport.com/files/2024-09-12_RL33003_56a7a24b48ff3f395a342727f5fdb79aa2ec621f.pdf",
+  "modern/crs/rl33003-2024-09-12.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 2024-09-12"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-2025-06-12",
+  "https://www.everycrsreport.com/files/2025-06-12_RL33003_edab0e9017cf9010d37cd9d0f30f74538ada72b1.pdf",
+  "modern/crs/rl33003-2025-06-12.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 2025-06-12"
+ ],
+ [
+  "chatgpt-3",
+  "rl33003-2026-02-25",
+  "https://www.everycrsreport.com/files/2026-02-25_RL33003_9d8cc9b3cb48abcb41d4fd33163c7aabb3c7b8d7.pdf",
+  "modern/crs/rl33003-2026-02-25.pdf",
+  "Congressional Research Service report: US government work (17 USC 105) | Egypt, Background and U.S. Relations · RL33003 · 2026-02-25"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1883",
+  "https://archive.org/download/furthercorrespon01grea/furthercorrespon01grea.pdf",
+  "modern/uk-command-papers/uk-egypt-1883.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Further correspondence respecting the cholera epidemic in Egypt (1883)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1895",
+  "https://archive.org/download/reportonfinances1895egyp/reportonfinances1895egyp.pdf",
+  "modern/uk-command-papers/uk-egypt-1895.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Lord Cromer’s annual report dated 22 February 1895 (1895)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1898",
+  "https://archive.org/download/india.history.resource.106727/106727.pdf",
+  "modern/uk-command-papers/uk-egypt-1898.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 3 · Upper Nile correspondence (1898)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1901",
+  "https://archive.org/download/india.history.resource.106728/106728.pdf",
+  "modern/uk-command-papers/uk-egypt-1901.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 3 · Assault on British officers near Cairo (1901)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1902",
+  "https://archive.org/download/india.history.resource.106729/106729.pdf",
+  "modern/uk-command-papers/uk-egypt-1902.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 1 · Annual reports for 1901 (1902)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1906",
+  "https://archive.org/download/india.history.resource.75435/75435.pdf",
+  "modern/uk-command-papers/uk-egypt-1906.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 1 · Annual reports for 1905 (1906)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1910",
+  "https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf",
+  "modern/uk-command-papers/uk-egypt-1910.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 1 · Annual reports for 1909 (1910)"
+ ],
+ [
+  "chatgpt-3",
+  "uk-egypt-1920",
+  "https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-1914-1919/1920-023840_01-140.pdf",
+  "modern/uk-command-papers/uk-egypt-1920.pdf",
+  "UK command paper published before 1931: public domain in the US; Crown copyright expired | Egypt No. 1 · High Commissioner’s reports for 1914–1919 (1920)"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-1000-es-i",
+  "https://digitallibrary.un.org/nanna/record/208417/files/A_RES_1000%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-1000-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/1000(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-1001-es-i",
+  "https://digitallibrary.un.org/nanna/record/208418/files/A_RES_1001%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-1001-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/1001(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-1002-es-i",
+  "https://digitallibrary.un.org/nanna/record/208419/files/A_RES_1002%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-1002-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/1002(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-997-es-i",
+  "https://digitallibrary.un.org/nanna/record/208414/files/A_RES_997%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-997-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/997(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-998-es-i",
+  "https://digitallibrary.un.org/nanna/record/208415/files/A_RES_998%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-998-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/998(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-a-res-999-es-i",
+  "https://digitallibrary.un.org/nanna/record/208416/files/A_RES_999%28ES-I%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-a-res-999-es-i.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | A/RES/999(ES-I) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-118-1956",
+  "https://digitallibrary.un.org/nanna/record/112088/files/S_RES_118%281956%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-118-1956.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/118(1956) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-119-1956",
+  "https://digitallibrary.un.org/nanna/record/112090/files/S_RES_119%281956%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-119-1956.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/119(1956) · 1956"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-233-1967",
+  "https://digitallibrary.un.org/nanna/record/90711/files/S_RES_233%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-233-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/233(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-234-1967",
+  "https://digitallibrary.un.org/nanna/record/90712/files/S_RES_234%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-234-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/234(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-235-1967",
+  "https://digitallibrary.un.org/nanna/record/90713/files/S_RES_235%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-235-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/235(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-236-1967",
+  "https://digitallibrary.un.org/nanna/record/90714/files/S_RES_236%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-236-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/236(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-237-1967",
+  "https://digitallibrary.un.org/nanna/record/90715/files/S_RES_237%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-237-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/237(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-242-1967",
+  "https://digitallibrary.un.org/nanna/record/90717/files/S_RES_242%281967%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-242-1967.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/242(1967) · 1967"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-338-1973",
+  "https://digitallibrary.un.org/nanna/record/93466/files/S_RES_338%281973%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-338-1973.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/338(1973) · 1973"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-339-1973",
+  "https://digitallibrary.un.org/nanna/record/93467/files/S_RES_339%281973%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-339-1973.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/339(1973) · 1973"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-340-1973",
+  "https://digitallibrary.un.org/nanna/record/93468/files/S_RES_340%281973%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-340-1973.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/340(1973) · 1973"
+ ],
+ [
+  "chatgpt-3",
+  "un-s-res-341-1973",
+  "https://digitallibrary.un.org/nanna/record/93469/files/S_RES_341%281973%29-EN.pdf?withWatermark=0&withMetadata=0&registerDownload=1&version=1",
+  "modern/un/un-s-res-341-1973.pdf",
+  "UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2) | S/RES/341(1973) · 1973"
+ ]
+]

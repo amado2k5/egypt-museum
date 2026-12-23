@@ -1,0 +1,17 @@
+# The working ground is the LaCie folder; git holds only the notes, scripts, source lists, decisions and catalogue.
+# Everything is ignored by default and the tracked paths are listed below.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE.md
+!/*.md
+/NOTES-LOCAL.md
+!/scripts/
+!/catalogue/
+!/sources-raw/
+!/manifests/
+!/docs/
+scripts/__pycache__/
+._*
+.DS_Store
+*.part

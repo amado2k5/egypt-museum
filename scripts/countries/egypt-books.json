@@ -1,0 +1,2088 @@
+{
+ "note": "Internet Archive items. 'pd' = published before 1931 (public domain in the US); 'read-only' = a modern edition of a medieval text: read and cited, never republished (islam.museum sources policy). 'egypt-pd' = public domain in Egypt (author or legal-person term expired), US status not checked: read and cite, republish only after checking. An optional fifth element is a regex: only PDFs whose names match are fetched.",
+ "items": [
+  [
+   "tomboftutankhame01cart",
+   "Carter and Mace, The Tomb of Tut.ankh.Amen, vol. 1 (1923)",
+   "pd",
+   "en"
+  ],
+  [
+   "tomboftutankhame0000howa_j1c9",
+   "Carter, The Tomb of Tut.ankh.Amen, vol. 2 (1927)",
+   "pd",
+   "en"
+  ],
+  [
+   "descriptiondeleg00mail",
+   "Le Mascrier / de Maillet, Description de l'Egypte (1735)",
+   "pd",
+   "fr"
+  ],
+  [
+   "abhandlunguberdi00vill",
+   "Villoteau, music of ancient Egypt, from the Description de l'Égypte (1821)",
+   "pd",
+   "de"
+  ],
+  [
+   "bibliographicala00thom",
+   "A bibliographical account and collation of La Description de l'Égypte (1838)",
+   "pd",
+   "en"
+  ],
+  [
+   "bub_gb_oRlIifOc1QAC",
+   "Description de l'Égypte, 2nd (Panckoucke) edition, 1821",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_kwuBE50HRuEC",
+   "Description de l'Égypte, Panckoucke, 1821",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_DI_iYdgS0fIC",
+   "Description de l'Égypte, Panckoucke, 1821",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_QubQAub001MC",
+   "Description de l'Égypte, Panckoucke, 1821",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_iJZ7HAe0zmEC",
+   "Description de l'Égypte, Panckoucke, 1822",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_AUVFDzFMS7YC",
+   "Description de l'Égypte, Panckoucke, 1822",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_nRPJuujlX0UC",
+   "Description de l'Égypte, Panckoucke, 1822",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_3y9EFSkTiP0C",
+   "Description de l'Égypte, Panckoucke, 1822",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_J-OfeT2dBYwC",
+   "Description de l'Égypte, Panckoucke, 1823",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_yeS_UQi6yOMC",
+   "Description de l'Égypte, Panckoucke, 1823",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_qsjR4c16RCUC",
+   "Description de l'Égypte, Panckoucke, 1824",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_6UxyMIeP5NcC",
+   "Description de l'Égypte, Panckoucke, 1824",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_j3Z_DlVZJ5YC",
+   "Description de l'Égypte, Panckoucke, 1824",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_WrwYuacvK1kC",
+   "Description de l'Égypte, Panckoucke, 1825",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_Fznp1nE1BbYC",
+   "Description de l'Égypte, Panckoucke, 1826",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_aPEmejNWViEC",
+   "Description de l'Égypte, Panckoucke, 1826",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_Aj8GAAAAQAAJ",
+   "Description de l'Égypte, Panckoucke, 1826",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_vxchBt939HUC",
+   "Description de l'Égypte, Panckoucke, 1826",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_gS5dbsfgB3gC",
+   "Description de l'Égypte, Panckoucke, 1826",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_IXQlZ4MPeM4C",
+   "Description de l'Égypte, Panckoucke, 1826",
+   "pd",
+   "fr"
+  ],
+  [
+   "descriptiondelg02pancgoog",
+   "Description de l'Égypte, Panckoucke, 1827",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_6psAF4YYPB4C",
+   "Description de l'Égypte, Panckoucke, 1827",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_bvq4-Ev4KrgC",
+   "Description de l'Égypte, Panckoucke, 1828",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_iXEOhrJzenIC",
+   "Description de l'Égypte, Panckoucke, 1829",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_UtKJ-L6HkvEC",
+   "Description de l'Égypte, Panckoucke, 1829",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_puG_EEZIb6gC",
+   "Description de l'Égypte, Panckoucke, 1829",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_KYQ7Q7YWxUMC",
+   "Description de l'Égypte, Panckoucke, 1829",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_bsv4JNr6XzAC",
+   "Description de l'Égypte, Panckoucke, 1830",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_1Vg-AAAAcAAJ_2",
+   "Description de l'Égypte, Panckoucke, 1830",
+   "pd",
+   "fr"
+  ],
+  [
+   "AAlexandrina-055523",
+   "Ibn Iyas, Bada'i al-zuhur fi waqa'i al-duhur (Bibliotheca Alexandrina scan, 1931 listing)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "AAlexandrina-110527",
+   "Ibn Iyas, Bada'i al-zuhur, ed. Muhammad Mustafa (Bibliotheca Alexandrina scan)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "BBib-Alex-04871",
+   "al-Suyuti, Husn al-muhadara fi tarikh Misr wa-l-Qahira (Bibliotheca Alexandrina scan)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "hosn_mohadara",
+   "al-Suyuti, Husn al-muhadara",
+   "read-only",
+   "ar"
+  ],
+  [
+   "AAskZad-1239702",
+   "Ali Mubarak, al-Khitat al-Tawfiqiyya al-jadida",
+   "pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-418878",
+   "Ali Mubarak, al-Khitat al-Tawfiqiyya al-jadida (Bibliotheca Alexandrina scan)",
+   "pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-133789",
+   "Ali Mubarak, al-Khitat al-Tawfiqiyya, vol. 4 (Bulaq 1305 AH)",
+   "pd",
+   "ar"
+  ],
+  [
+   "20220925_20220925_0958",
+   "al-Kindi, al-Wulat wa-l-qudat",
+   "read-only",
+   "ar"
+  ],
+  [
+   "20250720_20250720_0029",
+   "Ibn Duqmaq, al-Intisar li-wasitat 'iqd al-amsar",
+   "read-only",
+   "ar"
+  ],
+  [
+   "dli.calcutta.09959",
+   "Lepsius, Denkmaeler aus Aegypten und Aethiopien, Band 6 (1849-59; Bands 1-5 are already in the Egyptology harvest)",
+   "pd",
+   "de"
+  ],
+  [
+   "dli.calcutta.09960",
+   "Lepsius, Denkmaeler aus Aegypten und Aethiopien, Band 7 (1849-59; Bands 1-5 are already in the Egyptology harvest)",
+   "pd",
+   "de"
+  ],
+  [
+   "dli.calcutta.09961",
+   "Lepsius, Denkmaeler aus Aegypten und Aethiopien, Band 8 (1849-59; Bands 1-5 are already in the Egyptology harvest)",
+   "pd",
+   "de"
+  ],
+  [
+   "dli.calcutta.09962",
+   "Lepsius, Denkmaeler aus Aegypten und Aethiopien, Band 9 (1849-59; Bands 1-5 are already in the Egyptology harvest)",
+   "pd",
+   "de"
+  ],
+  [
+   "dli.calcutta.09963",
+   "Lepsius, Denkmaeler aus Aegypten und Aethiopien, Band 10 (1849-59; Bands 1-5 are already in the Egyptology harvest)",
+   "pd",
+   "de"
+  ],
+  [
+   "dli.calcutta.09964",
+   "Lepsius, Denkmaeler aus Aegypten und Aethiopien, Band 11 (1849-59; Bands 1-5 are already in the Egyptology harvest)",
+   "pd",
+   "de"
+  ],
+  [
+   "dli.calcutta.09965",
+   "Lepsius, Denkmaeler aus Aegypten und Aethiopien, Band 12 (1849-59; Bands 1-5 are already in the Egyptology harvest)",
+   "pd",
+   "de"
+  ],
+  [
+   "39020025953889-histoiredelarte",
+   "Prisse d'Avennes, Histoire de l'art égyptien d'après les monuments (1879)",
+   "pd",
+   "fr"
+  ],
+  [
+   "denkmaler-aus-aegypten-und-aethiopien",
+   "Lepsius, Denkmäler aus Aegypten und Aethiopien (combined scan, 1859)",
+   "pd",
+   "de"
+  ],
+  [
+   "historyofegyptin00lane",
+   "Lane-Poole, A History of Egypt in the Middle Ages (1901) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "storyofcairo00laneiala",
+   "Lane-Poole, The Story of Cairo (1902) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "cairosketchesit01lanegoog",
+   "Lane-Poole, Cairo: Sketches of its History, Monuments and Social Life (1898) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "saladinfallofkin00lane",
+   "Lane-Poole, Saladin and the Fall of the Kingdom of Jerusalem (1898) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "artofsaracensine00lane",
+   "Lane-Poole, The Art of the Saracens in Egypt (1886) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "mohammedandynast00lane",
+   "Lane-Poole, The Mohammedan Dynasties (1894) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "cu31924028717324",
+   "Butler, The Arab Conquest of Egypt (1902) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "ancientcopticchu01butl",
+   "Butler, The Ancient Coptic Churches of Egypt, vol. 1 (1884) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "ancientcopticchu02butl",
+   "Butler, The Ancient Coptic Churches of Egypt, vol. 2 (1884) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "babylonofegyptst00butluoft",
+   "Butler, Babylon of Egypt: Old Cairo (1914) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "empireofptolemie00maha",
+   "Mahaffy, The Empire of the Ptolemies (1895) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "historyofegyptun0004edwy",
+   "Bevan, A History of Egypt under the Ptolemaic Dynasty (1927) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "mamelukeorslave00muirgoog",
+   "Muir, The Mameluke or Slave Dynasty of Egypt, 1260-1517 (1896) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "shorthistoryoffa00olea",
+   "O'Leary, A Short History of the Fatimid Khalifate (1923) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "modernegypt01cromgoog",
+   "Cromer, Modern Egypt, vol. 1 (1908) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "modernegypt04cromgoog",
+   "Cromer, Modern Egypt, vol. 2 (1908) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "englandinegypt03milngoog",
+   "Milner, England in Egypt (1892) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.52345",
+   "Blunt, Secret History of the English Occupation of Egypt (1907) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "khedivesegyptoro00dele",
+   "De Leon, The Khedive's Egypt (1878) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "b29287145_0001",
+   "Lane, Manners and Customs of the Modern Egyptians, vol. 1 (1836) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "b29287145_0002",
+   "Lane, Manners and Customs of the Modern Egyptians, vol. 2 (1836) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "india.history.resource.41158",
+   "Ibn Khallikan, Biographical Dictionary, tr. de Slane, vol. 1 (1843) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "india.history.resource.41157",
+   "Ibn Khallikan, Biographical Dictionary, tr. de Slane, vol. 2 (1843) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "india.history.resource.53346",
+   "Ibn Khallikan, Biographical Dictionary, tr. de Slane, vol. 3 (1868) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "india.history.resource.53344",
+   "Ibn Khallikan, Biographical Dictionary, tr. de Slane, vol. 4 (1871) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "dli.ernet.16353",
+   "Ibn Battuta, Travels in Asia and Africa, tr. Gibb (1929) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "egyptsdnhand00karl",
+   "Baedeker, Egypt and the Sudan (1914) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "ahandbookfortra00murrgoog",
+   "Murray, A Handbook for Travellers in Lower and Upper Egypt (1880) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "monasteriesofwdi01evel",
+   "Evelyn-White, The Monasteries of the Wadi 'n Natrun, vol. 1 (1926) [English]",
+   "pd",
+   "en"
+  ],
+  [
+   "KitabAkhbarAlOwal",
+   "al-Ishaqi, Akhbar al-uwal fi man tasarrafa fi Misr (Cairo 1892; author d. 1650)",
+   "pd",
+   "ar"
+  ],
+  [
+   "ar104comp50",
+   "al-Tahtawi, Takhlis al-ibriz fi talkhis Bariz (1834; author d. 1873)",
+   "pd",
+   "ar"
+  ],
+  [
+   "p.d.f4554",
+   "al-Tahtawi, Takhlis al-ibriz (second scan)",
+   "pd",
+   "ar"
+  ],
+  [
+   "manahej_al-albab",
+   "al-Tahtawi, Manahij al-albab al-Misriyya (1869 text; 2012 reprint)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "2_20211124_20211124_0810",
+   "Zaydan, Tarikh Misr al-hadith, vol. 2 (1889; author d. 1914)",
+   "pd",
+   "ar"
+  ],
+  [
+   "adel-0055",
+   "Zaydan, Tarikh Misr al-hadith, vol. 1 (one file of a large bundle)",
+   "pd",
+   "ar",
+   "^History014921\\.pdf$"
+  ],
+  [
+   "2_20220901_20220901_1554",
+   "Zaydan, Tarikh al-tamaddun al-Islami (1902-1906)",
+   "pd",
+   "ar"
+  ],
+  [
+   "TarikhMisrAlHadith",
+   "Muhammad Sabri, Tarikh Misr al-hadith min Muhammad Ali ila al-yawm (1926)",
+   "pd",
+   "ar"
+  ],
+  [
+   "tarikh-misr-fey-aahd-el-khediwy-ismail-01",
+   "Ilyas al-Ayyubi, Tarikh Misr fi ahd al-Khidiwi Isma'il, vol. 1 (Cairo 1923)",
+   "pd",
+   "ar"
+  ],
+  [
+   "20220119_20220119_1955",
+   "Ilyas al-Ayyubi, Tarikh Misr fi ahd al-Khidiwi Isma'il, vol. 2 (1923)",
+   "pd",
+   "ar"
+  ],
+  [
+   "20200621_20200621_1458",
+   "Muhammad Farid, Tarikh al-dawla al-aliyya al-Uthmaniyya (author d. 1919)",
+   "pd",
+   "ar"
+  ],
+  [
+   "skrdieh_lau_20161210",
+   "Mustafa Kamil, al-Mas'ala al-sharqiyya (1898; author d. 1908)",
+   "pd",
+   "ar"
+  ],
+  [
+   "TarikjAlHarakaAlKawmeia01",
+   "al-Rafi'i, Tarikh al-haraka al-qawmiyya, vol. 1 (1929)",
+   "pd",
+   "ar"
+  ],
+  [
+   "2_20240807",
+   "al-Rafi'i, Tarikh al-haraka al-qawmiyya, vol. 2",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "20200927_20200927",
+   "al-Rafi'i, Asr Muhammad Ali (1930)",
+   "pd",
+   "ar"
+  ],
+  [
+   "20230504_20230504_2323",
+   "al-Rafi'i, Asr Isma'il, vols. 1-2 (1948 ed.; author d. 1966)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "20200806_20200806_1410",
+   "al-Rafi'i, al-Thawra al-Urabiyya wa-al-ihtilal al-Injilizi (author d. 1966)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "hamlaenglish_gmail_20180321_1215",
+   "al-Rafi'i, Mustafa Kamil ba'ith al-haraka al-wataniyya (author d. 1966)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "1919-1914-1921_202009",
+   "al-Rafi'i, Thawrat 1919 (author d. 1966)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "20200930_20200930_1156",
+   "al-Rafi'i, Tarikh al-haraka al-qawmiyya fi Misr al-qadima (author d. 1966)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "hamed_1_201701",
+   "Ahmad Shafiq, Mudhakkirati fi nisf qarn (1934-; author d. 1940)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "20241005_20241005_1030",
+   "Amin Sami, Mulhaq Taqwim al-Nil (bridges and barrages; author d. 1941)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "20260726_20260726_1412",
+   "Amin Sami, Taqwim al-Nil, vol. 1 part 3 (author d. 1941)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "0841p.d.f777",
+   "al-Damurdashi, al-Durra al-musana fi akhbar al-Kinana (18th c.; modern edition)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "Akhirat-Almamalik_351",
+   "Ibn Zunbul, Akhirat al-Mamalik (16th c.; modern GEBO edition)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "El-minehr-rahmaniyye",
+   "Ibn Abi al-Surur, al-Minah al-rahmaniyya fi al-dawla al-Uthmaniyya (17th c.)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "tabaqatsha3rani",
+   "al-Sha'rani, al-Tabaqat al-kubra (16th c.)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "attabaqat_alkobra",
+   "al-Sha'rani, al-Tabaqat al-kubra (2005 Cairo typeset edition)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "khulasa",
+   "al-Muhibbi, Khulasat al-athar fi a'yan al-qarn al-hadi ashar (17th c.)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "tarikhkholasatalathar04",
+   "al-Muhibbi, Khulasat al-athar, vol. 4 (Cairo 1868)",
+   "pd",
+   "ar"
+  ],
+  [
+   "SilkDurar",
+   "al-Muradi, Silk al-durar fi a'yan al-qarn al-thani ashar (18th c.)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "07_20230830",
+   "Ibn al-Imad, Shadharat al-dhahab (17th c.; 1986 Dar Ibn Kathir edition)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "MIE_8",
+   "Omar Toussoun, Memoire sur l'histoire du Nil, vol. 1 (MIE 8, 1925)",
+   "pd",
+   "fr"
+  ],
+  [
+   "251895",
+   "al-Waqa'i' al-Misriyya, issues of 2 and 5 January 1895",
+   "pd",
+   "ar"
+  ],
+  [
+   "Al-Ahram-1876-Egypt-Arabic",
+   "al-Ahram, issue 1 (5 August 1876)",
+   "pd",
+   "ar"
+  ],
+  [
+   "20250427_20250427_0834",
+   "Ruz al-Yusuf, issue 1 (1925)",
+   "pd",
+   "ar"
+  ],
+  [
+   "al-hilal-magazine_202302",
+   "al-Hilal magazine, 1892-1930 volumes only",
+   "pd",
+   "ar",
+   "Al-Helal (18\\d\\d|19[0-2]\\d|1930)"
+  ],
+  [
+   "al-muqtataf-magazine",
+   "al-Muqtataf magazine, 1876-1930 volumes only",
+   "pd",
+   "ar",
+   "(18\\d\\d|19[0-2]\\d|1930)"
+  ],
+  [
+   "Almanar",
+   "Majallat al-Manar, 1898-1935 (Rashid Rida d. 1935)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "CairoCongressofArabMusic",
+   "Kitab Mu'tamar al-musiqa al-Arabiyya (Ministry of Education, Cairo 1933)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "dli.ministry.11312",
+   "Comite de conservation des monuments de l'art arabe, exercice 1900-01",
+   "pd",
+   "fr"
+  ],
+  [
+   "dli.ministry.11314",
+   "Comite de conservation des monuments de l'art arabe, exercice 1897-99",
+   "pd",
+   "fr"
+  ],
+  [
+   "dli.ministry.11315",
+   "Comite de conservation des monuments de l'art arabe, exercice 1904-06",
+   "pd",
+   "fr"
+  ],
+  [
+   "dli.ministry.11316",
+   "Comite de conservation des monuments de l'art arabe, exercice 1907-08",
+   "pd",
+   "fr"
+  ],
+  [
+   "dli.ministry.11317",
+   "Comite de conservation des monuments de l'art arabe (1914)",
+   "pd",
+   "fr"
+  ],
+  [
+   "in.gov.ignca.14378",
+   "Monuments de l'art arabe 1882-1910 (1914)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ldpd_10923847_000",
+   "Lyons, The Cadastral Survey of Egypt 1892-1907 (Cairo 1908)",
+   "pd",
+   "en"
+  ],
+  [
+   "census-of-egypt-1917-vol2",
+   "The Census of Egypt taken in 1917, vol. 2 (Cairo 1920-21)",
+   "pd",
+   "en"
+  ],
+  [
+   "b28120930_0001",
+   "Willcocks and Craig, Egyptian Irrigation, 3rd ed., vol. 1 (1913)",
+   "pd",
+   "en"
+  ],
+  [
+   "b28120930_0002",
+   "Willcocks and Craig, Egyptian Irrigation, 3rd ed., vol. 2 (1913)",
+   "pd",
+   "en"
+  ],
+  [
+   "egyptianirrigati00will",
+   "Willcocks, Egyptian Irrigation (1889)",
+   "pd",
+   "en"
+  ],
+  [
+   "fellahinofuppere0000wini",
+   "Blackman, The Fellahin of Upper Egypt (1927)",
+   "pd",
+   "en"
+  ],
+  [
+   "storyofchurchofe01butc",
+   "Butcher, The Story of the Church of Egypt, vol. 1 (1897)",
+   "pd",
+   "en"
+  ],
+  [
+   "municipalitdal00brec",
+   "Breccia, Alexandrea ad Aegyptum (Alexandria 1914)",
+   "pd",
+   "fr"
+  ],
+  [
+   "travelsinnubia00burc",
+   "Burckhardt, Travels in Nubia (1819)",
+   "pd",
+   "en"
+  ],
+  [
+   "cu31924028634875",
+   "Beadnell, An Egyptian Oasis: Kharga (1909)",
+   "pd",
+   "en"
+  ],
+  [
+   "mohammad-farid-Rafeie",
+   "al-Rafi'i, Muhammad Farid: ramz al-ikhlas wa-al-tadhiya (Maktabat al-Nahda print; author d. 1966)",
+   "egypt-pd",
+   "ar",
+   "nahdah\\.pdf$"
+  ],
+  [
+   "20201118_20201118_0622",
+   "al-Rafi'i, Fi a'qab al-thawra al-Misriyya, 3 parts (1947-51)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "231952_201803",
+   "al-Rafi'i, Muqaddimat thawrat 23 Yuliyu 1952",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "hamlaenglish_gmail_20180322_2024",
+   "al-Rafi'i, Misr wa-al-Sudan fi awa'il ahd al-ihtilal",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "al_1_515",
+   "Ali Mubarak, Alam al-Din, vols 1-3 (Alexandria, Matba'at al-Mahrusa 1299/1882)",
+   "pd",
+   "ar"
+  ],
+  [
+   "32882019394215-tarikhsinaalqad",
+   "Na'um Shuqayr, Tarikh Sina al-qadim wa-al-hadith (Cairo 1916; GWU copy)",
+   "pd",
+   "ar"
+  ],
+  [
+   "20211108_20211108_2021",
+   "Na'um Shuqayr, Tarikh al-Sudan (1903 text; modern edition by Abu Salim)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "20210504_20210504_2321",
+   "Qasim Amin, Tahrir al-mar'a (1899; author d. 1908)",
+   "pd",
+   "ar"
+  ],
+  [
+   "Heliopolis1957_gmail_20180504_1328",
+   "Qasim Amin, al-Mar'a al-jadida (1900)",
+   "pd",
+   "ar"
+  ],
+  [
+   "Heliopolis1957_gmail_Pdf_201805",
+   "Malak Hifni Nasif, al-Nisa'iyyat (1910; author d. 1918)",
+   "pd",
+   "ar"
+  ],
+  [
+   "20220716_20220716_0012",
+   "Nabawiyya Musa, Tarikhi bi-qalami (author d. 1951; edition not stated)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "KitabAlDorAlManthorFeyTabaqatRabaatAlKhodoor",
+   "Zaynab Fawwaz, al-Durr al-manthur fi tabaqat rabbat al-khudur (Bulaq 1313/1895; the uploader's CC BY-NC-ND tag cannot apply to an 1895 work)",
+   "pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-149309",
+   "Aisha al-Taymuriyya, Diwan hilyat al-tiraz (al-Matba'a al-Amira al-Sharafiyya 1303/1886)",
+   "pd",
+   "ar"
+  ],
+  [
+   "033519172pdf661",
+   "al-Lata'if al-musawwara, issues of 1917, part 2",
+   "pd",
+   "ar"
+  ],
+  [
+   "7-1917-117",
+   "al-Lata'if al-musawwara, no. 117 (7 May 1917)",
+   "pd",
+   "ar"
+  ],
+  [
+   "24-1928-176.compressed",
+   "al-Musawwar, no. 176 (24 February 1928)",
+   "pd",
+   "ar"
+  ],
+  [
+   "eldonya-elmoswara",
+   "al-Dunya al-musawwara (Dar al-Hilal), the 1929 and 1930 issues only",
+   "pd",
+   "ar",
+   "_19(29|30)\\.pdf$"
+  ],
+  [
+   "AAlexandrina-139609",
+   "Amin Sami, Taqwim al-Nil (Cairo 1916-1928 print; Bibliotheca Alexandrina scan 139609; author d. 1941)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-139610",
+   "Amin Sami, Taqwim al-Nil (Cairo 1916-1928 print; Bibliotheca Alexandrina scan 139610; author d. 1941)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-139611",
+   "Amin Sami, Taqwim al-Nil (Cairo 1916-1928 print; Bibliotheca Alexandrina scan 139611; author d. 1941)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-149842",
+   "Amin Sami, Taqwim al-Nil (Cairo 1916-1928 print; Bibliotheca Alexandrina scan 149842; author d. 1941)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-149887",
+   "Amin Sami, Taqwim al-Nil (Cairo 1916-1928 print; Bibliotheca Alexandrina scan 149887; author d. 1941)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-153209",
+   "Amin Sami, Taqwim al-Nil (Cairo 1916-1928 print; Bibliotheca Alexandrina scan 153209; author d. 1941)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-155585",
+   "Amin Sami, Taqwim al-Nil, part 3 (Cairo 1936; author d. 1941)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "dli.ministry.11313",
+   "Comite de conservation des monuments de l'art arabe, exercice 1889-90",
+   "pd",
+   "fr"
+  ],
+  [
+   "in.ernet.dli.2015.69764",
+   "Comite de conservation des monuments de l'art arabe, exercice 1904-05",
+   "pd",
+   "fr"
+  ],
+  [
+   "mosqueedusultanHassanauCaire00leca",
+   "Herz, La mosquee du sultan Hassan au Caire (1899)",
+   "pd",
+   "fr"
+  ],
+  [
+   "cataloguesommai00herz",
+   "Herz, Catalogue sommaire du Musee national de l'art arabe (1895)",
+   "pd",
+   "fr"
+  ],
+  [
+   "catalogueofnatio00mathrich",
+   "Herz, Catalogue of the National Museum of Arab Art (1896)",
+   "pd",
+   "en",
+   "mathrich\\.pdf$"
+  ],
+  [
+   "catalogueraison00math",
+   "Herz, Catalogue raisonne du Musee national de l'art arabe (1906)",
+   "pd",
+   "fr"
+  ],
+  [
+   "adescriptivecat00egygoog",
+   "Herz, A Descriptive Catalogue of the National Museum of Arab Art (1907)",
+   "pd",
+   "en"
+  ],
+  [
+   "lamosqueelrifa00herz",
+   "Herz, La mosquee el-Rifai au Caire (1911)",
+   "pd",
+   "fr",
+   "herz\\.pdf$"
+  ],
+  [
+   "diebangruppedess00herzuoft",
+   "Herz, Die Baugruppe des Sultans Qalaun in Kairo (1919)",
+   "pd",
+   "de"
+  ],
+  [
+   "physiographyofri00egyp",
+   "Lyons, The Physiography of the River Nile and its Basin (Cairo 1906)",
+   "pd",
+   "en"
+  ],
+  [
+   "reportuponbasin00garsgoog",
+   "Garstin, Report upon the Basin of the Upper Nile (Cairo 1904)",
+   "pd",
+   "en"
+  ],
+  [
+   "cu31924004111419",
+   "Ball, The Geography and Geology of West-Central Sinai (Cairo 1916)",
+   "pd",
+   "en"
+  ],
+  [
+   "adescriptionfir01almgoog",
+   "Ball, A Description of the First or Aswan Cataract of the Nile (Cairo 1907)",
+   "pd",
+   "en"
+  ],
+  [
+   "platesarchaeolog02egypuoft",
+   "The Archaeological Survey of Nubia, report for 1907-1908, vol. 2 plates (Cairo 1910)",
+   "pd",
+   "en"
+  ],
+  [
+   "20230604_20230604_1336",
+   "Muhammad Awad Muhammad, al-Sudan al-shamali: sukkanuhu wa-qaba'iluhu (1951; author d. 1972)",
+   "egypt-pd",
+   "ar"
+  ],
+  [
+   "20210605_20210605_1353",
+   "Muhammad Awad Muhammad, Nahr al-Nil (modern edition with an introduction by Atif Mu'tamid)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "ASAE-23-1923",
+   "Annales du Service des Antiquites de l'Egypte, vol. 23-1923",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-24-1-1924",
+   "Annales du Service des Antiquites de l'Egypte, vol. 24-1-1924",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-24-2-1924",
+   "Annales du Service des Antiquites de l'Egypte, vol. 24-2-1924",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-25-1-1925",
+   "Annales du Service des Antiquites de l'Egypte, vol. 25-1-1925",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-25-2-1925",
+   "Annales du Service des Antiquites de l'Egypte, vol. 25-2-1925",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-25-3-1925",
+   "Annales du Service des Antiquites de l'Egypte, vol. 25-3-1925",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-26-1-1926",
+   "Annales du Service des Antiquites de l'Egypte, vol. 26-1-1926",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-26-2-1926",
+   "Annales du Service des Antiquites de l'Egypte, vol. 26-2-1926",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-26-3-1926",
+   "Annales du Service des Antiquites de l'Egypte, vol. 26-3-1926",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-27-1927",
+   "Annales du Service des Antiquites de l'Egypte, vol. 27-1927",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-28-1928",
+   "Annales du Service des Antiquites de l'Egypte, vol. 28-1928",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-29-1929",
+   "Annales du Service des Antiquites de l'Egypte, vol. 29-1929",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-30-1930",
+   "Annales du Service des Antiquites de l'Egypte, vol. 30-1930",
+   "pd",
+   "fr"
+  ],
+  [
+   "ASAE-21-30-index",
+   "Annales du Service des Antiquites de l'Egypte, index to vols 21-30 (1931; Egyptian government publication)",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "WCWdb_23365_1797",
+   "[map, University of Alberta WCW collection] A Map of Egypt from the best authorities (1797)",
+   "pd",
+   "en"
+  ],
+  [
+   "WCWdb_3309",
+   "[map, University of Alberta WCW collection] Heather, A New Plan of Egypt (London 1801)",
+   "pd",
+   "en"
+  ],
+  [
+   "WCWdb_32596",
+   "[map, University of Alberta WCW collection] Cary, A New Map of Egypt (London 1811)",
+   "pd",
+   "en"
+  ],
+  [
+   "WCWdb_29389",
+   "[map, University of Alberta WCW collection] Survey of Egypt, General Map of Cairo (1920)",
+   "pd",
+   "en"
+  ],
+  [
+   "WCWdb_23706",
+   "[map, University of Alberta WCW collection] Survey of Egypt, Sinai Peninsula petroleum geology (1921)",
+   "pd",
+   "en"
+  ],
+  [
+   "WCWdb_23745",
+   "[map, University of Alberta WCW collection] War Office, International aeronautical map (1927)",
+   "pd",
+   "en"
+  ],
+  [
+   "WCWdb_30696",
+   "[map, University of Alberta WCW collection] War Office, Suez Canal zone (1932-35; Crown copyright expired)",
+   "pd",
+   "en"
+  ],
+  [
+   "WCWdb_30729",
+   "[map, University of Alberta WCW collection] War Office, Egypt and Cyrenaica 1:250,000 (1943; Crown copyright expired)",
+   "pd",
+   "en"
+  ],
+  [
+   "WCWdb_29390",
+   "[map, University of Alberta WCW collection] U.S. Army Map Service, Suez and Port Taufiq (1942)",
+   "pd",
+   "en"
+  ],
+  [
+   "WCWdb_23699",
+   "[map, University of Alberta WCW collection] CIA, Egypt (1971)",
+   "pd",
+   "en"
+  ],
+  [
+   "WCWdb_32014",
+   "[map, University of Alberta WCW collection] Survey of Egypt, Giza pyramids (1940)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_29385",
+   "[map, University of Alberta WCW collection] Survey of Egypt, Cairo (1949)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_29381",
+   "[map, University of Alberta WCW collection] Survey of Egypt, Guide plan of Alexandria (1951)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_23727",
+   "[map, University of Alberta WCW collection] Survey of Egypt, Communication map of Egypt (195-)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_23683",
+   "[map, University of Alberta WCW collection] Egyptian State Tourist Administration, Pictorial map of Egypt (1957)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_23716",
+   "[map, University of Alberta WCW collection] Tourist Administration, Guide plan of Luxor (1958)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_23746",
+   "[map, University of Alberta WCW collection] Ministry of Tourism, Road map of Egypt (1967)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_23729",
+   "[map, University of Alberta WCW collection] Automobile Club of Egypt, Road map of Egypt (1954)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_23743",
+   "[map, University of Alberta WCW collection] Automobile Club of Egypt, Road map of Upper Egypt (1958)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_29384",
+   "[map, University of Alberta WCW collection] Automobile Club of Egypt, Map of Cairo: Garden City-Old Cairo-Roda-Giza (1958)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_29382",
+   "[map, University of Alberta WCW collection] Automobile Club of Egypt, Central Cairo (1958)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_29383",
+   "[map, University of Alberta WCW collection] Automobile Club of Egypt, Map of Cairo: Abbasiya-Heliopolis-Qubba-Zeitun (1959)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_23732",
+   "[map, University of Alberta WCW collection] Automobile Club of Egypt, Principal desert roads (1959)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_23730",
+   "[map, University of Alberta WCW collection] Automobile Club of Egypt, Road map of Sinai (1959)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "WCWdb_23731",
+   "[map, University of Alberta WCW collection] Automobile Club of Egypt, Road map of the North Coast (1960)",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304M335P11945T3-reproduction-19939",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304M335P11945T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304C35P11945T3-reproduction-19927",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304C35P11945T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304F35P11947T3-19932",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304F35P11947T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304F35P1T31934-reproduction-19930",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304F35P1T31934",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304I5P11938T3-reproduction-19935",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304I5P11938T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304Q38P11942T3-reproduction-19942",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304Q38P11942T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304Q36P11941E3-reproduction-19941",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304Q36P11941E3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8302K37P11929T3-reproduction-19920",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8302K37P11929T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304M58P11934T3-reproduction-19937",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304M58P11934T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304D53P11935T3-reproduction-19929",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304D53P11935T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_050G8304M86P11944T3-reproduction-19919",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet 050G8304M86P11944T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304M3P11948E3-19936",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304M3P11948E3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304A26P11939E3-reproduction-19921",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304A26P11939E3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304S29P11937T3-reproduction-19944",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304S29P11937T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304B55P11939T3-19926",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304B55P11939T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304A631930T3-reproduction-19922",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304A631930T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304D48P11959T3-19928",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304D48P11959T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304F35P11929T3-reproduction-19931",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304F35P11929T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304H85P11937E3-reproduction-19933",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304H85P11937E3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304Q4P11941E3-19940",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304Q4P11941E3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304B3P11937E3-19923",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304B3P11937E3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304M58P11935T3-reproduction-19938",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304M58P11935T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304S55P11946E3-reproduction-19945",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304S55P11946E3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304S24P11945T3-19943",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304S24P11945T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304B46P11938T3-reproduction-19924",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304B46P11938T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304T5P1E3-19947",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304T5P1E3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "McGillLibrary-hssl_egypt25000_G8304S56P11945T3-reproduction-19946",
+   "[map, McGill Library] Survey of Egypt 1:25,000 sheet G8304S56P11945T3",
+   "egypt-pd",
+   "en"
+  ],
+  [
+   "AnnalesDuServiceDesAntiquitsDeLegyptevolume1",
+   "Annales du Service des Antiquites de l'Egypte, vol. 01 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice02egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 02 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice03egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 03 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice04egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 04 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice05egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 05 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice06egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 06 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice07egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 07 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice08egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 08 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice09egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 09 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice10egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 10 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice11egyp",
+   "Annales du Service des Antiquites de l'Egypte, vol. 11 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice12egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 12 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice13egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 13 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice14egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 14 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice15egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 15 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice16egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 16 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice17egyp",
+   "Annales du Service des Antiquites de l'Egypte, vol. 17 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice18egyp",
+   "Annales du Service des Antiquites de l'Egypte, vol. 18 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice19egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 19 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice20egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 20 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice2122egyp",
+   "Annales du Service des Antiquites de l'Egypte, vol. 21-22 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice22egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, vol. 22 (Cairo 1900-1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "annalesduservice1120egypuoft",
+   "Annales du Service des Antiquites de l'Egypte, index volume (Toronto copy)",
+   "pd",
+   "fr"
+  ],
+  [
+   "dli.ministry.15399",
+   "Journal of Egyptian Archaeology, vol. 1 (1914-1930) (catalogued as 1915; may be vol. 1 or 2)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70974",
+   "Journal of Egyptian Archaeology, vol. 2 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70975",
+   "Journal of Egyptian Archaeology, vol. 3 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70976",
+   "Journal of Egyptian Archaeology, vol. 4 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70977",
+   "Journal of Egyptian Archaeology, vol. 5 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70978",
+   "Journal of Egyptian Archaeology, vol. 6 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70979",
+   "Journal of Egyptian Archaeology, vol. 7 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70980",
+   "Journal of Egyptian Archaeology, vol. 8 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70982",
+   "Journal of Egyptian Archaeology, vol. 9 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70983",
+   "Journal of Egyptian Archaeology, vol. 10 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70984",
+   "Journal of Egyptian Archaeology, vol. 11 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70985",
+   "Journal of Egyptian Archaeology, vol. 12 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70986",
+   "Journal of Egyptian Archaeology, vol. 13 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70987",
+   "Journal of Egyptian Archaeology, vol. 14 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70988",
+   "Journal of Egyptian Archaeology, vol. 15 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.70989",
+   "Journal of Egyptian Archaeology, vol. 16 (1914-1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "patrologiaorient01pari",
+   "Patrologia Orientalis, vol. 1 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient02pariuoft",
+   "Patrologia Orientalis, vol. 2 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient03pariuoft",
+   "Patrologia Orientalis, vol. 3 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient06pariuoft",
+   "Patrologia Orientalis, vol. 6 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient07pariuoft",
+   "Patrologia Orientalis, vol. 7 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient08pariuoft",
+   "Patrologia Orientalis, vol. 8 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient09pariuoft",
+   "Patrologia Orientalis, vol. 9 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient10pariuoft",
+   "Patrologia Orientalis, vol. 10 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient11pariuoft",
+   "Patrologia Orientalis, vol. 11 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient12pariuoft",
+   "Patrologia Orientalis, vol. 12 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient13pariuoft",
+   "Patrologia Orientalis, vol. 13 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient14pariuoft",
+   "Patrologia Orientalis, vol. 14 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient15pariuoft",
+   "Patrologia Orientalis, vol. 15 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient16pariuoft",
+   "Patrologia Orientalis, vol. 16 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient17pariuoft",
+   "Patrologia Orientalis, vol. 17 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient18pariuoft",
+   "Patrologia Orientalis, vol. 18 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient19pariuoft",
+   "Patrologia Orientalis, vol. 19 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient21pariuoft",
+   "Patrologia Orientalis, vol. 21 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient22pariuoft",
+   "Patrologia Orientalis, vol. 22 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient23pariuoft",
+   "Patrologia Orientalis, vol. 23 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "patrologiaorient25pariuoft",
+   "Patrologia Orientalis, vol. 25 (Paris 1903-1930): includes the History of the Patriarchs (Evetts) and the Arabic Synaxarium (Basset)",
+   "pd",
+   "fr"
+  ],
+  [
+   "historyofpatriar0000beve_d4b4",
+   "History of the Patriarchs of the Coptic Church of Alexandria I-II, ed. Evetts (PO 1904)",
+   "pd",
+   "ar"
+  ],
+  [
+   "historyofpatriar0000beve",
+   "History of the Patriarchs of the Coptic Church of Alexandria III-IV, ed. Evetts (PO 1904-1910)",
+   "pd",
+   "ar"
+  ],
+  [
+   "churchesmonaster00abusuoft",
+   "Abu Salih (Abu al-Makarim), The Churches and Monasteries of Egypt, ed. and tr. Evetts (Oxford 1895)",
+   "pd",
+   "en"
+  ],
+  [
+   "cu31924029634239",
+   "Abu Salih (Abu al-Makarim), The Churches and Monasteries of Egypt, Cornell copy with the Arabic text (1895)",
+   "pd",
+   "ar"
+  ],
+  [
+   "literatureofegyp01ibrauoft",
+   "Ibrahim-Hilmy, The Literature of Egypt and the Soudan, vol. 1 (1886): bibliography",
+   "pd",
+   "en"
+  ],
+  [
+   "literatureofegyp02ibrauoft",
+   "Ibrahim-Hilmy, The Literature of Egypt and the Soudan, vol. 2 (1887): bibliography",
+   "pd",
+   "en"
+  ],
+  [
+   "bulletindelinst10gygoog",
+   "Bulletin de l'Institut egyptien (1905 volume)",
+   "pd",
+   "fr"
+  ],
+  [
+   "bulletindelinsti0000unse",
+   "Bulletin de l'Institut egyptien (1901 volume)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-8-1925-1926",
+   "Bulletin de l'Institut d'Egypte, BIE-8-1925-1926 (published 1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-9-1926-1927",
+   "Bulletin de l'Institut d'Egypte, BIE-9-1926-1927 (published 1927)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-10-1927-1928",
+   "Bulletin de l'Institut d'Egypte, BIE-10-1927-1928 (published 1929)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-11-1928-1929",
+   "Bulletin de l'Institut d'Egypte, BIE-11-1928-1929 (published 1930)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-12-1929-1930",
+   "Bulletin de l'Institut d'Egypte, BIE-12-1929-1930 (published 1930)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BIE-13-1930-1931",
+   "Bulletin de l'Institut d'Egypte, BIE-13-1930-1931 (published 1931); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-14-1931-1932",
+   "Bulletin de l'Institut d'Egypte, BIE-14-1931-1932 (published 1932); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-15-1932-1933",
+   "Bulletin de l'Institut d'Egypte, BIE-15-1932-1933 (published 1932); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE16-1933-1934",
+   "Bulletin de l'Institut d'Egypte, BIE16-1933-1934 (published 1934); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-17-1934-1935",
+   "Bulletin de l'Institut d'Egypte, BIE-17-1934-1935 (published 1935); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-18-1935-1936",
+   "Bulletin de l'Institut d'Egypte, BIE-18-1935-1936 (published 1936); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-19-1936-1937",
+   "Bulletin de l'Institut d'Egypte, BIE-19-1936-1937 (published 1937); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-20-1937-1938",
+   "Bulletin de l'Institut d'Egypte, BIE-20-1937-1938 (published 1938); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-21-1938-1939",
+   "Bulletin de l'Institut d'Egypte, BIE-21-1938-1939 (published 1939); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-22-1939-1940",
+   "Bulletin de l'Institut d'Egypte, BIE-22-1939-1940 (published 1940); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-23-1940-1941",
+   "Bulletin de l'Institut d'Egypte, BIE-23-1940-1941 (published 1941); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-24-1941-1942",
+   "Bulletin de l'Institut d'Egypte, BIE-24-1941-1942 (published 1942); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-25-1942-1943",
+   "Bulletin de l'Institut d'Egypte, BIE-25-1942-1943 (published 1943); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-26-1943-1944",
+   "Bulletin de l'Institut d'Egypte, BIE-26-1943-1944 (published 1944); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-27-1944-1945",
+   "Bulletin de l'Institut d'Egypte, BIE-27-1944-1945 (published 1945); Institut d'Egypte, a legal person: public domain in Egypt and, by the working rule (published by 1945), in the US",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-28-1945-1946",
+   "Bulletin de l'Institut d'Egypte, BIE-28-1945-1946 (published 1946); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-29-1946-1947",
+   "Bulletin de l'Institut d'Egypte, BIE-29-1946-1947 (published 1947); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-30-1947-1948",
+   "Bulletin de l'Institut d'Egypte, BIE-30-1947-1948 (published 1948); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE-31-1948-1949",
+   "Bulletin de l'Institut d'Egypte, BIE-31-1948-1949 (published 1949); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE32",
+   "Bulletin de l'Institut d'Egypte, BIE32 (published 1951); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE33",
+   "Bulletin de l'Institut d'Egypte, BIE33 (published 1952); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE34",
+   "Bulletin de l'Institut d'Egypte, BIE34 (published 1953); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE35",
+   "Bulletin de l'Institut d'Egypte, BIE35 (published 1954); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE36-1",
+   "Bulletin de l'Institut d'Egypte, BIE36-1 (published 1955); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE36-2",
+   "Bulletin de l'Institut d'Egypte, BIE36-2 (published 1955); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE37-1",
+   "Bulletin de l'Institut d'Egypte, BIE37-1 (published 1956); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE37-2",
+   "Bulletin de l'Institut d'Egypte, BIE37-2 (published 1956); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE38-1",
+   "Bulletin de l'Institut d'Egypte, BIE38-1 (published 1957); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE39",
+   "Bulletin de l'Institut d'Egypte, BIE39 (published 1964); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ],
+  [
+   "BIE40",
+   "Bulletin de l'Institut d'Egypte, BIE40 (published 1964); Institut d'Egypte, a legal person: public domain in Egypt",
+   "egypt-pd",
+   "fr"
+  ]
+ ]
+}
