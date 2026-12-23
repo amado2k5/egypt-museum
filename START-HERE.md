@@ -146,7 +146,7 @@ Every source above was checked against its own terms before anything was downloa
   - next prompts: `followup-prompt-chatgpt-4.md` and `followup-prompt-gemini-4.md`. Their answers go to
     `sources-raw/incoming/`.
 - **Round 5 (Gemini):** 67 more items, with the decisions in `sources-round-5-gemini-decisions.md`:
-  - *al-Hilal* and *al-Muqtataf* to 1930, and *al-Manar* volumes 1–35;
+  - *al-Manar* volumes 1–35 (*al-Hilal* and *al-Muqtataf* to 1930 were already held);
   - the Bulaq *Khitat* of Ali Mubarak;
   - Ramzi's *Qamus* of every village;
   - the censuses of 1882–1917;

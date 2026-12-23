@@ -5,11 +5,10 @@ Internet Archive.
 
 ## Downloaded (`scripts/countries/egypt-r5-books.json`, log `logs/books-gemini5.log`): 67 items
 
-- **Periodicals.** Gemini found the Internet Archive aggregations; only the files dated to 1930 are taken, chosen by
-  a regex on the file names.
-  - ***al-Hilal*, 1892–1930:** 39 annual files, about 3.4 GB.
-  - ***al-Muqtataf*, 1876–1930:** 55 annual files, about 4.8 GB. It was published in Beirut until 1884 and in Cairo
-    from 1885.
+- **Periodicals.**
+  - ***al-Hilal* (1892–1930) and *al-Muqtataf* (1876–1930)** were already held from round 2, limited to the
+    volumes up to 1930 (39 and 55 annual files). Gemini found the same Internet Archive items, so nothing new was
+    downloaded for them.
   - ***al-Manar*, volumes 1–35 (McGill):** volumes 1–30 (to 1930) are `pd`; volumes 31–35 are `egypt-pd`, since
     Rashid Rida died in 1935.
 - **Places and villages:**
