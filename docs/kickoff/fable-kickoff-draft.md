@@ -28,7 +28,8 @@ of islam.museum or of any other museum website. Invent the visitor experience fr
 - how objects held in dozens of museums are brought home to the places and people they came from;
 - how a child, a student, a scholar and a tourist each find their way.
 
-The surveys in `docs/kickoff/` say what exists and what others do. Use them as evidence, not as templates. Where they
+The surveys in `docs/kickoff/` say what exists and what others do (`islam-museum-survey.md` is done: 29 classes,
+101 predicates, 96,121 records, 96 registered browsers; read its section 5 for what to reuse, adapt or add). Use them as evidence, not as templates. Where they
 list data, engineering and rules from islam.museum that can be reused, reuse them if they serve your design.
 
 ### 2. Scope
@@ -150,3 +151,9 @@ that repository's `AGENTS.md`:
 - Who starts the deploys: the founder alone, as in islam.museum, or the agent for this site?
 - Is the English-only first version a recorded exception to islam.museum's seven-language rule?
 - Which concept direction the founder prefers, if any, before Fable designs its own.
+- **Modern Egypt and the extremism block.** The block names Egyptian Islamic Jihad, Al-Jama'a al-Islamiyya and Ansar
+  Bayt al-Maqdis, whose acts fall inside modern Egyptian history (for example 1981 and the 1990s), and it lists only
+  the Lebanese and Sudanese chapters of the Muslim Brotherhood. Under the rule as it stands, such events are told
+  neutrally ("an armed group") or left out, and nothing by or about the named groups is cited. Does the founder want
+  a ruling specific to this museum?
+- The survey `islam-museum-survey.md` (section 6) lists ten more open questions.
