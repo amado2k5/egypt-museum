@@ -28,27 +28,40 @@ of islam.museum or of any other museum website. Invent the visitor experience fr
 - how objects held in dozens of museums are brought home to the places and people they came from;
 - how a child, a student, a scholar and a tourist each find their way.
 
-The surveys in `docs/kickoff/` say what exists and what others do (`islam-museum-survey.md` is done: 29 classes,
-101 predicates, 96,121 records, 96 registered browsers; read its section 5 for what to reuse, adapt or add). Use them as evidence, not as templates. Where they
+The surveys in `docs/kickoff/` say what exists and what others do (`islam-museum-survey.md`: 29 classes, 101 predicates, 96,121 records, 96 registered browsers, and in its section 5
+what to reuse, adapt or add; `digital-egypt-museums-survey.md`: 35 projects worldwide, their 11 common gaps and 14
+ways to do better). Use them as evidence, not as templates. Where they
 list data, engineering and rules from islam.museum that can be reused, reuse them if they serve your design.
 
-### 2. Scope
+### 2. Scope: the entire story of Egypt (founder, 23 December 2026)
 
-All of Egypt's history, with full weight given to each era:
+**Everything about Egypt: all of Egypt, all its cities and villages, and all its history from the beginning of
+recorded history until now.** Prehistory opens the story as the world before writing; the museum's weight is the
+recorded history that follows.
 
-- Prehistory and the Predynastic period;
-- the Early Dynastic period, the Old, Middle and New Kingdoms and the Intermediate Periods;
-- the Late Period and the Persian dominations;
-- Ptolemaic and Roman Egypt; Coptic and Byzantine Egypt;
-- the Arab conquest; the Rashidun, Umayyads and Abbasids; the Tulunids and Ikhshidids;
-- the Fatimids, Ayyubids, and Bahri and Burji Mamluks;
-- Ottoman Egypt, the French expedition, Muhammad Ali's dynasty, the khedivate, the British occupation and the
-  kingdom;
-- the republic and today.
+- **Every place.** All 27 governorates, every district (markaz and qism), every city and town, and every village.
+  A visitor from any village in Egypt should find it: its name in Arabic and English, where it is, what it was
+  part of in each period, and whatever history, monuments, people and objects belong to it. The gazetteer in
+  `index/gazetteer/` joins Wikidata, GeoNames, OpenStreetMap and the administrative divisions down to the shiyakha
+  (on 23 December 2026: 18,849 places, 15,440 with an Arabic name, plus the 27 governorates, 365 districts
+  and 5,716 shiyakhas; `egypt-summary.json` has the current counts). The ancient and medieval layers come from Pleiades, al-Thurayya and
+  the AWMC data, and the nomes and provinces of each period from the books.
+- **Every period, given full weight:**
+  - Prehistory and the Predynastic period; the beginning of writing;
+  - the Early Dynastic period, the Old, Middle and New Kingdoms and the Intermediate Periods;
+  - the Late Period and the Persian dominations;
+  - Ptolemaic and Roman Egypt; Coptic and Byzantine Egypt;
+  - the Arab conquest; the Rashidun, Umayyads and Abbasids; the Tulunids and Ikhshidids;
+  - the Fatimids, Ayyubids, and Bahri and Burji Mamluks;
+  - Ottoman Egypt, the French expedition, Muhammad Ali's dynasty, the khedivate, the British occupation and the
+    kingdom;
+  - the republic, and Egypt today.
+- **Every subject:** the places, monuments, objects, events, people, religions, languages and scripts, wars,
+  rulers, states and dynasties, the Nile and the land, daily life, work, science, law, literature, art, music,
+  cinema, food and the living culture, and feature exhibits on unique topics.
 
-Cover the places, objects, events, people, religions, languages and scripts, wars, rulers, states and dynasties, and
-feature exhibits on unique topics. Version 1 is in **English**. Arabic names must be given correctly, and the design
-must allow more languages, Arabic first among them, later.
+Version 1 is in **English**. Arabic names must be given correctly, and the design must allow more languages, Arabic
+first among them, later.
 
 ### 3. Your material
 
@@ -130,7 +143,35 @@ Everything is on the LaCie drive at `/Volumes/LaCie/egypt-museum-raw/`. Start wi
   deploy. Unless the founder rules otherwise for this site, prepare the workflows, test them, and hand the founder
   the run to start.
 
-### 7. The last step: linking from islam.museum
+### 7. Storage on Cloudflare R2, Workers and secrets (founder, 23 December 2026)
+
+- **Study how islam.museum stores and serves its files, then do the same for egypt.islam.museum.** The rule is that
+  Cloudflare Pages holds code and logic only, while data, content, maps, images and video go to R2. Read:
+  - `workers/site/src/route.js` (`R2_DATA_DIRS`, `R2_ROOT_FILES`);
+  - `workers/r2-sync/batch/publish.mjs` and the `r2-sync` Workers;
+  - `workers/site/wrangler.production.toml` (`run_worker_first`);
+  - `deploy-env.yml`, from the "Deploy R2 sync Workers" step to "Deploy to Cloudflare Pages";
+  - and the subdomain hosts `workers/school`, `workers/ask` and `workers/university`, each a Worker that serves its
+    host from its own folder in the R2 bucket.
+- **New Workers and new R2 folders for egypt.islam.museum.** Give it its own Worker(s), its own route and its own top
+  folder in R2. Never write into islam.museum's folders.
+- **Keep Class A writes low.** islam.museum's R2 bill came from millions of Class A writes, so upload only what
+  changed. Follow the deploy-churn rules in islam.museum's `docs/site/README.md` ("site-wide numbers").
+- **Secrets.** The islam.museum deploys use these secrets: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`,
+  `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_SYNC_TOKEN`. They also use these variables: `R2_BUCKET`,
+  `PAGES_PROJECT`, `SITE_URL`, `WRANGLER_ENV`, `SYNC_WORKER_COUNT` and `INDEXNOW`. Two things follow:
+  - GitHub secrets cannot be read or copied from one repository to another. If the workflows live in the
+    islam.museum repository, they can use the same secrets as they are. If they live in a new repository, each
+    secret must be entered again there.
+  - First check whether the existing token's scopes already cover the new Workers, route and R2 folder. If they do,
+    reuse it.
+- **If a new token or secret is needed:** an agent does not create API tokens or handle secret values. Write down
+  exactly what is needed: the token's name, its permissions and scopes, and which repository and secret name it
+  goes to. The founder then creates it on the Cloudflare dashboard in the Mac browser and adds it to the repository
+  under Settings → Secrets and variables → Actions. Then confirm by name only, without ever printing a value, that
+  the workflow sees it.
+
+### 8. The last step: linking from islam.museum
 
 When egypt.islam.museum is live, add it to islam.museum in one pull request to `amado2k5/islam-museum`, following
 that repository's `AGENTS.md`:
@@ -144,7 +185,7 @@ that repository's `AGENTS.md`:
   page, and the founder batches it into a deploy.
 - **The founder starts the islam.museum deploy.**
 
-### 8. Open questions for the founder, before the build
+### 9. Open questions for the founder, before the build
 
 - Same repository and graph as islam.museum, or a new repository sharing the schema?
 - Hosting for egypt.islam.museum: the same Cloudflare account and R2 bucket, or its own?

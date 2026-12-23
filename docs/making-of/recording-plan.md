@@ -74,6 +74,46 @@ voice imitates any real person.
   - the build and deploy logs;
   - `shasum -a 256` of every video file, in `making-of/records/checksums.txt`.
 
+## 3a. Runs that last many hours or days
+
+The build may run for many hours, overnight, or across several days. The recording must survive all of that.
+
+- **Folder per day.** OBS writes to `making-of/video/obs/<YYYY-MM-DD>/`. Its file name format is
+  `%CCYY-%MM-%DD_%hh-%mm-%ss`, so every file sorts by time and carries its start in its name. The backup and
+  time-lapse recorders use the same per-day folders.
+- **Crash-safe files.** Use fragmented MP4 (or MKV, remuxed to MP4 afterwards). Use automatic splitting every 60
+  minutes. A crash, a power cut or a full disk costs at most the minutes since the last split, never the run.
+- **Watchdog.** `making-of/watchdog.sh` is a small script started with the recorders. Every 60 seconds it checks
+  that:
+  - OBS is running and its newest file is still growing;
+  - the backup `ffmpeg` and the time-lapse `ffmpeg` are both alive;
+  - the LaCie is mounted, with more than 200 GB free;
+  - the CPU and GPU temperatures are below 95 °C (from `macmon`).
+
+  If a check fails, it restarts the recorder that stopped (the backup and time-lapse recorders; OBS is reopened with
+  `--startrecording`), writes a line to `run-log.md`, and sends a macOS notification. If the disk runs low or the
+  heat stays high, it also says so out loud with `say`.
+- **Disk.** At 2–4 GB an hour for OBS, plus about 0.5 GB an hour for the backup and very little for the time-lapse,
+  a full day is about 100 GB. The LaCie had 4.4 TB free on 23 December 2026, which is weeks of footage. Every
+  morning, copy the previous day's folder to a second drive and check its checksums.
+- **Overnight.** When the founder steps away, switch OBS to a "Night" profile: 1920×1080, 24 fps, a lower bitrate.
+  The backup recorder drops to 2 fps. The machine stays awake with `caffeinate -dims`. Display sleep and the screen
+  saver are off for the length of the run, and the lid stays open on mains power.
+- **Heat.** Pause the OCR and every harvest before the run. Keep the cooling pad on. The watchdog logs the
+  temperature every 10 minutes into `records/thermal.csv`, so heat problems can be matched to slow moments in the
+  footage.
+- **Breaks.**
+  - Use `making-of/log.sh pause "<reason>"` and `log.sh resume`. These write timestamped lines; the recorders keep
+    running, so nothing is ever lost by forgetting to restart.
+  - For a long break (for example overnight with Fable stopped), stop OBS by hand at a split. The next morning,
+    `log.sh resume` restarts everything, and the run log keeps the chapter list unbroken across days.
+- **macOS updates and restarts.** Turn off automatic updates for the length of the run. If the Mac does restart, the
+  watchdog is started from a LaunchAgent at login, so recording resumes, and the gap is written in the run log.
+- **The record of the work keeps going too.** Every few hours, `log.sh snapshot` copies Fable's session transcript
+  so far and `git log` into `records/`. Even if the app's own files are lost, the record is not.
+- **Test first.** Before the real run, record a 2-hour test overnight with the same settings. Then check that every
+  hourly file plays, the watchdog restarted a recorder you killed on purpose, and the time-lapse plays smoothly.
+
 ## 4. Afterwards: from footage to film
 
 - **Edit:** a long cut (the whole run in time-lapse with chapter titles) and a short cut (3–5 minutes: the prompt, a

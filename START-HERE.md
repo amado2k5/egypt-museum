@@ -125,3 +125,23 @@ Every source above was checked against its own terms before anything was downloa
    Mamluk Studies Review, the British Library Flickr set, MDZ, e-rara, E-Pics).
 5. The answers to the third follow-up prompts (`followup-prompt-chatgpt-3.md`, `followup-prompt-gemini-3.md`).
 
+## Added late on 23 December 2026
+
+- **Gazetteer** (`index/gazetteer/`, built by `scripts/gazetteer.py egypt`; the output is not in git, the script is):
+  - 18,849 places, joined from Wikidata (5,542 settlements, CC0), GeoNames (12,144, CC BY 4.0) and OpenStreetMap
+    (3,171, ODbL);
+  - 15,440 of them have an Arabic name and 15,014 have coordinates;
+  - plus the 27 governorates, 365 districts and 5,716 shiyakhas of openadmindata.org (CC BY 4.0).
+  - Village coverage is still incomplete. The census village lists and Ramzi's *Qamus* are asked for in the
+    round-4 prompts.
+- **Kickoff material for Fable 5.2** (`docs/kickoff/`):
+  - the draft prompt;
+  - the islam.museum survey;
+  - the survey of 35 digital Egypt projects;
+  - the ChatGPT concepts prompt (images are to be saved in `docs/kickoff/concepts-chatgpt/`).
+- **Recording plan** for the making-of film: `docs/making-of/recording-plan.md`.
+- **Round 4:**
+  - ChatGPT: 291 files, see `sources-round-4-chatgpt-decisions.md`;
+  - Gemini: 103 books and journal volumes, see `sources-round-4-gemini-decisions.md`;
+  - next prompts: `followup-prompt-chatgpt-4.md` and `followup-prompt-gemini-4.md`. Their answers go to
+    `sources-raw/incoming/`.

@@ -7,6 +7,10 @@ Morocco and other Muslim-majority countries.
 
 ## What the museum must cover
 
+**The entire story of Egypt (founder, 23 December 2026):** all of Egypt, all its cities and villages, and all its
+history from the beginning of recorded history until now. Every governorate, district, city, town and village gets
+a record (gazetteer: `scripts/gazetteer.py`, output in `index/gazetteer/`).
+
 Every period, from prehistory to today, each with its places, objects, events, people, religions, languages, wars,
 rulers and states:
 

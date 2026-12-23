@@ -4,7 +4,7 @@
 cd "$EGYPT_RAW" || exit 1
 python3 -c "
 import json
-for s,i,u,p,l in json.load(open('scripts/countries/egypt-r3-files.json')):
+for s,i,u,p,l in json.load(open('scripts/countries/'+__import__('os').environ.get('UN_LIST','egypt-r3-files.json'))):
     if 'digitallibrary.un.org' in u: print(u, p)
 " | while read url path; do
   [ -s "$path" ] && { echo "kept $path"; continue; }
