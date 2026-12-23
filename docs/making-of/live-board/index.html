@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="10">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building egypt.islam.museum: live</title>
+<style>
+  :root { --bg:#0b0a08; --panel:#15130f; --gold:#d4af37; --gold-2:#f3d27a; --text:#efe6cf; --dim:#a89c80; --ok:#7fc47f; --bad:#e07a6a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:18px/1.45 Georgia, "Times New Roman", serif; }
+  header { padding:28px 40px 12px; border-bottom:1px solid #2a2519; display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap; }
+  h1 { margin:0; color:var(--gold); font-weight:normal; letter-spacing:.02em; font-size:34px; }
+  .clock { color:var(--dim); font:16px/1 ui-monospace, Menlo, monospace; }
+  main { display:grid; grid-template-columns: 2fr 1fr; gap:24px; padding:24px 40px 40px; }
+  section { background:var(--panel); border:1px solid #2a2519; border-radius:10px; padding:20px 24px; }
+  h2 { margin:0 0 10px; color:var(--gold-2); font-size:15px; font-weight:normal; text-transform:uppercase; letter-spacing:.14em; }
+  .phase { font-size:20px; color:var(--dim); }
+  .now { font-size:32px; line-height:1.25; margin:6px 0 10px; }
+  .why { color:var(--dim); }
+  ol, ul { margin:0; padding-left:22px; }
+  li { margin:4px 0; }
+  .done li::marker { color:var(--ok); }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .stat b { display:block; color:var(--gold); font-size:30px; font-weight:normal; }
+  .stat span { color:var(--dim); font-size:14px; }
+  .ci-pass { color:var(--ok); } .ci-fail { color:var(--bad); }
+  footer { padding:0 40px 24px; color:var(--dim); font-size:14px; }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; } }
+  @media (min-width: 2200px) { body { font-size:24px; } .now { font-size:46px; } h1 { font-size:48px; } }
+</style>
+<script src="status.js"></script>
+</head>
+<body>
+<header><h1>Building egypt.islam.museum</h1><div class="clock" id="clock"></div></header>
+<main>
+  <div style="display:grid;gap:24px">
+    <section><h2>Now</h2><div class="phase" id="phase"></div><div class="now" id="now">Waiting for the first update…</div><div class="why" id="why"></div></section>
+    <section><h2>Next</h2><ol id="next"></ol></section>
+    <section><h2>Just finished</h2><ul class="done" id="done"></ul></section>
+  </div>
+  <div style="display:grid;gap:24px;align-content:start">
+    <section><h2>Progress</h2><div class="stats" id="stats"></div></section>
+    <section><h2>Last CI run</h2><div id="ci"></div></section>
+    <section><h2>Notes</h2><div id="notes" class="why"></div></section>
+  </div>
+</main>
+<footer id="foot">This page reloads every 10 seconds. It reads status.js, which Claude Fable 5.2 updates as it works.</footer>
+<script>
+(function () {
+  var s = window.STATUS || {};
+  function t(id, v) { var e = document.getElementById(id); if (e && v) e.textContent = v; }
+  function list(id, items) { var e = document.getElementById(id); (items || []).forEach(function (x) { var li = document.createElement("li"); li.textContent = x; e.appendChild(li); }); }
+  t("phase", s.phase); t("now", s.now); t("why", s.why); t("notes", s.notes);
+  list("next", s.next); list("done", (s.done || []).slice(-8).reverse());
+  var st = document.getElementById("stats");
+  Object.keys(s.counts || {}).forEach(function (k) { var d = document.createElement("div"); d.className = "stat"; d.innerHTML = "<b></b><span></span>"; d.firstChild.textContent = s.counts[k]; d.lastChild.textContent = k; st.appendChild(d); });
+  if (s.ci) { var c = document.getElementById("ci"); c.textContent = s.ci.summary || ""; c.className = s.ci.passed ? "ci-pass" : "ci-fail"; }
+  function tick() {
+    var now = new Date(); var started = s.started ? new Date(s.started) : null; var upd = s.updated ? new Date(s.updated) : null;
+    var el = started ? Math.floor((now - started) / 60000) : null;
+    document.getElementById("clock").textContent = now.toISOString().replace("T", " ").slice(0, 19) + " UTC" +
+      (el !== null && el >= 0 ? "  ·  running " + Math.floor(el / 60) + " h " + (el % 60) + " min" : "") +
+      (upd ? "  ·  updated " + Math.max(0, Math.round((now - upd) / 60000)) + " min ago" : "");
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

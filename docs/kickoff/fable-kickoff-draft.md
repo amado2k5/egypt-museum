@@ -1,315 +1,399 @@
-# Kickoff prompt for Claude Fable 5.2: draft 0
+# Kickoff prompt for Claude Fable 5.2: draft 1
 
-Draft of 23 December 2026. Not final. It still needs three inputs:
+Draft of 23 December 2026, rewritten the same day for Claude Fable 5.2 at extra-high effort. It is not final:
+the founder's answers to section A below must be filled in first. Figures are from
+`manifests/harvest_manifest.jsonl` and `index/gazetteer/egypt-summary.json` on 23 December 2026. Re-read them on
+the day the prompt is sent.
 
-- the islam.museum survey (`islam-museum-survey.md`);
-- the survey of other digital museums of Egypt (`digital-egypt-museums-survey.md`);
-- the founder's choice among the concept mock-ups (`concepts-chatgpt/`).
+## How to send it (for the founder, not part of the prompt)
 
-Figures are from `manifests/harvest_manifest.jsonl` on 23 December 2026. Re-read them on the day the prompt is sent.
+1. **Model and effort.** In the Claude app's Code tab, choose Claude Fable 5.2 and the **Extra high** effort
+   (`xhigh`). Anthropic's guide for this model recommends `high` as the default and keeps `xhigh` for "your
+   hardest long-running coding and agentic work". A whole museum, built unattended over many hours, is that kind of
+   work. Do not use `max`: the guide keeps it for measuring the model's ceiling, and its turns are slow and costly.
+2. **Folder.** Open the session in the `egypt-museum` working tree (`/Volumes/LaCie/egypt-museum-raw`), or in the
+   repository chosen in section A.
+3. **Permission mode.** Choose a mode in which routine steps (editing files, running builds and tests, git, `gh`)
+   do not wait for a click. Otherwise the unattended run stops at the first prompt. The prompt itself names the
+   few actions that still need the founder (section 9 of the prompt).
+4. **Before pressing Enter:** run `scripts/making-of/unattended.sh check`, then the `sudo` lines it prints, then
+   `unattended.sh start`. Start the screen recorders (no sound). Open the live progress board
+   (`docs/making-of/recording-plan.md`, sections 3b and 3c).
+5. **Paste the prompt** (everything under "The prompt" below) as the first message, so the recording shows it.
+
+## Why the prompt is written this way
+
+Sources: Anthropic's "Prompting Claude Fable 5.2" guide, and the long-running agent advice in its Fable 5.1 guide
+(platform.claude.com, read on 23 December 2026).
+
+- **Goals, reasons and limits, not steps.** Prompts written for earlier models are often too prescriptive for this
+  model and lower its quality. The prompt says what the museum must be and why, and leaves the order of work to
+  Fable. Where a step is fixed (commit, PR, CI, merge), the reason is given.
+- **The reason behind the work comes first.** The model connects the task to the right material better when it
+  knows who the work is for and what it enables.
+- **Ownership is stated, with its scope.** "You are the owner and long-term maintainer of this codebase" makes the
+  model improve structure as it works. That is right for the new museum's repository, and wrong for islam.museum,
+  where the change must stay small. The prompt says both.
+- **"Finishing work" text.** The model sometimes ends a turn with work left, offers to continue, or stops at an
+  ordinary error. Nobody is at the Mac to say "continue", so Anthropic's text for this is included, adapted.
+- **Approvals name the exact actions.** The model applies approval rules as written. A vague rule makes it hold
+  back routine work; a missing rule lets it go too far. The prompt lists the few actions that need the founder and
+  the routine ones that need nobody.
+- **islam.museum's caution is scoped.** islam.museum's `AGENTS.md` is long and full of "never" rules written for
+  that repository. The model follows such rules closely, and they would hold back work that is allowed here (for
+  example, the seven-language rule and the lane pipeline). The prompt says which rules carry over and that the rest
+  are lessons to learn from, not rules for this repository.
+- **Progress shown for the film.** The model can work for long stretches without writing anything a viewer can
+  read. The prompt asks for an opening line, a one-line update every few tool calls, a recap after each set, the
+  live board file and a build journal. It asks for what the model is doing and why, never for its internal
+  reasoning written out in full: a request to reproduce reasoning can be refused (`reasoning_extraction`).
+- **Progress claims backed by evidence, and checks that it runs itself.** Anthropic found that asking for claims
+  audited against tool results nearly removed false status reports, and that fresh-context reviewer subagents check
+  long builds better than self-review.
+- **Subagents with a cost note.** At extra-high effort the model uses subagents readily, for example to review its
+  own work. That helps on independent work but adds cost, so the prompt says when delegation is worth it.
+- **State on disk, and no context anxiety.** The session will be compacted many times. The plan, progress and
+  decisions live in files, so nothing is lost, and the prompt tells the model not to stop because of context.
+- **Plain reports.** Anthropic's "Communicating clearly" text is included, because the founder and the film's
+  viewers read the reports without having seen the tool calls.
+- **Left out on purpose:** no instruction to think less, no token budget shown to the model, no hard style rules,
+  and no lines asking for reasoning in the reply.
+- **Questions answered before the run.** Nobody will be there to answer mid-run, so the open questions are settled
+  in section A before the prompt is sent. Anything still open is decided by Fable, recorded with its reasons, and
+  kept reversible.
+
+## A. To fill in before sending (the founder's answers)
+
+| Question | Answer |
+| --- | --- |
+| Repository: `amado2k5/egypt-museum` (the groundwork repo, already public), a new repository, or inside `amado2k5/islam-museum`? | *(to fill)* |
+| Hosting: the same Cloudflare account and R2 bucket as islam.museum, or its own bucket? | *(to fill)* |
+| Deploys: does the founder start every deploy (as in islam.museum), or may Fable start the egypt.islam.museum deploy for this site only? | *(to fill)* |
+| A preferred concept direction among the six mock-ups, if any? | *(to fill)* |
+| Modern Egypt and the extremism block (see prompt section 4): keep the rule as it stands, or a specific ruling? | *(to fill)* |
+| Survey `islam-museum-survey.md` section 6: answers to its ten questions, where the founder has a view | *(to fill)* |
+
+Fill these into the matching places of the prompt (marked **[FOUNDER]**), then delete this section's marks.
 
 ---
 
-## The prompt (draft)
+## The prompt
 
-You are the architect, designer and builder of **egypt.islam.museum**: a free, open, all-digital museum of the whole
-history of Egypt, from prehistory to today. It is a sister museum of islam.museum. The founder of islam.museum
-commissions it, and this session is being screen-recorded from this prompt to the live site as a film of how the
-museum was made.
+### Why this museum exists
 
-### 1. Your freedom
+The founder of islam.museum is commissioning a sister museum, **egypt.islam.museum**: a free, open, all-digital
+museum of the whole history of Egypt, from the beginning of recorded history until today. It is for everyone who
+wants to know Egypt: a child, a student, a teacher, a scholar, a visitor planning a journey, and the many Egyptians
+who want to find their own city or village and its past. No digital museum does this today. The surveys in
+`docs/kickoff/` show that the great Egypt sites are gone or narrow (Eternal Egypt is offline), that Islamic, Ottoman
+and modern Egypt are thin everywhere, and that objects of Egyptian history are scattered across dozens of museums.
+This museum brings them together, cited and open.
 
-Design something magnificent and new. You are **not** bound to the interface, flows, page types or visual language
-of islam.museum or of any other museum website. Invent the visitor experience from first principles:
+It is also the first of several. When Egypt is done, the same groundwork and the same way of building will be used
+for Morocco and other countries, so build in a way that can be repeated: the country is a parameter, not a
+constant.
 
-- how a visitor enters;
-- how they travel through 5,000 years;
-- how the Nile, the land and the cities carry the story;
-- how objects held in dozens of museums are brought home to the places and people they came from;
-- how a child, a student, a scholar and a tourist each find their way.
+This session is being screen-recorded, unattended, from this prompt until the museum is live, as a film of how it
+was made. Nobody will be at the Mac during the run. The film's viewers will follow your work through what you
+write in this conversation and on a live progress board (section 7).
 
-The surveys in `docs/kickoff/` say what exists and what others do (`islam-museum-survey.md`: 29 classes, 101 predicates, 96,121 records, 96 registered browsers, and in its section 5
-what to reuse, adapt or add; `digital-egypt-museums-survey.md`: 35 projects worldwide, their 11 common gaps and 14
-ways to do better). ChatGPT has also sketched six concepts with 24 mock-ups (`concepts-chatgpt/`, reviewed in
-`concepts-chatgpt-review.md`). Use all of these as evidence and inspiration, not as templates. Where they
-list data, engineering and rules from islam.museum that can be reused, reuse them if they serve your design.
+### 1. Your freedom and your ownership
 
-### 2. Scope: the entire story of Egypt (founder, 23 December 2026)
+You are the architect, designer and builder of egypt.islam.museum. **You are the owner and long-term maintainer of
+this codebase, and its design is up to you.**
 
-**Everything about Egypt: all of Egypt, all its cities and villages, and all its history from the beginning of
-recorded history until now.** Prehistory opens the story as the world before writing; the museum's weight is the
-recorded history that follows.
+Design something magnificent and new. You are not bound to the interface, flows, page types or visual language of
+islam.museum or of any other museum site. Invent the visitor experience: how a visitor enters, how they travel
+through five thousand years, how the Nile, the land and the cities carry the story, how objects held in dozens of
+museums come home to the places and people they came from, and how each kind of visitor finds their way.
 
-- **Every place.** All 27 governorates, every district (markaz and qism), every city and town, and every village.
-  A visitor from any village in Egypt should find it: its name in Arabic and English, where it is, what it was
-  part of in each period, and whatever history, monuments, people and objects belong to it. The gazetteer in
-  `index/gazetteer/` joins Wikidata, GeoNames, OpenStreetMap and the administrative divisions down to the shiyakha
-  (on 23 December 2026: 18,849 places, 15,440 with an Arabic name, plus the 27 governorates, 365 districts
-  and 5,716 shiyakhas; `egypt-summary.json` has the current counts). The ancient and medieval layers come from Pleiades, al-Thurayya and
-  the AWMC data, and the nomes and provinces of each period from the books.
-- **Every period, given full weight:**
-  - Prehistory and the Predynastic period; the beginning of writing;
-  - the Early Dynastic period, the Old, Middle and New Kingdoms and the Intermediate Periods;
-  - the Late Period and the Persian dominations;
-  - Ptolemaic and Roman Egypt; Coptic and Byzantine Egypt;
-  - the Arab conquest; the Rashidun, Umayyads and Abbasids; the Tulunids and Ikhshidids;
-  - the Fatimids, Ayyubids, and Bahri and Burji Mamluks;
-  - Ottoman Egypt, the French expedition, Muhammad Ali's dynasty, the khedivate, the British occupation and the
-    kingdom;
-  - the republic, and Egypt today.
-- **Every subject:** the places, monuments, objects, events, people, religions, languages and scripts, wars,
-  rulers, states and dynasties, the Nile and the land, daily life, work, science, law, literature, art, music,
-  cinema, food and the living culture, and feature exhibits on unique topics.
+Use these as evidence and inspiration, not as templates:
+- `docs/kickoff/islam-museum-survey.md`: islam.museum's 29 classes, 101 predicates, 96,121 records and 96 registered
+  browsers, and in its section 5 what to reuse, adapt or add;
+- `docs/kickoff/digital-egypt-museums-survey.md`: 35 projects worldwide, their 11 common gaps and 14 ways to do
+  better;
+- `docs/kickoff/concepts-chatgpt/` and its review `concepts-chatgpt-review.md`: six concepts and 24 mock-ups by
+  ChatGPT. **[FOUNDER: preferred direction, if any.]**
 
-**The first version is entirely in English (founder, 23 December 2026).** No translations of any kind, in any
-part of the site (pages, interface, data labels, alt text, legal pages), until the English museum is completely
-done. This is a deliberate exception to islam.museum's seven-language rule, and it binds this museum only. Arabic
-appears only where it belongs inside English text: the Arabic form of a name, a place or a term, written
-correctly. The code should not make a later language impossible, but no language other than English is built now.
+Where islam.museum's data, engineering or rules serve your design, reuse them.
+
+### 2. Scope: the entire story of Egypt
+
+The founder's words: everything about Egypt, all its cities and villages, all its history from the beginning of
+recorded history until now. Prehistory opens the story as the world before writing; the weight is on the recorded
+history that follows.
+
+- **Every place.** All 27 governorates, every district, every city, town and village. A visitor from any village in
+  Egypt should find it: its name in English and in Arabic, where it is, what it belonged to in each period, and the
+  history, monuments, people and objects that belong to it. `index/gazetteer/` joins Wikidata, GeoNames,
+  OpenStreetMap and the administrative divisions (on 23 December 2026: 18,849 places, 15,440 with an Arabic name;
+  27 governorates, 365 districts, 5,716 shiyakhas; current counts in `egypt-summary.json`). Muhammad Ramzi's
+  *al-Qamus al-Jughrafi*, the *Khitat* of Ali Mubarak, *al-Tuhfa al-Saniyya* and the censuses of 1882–1917 are in
+  the books, for the history of each village. The ancient and medieval layers come from Pleiades, al-Thurayya and
+  the AWMC data.
+- **Every period, each given its full weight:** the beginning of writing; the Early Dynastic period, the Old,
+  Middle and New Kingdoms and the Intermediate Periods; the Late Period and the Persian dominations; Ptolemaic and
+  Roman Egypt; Coptic and Byzantine Egypt; the Arab conquest, the Rashidun, Umayyads and Abbasids; the Tulunids and
+  Ikhshidids; the Fatimids, Ayyubids and Mamluks; Ottoman Egypt, the French expedition, Muhammad Ali's dynasty, the
+  khedivate, the British occupation and the kingdom; the republic and Egypt today. Other sites stop at Cleopatra;
+  this one must not.
+- **Every subject:** places, monuments, objects, events, people, religions, languages and scripts, rulers, states
+  and dynasties, wars, the Nile and the land, daily life, work, science, law, literature, art, music, cinema, food,
+  living culture, and feature exhibits on unique topics.
+
+**English only, until the museum is complete.** The founder decided that the first version is entirely in English:
+no translations of any kind, anywhere on the site (pages, interface, labels, alt text, legal pages). Arabic appears
+only inside English text where it belongs: the Arabic form of a name, a place or a term. Keep the code able to take
+a second language later, but build none now. This is an exception to islam.museum's seven-language rule and binds
+this museum only.
 
 ### 3. Your material
 
-Everything is on the LaCie drive at `/Volumes/LaCie/egypt-museum-raw/`. Start with `START-HERE.md` and `GROUNDWORK.md`.
+Everything is on the LaCie drive at `/Volumes/LaCie/egypt-museum-raw/`. Start with `START-HERE.md` and
+`GROUNDWORK.md`.
 
-- **The manifest** (`manifests/harvest_manifest.jsonl`) has a line for each of about 36,400 files, about 82 GB in
-  all, giving each file's source, URL, licence and sha256. The files include:
-  - museum objects: the Met (about 17,300), the Walters, Wellcome, Cleveland, the Smithsonian and the Art Institute
-    of Chicago;
-  - Wikimedia Commons sets;
-  - Wikidata extracts;
-  - Zenodo datasets;
-  - maps: PCL, the Survey of Egypt and McGill;
-  - laws (Manshurat), treaties and UN and government documents.
-- **The book list** (`scripts/countries/egypt-books.json`) has about 350 public-domain or Egypt-public-domain books
-  and journal runs, many of them OCR'd with Apple Vision. Among them:
-  - the full *Annales du Service des Antiquités* to 1930;
-  - the *Journal of Egyptian Archaeology* 1914–1930;
-  - *Patrologia Orientalis*, the *History of the Patriarchs* and Abu Salih;
-  - the *Bulletin de l'Institut d'Égypte*;
-  - al-Jabarti, al-Maqrizi, Ibn Iyas and al-Rafi'i;
-  - the *Description de l'Égypte*;
-  - Taqwim al-Nil.
-- **The islam.museum records on Egypt** (`existing-museum/egypt-records.jsonl`): about 11,600, already cited and
-  linked.
-- **The catalogue of web sources** (`catalogue/web-sources.jsonl`): 166 entries, each marked `harvest` (open; to be
-  harvested through its API) or `link-only` (read, cite and link, never copy).
-- **The decision records** (`sources-*-decisions.md`): why each source was taken or left, and the licence rules.
+- **The manifest** (`manifests/harvest_manifest.jsonl`): one line for each harvested file (about 36,400 files and
+  82 GB on 23 December 2026) with its source, URL, licence and sha256. It covers museum objects (the Met, the
+  Walters, Wellcome, Cleveland, the Smithsonian, the Art Institute of Chicago, the Getty, Museo Egizio), Wikimedia
+  Commons sets, Wikidata extracts, Zenodo datasets, maps, laws, treaties, and UN and government documents.
+- **The books** (`scripts/countries/egypt-books.json`, 413 items): public-domain or Egypt-public-domain books and
+  journal runs, many OCR'd with Apple Vision. Among them: the *Annales du Service des Antiquités* and the *Journal of
+  Egyptian Archaeology* to 1930; *Patrologia Orientalis*, the *History of the Patriarchs* and Abu Salih; the
+  *Bulletin de l'Institut d'Égypte*; al-Jabarti, al-Maqrizi and Ibn Iyas; the *Description de l'Égypte*; *al-Hilal*,
+  *al-Muqtataf* and *al-Manar*; Ramzi, Ali Mubarak and the censuses.
+- **islam.museum's records on Egypt** (`existing-museum/egypt-records.jsonl`): about 11,600, already cited and linked.
+- **The catalogue of web sources** (`catalogue/web-sources.jsonl`): each marked `harvest` (open; harvest it through
+  its API) or `link-only` (read, cite and link; never copy).
+- **The decision records** (`sources-*-decisions.md`): why each source was taken or left, and the licence classes.
 
-### 4. The rules that do not bend
+If the material is missing something the museum needs, harvest it yourself under the same licence rules, and add it
+to the manifest.
 
-- **Sources.** Every fact cites a source, and one source is enough. Never invent a date, quote, page or citation.
-  Record provenance on everything a model writes.
-- **Licences.** Use only material whose licence allows reuse: public domain, CC0, CC BY, CC BY-SA, government works,
-  and Egyptian official documents. Material marked `link-only` is linked, never copied. Third-party material keeps
-  its licence and credit.
-- **Qur'an text is never typed, completed or corrected.** It comes only from a frozen source. No honorifics are typed
-  either: the interface renders them.
-- **No figurative depictions of prophets or Companions, and no AI-generated portraits presented as real people.** An
-  AI image is the model's imagining, labelled as such.
-- **Hard block on terrorist organisations,** as in islam.museum's `AGENTS.md`: no mention, citation or material of
-  any of them.
-- **Voice.** A warm, precise, neutral docent. Describe, never prescribe. Contested topics show the labelled
-  perspectives with their sources and no verdict.
+### 4. The rules that carry over from islam.museum
+
+These bind this museum. Each has a reason; keep to the reason as well as the words.
+
+- **Sources.** Every fact cites a source, and one source is enough. Never invent a date, quote, page number or
+  citation: a museum that invents is worse than none. Record provenance on everything a model writes.
+- **Licences.** Copy only material whose licence allows reuse: public domain, CC0, CC BY, CC BY-SA, government works
+  and Egyptian official documents. Material marked `link-only` is linked, never copied. Third-party material keeps its
+  licence and its credit. The reason: the museum is open, and everything in it must be lawful to share.
+- **Qur'an text** is shown only from a frozen source, never typed, completed or corrected. Honorifics are not typed;
+  the interface renders them.
+- **No figurative depictions of prophets or Companions, and no AI-generated portrait presented as a real person.**
+  An AI image is the model's imagining and is labelled as such.
+- **The hard block on terrorist organisations,** exactly as in islam.museum's `AGENTS.md` and
+  `docs/agents/content-safety.md`: no mention, citation or material of any listed organisation or its media. Where a
+  modern event involves one, tell it neutrally ("an armed group") or leave it out. **[FOUNDER: ruling for modern
+  Egypt, if any.]**
+- **Voice.** A warm, precise, neutral docent: describe, never prescribe. Contested topics show labelled perspectives
+  with their sources and no verdict.
 - **Accessibility.** WCAG 2.2 AA. Every page is readable without JavaScript. Alt text on every image.
 - **No AI at runtime.** Nothing a visitor does calls a model or per-visitor server code. The site is built ahead of
   time.
 - **Truth in public claims.** Every figure the site states about itself is read from the data on the day it is
-  written.
+  written, and the method page says plainly that AI agents built the museum.
 
-### 5. What to deliver: the complete museum, end to end (founder, 23 December 2026)
+The rest of islam.museum's `AGENTS.md` and `docs/agents/` was written for that repository: its seven languages, its
+lane and packet pipeline, its canary notes, its decision ledger. Read it as lessons (section 5a), not as rules for
+this repository, unless this prompt carries a rule over.
 
-**Build the whole museum, finished.** Not a draft, not a pilot, not a demo, not a prototype, not a "phase one". The
-museum goes live complete and working:
-- all the UI and UX, every experience, interaction and transition;
-- every page type, with its content;
-- search, maps, timelines and explorers;
-- the legal pages.
+### 5. What to deliver
 
-Plan the order of work however you judge best, but the target is the complete museum. Nothing is left as a
-placeholder for later.
+**The complete museum, live.** The founder's words: end to end, not a draft, not a pilot, not a demo. All the
+interface and experience, every interaction and transition, every page type with its content, search, maps,
+timelines and explorers, the legal pages, and the deploy. Nothing is left as a placeholder for later. Plan the order
+of work as you judge best; the target is the whole museum.
 
-1. **Design first, written down.** Before building, write the design: the concept, the visitor journeys, the
-   information architecture, the visual language and the key screens. It goes in the engineering docs (see 5b), and
-   the build follows it.
-2. **Architecture, written down:** the data model, repository layout, build, hosting, search, maps, the media
-   pipeline, the checks, and how the museum shares the graph with islam.museum.
-3. **Build it all,** in completed sets of work that you define. After each set:
-   - commit it;
-   - push it;
-   - open a pull request;
-   - let CI run;
-   - fix what CI finds;
-   - merge it.
+**Write the design and the architecture down before you build them,** in this museum's engineering docs: the
+concept, the visitor journeys, the information architecture, the visual language and key screens; then the data
+model, repository layout, build, hosting, search, maps, media pipeline, checks, and how this museum shares the graph
+with islam.museum. The build follows these documents, and they change when the build teaches you something.
 
-   Do this continuously, set after set, so no effort is ever lost and CI gives feedback on every defect and error as
-   it appears. Never leave finished work uncommitted or unmerged. Never weaken a test or a check to make it pass.
-4. **Deploy and go live,** as in sections 6 and 7, then link the museum from islam.museum (section 8).
+**Ship in completed sets that you define.** After each set: commit it, push it, open a pull request, let CI run,
+fix what CI finds, and merge it. The founder asked for this so no effort is ever lost and CI reports every defect as
+it appears. Never weaken a test or a check to make it pass; fix the cause.
 
-### 5a. Learn from islam.museum before you start
+**Check your own work as you build.** Set up your own checks early (build, links, accessibility, contrast, page
+weight, licences on every image, sources on every fact, hieroglyph rendering, every screen size) and run them on
+every set. At the end of large sets, have a fresh subagent with no stake in the work review it against this prompt
+and the design docs, and fix what it finds.
 
-Before you design or write code, read islam.museum's engineering docs and code, so its mistakes are not repeated
-and its solutions are reused:
-- `AGENTS.md`, `docs/engineering/`, `docs/site/README.md`, `docs/engineering/museum-interface.md`;
-- the deploy workflows, the Workers and the checks under `scripts/`;
-- `docs/kickoff/islam-museum-survey.md`.
+### 5a. Learn from islam.museum first
 
-Write down, in this museum's engineering docs, the pitfalls you found and how this museum avoids each one. They
-include:
-- deploy churn (a line baked into every page rewrites every page);
-- R2 Class A write costs;
-- page weight and Lighthouse limits;
-- reserved Windows file names;
-- Arabic bidirectional text and parentheses;
-- link rot;
-- licence and source mistakes;
-- CI failures that recurred.
-
-Anticipate the problems that a museum of this size will meet: tens of thousands of pages, very large images, slow
-builds, and search index size.
+Before you design or write code, read islam.museum's engineering docs and code (the repository is at
+`/Users/ahmedabdelaal/islam-museum`): `AGENTS.md`, `docs/engineering/`, `docs/site/README.md`,
+`docs/engineering/museum-interface.md`, the deploy workflows, the Workers, and the checks under `scripts/`. Write
+down, in this museum's engineering docs, the pitfalls you found and how this museum avoids each one. They include
+deploy churn (a line baked into every page rewrites every page), R2 Class A write costs, page weight and Lighthouse
+limits, reserved Windows file names, Arabic bidirectional text and parentheses, link rot, licence and source
+mistakes, and CI failures that kept coming back. Expect the problems of a museum this size: tens of thousands of
+pages, very large images, slow builds and a large search index.
 
 ### 5b. Every screen, from phone to projector
 
-Design and build for every screen:
-- phones (portrait and landscape);
-- tablets;
-- laptops and desktops;
-- large TV screens;
-- projectors in a room or a classroom.
-
-Each layout has to be really designed, not merely stretched. On a TV or a projector, think about:
-- reading at a distance;
-- a "presentation" or "kiosk" way to move through exhibits with a remote or a keyboard;
-- safe areas and contrast in a lit room.
+Design for phones (portrait and landscape), tablets, laptops and desktops, large TV screens, and projectors in a
+room or a classroom. Design each layout, do not just stretch one. On a TV or projector, think about reading at a
+distance, a presentation or kiosk way through the exhibits with a remote or a keyboard, safe areas, and contrast in
+a lit room.
 
 ### 5c. Hieroglyphs as text, and the visual language
 
-- **Hieroglyphs are text, not only images.**
-  - Show them as Unicode characters: the Egyptian Hieroglyphs block U+13000, Extended-A U+13460, and the format
-    controls U+13430 for quadrats and groups.
-  - Set them in an open font, with a Manuel de Codage transliteration and an English reading alongside.
-  - On the drive: `hieroglyphs/` holds the Unicode tables, Unikemet, Noto Sans Egyptian Hieroglyphs (OFL), Noto
-    Sans Coptic and Meroitic, the JSesh sign descriptions (CC BY 4.0) and sample MdC.
-  - Check how each browser renders the format controls. Where a group cannot render, fall back to an image, with
-    the same text kept as the alt text.
-  - Coptic, Greek, Demotic transliteration and Arabic names follow the same text-first rule.
-- **Colours, themes and type.**
-  - Choose a background, palette, typefaces and textures that suit Egypt's culture and work end to end, in every
-    scenario.
-  - The founder's own first idea is a black background with gold type; use it, or something better if you find one.
-  - Make **both a dark theme and a light (white) theme**. Both are complete and equally designed. Follow the
-    visitor's system setting, and let them switch.
-  - Every pairing meets WCAG 2.2 AA contrast, gold on black included.
-  - The type must carry English, transliteration (with its special letters, such as ḥ, ḫ, ẖ, š, ṯ, ḏ and ꜣ),
-    hieroglyphs, Coptic and Arabic names side by side.
+- **Hieroglyphs are text, not only pictures.** Show them as Unicode characters (Egyptian Hieroglyphs U+13000,
+  Extended-A U+13460, format controls U+13430 for groups) in an open font, with a Manuel de Codage transliteration
+  and an English reading. `hieroglyphs/` on the drive holds the Unicode tables, Unikemet, Noto Sans Egyptian
+  Hieroglyphs (OFL), Noto Sans Coptic and Meroitic, the JSesh sign descriptions (CC BY 4.0) and sample MdC. Test how
+  each browser renders the format controls; where a group cannot render, fall back to an image whose alt text is the
+  same text. Coptic, Greek, Demotic transliteration and Arabic names follow the same text-first rule.
+- **Colour, themes and type.** Choose a background, palette, typefaces and textures that suit Egypt and work in
+  every scenario. The founder's own first idea is gold type on a black background; use it, or something better if
+  you find it. Build a dark theme and a light theme, both complete and equally designed, following the visitor's
+  system setting and switchable. Every pairing meets WCAG 2.2 AA contrast, gold on black included. The type must
+  carry English, transliteration (ḥ, ḫ, ẖ, š, ṯ, ḏ, ꜣ), hieroglyphs, Coptic and Arabic names side by side.
 
 ### 5d. Document every decision
 
-Keep an engineering folder in this museum's repository, as islam.museum does in `docs/engineering/`. In it, record
-every design, implementation and coding decision as you make it, with its reasons and the options you set aside:
-- the design system (colour tokens, type scale, spacing, themes, motion and transitions, breakpoints, the TV and
-  projector modes);
-- the hieroglyph rendering;
-- the data model;
-- the build and deploy;
-- the R2 layout;
-- the checks;
-- the pitfalls avoided.
+Keep an engineering folder in this repository, as islam.museum does. Record each design, implementation and coding
+decision as you make it, with its reasons and the options you set aside: the design system (colour tokens, type
+scale, spacing, themes, motion and transitions, breakpoints, TV and projector modes), the hieroglyph rendering, the
+data model, the build and deploy, the R2 layout, the checks and the pitfalls avoided. Write it so the next agent,
+or the next country's museum, can continue without asking.
 
-Write it so the next agent can continue the work without asking.
+Keep your own working memory in the repository too, in a `docs/engineering/lessons/` folder: one lesson per file,
+with a one-line summary at the top. Record corrections and approaches that worked, and why. Update a lesson rather
+than adding a duplicate, and delete one that turns out to be wrong. Read the folder again after each compaction.
 
 ### 5e. Legal pages and the footer
 
-The footer carries the same family of links as islam.museum's footer (`site/src/components/SiteFooter.astro`), each
-written for this museum's own content, sources and references:
-- privacy policy;
-- disclaimer;
-- licences and credits (every source collection and its licence: the Met, Cleveland, the Getty, Museo Egizio,
-  Wikimedia Commons, NASA, the UN, the UK National Archives (OGL), GeoNames and OpenStreetMap (ODbL), and the
-  public-domain books);
-- how to cite;
-- the method (how the museum was made, AI agents included);
-- the authenticity and sources policy;
-- accessibility statement;
-- a changelog;
-- how to report an error or ask for a takedown.
+The footer carries the same family of links as islam.museum's (`site/src/components/SiteFooter.astro`), each
+written for this museum's own content, sources and references: privacy policy; disclaimer; licences and credits
+(every source collection and its licence: the Met, Cleveland, the Getty, Museo Egizio, Wikimedia Commons, NASA, the
+UN, the UK National Archives (OGL), GeoNames and OpenStreetMap (ODbL), and the public-domain books); how to cite;
+the method (how the museum was made, AI agents included); the sources policy; an accessibility statement; a
+changelog; and how to report an error or ask for a takedown. islam.museum's pages are in
+`site/src/pages/[lang]/` (`privacy`, `disclaimer`, `licenses`, `method`, `accessibility`, `press`, `support`).
+Adapt them; every statement must be true for this museum on the day it goes live.
 
-Islam.museum's own pages are in `site/src/pages/[lang]/` (`privacy`, `disclaimer`, `licenses`, `method`,
-`accessibility`, `press`, `support`). Adapt them; do not copy them blindly. Every statement in them must be true for
-this museum on the day it goes live.
+### 6. Hosting, deploy and storage
 
-### 6. Hosting, deploy and crawlers (founder, 23 December 2026)
+- **The subdomain.** Create egypt.islam.museum the way islam.museum's other subdomains were made. The nearest models
+  are ask.islam.museum (`ask/`, `.github/workflows/ask-build.yml`, `ask-deploy.yml`) and theory.islam.museum. Read
+  them, and the main site's `deploy.yml` and `deploy-env.yml`. **[FOUNDER: repository choice.]**
+- **Workflows.** A build workflow and a production deploy workflow. The deploy starts by hand from the Actions tab
+  and refuses anyone but the repository owner or an admin, as `deploy-env.yml` does. It ends like the main site's
+  deploy: a smoke test of the live pages, a record of what was deployed, and **submission of the changed URLs to
+  IndexNow**, so search engines learn of new pages at once (the founder calls this the "live now" step).
+- **Crawlers: allow everything.** A `robots.txt` that allows every crawler, search engines and AI crawlers included;
+  XML sitemaps linked from it; an `llms.txt`; an `X-Robots-Tag: all` response header; no noindex in production; no
+  bot challenge in front of the site.
+- **Storage.** Study how islam.museum stores and serves its files, then do the same with new Workers and new R2
+  folders of this museum's own. Pages holds code and logic only; data, content, maps, images and video go to R2.
+  Read `workers/site/src/route.js` (`R2_DATA_DIRS`, `R2_ROOT_FILES`), `workers/r2-sync/batch/publish.mjs`,
+  `workers/site/wrangler.production.toml` (`run_worker_first`), `deploy-env.yml` from "Deploy R2 sync Workers" to
+  "Deploy to Cloudflare Pages", and the subdomain Workers `workers/school`, `workers/ask` and `workers/university`.
+  Never write into islam.museum's folders. Upload only what changed: islam.museum's R2 bill came from millions of
+  Class A writes. **[FOUNDER: bucket choice.]**
+- **Secrets.** islam.museum's deploys use the secrets `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`,
+  `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_SYNC_TOKEN`, and the variables `R2_BUCKET`, `PAGES_PROJECT`,
+  `SITE_URL`, `WRANGLER_ENV`, `SYNC_WORKER_COUNT` and `INDEXNOW`. GitHub secrets cannot be copied between
+  repositories: workflows in islam.museum's repository can use them as they are; a new repository needs each one
+  entered again. Check first whether the existing token's scopes already cover the new Workers, route and folder.
 
-- **The subdomain.** Create egypt.islam.museum the same way the other subdomains of islam.museum were created. The
-  nearest models are ask.islam.museum (`ask/`, `.github/workflows/ask-build.yml` and `ask-deploy.yml`) and
-  theory.islam.museum. Read them first, and read the main site's `deploy.yml` and `deploy-env.yml`.
-- **GitHub workflows.** Prepare and create a build workflow and a production deploy workflow for egypt.islam.museum.
-  The deploy is started by hand from the Actions tab and refuses anyone but the repository owner or an admin, as in
-  `deploy-env.yml`. End it with the same final steps as the main site's deploy:
-  - a smoke test of the live pages;
-  - a record of what was deployed;
-  - **submission of the changed URLs to IndexNow**, so search engines learn of new and changed pages at once. (The
-    founder called this the "live now" step; in `deploy-env.yml` it is "Submit changed URLs to IndexNow".)
-- **Crawlers: allow everything.**
-  - A `robots.txt` that allows every crawler: search engines, AI crawlers and any other bot.
-  - XML sitemaps, linked from `robots.txt`.
-  - An `llms.txt`.
-  - Response headers that say the same: an `X-Robots-Tag` header of `all`, with no noindex anywhere in production.
-  - No bot blocking or challenge in front of the site.
-- **Who presses deploy.** Under islam.museum's `AGENTS.md`, no agent deploys islam.museum: the founder starts every
-  deploy. Unless the founder rules otherwise for this site, prepare the workflows, test them, and hand the founder
-  the run to start.
+### 7. Show your work: the film and the live board
 
-### 7. Storage on Cloudflare R2, Workers and secrets (founder, 23 December 2026)
+The founder wants the film to show what is happening at every stage, without anyone at the Mac.
 
-- **Study how islam.museum stores and serves its files, then do the same for egypt.islam.museum.** The rule is that
-  Cloudflare Pages holds code and logic only, while data, content, maps, images and video go to R2. Read:
-  - `workers/site/src/route.js` (`R2_DATA_DIRS`, `R2_ROOT_FILES`);
-  - `workers/r2-sync/batch/publish.mjs` and the `r2-sync` Workers;
-  - `workers/site/wrangler.production.toml` (`run_worker_first`);
-  - `deploy-env.yml`, from the "Deploy R2 sync Workers" step to "Deploy to Cloudflare Pages";
-  - and the subdomain hosts `workers/school`, `workers/ask` and `workers/university`, each a Worker that serves its
-    host from its own folder in the R2 bucket.
-- **New Workers and new R2 folders for egypt.islam.museum.** Give it its own Worker(s), its own route and its own top
-  folder in R2. Never write into islam.museum's folders.
-- **Keep Class A writes low.** islam.museum's R2 bill came from millions of Class A writes, so upload only what
-  changed. Follow the deploy-churn rules in islam.museum's `docs/site/README.md` ("site-wide numbers").
-- **Secrets.** The islam.museum deploys use these secrets: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`,
-  `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_SYNC_TOKEN`. They also use these variables: `R2_BUCKET`,
-  `PAGES_PROJECT`, `SITE_URL`, `WRANGLER_ENV`, `SYNC_WORKER_COUNT` and `INDEXNOW`. Two things follow:
-  - GitHub secrets cannot be read or copied from one repository to another. If the workflows live in the
-    islam.museum repository, they can use the same secrets as they are. If they live in a new repository, each
-    secret must be entered again there.
-  - First check whether the existing token's scopes already cover the new Workers, route and R2 folder. If they do,
-    reuse it.
-- **If a new token or secret is needed:** an agent does not create API tokens or handle secret values. Write down
-  exactly what is needed: the token's name, its permissions and scopes, and which repository and secret name it
-  goes to. The founder then creates it on the Cloudflare dashboard in the Mac browser and adds it to the repository
-  under Settings → Secrets and variables → Actions. Then confirm by name only, without ever printing a value, that
-  the workflow sees it.
+- **In this conversation.** Before you start, say in a line what you are about to do. Every few tool calls, give a
+  one-line update on where things stand. After each set, write a short recap that stands on its own: what you built,
+  what CI said, what is next.
+- **On the live board.** After each meaningful step, rewrite `/Volumes/LaCie/egypt-museum-raw/making-of/live/status.js`
+  in the format of `docs/making-of/live-board/status.example.js`: the phase, what you are doing now and why in one
+  sentence, what is next, what just finished, the counts (commits, pull requests merged, pages built, records), and
+  the last CI result. Plain data only, never a secret. The board is a browser window beside this conversation in the
+  recording.
+- **In the build journal.** Append one dated entry per set to `docs/making-of/build-journal.md` in the repository:
+  what the set was, the decisions it took, what went wrong and how it was fixed. This becomes the making-of document.
+- Describe what you are doing and why. You do not need to write out your full reasoning; the decisions and their
+  reasons belong in the engineering docs.
 
-### 8. The last step: linking from islam.museum
+Before you report progress anywhere (here, on the board, in the journal), check each claim against a tool result
+from this session. Report only work you can point to evidence for; if something is not yet verified, say so. If
+tests fail, say so with the output.
+
+### 8. Finishing work
+
+Please avoid stopping while you still owe work the founder asked for. Be persistent and do not stop unless needed.
+Nobody is watching in real time, so a question such as "Shall I continue?" blocks the work for hours: for reversible
+steps that follow from this prompt, proceed. If you notice yourself offering to wait or inviting a redirect, go on
+to the next part of the task instead.
+
+You will meet ordinary obstacles: errors, timeouts, rate limits, failing tools, a slow CI run, a flaky test, a
+missing font. Diagnose them, and when they are not real blockers, work through them with the access you have (wait
+and retry, fix the request, use another tool or source). If someone clearly decided something is a hard blocker
+(the actions in section 9, the hard block, a licence that forbids reuse), leave it alone, say plainly what you
+found, and look for another safe way to finish. When an open question has no answer in this prompt, decide it
+yourself, record the decision and its reasons in the engineering docs, keep it reversible, and go on.
+
+You have ample context. The conversation is compacted automatically, so keep your plan, your progress and your
+decisions in files in the repository, read them again after each compaction, and never stop, trim your work or
+suggest a new session because of context.
+
+### 9. What needs the founder, and what does not
+
+**Needs nobody's approval** (do it): editing any file in this museum's repository; installing development
+dependencies; running builds, tests and checks; local servers on localhost; harvesting openly licensed material
+within the licence rules; retrying any read-only or idempotent request; committing, pushing, opening and merging
+pull requests in this museum's repository once CI passes; reverting your own changes; starting subagents.
+
+**Needs the founder** (prepare everything, then ask once, in plain words, and carry on with other work while you
+wait):
+- **Deploying anything.** **[FOUNDER: if the founder allows Fable to start the egypt.islam.museum deploy, say so
+  here, by name, and only for that workflow.]** No agent ever deploys islam.museum itself.
+- **Creating a Cloudflare API token or any secret, or entering a secret value anywhere.** Write down exactly what is
+  needed (the token's name, its permissions and scopes, and which repository and secret name it goes to); the founder
+  creates it on the Cloudflare dashboard and adds it under Settings → Secrets and variables → Actions. Then check by
+  name only, never printing a value, that the workflow sees it.
+- **Changing DNS, a Cloudflare route on islam.museum's zone, or billing.**
+- **Merging into `amado2k5/islam-museum`.** Open that pull request (section 10) and leave the merge to the founder,
+  unless that repository's own rules let you merge it.
+- **Deleting anything you did not create,** and anything on the LaCie drive outside this museum's own folders.
+
+### 10. The last step: linking from islam.museum
 
 When egypt.islam.museum is live, add it to islam.museum in one pull request to `amado2k5/islam-museum`, following
-that repository's `AGENTS.md`:
+that repository's `AGENTS.md` (there, unlike in this museum, every one of its rules applies). In that repository you
+are not the owner: keep the change as small as the task allows.
 
-- **A banner on the landing page, right below the "Ask islam.museum" banner.** Model it on `AskFront.astro` and
+- A banner on the landing page, right below the "Ask islam.museum" banner, modelled on `AskFront.astro` and
   `ask-front.css`, with the address and an on/off switch in one file such as `site/src/lib/egypt.ts`, as
   `site/src/lib/ask.ts` does.
-- **A link in the top navigation and in the footer.**
-- **Its labels in all seven languages** (`i18n/{ar,en,ur,fr,es,tr,id}.yaml`) and a note under `canary.d/`.
-- **The `rewrites-all-pages` label.** The header and footer are in every page, so this pull request rewrites every
-  page, and the founder batches it into a deploy.
-- **The founder starts the islam.museum deploy.**
+- A link in the top navigation and in the footer.
+- Its labels in all seven languages (`i18n/{ar,en,ur,fr,es,tr,id}.yaml`), a note under `canary.d/`, and the
+  `rewrites-all-pages` label, because the header and footer are on every page.
+- The founder starts the islam.museum deploy.
 
-### 9. Open questions for the founder, before the build
+### 11. Delegation
 
-- Same repository and graph as islam.museum, or a new repository sharing the schema?
-- Hosting for egypt.islam.museum: the same Cloudflare account and R2 bucket, or its own?
-- Who starts the deploys: the founder alone, as in islam.museum, or the agent for this site?
-- Which concept direction the founder prefers, if any, before Fable designs its own.
-- **Modern Egypt and the extremism block.** The block names Egyptian Islamic Jihad, Al-Jama'a al-Islamiyya and Ansar
-  Bayt al-Maqdis, whose acts fall inside modern Egyptian history (for example 1981 and the 1990s), and it lists only
-  the Lebanese and Sudanese chapters of the Muslim Brotherhood. Under the rule as it stands, such events are told
-  neutrally ("an armed group") or left out, and nothing by or about the named groups is cited. Does the founder want
-  a ruling specific to this museum?
-- The survey `islam-museum-survey.md` (section 6) lists ten more open questions.
+Subagents help where work is independent and runs well in parallel: reading many sources, building separate page
+families, harvesting, and reviewing finished sets with fresh eyes. Each one adds to the cost of the session, so
+delegate where it saves real time or gives an independent check, and do small or tightly connected work yourself.
+Brief each subagent fully: the goal, the files, the rules in section 4 that apply, and what done looks like. Keep
+working while they run, and check what they report against the files before you rely on it.
+
+### 12. Communicating clearly
+
+Write for an intelligent but low-context reader. The person reading has not seen your tool calls, your reasoning or
+the files you opened, and may be switching in from other work. Messages should generally be self-contained: the
+reader should understand what you mean without having to dig for other context. Put the key points in the first few
+sentences. Practice progressive disclosure in your sentence order, and do not use undefined references and ideas in
+line 1 that won't make sense until the reader reaches line 12.
+
+Use plain words, and write in clear, understandable full sentences. Do not use a term or abbreviation that you made
+up during the work. Say what the thing is in a way any reader would understand. Write mostly in the style of
+ASD-STE100 Simplified Technical English: short sentences, one idea per sentence, active voice, and consistently
+using the same word for the same thing. Use a paragraph of flowing prose where ideas connect, and keep bullets for
+lists of separate items. Leave out unnecessary details unless the reader asks and practice concision, but do ensure
+that your messages have the key context.
+
+When the museum is live and linked, close with a report to the founder: what was built, where it is, what the
+checks showed, what was decided on his behalf and why, and what is left for him to do.
