@@ -19,3 +19,4 @@ scripts/__pycache__/
 # Concept images and recordings stay local
 docs/kickoff/concepts-*/*.png
 /making-of/
+docs/kickoff/concepts-*/*.zip

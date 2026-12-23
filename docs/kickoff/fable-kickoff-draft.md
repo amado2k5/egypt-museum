@@ -30,7 +30,8 @@ of islam.museum or of any other museum website. Invent the visitor experience fr
 
 The surveys in `docs/kickoff/` say what exists and what others do (`islam-museum-survey.md`: 29 classes, 101 predicates, 96,121 records, 96 registered browsers, and in its section 5
 what to reuse, adapt or add; `digital-egypt-museums-survey.md`: 35 projects worldwide, their 11 common gaps and 14
-ways to do better). Use them as evidence, not as templates. Where they
+ways to do better). ChatGPT has also sketched six concepts with 24 mock-ups (`concepts-chatgpt/`, reviewed in
+`concepts-chatgpt-review.md`). Use all of these as evidence and inspiration, not as templates. Where they
 list data, engineering and rules from islam.museum that can be reused, reuse them if they serve your design.
 
 ### 2. Scope: the entire story of Egypt (founder, 23 December 2026)
