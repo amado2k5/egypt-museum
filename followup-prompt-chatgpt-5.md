@@ -5,9 +5,9 @@ Paste everything below the line into the same ChatGPT chat that produced `egypt-
 
 ---
 
-Thank you. From your last answer I have downloaded 110 items after checking each licence myself (one of the
-eleven open-journal articles, on minbar.su, would not download): the PubMed Central
-articles (their licence files all say CC BY), the eleven open-journal articles (OpenAlex confirms CC BY), the DTIC
+Thank you. From your last answer I have downloaded 110 items after checking each licence myself: the PubMed Central
+articles (their licence files all say CC BY), ten of the eleven open-journal articles (OpenAlex confirms CC BY; the one on minbar.su would
+not download), the DTIC
 theses, the 1955 UN resolutions, the World Bank, UNHCR, WorldPop and OpenAlex data, the HDX and geoBoundaries
 boundaries, a Sentinel-2 scene of Cairo, the 1905 Abnub cadastral sheet, *The Unwound Yarn* and the 1900 pamphlet
 on Egyptian villages.
