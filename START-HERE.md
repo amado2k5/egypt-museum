@@ -145,3 +145,12 @@ Every source above was checked against its own terms before anything was downloa
   - Gemini: 103 books and journal volumes, see `sources-round-4-gemini-decisions.md`;
   - next prompts: `followup-prompt-chatgpt-4.md` and `followup-prompt-gemini-4.md`. Their answers go to
     `sources-raw/incoming/`.
+- **Round 5 (Gemini):** 67 more items, with the decisions in `sources-round-5-gemini-decisions.md`:
+  - *al-Hilal* and *al-Muqtataf* to 1930, and *al-Manar* volumes 1–35;
+  - the Bulaq *Khitat* of Ali Mubarak;
+  - Ramzi's *Qamus* of every village;
+  - the censuses of 1882–1917;
+  - the Mamluk village register, *al-Tuhfa*;
+  - the *Société khédiviale de géographie* and the *Institut égyptien* series;
+  - and the Commons sets for 1952 and 2011.
+
