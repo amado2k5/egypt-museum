@@ -154,3 +154,4 @@ Every source above was checked against its own terms before anything was downloa
   - the *Société khédiviale de géographie* and the *Institut égyptien* series;
   - and the Commons sets for 1952 and 2011.
 
+- **Round 6 (Gemini, 23 Dec 2026):** `sources-round-6-gemini-decisions.md`: 16 books (Nubia plates, Burckhardt, Herz's Arab Museum catalogues, van Berchem's and Wiet's CIA Égypte, the oases, the 1924 Egyptian Directory, Jabarti's *Muzhir*), a 1914 Munira al-Mahdiyya disc and the 1897 Lumière film from Commons, and the Papyri.info and Coptic SCRIPTORIUM corpora.
