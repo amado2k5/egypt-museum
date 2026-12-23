@@ -3,7 +3,7 @@
 Saved as `sources-raw/chatgpt-5-egypt-catalogue.jsonl` (330 entries) and
 `sources-raw/chatgpt-5-egypt-reuse-direct.jsonl` (116 entries). Every direct-reuse entry is also in the catalogue.
 
-## Downloaded: 111 items (`scripts/countries/egypt-r5-files.json`, log `logs/files-chatgpt5.log`)
+## Downloaded: 110 of 111 items (the minbar.su article W3116436449 failed after six tries) (`scripts/countries/egypt-r5-files.json`, log `logs/files-chatgpt5.log`)
 
 I checked every licence myself before downloading:
 
