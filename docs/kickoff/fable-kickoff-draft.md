@@ -60,8 +60,11 @@ recorded history that follows.
   rulers, states and dynasties, the Nile and the land, daily life, work, science, law, literature, art, music,
   cinema, food and the living culture, and feature exhibits on unique topics.
 
-Version 1 is in **English**. Arabic names must be given correctly, and the design must allow more languages, Arabic
-first among them, later.
+**The first version is entirely in English (founder, 23 December 2026).** No translations of any kind, in any
+part of the site (pages, interface, data labels, alt text, legal pages), until the English museum is completely
+done. This is a deliberate exception to islam.museum's seven-language rule, and it binds this museum only. Arabic
+appears only where it belongs inside English text: the Arabic form of a name, a place or a term, written
+correctly. The code should not make a later language impossible, but no language other than English is built now.
 
 ### 3. Your material
 
@@ -112,14 +115,126 @@ Everything is on the LaCie drive at `/Volumes/LaCie/egypt-museum-raw/`. Start wi
 - **Truth in public claims.** Every figure the site states about itself is read from the data on the day it is
   written.
 
-### 5. What to deliver, in order
+### 5. What to deliver: the complete museum, end to end (founder, 23 December 2026)
 
-1. **A design brief:** the concept, the visitor journeys, the information architecture, the visual language, and
-   mock-ups or prototypes of the key screens, for the founder's approval.
-2. **An architecture document:** data model, repository layout, build, hosting, search, maps, media pipeline, the
-   checks, and how it shares the graph with islam.museum.
-3. **A phased build plan,** with a first release that is small but complete and alive.
-4. **The build,** in small, validated commits. You present the deploy to the founder, who decides how it runs.
+**Build the whole museum, finished.** Not a draft, not a pilot, not a demo, not a prototype, not a "phase one". The
+museum goes live complete and working:
+- all the UI and UX, every experience, interaction and transition;
+- every page type, with its content;
+- search, maps, timelines and explorers;
+- the legal pages.
+
+Plan the order of work however you judge best, but the target is the complete museum. Nothing is left as a
+placeholder for later.
+
+1. **Design first, written down.** Before building, write the design: the concept, the visitor journeys, the
+   information architecture, the visual language and the key screens. It goes in the engineering docs (see 5b), and
+   the build follows it.
+2. **Architecture, written down:** the data model, repository layout, build, hosting, search, maps, the media
+   pipeline, the checks, and how the museum shares the graph with islam.museum.
+3. **Build it all,** in completed sets of work that you define. After each set:
+   - commit it;
+   - push it;
+   - open a pull request;
+   - let CI run;
+   - fix what CI finds;
+   - merge it.
+
+   Do this continuously, set after set, so no effort is ever lost and CI gives feedback on every defect and error as
+   it appears. Never leave finished work uncommitted or unmerged. Never weaken a test or a check to make it pass.
+4. **Deploy and go live,** as in sections 6 and 7, then link the museum from islam.museum (section 8).
+
+### 5a. Learn from islam.museum before you start
+
+Before you design or write code, read islam.museum's engineering docs and code, so its mistakes are not repeated
+and its solutions are reused:
+- `AGENTS.md`, `docs/engineering/`, `docs/site/README.md`, `docs/engineering/museum-interface.md`;
+- the deploy workflows, the Workers and the checks under `scripts/`;
+- `docs/kickoff/islam-museum-survey.md`.
+
+Write down, in this museum's engineering docs, the pitfalls you found and how this museum avoids each one. They
+include:
+- deploy churn (a line baked into every page rewrites every page);
+- R2 Class A write costs;
+- page weight and Lighthouse limits;
+- reserved Windows file names;
+- Arabic bidirectional text and parentheses;
+- link rot;
+- licence and source mistakes;
+- CI failures that recurred.
+
+Anticipate the problems that a museum of this size will meet: tens of thousands of pages, very large images, slow
+builds, and search index size.
+
+### 5b. Every screen, from phone to projector
+
+Design and build for every screen:
+- phones (portrait and landscape);
+- tablets;
+- laptops and desktops;
+- large TV screens;
+- projectors in a room or a classroom.
+
+Each layout has to be really designed, not merely stretched. On a TV or a projector, think about:
+- reading at a distance;
+- a "presentation" or "kiosk" way to move through exhibits with a remote or a keyboard;
+- safe areas and contrast in a lit room.
+
+### 5c. Hieroglyphs as text, and the visual language
+
+- **Hieroglyphs are text, not only images.**
+  - Show them as Unicode characters: the Egyptian Hieroglyphs block U+13000, Extended-A U+13460, and the format
+    controls U+13430 for quadrats and groups.
+  - Set them in an open font, with a Manuel de Codage transliteration and an English reading alongside.
+  - On the drive: `hieroglyphs/` holds the Unicode tables, Unikemet, Noto Sans Egyptian Hieroglyphs (OFL), Noto
+    Sans Coptic and Meroitic, the JSesh sign descriptions (CC BY 4.0) and sample MdC.
+  - Check how each browser renders the format controls. Where a group cannot render, fall back to an image, with
+    the same text kept as the alt text.
+  - Coptic, Greek, Demotic transliteration and Arabic names follow the same text-first rule.
+- **Colours, themes and type.**
+  - Choose a background, palette, typefaces and textures that suit Egypt's culture and work end to end, in every
+    scenario.
+  - The founder's own first idea is a black background with gold type; use it, or something better if you find one.
+  - Make **both a dark theme and a light (white) theme**. Both are complete and equally designed. Follow the
+    visitor's system setting, and let them switch.
+  - Every pairing meets WCAG 2.2 AA contrast, gold on black included.
+  - The type must carry English, transliteration (with its special letters, such as ḥ, ḫ, ẖ, š, ṯ, ḏ and ꜣ),
+    hieroglyphs, Coptic and Arabic names side by side.
+
+### 5d. Document every decision
+
+Keep an engineering folder in this museum's repository, as islam.museum does in `docs/engineering/`. In it, record
+every design, implementation and coding decision as you make it, with its reasons and the options you set aside:
+- the design system (colour tokens, type scale, spacing, themes, motion and transitions, breakpoints, the TV and
+  projector modes);
+- the hieroglyph rendering;
+- the data model;
+- the build and deploy;
+- the R2 layout;
+- the checks;
+- the pitfalls avoided.
+
+Write it so the next agent can continue the work without asking.
+
+### 5e. Legal pages and the footer
+
+The footer carries the same family of links as islam.museum's footer (`site/src/components/SiteFooter.astro`), each
+written for this museum's own content, sources and references:
+- privacy policy;
+- disclaimer;
+- licences and credits (every source collection and its licence: the Met, Cleveland, the Getty, Museo Egizio,
+  Wikimedia Commons, NASA, the UN, the UK National Archives (OGL), GeoNames and OpenStreetMap (ODbL), and the
+  public-domain books);
+- how to cite;
+- the method (how the museum was made, AI agents included);
+- the authenticity and sources policy;
+- accessibility statement;
+- a changelog;
+- how to report an error or ask for a takedown.
+
+Islam.museum's own pages are in `site/src/pages/[lang]/` (`privacy`, `disclaimer`, `licenses`, `method`,
+`accessibility`, `press`, `support`). Adapt them; do not copy them blindly. Every statement in them must be true for
+this museum on the day it goes live.
 
 ### 6. Hosting, deploy and crawlers (founder, 23 December 2026)
 
@@ -190,7 +305,6 @@ that repository's `AGENTS.md`:
 - Same repository and graph as islam.museum, or a new repository sharing the schema?
 - Hosting for egypt.islam.museum: the same Cloudflare account and R2 bucket, or its own?
 - Who starts the deploys: the founder alone, as in islam.museum, or the agent for this site?
-- Is the English-only first version a recorded exception to islam.museum's seven-language rule?
 - Which concept direction the founder prefers, if any, before Fable designs its own.
 - **Modern Egypt and the extremism block.** The block names Egyptian Islamic Jihad, Al-Jama'a al-Islamiyya and Ansar
   Bayt al-Maqdis, whose acts fall inside modern Egyptian history (for example 1981 and the 1990s), and it lists only
