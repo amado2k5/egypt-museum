@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.86","hash":"7131858a86db6a34","status":"verified","hint":["died of his wounds"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.86","hash":"e9e78698e6b80dd5","status":"verified","terms":["1906","British"],"missing":["Denshawai"],"hint":["pigeons","imam"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.87","hash":"338a3a34cef2fe8d","status":"verified","terms":["1907"],"hint":["1907","political parties"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.87","hash":"813f4a13790a6afc","status":"verified","terms":["Soldiers"],"hint":["beat a peasant to death"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.87","hash":"b01e7f5aa5c83031","status":"verified","terms":["Shibin"],"missing":["Kom"],"hint":["special court","sentenced to death"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q30786","hash":"8c0bd4b781c6e7b9","status":"unverifiable-by-index"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.167","hash":"9eff23cd2a780d05","status":"verified","terms":["Rosetta","Damietta"],"hint":["between the Rosetta and Damietta"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n166"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.167","hash":"a704cdbb51169116","status":"verified","missing":["Delta","Barrage"],"hint":["Rayah Menoufieh","between the two Barrages"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n166"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.167","hash":"dd149823c6dcc682","status":"verified","hint":["holdings are nearly all small"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n166"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.167","hash":"fc22e92a83690d72","status":"verified","terms":["Nile"],"missing":["Monufia","Delta","1880"],"hint":["every one of which is cultivated"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n166"}
+]}

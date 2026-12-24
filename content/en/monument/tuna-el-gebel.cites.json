@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.447","hash":"a7484caf598e94bb","status":"verified","terms":["Gebel","Greeks"],"missing":["Tuna","Hermopolis"],"hint":["extensive necropolis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n446"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.109","hash":"157cdad6e45bcb72","status":"verified","terms":["Petosiris","Ptolemy"],"hint":["Ptolemy I"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n108"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.109","hash":"5a2c731b398b1f97","status":"verified","terms":["Greek"],"hint":["Greek dress","loose tunic"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n108"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.109","hash":"a7484caf598e94bb","status":"verified","terms":["Hermopolis","Greeks"],"missing":["Tuna","Gebel"],"hint":["Greek influence"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n108"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.104","hash":"157cdad6e45bcb72","status":"verified","terms":["Petosiris"],"missing":["Edwyn","Bevan","Ptolemy"],"hint":["middle of the fourth century"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n103"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.104","hash":"9668ff054d0f6828","status":"verified","hint":["coloured glass","broken fragments"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n103"},
+{"s":"source/pleiades","loc":"254173129","hash":"74e70e735539c49e","status":"unverifiable-by-index"},
+{"s":"source/pleiades","loc":"98212882","hash":"ec3e483103ce57bd","status":"unverifiable-by-index"}
+]}

@@ -1,6 +1,7 @@
 // Shared reading of the compact Wikidata work file and of the harvested labels.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isArabicText, leftOutReader, SAYS_ONLY_A_CONTINENT } from './fixes.ts';
 import { readJsonl } from './jsonl.ts';
 import { RAW, ROOT, WORK } from './paths.ts';
 
@@ -12,8 +13,41 @@ export type WdEntity = {
 };
 export type WdLabel = { q: string; en?: string; ar?: string; den?: string; P31?: string[]; P279?: string[] };
 
+/**
+ * The stored entities, one after the other, as every tool reads them. Three things are taken away: a statement that
+ * schema/record-fixes.json names as wrong, an English description that is written in Arabic letters (it is the
+ * Arabic one where that is missing), and a description that says only a kind and a continent ("building in Africa").
+ */
 export function* wdEntities(): Generator<WdEntity> {
-  yield* readJsonl<WdEntity>(join(WORK, 'wd', 'compact.jsonl'));
+  const leftOut = leftOutReader();
+  for (const e of readJsonl<WdEntity>(join(WORK, 'wd', 'compact.jsonl'))) {
+    leftOut.apply(e);
+    if (e.den && isArabicText(e.den)) { e.dar ??= e.den; delete e.den; }
+    else if (e.den && SAYS_ONLY_A_CONTINENT.test(e.den)) delete e.den;
+    yield e;
+  }
+  leftOut.done();
+}
+
+/** The entities that are fetched from Wikidata because the harvest does not hold them: the id, the label, the reason. */
+export const moreEntities = (): string[][] => (JSON.parse(readFileSync(join(ROOT, 'schema', 'wikidata-more.json'), 'utf8')) as { entities: string[][] }).entities;
+
+/** The month of the harvest, for the field `at` of a source. */
+export const HARVESTED = '2026-12';
+
+/**
+ * Stops when the compact file was made before these qualifiers were kept. A tool that reads a statement of rule
+ * needs them: without the jurisdiction an "Amir" of the Tulunids is no ruler, and without the mark of an
+ * approximate date a year would be shown as exact.
+ */
+export function needQualifiers(wanted: string[]): void {
+  const file = join(WORK, 'wd', 'compact.meta.json');
+  const have: string[] = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).quals ?? [] : [];
+  const missing = wanted.filter((q) => !have.includes(q));
+  if (missing.length) {
+    throw new Error(`${join(WORK, 'wd', 'compact.jsonl')} was made without the qualifiers ${missing.join(', ')}. ` +
+      'Run `node tools/ingest/wikidata-compact.ts` first: it reads the harvested entities again, with no network.');
+  }
 }
 
 export function wdLabels(): Map<string, WdLabel> {
@@ -34,6 +68,31 @@ export function quals(item: unknown): Record<string, unknown> {
   return (item && typeof item === 'object' && !Array.isArray(item) && 'q' in (item as object)
     ? (item as { q: Record<string, unknown> }).q : {});
 }
+// The units of the sizes, by the id of the unit in Wikidata. The labels in the comments were read from the
+// Wikidata API (wbgetentities) on 24 December 2026. A unit that is not here gives no size: it is counted.
+const UNITS: Record<string, string> = {
+  Q11573: 'm', // metre
+  Q174728: 'cm', // centimetre
+  Q174789: 'mm', // millimetre
+  Q828224: 'km', // kilometre
+  Q218593: 'in', // inch
+  Q3710: 'ft', // foot
+  Q712226: 'km²', // square kilometre
+  Q25343: 'm²', // square metre
+  Q35852: 'ha', // hectare
+  Q1399890: 'feddan', // feddan
+  Q81292: 'acres', // acre
+  Q232291: 'sq mi', // square mile
+};
+/**
+ * The unit of a quantity as the source states it. `none`: the statement has no unit, or the work file was made
+ * before the unit was kept (run `wikidata-compact.ts` again). `unknown`: a unit that the table does not have.
+ */
+export function unitOf(item: unknown): { u: string } | { why: 'none' | 'unknown' } {
+  const q = item && typeof item === 'object' && !Array.isArray(item) ? (item as { u?: string }).u : undefined;
+  if (!q) return { why: 'none' };
+  return UNITS[q] ? { u: UNITS[q] } : { why: 'unknown' };
+}
 /** All values of a property that are not marked as "normal beside a preferred one". */
 export function best(e: WdEntity, p: string): unknown[] {
   const all = e.c[p] ?? [];
@@ -53,6 +112,11 @@ const TYPES = JSON.parse(readFileSync(join(ROOT, 'schema', 'wikidata-types.json'
 const TYPE_MAP = new Map<string, [string, string]>(TYPES.map.map((r: string[]) => [r[0], [r[2], r[3]]]));
 const TYPE_ORDER: string[] = TYPES.map.map((r: string[]) => r[0]);
 const SKIP = new Set<string>(TYPES.skip.map((r: string[]) => r[0]));
+// Single entities with a class and a kind of their own: an entity with no type, or with a type that cannot be
+// mapped as a whole (`named` in the same file).
+// So does an entity that schema/label-records.json lists by hand, once it is fetched in full (schema/wikidata-more.json).
+const LISTED = JSON.parse(readFileSync(join(ROOT, 'schema', 'label-records.json'), 'utf8')).records as string[][];
+const NAMED = new Map<string, { cls: string; kind: string }>([...LISTED, ...(TYPES.named ?? []) as string[][]].map((r) => [r[0]!, { cls: r[2]!, kind: r[3]! }]));
 
 /** Settlement kinds: the places that people live in. */
 export const SETTLEMENT_KINDS = new Set(['governorate', 'district', 'city', 'town', 'village', 'quarter', 'hamlet',
@@ -60,6 +124,8 @@ export const SETTLEMENT_KINDS = new Set(['governorate', 'district', 'city', 'tow
 
 /** The class and kind of an entity, `'skip'` when one of its types is left out on purpose, or null. */
 export function classify(e: WdEntity): { cls: string; kind: string } | 'skip' | null {
+  const named = NAMED.get(e.q);
+  if (named) return { ...named };
   const types = ids(e, 'P31');
   if (types.some((t) => SKIP.has(t))) return 'skip';
   const t = TYPE_ORDER.find((x) => types.includes(x));

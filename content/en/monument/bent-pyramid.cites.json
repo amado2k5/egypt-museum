@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.391","hash":"bd12206d88ed9d86","status":"verified","terms":["Dahshur"],"missing":["Bent"],"hint":["peculiar form"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n390"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.391","hash":"fa16126c32cfccb1","status":"verified","missing":["Bell","Sneferu"],"hint":["No clue"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n390"},
+{"s":"source/bell-the-architecture-of-ancient-egypt-1915","loc":"p.54","hash":"fa16126c32cfccb1","status":"verified","terms":["Sneferu"],"hint":["experimental"],"offset":0,"leaf":"https://archive.org/details/rsarchitectureof00belluoft/page/n53"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"678b60de85fea239","status":"verified","terms":["360","200"],"hint":["blunted pyramid","360"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"907d258134330cba","status":"verified","hint":["flap-door"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/wikidata","loc":"Q135332","hash":"832301bc3bc9bea3","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q459608","hash":"370453c5b28dbb25","status":"unverifiable-by-index"}
+]}

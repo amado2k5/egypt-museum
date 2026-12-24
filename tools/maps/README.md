@@ -11,6 +11,8 @@ decisions.
 | `build_basemap.py` | Draws the basemap in two styles and packs each as one PMTiles archive |
 | `styles.json` | The colours of the two styles |
 | `build_geo.py` | Writes the files of `schema/geo/` and checks them |
+| `build_placemap.py` | Draws `site/static/map-egypt.svg`, the small map of Egypt on the pages of the records |
+| `build_seats.ts` | Writes `derived/geo/seats.json`, the seats of the 27 governorates, which the atlas names first |
 | `geodata.py` | Readers for OpenStreetMap and Natural Earth that both builders share |
 | `serve.py` | A local web server with byte-range support, for the test page |
 | `preview.html`, `preview.css`, `preview.js` | The test page: one archive in Leaflet |
@@ -77,6 +79,13 @@ uv run tools/maps/build_geo.py --raw $RAW --work $WORK --out schema/geo
 
 It needs the `landcover` stage of the basemap first (the lakes and the cultivated land come from its rasters). It
 ends with assertions about the written files and stops with an error when one fails.
+
+## Build the small map and the seats
+
+```sh
+uv run tools/maps/build_placemap.py --raw $RAW --work $WORK   # needs schema/geo and the harvest; stops above 40,000 bytes
+EGYPT_WORK=/Volumes/egypt-build/out node tools/maps/build_seats.ts
+```
 
 ## Rules that the tools keep
 

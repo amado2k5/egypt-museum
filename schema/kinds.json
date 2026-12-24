@@ -638,9 +638,17 @@
     "glass",
     "glass"
    ],
+   "human-remains": [
+    "human remains",
+    "human remains"
+   ],
    "icon": [
     "icon",
     "icons"
+   ],
+   "inlay": [
+    "inlay",
+    "inlays"
    ],
    "inscription": [
     "inscription",
@@ -689,6 +697,10 @@
    "model-3d": [
     "3D model",
     "3D models"
+   ],
+   "mould": [
+    "mould",
+    "moulds"
    ],
    "mummy": [
     "mummy",
@@ -753,6 +765,10 @@
    "seal": [
     "seal",
     "seals"
+   ],
+   "sealing": [
+    "seal impression",
+    "seal impressions"
    ],
    "shabti": [
     "shabti",
@@ -836,6 +852,10 @@
     "city",
     "cities"
    ],
+   "delta": [
+    "delta",
+    "deltas"
+   ],
    "depression": [
     "depression",
     "depressions"
@@ -855,6 +875,10 @@
    "governorate": [
     "governorate",
     "governorates"
+   ],
+   "gulf": [
+    "gulf",
+    "gulfs"
    ],
    "hamlet": [
     "hamlet",
@@ -916,6 +940,10 @@
     "river",
     "rivers"
    ],
+   "sea": [
+    "sea",
+    "seas"
+   ],
    "settlement": [
     "settlement",
     "settlements"
@@ -931,6 +959,10 @@
    "spring": [
     "spring",
     "springs"
+   ],
+   "strait": [
+    "strait",
+    "straits"
    ],
    "town": [
     "town",
@@ -1030,6 +1062,10 @@
     "reference",
     "references"
    ],
+   "scripture": [
+    "scripture",
+    "scriptures"
+   ],
    "thesis": [
     "thesis",
     "thesises"
@@ -1081,6 +1117,10 @@
    "exhibit": [
     "exhibit",
     "exhibits"
+   ],
+   "long-view": [
+    "long view",
+    "long views"
    ],
    "tour": [
     "tour",

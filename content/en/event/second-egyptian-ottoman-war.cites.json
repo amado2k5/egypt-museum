@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.127","hash":"2bc3443076057a9d","status":"verified","missing":["Syria"],"hint":["decisively defeated"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n126"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.127","hash":"b16ae51d1869d8bf","status":"verified","terms":["Ibrahim","Pasha"],"missing":["24","Nezib","Euphrates"],"hint":["June 24th","Ibrahim"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n126"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.128","hash":"a62f09195d2a5092","status":"verified","missing":["Ottoman"],"hint":["high admiral","entire Turkish fleet"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n127"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.72","hash":"0660d300a8ac8e7e","status":"verified","terms":["Britain","India"],"hint":["overland route","India"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.72","hash":"434e3b9b24a5b0a3","status":"verified","terms":["1840","Beirut"],"missing":["Acre"],"hint":["bombarded Beirut"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.73","hash":"2bc3443076057a9d","status":"verified","terms":["Syria"],"hint":["stripped"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.73","hash":"434e3b9b24a5b0a3","status":"verified","terms":["Acre"],"missing":["1840","Beirut"],"hint":["Acre"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.73","hash":"a28ed5cbec771ef4","status":"verified","hint":["hereditary","cheap"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

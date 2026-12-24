@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.97","hash":"da3513c45878c45a","status":"verified","missing":["Strict"],"hint":["orthodox  party"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n96"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.98","hash":"4fc07e98f43702e0","status":"verified","missing":["1914"],"hint":["30-40"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n97"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.181","hash":"6fb854e308bd0b8f","status":"verified","terms":["Interest"],"missing":["1970"],"hint":["college-educated"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.181","hash":"b346e3e463fd0bc1","status":"verified","hint":["suf (wool)"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.181","hash":"c343bfc34c5daa0e","status":"verified","missing":["Pupils"],"hint":["disciples"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.46","hash":"679ec78c29842b79","status":"verified","terms":["Muslims"],"missing":["Sufism"],"hint":["communion with","fasting"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n45"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2361","hash":"621eaee5671148d4","status":"verified","missing":["1173","Saladin","Sufis","Cairo"],"hint":["أول خانكاه","وبنى لهم حماماً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2360"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2362","hash":"fe730fa5826b32f6","status":"verified","missing":["Fridays","Fustat"],"hint":["يأتون من مصر إلى القاهرة","البركة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2361"},
+{"s":"source/wikidata","loc":"Q9603","hash":"679ec78c29842b79","status":"unverifiable-by-index"}
+]}

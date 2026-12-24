@@ -24,6 +24,12 @@ export const REL_TYPES = Object.freeze([
  * like name says nothing about their history. A path search tries every other type first.
  */
 export const HUB_TYPES = Object.freeze(['IN_PERIOD', 'ON_REACH', 'NAMESAKE_NEAR']);
+/**
+ * The type that says which museum or library keeps an object. Thousands of objects share one museum, so a path
+ * through a museum says only that two objects are kept in one place today. A path search leaves this type out as
+ * well, unless one of the two records of the question is itself a museum or a library.
+ */
+export const KEPT_TYPES = Object.freeze(['HELD_BY']);
 /** The types that make a chain: who ruled after whom, what came after what, who is the child of whom. */
 export const LINEAGE_TYPES = Object.freeze(['SUCCESSOR_OF', 'FOLLOWS', 'CHILD_OF']);
 /** The types that say where an object was found, where it was made, who holds it and where it is. */
@@ -98,8 +104,13 @@ RETURN [n IN nodes(p) | ${card('n')}] AS nodes,
   [r IN relationships(p) | {type: type(r), a: startNode(r).id, b: endNode(r).id, ${quals('r')}}] AS steps,
   length(p) AS length`;
 
-/** The shortest paths between two records, at most six steps, without the hub types. Parameters: from, to, limit. */
-export const PATH_DIRECT = path(REL_TYPES.filter((t) => !HUB_TYPES.includes(t)));
+/**
+ * The shortest paths between two records, at most six steps, without the hub types and without the type that
+ * names the holder of an object. Parameters: from, to, limit.
+ */
+export const PATH_DIRECT = path(REL_TYPES.filter((t) => !HUB_TYPES.includes(t) && !KEPT_TYPES.includes(t)));
+/** The same with the type that names the holder: for a question about a museum or a library. Parameters: from, to, limit. */
+export const PATH_HOLDER = path(REL_TYPES.filter((t) => !HUB_TYPES.includes(t)));
 /** The same along every type: the fallback when there is no direct path. Parameters: from, to, limit. */
 export const PATH_ANY = path(REL_TYPES);
 
@@ -146,5 +157,5 @@ export const HEARTBEAT = `MERGE (m:Meta {id: 'heartbeat'}) SET m.at = $at RETURN
 
 /** Every statement by name. The tests read this to check each text. */
 export const STATEMENTS = Object.freeze({
-  REVISION, HEALTH, SEARCH, RECORDS, NEIGHBOURS, PATH_DIRECT, PATH_ANY, LINEAGE_BACK, LINEAGE_FORWARD, LINEAGE_EDGES, PROVENANCE, HEARTBEAT,
+  REVISION, HEALTH, SEARCH, RECORDS, NEIGHBOURS, PATH_DIRECT, PATH_HOLDER, PATH_ANY, LINEAGE_BACK, LINEAGE_FORWARD, LINEAGE_EDGES, PROVENANCE, HEARTBEAT,
 });

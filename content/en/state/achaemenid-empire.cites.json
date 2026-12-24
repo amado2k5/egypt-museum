@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.29","hash":"b5c34565a40c2f0e","status":"verified","terms":["332","Persian","Alexander"],"hint":["332"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n28"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.30","hash":"b5c34565a40c2f0e","status":"verified","terms":["332","Persian","Alexander"],"hint":["Mazakes","without fighting"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n29"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.31","hash":"d296f4816010d1aa","status":"verified","terms":["Memphis"],"missing":["800"],"hint":["talents"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n30"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.133","hash":"29f1486c11d7236c","status":"verified","hint":["walls and defences","gold and silver"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n132"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.61","hash":"9d2ea768c0815418","status":"verified","terms":["Empire","Persians"],"missing":["Achaemenid","130","Asia"],"hint":["province"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n60"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.84","hash":"622aa49356f2a3dd","status":"verified","terms":["Persian","Persians","Darius","Suez"],"hint":["I am a Persian"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n83"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.85","hash":"145b458352c9b78e","status":"verified","terms":["Libya","Cyrene"],"hint":["sixth","twenty divisions"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n84"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.95","hash":"5371a30e4b6e1405","status":"verified","terms":["Xerxes","Greek"],"missing":["480","200","Greece"],"hint":["captured five Greek"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n94"},
+{"s":"source/kenrick-ancient-egypt-under-the-pharaohs-1850","loc":"v.2 p.497","hash":"5371a30e4b6e1405","status":"verified","terms":["480","200","Xerxes","Greece","Greek"],"hint":["480"],"offset":0,"leaf":"https://archive.org/details/ancientegyptunde02kenruoft/page/n496"},
+{"s":"source/wikidata","loc":"Q389688","hash":"9d2ea768c0815418","status":"unverifiable-by-index"}
+]}

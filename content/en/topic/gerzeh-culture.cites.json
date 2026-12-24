@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.247","hash":"a0aa139d0eed8914","status":"verified","terms":["Gerzeh"],"hint":["Gerzeh beads","hammered iron"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n246"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.248","hash":"470ed8709d13c3ab","status":"verified","hint":["alternately with gold"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n247"},
+{"s":"source/frankfort-the-birth-of-civilization-in-the-near-east","loc":"","hash":"376ef35e922c4354","status":"verified","terms":["Mesopotamia","Naqada"],"hint":["One was excavated at Naqada"],"leaf":"https://www.gutenberg.org/ebooks/56571"},
+{"s":"source/frankfort-the-birth-of-civilization-in-the-near-east","loc":"","hash":"8574219acc4872d2","status":"verified","hint":["burial of a great chief"],"leaf":"https://www.gutenberg.org/ebooks/56571"},
+{"s":"source/frankfort-the-birth-of-civilization-in-the-near-east","loc":"","hash":"df9ec722a344df92","status":"verified","terms":["Copper"],"hint":["wavy-handled vases","no longer an odd substance"],"leaf":"https://www.gutenberg.org/ebooks/56571"},
+{"s":"source/lucas-ancient-egyptian-materials-1926","loc":"p.109","hash":"8ab974ac507ae88e","status":"verified","hint":["meteoric"],"offset":0,"leaf":"https://archive.org/details/AncientEgyptianMaterials/page/n108"},
+{"s":"source/petrie-ancient-egypt","loc":"v.4 p.48","hash":"b3d2b69cbfc5dc5b","status":"verified","terms":["Hierakonpolis"],"hint":["painted tomb of Hierakonpolis","two peoples"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34009/page/n47"},
+{"s":"source/wikidata","loc":"Q906822","hash":"dd9b154ef360afde","status":"unverifiable-by-index"}
+]}

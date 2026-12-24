@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"3d0319d5c02f57c4","status":"verified","terms":["Kafr","Zayyat","Cairo","Rosetta","Nile"],"missing":["Alexandria"],"hint":["Rosetta arm"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"e7fb5ea7cbe3d3b2","status":"verified","terms":["10,000"],"missing":["1914"],"hint":["busy trade in grain"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/de-leon-the-khedives-egypt-1878","loc":"p.178","hash":"3d0319d5c02f57c4","status":"verified","terms":["Alexandria","Cairo","Nile"],"missing":["Kafr","Zayyat","Rosetta"],"hint":["accident"],"offset":0,"leaf":"https://archive.org/details/khedivesegyptoro00dele/page/n177"},
+{"s":"source/de-leon-the-khedives-egypt-1878","loc":"p.178","hash":"7ca000a65c23450d","status":"verified","terms":["1858"],"hint":["1858","special train"],"offset":0,"leaf":"https://archive.org/details/khedivesegyptoro00dele/page/n177"},
+{"s":"source/de-leon-the-khedives-egypt-1878","loc":"p.179","hash":"2e2b15bcf588c4f2","status":"verified","terms":["Prince","Halim"],"hint":["Halim","swimming ashore"],"offset":0,"leaf":"https://archive.org/details/khedivesegyptoro00dele/page/n178"},
+{"s":"source/de-leon-the-khedives-egypt-1878","loc":"p.179","hash":"3016e4a05c27bc36","status":"verified","hint":["drawbridge was open"],"offset":0,"leaf":"https://archive.org/details/khedivesegyptoro00dele/page/n178"},
+{"s":"source/de-leon-the-khedives-egypt-1878","loc":"p.179","hash":"be7ebb5e658d2ec1","status":"verified","terms":["Ismail"],"missing":["Ahmad","Rifaat","1863"],"hint":["drowned","Ismail"],"offset":0,"leaf":"https://archive.org/details/khedivesegyptoro00dele/page/n178"},
+{"s":"source/de-leon-the-khedives-egypt-1878","loc":"p.180","hash":"2473682114ff7d18","status":"verified","hint":["carelessness"],"offset":0,"leaf":"https://archive.org/details/khedivesegyptoro00dele/page/n179"},
+{"s":"source/wikidata","loc":"Q159378","hash":"be7ebb5e658d2ec1","status":"unverifiable-by-index"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.256","hash":"7ec9993d5228dc05","status":"verified","terms":["1878"],"hint":["Zayat bridge","1878"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n255"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.592","hash":"7a0c412b71edabe5","status":"verified","terms":["Habu"],"hint":["town of Habu","Christian village"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n591"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.592","hash":"90cc9996e11b0a3a","status":"verified","hint":["gateway of a fortress","residence"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n591"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.592","hash":"f3ec882b982183ca","status":"verified","terms":["Medinet","Habu","Ramesses"],"missing":["Thebes"],"hint":["Ramses III"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n591"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.597","hash":"7a0c412b71edabe5","status":"verified","missing":["Habu"],"hint":["converted into a church"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n596"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.597","hash":"de2297371b39d6d4","status":"verified","terms":["Ramesseum"],"hint":["Ramesseum"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n596"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.600","hash":"4f348a424207b526","status":"verified","terms":["Nile"],"hint":["Naval battle","mouth"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n599"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.600","hash":"ce4715e9b783f980","status":"verified","hint":["capsized","ox-waggons","lion's head"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n599"}
+]}

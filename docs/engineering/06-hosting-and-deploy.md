@@ -108,10 +108,10 @@ Every answer, errors included, carries:
 | `X-Robots-Tag` | `all` when the variable `ROBOTS` is exactly `allow`; `noindex, nofollow` in every other case |
 | `Content-Security-Policy` | the page policy for HTML, the file policy for everything else |
 
-The page policy: `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:
-blob:; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self' blob:;
-base-uri 'none'; form-action 'self'; frame-ancestors 'none'`. No inline script and no inline style run. The three
-additions to "this host only" are in decision H6.
+The page policy: `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src
+'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'none'; base-uri 'none'; form-action
+'self'; frame-ancestors 'none'`. No inline script and no inline style run. The one addition to "this host only" is in
+decision H6.
 
 The file policy: `default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self';
 frame-ancestors 'none'`. It matters for an SVG file opened as a document: no script runs in it.
@@ -564,13 +564,12 @@ of the Worker changes every header at once, also for copies made before. The key
 `?room=1` is the same copy. Set aside: no edge copy (one read of the bucket for each view); the query string in
 the key (a way to fill the cache with copies of one page).
 
-**H6 · Three additions to "this host only" in the page policy.** `'wasm-unsafe-eval'` in `script-src`: Pagefind
-compiles a WebAssembly module; this word allows that and no other kind of `eval`. `blob:` in `img-src`: the
-PMTiles layer of Leaflet draws each tile from a blob address. `blob:` in `worker-src`: Pagefind may start a worker
-from a blob. Checked in Chromium 161, Firefox 162 and WebKit 27.2 against the local server: a blob image loads, a
-WebAssembly module compiles, a blob worker runs, `eval` is refused, an inline script and an inline style do
-nothing, a request to another host is refused. Set aside: `'unsafe-eval'` (allows every `eval`); no additions
-(the search and the atlas would not work).
+**H6 · One addition to "this host only" in the page policy.** `blob:` in `img-src`: the PMTiles layer of Leaflet
+draws each tile from a blob address. Checked in Chromium 161, Firefox 162 and WebKit 27.2 against the local server: a
+blob image loads, `eval` is refused, an inline script and an inline style do nothing, a request to another host is
+refused. The first version of the policy also allowed WebAssembly and a worker from a blob, for Pagefind. The museum
+has its own index of the texts now (D176), so both went out on 24 December 2026. Set aside: no addition (the atlas
+would have no map).
 
 **H7 · A second policy for files that are not pages.** Why: a picture or a data file needs nothing, so its policy
 is `default-src 'none'`, with `style-src 'unsafe-inline'` because an SVG picture's own `<style>` is held to the

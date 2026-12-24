@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.364","hash":"c66b8426533648ad","status":"verified","terms":["Cambyses","525"],"missing":["Persia"],"hint":["Pelusium","525"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n363"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.390","hash":"a2f7c2331d46c009","status":"verified","terms":["Roman","Pompey"],"hint":["assassination of Pompey"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n389"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.250","hash":"aab4dee6fc7c79c2","status":"verified","terms":["Pelusium","Nile"],"hint":["key of Egypt on the eastern side"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n249"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.632","hash":"9fba92f3574173f2","status":"verified","missing":["Jacob"],"hint":["أبواب من حجارة","يعقوب"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n631"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.632","hash":"f69d40dd4b7c0628","status":"verified","missing":["Maqrizi","Muslims","500","400","1,000"],"hint":["خمسمائة دينار","أربعمائة ناقة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n631"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.189","hash":"50759b5bfd0629b1","status":"verified","terms":["1117","Baldwin"],"missing":["Jerusalem"],"hint":["burnt part of"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n188"}
+]}

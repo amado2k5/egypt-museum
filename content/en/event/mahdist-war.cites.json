@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.130","hash":"77d8e988f76a0ef3","status":"verified","terms":["Sudan","10,000"],"hint":["10,000"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n129"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.131","hash":"18e97615c8c2cd86","status":"verified","terms":["1885","Mahdists","Khartoum"],"hint":["Khartum"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n130"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.402","hash":"0619eadb25badaa4","status":"verified","terms":["Slave","Sudan"],"missing":["British","Cairo"],"hint":["Slave-hunting","tax-collectors"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n401"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.402","hash":"12711cfde0c8a809","status":"verified","hint":["thirst","pool of water"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n401"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.403","hash":"0619eadb25badaa4","status":"verified","terms":["Sudan"],"missing":["Slave","British","Cairo"],"hint":["hateful"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n402"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.125","hash":"ab972b755ff3c267","status":"verified","terms":["11,000"],"hint":["Omdurman","11,000"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n124"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.138","hash":"07b79b72a593cae6","status":"verified","terms":["Sudan","British"],"missing":["Afterwards"],"hint":["British and Egyptian flags"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n137"},
+{"s":"source/islam-museum","loc":"person/muhammad-ahmad","hash":"dcf98410d80a5a45","status":"unverifiable-by-index"}
+]}

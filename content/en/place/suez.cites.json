@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.420","hash":"48b5297b9e70491d","status":"verified","terms":["Suez","Red","Sea"],"hint":["Suez","Red Sea"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n419"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.420","hash":"4982cb69cf39589d","status":"verified","terms":["Klysma","Qulzum","Arabs"],"missing":["Greeks"],"hint":["Klysma","mound"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n419"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.420","hash":"5a671c6db7d13c58","status":"verified","terms":["Syria","Turkey","Bukhara","Mecca"],"missing":["Muslim"],"hint":["pilgrims","Mecca"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n419"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.420","hash":"a77e92f7e1857c4b","status":"verified","terms":["Lieutenant","Waghorn","England","India","1850"],"hint":["bust","poverty"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n419"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.420","hash":"d1e1fbf202475eb7","status":"verified","terms":["Suez","1907","18,347"],"hint":["18,347","village"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n419"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.210","hash":"16419bcc9ee6027b","status":"verified","terms":["1975"],"hint":["1975","Suez"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.210","hash":"d08586da2b57b828","status":"verified","terms":["1967","Suez"],"hint":["eight","1967"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.109","hash":"2a2449d688356308","status":"verified","terms":["Sea"],"missing":["Red"],"hint":["Qulzum","town"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

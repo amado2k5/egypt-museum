@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.132","hash":"eeb0cbc0f3cbae29","status":"verified","hint":["Nekonekh","Tehneh"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n131"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.133","hash":"eeb0cbc0f3cbae29","status":"verified","hint":["thirteen","remaining month"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n132"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.446","hash":"2a8d1459081e0ecc","status":"verified","terms":["Gabal","Minya","Akoris"],"missing":["Tihna"],"hint":["Acoris","Kom"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n445"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.446","hash":"55e4e39302080bb4","status":"verified","terms":["Roman"],"hint":["Roman grandee","two horses"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n445"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.446","hash":"8d62ea2cb2822db2","status":"verified","terms":["Ramesses"],"hint":["colossal image"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n445"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.77","hash":"0ec02f8e8daae004","status":"verified","hint":["centurion at Akoris","only five"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n76"}
+]}

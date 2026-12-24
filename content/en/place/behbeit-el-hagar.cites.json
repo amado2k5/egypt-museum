@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"1efc46e4be31620f","status":"verified","missing":["1914"],"hint":["waterspouts","recumbent lions"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"551fdd7dc214149c","status":"verified","terms":["Isis"],"hint":["sacred bark","two stories"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"5f2c28125e37f941","status":"verified","missing":["People"],"hint":["place of burial"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"6ae9d7978a6cbe74","status":"verified","hint":["partly red","great distance"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"a2108f5de703a889","status":"verified","terms":["Hebet"],"hint":["Hebet"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"a4c8566c7f146215","status":"verified","terms":["Isis"],"missing":["Behbeit","Hagar","Delta"],"hint":["large heap of ruins","entirely of granite"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.228","hash":"5f2c28125e37f941","status":"verified","missing":["People"],"hint":["Buffalo stones"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n227"},
+{"s":"source/met-open-access","loc":"544888","hash":"32eb778026c1b397","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544888","hash":"8def301dbfedec74","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"549511","hash":"32eb778026c1b397","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"549511","hash":"8def301dbfedec74","status":"unverifiable-by-index"}
+]}

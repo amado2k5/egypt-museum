@@ -64,7 +64,7 @@ without JavaScript.
 | **A student** | Chooses a chapter on the Ribbon | The period page: what happened, who ruled, where the capital was, what was made, what to read; then earlier or later | A century page or a ruler page, each with sources to cite and a "How to cite this page" line |
 | **A teacher** | Chooses "Teach a class" | A story opened in Gallery mode on a projector: full-screen slides, arrow keys or a clicker, bright-room contrast | The story's last slide lists its sources and a short address for pupils' own screens |
 | **A scholar** | Searches an accession number, a Wikidata id or a king's name | The object or person page, its identifiers, its sources; then the graph explorer for connections | The open data: bulk downloads, the graph API, the library with page-level citations |
-| **A traveller** | Chooses a governorate on the River | What to see there by period, with each monument's page and its place on the map | A printable list for the governorate, with links to official visitor information |
+| **A traveller** | Chooses a governorate on the River | What to see there by period, with each monument's page and its place on the map | A printable list for the governorate (`/place/<governorate>/to-see/`, D171), with a link to official visitor information |
 
 Three more doors serve everyone: **Search**, **Today in Egypt's history** (events by calendar day, built ahead of
 time for all 366 days), and **Surprise me** (a fixed list of well-illustrated pages; the browser picks one).
@@ -82,7 +82,7 @@ Seven halls and a search, named in plain words. The first two are the axes.
 | **Collection** | `/collection/` | Objects from every open collection, with "Where is it now?"; holders (the museums); plates of the *Description de l'Égypte*; 3D models |
 | **People** | `/people/` | Everyone with a record: rulers, officials, scholars, saints and patriarchs, writers, artists, musicians, film-makers, scientists, athletes |
 | **Writing** | `/writing/` | Scripts and languages; the hieroglyphic sign list; royal names; texts and papyri; the library of sources |
-| **Life** | `/life/` | Subjects: religions, the Nile and the land, daily life, work, science, law, literature, art, music, cinema, food, living culture |
+| **Life** | `/life/` | Long views: one subject through all ages, each a page and a slide show (decision D175). Subjects: religions, the Nile and the land, daily life, work, science, law, literature, art, music, cinema, food, living culture |
 | **Stories** | `/stories/` | Feature exhibits on single topics, and tours; each can be played in Gallery mode |
 | Search | `/search/` | Names of every record; full text of every page with prose |
 
@@ -146,9 +146,8 @@ columns and turns the four arrow keys into the four directions.
   on what follows.
 - **Thirty chapters.** The list is in `04-architecture.md` (the period table). It does not stop at Cleopatra: 20 of
   the 30 chapters come after her.
-- **Mosques, clinics and other small features of Wikidata's bulk imports** (about 65,000 mosque items) are not given
-  a page each. They are listed on the page of the place they stand in, by their Arabic names, and are shown on the
-  atlas. The reason: a page with only a name and a point adds weight and nothing a visitor can read. This can be
+- **The mosques of Wikidata's bulk import** (about 65,000 items) are not given a page each. They are listed on the page of
+  the place they stand in, by their Arabic names (`08-places.md`, section 12). The reason: a page with only a name and a point adds weight and nothing a visitor can read. This can be
   reversed class by class.
 - **Islamic-era records owned by islam.museum** appear here with a "Kept by islam.museum" notice and a link to the
   full record. They are copied in by a sync script and never edited here.

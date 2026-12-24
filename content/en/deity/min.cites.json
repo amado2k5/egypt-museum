@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.157","hash":"86e159a3c624ce2c","status":"verified","terms":["Greeks","Pan","Akhmim"],"missing":["Panopolis"],"hint":["Akhmim","Pan"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n156"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.40","hash":"185822b4de8a75ae","status":"verified","terms":["Min","Koptos","Red","Sea"],"hint":["Koptos to the protection of Min","Red Sea"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n39"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.40","hash":"3bc56b88949556e6","status":"verified","terms":["Petrie","Min","Koptos"],"missing":["Flinders"],"hint":["found by Petrie"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n39"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.40","hash":"3e2987491a500d81","status":"verified","hint":["shell, elephants and"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n39"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.40","hash":"91d8e73cd7d824a6","status":"verified","terms":["Nile"],"hint":["before leaving the Nile Valley"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n39"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.40","hash":"e541995b2b95f2e8","status":"verified","hint":["two","feathers"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n39"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.275","hash":"5f0d6a6c4f9ffeeb","status":"verified","missing":["Farmers"],"hint":["first fruits to Min"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n274"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.94","hash":"9e29264d225904fc","status":"verified","hint":["house of his","father Min","carried by some of his sons"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n93"}
+]}

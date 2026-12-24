@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.395","hash":"4952d34a431462e4","status":"verified","terms":["Cairo"],"missing":["Bilbeis","Syria"],"hint":["old caravan road"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n394"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.364","hash":"aee371bde907c7fa","status":"verified","missing":["1990"],"hint":["Bilbays"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.242","hash":"0dcd8fd0657e5d48","status":"verified","terms":["Amr"],"hint":["Armanusah"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.242","hash":"b184b9cbb4f5f137","status":"verified","terms":["640","Amr"],"hint":["lasted for over a month"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.242","hash":"deede18d773bd2a1","status":"verified","terms":["Armanusa","Muqawqis"],"hint":["Armanusah"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.243","hash":"6e8ba77cb30f5a92","status":"verified","terms":["1403"],"missing":["Maqrizi"],"hint":["youth full of life"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.202","hash":"351d7e4826922125","status":"verified","terms":["Saladin"],"missing":["1164","Jerusalem"],"hint":["Bilbeys","three months"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n201"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.78","hash":"0f0e78646a93f85e","status":"verified","terms":["Amalric","Copts","Muslims"],"hint":["massacred the population"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n77"}
+]}

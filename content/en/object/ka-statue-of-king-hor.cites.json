@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.95","hash":"138b68824f159dcc","status":"verified","hint":["as if in the act of walking, in a wooden shrine"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n94"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.95","hash":"744ff6546786e54b","status":"verified","missing":["Dahshur"],"hint":["near the southern brick pyramid"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n94"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.95","hash":"903b02fbfd7d79df","status":"verified","terms":["Thin"],"hint":["eyebrows, the nails of the hands and feet"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n94"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.95","hash":"a661398023904c92","status":"verified","terms":["Morgan"],"missing":["French","Jacques"],"hint":["M. de Morgan"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n94"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.95","hash":"b13c83ce61d96826","status":"verified","hint":["Above the head of the statue was fixed a wooden emblem of the KA"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n94"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.141","hash":"b13c83ce61d96826","status":"verified","hint":["wooden statue, with inlaid eyes, representing the Ka"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n140"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.141","hash":"c52af6d33bbf9553","status":"verified","terms":["Hor"],"hint":["one of the littleknown kings of Dynasty XIII"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n140"},
+{"s":"source/wikidata","loc":"Q21082769","hash":"6852a11a0e3b3d2b","status":"unverifiable-by-index"}
+]}

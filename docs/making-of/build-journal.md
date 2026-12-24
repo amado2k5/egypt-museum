@@ -428,6 +428,60 @@ After the repairs everything was run again: the 17 checks pass on the full build
 **Not done in this set.** Chapters 13 to 30. The accounts have no pictures of their own yet. A chapter page
 does not yet list the stories that belong to it.
 
+## Set 10 · The halls: stories, writing, calendar, connections (24 December 2026)
+
+**What was built.**
+
+- **Stories.** A format for feature exhibits (`docs/engineering/15-stories.md`): a page to read, and the same
+  text as a slide show for a classroom screen. A story names its places, periods, pictures and records, and those
+  pages link back to it. The first five: walk the river, the flood of the Nile, Aswan, the Rosetta Stone, and
+  Joseph, Moses and Pharaoh with the two accounts side by side and no verdict.
+- **Writing.** The royal names of the kings as Unicode text, with transliteration and an English reading; a page
+  for each sign of the first Unicode block; the list of signs.
+- **Time.** A calendar: a page for every century, year and day that has something to show, "today", the rulers in
+  order, and a way to be surprised.
+- **Connections.** Two records, and the path between them. The path does not run through a museum that holds
+  both, because that says nothing about Egypt.
+- **Life, Visit, Teach a class, the legal pages.** The legal pages were written from what the code does, line by line.
+
+**Rules made in this set.** The builder adds honorifics; a typed one is cleaned at ingest and a check finds the
+rest. A check looks for text of the Qur'an in records and prose; verses are cited by number and linked, and never
+printed. The numbers and the reasons are in decisions D79 to D118.
+
+## Set 14 · Eighteen more chapters, and the Life hall (24 December 2026)
+
+**The chapters reach today.** Chapters 13 to 30 run from the Umayyads to Egypt today. With the first twelve the
+thirty accounts hold about 37,000 words and 2,431 citation markers.
+
+**Nineteen long views** follow one subject through all ages: fields and water, food, the house, work, science,
+law, schools, languages, faiths, the dead, feasts, women, roads and trade, soldiers and war, the search for
+ancient Egypt, art, music, books, and the stage and the screen. A test holds them to the rule of the museum: at
+least half of the parts of each must be later than 641, so that no subject stops at Cleopatra.
+
+**Eleven exhibits, two tours and one walk.** New in this set: Fustat, Shajar al-Durr, the Black Death in Cairo, a
+walk along al-Mu'izz Street, the monasteries of Wadi Natrun, the press at Bulaq, the digging of the Suez Canal,
+the lighthouse of Alexandria and the tomb of Tutankhamun. The 33 stories and long views hold about 44,000 words and
+2,497 markers.
+
+**How they were checked.** Helper agents wrote each text from pages that they had opened in the library index. A
+tool looks for the words of each citation on the cited page. Then the lead agent read every new text in full, and
+read the sentences on killing, slavery, faith and modern war beside the printed page. That found three
+sentences to put right in about 300: a letter cited from the wrong book, a sentence on Nubia, and a law said more
+broadly than its page says it. One of the lead's own additions had borrowed the citation of its neighbour; it was
+moved.
+
+**What went wrong and how it was fixed.**
+
+- **Insults among the names.** A writer noticed that the Arabic description of one quarter of Cairo was an insult.
+  Wikidata can be edited by anyone, and the harvest had taken malicious "also known as" names for living people.
+  A guard now stands in the path of every record; 125 names were dropped and about 860 bracket notes cut.
+- **The tomb of Tutankhamun was 30.79 kilometres long.** The first ingest kept the number of a measure and lost its
+  unit. 1,628 records are right again, and a test reads every one.
+- **A page that no test had built.** A correction made one part of a text one word longer than a slide can hold. The
+  tests passed and the build stopped. The tests now read every real story.
+
+**Checks.** 591 tests, all pass, and the 14 checks of the data pass.
+
 ## 2026-12-24 · Set 6, second part · Chapters 13 to 26: from the Arab conquest to 1922
 
 **What was built.** Fourteen more accounts for the period pages: the Arab conquest, the Umayyads, the Abbasids, the
@@ -457,3 +511,51 @@ pages. All of them agree. One phrase was taken out, because it joined two record
 
 **What stays open.** The library has no account yet of the Denshawai affair of 1906 or of the revolution of 1919 from inside.
 The chapter on the British occupation says so. Chapters 27 to 30 wait for the documents of the twentieth century.
+
+## 24 December 2026 · Set 15 · The museum gets its voices: accounts, rulers, pictures, plates and maps
+
+This set joins the work of eight helpers and the main agent. The figures were read from the records and the test runs on
+the day of the merge.
+
+**What was built.**
+
+- **Accounts.** 707 record pages now open with an account: a short text by the museum, each sentence with its page in a
+  source. 213 are of places, 159 of people, 73 of monuments, 69 of events, 54 of subjects, 52 of states and dynasties, 31
+  of gods, 23 of peoples and groups, 22 of works and 11 of museums. The main agent read every one, and set the sentences on
+  faith, killing, slavery and politics beside their pages.
+- **Rulers.** The page of the rulers names who came before and who came after, from the pharaohs to the presidents, with
+  years from museum objects and books. The merge also brought well-known subjects that had no record: Horus, Seth, Thoth,
+  Champollion, the revolution of 1952.
+- **Plates and early pictures.** 898 plates of the *Description de l'Égypte* and other early books hang in a gallery.
+- **Maps.** Every page with a position shows where it lies in Egypt.
+- **English titles.** 288 pictures and objects came with a Dutch, French, German or Danish title. They have an English
+  one now, and the title of the source stays beside it.
+- **Where to begin.** A search for "mummies" or "Suez Canal" is answered first with a few pages that the main agent
+  chose.
+- **From here.** Each of the 27 governorates has a page that says who was born there, what was found there, and who keeps
+  it now. It is made from the records. It shows at a glance how much left its place: of 10,787 finds from Luxor in the
+  museum, the records place 34 with a keeper in Egypt. The page says that the museum's own collection leans towards
+  museums abroad that publish their lists.
+- **What nobody knows yet.** An exhibit of open questions in 16 parts: the land of Punt, the tomb of Alexander, the
+  Meroitic language, the dead of the Suez Canal. For these the old books are not enough, so nine pages and papers of 2014
+  to 2026 stand beside them. The last part tells what this museum itself does not know.
+
+**What went wrong, and what it taught.**
+
+- **Accounts without a record.** 137 accounts told of things that had no record on this branch yet. A link to nothing is a
+  broken promise, so a small script held them back until the rulers were merged. Now a check, `accounts`, asks that every
+  account has its record.
+- **48 people, and all of them early.** The hall of the people was to show "five thousand years" and showed the first 48
+  by date. Nobody had looked at the end of the row. The list is chosen by hand now.
+- **A home page wider than its screen.** In Room mode the menu was 1,869 pixels wide on a screen of 1,280. A look at the
+  page found it; no test had measured it.
+- **The object harvest had stopped too early.** The museum has 14,000 objects of the New Kingdom and fewer than 200 of the
+  Bahri Mamluks, because the harvest took one department of the Metropolitan Museum. A helper now reads the others.
+- **The wrong Pachomius.** The list of people to start with led to a bishop born in 1935 and not to the saint of the 4th
+  century. The id existed, so every check passed. Each person on the list now has a year, and the build compares it.
+- **Hidden pictures left a trace.** 233 picture files of photographs that the review had taken out still lay in the work
+  folder. A check found them before a pack could carry them to the site.
+
+**What the writers could not tell.** The library has no fair source for some subjects, and the accounts say so or were not
+written: Studio Misr, the first football clubs, the arbitration on Taba, the canal workers' deaths in numbers. The list
+is kept for the next round, beside the errors that the writers found in the records.

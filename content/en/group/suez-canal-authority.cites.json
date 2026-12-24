@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.104","hash":"169600a644b16b6d","status":"verified","terms":["President","Nasser","Mahmoud","Younis"],"hint":["code word"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-suez-canal-company-nationalisation-1956","loc":"p.1","hash":"cd685e6fd13ea82b","status":"verified","terms":["26","1956"],"hint":["هذه الهيئة","ميزائية مستقلة"],"offset":0,"leaf":"https://manshurat.org/node/38836"},
+{"s":"source/egypt-suez-canal-company-nationalisation-1956","loc":"p.2","hash":"eb9eab5a7de58437","status":"verified","hint":["الاستمرار فى أداء"],"offset":0,"leaf":"https://manshurat.org/node/38836"},
+{"s":"source/frus-1955-57v16","loc":"p.485","hash":"993cd41389227f16","status":"verified","terms":["11"],"hint":["Canal Pilots","non-Egyptian employees"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml"},
+{"s":"source/frus-1955-57v16","loc":"p.779","hash":"cbab038ead0f3bde","status":"verified","terms":["36","Sunday"],"missing":["American"],"hint":["no backlog","36"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.255","hash":"002e6510b427317c","status":"verified","hint":["local pilots","captains"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.32","hash":"b53c44770e2a504e","status":"verified","terms":["2021","20,649","6.3"],"hint":["20,649","6.3 billion"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/wikidata","loc":"Q1542301","hash":"7867e881ed88d204","status":"unverifiable-by-index"}
+]}

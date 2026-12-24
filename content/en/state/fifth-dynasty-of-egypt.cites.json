@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.210","hash":"24c4548fee33a57c","status":"verified","hint":["Son of Re","exposed to the sky"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n209"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.210","hash":"2d943f011f34d3a2","status":"verified","hint":["huge altar","tall obelisk"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n209"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.211","hash":"43ca5b037537be17","status":"verified","missing":["Beside"],"hint":["brick foundation","two ships"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n210"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.214","hash":"3f61b735d9ced285","status":"verified","terms":["Sinai"],"hint":["smiting his enemies"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n213"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.217","hash":"19d565a4f18c20f8","status":"verified","terms":["Isesi"],"hint":["single line"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n216"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.217","hash":"2076fb656f0338c6","status":"verified","hint":["low mound"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n216"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.56","hash":"5333aadb9719fe53","status":"verified","missing":["Gorab"],"hint":["Ghurab"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n55"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.58","hash":"9fc26882dcb26756","status":"verified","terms":["Ptahhotep","Saqqara"],"hint":["picture-book"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n57"}
+]}

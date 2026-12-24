@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Coptic Cairo is a small quarter of old churches inside the walls of a Roman fortress, [Babylon](/monument/babylon-fortress/). {cite:baedeker-egypt-and-the-sudan-1914 p.315 "Roman|citadel"} The fortress guarded the crossing of the Nile before Cairo existed. {cite:yeomans-islamic-cairo-2006 p.18 "Babylon|ferries"} The [Hanging Church](/monument/hanging-church/) stands above its gate. {cite:yeomans-islamic-cairo-2006 p.19 "Iron Gate|al-Muallaqa"} The round church of Saint George rests on one of its towers. {cite:baedeker-egypt-and-the-sudan-1914 p.315 "foundations|tower"} Christian tradition holds that Mary and the child Jesus, after their flight to Egypt, spent a month in the crypt of [Saints Sergius and Bacchus](/monument/saints-sergius-and-bacchus-church/). {cite:baedeker-egypt-and-the-sudan-1914 p.315 "tradition|month"} The guidebook of 1914 adds that only the crypt can be older than the Muslim conquest. {cite:baedeker-egypt-and-the-sudan-1914 p.315 "crypt|conquest"} A few steps away is the synagogue, where the Jews of Cairo showed the place in which Moses was said to have prayed. {cite:baedeker-egypt-and-the-sudan-1914 p.317 "Synagogue|Moses"} The [Coptic Museum](/holder/coptic-museum/) in the quarter dates from 1908. {cite:wikidata Q1784177}

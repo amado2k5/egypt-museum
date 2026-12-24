@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.410","hash":"1c0985ed4c1781cf","status":"verified","terms":["1875"],"missing":["Britain"],"hint":["177,000"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n409"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.104","hash":"f365e705abda914a","status":"verified","terms":["Suez","Company","Canal","Paris"],"missing":["87"],"hint":["headquarters in Paris"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-suez-canal-company-nationalisation-1956","loc":"p.1","hash":"5b20aad1359fc0d0","status":"verified","terms":["26","1956"],"hint":["ويعوض المساهمون","بباريس"],"offset":0,"leaf":"https://manshurat.org/node/38836"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.220","hash":"652a2ed110526ddf","status":"verified","terms":["French","Said"],"hint":["formed in 1858","popular subscription"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.220","hash":"f6bb29d89672df12","status":"verified","terms":["1880","2,026","1955","14,666"],"hint":["2026","14,666"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/milner-england-in-egypt-1892","loc":"p.454","hash":"25c023f42224ef8d","status":"verified","hint":["virtually a French colony","doubtful"],"offset":0,"leaf":"https://archive.org/details/englandinegypt03milngoog/page/n453"},
+{"s":"source/wikidata","loc":"Q959814","hash":"ee6bebc0c0e37f40","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q959814","hash":"f365e705abda914a","status":"unverifiable-by-index"}
+]}

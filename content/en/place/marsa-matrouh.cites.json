@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.231","hash":"66b520ce63cc3668","status":"verified","missing":["1914","Alexandria"],"hint":["seaport"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n230"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.404","hash":"15ce26ac277ce30b","status":"verified","terms":["Paraetonium"],"hint":["Graeco-Roman"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n403"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.404","hash":"4123ad75f3f58a14","status":"verified","terms":["Roman"],"hint":["grain-tithes"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n403"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.404","hash":"7385f07fbd294954","status":"verified","terms":["Marsa","Matrouh","Alexandria","Tobruk"],"hint":["one good haven"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n403"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.49","hash":"21139c5bc8ebb53a","status":"verified","hint":["Paraetonium","Prefect"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n48"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.156","hash":"3b2fd7bc4cdc5911","status":"verified","terms":["Desert","Matrouh"],"missing":["Bedouin"],"hint":["summer tourist town"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.28","hash":"c11167dec900e9c8","status":"verified","terms":["Matruh"],"hint":["Matruh"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.167","hash":"14e10fc07076ed12","status":"verified","terms":["Alexander","Amun","Siwa"],"hint":["Mersa Matruh"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n166"}
+]}

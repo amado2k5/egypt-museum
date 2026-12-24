@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/frankfort-the-birth-of-civilization-in-the-near-east","loc":"","hash":"4bfc6133520854cb","status":"verified","hint":["The battle scene and the hunting scene","without parallels"],"leaf":"https://www.gutenberg.org/ebooks/56571"},
+{"s":"source/frankfort-the-birth-of-civilization-in-the-near-east","loc":"","hash":"a3b6fbf9bf832a40","status":"verified","terms":["Erech","Mesopotamia"],"hint":["granite stela from Erech"],"leaf":"https://www.gutenberg.org/ebooks/56571"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.244","hash":"5a9688fd5046de19","status":"verified","missing":["Mesopotamia"],"hint":["Gebel-el-Arak knife-handle","Sumerian"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n243"},
+{"s":"source/petrie-ancient-egypt","loc":"v.4 p.39","hash":"f91a143515b25e15","status":"verified","terms":["Gebel","Arak","Nag","Hammadi"],"hint":["stated to have been found","opposite Nag Hamadi, purchased by"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34009/page/n38"},
+{"s":"source/petrie-ancient-egypt","loc":"v.4 p.41","hash":"469776cdcf75fe4d","status":"verified","missing":["Men"],"hint":["The lower three ships are of the papyrus boat type"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34009/page/n40"},
+{"s":"source/petrie-ancient-egypt","loc":"v.4 p.41","hash":"5d787195c4f590de","status":"verified","hint":["heroic figure in a long robe","two enormous massive lions"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34009/page/n40"},
+{"s":"source/petrie-ancient-egypt","loc":"v.4 p.43","hash":"54d8d5c467b1e0c0","status":"verified","terms":["Elam"],"missing":["Iran"],"hint":["inspired by Elam and the Tigris"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34009/page/n42"}
+]}

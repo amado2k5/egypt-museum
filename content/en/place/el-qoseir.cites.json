@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.655","hash":"238c3971f1428a5f","status":"verified","hint":["coral","reefs"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n654"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.655","hash":"266b45e17fbe3cc7","status":"verified","missing":["1914","1,600"],"hint":["wooden","mosques"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n654"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.655","hash":"a70a769a7c9a6b45","status":"verified","terms":["White","Harbour"],"missing":["Ptolemies"],"hint":["White","Ptolemaic"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n654"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.56","hash":"e1fbf63123d0c74e","status":"verified","terms":["Golden","Triangle"],"hint":["Golden Triangle","Qusayr"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.133","hash":"5fb4d976d1e282d7","status":"verified","terms":["Qoseir","Red","Sea","Nile","Qena"],"missing":["Governorate"],"hint":["Kosseir","Keneh"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n132"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.133","hash":"d5ac8643e555fc08","status":"verified","terms":["Jeddah"],"missing":["Arabia","Yanbu"],"hint":["corn","Jeddah"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n132"},
+{"s":"source/uk-command-paper-egypt-no-1-1920","loc":"p.33","hash":"4a528eab4e7974ae","status":"verified","missing":["1920"],"hint":["crayfish","canning"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-1914-1919/1920-023840_01-140.pdf"}
+]}

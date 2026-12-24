@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Manfalut is a market town on the west bank of the Nile north of [Asyut](/place/asyut/). {cite:baedeker-egypt-and-the-sudan-1914 p.471 "bank|river"} Since the end of the 18th century the Nile has eaten into the ground on which it stands. {cite:baedeker-egypt-and-the-sudan-1914 p.472 "encroachments|18th"} In 1914 it had 14,482 people and was the seat of a Coptic bishop. {cite:baedeker-egypt-and-the-sudan-1914 p.456 "14,482|bishop"} Its market was on Saturday. {cite:baedeker-egypt-and-the-sudan-1914 p.457 "market|frequented"} It had a sugar mill, and people made araki, a brandy from dates, mostly for the Copts of the place. {cite:baedeker-egypt-and-the-sudan-1914 p.457 "sugar|brandy"} At [Beni Adi](/place/bani-adi/) nearby [Muhammad Ali](/person/muhammad-ali/) gathered his army in 1820. {cite:baedeker-egypt-and-the-sudan-1914 p.457 "army|united"} The writer [Mustafa Lutfi al-Manfaluti](/person/mustafa-lutfi-al-manfaluti/), born here in 1876, came from a family that had produced judges for some two hundred years. {cite:alam-zirikli v.1 p.238 "الوجه القبلي"} [Pope Shenouda III](/person/pope-shenouda-iii-of-alexandria/), later head of the Coptic church, was born here in 1923. {cite:wikidata Q87455}

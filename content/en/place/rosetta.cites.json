@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"274b7813b250730e","status":"verified","terms":["Rosetta","Ages"],"hint":["commercial prosperity"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"325e88171e566667","status":"verified","terms":["Rosetta","Nile"],"hint":["Rosetta arm"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"a0dc9d85b745407a","status":"verified","terms":["Arabic","Coptic"],"missing":["Rashid"],"hint":["a Coptic name"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"cd9569df406701c4","status":"verified","terms":["Canal"],"missing":["Mahmudiyya","Alexandria"],"hint":["Canal"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.233","hash":"274b7813b250730e","status":"verified","terms":["Rosetta"],"missing":["Ages"],"hint":["antique marble"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n232"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.233","hash":"98d4eab7e30433a5","status":"verified","terms":["Fort","Julien"],"missing":["French","1799"],"hint":["Rosetta Stone","Fort St. Julien"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n232"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.394","hash":"75586a436fbc2d34","status":"verified","terms":["Kuzman","Arab"],"missing":["640"],"hint":["Kuzman","governor of Rosetta"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n393"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.115","hash":"98d4eab7e30433a5","status":"verified","terms":["French","1799","Fort","Julien"],"hint":["three versions"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n114"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.115","hash":"ce7ba33bd9c0460e","status":"verified","hint":["Bouchard"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n114"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.285","hash":"0b61d4d002edd763","status":"verified","terms":["1807","British","Alexandria","Rosetta"],"hint":["Fraser","Rosetta"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n284"},
+{"s":"source/wikidata","loc":"Q243699","hash":"aade4cce539b2249","status":"unverifiable-by-index"}
+]}

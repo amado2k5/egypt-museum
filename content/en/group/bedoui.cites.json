@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.63","hash":"a2dadbe839f00fea","status":"verified","terms":["1907","537,631"],"missing":["635,012","Bedouin"],"hint":["537,631"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n62"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.156","hash":"17ff574e1b8cd0f3","status":"verified","missing":["Bedouin"],"hint":["historically"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.156","hash":"6d35e5dea6b23a8c","status":"verified","terms":["Marsa","Matruh","Saudi","Arabia","Libyan"],"hint":["smuggling","hotel"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.74","hash":"4972865bb01363d3","status":"verified","terms":["Clothes"],"hint":["left exposed"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n73"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.74","hash":"53b3d62319b991d8","status":"verified","hint":["nearest male"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n73"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.75","hash":"533558e0a666cec2","status":"verified","hint":["few pastoral","every few months"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n74"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.77","hash":"533558e0a666cec2","status":"verified","hint":["ten to fifteen"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n76"},
+{"s":"source/wikidata","loc":"Q180688","hash":"17ff574e1b8cd0f3","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.661","hash":"7562c6ec91122fef","status":"verified","terms":["632"],"missing":["1914"],"hint":["632 inhab"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n660"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.661","hash":"75b4b8a8337e171f","status":"verified","terms":["Farafra","Desert","Bahariya","Dakhla"],"hint":["632 inhab","station on the route"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n660"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.59","hash":"3e83fd8921d25c52","status":"verified","terms":["60","70"],"missing":["1880"],"hint":["70 male inhabitants","stronghold"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n58"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.59","hash":"7f4bcbbb0628c52c","status":"verified","hint":["land of kine"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n58"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.59","hash":"e4793e8aea1b5e7d","status":"verified","terms":["Farafra"],"missing":["Bahariya"],"hint":["quality of its olives"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n58"},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.148","hash":"718d34cd02a05c2f","status":"verified","missing":["Farfarun","Christian","Copts"],"hint":["الفرفرون","القبط النصارى"],"offset":0},
+{"s":"source/wilkinson-topography-of-thebes-and-general-view-of-egypt-1835","loc":"p.413","hash":"f5cdcad6a6dd9a7c","status":"verified","missing":["1835"],"hint":["invaded Farafreh"],"offset":0,"leaf":"https://archive.org/details/topographythebe02wilkgoog/page/n412"}
+]}

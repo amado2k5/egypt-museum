@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.228","hash":"1a474c484589cd21","status":"verified","terms":["381","Alexandria"],"hint":["May 381"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n227"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.228","hash":"75476c9c4cffe9cf","status":"verified","missing":["Nicaea","Holy","Spirit"],"hint":["Nicene Creed"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n227"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.228","hash":"b4d92f558a7b6b0b","status":"verified","terms":["Poor"],"missing":["People"],"hint":["surnamed","worldly possessions"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n227"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.229","hash":"057125fb2ea163cb","status":"verified","terms":["Alexandria"],"hint":["Alexandria was generally reckoned the first"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n228"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.230","hash":"2d9536a113261e2b","status":"verified","terms":["Rome","Constantinople","Alexandria"],"hint":["third rank"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n229"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.230","hash":"9e72d87f5eabb8e4","status":"verified","hint":["out-voted"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n229"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.15","hash":"75476c9c4cffe9cf","status":"verified","terms":["Nicaea","Holy","Spirit"],"hint":["Holy Spirit"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n14"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.15","hash":"e601c36675bfd429","status":"verified","terms":["Alexandria"],"hint":["riots in the city"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n14"}
+]}

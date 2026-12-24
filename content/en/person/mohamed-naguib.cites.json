@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"2cd6282ebb9aed14","status":"verified","terms":["Mohamed","Naguib","18","1953"],"missing":["General"],"hint":["declared a republic","first president"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"3065ddafe665595e","status":"verified","terms":["1954"],"hint":["popular outcry","reinstated"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"87c49362866430ea","status":"verified","hint":["one vote"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.102","hash":"caffafa3e4dc120c","status":"verified","terms":["Nasser"],"missing":["American"],"hint":["doubtful that he had any connection"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.98","hash":"98e071f195520933","status":"verified","terms":["Free","Officers","1952","1948"],"hint":["popular hero of the 1948"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1952-54v09p2","loc":"p.2223","hash":"7b62a539690f3855","status":"verified","terms":["Young"],"missing":["Nasser"],"hint":["young cavalry officers","reinstatement"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.2316","hash":"518da05d42690cbf","status":"verified","hint":["all his functions","overthrow regime"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/wikidata","loc":"Q104392","hash":"5747128c59f1b98d","status":"unverifiable-by-index"}
+]}

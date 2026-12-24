@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.272","hash":"58cbd433fd8431bc","status":"verified","terms":["Merneptah"],"missing":["Hittites"],"hint":["grain in ships","Kheta"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n271"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.65","hash":"71602109fccb322f","status":"verified","missing":["1200","1150","Mediterranean"],"hint":["Not one stood","Carchemish"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n64"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.650","hash":"ebbca1922bbcce8f","status":"verified","hint":["Knowing nothing","language"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n649"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.651","hash":"b4519195c3aa804c","status":"verified","hint":["ox-carts","fleet"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n650"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.652","hash":"ddffa9528fc2770d","status":"verified","missing":["Medinet","Habu"],"hint":["naval battle","ox-carts"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n651"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.672","hash":"1bc484612c555ad6","status":"verified","hint":["workmen","throw down their work"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n671"},
+{"s":"source/wikidata","loc":"Q1059758","hash":"71602109fccb322f","status":"unverifiable-by-index"}
+]}

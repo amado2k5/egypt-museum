@@ -49,6 +49,15 @@ class Markers(unittest.TestCase):
                 self.assertEqual(m.get('hint'), w.get('hint'), case['name'])
 
 
+class Quran(unittest.TestCase):
+    def test_a_verse_is_cited_by_numbers_that_exist(self):
+        self.assertEqual(citelib.quran_ref('12:21'), {'sura': 12, 'first': 21, 'last': 21, 'url': 'https://islam.museum/en/words/quran/12/#v21'})
+        self.assertEqual(citelib.quran_ref('28:7-13')['last'], 13)
+        self.assertNotIn('error', citelib.quran_ref('12:111'))
+        for bad in ('12:112', '115:1', '0:1', '12:0', '12:30-21', 'Yusuf 21', ''):
+            self.assertIn('error', citelib.quran_ref(bad), bad)
+
+
 class Terms(unittest.TestCase):
     def test_names_and_numbers(self):
         cases = [

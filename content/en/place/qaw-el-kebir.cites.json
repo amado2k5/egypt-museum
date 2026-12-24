@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.476","hash":"3cff517b7a5a0ce2","status":"verified","missing":["Greeks","Antaeus"],"hint":["habit of wrestling"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n475"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.476","hash":"be1e8b43b77df76b","status":"verified","terms":["Greek","Antaeopolis"],"missing":["Qaw","Kebir","Asyut"],"hint":["Roman period","capital"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n475"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.238","hash":"95136db3fc2c46ed","status":"verified","terms":["1821","Nile"],"hint":["1821","palm-capitals"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n237"},
+{"s":"source/fitzwilliam-museum","loc":"52247","hash":"6e4d8dc034d8408e","status":"unverifiable-by-index"},
+{"s":"source/fitzwilliam-museum","loc":"52299","hash":"6e4d8dc034d8408e","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.18","hash":"2f8c4b5b1606abc6","status":"verified","terms":["School"],"missing":["British","1920"],"hint":["1924 I went out to settle at Qau"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n17"},
+{"s":"source/petrie-ancient-egypt","loc":"v.8 p.58","hash":"6a16de7efce93fd1","status":"verified","terms":["British","School","50","Constantius"],"missing":["1920"],"hint":["ivory worker's shop","50 solidi"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34013/page/n57"},
+{"s":"source/petrie-ancient-egypt","loc":"v.8 p.58","hash":"821c936045dfaa41","status":"verified","terms":["Gospel","John","Coptic"],"hint":["gospel of St. John"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34013/page/n57"}
+]}

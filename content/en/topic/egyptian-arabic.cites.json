@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.597","hash":"24e340a454bf1bb8","status":"verified","missing":["1700"],"hint":["colloquial","common soldiers"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.597","hash":"4e32860a826f44c2","status":"verified","terms":["Arabic"],"hint":["weak style","heavy dependence"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/islam-museum","loc":"concept/lahjat-misr","hash":"7fd6e90d54f873af","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"concept/lahjat-misr","hash":"d1cb0b6907badd4a","status":"unverifiable-by-index"},
+{"s":"source/muqaddima-ibn-khaldun","loc":"v.3 p.191","hash":"312354d2b0788d3b","status":"verified","missing":["Arabic"],"hint":["لغة أخرى قائمة بنفسها","تختلف باختلاف الأمصار"],"offset":0,"leaf":"https://archive.org/details/7.0_20230906/page/n190"}
+]}

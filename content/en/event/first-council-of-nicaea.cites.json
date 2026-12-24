@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.166","hash":"420b2613c650d2b5","status":"verified","terms":["Athanasius"],"hint":["Athanasius","next ten years"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n165"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.166","hash":"804a3b9ec01b7193","status":"verified","missing":["Paphnutius"],"hint":["celibacy","monk"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n165"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.280","hash":"dd54393646308aca","status":"verified","terms":["Constantine"],"hint":["Alexander bishop of Alexandria","useless"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n279"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.281","hash":"8a5eeb4ebb7f9693","status":"verified","terms":["325","Asia","Minor"],"missing":["Nicaea","Alexandria"],"hint":["two hundred and fifty bishops"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n280"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.281","hash":"c3e435cfeac9325f","status":"verified","terms":["Arius"],"hint":["of one substance with God","banished"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n280"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.281","hash":"dd54393646308aca","status":"verified","terms":["Constantine"],"hint":["wise letter"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n280"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.15","hash":"c186a47f67707f1e","status":"verified","terms":["Arius","Christ","Son","Father"],"hint":["Arius","born in"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n14"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.145","hash":"0228e8f3245fc6c4","status":"verified","hint":["extremely doubtful"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n144"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.146","hash":"6126057570f91dc0","status":"verified","terms":["Dimiana"],"missing":["Copts"],"hint":["forty nuns"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n145"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.146","hash":"db43d913b00877c6","status":"verified","terms":["Catherine","Cairo","Dimiana"],"hint":["they are content"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n145"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.42","hash":"fd9537e6ae5d7eea","status":"verified","hint":["skull and"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n41"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.44","hash":"f7b5c3bd9dc3a0d6","status":"verified","terms":["Sinai","Mount","Catherine"],"hint":["carried by angels"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n43"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.44","hash":"fa15fd0d0cbf2842","status":"verified","terms":["Catherine","Alexandria"],"hint":["dedicated"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n43"},
+{"s":"source/norden-travels-in-egypt-and-nubia-1757","loc":"v.1 p.60","hash":"d986a158b512e14d","status":"verified","terms":["Alexandria"],"missing":["18"],"hint":["CATHARINE","column"],"offset":0,"leaf":"https://archive.org/details/travelsinegyptnu01nord/page/n59"}
+]}

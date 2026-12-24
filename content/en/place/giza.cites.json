@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.284","hash":"f8ef66f6aa08b467","status":"verified","terms":["16,500"],"missing":["1914"],"hint":["Zoological","Agriculture"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n283"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.152","hash":"459521d922256d01","status":"verified","terms":["Giza","Nile","Island"],"missing":["Roda"],"hint":["Giza","Pyramids"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.152","hash":"f99b0ffddf4fadf5","status":"verified","terms":["Giza","Cairo","University"],"hint":["University","Giza"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.152","hash":"fe68168f20edf58e","status":"verified","terms":["1986","1.6"],"hint":["University","Giza"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.347","hash":"90efc23af28c693f","status":"verified","terms":["Giza","Sunday"],"missing":["15"],"hint":["Sunday","market"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.347","hash":"af63aec15dedee29","status":"verified","terms":["Hamdan"],"missing":["Muslim"],"hint":["Hamdan","Gizah"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.348","hash":"b7f18cfacef31fca","status":"verified","terms":["Umar","642"],"missing":["Khattab","643"],"hint":["fortification","water"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.109","hash":"accaa959faab4dad","status":"verified","terms":["1905","64,711","177,587"],"hint":["64,711","177,587"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"}
+]}

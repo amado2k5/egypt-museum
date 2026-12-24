@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1247","hash":"fe5b887b4b3d86e3","status":"verified","missing":["Aziz","Palace"],"hint":["أكبر","الغربي"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1246"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1248","hash":"2f03a94c74f6cc4e","status":"verified","hint":["ثلاثون فرسا","الفضة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1247"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1248","hash":"a08d85de92873dd2","status":"verified","missing":["8,000"],"hint":["ثمانية آلاف","جارية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1247"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2042","hash":"ef7258827472aa35","status":"verified","missing":["Maqrizi"],"hint":["المشارقة","الصحيح"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2041"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2338","hash":"456b92809ce23c3b","status":"verified","missing":["Qalawun"],"hint":["قاعة ست الملك","المارستان"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2337"},
+{"s":"source/nujum-zahira","loc":"v.5 p.187","hash":"b5ec2a564b58269e","status":"verified","missing":["Sabi"],"hint":["الصابئ","بالقتل"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.5 p.194","hash":"7fd68232219f35c8","status":"verified","hint":["دواس","فاقتلوه"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.5 p.197","hash":"2ca4b1e35b6a1d1f","status":"verified","missing":["Sitt","Mulk","Fatimid","Hakim"],"hint":["الدولة","أربع سنين"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.5 p.250","hash":"3553ad4ef826775a","status":"verified","missing":["Zahir"],"hint":["الجند","الظاهر"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

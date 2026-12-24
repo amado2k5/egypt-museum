@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/barton-archaeology-and-the-bible","loc":"","hash":"0c245b6e4d40ee92","status":"verified","hint":["bottom of the box","king of Sardinia"],"leaf":"https://www.gutenberg.org/ebooks/43070"},
+{"s":"source/ebers-richard-lepsius-a-biography","loc":"","hash":"aa763c2eadcc1cfc","status":"verified","terms":["Lepsius"],"missing":["1836","Richard"],"hint":["instead of several weeks","more than three months"],"leaf":"https://www.gutenberg.org/ebooks/74815"},
+{"s":"source/ebers-richard-lepsius-a-biography","loc":"","hash":"b7ba18d4d2620f9d","status":"verified","terms":["Turin","Italy"],"hint":["one of the largest and richest in the world"],"leaf":"https://www.gutenberg.org/ebooks/74815"},
+{"s":"source/moret-kings-and-gods-of-egypt-1912","loc":"p.320","hash":"cf8e199128bafce4","status":"verified","terms":["Champollion","1824"],"hint":["Turin","test and improve his system"],"offset":0,"leaf":"https://archive.org/details/kingsgodsofegypt00more/page/n319"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.71","hash":"b296b1a03bc705bd","status":"verified","terms":["Kha","Deir","Medina","Turin"],"hint":["Kha head of the workmen"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n70"},
+{"s":"source/wikidata","loc":"Q19877","hash":"cd47704d70a78563","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q3517517","hash":"da2008062de23ba5","status":"unverifiable-by-index"}
+]}

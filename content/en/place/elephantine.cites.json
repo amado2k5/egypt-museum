@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.632","hash":"65074a883b13b290","status":"verified","terms":["Nubia"],"missing":["Caravans"],"hint":["caravan-routes leading to Nubia"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n631"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.632","hash":"6a5de6173a745202","status":"verified","terms":["Elephantine","Nile","Aswan"],"hint":["Elephant Land","cataracts"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n631"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.635","hash":"3ea7e3b3f8c44c92","status":"verified","terms":["1870"],"hint":["restored to use in 1870"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n634"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.635","hash":"6c4b92ed84d6d9d9","status":"verified","terms":["Strabo"],"hint":["higher are the taxes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n634"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.635","hash":"f80bbc7442ffcfe2","status":"verified","terms":["Nubian"],"missing":["1914"],"hint":["speak Nubian"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n634"},
+{"s":"source/barton-archaeology-and-the-bible","loc":"","hash":"58011c4db2a8b40c","status":"verified","terms":["1895"],"hint":["Numerous papyri found since 1895"],"leaf":"https://www.gutenberg.org/ebooks/43070"},
+{"s":"source/barton-archaeology-and-the-bible","loc":"","hash":"e38316b687c1112f","status":"verified","hint":["cedar wood","destroyed it to the ground"],"leaf":"https://www.gutenberg.org/ebooks/43070"}
+]}

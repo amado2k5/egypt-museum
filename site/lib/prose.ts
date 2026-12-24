@@ -1,8 +1,12 @@
 // Prose: Markdown with citation markers. A marker `{cite:<source-slug> <locator>}` becomes a numbered note that
 // points to the list of sources at the end of the page.
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { date } from './dates.ts';
+import { honorify, newHonState } from './honorific.ts';
 import { esc, raw, type Raw, markScripts } from './html.ts';
+import { partAt } from './source-parts.ts';
 import { t } from './strings.ts';
 import type { Src } from '../../tools/ingest/lib/types.ts';
 
@@ -18,6 +22,8 @@ const CITE = /\s*\{cite:([a-z0-9-]+)(?:\s+([^}]*))?\}/g;
 /** The sources of one page, in the order they are first used. */
 export class Notes {
   readonly list: Src[] = [];
+  /** The honorifics that the page has shown: a name takes its formula once on a page (site/lib/honorific.ts). */
+  readonly hon = newHonState();
   private index = new Map<string, number>();
 
   /** Returns the number (from 1) of a source, adding it when it is new. */
@@ -82,17 +88,61 @@ export function locWords(loc: string): string {
   return [m[1] ? `volume ${m[1]}` : '', m[2] ? `page ${m[2]} of the scan` : ''].filter(Boolean).join(', ');
 }
 
+const ROOT = resolve(import.meta.dirname, '..', '..');
+type Suras = { reader: string; suras: { n: number; name: string; verses: number }[] };
+let suras: Suras | undefined;
+
+/**
+ * A citation of the Qur'an: `{cite:quran 12:21}` or `{cite:quran 12:21-29}`. The museum prints no verse; the
+ * note names the sura and the verses and links to the verse in the reader of islam.museum. The numbers are
+ * tested against the table of the suras (schema/quran-suras.json), so a verse that does not exist stops the build.
+ */
+export function quranRef(locator: string): { loc: string; url: string } {
+  suras ??= JSON.parse(readFileSync(join(ROOT, 'schema', 'quran-suras.json'), 'utf8')) as Suras;
+  const m = /^(\d{1,3}):(\d{1,3})(?:-(\d{1,3}))?$/.exec(locator.trim());
+  if (!m) throw new Error(`A citation of the Qur'an is "{cite:quran <sura>:<verse>}" or "{cite:quran <sura>:<verse>-<verse>}", not "${locator}"`);
+  const sura = suras.suras[Number(m[1]) - 1];
+  const from = Number(m[2]);
+  const to = m[3] ? Number(m[3]) : from;
+  if (!sura) throw new Error(`The Qur'an has no sura ${m[1]} (in "{cite:quran ${locator}}")`);
+  if (from < 1 || to < from || to > sura.verses) throw new Error(`Sura ${sura.n} of the Qur'an has ${sura.verses} verses (in "{cite:quran ${locator}}")`);
+  return {
+    loc: `sura ${sura.n} (${sura.name}), ${to === from ? `verse ${from}` : `verses ${from} to ${to}`}`,
+    url: suras.reader.replace('{sura}', String(sura.n)).replace('{verse}', String(from)),
+  };
+}
+
 function withCites(html: string, notes: Notes, leaves?: Leaves): string {
   return html.replace(CITE, (_m, slug: string, loc?: string) => {
     // The words in quotation marks are a hint for the citation checker, not a part of the locator. In prose the
     // markers arrive after Markdown has escaped the text, so a quotation mark is `&quot;` there.
     const locator = loc?.replace(/(?:"|&quot;).*?(?:"|&quot;)/g, '').trim();
+    if (slug === 'quran') return notes.mark({ id: 'source/quran', ...quranRef(locator ?? '') }).s;
     const leaf = leaves?.get(`source/${slug}|${locator ?? ''}`)
       ?? (slug === 'wikidata' && /^Q\d+$/.test(locator ?? '') ? `https://www.wikidata.org/wiki/${locator}` : undefined);
+    const at = /^v\.(\S+)\s+p\.(\d+)$/.exec(locator ?? '');
+    const part = at ? partAt(`source/${slug}`, at[1], Number(at[2])) : undefined;
+    if (part) return notes.mark({ ...part, ...(part.url || leaf ? { url: part.url ?? leaf } : {}) }).s;
     // Only a marker of prose is reworded: the locator of a record can be a printed page, and stays as it is.
     // The text of an e-book has no pages: the note says so, because its address opens the book and not a passage.
     const words = locator ? locWords(locator) : leaf?.startsWith('https://www.gutenberg.org/') ? t('rec.note.ebook') : '';
     return notes.mark({ id: `source/${slug}`, ...(words ? { loc: words } : {}), ...(leaf ? { url: leaf } : {}) }).s;
+  });
+}
+
+/**
+ * Gives each heading of a text an anchor made from its words, so that a link or a search result can lead to it.
+ * `a-` stands before the words: no other part of a page has an id that begins so. A second heading with the same
+ * words gets a number.
+ */
+export function anchorHeadings(html: string): string {
+  const seen = new Map<string, number>();
+  return html.replace(/<h([2-6])>([\s\S]*?)<\/h\1>/g, (_m, n: string, inner: string) => {
+    const words = inner.replace(/<sup class="cite">[\s\S]*?<\/sup>/g, '').replace(/<[^>]*>|&[#a-z0-9]+;/gi, '').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '') || 'part';
+    const k = (seen.get(words) ?? 0) + 1;
+    seen.set(words, k);
+    return `<h${n} id="a-${words}${k > 1 ? `-${k}` : ''}">${inner}</h${n}>`;
   });
 }
 
@@ -106,7 +156,7 @@ export function prose(text: string, notes: Notes, down = 0, leaves?: Leaves): Ra
   if (down > 0) {
     html = html.replace(/<(\/?)h([1-6])>/g, (_m, slash: string, n: string) => `<${slash}h${Math.min(6, Number(n) + down)}>`);
   }
-  return raw(withCites(html, notes, leaves));
+  return raw(honorify(withCites(html, notes, leaves), notes.hon));
 }
 
 type Day = { y: number; m: number; d: number; p: 'day' };
@@ -123,10 +173,12 @@ function dayOf(s: string | undefined): Day | null {
  * Splits a prose file into its front part and its text. The front part stands between two lines of `---` and
  * holds `by:` (the writer; for a model, the name of the model) and `written:` (the day, as 2026-12-24). A prose
  * file of a record must have both: the museum says on the page who wrote each text (kickoff prompt, section 4).
+ * `more` names the other lines that this kind of file may have (a story has a title, a kind and a line); their
+ * values come back in `fields`.
  * When another model changes the text later, a line `revised:` names it with its day ("Claude Opus 5.6,
  * 2026-12-24"); there can be more than one such line.
  */
-export function splitFront(text: string, file: string): { front: Written; body: string } {
+export function splitFront(text: string, file: string, more: readonly string[] = []): { front: Written; body: string; fields: Map<string, string> } {
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!m) throw new Error(`${file}: the prose needs a front part between two lines of --- with "by:" and "written:"`);
   const fields = new Map<string, string>();
@@ -147,28 +199,30 @@ export function splitFront(text: string, file: string): { front: Written; body: 
   const day = dayOf(fields.get('written'));
   if (!by) throw new Error(`${file}: the front part does not say who wrote the text ("by:")`);
   if (!day) throw new Error(`${file}: the front part needs "written:" with a day such as 2026-12-24`);
-  for (const k of fields.keys()) if (k !== 'by' && k !== 'written') throw new Error(`${file}: the front part has an unknown line "${k}:"`);
-  return { front: { by, written: day, ...(revised.length ? { revised } : {}) }, body: text.slice(m[0].length) };
+  for (const k of fields.keys()) if (k !== 'by' && k !== 'written' && !more.includes(k)) throw new Error(`${file}: the front part has an unknown line "${k}:"`);
+  return { front: { by, written: day, ...(revised.length ? { revised } : {}) }, body: text.slice(m[0].length), fields };
 }
 
 /**
  * The section "The account" of a page, from the text of a prose file of a record: the heading, the prose, and
  * the line that says who wrote it and when. Every page that shows an account uses this function, so no page can
- * show the front part as text or leave the line out.
+ * show the front part as text or leave the line out. `take` gets the HTML of the text alone, for the text search.
  */
-export function accountSection(text: string, file: string, notes: Notes, cites: string | null = null): Raw {
+export function accountSection(text: string, file: string, notes: Notes, cites: string | null = null, take?: (html: string) => void): Raw {
   const { front, body } = splitFront(text, file);
   const leaves = leavesOf(cites);
   const who = [t('rec.written', front.by, date(front.written)),
     ...(front.revised ?? []).map((r) => t('rec.revised', r.by, date(r.on))), t('rec.written.check')].join(' ');
+  const html = anchorHeadings(prose(body, notes, 1, leaves).s);
+  take?.(html);
   const line = `<p class="written">${esc(who)} <a href="/about/method/">${esc(t('rec.written.how'))}</a>.</p>`;
-  return raw(`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${esc(t('rec.account'))}</h2>${prose(body, notes, 1, leaves).s}${line}</section>`);
+  return raw(`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${esc(t('rec.account'))}</h2>${html}${line}</section>`);
 }
 
 /** Plain text with citation markers (a summary copied from islam.museum) to paragraphs. */
 export function plain(text: string, notes: Notes): Raw {
   const paras = text.split(/\n{1,}/).map((p) => p.trim()).filter(Boolean);
-  return raw(paras.map((p) => `<p>${withCites(markText(esc(p)), notes)}</p>`).join('\n'));
+  return raw(paras.map((p) => `<p>${honorify(withCites(markText(esc(p)), notes), notes.hon)}</p>`).join('\n'));
 }
 
 /** The text without citation markers, for descriptions and search. */

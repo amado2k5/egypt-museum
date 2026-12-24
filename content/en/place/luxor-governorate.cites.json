@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.504","hash":"05b560eec4011458","status":"verified","terms":["Thebes"],"hint":["Weset","West"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n503"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.504","hash":"e9a2687325793fdb","status":"verified","terms":["Weset"],"hint":["Weset","West"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n503"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.614","hash":"a86daa2e79db0d59","status":"verified","terms":["1906","120","Nile","Esna"],"missing":["1909"],"hint":["120","irrigation"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n613"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.614","hash":"fb1f3432d832c818","status":"verified","terms":["Qena"],"hint":["Keneh","province"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n613"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.28","hash":"e81be9a6e1dca8f8","status":"verified","terms":["26"],"missing":["1991","Luxor"],"hint":["GOVERNORATES","Qina"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q30797","hash":"05614f1e4eb1c7be","status":"unverifiable-by-index"}
+]}

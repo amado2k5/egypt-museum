@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.140","hash":"3837afb35b8a6c15","status":"verified","hint":["weigh it in the","lighter"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n139"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.37","hash":"6e1907504947497f","status":"verified","hint":["jackal","prowling about in the dusk"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n36"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.55","hash":"00650bbc5e797ada","status":"verified","terms":["Osiris","Anubis"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n54"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.56","hash":"8539b5d6a3300363","status":"verified","hint":["bandages","all that the later Egyptians performed"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n55"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.74","hash":"f480a1322a3178c9","status":"verified","terms":["Lucian","Greece"],"hint":["Lucian","howling dog"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n73"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.255","hash":"13bf4e0ebd174513","status":"verified","terms":["Greeks","Isis"],"missing":["Rome"],"hint":["mistaken by the Greeks for a dog"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n254"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.256","hash":"1d366eca12890c44","status":"verified","terms":["Anubis"],"hint":["embalmment","Hall of Judgment"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n255"}
+]}

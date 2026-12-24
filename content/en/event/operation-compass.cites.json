@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"0f576987fd58c667","status":"verified","missing":["Italy","Germany"],"hint":["severed relations"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"21917966438d0068","status":"verified","terms":["1940"],"missing":["Sidi","Barrani"],"hint":["Italians","repelled"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"233bd137f871eaa1","status":"verified","terms":["German","Afrika","Korps"],"hint":["late 1941"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.342","hash":"2f97d879bc02ffb4","status":"verified","terms":["British"],"hint":["guard duty","reluctant"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q696018","hash":"0429a2051e67f86a","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q696018","hash":"21917966438d0068","status":"unverifiable-by-index"}
+]}

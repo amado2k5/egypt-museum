@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/islam-museum","loc":"concept/keel-arch","hash":"4903cd83a18c77e7","status":"unverifiable-by-index"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2053","hash":"3f808075ef5341ff","status":"verified","missing":["Salih","Tala"],"hint":["باب القاهرة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2052"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.62","hash":"ce73e7d680af4602","status":"verified","terms":["Azhar"],"hint":["Fatimid innovation","round arches"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n61"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.63","hash":"7666e68c13483d45","status":"verified","missing":["Ottomans"],"hint":["Ottoman conquest"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n62"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.72","hash":"8b1766de114af793","status":"verified","terms":["Ali"],"missing":["Muhammad"],"hint":["sunrise","repeating the name of Ali"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n71"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.76","hash":"558df0c6e9f6e7b7","status":"verified","hint":["five keel-arches","antique Corinthian columns"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n75"}
+]}

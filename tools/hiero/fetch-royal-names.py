@@ -9,7 +9,8 @@ each <hiero> tag found inside the infobox to tests/fixtures/hiero/wikipedia-roya
 
 The text of Wikipedia is under the Creative Commons Attribution-ShareAlike 4.0 licence. Each line names its
 article and revision, which is the citation. The file is the corpus for the cost measurements of the
-hieroglyph engine and for the choice of the "common signs" font subset; it is not shown on the site.
+hieroglyph engine, for the choice of the "common signs" font subset, and for the name plates of the rulers
+(tools/ingest/royal-names.ts). fetch-royal-readings.py takes the text beside the signs at the same revisions.
 
 Run:  uv run python tools/hiero/fetch-royal-names.py
 """

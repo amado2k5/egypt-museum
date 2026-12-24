@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.233","hash":"dd53e6704e685866","status":"verified","missing":["1914"],"hint":["fortifications","Julien"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n232"},
+{"s":"source/budge-the-rosetta-stone","loc":"","hash":"2ed2f333a40fcf79","status":"verified","terms":["Fort","Julien","Nile","Rosetta","French","Stone","1799"],"hint":["St. Julien","August, 1799"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
+{"s":"source/budge-the-rosetta-stone","loc":"","hash":"3fe22656fbbf2311","status":"verified","hint":["lying on the ground","very old wall"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
+{"s":"source/kidder-ancient-egypt-its-monuments-and-history-1851","loc":"p.104","hash":"791c6d45e31f076c","status":"verified","hint":["two miles"],"offset":0,"leaf":"https://archive.org/details/ancientegyptitsm00kidd/page/n103"},
+{"s":"source/wikidata","loc":"Q3077898","hash":"79cef7c8ce5a5250","status":"unverifiable-by-index"}
+]}

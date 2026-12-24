@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.249","hash":"3b7404820d8f22fc","status":"verified","terms":["Cairo"],"missing":["Islamic","969"],"hint":["973","Zuweileh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n248"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.258","hash":"7028c9d1c5082bd5","status":"verified","terms":["Khan","Khalili","1400"],"missing":["Across","Fatimid"],"hint":["1400","Khalili"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n257"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.278","hash":"489b97e134c22b3a","status":"verified","missing":["1914"],"hint":["goldsmiths","yard"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n277"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.278","hash":"85428c1a8167387b","status":"verified","terms":["Bab","Zuwayla","Futuh"],"hint":["Zuweileh","Futuh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n277"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.150","hash":"0b693597cfaaefb1","status":"verified","terms":["600","Islamic","Cairo"],"hint":["600","monuments"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.150","hash":"4a75c8746bc075a9","status":"verified","terms":["Cairo","1170","1345"],"hint":["layout","1345"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q1100964","hash":"ffe66d8e959ec029","status":"unverifiable-by-index"}
+]}

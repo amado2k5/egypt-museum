@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.450","hash":"573d6622a66fb266","status":"verified","terms":["Thutmose"],"missing":["Hittites"],"hint":["Artatama","common"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n449"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.456","hash":"504946cf1b1c1b95","status":"verified","hint":["copper"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n455"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.456","hash":"6293cf568404a0eb","status":"verified","terms":["Mitanni"],"missing":["Syria"],"hint":["brother"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n455"},
+{"s":"source/pfeiffer-tell-el-amarna-and-the-bible","loc":"","hash":"0b96de1ad43de951","status":"verified","terms":["Amenhotep","Tushratta","Ishtar","Nineveh"],"hint":["Ishtar","send her back"],"leaf":"https://www.gutenberg.org/ebooks/58065"},
+{"s":"source/pfeiffer-tell-el-amarna-and-the-bible","loc":"","hash":"49662a7aa0053d72","status":"verified","terms":["Hittites"],"hint":["slain by one of his own sons"],"leaf":"https://www.gutenberg.org/ebooks/58065"},
+{"s":"source/pfeiffer-tell-el-amarna-and-the-bible","loc":"","hash":"5f71994bca82c19d","status":"verified","terms":["Tushratta","Amenhotep","Amarna"],"hint":["seven"],"leaf":"https://www.gutenberg.org/ebooks/58065"},
+{"s":"source/wikidata","loc":"Q178665","hash":"6293cf568404a0eb","status":"unverifiable-by-index"}
+]}

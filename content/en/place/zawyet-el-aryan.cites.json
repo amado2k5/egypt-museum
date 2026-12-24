@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.86","hash":"30e3655021e6101b","status":"verified","hint":["unfinished","above ground"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n85"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.86","hash":"51d739728fd13865","status":"verified","terms":["Maspero"],"missing":["Gaston"],"hint":["Maspero","unforgettable"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n85"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.86","hash":"8777a331a645f188","status":"verified","missing":["30"],"hint":["T-shaped","100 feet"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n85"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.86","hash":"f376999fbe531dcf","status":"verified","hint":["oval","sarcophagus"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n85"},
+{"s":"source/lucas-ancient-egyptian-materials-1926","loc":"p.28","hash":"f376999fbe531dcf","status":"verified","hint":["granite","unfinished"],"offset":0,"leaf":"https://archive.org/details/AncientEgyptianMaterials/page/n27"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.33","hash":"d34928fd294aa707","status":"verified","terms":["Zawyet","Aryan","Giza","Saqqara"],"hint":["donkey-ride","Sakkara"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n32"},
+{"s":"source/wikidata","loc":"Q740691","hash":"82a6b822998722be","status":"unverifiable-by-index"}
+]}

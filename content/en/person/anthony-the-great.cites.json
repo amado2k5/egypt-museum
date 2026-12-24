@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.126","hash":"4f368f08a38a36cf","status":"verified","missing":["Nile"],"hint":["ruined castle"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n125"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.126","hash":"97bc20ba706fbcc2","status":"verified","hint":["wealthy","give to the poor"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n125"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.127","hash":"4f368f08a38a36cf","status":"verified","terms":["Nile"],"hint":["twenty years"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n126"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.159","hash":"739ff4ee9c14ff11","status":"verified","terms":["Red","Sea","Anthony"],"missing":["Monastery","Saint"],"hint":["Red Sea","cultivated with his own"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n158"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.179","hash":"665d675d370caa0b","status":"verified","terms":["Athanasius"],"hint":["intercede for Athanasius"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n178"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2579","hash":"9ff04061272ad1ba","status":"verified","missing":["Maqrizi"],"hint":["وفاتته الشهادة","يتعوض"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2578"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.251","hash":"b91d30288508afe9","status":"verified","missing":["Christians","Anthony"],"hint":["Antony","solitary life"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n250"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.299","hash":"76073ce4d8817f38","status":"verified","missing":["People"],"hint":["troop","of lions"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n298"}
+]}

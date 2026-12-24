@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.675","hash":"0ac65d5f454733d3","status":"verified","terms":["Kalabsha","Augustus","Mandulis"],"missing":["Nubia"],"hint":["Augustus","Mandulis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n674"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.676","hash":"b501ce5d9beea8d7","status":"verified","hint":["Silko","swine","furnace"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n675"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"2817627104c6eb89","status":"verified","terms":["High","Dam","Nubians"],"hint":["inundated"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/pleiades","loc":"357014505","hash":"5545e188de37e228","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q11704302","hash":"740c6098c2ecbe26","status":"unverifiable-by-index"}
+]}

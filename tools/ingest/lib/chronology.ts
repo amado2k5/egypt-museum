@@ -17,6 +17,9 @@ export const chapterPrecision = (y: number): 'circa' | 'year' => (y < -664 ? 'ci
 
 const THIS_YEAR_CAP = 9999;
 
+/** Every chapter that a dynasty belongs to, the earliest first. Dynasty 11 belongs to two. */
+export const chaptersOfDynasty = (n: number): Chapter[] => CHAPTERS.filter((c) => c.dynasties?.includes(n));
+
 /** The chapter that holds a year. Where chapters overlap, the shortest one that holds the year wins. */
 export function chapterForYear(y: number): Chapter | undefined {
   let best: Chapter | undefined;
@@ -75,6 +78,29 @@ export function chaptersInText(text: string | undefined): string[] {
   return [...new Set(hits.map((h) => h[1]))];
 }
 
+/**
+ * The chapters that the period words of a museum object may mean. A word that spans two chapters gives both, and
+ * the dates of the object choose between them: "Greco-Roman" is the time of the Ptolemies and of Rome (the word
+ * "Roman" inside it does not make the object Roman), and "Mamluk" with no closer word is the Bahri or the Burji
+ * line.
+ */
+export function periodChapters(text: string | undefined): string[] {
+  if (!text) return [];
+  const greco = /\bgr(?:a?e)co[- ]?roman\b/gi;
+  const out = chaptersInText(text.replace(greco, ' '));
+  const add = (ids: string[]) => { for (const id of ids) if (!out.includes(id)) out.push(id); };
+  if (/\bgr(?:a?e)co[- ]?roman\b/i.test(text)) add(['period/ptolemaic', 'period/roman']);
+  if (/\bmamluk/i.test(text) && !/\b(?:bahri|burji|circassian)\b/i.test(text)) add(['period/bahri-mamluk', 'period/burji-mamluk']);
+  return out;
+}
+
+/** True when a chapter comes within `slack` years of the span from `lo` to `hi`. */
+export function chapterNear(id: string, lo: number, hi: number, slack = 60): boolean {
+  const c = CHAPTERS.find((x) => x.id === id);
+  if (!c) return false;
+  return hi + slack >= c.start && lo - slack <= (c.end ?? THIS_YEAR_CAP);
+}
+
 /** Dynasty numbers named in a text such as "Dynasty 12–13" or "Dynasty 18, early". */
 export function dynastiesInText(text: string | undefined): number[] {
   if (!text) return [];
@@ -87,6 +113,151 @@ export function dynastiesInText(text: string | undefined): number[] {
   }
   return out;
 }
+
+/** The width in years of a date that is not exact: a century is 100 years wide. */
+const WIDTH: Record<string, number> = { decade: 10, century: 100, millennium: 1000 };
+
+/**
+ * The width of this date. A date "to the millennium" that says 1772 BCE was typed as a year that is not certain, and
+ * not as "the 2nd millennium BCE", which Wikidata writes as 2000 BCE: the year itself is meant, and a round
+ * hundred is its century. Wikidata writes the 1st century as the year 1 and also as the year 100.
+ */
+function widthOf(d: DateV): number {
+  const w = WIDTH[d.p ?? ''] ?? 0;
+  const round = (n: number) => d.y % n === 0 || (d.y > 0 && d.y % n === 1);
+  if (!w || round(w)) return w;
+  return round(100) ? 100 : 0;
+}
+
+/** The last year that a start can mean: "the 1st century BCE" (y -100) can be as late as 1 BCE (-1). */
+function latestYear(d: DateV): number {
+  const w = widthOf(d);
+  if (!w) return d.y;
+  return d.y < 0 ? -((Math.ceil(-d.y / w) - 1) * w + 1) : Math.ceil(d.y / w) * w;
+}
+
+/**
+ * The chapter of a date. A date that is known only to its millennium gives a chapter where the whole millennium
+ * lies in one: "the 5th millennium BCE" is before writing, and "the 2nd millennium BCE" can be the Middle Kingdom,
+ * the New Kingdom or the time between them.
+ */
+export function chapterForDate(d: DateV | undefined, y: number | undefined = d?.y): Chapter | undefined {
+  if (!d || y === undefined) return undefined;
+  if (d.p === 'millennium' && widthOf(d)) {
+    const [a, b] = [chapterForYear(earliestYear(d)), chapterForYear(latestYear(d))];
+    return a && a === b ? a : undefined;
+  }
+  return chapterForYear(y);
+}
+
+/**
+ * The chapter that the name of a state says ("Ptolemaic Kingdom", "Byzantine Empire"), where the years of the state
+ * do not contradict it. A state often begins long before its time in Egypt: the first year of the Roman Republic is
+ * 509 BCE.
+ */
+export function chapterOfState(label: string, start: DateV | undefined, end: DateV | undefined): string | undefined {
+  if (/holy roman/i.test(label)) return undefined;
+  return chaptersInText(label).find((id) => {
+    const c = CHAPTERS.find((x) => x.id === id);
+    if (!c) return false;
+    return (!start || latestYear(start) < (c.end ?? THIS_YEAR_CAP)) && (!end || earliestYear(end) > c.start);
+  });
+}
+
+/** The first year that an end can mean: "the 1st century" (y 100) can be as early as the year 1. */
+function earliestYear(d: DateV): number {
+  const w = widthOf(d);
+  if (!w) return d.y;
+  return d.y < 0 ? -Math.ceil(-d.y / w) * w : (Math.ceil(d.y / w) - 1) * w + 1;
+}
+
+/**
+ * True when the end of a record cannot belong to its start: the start is before the common era, the end is after
+ * it, and the shortest span that the two dates allow is longer than a life (130 years) or than any dynasty of
+ * Egypt (1,000 years). This is the mark of a slip of the sign in the source: Wikidata had "+0715" for the end of
+ * the Twenty-second Dynasty, which began in 945 BCE, and "+1213" for the death of a man born in the second
+ * millennium BCE. A man born "in the 1st century BCE" who died in 36 CE is not such a case: the span is counted
+ * from the last year of that century. The museum does not guess the right year; the tool leaves the end out.
+ */
+export function endCannotBe(cls: string, kind: string, start: DateV | undefined, end: DateV | undefined): boolean {
+  if (!start || !end || start.y >= 0 || end.y <= 0) return false;
+  const span = earliestYear(end) - latestYear(start);
+  if (cls === 'person') return span > 130;
+  if (cls === 'state' && kind === 'dynasty') return span > 1000;
+  return false;
+}
+
+const EXACT = new Set(['day', 'month', 'year']);
+export const COARSE = new Set(['decade', 'century', 'millennium']);
+/** A date that the source gives to the year or sharper, and does not mark as approximate. */
+export const isExactDate = (d: DateV | undefined): d is DateV => d !== undefined && EXACT.has(d.p ?? 'year');
+
+/**
+ * What is wrong with the two dates of a life, or nothing.
+ * - Two exact dates that are more than 130 years apart belong to no one. Which of the two is wrong is not known.
+ * - A birth to the day or the month in one of the years 1 to 99, with no death, is a year of two digits: "+0085-03"
+ *   stands for 1985.
+ */
+export function lifeCannotBe(start: DateV | undefined, end: DateV | undefined): 'both' | 'start' | undefined {
+  if (isExactDate(start) && isExactDate(end) && end.y - start.y > 130) return 'both';
+  if (start && !end && start.y > 0 && start.y < 100 && (start.p === 'day' || start.p === 'month')) return 'start';
+  return undefined;
+}
+
+/**
+ * A life of more than 110 years that is not longer than 130: the dates stay, for tradition gives Shenute 118 years, and
+ * the note of the death says how long a life the two dates make.
+ */
+export const longLife = (start: DateV | undefined, end: DateV | undefined): string | undefined =>
+  isExactDate(start) && isExactDate(end) && end.y - start.y > 110 && end.y - start.y <= 130 ? `the two dates of the source make a life of ${end.y - start.y} years` : undefined;
+
+/** A note with one more remark. */
+export const addNote = (d: DateV, more: string): DateV => ({ ...d, note: d.note ? `${d.note}; ${more}` : more });
+
+/** The Julian day number of the first day of a year of the Hijra, in the tabular calendar (16 July 622). */
+const hijriNewYear = (h: number): number => 1948440 + 354 * (h - 1) + Math.floor((3 + 11 * h) / 30);
+/** The year of the common era that holds a day: Julian before 15 October 1582, as the sources write it. */
+function yearOfDay(jd: number): number {
+  const greg = jd >= 2299161;
+  const a = greg ? jd + 32044 : jd + 32082;
+  const b = greg ? Math.floor((4 * a + 3) / 146097) : 0;
+  const c = greg ? a - Math.floor((146097 * b) / 4) : a;
+  const d = Math.floor((4 * c + 3) / 1461);
+  const e = c - Math.floor((1461 * d) / 4);
+  const m = Math.floor((5 * e + 2) / 153);
+  return 100 * b + d - 4800 + Math.floor(m / 10);
+}
+/**
+ * A year of the Hijra as a date of the common era. The year falls in two years of the common era, and the source
+ * does not say in which: the date is "about" the first of them, and the note gives the year of the source and both.
+ */
+export function dateFromHijriYear(h: number): DateV | undefined {
+  if (!Number.isInteger(h) || h < 1 || h > 1500) return undefined;
+  const a = yearOfDay(hijriNewYear(h));
+  const b = yearOfDay(hijriNewYear(h + 1) - 1);
+  return a === b ? { y: a, p: 'year', note: `AH ${h}` } : { y: a, p: 'circa', note: `AH ${h}, which is ${a} to ${b}` };
+}
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
+  'November', 'December'];
+/**
+ * The years that stand at the head of the name of an event: "1948 Palestine war", "1935-36 protests in Egypt",
+ * "November 2011 uprising in Egypt". Used where the source gives the event no date.
+ */
+export function yearsInName(label: string): { start: DateV; end?: DateV } | undefined {
+  const note = 'from the name of the event';
+  const m = /^(?:([A-Z][a-z]+) )?(1\d{3}|20\d{2})(?:\s*[-\u2013/]\s*(\d{4}|\d{2}))?(?=[ ,])/.exec(label);
+  if (!m) return undefined;
+  const y = Number(m[2]);
+  const month = m[1] ? MONTH_NAMES.indexOf(m[1]) + 1 : 0;
+  if (m[1] && !month) return undefined;
+  if (!m[3]) return { start: month ? { y, m: month, p: 'month', note } : { y, p: 'year', note } };
+  const to = m[3].length === 2 ? Math.floor(y / 100) * 100 + Number(m[3]) : Number(m[3]);
+  return to > y && to - y < 100 ? { start: { y, p: 'year', note }, end: { y: to, p: 'year', note } } : undefined;
+}
+
+/** A date in a few words, for a note: "March 1969", "1166 BCE". */
+export const shortDate = (d: DateV): string => `${d.m ? `${MONTH_NAMES[d.m - 1]} ` : ''}${yearText(d.y)}`;
 
 /** A Wikidata time value ("+1250-00-00" with a precision) as a date. Returns undefined for unusable values. */
 export function dateFromWikidata(v: { t: string; p: number; j?: number } | undefined): DateV | undefined {
@@ -110,6 +281,20 @@ export function dateFromWikidata(v: { t: string; p: number; j?: number } | undef
 }
 
 /** "2686 BCE", "641", "about 1350 BCE". Used in descriptions; pages use their own formatter. */
+/**
+ * The years of a life that the description of the source states, "Egyptian actress (1901–1983)", where one of the two
+ * is the year of the record and the other is not. A reign or an office ("Emperor (69–79)") is no life.
+ */
+export function otherYearInDescription(desc: string | undefined, start: DateV | undefined, end: DateV | undefined): { at: 'start' | 'end'; year: number } | undefined {
+  const m = /\((?:born |b\. |c\. )?(\d{3,4})\s*[-–—\/]\s*(?:c\. )?(\d{3,4})\)/.exec(desc ?? '');
+  if (!m || !start || !end || COARSE.has(start.p ?? '') || COARSE.has(end.p ?? '')) return undefined;
+  const [a, b] = [Number(m[1]), Number(m[2])];
+  if (b - a < 20) return undefined;
+  if (b === end.y && a !== start.y) return { at: 'start', year: a };
+  if (a === start.y && b !== end.y) return { at: 'end', year: b };
+  return undefined;
+}
+
 export function yearText(y: number): string {
   return y < 0 ? `${-y} BCE` : `${y}`;
 }

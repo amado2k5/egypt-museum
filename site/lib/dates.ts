@@ -4,10 +4,16 @@ import type { DateV } from '../../tools/ingest/lib/types.ts';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
 
+/** The digits of a year without its era: "2686", and "700,000" with a comma, because five digits are hard to read. */
+function digits(y: number): string {
+  const n = Math.abs(y);
+  return n >= 10000 ? n.toLocaleString('en-US') : String(n);
+}
+
 /** "2686 BCE", "30 BCE", "641", "about 700,000 years ago" for the deep past. */
 export function year(y: number): string {
   if (y <= -20000) return `${Math.round(-y / 1000).toLocaleString('en-US')},000 years ago`;
-  if (y < 0) return `${-y} BCE`;
+  if (y < 0) return `${digits(y)} BCE`;
   return y < 1000 ? `${y} CE` : String(y);
 }
 
@@ -29,12 +35,12 @@ export function centuryName(c: number): string {
 /** One date in words, with its precision said in words where it is not exact. */
 export function date(d: DateV): string {
   const era = d.y < 0 ? ' BCE' : d.y < 1000 ? ' CE' : '';
-  const y = Math.abs(d.y);
+  const y = digits(d.y);
   switch (d.p) {
     case 'day': return d.m && d.d ? `${d.d} ${MONTHS[d.m - 1]} ${y}${era}` : `${y}${era}`;
     case 'month': return d.m ? `${MONTHS[d.m - 1]} ${y}${era}` : `${y}${era}`;
     case 'circa': return `about ${year(d.y)}`;
-    case 'decade': return `the ${Math.floor(y / 10) * 10}s${era}`;
+    case 'decade': return `the ${Math.floor(Math.abs(d.y) / 10) * 10}s${era}`;
     case 'century': return `the ${centuryName(centuryOf(d.y))}`;
     case 'millennium': {
       const m = d.y > 0 ? Math.ceil(d.y / 1000) : Math.ceil(-d.y / 1000);
@@ -44,17 +50,76 @@ export function date(d: DateV): string {
   }
 }
 
-/** A span of years, short: "1507–1458 BCE", "30 BCE–14 CE", "1911–2006", "born 1957", "died 705 CE". */
+/**
+ * A date that is only a bound, in the words of its source: "after 600 CE", "about 10 CE or earlier". Without such
+ * a word the date is given back as it is.
+ */
+export function bounded(text: string, note?: string): string {
+  if (note === 'after' || note === 'before') return `${note} ${text}`;
+  return note === 'or later' || note === 'or earlier' ? `${text} ${note}` : text;
+}
+const BOUNDS = new Set(['after', 'before', 'or later', 'or earlier']);
+/** True when only this side of a time is known and the source says that it is a bound. */
+export const isBound = (d?: DateV): boolean => !!d?.note && BOUNDS.has(d.note);
+
+/**
+ * The words of a date that is known only to its century or its millennium ("11th century", "3rd millennium BCE"),
+ * or nothing. The sources write such a date as one year (1050, 1100), and that year must never stand on a page.
+ * Before 3000 BCE a century has no name that people use: "75th century BCE" stays "c. 7500".
+ */
+function coarse(d: DateV | undefined): string | undefined {
+  if (d?.p === 'century' && d.y > -3000) return centuryName(centuryOf(d.y));
+  if (d?.p === 'millennium' && d.y > -20000) return date(d).slice('the '.length);
+  return undefined;
+}
+
+/** A day written as 2026-12-24 in words: "24 December 2026". Another form comes back as it is. */
+export function dayWords(iso: string): string {
+  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso);
+  return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : iso;
+}
+
+/** The year in the middle of the time that a date can mean: 1950 for "the 20th century". Only for an order. */
+export function middle(d: DateV): number {
+  if (d.p === 'century') { const c = centuryOf(d.y); return c > 0 ? c * 100 - 50 : c * 100 + 50; }
+  if (d.p === 'millennium' && d.y > -20000) return d.y > 0 ? Math.ceil(d.y / 1000) * 1000 - 500 : -Math.ceil(-d.y / 1000) * 1000 + 500;
+  if (d.p === 'decade') return Math.floor(d.y / 10) * 10 + 5;
+  return d.y;
+}
+
+/**
+ * A span of years, short: "1507–1458 BCE", "30 BCE–14 CE", "1911–2006", "born 1957", "died 705 CE", "11th century",
+ * "9th century – 929 CE", "born in the 5th century".
+ */
 export function span(start?: DateV, end?: DateV, words: { from?: string; until?: string } = {}): string {
+  const from = coarse(start);
+  const to = coarse(end);
   if (start && end) {
-    if (start.y === end.y) return year(start.y);
-    if (start.y < 0 && end.y < 0) return `${approx(start)}${-start.y}–${approx(end)}${-end.y} BCE`;
-    if (start.y < 0) return `${approx(start)}${-start.y} BCE–${approx(end)}${end.y} CE`;
+    if (from && to) {
+      if (from === to) return from;
+      // "5th–6th century", "4th–1st century BCE", "1st century BCE – 2nd century CE"
+      const [a, b] = [from.split(' '), to.split(' ')];
+      if (a.slice(1).join(' ') === b.slice(1).join(' ')) return `${a[0]}–${to}`;
+      return `${from} – ${to}${start.y < 0 && end.y > 0 ? ' CE' : ''}`;
+    }
+    if (from || to) return `${from ?? approx(start) + year(start.y)} – ${to ?? approx(end) + year(end.y)}`;
+    if (start.y === end.y) return `${start.p === 'circa' || start.p === 'decade' ? approx(start) : ''}${year(start.y)}`;
+    if (start.y < 0 && end.y < 0) return `${approx(start)}${digits(start.y)}–${approx(end)}${digits(end.y)} BCE`;
+    if (start.y < 0) return `${approx(start)}${digits(start.y)} BCE–${approx(end)}${end.y} CE`;
     return `${approx(start)}${start.y}–${approx(end)}${end.y}${end.y < 1000 ? ' CE' : ''}`;
   }
-  if (start) return `${words.from ?? 'from'} ${approx(start)}${year(start.y)}`;
-  if (end) return `${words.until ?? 'until'} ${approx(end)}${year(end.y)}`;
+  const only = start ?? end;
+  if (only && isBound(only)) return bounded(from ?? to ?? `${approx(only)}${year(only.y)}`, only.note);
+  if (start) return one(words.from ?? 'from', from, start);
+  if (end) return one(words.until ?? 'until', to, end);
   return '';
+}
+
+/** A word and one date: "born 1957", "from c. 700 CE", "born in the 5th century", "until the 4th century". */
+function one(word: string, words: string | undefined, d: DateV): string {
+  if (!words) return `${word} ${approx(d)}${year(d.y)}`;
+  if (!word) return words;
+  return `${word}${word === 'born' || word === 'died' ? ' in' : ''} the ${words}`;
 }
 
 function approx(d: DateV): string {

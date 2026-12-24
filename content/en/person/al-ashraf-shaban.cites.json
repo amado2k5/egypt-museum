@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.348","hash":"5a57ff76f399ee54","status":"verified","terms":["Cyprus","Alexandria"],"missing":["5,000"],"hint":["Alexandria","prisoners"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n347"},
+{"s":"source/suluk-maqrizi","loc":"v.8 p.214","hash":"041e58d9985b45be","status":"verified","terms":["773"],"missing":["1372","Prophet"],"hint":["بعلامة خضراء","الأشراف"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.8 p.288","hash":"90656458742dcd56","status":"verified","terms":["778"],"missing":["1377","Mecca","30,000"],"hint":["ثلاثون ألف","والكزبرة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.8 p.294","hash":"ab231b887d8b0af4","status":"verified","hint":["البشماط","والشعير"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.8 p.296","hash":"d70810031c591c92","status":"verified","missing":["Cairo","Amina"],"hint":["بيت آمنة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.8 p.297","hash":"95fdd8472d8b4d3e","status":"verified","missing":["Khawand","Baraka"],"hint":["تربة أمه","خوند بركة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.8 p.297","hash":"f3b3145fc9e7bba9","status":"verified","missing":["Ashraf","Sha"],"hint":["سلطنته","وعشرون سنة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.195","hash":"0a4658267435647f","status":"verified","missing":["Qur"],"hint":["ultramarine","gold"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n194"}
+]}

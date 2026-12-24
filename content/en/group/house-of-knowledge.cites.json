@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1250","hash":"666523d8e86f2152","status":"verified","missing":["Hakim","1005"],"hint":["دار الحكمة","الستور"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1249"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1250","hash":"db17b23776851e01","status":"verified","missing":["Doctors"],"hint":["والمنجمون","والأطباء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1249"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1251","hash":"c4646aaf8d300d97","status":"verified","missing":["Copyists","90","12"],"hint":["وسبعة وخمسون دينارا","لمرمة الستارة دينار واحد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1250"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1252","hash":"f840be1220b31ea8","status":"verified","missing":["Amir"],"hint":["بغلق دار العلم","خمسة نفر","الآمر بأحكام الله"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1251"},
+{"s":"source/wikidata","loc":"Q1590853","hash":"6b661b18c3ffba01","status":"unverifiable-by-index"}
+]}

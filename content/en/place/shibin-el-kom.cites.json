@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"93536a01c1889d33","status":"verified","terms":["Nile"],"missing":["Shibin","Kom","Monufia"],"hint":["capital of the province"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.87","hash":"21bef65aa4d3520d","status":"verified","missing":["1906","Denshawai"],"hint":["Shibin al Kawm"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.87","hash":"f8fee858da4c742e","status":"verified","terms":["British"],"hint":["sentenced to death"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/uk-command-paper-cholera-epidemic-in-egypt-1883","loc":"p.23","hash":"32510a64e9bd3565","status":"verified","hint":["register"],"offset":0,"leaf":"https://archive.org/download/furthercorrespon01grea/furthercorrespon01grea.pdf"},
+{"s":"source/uk-command-paper-cholera-epidemic-in-egypt-1883","loc":"p.23","hash":"764edb24596cd76b","status":"verified","terms":["1883","14,000","1,300"],"hint":["1,300"],"offset":0,"leaf":"https://archive.org/download/furthercorrespon01grea/furthercorrespon01grea.pdf"},
+{"s":"source/uk-command-paper-cholera-epidemic-in-egypt-1883","loc":"p.23","hash":"8138b49bd78e6287","status":"verified","missing":["English"],"hint":["highest official death-rate"],"offset":0,"leaf":"https://archive.org/download/furthercorrespon01grea/furthercorrespon01grea.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1920","loc":"p.44","hash":"ae9dcaffb1583035","status":"verified","terms":["1919"],"hint":["Agricultural schools","Shibin"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-1914-1919/1920-023840_01-140.pdf"},
+{"s":"source/wikidata","loc":"Q31350","hash":"301e8c5929e31d1c","status":"unverifiable-by-index"}
+]}

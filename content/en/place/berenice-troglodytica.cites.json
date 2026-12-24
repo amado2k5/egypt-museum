@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/belzoni-narrative-of-the-operations-and-recent-ia-narrativeofopera00belz","loc":"p.360","hash":"00efb55ae348a5ec","status":"verified","hint":["very thirsty","coral"],"offset":0,"leaf":"https://archive.org/details/narrativeofopera00belz/page/n359"},
+{"s":"source/belzoni-narrative-of-the-operations-and-recent-ia-narrativeofopera00belz","loc":"p.361","hash":"afe17ee85a0da3d0","status":"verified","hint":["moonlight"],"offset":0,"leaf":"https://archive.org/details/narrativeofopera00belz/page/n360"},
+{"s":"source/belzoni-narrative-of-the-operations-and-recent-ia-narrativeofopera00belz","loc":"p.362","hash":"8be085e9a3a57010","status":"verified","terms":["Mussa"],"hint":["Mussa","no spade","three figures"],"offset":0,"leaf":"https://archive.org/details/narrativeofopera00belz/page/n361"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.139","hash":"42e402ce22087f87","status":"verified","terms":["India"],"hint":["middle of July","end of December"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n138"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.139","hash":"45eae23ef2b19224","status":"verified","terms":["Merchants","Coptos"],"hint":["twelve days","by night"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n138"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.139","hash":"65f0ad12cd2b3bef","status":"verified","terms":["Berenice","Red","Sea","India"],"missing":["Nubia"],"hint":["port on the Red Sea","coast of India"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n138"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"65f0ad12cd2b3bef","status":"verified","terms":["Berenice","Red","Sea","Nubia","India"],"hint":["Berenice, opposite Lower Nubia"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/wilkinson-manners-and-customs-of-the-ancient-egyptians-1878","loc":"v.1 p.202","hash":"261ebbbd3ebd1784","status":"verified","terms":["Ptolemy"],"hint":["name of his mother"],"offset":0,"leaf":"https://archive.org/details/mannerscustomsof01wilk_0/page/n201"}
+]}

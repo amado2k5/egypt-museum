@@ -35,11 +35,26 @@ if (switches) {
   switches.hidden = false;
 }
 
-// On a narrow screen the Ribbon scrolls sideways: bring the current chapter and reach into view.
-for (const now of document.querySelectorAll('.ribbon [aria-current], .river [aria-current]')) {
-  const strip = now.closest('ol');
+// A picture of human remains is not fetched before the visitor opens its notice. The page holds a link to the
+// picture; when the notice opens, the picture takes the place of the link. Without this script the link stays.
+for (const veil of document.querySelectorAll('.veil details')) {
+  veil.addEventListener('toggle', () => {
+    const link = veil.querySelector('.veil-open a');
+    if (!veil.open || !link) return;
+    const img = new Image(Number(link.dataset.w) || undefined, Number(link.dataset.h) || undefined);
+    img.alt = link.dataset.alt ?? '';
+    img.decoding = 'async';
+    img.src = link.href;
+    link.parentElement.replaceWith(img);
+  });
+}
+
+// On a narrow screen the halls, the Ribbon and the River scroll sideways: bring the current one into view.
+for (const now of document.querySelectorAll('.halls [aria-current], .ribbon [aria-current], .river [aria-current]')) {
+  const strip = now.closest('ol, ul');
   if (strip && strip.scrollWidth > strip.clientWidth) {
-    strip.scrollLeft = now.offsetLeft - strip.offsetLeft - (strip.clientWidth - now.offsetWidth) / 2;
+    const a = now.getBoundingClientRect(), b = strip.getBoundingClientRect();
+    strip.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
   }
 }
 

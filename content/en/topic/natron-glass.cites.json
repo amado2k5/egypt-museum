@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.234","hash":"1a626d05be9fb139","status":"verified","terms":["Natron","Wadi","Natrun"],"hint":["natron","glass"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n233"},
+{"s":"source/islam-museum","loc":"concept/natron-glass","hash":"c59681f6daed761e","status":"unverifiable-by-index"},
+{"s":"source/lucas-ancient-egyptian-materials-1926","loc":"p.126","hash":"b829dc82e1d2c96e","status":"verified","hint":["glaze and glass"],"offset":0,"leaf":"https://archive.org/details/AncientEgyptianMaterials/page/n125"},
+{"s":"source/lucas-ancient-egyptian-materials-1926","loc":"p.56","hash":"146b26c3a9f19b6f","status":"verified","missing":["Older"],"hint":["blown glass","moulded"],"offset":0,"leaf":"https://archive.org/details/AncientEgyptianMaterials/page/n55"},
+{"s":"source/lucas-ancient-egyptian-materials-1926","loc":"p.56","hash":"4530c6fdfdd4da92","status":"verified","hint":["earliest glass works","Eighteenth Dynasty"],"offset":0,"leaf":"https://archive.org/details/AncientEgyptianMaterials/page/n55"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.285","hash":"64588bf331bb5633","status":"verified","missing":["Roman"],"hint":["glass","export trade"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n284"}
+]}

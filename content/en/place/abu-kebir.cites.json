@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.396","hash":"324699ccd87c28cb","status":"verified","terms":["Kebir"],"missing":["Sharqia","Delta"],"hint":["Abu Kebir"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n395"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.396","hash":"3e020f419c983c9c","status":"verified","terms":["Faqus","Salhiya"],"hint":["narrow-gauge line"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n395"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.396","hash":"585e4b627da0213b","status":"verified","missing":["1914","8,600"],"hint":["8605"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n395"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.396","hash":"a6d025379572cc9e","status":"verified","terms":["Light","Ghamr","Nile"],"missing":["Mit","Bilbeis"],"hint":["Light Railways"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n395"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.396","hash":"e43a7439021d0cce","status":"verified","missing":["Zagazig"],"hint":["Zakazik"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n395"},
+{"s":"source/wikidata","loc":"Q335716","hash":"bc29e8d38a74edaa","status":"unverifiable-by-index"}
+]}

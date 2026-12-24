@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.262","hash":"7bc85d7805f82d3c","status":"verified","missing":["1749","Ottoman"],"hint":["الرياضيات","لا نعرف هذه العلوم"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.263","hash":"93983b8161675113","status":"verified","missing":["Azhar"],"hint":["كنا جميعا عنده حميرا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.263","hash":"9f53c16815e9bd07","status":"verified","missing":["Azhar"],"hint":["بالجامع الازهر"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.259","hash":"03418d0ff130b690","status":"verified","terms":["Azhar","Cairo"],"hint":["converted into a University"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n258"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.180","hash":"3a9b8cde18c89d00","status":"verified","terms":["1961","Azhar"],"hint":["medicine, engineering"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2010","hash":"44a4a4873b8ee0a5","status":"verified","missing":["Saladin","Friday"],"hint":["مائة عام"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2009"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2012","hash":"8793dd49c90020a7","status":"verified","missing":["1415","750","Persians","Africans","Zayla"],"hint":["سبعمائة وخمسين","وزيالعة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2011"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2174","hash":"e82318a805e4f32c","status":"verified","missing":["975","Shia","Fatimids"],"hint":["جمعاً عظيماً","وأثبت أسماء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2173"},
+{"s":"source/wikidata","loc":"Q173959","hash":"03418d0ff130b690","status":"unverifiable-by-index"}
+]}

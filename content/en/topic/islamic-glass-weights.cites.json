@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/islam-museum","loc":"concept/islamic-glass-weights","hash":"8b9f0c1e3450212d","status":"unverifiable-by-index"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.51","hash":"2fc4fc3ae6606b69","status":"verified","terms":["Glass"],"hint":["standard capacity"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n50"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.51","hash":"7a7e82ee412eaacd","status":"verified","missing":["Islamic"],"hint":["used to test the weight of the coins"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n50"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.51","hash":"b7fd84e82896eb57","status":"verified","terms":["Allah","Habhab","729"],"missing":["Ubayd"],"hint":["dated 729"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n50"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.68","hash":"a6045f04addfd06d","status":"verified","hint":["peculiar to Egypt"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n67"},
+{"s":"source/lane-poole-the-art-of-the-saracens-in-egypt-1886","loc":"p.286","hash":"1e6af29b863d48c7","status":"verified","missing":["Fatimid"],"hint":["early Egyptian governors","Fatimy"],"offset":0,"leaf":"https://archive.org/details/artofsaracensine00lane/page/n285"}
+]}

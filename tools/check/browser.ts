@@ -1,19 +1,22 @@
 // Checks that need a real browser: accessibility (axe-core, WCAG 2.2 AA), and every layout at thirteen screen
 // sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode.
 //
-//   npm run build && npm run check:browser [-- --quick]
+//   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /places/from-here/,/people/]
 //
+// --only looks at the named pages alone, after a repair. A merge needs the whole list.
 // It serves dist/ on a free local port, opens one page of each template, and reports each problem with the page,
 // the size and the element. It exits with 1 when it finds a problem.
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, normalize, resolve } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium, type Page } from 'playwright';
 import { ROOT } from './lib.ts';
 
-const DIST = join(ROOT, 'dist');
+const option = (name: string): string | undefined => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
+const DIST = resolve(ROOT, option('--dist') ?? 'dist');
 const quick = process.argv.includes('--quick');
+const only = option('--only')?.split(',').filter(Boolean);
 if (!existsSync(join(DIST, 'index.html'))) { console.error('The site is not built; run `npm run build` first.'); process.exit(2); }
 
 export const SIZES: [string, number, number][] = [
@@ -27,6 +30,8 @@ const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.c
   '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
 const server = createServer((req, res) => {
   let path = decodeURIComponent((req.url ?? '/').split('?')[0]);
+  // No graph service stands behind this check: the address answers as the site Worker does when the service is away.
+  if (path.startsWith('/api/graph/')) { res.writeHead(503, { 'content-type': 'application/json' }); res.end('{"error":"the graph service is away"}'); return; }
   if (path.endsWith('/')) path += 'index.html';
   const file = join(DIST, normalize(path));
   if (!file.startsWith(DIST) || !existsSync(file) || !statSync(file).isFile()) {
@@ -43,13 +48,29 @@ const base = `http://127.0.0.1:${typeof address === 'object' && address ? addres
 
 /** One page of each template. Record pages: the first record of each class in the sitemap order. */
 function samplePages(): string[] {
-  const pages = ['/', '/time/', '/places/', '/collection/', '/people/', '/writing/', '/life/', '/stories/', '/search/',
+  const pages = ['/', '/time/', '/places/', '/collection/', '/people/', '/writing/', '/life/', '/stories/', '/search/', '/search/subjects/', '/places/from-here/', '/story/what-nobody-knows-yet/', '/place/luxor-governorate/from-here/', '/place/red-sea-governorate/from-here/', '/search/?q=mummies',
     '/people/all/', '/people/all/a/', '/time/centuries/', '/day/', '/day/07-23/', '/about/', '/about/licences/',
     '/about/data/', '/404.html',
+    // The calendar: the rulers in order, and the two pages whose script sends the visitor on (see SENDS_ON).
+    '/time/rulers/', '/time/today/', '/surprise/',
+    // What to see: the choice of the governorate, and the longest list (Luxor), which is also made to be printed.
+    '/places/to-see/', '/place/luxor-governorate/to-see/',
     // The search page with results that the script wrote: Latin, Arabic, and a common word with the filter.
     '/search/?q=kafr+el', '/search/?q=%D9%83%D9%81%D8%B1+%D8%A7%D8%A8%D9%88', '/search/?q=cairo',
+    // A name that thousands of objects share (the answer is the list of them), and a museum number.
+    '/search/?q=amulet', '/search/?q=26.7.1394',
     // The atlas: the first view, and a close view of the Delta with its villages.
-    '/places/atlas/', '/places/atlas/#12/30.7865/31.0004'];
+    '/places/atlas/', '/places/atlas/#12/30.7865/31.0004',
+    // The Writing hall: every sign on one page, and the list of the rulers with names in hieroglyphs.
+    '/writing/signs/', '/writing/royal-names/',
+    // The Connections explorer: the first view, and a question. The server of this check has no graph service, so
+    // the second page is measured as a visitor sees it when the service is away.
+    '/connections/', '/connections/?id=person/hatshepsut',
+    // The gallery of early pictures: its first page, the plates of the book, a chapter, a list of a part, a plate,
+    // a plate behind the notice, a photograph, and a search that finds a plate by its French title.
+    '/collection/pictures/', '/collection/pictures/description-de-l-egypte/', '/collection/pictures/description-de-l-egypte/philae/',
+    '/collection/pictures/description-de-l-egypte/part/antiquities-1/', '/collection/pictures/description-de-l-egypte/1268116/',
+    '/collection/pictures/description-de-l-egypte/1267978/', '/collection/pictures/frith-egypt/1768041/', '/search/?q=mosqu%C3%A9e+de+Touloun'];
   const urls: string[] = [];
   for (let i = 1; existsSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`)); i++) {
     for (const m of readFileSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) urls.push(m[1]);
@@ -58,6 +79,8 @@ function samplePages(): string[] {
   for (const cls of ['person', 'place', 'monument', 'object', 'event', 'state', 'work', 'source', 'topic', 'deity', 'group', 'holder', 'sign', 'story', 'period', 'reach']) {
     first(new RegExp(`^/${cls}/[^/]+/$`));
   }
+  // The slide show of a story: one slide to a screen, on a phone and on a television.
+  first(/^\/story\/[^/]+\/show\/$/);
   first(/^\/at\/[^/]+\/[^/]+\/$/);
   first(/^\/year\/[^/]+\/$/);
   first(/^\/century\/[^/]+\/$/);
@@ -65,14 +88,28 @@ function samplePages(): string[] {
   // Records chosen because they are long or hold much mixed-script text.
   // Places: the Arabic index, a governorate with its long lists, a district, a city, a village with a name that
   // the museum spaced, and a place with a hand-written note.
+  // Objects: the list of a shared name; an object with a picture, two whose picture is not shown (a depiction
+  // of a prophet; the second had a picture that the review list hides), one whose picture is behind the notice
+  // for human remains (a wrapped mummy), and a canopic jar whose picture needs no notice.
+  first(/^\/collection\/named\/[^/]+\/$/);
+  for (const u of ['/object/met-543866/', '/object/si-chndm-1902-1-14/', '/object/wellcome-bvfrue4z/', '/object/met-547696/', '/object/met-543952/']) if (urls.includes(u)) pages.push(u);
   first(/^\/places\/arabic\/$/);
   first(/^\/places\/arabic\/\d+\/$/);
   for (const u of ['/place/giza-governorate/', '/place/markaz-zagazig/', '/place/cairo/', '/place/abd-al-halim/', '/place/tiran-island/',
-    '/person/hatshepsut/', '/monument/great-pyramid-of-giza/', '/period/new-kingdom/', '/at/thebes/new-kingdom/', '/person/saladin/']) {
+    '/person/hatshepsut/', '/monument/great-pyramid-of-giza/', '/period/new-kingdom/', '/at/thebes/new-kingdom/', '/person/saladin/',
+    // Names in hieroglyphs: Hatshepsut above has a serekh and two cartouches; a ruler with a lost sign, and the
+    // ruler with the widest cartouche. A sign with a few rulers, and a sign with more rulers than its page lists.
+    '/person/djoser/', '/person/ptolemy-x-alexander-i/', '/sign/i6/', '/sign/n5/']) {
     if (urls.includes(u) && !pages.includes(u)) pages.push(u);
   }
   return quick ? pages.slice(0, 6) : pages;
 }
+
+/**
+ * Pages whose script sends the visitor to another page, with the form of the address where the visitor must
+ * arrive. With JavaScript the page that is measured is the page of arrival; without it, the page itself.
+ */
+const SENDS_ON: Record<string, RegExp> = { '/time/today/': /^\/day\/\d\d-\d\d\/$/, '/surprise/': /^\/[a-z]+\/[^/]+\/$/ };
 
 type Finding = { page: string; where: string; message: string };
 const findings: Finding[] = [];
@@ -84,8 +121,8 @@ async function layoutProblems(page: Page): Promise<string[]> {
 }
 
 const browser = await chromium.launch();
-const pages = samplePages();
-console.log(`${pages.length} pages × ${SIZES.length} sizes, at ${base}`);
+const pages = only ?? samplePages();
+console.log(`${pages.length} pages × ${SIZES.length} sizes, at ${base}${only ? ' (only the named pages, not the whole check)' : ''}`);
 try {
   for (const js of [true, false]) {
     const context = await browser.newContext({ javaScriptEnabled: js, colorScheme: 'dark' });
@@ -95,9 +132,16 @@ try {
       if (url.includes('#')) await page.goto('about:blank');
       const res = await page.goto(base + url, { waitUntil: 'load' });
       if (!res || (res.status() !== 200 && url !== '/404.html')) { findings.push({ page: url, where: 'load', message: `the page answered ${res?.status()}` }); continue; }
+      if (js && SENDS_ON[url]) {
+        const arrived = await page.waitForURL((u) => SENDS_ON[url].test(u.pathname) && u.pathname !== url, { timeout: 15_000, waitUntil: 'load' }).then(() => true, () => false);
+        if (!arrived) { findings.push({ page: url, where: 'script', message: `the script did not send the visitor on in 15 s (the address is ${new URL(page.url()).pathname})` }); continue; }
+        // The page of arrival must be a page of the museum.
+        const there = await page.evaluate("fetch(location.pathname).then((r) => r.status)");
+        if (there !== 200) { findings.push({ page: url, where: 'script', message: `the script sent the visitor to ${new URL(page.url()).pathname}, which answers ${there}` }); continue; }
+      }
       // A page that a script fills is measured when the script has finished. A script that does not finish is a finding.
       if (js) {
-        const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/places/atlas/') ? '#atlas[data-ready]' : '';
+        const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/places/atlas/') ? '#atlas[data-ready]' : url.startsWith('/connections/') ? '#cx[data-ready]' : '';
         if (filled) await page.waitForSelector(filled, { state: 'attached', timeout: 60_000 }).catch(() => findings.push({ page: url, where: 'script', message: `the script of the page did not finish in 60 s (no ${filled})` }));
       }
       // Without JavaScript three sizes are enough: the layout is the same, less the two switches.

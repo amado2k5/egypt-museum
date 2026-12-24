@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.230","hash":"50146b5536896635","status":"verified","hint":["clay flasks","Menas flasks"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n229"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.230","hash":"6598828260537b3f","status":"verified","missing":["Arcadius","50"],"hint":["164 ft"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n229"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.230","hash":"7d7633da307c0356","status":"verified","terms":["Saint","Menas"],"missing":["Mena","Delta"],"hint":["Alexandria and the Wadi","was buried here"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n229"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.230","hash":"f8ec24df58aae2d5","status":"verified","terms":["Alexandria","Wadi","Natrun"],"hint":["Natrun"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n229"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.230","hash":"ff16ebf14eb5efe8","status":"verified","terms":["Carl","Maria","1905"],"missing":["Kaufmann","1907"],"hint":["successfully excavated","1905-7"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n229"},
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.73","hash":"75ade0e0d911bb3b","status":"verified","terms":["Trier"],"missing":["Germany"],"hint":["flask","Menas"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n72"},
+{"s":"source/wikidata","loc":"Q9278","hash":"c9b7776cae49922d","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,7 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+San el-Hagar is the ancient Tanis, a great ring of mounds among the marshes of the Delta. {cite:petrie-ten-years-digging-in-egypt-1881-1891 "Tanis is a great ring of mounds"} In the middle lies a field of fallen granite, with the pieces of a statue of [Ramesses II](/person/ramesses-ii/) that once stood about 24 metres high. Its toe alone is as large as a man's body. {cite:petrie-ten-years-digging-in-egypt-1881-1891 "80 feet high|toe alone is as large"} [Auguste Mariette](/person/auguste-mariette/) had dug here before, and half of one royal stone lay where his men had put it. {cite:petrie-ten-years-digging-in-egypt-1881-1891 "which Mariette had hidden"}
+
+Flinders Petrie came in February 1884, when the mud had begun to dry. {cite:petrie-ten-years-digging-in-egypt-1881-1891 "marshes had somewhat dried|February to Tanis"} He turned to the houses of Roman times. In one cellar a woman had hidden a silver chain, a necklace and a gold ring in a jar. {cite:petrie-ten-years-digging-in-egypt-1881-1891 "large silver chain"} Another house had burned down with the papers of a man named Bakakhuiu, perhaps a lawyer. {cite:petrie-ten-years-digging-in-egypt-1881-1891 "Bakakhuiu|lawyer or notary"} Petrie needed ten hours to part the black sheets, and saved more than 150 documents. {cite:petrie-ten-years-digging-in-egypt-1881-1891 "ten hours’ work|hundred and fifty documents"}

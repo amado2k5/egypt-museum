@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.232","hash":"a6cb57ea3a4f0d21","status":"verified","hint":["shortages","grain"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"30dca650d7f31415","status":"verified","missing":["Allies"],"hint":["principal Allied base"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"64536fb1537b0f58","status":"verified","terms":["British"],"hint":["patrol"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"769d48c8c6455564","status":"verified","terms":["1941","British","Alamein","1942"],"missing":["Germans"],"hint":["Italians","Afrika Korps"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"ee9ffd1d8331a8a5","status":"verified","terms":["1940","Italians","British"],"missing":["1943","Germans","Desert"],"hint":["technically neutral"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"a3faef2eee5a5945","status":"verified","missing":["Europeans"],"hint":["European conflict"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q625798","hash":"ee9ffd1d8331a8a5","status":"unverifiable-by-index"}
+]}

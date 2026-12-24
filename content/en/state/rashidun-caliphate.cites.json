@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/futuh-misr-amir-1999","loc":"p.134","hash":"07a0b488e52f3a25","status":"verified","missing":["Copts"],"hint":["ديناران","أرضهم"],"offset":0,"leaf":"https://archive.org/details/ar118hist131/page/n133"},
+{"s":"source/futuh-misr-amir-1999","loc":"p.251","hash":"dbc412460967b4d1","status":"verified","missing":["Amr","Red","Sea","Medina","Mecca"],"hint":["السفن","المدينة ومكة"],"offset":0,"leaf":"https://archive.org/details/ar118hist131/page/n250"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.42","hash":"eaeb0bd04dc8f861","status":"verified","hint":["one of the provinces","no sweeping changes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n41"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.47","hash":"1f5f642124725d75","status":"verified","terms":["Medina"],"missing":["Arabs","656"],"hint":["force of rebels"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n46"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.47","hash":"f740746018199537","status":"verified","terms":["360"],"missing":["Nubia"],"hint":["360 slaves","six centuries"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n46"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.48","hash":"1f5f642124725d75","status":"verified","terms":["Arabs","Medina","656"],"hint":["leading share","murder"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n47"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.48","hash":"4c44edc46ad531a8","status":"verified","terms":["Amr","Fustat"],"hint":["658","first of the Omayyad"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n47"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.73","hash":"8b66bbf42b70ac11","status":"verified","missing":["Rashidun","Sunni","Muslims"],"hint":["الخلافة الراشدة"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n72"}
+]}

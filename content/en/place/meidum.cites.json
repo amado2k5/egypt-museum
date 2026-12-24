@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.289","hash":"532ad512492c4242","status":"verified","terms":["Prince","Nofret","Cairo"],"missing":["Rahotep"],"hint":["Ra-hotep","colouring still remarkably fresh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n288"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.443","hash":"a66373c227a72acf","status":"verified","terms":["Meidum","Cairo","Haram","False"],"missing":["Kaddab"],"hint":["False Pyramid","close to the cultivated country"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n442"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.443","hash":"a7881ffbc46cbb15","status":"verified","terms":["Courtiers","Sneferu"],"hint":["courtiers and officials of Snofru"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n442"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.443","hash":"aced323709365a16","status":"verified","hint":["originally seven"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n442"},
+{"s":"source/penn-museum","loc":"32-42-1200.1007","hash":"8f237fd8b19c1776","status":"unverifiable-by-index"},
+{"s":"source/penn-museum","loc":"32-42-136B","hash":"b002903c6b304eaa","status":"unverifiable-by-index"},
+{"s":"source/penn-museum","loc":"32-42-489","hash":"8f237fd8b19c1776","status":"unverifiable-by-index"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"7153a02e5d195621","status":"verified","terms":["1891"],"hint":["Medum","lived over four months"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"a6c570d8e66080c1","status":"verified","hint":["as deep as a tall house","came near burying us"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"f08ada508b290c0f","status":"verified","hint":["absolutely complete, though small, temple"],"leaf":"https://www.gutenberg.org/ebooks/52570"}
+]}

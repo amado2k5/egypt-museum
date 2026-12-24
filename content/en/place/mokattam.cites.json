@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.326","hash":"272325891a6ed549","status":"verified","terms":["Mokattam","Cairo"],"missing":["203"],"hint":["Mokattam","666"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n325"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.326","hash":"6737f3d03269003d","status":"verified","missing":["1914"],"hint":["sunset","citadel"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n325"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.326","hash":"7c5ad32d13d6af07","status":"verified","terms":["Part"],"missing":["Giza"],"hint":["Pyramids","quarries"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n325"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.326","hash":"d588c112d75a8eb1","status":"verified","hint":["sharks","oysters"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n325"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.549","hash":"01a29ef21257a278","status":"verified","terms":["Scriptures","Paradise"],"hint":["seedlings","Paradise"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.549","hash":"0533a9de7848ec2e","status":"verified","terms":["Umar"],"hint":["believers","buried"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.549","hash":"5583754df19236c6","status":"verified","terms":["Muslim","Amr"],"missing":["Maqrizi"],"hint":["dinars","Muqattam"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/wikidata","loc":"Q643934","hash":"272325891a6ed549","status":"unverifiable-by-index"}
+]}

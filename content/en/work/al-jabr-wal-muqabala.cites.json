@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/fihrist-ibn-nadim","loc":"v.2 p.388","hash":"80a179d22b010fc1","status":"verified","missing":["Kamil","Shuja"],"hint":["من أهل مصر","الجبر والمقابلة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-192984/page/n387"},
+{"s":"source/islam-museum","loc":"concept/algebra","hash":"02787149519b5713","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/al-khwarizmi","hash":"f85c17d3ec32d755","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"source/khwarizmi-jabr-cairo-1939","hash":"57b4f9ae7be3c547","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"work/al-jabr-wal-muqabala","hash":"03415defd06a780d","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"work/al-jabr-wal-muqabala","hash":"f85c17d3ec32d755","status":"unverifiable-by-index"},
+{"s":"source/muqaddima-ibn-khaldun","loc":"v.2 p.495","hash":"18fe306ae0d1734f","status":"verified","missing":["Jabr"],"hint":["العدد المجهول","ويجبرون"],"offset":0,"leaf":"https://archive.org/details/20250305_20250305_1943/page/n494"},
+{"s":"source/muqaddima-ibn-khaldun","loc":"v.2 p.495","hash":"dc99365f0dc94899","status":"verified","hint":["وأول من كتب","وبعده"],"offset":0,"leaf":"https://archive.org/details/20250305_20250305_1943/page/n494"}
+]}

@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Coptic is the language of the pharaohs in its last form, and it can still be heard in church. {cite:moret-the-nile-and-egyptian-civilization-1927 p.41 "survived in the form of Coptic"} {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.269 "still the language of ritual"} It is written with the Greek alphabet, and seven more signs come from the older [Demotic](/topic/egyptian-demotic/) script. {cite:moret-the-nile-and-egyptian-civilization-1927 p.41 "seven signs taken from the demotic"} The word "Copt" is itself the Greek word for "Egyptian", as it passed through Arabic. {cite:moret-the-nile-and-egyptian-civilization-1927 p.41 "Copt|Qubt"}
+
+[Antony](/person/anthony-the-great/), the first of the famous monks, knew no other language. {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.267 "knew only Egyptian"} About 850 a patriarch spoke Coptic in court, and even Muslims in the room understood him. {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.268 "understood even by Muslims"} Then Arabic took its place, slowly. Around 1140 the bishops were told to explain the creed in Arabic. {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.268 "Gabriel|explain the creed"} The traveller Vansleb said that in 1672 he had talked with the last man who learned Coptic from his mother. {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.268 "Vansleb|1672|mother tongue"} In the churches that Alfred Butler visited, the gospel was read first in Coptic and then in Arabic. {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.269 "first read in Coptic"}

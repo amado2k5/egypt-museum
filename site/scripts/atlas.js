@@ -70,7 +70,8 @@ async function start() {
   const NEAR = 8;       // from this zoom the reach files are loaded and records of importance 2 are shown
   const CLOSE = 11;     // from this zoom every record is shown
   const MOST = 1200;    // the most points drawn at once
-  const LABELS = 12;    // the most names written on the map
+  const NAMES = 7;      // below this zoom only the seats of the governorates have a name on the map
+  const SEAT = 75;      // the rank of a seat (rankOf in site/lib/atlas.ts); p[6] is the rank of a point
   const loaded = new Set();
   const cells = new Set(index.cells);
   const points = new Map();
@@ -84,10 +85,55 @@ async function start() {
 
   function popup(p) {
     const div = el('div', { class: 'atlas-pop' }, el('a', { href: `/${p[2]}/` }, p[3]));
-    if (p[6]) div.append(' ', el('span', { lang: 'ar', dir: 'rtl' }, p[6]));
+    if (p[7]) div.append(' ', el('span', { lang: 'ar', dir: 'rtl' }, p[7]));
     div.append(el('span', { class: 'meta' }, S[`g.${p[4]}`]));
     return div;
   }
+
+  /**
+   * Chooses the names that the map writes, in the order of their rank, and the side of the point for each: right,
+   * left, above or below. A name keeps clear of the points of the seats; where it cannot, it may cover the point of
+   * a seat of lower rank, so that Cairo has its name before Giza. A name that would cover another name, or the edge
+   * of the map, on every side is left out: it comes when the visitor is closer. Returns the side of each named point.
+   */
+  function nameSides(list, zoom) {
+    const probe = el('span', { class: 'atlas-label' });
+    mapEl.append(probe);
+    const type = getComputedStyle(probe);
+    const pen = document.createElement('canvas').getContext('2d');
+    pen.font = `${type.fontWeight} ${type.fontSize} ${type.fontFamily}`;
+    const tall = parseFloat(type.fontSize) * 1.3;
+    probe.remove();
+    const size = map.getSize();
+    const most = Math.max(10, Math.min(60, Math.round((size.x * size.y) / 12000)));
+    const at = (p) => map.latLngToContainerPoint([p[0], p[1]]);
+    const dots = list.filter((p) => p[6] >= SEAT).map((p) => { const c = at(p); return { rank: p[6], p, box: [c.x - 7, c.y - 7, c.x + 7, c.y + 7] }; });
+    const boxes = [];
+    const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    const sides = new Map();
+    for (const p of list) {
+      if (sides.size >= most) break;
+      if (zoom < NAMES && p[6] < SEAT) continue;
+      const { x, y } = at(p);
+      const wide = pen.measureText(p[3]).width + 4;
+      const places = {
+        right: [x + 9, y - tall / 2, x + 9 + wide, y + tall / 2], left: [x - 9 - wide, y - tall / 2, x - 9, y + tall / 2],
+        top: [x - wide / 2, y - 9 - tall, x + wide / 2, y - 9], bottom: [x - wide / 2, y + 9, x + wide / 2, y + 9 + tall],
+      };
+      const free = (k, inTheWay) => {
+        const b = places[k];
+        return b[0] >= 0 && b[1] >= 0 && b[2] <= size.x && b[3] <= size.y && !boxes.some((o) => hit(b, o)) && !inTheWay.some((d) => d.p !== p && hit(b, d.box));
+      };
+      const names = Object.keys(places);
+      const side = names.find((k) => free(k, dots)) ?? names.find((k) => free(k, dots.filter((d) => d.rank > p[6])));
+      if (!side) continue;
+      boxes.push(places[side]);
+      sides.set(p, side);
+    }
+    return sides;
+  }
+  // Where a name stands beside its point. Leaflet adds 6 pixels of its own.
+  const OFFSET = { right: [4, 0], left: [-4, 0], top: [0, -4], bottom: [0, 4] };
 
   async function draw() {
     const zoom = map.getZoom();
@@ -117,34 +163,28 @@ async function start() {
     const most = zoom >= CLOSE ? 3 : zoom >= NEAR ? 2 : 1;
     const seen = [];
     for (const p of points.values()) {
-      if (p[5] > most || !groups.has(p[4]) || !view.contains([p[0], p[1]])) continue;
+      if ((p[5] > most && p[6] < SEAT) || !groups.has(p[4]) || !view.contains([p[0], p[1]])) continue;
       seen.push(p);
     }
-    seen.sort((a, b) => a[5] - b[5] || (a[3] < b[3] ? -1 : 1));
+    seen.sort((a, b) => b[6] - a[6] || (a[3] < b[3] ? -1 : 1));
     const drawn = seen.slice(0, MOST);
     marks.clearLayers();
     const line = colour('--atlas-line');
     const fills = { s: colour('--atlas-s'), a: colour('--atlas-a'), m: colour('--atlas-m'), n: colour('--atlas-n') };
-    // Names on the map: the best-known points in view, not closer to each other than a label is wide.
-    const named = [];
-    for (const p of drawn) {
-      const big = p[5] === 1;
-      const m = L.circleMarker([p[0], p[1]], { radius: big ? 6 : p[5] === 2 ? 4.5 : 3.5, color: line, weight: 1, fillColor: fills[p[4]], fillOpacity: 0.95 });
+    const sides = nameSides(drawn, zoom);
+    // The best known come last, so that their points lie on top.
+    for (const p of drawn.slice().reverse()) {
+      const m = L.circleMarker([p[0], p[1]], { radius: p[6] >= SEAT ? 6 : p[5] === 3 ? 3.5 : 4.5, color: line, weight: 1, fillColor: fills[p[4]], fillOpacity: 0.95 });
       m.bindPopup(() => popup(p), { maxWidth: 260 });
-      if (named.length < LABELS) {
-        const at = map.latLngToContainerPoint([p[0], p[1]]);
-        if (!named.some((q) => Math.abs(q.x - at.x) < 110 && Math.abs(q.y - at.y) < 26)) {
-          named.push(at);
-          m.bindTooltip(p[3], { permanent: true, direction: 'right', offset: [7, 0], className: 'atlas-label', interactive: false });
-        }
-      }
+      const side = sides.get(p);
+      if (side) m.bindTooltip(p[3], { permanent: true, direction: side, offset: OFFSET[side], className: 'atlas-label', interactive: false });
       marks.addLayer(m);
     }
     if (here) marks.addLayer(here);
     // The same places as a list: the way in for a keyboard or a screen reader.
     listEl.replaceChildren(...drawn.slice(0, 40).map((p) => {
       const li = el('li', { class: 'card' }, el('a', { href: `/${p[2]}/` }, p[3]));
-      if (p[6]) li.append(' ', el('span', { lang: 'ar', dir: 'rtl' }, p[6]));
+      if (p[7]) li.append(' ', el('span', { lang: 'ar', dir: 'rtl' }, p[7]));
       li.append(el('span', { class: 'meta' }, S[`g.${p[4]}`]));
       return li;
     }));

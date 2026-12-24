@@ -1,21 +1,34 @@
 // The page of one record. The order of the parts is the reading order of docs/engineering/02, section 4c.
-import { FRAME } from '../lib/atlas.ts';
-import { atlasAt } from './atlas.ts';
+import { calendarLink } from './calendar.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
-import { date, hijriYears } from '../lib/dates.ts';
+import { officeWords } from '../lib/calendar.ts';
+import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
+import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { licenceOf } from '../lib/licence.ts';
+import { placeMapOf } from '../lib/placemap.ts';
 import { accountSection, Notes, plain, stripCites } from '../lib/prose.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
-import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, years } from './parts.ts';
+import { partsOf } from '../lib/texts.ts';
+import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, picturesOf, years } from './parts.ts';
+import { exploreLink } from './connections.ts';
+import { earlySection, thenNowSection } from './early.ts';
+import { librarySection } from './library.ts';
+import { mosquesSection, nearbySection } from './nearby.ts';
+import { mapLinks, placeMap } from './placemap.ts';
 import { page } from './shell.ts';
+import { recordExtras } from './signs.ts';
+import { originsLink } from './origins.ts';
+import { visitLink } from './visit.ts';
 
 /** How many related records a group shows on the record page before it links to its own list. */
 export const GROUP_CAP = 12;
+/** How many pictures the gallery of a record page shows after the lead picture. */
+export const GALLERY_CAP = 11;
 /** How many districts a governorate page shows, and how many places a district page shows. */
 export const UNIT_CAP = 150;
 
@@ -30,21 +43,36 @@ export const CLASS_INDEX: Record<string, string> = {
   deity: '/life/deities/', story: '/stories/', period: '/time/', reach: '/places/',
 };
 
-export type Group = { key: string; title: string; list: R[]; /** How many records the page shows, when not GROUP_CAP. */ cap?: number };
+export type Group = {
+  key: string; title: string; list: R[];
+  /** The doubt of the source about a connection, by the id of the other record: "possibly", "said to be". */
+  cert: Map<string, string>;
+  /** How many records the page shows, when not GROUP_CAP. */
+  cap?: number;
+};
 
 /** The related records of a record, in groups: its own edges first, then the edges that point to it. */
+/** Links whose name says already what stands at the other end. */
+const ALONE = new Set(['born_in', 'died_in', 'buried_in', 'lived_in', 'worked_in', 'travelled_to', 'educated_at', 'occurred_at', 'near', 'found_at', 'made_in', 'ruler_of', 'member_of']);
+/** The order of the groups on the page of a place, by the class of what they hold. */
+const PLACE_ORDER = ['monument', 'object', 'person', 'event', 'place', 'holder', 'group', 'work', 'state', 'topic'];
+
 export function connections(store: Store, r: R): Group[] {
   const groups = new Map<string, Group>();
-  const add = (key: string, title: string, id: string) => {
+  const add = (key: string, title: string, id: string, cert?: unknown) => {
     const x = store.byId.get(id);
     if (!x || x.cls === 'media' || x.cls === 'period' || x.cls === 'reach') return;
     let g = groups.get(key);
-    if (!g) { g = { key, title, list: [] }; groups.set(key, g); }
-    if (!g.list.includes(x)) g.list.push(x);
+    // "Spouse" reads the same in both directions, and "Written by" is the other side of "author of": one list.
+    g ??= [...groups.values()].find((o) => o.title === title);
+    if (!g) { g = { key, title, list: [], cert: new Map() }; groups.set(key, g); }
+    // Two statements of one connection: the one without a doubt counts.
+    if (!g.list.includes(x)) { g.list.push(x); if (typeof cert === 'string') g.cert.set(id, cert); }
+    else if (typeof cert !== 'string') g.cert.delete(id);
   };
   for (const e of r.rel ?? []) {
     const p = store.schema.predicates[e[0]];
-    if (p) add(`o-${e[0]}`, p.out, e[1]);
+    if (p) add(`o-${e[0]}`, p.out, e[1], e[2]?.cert);
   }
   for (const e of r.inb) {
     const p = store.schema.predicates[e[0]];
@@ -62,7 +90,10 @@ export function connections(store: Store, r: R): Group[] {
     }
     // A place or a holder gathers many kinds of record; name the group by what the records are.
     const many = r.cls === 'place' || r.cls === 'holder' || r.cls === 'state' || r.cls === 'topic';
-    add(`i-${e[0]}${many ? '-' + x.cls : ''}`, many ? `${p.in}: ${store.schema.classes[x.cls]?.plural ?? x.cls}` : p.in, e[1]);
+    const plural = store.schema.classes[x.cls]?.plural ?? x.cls;
+    // "Monuments and sites here" on the page of a place; "Born here" needs no "people" after it.
+    const title = !many ? p.in : r.cls === 'place' && e[0] === 'located_in' ? t('rec.group.here', sentence(plural)) : ALONE.has(e[0]) ? p.in : `${p.in}: ${plural}`;
+    add(`i-${e[0]}${many ? '-' + x.cls : ''}`, title, e[1], e[2]?.cert);
   }
   const out = [...groups.values()];
   for (const g of out) {
@@ -70,7 +101,9 @@ export function connections(store: Store, r: R): Group[] {
     else g.list.sort(byImportance);
   }
   // The units of a governorate or a district come first: they are what the visitor of such a page looks for.
-  const first = (g: Group) => (g.key === 'i-districts' ? 0 : g.key === 'i-unit-places' || g.key === 'i-gov-places' ? 1 : 2);
+  // On the page of a place follow the monuments, the finds, the people and the events; what holds the place comes last.
+  const first = (g: Group) => (g.key === 'i-districts' ? 0 : g.key === 'i-unit-places' || g.key === 'i-gov-places' ? 1
+    : r.cls !== 'place' ? 2 : g.key.startsWith('o-') ? 20 : 2 + ((PLACE_ORDER.indexOf(g.key.split('-').pop()!) + 1) || 12));
   out.sort((a, b) => first(a) - first(b));
   return out;
 }
@@ -79,29 +112,33 @@ export function groupSlug(key: string): string {
   return key.replace(/_/g, '-');
 }
 
-function factRows(store: Store, r: R, notes: Notes): Raw[] {
+function factRows(store: Store, r: R, notes: Notes, mapped: boolean): Raw[] {
   const rows: Raw[] = [];
   const mark = (s?: number) => (r.src[s ?? 0] ? notes.mark(r.src[s ?? 0]) : '');
   const row = (k: string, v: Raw | string, m: Raw | '' = '') => rows.push(h`<div><dt>${k}</dt><dd>${v}${m}</dd></div>`);
-  const hijri = (y: number) => {
+  // A century or a decade has no Hijri year of its own, so none is worked out from it.
+  const hijri = ({ y, p }: NonNullable<R['start']>) => {
+    if (p === 'century' || p === 'millennium' || p === 'decade') return '';
     const c = r.chapter ? store.chapters.find((x) => x.id === r.chapter) : undefined;
     const hy = c && c.n >= 13 && c.n <= 22 ? hijriYears(y) : null;
     return hy ? h` <span class="derived">${t('rec.hijri', hy)}</span>` : '';
   };
   const dated = (key: string, d: NonNullable<R['start']>) =>
-    row(t(key), h`${date(d)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d.y)}${d.note ? h` <span class="derived">${d.note}</span>` : ''}`, mark());
+    row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark(d.s));
   if (r.cls === 'person') {
     if (r.start) dated('rec.born', r.start);
     if (r.end) dated('rec.died', r.end);
   } else if (r.cls !== 'period') {
     if (r.start && r.end) { dated('rec.from', r.start); dated('rec.until', r.end); }
     else if (r.start) dated('rec.dated', r.start);
-    else if (r.end) dated('rec.until', r.end);
+    else if (r.end) dated(isBound(r.end) ? 'rec.dated' : 'rec.until', r.end);
   }
   // Facts with the same key share a row.
   const byKey = new Map<string, Fact[]>();
   for (const f of r.facts ?? []) {
     if (f.k === 'website' || f.k === 'note') continue;
+    // A height is a fact of sport. For a person of long ago the source took it from the mummy, and does not say so.
+    if (f.k === 'height' && r.cls === 'person' && (r.end ?? r.start ?? { y: 2000 }).y < 1850) continue;
     const l = byKey.get(f.k);
     if (l) l.push(f); else byKey.set(f.k, [f]);
   }
@@ -113,6 +150,12 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     });
     row(sentence(k), values.join('; '), mark(list[0].s));
   }
+  // The offices that the record gives with a date, each with the source of the statement. The connections below
+  // name the same offices without their years.
+  const offices = (r.rel ?? []).filter((e) => e[0] === 'held_office' && store.byId.has(e[1]) && officeWords(e[2]));
+  if (offices.length) {
+    row(t('rec.offices'), joinParts(offices.map((e) => h`${link(store.byId.get(e[1])!)}, ${officeWords(e[2])}${mark(typeof e[2]?.s === 'number' ? e[2].s : undefined)}`), '; '));
+  }
   const note = r.facts?.find((f) => f.k === 'note');
   if (note) row('Note', String(note.v), mark(note.s));
   const site = r.facts?.find((f) => f.k === 'website');
@@ -122,9 +165,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     const text = `${Math.abs(la).toFixed(4)}° ${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(4)}° ${lo >= 0 ? 'E' : 'W'}`;
     // What kind of point it is, said plainly: the centre of a unit, a rough position, or a point that does not agree with the stated unit.
     const kindOfPoint = r.flags?.includes('doubtful-position') ? t('rec.geo.doubt') : r.flags?.includes('rough-position') ? t('rec.geo.rough') : r.geop === 'centroid' ? t('rec.geo.centroid') : '';
-    // Two maps of the same point: the museum's own atlas, and OpenStreetMap for the streets of today.
-    const onAtlas = (r.cls === 'place' || r.cls === 'monument') && la >= FRAME.south && la <= FRAME.north && lo >= FRAME.west && lo <= FRAME.east;
-    row(t('rec.coords'), h`${text}${onAtlas ? h` <a href="${atlasAt(la, lo)}">${t('rec.onAtlas')}</a> ·` : ''} <a class="ext" href="https://www.openstreetmap.org/?mlat=${la}&amp;mlon=${lo}#map=13/${la}/${lo}" rel="external">${t('rec.openMap')}</a>${
+    // The links to larger maps stand under the locator map; a record without one has them here.
+    row(t('rec.coords'), h`${text}${mapped ? '' : h` ${mapLinks(la, lo, r.cls === 'place' || r.cls === 'monument')}`}${
       kindOfPoint ? h` <span class="derived">${kindOfPoint}</span>` : ''}`, mark(typeof r.x?.gs === 'number' ? r.x.gs : undefined));
   }
   if (r.rk !== undefined && (r.cls === 'place' || r.cls === 'monument')) {
@@ -152,12 +194,17 @@ function namePlate(r: R): Raw | '' {
   // Spellings in Latin letters: the source does not state the language, or it is a transliteration.
   const latin = names.filter((n) => n.type === 'variant' && n.lang !== 'en' && /-Latn$/.test(n.lang));
   const variantsOther = names.filter((n) => n.type === 'variant' && n.lang !== 'en' && !/-Latn$/.test(n.lang));
-  const items = main.map((n) => {
+  // A city has twenty ancient names: the names in use stand in the plate, and the older ones open under it.
+  const old = main.filter((n) => n.type === 'ancient');
+  const folded = main.length > 6 && old.length > 3 ? old : [];
+  const item = (n: (typeof main)[number]) => {
     const typeKey = n.type ? `rec.name.${n.type}` : '';
     const what = joinParts([langName(n.lang), n.type && n.type !== 'native' ? t(typeKey) : ''], ', ');
     return h`<li>${foreign(n.t, n.lang)} <span class="lg">${what}</span></li>`;
-  });
+  };
+  const items = main.filter((n) => !folded.includes(n)).map(item);
   return h`<div class="plate">${items.length ? h`<ul class="plate-names">${items}</ul>` : ''}${
+    folded.length ? h`<details class="more-names"><summary>${t('rec.names.old', num(folded.length))}</summary><ul class="plate-names">${folded.map(item)}</ul></details>` : ''}${
     variants.length ? h`<p class="variants">${sentence(t('rec.name.variant'))}: ${variants.join(', ')}</p>` : ''}${
     latin.length ? h`<p class="variants">${t('rec.name.latin')}: ${joinParts(latin.map((n) => foreign(n.t, n.lang)), ', ')}</p>` : ''}${
     variantsOther.length ? h`<p class="variants">${joinParts(variantsOther.map((n) => foreign(n.t, n.lang)), ', ')}</p>` : ''}${
@@ -167,19 +214,31 @@ function namePlate(r: R): Raw | '' {
       : r.flags?.includes('ar-spaced') && typeof r.x?.arList === 'string' ? h`<p class="variants note-own">${t('rec.flag.arSpaced.a')} ${foreign(r.x.arList as string, 'ar')}. ${t('rec.flag.arSpaced.b')}</p>` : ''}</div>`;
 }
 
-function sourcesSection(store: Store, r: R, notes: Notes): Raw {
-  // Every source of the record is listed, used by a mark or not.
-  for (const s of r.src) notes.add(s);
-  const items = notes.list.map((s: Src, i) => {
+/** The day on which a source was read, or the version of islam.museum that a record was copied from. */
+function readWords(at?: string): Raw | '' {
+  if (!at) return '';
+  const version = IM_VERSIONS[at];
+  return h` <span class="derived">(${version ? t('src.version', dayWords(version)) : t('src.read', dayWords(at))})</span>`;
+}
+
+/** The numbered sources of a page, one list item for each: the name, the place in it, and the link to it. */
+export function sourceItems(store: Store, notes: Notes): Raw[] {
+  return notes.list.map((s: Src, i) => {
     const rec = store.byId.get(s.id);
     const name = rec ? link(rec) : s.id.replace(/^source\//, '');
     return h`<li id="src-${i + 1}">${name}${s.loc ? h`, <span class="loc">${s.loc}</span>` : ''}${s.note ? h`. ${s.note}` : ''}${
-      s.url ? h`. <a href="${s.url}" rel="external">See it at the source</a>` : ''}${s.at ? h` <span class="derived">(read ${s.at})</span>` : ''}</li>`;
+      s.url ? h`. <a href="${s.url}" rel="external">See it at the source</a>` : ''}${readWords(s.at)}</li>`;
   });
+}
+
+function sourcesSection(store: Store, r: R, notes: Notes): Raw {
+  // Every source of the record is listed, used by a mark or not.
+  for (const s of r.src) notes.add(s);
+  const items = sourceItems(store, notes);
   const site = store.site;
   return h`<section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2>
 <p>${t('rec.sources.intro')}</p><ol class="src-list">${items}</ol>
-<h3>${t('rec.cite')}</h3><p class="cite-line">“${r.label}.” <cite>${t('site.title')}</cite>. ${site.origin}${r.url}</p></section>`;
+<h3>${t('rec.cite')}</h3><p class="cite-line">“${r.label}${/[.!?]$/.test(r.label) ? '' : '.'}” <cite>${t('site.title')}</cite>. ${site.origin}${r.url}</p></section>`;
 }
 
 function identifiers(r: R): Raw | '' {
@@ -235,16 +294,19 @@ function jsonLd(store: Store, r: R): Raw {
 }
 
 /** The prose of a record: the museum's own account in content/, or the summary copied from islam.museum. */
-function account(r: R, notes: Notes): Raw | '' {
+function account(store: Store, r: R, notes: Notes): Raw | '' {
+  const take = (html: string) => { store.texts.push({ url: r.url, title: r.label, kind: sentence(kindLabel(store, r)), parts: partsOf(html, 'h-account') }); };
   const rel = `content/en/${r.cls}/${r.slug}.md`;
   const file = join(ROOT, rel);
   if (existsSync(file)) {
     const cites = file.replace(/\.md$/, '.cites.json');
-    return accountSection(readFileSync(file, 'utf8'), rel, notes, existsSync(cites) ? readFileSync(cites, 'utf8') : null);
+    return accountSection(readFileSync(file, 'utf8'), rel, notes, existsSync(cites) ? readFileSync(cites, 'utf8') : null, take);
   }
   const summary = typeof r.x?.summary === 'string' ? (r.x.summary as string) : '';
   if (summary && summary !== r.desc) {
-    return h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${t('rec.account')}</h2>${plain(summary, notes)}</section>`;
+    const html = plain(summary, notes);
+    take(html.s);
+    return h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${t('rec.account')}</h2>${html}</section>`;
   }
   return '';
 }
@@ -280,18 +342,26 @@ export function recordPage(store: Store, r: R): RecordPage {
   const kicker = joinParts([sentence(kindLabel(store, r)), reach ? h`<a href="${reach.url}">${reach.label}</a>` : '',
     chapter && r.cls !== 'period' ? h`<a href="${chapter.url}">${chapter.label}</a>` : ''], ' · ');
   const when = years(r);
-  const body = account(r, notes);
-  const facts = factRows(store, r, notes);
-  const groups = connections(store, r);
-  const lead = r.img?.[0] ? figure(store, r.img[0], true) : '';
-  const more = (r.img ?? []).slice(1, 9).map((m) => figure(store, m));
+  // The hieroglyphs of a king's names, or the large sign of a sign page (site/templates/signs.ts).
+  // The account comes first, so its sources have the first numbers.
+  const body = account(store, r, notes);
+  const extra = recordExtras(store, r, notes);
+  const map = placeMapOf(store, r);
+  const locator = map ? placeMap(map, r) : '';
+  // The map of an object shows its findspot, so the links of its own position stay in the row "Position".
+  const facts = factRows(store, r, notes, map !== null && !map.spots.some((m) => m.found));
+  const groups: Group[] = [...connections(store, r), ...extra.groups.map((g) => ({ ...g, cert: new Map<string, string>() }))];
+  // The pictures: the lead picture under the head, the others in the gallery. A person who is never shown has none.
+  const pictures = picturesOf(r);
+  const lead = pictures[0] ? figure(store, pictures[0], true, r) : '';
+  const more = pictures.slice(1, GALLERY_CAP + 1).map((m) => figure(store, m, false, r));
   const desc = r.desc ? stripCites(r.desc) : '';
   const ids = identifiers(r);
 
   const conn = groups.map((g) => {
     const shown = g.list.slice(0, g.cap ?? GROUP_CAP);
     const rest = g.list.length - shown.length;
-    return h`<section class="group">${countHead(3, g.title, g.list.length)}${cards(store, shown, { desc: false, from: r.id })}${
+    return h`<section class="group">${countHead(3, g.title, g.list.length)}${cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
       rest > 0 ? h`<p class="more"><a href="${r.url}${groupSlug(g.key)}/">${t('rec.seeAll', num(g.list.length))}</a></p>` : ''}</section>`;
   });
 
@@ -307,25 +377,35 @@ ${crumbs(trail)}
 <header class="rec-head">
 <p class="kicker">${kicker}</p>
 <h1>${r.label}</h1>
-${namePlate(r)}
+${extra.top || namePlate(r)}
 ${when ? h`<p class="when">${when}</p>` : ''}
 ${desc ? h`<p class="lede">${desc}</p>` : ''}
 ${descCredit(store, r)}
+${visitLink(store, r)}${originsLink(r)}
+${extra.head}
 </header>
 ${lead}
+${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
-<div class="rec-cols${facts.length || ids ? '' : ' no-side'}">
-${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
+<div class="rec-cols${locator || facts.length || ids ? '' : ' no-side'}">
+${body ? h`<div class="rec-story">${body}</div>` : ''}
+${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${locator}${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
 <div class="rec-main">
-${body}
+${extra.names}
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
-${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}</section>` : ''}
+${thenNowSection(store, r)}
+${earlySection(store, r)}
+${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}
+${extra.main}
+${nearbySection(store, r)}
+${mosquesSection(store, r)}
+${librarySection(store, r.id)}
 </div></div>
 ${compass(store, r)}
 ${sourcesSection(store, r, notes)}
 </article>`;
 
-  const leadMedia = r.img?.[0] ? store.byId.get(r.img[0]) : undefined;
+  const leadMedia = pictures[0] ? store.byId.get(pictures[0]) : undefined;
   const image = leadMedia?.file && !leadMedia.flags?.length
     ? `/media/${leadMedia.file.base}-${leadMedia.file.w.find((w) => w >= 960) ?? leadMedia.file.w[leadMedia.file.w.length - 1]}.${leadMedia.file.fmt}` : undefined;
   const html = page(store, {

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.229","hash":"570540a308c91607","status":"verified","missing":["1914"],"hint":["Lake Mareotis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n228"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.491","hash":"e660509cb10b55bc","status":"verified","hint":["Lake Maryut","dried up"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.177","hash":"40952ab7ca824410","status":"verified","hint":["vineyards","tired of it"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/uk-command-paper-egypt-no-1-1902","loc":"p.29","hash":"e7a71f5d5ade72d7","status":"verified","terms":["1901","Mex"],"missing":["316"],"hint":["Mex pumps","316,435,869"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.106729/106729.pdf"},
+{"s":"source/wilkinson-the-manners-and-customs-of-the-ancient-egyptians-1847","loc":"p.217","hash":"9f3428ecc5ffbac9","status":"verified","terms":["Mareotis"],"missing":["Greeks"],"hint":["most esteemed","greatest quantity"],"offset":0,"leaf":"https://archive.org/details/mannersandcusto14wilkgoog/page/n216"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.196","hash":"e544c98a9a447bc9","status":"verified","missing":["1889"],"hint":["metres below sea-level"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n195"}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.632","hash":"366a0f8d6133fb89","status":"verified","terms":["Greeks","Syene"],"hint":["Syene","Assuan"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n631"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.632","hash":"53fa996f0a3445c5","status":"verified","terms":["Aswan","Elephantine","Nile"],"hint":["granite","arms"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n631"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.632","hash":"bd60c7d6a0c398b1","status":"verified","terms":["Sudan"],"missing":["1914"],"hint":["senna","winter"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n631"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.632","hash":"c220583dec0eb4a1","status":"verified","terms":["Cross"],"hint":["Southern","Cross"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n631"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.633","hash":"6c6b8c30fbd4e257","status":"verified","terms":["Arab","20,000"],"hint":["20,000","plague"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n632"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.633","hash":"ab2dcbfff757a3d7","status":"verified","hint":["Eratosthenes","discovery"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n632"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.633","hash":"c5121925209b7d83","status":"verified","terms":["Eratosthenes","Alexandria"],"hint":["Eratosthenes","discovery"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n632"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.310","hash":"747f2fb6aee7e86e","status":"verified","missing":["Medieval","Aswan","30,000"],"hint":["dates","chroniclers"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

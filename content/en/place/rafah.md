@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Rafah lies on the north coast of Sinai where Egypt ends, and armies have met here since the time of the Assyrians. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.256 "Raphia|king of Assyria"} On 22 June 217 BCE [Ptolemy IV](/person/ptolemy-iv-philopator/) beat Antiochus III of Syria in the [battle of Raphia](/event/battle-of-raphia/). {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.257 "June 22, 217"} Elephants from Africa fought there against elephants from India. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.256 "102 Indian elephants|African elephants"} Ptolemy's young sister Arsinoe showed herself to the soldiers before the battle to give them courage. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.256 "Arsinoe"}
+
+Al-Maqrizi counted Rafah among the five towns of the Sinai sands, and heard that it was named after a man. {cite:khitat-maqrizi v.5 p.268 "Rafah is said to be a man"} In 1880 the boundary stones between Egypt and Syria stood near the town. {cite:murray-a-handbook-for-travellers-in-lower-and-upper-1880 p.17 "boundary-stones"} A history of 1914 drew the eastern border of Egypt from Rafah to Taba on the Gulf of Aqaba. {cite:budge-a-short-history-of-the-egyptian-people-with-chapters-1914 p.25 "Rafah|Gulf of Akabah"} The peace treaty of 1979 between Egypt and Israel names as the boundary the line between Egypt and the former mandated territory of Palestine. {cite:peace-treaty-between-israel-and-egypt-1979 p.1 "former mandated territory of Palestine"}

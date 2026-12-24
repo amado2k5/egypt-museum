@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/barton-archaeology-and-the-bible","loc":"","hash":"98ce501faa64eee8","status":"verified","hint":["turquoise mines"],"leaf":"https://www.gutenberg.org/ebooks/43070"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.129","hash":"8e8d8a304b923b84","status":"verified","terms":["1982"],"hint":["April 1982","withdrawal from Sinai took place as scheduled"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"3a4e428e914dd3f2","status":"verified","terms":["Israeli","Sinai","1967"],"hint":["occupied Sinai during the June 1967 War"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"55a92fa01602945e","status":"verified","terms":["Arish"],"missing":["Tor"],"hint":["two governorates","Al Arish"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"68a9046030be1168","status":"verified","terms":["Sinai","Red","Sea","61,100"],"hint":["61,100 square kilometers"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"79e22e2ec406f0e6","status":"verified","terms":["Mount","Catherine","2,642"],"hint":["2,642 meters","flat, sandy coastal plain"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.266","hash":"683691d1daa812aa","status":"verified","terms":["Faran"],"hint":["one day's journey"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.266","hash":"fad133ee45ad68b5","status":"verified","terms":["Faran","Tur","Sinai"],"missing":["Maqrizi"],"hint":["Faran and al-Tur are two of Egypt's southern districts"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/penn-museum","loc":"E12108A","hash":"13dc70ff93156a1c","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.22","hash":"d1ada8be65322ae9","status":"verified","hint":["copper and turquoise"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n21"}
+]}

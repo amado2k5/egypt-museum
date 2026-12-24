@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.108","hash":"00c9444d6b6c2eb4","status":"verified","terms":["Khartoum"],"hint":["Khartoum"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.108","hash":"c438b9d7d1932fe1","status":"verified","terms":["1962","Yemen","75,000"],"hint":["75,000"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.108","hash":"fb5ba6821bcea38c","status":"verified","terms":["Nasser","Saudi","Arabia"],"missing":["President","Gamal","Abdel"],"hint":["Saudi Arabia","royalists"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.343","hash":"2158993e1e7b4952","status":"verified","hint":["mountain terrain","royalists"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.343","hash":"7ee8d3d09cb77085","status":"verified","terms":["Yemen","Israel","1967"],"hint":["best troops","1967"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1964-68v19","loc":"p.64","hash":"4ece558b3496e3ae","status":"verified","hint":["chemical agents","poison gas"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1964-68v19.xml"},
+{"s":"source/wikidata","loc":"Q521199","hash":"2d2088e01c269aab","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q521199","hash":"c438b9d7d1932fe1","status":"unverifiable-by-index"}
+]}

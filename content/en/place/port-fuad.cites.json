@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.105","hash":"562d579f4ba6c585","status":"verified","terms":["1956","British","French","Port","Said","Fuad"],"hint":["Port Fuad","fierce resistance"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.67","hash":"19d21ba4a2075d55","status":"verified","terms":["Suez","Canal","Company"],"missing":["1906"],"hint":["workshops"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.67","hash":"97fd62aacd24d47a","status":"verified","terms":["Port","Said","Suez","Canal"],"missing":["Fuad","Asian"],"hint":["eastern side of the harbour"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.67","hash":"e6b719161ef8a4d9","status":"verified","terms":["Arab"],"missing":["European"],"hint":["new village"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/wikidata","loc":"Q1991268","hash":"0e03022127337b79","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1991268","hash":"97fd62aacd24d47a","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1991268","hash":"a5b656dc81b53239","status":"unverifiable-by-index"}
+]}

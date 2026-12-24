@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.345","hash":"dbb1735ee84ab05c","status":"verified","missing":["Khafra","Menkaure","Sphinx","1,500","1,200"],"hint":["1600 yds","1300 yds"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n344"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.355","hash":"a3cb1efca7555d51","status":"verified","hint":["streets and lanes","state-officials"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n354"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.355","hash":"e217059fa45cf89a","status":"verified","terms":["Ramesses","Mei","Heliopolis"],"missing":["Khafra"],"hint":["Heliopolis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n354"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.356","hash":"6f6211a987f7f829","status":"verified","terms":["Sidi","Hamed","Sam"],"missing":["Muslim","Fridays"],"hint":["Sidi Hamed","Friday"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n355"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.357","hash":"7742d88ceede0a79","status":"verified","terms":["Numbers","853","220","2,235","760","974"],"hint":["853 oxen","2235 goats","974 rams"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n356"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.357","hash":"7a07ec582c6b9c62","status":"verified","missing":["1914"],"hint":["dwellings or stables"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n356"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.52","hash":"5961e29470878544","status":"verified","terms":["Giza"],"missing":["Necropolis"],"hint":["streets","tombs"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n51"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.710","hash":"13df95df0c9d2617","status":"verified","terms":["Tor","Mecca"],"missing":["Muslim"],"hint":["quarantine","pilgrimage"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n709"},
+{"s":"source/crs-rl33003-egypt-2022-07-13","loc":"p.5","hash":"f2890e39feeda593","status":"verified","terms":["Sharm","Sheikh","United","Nations","2022"],"hint":["COP27","Sharm"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2022-07-13_RL33003_016c911408b02d038c1097f0f59ba12259d2cefc.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"1357b558e2858fd6","status":"verified","terms":["1982","Sinai"],"hint":["1982","governorates"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"2e2f8858ad45c987","status":"verified","terms":["Sinai","Governorate","Red","Sea"],"hint":["peninsula","mountains"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"b1b8df8bafe581a7","status":"verified","terms":["Mount","Catherine","2,642"],"hint":["2,642","Catherine"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"cb064b3d7fe8edfe","status":"verified","terms":["Israel","1967"],"hint":["1982","governorates"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.28","hash":"356cf7b12e1fa32f","status":"verified","terms":["Suez"],"missing":["Tor","Gulf"],"hint":["South Sinai","Tur"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

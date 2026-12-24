@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.122","hash":"1ad41be3546526b2","status":"verified","terms":["Persian"],"missing":["Nectanebo"],"hint":["THE PERSIANS DRIVEN OUT OF EGYPT"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n121"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.122","hash":"28a2808483672354","status":"verified","terms":["Persians"],"missing":["Greek"],"hint":["Mendesian mouth"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n121"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.122","hash":"2ae08ca9fbf29816","status":"verified","terms":["Nile"],"hint":["seven mouths of the Nile"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n121"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.123","hash":"171a6bf7a196fd76","status":"verified","missing":["Memphis"],"hint":["inundation of the Nile"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n122"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.126","hash":"af732b65acbbc5de","status":"verified","missing":["Books","Nectanebo"],"hint":["NEKHT-NEB-F"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n125"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.127","hash":"23644b12551ba702","status":"verified","hint":["fourteen columns","oldest remains on the Island"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n126"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.164","hash":"1ad41be3546526b2","status":"verified","terms":["Persian"],"missing":["Nectanebo"],"hint":["surprising number of monuments"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n163"}
+]}

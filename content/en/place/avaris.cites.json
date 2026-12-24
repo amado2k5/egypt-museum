@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-the-ancient-egyptians-1908","loc":"p.201","hash":"19c00025973b8569","status":"verified","missing":["1908"],"hint":["still undetermined"],"offset":0,"leaf":"https://archive.org/details/ahistoryancient00breagoog/page/n200"},
+{"s":"source/breasted-a-history-of-the-ancient-egyptians-1908","loc":"p.201","hash":"24bee450de1ce2c5","status":"verified","terms":["Apophis","Sutekh"],"hint":["tributary to him","beautiful and everlasting"],"offset":0,"leaf":"https://archive.org/details/ahistoryancient00breagoog/page/n200"},
+{"s":"source/breasted-a-history-of-the-ancient-egyptians-1908","loc":"p.201","hash":"86bd35cd28b9a499","status":"verified","terms":["Avaris","Hyksos","Delta"],"hint":["Asiatic people","stronghold of Avaris"],"offset":0,"leaf":"https://archive.org/details/ahistoryancient00breagoog/page/n200"},
+{"s":"source/breasted-history-of-egypt-1912","loc":"p.331","hash":"773827dcb00d994f","status":"verified","hint":["captured Avaris","three women"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr00brea_0/page/n330"},
+{"s":"source/breasted-history-of-egypt-1912","loc":"p.334","hash":"becbb837662a74c6","status":"verified","terms":["Ahmose"],"hint":["lasted many years"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr00brea_0/page/n333"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.286","hash":"b54e15da753661ea","status":"verified","terms":["Flinders","Petrie","Tell","Yahudiyeh","Pelusium"],"hint":["Flinders Petrie","Pelusium"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n285"},
+{"s":"source/pleiades","loc":"727080","hash":"6d3a4ed76f662f27","status":"unverifiable-by-index"}
+]}

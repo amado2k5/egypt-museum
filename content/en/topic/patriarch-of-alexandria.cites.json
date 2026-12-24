@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.2 p.319","hash":"1ae93597e4be6ebc","status":"verified","terms":["Cairo","Church"],"missing":["Hanging"],"hint":["transferred thither","Muallakah"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu02butl/page/n318"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.2 p.321","hash":"9c01cafb87863d43","status":"verified","terms":["Christ"],"hint":["innocent child","unworthy"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu02butl/page/n320"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"552f1b7cecf6589b","status":"verified","terms":["Church","Saint","Mark"],"hint":["unbroken line","Saint Mark"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"95f6a1cb45be4eee","status":"verified","terms":["Alexandria","Coptic","Church"],"hint":["referred to as the pope"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2537","hash":"0ebb15c95b475920","status":"verified","missing":["Maqrizi","Alexandria","Rome"],"hint":["البابا","رومية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2536"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.138","hash":"552d83cbc17eeab8","status":"verified","hint":["elected by the local churches","imperially appointed"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n137"},
+{"s":"source/wikidata","loc":"Q11823","hash":"30ad2ea46d1df43a","status":"unverifiable-by-index"}
+]}

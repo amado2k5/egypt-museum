@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"4a56511559bd98c5","status":"verified","missing":["Hagar"],"hint":["9000"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"541ac89e78b408de","status":"verified","terms":["9,000"],"missing":["1914"],"hint":["9000"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"8816137c0634ff1f","status":"verified","terms":["Delta"],"missing":["Basyoun"],"hint":["9000","Sais"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"9cb75f625e9563f5","status":"verified","terms":["Sais"],"missing":["Beside","26"],"hint":["inconsiderable ruins of Sais"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/wikidata","loc":"Q926452","hash":"493c0290e92b83ef","status":"unverifiable-by-index"}
+]}

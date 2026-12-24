@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.57","hash":"7aceb9ec8e028815","status":"verified","terms":["Alexandria"],"hint":["new variety of lotus"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n56"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.73","hash":"7e3cafb70ff15031","status":"verified","terms":["Antinous","Hadrian","Nile"],"hint":["Antinous, the favourite"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n72"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.73","hash":"ddb90a0dbdbbac02","status":"verified","terms":["Rome"],"hint":["obelisk of Monte Pincio"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n72"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.74","hash":"dfecf25bdb0639f2","status":"verified","terms":["Antinous"],"missing":["Osiris"],"hint":["sick man is healed"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n73"},
+{"s":"source/maspero-new-light-on-ancient-egypt-1909","loc":"p.144","hash":"e56999c55eaa3d27","status":"verified","hint":["accidentally drowned"],"offset":0,"leaf":"https://archive.org/details/newlightonancien00maspiala/page/n143"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.184","hash":"4326859328439a23","status":"verified","terms":["Antinous"],"hint":["devoted his own life"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n183"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.185","hash":"5e93af55debcb0bc","status":"verified","terms":["Greek","Antinoöpolis"],"missing":["Hadrian"],"hint":["Antinoopolis","hippodrome"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n184"}
+]}

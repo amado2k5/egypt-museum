@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.302","hash":"9414f1fd60b8402b","status":"verified","missing":["Cairo"],"hint":["فيطؤن القبور","ويوقدون عليها النيران"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.263","hash":"16864d770338d50c","status":"verified","terms":["1801"],"missing":["Prophet","Cairo"],"hint":["الحرير","الصغار"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1193","hash":"5e3e389215660f28","status":"verified","missing":["Fatimid","Shia","Prophet","Ali","Fatima","Hasan","Husayn"],"hint":["مولد النبى","فاطمة","الخليفة الحاضر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1192"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1193","hash":"db765b1c1078c295","status":"verified","missing":["Prophet"],"hint":["عشرون قنطارا","ثلاثمائة صينية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1192"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.367","hash":"4dc0951d9e5e7a77","status":"verified","terms":["Prophet"],"missing":["Muhammad"],"hint":["celebrated saint"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n366"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.210","hash":"4dc0951d9e5e7a77","status":"verified","terms":["Prophet"],"missing":["Muhammad"],"hint":["Birth of the Prophet"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n209"},
+{"s":"source/suluk-maqrizi","loc":"v.9 p.456","hash":"0e17092c7dab1977","status":"verified","missing":["Barquq","Citadel","Siraj","Bulqini"],"hint":["المولد النبوى","البلقينى","خيمة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

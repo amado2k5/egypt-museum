@@ -5,8 +5,12 @@ import { esc, h, join, num, raw, markScripts } from '../site/lib/html.ts';
 import { accountSection, leavesOf, locWords, Notes, plain, prose, splitFront, stripCites } from '../site/lib/prose.ts';
 import { t } from '../site/lib/strings.ts';
 import { chapterYears } from '../site/templates/shell.ts';
+import { holdings, holdingsLine } from '../site/lib/holdings.ts';
+import type { R, Store } from '../site/lib/store.ts';
+import { connections } from '../site/templates/record.ts';
+import { cards } from '../site/templates/parts.ts';
 import { squeezeCss } from '../site/lib/assets.ts';
-import { pageProblems } from '../tools/check/built.ts';
+import { pageProblems, withoutLangElements } from '../tools/check/built.ts';
 import { hex, oklch, ratio, readTokens } from '../tools/check/contrast.ts';
 
 test('h escapes every value except Raw, joins arrays and drops null and false', () => {
@@ -114,6 +118,26 @@ test('pageProblems reports a word in another script that has no language', () =>
   assert.match(pageProblems('index.html', page('<p>Cairo \u0627\u0644\u0642\u0627\u0647\u0631\u0629</p>'), 'https://x.test').join('|'), /text in another script with no lang/);
 });
 
+test('the language of an element covers the elements inside it, and nothing after its end', () => {
+  const page = (body: string) => `<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="d"><link rel="canonical" href="https://x.test/"></head><body><a class="skip" href="#main">Skip</a><main id="main"><h1>T</h1>${body}</main></body></html>`;
+  const problems = (body: string) => pageProblems('index.html', page(body), 'https://x.test').join('|');
+  const a = String.fromCodePoint(0x13000), b = String.fromCodePoint(0x13001);
+  // The hieroglyph engine: one span with the language, and a span for each group and each sign inside it.
+  const drawn = `<span class="hiero" lang="egy" role="img" aria-label="A name"><span class="q w98"><span class="s x0 y0 z100">${a}</span></span><span class="e ec"><span class="q w98"><span class="s x0 y0 z100">${b}</span></span></span></span>`;
+  assert.equal(problems(`<p>Name ${drawn} <code>A1-A2</code></p>`), '');
+  assert.equal(withoutLangElements(`x${drawn}y`), 'xy');
+  assert.equal(withoutLangElements(`<p>${drawn}</p><p>${drawn}</p>`), '<p></p><p></p>');
+  // The same spans with no language on any of them are a fault.
+  assert.match(problems(`<p>${drawn.replace(' lang="egy"', '')}</p>`), /text in another script with no lang/);
+  // A sign after the end of the element that names the language is a fault.
+  assert.match(problems(`<p>${drawn}<span class="s">${b}</span></p>`), /text in another script with no lang/);
+  // A sign in an element of another name inside the language element is covered.
+  assert.equal(withoutLangElements(`<span lang="egy"><i>${a}</i><span>${b}</span></span>z`), 'z');
+  // An element that is not closed covers nothing, so its text is still reported.
+  assert.equal(withoutLangElements(`<span lang="egy">${a}<span>${b}</span>`), `<span lang="egy">${a}<span>${b}</span>`);
+  assert.match(problems(`<p><span lang="egy">${a}<span>${b}</span></p>`), /text in another script with no lang/);
+});
+
 test('a prose file of a record says who wrote it and when', () => {
   const { front, body } = splitFront('---\nby: Claude Fable 5.2\nwritten: 2026-12-24\n---\n\nText. {cite:a p.1}\n', 'x.md');
   assert.equal(front.by, 'Claude Fable 5.2');
@@ -130,7 +154,7 @@ test('the account section shows the prose and the line of its writer, never the 
   const notes = new Notes();
   const html = accountSection('---\nby: Claude Fable 5.2\nwritten: 2026-12-24\n---\n\nOpening. {cite:a p.1}\n\n## Part\n\nText.\n', 'x.md', notes).s;
   assert.match(html, /<h2 id="h-account">The account<\/h2>/);
-  assert.match(html, /<h3>Part<\/h3>/);
+  assert.match(html, /<h3 id="a-part">Part<\/h3>/);
   assert.match(html, /written by an AI model \(Claude Fable 5\.2\) on 24 December 2026/);
   assert.doesNotMatch(html, /by: Claude|<hr>/);
   assert.equal(notes.list.length, 1);
@@ -184,4 +208,43 @@ test('the years of a chapter say where they are approximate', () => {
   assert.equal(chapterYears({ start: -30, end: 394 }), '30 BCE–394 CE');
   assert.equal(chapterYears({ start: -700000, end: -2950 }), 'to c. 2950 BCE');
   assert.equal(chapterYears({ start: 2011, end: null }), '2011 to the present');
+});
+
+// The pages said "77,640 objects in 210 museums and libraries": 210 was every holder record, and 19 of them had an object.
+test('the figures of the holders count only the keepers of an object, and only the objects that name one', () => {
+  const r = (id: string, held: string[] = []): R => ({ id, cls: id.split('/')[0], label: id, rel: held.map((h) => ['held_by', h, { s: 0 }]) }) as unknown as R;
+  const records = [r('object/a', ['holder/met']), r('object/b', ['holder/met', 'holder/louvre']), r('object/c', ['monument/saint-catherine']), r('object/d'),
+    r('work/w', ['holder/library']), r('holder/met'), r('holder/louvre'), r('holder/library'), r('holder/empty'), r('monument/saint-catherine')];
+  const byClass = new Map<string, R[]>();
+  for (const x of records) byClass.set(x.cls, [...(byClass.get(x.cls) ?? []), x]);
+  const store = { byClass, byId: new Map(records.map((x) => [x.id, x])) } as unknown as Store;
+  const s = holdings(store);
+  assert.deepEqual([s.objects, s.named, s.inHolders, s.holders], [4, 3, 2, 2]);
+  assert.deepEqual(s.keepers.map((k) => [k.x.id, k.n]), [['holder/met', 2], ['holder/louvre', 1], ['monument/saint-catherine', 1]]);
+  assert.equal(holdingsLine(store), '4 objects, 2 of them in 2 museums, libraries and collections');
+});
+
+// "Said to be from Dendera" was a link "Found at: Dendera" with no word of the doubt, on the page of the object and
+// on the page of the place.
+test('a connection that its source doubts says so on both pages; a second statement without a doubt wins', () => {
+  const rec = (id: string, kind: string, rel: unknown[] = []): R =>
+    ({ id, cls: id.split('/')[0], slug: id.split('/')[1], url: `/${id}/`, kind, label: id, rel, inb: [], src: [], imp: 3 }) as unknown as R;
+  const jar = rec('object/jar', 'vessel', [['found_at', 'place/dendera', { s: 0, cert: 'said to be' }]]);
+  const cup = rec('object/cup', 'vessel', [['found_at', 'place/dendera', { s: 0, cert: 'near' }], ['found_at', 'place/dendera', { s: 0 }]]);
+  const place = rec('place/dendera', 'village');
+  place.inb = [['found_at', 'object/jar', { s: 0, cert: 'said to be' }], ['found_at', 'object/cup', { s: 0 }]];
+  const byId = new Map([jar, cup, place].map((x) => [x.id, x]));
+  const store = {
+    byId, schema: {
+      predicates: { found_at: { out: 'Found at', in: 'Found here' } },
+      classes: { object: { plural: 'objects' }, place: { plural: 'places' } }, kinds: {},
+    },
+  } as unknown as Store;
+  const [from] = connections(store, jar);
+  assert.equal(from.cert.get('place/dendera'), 'said to be');
+  assert.match(cards(store, from.list, { cert: from.cert, from: jar.id }).s, /in the source: said to be/);
+  assert.equal(connections(store, cup)[0].cert.size, 0);
+  const [here] = connections(store, place);
+  assert.deepEqual([...here.cert], [['object/jar', 'said to be']]);
+  assert.equal(cards(store, here.list, { cert: here.cert, from: place.id }).s.match(/in the source/g)?.length, 1);
 });

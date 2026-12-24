@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.404","hash":"bef45e80bd82d086","status":"verified","terms":["Port","Said","Mediterranean","Lake","Manzala","Suez","Canal"],"hint":["Lake Menzaleh","Suez Canal"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n403"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.111","hash":"019f10e6fff073d8","status":"verified","terms":["Pelusium"],"missing":["Long","Asia"],"hint":["Pelusium","Cambyses","Alexander the Great"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n110"},
+{"s":"source/de-leon-the-khedives-egypt-1878","loc":"p.33","hash":"1e3287018d9b8c67","status":"verified","terms":["Port","Said","1859"],"hint":["1859"],"offset":0,"leaf":"https://archive.org/details/khedivesegyptoro00dele/page/n32"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.137","hash":"1ffed4519c5d52ca","status":"verified","hint":["Port Said","governorates"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.204","hash":"89afb05b754cdeb8","status":"verified","terms":["2018","749,000","12,000"],"hint":["749,000"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.144","hash":"b9cf3b2ef3e562ac","status":"verified","terms":["639","640","Amr"],"hint":["frontier fortress of Pelusium"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n143"},
+{"s":"source/uk-command-paper-egypt-no-1-1920","loc":"p.27","hash":"9604b2ad395c88ad","status":"verified","terms":["1919","Suez","Canal","Company","1902"],"hint":["Free Zone at Port Said"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-1914-1919/1920-023840_01-140.pdf"}
+]}

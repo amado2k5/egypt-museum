@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Suez lies at the head of the Red Sea, where ships enter the canal that carries its name. {cite:baedeker-egypt-and-the-sudan-1914 p.420 "Suez|Red Sea"} A mound north of the town marks an older port, called [Klysma](/monument/clysma/) by the Greeks and al-Qulzum by the Arabs. {cite:baedeker-egypt-and-the-sudan-1914 p.420 "Klysma|mound"} That port was so well known that medieval writers named the whole Red Sea after it. {cite:khitat-maqrizi v.4 p.109 "Qulzum|town"} Before the canal Suez was a poor village; by 1907 the capital of today's [governorate](/place/suez-governorate/) had 18,347 people. {cite:baedeker-egypt-and-the-sudan-1914 p.420 "18,347|village"} Every year Muslim pilgrims from Egypt, Syria, Turkey and Bukhara passed through on their way to Mecca. {cite:baedeker-egypt-and-the-sudan-1914 p.420 "pilgrims|Mecca"} A bust by the harbour honoured Lieutenant Waghorn, who opened a fast road from England to India through Egypt and died poor in 1850. {cite:baedeker-egypt-and-the-sudan-1914 p.420 "bust|poverty"} After the war of June 1967 the port of Suez was closed for eight years. {cite:egypt-a-country-study-1991 p.210 "eight|1967"} It opened again in 1975. {cite:egypt-a-country-study-1991 p.210 "1975|Suez"}

@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.23","hash":"77f6991f59af3943","status":"verified","hint":["Simaika","sale abroad"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n22"},
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.23","hash":"f2ae02d6c3d4e0de","status":"verified","terms":["Cairo","Roman","Babylon","Hanging","Church"],"missing":["Christians"],"hint":["Adjoining the church","fortress of Babylon"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n22"},
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.25","hash":"9c196834593832a4","status":"verified","missing":["Roman"],"hint":["beardless","St. Barbara","staircase","Natrun"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n24"},
+{"s":"source/wikidata","loc":"Q1784177","hash":"0225785647701c86","status":"unverifiable-by-index"}
+]}

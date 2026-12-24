@@ -1,0 +1,5 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.236","hash":"449349f4e9a814d6","status":"verified","terms":["Quesna","Cairo"],"missing":["Monufia","Alexandria"],"hint":["Quesna"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n235"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.236","hash":"dc4ae2fd53d31cd9","status":"verified","terms":["Damietta","Banha"],"missing":["1914"],"hint":["large iron bridge"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n235"},
+{"s":"source/wikidata","loc":"Q130223097","hash":"442dbb0078175296","status":"unverifiable-by-index"}
+]}

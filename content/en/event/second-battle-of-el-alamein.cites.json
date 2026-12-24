@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.231","hash":"234f219a49177f76","status":"verified","missing":["1914"],"hint":["Alamein","desert tract"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n230"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"ad84b33c090b017f","status":"verified","hint":["technically neutral"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"ae41db0a61fa619f","status":"verified","terms":["German","1941","Suez","Canal","British","Eighth","Army"],"hint":["Eighth Army","October 1942","threatened the country"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.342","hash":"361f570c71c7652a","status":"verified","terms":["Farouk","1945"],"hint":["February 1945"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.342","hash":"3e3fd4cca09e0fb2","status":"verified","terms":["German","British"],"hint":["guard duty","favored"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1943cairotehran","loc":"p.330","hash":"c8a30c9f81a62193","status":"verified","terms":["Tunisia"],"missing":["Winston","Churchill","Cairo"],"hint":["Alamein","Tunisia"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/wikidata","loc":"Q12404548","hash":"6cf0344213e003fc","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q153376","hash":"40b04ffe76ff0382","status":"unverifiable-by-index"}
+]}

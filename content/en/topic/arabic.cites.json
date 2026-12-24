@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.2 p.255","hash":"f42b79782e334508","status":"verified","missing":["Murtada","Zabidi","1700"],"hint":["تاج العروس","وليمة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/alam-zirikli","loc":"v.1 p.186","hash":"648001b3b1affa5a","status":"verified","missing":["Manzur","Lisan","Arab"],"hint":["لسان العرب","منظور"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-120369/page/n185"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.2 p.267","hash":"b049e31298c32b21","status":"verified","terms":["Greek","Coptic"],"hint":["Severus","ignorant of Greek and Coptic alike"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu02butl/page/n266"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.62","hash":"40bdc3ea6a530b04","status":"verified","terms":["Amr","Arab"],"hint":["Arab tribes","Amr"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-2014","loc":"p.6","hash":"812760a5c61a1ce1","status":"verified","missing":["Arabic"],"hint":["اللغة العربية"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.322","hash":"55e933fe3d64454c","status":"verified","missing":["706","Arabic"],"hint":["سبع وثمانين","وصرف أتنناش"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n321"}
+]}

@@ -63,6 +63,24 @@ test('what the converter changes is reported as a warning', () => {
   assert.match(mdcToUnicode('G5&xa').warnings[0], /no insertion rule for "G5&xa"/);
   assert.match(mdcToUnicode('D54\\').warnings[0], /changes its meaning when it is mirrored/);
   assert.deepEqual(mdcToUnicode('ra-mn-xpr').warnings, []);
+  // A small form of WikiHiero is written as the sign itself, with a warning. The code comes from the table.
+  const small = [...tables().wikihiero.keys()].find((code) => /[sS]$/.test(code) && signForCode(code) === signForCode(code.slice(0, -1)))!;
+  assert.deepEqual(mdcToUnicode(small).warnings, [`the small form "${small}" is written as the sign itself`]);
+  assert.equal(mdcToUnicode(small).text, mdcToUnicode(small.slice(0, -1)).text);
+  // A phonetic code that ends in "s" is no small form: no name of the corpus has that warning.
+  const corpus = readCorpus();
+  const plain = corpus.find((row) => row.article === 'Hatshepsut' && row.parameter === 'horus_hiero')!;
+  assert.ok(plain.mdc.split(/[-:*]/).includes('s'));
+  assert.deepEqual(mdcToUnicode(plain.mdc).warnings, []);
+  let smallForms = 0;
+  for (const row of corpus) {
+    try {
+      smallForms += mdcToUnicode(row.mdc).warnings.filter((w) => w.startsWith('the small form')).length;
+    } catch (error) {
+      if (!(error instanceof MdcError)) throw error;
+    }
+  }
+  assert.equal(smallForms, 0);
 });
 
 test('numbers are written with the numeral signs', () => {

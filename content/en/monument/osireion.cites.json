@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.484","hash":"1bdc786ddc7528ae","status":"verified","terms":["Seti"],"hint":["Shrine of Osiris","cenotaph"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n483"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.484","hash":"f25219bec1a84b57","status":"verified","terms":["Osireion","Abydos","Seti"],"hint":["same axis","artificial mound"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n483"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.228","hash":"5f68076322c086ec","status":"verified","terms":["Sphinx"],"missing":["1914"],"hint":["Temple of the Sphinx"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n227"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.228","hash":"899c42850a4bdb47","status":"verified","hint":["13 feet thick","quartzite"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n227"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.228","hash":"f25219bec1a84b57","status":"verified","terms":["Osireion","Abydos","Seti"],"hint":["granite pillars"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n227"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.45","hash":"6ed2b5bf436f2f4f","status":"verified","hint":["rise of water level"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n44"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.45","hash":"adabed338f97930e","status":"verified","missing":["Men"],"hint":["Coptic times","millstones"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n44"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.45","hash":"d9756b01578ef9d8","status":"verified","terms":["Seti","Merneptah"],"missing":["Baedeker"],"hint":["long approach"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n44"}
+]}

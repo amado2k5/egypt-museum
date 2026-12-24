@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.177","hash":"2d87eead28a7c62a","status":"verified","hint":["religious texts"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n176"},
+{"s":"source/met-open-access","loc":"545121","hash":"321332cff5cdafcf","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"545187","hash":"321332cff5cdafcf","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"545187","hash":"798c67621290ce59","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"545583","hash":"09375644a226d5bd","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"553791","hash":"09375644a226d5bd","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"564898","hash":"2aea82b3d85546b8","status":"unverifiable-by-index"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.176","hash":"5b48b67032e215f1","status":"verified","missing":["19"],"hint":["for the sake of the lime"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n175"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.176","hash":"8a7e4d54571181be","status":"verified","terms":["Assasif","Thebes","Deir"],"missing":["Bahari"],"hint":["Necropolis","limestone"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n175"},
+{"s":"source/wilkinson-topography-of-thebes-and-general-view-of-egypt-1835","loc":"p.173","hash":"8c68e97ef9e49508","status":"verified","hint":["far exceeds in extent"],"offset":0,"leaf":"https://archive.org/details/topographythebe02wilkgoog/page/n172"}
+]}

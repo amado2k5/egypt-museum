@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.400","hash":"37ef59a08490c75e","status":"verified","terms":["Mahmudiyya","Canal","Damietta"],"missing":["Alexandria"],"hint":["lost most of its trade"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n399"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.400","hash":"6ae2cf6ed4962597","status":"verified","terms":["Damietta","Lake","Manzala"],"missing":["Nile"],"hint":["Lake Menzaleh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n399"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.403","hash":"1dc30a86c072702f","status":"verified","missing":["Ras","Barr"],"hint":["peninsula"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n402"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.403","hash":"adb96d3c4aefad0d","status":"verified","terms":["Europeans","Nile"],"missing":["1914"],"hint":["sea-bathing","Dolphins"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n402"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.210","hash":"5f013017b46108c5","status":"verified","terms":["1986"],"hint":["1986"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.251","hash":"d491c9ebd18043d0","status":"verified","missing":["1990"],"hint":["furniture in Damietta"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.12","hash":"d41a3c1db320d732","status":"verified","terms":["Damietta"],"missing":["Maqrizi"],"hint":["two cities without a province"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/wikidata","loc":"Q30644","hash":"0c481a0eee774353","status":"unverifiable-by-index"}
+]}

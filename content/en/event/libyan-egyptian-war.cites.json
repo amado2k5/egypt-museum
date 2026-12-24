@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/amer-egypt-between-the-superpowers-1984","loc":"p.16","hash":"52214b8635814220","status":"verified","hint":["deteriorating"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA152686/DTIC_ADA152686.pdf"},
+{"s":"source/amer-egypt-between-the-superpowers-1984","loc":"p.16","hash":"b19934028be644c0","status":"verified","hint":["leader without a country","without a leader"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA152686/DTIC_ADA152686.pdf"},
+{"s":"source/amer-egypt-between-the-superpowers-1984","loc":"p.16","hash":"ca0598c53e0ea725","status":"verified","terms":["1977","Libya","Arab"],"hint":["border","July, 1977"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA152686/DTIC_ADA152686.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.328","hash":"20a27dc614c542ef","status":"verified","terms":["Sadat","Libya","Syria"],"missing":["President","Anwar"],"hint":["Federation of Arab Republics"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.348","hash":"74e1512036d1f4ed","status":"verified","terms":["1,000","1990"],"hint":["1,000-kilometer","Libya"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q1434602","hash":"ca0598c53e0ea725","status":"unverifiable-by-index"}
+]}

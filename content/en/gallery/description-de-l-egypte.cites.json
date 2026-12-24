@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/jequier-histoire-de-la-civilisation-egyptienne-des-origines-a-la","loc":"","hash":"6b2be8eeaa11271f","status":"verified","hint":["monuments existant"],"leaf":"https://www.gutenberg.org/ebooks/43924"},
+{"s":"source/jequier-histoire-de-la-civilisation-egyptienne-des-origines-a-la","loc":"","hash":"97b57d325e386728","status":"verified","hint":["deux années"],"leaf":"https://www.gutenberg.org/ebooks/43924"},
+{"s":"source/jequier-histoire-de-la-civilisation-egyptienne-des-origines-a-la","loc":"","hash":"a941c42c853f2141","status":"verified","hint":["zoologie, botanique","les métiers","le commerce"],"leaf":"https://www.gutenberg.org/ebooks/43924"},
+{"s":"source/jequier-histoire-de-la-civilisation-egyptienne-des-origines-a-la","loc":"","hash":"cbcfda692d1a49b3","status":"verified","terms":["Aswan"],"missing":["Nile"],"hint":["carte","vallée du Nil","Assouan"],"leaf":"https://www.gutenberg.org/ebooks/43924"},
+{"s":"source/jequier-histoire-de-la-civilisation-egyptienne-des-origines-a-la","loc":"","hash":"ed5b36d6ca5144ab","status":"verified","missing":["Egyptologist"],"hint":["sacrifié","textes hiéroglyphiques","architecture"],"leaf":"https://www.gutenberg.org/ebooks/43924"},
+{"s":"source/renouf-lectures-on-the-origin-and-growth-of-religion-1880","loc":"p.28","hash":"8f825def86803ae6","status":"verified","terms":["1822","Champollion"],"missing":["1809"],"hint":["Champollion","1822"],"offset":0,"leaf":"https://archive.org/details/hibbertlectures00renouoft/page/n27"}
+]}

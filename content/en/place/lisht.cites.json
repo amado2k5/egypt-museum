@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.443","hash":"5c4b483449037a4e","status":"verified","terms":["Amenemhat","Senusret"],"hint":["Amenemhet I","Sesostris I"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n442"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.443","hash":"aeb92dcc95ca9d5e","status":"verified","terms":["Metropolitan","Museum","York"],"hint":["Metropolitan Museum of New York"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n442"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.443","hash":"b82cb178edc48dec","status":"verified","terms":["Lisht","Nile","Dahshur","Meidum"],"hint":["pyramids of Lisht"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n442"},
+{"s":"source/met-open-access","loc":"544247","hash":"eda1d034b28177e7","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"545565","hash":"aeb92dcc95ca9d5e","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"545565","hash":"eda1d034b28177e7","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.74","hash":"3377e8c163cd32af","status":"verified","hint":["Old Kingdom reliefs"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n73"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.74","hash":"56ca1d2546a587c9","status":"verified","hint":["later village built against the side of the pyramid"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n73"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.74","hash":"b4a269d6244971a1","status":"verified","hint":["tweezers","combs"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n73"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.93","hash":"0f828a0fc49313ff","status":"verified","hint":["Maharraga","heavy stone weights"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n92"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.93","hash":"7debd1bf03413872","status":"verified","terms":["Mace"],"missing":["Arthur"],"hint":["ancient town site of Lisht","weights which turn up"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n92"}
+]}

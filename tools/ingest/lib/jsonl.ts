@@ -2,6 +2,11 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { englishTitle } from './english-titles.ts';
+import { formerIdsOfFixes, withFormer } from './fixes.ts';
+import { stripHonorifics } from './formulas.ts';
+import { houseStyle } from './house-style.ts';
+import { guardNames } from './names-guard.ts';
 import { DATA } from './paths.ts';
 import type { Rec } from './types.ts';
 
@@ -46,10 +51,11 @@ export function tidy(text: string): string {
  * - An Arabic vowel mark (with or without the dotted circle that shows it) that follows no Arabic letter and
  *   stands before a Latin letter or at the end: "\u25cc\u0650Abdul" becomes "Abdul".
  * - A Greek capital that looks like a Latin one, before Latin small letters: "\u039ffficer" becomes "Officer".
+ * - A typed honorific ("… عليه السلام" in a Wikidata alias): the museum types none, the builder adds them.
  * File names and other identifiers never pass through here: they must stay as the source has them.
  */
 export function tidyText(text: string): string {
-  return tidy(text
+  return tidy(stripHonorifics(text)
     .replace(/(^|[^\u0600-\u06ff\u0750-\u077f])\u25cc?[\u064b-\u065f\u0670]+(?=[A-Za-z]|\s*$)/g, '$1')
     .replace(/[\u0391\u0392\u0395\u0396\u0397\u0399\u039a\u039c\u039d\u039f\u03a1\u03a4\u03a5\u03a7](?=[a-z])/g, (c) => LOOKALIKE[c]));
 }
@@ -59,6 +65,25 @@ export function tidyText(text: string): string {
 const TEXT_KEYS = new Set(['label', 'desc', 't']);
 const VERBATIM_KEYS = new Set(['p18']);
 
+/**
+ * The names of a record after the cleaning: a name that is equal to an earlier one (the same text in the same
+ * language) is left out. Where the two differ in their type, the earlier name takes the type that says more:
+ * "ancient" or "official" says more than "variant" or nothing.
+ */
+function uniqueNames(names: unknown[]): unknown[] {
+  type N = { t: string; lang?: string; type?: string };
+  const first = new Map<string, N>();
+  return names.filter((n) => {
+    if (!n || typeof n !== 'object' || typeof (n as N).t !== 'string') return true;
+    const name = n as N;
+    const key = `${name.t}|${name.lang ?? ''}`;
+    const kept = first.get(key);
+    if (!kept) { first.set(key, name); return true; }
+    if (name.type && name.type !== 'variant' && (!kept.type || kept.type === 'variant')) kept.type = name.type;
+    return false;
+  });
+}
+
 function clean(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(clean);
   if (value && typeof value === 'object') {
@@ -66,6 +91,7 @@ function clean(value: unknown): unknown {
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
       if (v === undefined || v === null) continue;
       if (Array.isArray(v) && v.length === 0) continue;
+      if (k === 'names' && Array.isArray(v)) { out[k] = uniqueNames(v.map(clean)); continue; }
       if (typeof v === 'string') {
         const n = VERBATIM_KEYS.has(k) ? v : TEXT_KEYS.has(k) ? tidyText(v) : tidy(v);
         if (n !== '') out[k] = n;
@@ -79,9 +105,24 @@ function clean(value: unknown): unknown {
   return value;
 }
 
+/**
+ * True for a description that the museum does not show: one that is written in Arabic letters (the museum is in English, and nobody checks these lines at
+ * the source: one of them insulted a whole quarter of Greater Cairo), and one that calls the home of people a slum.
+ */
+export function unfitDescription(id: string, desc: string): boolean {
+  if (/^(?:media|source)\//.test(id)) return false;
+  const arabic = desc.match(/[\u0600-\u06ff]/g)?.length ?? 0;
+  const latin = desc.match(/[A-Za-z]/g)?.length ?? 0;
+  return arabic > latin || (id.startsWith('place/') && /\bslums?\b/i.test(desc));
+}
+
 /** One record as one line: fixed key order, no empty values, NFC. The same record always gives the same bytes. */
 export function recordLine(rec: Rec): string {
   const c = clean(rec) as Record<string, unknown>;
+  guardNames(c);
+  englishTitle(c);
+  houseStyle(c);
+  if (typeof c.desc === 'string' && unfitDescription(String(c.id), c.desc)) delete c.desc;
   const out: Record<string, unknown> = {};
   for (const k of ORDER) if (k in c) out[k] = c[k];
   for (const k of Object.keys(c).sort()) if (!(k in out)) out[k] = c[k];
@@ -99,6 +140,7 @@ const SHARD_BYTES = 6 * 1024 * 1024;
 /**
  * Writes all records of one class from one source as shards `data/<class>/<source>-<nn>.jsonl`, sorted by id.
  * Shards of that source that are no longer needed are removed. Returns the number of records written.
+ * A record that a join made the heir of a former id (schema/record-fixes.json) gets that id among its aliases.
  */
 export function writeShards(cls: string, source: string, recs: Rec[], shardsWanted?: number): number {
   const dir = join(DATA, cls);
@@ -109,7 +151,9 @@ export function writeShards(cls: string, source: string, recs: Rec[], shardsWant
     if (!r.id.startsWith(cls + '/')) throw new Error(`Record ${r.id} is not of class ${cls}`);
     if (seen.has(r.id)) throw new Error(`Record ${r.id} appears twice in ${cls}/${source}`);
     seen.add(r.id);
-    lines.push({ id: r.id, line: recordLine(r) });
+    if (formerIdsOfFixes().has(r.id)) throw new Error(`Record ${r.id} has an id that schema/record-fixes.json (former) gives to ${formerIdsOfFixes().get(r.id)}`);
+    const aliases = withFormer(r.id, r.aliases);
+    lines.push({ id: r.id, line: recordLine(aliases ? { ...r, aliases } : r) });
   }
   lines.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const bytes = lines.reduce((n, l) => n + Buffer.byteLength(l.line) + 1, 0);

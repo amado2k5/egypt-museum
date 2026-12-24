@@ -1,0 +1,124 @@
+{
+  "about": "How the records say that a person ruled Egypt, for the page /time/rulers/, and which statements of the stored Wikidata the ingest carries over as statements of rule. The generator and the ingest read this file and hold no list of their own. `offices` are records of an office of rule. `label` is the label that the record must have and `wikidata` the Wikidata id that it must have: a test compares both. The Wikidata tool makes a record of each office with the id given here, and writes a statement of the office as a relation `held_office` with the years of the statement. An office with `of` names no country (\"Amir\"): a statement of it counts only where it names one of these states as its jurisdiction (`jurisdictions` gives their Wikidata ids). An office with `within` belongs to a state that came to Egypt later (\"Fatimid Caliph\"): a statement of it counts for the years of that chapter of the museum, and a rule that ended before the chapter began is not listed. An office with `years` belongs to an empire that ruled Egypt from outside: a statement of it counts only for these years, and one with no year does not count. An office with `under` was held in the name of such an empire (a prefect, a governor): it is no neighbour of the emperor in the order of the rulers. An office with `loose` is one that the source also gives to people who did not rule (\"pharaoh\" on the record of a queen consort, a prince or a high priest): a statement of it with no date is not listed where the description of the same record has a word of `doubt`. `about_dates` is the mark by which a statement says that its dates are approximate: the qualifier and its values. A year with this mark is shown with the word \"about\". `office_facts` are values of an `office` fact that name an office of rule over Egypt. `generic_offices` are values of an `office` or `title` fact that name no country: they count only for a member of a ruling house. `ruler_of` are the targets of a `ruler_of` relation that count. `words` are values of an `occupation` or `title` fact: a person with one of them who is a member of a ruling house is listed as named with that word, with no years of reign. `consort` are values that name the wife or the husband of a ruler: a person with one of them is not listed by a word alone. `doubt` are words of a person's own description (whole words, any case): a person with one of them is not listed by a generic office, by a word alone, or by a loose office, when the record gives no years. `houses` are the ruling houses beside the numbered dynasties (a state record with `x.dynasty` is a ruling house by rule). `exclude` are statements of a source that the museum leaves out, each with its reason. `reigns` are reigns whose years come from a book of the library or an object of a museum and not from Wikidata: the person, the office, the years, `circa` where the source says \"about\", the source, the page or the number of the object, and the words of the source. A row takes the place of the same office with no date; with `instead` it takes the place of years of Wikidata that contradict the kings before and after. Not on the list, on purpose, with the labels of the source: \"Abbasid caliph\" and \"Umayyad Caliph\" (a caliph in Damascus or Baghdad is not a ruler of Egypt by the title alone; the source names the governors of Egypt for each caliphate, and those are listed), \"King of Kings\" and \"Great King\" (titles of the Achaemenid kings), \"king of Macedonia\", \"regent\", \"Queen Regent\", \"viceroy\" and \"mitregent\". All values are copied from the records and from the stored Wikidata as they were on 24 December 2026.",
+  "offices": [
+    {"id": "topic/pharaoh", "wikidata": "Q37110", "label": "Pharaoh", "loose": true},
+    {"id": "topic/praefectus-aegypti", "wikidata": "Q1230264", "label": "Praefectus Aegypti", "under": true},
+    {"id": "topic/governor-of-egypt-for-the-rashidun-caliphate", "wikidata": "Q6895790", "label": "Governor of Egypt for the Rashidun Caliphate", "under": true},
+    {"id": "topic/governor-of-egypt-for-the-umayyad-caliphate", "wikidata": "Q30314912", "label": "Governor of Egypt for the Umayyad Caliphate", "under": true},
+    {"id": "topic/governor-of-egypt-for-the-abbasid-caliphate", "wikidata": "Q12251207", "label": "Governor of Egypt for the Abbasid Caliphate", "under": true},
+    {"id": "topic/amir", "wikidata": "Q166382", "label": "Amir", "of": ["state/tulunid-dynasty", "state/ikhshidid-dynasty"]},
+    {"id": "topic/fatimid-caliph", "wikidata": "Q14979753", "label": "Fatimid Caliph", "within": "period/fatimid"},
+    {"id": "topic/sultan-of-egypt", "wikidata": "Q4115925", "label": "Sultan of Egypt"},
+    {"id": "topic/mamluk-sultan", "wikidata": "Q48896564", "label": "Mamluk sultan"},
+    {"id": "topic/roman-emperor", "wikidata": "Q842606", "label": "Roman emperor", "years": [-30, 641]},
+    {"id": "topic/byzantine-emperor", "wikidata": "Q18577504", "label": "Byzantine emperor", "years": [395, 641]},
+    {"id": "topic/sultan-of-the-ottoman-empire", "wikidata": "Q15315411", "label": "Sultan of the Ottoman Empire", "years": [1517, 1805]},
+    {"id": "topic/beylerbey-of-egypt", "wikidata": "Q15124404", "label": "Beylerbey of Egypt", "under": true},
+    {"id": "topic/khedive", "wikidata": "Q127878", "label": "Khedive"},
+    {"id": "topic/king-of-egypt", "wikidata": "Q6412232", "label": "King of Egypt"},
+    {"id": "topic/king-of-egypt-and-the-sudan", "wikidata": "Q6412228", "label": "King of Egypt and the Sudan"},
+    {"id": "topic/president-of-egypt", "wikidata": "Q15618993", "label": "President of Egypt"}
+  ],
+  "jurisdictions": [
+    {"id": "state/tulunid-dynasty", "wikidata": "Q726798", "label": "Tulunid dynasty"},
+    {"id": "state/ikhshidid-dynasty", "wikidata": "Q828665", "label": "Ikhshidid dynasty"}
+  ],
+  "about_dates": {
+    "qualifier": "P1480",
+    "values": [
+      {"wikidata": "Q5727902", "label": "circa"}
+    ],
+    "checked": "The harvest holds no label for the property P1480 and none for Q5727902: the label here is not checked against the source. A test compares it as soon as the harvest of labels holds the id."
+  },
+  "office_facts": [
+    "pharaohs of old Kingdown of Egypt",
+    "Pharao of the 3rd dynasty",
+    "pharaohs of Fourth Dynasty of Egypt",
+    "pharaohs of Fifth Dynasty of Egypt",
+    "18th dynasty pharaoh",
+    "Pharaoh of the Nineteenth Dynasty of Egypt",
+    "pharaoh in the New Kingdom"
+  ],
+  "generic_offices": ["king", "queen regnant", "caliph", "sultan", "wali"],
+  "ruler_of": ["state/fatimid-caliphate", "state/ayyubid-dynasty", "place/cairo"],
+  "words": ["female pharaoh", "queen regnant", "king", "sultan", "caliph", "sovereign", "monarch", "ruler"],
+  "consort": ["queen consort", "queen"],
+  "doubt": ["consort", "nomarch", "prince", "princess", "priestess", "mother of", "son of", "daughter of", "wife", "priest", "priests", "vizier", "regent", "official", "architect", "treasurer", "king of nubia", "nubian king"],
+  "houses": [
+    "state/dynasty-00",
+    "state/protodynastic-period-of-egypt",
+    "state/abydos-dynasty",
+    "state/ptolemaic-dynasty",
+    "state/tulunid-dynasty",
+    "state/ikhshidid-dynasty",
+    "state/fatimids",
+    "state/bahri-dynasty",
+    "state/burji-dynasty",
+    "state/muhammad-ali-dynasty"
+  ],
+  "reigns": [
+    {"wikidata": "Q151822", "label": "Den", "office": "topic/pharaoh", "from": -3013, "to": -2999, "circa": true, "src": "source/met-open-access", "loc": "552597", "says": "reign of Den, ca. 3013–2999 B.C."},
+    {"wikidata": "Q174367", "label": "Djoser", "office": "topic/pharaoh", "from": -2630, "to": -2611, "circa": true, "src": "source/met-open-access", "loc": "543904", "says": "reign of Djoser, ca. 2630–2611 BCE"},
+    {"wikidata": "Q189371", "label": "Sneferu", "office": "topic/pharaoh", "from": -2575, "to": -2551, "circa": true, "src": "source/met-open-access", "loc": "543912", "says": "reign of Snefru, ca. 2575–2551 BCE"},
+    {"wikidata": "Q161904", "label": "Khufu", "office": "topic/pharaoh", "from": -2551, "to": -2528, "circa": true, "src": "source/met-open-access", "loc": "543891", "says": "reign of Khufu, ca. 2551–2528 BCE"},
+    {"wikidata": "Q209397", "label": "Djedefre", "office": "topic/pharaoh", "from": -2528, "to": -2520, "circa": true, "instead": true, "src": "source/met-open-access", "loc": "543998", "says": "reign of Radjedef or later, ca. 2528–2520 BCE or later"},
+    {"wikidata": "Q199861", "label": "Khafra", "office": "topic/pharaoh", "from": -2520, "to": -2494, "circa": true, "instead": true, "src": "source/met-open-access", "loc": "543910", "says": "reign of Khafre, ca. 2520–2494 BCE"},
+    {"wikidata": "Q200986", "label": "Menkaure", "office": "topic/pharaoh", "from": -2490, "to": -2472, "circa": true, "src": "source/met-open-access", "loc": "543935", "says": "reign of Menkaure, ca. 2490–2472 BCE"},
+    {"wikidata": "Q269285", "label": "Teti", "office": "topic/pharaoh", "from": -2323, "to": -2291, "circa": true, "src": "source/met-open-access", "loc": "543897", "says": "reign of Teti, ca. 2323–2291 BCE"},
+    {"wikidata": "Q313869", "label": "Intef II", "office": "topic/pharaoh", "from": -2108, "to": -2059, "circa": true, "src": "source/met-open-access", "loc": "544201", "says": "reign of Intef II, ca. 2108–2059 B.C."},
+    {"wikidata": "Q733233", "label": "Neferkauhor", "office": "topic/pharaoh", "from": -2103, "to": -2101, "circa": true, "src": "source/met-open-access", "loc": "552239", "says": "reign of Neferkauhor, ca. 2103–2101 BCE"},
+    {"wikidata": "Q316274", "label": "Intef III", "office": "topic/pharaoh", "from": -2059, "to": -2051, "circa": true, "src": "source/met-open-access", "loc": "544007", "says": "reign of Intef III, ca. 2059–2051 B.C."},
+    {"wikidata": "Q296439", "label": "Mentuhotep II", "office": "topic/pharaoh", "from": -2051, "to": -2000, "circa": true, "src": "source/met-open-access", "loc": "544148", "says": "reign of Mentuhotep II, ca. 2051–2000 B.C."},
+    {"wikidata": "Q18771", "label": "Amenemhat I", "office": "topic/pharaoh", "from": -1981, "to": -1952, "circa": true, "src": "source/met-open-access", "loc": "543965", "says": "reign of Amenemhat I, ca. 1981–1952 B.C."},
+    {"wikidata": "Q18722", "label": "Senusret II", "office": "topic/pharaoh", "from": -1897, "to": -1878, "circa": true, "src": "source/met-open-access", "loc": "544553", "says": "reign of Senwosret II, ca. 1897–1878 B.C."},
+    {"wikidata": "Q459139", "label": "Sobekhotep III", "office": "topic/pharaoh", "from": -1748, "to": -1741, "circa": true, "src": "source/met-open-access", "loc": "544377", "says": "reign of Sebekhotep III, ca. 1748–1741 B.C."},
+    {"wikidata": "Q355429", "label": "Neferhotep I", "office": "topic/pharaoh", "from": -1741, "to": -1730, "circa": true, "src": "source/met-open-access", "loc": "545686", "says": "reign of Neferhotep I, ca. 1741–1730 B.C."},
+    {"wikidata": "Q373539", "label": "Sobekhotep IV", "office": "topic/pharaoh", "from": -1731, "to": -1719, "circa": true, "src": "source/met-open-access", "loc": "544393", "says": "reign of Sebekhotep IV, ca. 1731–1719 B.C."},
+    {"wikidata": "Q879206", "label": "Wahibre Ibiau", "office": "topic/pharaoh", "from": -1711, "to": -1700, "circa": true, "src": "source/met-open-access", "loc": "544387", "says": "reign of Iaib, ca. 1711–1700 B.C."},
+    {"wikidata": "Q411850", "label": "Merneferre Ay", "office": "topic/pharaoh", "from": -1700, "to": -1676, "circa": true, "src": "source/met-open-access", "loc": "544388", "says": "reign of Aya, ca. 1700–1676 B.C."},
+    {"wikidata": "Q440496", "label": "Khyan", "office": "topic/pharaoh", "from": -1620, "to": -1581, "circa": true, "src": "source/met-open-access", "loc": "544426", "says": "reign of Khayan, ca. 1620–1581 B.C."},
+    {"wikidata": "Q322169", "label": "Apepi", "office": "topic/pharaoh", "from": -1581, "to": -1541, "circa": true, "src": "source/met-open-access", "loc": "544428", "says": "reign of Apophis, ca. 1581–1541 B.C."},
+    {"wikidata": "Q157966", "label": "Amenhotep I", "office": "topic/pharaoh", "from": -1525, "to": -1504, "circa": true, "src": "source/met-open-access", "loc": "544843", "says": "reign of Amenhotep I, ca. 1525–1504 BCE"},
+    {"wikidata": "Q336395", "label": "Smendes", "office": "topic/pharaoh", "from": -1080, "to": -1054, "circa": true, "src": "source/met-open-access", "loc": "553732", "says": "reign of Smendes, ca. 1080–1054 BCE"},
+    {"wikidata": "Q380676", "label": "Psusennes I", "office": "topic/pharaoh", "from": -1051, "to": -1002, "circa": true, "src": "source/met-open-access", "loc": "558558", "says": "reign of Psusennes I, ca. 1051–1002 BCE"},
+    {"wikidata": "Q165989", "label": "Psusennes II", "office": "topic/pharaoh", "from": -969, "to": -945, "circa": true, "src": "source/met-open-access", "loc": "558299", "says": "reign of Psusennes II, ca. 969–945 BCE"},
+    {"wikidata": "Q515574", "label": "Osorkon I", "office": "topic/pharaoh", "from": -924, "to": -891, "circa": true, "src": "source/met-open-access", "loc": "550802", "says": "reign of Osorkon I, ca. 924–891 BCE"},
+    {"wikidata": "Q878396", "label": "Shoshenq III", "office": "topic/pharaoh", "from": -818, "to": -779, "circa": true, "src": "source/met-open-access", "loc": "553601", "says": "reign of Sheshonq III, ca. 818–779 BCE"},
+    {"wikidata": "Q434547", "label": "Shebitku", "office": "topic/pharaoh", "from": -708, "to": -705, "circa": true, "src": "source/met-open-access", "loc": "544881", "says": "reign of Shebitqo, ca. 708–705 BCE"},
+    {"wikidata": "Q365929", "label": "Shabaka", "office": "topic/pharaoh", "from": -705, "to": -690, "circa": true, "src": "source/met-open-access", "loc": "553622", "says": "reign of Shabaqo, ca. 705–690 BCE"},
+    {"wikidata": "Q315714", "label": "Taharqa", "office": "topic/pharaoh", "from": -690, "to": -664, "src": "source/met-open-access", "loc": "544883", "says": "reign of Taharqo, 690–664 BCE"},
+    {"wikidata": "Q129165", "label": "Xerxes I", "office": "topic/pharaoh", "from": -486, "to": -466, "src": "source/met-open-access", "loc": "543949", "says": "reign of Xerxes I, 486–466 BCE"},
+    {"wikidata": "Q175775", "label": "Nectanebo I", "office": "topic/pharaoh", "from": -380, "to": -362, "src": "source/met-open-access", "loc": "545440", "says": "reign of Nectanebo I, 380–362 BCE"},
+    {"wikidata": "Q313126", "label": "Nectanebo II", "office": "topic/pharaoh", "from": -360, "to": -343, "src": "source/met-open-access", "loc": "544887", "says": "reign of Nectanebo II, 360–343 BCE"},
+    {"wikidata": "Q517", "label": "Napoleon", "office": "place/cairo", "from": 1798, "to": 1799, "src": "source/encyclopaedia-of-islam-2", "loc": "vol. VII, p. 180", "says": "Bonaparte returned to France on 23 August 1799, leaving the command, successively, to generals Jean-Baptiste Kleber (assassinated on 14 June 1800) and Abd Allah Menou"},
+    {"wikidata": "Q319302", "label": "Jean Baptiste Kléber", "office": "place/cairo", "from": 1799, "to": 1800, "src": "source/encyclopaedia-of-islam-2", "loc": "vol. VII, p. 180", "says": "leaving the command, successively, to generals Jean-Baptiste Kleber (assassinated on 14 June 1800) and Abd Allah Menou"},
+    {"wikidata": "Q1345264", "label": "Jacques-François Menou", "office": "place/cairo", "from": 1800, "to": 1801, "src": "source/egypt-a-country-study-1991", "loc": "p. 69 of the scan", "says": "After Kleber's assassination by a Syrian, his command was taken over by General Abdullah Jacques Menou ... The French forces in Cairo surrendered on June 18, 1801, and Menou himself surrendered at Alexandria on September 3"},
+    {"wikidata": "Q311789", "label": "Ibrahim Pasha of Egypt", "office": "topic/beylerbey-of-egypt", "from": 1848, "to": 1848, "src": "source/encyclopaedia-of-islam-2", "loc": "vol. VII, p. 182", "says": "his son Ibrahim took over the government in April 1848; he was confirmed as wali by a firman of the Sultan on 2 September. But Ibrahim died before his father, on 10 November 1848"},
+    {"wikidata": "Q366744", "label": "Sa'id of Egypt", "office": "topic/beylerbey-of-egypt", "from": 1854, "to": 1863, "src": "source/encyclopaedia-of-islam-2", "loc": "vol. VII, p. 185", "says": "Muhammad Sa'id (ruled 1854-63)"},
+    {"wikidata": "Q365930", "label": "Hussein Kamel of Egypt", "office": "topic/sultan-of-egypt", "from": 1914, "to": 1917, "src": "source/encyclopaedia-of-islam-2", "loc": "vol. VII, p. 185", "says": "Husayn Kamil (ruled 1914-17)"},
+    {"wikidata": "Q311839", "label": "Fuad I of Egypt", "office": "topic/sultan-of-egypt", "from": 1917, "to": 1922, "src": "source/encyclopaedia-of-islam-2", "loc": "vol. II, p. 934", "says": "On the death of his brother Husayn (9 October 1917) he succeeded him as sultan of Egypt"},
+    {"wikidata": "Q311839", "label": "Fuad I of Egypt", "office": "topic/king-of-egypt", "from": 1922, "to": 1936, "src": "source/encyclopaedia-of-islam-2", "loc": "vol. II, p. 934", "says": "He assumed the title of king of Egypt from 15 March 1922, and d. 28 April 1936"}
+  ],
+  "exclude": [
+    {
+      "person": "person/zakaria-mohieddin",
+      "office": "topic/president-of-egypt",
+      "why": "The statement gives him the office for 9 to 11 June 1967, the days between the resignation of Nasser and its withdrawal. Nasser was president from 1956 to 1970 without a break in the same source, and the papers of the United States of June 1967 call Mohieddin the vice president (Foreign Relations of the United States, 1964-1968, vol. XIX, p. 284)."
+    },
+    {
+      "person": "person/tusun-pasha",
+      "office": "topic/beylerbey-of-egypt",
+      "why": "The table of the house of Muhammad Ali numbers the men who ruled, and it gives Ahmad Tusun no number and no years (Encyclopaedia of Islam, second edition, vol. VII, p. 185)."
+    },
+    {
+      "person": "person/cleopatra-thea",
+      "office": "queen regnant",
+      "why": "The record's own description is \"Queen of Seleucid Empire (c. 164–121 BCE)\": the word names her rule of another country."
+    },
+    {
+      "person": "person/hamoud-bin-mohammed-al-busaidi",
+      "office": "topic/sultan-of-egypt",
+      "why": "The record's own description is \"Omani sultan of Zanzibar\". The statement that he was Sultan of Egypt from 1896 to 1902 comes from one source and contradicts that description and the description of the office (\"Status held by Egyptian rulers from 1174 to 1517\")."
+    }
+  ]
+}

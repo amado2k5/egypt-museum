@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.459","hash":"ab904f5638fb86f1","status":"verified","terms":["Girga","19,893","Tuesday"],"missing":["1914"],"hint":["19,893","glazed"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n458"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.459","hash":"e69714eb6ef49223","status":"verified","missing":["Thinis"],"hint":["Birba","capital"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n458"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.121","hash":"2ac9b79183c64c09","status":"verified","terms":["Girgis","Saint","George"],"missing":["Mar"],"hint":["Girgis","George"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n120"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.121","hash":"374b4de3bf014572","status":"verified","hint":["plague","workmen"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n120"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.121","hash":"453e970748c933ce","status":"verified","terms":["Girga","Nile"],"missing":["Sohag"],"hint":["monastery","George"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n120"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.121","hash":"dbc0184f5e012864","status":"verified","terms":["Leo","Africanus","200"],"hint":["Leo","monks"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n120"}
+]}

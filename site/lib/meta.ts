@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { holdingsLine } from './holdings.ts';
 import type { Out } from './out.ts';
 import type { Store } from './store.ts';
 import { CLASS_INDEX } from '../templates/record.ts';
@@ -36,7 +37,7 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
 
 - [Time](${origin}/time/): ${store.chapters.length} chapters, from the first people in the valley to today.
 - [Places](${origin}/places/): ${store.reaches.length} reaches of the River; ${n('place')} places; ${n('monument')} monuments and sites.
-- [Collection](${origin}/collection/): ${n('object')} objects held by ${n('holder')} museums and libraries.
+- [Collection](${origin}/collection/): ${holdingsLine(store)}.
 - [People](${origin}/people/): ${n('person')} people and ${n('group')} groups.
 - [Writing](${origin}/writing/): ${n('work')} works and ${n('source')} sources.
 - [Life](${origin}/life/): ${n('topic')} subjects and ${n('deity')} deities.
@@ -46,7 +47,8 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
 
 - A record is at \`${origin}/<class>/<slug>/\`. Classes: ${Object.keys(CLASS_INDEX).join(', ')}.
 - One reach in one chapter is at \`${origin}/at/<reach>/<period>/\`.
-- A year is at \`${origin}/year/<n>/\` (\`<n>-bce\` before the common era), a day at \`${origin}/day/<mm-dd>/\`.
+- A year is at \`${origin}/year/<n>/\` and a century at \`${origin}/century/<n>/\` (\`<n>-bce\` before the common era), a day at \`${origin}/day/<mm-dd>/\`.
+- The rulers in the order of time, with the gaps of the records, are at \`${origin}/time/rulers/\`.
 
 ## Open data
 
@@ -58,14 +60,21 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
   // Former ids and the bare class addresses go to their new place.
   const redirects: Record<string, string> = {};
   for (const [cls, base] of Object.entries(CLASS_INDEX)) if (!out.has(`${cls}/index.html`)) redirects[`/${cls}/`] = base;
-  for (const r of store.byId.values()) for (const a of r.aliases ?? []) redirects[`/${a}/`] = r.url;
+  const heir = new Map<string, string>();
+  for (const r of store.byId.values()) for (const a of r.aliases ?? []) { redirects[`/${a}/`] = r.url; heir.set(a, r.url); }
+  // The records that left when two were joined (tools/ingest/former.ts). In a part build the heir may be missing.
+  const former = JSON.parse(readFileSync(join(ROOT, 'schema', 'former.json'), 'utf8')).former as Record<string, string>;
+  for (const [from, to] of Object.entries(former)) {
+    const url = store.byId.get(to)?.url ?? heir.get(to);
+    if (url) redirects[`/${from}/`] = url;
+  }
   out.write('_meta/redirects.json', JSON.stringify({ v: 1, map: Object.fromEntries(Object.entries(redirects).sort()) }));
 
   // The open data: the records of each class as one gzipped file, and a second file for the records under the
   // ODbL. The terms of each file come from the data sources of its records (site/lib/licence.ts).
   const files = dataFiles(store);
   const lineOf = new Map<string, string>();
-  for (const cls of [...store.byClass.keys()].sort()) {
+  for (const cls of new Set(files.map((f) => f.cls))) {
     const dir = join(ROOT, 'data', cls);
     for (const f of readdirSync(dir).filter((x) => x.endsWith('.jsonl')).sort()) {
       for (const line of readFileSync(join(dir, f), 'utf8').split('\n')) if (line) lineOf.set((JSON.parse(line) as { id: string }).id, line);

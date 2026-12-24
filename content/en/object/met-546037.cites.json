@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/budge-legends-of-the-gods-the-egyptian-texts-edited-with","loc":"","hash":"0f09c3de88477bb3","status":"verified","missing":["Around"],"hint":["nearly three hundred figures of gods"],"leaf":"https://www.gutenberg.org/ebooks/9411"},
+{"s":"source/budge-legends-of-the-gods-the-egyptian-texts-edited-with","loc":"","hash":"44a0842350f7bd52","status":"verified","terms":["Muhammad","Ali","Metternich"],"missing":["Austrian"],"hint":["Metternich by Muhammad","dug up in 1828"],"leaf":"https://www.gutenberg.org/ebooks/9411"},
+{"s":"source/budge-legends-of-the-gods-the-egyptian-texts-edited-with","loc":"","hash":"4abf519f7a4d7677","status":"verified","hint":["talisman"],"leaf":"https://www.gutenberg.org/ebooks/9411"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.378","hash":"0f09c3de88477bb3","status":"verified","missing":["Around"],"hint":["backs of two crocodiles"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n377"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.380","hash":"01325af098f0ea56","status":"verified","hint":["terrify the fiends"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n379"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.380","hash":"1c60689d0453c9e6","status":"verified","terms":["Thoth"],"hint":["Thoth stopped the Boat of Millions of Years"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n379"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.381","hash":"1c60689d0453c9e6","status":"verified","missing":["Thoth"],"hint":["poison was made to go forth from the body of Horus"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n380"},
+{"s":"source/met-open-access","loc":"546037","hash":"77512519fd2643b3","status":"unverifiable-by-index"}
+]}

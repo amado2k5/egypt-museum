@@ -24,7 +24,7 @@ export function atlasPage(store: Store, out: Out, info: { points: number }, list
 <div class="atlas-tools" id="atlas-tools" role="group" aria-label="${t('atlas.tools')}"></div>
 <div class="atlas-map" id="atlas-map" role="region" aria-label="${t('atlas.mapLabel')}"></div>
 <p class="atlas-note" id="atlas-note" hidden>${t('atlas.noBase')}</p>
-<p class="atlas-credit">${t('atlas.credit')} <a href="/about/licences/#maps">${t('atlas.creditMore')}</a></p>
+<p class="atlas-credit">${t('atlas.credit')} <a href="/about/licences/#a-maps">${t('atlas.creditMore')}</a></p>
 <section aria-labelledby="h-inview"><h2 id="h-inview">${t('atlas.inView')}</h2><p class="atlas-count" id="atlas-count" aria-live="polite"></p><ul class="cards" id="atlas-list"></ul></section>
 </div>
 <section aria-labelledby="h-govs"><h2 id="h-govs">${t('atlas.lists')}</h2><p>${t('atlas.listsLede')}</p>${lists}</section></div>`;

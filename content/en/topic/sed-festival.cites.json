@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.262","hash":"1a889d0d2e202735","status":"verified","hint":["fifth royal jubilee","sixth royal jubilee"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n261"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.166","hash":"08225b6b7232973a","status":"verified","hint":["Thirty-year","No certain reply"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n165"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.167","hash":"1c0bc3f22c147236","status":"verified","terms":["Seti","Moon"],"hint":["infant Moon God"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n166"},
+{"s":"source/petrie-religious-life-in-ancient-egypt-1924","loc":"p.36","hash":"02229131781f6d63","status":"verified","terms":["Osiris"],"hint":["seated in a high shrine","Osiris"],"offset":0,"leaf":"https://archive.org/details/religiouslifeina00petr/page/n35"},
+{"s":"source/petrie-religious-life-in-ancient-egypt-1924","loc":"p.36","hash":"48647d9f0c98bffb","status":"verified","missing":["Beside"],"hint":["ritual dance"],"offset":0,"leaf":"https://archive.org/details/religiouslifeina00petr/page/n35"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.146","hash":"3e10c4f0df388159","status":"verified","terms":["Bubastis","Osorkon"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n145"}
+]}

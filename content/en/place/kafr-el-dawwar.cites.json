@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.233","hash":"4bca867a2bd6a8c4","status":"verified","terms":["Schedia","Alexandria","Nile"],"hint":["Nile-harbour of ancient Alexandria"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n232"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.233","hash":"fd48b9965a5f0b8a","status":"verified","terms":["Kafr","Dawwar","Alexandria","Delta","Damanhur"],"hint":["Kafr ed"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n232"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.410","hash":"11727caa1c895146","status":"verified","terms":["Alexandria"],"missing":["1882","Ahmad","Urabi"],"hint":["Kafr Dawar"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n409"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.100","hash":"20595b4bc97a7302","status":"verified","hint":["convicted and executed"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.100","hash":"6dddd73c0d810051","status":"verified","missing":["20"],"hint":["textile factories"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.100","hash":"6fe628e67a8a09fe","status":"verified","hint":["set fire to part"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.100","hash":"d3e184d3e576093a","status":"verified","hint":["several workers lost their lives"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.100","hash":"e7129d13b6b8383b","status":"verified","terms":["1952","10,000","Misr"],"hint":["10,000 workers"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.152","hash":"81f1b7f56b6f992d","status":"verified","terms":["1989","200,000"],"missing":["150,000"],"hint":["Dawwar in the Delta"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.5 p.189","hash":"c574062b04e5b595","status":"verified","terms":["Barsbay","Alexandria","875"],"hint":["875 men","ninety days"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.365","hash":"72f935f1a0aa8be2","status":"verified","terms":["1426","James","Cyprus","Cairo"],"hint":["irons","fainted"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n364"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.367","hash":"0f22f01e5333a4c4","status":"verified","terms":["Cyprus","Circassian"],"missing":["Barsbay"],"hint":["sole addition"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n366"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.368","hash":"5c611f5a8436d053","status":"verified","terms":["50","Cairo","Europeans","130"],"hint":["pepper","130"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n367"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.368","hash":"ff288368233bd535","status":"verified","hint":["1438","June"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n367"},
+{"s":"source/suluk-maqrizi","loc":"v.12 p.476","hash":"e20189f6d6bcb533","status":"verified","missing":["1438"],"hint":["بالطاعون","جميع النساء"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.12 p.476","hash":"f0c4feaf42ea7de0","status":"verified","missing":["Widows"],"hint":["الارامل","الصنائع"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

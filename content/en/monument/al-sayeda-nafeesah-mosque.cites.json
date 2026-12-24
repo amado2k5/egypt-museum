@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2431","hash":"b2a1154784592fc4","status":"verified","missing":["Medina"],"hint":["وتوفيت السيدة نفيسة","بالمدينة","البركة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2430"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2431","hash":"f00a370e0e4f9938","status":"verified","missing":["Qur","190"],"hint":["حفرت قبرها","ختمة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2430"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.130","hash":"8e71b5c67ace047b","status":"verified","terms":["Abbasid"],"missing":["Cairo"],"hint":["mausoleum of the Abbasid caliphs"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n129"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.73","hash":"f11e70bb2c2fc7d2","status":"verified","terms":["Prophet","Shafi"],"hint":["Sayyida Nafisa","great-granddaughter","revered by Sunni"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n72"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.74","hash":"525b5c37fad4b74b","status":"verified","terms":["Ottoman"],"hint":["Ottoman times"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n73"}
+]}

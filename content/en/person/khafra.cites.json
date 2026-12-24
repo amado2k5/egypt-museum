@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.204","hash":"09ed0969d9c39ecd","status":"verified","terms":["Sphinx"],"hint":["beside the Great Sphinx"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n203"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.204","hash":"0ef2a04d0b9c9dc0","status":"verified","terms":["Mariette"],"missing":["Auguste","Cairo"],"hint":["found by Mariette"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n203"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.204","hash":"61a5b41e17ca3f08","status":"verified","hint":["not yet determined"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n203"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.204","hash":"6c68903a0e774328","status":"verified","terms":["Khafra"],"hint":["obscure reference to Khafre","fourteen hundred years later"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n203"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.204","hash":"d4633d4103f32ad2","status":"verified","hint":["polished red granite"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n203"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.53","hash":"0ef2a04d0b9c9dc0","status":"verified","terms":["Cairo"],"missing":["Auguste","Mariette"],"hint":["Khephren (Khafra)","room in Cairo"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n52"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.53","hash":"1d2aeb8f6c776f25","status":"verified","missing":["23"],"hint":["twenty-three statues of the king"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n52"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.53","hash":"ef417b15410fa90f","status":"verified","terms":["Khafra","Khufu"],"missing":["Giza"],"hint":["tiny ivory statuette","numerous portraits"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n52"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.54","hash":"d465ec990f2bdb6a","status":"verified","missing":["Somebody"],"hint":["thrown into a shaft"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n53"},
+{"s":"source/wikidata","loc":"Q130958","hash":"9722a4936338c24e","status":"unverifiable-by-index"}
+]}

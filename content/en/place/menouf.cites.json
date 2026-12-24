@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"185319d8088e0599","status":"verified","terms":["22,316"],"missing":["1914","Menouf"],"hint":["22,316"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.56","hash":"dba6ebc586dd577e","status":"verified","terms":["Phocas","Menouf","Romans"],"hint":["Aristomachus"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n55"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.11","hash":"775b3c284b07cfbc","status":"verified","terms":["Onouphis"],"missing":["Greek"],"hint":["Onouphis"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.11","hash":"7e793bdb35b1dfa5","status":"verified","missing":["Menouf","Monufia"],"hint":["Minuf"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/wikidata","loc":"Q951268","hash":"655bce9106d33cc1","status":"unverifiable-by-index"},
+{"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"2a62f8b383bc3ca2","status":"verified","hint":["Menouf"],"leaf":"https://www.gutenberg.org/ebooks/74347"},
+{"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"8292d093e085c490","status":"verified","hint":["permission from the merchants"],"leaf":"https://www.gutenberg.org/ebooks/74347"},
+{"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"b13dd600e544b06e","status":"verified","terms":["Rosetta","Greek"],"hint":["Menouf"],"leaf":"https://www.gutenberg.org/ebooks/74347"},
+{"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"e4d8cf60ea75c162","status":"verified","terms":["1821","French","Drovetti"],"missing":["Livorno"],"hint":["Drovetti","Leghorn"],"leaf":"https://www.gutenberg.org/ebooks/74347"}
+]}

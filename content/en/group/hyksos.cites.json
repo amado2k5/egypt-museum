@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.317","hash":"1b9df7322c9a950a","status":"verified","terms":["Hatshepsut"],"hint":["ignorance of Re"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n316"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.321","hash":"75aedc48221b42a7","status":"verified","terms":["Josephus"],"missing":["Jewish"],"hint":["Shepherd Kings"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n320"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.321","hash":"e641d0809131ccda","status":"verified","terms":["Khyan"],"hint":["Khian","Ruler of Countries"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n320"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.326","hash":"a57f94c7c1a54c07","status":"verified","terms":["Bubastis"],"hint":["flag-staves"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n325"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.326","hash":"af9b14d7f74e58f4","status":"verified","terms":["Nile"],"hint":["horse into the Nile valley"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n325"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.286","hash":"31085822353382be","status":"verified","terms":["Hyksos","Avaris"],"missing":["1550"],"hint":["Avaris"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n285"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.287","hash":"a57f94c7c1a54c07","status":"verified","terms":["Bubastis"],"hint":["maintained and restored"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n286"},
+{"s":"source/wikidata","loc":"Q192319","hash":"31085822353382be","status":"unverifiable-by-index"}
+]}

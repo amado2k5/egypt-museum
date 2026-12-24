@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"51d14e046d97357a","status":"verified","terms":["People"],"missing":["Kharga","Dakhla","Farafra"],"hint":["Kharijah","Farafirah"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"811492e79b116871","status":"verified","terms":["Valley","Nile"],"missing":["Governorate"],"hint":["New Valley","streams"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1958-60v13","loc":"p.587","hash":"0224200550c983f8","status":"verified","terms":["1960","President","Nasser","American"],"hint":["Cambyses","Oases"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1958-60v13.xml"},
+{"s":"source/frus-1958-60v13","loc":"p.587","hash":"a3dc00887eb3b1b1","status":"verified","terms":["Cambyses"],"missing":["Persian"],"hint":["Cambyses","Oases"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1958-60v13.xml"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.207","hash":"7becb670d37d7b4b","status":"verified","terms":["Farafra"],"hint":["Farafra","groundwater"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.207","hash":"b720dc8bede8865e","status":"verified","terms":["Nile"],"hint":["New Valley","depressions"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/wikidata","loc":"Q30650","hash":"76e3663dde3bf07f","status":"unverifiable-by-index"}
+]}

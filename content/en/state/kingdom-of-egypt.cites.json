@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"2caa7ca1001e792f","status":"verified","terms":["1952","18","1953"],"missing":["Army"],"hint":["monarchy was abolished"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.117","hash":"175f2035fbf8f85c","status":"verified","hint":["granted the"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.91","hash":"66e3db5e2b32a02d","status":"verified","terms":["Wafd","179","1924"],"missing":["211","Saad","Zaghloul"],"hint":["179"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.91","hash":"98d84d8aab165ec8","status":"verified","terms":["1922","Britain"],"hint":["unilaterally","army of occupation"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.91","hash":"9fa03958590add36","status":"verified","terms":["British","Wafd","Party"],"hint":["triangular"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.92","hash":"66e3db5e2b32a02d","status":"verified","terms":["Wafd","1924","Saad","Zaghloul"],"missing":["179","211"],"hint":["Zaghlul","resigned"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"f731ee959bc26e51","status":"verified","terms":["1942","British","Wafd"],"missing":["Farouk"],"hint":["ordered the king"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-1923","loc":"p.2","hash":"062b23f5555c7ddb","status":"verified","missing":["1923"],"hint":["الأصل أو اللغة أو الدين"],"offset":0,"leaf":"https://manshurat.org/node/1676"},
+{"s":"source/wikidata","loc":"Q6753132","hash":"84985615b5d3f16b","status":"unverifiable-by-index"}
+]}

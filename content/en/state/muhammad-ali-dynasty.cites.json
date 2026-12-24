@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.127","hash":"2615ac4905c5ad2d","status":"verified","terms":["Muhammad","Ali","Kavala"],"missing":["Ottoman"],"hint":["Kavala","Porte"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n126"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.127","hash":"77199766977f380a","status":"verified","terms":["1805"],"missing":["1953"],"hint":["1805"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n126"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.128","hash":"71a586e2fceeb998","status":"verified","missing":["Ismail"],"hint":["1866","large sum of money","new order of succession"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n127"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.128","hash":"e553d78cff8a39a1","status":"verified","terms":["1841"],"hint":["1841","seniorate"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n127"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.129","hash":"ffe061fc1fd7c214","status":"verified","terms":["1867"],"missing":["1914","1922"],"hint":["1867","Khedive"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n128"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"77199766977f380a","status":"verified","terms":["1953"],"missing":["1805"],"hint":["Muhammad Ali's dynasty"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"a8d3cc1d9bebe4dd","status":"verified","terms":["18","1953"],"missing":["Fuad"],"hint":["monarchy was abolished"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.98","hash":"18c242dc16531a37","status":"verified","terms":["1952","Farouk"],"hint":["infant son"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.98","hash":"e8671551d2fd6e34","status":"verified","terms":["Ismail"],"hint":["same yacht"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q124943","hash":"ffe061fc1fd7c214","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q370173","hash":"ffe061fc1fd7c214","status":"unverifiable-by-index"}
+]}

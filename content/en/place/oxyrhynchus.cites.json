@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.445","hash":"83f18fc425702fe9","status":"verified","missing":["Romans"],"hint":["Plutarch","sacred animals of the other"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n444"},
+{"s":"source/barton-archaeology-and-the-bible","loc":"","hash":"d40c6ab8e62e9ce4","status":"verified","terms":["1897","Grenfell","Hunt","Sayings","Jesus"],"missing":["Bernard","Arthur"],"hint":["Grenfell and Hunt","Sayings of Jesus"],"leaf":"https://www.gutenberg.org/ebooks/43070"},
+{"s":"source/barton-archaeology-and-the-bible","loc":"","hash":"df58db3d61fc0698","status":"verified","terms":["Greeks"],"hint":["sharp-nosed fish","rubbish heaps"],"leaf":"https://www.gutenberg.org/ebooks/43070"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.700","hash":"2fa01b6910d9781a","status":"verified","missing":["Copts","Mary","Jesus","Jerusalem"],"hint":["وقبط مصر مجمعون"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n699"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.700","hash":"52f6b1a6eb69508f","status":"verified","missing":["Maqrizi","30","200"],"hint":["ثلاثين ذراعاً","مائتا مثقال ذهب"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n699"},
+{"s":"source/met-open-access","loc":"547956","hash":"95783f365d58181b","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"568212","hash":"95783f365d58181b","status":"unverifiable-by-index"}
+]}

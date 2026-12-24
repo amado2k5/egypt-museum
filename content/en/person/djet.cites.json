@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/frankfort-the-birth-of-civilization-in-the-near-east","loc":"","hash":"57a19bf3c57c4a39","status":"verified","terms":["Louvre"],"hint":["Stela of King Djet of the First Dynasty"],"leaf":"https://www.gutenberg.org/ebooks/56571"},
+{"s":"source/met-open-access","loc":"551053","hash":"c6943393130b0670","status":"unverifiable-by-index"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.23","hash":"2cebdd8d7e43f484","status":"verified","hint":["sunk about 1 inch"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n22"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.23","hash":"309bbc355770f816","status":"verified","hint":["flooring the palaces"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n22"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.146","hash":"624a5bf4e8d2fe7d","status":"verified","missing":["Djet"],"hint":["monumental tombstone"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n145"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.146","hash":"acd65d3df16c87b3","status":"verified","missing":["174"],"hint":["graves of the same reign"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n145"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.147","hash":"0905cc56f2c44d2b","status":"verified","hint":["facade of the palace","enclosure"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n146"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.147","hash":"624a5bf4e8d2fe7d","status":"verified","missing":["Djet"],"hint":["written with the serpent-sign"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n146"}
+]}

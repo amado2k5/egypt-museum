@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Tinnis was a rich city of weavers on an island in [Lake Manzala](/place/lake-manzala/), and nothing is left of it but ruins. {cite:butler-the-arab-conquest-of-egypt-1902 p.396 "Tinnis stood on an island"} {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.147 "Tenees"} The sea had drowned the good land around it, al-Maqrizi wrote, a century before the Muslims came. {cite:khitat-maqrizi v.5 p.211 "one hundred years before"} When the Nile rose, its sweet water pushed the salt lake away and filled the cisterns for a year. {cite:butler-the-arab-conquest-of-egypt-1902 p.397 "underground cisterns"}
+
+For the caliph the weavers made a robe of gold thread with only two ounces of yarn. {cite:khitat-maqrizi v.5 p.213 "badanah|two ugiyahs"} It came from the loom in one piece and needed neither scissors nor needle. {cite:khitat-maqrizi v.5 p.213 "badanah|neither cutting nor stitching"} In 1047 the Persian traveller Nasir-i Khusraw counted 10,000 shops and saw 1,000 ships. {cite:butler-the-arab-conquest-of-egypt-1902 p.397 "10,000 shops|thousand vessels"} The Byzantine emperor, it was said, had offered a hundred cities for this one. {cite:butler-the-arab-conquest-of-egypt-1902 p.397 "hundred cities"} But the island lay open to raids. {cite:butler-the-arab-conquest-of-egypt-1902 p.399 "exposed to raids"} [Saladin](/person/salah-al-din-yusuf-ibn-ayyub/) ordered the people to leave in 1192, and in 1227 [al-Kamil](/person/al-malik-al-kamil/) pulled down the walls. {cite:butler-the-arab-conquest-of-egypt-1902 p.399 "1192|1227"}

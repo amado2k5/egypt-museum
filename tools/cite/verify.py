@@ -104,6 +104,13 @@ def verify_marker(marker: dict, sources: dict, books: Books, variants: dict) -> 
         entry.update({k: v for k, v in more.items() if v not in (None, [], '')})
         return entry, say
 
+    if marker['slug'] == 'quran':
+        # A verse is cited by its numbers. The museum prints no text of the Qur'an, so there is no text to compare:
+        # the numbers must be those of a verse that exists, and the page links to the reader of islam.museum.
+        ref = citelib.quran_ref(marker['loc'])
+        if 'error' in ref:
+            return done('page-missing', ref['error'])
+        return done('unverifiable-by-index', 'a verse is cited by its numbers: read it in the reader before you cite it, ' + ref['url'], leaf=ref['url'])
     source = sources.get(sid)
     if source is None:
         return done('source-missing', f'there is no record {sid} in data/source/')
@@ -139,7 +146,7 @@ def verify_marker(marker: dict, sources: dict, books: Books, variants: dict) -> 
             raise SystemExit(f'The index does not hold {vol["f"]}. Is this the index that the source records '
                              f'were made from? Run tools/ingest/library_export.py and library.ts again.')
         vol_id, count = row
-        if page > count:
+        if count is not None and page > count:  # a few books came without a page count
             name = f'volume {vol["v"]}' if many else 'the book'
             return done('page-missing', f'{name} has {count} pages in the index; there is no page {page}')
         texts = books.pages(vol_id, page - 1, page + 1)

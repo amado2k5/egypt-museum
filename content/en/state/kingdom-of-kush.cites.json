@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.708","hash":"ad4e1f000b1d4535","status":"verified","terms":["Amun"],"hint":["slender form","stone throne"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n707"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.743","hash":"bdd804eb4027e4aa","status":"verified","terms":["560","Meroe"],"hint":["560","Meroe"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n742"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.188","hash":"4594bd0318f615d2","status":"verified","terms":["Roman","Napata"],"hint":["Candace","Napata"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n187"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.409","hash":"0caf96af07e31900","status":"verified","terms":["Assyrians"],"missing":["Twenty"],"hint":["driven back"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n408"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.409","hash":"bf5a9816118e1489","status":"verified","hint":["script"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n408"},
+{"s":"source/petrie-ancient-egypt","loc":"v.5 p.92","hash":"2d591e72a146e91d","status":"verified","terms":["Queens","Meroe"],"hint":["queens take precedence"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34010/page/n91"},
+{"s":"source/wikidata","loc":"Q241790","hash":"ba14b84426e20541","status":"unverifiable-by-index"}
+]}

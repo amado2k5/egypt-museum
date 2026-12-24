@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.259","hash":"83ccef06fc30cbfe","status":"verified","terms":["Cairo"],"hint":["Berlin","flake of limestone","Twentieth Dynasty tomb"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n258"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.303","hash":"4885883df2f31535","status":"verified","terms":["Tale","Sinuhe"],"hint":["Sinuhe","favourite tale"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n302"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.85","hash":"60165a5525d817f2","status":"verified","missing":["Syria"],"hint":["raft without a rudder","daughter in marriage"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n84"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.85","hash":"c53119c79af03dd1","status":"verified","hint":["forgiveness","permission to return"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n84"},
+{"s":"source/weigall-treasury-of-ancient-egypt-1912","loc":"p.211","hash":"05d13be2b6dfceb0","status":"verified","hint":["buried in the land in which I was born"],"offset":0,"leaf":"https://archive.org/details/treasuryofancien00weig/page/n210"}
+]}

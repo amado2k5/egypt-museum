@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/penn-museum","loc":"E1443J.1","hash":"ff6acfe9dce7ee5a","status":"unverifiable-by-index"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"0ef584025b77faf6","status":"verified","hint":["kept above ground for many years in rooms"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"15b7db1f4a4b1dfe","status":"verified","terms":["Roman"],"missing":["1888"],"hint":["beautifully drawn head of a girl"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"20233ee2ff874cf0","status":"verified","terms":["Labyrinth"],"hint":["body of masons, that a small town existed there"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"2fa004d1b792307f","status":"verified","terms":["Hawara","Labyrinth"],"missing":["Faiyum","Amenemhat"],"hint":["Hawara","labyrinth had been a great quarry"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"706c743564fe7e32","status":"verified","terms":["Children"],"hint":["dolls, with all their furniture"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"d307555864bcae6b","status":"verified","hint":["Altogether sixty were found"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"dda380623e864ca7","status":"verified","hint":["mixed with melted wax"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"fd40997a2011f044","status":"verified","terms":["Iliad"],"hint":["second book of the Iliad"],"leaf":"https://www.gutenberg.org/ebooks/52570"}
+]}

@@ -60,8 +60,7 @@ copying those three places and running the same tools.
 - **Python (through `uv`) only where the groundwork already uses it:** the harvesters in `scripts/`, OCR with Apple
   Vision, font subsetting and the map tile renderer.
 - **Runtime dependencies of the site: none.** The pages are HTML and CSS; scripts are small modules written for this
-  museum. Two libraries are loaded only on the pages that need them: Leaflet with the PMTiles reader (the atlas) and
-  Pagefind (full-text search).
+  museum. One library is loaded, only on the page that needs it: Leaflet with the PMTiles reader (the atlas).
 - **No framework.** Astro, which islam.museum uses, was set aside: at this size its build time, memory use and
   per-page overhead were islam.museum's main engineering cost (`01`, C1 to C5). The generator here is a few
   thousand lines of string templates with indexed look-ups.
@@ -102,7 +101,7 @@ One JSON object per line. Short keys, because there are well over 100,000 record
 | `prov` | Provenance: which tool or model wrote the record, and its version. Records written or enriched by a model name the model |
 | `own` | `"im"` when islam.museum owns the record; such records are never edited here |
 | `imp` | Importance: 1 cornerstone, 2 major, 3 the rest. Drives search rank, indexes and the Neo4j projection |
-| `flags[]` | `human-remains`, `prophet-depiction`, `contested`, `needs-english-name` and other handling flags |
+| `flags[]` | Handling flags. The list is `schema/flags.json`, with the classes that may carry each flag: `human-remains`, `prophet-depiction`, `no-depiction` (a person who is never shown), `contested`, `needs-english-name`, `rough-position`, `snapped`, `romanised`, `ar-spaced`. The check `schema` refuses any other flag |
 
 **Why JSON Lines in shards, not one YAML file per record as at islam.museum.** One file per record means more than
 100,000 small files: slow checkouts, slow builds, an exFAT working tree that cannot hold them, and slugs that become
@@ -176,8 +175,9 @@ islam.museum's names where the meaning is the same (`located_in`, `part_of`, `ru
   12 and 13). This table is written from `schema/periods.json`, which is the truth.
 - **Dates are stored as given by the source** with their precision. Conversions are computed and labelled as derived:
   a Hijri year is shown beside dates from 622 CE in chapters 13 to 22, by the tabular Islamic calendar.
-- **States and dynasties** are `state` records linked to chapters by `in_period`; rulers link to states by
-  `ruler_of` with regnal years as qualifiers, and to each other by `successor_of`.
+- **States and dynasties** are `state` records linked to chapters by `in_period`. A ruler links to the record of
+  the office by `held_office` with the years of rule as qualifiers, and to the one before by `successor_of`
+  (`14-calendar.md`, section 3). islam.museum's own records use `ruler_of` to a state.
 
 ### 4e. Place
 
@@ -214,17 +214,18 @@ islam.museum's names where the meaning is the same (`located_in`, `part_of`, `ru
 Each tool in `tools/ingest/` reads one family of harvested material from the LaCie and writes shards under `data/`.
 It is deterministic: the same input gives the same bytes. It asks the id registry (`tools/ingest/lib/registry.ts`)
 for ids, so a re-run never changes an existing slug, and an entity that islam.museum already owns (matched by
-Wikidata id) is never minted twice.
+Wikidata id) is never minted twice. An id that the run before gave and that no record carries now becomes an
+`alias` of the record that took its place (section 5a).
 
 | Order | Tool | Input | Output |
 |---|---|---|---|
 | 1 | `base` | `schema/periods.json`, `reaches.json`, `sources.json`, `holders.json` | the thirty chapters, the eleven reaches, the sources and the holders |
 | 2 | `places` | administrative divisions, district polygons, the gazetteer, the place entities of Wikidata, Pleiades | every record of the class `place`: governorates, districts, cities, towns, villages, ancient places, natural features |
-| 3 | `islam-museum` | `$EGYPT_WORK/im/records.jsonl`, exported by `im_export.py` from islam.museum's `origin/main` | read-only records with `own: "im"` and a link back, and the sources they cite |
-| 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities | people, monuments, events, works, states, deities, groups, topics, holders, objects |
+| 3 | `islam-museum` | `$EGYPT_WORK/im/records.jsonl`, exported by `im_export.py` from islam.museum's `origin/main`; `$EGYPT_WORK/wd/compact.jsonl` for the statements of rule | read-only records with `own: "im"` and a link back, and the sources they cite |
+| 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities and the entities of `wikidata-more.ts`, and `wd/measures.json`, made by `wikidata-measures.ts` | people, monuments, events, works, states, deities, groups, topics, holders, objects |
 | 5 | `objects-*` | the Met, Cleveland, the Walters, AIC, the Smithsonian, Wellcome, Penn, the Fitzwilliam | objects and their media records |
 | 6 | `commons` | the Commons sets | plates, photographs and media, linked to monuments and events through Commons categories |
-| 7 | `signs` | Unikemet, JSesh descriptions | hieroglyphic signs |
+| 7 | `signs` | Unikemet; the names of the groups from the names list of Unicode | hieroglyphic signs |
 | 8 | `library` | the book index and the harvest lists | source records; "In the library" matches |
 
 **The order matters once, at the first run.** The id registry is rebuilt from `data/`, and each tool leaves out its
@@ -234,6 +235,26 @@ before Wikidata so that its records keep islam.museum's ids, and the Wikidata to
 islam.museum already keeps (the same Wikidata id, or the same name and year of death). After the first run a re-run
 in any order gives the same ids.
 
+**Statements of rule.** `schema/rulers.json` lists the offices of rule over Egypt with their Wikidata ids. The
+Wikidata tool makes a record of each office (class `topic`, kind `office`) with the id that the file gives,
+whatever the type of the entity, and from the harvest of labels where the entity is not in the stored file. A
+statement "position held" or "noble title" of such an office becomes a relation `held_office` with the years of
+the statement, never sharper than the source, and "replaces" and "replaced by" on it become `successor_of`
+(`tools/ingest/lib/rule.ts`; `14-calendar.md`, section 3; decisions D151 to D157). For this the
+compact step keeps the qualifiers P1001 and P1480 and writes `compact.meta.json`; a tool that reads statements of
+rule stops when the compact file was made without them. A statement of any other office whose target is not a
+record is still a fact with the label of the harvest, or nothing where the harvest has no label: 25,118
+statements of all properties are lost in this way (measured on 24 December 2026), and that is not repaired.
+
+**A wrong id on a record of another source.** Where another source keeps a person under a Wikidata id and the
+years of life of that record and of the entity contradict, the tool writes no relation to that record through
+that id and prints the case. Three records of islam.museum are such (D152).
+
+**The Wikidata tool and the tool of the objects read each other's records**, so after a change of a rule both run
+twice: `objects/run.ts`, `wikidata.ts`, `objects/run.ts`, `wikidata.ts`. The second round must change no byte. A
+change of the places or of `wikidata-compact.ts` needs the same two rounds, because a findspot becomes a link only
+when a record of the place exists.
+
 **What the Wikidata tool leaves out, and why** (the counts are printed at every run): an entity with no English
 label; a type that `schema/wikidata-types.json` does not map or lists under `skip`; very common kinds with nothing
 but a name and a point (decision D4); a person with no article in the English or Arabic Wikipedia and no office; an
@@ -241,6 +262,44 @@ entity that the hard block matches or that is linked to a listed organisation; a
 description matches the museum's own caution patterns (`schema/caution.json`, decision D36).
 
 The places tool has its own document, `08-places.md`.
+
+### 5a. How the facts of an object are read
+
+`tools/ingest/objects/` has one file for each museum and one common part (`lib.ts`). The museum's file turns a row
+into one shape; the common part makes the record. The rules:
+
+- **The findspot** (`tools/ingest/lib/resolve.ts`). The statements of the source are read from the widest to the
+  closest, each in the light of those above it: "Middle Egypt, Hermopolis" is not the Hermopolis of the Delta, and
+  "Sudan, Nuri" is no hamlet of the Delta. No link is made when the source names two places and does not say which,
+  when it names a country other than Egypt and Sudan, when two known sites have the name and nothing tells them
+  apart, or when only a hamlet of today's map answers and nothing confirms where it lies. The words of the source
+  stay as the fact "place" in every case. Each tool writes the statements that gave no link to its statistics file
+  in `$EGYPT_WORK/objects/`, by reason.
+- **A doubt of the source stays** (`cert` on the link): "possibly", "probably", "said to be", "near", "uncertain".
+  "Ballas (uncertain), Naqada (uncertain)" gives two links, each with the doubt. The page of the object and the page
+  of the place both show it beside the connection ("in the source: said to be"). A word that doubts something closer
+  than the linked place ("near the Tomb of Dagi") is no doubt of the site and gives no `cert`.
+- **The dates** (`object-date.ts`). The words of the source come before its numbers. A date whose end is before its
+  start, a year after the present, and an end in the common era for an object whose every period ended before it
+  are not believed: the record gets no such year, its label does not repeat it, the words stay as the fact "date",
+  and the run counts it (`order`, `future`, `endAgainstPeriod`). A year that the source gives as a bound keeps its
+  word ("after", "or later", "before", "or earlier") in the record and on the page.
+- **The chapter** comes from the period and the dynasty that the source names (`chronology.ts`), and from the years
+  only when the source names none that is known.
+- **The kind** (`object-kind.ts`) comes from the words of the object's name, then of its title, then of its class.
+  The word nearest to the start decides, and a compound is read as a whole: a "bell krater" is a vessel, and no bell.
+- **The number.** "accession number" and "inventory number" name one object. The Smithsonian gives some objects the
+  number of the lot they came in; that is the fact "accession lot", and the number of the object is "USNM number" or
+  "ID number".
+- **Twins.** An object that Wikidata describes too is one record: the one made from the museum's own data. They are
+  joined by the Wikidata id that the museum gives, or by the same holder and the same inventory number. The id of
+  the other record becomes an alias, and its names stay with Wikidata as their source. A monument that a museum
+  keeps (the Temple of Dendur) stays a monument, and the record of the museum points to it with `same_as`.
+
+**What the Wikidata tool takes from a statement.** A height, a length and an area have the unit that the statement
+has; without a unit, or with a unit that cannot be one of the thing measured, the size is left out and counted. The
+keeper of an object is the entity of "collection" or, without one, of "location", when its name or its type says that
+it is a museum, a library, an archive or a collection; a person or a diocese is not made a holder.
 
 Rules that every tool keeps: only records with an English name get a page; a place with only an Arabic name gets an
 English name romanised from the spellings that GeoNames uses for the same Arabic words elsewhere, and is flagged as
@@ -259,7 +318,7 @@ romanised by the museum; a record needs at least one source; the manifest `licen
    `dist/<class>/<slug>/index.html`.
 4. **Emit data**: the names index for search, the atlas point files, the redirect table, sitemaps, `robots.txt`,
    `llms.txt`, bulk downloads of the records, and `dist/_meta/build.json` (counts and timings).
-5. **Index prose** with Pagefind over pages marked as having prose.
+5. **Index the texts**: each template hands in the prose of its page; the index is written at the end (`11-search.md`, 7).
 6. **Manifest**: `dist/_meta/manifest.json`, the SHA-256 and size of every file, written by
    `tools/deploy/manifest.mjs` after the generator ends (D43).
 
@@ -348,7 +407,9 @@ Records that islam.museum owns are copied by `tools/ingest/islam-museum.ts` from
 commit. They keep islam.museum's id, carry `own: "im"`, link back with `same_as`, and show a "Kept by islam.museum"
 notice. They are regenerated, never edited. Where both museums could describe the same entity, the Wikidata id
 decides: islam.museum's record wins and this museum adds only its own edges (for example an object found at that
-place). The option of building both sites from one repository was set aside: it would add this museum's records to
+place). One kind of edge is added by the islam.museum tool itself: the statements of rule of the stored Wikidata
+for a person that islam.museum keeps, as `held_office` and `successor_of` with Wikidata as their own source. The
+tool joins by the Wikidata id on islam.museum's record and changes nothing else of the record (D152). The option of building both sites from one repository was set aside: it would add this museum's records to
 a build that is already heavy.
 
 ## 8. Search
@@ -357,7 +418,8 @@ a build that is already heavy.
    normalised name, in English and in Arabic (Arabic is normalised: no diacritics, unified alef, ya and ta marbuta).
    The search script loads only the shards for what the visitor typed and ranks by match quality, then importance.
    Total size grows with the museum; each request stays small.
-2. **Full text** (pages with prose), by Pagefind, loaded only when the visitor asks for full-text results.
+2. **Texts** (pages with prose): an index of our own, one entry for each passage under a heading, shown below the names
+   (decision D176; `11-search.md`, section 7).
 3. **Without JavaScript**: A–Z indexes for every class and for the places of every governorate, and the sitemaps.
 
 ## 9. Maps
@@ -382,13 +444,16 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 |---|---|
 | `check:encoding` | UTF-8, NFC, no U+FFFD, no control characters, balanced bidirectional controls |
 | `check:schema` | every record matches the schema; kinds, predicates and licences come from the lists |
-| `check:ids` | slugs legal on every file system, unique without regard to case; an alias is no living id and has one record. That no published id is lost is tested by the places tool for its own records (`tools/ingest/lib/formerids.ts`); no check compares all records with the published version yet |
+| `check:ids` | slugs legal on every file system, unique without regard to case; an alias is no living id and has one record. |
+| `check:addresses` | every id and former id of the published version (`origin/main`) is a record, a former id of one, or stands in `schema/former.json`; after a merge that drops records, `node tools/ingest/former.ts` finds the heirs by their numbers in other lists |
 | `check:sources` | every record has a source; every fact points to one; every `{cite}` is verified |
 | `check:licences` | every media record has an allowed licence, a credit and a source address; no `link-only` media |
 | `check:safety` | the content-safety patterns find nothing in records, prose or built pages |
-| `check:quran` | no Qur'anic text in this museum's own records and prose |
-| `check:images` | no media flagged as a prophet depiction is shown; human remains are behind the notice |
+| `check:honorifics` | no typed honorific in a record or a prose file; the builder adds them on the page |
+| `check:quran` | no Qur'anic text in this museum's own records and prose: Arabic words in a row that stand so in the Qur'an, seven English words in a row of the frozen translation, the signs that frame a verse |
+| `check:images` | on the built pages: no media flagged as a prophet depiction is shown in any form; human remains stand inside their notice, and outside it only as the blurred preview |
 | `check:html` | one `h1`, heading order, `lang` on every foreign string, alt text on every image, labelled controls |
+| `check:accounts` | every account `content/en/<class>/<slug>.md` has its record; a former id says which record has it now |
 | `check:links` | every internal link resolves to a built page or an alias |
 | `check:weight` | HTML ≤ 200 KB per page; first-load script ≤ 35 KB; stylesheet ≤ 60 KB; list pages ≤ 100 rows |
 | `check:shell` | nothing volatile in the shared parts of a page |
@@ -400,14 +465,14 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:sitemaps` | every indexable page is in exactly one sitemap; no file above 45,000 addresses |
 | `npm test` | unit tests of the Workers, the publisher, the date and name code, the layout engine |
 
-**State on 24 December 2026.** `npm run check` runs 14 checks: `hygiene`, `encoding`, `safety`, `ids`, `schema`,
-`sources`, `doclinks` and `contrast` on the repository (`npm run check:data`), then `html`, `links`, `weight`,
-`shell`, `sitemaps` and `manifest` on the built site (`npm run check:built`; one scan of `dist/` feeds all six).
+**State on 24 December 2026.** `npm run check` runs 25 checks: `hygiene`, `encoding`, `safety`, `honorifics`, `quran`, `ids`,
+`addresses`, `schema`, `sources`, `licences`, `reviewed`, `cites`, `accounts`, `hiero`, `doclinks` and `contrast` on the repository
+(`npm run check:data`), then `html`, `links`, `images`, `weight`, `shell`, `sitemaps`, `manifest`, `search` and `texts` on the built
+site (`npm run check:built`; one scan of `dist/` feeds the first six).
 `check:a11y` and `check:screens` are one tool, `npm run check:browser` (`tools/check/browser.ts`): Playwright and
 axe on one page of every family, 13 sizes from 320×568 to 3840×2160, both themes, Room mode, with and without
 JavaScript. `check:deterministic` is a step of the validate workflow: it builds a sample twice and compares the
-two folders. `licences`, `images`, `quran`, `hiero` and the verification of `{cite}` markers arrive with the sets
-that bring media, prose and hieroglyphs.
+two folders. `images` arrives with the set that brings the pictures of objects.
 
 The generator has four flags for work on this Mac: `--out <folder>`, `--only <class,…>`, `--sample <n>` (every page
 family with the n most important records of each class) and `--assets` (only styles, scripts and static files, on

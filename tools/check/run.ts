@@ -1,20 +1,26 @@
 // Runs the checks. `node tools/check/run.ts` runs all; `node tools/check/run.ts encoding hygiene` runs those named.
 // A check passes when it reports no problem. Checks are never weakened to pass: fix the cause.
+import { accounts } from './accounts.ts';
+import { addressesCheck } from './addresses.ts';
 import { BUILT } from './built.ts';
 import { cites } from './cites.ts';
 import { contrastCheck } from './contrast.ts';
 import { doclinks } from './doclinks.ts';
 import { encoding } from './encoding.ts';
 import { hiero } from './hiero.ts';
+import { honorificsCheck } from './honorifics.ts';
 import { hygiene } from './hygiene.ts';
 import type { Check } from './lib.ts';
+import { licences } from './media.ts';
+import { reviewed } from './media-review.ts';
+import { quranCheck } from './quran.ts';
 import { idsCheck, safetyCheck, schemaCheck, sourcesCheck } from './records.ts';
-import { searchCheck } from './search.ts';
+import { searchCheck, textCheck } from './search.ts';
 
 // Fast checks first, so a defect is reported in seconds. The checks of the built site come last; they need
 // `npm run build` first.
-export const CHECKS: Check[] = [hygiene, encoding, safetyCheck, idsCheck, schemaCheck, sourcesCheck, cites, hiero, doclinks,
-  contrastCheck, ...BUILT, searchCheck];
+export const CHECKS: Check[] = [hygiene, encoding, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, schemaCheck, sourcesCheck, licences, reviewed, cites, accounts, hiero, doclinks,
+  contrastCheck, ...BUILT, searchCheck, textCheck];
 
 const wanted = process.argv.slice(2);
 const unknown = wanted.filter((w) => !CHECKS.some((c) => c.name === w));
@@ -30,7 +36,7 @@ for (const check of todo) {
   const problems = await check.run();
   const ms = Math.round(performance.now() - start);
   if (problems.length === 0) {
-    console.log(`ok    ${check.name.padEnd(14)} ${check.about} (${ms} ms)`);
+    console.log(`ok    ${check.name.padEnd(14)} ${check.about}${check.note ? `; ${check.note}` : ''} (${ms} ms)`);
     continue;
   }
   failed++;

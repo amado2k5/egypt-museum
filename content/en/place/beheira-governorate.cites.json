@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.233","hash":"2c20b8a934e13cb4","status":"verified","terms":["Beheira","Delta","Rosetta","Nile","Libyan","Desert"],"hint":["Libyan"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n232"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.233","hash":"6950a6d4b9f61744","status":"verified","terms":["Rosetta","Stone","Fort","Julien"],"missing":["Saint"],"hint":["Rosetta Stone","Fort St. Julien"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n232"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.233","hash":"766781f7c447aed2","status":"verified","terms":["Alexandria","Cairo","Lake","Damanhur"],"missing":["Mariout"],"hint":["first railway constructed in the East"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n232"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.234","hash":"1712a4e3dd2990f4","status":"verified","terms":["Wadi","Natrun"],"missing":["Christian"],"hint":["ten salt lakes","hermitages"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n233"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.234","hash":"854249b3b04fb822","status":"verified","terms":["Naucratis","Canopic"],"missing":["Greeks"],"hint":["Naucratis","Canopic arm"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n233"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.234","hash":"b1b0468bef585789","status":"verified","missing":["1914"],"hint":["Four"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n233"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.12","hash":"ea0e43a15094bfd4","status":"verified","terms":["Buhayra"],"missing":["15","Maqrizi"],"hint":["Buhayrah"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/wikidata","loc":"Q30630","hash":"7eedc1902cb518bb","status":"unverifiable-by-index"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.163","hash":"8cb06e8644fd1ffd","status":"verified","terms":["Cairo","Alexandria"],"missing":["1880","Beheira"],"hint":["landholders","Cairo and Alexandria"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n162"}
+]}

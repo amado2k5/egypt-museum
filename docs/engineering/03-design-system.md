@@ -124,7 +124,7 @@ Breakpoints are in em, so they follow the visitor's text size.
 
 | Name | Width | Layout |
 |---|---|---|
-| Phone, portrait | below 45 em | One column. The header is the wordmark and one row of halls that scrolls sideways, with "Search" as its last link (the search box is on the home page and the search page). The Ribbon and the River are two strips that scroll sideways, each under one line that names where the page is ("When: The New Kingdom", "Where: Thebes"). The four directions are a bar at the end of the page content |
+| Phone, portrait | below 45 em | One column. The header is the wordmark with a link "Search" and the theme switch beside it, and one row of halls that scrolls sideways (the search box is on the home page and the search page). The Ribbon and the River are two strips that scroll sideways, each under one line that names where the page is ("When: The New Kingdom", "Where: Thebes"). The four directions are a bar at the end of the page content |
 | Phone, landscape | below 60 em wide and below 30 em high | The header does not stick. A picture and its text sit side by side |
 | Tablet | 45 to 60 em | Two columns on record pages: the story on the left, the facts on the right. The Ribbon is a full strip |
 | Laptop | 60 to 100 em | Three zones: the River rail on the left edge, the content, the facts. The header has two rows (the wordmark, search and the switches; then the halls). The Ribbon runs under the header as thirty equal segments |
@@ -155,6 +155,10 @@ In Room mode:
 
 - text is 1.6 times larger, with a shorter measure and more line space;
 - the layout shows one thing at a time: a picture with its caption, or one paragraph, or one map;
+- the header is one line with the wordmark and the two switches, then one line that says when and where the page
+  is ("When: The Fatimids 969–1171 · Where: All of Egypt"). The search box and the long rows of the Ribbon and the
+  River are left out, and the row of halls stands on the home page only: from a sofa nobody aims at thirty small
+  segments. The arrow keys do the work of the rows (decision D242);
 - content stays inside a **safe area** of 5% on every side, because many televisions cut the edges of the picture;
 - contrast is raised (`--text-muted` is replaced by `--text`), for a lit classroom;
 - the focus ring is 6 px wide, and every control can be reached with the arrow keys of a keyboard or a remote
@@ -187,23 +191,27 @@ In Room mode:
 | The Ribbon | Thirty chapters as equal segments, the current one marked; each segment is a link. A switch shows true scale |
 | The River | A drawing of the Nile from the First Cataract to the sea with the eleven reaches; the current reach is marked; each reach is a link |
 | The compass | Four links on every record: earlier, later, upstream, downstream |
-| Name plate | The names of the record in each script: hieroglyphs in a cartouche for a king, transliteration, Coptic, Greek, Arabic, each with its language named |
+| Name plate | The names of the record in each script, each with its language named. A king shows his throne name and his birth name in their cartouches; the five names with their readings follow the account. A city with many ancient names shows the names in use, and the older ones open under them |
+| The account | The story of the record. It stands before the table of facts in the page, so a phone and a screen reader meet it first (decision D244) |
 | Record header | Kind, title, dates, place, the lead picture |
 | Facts table | Key and value rows, each with a source mark |
 | Figure | A picture with its caption, credit and licence on the page, and a link to the holder's own record |
 | Veil | A notice over human remains: a `<details>` element with a blurred preview made at build time; the visitor opens it. It works without JavaScript |
 | "Sources" | The sources of the page, numbered, with page links where a scan is open |
 | Cards and lists | At most 100 rows a page, with numbered pages and A–Z jumps |
-| Map and locator | See `04-architecture.md`, section 9 |
+| Map and locator | The atlas and the small map of a record: `07-maps.md`, sections 8 and 9 |
 | Notice | Labelled perspectives ("Egyptology says…", "The Qur'anic account says…"), a note on contested dating, a "Kept by islam.museum" mark |
 | Footer | The legal family of links, the sources, the licences, how to cite |
 
 ## 8. Key screens
 
-1. **Home.** The Nile at night: the River drawn down the page from the cataract to the Delta, with the eleven
-   reaches as doors, and the Ribbon across it. Under them: "Find your town", a search box that answers in English
-   and Arabic; today in Egypt's history; the halls; a few objects that "came home" this week by the build's own
-   rotation (chosen by the date of the build commit, not by the clock).
+1. **Home.** The name of the museum with Kemet in hieroglyphs, "Find your town" (a search box that answers in
+   English and Arabic), and beside them **Egypt at night**: every place of the museum with a position is one light
+   on a dark map, so the valley, the Delta and the oases draw themselves, and the reaches of the River stand on it
+   as doors (`site/lib/night.ts`, decision D240). Under them: this day in Egypt's history, by the visitor's own
+   clock; "Start here", well-known records in the order of time, from every age and from more than one keeper; a
+   row for children; the halls; the Ribbon and the River as lists. A hall opens with one large thing: an object, a
+   face, a street, or the night map in the hall of the places (`hall_pictures` in `site/config/site.json`).
 2. **A chapter** (period). The chapter's place on the Ribbon, its story in a few paragraphs, its rulers in order,
    its places on the River, its objects, its sources.
 3. **A place.** Name plate in English and Arabic (and ancient names), the locator, what it belonged to in each

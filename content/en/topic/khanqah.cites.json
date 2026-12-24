@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.64","hash":"a5284eecfc406936","status":"verified","terms":["Battuta","Cairo"],"missing":["1326"],"hint":["nobles vie"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n63"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2358","hash":"5943074496dbb174","status":"verified","missing":["Sufis"],"hint":["الصوفية","لعبادة الله"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2357"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2358","hash":"6b9121c5e04ed26a","status":"verified","missing":["Maqrizi"],"hint":["كلمة فارسية","يأكل فيه الملك"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2357"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2361","hash":"e7e913f2d76f0a1d","status":"verified","hint":["أول خانكاه","الشاسعة","حماماً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2360"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.211","hash":"ed70915c0bd86e95","status":"verified","hint":["Eastern Cemetery","khanqah"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n210"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.213","hash":"50a36e26e45ae187","status":"verified","terms":["Faraj","Cemetery","Sufis"],"missing":["Sultan"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n212"}
+]}
