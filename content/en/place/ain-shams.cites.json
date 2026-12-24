@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.334","hash":"8bc5e34cddda9010","status":"verified","terms":["Shams"],"missing":["1914","Ain"],"hint":["railway","Marg"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n333"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.335","hash":"70c40ded3ba9aa38","status":"verified","terms":["Senusret"],"missing":["20"],"hint":["granite","66"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n334"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.181","hash":"670f64370943db07","status":"verified","terms":["Arabic"],"hint":["columns","fifty"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.181","hash":"8fa44f866f80a17c","status":"verified","missing":["People"],"hint":["longest","shortest"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.181","hash":"d0513838ca6c6e7e","status":"verified","terms":["Nile"],"hint":["copper","flood"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.181","hash":"db6a3e21eb80a147","status":"verified","terms":["Shams","Heliopolis"],"missing":["Ain","Cairo"],"hint":["Heliopolis","Temple of the Sun"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

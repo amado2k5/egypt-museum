@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.391","hash":"792e57d0995e5d88","status":"verified","terms":["Maadi","Cairo","Nile","Helwan"],"hint":["villa","railway"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n390"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.391","hash":"c7a4b07c19bbeb3b","status":"verified","missing":["1914"],"hint":["villa","factory"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n390"},
+{"s":"source/wikidata","loc":"Q115405375","hash":"e4eb4a9560a3f726","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1882262","hash":"53c9cab38287e50e","status":"unverifiable-by-index"}
+]}

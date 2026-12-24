@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.462","hash":"383faaf809f80701","status":"verified","terms":["Naqada","1897"],"hint":["Morgan","1897"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n461"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.462","hash":"4a08663dce9afa01","status":"verified","terms":["Coptic","Catholic"],"missing":["1914","8,112","Copts","Roman"],"hint":["5336","Coptic"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n461"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.462","hash":"4ee4e22336865e8b","status":"verified","terms":["Ombos","Seth"],"hint":["Seth","Ombos"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n461"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.462","hash":"b683001195116e84","status":"verified","terms":["18"],"hint":["Convents","domes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n461"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.462","hash":"f27a1ba671c9a22e","status":"verified","terms":["Naqada","Nile"],"hint":["prehistoric","cemeteries"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n461"},
+{"s":"source/gutenberg-27466","loc":"","hash":"2f19db5963c93c9f","status":"verified","terms":["Naqada"],"hint":["Naqada","graves"],"leaf":"https://www.gutenberg.org/ebooks/27466"},
+{"s":"source/gutenberg-27466","loc":"","hash":"6ad114b24274866c","status":"verified","terms":["3,000"],"missing":["1890","Flinders","Petrie"],"hint":["3000","Ballas"],"leaf":"https://www.gutenberg.org/ebooks/27466"},
+{"s":"source/gutenberg-27466","loc":"","hash":"c6868807b3dc6b15","status":"verified","hint":["contracted","palettes","flint"],"leaf":"https://www.gutenberg.org/ebooks/27466"},
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.40","hash":"6746e9874ad471e8","status":"verified","terms":["Aswan","Luxor","Naqada"],"hint":["nets","pray","fish"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n39"},
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.40","hash":"6ea0d338ee3d1f2c","status":"verified","hint":["nets","Nagada"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n39"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.138","hash":"7b141971e5eda324","status":"verified","missing":["Neithotep"],"hint":["inscribed","tomb"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n137"}
+]}

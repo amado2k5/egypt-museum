@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.456","hash":"799fe0e4cadc9bde","status":"verified","terms":["Ibrahimiya","Canal","Bahr"],"missing":["Yussef"],"hint":["Canal","diverges"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n455"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.456","hash":"a1319c6dc16be259","status":"verified","terms":["Asyut"],"missing":["1914","Dairut"],"hint":["Steamer","daily"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n455"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.456","hash":"c14f39c9314a8fd2","status":"verified","terms":["Asyut"],"missing":["Dairut","Governorate"],"hint":["district-capital","diverges"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n455"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.472","hash":"115d2ec7d34e284c","status":"verified","terms":["Faiyum"],"hint":["Yusuf","irrigates"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n471"}
+]}

@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+El Qoseir is an old port of the [Red Sea Governorate](/place/red-sea-governorate/), where the desert road from the Nile at [Qena](/place/qena/) ends. {cite:murray-a-handbook-for-travellers-in-lower-and-upper-1880 p.133 "Kosseir|Keneh"} In the time of the Ptolemies there was a "White Harbour" here. {cite:baedeker-egypt-and-the-sudan-1914 p.655 "White|Ptolemaic"} For a long time the bread of Arabia passed over its quay, for grain from Upper Egypt was shipped to Yanbu and Jeddah. {cite:murray-a-handbook-for-travellers-in-lower-and-upper-1880 p.133 "corn|Jeddah"} In 1914 a guidebook called it an unimportant town, with some 1,600 people, two mosques, several bazaars and a long wooden pier. {cite:baedeker-egypt-and-the-sudan-1914 p.655 "wooden|mosques"} Visitors walked out over the coral reefs at low tide. {cite:baedeker-egypt-and-the-sudan-1914 p.655 "coral|reefs"} By 1920 the town had a factory that put the crayfish of the region into tins. {cite:uk-command-paper-egypt-no-1-1920 p.33 "crayfish|canning"} Now it is one corner of the "Golden Triangle", where the government wants to open mines. {cite:lutmar-rubinovitz-the-suez-canal-2023 p.56 "Golden Triangle|Qusayr"}

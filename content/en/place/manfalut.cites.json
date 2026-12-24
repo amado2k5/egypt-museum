@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.1 p.238","hash":"d12dd9ab76eb4d9d","status":"verified","terms":["1876"],"missing":["Mustafa","Lutfi","Manfaluti"],"hint":["الوجه القبلي"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-120369/page/n237"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.456","hash":"40f0955a25bb2e59","status":"verified","terms":["14,482","Coptic"],"missing":["1914"],"hint":["14,482","bishop"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n455"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.457","hash":"533a6a83d41b29f7","status":"verified","terms":["Beni","Ali"],"missing":["Adi","Muhammad","1820"],"hint":["army","united"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n456"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.457","hash":"bef902455b537ba6","status":"verified","terms":["Saturday"],"hint":["market","frequented"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n456"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.457","hash":"eb4f04230ba28ac9","status":"verified","missing":["Copts"],"hint":["sugar","brandy"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n456"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.471","hash":"b8cb217d56f656c3","status":"verified","terms":["Nile"],"missing":["Manfalut","Asyut"],"hint":["bank","river"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n470"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.472","hash":"9ea9ce780e679dfe","status":"verified","terms":["Nile"],"missing":["18"],"hint":["encroachments","18th"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n471"},
+{"s":"source/wikidata","loc":"Q87455","hash":"09ffb3801ea2c9ef","status":"unverifiable-by-index"}
+]}

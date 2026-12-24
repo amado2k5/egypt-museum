@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.409","hash":"e69af102b8ebaea8","status":"verified","terms":["Amr","Fustat","Red","Sea","Arabia"],"hint":["grain","Fustat"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n408"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.72","hash":"25eba1aced25982b","status":"verified","terms":["Nile"],"hint":["port","five"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n71"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.72","hash":"81cd017ae9ae4658","status":"verified","terms":["Fustat","Cairo"],"missing":["Muslim"],"hint":["Fustat","capital"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n71"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.72","hash":"ddf609d48d51f211","status":"verified","missing":["1902"],"hint":["kitchen","debris"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n71"},
+{"s":"source/wikidata","loc":"Q839456","hash":"da987e3e74816918","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.104","hash":"29ca70966346433d","status":"verified","terms":["Museum","Islamic","Art"],"hint":["lamp","Fustat","eighth"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n103"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.54","hash":"ee19688acc6c2d99","status":"verified","terms":["Cairo"],"missing":["Even"],"hint":["dockyards","Fustat"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n53"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.81","hash":"c4aa5f12742c5fa6","status":"verified","terms":["Tulun","Iraq","Iraqi","Fustat"],"missing":["Ahmad"],"hint":["potters","Fustat"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n80"}
+]}

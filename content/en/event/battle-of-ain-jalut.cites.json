@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.289","hash":"74bfcd6af7d5874f","status":"verified","terms":["1260","Mongols","Baghdad","Syria","Gaza"],"hint":["Gaza","Baghdad"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n288"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.290","hash":"3268cf18bd8dd191","status":"verified","hint":["ambassadors","submission"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n289"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.292","hash":"6f1367610b0bc520","status":"verified","terms":["Baybars","250"],"hint":["consolidator","250 years"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n291"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.51 p.61","hash":"25443232bd93fcca","status":"verified","missing":["Qutuz","Mongol","Kitbugha"],"hint":["ميسرة","المظفَّر","النّصر"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.51 p.61","hash":"b9e1b4ad0df7f863","status":"verified","missing":["Shama","Damascus"],"hint":["جاءنا الخبرُ","أبو شامة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.51 p.61","hash":"db736c8a72561647","status":"verified","missing":["Baysan","Palestine"],"hint":["بيسان"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.51 p.62","hash":"2a1d4106069edc56","status":"verified","missing":["Christians","Mary"],"hint":["كنيسة مريم","جماعة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.51 p.65","hash":"312f3de639fe021a","status":"verified","missing":["Baybars","Qutuz"],"hint":["زيّنت","المنادي"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.231","hash":"0faad35e0c88b97d","status":"verified","terms":["Alexander"],"missing":["Amun","Siwa"],"hint":["Alexander","oasis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n230"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.231","hash":"78b61da70f9df9ba","status":"verified","terms":["Alamein"],"hint":["Alamein","desert"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n230"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.231","hash":"85cacae322d32c17","status":"verified","missing":["1914"],"hint":["seaport","railway"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n230"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.231","hash":"d11bc00de56f4cc7","status":"verified","terms":["Matruh","Paraetonium"],"missing":["Marsa"],"hint":["Paraetonium","seaport"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n230"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"08d81aa57675fd91","status":"verified","terms":["Qattara","Depression","133"],"missing":["Inland"],"hint":["Qattara","133"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"957a6bffe937f8d5","status":"verified","terms":["Matruh","Mediterranean"],"missing":["Governorate"],"hint":["Matruh","north"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

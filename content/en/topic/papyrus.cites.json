@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/barton-archaeology-and-the-bible","loc":"","hash":"4f1011919593cd4a","status":"verified","terms":["Roman"],"hint":["rubbish heaps of the old town","Roman census","classical authors"],"leaf":"https://www.gutenberg.org/ebooks/43070"},
+{"s":"source/duha-islam","loc":"v.2 p.39","hash":"978c9d965ebb3a23","status":"verified","hint":["الوجه البحرى","محو ما فيه"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-04657/page/n38"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.491","hash":"683fdc0b86066357","status":"verified","terms":["Papyrus"],"hint":["boats were manufactured","sandals were prepared"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n490"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.491","hash":"b162edde70e4cab0","status":"verified","hint":["thin strips","crosswise"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n490"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.491","hash":"d2b83ecc84c789c3","status":"verified","hint":["washing off the former writing"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n490"},
+{"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.1 p.370","hash":"38cbf40602241bce","status":"verified","missing":["Abd","Malik","Marwan","Muslim"],"hint":["القراطيس","عبارات مسيحية"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05590/page/n369"},
+{"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.1 p.370","hash":"6d71f88a6bef036a","status":"verified","missing":["Constantinople"],"hint":["الامبراطور","واستشاط"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05590/page/n369"}
+]}

@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"251faa4782b061f6","status":"verified","terms":["Herishef"],"hint":["Heracles","ram"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"3d6d773d3b7a39a3","status":"verified","terms":["Greeks","Heracles","Heracleopolis"],"hint":["Heracles","ram"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"4f9de6968fdbf09f","status":"verified","missing":["1914"],"hint":["columns","church"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"7073e7fbb9f0c275","status":"verified","hint":["Ahnasia","mounds"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"db47e637fff47ac5","status":"verified","terms":["Beni","Suef"],"missing":["Ihnasiya"],"hint":["Ahnasia","mounds"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.241","hash":"60aaecec9cf2772e","status":"verified","terms":["Women"],"hint":["rejoicing","children"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n240"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.241","hash":"6d270612673e66d8","status":"verified","missing":["Asyut"],"hint":["rejoicing","children"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n240"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.241","hash":"7073e7fbb9f0c275","status":"verified","hint":["Heracleopolis","kings"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n240"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.160","hash":"5f21191bda3428ae","status":"verified","terms":["Bethlehem"],"missing":["Maqrizi"],"hint":["fantasy","Bethlehem"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.160","hash":"7f5a737c68e1e4da","status":"verified","terms":["Muslims","Jesus"],"missing":["Ages","Christians","Prophet","Isa"],"hint":["Ihnas","palm"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

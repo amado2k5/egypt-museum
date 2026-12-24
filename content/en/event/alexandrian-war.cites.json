@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.112","hash":"55f4430cb536c09e","status":"verified","terms":["Cleopatra","Ptolemy","Caesar"],"hint":["3200"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n111"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.113","hash":"1556e30e4f1cd7d2","status":"verified","terms":["48","Julius","Caesar","Alexandria"],"missing":["47"],"hint":["that part of","Alexandria"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n112"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.113","hash":"e36dc924da4a6933","status":"verified","terms":["Dion","Cassius"],"missing":["Roman"],"hint":["wheat","books"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n112"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.114","hash":"55f4430cb536c09e","status":"verified","terms":["Cleopatra","Ptolemy","Caesar"],"hint":["advocate"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n113"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.115","hash":"25b2254521d165a2","status":"verified","terms":["Nile","Caesar","Cleopatra"],"hint":["drowned","Cleopatra"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n114"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.115","hash":"6cc0173dade98ddd","status":"verified","hint":["swam"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n114"},
+{"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.488","hash":"edd338347c7b434e","status":"verified","terms":["Caesar"],"hint":["sea water","wells"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n487"},
+{"s":"source/wikidata","loc":"Q9377266","hash":"1556e30e4f1cd7d2","status":"unverifiable-by-index"}
+]}

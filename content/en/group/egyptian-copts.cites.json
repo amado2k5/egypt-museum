@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"1af2c207c04635e4","status":"verified","terms":["1990"],"hint":["3 million to 7 million"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"526a4bd119752fe3","status":"verified","terms":["Copts","Christians","Arabic"],"hint":["qubt"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"626bb2f653cb4fe9","status":"verified","hint":["claimed descent"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"aeaf6ca43511fe71","status":"verified","terms":["Islam"],"hint":["distinct minority"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.186","hash":"a5b7eb8444f5c6b1","status":"verified","terms":["1981","Cairo","17","Copts","Muslims"],"hint":["at least 17"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.186","hash":"e2c532f75dd6513b","status":"verified","terms":["Muslim"],"missing":["Copt"],"hint":["rural Copts"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-1923","loc":"p.2","hash":"3d84c367ca485bc9","status":"verified","missing":["1923"],"hint":["اللغة أو الدين"],"offset":0,"leaf":"https://manshurat.org/node/1676"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.341","hash":"47d4cca00da684c6","status":"verified","terms":["Copts"],"missing":["1830"],"hint":["black or blue","white or red"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n340"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.348","hash":"3b8a7fc963ae6dc2","status":"verified","terms":["Coptic"],"missing":["Around","1400","Maqrizi"],"hint":["women and children"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n347"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.349","hash":"3b8a7fc963ae6dc2","status":"verified","terms":["Coptic"],"missing":["Around","1400","Maqrizi"],"hint":["scarcely spoke"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n348"},
+{"s":"source/wikidata","loc":"Q146744","hash":"526a4bd119752fe3","status":"unverifiable-by-index"}
+]}

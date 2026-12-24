@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Mokattam is the hill that closes Cairo on the east, 203 metres high, with a district of the city on it. {cite:baedeker-egypt-and-the-sudan-1914 p.326 "Mokattam|666"} {cite:wikidata Q643934} An old sea is locked in its stone, for the quarries are full of fossil sea urchins, oysters and sharks' teeth. {cite:baedeker-egypt-and-the-sudan-1914 p.326 "sharks|oysters"} Part of the stone for the [pyramids of Giza](/monument/great-pyramid-of-giza/) was cut here. {cite:baedeker-egypt-and-the-sudan-1914 p.326 "Pyramids|quarries"} After the Muslim conquest, [al-Maqrizi](/person/al-maqrizi/) writes, a leader of the Egyptians offered [Amr ibn al-As](/person/amr-ibn-al-as/) a great sum for the land at its foot. {cite:khitat-maqrizi v.4 p.549 "dinars|Muqattam"} The Scriptures, he said, placed "the seedlings of Paradise" there. {cite:khitat-maqrizi v.4 p.549 "seedlings|Paradise"} The caliph Umar answered that the only such seedlings were the believers, and that they should be buried there. {cite:khitat-maqrizi v.4 p.549 "believers|buried"} In 1914 travellers climbed the hill at sunset for the view over the city. {cite:baedeker-egypt-and-the-sudan-1914 p.326 "sunset|citadel"}

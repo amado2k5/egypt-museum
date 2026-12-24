@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.38","hash":"6a89e9d0af50fb4b","status":"verified","terms":["Sheikh","Fadl","1892"],"missing":["Beni","Mazar"],"hint":["1892","Fadl"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.38","hash":"98b6dc33ff8a0a47","status":"verified","hint":["1881","Hawamdieh"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.38","hash":"c8e9031c73b5d9eb","status":"verified","hint":["1881","refined"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.38","hash":"f6d0190f39f75c11","status":"verified","terms":["Hawamdiya"],"missing":["Giza","Governorate"],"hint":["Hawamdieh","refining"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.38","hash":"fe96eecf92948178","status":"verified","terms":["1881"],"hint":["1881","refined"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1910","loc":"p.25","hash":"232a710bdcee2067","status":"verified","terms":["1908","1909","20,000"],"hint":["20,000","imported"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1910","loc":"p.25","hash":"5dc02354b7073d2b","status":"verified","terms":["1909","Hawamdiya","50,000"],"hint":["Hawamdieh","capacity"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf"}
+]}

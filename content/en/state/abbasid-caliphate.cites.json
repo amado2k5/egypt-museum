@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2559","hash":"a0c166a1f0a93aa6","status":"verified","missing":["Churches","Layth"],"hint":["الليث بن سعد","عمارة البلاد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2558"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.272","hash":"f6a65d51c77cc1d0","status":"verified","missing":["Maqrizi","Coptic"],"hint":["بقتل الرجال","وبيع النساء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n271"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.61","hash":"e7cc0f6a2cb63ec0","status":"verified","terms":["832","Copts","Arabs"],"hint":["Copts"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n60"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.36","hash":"c308d665309f11e7","status":"verified","terms":["Abbasid","Baghdad","Turkish"],"hint":["Baghdad","fief-holders to send deputies"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n35"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.38","hash":"e43de241ac894569","status":"verified","terms":["Island","Nilometer"],"missing":["Abbasids","Roda"],"hint":["earliest surviving"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n37"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.39","hash":"e43de241ac894569","status":"verified","terms":["Nilometer"],"missing":["Abbasids","Roda","Island"],"hint":["marble","nineteen cubits"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n38"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.39","hash":"e9a33dd550847658","status":"verified","terms":["Tulun"],"missing":["Ahmad"],"hint":["removed Caliph"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n38"}
+]}

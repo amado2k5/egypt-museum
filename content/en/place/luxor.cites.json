@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.478","hash":"3ff8fe0e5ec71c64","status":"verified","terms":["1829","Champollion"],"hint":["1829","palm"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n477"},
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.478","hash":"f39a3c538d549431","status":"verified","missing":["Travellers","Britain","America","France","Prussia","Austria"],"hint":["British","Prussian"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n477"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.503","hash":"bf21307622f10722","status":"verified","terms":["13,908"],"missing":["1914"],"hint":["13,908","tourist"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n502"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.503","hash":"d8030beda5d792fa","status":"verified","terms":["Arabic","Qusur"],"hint":["castles","temple"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n502"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.504","hash":"2c0303ad71e14fb4","status":"verified","terms":["Luxor","Thebes"],"missing":["Nile","Karnak"],"hint":["ruins","Thebes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n503"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.504","hash":"e3442aca6c7351f8","status":"verified","missing":["Karnak"],"hint":["lanes","trees"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n503"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.332","hash":"ecedf1b8d4d84334","status":"verified","missing":["15"],"hint":["donkeys","important"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/wikidata","loc":"Q30797","hash":"8cd8bcc7894e14df","status":"unverifiable-by-index"}
+]}

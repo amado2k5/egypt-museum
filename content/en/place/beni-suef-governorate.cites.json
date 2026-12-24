@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"37d458f6c500711d","status":"verified","terms":["171","372,412"],"missing":["1914"],"hint":["171","372,412"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"6657da2fdf3269d3","status":"verified","hint":["Ahnasia","capital"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"773b2f6f62dbbb4b","status":"verified","missing":["Ihnasiya"],"hint":["Ahnasia","capital"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"b8b4728c46467847","status":"verified","terms":["Beni","Suef","Nile","Cairo"],"missing":["Governorate"],"hint":["Benisueif","province"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.445","hash":"df3efa74dcd123f1","status":"verified","terms":["Hiba"],"hint":["walls","high-priest"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n444"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.472","hash":"7ff97a0b70dc8880","status":"verified","terms":["Ibrahimiya","Canal","Nile","Asyut"],"hint":["irrigates","Canal"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n471"}
+]}

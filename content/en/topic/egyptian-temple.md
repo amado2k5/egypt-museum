@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+An Egyptian temple was called the "House of the God", and it was built like one. {cite:steindorff-the-religion-of-the-ancient-egyptians-1905 p.97 "House of the God|private apartment of the householder"} A road lined with rams or lions led to a gate between two towers, the pylon. Behind it came an open court, a hall of columns and the dark room of the god. {cite:erman-a-handbook-of-egyptian-religion-1907 p.62 "statues of rams|pylon|holy of holies"} Each room was lower and darker than the one before. {cite:erman-a-handbook-of-egyptian-religion-1907 p.63 "less lofty and light"} Townspeople could come into the court for the great festivals. {cite:erman-a-handbook-of-egyptian-religion-1907 p.62 "large number of the citizens"}
+
+The day began like the morning in a great house. A priest opened the shrine, then washed, dressed and painted the statue, and set food before it. {cite:petrie-religious-life-in-ancient-egypt-1924 p.48 "opened the chapel|clothed in|food was placed before the god"} The outer walls spoke to everybody: there the king had his battles and voyages carved. {cite:steindorff-the-religion-of-the-ancient-egyptians-1905 p.99 "great deeds of the King in battle"} Today many temples stand in empty ground. They once stood in the middle of a town, among narrow and noisy streets. {cite:erman-a-handbook-of-egyptian-religion-1907 p.62 "inside the towns|noisy bustle"} At [Edfu](/monument/temple-of-edfu/) one is still complete, and [Karnak](/monument/karnak-temple-complex/) shows how king after king added to another. {cite:erman-a-handbook-of-egyptian-religion-1907 p.32 "Edfu"} {cite:steindorff-the-religion-of-the-ancient-egyptians-1905 p.97 "temple at Karnak|surpass"}

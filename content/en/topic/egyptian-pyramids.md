@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+A pyramid is a tomb for a king, and its shape points to the sun. Breasted explains it by the obelisk, the sign of the sun god: an obelisk is a small pyramid on a high base. {cite:breasted-development-of-religion-and-thought-in-ancient-egypt-1912 p.94 "simply a pyramid upon a lofty base|sacred to the Sun-god"} The first one began as a flat stone tomb for [Djoser](/person/djoser/) at Saqqara. His builders set five smaller stages on top, like steps. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.192 "mastaba was now|five rectangular additions"}
+
+The [Great Pyramid](/monument/great-pyramid-of-giza/) holds some 2,300,000 blocks of about two and a half tons. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.199 "two million three hundred thousand|two and a half tons"} They came across the valley by boat when the Nile was in flood. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.199 "high water|floated across the valley"} Flinders Petrie measured the base and wrote that one could cover its errors with a thumb. {cite:petrie-ten-years-digging-in-egypt-1881-1891 "placing one’s thumb on them"}
+
+A pyramid never stood alone. A temple on its east side served the dead king, and a covered way led down to a second temple by the valley. {cite:quibell-egyptian-history-and-art-1923 p.43 "eastern face|causeway|gateway"} Most kings of the [Twelfth Dynasty](/state/twelfth-dynasty-of-egypt/) built with brick and put a skin of limestone over it. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.296 "core was of brick|casing masonry of limestone"} The smooth outer stones of the Great Pyramid are gone: people took them away to build in Cairo. {cite:kidder-ancient-egypt-its-monuments-and-history-1851 p.40 "outer casing of the pyramid|mosques of Cairo"} In the 9th century the caliph [al-Mamun](/person/al-mamun/) had a way broken into it, because of tales of treasure. {cite:gosse-the-civilization-of-the-ancient-egyptians-1916 p.80 "ninth century|legends of the vast treasure"}

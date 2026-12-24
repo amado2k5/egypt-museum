@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Armant is a town on the west bank of the Nile south of Luxor, on the land of [Luxor Governorate](/place/luxor-governorate/). {cite:amelia-edwards-a-thousand-miles-up-the-nile-1888 p.182 "Erment|sugar"} The Greeks called it Hermonthis. {cite:amelia-edwards-a-thousand-miles-up-the-nile-1888 p.182 "Erment|goodly"} Its people kept a holy bull called Buchis, and paid a tax for the priests who cared for him. {cite:petrie-ancient-egypt v.6 p.149 "Buchis|priests"} The last [Cleopatra](/person/cleopatra/) had pictures carved in the temple here to show that the god Amun was the father of her son. {cite:weigall-the-life-and-times-of-cleopatra-queen-of-egypt "Hermonthis|Amon"} In the 1870s Armant was a sugar town. {cite:amelia-edwards-a-thousand-miles-up-the-nile-1888 p.182 "Erment|sugar"} The bey who ran the factory was governor and army officer as well, with a palace, a garden and a private steamer. {cite:amelia-edwards-a-thousand-miles-up-the-nile-1888 p.185 "steamer|governor"} He gave the writer Amelia Edwards some roses, which she carried on her boat into Nubia. {cite:amelia-edwards-a-thousand-miles-up-the-nile-1888 p.208 "roses|Nubia"} A governor there bent over them and asked: "Are they roses?" {cite:amelia-edwards-a-thousand-miles-up-the-nile-1888 p.208 "roses|Nubia"}

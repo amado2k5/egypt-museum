@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.286","hash":"bad38b032cd08b53","status":"verified","hint":["two lutes"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n285"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.89","hash":"b448b686c3951fc8","status":"verified","terms":["French","English"],"missing":["Arabic"],"hint":["wood","luth in French"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n88"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.89","hash":"e05601796e95bea5","status":"verified","hint":["seven double strings","fishes"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n88"},
+{"s":"source/suluk-maqrizi","loc":"v.7 p.183","hash":"e6d2544e3a46d6df","status":"verified","missing":["Citadel"],"hint":["اتفاق","الغناء"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/wikidata","loc":"Q191000","hash":"c1f35481ee3b8ccc","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q467895","hash":"d8b35df3be9d28bd","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Faiyum is the chief town of a green hollow in the western desert, and a canal, the [Bahr Yusuf](/place/bahr-yussef/), runs right through it. {cite:baedeker-egypt-and-the-sudan-1914 p.428 "sluices|branches"} At the west end of the town the canal splits into many arms and spreads its water over the fields. {cite:baedeker-egypt-and-the-sudan-1914 p.428 "sluices|branches"} The mosque of Sultan [Qaytbay](/person/qaitbay/) stands partly on a bridge above it. {cite:baedeker-egypt-and-the-sudan-1914 p.427 "bazaars|mosque"} To the north lay the ancient town, which the Egyptians called Shedet and the Greeks Crocodilopolis. {cite:baedeker-egypt-and-the-sudan-1914 p.428 "Sobek|crocodile"} Its lord was [Sobek](/deity/sobek/), the god with the head of a crocodile. {cite:baedeker-egypt-and-the-sudan-1914 p.428 "Sobek|crocodile"} Late in the 19th century the rubbish of that town gave up thousands of papyri: letters, receipts, and pages of Homer and Euripides. {cite:baedeker-egypt-and-the-sudan-1914 p.428 "papyri|Homer"} By 1914 the mounds were shrinking fast, because farmers carried the old earth away for their fields. {cite:baedeker-egypt-and-the-sudan-1914 p.428 "sabakh|diminished"}

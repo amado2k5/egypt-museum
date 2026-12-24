@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.284","hash":"b50f0b7b388d2b5c","status":"verified","terms":["460,080"],"missing":["1914","1,040"],"hint":["460,080","capital"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n283"},
+{"s":"source/breasted-a-history-of-the-ancient-egyptians-1908","loc":"p.454","hash":"c8f7618f4e4397c3","status":"verified","terms":["Saqqara","Djoser"],"hint":["oldest","Sakkara"],"offset":0,"leaf":"https://archive.org/details/ahistoryancient00breagoog/page/n453"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.152","hash":"82ed4eb5849adc15","status":"verified","terms":["Giza","Greater","Cairo"],"hint":["Giza","Greater"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.348","hash":"be415a636d64cb8e","status":"verified","terms":["Giza","Nile"],"missing":["Governorate","Cairo","14"],"hint":["al-Gizah","province"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.352","hash":"79f09ce28317b344","status":"verified","terms":["Prophet","Joseph"],"missing":["Yusuf","Bible"],"hint":["prison","Joseph"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.352","hash":"7d30bede35792462","status":"verified","terms":["Busir"],"missing":["Ages"],"hint":["roof","prayers"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/wikidata","loc":"Q335708","hash":"85255aa9d349b4c7","status":"unverifiable-by-index"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.256","hash":"42fbec3878997a98","status":"verified","terms":["1878","Nile","Cairo"],"hint":["breached","railway"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n255"}
+]}

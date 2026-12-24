@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.613","hash":"0355a63142adbabb","status":"verified","terms":["Nile"],"missing":["Shortly","1914","24"],"hint":["pump","23,000"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n612"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.613","hash":"4e75884c96cd63e2","status":"verified","terms":["Kom","Ombo","Nile","Aswan"],"hint":["founded","village"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n612"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.613","hash":"6912533427c677f2","status":"verified","hint":["founded","company"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n612"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.613","hash":"d8adba284592dc31","status":"verified","terms":["Nearly","23,000"],"hint":["pump","23,000"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n612"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.623","hash":"04b37f6c7d7a1455","status":"verified","terms":["Kom","Ombo"],"missing":["1914"],"hint":["moon","temple"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n622"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"73d708b217e6a707","status":"verified","terms":["High","Dam","Nubians"],"hint":["50,000","thirty-three"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"c6635d74b4cc9997","status":"verified","terms":["1963","1964","50,000"],"missing":["33"],"hint":["50,000","thirty-three"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

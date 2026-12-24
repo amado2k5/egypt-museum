@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.615","hash":"2324ef21cc5ded5d","status":"verified","terms":["Coptic","Edfu"],"missing":["Tbot","Atbo"],"hint":["Coptic","Edfu"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n614"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.615","hash":"ad019fef2a3db7ad","status":"verified","terms":["Edfu","14,900"],"missing":["1914"],"hint":["steamers","night"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n614"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.615","hash":"bca55b6c5c41a8b3","status":"verified","terms":["Horus","Seth"],"hint":["Horus","Seth"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n614"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.616","hash":"1095b7c72e706680","status":"verified","terms":["Horus"],"hint":["streets","bridge"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n615"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.616","hash":"46a15e4b2c2192df","status":"verified","terms":["Edfu"],"missing":["Nile","Esna","Kom","Ombo"],"hint":["preservation","Horus"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n615"},
+{"s":"source/belzoni-narrative-of-the-operations-and-recent-ia-narrativeofopera00belz","loc":"p.332","hash":"11deab899345f9eb","status":"verified","hint":["fences","water"],"offset":0,"leaf":"https://archive.org/details/narrativeofopera00belz/page/n331"},
+{"s":"source/belzoni-narrative-of-the-operations-and-recent-ia-narrativeofopera00belz","loc":"p.332","hash":"6f5431cd7edf8675","status":"verified","hint":["alarmed","Fellahs"],"offset":0,"leaf":"https://archive.org/details/narrativeofopera00belz/page/n331"}
+]}

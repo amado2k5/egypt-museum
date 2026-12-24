@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.3 p.326","hash":"b05b6f119ad51f13","status":"verified","missing":["Cairo"],"hint":["طهطا","القاهرة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n325"},
+{"s":"source/alam-zirikli","loc":"v.3 p.326","hash":"ca09d60544c1e849","status":"verified","missing":["Rifa","Tahtawi"],"hint":["طهطا"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n325"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.457","hash":"a50dd03dc1d399dd","status":"verified","terms":["18,203"],"missing":["1914"],"hint":["cattle","market"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n456"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.476","hash":"3de327ae2ca23daf","status":"verified","hint":["inland","steamboat"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n475"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.476","hash":"6ea4970a9881e4bd","status":"verified","terms":["Tahta","Nile","Sohag"],"missing":["Asyut"],"hint":["Tahta","inland"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n475"}
+]}

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.460","hash":"32d7c70a0ac55bc5","status":"verified","terms":["Pachomius","Christian"],"missing":["Saint"],"hint":["Pachomius","320"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n459"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.460","hash":"33b45838e19f1e2d","status":"verified","terms":["Nag","Qena","Cairo","Nile"],"missing":["Hammadi","Governorate"],"hint":["crosses","sugar-factory"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n459"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.460","hash":"952055b5f3803964","status":"verified","terms":["3,867"],"missing":["1914"],"hint":["3867","sugar-factory"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n459"},
+{"s":"source/petrie-ancient-egypt","loc":"v.4 p.39","hash":"db28333d9c1a5288","status":"verified","terms":["Gebel","Arak"],"missing":["Across"],"hint":["Nag Hamadi","Louvre"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34009/page/n38"},
+{"s":"source/petrie-ancient-egypt","loc":"v.4 p.39","hash":"f886697e9249387a","status":"verified","terms":["Louvre","1914"],"hint":["Nag Hamadi","Louvre"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34009/page/n38"},
+{"s":"source/status-report-of-united-states-economic-assistance-to-egypt-1984","loc":"p.4","hash":"f341d2395c31d6a5","status":"verified","missing":["1980","United","States"],"hint":["Nag Hammadi","furnace"],"offset":0,"leaf":"https://archive.org/download/status-report-of-united-states-economic-assistance-to-egypt-1975-1983/STATUS%20REPORT%20OF%20ACTIVITIES%20FINANCED%20BY%20U%20.%20S%20.%20ECONOMIC%20ASSISTANCE%20TO%20EGYPT%201975-1983.pdf"}
+]}

@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Shubra el-Kheima is a factory city on the Nile, just north of Cairo. {cite:egypt-a-country-study-1991 p.152 "Shubra|textile"} In the Middle Ages crowds came to Shubra every May for the Feast of the Martyr. {cite:khitat-maqrizi v.4 p.323 "Martyr|Bashans"} {cite:khitat-maqrizi v.4 p.324 "Shubra|suburbs"} The Copts believed, writes [al-Maqrizi](/person/al-maqrizi/), that the Nile would not rise until a wooden chest with a saint's finger had been thrown into it. {cite:khitat-maqrizi v.4 p.323 "chest|finger"} The farmers of Shubra paid their taxes from the wine that they sold at the feast. {cite:khitat-maqrizi v.4 p.324 "peasants|taxes"} An emir banned it in 1303, and in 1338 [Sultan al-Nasir Muhammad](/person/al-nasir-muhammad-ibn-qalawun/) let it begin again. {cite:khitat-maqrizi v.4 p.324 "1303|Baybars"} {cite:khitat-maqrizi v.4 p.325 "738|Qalawun"} In 1354 officials destroyed the church and took the finger. {cite:khitat-maqrizi v.4 p.327 "finger|burned"} It was burned in front of the sultan, and that was the end of the feast, and al-Maqrizi was glad of it. {cite:khitat-maqrizi v.4 p.327 "finger|burned"} In 1986 about 500,000 people lived in the city. {cite:egypt-a-country-study-1991 p.152 "Shubra|500,000"}

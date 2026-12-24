@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/kamil-tarikh","loc":"v.4 p.210","hash":"3966da6b016d65a8","status":"verified","missing":["Richard","Muslim","Adil"],"hint":["أخته","مغنية"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n209"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.232","hash":"018f9770b83723f5","status":"verified","terms":["Saladin","Jerusalem","1187"],"missing":["England","France"],"hint":["capitulated","1187"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n231"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.234","hash":"018f9770b83723f5","status":"verified","terms":["Saladin","Jerusalem","England","France"],"missing":["1187"],"hint":["Philip of France","Richard of England"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n233"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.234","hash":"e507ae9848762692","status":"verified","terms":["Richard","England","2,700","Muslim"],"hint":["2700","prisoners"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n233"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.235","hash":"9d44540ccd1244df","status":"verified","terms":["Saladin"],"hint":["months after the peace"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n234"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.235","hash":"d5d9f98e28528871","status":"verified","terms":["Jerusalem"],"hint":["pilgrims","1192"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n234"}
+]}

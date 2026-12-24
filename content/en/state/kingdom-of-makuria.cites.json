@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.706","hash":"bc18727b48f9b59f","status":"verified","terms":["Dongola"],"missing":["1914"],"hint":["fine","church"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n705"},
+{"s":"source/budge-a-short-history-of-the-egyptian-people-with-chapters-1914","loc":"p.188","hash":"025b9b517fae797a","status":"verified","terms":["Dongola","1317","Christian"],"hint":["1317"],"offset":0,"leaf":"https://archive.org/details/shorthistoryofeg00budgrich/page/n187"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.342","hash":"27c2dc8d09c56f57","status":"verified","terms":["Battuta","Nubians"],"missing":["Christians","Muslim"],"hint":["Christian faith","converted"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n341"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.299","hash":"c4a462a1b3d5accd","status":"verified","hint":["Shekenda","giraffes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n298"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.45","hash":"823db9de20464121","status":"verified","terms":["Arab","652"],"hint":["Dongola","battered"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n44"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.46","hash":"7737d816d957e6a0","status":"verified","terms":["Nubians","360"],"hint":["360 head of slaves","clean it"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n45"},
+{"s":"source/wikidata","loc":"Q829356","hash":"a5d8aac34ae4a579","status":"unverifiable-by-index"}
+]}

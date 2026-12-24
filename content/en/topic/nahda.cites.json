@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.3 p.183","hash":"0dd2c9248982a94b","status":"verified","missing":["Jurji","Zaydan","Beirut","Hilal"],"hint":["الهلال","عشرين عاماً","٢٢ رواية"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n182"},
+{"s":"source/alam-zirikli","loc":"v.3 p.327","hash":"8bf674774359a77e","status":"verified","missing":["France","Arabic"],"hint":["الترجمة","الوقائع المصرية","تربية البنات والبنين"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n326"},
+{"s":"source/alam-zirikli","loc":"v.3 p.385","hash":"49f5228a1fc1e568","status":"verified","missing":["Salim","Taqla","Ahram"],"hint":["الاهرام","بشارة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n384"},
+{"s":"source/alam-zirikli","loc":"v.4 p.85","hash":"b910218807ec6fd9","status":"verified","hint":["فسجن"],"offset":0,"leaf":"https://archive.org/details/ZRK1937ARAR/page/n84"},
+{"s":"source/alam-zirikli","loc":"v.4 p.86","hash":"b910218807ec6fd9","status":"verified","hint":["طبائع الاستبداد"],"offset":0,"leaf":"https://archive.org/details/ZRK1937ARAR/page/n85"},
+{"s":"source/wikidata","loc":"Q1520921","hash":"4b8c8fa68528a0ca","status":"unverifiable-by-index"}
+]}

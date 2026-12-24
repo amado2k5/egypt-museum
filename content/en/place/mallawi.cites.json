@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.448","hash":"0c707b1de7ca2062","status":"verified","terms":["20,260","Sundays"],"missing":["1914"],"hint":["20,260","Sundays"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n447"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.448","hash":"7029a4e3c4048718","status":"verified","terms":["Mallawi","Ibrahimiya","Canal"],"hint":["Mellawi","palms"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n447"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.449","hash":"38779177f995f2c2","status":"verified","terms":["Across","Deir"],"missing":["Bersha"],"hint":["sledge","water"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n448"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.449","hash":"515568d3ec3bd0a2","status":"verified","missing":["172"],"hint":["sledge","water"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n448"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.337","hash":"1103b75873bc1b1c","status":"verified","terms":["14","Fudayl","1,500"],"missing":["Banu"],"hint":["Fudayl","1,500"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.337","hash":"fe870bd09d5f2731","status":"verified","terms":["1338"],"missing":["14,000","10,000"],"hint":["Fudayls","storehouse"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/wikidata","loc":"Q16740836","hash":"5a15e42dbc4f98dd","status":"unverifiable-by-index"}
+]}

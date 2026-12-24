@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.409","hash":"2c92537f6ef3c449","status":"verified","terms":["Fustat","Arabia"],"missing":["Muslim","Nile"],"hint":["grain","Kolzum"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n408"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.420","hash":"6f32b43b381b8066","status":"verified","missing":["Nile"],"hint":["Fresh","Canal"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n419"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.420","hash":"a35f6e56017a608d","status":"verified","terms":["Suez"],"missing":["1914"],"hint":["governor","town"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n419"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.420","hash":"f64f74646a7fcf2a","status":"verified","terms":["Red","Sea","Suez"],"hint":["Suez","governor"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n419"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.137","hash":"4d2a4193de07c879","status":"verified","terms":["Suez","Cairo","Alexandria","Port","Said"],"missing":["Governorate","1991"],"hint":["Suez","Alexandria"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.211","hash":"e4f7b66388a9ffda","status":"verified","terms":["Suez","Canal"],"hint":["industrial","tunnels"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"}
+]}

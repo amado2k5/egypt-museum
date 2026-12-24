@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.151","hash":"05d16cf2bbe783ff","status":"verified","terms":["Cairo"],"missing":["Downtown","19"],"hint":["Ismail","Izbakiya"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.151","hash":"5059354a1ec309d3","status":"verified","terms":["Suez","Canal","1869"],"missing":["Azbakeya","Garden"],"hint":["wooden","opera"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.151","hash":"63168e6f2c8366e8","status":"verified","terms":["Ismail","France","Paris"],"missing":["Pasha"],"hint":["Paris","Ismail"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.98","hash":"877c47a7ce8d7877","status":"verified","terms":["26","1952","British","Cairo","750"],"hint":["750","burned"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.98","hash":"8aec336a9421f2b5","status":"verified","terms":["Thirty","Cairo"],"missing":["Fire"],"hint":["Thirty","killed"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.26","hash":"aac2f21442db7a81","status":"verified","missing":["1902","English"],"hint":["letter-writers","horns"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n25"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.26","hash":"dacd95101f233acc","status":"verified","terms":["Letter"],"hint":["letter-writers","horns"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n25"}
+]}

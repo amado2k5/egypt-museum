@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"6c9eef7b3cf9529c","status":"verified","terms":["Cairo"],"missing":["1914"],"hint":["characteristic","proper"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.77","hash":"9d4a1fde319df7c9","status":"verified","terms":["Muhammad","Ali","Boulaq"],"missing":["19"],"hint":["Boolak","printing"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n76"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.77","hash":"fdd88c4450715b4d","status":"verified","terms":["Boulaq","Museum"],"hint":["antiquities","harbour"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n76"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.261","hash":"f6029dfa66303010","status":"verified","terms":["Cyprus","1426"],"hint":["galleys","Cyprus"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n260"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.281","hash":"0021fdff0a830f2a","status":"verified","terms":["Boulaq","Cairo","Nile"],"hint":["Bulak","Nile"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n280"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.282","hash":"f9e28fcd1a29c2d3","status":"verified","missing":["14"],"hint":["Bulak","century"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n281"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.283","hash":"185d8fad3e3af6d8","status":"verified","missing":["1337"],"hint":["thirty","water"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n282"}
+]}

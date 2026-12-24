@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.107","hash":"2da3460985a093bc","status":"verified","terms":["Roman"],"hint":["scarcely suffer more"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n106"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.107","hash":"be2e7a525d018ba0","status":"verified","terms":["Blemmyes","Roman"],"missing":["300"],"hint":["Blemyes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n106"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.108","hash":"8a417ff7731507bc","status":"verified","terms":["Diocletian","Blemmyes"],"missing":["Aswan"],"hint":["buy off"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n107"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.128","hash":"43fa1ac033bbfbe2","status":"verified","terms":["451","Isis","Philae"],"missing":["Christian"],"hint":["borrow her statue"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n127"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.139","hash":"1eb32c1b3cc6c4e7","status":"verified","missing":["Nobatia","Christians"],"hint":["Blemyes","Christian faith"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n138"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.98","hash":"038c0fe28574027e","status":"verified","missing":["250"],"hint":["Decius","Blemyes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n97"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.155","hash":"e009c3db86edb96a","status":"verified","missing":["Frightened"],"hint":["mouth on the breast"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n154"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.349","hash":"5a0d98294f4ca8c4","status":"verified","terms":["Olympiodorus"],"hint":["emerald"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n348"},
+{"s":"source/wikidata","loc":"Q934374","hash":"be2e7a525d018ba0","status":"unverifiable-by-index"}
+]}

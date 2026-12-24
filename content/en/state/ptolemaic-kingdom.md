@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The Ptolemaic Kingdom was a Greek state on the [Nile](/place/nile/), and Greek papyri found in Egypt show how closely it managed its people. {cite:budge-history-of-egypt-1902 v.8 p.142 "Hellenized state"} {cite:budge-history-of-egypt-1902 v.7 p.196 "internal affairs|Greek papyri"} Nobody could cut down a tree on his own land without leave from the government. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.177 "illegal for any|fell a tree"} The state fixed how much land each province sowed with oil plants, bought the whole crop, and set the price. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.177 "Revenue Papyrus|prices fixed by the government"} Prisoners of war and convicts dug the king's gold in the hills of [Nubia](/place/nubia/), in conditions that a Greek writer described with horror. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.177 "frightful description|prisoners of war"}
+
+The army fought with elephants. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.203 "Elephant Corps"} Ships built for the purpose brought them alive up the Red Sea to [Berenice](/place/berenice-troglodytica/), and the main stable was at [Memphis](/place/memphis/). {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.203 "elephantēgoi|specially constructed"} {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.203 "chief stable"} In 217 BCE 73 of them marched against Syria beside 20,000 Egyptian soldiers. {cite:budge-history-of-egypt-1902 v.7 p.254 "73 elephants|20,000"} But after the victory of [Raphia](/event/battle-of-raphia/) his Egyptians knew their strength: they refused his orders and looked for a leader of their own. {cite:budge-history-of-egypt-1902 v.7 p.256 "refused to receive orders|leader to represent them"}
+
+The kingdom ended in 30 BCE, and the Roman emperor took the country as his personal estate. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.412 "30 B.C.|personal estate"}

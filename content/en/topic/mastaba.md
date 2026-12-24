@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+A mastaba is a tomb that looks like a bench, and this is what its Arabic name means. {cite:steindorff-the-religion-of-the-ancient-egyptians-1905 p.161 "bench|stone benches placed"} It is a flat, solid block of brick or stone with sloping sides. {cite:steindorff-the-religion-of-the-ancient-egyptians-1905 p.161 "rectangular building|stone or of sun-dried bricks"} The dead lie deep below it, at the end of a shaft that can go down some fifteen metres. {cite:steindorff-the-religion-of-the-ancient-egyptians-1905 p.161 "perpendicular shaft|fifty feet"}
+
+On the east side is a door that never opens, the false door. Through it the dead could come up to take the bread and beer that the family left. {cite:quibell-egyptian-history-and-art-1923 p.40 "pass through the false door|partake of the offerings"} Later the solid block filled with rooms, and their walls show nearly every kind of work in daily life. {cite:quibell-egyptian-history-and-art-1923 p.45 "hardly a process of daily life"} The [mastaba of Mereruka](/monument/mastaba-of-mereruka/) at Saqqara has more than thirty rooms. {cite:quibell-egyptian-history-and-art-1923 p.46 "Mereruka|over thirty rooms"} Others have travelled. Workers took the [tomb of Perneb](/monument/tomb-of-perneb/) apart and built it up again in New York. {cite:quibell-egyptian-history-and-art-1923 p.46 "block by block|tomb of Perneb"} The first [pyramid](/topic/egyptian-pyramids/) began as a mastaba too. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.192 "mastaba was now|five rectangular additions"}

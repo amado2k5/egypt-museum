@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/kamil-tarikh","loc":"v.4 p.147","hash":"9534e35e1f0f18cd","status":"verified","hint":["الحشيش","والدخان"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n146"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.148","hash":"ab4d8584a20a5c75","status":"verified","missing":["200","Templars","Hospitallers"],"hint":["مثلوجا"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n147"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.148","hash":"c23b58cde594b889","status":"verified","missing":["Frankish","Saladin"],"hint":["الخيمة","فبكى"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n147"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.149","hash":"ab4d8584a20a5c75","status":"verified","missing":["200","Templars","Hospitallers"],"hint":["مائتا أسير"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n148"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.232","hash":"800b51d81b5fe58f","status":"verified","terms":["Jerusalem"],"hint":["2 October"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n231"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.232","hash":"e8a8d8d21db0a2b6","status":"verified","terms":["1187","Saladin","Jerusalem","Palestine"],"missing":["Hattin"],"hint":["Guy of Lusignan","1187"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n231"}
+]}

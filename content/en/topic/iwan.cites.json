@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/islam-museum","loc":"concept/iwan","hash":"03790fe1a5514ecb","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.125","hash":"f9dee2a9b077cc29","status":"verified","missing":["Sunni"],"hint":["Parthian and Sassanian","Teaching took place","first madrasa in Egypt"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n124"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.168","hash":"140c2e5cf87a3766","status":"verified","terms":["Dimensions","Ctesiphon"],"missing":["Persian"],"hint":["26 metres high","Ctesiphon"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n167"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.225","hash":"90b9149cb31a1602","status":"verified","terms":["Bashtak"],"hint":["divans and cupboards","Bashtak palace"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n224"}
+]}

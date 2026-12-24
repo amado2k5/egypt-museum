@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.117","hash":"46a44d385d51f012","status":"verified","missing":["Sha","1947","1952"],"hint":["right to vote"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.89","hash":"ea30530024449e83","status":"verified","terms":["Cairo","British"],"hint":["Huda Sharawi"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-1923","loc":"p.2","hash":"a04b9da9180a75ce","status":"verified","hint":["المصريون لدى القانون سواء"],"offset":0,"leaf":"https://manshurat.org/node/1676"},
+{"s":"source/islam-museum","loc":"person/huda-shaarawi","hash":"59653d411fcb1e4b","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q5348406","hash":"87dfe971478e2d83","status":"unverifiable-by-index"}
+]}

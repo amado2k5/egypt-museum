@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.103","hash":"54fc13a3c89d18e8","status":"verified","terms":["Czechoslovakia","United","States","France","Britain"],"hint":["Czechoslovakia","rebuffed"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.103","hash":"773b4fcb79c181a1","status":"verified","terms":["Crowds","Nasser","Chinese","Zhou","Enlai"],"missing":["Gamal","Abdel"],"hint":["Zhou Enlai","crowds"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.103","hash":"dd1352b6fc6d9f33","status":"verified","terms":["1955","Bandung","Indonesia"],"missing":["Asia","Africa"],"hint":["Bandung","center"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1955-57v15","loc":"p.701","hash":"1de4e49d654187e0","status":"verified","terms":["Sharett","Nasser","Nehru"],"missing":["Israeli","Moshe","India","Zhou"],"hint":["Sharett","Nehru"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v15.xml"},
+{"s":"source/gover-us-security-assistance-to-egypt-1996","loc":"p.71","hash":"2df813f5300370d3","status":"verified","terms":["Nasser"],"hint":["nonalignment made sense"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA311139/DTIC_ADA311139.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.99","hash":"914d9fcbc0ead37d","status":"verified","terms":["Suez","Canal","Zone"],"missing":["Zhou"],"hint":["Bandung","restoration of sovereignty"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/wikidata","loc":"Q208191","hash":"dd1352b6fc6d9f33","status":"unverifiable-by-index"}
+]}
