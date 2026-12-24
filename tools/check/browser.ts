@@ -50,6 +50,8 @@ function samplePages(): string[] {
     '/time/rulers/', '/time/today/', '/surprise/',
     // The search page with results that the script wrote: Latin, Arabic, and a common word with the filter.
     '/search/?q=kafr+el', '/search/?q=%D9%83%D9%81%D8%B1+%D8%A7%D8%A8%D9%88', '/search/?q=cairo',
+    // A name that thousands of objects share (the answer is the list of them), and a museum number.
+    '/search/?q=amulet', '/search/?q=26.7.1394',
     // The atlas: the first view, and a close view of the Delta with its villages.
     '/places/atlas/', '/places/atlas/#12/30.7865/31.0004'];
   const urls: string[] = [];
@@ -67,6 +69,10 @@ function samplePages(): string[] {
   // Records chosen because they are long or hold much mixed-script text.
   // Places: the Arabic index, a governorate with its long lists, a district, a city, a village with a name that
   // the museum spaced, and a place with a hand-written note.
+  // Objects: the list of a shared name; an object with a picture, one whose picture is not shown (a depiction
+  // of a prophet), and one whose picture is behind the notice for human remains.
+  first(/^\/collection\/named\/[^/]+\/$/);
+  for (const u of ['/object/met-543866/', '/object/si-chndm-1902-1-14/', '/object/met-543952/']) if (urls.includes(u)) pages.push(u);
   first(/^\/places\/arabic\/$/);
   first(/^\/places\/arabic\/\d+\/$/);
   for (const u of ['/place/giza-governorate/', '/place/markaz-zagazig/', '/place/cairo/', '/place/abd-al-halim/', '/place/tiran-island/',

@@ -52,6 +52,24 @@ export function thumb(store: Store, r: R, width = 400): Raw | '' {
   return h`<img class="thumb" src="/media/${m.file.base}-${w}.${m.file.fmt}" width="${w}" height="${Math.round(w * ratio)}" alt="" loading="lazy" decoding="async">`;
 }
 
+/** The facts that hold the number that a museum gives to an object. */
+const NUMBER_FACTS = ['accession number', 'inventory number'];
+
+/** The number that the museum gave to an object, when the record has one. */
+export function museumNumber(r: Pick<R, 'id' | 'facts'>): string | undefined {
+  if (!r.id.startsWith('object/')) return undefined;
+  const v = r.facts?.find((f) => NUMBER_FACTS.includes(f.k))?.v;
+  return typeof v === 'string' && v.trim() ? v.trim() : undefined;
+}
+
+/** The museum that holds an object and the number that it gave: "The Metropolitan Museum of Art, 26.7.1394". */
+export function keptBy(store: Store, r: R): string {
+  const holder = r.rel?.find((e) => e[0] === 'held_by')?.[1];
+  const label = holder ? store.byId.get(holder)?.label : undefined;
+  const number = museumNumber(r);
+  return label ? (number ? `${label}, ${number}` : label) : number ?? '';
+}
+
 /** The unit that holds a place or a monument, for a list: "Markaz Zagazig". A governorate and a district say it in their kind. */
 function holderLabel(store: Store, r: R, from?: string): string {
   if (!r.within?.length || r.kind === 'governorate') return '';
@@ -67,7 +85,10 @@ function holderLabel(store: Store, r: R, from?: string): string {
 export function card(store: Store, r: R, opts: { pic?: boolean; desc?: boolean; ar?: boolean; from?: string } = {}): Raw {
   const ar = arabicName(r);
   // A kind that only repeats the class ("person") says nothing in a list.
-  const meta = join([r.kind === r.cls ? '' : kindLabel(store, r), r.cls === 'place' ? holderLabel(store, r, opts.from) : '', years(r)], ' · ');
+  // Many objects share a name too: the museum and its number tell them apart. On the page of the museum itself, only the number.
+  const where = r.cls === 'place' ? holderLabel(store, r, opts.from)
+    : r.cls === 'object' ? (opts.from?.startsWith('holder/') ? museumNumber(r) ?? '' : keptBy(store, r)) : '';
+  const meta = join([r.kind === r.cls ? '' : kindLabel(store, r), where, years(r)], ' · ');
   if (opts.ar && ar) return h`<li class="card"><a href="${r.url}">${foreign(ar, 'ar')}</a> ${r.label}<span class="meta">${meta}</span></li>`;
   return h`<li class="card">${opts.pic ? thumb(store, r) : ''}<a href="${r.url}">${r.label}</a>${ar ? h` ${foreign(ar, 'ar')}` : ''}<span class="meta">${meta}</span>${opts.desc !== false && r.desc ? h`<span class="desc">${r.desc}</span>` : ''}</li>`;
 }

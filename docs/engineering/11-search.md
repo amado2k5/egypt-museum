@@ -52,8 +52,20 @@ Two limits keep every file small:
   common words. The script then looks the query up by another word and by `sq`. A hamlet "Izbat X" is found by
   "izbat x" or by "x"; "izbat" alone shows the best-known.
 
-On 24 December 2026: 3,039 files of names and 2,584 files of skeletons, 31.5 MB together before compression; the
-largest file has 167 KB.
+Two rules are for the objects of the collection (decision D75):
+
+- **A shared name.** An object has the name of its kind more often than a name of its own: 4,162 objects are named
+  "Amulet", 2,348 "Scarab", 1,796 "Jar". When more than 50 objects have one whole name, the index holds one entry
+  for the name: "Amulet · 4,162 objects have this name: see the list". It leads to `/collection/named/amulet/`, a
+  list of all of them, 100 on a page, objects with a picture first. The objects are not filed one by one under
+  that name; they stay filed under their other names. On 24 December 2026 there are 163 such names.
+- **The museum number.** The number that a museum gave to an object ("26.7.1394", "E.Misc.56.20") is a name of the
+  object for the search. A visitor who has the number from a label or from a book finds the object with it. The line
+  under each object in a result names the museum and the number, because the name alone does not tell two jars apart.
+
+On 24 December 2026, with the objects: 256,072 names of 116,861 records in 8,984 files, 84.3 MB together before
+compression; the largest file has 183 KB. Before the objects came in there were 103,259 names of 40,622 records in
+5,624 files (31.5 MB).
 
 ## 4. The lookup
 
@@ -88,12 +100,17 @@ files, and nothing is stored.
 ## 6. The check
 
 `node tools/check/run.ts search` (in `npm run check:built`) looks up every name of every record with the code of the
-page and reports a record that is not among the first 200 results for its own name. It also reports an index that
-was built from other data than the repository holds. On 24 December 2026 it passes for all 103,259 names in 13
-seconds.
+page and reports a record that is not among the first 200 results for its own name. For a shared name of objects it
+asks for more: the entry of the list must be among the first 10 results for that name, and the pages of the list in
+the built site must hold the object. A museum number is a name like any other, so every object must be found by its
+number. The check also reports an index that was built from other data than the repository holds. On 24 December
+2026 it passes for all 256,072 names in 26 seconds.
+
+The first run of the check with the objects failed with 21,547 problems: an object was "result 201 for its own name
+Jar". The check was right. The cause was the index, which filed thousands of objects under one name, and the fix is
+the two rules of section 3.
 
 ## 7. Not built yet
 
 - Full text of the prose (Pagefind), loaded only when the visitor asks for it.
-- Museum numbers of objects as keys.
 - Suggestions while typing in the header of other pages: the header field sends the visitor to `/search/`.
