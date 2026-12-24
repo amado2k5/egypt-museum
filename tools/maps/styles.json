@@ -1,0 +1,43 @@
+{
+  "about": "Colours of the two basemap styles. build_basemap.py reads this file; docs/engineering/07-maps.md quotes it. Each ramp has a shadow, a flat and a light colour: the hill shading moves a pixel between them.",
+  "black-land": {
+    "theme": "dark",
+    "background": "#0c0a07",
+    "desert": { "shadow": "#090705", "flat": "#1a150e", "light": "#3a2f20" },
+    "cultivated": { "shadow": "#0a1c12", "flat": "#0f2c1b", "light": "#174029" },
+    "scrub": "#1c2014",
+    "scrub_strength": 0.45,
+    "built": "#2b2620",
+    "built_strength": 0.7,
+    "wetland": "#12302f",
+    "water_shallow": "#24449c",
+    "water_deep": "#16233f",
+    "river_line": "#24449c",
+    "canal_line": "#1f3a85",
+    "coast_line": "#2f4f9f",
+    "coast_strength": 0.3,
+    "border_line": "#8a7440",
+    "border_strength": 0.75,
+    "relief_on_cultivated": 0.3
+  },
+  "papyrus": {
+    "theme": "light",
+    "background": "#f6efe0",
+    "desert": { "shadow": "#d3c19b", "flat": "#f2e9d4", "light": "#fffcf3" },
+    "cultivated": { "shadow": "#a3b884", "flat": "#b9cb9a", "light": "#c9d8ac" },
+    "scrub": "#dfe0bd",
+    "scrub_strength": 0.5,
+    "built": "#d8c8b2",
+    "built_strength": 0.75,
+    "wetland": "#a9c9b8",
+    "water_shallow": "#7fa6c6",
+    "water_deep": "#b3cbdb",
+    "river_line": "#6f99bd",
+    "canal_line": "#86abc8",
+    "coast_line": "#6a90b0",
+    "coast_strength": 0.5,
+    "border_line": "#7d6b45",
+    "border_strength": 0.8,
+    "relief_on_cultivated": 0.3
+  }
+}

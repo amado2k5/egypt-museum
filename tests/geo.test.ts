@@ -1,0 +1,162 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  type Polygon,
+  type RiverLine,
+  inBox,
+  inPolygon,
+  loadDivisions,
+  loadRiver,
+  locate,
+  nearestOnLine,
+  parseDivisions,
+  riverKm,
+} from '../tools/ingest/lib/geo.ts';
+
+// A square of two degrees with a hole of one degree in its middle.
+const SQUARE: Polygon = [
+  [[30, 25], [32, 25], [32, 27], [30, 27], [30, 25]],
+  [[30.5, 25.5], [31.5, 25.5], [31.5, 26.5], [30.5, 26.5], [30.5, 25.5]],
+];
+
+function collection(features: { properties: Record<string, unknown>; geometry: { type: string; coordinates: unknown } }[]) {
+  return { features };
+}
+
+function smallDivisions() {
+  return parseDivisions(
+    collection([{ properties: { id: 'EG90', name: 'Test', name_ar: 'اختبار' }, geometry: { type: 'Polygon', coordinates: SQUARE } }]),
+    collection([{ properties: { id: 'EG9001', gov: 'EG90', name: 'Ring' }, geometry: { type: 'Polygon', coordinates: SQUARE } }]),
+  );
+}
+
+test('a position is inside a polygon but not inside its hole', () => {
+  assert.equal(inPolygon(25.2, 30.2, SQUARE), true);
+  assert.equal(inPolygon(26, 31, SQUARE), false);
+  assert.equal(inPolygon(24.9, 31, SQUARE), false);
+  assert.equal(inPolygon(26, 32.5, SQUARE), false);
+});
+
+test('the box test takes a margin in degrees of latitude', () => {
+  const box = { west: 30, south: 25, east: 32, north: 27 };
+  assert.equal(inBox(26, 31, box), true);
+  assert.equal(inBox(27.01, 31, box), false);
+  assert.equal(inBox(27.01, 31, box, 0.02), true);
+});
+
+test('the nearest point of a line is found with its distance', () => {
+  // One degree of latitude is 111.195 km. The line runs along the parallel of 26 degrees.
+  const near = nearestOnLine(27, 31, [[30, 26], [32, 26], [34, 26]]);
+  assert.ok(Math.abs(near.km - 111.195) < 0.01, `distance ${near.km}`);
+  assert.equal(near.segment, 0);
+  assert.ok(Math.abs(near.along - 0.5) < 1e-9);
+  // Past the end of the line the nearest point is the last point.
+  const end = nearestOnLine(26, 35, [[30, 26], [32, 26], [34, 26]]);
+  assert.deepEqual([end.segment, end.along], [1, 1]);
+});
+
+test('locate finds the district, snaps a place near it, and gives null for a far place', () => {
+  const divisions = smallDivisions();
+  assert.deepEqual(locate(25.2, 30.2, divisions), { governorate: 'EG90', district: 'EG9001', snapped: false, offsetKm: 0 });
+  // 0.02 degrees north of the square: about 2.2 km outside.
+  const near = locate(27.02, 31, divisions);
+  assert.equal(near?.snapped, true);
+  assert.equal(near?.district, 'EG9001');
+  assert.ok(Math.abs(near!.offsetKm - 2.22) < 0.02, `offset ${near!.offsetKm}`);
+  // 0.06 degrees north: about 6.7 km outside, more than the limit of 5 km.
+  assert.equal(locate(27.06, 31, divisions), null);
+  assert.equal(locate(Number.NaN, 31, divisions), null);
+});
+
+test('a district that names an unknown governorate is refused', () => {
+  assert.throws(
+    () =>
+      parseDivisions(
+        collection([{ properties: { id: 'EG90', name: 'Test', name_ar: 'اختبار' }, geometry: { type: 'Polygon', coordinates: SQUARE } }]),
+        collection([{ properties: { id: 'EG9101', gov: 'EG91', name: 'Lost' }, geometry: { type: 'Polygon', coordinates: SQUARE } }]),
+      ),
+    /unknown governorate EG91/,
+  );
+});
+
+test('the division files hold 27 governorates and 365 districts that nest', () => {
+  const divisions = loadDivisions();
+  assert.equal(divisions.governorates.length, 27);
+  assert.equal(divisions.districts.length, 365);
+  const ids = new Set(divisions.governorates.map((g) => g.id));
+  assert.equal(ids.size, 27);
+  for (const district of divisions.districts) {
+    assert.ok(ids.has(district.governorate), `${district.id} has no governorate`);
+    assert.ok(district.id.startsWith(district.governorate), `${district.id} does not nest`);
+  }
+  assert.equal(new Set(divisions.districts.map((d) => d.id)).size, 365);
+  assert.equal(loadDivisions(), divisions, 'a second call returns the same object');
+});
+
+test('locate puts well-known places in their governorate', () => {
+  const expected: [string, number, number, string][] = [
+    ['the Citadel of Cairo', 30.0299, 31.2611, 'EG01'],
+    ['the centre of Alexandria', 31.2001, 29.9187, 'EG02'],
+    ['the pyramids of Giza', 29.9792, 31.1342, 'EG21'],
+    ['Asyut', 27.18, 31.18, 'EG25'],
+    ['Karnak', 25.7188, 32.6573, 'EG29'],
+    ['Aswan', 24.0889, 32.8998, 'EG28'],
+    ['Abu Simbel', 22.3372, 31.6258, 'EG28'],
+    ['Siwa', 29.2032, 25.5195, 'EG33'],
+    ['Saint Catherine', 28.5559, 33.976, 'EG35'],
+    ['Damietta', 31.4165, 31.8133, 'EG11'],
+  ];
+  for (const [name, lat, lon, governorate] of expected) {
+    const found = locate(lat, lon);
+    assert.equal(found?.governorate, governorate, name);
+    assert.ok(found!.district.startsWith(governorate), name);
+  }
+});
+
+test('locate snaps a place just off the shore and gives null for the open sea', () => {
+  const offshore = locate(31.235, 29.9);
+  assert.equal(offshore?.governorate, 'EG02');
+  assert.equal(offshore?.snapped, true);
+  assert.ok(offshore!.offsetKm > 0.5 && offshore!.offsetKm <= 5, `offset ${offshore!.offsetKm}`);
+  assert.equal(locate(32.5, 30), null, 'the Mediterranean Sea');
+  assert.equal(locate(48.85, 2.35), null, 'Paris');
+});
+
+test('river kilometres grow from the border to the sea', () => {
+  const river = loadRiver();
+  const main = river.find((line) => line.branch === 'main')!;
+  const start = riverKm(main.points[0]![1], main.points[0]![0]);
+  assert.deepEqual(start, { branch: 'main', km: 0, offsetKm: 0 });
+  const abuSimbel = riverKm(22.3372, 31.6258);
+  const aswan = riverKm(24.0889, 32.8998);
+  const luxor = riverKm(25.6995, 32.6391);
+  const asyut = riverKm(27.18, 31.18);
+  const cairo = riverKm(30.0444, 31.2357);
+  for (const place of [abuSimbel, aswan, luxor, asyut, cairo]) assert.equal(place.branch, 'main');
+  assert.ok(abuSimbel.km < aswan.km && aswan.km < luxor.km && luxor.km < asyut.km && asyut.km < cairo.km);
+  assert.ok(luxor.offsetKm < 1, `Luxor temple is ${luxor.offsetKm} km from the centre line`);
+  const fork = main.km[main.km.length - 1]!;
+  const rosetta = riverKm(31.4044, 30.4164);
+  const damietta = riverKm(31.4165, 31.8133);
+  assert.equal(rosetta.branch, 'rosetta');
+  assert.equal(damietta.branch, 'damietta');
+  assert.ok(rosetta.km > fork && damietta.km > fork);
+  assert.ok(rosetta.offsetKm < 3 && damietta.offsetKm < 3);
+});
+
+test('river kilometres are interpolated between the points of the line', () => {
+  const river: RiverLine[] = [
+    { branch: 'main', points: [[31, 22], [31, 23], [31, 24]], km: [0, 120, 260] },
+    { branch: 'rosetta', points: [[31, 24], [30, 25]], km: [260, 420] },
+    { branch: 'damietta', points: [[31, 24], [32, 25]], km: [260, 430] },
+  ];
+  assert.deepEqual(riverKm(22.5, 31, river), { branch: 'main', km: 60, offsetKm: 0 });
+  assert.deepEqual(riverKm(23.25, 31, river), { branch: 'main', km: 155, offsetKm: 0 });
+  const west = riverKm(24.6, 30.3, river);
+  assert.equal(west.branch, 'rosetta');
+  assert.ok(west.km > 260 && west.km < 420);
+  // South of the start of the line the kilometre stays 0 and the offset grows.
+  const south = riverKm(21, 31, river);
+  assert.equal(south.km, 0);
+  assert.ok(Math.abs(south.offsetKm - 111.19) < 0.02);
+});
