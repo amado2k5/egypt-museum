@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/crs-rl33003-egypt-2011-03-29","loc":"p.4","hash":"d9fddf4d87cd60ba","status":"verified","terms":["11","President","Hosni","Mubarak"],"hint":["February 11","taken temporary control"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20110329_RL33003_e295df3fa5fa4ac8d189c88f1b660331bd7bd1b6.pdf"},
+{"s":"source/egypt-constitution-2014","loc":"p.3","hash":"058d40bfa98f7e79","status":"verified","terms":["2014","30"],"missing":["2013"],"hint":["فريدة بين الثورات"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.31","hash":"16807d7ed1c06202","status":"verified","terms":["2011"],"hint":["hundreds of thousands","eighteen days"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.31","hash":"b8fccba309038dce","status":"verified","terms":["People","Cairo","Alexandria","Suez","Mansoura","Beni","Suef","Aswan"],"hint":["all strata","Beni Suef"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.31","hash":"c286e339a3c88aa9","status":"verified","terms":["25"],"hint":["revolution against torture"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.43","hash":"51c0b6a77c97a25d","status":"verified","terms":["29","Jazeera","English","108"],"hint":["108 dead"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.44","hash":"57a4142bbe32fdbc","status":"verified","terms":["People"],"hint":["flocked outside","28 January"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.46","hash":"107ec5f2394e3116","status":"verified","hint":["riot police withdrew","28 January"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"}
+]}

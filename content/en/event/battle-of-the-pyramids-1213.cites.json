@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.37","hash":"c6952740db057b73","status":"verified","missing":["Imbaba","Nile","Cairo","Murad","Bey"],"hint":["متاريس","والغلايين","والمدافع"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.39","hash":"9b44bc807d4e49d1","status":"verified","hint":["لم يشاهد الواقعة","بعيدا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.40","hash":"0a32745401969059","status":"verified","missing":["French"],"hint":["خلفه وامامه","فغرق"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.40","hash":"8323fc9ca7c5658a","status":"verified","missing":["Cairo"],"hint":["والجمال","ماش","معظم اهل مصر"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.40","hash":"de259d9ab5137891","status":"verified","hint":["ثلاثة ارباع ساعة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.40","hash":"ed46a4016a25878e","status":"verified","hint":["الريح","عينيه"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"13a2d5b9c1fc4d97","status":"verified","terms":["Bonaparte"],"hint":["Bonaparte"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.384","hash":"dfe4c6444304ca53","status":"verified","terms":["21","1798"],"missing":["French"],"hint":["July 21, 1798","three years"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n383"}
+]}

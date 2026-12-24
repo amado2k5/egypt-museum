@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.72","hash":"119777a049c0e884","status":"verified","missing":["Selim"],"hint":["الصنايع","وخمسون"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.125","hash":"db636d544a1ee92d","status":"verified","hint":["Selim"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n124"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.265","hash":"0ab3566b55b1da92","status":"verified","terms":["Tuman","Bab","Zuwayla"],"missing":["Bay"],"hint":["hanged","1517"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n264"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.381","hash":"f83b3fbb70a26a5b","status":"verified","terms":["Ghuri"],"missing":["Qansuh"],"hint":["artillery","1516"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n380"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.382","hash":"6aa48b7d8f2b3b97","status":"verified","terms":["Tuman"],"missing":["Bay"],"hint":["reluctance"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n381"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.382","hash":"f83b3fbb70a26a5b","status":"verified","terms":["Ghuri"],"missing":["Qansuh"],"hint":["indeed dead"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n381"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.258","hash":"bbcb87e22a8c6e60","status":"verified","terms":["Selim"],"missing":["Tuman","Bay"],"hint":["tent","routed"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n257"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.258","hash":"bdbfea7d2dec7879","status":"verified","hint":["plunder and riot"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n257"}
+]}

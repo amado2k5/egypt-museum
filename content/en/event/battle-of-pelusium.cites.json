@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.57","hash":"5e6fa31bd1f59789","status":"verified","hint":["rain fell in drops"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n56"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.58","hash":"7ee309adb181b77b","status":"verified","terms":["Memphis"],"hint":["great bravery","Memphis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n57"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.58","hash":"e10d60b1a998c44e","status":"verified","terms":["Persian","Pelusium"],"missing":["525","Empire"],"hint":["Pelusium","Persians"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n57"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.59","hash":"7ee309adb181b77b","status":"verified","terms":["Memphis"],"hint":["surrender"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n58"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.196","hash":"5eb9e98fbffbc7fe","status":"verified","terms":["People","Persian","Persians"],"hint":["Herodotus","skulls"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n195"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.196","hash":"64b292abb016c057","status":"verified","terms":["Cambyses"],"missing":["Persia"],"hint":["Greek","Cambyses"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n195"},
+{"s":"source/wikidata","loc":"Q544239","hash":"e10d60b1a998c44e","status":"unverifiable-by-index"}
+]}

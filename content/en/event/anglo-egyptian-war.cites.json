@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.130","hash":"ad2b234150be4abf","status":"verified","terms":["Ahmad","Kebir"],"missing":["13","Urabi","Tel"],"hint":["fortified camp"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n129"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.130","hash":"edbb60db4339f561","status":"verified","missing":["1882","Britain"],"hint":["Since then British influence"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n129"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.327","hash":"c8df8f45691417b8","status":"verified","hint":["delayed","7 A.M"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n326"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.328","hash":"92e7b5b6b7f9b990","status":"verified","terms":["Ninet","British"],"hint":["Ninet","shells"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n327"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.354","hash":"c811830f44ddc2fc","status":"verified","terms":["Citadel","Cairo"],"hint":["without a blow","September 14"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n353"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.354","hash":"e3be8c5ea4d1c784","status":"verified","terms":["Canal","Lesseps"],"missing":["British","Suez"],"hint":["Canal was seized","Lesseps"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n353"}
+]}

@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Between 639 and 642 Egypt passed from the Byzantine emperor in Constantinople to the Muslim caliph in Medina. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.25 "639|caliph"} {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.35 "17 September (642)"} The caliph [Umar ibn al-Khattab](/person/umar-ibn-al-khattab/) had doubts about the campaign. [Ibn Abd al-Hakam](/person/ibn-abd-al-hakam/), a historian of Egypt, tells that he promised his general [Amr ibn al-As](/person/amr-ibn-al-as/) a letter. If it reached the army before Egypt, the army must turn back. {cite:futuh-misr-amir-1999 p.112 "كتابي|بالانصراف"} The letter came at [Rafah](/place/rafah/). Amr did not take it from the messenger until he stood in a village that the people said was in Egypt. {cite:futuh-misr-amir-1999 p.113 "الرسول|من مصر"}
+
+The [Babylon Fortress](/monument/babylon-fortress/) fell in April 641, and the Byzantine army sailed from Alexandria in September 642. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.32 "9 April, 641"} {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.35 "17 September (642)"} The conquerors are said to have killed all the people of the town of Nikiu. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.33 "massacred all the inhabitants"} Yet [John of Nikiu](/person/john-of-nikiu/), a Christian witness, also records that Amr took nothing from the churches. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.36 "John of Nikiu|nothing from the churches"}
+
+Muslim scholars differed about these years. Some said that Egypt was won by treaty, all but Alexandria. {cite:futuh-misr-amir-1999 p.155 "صلح إلا الاسكندرية"} Others said by force, without any pact. {cite:futuh-misr-amir-1999 p.160 "عنوة بلا عهد"} Much hung on the answer: a land taken by force could lose its rights and its property. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.36 "deprived of all rights|confiscations"}
