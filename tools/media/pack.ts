@@ -3,6 +3,10 @@
 //   node tools/media/pack.ts --dry      print the plan and change nothing
 //   node tools/media/pack.ts --verify   also read every old pack again and compare its SHA-256 with the index
 //   node tools/media/pack.ts --prune    also remove the derivatives that no media record publishes
+//   node tools/media/pack.ts --family plates     the packs of another family (lib/pack-family.ts); "main" unless given
+//
+// A run plans, checks and writes the files of one family. The packs and the index lines of the other families stay
+// as they are, and their pictures need not be on this disk.
 //
 // The packs are tar files in `$EGYPT_WORK/media-packs/` (never in git). They become the assets of a GitHub
 // release; the deploy job downloads them and puts the files into R2. This tool does not upload anything.
@@ -17,6 +21,7 @@ import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, 
 import { join } from 'node:path';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import { ROOT, WORK } from '../ingest/lib/paths.ts';
+import { familyNamed, familyOfKey, familyOfPack } from './lib/pack-family.ts';
 import { readIndex, writeIndex, type PackInfo } from './lib/pack-index.ts';
 import { packNumber, planPacks, type FileEntry, type IndexLine } from './lib/pack-plan.ts';
 import { publishedKeys } from './lib/published.ts';
@@ -25,8 +30,10 @@ import { TAR_END, tarHeader, tarPadding } from './lib/tar-write.ts';
 const MEDIA_OUT = join(WORK, 'media');
 const PACKS = join(WORK, 'media-packs');
 const MEDIA_WORK = join(WORK, 'media-work');
-const HASHES = join(MEDIA_WORK, 'hashes.jsonl');
-const args = new Set(process.argv.slice(2));
+const argv = process.argv.slice(2);
+const FAMILY = familyNamed(argv.includes('--family') ? argv[argv.indexOf('--family') + 1] ?? '' : 'main');
+const HASHES = join(MEDIA_WORK, `hashes${FAMILY.tag ? `-${FAMILY.tag}` : ''}.jsonl`);
+const args = new Set(argv);
 const dry = args.has('--dry');
 
 function sha256File(file: string): { sha256: string; bytes: number } {
@@ -54,7 +61,7 @@ function expected(): Set<string> {
   const keys = new Set<string>();
   for (const rec of allRecords(['media'])) {
     if (!rec.lic || !licences[rec.lic]?.copy) continue;
-    for (const k of publishedKeys(rec)) keys.add(k);
+    for (const k of publishedKeys(rec)) if (familyOfKey(k) === FAMILY) keys.add(k);
   }
   return keys;
 }
@@ -121,7 +128,7 @@ function main(): void {
   const disk = onDisk();
   const have = new Set(disk);
 
-  const extra = disk.filter((k) => !want.has(k));
+  const extra = disk.filter((k) => familyOfKey(k) === FAMILY && !want.has(k));
   const prune = args.has('--prune') && !dry;
   if (extra.length) {
     console.log(`${extra.length} files below ${MEDIA_OUT} belong to no media record: ${prune ? 'removed' : 'left out of the packs (--prune removes them)'}`);
@@ -136,9 +143,17 @@ function main(): void {
   }
 
   const now = hashAll([...want].sort());
-  const old = readIndex();
-  const last = Math.max(0, ...old.packs.map((p) => packNumber(p.name)));
-  const plan = planPacks(old.lines, now, undefined, last);
+  const index = readIndex();
+  const old = {
+    packs: index.packs.filter((p) => familyOfPack(p.name) === FAMILY),
+    lines: index.lines.filter((l) => familyOfKey(l.k) === FAMILY),
+  };
+  const others = {
+    packs: index.packs.filter((p) => familyOfPack(p.name) !== FAMILY),
+    lines: index.lines.filter((l) => familyOfKey(l.k) !== FAMILY),
+  };
+  const last = Math.max(0, ...old.packs.map((p) => packNumber(p.name, FAMILY.prefix)));
+  const plan = planPacks(old.lines, now, undefined, last, FAMILY.prefix);
   console.log(`plan: ${plan.lines.length} files; packs kept ${plan.keep.length}, written ${plan.write.length}, dropped ${plan.drop.length}`);
   if (plan.write.some((p) => old.packs.some((o) => o.name === p))) {
     console.log(`Old packs that lose a file and are written again: ${plan.write.filter((p) => old.packs.some((o) => o.name === p)).join(', ')}`);
@@ -167,7 +182,10 @@ function main(): void {
     packs.push(info);
   }
   for (const name of plan.drop) rmSync(join(PACKS, name), { force: true });
-  const written = writeIndex({ packs, lines: plan.lines });
+  const written = writeIndex({
+    packs: [...others.packs, ...packs].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)),
+    lines: [...others.lines, ...plan.lines],
+  });
 
   const perWidth: Record<string, { files: number; bytes: number }> = {};
   for (const l of plan.lines) {

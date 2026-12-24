@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Rec } from '../ingest/lib/types.ts';
+import { familyOfKey, familyOfPack, type Family } from '../media/lib/pack-family.ts';
 import { readIndex } from '../media/lib/pack-index.ts';
 import { PACK_LIMIT } from '../media/lib/pack-plan.ts';
 import { baseOf, baseOfKey, isHidden, publishedKeys } from '../media/lib/published.ts';
@@ -70,10 +71,20 @@ export function licenceProblems(
 
   // 4. The index itself.
   let prev = '';
+  let family: Family | undefined;
+  const done = new Set<Family>();
   const perPack = new Map<string, number>();
   for (const l of index.lines) {
+    // The lines of one family of packs stand together and in the order of their keys.
+    if (familyOfKey(l.k) !== family) {
+      if (family) done.add(family);
+      family = familyOfKey(l.k);
+      if (done.has(family)) add('order', { file: indexFile, message: `the lines of the family "${family.name}" do not stand together at ${l.k}` });
+      prev = '';
+    }
     if (l.k <= prev) add('order', { file: indexFile, message: `the index is not sorted by key at ${l.k}` });
     prev = l.k;
+    if (familyOfPack(l.p) !== family) add('family', { file: indexFile, message: `${l.k} is of the family "${family.name}" and is in ${l.p}` });
     perPack.set(l.p, (perPack.get(l.p) ?? 0) + 1);
     if (hiddenBases.has(baseOfKey(l.k))) add('hidden-packed', { file: indexFile, message: `${l.k} is a file of a picture flagged prophet-depiction; it must not be in a pack` });
     else if (!wanted.has(l.k)) add('extra', { file: indexFile, message: `${l.k} is in the pack index and no media record publishes it` });

@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { cutIndex, indexLine } from '../tools/media/lib/pack-index.ts';
+import { familyNamed, familyOfIndexFile, familyOfKey, familyOfPack } from '../tools/media/lib/pack-family.ts';
+import { cutIndex, indexLine, readIndex, writeIndex } from '../tools/media/lib/pack-index.ts';
 import { packName, packNumber, planPacks, tarBytes, type FileEntry, type IndexLine } from '../tools/media/lib/pack-plan.ts';
-import { baseOfKey, keyOfBase, publishedKeys } from '../tools/media/lib/published.ts';
+import { baseOfKey, keyOfBase, originalOf, publishedKeys } from '../tools/media/lib/published.ts';
 import { TAR_END, tarHeader, tarPadding } from '../tools/media/lib/tar-write.ts';
 import { fileKey, keysOf, widthsFor } from '../tools/media/lib/widths.ts';
 
@@ -122,4 +126,41 @@ test('the index is cut into files below the limit and the order of the lines is 
   assert.equal(files.length, 3);
   assert.ok(files.every((t) => Buffer.byteLength(t) <= one * 4 && t.endsWith('\n')));
   assert.deepEqual(files.join('').trim().split('\n').map((t) => JSON.parse(t).k), lines.map((l) => l.k));
+});
+
+test('a family of packs has its own names and numbers', () => {
+  assert.equal(familyOfKey('met/5-400.avif').name, 'main');
+  assert.equal(familyOfKey('description/1267830-400.avif').name, 'plates');
+  assert.equal(familyOfPack('pack-0003.tar')?.name, 'main');
+  assert.equal(familyOfPack('plates-0001.tar')?.name, 'plates');
+  assert.equal(familyOfPack('other-0001.tar'), undefined);
+  assert.equal(familyOfIndexFile('files-00.jsonl')?.name, 'main');
+  assert.equal(familyOfIndexFile('files-plates00.jsonl')?.name, 'plates');
+  assert.equal(familyOfIndexFile('files-other00.jsonl'), undefined);
+  assert.throws(() => familyNamed('nothing'));
+  const plan = planPacks([], [f('description/1-400.avif', 1000), f('description/2-400.avif', 1000)], 2600, 4, 'plates');
+  assert.deepEqual(plan.write, ['plates-0005.tar', 'plates-0006.tar']);
+  assert.equal(packNumber('plates-0006.tar', 'plates'), 6);
+  assert.throws(() => packNumber('plates-0006.tar'));
+});
+
+test('the index keeps the lines of each family in files of their own and reads them all back', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pack-index-'));
+  try {
+    const line = (k: string, p: string): IndexLine => ({ k, h: 'a'.repeat(64), n: 1, p });
+    const packs = [{ name: 'pack-0001.tar', sha256: 'x', bytes: 1, files: 1 }, { name: 'plates-0001.tar', sha256: 'y', bytes: 1, files: 1 }];
+    // The key of the plate sorts before the key of the Met picture; the families stay apart.
+    const names = writeIndex({ packs, lines: [line('description/1-400.avif', 'plates-0001.tar'), line('met/1-400.avif', 'pack-0001.tar')] }, dir);
+    assert.deepEqual(names, ['packs.json', 'files-00.jsonl', 'files-plates00.jsonl']);
+    const back = readIndex(dir);
+    assert.deepEqual(back.lines.map((l) => l.k), ['met/1-400.avif', 'description/1-400.avif']);
+    assert.deepEqual(back.packs, packs);
+    assert.deepEqual(writeIndex({ packs: [packs[0]], lines: [line('met/1-400.avif', 'pack-0001.tar')] }, dir), ['packs.json', 'files-00.jsonl']);
+    assert.deepEqual(readdirSync(dir).sort(), ['files-00.jsonl', 'packs.json']);
+  } finally { rmSync(dir, { recursive: true }); }
+});
+
+test('the original of a plate is the harvested file that its record names', () => {
+  assert.equal(originalOf({ file: { base: 'met/5', w: [400], fmt: 'avif' } }), 'met/5');
+  assert.equal(originalOf({ file: { base: 'description/1', w: [400], fmt: 'avif' }, x: { original: 'commons/7' } }), 'commons/7');
 });

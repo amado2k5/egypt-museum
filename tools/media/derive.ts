@@ -19,7 +19,7 @@ import { RAW, WORK } from '../ingest/lib/paths.ts';
 import { ENCODE, FORMAT, MAX_PIXELS, VEIL } from './lib/format.ts';
 import { SOURCES } from './lib/originals.ts';
 import { FAILED_FILE, loadProbe, MEDIA_WORK, usablePictures } from './lib/probe.ts';
-import { isHidden } from './lib/published.ts';
+import { isHidden, originalOf } from './lib/published.ts';
 import { fileKey, VEIL_WIDTH, widthsFor } from './lib/widths.ts';
 
 /** Pictures in work at a time. Never above 4: other jobs run on this Mac. */
@@ -66,7 +66,7 @@ function jobs(): Job[] {
     if (!rec.file || rec.file.fmt !== FORMAT || isHidden(rec)) continue;
     if (!rec.lic || !licences[rec.lic]?.copy) continue;
     if (SETS_WANTED && !SETS_WANTED.has(String((rec.x as { set?: unknown } | undefined)?.set))) continue;
-    const p = probe.get(rec.file.base);
+    const p = probe.get(originalOf(rec)!);
     if (!p) { fail(rec.file.base, 'the original is not in the probe index'); continue; }
     out.push({ base: rec.file.base, path: p.path, widths: rec.file.w, veil: Boolean(rec.flags?.includes('human-remains')) });
   }
