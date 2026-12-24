@@ -49,6 +49,7 @@ const ORDINALS: Record<string, number> = {};
   'Twenty-eighth', 'Twenty-ninth', 'Thirtieth', 'Thirty-first'].forEach((w, i) => { ORDINALS[w.toLowerCase()] = i + 1; });
 
 const labels = wdLabels();
+const FIXES = fixesFile();
 // Records that exist already, by class, name and year, to find an entity that another source already keeps.
 const existing = new Map<string, string>();
 // The years of life of the people that another source keeps with a Wikidata id, to see a wrong id.
@@ -283,7 +284,8 @@ for (const k of kept) {
       .map((h) => atMuseum.get(inventoryKey(h, number))).find((id) => !!id);
     if (at && (!former || registry.isAlias(former))) { idOf.set(k.e.q, at); bump('already kept by the museum (same holder and inventory number)'); continue; }
   }
-  const base = slugify(k.e.en!);
+  // A record with another label than its source has gets its id from that label. An id that is given stays (registry.mint).
+  const base = slugify(FIXES.labels.find((r) => r[0] === k.e.q)?.[2] ?? k.e.en!);
   if (!base) { bump('skip: label gives no slug'); continue; }
   const born = dateFromWikidata(first<WdTime>(k.e, 'P569'));
   const died = dateFromWikidata(first<WdTime>(k.e, 'P570'));
@@ -378,7 +380,6 @@ for (const p of readJsonl<{ id: string; title: string; lat: number; lon: number 
   pleiadesTitle.set(p.id, p.title);
 }
 // The repairs of single records (schema/record-fixes.json). Each names the label of the source, and it is read back.
-const FIXES = fixesFile();
 const rowOf = (rows: string[][]) => new Map(rows.map((row) => [row[0]!, row]));
 const LABEL = rowOf(FIXES.labels);
 const DESC = rowOf(FIXES.descs);
@@ -444,7 +445,9 @@ function build(k: Kept, id: string): Rec {
   // A name stands as Arabic only when it is written in Arabic letters. The Arabic field of Wikidata also holds
   // Latin text ("Hizb Misr El-Fatah", "TT1") and, for the gold dinar, Japanese.
   const arabic = (t: string) => /\p{Script=Arabic}/u.test(t);
-  if (e.ar && arabic(e.ar)) names.push({ t: e.ar, lang: 'ar', s: 0 });
+  // The first Arabic name is the title of the Arabic page: a label row can give that one too.
+  if (relabel?.[4]) names.push({ t: relabel[4], lang: 'ar' });
+  if (e.ar && arabic(e.ar)) names.push({ t: e.ar, lang: 'ar', ...(relabel?.[4] ? { type: 'variant' as const } : {}), s: 0 });
   // The label of the source stays among the names of a record that has another label (schema/record-fixes.json).
   for (const a of [...(relabel ? [e.en!] : []), ...(e.aen ?? []).slice(0, 8)]) if (a !== label && !names.some((n) => n.t === a)) names.push({ t: a, lang: 'en', type: 'variant', s: 0 });
   for (const a of [e.ar, ...(e.aar ?? []).slice(0, 4)]) {

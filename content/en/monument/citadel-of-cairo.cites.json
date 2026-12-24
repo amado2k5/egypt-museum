@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.177","hash":"b4e7f462d6b057c1","status":"verified","hint":["القهوة","القلعة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.272","hash":"b4e7f462d6b057c1","status":"verified","hint":["1811"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n271"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.354","hash":"ee839f55ae88eac9","status":"verified","terms":["14"],"missing":["British","1882"],"hint":["Dragoon Guards","September 14"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n353"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1826","hash":"3a800e4daa56da8e","status":"verified","missing":["Kamil"],"hint":["الملك الكامل","فسكنها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1825"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1831","hash":"3047bfc20383a181","status":"verified","hint":["علق اللحم","يومين وليلتين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1830"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1831","hash":"b4f73938daca0c64","status":"verified","hint":["شيعة","نور الدين","معقلا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1830"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1834","hash":"3112c91ef085d6e9","status":"verified","missing":["1176","Qaraqush","50,000"],"hint":["قراقوش","خمسين ألف أسير"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1833"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1836","hash":"affdefb1a4243460","status":"verified","missing":["Baybars","1262","Mondays","Thursdays"],"hint":["دار العدل","اثنين وخميس"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1835"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.114","hash":"66f06bd69649c4f8","status":"verified","terms":["Salah","Din","Kamil"],"hint":["surviving work"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n113"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.116","hash":"3112c91ef085d6e9","status":"verified","terms":["1176","50,000"],"missing":["Qaraqush"],"hint":["began in 1176"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n115"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.152","hash":"de1791d14b5c5d3d","status":"verified","hint":["rebuilding of the Citadel"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n151"}
+]}

@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.176","hash":"6f00ef6f50cd8195","status":"verified","missing":["Tusun","Arabia"],"hint":["توسون","المواكب"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.177","hash":"1418b2a8c9060dc5","status":"verified","hint":["باب العزب","المضيق"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.177","hash":"3ba5c89a595555bf","status":"verified","missing":["Townsmen","Mamluks"],"hint":["يصرخون"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.177","hash":"665d81fcee78596d","status":"verified","hint":["القهوة","تضاحك"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.178","hash":"6fdc3e5434c115b4","status":"verified","missing":["Cairo"],"hint":["الي بيوت الامرا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.180","hash":"6fdc3e5434c115b4","status":"verified","missing":["Cairo"],"hint":["الرووس"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.181","hash":"00171cff19a292a9","status":"verified","missing":["Marzuq","Bey"],"hint":["حفر من الارض","مرزوق"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.181","hash":"07837fb5d5b6602f","status":"verified","missing":["Cairo"],"hint":["الف انسان"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.127","hash":"9e9ed3f60adf56c7","status":"verified","terms":["480","Citadel"],"missing":["American","64"],"hint":["480"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n126"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.71","hash":"9e9ed3f60adf56c7","status":"verified","terms":["Citadel"],"missing":["Baedeker","480","American","64"],"hint":["sixty-four Mamluks"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

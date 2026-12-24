@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.13","hash":"4772a95135684dba","status":"verified","missing":["Mecca"],"hint":["Tangier","1304"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n12"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.13","hash":"bed4313c31cc87a4","status":"verified","terms":["Morocco","1368","1369"],"hint":["1368","1369","Morocco"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n12"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.59","hash":"16924ab2e8561c60","status":"verified","terms":["Yemen","Turks"],"missing":["Iraq","India"],"hint":["Turks","pilgrimage","dream"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n58"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.59","hash":"a6ba0144455d3605","status":"verified","missing":["Delta"],"hint":["roof","dream","shaykh"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n58"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.62","hash":"11e3982f5505d2f0","status":"verified","terms":["Damietta"],"hint":["Damietta","seal","governor"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n61"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.63","hash":"9ccb6ed698219213","status":"verified","terms":["Cairo","Nile"],"missing":["12,000","30,000","36,000"],"hint":["water-carriers","camels","donkeys"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n62"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.63","hash":"abfa2fc8d553e3b2","status":"verified","hint":["fractured","hand","sultan"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n62"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.248","hash":"4e8b62e17ca90891","status":"verified","terms":["Battuta","1326"],"missing":["Tangier"],"hint":["Batuta","1326","Cairo"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n247"}
+]}

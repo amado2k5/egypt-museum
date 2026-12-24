@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.1 p.53","hash":"3461baa440262eb6","status":"verified","missing":["Bada","Zuhur"],"hint":["الزهور","إياس","بدائع"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-120369/page/n52"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.15","hash":"ee67063c0279b684","status":"verified","hint":["fifty","dependent","Turkish"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n14"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.225","hash":"5e7809de82d1f7d6","status":"verified","terms":["Cairo"],"missing":["Iyas","Mamluks"],"hint":["local","authority","fall"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n224"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.258","hash":"5ee1f9ef75b6a451","status":"verified","terms":["Selim","1517"],"missing":["Ottoman","Cairo"],"hint":["prayer","Selim","Ayas"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n257"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.238","hash":"25d89f2887ca82de","status":"verified","terms":["1448","1524"],"hint":["Iyas","1448","1524"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n237"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.238","hash":"d1babd24c4e196bc","status":"verified","terms":["100,000"],"hint":["100,000","buried","dinars"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n237"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.238","hash":"e56b355d0004baa3","status":"verified","terms":["Sultan","Ghuri","Syria","Iyas","Cairo"],"missing":["1516"],"hint":["Ghuri","tomb","Iyas"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n237"}
+]}

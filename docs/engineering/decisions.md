@@ -1394,6 +1394,10 @@ of Egypt Sumerians. They stay in the library, because their reading is part of t
 says that most of its books are old. Films, songs and objects without a name of their own are not searched. Why: the lists
 are made by a machine; a wrong line in them looks like a recommendation of the museum. Set aside: a list of good books,
 which would need a reader for each of them.
+Since 24 December a list also needs a name that points to one record. Fourteen places called al-Rawda all showed the same pages
+about the island in Cairo. A name of several places counts only when the page also names the district or the governorate, and a
+common word never counts. 1,205 of 3,183 lists went: a village without a list is better than a village with the pages of another one.
+Exception: when one carrier of a name alone is among the best known of the museum, the name stays with it.
 
 **D246 · Every picture and every object has an English title.** 288 pictures and objects came with a Dutch, French, German,
 Latin or other title, and a title is also the alternative text of its picture. `schema/english-titles.json` gives each one an
@@ -1472,7 +1476,7 @@ relations between places (a province of 1477 is no place of the museum). Cost: t
 **D189 · A fact of a machine-read book stands only when two readings of the page agree, and an older name needs a
 second sign besides.** The second sign is the same name elsewhere in the book or in the list of places, or a
 comparison with the picture of the page. Why: in the first sample 4 of about 52 older names were wrong, and in both
-readings alike. Cost: real facts are left out (`08-places.md` 12d gives the numbers).
+readings alike. Cost: real facts are left out (`08-places.md` 15d gives the numbers).
 
 **D190 · An entry goes to a place only by name and district, and only when one place fits.** Two villages of one name
 in one markaz are both left out. The seat of a district is the city of that name. Why: a history on the wrong
@@ -1513,6 +1517,12 @@ number can stand on two pages, and the numbers of 1897 and 1907 can be of differ
 the place leads to the page of the scan where the book tells of it. Why: an entry is a text of a few lines to twenty
 pages about mosques, markets, families and crops, which a machine reading cannot give without mistakes; the page itself
 is one click away. Cost: what the book tells stands in no record, so the search does not find it.
+
+**D199 · A village that is gone stands on the page of the village that has its land.** Part 1 of Ramzi's dictionary tells of the places that
+older books name and that were no villages any more in 1945. The museum shows 388 of them on 306 pages, with their books and provinces and with
+what stood there in his time, and the search finds the page by the lost name (`x.gone`, `08-places.md` 15l). A place gets no record of its
+own: the book gives the land on which it lay and no point. Why: a point in the middle of the other village would be an invention. Set aside:
+an entry whose village of the land has no record, or whose two readings name different land (118 with the ones that nobody could decide).
 
 **D200 · "Film, sound and shapes" is one page in the Collection hall, and each film and sound has a page of its own.** A visitor who
 wants to hear or see Egypt finds everything in one place, by kind and by year. A film needs room for its words, its ground and its
@@ -1605,3 +1615,85 @@ of Ramesses.
 **D272 · The line under a title is left out when the account below opens with the same words.** The short lines of
 islam.museum are often the beginning of their text, cut with "…". 996 pages said the same sentence twice
 (`opensWith()` in `site/lib/prose.ts`). The line stays in the lists, in the search and in the data.
+
+**D273 · A person who may be living is told by work and office only.** The line under the name of a person who may be living, when it comes from Wikidata, is printed only when every word in it stands in a list of words that were read and found plain (`schema/living.json`). Otherwise the line is made from the occupations. Occupations and genres have such a list too. Membership of a movement that can be a charge is not written. 13 records that told nothing but a charge or a private matter are left out.
+Why: The last review found a football player called "Assassin", a "Terror suspect", and people whose faith or sexuality was their headline, on the word of one open wiki. Such a line can harm a person. A list of bad words misses the next bad word; a list of plain words does not.
+Cost: A new plain word is not printed until somebody adds it. 5,984 records are under the rule; 64 of 1,847 lines were refused.
+Code: `tools/ingest/lib/living.ts`, called by `recordLine()`; `tests/living.test.ts`.
+
+**D274 · The first rank of people, events and monuments is chosen by hand.** `schema/first-rank.json` names 231 people, 42 events and 60 monuments. No other record of these three classes has the first rank.
+Why: The rank was a count of Wikipedia languages. Rudolf Hess and a French singer stood before Gamal Abdel Nasser, and no person of islam.museum could reach the first rank at all.
+Cost: The choice is ours, made by an AI model, and anybody may question it. The question that it answers is written in the file: would a teacher in Egypt miss this record at the head of its chapter?
+
+**D275 · The search puts a chosen person before a hamlet of the same name.** A person, an event or a monument of the first rank whose name holds every word of the query as a whole word comes before a record with exactly this name. A record of the first rank with exactly this name stays before both.
+Why: "nasser" gave four hamlets before the president, who was the 19th answer.
+
+**D276 · The home page: sixteen records chosen by hand, and a day that belongs to Egypt.** The row "one from every age" is a list in `site/config/site.json` (`ages`). More than half of it comes after Cleopatra; a test holds that. The four entries of the day are events, and people of the first rank or whose own line names Egypt.
+Why: A rule had chosen Hasan-i Sabbah for the Fatimids and Claude François for the twentieth century, and the day showed the birth of Galba.
+
+**D277 · The museum's own texts are open data, and its sentences about itself are true.** `/data/texts.jsonl.gz` holds every account, chapter and exhibit with its author, day, citations and Markdown, under CC BY-SA 4.0. The pages about the museum no longer say that copied records are unchanged, that a record holds the day of its making, or that every sign has a description: they say what is so, with figures read from the data.
+Why: The last review compared these sentences with the data and found them wrong.
+
+**D279 · What a traveller should see first is chosen by hand.** The rule took the records of the first rank and the kinds of a sight. So Luxor began without the Valley of the Kings (its kind is "valley"), and Aswan with Faras, which lies under the lake. `schema/to-see.json` now names 2 to 16 sights for each of the 27 governorates, in the order in which a guide would name them. The full list below them keeps its rule. The choice is that of the AI builder; it says nothing on whether a place is open.
+
+## The objects of later Egypt (added with Set 20)
+
+These seven were decided on the founder's behalf on 24 December 2026. The founder was not asked.
+
+**D250 · Egypt after the pharaohs is harvested by the place of the object, not by the department of the museum.** The first
+harvests took the Egyptian departments, so the museum had 13 objects with a picture from the Umayyads to the Mamluks. The tools
+now read every department of the Met but Egyptian Art (its open-access file, for a place, a culture or a title that names Egypt), what the
+first harvest left out at Cleveland, and the 280 works that the search of the Art Institute of Chicago had cut off. What is only about
+Egypt is left out: European paintings and prints, the "Flight into Egypt", the Alexandria of Virginia, Greek and Roman things
+that end before 250 CE, a maker born in Egypt who worked elsewhere, and 97 leaves of an Indian copy "probably based on an Egyptian original".
+Why: a museum of the 19th century put the Egypt of the Copts and of Islam into other departments, and the hole followed its
+floor plan. The records stand in shards of their own (`met-later`, `cleveland-later`, `aic-later`), so the old lines did not move.
+
+**D251 · The doubt of the source about the land stays in its own words.** "Attributed to Egypt", "Egypt or Syria" and "probably Egypt" are
+on the page as the museum wrote them. "Attributed to Egypt, Akhmim" is a link to the place where the thing was made, with the word kept in the
+fact "place"; two lands give no link. A museum that names two places has both of them: the interface of the Met gives only one, so
+the open-access file wins. A thing that the museum says was made in another land and not found in Egypt is left out. A museum's "Egypt" for the
+dirhams and dinars of Abydos on the Dardanelles is not believed. Why: a Mamluk bowl is often "Egypt or Syria", and a museum that
+drops the second word invents an origin.
+
+**D252 · The dates of later objects have a reader of their own.** `tools/ingest/lib/later-date.ts` reads parts of a century, decades, months, Hijri
+years beside common ones, and "printed 1852". A part of a century ("early 14th century") takes its years from the museum's own numbers, and only when
+they lie inside the century that the words name. A ruler is linked only from a table read by hand, and only when the
+dates of the object meet the years of the rule (`later-rulers.ts`). Why: the old reader was made for dynasties and gave the year
+850 for November 1850; and "al-Mustansir" is three men in this museum.
+
+**D253 · A photograph of Egypt is an object, and it shows the monument that its title names.** The Met keeps 19th-century photographs of Egypt by
+Du Camp, Teynard, Greene, Frith and others. Their titles name the temple, so the record has the edge `depicts` to the monument
+or the place, from a table that reads the English title (`photograph-places.ts`). A name that nobody has placed gives no link, and
+no person is linked from a title. The chapter is that of the day of the photograph, not of the temple. Why: the picture of the
+Ramesseum in 1851 belongs on the page of the Ramesseum and in the chapter of Muhammad Ali. Set aside: a link by the
+general search for names, which finds "Luxor" in the obelisk of Paris.
+
+**D254 · The first objects of a hall are named by hand, with a reason.** The rule gave importance 1 to a museum's highlight and 2 to a
+picture with a findspot. Most Islamic pieces have no findspot, so a Fatimid bowl stood behind a potsherd. `schema/object-importance.json`
+names 92 objects with their importance and one line why, and wins over the rule; a run stops when an entry meets no object. A
+fragment and the back of a sherd get 3 from the rule. Why: a choice that a reader can check is better than a formula that hides one.
+
+**D255 · A figure with a halo that the museum does not name is not shown.** Every one of the 6,470 new pictures was looked at. Many Coptic
+textiles show small figures in the scheme of the story of Joseph or of the childhood of Jesus, and the catalogue says only "Textile
+fragment". Where a prophet, or Mary with the Child, cannot be ruled out, the picture stays away and the page gives the link to the
+museum (40 objects). Angels, named saints, riders, the figures of Greek myth and unnamed people without a halo are shown. **A leaf of the
+Quran may be shown as the picture of an object;** its text is not copied, completed or translated, and the record says so little about it as
+the museum does. The earlier decisions did not speak of it. Why: the rule of the museum says "when unsure, do not show", and a page of the
+Quran is among the finest things that Egypt made.
+
+**D256 · The harvest of pictures stops where a server says no, and the new pictures have packs of their own.** The picture server of the Art
+Institute of Chicago gave 65 pictures and then refused three times; the harvest ended there and is not to be started again without a word
+from the museum. The works keep their records and links. One of the 65, a painted nude of 1891, is left out by the rule of D140, and so
+are two photographs of the Met, of 1852 and about 1857, of children without clothes. The pictures of the three museums are the family `later` (`later-0001.tar` and on), so the packs of the first run keep their bytes. Why: a
+refusal is an answer; and two helpers can pack at the same time (D215).
+
+**D278 · The event behind the name of a village is told in one sentence, written by hand.** Ramzi's dictionary says of many villages
+why they are called so, who founded them, or which older village fell to ruin before them. The page of 525 villages now says it in a plain
+sentence with the page of the book (`x.event`, `derived/gazetteer/ramzi-events.jsonl`, `08-places.md` 15k). A script only finds the
+869 entries that may tell something; each was read, and 344 give no clear event and stay without a sentence. Where the vowels of a name
+are not known, the name stays in Arabic letters. Why: this is what a visitor from the village wants to know first, and no rule can read it.
+Set aside: sentences made by a rule from the words "named after", which would give thousands, with founders and saints mixed up; and the
+field name `x.told`, which the entries of Ali Mubarak have.
+
+**D310 · The objects to start with are chosen by hand, by age.** A rule showed the first 24 objects of the first rank, and by the alphabet and the size of the collections they were almost all of the New Kingdom. `schema/start-objects.json` names 48 objects in five ages; three quarters come after the pharaohs. The page says that the AI builder chose them. The later objects of Set 20 (D250 to D256) made this possible: before them the museum had hardly a picture of a Coptic or Islamic object.

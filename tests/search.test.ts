@@ -145,6 +145,19 @@ test('a place is found by its English name, its Arabic name, with or without spa
   assert.equal((await find('m')).short, true);
 });
 
+test('a person of the first rank comes before the hamlets that bear the name; a place of the first rank with this name stays first', async () => {
+  const { find } = build([
+    rec('place/nasser', 'Nasser', ['ناصر'], 2), rec('place/nasser-2', 'Nasser', ['ناصر'], 3),
+    rec('person/gamal-abdel-nasser', 'Gamal Abdel Nasser', ['جمال عبد الناصر'], 1),
+    rec('person/amr-nasser', 'Amr Nasser', ['عمرو ناصر'], 3),
+    rec('place/aswan', 'Aswan', ['أسوان'], 1), rec('monument/aswan-dam', 'Aswan High Dam', ['السد العالي'], 1),
+  ]);
+  const urls = async (q: string) => (await find(q)).hits.map((h) => h.url);
+  assert.deepEqual(await urls('nasser'), ['/person/gamal-abdel-nasser/', '/place/nasser/', '/place/nasser-2/', '/person/amr-nasser/']);
+  assert.equal((await urls('ناصر'))[0], '/person/gamal-abdel-nasser/');
+  assert.equal((await urls('aswan'))[0], '/place/aswan/');
+});
+
 test('a large file is split by one more letter, and a very common word keeps its best-known names', async () => {
   const many: R[] = [];
   for (let i = 0; i < SPLIT_ABOVE + 200; i++) many.push(rec(`place/izbat-${i}`, `Izbat ${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + ((i >> 3) % 26))}n${i}`, [], 3));

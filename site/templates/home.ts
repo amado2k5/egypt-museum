@@ -15,25 +15,16 @@ const rank = (r: R): number => r.imp ?? 3;
 const CLASSES = ['object', 'monument', 'person', 'object', 'monument', 'work', 'object', 'person'];
 
 /**
- * Records from every age: the chapters are cut into `n` spans of the same length, and each span gives its best-known
- * record with a picture. The kinds take turns, and no museum gives more than two, so that no age and no museum
- * fills the row.
+ * "One from every age": the records that a hand chose (site/config/site.json, `ages`), in the order of time. A rule chose them once, and the
+ * twelve faces of Egypt were then a lord of Alamut, two caliphs of Baghdad and a French singer. A record without a picture waits: the
+ * row is a row of pictures. An address that is not in the museum stops the build.
  */
-export function acrossAges(store: Store, n = 12): R[] {
-  const picked: R[] = [];
-  const keepers = new Map<string, number>();
-  const keeper = (r: R) => r.rel?.find((e) => e[0] === 'held_by')?.[1] ?? '';
-  for (let i = 0; i < n; i++) {
-    const from = Math.round((i * store.chapters.length) / n), to = Math.round(((i + 1) * store.chapters.length) / n);
-    const pool = store.chapters.slice(from, to).flatMap((c) => store.inChapter.get(c.id) ?? [])
-      .filter((r) => rank(r) <= 2 && hasThumb(store, r) && !picked.includes(r) && (keepers.get(keeper(r)) ?? 0) < (keeper(r) ? 2 : Infinity));
-    const want = CLASSES[i % CLASSES.length];
-    const best = pool.sort((a, b) => rank(a) - rank(b) || Number(b.cls === want) - Number(a.cls === want) || byImportance(a, b)).find((r) => CLASSES.includes(r.cls));
-    if (!best) continue;
-    picked.push(best);
-    if (keeper(best)) keepers.set(keeper(best), (keepers.get(keeper(best)) ?? 0) + 1);
-  }
-  return picked;
+export function acrossAges(store: Store): R[] {
+  return (store.site.ages as string[]).map((id) => {
+    const r = store.byId.get(id);
+    if (!r) throw new Error(`site/config/site.json, ages: ${id} is not in the museum`);
+    return r;
+  }).filter((r) => hasThumb(store, r));
 }
 
 export function homePage(store: Store, out: Out): number {
@@ -77,7 +68,7 @@ ${section('ways', 'Ways in', doors([
     ['/collection/', 'See what left, and where it is now', 'Objects from Egypt in museums around the world, with the place where each was found and the museum that keeps it, where the sources name them.'],
     ['/time/rulers/', 'The rulers in order', 'Who ruled, chapter by chapter, as the records say it, with the gaps.'],
     ['/surprise/', 'Surprise me', 'One well-illustrated page, chosen by chance.'],
-    ['/about/data/', 'Take the data', 'Every record is open data. Download it, or ask the graph service.']]), 'home-ways')}
+    ['/about/data/', 'Take the data', 'Every record and every text is open data. Download it, or follow the links between records.']]), 'home-ways')}
 ${section('halls', 'The halls', doors([
     ['/time/', 'Time', `${store.chapters.length} chapters, ${num(n('state'))} states and dynasties, ${num(n('event'))} events.`],
     ['/places/', 'Places', `${store.reaches.length} reaches of the River, ${num(n('place'))} places, ${num(n('monument'))} monuments and sites.`],

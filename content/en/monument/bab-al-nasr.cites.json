@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.135","hash":"132eaa97ae750eb5","status":"verified","missing":["1800","Cairo","Ottoman","Mamluk"],"hint":["باب النصر","الجماليه"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.281","hash":"769d898ffc8cd76f","status":"verified","terms":["Gate","Victory","Bab","Futuh"],"missing":["150"],"hint":["Gate of Victory","165 yds"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n280"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1076","hash":"7c11c2d72084f53b","status":"verified","missing":["Ali"],"hint":["بالكوفى","ولى الله"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1075"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1076","hash":"7cd8908109d3024c","status":"verified","missing":["Badr","Jamali","Mustansir"],"hint":["باب النصر","بدر الجمالى"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1075"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.193","hash":"262f58c090d4ecc4","status":"verified","missing":["Cairo"],"hint":["باب النصر","العباسى","بالتوراة","بالإنجيل"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.56","hash":"0da76ff259866179","status":"verified","hint":["occupied the towers","wider apertures for guns"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n55"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.56","hash":"cac3c596ab60129e","status":"verified","terms":["Shields"],"hint":["rectangular towers","shields"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n55"}
+]}

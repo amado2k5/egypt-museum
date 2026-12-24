@@ -10,6 +10,7 @@ import { allRecords, tidy, writeShards } from '../lib/jsonl.ts';
 import { normaliseLicence } from '../lib/licence.ts';
 import { MediaReview } from '../lib/media-review.ts';
 import { midYear, readSpan, type DateRefusal, type Span } from '../lib/object-date.ts';
+import { Importance, importanceByRule, IMPORTANCE_FILE } from '../lib/object-importance.ts';
 import { objectKind, type KindText } from '../lib/object-kind.ts';
 import { DATA, ROOT, WORK } from '../lib/paths.ts';
 import { Registry } from '../lib/registry.ts';
@@ -79,7 +80,20 @@ export type ObjIn = {
   provenance?: string;
   maker?: string;
   spot?: SpotIn;
+  /** The dates, when the tool has read them itself (`lib/later-date.ts`). Then the text and the numbers are not read. */
+  span?: Span;
+  /** Rulers whose time the words of the source name, when the tool knows the records ("Caliphate of al-Hafiz"). */
+  rulers?: { id: string; cert?: string }[];
+  /** Places and monuments that a photograph or a print shows, by the words of its title. */
+  shows?: string[];
   highlight?: boolean;
+  /** A sherd, a scrap, a bead: with a picture and a place it is still no piece for a map or a hall (importance 3). */
+  minor?: boolean;
+  /**
+   * The name of the shards, when the objects of a second harvest are kept beside those of the first: `met-later`
+   * gives `data/object/met-later-00.jsonl`. The id does not change with it.
+   */
+  shard?: string;
   images?: ImageIn[];
   /** Media records that the tool makes itself, such as a 3D model: each function gets the id of the object. */
   ownMedia?: ((object: string) => Rec)[];
@@ -124,7 +138,8 @@ export function plain(text: string | undefined): string {
  * fact "date" keeps the text as the source wrote it.
  */
 export function labelDate(text: string | undefined): string {
-  return tidy((text ?? '').replace(/\s+check\s*$/i, '').replace(/\bB\.\s?C\.(?:\s?E\.)?/g, 'BCE').replace(/\bA\.\s?D\.\s?(\d{1,4}(?:\s?[–-]\s?\d{1,4})?)(?!\d)/g, '$1 CE')
+  return tidy((text ?? '').replace(/\s+check\s*$/i, '').replace(/\bB\.\s?C\.(?:\s?E\.)?/g, 'BCE').replace(/\bA\.\s?D\.\s?(\d+(?:st|nd|rd|th)(?:\s?[–-]\s?\d+(?:st|nd|rd|th))?\s(?:century|centuries))/g, '$1 CE')
+    .replace(/\bA\.\s?D\.\s?(\d{1,4}(?:\s?[–-]\s?\d{1,4})?)(?!\d|st|nd|rd|th)/g, '$1 CE')
     .replace(/\bA\.\s?D\./g, 'CE').replace(/(BCE|CE)\.+$/, '$1'));
 }
 
@@ -193,7 +208,8 @@ export function spotText(f: Findspot & { site?: string; sites?: string[] }): str
 export function spotPredicate(type: string | undefined): 'found_at' | 'made_in' | undefined {
   const t = (type ?? '').toLowerCase();
   if (/purchased|acquired|bought|used|associated|depicted|issued/.test(t)) return undefined;
-  if (/made in|country of origin|origin|manufactur|produced|minted|mint\b/.test(t)) return 'made_in';
+  // "Attributed to Egypt, Cairo": a scholar places the making of the thing there, and nobody found it there.
+  if (/made in|country of origin|origin|manufactur|produced|minted|mint\b|attributed/.test(t)) return 'made_in';
   return 'found_at';
 }
 
@@ -304,7 +320,7 @@ export function datesOf(o: ObjIn): { span: Span; refused?: Refused; words: strin
   // "Modern forgery", "Style of late Dynasty 18 but essentially modern": the period words describe a style.
   const doubted = NOT_ANCIENT.test(`${o.period ?? ''} ${o.dynasty ?? ''} ${o.dateText ?? ''}`);
   const words = doubted ? [] : periodChapters(periodText);
-  const { span, refused } = readSpan(o.dateText, o.begin, o.end, o.trustDates ?? 'text');
+  const { span, refused } = o.span ? { span: o.span, refused: undefined } : readSpan(o.dateText, o.begin, o.end, o.trustDates ?? 'text');
   const base = { span, words, doubted, periodText, fact: o.dateText };
   // A start before the common era and an end that the source does not say is in the common era, although every
   // period and dynasty that the museum names ended before 30 BCE: the sign of the end is a slip of the source
@@ -409,6 +425,9 @@ export class ObjectRun {
   private failed: Set<string>;
   private kindLabels: Record<string, string[]>;
   private review: MediaReview;
+  private chosen: Importance;
+  /** The shards of each record, by id. */
+  private shardOf = new Map<string, string>();
   private objects: Rec[] = [];
   private media: Rec[] = [];
   private seen = new Set<string>();
@@ -436,9 +455,10 @@ export class ObjectRun {
     dates: { withStart: 0, withEnd: 0, none: 0, unread: 0, order: 0, future: 0, numbersAgainstText: 0, endAgainstPeriod: 0, ancientOrModern: 0 },
   };
 
-  constructor(def: SourceDef, review: MediaReview = MediaReview.load()) {
+  constructor(def: SourceDef, review: MediaReview = MediaReview.load(), chosen: Importance = Importance.load()) {
     this.def = def;
     this.review = review;
+    this.chosen = chosen;
     // The tool's own records of the last run are left out, so the same ids come out again.
     const own = (r: Rec) => r.prov?.by === def.by;
     this.registry = Registry.load(own, { remember: true });
@@ -652,6 +672,16 @@ export class ObjectRun {
       if (r.names.length === 0) this.bump(this.unlinkedReigns, `[no name read] ${tidy(o.reign)}`);
       if (any) stats.reign.linked++;
     }
+    for (const r of o.rulers ?? []) {
+      if (!this.index.kindOf(r.id)) throw new Error(`${id}: there is no record ${r.id} for its ruler`);
+      if (rel.some((e) => e[0] === 'in_reign_of' && e[1] === r.id)) continue;
+      stats.reign.edges++;
+      rel.push(['in_reign_of', r.id, { s: 0, ...(r.cert ? { cert: r.cert } : {}) }]);
+    }
+    for (const place of o.shows ?? []) {
+      if (!this.index.kindOf(place)) throw new Error(`${id}: there is no record ${place} for what it shows`);
+      rel.push(['depicts', place, { s: 0, by: 'title' }]);
+    }
     let hasSpot = false;
     if (o.spot) {
       const a = resolveFindspot(this.index, o.spot);
@@ -722,6 +752,7 @@ export class ObjectRun {
       const credit = im.credit ?? [holderName, tidy(o.creditLine ?? '').replace(/\s*\n\s*/g, '; ')].filter(Boolean).join(', ');
       const head = nameHead(o.name);
       const alt = head && !label.toLowerCase().includes(head.toLowerCase()) ? `${cap(head)}: ${label}` : label;
+      this.shardOf.set(mid, o.shard ?? def.key);
       this.media.push({
         id: mid, kind: 'image', label: clip(label, 90), desc: clip(alt, 240),
         rel: [['depicts', id, { s: 0 }]],
@@ -752,13 +783,14 @@ export class ObjectRun {
     }
     if (img.length) stats.pictures.objectsWithPicture++;
 
-    const imp: 1 | 2 | 3 = o.highlight ? 1 : img.length && hasSpot ? 2 : 3;
+    const imp = this.chosen.of(id) ?? importanceByRule({ highlight: o.highlight, picture: img.length > 0, spot: hasSpot, minor: o.minor });
     stats.imp[imp] = (stats.imp[imp] ?? 0) + 1;
     stats.kinds[kind] = (stats.kinds[kind] ?? 0) + 1;
     // The words of the source are kept; the fields that only steer the resolver are not.
     const { regionIs: _r, at: _a, eitherOr: _e, ...said } = o.spot ?? {};
     const spot = o.spot ? { ...said, text: spotText(o.spot) } : undefined;
     const x = { ...(o.x ?? {}), ...(spot && spot.text ? { findspot: spot } : {}) };
+    this.shardOf.set(id, o.shard ?? def.key);
     this.objects.push({
       id, kind, label, ...(names.length ? { names } : {}), ...(descFor(told, kindLabel) ? { desc: descFor(told, kindLabel) } : {}),
       ...span, rel, facts,
@@ -783,13 +815,17 @@ export class ObjectRun {
     const twice = sharedEntities(this.objects);
     for (const r of twice) delete r.ext!.wikidata;
     if (twice.length) console.log(`${def.key}: ${twice.length} objects share a Wikidata id with another object of the museum, and none of them keeps it: ${twice.map((r) => r.id).join(', ')}`);
-    writeShards('object', def.key, this.objects);
-    if (this.media.length) writeShards('media', def.key, this.media);
-    else {
+    const lost = this.chosen.unused(def.key);
+    if (lost.length) throw new Error(`${IMPORTANCE_FILE} names ${lost.length} objects that the ${def.key} run did not write: ${lost.join(', ')}`);
+    for (const key of new Set([def.key, ...this.shardOf.values()])) {
+      const mine = (r: Rec) => this.shardOf.get(r.id) === key;
+      writeShards('object', key, this.objects.filter(mine));
+      const media = this.media.filter(mine);
+      if (media.length) { writeShards('media', key, media); continue; }
       // No pictures: no empty shard is left behind.
       const dir = join(DATA, 'media');
       try {
-        for (const f of readdirSync(dir)) if (new RegExp(`^${def.key}-\\d\\d\\.jsonl$`).test(f)) rmSync(join(dir, f));
+        for (const f of readdirSync(dir)) if (new RegExp(`^${key}-\\d\\d\\.jsonl$`).test(f)) rmSync(join(dir, f));
       } catch { /* the folder does not exist yet */ }
     }
     const out = join(WORK, 'objects');

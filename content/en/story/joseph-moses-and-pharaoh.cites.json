@@ -35,6 +35,7 @@
 {"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.558","hash":"c05df1306a3cf5b3","status":"verified","terms":["Semitic"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n557"},
 {"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.561","hash":"08cf0c48bad1dcec","status":"verified","terms":["Canaan"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n560"},
 {"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.561","hash":"3c8a6292426616e8","status":"verified","terms":["Canaan"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n560"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2512","hash":"4e0542f3f3716951","status":"verified","missing":["Genesis","Joseph","Passover","Maqrizi","Cairo","Jews"],"hint":["الفطير","خرجوا من مصر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2511"},
 {"s":"source/quran","loc":"10:75","hash":"61f683e59a0a422a","status":"unverifiable-by-index","leaf":"https://islam.museum/en/words/quran/10/#v75"},
 {"s":"source/quran","loc":"10:90","hash":"157f894c8b5a7b18","status":"unverifiable-by-index","leaf":"https://islam.museum/en/words/quran/10/#v90"},
 {"s":"source/quran","loc":"10:90","hash":"d26cde9bf5730c64","status":"unverifiable-by-index","leaf":"https://islam.museum/en/words/quran/10/#v90"},
@@ -77,6 +78,7 @@
 {"s":"source/quran","loc":"7:120-122","hash":"790f52baa2c2d38e","status":"unverifiable-by-index","leaf":"https://islam.museum/en/words/quran/7/#v120"},
 {"s":"source/quran","loc":"7:130-133","hash":"b8eb846b16947d50","status":"unverifiable-by-index","leaf":"https://islam.museum/en/words/quran/7/#v130"},
 {"s":"source/quran","loc":"7:138","hash":"c2713ac1e6ca6d91","status":"unverifiable-by-index","leaf":"https://islam.museum/en/words/quran/7/#v138"},
+{"s":"source/schmidt-a-self-verifying-chronological-history-of-ancient-egypt-1900","loc":"p.424","hash":"2fbe3a1ef5d0e7b3","status":"verified","terms":["Genesis","Joseph"],"hint":["Genesis, chapter 41","ruler over all"],"offset":0,"leaf":"https://archive.org/details/aselfverifyingc00schmgoog/page/n423"},
 {"s":"source/wikidata","loc":"Q754378","hash":"a0c9de1952432c05","status":"unverifiable-by-index"},
 {"s":"source/wilkinson-manners-and-customs-of-the-ancient-egyptians-1878","loc":"v.1 p.78","hash":"a5bae4cdf8669f50","status":"verified","terms":["Thutmose"],"offset":0,"leaf":"https://archive.org/details/mannerscustomsof01wilk_0/page/n77"}
 ]}

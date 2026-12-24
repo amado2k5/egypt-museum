@@ -238,8 +238,15 @@ function collect(file, key, whole, wordsOf, query, rate, into) {
   return Boolean(file.more);
 }
 
+// A person, an event or a monument of the first rank is chosen by hand (schema/first-rank.json). When its name holds every word of the
+// query as a whole word, it comes before a record that has exactly this name: who types "nasser" looks for the president before the four
+// villages of that name (decision D275). A record of the first rank with exactly this name stays before both: "aswan" is the town, not
+// the dam. The rank of all other records only decides between equal answers.
+const CHOSEN = /^\/(?:person|event|monument)\//;
+const weight = (h) => h.points + (h.imp === 1 && (h.points === 100 || (h.points >= 90 && CHOSEN.test(h.url))) ? 25 : 0);
+
 // The better answer first; of equal answers the better-known record, then the label before another name.
-const order = (a, b) => b.points - a.points || a.imp - b.imp || b.own - a.own || a.label.length - b.label.length
+const order = (a, b) => weight(b) - weight(a) || a.imp - b.imp || b.own - a.own || a.label.length - b.label.length
   || (a.label < b.label ? -1 : a.label > b.label ? 1 : 0) || (a.url < b.url ? -1 : 1);
 
 /** The address of the index file of a key. */

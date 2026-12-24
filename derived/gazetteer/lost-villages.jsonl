@@ -1,0 +1,394 @@
+{"id": "place/abshish", "p": 403, "t": "كفر التلالسه", "units": [{"u": "manufiyya", "w": ["tari-1228"]}]}
+{"id": "place/absuj", "p": 387, "t": "قبالة المغنيه", "units": [{"u": "bahnasawiyya", "w": ["irshad"]}]}
+{"id": "place/abu-al-abbas-markaz-beni-mazar", "p": 347, "t": "صفط عوام", "units": [{"u": "bahnasawiyya", "w": ["tari-1230"]}]}
+{"id": "place/abu-dawud-al-inab", "p": 333, "t": "شبرا بلوق", "units": [{"u": "murtahiyya", "w": ["ibn-mammati", "irshad"]}, {"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}]}
+{"id": "place/abu-dawud-al-inab", "p": 336, "t": "شبرا ملق", "units": [{"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}]}
+{"id": "place/abu-dawud-as-sibakh", "p": 156, "t": "المليص", "units": [{"u": "daqahliyya", "w": ["tuhfa"]}], "now": "حوض شليص"}
+{"id": "place/abu-hammad", "p": 233, "t": "تل الذهب", "units": [{"u": "sharqiyya", "w": ["tuhfa", "irshad"]}], "now": "عزبة هنداوى على"}
+{"id": "place/abu-kebir", "p": 214, "t": "بنى عصر", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "now": "عزبة مصطفى بك على"}
+{"id": "place/abu-mashhour", "p": 47, "t": "أبو المليس", "units": [{"u": "gharbiyya", "w": ["yaqut-mushtarak", "tuhfa"]}], "w": ["ibn-duqmaq-qawanin"]}
+{"id": "place/abu-qaramit", "p": 120, "t": "الطرطيرى", "units": [{"u": "sharqiyya", "w": ["tuhfa", "irshad"]}]}
+{"id": "place/abu-qaramit", "p": 180, "t": "بارد الصرمون", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/abu-qaramit", "p": 489, "t": "منية نعمة", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/abu-rajwan-al-bahari", "p": 426, "t": "كفر مهلهل", "units": [{"u": "jiziyya", "w": ["tari-1228"]}]}
+{"id": "place/abu-zaabal", "p": 127, "t": "العكرشه", "units": [{"u": "dawahi-al-qahira", "w": ["tuhfa"]}, {"u": "qalyubiyya", "w": ["tari-1228"]}]}
+{"id": "place/abu-zaabal", "p": 195, "t": "بركة شرقى العش", "units": [{"u": "dawahi-al-qahira", "w": ["ibn-duqmaq", "tuhfa"]}]}
+{"id": "place/abusir-el-meleq", "p": 313, "t": "ساحل أبو صير قوريدس", "units": [{"u": "bahnasawiyya", "w": ["tuhfa"]}], "now": "حوض الجرف"}
+{"id": "place/abusir-el-meleq", "p": 443, "t": "مجاورة أبو صير", "w": ["table-1897"]}
+{"id": "place/abyouqa-markaz-kom-hamada", "p": 64, "t": "أكانتون", "now": "كوم الحصن"}
+{"id": "place/abyouqa-markaz-kom-hamada", "p": 87, "t": "الحصن", "units": [{"u": "buhayra", "w": ["maqrizi"]}], "w": ["irshad"], "now": "حوض الحصن"}
+{"id": "place/ad-dalatun", "p": 460, "t": "منشاة على بك الجزار", "w": ["table-1880"]}
+{"id": "place/ad-darakisah", "p": 83, "t": "الجنينه المستجده", "units": [{"u": "daqahliyya", "w": ["ibn-duqmaq"]}], "now": "حوض الجنينه"}
+{"id": "place/ad-darakisah", "p": 390, "t": "قرية الظاهرية", "units": [{"u": "daqahliyya", "w": ["tuhfa"]}], "w": ["dalil-1224"], "now": "حوض القرية"}
+{"id": "place/ad-darakisah", "p": 483, "t": "منية رحال", "units": [{"u": "daqahliyya", "w": ["tuhfa"]}], "now": "حوض رحال الشرقى"}
+{"id": "place/ad-daydamun", "p": 148, "t": "المحفر", "units": [{"u": "sharqiyya", "w": ["ibn-mammati", "irshad"]}], "w": ["tuhfa"]}
+{"id": "place/ad-daydamun", "p": 233, "t": "تل الضبع", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/agehour-el-kobra", "p": 185, "t": "بتاين", "units": [{"u": "qalyubiyya", "w": ["mabahij"]}], "now": "عزبة كوم بتين"}
+{"id": "place/agehour-el-kobra", "p": 437, "t": "كوم بتين", "now": "عزبة كومبتين"}
+{"id": "place/ahwa", "p": 437, "t": "كوم بلاده", "now": "عزبة زاره"}
+{"id": "place/akhtab", "p": 283, "t": "دبيده", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "w": ["irshad", "ibn-duqmaq"], "now": "حوض زبيده"}
+{"id": "place/akyad-el-qeblya", "p": 387, "t": "قبر الوايلى", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "w": ["subh"], "now": "عزبة عياد"}
+{"id": "place/al-danabiq", "p": 270, "t": "حصص جميجم", "units": [{"u": "daqahliyya", "w": ["tuhfa"]}], "w": ["irshad"], "now": "حوض الحصص"}
+{"id": "place/al-faddadna", "p": 213, "t": "بنى ختيم", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "now": "عزبة ابراهيم أفندى حليم"}
+{"id": "place/al-fant", "p": 190, "t": "بركة الأسياد", "units": [{"u": "bahnasawiyya", "w": ["tuhfa"]}], "w": ["dalil-1224"]}
+{"id": "place/al-fuqaha-al-bahariya", "p": 500, "t": "نستراوه", "units": [{"u": "nastarawiyya", "w": ["ibn-duqmaq"]}], "w": ["yaqut-mujam", "irshad"]}
+{"id": "place/al-haddadi", "p": 436, "t": "كوم المسك", "units": [{"u": "gharbiyya", "w": ["ibn-mammati", "irshad", "ibn-duqmaq"]}], "now": "كوم المسك"}
+{"id": "place/al-hagarisa", "p": 154, "t": "المعنيه", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "w": ["irshad"], "now": "عزبة محمد بك النجار"}
+{"id": "place/al-hagarisa", "p": 453, "t": "معنيه", "units": [{"u": "sharqiyya", "w": ["irshad", "tuhfa"]}], "now": "عزبة محمد بك النجار"}
+{"id": "place/al-hawaber", "p": 171, "t": "أم طوق", "units": [{"u": "sharqiyya", "w": ["ibn-duqmaq-qawanin"]}], "now": "حوض أم طوق"}
+{"id": "place/al-kaabi-al-gadida", "p": 340, "t": "شلاله", "units": [{"u": "fayyumiyya", "w": ["tuhfa"]}], "w": ["fayyum"], "now": "حوض شلاله"}
+{"id": "place/al-khawaled-markaz-itay-el-barud", "p": 163, "t": "النقيدى التراز", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "حوض النقيدى"}
+{"id": "place/al-mahdiya", "p": 128, "t": "العورا", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "كوم العورا"}
+{"id": "place/al-manshaa", "p": 50, "t": "أبو هدرى", "now": "مقام الشيخ أبو الهدر"}
+{"id": "place/al-mansouriya-markaz-imbaba", "p": 129, "t": "الغائله وظهر البلاط", "units": [{"u": "jiziyya", "w": ["tuhfa"]}]}
+{"id": "place/al-mawatin", "p": 366, "t": "عزبة الخولا", "units": [{"u": "jirja", "w": ["tari-1231"]}]}
+{"id": "place/al-metania", "p": 253, "t": "جزيرة باطن جبرا", "units": [{"u": "jiziyya", "w": ["tuhfa"]}], "now": "حوض الجزيرة القديمة"}
+{"id": "place/al-minya-markaz-itsa", "p": 297, "t": "دهمشا", "units": [{"u": "fayyumiyya", "w": ["tuhfa"]}]}
+{"id": "place/al-minya-markaz-itsa", "p": 394, "t": "قمنا بجوش", "w": ["fayyum", "mabahij"]}
+{"id": "place/al-nabira", "p": 370, "t": "عزبة حسن بك فتحى", "w": ["table-1880"]}
+{"id": "place/al-nakhla-al-bahariya", "p": 377, "t": "عزبة مظلوم افندى", "w": ["table-1880"]}
+{"id": "place/al-namrout", "p": 148, "t": "المحروقه", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/al-nashw-al-bahari", "p": 337, "t": "شديا", "now": "تل النشو"}
+{"id": "place/al-nuweira", "p": 500, "t": "نزلة على افندى كساب", "w": ["tari-1278", "table-1880"]}
+{"id": "place/al-qabab-al-kubra", "p": 123, "t": "الظاهريه المستجده", "w": ["tuhfa"], "now": "حوض الضهريه"}
+{"id": "place/al-qaramous", "p": 458, "t": "منشاة النصارى", "w": ["tari-1272"]}
+{"id": "place/al-qardah", "p": 167, "t": "أم الديس", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "w": ["ibn-duqmaq"], "now": "حوض الديسه"}
+{"id": "place/al-qatawiya", "p": 341, "t": "شمنديم", "units": [{"u": "sharqiyya", "w": ["mabahij"]}], "w": ["irshad", "tuhfa", "ibn-duqmaq", "tari-1228"], "now": "عزبة تل شمنديل"}
+{"id": "place/al-raqqa-al-gharbiya", "p": 74, "t": "البندقى", "w": ["tuhfa", "taj"]}
+{"id": "place/al-rawda-markaz-faqous", "p": 279, "t": "خربة القطف", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/al-raydaniya", "p": 269, "t": "حصة كحيل", "units": [{"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}], "now": "حوض الحصة"}
+{"id": "place/al-roubyat", "p": 211, "t": "بنديق", "units": [{"u": "fayyumiyya", "w": ["fayyum"]}], "now": "عزبة بطران اسماعيل"}
+{"id": "place/al-sadiyyin", "p": 71, "t": "البستان", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/al-safayna", "p": 101, "t": "الديرين", "units": [{"u": "qalyubiyya", "w": ["tari-1228"]}]}
+{"id": "place/al-samana", "p": 61, "t": "أشكر", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/al-shaboul", "p": 493, "t": "نبلوهه", "units": [{"u": "abwaniyya", "w": ["ibn-mammati", "irshad"]}], "w": ["idrisi"], "now": "حوض نبليه"}
+{"id": "place/al-sharani", "p": 128, "t": "العميش", "units": [{"u": "qusiyya", "w": ["tari-1231"]}]}
+{"id": "place/al-sharani", "p": 135, "t": "القرعه"}
+{"id": "place/al-sharika", "p": 155, "t": "المغطس", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "now": "عزبة السيدة دميانه"}
+{"id": "place/al-sharqaya", "p": 421, "t": "كفر عربان الفوايد", "w": ["table-1880"]}
+{"id": "place/al-sunbat", "p": 104, "t": "الروبيون", "units": [{"u": "fayyumiyya", "w": ["tuhfa"]}], "w": ["fayyum", "dalil-1224"], "now": "عزبة الأوقاف"}
+{"id": "place/al-zarabi-markaz-abu-tig", "p": 112, "t": "السقيريه", "w": ["maqrizi"], "now": "حوض السقريه"}
+{"id": "place/al-zawamil", "p": 225, "t": "بئر البيضا", "w": ["subh"]}
+{"id": "place/alshaykhia", "p": 207, "t": "بقطر", "w": ["yaqut-mujam"], "now": "نجع البارود"}
+{"id": "place/amrit", "p": 477, "t": "منية القط", "units": [{"u": "sharqiyya", "w": ["tari-1228"]}], "w": ["tuhfa"]}
+{"id": "place/amyout", "p": 433, "t": "كوم إقريط"}
+{"id": "place/amyout", "p": 468, "t": "منية أقريطه", "units": [{"u": "gharbiyya", "w": ["tuhfa", "tari-1228"]}]}
+{"id": "place/arymoun", "p": 50, "t": "أبيره والسخاويه", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "w": ["irshad"]}
+{"id": "place/arymoun", "p": 110, "t": "السخاويه", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "now": "حوض السخاويه"}
+{"id": "place/asyut", "p": 443, "t": "مادو"}
+{"id": "place/atfih", "p": 278, "t": "خترب", "units": [{"u": "itfihiyya", "w": ["tuhfa"]}], "w": ["yaqut-mujam"]}
+{"id": "place/atsa", "p": 117, "t": "الشيخ مدين", "units": [{"u": "ashmunayn", "w": ["tari-1230"]}], "now": "حوض مدين"}
+{"id": "place/awlad-ismail", "p": 66, "t": "الأخيضر", "w": ["tari-1231"]}
+{"id": "place/awsim", "p": 85, "t": "الحدادى", "units": [{"u": "jiziyya", "w": ["tuhfa"]}]}
+{"id": "place/awsim", "p": 455, "t": "ملقة الأقصاب", "units": [{"u": "jiziyya", "w": ["tuhfa"]}]}
+{"id": "place/badsa", "p": 244, "t": "جزائر بدسا", "units": [{"u": "jiziyya", "w": ["tuhfa"]}], "now": "حوض الابليز"}
+{"id": "place/bahout", "p": 269, "t": "حصة مهدى", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/bahout", "p": 304, "t": "ديمى", "units": [{"u": "gharbiyya", "w": ["tuhfa", "waqf-911", "tari-1228"]}], "w": ["yaqut-mushtarak"], "now": "عزبة ديما"}
+{"id": "place/banha", "p": 440, "t": "كياد بنها", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "now": "حوض بتمده"}
+{"id": "place/bani-ahmed-markaz-minya", "p": 212, "t": "بنشها", "w": ["ibn-duqmaq", "tuhfa"], "now": "حوض بنشها"}
+{"id": "place/bani-el-hakam", "p": 356, "t": "طهمايه", "units": [{"u": "bahnasawiyya", "w": ["tuhfa"]}], "w": ["irshad"]}
+{"id": "place/bani-khaled", "p": 455, "t": "ملبسانه", "units": [{"u": "bahnasawiyya", "w": ["irshad"]}]}
+{"id": "place/bani-obeid", "p": 213, "t": "بنى داود", "w": ["waqf-911", "dalil-1224"]}
+{"id": "place/bani-sarid", "p": 93, "t": "الختاعنه"}
+{"id": "place/bani-sarid", "p": 216, "t": "بنى يوسف", "units": [{"u": "sharqiyya", "w": ["tari-1228"]}]}
+{"id": "place/bani-sulaiman", "p": 159, "t": "المهل", "w": ["irshad", "mabahij"], "now": "حوض مهل"}
+{"id": "place/banoub", "p": 455, "t": "ملال وهى بلال", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "now": "حوض بلاله"}
+{"id": "place/baqlula", "p": 227, "t": "بيسوس", "units": [{"u": "gharbiyya", "w": ["irshad", "tuhfa"]}]}
+{"id": "place/baqlula", "p": 289, "t": "دكرو", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "now": "حوض دكروه"}
+{"id": "place/bardala", "p": 228, "t": "بيلامه", "units": [{"u": "buhayra", "w": ["ibn-mammati"]}], "w": ["irshad"], "now": "عزبة السعرانه"}
+{"id": "place/bardnouha", "p": 352, "t": "طرفيانه", "units": [{"u": "bahnasawiyya", "w": ["irshad"]}], "w": ["tuhfa", "tari-1230"]}
+{"id": "place/bardnouha", "p": 401, "t": "كفر أبو موسى", "units": [{"u": "bahnasawiyya", "w": ["tari-1230"]}]}
+{"id": "place/bardnouha", "p": 461, "t": "منشاة مختار", "w": ["tari-1275"]}
+{"id": "place/bardnouha", "p": 466, "t": "منيل بنى حبيب", "units": [{"u": "bahnasawiyya", "w": ["tuhfa", "tari-1230"]}]}
+{"id": "place/barmbal-el-gedida", "p": 96, "t": "الخلف", "units": [{"u": "daqahliyya", "w": ["tuhfa"]}], "now": "حوض الخلف"}
+{"id": "place/barqin", "p": 181, "t": "بارد برقين", "units": [{"u": "sharqiyya", "w": ["irshad"]}]}
+{"id": "place/basandila", "p": 47, "t": "أبو دويب", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/basandila", "p": 76, "t": "البيطون", "units": [{"u": "gharbiyya", "w": ["tuhfa", "mabahij"]}], "now": "عزبة الطاحونه"}
+{"id": "place/basandila", "p": 158, "t": "المنشيه الكبرى", "units": [{"u": "gharbiyya", "w": ["ibn-mammati", "irshad", "tuhfa", "ibn-duqmaq"]}], "w": ["mabahij"], "now": "حوض المنشيه"}
+{"id": "place/basandila", "p": 203, "t": "بشكاليس", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "w": ["waqf-841"], "now": "تل بشكاليس"}
+{"id": "place/basandila", "p": 285, "t": "دخنوقه", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/batoris", "p": 77, "t": "التميميات", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "عزبة إيلى أجيون"}
+{"id": "place/batra", "p": 266, "t": "حصة بطره", "w": ["taj"], "now": "حوض الحصة"}
+{"id": "place/beni-ebeid", "p": 77, "t": "التل الأخضر", "units": [{"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}]}
+{"id": "place/beni-ebeid", "p": 102, "t": "الربيطه", "units": [{"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}], "now": "حوض الهيش"}
+{"id": "place/beni-ebeid", "p": 265, "t": "حصة أولاد سويد", "units": [{"u": "daqahliyya", "w": ["tuhfa"]}], "now": "حوض الحصة"}
+{"id": "place/beni-ebeid", "p": 343, "t": "شنوده", "units": [{"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}], "now": "عزبة أحمد بك غانم"}
+{"id": "place/beni-ebeid", "p": 351, "t": "طراز شنوده", "units": [{"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}]}
+{"id": "place/biban", "p": 167, "t": "أم البيض", "units": [{"u": "hawf-ramsis", "w": ["irshad"]}]}
+{"id": "place/birket-ghattas", "p": 370, "t": "عزبة خليقه عوض", "w": ["table-1880"]}
+{"id": "place/bisintaway", "p": 320, "t": "سفط كرداسه", "units": [{"u": "buhayra", "w": ["irshad", "yaqut-mushtarak", "tuhfa"]}], "w": ["maqrizi", "waqf-922"]}
+{"id": "place/bisintaway", "p": 367, "t": "عزبة العطف", "w": ["table-1880"]}
+{"id": "place/bisintaway", "p": 374, "t": "عزبة على شرف الدين", "w": ["table-1880", "table-1897"]}
+{"id": "place/bisintaway", "p": 374, "t": "عزبة على قبودان", "w": ["table-1880"]}
+{"id": "place/biyala", "p": 343, "t": "شواده", "units": [{"u": "gharbiyya", "w": ["tuhfa", "ibn-duqmaq"]}], "now": "حوض شواده"}
+{"id": "place/biyala", "p": 412, "t": "كفر المنيه", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "now": "حوض فرحات شواده"}
+{"id": "place/borg-nour-el-homs", "p": 130, "t": "الغشماسه", "units": [{"u": "daqahliyya-murtahiyya", "w": ["ibn-duqmaq-qawanin"]}, {"u": "murtahiyya", "w": ["ibn-mammati", "irshad"]}, {"u": "daqahliyya", "w": ["muqataat-1079", "tari-1228"]}], "w": ["tuhfa"], "now": "حوض الغشماسه"}
+{"id": "place/boulaq-el-dakrour", "p": 314, "t": "ساقية خواجا", "units": [{"u": "jiziyya", "w": ["tuhfa"]}]}
+{"id": "place/bulqaynah", "p": 91, "t": "الحوض المعروف بمنية حماقه", "w": ["irshad"]}
+{"id": "place/dahshur", "p": 147, "t": "المجرد والملقى", "units": [{"u": "jiziyya", "w": ["tuhfa"]}], "now": "حوض المجرد"}
+{"id": "place/dakhmis", "p": 334, "t": "شبرا زيتون", "units": [{"u": "gharbiyya", "w": ["yaqut-mushtarak", "tuhfa"]}], "w": ["irshad"]}
+{"id": "place/dakhmis", "p": 354, "t": "طمريس", "units": [{"u": "gharbiyya", "w": ["tuhfa", "irshad"]}], "now": "عزبة مصطفى بك درويش"}
+{"id": "place/damat", "p": 147, "t": "المبلات", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/damlou", "p": 406, "t": "كفر السعدنى", "units": [{"u": "gharbiyya", "w": ["tari-1228"]}]}
+{"id": "place/damrou-khammara", "p": 109, "t": "السالمين", "units": [{"u": "gharbiyya", "w": ["tuhfa", "dalil-1224", "tari-1228"]}], "w": ["irshad", "ibn-duqmaq"]}
+{"id": "place/dangaway", "p": 197, "t": "برنوب", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "w": ["taj"], "now": "عزبة رمزى بك استينو"}
+{"id": "place/dangaway", "p": 264, "t": "حصة الجميع", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "w": ["irshad"], "now": "حوض الحصة"}
+{"id": "place/dangaway", "p": 463, "t": "منشية فرج", "units": [{"u": "danjawiyya", "w": ["irshad", "mushtarak-irshad"]}], "w": ["ibn-mammati"], "now": "حوض المنشيه"}
+{"id": "place/daqouf", "p": 432, "t": "كوم أبوبلو", "units": [{"u": "bahnasawiyya", "w": ["irshad", "tuhfa", "dalil-1224"]}], "w": ["ibn-mammati"], "now": "عزبة شاكر"}
+{"id": "place/darshaba", "p": 448, "t": "محلة ماريه", "units": [{"u": "buhayra", "w": ["irshad", "tuhfa"]}], "now": "عزبة ماريه"}
+{"id": "place/darwa-markaz-ashmoun", "p": 141, "t": "القناطر الخيريه", "w": ["tari-1228"]}
+{"id": "place/dasounis-al-halfaya", "p": 365, "t": "عزبة الخواجه صقر", "w": ["table-1880"]}
+{"id": "place/dasounis-amdinar", "p": 47, "t": "أبو دينار", "w": ["maqrizi", "taj"]}
+{"id": "place/deir-amis", "p": 113, "t": "السنطه", "units": [{"u": "buhayra", "w": ["maqrizi", "tari-1228"]}], "now": "عزبة السنطه"}
+{"id": "place/deirout", "p": 271, "t": "حلق الجمل"}
+{"id": "place/dekernes", "p": 286, "t": "دساله", "w": ["ibn-duqmaq"]}
+{"id": "place/desouk", "p": 296, "t": "دنطو", "units": [{"u": "gharbiyya", "w": ["tari-1228", "tuhfa"]}]}
+{"id": "place/dust-al-ashraf", "p": 236, "t": "تلبانه الأبراج", "w": ["yaqut-mushtarak", "maqrizi", "irshad"], "now": "عزبة سيدى سراج"}
+{"id": "place/dust-al-ashraf", "p": 418, "t": "كفر سراج", "now": "عزبة سيدى سراج"}
+{"id": "place/el-adayma", "p": 386, "t": "قاو", "units": [{"u": "qusiyya", "w": ["irshad"]}]}
+{"id": "place/el-agouzin", "p": 434, "t": "كوم الرمل", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/el-ahmadeya-markaz-sherbin", "p": 185, "t": "بتانه", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "w": ["mabahij", "ibn-duqmaq"]}
+{"id": "place/el-ahmadeya-markaz-sherbin", "p": 286, "t": "دروى الكبرى", "units": [{"u": "danjawiyya", "w": ["irshad"]}, {"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/el-akhywa", "p": 55, "t": "أراضى الجميمى", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "now": "تل الجميمه"}
+{"id": "place/el-akhywa", "p": 187, "t": "بدو", "units": [{"u": "sharqiyya", "w": ["irshad"]}], "w": ["tuhfa"], "now": "حوض بدو"}
+{"id": "place/el-alamiya", "p": 357, "t": "طوخ أبشان", "units": [{"u": "gharbiyya", "w": ["irshad", "tuhfa"]}], "w": ["yaqut-mushtarak"], "now": "تل طوخ"}
+{"id": "place/el-alaqma", "p": 263, "t": "حدارجه", "w": ["irshad"]}
+{"id": "place/el-ashmouneen", "p": 151, "t": "المرج الشرقى", "units": [{"u": "ashmunayn", "w": ["tuhfa"]}]}
+{"id": "place/el-attara", "p": 130, "t": "الغريراء", "units": [{"u": "sharqiyya", "w": ["ibn-mammati", "irshad"]}], "w": ["yaqut-mujam"]}
+{"id": "place/el-atwy", "p": 50, "t": "أبوان", "units": [{"u": "abwaniyya", "w": ["ibn-duqmaq"]}], "w": ["yaqut-mujam", "irshad"], "now": "تل النجارين"}
+{"id": "place/el-awsat-samhoud", "p": 510, "t": "هتيم", "units": [{"u": "qusiyya", "w": ["tari-1231"]}]}
+{"id": "place/el-azazy", "p": 156, "t": "الملقطه", "units": [{"u": "sharqiyya", "w": ["irshad"]}], "w": ["taj"]}
+{"id": "place/el-aziziya", "p": 453, "t": "معن", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "now": "تل الجارود"}
+{"id": "place/el-bahoufrik", "p": 486, "t": "منية فوريك", "units": [{"u": "murtahiyya", "w": ["irshad"]}, {"u": "daqahliyya-murtahiyya", "w": ["tuhfa", "ibn-duqmaq"]}], "now": "عزبة عبد اللطيف افندى كامل"}
+{"id": "place/el-bakatoush", "p": 149, "t": "المحيللات", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "w": ["ibn-duqmaq-qawanin"], "now": "عزبة كوم بلبده"}
+{"id": "place/el-bakhanees", "p": 402, "t": "كفر البيضه", "units": [{"u": "gharbiyya", "w": ["tari-1228"]}]}
+{"id": "place/el-baqliya", "p": 399, "t": "كفر أبو الشوارب", "w": ["table-1880"]}
+{"id": "place/el-barnougi", "p": 46, "t": "أبو الأرانب", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "عزبة كوم الأرانب"}
+{"id": "place/el-barnougi", "p": 46, "t": "أبو الغزلان البحريه", "now": "عزبة تل أم الغزلان"}
+{"id": "place/el-barnougi", "p": 46, "t": "أبو الغزلان القبليه", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "عزبة تل أم الغزلان"}
+{"id": "place/el-bayhou", "p": 162, "t": "النخله", "units": [{"u": "bahnasawiyya", "w": ["tuhfa"]}], "w": ["mabahij"]}
+{"id": "place/el-beida-markaz-kafr-el-dawwar", "p": 366, "t": "عزبة الشيخ سليمان باشا", "w": ["table-1880"]}
+{"id": "place/el-gaafariya", "p": 276, "t": "حوض تعلب", "units": [{"u": "sharqiyya", "w": ["yaqut-mushtarak", "irshad"]}], "now": "حوض الرملية"}
+{"id": "place/el-gamaliya-markaz-qus", "p": 378, "t": "عصارة يوسف", "units": [{"u": "qusiyya", "w": ["tari-1231"]}]}
+{"id": "place/el-gawsaq", "p": 94, "t": "الخرشيه", "units": [{"u": "sharqiyya", "w": ["ibn-mammati", "irshad"]}], "w": ["tuhfa"], "now": "حوض خراشيه الجبانه"}
+{"id": "place/el-ghaba-markaz-itsa", "p": 167, "t": "أم السباع", "units": [{"u": "fayyumiyya", "w": ["tuhfa"]}], "now": "عزبة واصف غالى باشا"}
+{"id": "place/el-ghaba-markaz-itsa", "p": 203, "t": "بشطا", "w": ["tuhfa"]}
+{"id": "place/el-ghawaben", "p": 475, "t": "منية العز", "units": [{"u": "daqahliyya", "w": ["irshad"]}], "w": ["tuhfa", "dalil-1224"], "now": "تل أبو النور"}
+{"id": "place/el-gineina", "p": 445, "t": "محال", "now": "حوض محال"}
+{"id": "place/el-gineina", "p": 488, "t": "منية مرجا محال", "units": [{"u": "sharqiyya", "w": ["ibn-duqmaq-qawanin"]}, {"u": "daqahliyya", "w": ["tari-1228"]}], "w": ["tuhfa"]}
+{"id": "place/el-hadiqa", "p": 66, "t": "الأسداريه", "w": ["tari-1231"]}
+{"id": "place/el-hadqa", "p": 294, "t": "دموشيه", "units": [{"u": "fayyumiyya", "w": ["tuhfa"]}], "w": ["fayyum", "yaqut-mushtarak", "irshad"]}
+{"id": "place/el-hagar-el-mahrouq", "p": 439, "t": "كوم عز الملك", "w": ["irshad"], "now": "كوم العز"}
+{"id": "place/el-haggagiya", "p": 95, "t": "الخطاره الكبرى", "w": ["tari-1228"]}
+{"id": "place/el-hamra", "p": 507, "t": "نويش قليب", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "now": "عزبة نويش"}
+{"id": "place/el-hawarta", "p": 497, "t": "نزلة الحوارته", "w": ["table-1880"]}
+{"id": "place/el-karyun", "p": 365, "t": "عزبة الخواجه بابولانى", "w": ["tari-1273"]}
+{"id": "place/el-kharanqa", "p": 222, "t": "بوقلته"}
+{"id": "place/el-kharanqa", "p": 494, "t": "نجع رجب", "units": [{"u": "qusiyya", "w": ["tari-1231"]}]}
+{"id": "place/el-khashashna", "p": 478, "t": "منية بجانه", "units": [{"u": "daqahliyya", "w": ["tuhfa"]}], "w": ["ibn-duqmaq", "irshad", "tari-1230"], "now": "عزبة حسين عبد الرحمن"}
+{"id": "place/el-koum-el-akhdar-qism-umraniyya", "p": 75, "t": "البوهات", "w": ["tuhfa", "taj"], "now": "عزبة أولاد محمد صالح البطران"}
+{"id": "place/el-koum-el-akhdar-qism-umraniyya", "p": 464, "t": "منى البوهات", "units": [{"u": "jiziyya", "w": ["irshad"]}], "w": ["tuhfa"], "now": "عزبة أولاد محمد صالح البطران"}
+{"id": "place/el-koum-el-tawil", "p": 43, "t": "أبخات", "w": ["tuhfa"]}
+{"id": "place/el-koum-el-tawil", "p": 46, "t": "أبو الحلوف", "w": ["yaqut-mushtarak", "tuhfa"]}
+{"id": "place/el-koum-el-tawil", "p": 434, "t": "كوم الراقوبه", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "now": "عزبة كوم الحجنه الكبيرة"}
+{"id": "place/el-koum-el-tawil", "p": 437, "t": "كوم بخات", "units": [{"u": "gharbiyya", "w": ["ibn-mammati", "yaqut-mushtarak", "irshad", "tuhfa"]}]}
+{"id": "place/el-kurdi", "p": 365, "t": "عزبة الحاج بخيت الترجمان", "w": ["tari-1273"]}
+{"id": "place/el-magabra", "p": 516, "t": "وقف على بك", "units": [{"u": "jirja", "w": ["tari-1231"]}]}
+{"id": "place/el-mahalla-el-kubra", "p": 156, "t": "المنتصريه", "units": [{"u": "gharbiyya", "w": ["irshad", "tuhfa", "tari-1228"]}]}
+{"id": "place/el-makhzan", "p": 67, "t": "الأمشوطى"}
+{"id": "place/el-makhzan", "p": 149, "t": "المداود", "units": [{"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}], "now": "حوض المداود"}
+{"id": "place/el-marsa", "p": 123, "t": "العجميه", "units": [{"u": "daqahliyya", "w": ["tari-1228"]}]}
+{"id": "place/el-matahara-el-bahariya", "p": 270, "t": "حفن", "w": ["yaqut-mujam"]}
+{"id": "place/el-monagat-el-kobra", "p": 171, "t": "أم عفن", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/el-omdan", "p": 44, "t": "أبشو", "units": [{"u": "busiriyya", "w": ["irshad"]}], "w": ["dalil-1224"], "now": "حوض الأبشاوى"}
+{"id": "place/el-omdan", "p": 205, "t": "بشو", "units": [{"u": "gharbiyya", "w": ["irshad", "dalil-1224"]}], "w": ["tuhfa"], "now": "حوض الأبشاوى"}
+{"id": "place/el-qanayat", "p": 235, "t": "تل عزون", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "now": "حوض عزون"}
+{"id": "place/el-salahat", "p": 317, "t": "سرنا والفراسين", "units": [{"u": "daqahliyya", "w": ["tuhfa"]}], "w": ["irshad", "ibn-duqmaq", "taj"], "now": "تل عزيزه"}
+{"id": "place/el-salheya", "p": 50, "t": "أبو نبيذ", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/el-sheikh-abadah", "p": 173, "t": "أنصنا", "units": [{"u": "ashmunayn", "w": ["tuhfa"]}], "w": ["khitat", "yaqut-mujam", "tari-1230"]}
+{"id": "place/el-sheikh-fadl", "p": 499, "t": "نزلة صالح", "w": ["table-1880"]}
+{"id": "place/el-shoubak-el-gharbi", "p": 162, "t": "النخله", "units": [{"u": "jiziyya", "w": ["tuhfa"]}], "now": "حوض أرض النخله"}
+{"id": "place/el-shoun", "p": 63, "t": "إقريط الخراب", "units": [{"u": "gharbiyya", "w": ["irshad", "tuhfa"]}], "now": "حوض إقريط"}
+{"id": "place/el-tawilah-markaz-faqous", "p": 384, "t": "فطيره", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "now": "عزبة محمد عبد المعبود"}
+{"id": "place/el-waraq", "p": 228, "t": "بينكو", "units": [{"u": "gharbiyya", "w": ["tuhfa", "ibn-duqmaq"]}]}
+{"id": "place/el-wazireya", "p": 93, "t": "الخالديه", "units": [{"u": "gharbiyya", "w": ["irshad"]}], "now": "كوم الخوالد"}
+{"id": "place/ezab-al-khalig", "p": 53, "t": "أجنو", "w": ["maqrizi", "taj", "khitat"], "now": "كوم مشعل"}
+{"id": "place/ezbet-qalmashat", "p": 62, "t": "إطفيح شلا", "units": [{"u": "fayyumiyya", "w": ["tuhfa"]}], "w": ["fayyum", "mushtarak-irshad"], "now": "كوم إطفيح"}
+{"id": "place/ezbet-qalmashat", "p": 458, "t": "منشاة الشيخ أبو عبد الله القحافى", "units": [{"u": "fayyumiyya", "w": ["tari-1230"]}], "w": ["fayyum"]}
+{"id": "place/faiyum", "p": 314, "t": "ساقية القمص", "units": [{"u": "fayyumiyya", "w": ["tuhfa", "fayyum"]}], "now": "عزبة العقرب"}
+{"id": "place/fau-qibli", "p": 495, "t": "نجوع فاو قبلى", "units": [{"u": "qusiyya", "w": ["tari-1231"]}]}
+{"id": "place/gardou", "p": 297, "t": "دنفارة جردو", "units": [{"u": "fayyumiyya", "w": ["fayyum", "tuhfa"]}]}
+{"id": "place/gedida-el-hala", "p": 163, "t": "الهاله", "units": [{"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}, {"u": "daqahliyya", "w": ["dalil-1224"]}]}
+{"id": "place/gereis", "p": 499, "t": "نزلة عثمان", "w": ["table-1880"]}
+{"id": "place/geziret-nakla", "p": 462, "t": "منشية أولاد سعيد", "w": ["table-1880"]}
+{"id": "place/ghammazet-el-kubra", "p": 181, "t": "باطن البانياسى", "units": [{"u": "itfihiyya", "w": ["tuhfa"]}]}
+{"id": "place/ghiyadet-el-sharqiya", "p": 399, "t": "كفر أبو النور", "units": [{"u": "bahnasawiyya", "w": ["tari-1230"]}]}
+{"id": "place/harara", "p": 433, "t": "كوم البقر", "w": ["irshad"], "now": "كوم البقر"}
+{"id": "place/hour", "p": 412, "t": "كفر النجارين", "units": [{"u": "ashmunayn", "w": ["tari-1230"]}]}
+{"id": "place/ibya-al-hamra", "p": 363, "t": "عزبة ابراهيم افندى وهبى", "w": ["table-1880"]}
+{"id": "place/ibya-al-hamra", "p": 387, "t": "قبر الخادم", "now": "حوض قبر الخادم"}
+{"id": "place/ibya-al-hamra", "p": 388, "t": "قراطس", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "w": ["ibn-mammati"], "now": "كوم قرطاس"}
+{"id": "place/ihnasya-al-madinah", "p": 76, "t": "البيضا"}
+{"id": "place/ismania", "p": 149, "t": "المحيللات", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "حوض المحلات الطويلة"}
+{"id": "place/jawada", "p": 209, "t": "بلطيه", "units": [{"u": "bahnasawiyya", "w": ["tuhfa"]}], "w": ["tari-1230"], "now": "حوض بلطيه"}
+{"id": "place/kafr-abu-gabal", "p": 346, "t": "صباب", "units": [{"u": "sharqiyya", "w": ["irshad", "ibn-duqmaq-qawanin"]}], "now": "كفر أولاد وافى"}
+{"id": "place/kafr-al-sheikh-makhlouf", "p": 88, "t": "الحكر", "units": [{"u": "buhayra", "w": ["tari-1228"]}], "now": "عزبة الحكر"}
+{"id": "place/kafr-azzam", "p": 394, "t": "قنان بنى مالك", "units": [{"u": "sharqiyya", "w": ["irshad", "tuhfa"]}]}
+{"id": "place/kafr-boulin", "p": 76, "t": "البيضا", "units": [{"u": "hawf-ramsis", "w": ["yaqut-mujam", "irshad"]}], "now": "عزبة عبد الله بك مهنا"}
+{"id": "place/kafr-el-dabbousy", "p": 462, "t": "منشية الكركندى", "units": [{"u": "danjawiyya", "w": ["irshad"]}], "now": "حوض المنشية"}
+{"id": "place/kafr-el-hamrawy", "p": 408, "t": "كفر الشيخ خليل", "units": [{"u": "gharbiyya", "w": ["tari-1228"]}]}
+{"id": "place/kafr-el-saby", "p": 108, "t": "السابى", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "كوم السابى"}
+{"id": "place/kafr-el-sanabsa", "p": 197, "t": "برموده", "units": [{"u": "manufiyya", "w": ["tari-1228"]}]}
+{"id": "place/kafr-el-tera-el-qadim", "p": 90, "t": "الحموديه", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/kafr-el-tera-el-qadim", "p": 342, "t": "شنشا", "units": [{"u": "gharbiyya", "w": ["irshad", "tuhfa", "ibn-duqmaq"]}], "now": "عزبة الرواجح"}
+{"id": "place/kafr-essam", "p": 414, "t": "كفر بطرويش", "units": [{"u": "gharbiyya", "w": ["ibn-mammati", "irshad"]}], "now": "حوض البطرويش"}
+{"id": "place/kafr-fazara", "p": 451, "t": "مردينه", "now": "عزبة الشيخ منجود"}
+{"id": "place/kafr-hegazi", "p": 87, "t": "الحصص", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "now": "حوض الحصص"}
+{"id": "place/kafr-hussein", "p": 436, "t": "كوم الهوى", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "w": ["taj"], "now": "حوض شرك الهوى"}
+{"id": "place/kafr-kala-el-bab", "p": 430, "t": "كلا الباب", "units": [{"u": "jazirat-qusaniyya", "w": ["irshad"]}, {"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/kafr-khodeir", "p": 371, "t": "عزبة خورشيد أغا قاميش", "w": ["table-1880"]}
+{"id": "place/kafr-saqr", "p": 410, "t": "كفر القليطى", "units": [{"u": "sharqiyya", "w": ["tari-1228"]}]}
+{"id": "place/katamet-el-ghaba", "p": 129, "t": "الغابه", "units": [{"u": "gharbiyya", "w": ["tuhfa", "tari-1228"]}]}
+{"id": "place/keiman-el-mataana", "p": 79, "t": "الجبلين", "units": [{"u": "qusiyya", "w": ["irshad"]}]}
+{"id": "place/keiman-el-mataana", "p": 184, "t": "ببويه"}
+{"id": "place/kofour-amer-w-radwan", "p": 94, "t": "الخريطه", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "now": "كفر الشيخ عامر"}
+{"id": "place/koum-ashfin", "p": 467, "t": "منيل شاور", "units": [{"u": "dawahi-al-qahira", "w": ["tuhfa"]}], "now": "عزبة محمد أفندى المسلمانى"}
+{"id": "place/koum-beni-miras", "p": 487, "t": "منية قطران", "units": [{"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}, {"u": "daqahliyya", "w": ["tari-1228"]}]}
+{"id": "place/laqana", "p": 151, "t": "المرج", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "عزبة عباس باشا يكن البحرية"}
+{"id": "place/madinet-el-delengat", "p": 392, "t": "قلاوة افريم", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "كوم قرين"}
+{"id": "place/madinet-el-senbellawein", "p": 90, "t": "الحمراء", "units": [{"u": "sharqiyya", "w": ["yaqut-mujam"]}, {"u": "daqahliyya-murtahiyya", "w": ["tuhfa", "ibn-duqmaq"]}], "now": "عزبة الحمره"}
+{"id": "place/maghanin", "p": 234, "t": "تل العظام", "w": ["irshad", "taj"]}
+{"id": "place/mahallat-bashar", "p": 342, "t": "شنشير", "units": [{"u": "buhayra", "w": ["tuhfa", "tari-1228"]}], "w": ["dalil-1224"]}
+{"id": "place/mahallat-damana", "p": 146, "t": "اللؤلؤه", "units": [{"u": "daqahliyya", "w": ["tuhfa"]}], "w": ["tari-1230"], "now": "عزبة أحمد مظلوم باشا"}
+{"id": "place/mahallat-damana", "p": 442, "t": "لوليه"}
+{"id": "place/mahallat-damana", "p": 451, "t": "مرجانه", "units": [{"u": "daqahliyya", "w": ["tuhfa", "tari-1230"]}], "now": "حوض مرجان"}
+{"id": "place/mahallat-diay", "p": 288, "t": "دقروه", "units": [{"u": "gharbiyya", "w": ["tari-1228"]}], "now": "حوض دقره"}
+{"id": "place/mahallat-el-qasab", "p": 49, "t": "أبو غراره", "units": [{"u": "gharbiyya", "w": ["tari-1228"]}]}
+{"id": "place/mahallat-el-qasab", "p": 190, "t": "بركة إبراهيم", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "w": ["taj"]}
+{"id": "place/mahallat-malek", "p": 86, "t": "الحسنيه", "units": [{"u": "gharbiyya", "w": ["ibn-mammati"]}], "w": ["irshad"]}
+{"id": "place/mahallat-marhum", "p": 358, "t": "طوه", "w": ["yaqut-mujam"], "now": "حوض طوه"}
+{"id": "place/mahallat-rouh", "p": 411, "t": "كفر الماوين", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/mahallat-rouh", "p": 483, "t": "منية رداد", "w": ["ibn-mammati", "irshad"], "now": "حوض المنيا"}
+{"id": "place/mahdiya", "p": 276, "t": "حوض عزاز", "w": ["irshad"]}
+{"id": "place/manhary", "p": 144, "t": "الكوم الأحمر", "units": [{"u": "bahnasawiyya", "w": ["tari-1230"]}]}
+{"id": "place/manqabad", "p": 139, "t": "القطاطيه", "units": [{"u": "asyutiyya", "w": ["tuhfa"]}], "now": "حوض قطيطه"}
+{"id": "place/manshaat-al-bakkari", "p": 212, "t": "بنى بكار", "units": [{"u": "jiziyya", "w": ["tuhfa"]}], "now": "عزبة البكار"}
+{"id": "place/manshaat-al-bakkari", "p": 483, "t": "منية رفيع", "units": [{"u": "jiziyya", "w": ["tuhfa"]}], "now": "حوض منية رفيع"}
+{"id": "place/marsafa", "p": 207, "t": "بقيس", "w": ["taj"], "now": "حوض بقيس"}
+{"id": "place/masged-moussa", "p": 66, "t": "الأشعاب", "units": [{"u": "itfihiyya", "w": ["tuhfa"]}]}
+{"id": "place/mashtool-el-souk", "p": 353, "t": "طفيس", "units": [{"u": "sharqiyya", "w": ["irshad", "tuhfa"]}], "now": "تل طفيس"}
+{"id": "place/mazoura", "p": 288, "t": "دقناش", "units": [{"u": "bahnasawiyya", "w": ["tuhfa", "dalil-1224"]}], "w": ["yaqut-mujam"], "now": "حوض دقناش"}
+{"id": "place/minyat-al-makram", "p": 73, "t": "البقار", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "w": ["taj", "dalil-1224"], "now": "عزبة أحمد بك سعيد"}
+{"id": "place/minyet-mahallat-damana", "p": 488, "t": "منية كبريت", "units": [{"u": "daqahliyya", "w": ["irshad"]}, {"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}]}
+{"id": "place/minyet-samannoud", "p": 395, "t": "قوقنديمه", "units": [{"u": "daqahliyya", "w": ["ibn-mammati", "ibn-duqmaq", "tuhfa"]}], "w": ["yaqut-mujam", "irshad"]}
+{"id": "place/mit-aasem-markaz-banha", "p": 417, "t": "كفر دبور", "w": ["taj"], "now": "حوض دبور"}
+{"id": "place/mit-al-ghuraqa", "p": 390, "t": "قصر الجرد", "w": ["khitat"], "now": "عزبة سرسق"}
+{"id": "place/mit-el-amel", "p": 139, "t": "القطعه", "units": [{"u": "daqahliyya-murtahiyya", "w": ["ibn-duqmaq-qawanin", "tuhfa"]}], "now": "حوض القطعه"}
+{"id": "place/mit-el-diba", "p": 291, "t": "دماية جرجتوب", "units": [{"u": "gharbiyya", "w": ["ibn-duqmaq", "tuhfa"]}]}
+{"id": "place/mit-el-moz", "p": 208, "t": "بلاقيط", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}, {"u": "jazirat-qusaniyya", "w": ["irshad"]}], "now": "حوض بلاقيط"}
+{"id": "place/mit-el-nahhal", "p": 132, "t": "الفرقه", "units": [{"u": "daqahliyya", "w": ["tuhfa"]}], "now": "حوض الفرقه"}
+{"id": "place/mit-rabia-el-dalala", "p": 425, "t": "كفر مظلوم", "w": ["table-1880"]}
+{"id": "place/mit-rumi", "p": 283, "t": "دبله", "units": [{"u": "daqahliyya", "w": ["tuhfa", "ibn-duqmaq"]}], "w": ["khitat"], "now": "تل بله"}
+{"id": "place/mujayriyah", "p": 208, "t": "بلاجيم شنشور", "w": ["tuhfa"]}
+{"id": "place/nageer-wa-mit-sheddad", "p": 44, "t": "أبعادية نجير", "w": ["tari-1228"]}
+{"id": "place/nagrig", "p": 481, "t": "منية حبيب الغربية", "units": [{"u": "gharbiyya", "w": ["irshad", "tuhfa"]}]}
+{"id": "place/nahya", "p": 129, "t": "الغارات", "units": [{"u": "jiziyya", "w": ["tuhfa"]}]}
+{"id": "place/naqarha", "p": 369, "t": "عزبة بكتاش", "w": ["table-1880"]}
+{"id": "place/naqarha", "p": 433, "t": "كوم التلول", "units": [{"u": "buhayra", "w": ["maqrizi"]}], "now": "عزبة كوم الطيار"}
+{"id": "place/naqita", "p": 267, "t": "حصة خلف", "units": [{"u": "daqahliyya-murtahiyya", "w": ["ibn-duqmaq-qawanin"]}], "now": "حوض الحصة"}
+{"id": "place/nashil", "p": 134, "t": "القرار", "w": ["tuhfa"]}
+{"id": "place/nazaly-taha", "p": 498, "t": "نزلة حنا هور", "w": ["table-1880"]}
+{"id": "place/nazlet-el-fallaheen", "p": 405, "t": "كفر الزوامل", "units": [{"u": "ashmunayn", "w": ["tari-1230"]}]}
+{"id": "place/nazlet-gereis", "p": 497, "t": "نزلة الشيخ إدريس", "w": ["table-1880"]}
+{"id": "place/nazlet-hanna", "p": 496, "t": "نزلة البابا على", "w": ["table-1880"]}
+{"id": "place/nazlet-romeih", "p": 131, "t": "الغنيمية", "units": [{"u": "manfalutiyya", "w": ["tari-1230"]}]}
+{"id": "place/nazlet-saw", "p": 298, "t": "دير أبو قورص", "units": [{"u": "ashmunayn", "w": ["ibn-duqmaq"]}]}
+{"id": "place/nesha-tashmal-kafr-el-bashabsha-wa-kafr-el-hawarni", "p": 475, "t": "منية العز حويت", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}, {"u": "samannudiyya", "w": ["irshad"]}]}
+{"id": "place/nisf-awwal-bashbish", "p": 161, "t": "الناويه بالطمريسيه", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/noub-tarif", "p": 147, "t": "المبطط", "units": [{"u": "murtahiyya", "w": ["irshad"]}, {"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/qafla", "p": 237, "t": "تلمسا الصغرى", "units": [{"u": "buhayra", "w": ["tuhfa"]}]}
+{"id": "place/qalmashat", "p": 159, "t": "المنيل", "units": [{"u": "fayyumiyya", "w": ["tari-1228"]}]}
+{"id": "place/qalmashat", "p": 404, "t": "كفر الحلفايه", "units": [{"u": "fayyumiyya", "w": ["tari-1230"]}]}
+{"id": "place/qalmashat", "p": 410, "t": "كفر القطفانى", "units": [{"u": "fayyumiyya", "w": ["tari-1230"]}]}
+{"id": "place/qalyub", "p": 487, "t": "منية قيصر", "units": [{"u": "sharqiyya", "w": ["irshad", "yaqut-mushtarak"]}], "w": ["waqf-821"], "now": "عزبة الشواربى باشا"}
+{"id": "place/qaraqas", "p": 65, "t": "الأتله", "w": ["tari-1228"]}
+{"id": "place/qaryat-barhim", "p": 409, "t": "كفر العشيرى", "units": [{"u": "manufiyya", "w": ["tari-1228"]}]}
+{"id": "place/qasr-hur", "p": 221, "t": "بوصير", "w": ["idrisi"], "now": "حوض أبو صير"}
+{"id": "place/qasr-rashwan", "p": 397, "t": "كرانيس"}
+{"id": "place/qassasin-el-sharq", "p": 48, "t": "أبو عكيم", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "now": "تل أبو عكيم"}
+{"id": "place/qassasin-el-sharq", "p": 124, "t": "العرقه", "now": "تل دبوان"}
+{"id": "place/qassasin-el-sharq", "p": 251, "t": "جزيرة الغزلانيه", "units": [{"u": "sharqiyya", "w": ["ibn-duqmaq-qawanin", "tuhfa"]}]}
+{"id": "place/qouna", "p": 317, "t": "سرماده", "units": [{"u": "gharbiyya", "w": ["ibn-mammati", "irshad", "tuhfa", "ibn-duqmaq"]}], "now": "حوض صرماده"}
+{"id": "place/razafa", "p": 169, "t": "أم خنزير"}
+{"id": "place/rifeh", "p": 146, "t": "الماد", "units": [{"u": "asyutiyya", "w": ["ibn-duqmaq"]}]}
+{"id": "place/sabarbay", "p": 131, "t": "الفاضل", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "now": "عزبة الأوقاف الملكية"}
+{"id": "place/saft-al-muluk", "p": 372, "t": "عزبة سيد أحمد الرفاعى", "w": ["table-1880"]}
+{"id": "place/saft-el-enab", "p": 446, "t": "محلة جعفر", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "عزبة أحمد بك الشريف"}
+{"id": "place/saft-tarab", "p": 467, "t": "منية أبو السيار", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/saft-zoreiq", "p": 120, "t": "الطنينات", "units": [{"u": "sharqiyya", "w": ["irshad", "tuhfa"]}]}
+{"id": "place/sagin-al-koum", "p": 436, "t": "كوم الكنيسه", "units": [{"u": "gharbiyya", "w": ["irshad"]}]}
+{"id": "place/sahel-al-jawabir", "p": 290, "t": "دلكا", "units": [{"u": "jazirat-bani-nasr", "w": ["irshad", "tuhfa"]}]}
+{"id": "place/samakin-al-gharb", "p": 49, "t": "أبو قيح", "units": [{"u": "sharqiyya", "w": ["irshad"]}], "w": ["tuhfa", "ibn-duqmaq"]}
+{"id": "place/samakin-al-gharb", "p": 413, "t": "كفر أم سليمان", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/samalut", "p": 292, "t": "دمشاو شلول", "units": [{"u": "ashmunayn", "w": ["tuhfa"]}], "w": ["dalil-1224"]}
+{"id": "place/saman", "p": 421, "t": "كفر عزاز", "units": [{"u": "manufiyya", "w": ["tuhfa"]}], "now": "حوض عزاز"}
+{"id": "place/samoul", "p": 199, "t": "بريم", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/sanbara", "p": 392, "t": "قلمين", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "now": "حوض قلمين"}
+{"id": "place/sandafa", "p": 205, "t": "بطاس", "units": [{"u": "bahnasawiyya", "w": ["tuhfa"]}], "now": "عزبة احمد سرى الدين"}
+{"id": "place/sanjaha", "p": 171, "t": "أم عامر", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/sanjid", "p": 235, "t": "تل تميم", "units": [{"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}], "w": ["ibn-duqmaq", "tari-1228"], "now": "مقام الشيخ التميمى"}
+{"id": "place/santaris-markaz-ashmoun", "p": 154, "t": "المعصره", "units": [{"u": "manufiyya", "w": ["tuhfa"]}], "now": "حوض المعصره"}
+{"id": "place/saqqara", "p": 159, "t": "المنينى", "now": "حوض المنيلى"}
+{"id": "place/sarwa", "p": 433, "t": "كوم البركه", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "now": "حوض كوم البركه"}
+{"id": "place/sawada", "p": 498, "t": "نزلة حموده", "w": ["table-1880"]}
+{"id": "place/sawada", "p": 500, "t": "نزلة على أحمد", "w": ["table-1880"]}
+{"id": "place/sawada-markaz-faqous", "p": 279, "t": "خفج الإبل", "units": [{"u": "sharqiyya", "w": ["ibn-duqmaq-qawanin"]}], "w": ["tuhfa"]}
+{"id": "place/sawada-markaz-faqous", "p": 280, "t": "خفج العشر", "units": [{"u": "sharqiyya", "w": ["ibn-duqmaq"]}], "w": ["tuhfa"], "now": "حوض الخفجه"}
+{"id": "place/sawada-markaz-faqous", "p": 362, "t": "عدادى ربعى", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}], "now": "عزبة الربايعة"}
+{"id": "place/sedqa", "p": 147, "t": "المحالبه", "w": ["table-1897"], "now": "حوض ساحل المحالبه"}
+{"id": "place/sers-al-layanah", "p": 465, "t": "منيل الشوكه", "units": [{"u": "manufiyya", "w": ["tuhfa"]}], "w": ["taj"], "now": "حوض منيل الشوكه"}
+{"id": "place/shabas-ash-shuhada", "p": 86, "t": "الحدين", "units": [{"u": "gharbiyya", "w": ["irshad", "tuhfa", "ibn-duqmaq"]}], "now": "حوض الحدين"}
+{"id": "place/shadmooh", "p": 454, "t": "مقران", "units": [{"u": "fayyumiyya", "w": ["tuhfa"]}], "w": ["fayyum", "khitat"]}
+{"id": "place/shalqan", "p": 257, "t": "جزيرة شلقان", "units": [{"u": "qalyubiyya", "w": ["tuhfa"]}], "now": "حوض الجزيرة"}
+{"id": "place/shama", "p": 143, "t": "الكنيسه", "units": [{"u": "manufiyya", "w": ["tuhfa"]}], "now": "حوض جزيرة الكنيسه"}
+{"id": "place/shanawan", "p": 440, "t": "كياد شنوال", "units": [{"u": "manufiyya", "w": ["tuhfa"]}], "now": "حوض كياد"}
+{"id": "place/shansha", "p": 124, "t": "العدل", "units": [{"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}], "now": "حوض العدل"}
+{"id": "place/shattanouf", "p": 250, "t": "جزيرة العصفور", "w": ["taj"]}
+{"id": "place/sherbin", "p": 79, "t": "الجامعيه", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "w": ["ibn-duqmaq"]}
+{"id": "place/sherbin", "p": 224, "t": "بيت آدم", "units": [{"u": "gharbiyya", "w": ["tuhfa", "ibn-duqmaq"]}], "w": ["irshad"], "now": "عزبة الشيخ سميط"}
+{"id": "place/sheremsah", "p": 477, "t": "منية النصارى", "units": [{"u": "daqahliyya", "w": ["irshad", "tuhfa"]}, {"u": "daqahliyya-murtahiyya", "w": ["ibn-duqmaq-qawanin"]}]}
+{"id": "place/shoubak-basta", "p": 201, "t": "بسطه", "units": [{"u": "sharqiyya", "w": ["ibn-mammati"]}], "w": ["yaqut-mujam"]}
+{"id": "place/shubra-al-yaman", "p": 492, "t": "نامون السدر", "w": ["yaqut-mushtarak"], "now": "حوض السدره"}
+{"id": "place/shubra-nabat", "p": 196, "t": "بركة عطاف", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}]}
+{"id": "place/sidi-ghazy", "p": 72, "t": "البشرود", "w": ["maqrizi", "yaqut-mujam"]}
+{"id": "place/sidi-ghazy", "p": 83, "t": "الجميزى", "units": [{"u": "gharbiyya", "w": ["tuhfa", "dalil-1224"]}]}
+{"id": "place/sidi-ghazy", "p": 325, "t": "سنتمويه", "units": [{"u": "gharbiyya", "w": ["tuhfa", "tari-1228"]}], "w": ["ibn-duqmaq"], "now": "عزبة سنتماى"}
+{"id": "place/sidmant-al-jabal", "p": 516, "t": "وقف ابرك", "w": ["tari-1230"], "now": "حوض الوقف"}
+{"id": "place/skanida", "p": 377, "t": "عزبة مصطفى نادى قبودان", "w": ["table-1880"]}
+{"id": "place/tal-rak", "p": 68, "t": "البجاع", "units": [{"u": "sharqiyya", "w": ["tuhfa"]}]}
+{"id": "place/tanah", "p": 72, "t": "البشاع", "w": ["tuhfa"]}
+{"id": "place/tanah", "p": 72, "t": "البشع", "units": [{"u": "murtahiyya", "w": ["ibn-mammati"]}, {"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}], "w": ["irshad"]}
+{"id": "place/tanbara-markaz-el-mahalla-el-kubra", "p": 201, "t": "بسطويسه", "units": [{"u": "gharbiyya", "w": ["irshad", "tuhfa"]}], "w": ["ibn-mammati", "waqf-911"], "now": "كفر البسطويسى"}
+{"id": "place/tanbara-markaz-el-mahalla-el-kubra", "p": 289, "t": "دكرو", "units": [{"u": "gharbiyya", "w": ["ibn-mammati", "irshad", "tuhfa"]}], "w": ["waqf-911"], "now": "عزبة خليل بك بركات"}
+{"id": "place/tanbara-markaz-el-mahalla-el-kubra", "p": 472, "t": "منية الداعى", "units": [{"u": "gharbiyya", "w": ["tuhfa"]}], "w": ["irshad"]}
+{"id": "place/tazment-el-gharbiya", "p": 406, "t": "كفر الزياره", "units": [{"u": "bahnasawiyya", "w": ["tari-1230"]}], "now": "حوض الزيارة"}
+{"id": "place/tida", "p": 131, "t": "الفراجون", "units": [{"u": "gharbiyya", "w": ["irshad", "tuhfa"]}], "w": ["yaqut-mujam", "ibn-duqmaq", "maqrizi", "tari-1228"]}
+{"id": "place/toukh", "p": 205, "t": "بشند", "w": ["taj"], "now": "حوض البشند"}
+{"id": "place/toukh-el-kheil", "p": 499, "t": "نزلة خالد عامر", "w": ["table-1880"]}
+{"id": "place/wenina-el-gharbeya", "p": 52, "t": "أتريب"}
+{"id": "place/wenina-el-gharbeya", "p": 54, "t": "أدريبه", "w": ["khitat"]}
+{"id": "place/wenina-el-gharbeya", "p": 322, "t": "سمنت", "units": [{"u": "ikhmimiyya", "w": ["tuhfa"]}], "w": ["mabahij", "irshad"]}
+{"id": "place/wenina-el-sharqeya", "p": 216, "t": "بهاليل ادفا", "units": [{"u": "jirja", "w": ["tari-1231"]}]}
+{"id": "place/zafr", "p": 493, "t": "نبشو", "units": [{"u": "sharqiyya", "w": ["irshad"]}, {"u": "daqahliyya-murtahiyya", "w": ["tuhfa"]}]}
+{"id": "place/zahra-markaz-minya", "p": 382, "t": "غيط الملك", "units": [{"u": "ashmunayn", "w": ["tari-1230"]}], "now": "حوض الملك"}
+{"id": "place/zanin", "p": 66, "t": "الأخماس", "w": ["tuhfa"], "now": "عزبة محمد أفندى إمام"}
+{"id": "place/zarqoun", "p": 393, "t": "قليعة بذال", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "عزبة كوم بدان"}
+{"id": "place/zawiyat-abu-shusha", "p": 339, "t": "شقرا", "w": ["maqrizi"], "now": "تل كوم البارود"}
+{"id": "place/zawiyat-baramsha", "p": 47, "t": "أبو بطيخه", "units": [{"u": "bahnasawiyya", "w": ["ibn-duqmaq"]}], "now": "عزبة صالح باشا لملوم السعدى"}
+{"id": "place/zawiyat-ghazal", "p": 371, "t": "عزبة زاوية غزال", "w": ["table-1880", "table-1897"]}
+{"id": "place/zawiyat-hammour", "p": 46, "t": "أبو الزرازير"}
+{"id": "place/zawiyat-hammour", "p": 167, "t": "أم الزرازير", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "w": ["irshad"], "now": "حوض أبو الزرازير"}
+{"id": "place/zawiyat-hammour", "p": 435, "t": "كوم الطبول", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "now": "كوم الطبول"}
+{"id": "place/zawiyat-saqr", "p": 56, "t": "أرسيس", "units": [{"u": "buhayra", "w": ["mabahij"]}], "w": ["ibn-mammati", "irshad", "maqrizi"], "now": "كوم الرصاص"}
+{"id": "place/zawiyat-saqr", "p": 231, "t": "تروجه", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "w": ["yaqut-mujam"], "now": "كوم تروجه"}
+{"id": "place/zawiyat-saqr", "p": 503, "t": "نقانة الغربية", "units": [{"u": "buhayra", "w": ["tuhfa"]}], "w": ["ibn-mammati"]}

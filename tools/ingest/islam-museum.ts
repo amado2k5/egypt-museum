@@ -261,7 +261,12 @@ const collect = (v: unknown) => {
     else collect(x);
   });
 };
-for (const r of chosen) if (idOf.has(r.id) && !notWritten.has(r.id)) collect(r);
+for (const r of chosen) {
+  if (!idOf.has(r.id) || notWritten.has(r.id)) continue;
+  collect(r);
+  // A source that only the text names, "{cite:shadharat-dhahab p. 122}", is cited too: without a record the page prints its code.
+  for (const [, slug] of String(r.summary?.en ?? '').matchAll(/\{cite:([a-z0-9-]+)/g)) usedSources.add(`source/${slug}`);
+}
 const sourceRecs = new Map<string, Im>(all.filter((r) => r.class === 'source').map((r) => [r.id, r]));
 const sourceId = (imId: string): string | undefined => {
   if (!sourceRecs.has(imId)) return undefined;

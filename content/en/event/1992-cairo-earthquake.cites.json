@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/wikidata","loc":"Q4115703","hash":"a2c647223bc65664","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.12","hash":"2fdaad511fe6c7a3","status":"verified","hint":["recent earthquake damage"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n11"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.143","hash":"5265209481425fce","status":"verified","terms":["Sultan","Nasir","Muhammad","Qalawun"],"hint":["earthquake of 1303"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n142"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.69","hash":"5951f878dc11a85b","status":"verified","terms":["1303","Hakim"],"hint":["earthquake of 1303"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n68"}
+]}

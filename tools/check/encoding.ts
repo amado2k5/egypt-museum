@@ -30,6 +30,9 @@ export const encoding: Check = {
         if (control) problems.push({ file, line: i + 1, message: `contains ${control}` });
         const bidi = bidiProblem(line);
         if (bidi) problems.push({ file, line: i + 1, message: bidi });
+        // A source that gives its text for a web page leaves "Ka&#39;ba"; the builder escapes the "&", and the visitor sees the code.
+        const left = file.startsWith('data/') ? /&(?:#\d{1,6}|#x[0-9a-f]{1,5}|amp|lt|gt|quot|apos|nbsp);/i.exec(line) : null;
+        if (left) problems.push({ file, line: i + 1, message: `holds a character reference in its text: ${line.slice(Math.max(0, left.index - 20), left.index + left[0].length)}` });
       }
     }
     return problems;

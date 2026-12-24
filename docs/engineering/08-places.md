@@ -444,6 +444,10 @@ of importance 1 and 2. `isSight` decides by the kind of the record, and `governo
 - Left out because they stand abroad: a point outside the borders, or a holder in another country. The Dome of the Rock, the
   Luxor Obelisk in Paris and the temple of Dendur in New York have pages and are in no list.
 - A monument that names no district is placed by its point. This put 374 monuments on the lists.
+- **"Where to begin"** at the top of each list is made by hand (`schema/to-see.json`, D279): 2 to 16 sights in the order in
+  which a guide would name them. A valley, an island or a national park can stand there. The build stops on a record that is
+  not in the museum or that lies in another governorate. The same file names the well-known sights that nobody can see
+  (`gone`): Faras and Aniba lie under Lake Nasser, and the tomb of Alexander was never found.
 
 On 24 December 2026 the lists hold 2,015 sights in 27 governorates: Luxor 560, Cairo 340, Giza 186, Qena 130, and 4 in Monufia.
 
@@ -498,11 +502,13 @@ comes from a machine reading, so the rules below are strict and prefer a gap to 
 | Field | Meaning |
 |---|---|
 | `names[]` with `type: "old"` | An older name. `w`: the ids of the witnesses, the books and registers that have the name, as Ramzi cites them. `inf: true`: Ramzi found that the name belongs to this village; the page says "(according to Ramzi)". |
+| `x.event[]` | The event behind the name or the village: `t`, one sentence or two of the museum on what Ramzi says (15k). |
 | `x.units[]` | What it belonged to. With `w`: `u`, a province of an older book. Without `w`: `m`, a district (markaz), with its province `u`, and one of `y` (the state of that year), `from`, `until`. |
 | `x.origin` | How it became a village of its own: `of`, the name of the village it was separated from, `id`, its record when the museum has it, and one date: `ah`, `ce` or `era`. `by: "administration"` when the book speaks of the administration only. |
-| `x.land[]` | The land in the register of 883 AH: `w`, the register; `feddan`, the area; `dinar`, the tax value (ʿibra) in dinars of the army; `was`, the value before it was changed; `t`, the entry as the register writes it, where it joins the place with other land (12h). |
-| `x.pop[]` | The inhabitants in a census: `y`, the year, `n`, all, `m`, men, `f`, women; `t`, the words of the line, where it counts more or other land than the place of today (12i). |
-| `x.told[]` | The entry on the place in Ali Mubarak's al-Khitat al-Tawfiqiyya: `part`, the part of the book, and what the entry names: `u`, the province, `m`, the district (12j). |
+| `x.land[]` | The land in the register of 883 AH: `w`, the register; `feddan`, the area; `dinar`, the tax value (ʿibra) in dinars of the army; `was`, the value before it was changed; `t`, the entry as the register writes it, where it joins the place with other land (15h). |
+| `x.pop[]` | The inhabitants in a census: `y`, the year, `n`, all, `m`, men, `f`, women; `t`, the words of the line, where it counts more or other land than the place of today (15i). |
+| `x.told[]` | The entry on the place in Ali Mubarak's al-Khitat al-Tawfiqiyya: `part`, the part of the book, and what the entry names: `u`, the province, `m`, the district (15j). |
+| `x.gone[]` | A place of the older books that is no village any more and lay on this land: `t`, its name; `units`, the provinces with their books; `w`, books that name it without a province; `now`, what stood there in Ramzi's time (15l). |
 
 Each of them has `s`, the index of the source with the page: "v.2 p.100" is page 100 of the PDF of part 2. The
 provinces and the districts are in `schema/units.json`, the witnesses with their dates in `schema/witnesses.json`,
@@ -516,8 +522,8 @@ the check `schema`.
 | Read | `tools/library/ocr-vision.py --boxes` | Two readings of each page: at the resolution of the scan and at 400 dpi. Each line keeps its place on the page. |
 | Cut | `tools/library/ramzi.py` | Lines from the boxes; the names from the list of contents of each part; the heading of each entry, found in order. |
 | Understand | `tools/library/ramzi_text.py` | The fixed words of the book: "it came in ... by the name ... of the province ...", "its original name", "it was of ..., then separated in ...". |
-| Match | `tools/library/ramzi_match.py` | Entry to place, by name and district (12c). |
-| Decide | `tools/library/ramzi_facts.py` | What both readings say, and what a second sign confirms (12d). Writes `derived/gazetteer/ramzi.jsonl`. |
+| Match | `tools/library/ramzi_match.py` | Entry to place, by name and district (15c). |
+| Decide | `tools/library/ramzi_facts.py` | What both readings say, and what a second sign confirms (15d). Writes `derived/gazetteer/ramzi.jsonl`. |
 | Record | `tools/ingest/lib/villages.ts` | Called at the end of `places.ts`: adds the facts to the records. It changes no id. |
 
 The readings are in the work folder and not in the repository; `derived/gazetteer/ramzi.jsonl` is, so `places.ts`
@@ -541,6 +547,16 @@ place, 2 that claim a place with another entry.
   a person or an agent compared it with the picture of the page; `derived/gazetteer/ramzi-read-by-eye.jsonl` keeps
   each of these readings with its page. A name that nobody compared is left out.
 - **A form that the book calls distorted** is not a name.
+- **A village that changed its name.** "Its original name is Qambasha, it came in the History of the Fayyum and in al-Tuhfa, then
+  its name was altered to Qalamsha, and by it it came in the survey of 933." From the words of the change on, "it" is the later
+  name. The first version gave the survey to the older name in five entries (among them `place/qalmashat` and
+  `place/shaqlqil`).
+- **The books that follow the original name at once have it.** "Its original name is X, it came in Ibn Mammati and in the Tuhfa of
+  the province Y" says that X stands in these books, until one of them gets a form of its own or another sentence begins. The first version
+  took only "it came by it" and left 581 names without a date; now 204 have none. Tested in two ways: of 70 new
+  dates read beside the words of the entry one was wrong (repaired), and of 70 places that al-Tuhfa al-Saniyya itself has, two had
+  another name there than Ramzi's words let one think (both taken out by hand, `"k": "not"` in the file of the readings by eye).
+- **"ن م د"** is the copy of Tuhfat al-Irshad in the Institute of Damietta (part 2, page 56), the same book as `irshad`.
 - **Another village.** From the words that begin the story of another village, the rest of the paragraph is not used.
 - **A new village.** Where the book calls a village new, a witness of before its founding speaks of another place, and
   is left out.
@@ -549,13 +565,13 @@ place, 2 that claim a place with another entry.
 |---|---|
 | District and province in 1945 | 3,753 |
 | A province in an older book or register | 1,752 |
-| An older name | 1,492 (2,045 names) |
+| An older name | 1,492 (2,048 names, 1,844 of them with a book or a register) |
 | The year in which it became a village of its own | 1,251 |
 | The village that it was separated from | 1,130 (841 with a record in the museum) |
 | A move from one district to another, with its year | 153 |
 
-Left out, among others: 265 witnesses in one reading only, 206 provinces given once for several books, 143 names and
-85 provinces on which the readings differ, 70 names that nothing confirms, 72 entries that tell of an older village on
+Left out, among others: 265 witnesses in one reading only, 206 provinces given once for several books, 195 names and
+84 provinces on which the readings differ, 71 names that nothing confirms, 72 entries that tell of an older village on
 the same land.
 
 ### 15e. How good it is
@@ -650,7 +666,7 @@ Four of these rows are left out because the book itself prints a sum that its me
 census became, also those that have no place in the museum, so that a row does not go to a neighbour. The name must be
 the same letter for letter and fit no other village; or be like one name only and stand in the right place of the
 alphabet, because the lists are sorted by it. A row that is still open is compared with the names of the places of the
-museum in the same districts, the older names of 12d included. For 75 rows the text of Ramzi was read, which says that
+museum in the same districts, the older names of 15d included. For 75 rows the text of Ramzi was read, which says that
 a village had this name at the time, or that none can be told. The names of 1,087 rows were read by eye. Two rows for one place, two places for one
 row, and a row of soldiers are left out.
 
@@ -669,7 +685,7 @@ pictures: no wrong number and no wrong place. The 941 names in which no reading 
 one by one with the picture: 5 were wrong places and are repaired. Where a village has both censuses, the change between them was
 the last test; it led to one wrong number, and the totals of the markaz to two others, all repaired before the counts above.
 
-### 12j. The page of Ali Mubarak's Khitat that tells of the place
+### 15j. The page of Ali Mubarak's Khitat that tells of the place
 
 Parts 8 to 17 of al-Khitat al-Tawfiqiyya (Bulaq, 1305 and 1306 AH) tell of the towns and villages in the order of the
 alphabet. An entry begins with the name in brackets and mostly goes on "a village of the province of X, in the district of
@@ -687,7 +703,7 @@ With 187967 (parts 1 to 5) and 164344 (parts 5 to 8) these make one set of the t
 
 `tools/library/khitat.py` works in two steps. `entries` finds the names in brackets in three readings of the pages and in
 the list of contents of each part, and what each reading gives as province and district. `places` looks for the village:
-the candidates are those of 12i, and the name must be the same after the differences of spelling between the book and today
+the candidates are those of 15i, and the name must be the same after the differences of spelling between the book and today
 (منية and ميت, شبرى and شبرا, سفط and صفط). The province must agree, and a second sign as well: other villages of the same district
 of the book belong to the same district of 1945, or the entry names two neighbours of the place. The rest was decided by
 hand from the words of the entry, or left out (`derived/gazetteer/khitat-read-by-eye.jsonl`).
@@ -713,3 +729,62 @@ by the same name, 184 of 429 were drawn at random and compared: 2 were wrong pla
 district was. One of the two was an entry that names no province, so the text of all entries of that kind was read, which
 led to 4 more. All of them were repaired or left out before the counts above. A missing district is common, a wrong one is
 not: the rule gives none where the readings do not agree.
+
+### 15k. The event behind the name
+
+Ramzi often says why a village is called so, who founded it, or which older village fell to ruin before it. These are
+sentences and not fixed words, so no rule turns them into facts. A script finds the matched entries that have one of the
+words for it ("named after", "founded", "fell to ruin", "was joined to", "disliked the name"): 869 entries of 3,753. The
+machine text of each was read, and where the entry tells something clear, one or two English sentences were written by hand:
+`derived/gazetteer/ramzi-events.jsonl`, with `id`, `v`, the part, `p`, the page, and `t`, the sentence. **525 places** have
+one. The other 344 entries say only that a village is the northern one of two, or tell of a village that the match does not
+settle, or are too damaged to be read.
+
+Rules for a sentence:
+
+- It says only what the page says. Where Ramzi quotes another book, doubts, or gives his own opinion, the sentence says so
+  ("it is said", "according to Ramzi").
+- A name whose vowels the book does not show, and that is not a common one, stays in Arabic letters. The page marks each such
+  word with its language and direction.
+- The meaning of an Arabic word stands in quotation marks. Ramzi writes for readers of Arabic and explains few of them, so
+  most of these translations are the museum's.
+- A year of the Hijra has the year of the common era beside it. A script counted them all again.
+- No sentence of this kind tells of the lake over the old villages of Markaz Nasr: the note on those pages does.
+
+What checks it: `villageProblems` wants a full stop, plain text and a page of parts 2 to 5 of Ramzi in the sources of the
+record. `tests/villages.test.ts` wants each page to lie in the entry of its village, one line for a village, and the right
+year beside each year of the Hijra. When the sentences were joined, a script also looked for each Arabic word of a sentence
+and each year in the text of its entry.
+
+How good it is: 84 sentences drawn at random (seed 1933) were compared with the picture of the page. No fact was wrong. Two
+spellings of a name were too sure of a vowel and went back to Arabic letters or out, and one word was made more exact. The
+other 441 were compared with the machine text only.
+
+### 15l. The villages that are gone
+
+Part 1 of the dictionary lists the names that the older books have and that no village of 1945 bears, in the order of the
+alphabet. Many entries only lead to another name. In others Ramzi says that the village is gone and on whose land it lay:
+"its place today is the hamlet of Shakir, on the land of Kafr Hijazi in the district of al-Mahalla al-Kubra". The museum
+makes no record for such a place, because the book gives no point on the map for it. It stands on the page of the village
+that has the land, under "Older places on this land", and the search finds the village by its name.
+
+`tools/library/ramzi_lost.py` reads the entries in two readings of the page and takes one only when both name the same
+village and district as the land. That village must be a record that an entry of the parts 2 to 5 was matched to (15c). Books
+that stand after the words "I searched for its place" are no witnesses: there Ramzi speaks of what is left of the name. What
+was read by eye is in `derived/gazetteer/lost-villages-read-by-eye.jsonl` (97 lines), the result in
+`derived/gazetteer/lost-villages.jsonl`.
+
+| Result | Number |
+|---|---|
+| Entries of part 1 | 2,789 |
+| Of them: no village that is gone, or no land named | 2,277 |
+| Places found | 394 |
+| Shown (6 are already an older name of the village itself) | 388, on 306 pages |
+| Left out: the village of the land was not found | 67 |
+| Left out: that village has no record | 33 |
+| Left out: the readings differ, several lands, or a decision by eye | 18 |
+
+How good it is: three samples (48, 40 and 40 places) were compared with the picture of the page. In the first, 3 villages
+of the land, 1 name, 2 places of his time and 2 witnesses were wrong; in the second 1 name was; in the third, drawn from the
+95 that a repair of the rules had added, nothing was. All were repaired. The headings of 358 of them were compared
+with the picture as well, and nearly all values of `now`. The names stand as the book prints them, so a final ه can stand for ة.

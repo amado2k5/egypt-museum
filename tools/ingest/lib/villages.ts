@@ -87,6 +87,24 @@ export type Told = {
   s: number;
 };
 
+/** The event behind the name or the village (a founder, a tribe, a ruin, a move): one sentence of the museum on what Ramzi says, with his page (D278). */
+export type Event = { t: string; s: number };
+
+type EventLine = { id: string; v: number; p: number; t: string };
+
+/**
+ * A place of the older books that is no village any more, and that lay on the land of this one, as Muhammad Ramzi found:
+ * its name, the provinces with the books that give them, the books that give none (`w`), and what stood there in his time.
+ */
+export type Gone = {
+  t: string;
+  units?: { u: string; w: string[] }[];
+  w?: string[];
+  now?: string;
+  s: number;
+};
+
+type GoneLine = Omit<Gone, 's'> & { id: string; p: number };
 type LandLine = Omit<Land, 'w' | 's'> & { id: string; p: number; u: string };
 type CountLine = Omit<Count, 's'> & { id: string; p: number };
 type ToldLine = Omit<Told, 's'> & { id: string; p: number };
@@ -124,16 +142,21 @@ export function witnessOf(id: string, table: Record<string, Witness>): Witness |
 /** A district that al-Khitat al-Tawfiqiyya names. */
 export const districtOf1888 = (m: string, tables: UnitTables): District | undefined => tables.districts1888[m] ?? tables.districts[m];
 
-/** What is wrong with the history of a place: `x.units`, `x.origin`, `x.land`, `x.pop`, `x.told` and its older names. `ids` are all ids of the museum. */
+/** What is wrong with the history of a place: `x.event`, `x.units`, `x.origin`, `x.land`, `x.pop`, `x.told`, `x.gone` and its older names. `ids` are all ids of the museum. */
 export function villageProblems(rec: Rec, tables: UnitTables, ids: ReadonlySet<string>): string[] {
   const out: string[] = [];
-  const x = (rec.x ?? {}) as { units?: Unit[]; origin?: Origin; land?: Land[]; pop?: Count[]; told?: Told[] };
+  const x = (rec.x ?? {}) as { event?: Event[]; units?: Unit[]; origin?: Origin; land?: Land[]; pop?: Count[]; told?: Told[]; gone?: Gone[] };
   const witnesses = (w: string[] | undefined, what: string) => {
     for (const id of w ?? []) if (!witnessOf(id, tables.witnesses)) out.push(`${what} names the witness "${id}", which is not in schema/witnesses.json`);
   };
   for (const n of rec.names ?? []) {
     if ((n.w || n.inf) && n.type !== 'old') out.push(`the name "${n.t}" has a witness or the mark "inf", which only an older name has`);
     witnesses(n.w, `the older name "${n.t}"`);
+  }
+  for (const e of x.event ?? []) {
+    if (!/^[A-Z][^{}<>]*\.$/.test(e.t) || e.t.length > 260) out.push(`x.event is one or two plain sentences with a full stop, not "${e.t}"`);
+    const src = rec.src[e.s];
+    if (src && !(src.id === RAMZI && /^v\.[2-5] p\.\d+$/.test(src.loc ?? ''))) out.push(`x.event: the source ${e.s} is no page of parts 2 to 5 of Ramzi's dictionary`);
   }
   for (const u of x.units ?? []) {
     if (!tables.provinces[u.u]) out.push(`x.units names the province "${u.u}", which is not in schema/units.json`);
@@ -169,7 +192,17 @@ export function villageProblems(rec: Rec, tables: UnitTables, ids: ReadonlySet<s
     if (b.u !== undefined && !tables.provinces[b.u]) out.push(`x.told names the province "${b.u}", which is not in schema/units.json`);
     if (b.m !== undefined && !(b.u && districtOf1888(b.m, tables))) out.push(`x.told names the district "${b.m}", which ${b.u ? 'is not in schema/units.json' : 'has no province'}`);
   }
-  for (const { s } of [...(x.units ?? []), ...(o ? [o] : []), ...(x.land ?? []), ...(x.pop ?? []), ...(x.told ?? [])]) if (!rec.src[s]) out.push(`the history of the village names the source ${s}, which the record does not have`);
+  for (const g of x.gone ?? []) {
+    if (!g.t) out.push('x.gone has a place without a name');
+    witnesses(g.w, `x.gone "${g.t}"`);
+    for (const u of g.units ?? []) {
+      if (!tables.provinces[u.u]) out.push(`x.gone "${g.t}" names the province "${u.u}", which is not in schema/units.json`);
+      if (!u.w?.length) out.push(`x.gone "${g.t}" has a province without a witness`);
+      witnesses(u.w, `x.gone "${g.t}"`);
+    }
+    if (rec.src[g.s] && !(rec.src[g.s].id === RAMZI && /^v\.1 p\.\d+$/.test(rec.src[g.s].loc ?? ''))) out.push(`x.gone "${g.t}": the source ${g.s} is no page of the first part of the dictionary`);
+  }
+  for (const { s } of [...(x.event ?? []), ...(x.units ?? []), ...(o ? [o] : []), ...(x.land ?? []), ...(x.pop ?? []), ...(x.told ?? []), ...(x.gone ?? [])]) if (!rec.src[s]) out.push(`the history of the village names the source ${s}, which the record does not have`);
   return out;
 }
 
@@ -225,9 +258,9 @@ export function addVillageHistory(recs: Iterable<Rec>, stats: Record<string, num
   }
 }
 
-/** The page of a book of one volume among the sources of a record. */
-function sourcePage(rec: Rec, id: string, page: number): number {
-  const loc = `v.1 p.${page}`;
+/** The page of a book among the sources of a record. Most of these books have one volume. */
+function sourcePage(rec: Rec, id: string, page: number, volume = 1): number {
+  const loc = `v.${volume} p.${page}`;
   const at = rec.src.findIndex((x) => x.id === id && x.loc === loc);
   return at >= 0 ? at : rec.src.push({ id, loc, at: READ_AT }) - 1;
 }
@@ -236,6 +269,20 @@ const derived = <T>(name: string): Iterable<T> => {
   const file = join(ROOT, 'derived', 'gazetteer', name);
   return existsSync(file) ? readJsonl<T>(file) : [];
 };
+
+/** Adds the event behind a name or a village, in the words of the museum (`ramzi-events.jsonl`, written by hand). */
+export function addVillageEvents(recs: Iterable<Rec>, stats: Record<string, number>, lines: Iterable<EventLine> = derived<EventLine>('ramzi-events.jsonl')): void {
+  const byId = new Map<string, Rec>();
+  for (const r of recs) byId.set(r.id, r);
+  const bump = (k: string) => { stats[`village event: ${k}`] = (stats[`village event: ${k}`] ?? 0) + 1; };
+  for (const { id, v, p, t } of lines) {
+    const rec = byId.get(id);
+    if (!rec) { bump('the place of a line does not exist any more'); continue; }
+    const x = (rec.x ??= {}) as { event?: Event[] };
+    x.event = [...(x.event ?? []), { t, s: sourcePage(rec, RAMZI, p, v) }];
+    bump('places');
+  }
+}
 
 /** Adds the area and the tax value of the register of 883 AH. A line without a number adds nothing. */
 export function addVillageLand(recs: Iterable<Rec>, stats: Record<string, number>, lines: Iterable<LandLine> = derived<LandLine>('tuhfa.jsonl')): void {
@@ -283,10 +330,28 @@ export function addVillageBook(recs: Iterable<Rec>, stats: Record<string, number
   }
 }
 
+/** Adds the places of the older books that lay on the land of a village, from the first part of the dictionary. One that is an older name of the village itself is there already. */
+export function addVillageGone(recs: Iterable<Rec>, stats: Record<string, number>, lines: Iterable<GoneLine> = derived<GoneLine>('lost-villages.jsonl')): void {
+  const byId = new Map<string, Rec>();
+  for (const r of recs) byId.set(r.id, r);
+  const bump = (k: string) => { stats[`village lost: ${k}`] = (stats[`village lost: ${k}`] ?? 0) + 1; };
+  for (const { id, p, t, units, w, now } of lines) {
+    const rec = byId.get(id);
+    if (!rec) { bump('the place of a line does not exist any more'); continue; }
+    if (rec.names?.some((n) => n.type === 'old' && arKey(n.t) === arKey(t))) { bump('left out: an older name of the village itself'); continue; }
+    const x = (rec.x ??= {}) as { gone?: Gone[] };
+    if (!x.gone) bump('villages');
+    x.gone = [...(x.gone ?? []), { t, ...(units ? { units } : {}), ...(w ? { w } : {}), ...(now ? { now } : {}), s: sourcePage(rec, RAMZI, p) }];
+    bump('places');
+  }
+}
+
 /** All that the books of `derived/gazetteer/` say of the villages. */
 export function addVillages(recs: Rec[], stats: Record<string, number>): void {
   addVillageHistory(recs, stats);
+  addVillageEvents(recs, stats);
   addVillageLand(recs, stats);
   addVillageCounts(recs, stats);
   addVillageBook(recs, stats);
+  addVillageGone(recs, stats);
 }

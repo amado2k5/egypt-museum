@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.2 p.266","hash":"7d0f75e7c5a4c542","status":"verified","missing":["Oxus","Damascus"],"hint":["دمشق","مصر","النهر"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n265"},
+{"s":"source/alam-zirikli","loc":"v.2 p.266","hash":"8f4f99154f1f79e9","status":"verified","missing":["Mujaz","Canon","Sina"],"hint":["الموجز","الطب","قانون"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n265"},
+{"s":"source/alam-zirikli","loc":"v.2 p.266","hash":"b975908d73408c68","status":"verified","hint":["حفظه","ومشاهداته"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n265"},
+{"s":"source/alam-zirikli","loc":"v.2 p.266","hash":"bd306ad27dcfc217","status":"verified","missing":["Sultan","Qalawun"],"hint":["المارستان","المنصوري","كتبه"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n265"},
+{"s":"source/islam-museum","loc":"person/ibn-al-nafis","hash":"443bfbe127e5f396","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/ibn-al-nafis","hash":"5dff29f1ee1ab77b","status":"unverifiable-by-index"},
+{"s":"source/suluk-maqrizi","loc":"v.4 p.86","hash":"879a1503e5b8f961","status":"verified","missing":["Nafis","Mamluk"],"hint":["النفيس","الأطباء","بالقاهرة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.4 p.86","hash":"f4a081a01f95d438","status":"verified","missing":["Cairo","1288"],"hint":["النفيس","الأطباء","ثمانين"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

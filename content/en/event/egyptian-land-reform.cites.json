@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.100","hash":"46a4827fcde9e14b","status":"verified","hint":["government bonds","small farmers"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.116","hash":"31e31030e156b93c","status":"verified","terms":["1970","1952"],"hint":["landless peasants in 1970"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.225","hash":"24c294c5d6984bea","status":"verified","hint":["1.038 acres"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.229","hash":"34175bf804431b22","status":"verified","terms":["341,000"],"hint":["864,500","341,000"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.229","hash":"50adfc012a958532","status":"verified","hint":["fixed rents"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.229","hash":"9eb3ec9f0084341d","status":"verified","terms":["1961","50","1969"],"missing":["100"],"hint":["1961","1969"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-law-178-1952-agrarian-reform","loc":"p.1","hash":"08d7902dbfbf6748","status":"verified","missing":["200"],"hint":["الزراعية","٩ سبتمبر"],"offset":1,"leaf":"https://manshurat.org/node/14681"},
+{"s":"source/egypt-law-178-1952-agrarian-reform","loc":"p.3","hash":"fcc99a9b06ec6750","status":"verified","hint":["ثلاثين عاما"],"offset":0,"leaf":"https://manshurat.org/node/14681"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1856","hash":"c68e0d864b0a0ea0","status":"verified","missing":["American","Mahir"],"hint":["meeting of landowners","last straw"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"}
+]}

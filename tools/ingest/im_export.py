@@ -1,11 +1,12 @@
 """Step 1 of the islam.museum ingest. Reads islam.museum's YAML records (exported from its main branch into the
 reference folder) and writes the records about Egypt as JSON Lines in the work folder. Only English and Arabic
 strings are kept. Nothing is changed in islam.museum. The records of schema/im-more.json are added to the list,
-with the sources that they cite: the first list holds only records whose words name Egypt.
+with the sources that they cite: the first list holds only records whose words name Egypt. A source that stands
+only in the text of a record ({cite:...}) is added too: the page of the record names it.
 
   uv run --with pyyaml python tools/ingest/im_export.py <im-data folder> <egypt-records.jsonl> <out.jsonl>
 """
-import json, os, sys
+import json, os, re, sys
 import yaml
 
 try:
@@ -46,6 +47,12 @@ def cited(v):
     return own + [s for k, x in v.items() if k != "sources" for s in cited(x)]
 
 
+def in_text(rec):
+    """The sources that the English text of a record names in its own words: {cite:shadharat-dhahab p. 122}."""
+    text = json.dumps([rec.get(k, {}).get("en", "") for k in ("summary", "description") if isinstance(rec.get(k), dict)])
+    return ["source/" + s for s in re.findall(r"\{cite:([a-z0-9-]+)", text)]
+
+
 def main():
     im_data, listing, out = sys.argv[1:4]
     wanted = {}
@@ -63,11 +70,18 @@ def main():
         wanted[rid] = {"id": rid, "strong": True}
         for s in cited(rec):
             wanted.setdefault(s, {"id": s, "strong": False})
+    recs = {rid: load(im_data, rid) for rid in wanted}
+    for rec in [r for r in recs.values() if r]:
+        for s in in_text(rec):
+            if s not in wanted:
+                wanted[s] = {"id": s, "strong": False}
+                recs[s] = load(im_data, s)
     n = missing = 0
     with open(out, "w", encoding="utf8") as f:
         for rid in sorted(wanted):
-            rec = load(im_data, rid)
+            rec = recs[rid]
             if rec is None:
+                print("not found:", rid)
                 missing += 1
                 continue
             rec = slim(rec)

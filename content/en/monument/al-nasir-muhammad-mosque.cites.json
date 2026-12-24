@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2135","hash":"a71f98766c7b82da","status":"verified","missing":["Nasir","Muhammad","1318"],"hint":["المطبخ السلطانى","مقصورة من حديد","صلاة الجمعة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2134"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2135","hash":"d0ab77c733677d29","status":"verified","missing":["Amr"],"hint":["المؤذنين","القسطلاني","عشرين مؤذناً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2134"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.150","hash":"7536ff556e0cf9d8","status":"verified","hint":["rebuilt in 1335","austerity"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n149"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.151","hash":"0e05bcc7908e3a9f","status":"verified","terms":["Tabriz"],"missing":["Persia"],"hint":["faience","Tabriz"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n150"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.151","hash":"d8df7e0b4ced047a","status":"verified","terms":["1531"],"hint":["collapsed in 1531"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n150"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.152","hash":"2be0cf3b4963b409","status":"verified","hint":["recycled antique columns"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n151"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.152","hash":"649e35b7644b421d","status":"verified","terms":["Ottoman","Selim","Istanbul"],"missing":["1517"],"hint":["removed to Istanbul"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n151"}
+]}
