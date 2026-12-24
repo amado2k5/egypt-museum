@@ -6,6 +6,7 @@ import { recordLine } from '../ingest/lib/jsonl.ts';
 import { isSlug } from '../ingest/lib/slug.ts';
 import { CLASSES, type Rec } from '../ingest/lib/types.ts';
 import { findBlocked } from '../safety/blocked.ts';
+import { baseCommit, idsAt, lostIds } from './idbase.ts';
 import { ROOT, trackedFiles, read, isText, type Check, type Problem } from './lib.ts';
 
 const DATA = join(ROOT, 'data');
@@ -110,7 +111,7 @@ export const schemaCheck: Check = {
 
 export const idsCheck: Check = {
   name: 'ids',
-  about: 'ids are legal on every file system and unique without regard to case; aliases do not collide',
+  about: 'ids are legal on every file system and unique without regard to case; aliases do not collide; no id of the base commit is lost',
   run() {
     const problems: Problem[] = [];
     const seen = new Map<string, string>();
@@ -125,9 +126,24 @@ export const idsCheck: Check = {
       else seen.set(key, file);
       for (const a of rec.aliases ?? []) aliases.push([a, rec.id, file, line]);
     });
+    const owner = new Map<string, string>();
     for (const [a, id, file, line] of aliases) {
-      if (seen.has(a.toLowerCase())) problems.push({ file, line, message: `${id}: the alias ${a} is the id of another record` });
+      const key = a.toLowerCase();
+      if (seen.has(key)) problems.push({ file, line, message: `${id}: the alias ${a} is the id of another record` });
+      if (owner.has(key)) problems.push({ file, line, message: `${id}: the alias ${a} is an alias of ${owner.get(key)} as well` });
+      owner.set(key, id);
     }
+    const base = baseCommit();
+    if (base) {
+      const before = idsAt(base);
+      // A base with no id in it was not read: that is a fault of the comparison and no proof.
+      if (before.length === 0) problems.push({ file: 'data', message: `no id was read from the base commit ${base.slice(0, 9)}` });
+      for (const id of lostIds(before, [...seen.keys(), ...owner.keys()])) {
+        problems.push({ file: `data/${id.slice(0, id.indexOf('/'))}`, message: `${id} is an id of the commit ${base.slice(0, 9)}, and no record has it now as its id or as an alias: its address would break` });
+      }
+      this.note = `compared with ${before.length} ids of ${base.slice(0, 9)}`;
+    } else if (process.env.IDS_BASE) problems.push({ file: 'data', message: `IDS_BASE is "${process.env.IDS_BASE}", and that commit cannot be read` });
+    else this.note = 'no base commit here (no origin/main and no IDS_BASE), so lost ids were not looked for';
     return problems;
   },
 };
