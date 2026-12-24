@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { readJsonl } from './lib/jsonl.ts';
 import { RAW, WORK } from './lib/paths.ts';
-import { moreEntities } from './lib/wd.ts';
+import { labelsOf, moreEntities } from './lib/wd.ts';
 
 // Properties kept. The comment gives the Wikidata label.
 const WANT = new Set([
@@ -83,8 +83,7 @@ let blocked = 0;
 for (const part of parts) {
   for (const e of readJsonl<any>(part)) {
     if (!e.id || have.has(e.id)) continue;
-    const en = e.labels?.en?.value as string | undefined;
-    const ar = e.labels?.ar?.value as string | undefined;
+    const { en, ar } = labelsOf(e.labels, e.sitelinks?.enwiki?.title);
     const den = e.descriptions?.en?.value as string | undefined;
     const dar = e.descriptions?.ar?.value as string | undefined;
     const aen = (e.aliases?.en ?? []).map((a: any) => a.value as string);

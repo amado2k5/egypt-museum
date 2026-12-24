@@ -1,6 +1,9 @@
 {
   "about": "Repairs of single records, each with its evidence. A fault that many records share is repaired by a rule in the ingest tools and is not listed here. 'leftOut' names a statement of the stored Wikidata that no tool reads: the Wikidata id, the label, the property (or 'desc' for the English description), the value as the stored file has it, the evidence. 'labels' gives a record another label than its source has: the Wikidata id, the label of the source, the label of the record, the reason; the label of the source stays among the names, and the id does not change, unless 'former' takes the old one away: then the id comes from the new label. A fifth value is the Arabic label. 'words' gives a value of a statement other words than the label of its entity, where that entity has no record: the Wikidata id, the label of the source, the words, the reason. 'descs' gives a record another description than its source has: the Wikidata id, the label, the description of the source, the description of the record, the evidence. 'dates' gives an entity of Wikidata a date that it lacks, or that 'leftOut' took away, from a page of a book: 'says' has the words of the book. 'rels' gives it a relation in the same way: the predicate, the target (a Wikidata id or a record) and the label of the target. 'names' gives a thing a name that the stored file does not have, from a page of a book or from another language of Wikidata: the owner of a tomb that the source knows by its number. 'notes' adds to a date of a record of islam.museum the year that another book gives. 'texts' changes words of the English label or summary of islam.museum: the id there, or * for every record, the words there, the words here, the reason. The change is made in this museum only. 'wikidataOf' gives a record of islam.museum the Wikidata id that it lacks: the id at islam.museum, its label, the Wikidata id, the label there, the evidence that the two are one. No second record is made, and what the entity says and the record lacks is added with Wikidata as its source. 'onePerson' says that a record of islam.museum and the entity of its Wikidata id are one person, though their years of life contradict: the id there, the Wikidata id, the label, the evidence. 'pleiadesOf' gives a monument of Wikidata its id in Pleiades: the Wikidata id, the label, the Pleiades id, the title there, the evidence. 'former' lists the ids that a join took away, and the id that each leads to: the tool that writes that record gives it the former id as an alias. Every label is read back from the stored files, and a row that finds nothing stops the run (tools/ingest/lib/fixes.ts).",
   "leftOut": [
+    ["Q7499", "Mary the Jewess", "name", "مارية القبطية", "The name of Maria al-Qibtiyya, the mother of Ibrahim, the son of the Prophet (person/maria-al-qibtiyya). The Fihrist of Ibn al-Nadim (p. 494 and p. 507 of its scans) does call the alchemist \"Mariya al-Qibtiyya\", but a visitor who searches this name means the other woman"],
+    ["Q7499", "Mary the Jewess", "name", "María la Copta", "The same name in Spanish"],
+    ["Q170547", "Anthony the Great", "P20", "Q101583", "The source says \"place of death: Thebes\". Abu Salih (Abu al-Makarim), The Churches and Monasteries of Egypt, p. 190 of the scan: the body of the saint \"lies at this monastery, buried in his cave in which he used to pray\", three days from the Nile in the Eastern Desert"],
     ["Q16121845", "Mahmoud El Leithy", "P1066", "Q110260270", "Wikidata: this singer is born on 12 June 1979, and the teacher that it names, Anwar El Askary, died on 1 June 1982 (Q110260270); nobody is the pupil of a man who died before the third birthday"],
     ["Q453789", "Khenthap", "P569", "-3000-00-00", "The source gives her birth twenty years after the death of her husband Hor-Aha (3020 BCE); it is a round guess"],
     ["Q328732", "Senenmut", "P569", "-1600-01-01", "The source gives the century alone. He built for Hatshepsut (ca. 1473–1458 BCE after the Metropolitan Museum, accession 544449), and a man born in that century's first years would have been over 120."],
@@ -78,6 +81,7 @@
     ["Q141572375", "Wakala of Qa’itbay", "P88", "Q34509139", "The source says \"commissioned by: Sultan Qaytbay Roda Mosque\": a building, not a person."]
   ],
   "labels": [
+    ["Q7499", "Mary the Jewess", "Mary the Jewess", "The Arabic name of the source is the name of another woman; \"Mariya al-Hakima\", Maria the Wise, is the name of the alchemist at islam.museum", "مارية الحكيمة"],
     ["Q85786402", "Moses", "Moses, bishop of Awsim", "The bare name is the name of a prophet. The article of the same entity is \"Moses (bishop of Awsim)\"", "مويسيس، أسقف أوسيم"],
     ["Q4055988", "Abraham", "Abraham of Farshut", "The bare name is the name of a prophet. The article of the same entity is \"Abraham of Farshut\"", "أبراهام الفرشوطي"],
     ["Q107210716", "Abraham", "Bishop Abraham of Los Angeles", "The bare name is the name of a prophet. The entity gives \"Bishop Abraham\" as another name, and calls him the Coptic auxiliary bishop for Los Angeles"],
@@ -135,6 +139,7 @@
     {"wikidata": "Q241790", "label": "Kingdom of Kush", "start": {"y": -1070, "p": "year", "c": true}, "src": {"id": "source/wikidata", "loc": "Q241790", "url": "https://www.wikidata.org/wiki/Q241790"}, "says": "c. 1070 BCE – c. CE 350"}
   ],
   "rels": [
+    {"wikidata": "Q170547", "label": "Anthony the Great", "pred": "buried_in", "target": "monument/monastery-of-saint-anthony", "targetLabel": "Monastery of Saint Anthony", "src": {"id": "source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895", "loc": "p. 160, p. 190 of the scan"}, "says": "The pure body [of Saint Anthony] lies at this monastery, buried in his cave in which he used to pray"},
     {"wikidata": "Q158065", "label": "Amenmesse", "pred": "buried_in", "target": "monument/kv10", "src": {"id": "source/baedeker-egypt-and-the-sudan-1914", "loc": "p. 289, scan p. 555"}, "says": "No. 10 is the Tomb of Amen-meses"},
     {"wikidata": "Q6215", "label": "Ramesses VII", "pred": "buried_in", "target": "monument/kv1", "src": {"id": "source/baedeker-egypt-and-the-sudan-1914", "loc": "p. 285, scan p. 551"}, "says": "No. 1. Tomb of Ramses X., Yet-Amun."},
     {"wikidata": "Q4026", "label": "Ramesses X", "pred": "buried_in", "target": "monument/kv18", "src": {"id": "source/baedeker-egypt-and-the-sudan-1914", "loc": "p. 296, scan p. 562"}, "says": "No. 18. Tomb of Ramses XI., Kheper-ma-re."},
@@ -174,6 +179,8 @@
     {"im": "person/qasim-amin", "label": "Qasim Amin", "at": "start", "year": 1865, "note": "al-Zirikli, al-Aʿlam, gives 1865", "src": {"id": "source/alam-zirikli", "loc": "vol. 4, p. 381 of the scan"}, "says": "قاسم امين (١٨٦٥ - ١٩٠٨)"}
   ],
   "texts": [
+    ["person/maryam", "and exempted with her son from Satan's newborn prick", "and of whom he said that Satan did not touch her or her son at birth", "The hadith speaks of a touch at birth; the last word of the source is vulgar in English"],
+    ["building/al-azhar", "in 378 into a university", "in 378 AH (988–989 CE) into a university", "A year of the Hijri calendar with no sign, which reads as a year 600 years earlier"],
     ["person/al-qadi-al-fadil", "(535–596)", "(529–596 AH)", "al-Maqrizi, al-Khitat, vol. 1, p. 2236 of the scan: born at Ascalon on 15 Jumada II AH 529. The Encyclopaedia of Islam of the Diyanet, which the source record quotes in its own note, gives the same day. The same note names AH 533 for the birth, and no source there gives AH 535."],
     ["person/al-musabbihi", "(306–420)", "(366–420 AH)", "He was born on Sunday 10 Rajab 366 (4 March 977) after the Encyclopaedia of Islam, vol. VII, p. 650. 10 Rajab 306 was a Thursday, and it would make a life of 114 years"],
     ["*", "Ubaydid", "Fatimid", "\"Ubaydid\" denies the descent that the family claimed. It is the word of their opponents: al-Suyuti, whom these records follow, leaves these caliphs out of his line because he holds their imamate void. \"Fatimid\" is the name that both sides understand; the chapter on the Fatimids says that the descent was disputed."],
@@ -283,6 +290,7 @@
     ["person/al-malik-al-mansur-nasir-al-din-muhammad", "al-Malik al-Mansur Nasir al-Din Muhammad", "Q16148598", "Al Mansur Muhammad", "The Ayyubid ruler of Hama, son of al-Muzaffar Umar; died in 617 AH, which is 1220 or 1221"]
   ],
   "imSame": [
+    ["person/maria-al-hakima", "Maria Al Hakima", "person/mary-the-jewess", "The alchemist of the Fihrist of Ibn al-Nadim, whose book is \"Mariya the Copt with the sages when they gathered around her\" (p. 494 of the scan): islam.museum says \"her books in dialogue with the sages\", and the Arabic label of the entity is the name in the Fihrist"],
     ["person/pir-reis-ahmad-ibn-muhyi-al-din", "Piri Reis, Ahmad ibn Muhyi al-Din", "person/piri-reis", "The admiral and map-maker of the Kitab-i Bahriye, died in Cairo about 1553 in both"],
     ["person/ibn-iyas-muhammad-ibn-ahmad", "Ibn Iyas, Muhammad ibn Ahmad", "person/ibn-iyas", "The Mamluk historian Muhammad ibn Iyas, 1448-1524 in both"],
     ["person/al-adfawi-jafar-ibn-thaalaba", "Al-Adfawi, Ja'far ibn Tha'laba", "person/al-udfawi", "Ja'far ibn Tha'lab al-Udfuwi, the historian of Edfu, 1286-1347 in both"],
@@ -313,6 +321,8 @@
     ["Q3114835", "Great Temple of Abu Simbel", "424487311", "Temple to Ramesses II at Abu Simbel", "The larger of the two temples of Abu Simbel in both"]
   ],
   "former": [
+    ["person/maria-al-hakima", "person/mary-the-jewess"],
+    ["group/muslim-brotherhood-in-egypt", "group/muslim-brotherhood"],
     ["person/moses", "person/moses-bishop-of-awsim"],
     ["person/abraham", "person/abraham-of-farshut"],
     ["person/abraham-1965", "person/bishop-abraham-of-los-angeles"],

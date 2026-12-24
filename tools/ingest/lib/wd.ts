@@ -11,6 +11,19 @@ export type WdEntity = {
   sl: { en?: string; ar?: string; arz?: string; commons?: string }; nsl: number;
   c: Record<string, unknown[]>;
 };
+type Words = Record<string, { value: string } | undefined>;
+/**
+ * The English and the Arabic label of an entity as Wikidata stores it. Since 2025 a name that is written the same way
+ * in many languages stands once, as the label "mul", and the English label is empty: Mahmoud Reda, the royal tombs of
+ * Tanis. An English label in Arabic letters is an Arabic one. Without any label the title of the English article is
+ * the name, less the words in brackets at its end.
+ */
+export function labelsOf(labels: Words | undefined, enwiki: string | undefined): { en?: string; ar?: string } {
+  const latin = [labels?.en?.value, labels?.mul?.value, enwiki?.replace(/ \([^()]*\)$/, '')].find((x) => x && !isArabicText(x));
+  const arabic = [labels?.ar?.value, labels?.mul?.value, labels?.en?.value].find((x) => x && isArabicText(x));
+  return { en: latin ?? labels?.en?.value, ar: labels?.ar?.value ?? arabic };
+}
+
 export type WdLabel = { q: string; en?: string; ar?: string; den?: string; P31?: string[]; P279?: string[] };
 
 /**
