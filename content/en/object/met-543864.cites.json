@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"543864","hash":"42770f6b1dbf1408","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543864","hash":"9f2af96e05b13e57","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543864","hash":"d28e288fdea748d1","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543864","hash":"fe2e71147c90e2e2","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.179","hash":"8f0fbd0655af8b38","status":"verified","terms":["1914"],"hint":["electric lamp","two wooden statuettes"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n178"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.180","hash":"645afbd917705e1c","status":"verified","hint":["of cedar"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n179"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.180","hash":"ea4362cc382ebffc","status":"verified","hint":["side by side"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n179"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.181","hash":"0fb6357cbdb9faf0","status":"verified","terms":["Senusret"],"hint":["obviously represent Sesostris I"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n180"}
+]}
