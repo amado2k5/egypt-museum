@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.251","hash":"2426140eeca80944","status":"verified","terms":["Wadi","Hammamat"],"hint":["Hammamat","Hammamal"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n250"},
+{"s":"source/moret-kings-and-gods-of-egypt-1912","loc":"p.278","hash":"a55ba4902d5dbc3a","status":"verified","hint":["fortuitous resemblance"],"offset":0,"leaf":"https://archive.org/details/kingsgodsofegypt00more/page/n277"},
+{"s":"source/weigall-the-glory-of-the-pharaohs-1923","loc":"p.70","hash":"f8df17f3b8a1b607","status":"verified","terms":["Russian"],"missing":["Vladimir","Golenishchev"],"hint":["El Hibeh","evening fire","Golenischeff"],"offset":0,"leaf":"https://archive.org/details/gloryofpharaohs0000unse/page/n69"},
+{"s":"source/weigall-the-glory-of-the-pharaohs-1923","loc":"p.71","hash":"3f86f7b3015f1693","status":"verified","terms":["Wenamun","Lebanon"],"hint":["published a translation","cedar-wood"],"offset":0,"leaf":"https://archive.org/details/gloryofpharaohs0000unse/page/n70"},
+{"s":"source/wikidata","loc":"Q545046","hash":"8c2034541b49f074","status":"unverifiable-by-index"}
+]}
