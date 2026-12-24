@@ -63,9 +63,14 @@ was fetched, read with Apple Vision, and compared with the index pages `k-1` to 
 
 Two limits:
 
-- **An item with several PDF files has no leaf address.** The reader address `page/n<k>` opens the first file
-  of the item. The six volumes of al-Jabarti are six files of the item `pdfarabic_106`; for such a volume the
-  tools give the address of the item only.
+- **An item with several PDF files needs the name of the file in the address.** The address `page/n<k>` alone
+  opens the first file of the item. The address `https://archive.org/details/<identifier>/<file>/page/n<k>` opens
+  the file that it names: `<file>` is the name of the PDF without `.pdf`, percent-encoded. This was checked in a
+  browser on part 2 of Ramzi's dictionary (`RMZ1994AR-5`, five files): `n99` opens page 100 of the scan. The
+  volume of the source record keeps the name in `x.vols[].file`, and `leaf_address` (`tools/cite/citelib.py`) and
+  `scanAddress` (`site/lib/scan.ts`) make the address. Where a record does not know the name of the file, the
+  tools give the address of the item only: the six volumes of al-Jabarti are six files of the item
+  `pdfarabic_106`, and their files have other names in the harvest.
 - **A Project Gutenberg text has no pages.** The index holds 68 such texts in pieces of 3,000 characters. A
   marker for such a text has no page (section 4).
 

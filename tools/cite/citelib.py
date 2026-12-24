@@ -13,6 +13,7 @@ import re
 import sqlite3
 import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data'
@@ -421,8 +422,9 @@ def open_index(path: Path | None = None) -> sqlite3.Connection:
 def leaf_address(source: dict, vol: dict, page: int | None) -> str | None:
     """
     The address of a page in the reader of the Internet Archive. The index counts pages from 1 and the reader
-    counts leaves from 0, so page 121 is leaf n120. Only a volume that is the one file of its item has a leaf
-    address; for an item with several files the address of the item is the best there is.
+    counts leaves from 0, so page 121 is leaf n120. For one of several files of an item the address names the file
+    (`file` of the volume: the name of the PDF without its ending); where the record does not know that name, the
+    address of the item is the best there is. `site/lib/scan.ts` makes the same address.
     """
     if vol.get('pg'):
         return f'https://www.gutenberg.org/ebooks/{vol["pg"]}'
@@ -430,9 +432,10 @@ def leaf_address(source: dict, vol: dict, page: int | None) -> str | None:
     if not ia:
         return source.get('page')
     alone = sum(1 for v in source.get('vols', []) if v.get('ia') == ia) == 1
-    if page is None or not alone:
+    file = '/' + quote(vol['file'], safe="!'()*") if vol.get('file') else ''
+    if page is None or not (alone or file):
         return f'https://archive.org/details/{ia}'
-    return f'https://archive.org/details/{ia}/page/n{page - 1}'
+    return f'https://archive.org/details/{ia}{file}/page/n{page - 1}'
 
 
 def volume_spans(db: sqlite3.Connection, vol_ids: list[int], index: Path | None = None) -> dict[int, tuple[int, int]]:

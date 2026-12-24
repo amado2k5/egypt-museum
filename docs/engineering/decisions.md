@@ -434,3 +434,34 @@ more slowly; an Arabic chronicler has a side too, and the chapter must say so.
 **D187 · What no source in the library tells stays open, and the chapter says so.** Why: the affair of Denshawai (1906)
 and the revolution of 1919 are well known, but no page in the index told of them when chapter 26 was written. A
 sentence from memory could not be checked. Cost: a visible gap until the documents of the twentieth century are read.
+
+## The history of the villages (Set 7, second part)
+
+**D188 · The history of a village is data in its record: `old` names with their witnesses, `x.units`, `x.origin`; a
+template writes the sentences.** Why: the founder asks that a visitor finds what a village belonged to in each period.
+As data, each fact carries its page, the search finds the village by its older name, and one correction of the
+wording reaches all pages. Set aside: a written summary for each village (nobody can check 3,753 texts), and
+relations between places (a province of 1477 is no place of the museum). Cost: the sentences are plain and alike.
+
+**D189 · A fact of a machine-read book stands only when two readings of the page agree, and an older name needs a
+second sign besides.** The second sign is the same name elsewhere in the book or in the list of places, or a
+comparison with the picture of the page. Why: in the first sample 4 of about 52 older names were wrong, and in both
+readings alike. Cost: real facts are left out (`08-places.md` 12d gives the numbers).
+
+**D190 · An entry goes to a place only by name and district, and only when one place fits.** Two villages of one name
+in one markaz are both left out. The seat of a district is the city of that name. Why: a history on the wrong
+village is worse than none. Cost: 517 of 4,270 entries have no place.
+
+**D191 · A date of the Hijra is shown with both years of the common era that it touches, by the calendar.** Ramzi
+gives 883 AH, the date of al-Tuhfa al-Saniyya, as 1477; the calendar gives April 1478 to March 1479, and the page says
+"883 AH, 1478-1479". A book without a year of its own has the year in which its author died, and the page says that.
+Why: one rule for all witnesses, and no year that a visitor can prove wrong. Cost: the page differs from the title
+that modern authors give the register ("of 1477").
+
+**D192 · A fact stands under the chapter that holds its year; where two chapters meet, under the one that begins.**
+Why: 923 AH and 1882 are both an end and a beginning, and a register of the new rulers belongs to them. Cost: a
+witness of the first months of a year can stand under the later chapter.
+
+**D193 · The page says that a machine read the book, and leads to the page of the scan.** Why: 3,753 entries cannot
+be read by hand, and the visitor can check their own village in one step. The address names the file of the item
+(`10-library-and-citations.md`, section 1). Cost: a line of doubt on every such page.

@@ -11,7 +11,8 @@ that the index builder takes. It is for the scans that the usual OCR script cann
     beside its numbers.
 
     uv run --quiet --with pymupdf --with ocrmac python -I tools/library/ocr-vision.py <pdf> --out DIR --lang ar-SA
-        [--lang2 en-US] [--dpi native|200|300] [--min-width 1600] [--rows] [--pages 5,120-124] [--keep-png DIR]
+        [--lang2 en-US] [--dpi native|200|300] [--min-width 1600] [--rows | --order reading] [--boxes]
+        [--pages 5,120-124] [--keep-png DIR]
 
 The runner calls it for a list of books: `tools/library/ocr-queue.py --script tools/library/ocr-vision.py
 --script-args "--rows --lang2 en-US" --lang ar-SA --force-ocr <slug> ...`.
@@ -20,6 +21,10 @@ Output, the same as the usual script: `pages.json` (a list of {page, text, sourc
 and `pages.partial.json` every 25 pages while it works, so a stopped run goes on where it stopped. The page number
 is the page of the PDF counted from 1. The text layer of the PDF is never used. `--force-ocr` and `--no-png` are
 taken and change nothing: the runner gives them to every OCR script.
+
+`--order reading` writes the lines in the order in which a reader takes them (`reading_order`); without it the order is
+the one of the usual script. `--boxes` keeps the place and the size of every line: a full run writes `boxes.jsonl`, one
+page a line, which a parser needs to tell a heading from a paragraph (`tools/library/ramzi.py`).
 
 With `--pages` only these pages are read and the output is a test, not a volume: no `meta.json` is written, so the
 runner and the index builder do not take it for a finished book.
@@ -219,7 +224,8 @@ def main() -> int:
     ap.add_argument('--rows', action='store_true', help='write the cells of a table row on one line')
     ap.add_argument('--pages', default='', help='a test: read only these pages (5,120-124)')
     ap.add_argument('--keep-png', default='', help='a folder that keeps the drawn pages')
-    ap.add_argument('--boxes', action='store_true', help='with --pages: also write the boxes of each reading (boxes.json)')
+    ap.add_argument('--order', default='columns', choices=('columns', 'reading'), help='the order of the lines on a page that is not a table')
+    ap.add_argument('--boxes', action='store_true', help='also write the boxes of each reading (boxes.jsonl; with --pages: boxes.json)')
     ap.add_argument('--force-ocr', action='store_true', help='taken and without effect: every page is read by Vision')
     ap.add_argument('--no-png', action='store_true', help='taken and without effect')
     a = ap.parse_args()
@@ -236,6 +242,9 @@ def main() -> int:
     state = out / 'pages.partial.json'
     pages = json.loads(state.read_text(encoding='utf8')) if state.exists() and not test else []
     done = {p['page'] for p in pages}
+    # The boxes of a full run: one page a line, written as the page is read. A page read twice after a stop is there
+    # twice, and the last line counts.
+    boxes_file = (out / 'boxes.jsonl').open('a' if done else 'w', encoding='utf8') if a.boxes and not test else None
     keep = Path(a.keep_png) if a.keep_png else None
     if keep:
         keep.mkdir(parents=True, exist_ok=True)
@@ -257,11 +266,16 @@ def main() -> int:
         first = read(png, a.lang)
         second = read(png, a.lang2) if a.lang2 else []
         boxes = merge(first, second) if a.lang2 else first
-        text = rows_order(boxes) if a.rows else columns_order(boxes)
+        rtl = a.lang.startswith('ar')
+        text = rows_order(boxes) if a.rows else reading_order(boxes, rtl) if a.order == 'reading' else columns_order(boxes)
         pages.append({'page': pno, 'text': text, 'source': 'ocr'})
-        if a.boxes:
+        if boxes_file:
+            boxes_file.write(json.dumps({'page': pno, 'dpi': dpi, 'first': first, 'second': second}, ensure_ascii=False) + '\n')
+        elif a.boxes:
             boxes_out.append({'page': pno, 'dpi': dpi, 'first': first, 'second': second})
         if not test and pno % 25 == 0:
+            if boxes_file:
+                boxes_file.flush()
             state.write_text(json.dumps(pages, ensure_ascii=False), encoding='utf8')
             print(f'{pno}/{doc.page_count} {time.time() - t0:.0f}s', flush=True)
     work.unlink(missing_ok=True)
@@ -272,11 +286,13 @@ def main() -> int:
             (out / 'boxes.json').write_text(json.dumps(boxes_out, ensure_ascii=False), encoding='utf8')
         print(f'test: {len(pages)} pages in {time.time() - t0:.0f} s, {sum(len(p["text"]) for p in pages)} characters -> {out / "pages.test.json"}')
         return 0
+    if boxes_file:
+        boxes_file.close()
     (out / 'pages.json').write_text(json.dumps(pages, ensure_ascii=False), encoding='utf8')
     (out / 'book.txt').write_text('\n'.join(f"\n\n===== [p{p['page']}] =====\n{p['text']}" for p in pages), encoding='utf8')
     (out / 'meta.json').write_text(json.dumps({
         'pdf': str(pdf), 'pages': len(pages), 'ocr_pages': len(pages), 'chars': sum(len(p['text']) for p in pages),
-        'script': 'tools/library/ocr-vision.py', 'lang': a.lang, 'lang2': a.lang2, 'dpi': a.dpi, 'min_width': a.min_width, 'rows': a.rows,
+        'script': 'tools/library/ocr-vision.py', 'lang': a.lang, 'lang2': a.lang2, 'dpi': a.dpi, 'min_width': a.min_width, 'rows': a.rows, 'order': a.order,
     }, ensure_ascii=False), encoding='utf8')
     state.unlink(missing_ok=True)
     print('done', out, len(pages), 'pages')

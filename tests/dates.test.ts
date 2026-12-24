@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { centuryName, centuryOf, date, hijriYears, span, year } from '../site/lib/dates.ts';
+import { centuryName, centuryOf, commonEraYears, date, hijriYears, span, year } from '../site/lib/dates.ts';
 
 test('years are written with their era', () => {
   assert.equal(year(-2686), '2686 BCE');
@@ -43,4 +43,21 @@ test('Hijri years of well-known years', () => {
   assert.equal(hijriYears(1517), '922–923');
   // 2000 CE: 1420–1421 AH.
   assert.equal(hijriYears(2000), '1420–1421');
+});
+
+test('a Hijri year gives the years of the common era that it touches, and the one that holds most of it', () => {
+  // 1 Muharram 1228 is 4 January 1813, so the year ends in 1813 too.
+  assert.deepEqual(commonEraYears(1228), { y: 1813, text: '1813' });
+  // 1 Muharram 883 is 4 April 1478 (Julian).
+  assert.deepEqual(commonEraYears(883), { y: 1478, text: '1478–1479' });
+  // 922 AH ended in January 1517, in the days of the Ottoman conquest: most of it is 1516.
+  assert.deepEqual(commonEraYears(922), { y: 1516, text: '1516–1517' });
+  // 1 AH began on 16 July 622, so 169 of its 354 days are in 622 and the others in 623.
+  assert.deepEqual(commonEraYears(1), { y: 623, text: '622–623 CE' });
+  // The two conversions agree on every year.
+  for (let ah = 1; ah < 1500; ah++) {
+    const { y } = commonEraYears(ah);
+    const back = hijriYears(y)!.split('–').map(Number);
+    assert.ok(ah >= back[0] && ah <= back[back.length - 1], `${ah} AH`);
+  }
 });

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { recordLine } from '../ingest/lib/jsonl.ts';
 import { isSlug } from '../ingest/lib/slug.ts';
 import { CLASSES, type Rec } from '../ingest/lib/types.ts';
+import { unitTables, villageProblems, type Origin, type Unit } from '../ingest/lib/villages.ts';
 import { findBlocked } from '../safety/blocked.ts';
 import { ROOT, trackedFiles, read, isText, type Check, type Problem } from './lib.ts';
 
@@ -58,6 +59,7 @@ export const schemaCheck: Check = {
     const kinds = schema('kinds.json').kinds as Record<string, Record<string, string[]>>;
     const predicates = schema('predicates.json').predicates as Record<string, unknown>;
     const licences = schema('licences.json').classes as Record<string, { copy: boolean }>;
+    const units = unitTables();
     const ids = new Set<string>();
     eachLine((_f, _n, _t, rec) => { if (rec?.id) ids.add(rec.id); });
     let prev = '';
@@ -102,6 +104,7 @@ export const schemaCheck: Check = {
         if (!rec.credit) bad(`${rec.id}: a media record needs a credit`);
         if (!rec.page || !/^https?:\/\//.test(rec.page)) bad(`${rec.id}: a media record needs the address of its original`);
       }
+      if (cls === 'place') for (const p of villageProblems(rec, units, ids)) bad(`${rec.id}: ${p}`);
       if (rec.own !== undefined && rec.own !== 'im') bad(`${rec.id}: own may only be "im"`);
     });
     return problems;
@@ -157,6 +160,11 @@ export const sourcesCheck: Check = {
       for (const x of rec.names ?? []) idx(x.s, 'a name');
       for (const x of rec.facts ?? []) idx(x.s, `the fact "${x.k}"`);
       for (const x of rec.rel ?? []) idx(x[2]?.s, `the edge ${x[0]}`);
+      if (rec.id.startsWith('place/')) {
+        for (const u of (rec.x?.units ?? []) as Unit[]) idx(u.s ?? -1, 'a line of x.units');
+        const o = rec.x?.origin as Origin | undefined;
+        if (o) idx(o.s ?? -1, 'x.origin');
+      }
     });
     return problems;
   },

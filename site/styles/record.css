@@ -53,3 +53,12 @@
   .fig.lead figcaption { border-top: 0; border-left: 1px solid var(--line); }
   .fig img { max-height: 90vh; }
 }
+/* The history of a village: one block for each chapter of the museum, in the order of time. Lines of text and not a
+   table, so that it reads the same on a phone. */
+.village { max-width: var(--measure); }
+.village-list { list-style: none; margin: 0 0 var(--s-4); padding: 0; }
+.village-list > li { padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+.village-list > li:first-child { border-top: 0; }
+.village-list h3 { margin: 0 0 var(--s-2); }
+.village-list p { margin: 0 0 var(--s-2); }
+.village-list .by { display: block; font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }

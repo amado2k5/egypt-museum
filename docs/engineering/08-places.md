@@ -315,10 +315,10 @@ triangle inside Egypt (`07-maps.md`).
 
 ## 9. What comes next
 
-- The census gazetteers (1882, 1897, 1907) and Ramzi's *al-Qamus al-jughrafi*, for hamlets, old names and the
-  history of each village's district. They need OCR first (`10-library-and-citations.md`).
-- "What it belonged to in each period": the nomes, the Roman and Byzantine provinces, the kuras and the Ottoman
-  wilayas, as relations with dates. The 36 nome records and the Pleiades periods are the start.
+- The census gazetteers (1882, 1897, 1907), for hamlets and the number of inhabitants.
+- "What it belonged to in each period" from Ibn Mammati (572 AH) on is done for the villages that Ramzi's dictionary
+  tells of (section 12). Still open: the nomes, the Roman and Byzantine provinces and the kuras. The 36 nome records
+  and the Pleiades periods are the start.
 - Al-Thurayya and the AWMC layers for the early Islamic and the classical geography.
 - The 501 entries with no point and no unit: a point from the unit that a later source gives.
 
@@ -400,3 +400,107 @@ Still not right, and known:
   romaniser does not know the words. One wadi has a hand rule.
 - The check `ids` finds an alias that two records hold or that is a living id. It does not compare the records with
   the published version; only the places tool does that, for its own records. Another tool can still lose an id.
+
+## 12. The history of the villages
+
+A visitor from any village should find its older names and what it belonged to in each period. The source is the
+geographical dictionary of Egypt of Muhammad Ramzi (died 1945), which states for each village of 1945 what the older
+books and registers call it and in which province they put it. Its record is
+`source/muhammad-ramzi-d-1945-al-qamus-al-jughrafi-li-l-bilad-al-misriyya-5`. The five volumes are scans: the text
+comes from a machine reading, so the rules below are strict and prefer a gap to a wrong fact.
+
+### 12a. What a record holds
+
+| Field | Meaning |
+|---|---|
+| `names[]` with `type: "old"` | An older name. `w`: the ids of the witnesses, the books and registers that have the name, as Ramzi cites them. `inf: true`: Ramzi found that the name belongs to this village; the page says "(according to Ramzi)". |
+| `x.units[]` | What it belonged to. With `w`: `u`, a province of an older book. Without `w`: `m`, a district (markaz), with its province `u`, and one of `y` (the state of that year), `from`, `until`. |
+| `x.origin` | How it became a village of its own: `of`, the name of the village it was separated from, `id`, its record when the museum has it, and one date: `ah`, `ce` or `era`. `by: "administration"` when the book speaks of the administration only. |
+
+Each of them has `s`, the index of the source with the page: "v.2 p.100" is page 100 of the PDF of part 2. The
+provinces and the districts are in `schema/units.json`, the witnesses with their dates in `schema/witnesses.json`,
+each with the page of the book that the table rests on. `villageProblems` (`tools/ingest/lib/villages.ts`) is part of
+the check `schema`.
+
+### 12b. From the scan to the fact
+
+| Step | Tool | What it does |
+|---|---|---|
+| Read | `tools/library/ocr-vision.py --boxes` | Two readings of each page: at the resolution of the scan and at 400 dpi. Each line keeps its place on the page. |
+| Cut | `tools/library/ramzi.py` | Lines from the boxes; the names from the list of contents of each part; the heading of each entry, found in order. |
+| Understand | `tools/library/ramzi_text.py` | The fixed words of the book: "it came in ... by the name ... of the province ...", "its original name", "it was of ..., then separated in ...". |
+| Match | `tools/library/ramzi_match.py` | Entry to place, by name and district (12c). |
+| Decide | `tools/library/ramzi_facts.py` | What both readings say, and what a second sign confirms (12d). Writes `derived/gazetteer/ramzi.jsonl`. |
+| Record | `tools/ingest/lib/villages.ts` | Called at the end of `places.ts`: adds the facts to the records. It changes no id. |
+
+The readings are in the work folder and not in the repository; `derived/gazetteer/ramzi.jsonl` is, so `places.ts`
+needs neither the scans nor Python.
+
+### 12c. The match
+
+An entry goes to a place when the name (as a comparison key, `arKey`) is the same, the place lies in a district of
+today that the markaz of 1945 covers, and one place only fits. The tool learns which districts of today a markaz
+covers from the names that are the same in both. Three more ways, each with its own second sign: the same name close
+to the villages of the markaz (`near`), the same letters without their dots, which a scan loses first (`shape`), and
+the city that is the seat of the district (`seat`). Of 4,270 entries, 3,753 have a place: 3,604 by name and district,
+66 near, 62 by shape, 21 as a seat. Left out: 451 whose name no place of the district has, 64 with more than one
+place, 2 that claim a place with another entry.
+
+### 12d. The facts
+
+- **Two readings.** A name, a province, a year stands only when both readings of the page have it.
+- **A second sign for a name.** A name that both readings have can still be a scan error. It stands when it is
+  written elsewhere: in part 1 of the dictionary, in another entry, or in the list of places. If nothing else has it,
+  a person or an agent compared it with the picture of the page; `derived/gazetteer/ramzi-read-by-eye.jsonl` keeps
+  each of these readings with its page. A name that nobody compared is left out.
+- **A form that the book calls distorted** is not a name.
+- **Another village.** From the words that begin the story of another village, the rest of the paragraph is not used.
+- **A new village.** Where the book calls a village new, a witness of before its founding speaks of another place, and
+  is left out.
+
+| Fact | Places |
+|---|---|
+| District and province in 1945 | 3,753 |
+| A province in an older book or register | 1,752 |
+| An older name | 1,492 (2,045 names) |
+| The year in which it became a village of its own | 1,251 |
+| The village that it was separated from | 1,130 (841 with a record in the museum) |
+| A move from one district to another, with its year | 153 |
+
+Left out, among others: 265 witnesses in one reading only, 206 provinces given once for several books, 143 names and
+85 provinces on which the readings differ, 70 names that nothing confirms, 72 entries that tell of an older village on
+the same land.
+
+### 12e. How good it is
+
+Four random samples, each entry read beside the picture of its page; after each one the rules were repaired. The last
+one (90 entries, seed 5150):
+
+| Field | Wrong | Of about |
+|---|---|---|
+| Match | 0 | 90 |
+| Older name | 1 | 80 |
+| Witness of a name | 2 | 110 |
+| Province | 1 | 135 |
+| Mother village | 0 | 7 |
+| Year | 0 | all years in the sample |
+| Move between districts | 0 | 7 |
+
+The samples had few cities, and the long entries of cities had more errors: about 11 of 127 older names of cities
+belonged to another village. The rules were repaired, and then every older name in an entry of more than 600
+characters, every name and province of the towns, and every province that is rare in its district were read in the
+sentence of the book's text (not each one on the picture of the page).
+
+### 12f. Dates and chapters
+
+`schema/witnesses.json` gives a register its year and a book the year in which its author died, and the page says
+which it is. A year of the Hijra is shown with the two years of the common era that it touches. Ramzi equates 883 AH,
+the date of al-Tuhfa al-Saniyya, with 1477; by the calendar it is 1478-1479, and the page says so. A fact stands
+under the chapter of the museum that holds its year; where two chapters meet, under the one that begins.
+
+### 12g. The page
+
+`site/templates/village.ts` writes "History of the village" before the connections: a list in the order of time, with
+the chapter, the names and provinces, and the book that has them. The last line says that a machine read the book,
+that the museum has not checked each entry by hand, and leads to each page of the scan. The older names are in the
+search index.

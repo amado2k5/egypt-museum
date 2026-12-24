@@ -41,7 +41,9 @@ export function link(r: R): Raw {
 
 /** The first Arabic name of a record, if it has one. */
 export function arabicName(r: R): string | undefined {
-  return r.names?.find((n) => n.lang === 'ar' && n.type !== 'variant')?.t ?? r.names?.find((n) => n.lang === 'ar')?.t;
+  // An older name is never the name of today.
+  const names = r.names?.filter((n) => n.lang === 'ar' && n.type !== 'old');
+  return names?.find((n) => n.type !== 'variant')?.t ?? names?.[0]?.t;
 }
 
 export function thumb(store: Store, r: R, width = 400): Raw | '' {

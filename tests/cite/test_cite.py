@@ -282,11 +282,26 @@ class WithIndex(unittest.TestCase):
         entry, _ = self.check(sentence + '{cite:khitat-maqrizi v.1 p.7 "جامع عمرو بن العاص|حلقة|الوباء"}')
         self.assertEqual((entry['status'], entry['hint'], entry['missing']),
                          ('verified', ['جامع عمرو بن العاص', 'حلقة', 'الوباء'], ['Maqrizi', 'Amr']))
-        # The item of this volume holds two files, so there is no address of a leaf.
+        # The item of this volume holds two files, and the record does not name them: no address of a leaf.
         self.assertEqual(entry['leaf'], 'https://archive.org/details/khitat-item')
         entry, _ = self.check(sentence + '{cite:khitat-maqrizi v.1 p.7 "جامع عمرو|الأزهر"}')
         self.assertEqual((entry['status'], entry['hint'], entry['hint_missing']),
                          ('terms-missing', ['جامع عمرو'], ['الأزهر']))
+
+    def test_the_page_of_one_of_several_files(self):
+        # The reader opens the file that the address names. Checked in a browser on 24 December 2026: this address
+        # opens part 2 at the entries أجهور الصغرى and أجهور الكبرى (printed page 53), page 100 of the scan.
+        name = '02- القاموس الجغرافي للبلاد المصرية -الجزء الثاني'
+        source = {'vols': [{'v': '1', 'ia': 'RMZ1994AR-5', 'file': '01- x'}, {'v': '2', 'ia': 'RMZ1994AR-5', 'file': name}]}
+        encoded = ('02-%20%D8%A7%D9%84%D9%82%D8%A7%D9%85%D9%88%D8%B3%20%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%20'
+                   '%D9%84%D9%84%D8%A8%D9%84%D8%A7%D8%AF%20%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9%20-'
+                   '%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A')
+        self.assertEqual(citelib.leaf_address(source, source['vols'][1], 100),
+                         f'https://archive.org/details/RMZ1994AR-5/{encoded}/page/n99')
+        self.assertEqual(citelib.leaf_address(source, source['vols'][1], None), 'https://archive.org/details/RMZ1994AR-5')
+        # A volume whose file has no name in the record: the item.
+        source = {'vols': [{'v': '1', 'ia': 'x'}, {'v': '2', 'ia': 'x'}]}
+        self.assertEqual(citelib.leaf_address(source, source['vols'][1], 100), 'https://archive.org/details/x')
 
     def test_a_marker_without_a_page(self):
         entry, say = self.check(self.OBELISKS + '{cite:petrie-history}')
