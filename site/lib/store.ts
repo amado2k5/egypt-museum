@@ -146,8 +146,11 @@ export function load(): Store {
   // A story is a file of content/, and not a line of data/: it gets its record here, so that the lists, the
   // search and the pages of the records that it names know it.
   const stories = new Map<string, Story>();
-  for (const s of loadStories()) {
-    const r = storyRecord(s, (id) => byId.has(id)) as R;
+  const all = loadStories();
+  // A story may name another story, also one that comes later in the list.
+  const slugs = new Set(all.map((s) => `story/${s.slug}`));
+  for (const s of all) {
+    const r = storyRecord(s, (id) => byId.has(id) || slugs.has(id)) as R;
     r.cls = 'story';
     r.slug = s.slug;
     r.url = `/${r.id}/`;

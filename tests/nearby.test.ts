@@ -17,6 +17,10 @@ test('the name of a mosque loses the number of the import and nothing else', () 
   assert.equal(cleanMosqueName('المسجد الكبير'), 'المسجد الكبير');
   assert.equal(cleanMosqueName('زاويه أبو خليل'), 'زاويه أبو خليل');
   assert.equal(cleanMosqueName('مسجد 6 أكتوبر'), 'مسجد 6 أكتوبر');
+  // A typed honorific goes, with or without brackets; the builder of the site is the only one that adds them.
+  assert.equal(cleanMosqueName('مسجد الشيخ ابراهيم ( رحمه الله )'), 'مسجد الشيخ ابراهيم');
+  assert.equal(cleanMosqueName('مسجد مجمع بنها الصناعي ( العربي رحمه الله)'), 'مسجد مجمع بنها الصناعي ( العربي)');
+  assert.equal(cleanMosqueName('مسجد الصالحين \ufd3fمسجد الموقف\ufd3e'), 'مسجد الصالحين (مسجد الموقف)');
   // A name that does not say "mosque", a kind with no name, and a name in Latin letters only give nothing.
   for (const x of ['مقابر العائلة', 'عزبة الداريسه', 'مسجد', 'مسجد 12', 'المسجدي', undefined]) assert.equal(cleanMosqueName(x), undefined);
 });
