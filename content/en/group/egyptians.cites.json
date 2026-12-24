@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/brugsch-history-of-egypt-under-the-pharaohs-1879","loc":"v.1 p.60","hash":"7b957ff9d5a200ea","status":"verified","missing":["Nile"],"hint":["the black land","people of the"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun01brug/page/n59"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.148","hash":"32c8d25518d2d73f","status":"verified","terms":["Napoleon","1798"],"hint":["3 million when Napoleon"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.154","hash":"c4e82f87d73b944d","status":"verified","terms":["1990","Nubians"],"missing":["Bedouin"],"hint":["3 percent","Nubians"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.154","hash":"f3f9420ebade065f","status":"verified","terms":["Africans","Arabs","Berbers","Greeks","Persians","Romans","Turks"],"hint":["Africans, Arabs, Berbers"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.259","hash":"cc96e2db58cf0b1f","status":"verified","terms":["1986"],"hint":["abroad at 3 million"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-1923","loc":"p.2","hash":"75dc45763a9f3d27","status":"verified","missing":["1923"],"hint":["الأصل أو اللغة أو الدين"],"offset":0,"leaf":"https://manshurat.org/node/1676"},
+{"s":"source/egyptian-streets-population-2026","loc":"","hash":"eb55b3c1c6b11666","status":"unverifiable-by-index"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.461","hash":"909c54da6462c2bd","status":"verified","missing":["Cairo","1830"],"hint":["satire","jests"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n460"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.461","hash":"c15f1f0e972d5b39","status":"verified","terms":["Aswan"],"hint":["satire","ridicule","plague"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n460"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.349","hash":"eb2e472208b6472c","status":"verified","terms":["Coptic"],"missing":["1400"],"hint":["scarcely spoke"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n348"},
+{"s":"source/wikidata","loc":"Q1061510","hash":"385a476265585225","status":"unverifiable-by-index"}
+]}
