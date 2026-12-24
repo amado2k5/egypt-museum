@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.535","hash":"55511c4f047ca79c","status":"verified","terms":["Paris","1843"],"hint":["Table of the Kings","1843","Paris"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n534"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.535","hash":"c18604d31b688e6e","status":"verified","terms":["144","52"],"missing":["44","16"],"hint":["144 ft","52 ft"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n534"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.536","hash":"c3284171c412d348","status":"verified","terms":["Alexander"],"hint":["Alexander Room","Alexander the Great"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n535"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.536","hash":"c98ff83f17653528","status":"verified","terms":["Syria"],"hint":["plants and animals","Syria"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n535"},
+{"s":"source/digital-karnak-akhmenu","loc":"","hash":"27970d2047ab1dd4","status":"unverifiable-by-index"},
+{"s":"source/digital-karnak-akhmenu","loc":"","hash":"66989351a55a8926","status":"unverifiable-by-index"},
+{"s":"source/digital-karnak-akhmenu","loc":"","hash":"8ad55a36a040865c","status":"unverifiable-by-index"},
+{"s":"source/digital-karnak-akhmenu","loc":"","hash":"91730ae27fbc9dea","status":"unverifiable-by-index"},
+{"s":"source/digital-karnak-akhmenu","loc":"","hash":"e56efcd608dd55ce","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.364","hash":"1322b4766ab8734a","status":"verified","terms":["Theodosius","395","Memphis"],"hint":["edict of Theodosius","statues were destroyed"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n363"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.364","hash":"1ba54bff94c100d4","status":"verified","terms":["Cairo"],"hint":["well-hewn blocks","mosques at Cairo"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n363"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.364","hash":"40088bd04167059e","status":"verified","terms":["Augustus"],"missing":["Roman"],"hint":["Augustus","Ptah"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n363"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.364","hash":"778a7616a48ada1a","status":"verified","terms":["Ptah","Memphis"],"hint":["temple of Ptah","largest"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n363"},
+{"s":"source/egymonuments-temple-of-ptah-blocks","loc":"","hash":"8750ed216c6f9ef5","status":"unverifiable-by-index"}
+]}

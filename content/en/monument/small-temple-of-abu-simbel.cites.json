@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.323","hash":"9b14c75b05f487f6","status":"verified","hint":["thirty feet high","Nefertari"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n322"},
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.324","hash":"1004a95b990a3359","status":"verified","hint":["whom he loves","constructed for him"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n323"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.695","hash":"125a16f3059a4c24","status":"verified","terms":["Beside","Libyan"],"missing":["Nubian"],"hint":["accompanied by his wife","Libyan"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n694"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.695","hash":"a61de3723080788b","status":"verified","hint":["barely begun","Hathor cow"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n694"},
+{"s":"source/egymonuments-abu-simbel","loc":"","hash":"391df5dfc685e1ce","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-abu-simbel","loc":"","hash":"901ed93fc29f5b88","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-abu-simbel","loc":"","hash":"eb256c11cbab2335","status":"unverifiable-by-index"}
+]}
