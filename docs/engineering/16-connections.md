@@ -121,7 +121,7 @@ stand-in, not the Worker. It is a tool for the look and the words of the page, n
 
 ## 9. Not done
 
-- The page was looked at with the stand-in service, never with the real database: the graph Worker is not
+- The page was looked at with the stand-in service, never with the real database: nothing was
   deployed yet. The first deploy must be followed by a look at both views on the live site.
 - The drawing shows 16 records at most and has no zoom. A larger drawing was set aside (D113).
 - A way of more than 6 steps is not searched (the Worker's limit).

@@ -1,43 +1,101 @@
-# Checks that the Cloudflare secrets work, without changing anything in Cloudflare.
-# Started by hand only. Every call is a read; no secret is printed.
 name: Cloudflare secrets check
+
+# Checks that the Cloudflare secrets work, without changing anything in Cloudflare.
+# Started by hand only, by the repository owner or an admin. Every call is a read; no secret is printed.
+#
+# The token and the account id reach curl as a small configuration on standard input. An argument of a command can be
+# read by every process of the machine; standard input cannot. The AWS command line reads its keys and the address of
+# the account from the environment. The names of the buckets of the account are not printed: this log is public.
+
 on:
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: cloudflare-check
+  cancel-in-progress: false
+
 jobs:
   check:
+    name: Read with each secret
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    env:
-      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-      AWS_DEFAULT_REGION: auto
-      INDEXNOW: ${{ secrets.EGYPT_INDEXNOW_KEY }}
     steps:
-      - name: All secrets present
+      # github.actor is who started the run; github.triggering_actor is who started this attempt
+      # (it differs when another person re-runs the run). Both must be allowed.
+      - name: Only the repository owner or an admin may start this workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
         run: |
-          for v in CF_TOKEN CF_ACCOUNT AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY INDEXNOW; do
-            [ -n "${!v}" ] && echo "$v: set" || { echo "$v: MISSING"; exit 1; }
+          set -euo pipefail
+          allowed() {
+            if [ "$1" = "$OWNER" ]; then return 0; fi
+            perm=$(gh api "repos/$GH_REPO/collaborators/$1/permission" --jq .permission 2>/dev/null || echo unknown)
+            [ "$perm" = "admin" ]
+          }
+          for who in "$ACTOR" "$TRIGGERING_ACTOR"; do
+            if ! allowed "$who"; then
+              echo "::error::$who may not start this workflow: only the repository owner or an admin may."
+              exit 1
+            fi
           done
-          [ ${#INDEXNOW} -ge 8 ] && echo "IndexNow key length: ${#INDEXNOW}"
-      - name: API token is active
+          echo "Started by $TRIGGERING_ACTOR."
+
+      - name: All secrets are set
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          INDEXNOW_KEY: ${{ secrets.EGYPT_INDEXNOW_KEY }}
         run: |
-          s=$(curl -s -H "Authorization: Bearer $CF_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify | jq -r '.result.status // "invalid"')
-          echo "token status: $s"; [ "$s" = active ]
-      - name: API token reaches the account (Workers, Pages, R2 buckets)
+          set -euo pipefail
+          missing=0
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY INDEXNOW_KEY; do
+            if [ -n "${!name}" ]; then echo "$name: set"; else echo "::error::$name is not set."; missing=1; fi
+          done
+          if ! [[ "$INDEXNOW_KEY" =~ ^[A-Za-z0-9-]{8,128}$ ]]; then echo "::error::The IndexNow key is not 8 to 128 letters, digits or dashes."; missing=1; fi
+          exit "$missing"
+
+      - name: The API token is active, and it reads the Workers, the buckets and the zone
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          api() { curl -s -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/$1"; }
-          w=$(api workers/scripts | jq -r 'if .success then (.result|length|tostring) else "error: "+(.errors|tostring) end'); echo "Workers scripts visible: $w"
-          p=$(api pages/projects | jq -r 'if .success then (.result|length|tostring) else "error: "+(.errors|tostring) end'); echo "Pages projects visible: $p"
-          b=$(api r2/buckets | jq -r 'if .success then ([.result.buckets[].name]|join(", ")) else "error: "+(.errors|tostring) end'); echo "R2 buckets visible: $b"
-          case "$w$p$b" in *error*) exit 1;; esac
-      - name: R2 keys can list both buckets
+          set -euo pipefail
+          # printf is a part of the shell: it starts no process, so no argument list holds the token.
+          ask() {
+            printf 'silent\nurl = "https://api.cloudflare.com/client/v4/%s"\nheader = "Authorization: Bearer %s"\n' "$1" "$CLOUDFLARE_API_TOKEN" | curl --config -
+          }
+          failed=0
+          report() { if [ "$2" = "true" ]; then echo "$1: yes"; else echo "::error::$1: no"; failed=1; fi; }
+          report "The token is active" "$(ask user/tokens/verify | jq -r '.result.status == "active"')"
+          report "The token reads the Workers of the account" "$(ask "accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts" | jq -r '.success')"
+          buckets=$(ask "accounts/$CLOUDFLARE_ACCOUNT_ID/r2/buckets" | jq -c '[.result.buckets[]?.name]')
+          for bucket in islam-museum-search islam-museum-uat; do
+            report "The token sees the bucket $bucket" "$(jq -r --arg name "$bucket" 'index($name) != null' <<< "$buckets")"
+          done
+          # A deploy adds a Custom Domain, so the token must know the zone. A read cannot prove the right to edit it.
+          zone=$(ask 'zones?name=islam.museum' | jq -r '(.result // []) | length == 1')
+          if [ "$zone" = "true" ]; then echo "The token sees the zone islam.museum: yes"; else echo "::warning::The token does not see the zone islam.museum. It may only lack the right to list zones. If the first deploy fails when it adds the Custom Domain, give the token the zone islam.museum (the template \"Edit Cloudflare Workers\")."; fi
+          exit "$failed"
+
+      # Two list calls, one for each bucket. A list is a Class A operation of R2: this check costs two.
+      - name: The R2 keys read both buckets
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_ENDPOINT_URL_S3: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
         run: |
-          ep="https://$CF_ACCOUNT.r2.cloudflarestorage.com"
-          for b in islam-museum-search islam-museum-uat; do
-            n=$(aws s3api list-objects-v2 --bucket "$b" --max-keys 1 --endpoint-url "$ep" --query 'KeyCount' --output text)
-            echo "$b: listed (KeyCount on first page: $n)"
+          set -euo pipefail
+          for bucket in islam-museum-search islam-museum-uat; do
+            aws s3api list-objects-v2 --bucket "$bucket" --prefix egypt/ --max-keys 1 --query KeyCount --output text > /dev/null
+            echo "$bucket: the R2 keys read it"
           done

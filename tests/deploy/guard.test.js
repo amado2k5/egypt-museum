@@ -96,6 +96,38 @@ test('the Worker configuration of each environment says what the tools say', () 
   assert.notEqual(wranglerFacts(ENVIRONMENTS.uat.config).robots, 'allow');
 });
 
+test('the graph Worker of each environment has no address of its own, and the site Worker of that environment binds it', () => {
+  for (const env of Object.values(ENVIRONMENTS)) {
+    const graph = wranglerFacts(env.graphConfig);
+    assert.equal(graph.name, env.graphWorker, env.graphConfig);
+    assert.equal(graph.main, 'src/index.js');
+    // Only the site Worker reaches it: no route, no workers.dev address, no preview address.
+    assert.doesNotMatch(graph.text, /^\s*(routes?|pattern)\s*=|custom_domain/m);
+    assert.equal(graph.workersDev, 'false');
+    assert.equal(graph.previewUrls, 'false');
+    // It reads no bucket, and its connection is never in a file.
+    assert.equal(graph.binding, null);
+    assert.doesNotMatch(graph.text, /NEO4J_|account_id|api_token|[0-9a-f]{32}/i);
+    const site = wranglerFacts(env.config);
+    const services = [...site.text.matchAll(/\[\[services\]\]\s*binding\s*=\s*"([^"]+)"\s*service\s*=\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]);
+    assert.deepEqual(services, [['GRAPH', env.graphWorker]], env.config);
+  }
+  assert.notEqual(ENVIRONMENTS.production.graphWorker, ENVIRONMENTS.uat.graphWorker);
+});
+
+test('a configuration file names the workflow that deploys it', () => {
+  for (const env of Object.values(ENVIRONMENTS)) {
+    const workflow = env.name === 'uat' ? 'deploy-uat.yml' : 'deploy.yml';
+    for (const file of [env.config, env.graphConfig]) {
+      const text = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+      assert.match(text.replace(/\n# /g, ' '), new RegExp(`Deployed only by \\.github/workflows/${workflow.replace('.', '\\.')}[ ,]`), file);
+      // Every workflow that a comment names is there, and the workflow that deploys the file does so.
+      for (const [, named] of text.matchAll(/([a-z0-9-]+\.yml)/g)) readFileSync(new URL(`../../.github/workflows/${named}`, import.meta.url));
+      assert.ok(readFileSync(new URL(`../../.github/workflows/${workflow}`, import.meta.url), 'utf8').includes(`wrangler deploy --config ${file}`), file);
+    }
+  }
+});
+
 test('a command line with a mistake is refused', () => {
   const spec = { values: ['dist', 'max-writes'], flags: ['plan-only'] };
   assert.deepEqual(parseArgs(['--dist', 'out', '--plan-only'], spec), { dist: 'out', 'plan-only': true });

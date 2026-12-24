@@ -1,0 +1,22 @@
+{
+ "about": "Volumes of the library for sources of islam.museum whose scans carry no usable title (\"Encyclopaedia_of_Islam_vol_11_W Z\"), so that tools/ingest/library.ts cannot find the book by itself. It adds them to derived/library/im-sources.jsonl. 'n' is the number of pages of the scan; the page of a citation is the page of the scan.",
+ "books": [
+  {"id": "source/encyclopaedia-of-islam-2", "book": "encyclopaedia-of-islam-2", "vols": [
+    {"v": "1", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_1_A-B", "n": 1423},
+    {"v": "2", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_2_C-G", "n": 1197},
+    {"v": "3", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_3_H-Iram", "n": 1304},
+    {"v": "4", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_4_Iran-Kha", "n": 1249},
+    {"v": "5-1", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_5_1", "n": 600},
+    {"v": "5-2", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_5_2", "n": 400},
+    {"v": "5-3", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_5_3", "n": 333},
+    {"v": "6", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_6_Mahk-Mid", "n": 1071},
+    {"v": "7", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_7_Mif-Naz", "n": 1113},
+    {"v": "8", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_8_Ned-Sam", "n": 1136},
+    {"v": "9", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_9_San-Sze", "n": 946},
+    {"v": "10", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_10_T-U", "n": 1024},
+    {"v": "11", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_11_W-Z", "n": 604},
+    {"v": "12", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_12_Supplement", "n": 921},
+    {"v": "13", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_13_Index", "n": 587}
+  ]}
+ ]
+}

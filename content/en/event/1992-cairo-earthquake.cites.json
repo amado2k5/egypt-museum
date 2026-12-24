@@ -1,5 +1,7 @@
 {"v":1,"cites":[
-{"s":"source/wikidata","loc":"Q4115703","hash":"a2c647223bc65664","status":"unverifiable-by-index"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.11 p.447","hash":"ba77f3b5c3ce5d80","status":"verified","terms":["5.2","10","Cairo"],"hint":["5.2","epicentre","Old Cairo"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.11 p.447","hash":"e33a163ecc78e4ec","status":"verified","missing":["Encyclopaedia","Islam"],"hint":["12 October 1992","9,000","500","6,500"],"offset":0},
+{"s":"source/wikidata","loc":"Q4115703","hash":"3f1fc836894a1f4c","status":"unverifiable-by-index"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.12","hash":"2fdaad511fe6c7a3","status":"verified","hint":["recent earthquake damage"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n11"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.143","hash":"5265209481425fce","status":"verified","terms":["Sultan","Nasir","Muhammad","Qalawun"],"hint":["earthquake of 1303"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n142"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.69","hash":"5951f878dc11a85b","status":"verified","terms":["1303","Hakim"],"hint":["earthquake of 1303"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n68"}

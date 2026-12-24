@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Between the pyramid age and the [Middle Kingdom](/state/middle-kingdom-of-egypt/) no single king ruled all Egypt. People of one province in Middle Egypt left their homes and hid in the swamps from soldiers. {cite:frankfort-the-birth-of-civilization-in-the-near-east "hid in swamps|marauding soldiers"} A text complains that there is no wood for coffins. {cite:frankfort-the-birth-of-civilization-in-the-near-east "no wood available"} But the time had another side. At Qau, in Middle Egypt, ordinary graves had been very poor while the pyramids were built. Now better things went into them. {cite:frankfort-the-birth-of-civilization-in-the-near-east "Qau el Kebir|increased greatly"} Governors took care of their own provinces. One of them dug a canal. He wrote that he gave grain to the small man and his wife, and to the widow and her son. {cite:frankfort-the-birth-of-civilization-in-the-near-east "canal for this town|the widow and her son"} The [chapter on this period](/period/first-intermediate/) follows the war of [Heracleopolis](/place/ihnasiya/) and [Thebes](/place/thebes/), which ended it. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.242 "Egypt was reunited"}

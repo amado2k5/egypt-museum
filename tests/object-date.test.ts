@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { midYear, ordinalSpan, parseDateText, readSpan, spanFromSource } from '../tools/ingest/lib/object-date.ts';
+import { midYear, ordinalSpan, parseDateText, readSpan, spanFromSource, timeInDescription } from '../tools/ingest/lib/object-date.ts';
 
 test('a century and a millennium have no year 0 at either end', () => {
   assert.deepEqual(ordinalSpan(1, 'century', 'ce'), [1, 100]);
@@ -177,4 +177,12 @@ test('a date that the museum marks as approximate or doubts is never stored as a
 test('"completed by 10 CE" is a bound; the ruler after "by" is not', () => {
   assert.deepEqual(readSpan('completed by 10 CE', 10, 10).span, { end: { y: 10, p: 'circa', note: 'or earlier' } });
   assert.deepEqual(readSpan('117-111 BCE, issued by Ptolemy X (Soter II)', -117, -111, 'numbers').span, { start: { y: -117, p: 'year' }, end: { y: -111, p: 'year' } });
+});
+
+test('the description of an object of the Museo Egizio tells the period and the years', () => {
+  assert.deepEqual(timeInDescription('Wooden comb of the Egyptian Middle Kingdom, 1980–1700 BCE, in the collection of Museo Egizio'),
+    { words: 'Egyptian Middle Kingdom', span: spanFromSource('1980–1700 BCE') });
+  assert.equal(timeInDescription('Jar of the Egyptian Late Period, in the collection of Museo Egizio')?.words, 'Egyptian Late Period');
+  assert.equal(timeInDescription('Painting of the Nile, in the collection of the museum'), undefined);
+  assert.equal(timeInDescription(undefined), undefined);
 });

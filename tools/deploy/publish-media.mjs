@@ -182,14 +182,15 @@ export function releaseDownloader({ repository = REPOSITORY, release = MEDIA_REL
     const response = await get(packUrl(pack.name, { repository, release }), { redirect: 'follow', headers: { 'user-agent': USER_AGENT, accept: 'application/octet-stream' }, signal: AbortSignal.timeout(timeoutMs) });
     if (!response.ok || !response.body) {
       await response.body?.cancel();
-      throw new Error(`HTTP ${response.status}`);
+      // GitHub answers 404 for every asset of a draft: nobody can download it before the release is public.
+      throw new Error(`HTTP ${response.status}${response.status === 404 ? ` (the release "${release}" is still a draft, or this file is not attached to it: see the runbook, docs/engineering/06-hosting-and-deploy.md, section 10)` : ''}`);
     }
     await pipeline(Readable.fromWeb(response.body), createWriteStream(file));
   }, { attempts, backoffMs, pause, onRetry: ({ what, attempt, wait, error }) => log(`${what}: attempt ${attempt} failed (${error.message}); trying again in ${wait / 1000} s`) });
 }
 
 /** The SHA-256 and the size of a file on disk, read as a stream. */
-async function hashOf(file) {
+export async function hashOf(file) {
   const hash = createHash('sha256');
   let bytes = 0;
   await pipeline(createReadStream(file), new Transform({

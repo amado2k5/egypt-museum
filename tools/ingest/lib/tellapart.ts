@@ -101,3 +101,6 @@ export function tellApart(cls: string, mine: Rec[], labelOf: (id: string) => str
   }
   return changed;
 }
+
+/** A port in a list of ports has the name of its town only: "Bur Said" gets its word, "Damietta Port" and "Zeit Bay Terminal" have one. */
+export const portLabel = (label: string): string => (/port|harbou?r|terminal|marina|(?<!\p{L})m[iī]n[aā]['’ʼ]?h?(?!\p{L})/iu.test(label) ? label : `${label} port`);

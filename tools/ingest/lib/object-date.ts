@@ -266,6 +266,17 @@ export function spanFromSource(text: string | undefined, begin?: unknown, end?: 
   return readSpan(text, begin, end, trust).span;
 }
 
+/**
+ * The time that a description of the Museo Egizio in Wikidata tells: "Wooden comb of the Egyptian Middle Kingdom, 1980–1700 BCE, in the
+ * collection of Museo Egizio" gives the words of the period and the years. The date field of these items has only the first of the
+ * two years, marked "to the millennium".
+ */
+export function timeInDescription(desc: string | undefined): { words: string; span: Span } | undefined {
+  const m = /^.+? of the (.+?)(?:, ([^,]*\d[^,]*))?, in the collection\b/.exec(desc ?? '');
+  if (!m || !/\b(?:period|kingdom|dynasty|byzantine|islamic)\b/i.test(m[1]!)) return undefined;
+  return { words: m[1]!, span: m[2] ? spanFromSource(m[2]) : {} };
+}
+
 /** A year for choosing a chapter: the middle of a closed span, else the one known end. */
 export function midYear(s: Span): number | undefined {
   if (s.start && s.end) {

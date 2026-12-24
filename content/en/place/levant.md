@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The Levant is the land along the eastern coast of the Mediterranean, from Anatolia to [Sinai](/place/sinai-peninsula/). {cite:wikidata Q81483} Its Arabic name is Bilad al-Sham. For long periods it had one ruler with Egypt. In the 870s [Ahmad ibn Tulun](/person/ahmad-ibn-tulun/) took it, and his border then ran from the Byzantine empire to the first cataract of the Nile. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.90 "Syria"} {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.91 "Byzantine empire to Barka"} The Mamluks drove out the Crusaders and divided the land into provinces of their own. {cite:encyclopaedia-of-islam-2 v.5-2 p.34 "expulsion of the Frankish Crusaders"} In 1831 [Muhammad Ali](/person/muhammad-ali/) sent an army there, and ten years later the European powers made him give the land back. {cite:egypt-a-country-study-1991 p.72 "invasion of Syria in 1831"} {cite:egypt-a-country-study-1991 p.73 "Treaty of 1841"} From 1958 to 1961 Syria and Egypt were one state, the [United Arab Republic](/state/united-arab-republic/). {cite:egypt-a-country-study-1991 p.107 "plebiscite"} {cite:egypt-a-country-study-1991 p.108 "September 28"}

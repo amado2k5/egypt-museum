@@ -21,7 +21,7 @@ body {
 .mark-n { letter-spacing: .12em; text-transform: uppercase; font-size: .8em; }
 .mark-s { display: none; font: italic 400 var(--t--1)/1 var(--serif); color: var(--text-muted); }
 .halls { order: 3; flex: 1 0 100%; min-width: 0; margin: 0 calc(-1 * var(--s-2)); }
-.halls ul { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
+.halls ul { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 2.5rem; }
 .halls a {
   display: block; padding: .85rem var(--s-2) .7rem; border-bottom: .2rem solid transparent; white-space: nowrap;
   font: 500 var(--t--1)/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; text-decoration: none;
@@ -42,8 +42,15 @@ body {
 .find button:hover, .sw:hover { background: var(--bg-sunken); color: var(--link-hover); }
 .switches { display: flex; gap: var(--s-2); }
 .switches[hidden] { display: none; }
-.sw { border-radius: 2px; }
+/* With a script the switches come a moment later: their room is kept, so that nothing moves. */
+[data-js] .switches[hidden] { display: flex; visibility: hidden; }
+.sw { display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-width: 2.75rem; border-radius: 2px; white-space: nowrap; }
 .sw[aria-pressed="true"] { border-color: var(--heading); box-shadow: inset 0 -.2rem 0 var(--heading); }
+/* The theme switch is a disc, half day and half night. Its words stand beside it when there is room. */
+.sw-i { flex: none; width: 1.15rem; height: 1.15rem; border: .125rem solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+@media (max-width: 109.99em) {
+  .sw-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 main {
   grid-area: main; min-width: 0;
   padding: var(--s-5) max(var(--gutter), env(safe-area-inset-right)) var(--s-8) max(var(--gutter), env(safe-area-inset-left));
@@ -60,12 +67,16 @@ main {
 .site-foot li a { display: inline-block; padding: .3rem 0; }
 .foot-line { grid-column: 1 / -1; margin: 0; padding-top: var(--s-4); border-top: 1px solid var(--line); color: var(--text-muted); max-width: 60em; }
 
-/* Phones: the search box gives its place to a link beside the wordmark, and Room mode is not offered. */
+/* Phones, and any low screen: the search box gives its place to a link beside the wordmark, and Room mode is not
+   offered. The rest of the low screen is at the end of locator.css. */
 .find-link { display: none; }
-@media (max-width: 44.99em) {
+@media (max-width: 44.99em), (max-height: 30em) {
   .site-head .find, .sw[data-switch="room"] { display: none; }
   .site-head { gap: 0 var(--s-2); }
-  .sw, .find-link { min-height: 2.25rem; padding: 0 var(--s-2); }
+  .sw, .find-link { min-height: 2.25rem; padding: 0 var(--s-3); }
+  .sw { min-width: 2.25rem; padding: 0; }
+  .halls ul { -webkit-mask: var(--fade); mask: var(--fade); padding-right: 1.5rem; }
+  .halls a { padding: .75rem var(--s-2) .6rem; }
   .find-link {
     display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--bg);
     color: var(--text); font: 500 var(--t--1)/1 var(--sans); text-decoration: none;
@@ -81,7 +92,6 @@ main {
 @media (min-width: 60em) {
   .halls a { padding: 1rem var(--s-3) .85rem; }
   .find input { width: 16rem; }
-  .sw { white-space: nowrap; }
 }
 /* Wide screens: the header is one row. */
 @media (min-width: 100em) {
@@ -90,10 +100,4 @@ main {
   .halls { order: 0; flex: 1 1 auto; margin: 0; }
   .halls a { padding: 1.35rem var(--s-3) 1.15rem; }
   .find { margin-left: 0; }
-}
-/* A low and wide screen (a phone on its side): nothing sticks, and the header stays one row. */
-@media (max-height: 30em) and (min-width: 30em) {
-  .site-head { flex-wrap: nowrap; }
-  .halls { order: 0; flex: 1 1 auto; margin: 0; }
-  .find input { width: 7rem; }
 }

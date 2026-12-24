@@ -426,7 +426,8 @@ for R2 keys on the Mac; it would put a production secret on a development machin
 - The Worker answers fixed questions only: `health`, `search`, `neighbours`, `path` (how two records are
   connected), `lineage` (succession chains), `provenance` (from findspot to holder). Statement texts are constants;
   visitor input is passed as parameters after validation. Answers are cached with the synced revision in the key. A
-  daily cron trigger writes a heartbeat so the instance stays active.
+  daily cron trigger writes a heartbeat so the instance stays active. A daily workflow writes the same one, for the
+  time when no Worker is deployed.
 - Every page is complete without the service. Only the "Connections" explorer calls it.
 - [09-graph-service.md](09-graph-service.md) has the details as built: the properties of a node, the exact order of
   the cut, the guards of the sync, each endpoint with an example, the deploy steps, and what to do when the
@@ -516,10 +517,12 @@ top of the last build). `npm run build` is the generator followed by `tools/depl
 | `validate.yml` | every pull request and push to main | type check, checks of the records, tests, the full build, checks of the built site, two builds compared; a second job runs the browser check |
 | `deploy.yml` | by hand, owner or admin only, from main | build, publish the difference to R2, deploy the Workers, smoke test, deploy record, IndexNow |
 | `deploy-uat.yml` | by hand, owner or admin only | the same against the UAT bucket and host, never indexed, never announced |
-| `media.yml` | by hand, owner or admin only | upload missing media packs to R2 |
-| `neo4j-sync.yml` | by hand and every Monday | load the graph from git into AuraDB |
-| `links.yml` | every Sunday | check outbound links, open an issue with what broke |
-| `neo4j-check.yml`, `cloudflare-check.yml` | by hand | the two read-only checks that already existed |
+| `media.yml` | by hand, owner or admin only | upload missing media packs and the tile archives of the atlas to R2 |
+| `neo4j-sync.yml` | by hand (owner or admin only) and every Monday | load the graph from git into AuraDB |
+| `neo4j-awake.yml` | by hand (owner or admin only) | write the heartbeat, so the Free instance does not pause |
+| `neo4j-check.yml`, `cloudflare-check.yml` | by hand, owner or admin only | the two read-only checks of the secrets |
+
+**Planned and not built:** `links.yml`, a check of the outbound links every Sunday that opens an issue with what broke.
 
 Actions are pinned to full commit hashes, each workflow asks only for the permissions it uses, and no step prints a
 secret.

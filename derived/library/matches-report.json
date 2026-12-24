@@ -50,11 +50,11 @@
       "name_not_its_own": 0
     },
     "monument": {
-      "records": 2262,
-      "with_hits": 291,
-      "hits": 1157,
+      "records": 2258,
+      "with_hits": 290,
+      "hits": 1153,
       "no_usable_name": 268,
-      "name_not_its_own": 18
+      "name_not_its_own": 17
     },
     "object": {
       "records": 32,
@@ -71,16 +71,16 @@
       "name_not_its_own": 0
     },
     "person": {
-      "records": 3384,
-      "with_hits": 720,
-      "hits": 3312,
+      "records": 3373,
+      "with_hits": 719,
+      "hits": 3309,
       "no_usable_name": 30,
       "name_not_its_own": 50
     },
     "place": {
-      "records": 5599,
-      "with_hits": 478,
-      "hits": 2165,
+      "records": 5598,
+      "with_hits": 477,
+      "hits": 2163,
       "no_usable_name": 32,
       "name_not_its_own": 175
     },
