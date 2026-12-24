@@ -147,10 +147,26 @@ The public functions:
 |---|---|---|
 | The names of kings (the five-name titulary) | The MdC in Wikipedia infoboxes (`<hiero>` markup), read through the API, CC BY-SA, cited to the article and its revision | Checked against the royal-name lists in the book index (Gauthier, *Le livre des rois d'Égypte*; Budge, *The Book of the Kings of Egypt*) where the OCR allows |
 | The names of gods and places | The same | `hieroglyphs/mdc-samples/namemdc.csv` in the harvest is under the LGPL, which is not on the list of licences that this museum copies. It is not used |
-| The sign list | Unikemet (Unicode licence) and the JSesh sign descriptions (CC BY 4.0) | One `sign` record for each basic sign: its code, Gardiner number, description, phonetic values, and the records whose names use it |
-| The wordmark, *Kemet* | Signs I6, G17, X1, O49 (𓆎𓅓𓏏𓊖) | The spelling must be cited to a dictionary page in the book index before it is published |
+| The sign list | Unikemet (Unicode License V3) | One `sign` record for each of the 1,072 signs of the first block: its code, its description, its function and its phonetic value where Unikemet has them, and the rulers whose names use it. Section 10. The JSesh sign descriptions are not used: the harvest has no licence file for them |
+| The wordmark, *Kemet* | Signs I6, G17, X1, O49 (𓆎𓅓𓏏𓊖) | The spelling must be cited to a dictionary page in the book index before it is published. The index has no dictionary page with this spelling: see below |
 
 No hieroglyphic text is typed from memory. A string with no citable source is not shown.
+
+**The spelling of the wordmark: what the book index has.** Read on 24 December 2026. The pages were found with
+`tools/cite/find.py` (category `egyptology`) and read as page images of the scans. The signs were named by eye
+from the print.
+
+| Page | What the page prints | Kind of book |
+|---|---|---|
+| Budge, *An Egyptian Reading Book for Beginners* (1896), page 624 of the scan, printed page 562, "Vocabulary". Record `source/budge-an-egyptian-reading-book-for-beginners-being-a-series-1896`. <https://archive.org/details/egyptianreadingb00budguoft/page/n623> | The entry *Qemt*, "the black land, Egypt", with two spellings. The first is I6, then X1 over O49. The second is I6 over a flat sign that was not identified, then X1 over O49. Neither spelling has G17 | The vocabulary of a reader. It is the nearest thing to a dictionary page that the index has |
+| Budge, *A History of Egypt*, volume 5 (1902), page 165 of the scan, printed page 145. Record `source/budge-history-of-egypt-1902`. <https://archive.org/details/historyofegyptfr05budg_0/page/n164> | "The land of Qemt, … (i.e., Egypt)", in a passage that Budge gives from "the great papyrus written by order of Rameses III". The signs are I6, G17, then X1 over O49: the four signs of the wordmark | A history, not a dictionary |
+
+The four signs of the wordmark stand on a page of the index, but not on a dictionary page. The vocabulary page
+spells the name without G17. The index has no hieroglyphic dictionary: a search for the dictionary of Budge and
+for the dictionary of Erman and Grapow found neither. The rule of the table is therefore not met, and the
+wordmark stays unpublished. One of three things settles it: a dictionary is added to the library and its page is
+read; or the wordmark takes the first spelling of the vocabulary page (I6, X1, O49); or the lead accepts the page
+of the *History* as the citation. The header of the site was not changed.
 
 The tables of the engine have these sources. `tools/hiero/tables.py` makes them and records each source in the
 file that it writes.
@@ -415,3 +431,190 @@ A probe outside the test (the three browsers, on macOS):
 16. **The ink is compared at 200 device pixels to the em.** Section 7.2.
 17. **`tools/check/hiero.ts` exports the check `hiero`.** `tools/check/run.ts` is a shared file; until it lists
     the check, `tests/hiero-check.test.ts` runs it under `npm test`.
+
+## 10. The sign records
+
+`tools/ingest/signs.ts` reads `hieroglyphs/unicode-tables/Unikemet.txt` of the harvest (Unikemet 18.0.0 of
+19 May 2026) and writes `data/sign/unicode-00.jsonl`. `tools/ingest/lib/signs.ts` holds the pure functions. A
+second run writes the same bytes. Numbers of 24 December 2026, printed by the tool:
+
+| What | Number |
+|---|---|
+| Sign records, one for each sign of U+13000 to U+1342F | 1,072 |
+| With a description (`kEH_Desc`) | 941 |
+| With a function (`kEH_Func`) | 995 |
+| With a phonetic value (`kEH_FVal`) | 901 |
+| With a code in JSesh, in Hieroglyphica, a number in the IFAO catalogue | 918, 805, 670 |
+| With nothing but a code point and a catalogue value | 36 |
+| With no glyph in the font of the site | 0 |
+| Categories | 28 |
+
+**The record.** The id is `sign/<code>` in small letters (`sign/a1`, `sign/aa1`), made by the id helper. The
+label is the code as the name of the sign in Unicode gives it (`kEH_UniK`, `A001`), without the zeros: `A1`,
+`A5A`, `Aa1`, `NL1`. The one name is the character itself, `lang: "egy"`. The description is the text of
+Unikemet, and `x.ds` names its source, so the page credits it under the Unicode License V3. The facts are
+`code point`, `function`, `phonetic value`, `catalogue value of Unicode`, `code in JSesh`, `code in
+Hieroglyphica` and `number in the IFAO catalogue`. `ext.unicode` is the code point. `x` keeps the category
+letter (`cat`), the core flag, the alternative sequence, and the two flags "do not mirror" and "do not rotate".
+Every record cites `source/unikemet` with the code point as locator and the address of the harvested file.
+
+**The licence of Unikemet.** The source record said "public domain". The file is under the Unicode License V3,
+which asks for the notice. The record now has the class `open-attribution` and the terms "Unicode License V3".
+
+**The names of the categories are not copied.** The brief asked for the name of each category ("Man and his
+occupations"). In the harvest only the code chart of Unicode (`U13000.pdf`) has these names, and the terms of
+use of the chart forbid a copy of it in a product. No open source in the harvest has them. So a record has the
+letter of its category, the pages say "Category A", and the list of signs links to a source record for the chart
+(`source/unicode-chart-egyptian-hieroglyphs`, licence class `link-only`). `NamesList.txt` of the Unicode
+Character Database is in the same folder as Unikemet and under the same licence; it probably has the same
+headings. It was not harvested and was not read. To add the names: harvest the file, and read the headings in
+`tools/ingest/signs.ts`.
+
+**Two codes mean another sign in Wikipedia.** The page of a sign shows the code of the Unicode name. WikiHiero
+reads `F51B` and `V11A` as other signs than the Unicode names say (section 5). The engine follows WikiHiero for
+the names of rulers, because those codes come from Wikipedia. The check compares the label of each sign record
+with the catalogue code that the engine has for the same code point, from `UnicodeData.txt`: all 1,072 agree.
+
+Not done:
+
+- The JSesh sign descriptions. The harvest folder has no licence file and the XML states no licence.
+- The names of the categories (above).
+- The signs of Extended-A (U+13460 and above). The font has no glyph for 568 of them (section 3).
+- The page of a sign does not list the phonetic codes of the Manuel de Codage for it (`ra` for N5).
+
+## 11. The names of rulers in hieroglyphs
+
+`tools/ingest/royal-names.ts` reads the fixture `tests/fixtures/hiero/wikipedia-royal-names.jsonl` (1,347
+`<hiero>` strings of 373 articles, revisions from 7 May 2025 to 23 December 2026) and writes two files:
+`derived/names/royal-00.jsonl`, which the generator reads, and `derived/names/royal-report.json`, which lists
+what was left out. `tools/ingest/lib/royal-names.ts` holds the pure functions. The tool writes nothing into the
+person shards. A second run writes the same bytes.
+
+**The join.** An article joins a person record in two steps. The title of the article is the English Wikipedia
+title of one entity in the compact copy of Wikidata (`sl.en`). The entity is the `ext.wikidata` of exactly one
+person record. An article with no entity, with no record, or with more than one record does not join.
+
+**One line of the file.** `id` (the person record), `article`, `revision`, `date` (the day of the revision), and
+`names`. Each name has `kind`, `param` (the parameter of the infobox), `mdc` (the code as the source gives it),
+`frame` where the tool added one, `text` (the Unicode text from `mdcToUnicode`) and `warnings` of the converter.
+`refused` and `skipped` list the strings of the article that are not names of the line.
+
+**The kinds.** The kind follows the parameter of the infobox: `horus` and `horus_hiero` are the Horus name,
+`nebty` and `nebty_hiero` the Two Ladies name, `golden` and `golden_hiero` the Golden Horus name, `prenomen` and
+`prenomen_hiero` the throne name, `nomen` and `nomen_hiero` the birth name. An older article puts several
+`<hiero>` strings in one parameter; each one is a spelling. The same code twice under one kind is kept once.
+
+**The frames.** The infobox template draws a cartouche around `prenomen_hiero` and `nomen_hiero` and a serekh
+around `horus_hiero`, so the code in those parameters has no frame. The tool adds the frame (`<-…->`, `<S-…->`)
+when the code has none, and records it as `frame`. The `mdc` field stays as the source gives it. The statement
+about the template comes from the note in `tests/fixtures/hiero/test-set.json`, which names the revisions of
+the template pages; the template pages themselves were not read for this set.
+
+Numbers of 24 December 2026, printed by the tool:
+
+| What | Number |
+|---|---|
+| Articles that join a person record | 334 of 373 |
+| Person records with at least one name | 332 |
+| Names | 1,171: Horus 220, Two Ladies 125, Golden Horus 114, throne 432, birth 280 |
+| Frames | 379 in the code of the source; 240 cartouches and 141 serekhs added; 411 names with no frame |
+| Names with a lost sign, drawn by the fallback | 55 names, 72 groups |
+| Names with a warning of the converter | 20 |
+| Strings that the converter refuses (section 7.6) | 16 |
+| Strings that are not a name | 87: 55 in a parameter that holds no name, 32 that are the sign before a Horus name |
+| Joined articles with no name left | 2: Horus Sa, Smenkhkare |
+| Articles that do not join | 39, with 65 strings: 37 have no entity under their title, 2 have no person record |
+| Signs in use in the names, the rings not counted | 343; 342 of them have a sign record |
+
+For 37 articles the compact copy of Wikidata has no entity under the title of the article ("Aspelta",
+"Nastasen", "Ramesses XII" and 34 more). One of them is a ruler whom the museum has under another title: the
+article is "Baka (prince)", and the record `person/bikheris` has the label "Bikheris" and the variant name
+"Baka". The two with an entity and no person record are "Hudjefa I" and "Stork (pharaoh)".
+`derived/names/royal-report.json` lists every one.
+
+**The source.** One source record, `source/wikipedia-en-pharaoh-infoboxes` (CC BY-SA 4.0). A name is cited with
+the locator `the article "Hatshepsut", revision 1386571235 of 2026-11-19, the infobox` and the permanent address
+`https://en.wikipedia.org/w/index.php?title=Hatshepsut&oldid=1386571235`.
+
+**A fault of the converter, found here and corrected.** The converter warned "the small form … is written as
+the sign itself" for every phonetic code that ends in `s` (`s`, `S`, `xpS`): 185 warnings in the fixture, none
+of them true. It now warns only for a code that the WikiHiero table has as a small form (`A1s`). The signs that
+the converter writes did not change.
+
+Not done:
+
+- **No reading in English letters.** The fixture holds the `<hiero>` strings only, so the plate shows none.
+  To add readings, `tools/hiero/fetch-royal-names.py` must also fetch the text parameters of the infobox
+  (`prenomen`, `nomen` and their kin), with the same revision.
+- **The spelling was not checked against the book index** (Gauthier, Budge). The museum draws what the source
+  says, and says so on the plate.
+- **39 articles do not join**, and 16 strings stay refused. They are faults of the source or gaps of the person
+  records; no rule of thumb joins them.
+- **The names of gods and places** have no source in the harvest under a licence that the museum copies.
+
+## 12. The name plate and the signs hall
+
+Templates: `site/templates/signs.ts`. Styles: `site/styles/signs.css`. The reader of the names file:
+`site/lib/royal.ts`. The shared files have small hooks only: `site/templates/record.ts` asks `recordExtras` for
+the parts of a record page, `site/build.ts` calls `signsIndex`, `site/templates/halls.ts` has two doors.
+
+**The name plate** stands at the end of the header of a person page, after the names in other languages, the
+years and the description. It is a section with the heading "Names in hieroglyphs" and a description list. Each
+kind is a term in words ("Throne name"); each spelling is a list item with three parts:
+
+1. the signs, drawn by `renderHiero`, as `role="img"` with the label "Throne name of Hatshepsut in
+   hieroglyphs" (and ", spelling 2 of 3" when a kind has more than one). A screen reader hears the kind and the
+   ruler, not a row of sign names;
+2. the code, as "Code: " (hidden from the eye) and a `<code>` element with the code of the source;
+3. the mark of the source: the article at its revision.
+
+A note under the list says that the museum draws the signs from the code, that it draws the frame where the
+source gives none, and that a hatched block is a lost sign. It credits the source of the codes with its licence.
+
+- **A long name.** A cartouche does not break. The widest name is 10.4 em wide. `fitClass` gives a name the class
+  `fit-N` for the width of its widest part that cannot break, and the stylesheet makes the signs smaller only
+  where the column is narrower than that (container query units). A browser without those units shows the signs
+  at 1.6 em.
+- **Without the stylesheet** the signs stand in a row in a font of the system, then "Code:", the code and the
+  mark. **Without JavaScript** the page is the same: the plate has no script.
+- **A record that must show no figure.** A person with the flag `prophet-depiction` gets the codes and no drawn
+  sign. No person with names has a flag today; the rule is a guard.
+
+**The pages of the signs.**
+
+| Address | What it shows |
+|---|---|
+| `/sign/<code>/` | The sign large (`hiero-xl`, from 6 rem to 12 rem), the code as the heading, the category with a link, the code point, the description with its credit, the facts with their source marks, the rulers whose names use the sign, and the signs before and after |
+| `/sign/<code>/in-names/` | All rulers of a sign that has more than 24 of them (52 signs; N5 has 239). The page of the sign shows the first 24 in the order of time |
+| `/writing/signs/` | All 1,072 signs on one page, in 28 sections, each sign with its code and a link. A section that is off the screen is not laid out (`content-visibility: auto`), so its font file is not asked for before the visitor comes near it |
+| `/writing/royal-names/` | The 332 rulers with a name plate, in the order of time, 100 on a page |
+
+The Writing hall has a door to the list of signs and a door to the list of rulers.
+
+**The checks.**
+
+- `check hiero` (`tools/check/hiero.ts`), parts 6 and 7. Each name of `derived/names/` has its code, has the
+  signs that its code gives, is what the fixture gives for its article at its revision, belongs to a person
+  record, and is laid out or has an allowed fallback. Each sign record has one sign, its code point, the code
+  that the engine knows, and a glyph in the font.
+- `check html` (`tools/check/built.ts`). The rule "text in another script has a language" took a language
+  element to end at its first closing tag. The engine puts spans inside the span that has `lang`, so every name
+  plate was reported. The check now finds the closing tag that matches; an element that is never closed covers
+  nothing.
+- `tools/check/browser.ts` opens `/writing/signs/`, `/writing/royal-names/`, `/person/hatshepsut/` (a serekh
+  and two cartouches), `/person/djoser/` (a lost sign), `/person/ptolemy-x-alexander-i/` (the widest
+  cartouche), `/sign/i6/` and `/sign/n5/`.
+
+**Seen in a browser** (Chromium of Playwright, 24 December 2026): the plate of four rulers, two sign pages and
+the list of signs, at 375, 1366 and 1920 pixels, in both themes; the plate, a sign page and the list without the
+stylesheet and without JavaScript. No page was wider than its screen.
+
+Not verified:
+
+- Safari and Firefox, a real phone, a television, print and forced colours.
+- A screen reader. The markup is `role="img"` with a label, a description list and a `<code>` element.
+- `content-visibility: auto` outside Chromium. A browser that does not know it lays out all sections at once and
+  asks for all font files of the block.
+- The list of signs is one page of about 150,000 bytes of HTML, under the limit of 200,000. It has more than the
+  100 rows that `04-architecture.md` gives for a list page; no check counts rows.
+

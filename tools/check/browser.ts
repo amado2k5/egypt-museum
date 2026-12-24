@@ -49,7 +49,9 @@ function samplePages(): string[] {
     // The search page with results that the script wrote: Latin, Arabic, and a common word with the filter.
     '/search/?q=kafr+el', '/search/?q=%D9%83%D9%81%D8%B1+%D8%A7%D8%A8%D9%88', '/search/?q=cairo',
     // The atlas: the first view, and a close view of the Delta with its villages.
-    '/places/atlas/', '/places/atlas/#12/30.7865/31.0004'];
+    '/places/atlas/', '/places/atlas/#12/30.7865/31.0004',
+    // The Writing hall: every sign on one page, and the list of the rulers with names in hieroglyphs.
+    '/writing/signs/', '/writing/royal-names/'];
   const urls: string[] = [];
   for (let i = 1; existsSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`)); i++) {
     for (const m of readFileSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) urls.push(m[1]);
@@ -68,7 +70,10 @@ function samplePages(): string[] {
   first(/^\/places\/arabic\/$/);
   first(/^\/places\/arabic\/\d+\/$/);
   for (const u of ['/place/giza-governorate/', '/place/markaz-zagazig/', '/place/cairo/', '/place/abd-al-halim/', '/place/tiran-island/',
-    '/person/hatshepsut/', '/monument/great-pyramid-of-giza/', '/period/new-kingdom/', '/at/thebes/new-kingdom/', '/person/saladin/']) {
+    '/person/hatshepsut/', '/monument/great-pyramid-of-giza/', '/period/new-kingdom/', '/at/thebes/new-kingdom/', '/person/saladin/',
+    // Names in hieroglyphs: Hatshepsut above has a serekh and two cartouches; a ruler with a lost sign, and the
+    // ruler with the widest cartouche. A sign with a few rulers, and a sign with more rulers than its page lists.
+    '/person/djoser/', '/person/ptolemy-x-alexander-i/', '/sign/i6/', '/sign/n5/']) {
     if (urls.includes(u) && !pages.includes(u)) pages.push(u);
   }
   return quick ? pages.slice(0, 6) : pages;
