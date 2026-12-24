@@ -19,8 +19,17 @@
 .pm figcaption p { margin: 0 0 var(--s-1); }
 .pm .credit a { color: var(--text-muted); }
 @media (forced-colors: active) {
+  .pm svg { background: Canvas; }
   .pm { --pm-land: Canvas; --pm-egypt: Canvas; --pm-line: CanvasText; --pm-water: Canvas; --pm-nile: GrayText; }
   .pm-gov { fill: none; stroke: Highlight; }
   .pm-dot { fill: Highlight; stroke: Canvas; }
   .pm-ring { stroke: Highlight; }
+}
+/* On paper: black, white and greys, whatever theme the reader has chosen. */
+@media print {
+  .pm { --pm-land: #ddd; --pm-egypt: #fff; --pm-line: #555; --pm-water: #ccc; --pm-nile: #444; max-width: 7cm; break-inside: avoid; }
+  .pm svg { background: #fff; border-color: #555; }
+  .pm-gov { fill: #000; fill-opacity: .15; stroke: #000; stroke-width: 1.5; }
+  .pm-dot { fill: #000; stroke: #fff; }
+  .pm-ring { stroke: #000; }
 }
