@@ -211,7 +211,8 @@ function scan(): Found {
     const file = `dist/${f}`;
     if (f !== '404.html') pages.push('/' + f.replace(/index\.html$/, ''));
     for (const message of pageProblems(f, html, origin)) found.html.push({ file, message });
-    const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '';
+    // A piece of a text keeps the whole text in memory: the copy lets the page go, and 140,000 pages with it.
+    const title = Buffer.from(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '').toString();
     const twin = titles.get(title);
     if (twin) found.html.push({ file, message: `the title "${title.slice(0, 120)}" is also the title of ${twin}` });
     else titles.set(title, file);
