@@ -14,16 +14,42 @@
     ["Q5348479", "Egyptian land reform", "P571", "+1957-00-00", "The law of the land reform is of September 1952 (Encyclopaedia of Islam, new edition, vol. XII, p. 671). No source of the library names a beginning in 1957."],
     ["Q43244", "Lighthouse of Alexandria", "P88", "Q168261", "The source names Ptolemy I alone. A. J. Butler, The Arab Conquest of Egypt (1902), p. 433 of the scan, puts the building in the reign of Ptolemy Philadelphus; so do other books of the library. The relation to Ptolemy II stands in `rels`."],
     ["Q596816", "Dioscorus of Aphrodito", "P19", "Q754592", "The source has Atfih, another town that the Greeks called Aphroditopolis. The Aphrodito of this man is Kom Ishqaw: Pleiades 756532, \"Aphroditopolis/Aphrodito\", \"modern Kom Isgaw\"."],
-    ["Q596816", "Dioscorus of Aphrodito", "P20", "Q754592", "The same slip as at the place of birth."]
+    ["Q596816", "Dioscorus of Aphrodito", "P20", "Q754592", "The same slip as at the place of birth."],
+    ["Q2829212", "Fath al-Bari", "P577", "+1372-00-00", "1372 is the year in which the author was born. Encyclopaedia of Islam, 2nd ed., vol. III, p. 778 (Ibn Ḥadjar al-ʿAsḳalānī): the introduction was finished in 813/1410-11, and the commentary itself in lectures from 817/1414 to 842/1438."],
+    ["Q737629", "Twenty-second Dynasty of Egypt", "P576", "+0715-00-00", "The year stands without its sign: a dynasty that began in 945 BCE did not end in 715 CE. Breasted, A History of Egypt (1909), p. 786 of the scan, has 945-745 B.C."],
+    ["Q213540", "Rhind Mathematical Papyrus", "P195", "Q23308", "The source says \"collection: British Library\". Budge, A History of Egypt (1902), vol. 3, p. 172 of the scan: \"the British Museum possesses the famous mathematical papyrus\"."],
+    ["Q230774", "Nitocris", "P119", "Q932622", "The queen of the Sixth Dynasty (about 2192 BCE) cannot lie at Medinet Habu, which Ramesses III built a thousand years later (Breasted, A History of Egypt, 1909, p. 660 of the scan). It is probably the burial of the God's Wife of the same name, the daughter of Psamtik I; Amenirdis I (Q270393), who had the same office, has it too."],
+    ["Q7499", "Mary the Jewess", "P106", "Q42973", "The source says \"architect\" for an alchemist. The Encyclopaedia of Islam, 2nd ed., vol. V, p. 129 of the scan, names her among the alchemists."],
+    ["Q241790", "Kingdom of Kush", "P571", "-2180-00-00", "The source has \"c. 1070 BCE - c. CE 350\" in its own description."],
+    ["Q5705198", "Helicopter hieroglyphs", "P131", "Q30650", "The source says \"New Valley Governorate\" and, in two other statements, the temple of Seti I at Abydos, where its own point lies too."],
+    ["Q1346230", "Egyptian cuisine", "P856", "https://taqniaonline.com/", "A cuisine has no official website; the address has nothing to do with the article and looks like an advertisement."],
+    ["Q378034", "The Seated Scribe", "P276", "Q67522489", "The item is a radio programme (\"LIMA PERUVIAN HOME SERVICE\") and not a place."],
+    ["Q336471", "Qutuz", "P27", "Q12536", "The source says \"citizenship: Abbasid Caliphate\" for a sultan of Egypt who took the throne in 1259, after the end of the caliphate of Baghdad."],
+    ["Q65271602", "Kantara War Memorial Cemetery", "P131", "Q31079", "The source says \"Port Said Governorate\"; its own point (30.872, 32.332) lies in the Governorate of Ismailia."],
+    ["Q65455717", "Tel El Kebir War Memorial Cemetery", "P131", "Q31074", "The source says \"Sharqia Governorate\"; its own point (30.561, 31.787) lies in the Governorate of Ismailia."],
+    ["Q11904677", "Al-Qasr", "P131", "Q30832", "The source says \"Giza Governorate\"; its own point (26.418, 32.248) lies near Nag Hammadi."],
+    ["Q1364550", "Capital University (Egypt)", "P361", "Q132860578", "Each of the two entities is said to be a part of the other."],
+    ["Q12204272", "Attarine Mosque", "P571", "+1905-00-00", "The source has the decade of 1900. The mosque is of the time of Badr al-Jamali: islam.museum (building/attarine-mosque-alexandria, after al-Maqrizi) says that he finished it in 479 AH, that is 1086."],
+    ["Q28715055", "Ablaq Palace", "P571", "+1266-00-00", "The source has 1266. The palace is the work of al-Nasir Muhammad, 1313-1315 (islam.museum, building/ablaq-palace-cairo)."],
+    ["Q563644", "Joseph in Islam", "P106", "Q432386", "The source says \"occupation: preacher\" for a prophet. Prophethood is no occupation in a list."],
+    ["Q563644", "Joseph in Islam", "P106", "Q168827", "The source says \"occupation: prophet of Islam\". Prophethood is no occupation in a list; the line under the name says it."],
+    ["Q2513598", "Jacob in Islam", "P106", "Q168827", "The source says \"occupation: prophet of Islam\". Prophethood is no occupation in a list; the line under the name says it."],
+    ["Q47876129", "Tomb of Hetpet", "P625", "28.76662,29.23208", "The point lies in the desert near Bahariya, 235 km from Giza, where the tomb was found (the description and the place of finding of the source)."],
+    ["Q614684", "Cairo Tower", "P131", "Q30832", "The source says \"Giza Governorate\" and also \"Zamalek\"; Zamalek is a part of the island of Gezira in the Governorate of Cairo."]
   ],
   "labels": [
     ["Q49100", "Yom Kippur War", "October War of 1973", "A neutral name, and one of the other names that the source gives; the label of the source stays among the names"],
     ["Q13654274", "Post-coup unrest in Egypt (2013–2014)", "Unrest in Egypt, 2013 to 2014", "The label of the source takes one side in a dispute of today; it stays among the names"],
-    ["Q12406510", "Naval campaign of the Yom Kippur War", "Naval campaign of the October War of 1973", "The same war under the same neutral name; the label of the source stays among the names"]
+    ["Q12406510", "Naval campaign of the Yom Kippur War", "Naval campaign of the October War of 1973", "The same war under the same neutral name; the label of the source stays among the names"],
+    ["Q11056", "Temple of Ptah", "Temple of Ptah (Memphis)", "The source has two temples of this label. This one is the temple at Memphis, by its point and by the name of its category at Commons"],
+    ["Q284794", "Pyramid of Amenemhat III", "Black Pyramid", "The king built two pyramids. This one is the Black Pyramid at Dahshur, by the description of the source and by one of its other names"],
+    ["Q38891", "Aswan Dam", "Aswan High Dam", "The dam of 1960 to 1971: its Arabic name is \"the High Dam\", and the older dam of 1902 has a record of its own (monument/aswan-low-dam)"],
+    ["Q134029317", "Suez Canal Stadium", "Suez Canal Authority Stadium", "Its description at the source; another stadium of Ismailia bears the label without the word"]
   ],
   "descs": [
     ["Q170468", "United Arab Republic", "Middle Eastern state between 1958 and 1961 in the present territories of Egypt and Syria", "Union of Egypt and Syria from 1958 to 1961, and the name of Egypt alone until 1971", "The entity has both: its description ends in 1961, and its statement \"dissolved\" says 1971. Wikidata has the years 1961 to 1971, without Syria, as an entity of their own too (Q137583681)."],
     ["Q7698721", "Temple of Derr", "ancient temple in Southern Egypt, now covered by Lake Nasser", "Rock-cut temple of Ramesses II in Nubia, moved in 1964 to a place beside the temple of Amada", "Pleiades 314616533: \"The temple was relocated to its current position in 1964 along with the Temple of Amada.\" The lake covers the place where it stood."],
+    ["Q38891", "Aswan Dam", "Dam in Aswan, Egypt", "High dam across the Nile at Aswan, built from 1960 to 1971; its lake covered the valley of Nubia", "Egypt: A Country Study (1991), pp. 141, 155 and 240 of the scan"],
     ["Q20424368", "Mufidah Abdul Rahman", "first female Egyptian lawyer", "Egyptian lawyer", "Who was the first is disputed; the entity gives no source for the word \"first\"."]
   ],
   "dates": [
@@ -32,11 +58,17 @@
     {"wikidata": "Q139486762", "label": "Nationalization of the Suez Canal", "start": {"y": 1956, "m": 7, "d": 26, "p": "day"}, "src": {"id": "source/encyclopaedia-of-islam-2", "loc": "vol. XII, p. 671, Niẓām ʿAskarī"}, "says": "nationalisation of the Suez Canal, 26 July 1956"},
     {"wikidata": "Q5348479", "label": "Egyptian land reform", "start": {"y": 1952, "m": 9, "p": "month"}, "src": {"id": "source/encyclopaedia-of-islam-2", "loc": "vol. XII, p. 671, Niẓām ʿAskarī"}, "says": "the first agrarian reforms in September 1952 limiting property to 300 acres per family"},
     {"wikidata": "Q5254573", "label": "Delta Barrage", "start": {"y": 1835, "p": "year", "note": "the building began; it was completed in 1890"}, "src": {"id": "source/baedeker-egypt-and-the-sudan-1914", "loc": "p. 72 of the scan"}, "says": "began in 1835 the construction of the Delta Barrage, which was not completed, however, until 1890"},
-    {"wikidata": "Q4809094", "label": "Assiut Barrage", "start": {"y": 1898, "p": "year", "note": "the building began; it was completed in 1902"}, "src": {"id": "source/baedeker-egypt-and-the-sudan-1914", "loc": "p. 472 of the scan"}, "says": "The barrage was constructed in 1898-1902 by Aird & Co."}
+    {"wikidata": "Q4809094", "label": "Assiut Barrage", "start": {"y": 1898, "p": "year", "note": "the building began; it was completed in 1902"}, "src": {"id": "source/baedeker-egypt-and-the-sudan-1914", "loc": "p. 472 of the scan"}, "says": "The barrage was constructed in 1898-1902 by Aird & Co."},
+    {"wikidata": "Q2829212", "label": "Fath al-Bari", "start": {"y": 1414, "p": "year"}, "end": {"y": 1438, "p": "year"}, "src": {"id": "source/encyclopaedia-of-islam-2", "loc": "vol. III, p. 778, Ibn Ḥadjar al-ʿAsḳalānī"}, "says": "lecture courses extending from 817/1414 to its final on 1 Radjab 842/18 December 1438"},
+    {"wikidata": "Q249934", "label": "Burji dynasty", "end": {"y": 1517, "p": "year"}, "src": {"id": "source/lane-poole-the-mohammedan-dynasties-1894", "loc": "p. 121 of the scan"}, "says": "A.D. 1382–1517 … B. BURJI MAMLUKS"},
+    {"wikidata": "Q142913", "label": "Muhammad Ali dynasty", "end": {"y": 1953, "m": 6, "d": 18, "p": "day"}, "src": {"id": "source/egypt-a-country-study-1991", "loc": "p. 101 of the scan"}, "says": "On June 18, Egypt was declared a republic, and the monarchy was abolished, ending the rule of Muhammad Ali's dynasty"},
+    {"wikidata": "Q737629", "label": "Twenty-second Dynasty of Egypt", "end": {"y": -745, "p": "year"}, "src": {"id": "source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909", "loc": "p. 786 of the scan"}, "says": "TWENTY-SECOND DYNASTY, 945-745 B. C."},
+    {"wikidata": "Q241790", "label": "Kingdom of Kush", "start": {"y": -1070, "p": "year", "c": true}, "src": {"id": "source/wikidata", "loc": "Q241790", "url": "https://www.wikidata.org/wiki/Q241790"}, "says": "c. 1070 BCE – c. CE 350"}
   ],
   "rels": [
     {"wikidata": "Q43244", "label": "Lighthouse of Alexandria", "pred": "commissioned_by", "target": "Q39576", "targetLabel": "Ptolemy II Philadelphus", "src": {"id": "source/butler-the-arab-conquest-of-egypt-1902", "loc": "p. 433 of the scan"}, "says": "It was built by Sostratus of Cnidus in the reign of Ptolemy Philadelphus as a guide for mariners"},
-    {"wikidata": "Q596816", "label": "Dioscorus of Aphrodito", "pred": "lived_in", "target": "place/aphroditopolis-aphrodito", "targetLabel": "Aphroditopolis/Aphrodito", "src": {"id": "source/pleiades", "loc": "756532", "url": "https://pleiades.stoa.org/places/756532"}, "says": "Aphroditopolis was an ancient town of Egypt, modern Kom Isgaw."}
+    {"wikidata": "Q596816", "label": "Dioscorus of Aphrodito", "pred": "lived_in", "target": "place/aphroditopolis-aphrodito", "targetLabel": "Aphroditopolis/Aphrodito", "src": {"id": "source/pleiades", "loc": "756532", "url": "https://pleiades.stoa.org/places/756532"}, "says": "Aphroditopolis was an ancient town of Egypt, modern Kom Isgaw."},
+    {"wikidata": "Q213540", "label": "Rhind Mathematical Papyrus", "pred": "held_by", "target": "Q6373", "targetLabel": "British Museum", "src": {"id": "source/budge-history-of-egypt-1902", "loc": "vol. 3, p. 172 of the scan"}, "says": "the British Museum possesses the famous mathematical papyrus"}
   ],
   "notes": [
     {"im": "person/qasim-amin", "label": "Qasim Amin", "at": "start", "year": 1865, "note": "al-Zirikli, al-Aʿlam, gives 1865", "src": {"id": "source/alam-zirikli", "loc": "vol. 4, p. 381 of the scan"}, "says": "قاسم امين (١٨٦٥ - ١٩٠٨)"}
@@ -44,7 +76,8 @@
   "texts": [
     ["*", "Ubaydid", "Fatimid", "\"Ubaydid\" denies the descent that the family claimed. It is the word of their opponents: al-Suyuti, whom these records follow, leaves these caliphs out of his line because he holds their imamate void. \"Fatimid\" is the name that both sides understand; the chapter on the Fatimids says that the descent was disputed."],
     ["person/al-muayyad-shaykh", "routed and killed Faraj", "defeated and killed Faraj", "A plain word for a battle lost: the museum does not cheer."],
-    ["building/mosque-of-muhammad-ali-cairo", ", on which Yeomans passes a harsh judgement", "", "A judgement that the text names and does not tell says nothing to a reader."]
+    ["building/mosque-of-muhammad-ali-cairo", ", on which Yeomans passes a harsh judgement", "", "A judgement that the text names and does not tell says nothing to a reader."],
+    ["person/firawn", "Pharaoh as Sheikh Omar Abdelkafy mentions him in the series 'Al Fawzu Al Moubeen': his dream, which his counsellors read as the loss of his kingdom to a boy from the Children of Israel; his arrogance in what he said; a comparison between the sending of Musa to him and the sending of the prophets to their peoples; and what the Sheikh says of his words to Musa about his upbringing.", "The king of Egypt in the story of Musa (Moses) that the Qur'an tells.", "The text retold what one preacher of today says in a television series, with his judgement. The exhibit \"Joseph, Moses and Pharaoh\" gives the words of the Qur'an with the verses, beside the Egyptian evidence.", "source/assabile-omar-abdelkafy"]
   ],
   "wikidataOf": [
     ["person/abbas-hilmi-ii", "Abbas Hilmi II", "Q157159", "Abbas II", "The same name, the same day of birth (14 July 1874), the same year of death (1944) and the same office (Khedive of Egypt)"],
@@ -100,7 +133,21 @@
     ["person/tamim-al-barghouti", "Tamim al-Barghouti", "Q3029164", "Tamim al-Barghouti", "The same name in Arabic (تميم البرغوثي), born 1977; the two descriptions agree"],
     ["person/tantawi-jawhari", "Tantawi Jawhari", "Q12221900", "Tantawi Johari", "The same name in Arabic (طنطاوي جوهري), born 1870, died 1940; the two descriptions agree"],
     ["person/wael-ghonim", "Wael Ghonim", "Q312823", "Wael Ghonim", "The same name in Arabic (وائل غنيم), born 1980; the two descriptions agree"],
-    ["person/baybars-al-mansuri-rukn-al-din", "Baybars al-Mansuri Rukn al-Din", "Q3637065", "Baybars al-Mansûrî", "The same man by name (بيبرس المنصوري الدوادار), the historian of the Mamluks, died 1325; the two descriptions agree"]
+    ["person/baybars-al-mansuri-rukn-al-din", "Baybars al-Mansuri Rukn al-Din", "Q3637065", "Baybars al-Mansûrî", "The same man by name (بيبرس المنصوري الدوادار), the historian of the Mamluks, died 1325; the two descriptions agree"],
+    ["person/timurbugha", "al-Zahir Timurbugha", "Q301612", "Adh-Dhàhir Timurbughà", "The same throne name and the same name (الظاهر تمربغا)"],
+    ["person/ahmad-shalabi-historian", "Ahmad Shalabi (historian)", "Q20385794", "Aḥmad Shalabī", "The same name, the same years (1915-2000), a historian in both"],
+    ["person/al-shurunbulali", "Al-Shurunbulali", "Q25452012", "Şürünbülali", "The same Arabic name (الشرنبلالي) and the same end of life (1658 or 1659)"],
+    ["person/amr-waked", "Amr Waked", "Q602231", "Amr Waked", "The same actor; islam.museum gives 1972 as the year of birth, Wikidata 12 April 1973"],
+    ["person/ibn-al-munayyir", "Ibn al-Munayyir", "Q6534651", "Aḥmad ibn Muḥammad Ibn al-Munayyir", "The judge of Alexandria, 1223-1284 in both"],
+    ["person/ibn-aybak-al-dawadari", "Ibn Aybak al-Dawadari", "Q4121966", "Ibn al-Dawadari", "The same historian (ابن أيبك الدواداري), died 1336 in both"],
+    ["person/islam-behery", "Islam Behery", "Q22278305", "Islam al-Behairy", "The same Arabic name (إسلام بحيري) and the same work"],
+    ["person/nashwa-al-ruwaini", "Nashwa Al Ruwaini", "Q12248440", "Nashwa Al-Ruwaini", "The same name and the same year of birth (1972)"],
+    ["building/madrasa-of-al-nasir-muhammad", "Madrasa and Mausoleum of al-Nasir Muhammad, Cairo", "Q1277350", "Madrassa of Al-Nasir Muhammad", "The one madrasa of this sultan in al-Muizz Street, finished in 1303 in both"],
+    ["building/amud-al-sawari", "Amud al-Sawari (Pompey's Pillar)", "Q492487", "Pompey's Pillar", "The same column; islam.museum has both names"]
+  ],
+  "imSame": [
+    ["person/pir-reis-ahmad-ibn-muhyi-al-din", "Piri Reis, Ahmad ibn Muhyi al-Din", "person/piri-reis", "The admiral and map-maker of the Kitab-i Bahriye, died in Cairo about 1553 in both"],
+    ["person/ibn-iyas-muhammad-ibn-ahmad", "Ibn Iyas, Muhammad ibn Ahmad", "person/ibn-iyas", "The Mamluk historian Muhammad ibn Iyas, 1448-1524 in both"]
   ],
   "onePerson": [
     ["person/abdullah-ibn-sad-ibn-abi-sarh", "Q423552", "Abd Allah ibn Sa'ad", "Both are the governor of Egypt under Uthman, after Amr ibn al-As. Wikidata has his death in 656; islam.museum has 679"]
@@ -112,7 +159,15 @@
     ["Q763599", "Temple of Ptah", "264556019", "Temple of Ptah (Karnak)", "The temple of Ptah at Karnak in both; 12 m between the points"],
     ["Q1273879", "Pyramid of Zawyet el-Maiyitin", "474788358", "Zawyet el-Maiyitin", "Described as a small pyramid; 15 m between the points"],
     ["Q287375", "Serapeum of Saqqara", "737044", "Serapeum", "1 m between the points"],
-    ["Q142243257", "Dayr al-Ganadla", "180813702", "Deir al-Ganadla", "The same Arabic name; 20 m between the points"]
+    ["Q142243257", "Dayr al-Ganadla", "180813702", "Deir al-Ganadla", "The same Arabic name; 20 m between the points"],
+    ["Q492487", "Pompey's Pillar", "941771944", "Pompey's pillar", "The entity states this Pleiades id; 30 m between the points"],
+    ["Q13217298", "Giza Necropolis", "979282842", "The Giza Necropolis", "The same name"],
+    ["Q125552294", "Mortuary Temple of Ay and Horemheb", "562617274", "Funerary temple of Ay and Horemheb", "The same two kings; 50 m between the points"],
+    ["Q3825160", "Labyrinth of Egypt", "736952", "Labyrinthos", "The labyrinth at Hawara in both; 40 m between the points"],
+    ["Q11855049", "Wadi al-Jarf", "420811320", "Wadi al-Jarf", "The same name; 2 km between the points"],
+    ["Q2123701", "Qustul", "795849", "Qustul", "The same name; 3 km between the points"],
+    ["Q56035692", "Umm Kabu", "786138", "Umm Kabu", "The same name; 2 km between the points"],
+    ["Q131161325", "Deir el-Bakhit", "786014", "Deir el-Bakhit", "The same name, a monastery and a church at Thebes; 7 km between the points"]
   ],
   "former": [
     ["holder/misr-public-library-port-said-library", "holder/misr-public-library-port-said"],
@@ -186,6 +241,53 @@
     ["place/merimde-culture", "topic/merimde-culture"],
     ["place/nilometer-in-rhoda-island", "monument/nilometer-of-rawda"],
     ["state/ikhshidid-emirate-of-egypt", "state/ikhshidid-dynasty"],
-    ["state/tulunid-emirate-of-egypt", "state/tulunid-dynasty"]
+    ["state/tulunid-emirate-of-egypt", "state/tulunid-dynasty"],
+    ["state/administrative-policies-of-ali", "state/rashidun-caliphate"],
+    ["state/ahmosiden", "state/eighteenth-dynasty-of-egypt"],
+    ["state/fatimids", "state/fatimid-caliphate"],
+    ["state/fatimid-egypt", "state/fatimid-caliphate"],
+    ["state/abbasids", "state/abbasid-caliphate"],
+    ["state/ayyubid-sultanate", "state/ayyubid-dynasty"],
+    ["state/ayyubid-syria", "state/ayyubid-dynasty"],
+    ["state/ayyubid-yemen", "state/ayyubid-dynasty"],
+    ["state/saladin-in-egypt", "state/ayyubid-dynasty"],
+    ["state/mamluk-palestine", "state/mamluk-sultanate-of-egypt"],
+    ["state/united-arab-republic-1961-1971", "state/united-arab-republic"],
+    ["state/egyptian-hellenistic-period", "state/ptolemaic-kingdom"],
+    ["state/history-of-ptolemaic-egypt", "state/ptolemaic-kingdom"],
+    ["state/hellenistic-period", "state/ptolemaic-kingdom"],
+    ["state/roman-egypt-era", "state/roman-egypt"],
+    ["state/world-war-i", "event/world-war-i"],
+    ["state/world-war-ii", "event/world-war-ii"],
+    ["monument/pompeys-pillar", "monument/amud-al-sawari"],
+    ["person/adh-dhahir-timurbugha", "person/timurbugha"],
+    ["person/ahmad-shalabi", "person/ahmad-shalabi-historian"],
+    ["person/surunbulali", "person/al-shurunbulali"],
+    ["person/amr-waked-1973", "person/amr-waked"],
+    ["person/ahmad-ibn-muhammad-ibn-al-munayyir", "person/ibn-al-munayyir"],
+    ["person/ibn-al-dawadari", "person/ibn-aybak-al-dawadari"],
+    ["person/islam-al-behairy", "person/islam-behery"],
+    ["person/nashwa-al-ruwaini-1972", "person/nashwa-al-ruwaini"],
+    ["monument/madrassa-of-al-nasir-muhammad", "monument/madrasa-of-al-nasir-muhammad"],
+    ["monument/the-giza-necropolis", "monument/giza-necropolis"],
+    ["monument/funerary-temple-of-ay-and-horemheb", "monument/mortuary-temple-of-ay-and-horemheb"],
+    ["monument/labyrinthos", "monument/labyrinth-of-egypt"],
+    ["place/wadi-al-jarf", "monument/wadi-al-jarf"],
+    ["monument/qustul-outside-the-zimam-aswan", "monument/qustul"],
+    ["monument/umm-kabu-qism-marsa-alam", "monument/umm-kabu"],
+    ["monument/deir-el-bakhit-markaz-luxor", "monument/deir-el-bakhit"],
+    ["person/qaitbay-1418", "person/qaitbay"],
+    ["monument/al-masala-obelisk", "monument/obelisk-of-senusret-i"],
+    ["monument/obelisk-of-ramses-iii", "monument/obelisk-of-ramesses-iii"],
+    ["person/ahmed-abboud-pasha-1899", "person/ahmed-abboud-pasha"],
+    ["person/rajaa-al-naqqash", "person/raja-naqqash"],
+    ["person/sheshi-1700-bce", "person/sheshi"],
+    ["person/muhammad-salah-al-din-bey", "person/mohammed-salaheldine"],
+    ["person/aydah-fahmi", "person/aida-fahmy"],
+    ["holder/tell-basta-museum-museum", "holder/tell-basta-museum"],
+    ["monument/tell-el-farkha-archaeological-site", "monument/tell-el-farkha"],
+    ["event/battle-of-salahieh-battle", "event/battle-of-salahieh"],
+    ["person/pir-reis-ahmad-ibn-muhyi-al-din", "person/piri-reis"],
+    ["person/ibn-iyas-muhammad-ibn-ahmad", "person/ibn-iyas"]
   ]
 }

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.289","hash":"02a4bb3d52ff8047","status":"verified","terms":["1259"],"hint":["fighting","1259","king"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n288"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.290","hash":"3d4e09c23a8364a3","status":"verified","missing":["Bab","Zuwayla"],"hint":["ambassadors","heads","gate"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n289"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.290","hash":"84729ea5f048823b","status":"verified","terms":["Qutuz","Mongols"],"hint":["Kutuz","Mongols","1260"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n289"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.290","hash":"f4f962e0f9164c17","status":"verified","terms":["1260","Mongols","Ayn"],"missing":["Jalut","Palestine"],"hint":["Mongols","Spring","Goliath"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n289"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.290","hash":"f70c0b0390946bca","status":"verified","terms":["Baybars"],"missing":["Cairo"],"hint":["Beybars","emirs"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n289"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.179","hash":"d4c420ed70841bfc","status":"verified","missing":["Mongols","Damascus","Cairo"],"hint":["ممدود","دمشق"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

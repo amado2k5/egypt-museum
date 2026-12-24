@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/bidaya-nihaya","loc":"v.5 p.658","hash":"a27593d9acc36551","status":"verified","missing":["Medina","Ishaq"],"hint":["نفيسة","المدينة","إسحاق"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-146773/page/n657"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2431","hash":"50d4a116cda5a723","status":"verified","missing":["Medina"],"hint":["المدينة","أهل","مصر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2430"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2431","hash":"8b0a9d64716c6e04","status":"verified","missing":["Ramadan","208","824","Shafi"],"hint":["رمضان","ثمان","الشافعى"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2430"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2431","hash":"c68625bac6140d21","status":"verified","hint":["قبرها","حفرت"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2430"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2432","hash":"2d005bc21efbda5c","status":"verified","missing":["Maqrizi","Nile"],"hint":["النيل","قناعها","نفيسة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2431"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2432","hash":"e8c9bf49123386d5","status":"verified","missing":["Sayyida","Nafisa","Prophet","Fustat"],"hint":["نفيسة","مصر","إسحاق"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2431"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2433","hash":"cbecbc9904bb9257","status":"verified","missing":["Fatimid","Hafiz","532","1137","1138"],"hint":["القبة","الحافظ","وثلاثين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2432"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.73","hash":"a949f69b3204ce26","status":"verified","terms":["Sunni","Muslims"],"missing":["Shi"],"hint":["Nafisa","Sunni"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n72"}
+]}

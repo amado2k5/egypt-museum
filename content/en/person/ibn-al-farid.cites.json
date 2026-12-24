@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.2 p.322","hash":"7f066478629f60e1","status":"verified","missing":["Farid","Sufi","Cairo"],"hint":["الفارض","العاشقين","بسلطان"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n321"},
+{"s":"source/islam-museum","loc":"person/ibn-al-farid","hash":"71e6562e26ec3652","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/ibn-al-farid","hash":"cd883bf3735df1ef","status":"unverifiable-by-index"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2468","hash":"33480b62a358d48a","status":"verified","missing":["Muqattam"],"hint":["الفارض","العارض","القرافة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2467"},
+{"s":"source/nujum-zahira","loc":"v.8 p.283","hash":"3b7a630c5e29d1ef","status":"verified","hint":["الفارض","القافية","للشهاب"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/wafayat-ayan","loc":"v.4 p.399","hash":"514e44dbbb3aac46","status":"verified","missing":["600"],"hint":["قميدة","بيت","ديوان"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-224013/page/n398"},
+{"s":"source/wafayat-ayan","loc":"v.4 p.399","hash":"ac53dab06c0554f0","status":"verified","missing":["Hama","Syria","Cairo","1181","1235"],"hint":["والفارض","بالقاهرة","وستمانة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-224013/page/n398"}
+]}

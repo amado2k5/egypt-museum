@@ -1,0 +1,42 @@
+{
+  "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them into data/<class>/books-00.jsonl. Every fact cites the book with the page: `s` is the place of the source in the list `src` of the record. `loc` is the page of the scan, and for the Encyclopaedia of Islam the printed volume and page.",
+  "records": [
+    {
+      "id": "event/opening-of-the-suez-canal", "kind": "event", "label": "Opening of the Suez Canal",
+      "desc": "The canal was opened on 17 November 1869, with great festivities, before many European princes.",
+      "start": {"y": 1869, "m": 11, "d": 17, "p": "day", "s": 0},
+      "rel": [["located_in", "place/suez-canal", {"s": 0}], ["in_reign_of", "person/ismail-pasha", {"s": 0}], ["in_period", "period/khedivate", {"s": 0, "by": "date"}]],
+      "src": [
+        {"id": "source/baedeker-egypt-and-the-sudan-1914", "loc": "p. 410"},
+        {"id": "source/encyclopaedia-of-islam-2", "loc": "vol. VII, p. 182"}
+      ],
+      "imp": 1
+    },
+    {
+      "id": "event/building-of-the-aswan-high-dam", "kind": "construction", "label": "Building of the Aswan High Dam",
+      "names": [{"t": "السد العالي", "lang": "ar", "s": 2}],
+      "desc": "The High Dam at Aswan was built from 1959 to 1971, to give water for the fields, protection from high floods, and electric power.",
+      "start": {"y": 1959, "p": "year", "s": 0}, "end": {"y": 1971, "p": "year", "s": 0},
+      "rel": [["about", "monument/aswan-dam", {"s": 0}], ["located_in", "place/aswan", {"s": 0}], ["in_reign_of", "person/gamal-abdel-nasser", {"s": 1}], ["in_period", "period/republic-nasser", {"s": 0, "by": "date"}]],
+      "src": [
+        {"id": "source/encyclopaedia-of-islam-2", "loc": "vol. VIII, p. 42"},
+        {"id": "source/egypt-a-country-study-1991", "loc": "p. 30"},
+        {"id": "source/wikidata", "loc": "Q38891", "url": "https://www.wikidata.org/wiki/Q38891", "at": "2026-12"}
+      ],
+      "imp": 1
+    },
+    {
+      "id": "state/arab-republic-of-egypt", "kind": "republic", "label": "Arab Republic of Egypt",
+      "names": [{"t": "جمهورية مصر العربية", "lang": "ar", "s": 2}],
+      "desc": "The state since the constitution of 11 September 1971, which gave the United Arab Republic this name.",
+      "start": {"y": 1971, "m": 9, "d": 11, "p": "day", "s": 1},
+      "rel": [["successor_of", "state/united-arab-republic", {"s": 0}], ["in_period", "period/republic-sadat-mubarak", {"s": 0, "by": "date"}], ["in_period", "period/egypt-today", {"s": 0, "by": "date"}]],
+      "src": [
+        {"id": "source/encyclopaedia-of-islam-2", "loc": "vol. XII, p. 626"},
+        {"id": "source/egypt-a-country-study-1991", "loc": "p. 122"},
+        {"id": "source/egypt-constitution-2014", "loc": "p. 6"}
+      ],
+      "imp": 1
+    }
+  ]
+}

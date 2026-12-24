@@ -1,0 +1,12 @@
+{
+  "about": "Places that are new homes of people who had to leave their old places. Every place under `under` gets the note at the head of its page, with the story and the source. `kept` is added for a place whose books and censuses (x.units, x.pop) tell of the old place of the same name. Read by site/templates/village.ts.",
+  "moves": [
+    {
+      "under": "place/markaz-nasr",
+      "en": "The names in this district come from the old valley of Nubia. The lake of the High Dam covered that valley, and in 1963 and 1964 the government moved about 50,000 Nubians to 33 new villages around Kom Ombo.",
+      "kept": "The history on this page is that of the old village, which lay further up the river. The point on the map is the new one.",
+      "story": "story/drowned-temples",
+      "src": { "id": "source/egypt-a-country-study-1991", "loc": "p. 155", "url": "https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf" }
+    }
+  ]
+}

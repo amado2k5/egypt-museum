@@ -711,7 +711,40 @@ entities that nobody asked for.
 
 A join or a rename leaves an alias, and the site sends the old address on. A story that names the old id stopped the
 build. `tools/ingest/content-ids.ts` puts the present id into `content/`, `schema/` and `site/config/`. It runs after an
-ingest or a merge that joined records.
+ingest or a merge that joined records. The Wikidata tool stops when a
+record that it would leave out is named in a text of `content/` or in `schema/search-guides.json`, so that a person
+decides: the text or the record.
+
+### D167 · A record is in the museum when one line says what it has to do with Egypt
+
+The harvest held every event that names the Mediterranean Sea and every person who died on it: the Franco-Dutch War, the
+Punic Wars, 165 politicians of Syria. An event, a person, a topic, a group or a work of the Wikidata tool now keeps its
+record only when a word of its name or description, a statement, or a close link to such a record names Egypt, an
+Egyptian place, state or office (`tools/ingest/lib/belong.ts`, `schema/belong.json`; `04-architecture.md`, section 5b).
+A citizenship of the United Arab Republic alone, 1958 to 1961, is no tie for a Syrian. `keep` holds the 21 entities that
+a person kept against the rule, each with a page of a book or with the text of the museum that needs it. The whole list
+of what the rule drops was read before it was used, and each id that went stands in `schema/former.json`. The same
+rule says what may be of the first importance: a thing that is itself in Egypt or of Egypt; an accident never is.
+
+Our choice, and open to change: Lady Strangford, Operation Tiger, the Aterian, Latifi, Umayyad
+architecture and the Dom people have a tie that a reader could argue for, and they are left out. So are Tony Fasson and
+Colin Grazier, who died taking the code books out of the submarine U-559 off Port Said on 30 October 1942: they come
+back when the museum has a record of that event.
+
+### D168 · The states are a list that a person wrote, and a new one stops the ingest
+
+Wikidata types as a state what a book calls a period, a dynasty, a chapter or a policy; "Roman Egypt" had two records and
+the Fatimids four. `schema/states.json` names each state of the museum: the line of the states that ruled Egypt, from
+the first kings to the Arab Republic, the numbered dynasties, the names of eras, and the states abroad with what ties
+each to Egypt. An entity that Wikidata types as a state and that is not on the list stops the run. Set aside: a rule
+by type, which gave the two and the four.
+
+### D169 · A subject that the harvest lacks can come from a book
+
+The opening of the Suez Canal, the building of the High Dam and the Arab Republic of Egypt had no entity in the stored
+harvest, or one without a date. `schema/book-records.json` holds such records with a page for every fact, and
+`base` writes them into `data/<class>/books-00.jsonl`. It is for a few well-known subjects, not a second way to
+write records.
 
 ## The Writing hall (added with Set 8)
 
@@ -1361,6 +1394,10 @@ of Egypt Sumerians. They stay in the library, because their reading is part of t
 says that most of its books are old. Films, songs and objects without a name of their own are not searched. Why: the lists
 are made by a machine; a wrong line in them looks like a recommendation of the museum. Set aside: a list of good books,
 which would need a reader for each of them.
+Since 24 December a list also needs a name that points to one record. Fourteen places called al-Rawda all showed the same pages
+about the island in Cairo. A name of several places counts only when the page also names the district or the governorate, and a
+common word never counts. 1,205 of 3,183 lists went: a village without a list is better than a village with the pages of another one.
+Exception: when one carrier of a name alone is among the best known of the museum, the name stays with it.
 
 **D246 · Every picture and every object has an English title.** 288 pictures and objects came with a Dutch, French, German,
 Latin or other title, and a title is also the alternative text of its picture. `schema/english-titles.json` gives each one an
@@ -1439,7 +1476,7 @@ relations between places (a province of 1477 is no place of the museum). Cost: t
 **D189 · A fact of a machine-read book stands only when two readings of the page agree, and an older name needs a
 second sign besides.** The second sign is the same name elsewhere in the book or in the list of places, or a
 comparison with the picture of the page. Why: in the first sample 4 of about 52 older names were wrong, and in both
-readings alike. Cost: real facts are left out (`08-places.md` 12d gives the numbers).
+readings alike. Cost: real facts are left out (`08-places.md` 15d gives the numbers).
 
 **D190 · An entry goes to a place only by name and district, and only when one place fits.** Two villages of one name
 in one markaz are both left out. The seat of a district is the city of that name. Why: a history on the wrong
@@ -1480,6 +1517,12 @@ number can stand on two pages, and the numbers of 1897 and 1907 can be of differ
 the place leads to the page of the scan where the book tells of it. Why: an entry is a text of a few lines to twenty
 pages about mosques, markets, families and crops, which a machine reading cannot give without mistakes; the page itself
 is one click away. Cost: what the book tells stands in no record, so the search does not find it.
+
+**D199 · A village that is gone stands on the page of the village that has its land.** Part 1 of Ramzi's dictionary tells of the places that
+older books name and that were no villages any more in 1945. The museum shows 388 of them on 306 pages, with their books and provinces and with
+what stood there in his time, and the search finds the page by the lost name (`x.gone`, `08-places.md` 15l). A place gets no record of its
+own: the book gives the land on which it lay and no point. Why: a point in the middle of the other village would be an invention. Set aside:
+an entry whose village of the land has no record, or whose two readings name different land (118 with the ones that nobody could decide).
 
 **D200 · "Film, sound and shapes" is one page in the Collection hall, and each film and sound has a page of its own.** A visitor who
 wants to hear or see Egypt finds everything in one place, by kind and by year. A film needs room for its words, its ground and its
@@ -1573,81 +1616,130 @@ of Ramesses.
 islam.museum are often the beginning of their text, cut with "…". 996 pages said the same sentence twice
 (`opensWith()` in `site/lib/prose.ts`). The line stays in the lists, in the search and in the data.
 
-### D273 · A person who may be living is told by work and office only
-- **Decision.** The line under the name of a person who may be living, when it comes from Wikidata, is printed only when every word in it stands in a list of words that were read and found plain (`schema/living.json`). Otherwise the line is made from the occupations. Occupations and genres have such a list too. Membership of a movement that can be a charge is not written. 13 records that told nothing but a charge or a private matter are left out.
-- **Why.** The last review found a football player called "Assassin", a "Terror suspect", and people whose faith or sexuality was their headline, on the word of one open wiki. Such a line can harm a person. A list of bad words misses the next bad word; a list of plain words does not.
-- **Cost.** A new plain word is not printed until somebody adds it. 5,984 records are under the rule; 64 of 1,847 lines were refused.
-- **Code.** `tools/ingest/lib/living.ts`, called by `recordLine()`; `tests/living.test.ts`.
+**D273 · A person who may be living is told by work and office only.** The line under the name of a person who may be living, when it comes from Wikidata, is printed only when every word in it stands in a list of words that were read and found plain (`schema/living.json`). Otherwise the line is made from the occupations. Occupations and genres have such a list too. Membership of a movement that can be a charge is not written. 13 records that told nothing but a charge or a private matter are left out.
+Why: The last review found a football player called "Assassin", a "Terror suspect", and people whose faith or sexuality was their headline, on the word of one open wiki. Such a line can harm a person. A list of bad words misses the next bad word; a list of plain words does not.
+Cost: A new plain word is not printed until somebody adds it. 5,984 records are under the rule; 64 of 1,847 lines were refused.
+Code: `tools/ingest/lib/living.ts`, called by `recordLine()`; `tests/living.test.ts`.
 
-### D274 · The first rank of people, events and monuments is chosen by hand
-- **Decision.** `schema/first-rank.json` names 231 people, 42 events and 60 monuments. No other record of these three classes has the first rank.
-- **Why.** The rank was a count of Wikipedia languages. Rudolf Hess and a French singer stood before Gamal Abdel Nasser, and no person of islam.museum could reach the first rank at all.
-- **Cost.** The choice is ours, made by an AI model, and anybody may question it. The question that it answers is written in the file: would a teacher in Egypt miss this record at the head of its chapter?
+**D274 · The first rank of people, events and monuments is chosen by hand.** `schema/first-rank.json` names 231 people, 42 events and 60 monuments. No other record of these three classes has the first rank.
+Why: The rank was a count of Wikipedia languages. Rudolf Hess and a French singer stood before Gamal Abdel Nasser, and no person of islam.museum could reach the first rank at all.
+Cost: The choice is ours, made by an AI model, and anybody may question it. The question that it answers is written in the file: would a teacher in Egypt miss this record at the head of its chapter?
 
-### D275 · The search puts a chosen person before a hamlet of the same name
-- **Decision.** A person, an event or a monument of the first rank whose name holds every word of the query as a whole word comes before a record with exactly this name. A record of the first rank with exactly this name stays before both.
-- **Why.** "nasser" gave four hamlets before the president, who was the 19th answer.
+**D275 · The search puts a chosen person before a hamlet of the same name.** A person, an event or a monument of the first rank whose name holds every word of the query as a whole word comes before a record with exactly this name. A record of the first rank with exactly this name stays before both.
+Why: "nasser" gave four hamlets before the president, who was the 19th answer.
 
-### D276 · The home page: sixteen records chosen by hand, and a day that belongs to Egypt
-- **Decision.** The row "one from every age" is a list in `site/config/site.json` (`ages`). More than half of it comes after Cleopatra; a test holds that. The four entries of the day are events, and people of the first rank or whose own line names Egypt.
-- **Why.** A rule had chosen Hasan-i Sabbah for the Fatimids and Claude François for the twentieth century, and the day showed the birth of Galba.
+**D276 · The home page: sixteen records chosen by hand, and a day that belongs to Egypt.** The row "one from every age" is a list in `site/config/site.json` (`ages`). More than half of it comes after Cleopatra; a test holds that. The four entries of the day are events, and people of the first rank or whose own line names Egypt.
+Why: A rule had chosen Hasan-i Sabbah for the Fatimids and Claude François for the twentieth century, and the day showed the birth of Galba.
 
-### D277 · The museum's own texts are open data, and its sentences about itself are true
-- **Decision.** `/data/texts.jsonl.gz` holds every account, chapter and exhibit with its author, day, citations and Markdown, under CC BY-SA 4.0. The pages about the museum no longer say that copied records are unchanged, that a record holds the day of its making, or that every sign has a description: they say what is so, with figures read from the data.
-- **Why.** The last review compared these sentences with the data and found them wrong.
+**D277 · The museum's own texts are open data, and its sentences about itself are true.** `/data/texts.jsonl.gz` holds every account, chapter and exhibit with its author, day, citations and Markdown, under CC BY-SA 4.0. The pages about the museum no longer say that copied records are unchanged, that a record holds the day of its making, or that every sign has a description: they say what is so, with figures read from the data.
+Why: The last review compared these sentences with the data and found them wrong.
 
-### D290 · No two pages share a title
-- **Decision.** Where a label stands on more than one page, the title of the page, its line for search engines and "How to cite" add what tells the records apart: the short name of the museum and the number there for an object, the years for a person, the district or the governorate for a place. The large heading stays short, and the number stands under it. The check `built` fails when two pages have one title.
-- **Why.** 68,739 pages shared a title with another page; 4,138 were called "Amulet". A list of search results, a row of browser tabs and a citation were useless.
-- **Cost.** A title is longer, and a new source of objects needs a short name of its keeper.
-- **Code.** `site/lib/titles.ts`; `tests/titles.test.ts`.
+**D279 · What a traveller should see first is chosen by hand.** The rule took the records of the first rank and the kinds of a sight. So Luxor began without the Valley of the Kings (its kind is "valley"), and Aswan with Faras, which lies under the lake. `schema/to-see.json` now names 2 to 16 sights for each of the 27 governorates, in the order in which a guide would name them. The full list below them keeps its rule. The choice is that of the AI builder; it says nothing on whether a place is open.
 
-### D291 · The day of the edition is in one small file, not in the pages
-- **Decision.** The line "How to cite" ends with the day of the state of the museum that was read. A script reads the day from `/about/cite/edition.json`. Without JavaScript the line says where the day stands.
-- **Why.** A citation needs an edition. A day in the HTML would change 132,000 pages with every build (decision D18).
-- **Code.** `site/lib/edition.ts`, `citeLine()` in `site/templates/parts.ts`.
+## The objects of later Egypt (added with Set 20)
 
-### D292 · A caption is never the name of a file
-- **Decision.** A label or a description that is a raw file name is replaced by the plain words in it, or by the label of the thing that the picture shows. The check `built` fails on a file name in a caption or in an alternative text.
-- **Why.** 180 captions read like "IMG_4312.JPG". A blind visitor heard them letter by letter.
-- **Code.** `site/lib/pictext.ts`; `tests/pictext.test.ts`.
+These seven were decided on the founder's behalf on 24 December 2026. The founder was not asked.
 
-### D293 · The owner stands beside the number of a tomb
-- **Decision.** "KV11" is shown as "KV11, tomb of Ramesses III", where a record names the owner: the names and the line of the tomb, the findspot that a museum gives for an object out of it, or a person who was buried in it. Where the records name nobody, the number stays alone. The name of a file is no source: "KV39 Amenhotep I" is a theory.
-- **Why.** Only a specialist knows who lay in KV11.
-- **Cost.** 147 of 491 numbered tombs have an owner in the records. KV10 is not among them.
-- **Code.** `site/lib/tombs.ts`; `tests/tombs.test.ts`.
+**D250 · Egypt after the pharaohs is harvested by the place of the object, not by the department of the museum.** The first
+harvests took the Egyptian departments, so the museum had 13 objects with a picture from the Umayyads to the Mamluks. The tools
+now read every department of the Met but Egyptian Art (its open-access file, for a place, a culture or a title that names Egypt), what the
+first harvest left out at Cleveland, and the 280 works that the search of the Art Institute of Chicago had cut off. What is only about
+Egypt is left out: European paintings and prints, the "Flight into Egypt", the Alexandria of Virginia, Greek and Roman things
+that end before 250 CE, a maker born in Egypt who worked elsewhere, and 97 leaves of an Indian copy "probably based on an Egyptian original".
+Why: a museum of the 19th century put the Egypt of the Copts and of Islam into other departments, and the hole followed its
+floor plan. The records stand in shards of their own (`met-later`, `cleveland-later`, `aic-later`), so the old lines did not move.
 
-### D294 · "Later" and then "earlier" leads back
-- **Decision.** The compass of a ruler follows the list of the rulers. Each ruler stands in it once, at the first rule, and a governor under a caliph, a sultan or an emperor stands in a line beside it.
-- **Why.** Later from Hatshepsut led to a person who was not the next ruler, and earlier from there led somewhere else. A visitor with a remote control has no other way.
-- **Cost.** People who did not rule still go to the nearest year, and that way is not always the same in both directions.
-- **Code.** `site/lib/succession.ts`; `tests/rulers.test.ts` walks the whole line both ways.
+**D251 · The doubt of the source about the land stays in its own words.** "Attributed to Egypt", "Egypt or Syria" and "probably Egypt" are
+on the page as the museum wrote them. "Attributed to Egypt, Akhmim" is a link to the place where the thing was made, with the word kept in the
+fact "place"; two lands give no link. A museum that names two places has both of them: the interface of the Met gives only one, so
+the open-access file wins. A thing that the museum says was made in another land and not found in Egypt is left out. A museum's "Egypt" for the
+dirhams and dinars of Abydos on the Dardanelles is not believed. Why: a Mamluk bowl is often "Egypt or Syria", and a museum that
+drops the second word invents an origin.
 
-### D295 · Every record has a way on
-- **Decision.** A record with no year and no place on the River gets the one before and the one after in its own list, and the list itself.
-- **Why.** 74,630 of 119,158 records had no direction at all. In Room mode they were the end of the road.
-- **Code.** `site/lib/ways.ts`, `compass()` in `site/templates/record.ts`.
+**D252 · The dates of later objects have a reader of their own.** `tools/ingest/lib/later-date.ts` reads parts of a century, decades, months, Hijri
+years beside common ones, and "printed 1852". A part of a century ("early 14th century") takes its years from the museum's own numbers, and only when
+they lie inside the century that the words name. A ruler is linked only from a table read by hand, and only when the
+dates of the object meet the years of the rule (`later-rulers.ts`). Why: the old reader was made for dynasties and gave the year
+850 for November 1850; and "al-Mustansir" is three men in this museum.
 
-### D296 · A remote control with four arrows and Enter is enough
-- **Decision.** Room mode loads a small script that gives every key a meaning and names it in a quiet line at the foot of the screen. The browser check walks from the home page into a show, through a door of the night picture, and from Hatshepsut to Thutmose III and back, with these keys only.
-- **Why.** On the home page no arrow did anything, and nothing on the screen said so.
-- **Cost.** In Room mode the arrows move by 70% of a screen and not by a few lines.
-- **Code.** `site/scripts/room.js`.
+**D253 · A photograph of Egypt is an object, and it shows the monument that its title names.** The Met keeps 19th-century photographs of Egypt by
+Du Camp, Teynard, Greene, Frith and others. Their titles name the temple, so the record has the edge `depicts` to the monument
+or the place, from a table that reads the English title (`photograph-places.ts`). A name that nobody has placed gives no link, and
+no person is linked from a title. The chapter is that of the day of the photograph, not of the temple. Why: the picture of the
+Ramesseum in 1851 belongs on the page of the Ramesseum and in the chapter of Muhammad Ali. Set aside: a link by the
+general search for names, which finds "Luxor" in the obelisk of Paris.
 
-### D297 · A low screen gives its height to the page, and a large one makes the letters grow
-- **Decision.** Below 30 em of height the header has two low rows and no search field. In Room mode the type grows with the screen from 1920 × 1080 up.
-- **Why.** On a phone held sideways the search field was 25 px wide and the heading of the page stood under the fold; on a television of 3840 × 2160 the text was 19 px high.
-- **Code.** `site/styles/shell.css`, `site/styles/locator.css`, `site/styles/room.css`.
+**D254 · The first objects of a hall are named by hand, with a reason.** The rule gave importance 1 to a museum's highlight and 2 to a
+picture with a findspot. Most Islamic pieces have no findspot, so a Fatimid bowl stood behind a potsherd. `schema/object-importance.json`
+names 92 objects with their importance and one line why, and wins over the rule; a run stops when an entry meets no object. A
+fragment and the back of a sherd get 3 from the rule. Why: a choice that a reader can check is better than a formula that hides one.
 
-### D298 · The show divides a slide that does not fit
-- **Decision.** After three steps of smaller type the end of a slide goes on to a slide of its own. The count in the bar counts these slides, and no slide carries a second count.
-- **Why.** One slide of the Rosetta Stone had 507 words and was 398 px taller than a full HD screen: the end of it could not be read in a class. "8 / 12" and "7 of 10" stood on one screen.
-- **Cost.** The number of slides depends on the screen. The writer still keeps a part to 120 words and a view to 90.
-- **Code.** `site/scripts/show.js`.
+**D255 · A figure with a halo that the museum does not name is not shown.** Every one of the 6,470 new pictures was looked at. Many Coptic
+textiles show small figures in the scheme of the story of Joseph or of the childhood of Jesus, and the catalogue says only "Textile
+fragment". Where a prophet, or Mary with the Child, cannot be ruled out, the picture stays away and the page gives the link to the
+museum (40 objects). Angels, named saints, riders, the figures of Greek myth and unnamed people without a halo are shown. **A leaf of the
+Quran may be shown as the picture of an object;** its text is not copied, completed or translated, and the record says so little about it as
+the museum does. The earlier decisions did not speak of it. Why: the rule of the museum says "when unsure, do not show", and a page of the
+Quran is among the finest things that Egypt made.
 
-### D299 · Time opens with pictures and folds its lists
-- **Decision.** Each chapter opens with one picture that was chosen by hand and looked at, with a caption that says only what a record or the holder says. The story stands before the facts. The page of the rulers is thirty folded chapters. Of the six pictures at the heads of the halls one is of the pharaohs; the others are Mamluk, Coptic and modern.
-- **Why.** The page of the Fatimids began with a table of two rows. The rulers were a page of 78,500 pixels. Five of six halls showed a pharaonic or Roman object, in a museum that says that all ages weigh the same.
-- **Cost.** The Ikhshidid chapter has no thing of its own to show, so it opens with the ruins of Fustat. The pictures of the Umayyads, the High Dam and the year 1919 are small files (600 to 800 px).
-- **Code.** `site/config/openings.json`, `site/lib/openings.ts`, `site/styles/time.css`; `tests/openings.test.ts`.
+**D256 · The harvest of pictures stops where a server says no, and the new pictures have packs of their own.** The picture server of the Art
+Institute of Chicago gave 65 pictures and then refused three times; the harvest ended there and is not to be started again without a word
+from the museum. The works keep their records and links. One of the 65, a painted nude of 1891, is left out by the rule of D140, and so
+are two photographs of the Met, of 1852 and about 1857, of children without clothes. The pictures of the three museums are the family `later` (`later-0001.tar` and on), so the packs of the first run keep their bytes. Why: a
+refusal is an answer; and two helpers can pack at the same time (D215).
+
+**D278 · The event behind the name of a village is told in one sentence, written by hand.** Ramzi's dictionary says of many villages
+why they are called so, who founded them, or which older village fell to ruin before them. The page of 525 villages now says it in a plain
+sentence with the page of the book (`x.event`, `derived/gazetteer/ramzi-events.jsonl`, `08-places.md` 15k). A script only finds the
+869 entries that may tell something; each was read, and 344 give no clear event and stay without a sentence. Where the vowels of a name
+are not known, the name stays in Arabic letters. Why: this is what a visitor from the village wants to know first, and no rule can read it.
+Set aside: sentences made by a rule from the words "named after", which would give thousands, with founders and saints mixed up; and the
+field name `x.told`, which the entries of Ali Mubarak have.
+
+**D310 · The objects to start with are chosen by hand, by age.** A rule showed the first 24 objects of the first rank, and by the alphabet and the size of the collections they were almost all of the New Kingdom. `schema/start-objects.json` names 48 objects in five ages; three quarters come after the pharaohs. The page says that the AI builder chose them. The later objects of Set 20 (D250 to D256) made this possible: before them the museum had hardly a picture of a Coptic or Islamic object.
+
+**D290 · No two pages share a title.** Where a label stands on more than one page, the title of the page, its line for search engines and "How to cite" add what tells the records apart: the short name of the museum and the number there for an object, the years for a person, the district or the governorate for a place. The large heading stays short, and the number stands under it. The check `built` fails when two pages have one title.
+Why: 68,739 pages shared a title with another page; 4,138 were called "Amulet". A list of search results, a row of browser tabs and a citation were useless.
+Cost: A title is longer, and a new source of objects needs a short name of its keeper.
+Code: `site/lib/titles.ts`; `tests/titles.test.ts`.
+
+**D291 · The day of the edition is in one small file, not in the pages.** The line "How to cite" ends with the day of the state of the museum that was read. A script reads the day from `/about/cite/edition.json`. Without JavaScript the line says where the day stands.
+Why: A citation needs an edition. A day in the HTML would change 132,000 pages with every build (decision D18).
+Code: `site/lib/edition.ts`, `citeLine()` in `site/templates/parts.ts`.
+
+**D292 · A caption is never the name of a file.** A label or a description that is a raw file name is replaced by the plain words in it, or by the label of the thing that the picture shows. The check `built` fails on a file name in a caption or in an alternative text.
+Why: 180 captions read like "IMG_4312.JPG". A blind visitor heard them letter by letter.
+Code: `site/lib/pictext.ts`; `tests/pictext.test.ts`.
+
+**D293 · The owner stands beside the number of a tomb.** "KV11" is shown as "KV11, tomb of Ramesses III", where a record names the owner: the names and the line of the tomb, the findspot that a museum gives for an object out of it, or a person who was buried in it. Where the records name nobody, the number stays alone. The name of a file is no source: "KV39 Amenhotep I" is a theory.
+Why: Only a specialist knows who lay in KV11.
+Cost: 147 of 491 numbered tombs have an owner in the records. KV10 is not among them.
+Code: `site/lib/tombs.ts`; `tests/tombs.test.ts`.
+
+**D294 · "Later" and then "earlier" leads back.** The compass of a ruler follows the list of the rulers. Each ruler stands in it once, at the first rule, and a governor under a caliph, a sultan or an emperor stands in a line beside it.
+Why: Later from Hatshepsut led to a person who was not the next ruler, and earlier from there led somewhere else. A visitor with a remote control has no other way.
+Cost: People who did not rule still go to the nearest year, and that way is not always the same in both directions.
+Code: `site/lib/succession.ts`; `tests/rulers.test.ts` walks the whole line both ways.
+
+**D295 · Every record has a way on.** A record with no year and no place on the River gets the one before and the one after in its own list, and the list itself.
+Why: 74,630 of 119,158 records had no direction at all. In Room mode they were the end of the road.
+Code: `site/lib/ways.ts`, `compass()` in `site/templates/record.ts`.
+
+**D296 · A remote control with four arrows and Enter is enough.** Room mode loads a small script that gives every key a meaning and names it in a quiet line at the foot of the screen. The browser check walks from the home page into a show, through a door of the night picture, and from Hatshepsut to Thutmose III and back, with these keys only.
+Why: On the home page no arrow did anything, and nothing on the screen said so.
+Cost: In Room mode the arrows move by 70% of a screen and not by a few lines.
+Code: `site/scripts/room.js`.
+
+**D297 · A low screen gives its height to the page, and a large one makes the letters grow.** Below 30 em of height the header has two low rows and no search field. In Room mode the type grows with the screen from 1920 × 1080 up.
+Why: On a phone held sideways the search field was 25 px wide and the heading of the page stood under the fold; on a television of 3840 × 2160 the text was 19 px high.
+Code: `site/styles/shell.css`, `site/styles/locator.css`, `site/styles/room.css`.
+
+**D298 · The show divides a slide that does not fit.** After three steps of smaller type the end of a slide goes on to a slide of its own. The count in the bar counts these slides, and no slide carries a second count.
+Why: One slide of the Rosetta Stone had 507 words and was 398 px taller than a full HD screen: the end of it could not be read in a class. "8 / 12" and "7 of 10" stood on one screen.
+Cost: The number of slides depends on the screen. The writer still keeps a part to 120 words and a view to 90.
+Code: `site/scripts/show.js`.
+
+**D299 · Time opens with pictures and folds its lists.** Each chapter opens with one picture that was chosen by hand and looked at, with a caption that says only what a record or the holder says. The story stands before the facts. The page of the rulers is thirty folded chapters. Of the six pictures at the heads of the halls one is of the pharaohs; the others are Mamluk, Coptic and modern.
+Why: The page of the Fatimids began with a table of two rows. The rulers were a page of 78,500 pixels. Five of six halls showed a pharaonic or Roman object, in a museum that says that all ages weigh the same.
+Cost: The Ikhshidid chapter has no thing of its own to show, so it opens with the ruins of Fustat. The pictures of the Umayyads, the High Dam and the year 1919 are small files (600 to 800 px).
+Code: `site/config/openings.json`, `site/lib/openings.ts`, `site/styles/time.css`; `tests/openings.test.ts`.

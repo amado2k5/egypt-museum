@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.124","hash":"1147694bf204a006","status":"verified","terms":["Unofficial","800"],"hint":["unofficial estimates"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.124","hash":"52a0f62ac93df0f2","status":"verified","hint":["World Bank","cooking oil"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.124","hash":"cb0a8c65a5913198","status":"verified","terms":["1952"],"hint":["where is our breakfast","first time the army"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.125","hash":"28acd1b9e1395422","status":"verified","hint":["canceled the price increases"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.162","hash":"663659cc76a2c65a","status":"verified","terms":["French"],"hint":["French bread"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1977-80v08","loc":"p.14","hash":"54966606b2c4f175","status":"verified","terms":["Sadat"],"hint":["jail sentences"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v08.xml"},
+{"s":"source/frus-1977-80v08","loc":"p.57","hash":"52cb086933d4124b","status":"verified","terms":["190"],"missing":["United","States"],"hint":["190 million"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v08.xml"}
+]}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2338","hash":"625dfedfc8481397","status":"verified","hint":["أحد عشر شهراً","ثلاث وثمانين وستمائة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2337"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2338","hash":"c912183874915057","status":"verified","hint":["قولنج","بدمشق"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2337"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2339","hash":"c912183874915057","status":"verified","hint":["نذر","الملك"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2338"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2339","hash":"e65124d2ee16115c","status":"verified","hint":["الأسرة","للجرحى"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2338"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2339","hash":"ee058ec9c24af164","status":"verified","hint":["قدحاً من شراب","الملك والمملوك"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2338"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2340","hash":"4bd1c69d06da2c65","status":"verified","missing":["Rich"],"hint":["غنى وفقير","لإقامة المريض"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2339"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2341","hash":"278d5ff35e1204de","status":"verified","missing":["Cairo"],"hint":["تورع طائفة","النساء","صناع القاهرة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2340"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.140","hash":"d3d3af128156fd28","status":"verified","hint":["ophthalmic hospital"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n139"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.144","hash":"9941c7cbb85f89eb","status":"verified","hint":["pink granite","stained glass"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n143"}
+]}

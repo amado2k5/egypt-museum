@@ -54,9 +54,17 @@ export function sourceTitle(rec: Line): string {
   return loc.startsWith(start) ? loc : at >= 0 && at < 20 ? desc.slice(at) : label;
 }
 
+/**
+ * The entry of a record. The one picture of a later object ("media/later-met-261844") has the title of its object
+ * ("object/met-261844"), so the table names the object alone.
+ */
+export function titleOf(id: string, titles: Map<string, EnglishTitle> = englishTitles()): EnglishTitle | undefined {
+  return titles.get(id) ?? (id.startsWith('media/later-') ? titles.get(`object/${id.slice('media/later-'.length)}`) : undefined);
+}
+
 /** Puts the English title on a record of the table, once: a record that has it already stays as it is. */
 export function englishTitle(rec: Line, titles: Map<string, EnglishTitle> = englishTitles()): void {
-  const t = titles.get(String(rec.id));
+  const t = titleOf(String(rec.id), titles);
   if (!t || rec.label === t.en) return;
   const names = Array.isArray(rec.names) ? (rec.names as { t: string; lang: string }[]) : [];
   const old = sourceTitle(rec);

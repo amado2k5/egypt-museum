@@ -85,6 +85,7 @@
 /* The history of a village: one block for each chapter of the museum, in the order of time. Lines of text and not a
    table, so that it reads the same on a phone. */
 .village { max-width: var(--measure); }
+.village-event { margin: 0 0 var(--s-4); font-size: var(--t-1); }
 .village-list { list-style: none; margin: 0 0 var(--s-4); padding: 0; }
 .village-list > li { padding: var(--s-3) 0; border-top: 1px solid var(--line); }
 .village-list > li:first-child { border-top: 0; }

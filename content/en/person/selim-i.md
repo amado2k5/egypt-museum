@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Selim I, the Ottoman sultan, conquered Egypt in January 1517 and ended the Mamluk sultanate.{cite:egypt-a-country-study-1991 p.66 "Selim|1517|Mamluk"} He had beaten the shah of Persia in 1514.{cite:yeomans-islamic-cairo-2006 p.241 "1514|Persians|Chaldiran"} In 1516 his cannon and muskets broke the Mamluk cavalry at [Marj Dabiq](/event/battle-of-marj-dabiq/) in Syria. In January he won again at [Raydaniyya](/event/battle-of-ridaniya/), outside Cairo.{cite:yeomans-islamic-cairo-2006 p.241 "Marj|Dabiq|Raydaniyya|firearms"}
+
+He camped on an island in the Nile near Bulaq.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.258 "island|Bulac|Selim"} After the fighting in the streets, 800 Mamluks who had been found in hiding were beheaded.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.259 "beheaded|proclamation|Egyptian"} He stayed about eight months, and saw the pyramids and Alexandria.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.263 "Pyramids|Alexandria"} When he left in September he took craftsmen, marble from the palaces, and a thousand camels loaded with gold and silver.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.263 "camels|gold"} The last Abbasid caliph of Cairo was sent to Istanbul.{cite:yeomans-islamic-cairo-2006 p.241 "Istanbul|caliph|Mutawakkil"} Khayr Bey, a Mamluk who had changed sides, governed the country for him from the Citadel.{cite:egypt-a-country-study-1991 p.67 "Khair|citadel|Selim"} Egypt remained in the Ottoman Empire until Britain cut it off in 1914.{cite:egypt-a-country-study-1991 p.85 "protectorate|severing|Ottoman"}

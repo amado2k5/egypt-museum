@@ -1,12 +1,14 @@
 // Objects of the Metropolitan Museum of Art, New York, from its Open Access records (CC0).
 //   node tools/ingest/objects/met.ts
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { harvestMonth, manifestFor } from '../lib/manifest.ts';
 import { RAW } from '../lib/paths.ts';
 import { loadJsonFolder } from '../lib/rawcache.ts';
 import { ObjectRun, type ObjIn } from './lib.ts';
+import { isLaterMet, laterLeftOut, mapMetLater, withCsv } from './met-later.ts';
 
-type Met = {
+export type Met = {
   objectID: number; isHighlight?: boolean; accessionNumber?: string; isPublicDomain?: boolean; primaryImage?: string;
   objectName?: string; title?: string; period?: string; dynasty?: string; reign?: string; objectDate?: string;
   objectBeginDate?: number; objectEndDate?: number; medium?: string; dimensions?: string; creditLine?: string;
@@ -15,6 +17,8 @@ type Met = {
   classification?: string; culture?: string; department?: string;
   /** The subject terms that the Met gives to the object: "Christ", "Virgin Mary", "Mummies". */
   tags?: string[];
+  // The fields that only the departments beside Egyptian Art fill. A field with several values holds them with "|".
+  city?: string; state?: string; county?: string; artistNationality?: string; constituents?: { name?: string; role?: string }[] | null;
 };
 
 const KEEP: (keyof Met)[] = ['objectID', 'isHighlight', 'accessionNumber', 'isPublicDomain', 'primaryImage', 'objectName',
@@ -78,14 +82,31 @@ export function mapMet(m: Met, image: { url?: string; licence?: string } | undef
   };
 }
 
+const slim = (d: any, keep: (keyof Met)[]): Met => {
+  const out: Record<string, unknown> = {};
+  for (const k of keep) if ((d as Met)[k] !== undefined) out[k] = (d as Met)[k];
+  out.tags = ((d.tags ?? []) as { term?: string }[]).map((t) => t?.term).filter(Boolean);
+  return out as Met;
+};
+
+/**
+ * The records of the other departments (`metadata-later`), chosen from the Open Access table of the Met by
+ * `scripts/later_objects.py`. The folder may hold more records than the list; only those of the list are taken.
+ */
+function laterRecords(): Met[] {
+  const base = join(RAW, 'met-open-access');
+  const list = join(base, 'later-objectIDs.json');
+  if (!existsSync(list)) return [];
+  const chosen = JSON.parse(readFileSync(list, 'utf8')) as Record<string, { places?: Partial<Met>; culture?: string }>;
+  const { items, unreadable } = loadJsonFolder<Met>('met-later', join(base, 'metadata-later'), (d) => slim(d, [...KEEP, 'city', 'state', 'county', 'artistNationality', 'constituents']));
+  if (unreadable.length) console.log(`met: ${unreadable.length} files of the later objects could not be read`);
+  return items.map((i) => i.data).filter((d) => d && typeof d.objectID === 'number' && chosen[d.objectID] && isLaterMet(d))
+    .map((d) => withCsv(d, chosen[d.objectID]));
+}
+
 function main(): void {
   const dir = join(RAW, 'met-open-access', 'metadata');
-  const { items, unreadable } = loadJsonFolder<Met>('met', dir, (d) => {
-    const out: Record<string, unknown> = {};
-    for (const k of KEEP) if ((d as Met)[k] !== undefined) out[k] = (d as Met)[k];
-    out.tags = ((d.tags ?? []) as { term?: string }[]).map((t) => t?.term).filter(Boolean);
-    return out as Met;
-  }, 2);
+  const { items, unreadable } = loadJsonFolder<Met>('met', dir, (d) => slim(d, KEEP), 2);
   // The work file of an older version of this tool has no subject terms, and the prophet rule would not see them.
   if (items.length && !items.some((i) => Array.isArray(i.data?.tags))) throw new Error('met: the work file has no subject terms; run again with EGYPT_FRESH=1');
   const manifest = manifestFor(['met-open-access/images/']);
@@ -98,6 +119,13 @@ function main(): void {
     if (isModernMet(data)) { run.leftOut('a modern replica, model or setting'); continue; }
     const line = manifest.get(`met-open-access/images/${data.objectID}.jpg`);
     run.add(mapMet(data, line ? { url: line.source_url, licence: line.license } : undefined));
+  }
+  const pictures = manifestFor(['met-open-access/images-later/']);
+  for (const data of laterRecords()) {
+    const why = isModernMet(data) ? 'a modern replica, model or setting' : laterLeftOut(data);
+    if (why) { run.leftOut(why); continue; }
+    const line = pictures.get(`met-open-access/images-later/${data.objectID}.jpg`);
+    run.add(mapMetLater(data, line ? { url: line.source_url, licence: line.license } : undefined));
   }
   if (unreadable.length) console.log(`met: ${unreadable.length} files could not be read`);
   run.finish();

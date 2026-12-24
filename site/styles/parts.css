@@ -13,7 +13,7 @@
 .card .meta { display: block; margin-top: .15rem; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
 .card .meta:first-child { display: inline; }
 .card .desc { display: block; margin-top: .2rem; font-size: var(--t--1); line-height: 1.45; }
-.card .thumb { float: right; width: 4.5rem; height: 4.5rem; object-fit: cover; margin: 0 0 var(--s-2) var(--s-3); background: var(--bg-sunken); border: 1px solid var(--line); }
+.card .thumb { float: right; width: 4.5rem; height: 4.5rem; object-fit: cover; object-position: 50% 20%; margin: 0 0 var(--s-2) var(--s-3); background: var(--bg-sunken); border: 1px solid var(--line); }
 .more { font: 500 var(--t--1)/1.4 var(--sans); }
 .more a { display: inline-block; padding: .4rem 0; }
 

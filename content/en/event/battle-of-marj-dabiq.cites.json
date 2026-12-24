@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-sham-kurd-ali-1925","loc":"v.1 p.223","hash":"157838dbfb32c1e3","status":"verified","hint":["حمار اعرج"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-033429"},
+{"s":"source/khitat-sham-kurd-ali-1925","loc":"v.1 p.223","hash":"4cc7580f4febb16d","status":"verified","hint":["فالج","خطوتين"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-033429"},
+{"s":"source/khitat-sham-kurd-ali-1925","loc":"v.1 p.223","hash":"b5d269e73d08837e","status":"verified","missing":["Ottoman","Selim"],"hint":["سكراً وحلوى"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-033429"},
+{"s":"source/khitat-sham-kurd-ali-1925","loc":"v.1 p.224","hash":"21e30e446ede412f","status":"verified","hint":["لا مدافع لهم","المؤرخين"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-033429"},
+{"s":"source/khitat-sham-kurd-ali-1925","loc":"v.1 p.225","hash":"7b68a5307bfaa32e","status":"verified","missing":["Aleppo"],"hint":["أهل حلب"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-033429"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.381","hash":"87132c42876c0dfc","status":"verified","terms":["1516","Syria"],"missing":["24","Mamluk"],"hint":["24th of August"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n380"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.382","hash":"17069bed45f75899","status":"verified","hint":["Kheyr Beg","rumour"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n381"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.252","hash":"7b68a5307bfaa32e","status":"verified","terms":["Aleppo"],"hint":["gates of Aleppo"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n251"}
+]}

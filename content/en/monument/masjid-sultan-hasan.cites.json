@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.225","hash":"2147b355ef94f8a0","status":"verified","missing":["Armed","18"],"hint":["السلطان حسن","بالنار"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2111","hash":"9b223e1dfc8659df","status":"verified","hint":["عجز عن إتمام"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2110"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2111","hash":"cde8842e454c62fe","status":"verified","missing":["Sultan","Nasir","Hasan","1356"],"hint":["فلا يعرف فى بلاد الإسلام","ثلاث سنين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2110"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2113","hash":"b6dbb6c89d036e91","status":"verified","missing":["1416","Shaykh","500"],"hint":["بخمسمائة دينار","التنور"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2112"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2113","hash":"bd919cc45b9af595","status":"verified","missing":["33"],"hint":["بثلاثة وثلاثين","رخام"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2112"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2113","hash":"d21bcd8abf41a843","status":"verified","missing":["1391","Barquq"],"hint":["القلعة","برقوق","النحاس"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2112"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.165","hash":"8976979e9a3c56f7","status":"verified","hint":["four hundred students","colossal iwans"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n164"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.166","hash":"7e84184231bd3d22","status":"verified","terms":["1361"],"hint":["three hundred people"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n165"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.166","hash":"d63e683ee2503bfa","status":"verified","terms":["37"],"hint":["37 metres high"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n165"}
+]}

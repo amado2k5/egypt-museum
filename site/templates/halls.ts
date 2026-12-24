@@ -12,7 +12,7 @@ import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
 import { guides, peopleToStartWith } from '../lib/guides.ts';
 import { ORIGINS_INDEX } from './origins.ts';
-import { startWith } from './start.ts';
+import { firstObjects, startWith } from './start.ts';
 import { AV_URL, pieces, shapes } from './av.ts';
 import { LONG_VIEW } from '../lib/story.ts';
 import { slideCount } from './story.ts';
@@ -150,7 +150,7 @@ ${start.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">${t('start.ti
   const kinds = new Map<string, number>();
   for (const o of objects) kinds.set(o.kind, (kinds.get(o.kind) ?? 0) + 1);
   const early = gallery(store).byId.size;
-  const topObj = objects.filter((r) => r.imp === 1).sort(byImportance).slice(0, 24);
+  const topObj = firstObjects(store);
   hall('/collection/', 'collection', 'Collection', 'Objects of Egypt\'s history that are kept in museums around the world. Each one names where it was found and where it is now, where the sources say so.',
     h`<section aria-labelledby="h-more"><h2 id="h-more">Ways into the collection</h2>${doors([
       [ORIGINS_INDEX, t('from.index.title'), t('from.index.desc')],
@@ -160,7 +160,7 @@ ${start.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">${t('start.ti
 ${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">Where the objects are now</h2>${unnamed ? h`<p>${num(held.named)} of the ${num(held.objects)} objects name their keeper. For the other ${num(unnamed)} the sources of this museum name none.</p>` : ''}<ul class="tally">${held.keepers.slice(0, 40).map((o) => h`<li><a href="${o.x.url}">${o.x.label}</a> <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
 <section aria-labelledby="h-kinds"><h2 id="h-kinds">By kind of object</h2><ul class="tally">${[...kinds].sort((a, b) => b[1] - a[1]).map(([k, c]) => h`<li><a href="/collection/all/kind/${k}/">${cap(store.schema.kinds.object[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>
 <section aria-labelledby="h-chap"><h2 id="h-chap">By chapter</h2><ol class="tally">${store.chapters.map((c) => { const k = (store.inChapter.get(c.id) ?? []).filter((r) => r.cls === 'object').length; return k ? h`<li><a href="/${c.id}/${k > 12 ? 'object/' : ''}">${c.label}</a> <span class="count">${num(k)}</span></li>` : ''; })}</ol></section>
-${topObj.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">Objects to start with</h2>${cards(store, topObj, { pic: true })}</section>` : ''}`);
+<section aria-labelledby="h-top"><h2 id="h-top">${t('start.objects')}</h2><p>${t('start.objects.note')}</p>${topObj.map(({ age, list }) => h`<h3>${t(`start.${age}`)}</h3>${cards(store, list, { pic: true })}`)}</section>`);
 
   // People.
   const people = store.byClass.get('person') ?? [];

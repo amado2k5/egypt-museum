@@ -90,7 +90,7 @@
         ["4:48", "The crowd at the side of the street: people in uniform, men in light suits, women in summer dresses."],
         ["4:53", "The flags of many countries are carried together, first along the street and then in front of tall buildings."]
       ],
-      "rel": [["depicts", "place/cairo"], ["about", "state/world-war-ii"]],
+      "rel": [["depicts", "place/cairo"], ["about", "event/world-war-ii"]],
       "src": [
         {"id": "source/internet-archive", "loc": "ARC Identifier 3069, Local Identifier 18-CS-224", "url": "https://archive.org/details/gov.archives.arc.3069", "at": "2026-12", "note": "The item repeats the catalogue text of the National Archives"}
       ]
@@ -124,7 +124,7 @@
         ["0:41", "The picture is dark for a moment. Then, from the air, the battleship in the water of the canal."],
         ["0:50", "From the air: the whole battleship and its tugs, with sand on both sides of the canal."]
       ],
-      "rel": [["depicts", "monument/ferdinand-de-lesseps-statue"], ["depicts", "place/port-said"], ["about", "state/world-war-ii"]],
+      "rel": [["depicts", "monument/ferdinand-de-lesseps-statue"], ["depicts", "place/port-said"], ["about", "event/world-war-ii"]],
       "src": [
         {"id": "source/internet-archive", "loc": "NPC-1593a, shots 18 to 21", "url": "https://archive.org/details/NPC-1593a", "at": "2026-12", "note": "The item repeats the shot list of the National Archives (identifier 76084)"}
       ]
