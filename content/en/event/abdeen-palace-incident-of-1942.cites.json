@@ -1,9 +1,10 @@
 {"v":1,"cites":[
 {"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"3bb28ca5a4aaae24","status":"verified","terms":["Wafd","British"],"hint":["real power in Egypt","eroded"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"42000b49ab407210","status":"verified","terms":["British","Wafd"],"hint":["Rommel","intriguing against them"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"620d5267cd5a3287","status":"verified","terms":["Mustafa","Nahhas","Wafd"],"hint":["ordered the king","February 2, 1942"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"d8371b64b4fb19e3","status":"verified","terms":["Lampson","British"],"missing":["Miles"],"hint":["Lampson, the British ambassador"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/frus-1942-v4-d73","loc":"","hash":"5932c73d5dcb3e9c","status":"unverifiable-by-index"},
 {"s":"source/frus-1942-v4-d73","loc":"","hash":"6506e810bd842af5","status":"unverifiable-by-index"},
 {"s":"source/frus-1942-v4-d73","loc":"","hash":"d8371b64b4fb19e3","status":"unverifiable-by-index"},
-{"s":"source/frus-1942-v4-d74","loc":"","hash":"644a16f5a8cb581f","status":"unverifiable-by-index"}
+{"s":"source/frus-1942-v4-d74","loc":"","hash":"7b77e5dfa1dbf972","status":"unverifiable-by-index"}
 ]}

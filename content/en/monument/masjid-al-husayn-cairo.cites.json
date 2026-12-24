@@ -1,6 +1,7 @@
 {"v":1,"cites":[
-{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.258","hash":"fa64f71bb8952a1d","status":"verified","terms":["Karbala","680"],"hint":["Kerbela in 680"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n257"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.258","hash":"af17307745280ae2","status":"verified","terms":["680","Karbala"],"missing":["Yazid","Iraq"],"hint":["Kerbela in 680"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n257"},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.11 p.321","hash":"33910d2eccc52741","status":"verified","terms":["Husayn","Prophet"],"hint":["grandson"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.11 p.321","hash":"af17307745280ae2","status":"verified","terms":["Yazid","680","Iraq","Karbala"],"hint":["governor of Irak","refusal"],"offset":0},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.644","hash":"cb7a94c6b55815be","status":"verified","terms":["Islam","Medina","Damascus"],"missing":["Encyclopaedia"],"hint":["diverse accounts","Damascus"],"offset":0},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.1180","hash":"b5092be8992702fb","status":"verified","missing":["Maqrizi","Ascalon","Cairo","548","1153"],"hint":["رأس الحسين","ثمان وأربعين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1179"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.1181","hash":"7f288112714a6975","status":"verified","missing":["Tala","Ruzzik","Fatimid"],"hint":["أهل القصر","طلائع"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1180"},

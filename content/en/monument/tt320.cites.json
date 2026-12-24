@@ -1,8 +1,9 @@
 {"v":1,"cites":[
-{"s":"source/budge-by-nile-and-tigris-1920","loc":"v.1 p.137","hash":"b133eee6923e200a","status":"verified","terms":["1880"],"hint":["wrung from them by torture","well beaten"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n136"},
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"v.1 p.137","hash":"8eefac5f8d59116c","status":"verified","hint":["wrung from them by torture","1880"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n136"},
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"v.1 p.138","hash":"8eefac5f8d59116c","status":"verified","hint":["died under this torture"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n137"},
+{"s":"source/the-past-royal-cache-2023","loc":"","hash":"619793c8b89f67a2","status":"unverifiable-by-index"},
 {"s":"source/the-past-royal-cache-2023","loc":"","hash":"b6095746880fc11c","status":"unverifiable-by-index"},
 {"s":"source/the-past-royal-cache-2023","loc":"","hash":"c110333544542938","status":"unverifiable-by-index"},
 {"s":"source/the-past-royal-cache-2023","loc":"","hash":"c90ff57eb00759f1","status":"unverifiable-by-index"},
-{"s":"source/the-past-royal-cache-2023","loc":"","hash":"d36ed24e5672c9ac","status":"unverifiable-by-index"},
 {"s":"source/the-past-royal-cache-2023","loc":"","hash":"f8e88b5055783887","status":"unverifiable-by-index"}
 ]}
