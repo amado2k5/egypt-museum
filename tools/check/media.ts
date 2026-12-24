@@ -1,9 +1,10 @@
 // check:licences. Every picture of the museum may be copied, says whose it is and where it came from; every
 // `img` points to a picture; and the pack index holds exactly the files that the media records publish. A
 // picture flagged `prophet-depiction` has no file in a pack, and no record shows it. A person flagged
-// `no-depiction` has no picture.
+// `no-depiction` has no picture. The picture links of `derived/pictures/` are held to the same rules as `img`.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { LINK_CLASSES, linkProblems, readLinks } from '../ingest/lib/pictures.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { readIndex } from '../media/lib/pack-index.ts';
 import { PACK_LIMIT } from '../media/lib/pack-plan.ts';
@@ -103,25 +104,40 @@ export const licences: Check = {
   run() {
     const media: Media[] = [];
     const pictures: { file: string; line: number; id: string; img: string[]; flags: string[] }[] = [];
+    // The flags of every record of a class that the picture linker serves, for the test of the link files.
+    const linkable = new Map<string, string[]>();
     if (existsSync(DATA)) {
       for (const cls of readdirSync(DATA).sort()) {
         for (const f of readdirSync(join(DATA, cls)).sort()) {
           if (!f.endsWith('.jsonl')) continue;
           const file = `data/${cls}/${f}`;
           const lines = readFileSync(join(DATA, cls, f), 'utf8').split('\n');
+          const linked = LINK_CLASSES.includes(cls);
           lines.forEach((text, i) => {
+            if (!text) return;
             // Only a media record, a record with pictures or a flagged record matters here.
-            if (!text || (cls !== 'media' && !text.includes('"img"') && !text.includes('"prophet-depiction"') && !text.includes('"no-depiction"'))) return;
+            const matters = cls === 'media' || text.includes('"img"') || text.includes('"prophet-depiction"') || text.includes('"no-depiction"');
+            if (!matters) {
+              // The id of a line in the canonical form, without reading the whole record.
+              if (linked && text.startsWith('{"id":"')) linkable.set(text.slice(7, text.indexOf('"', 7)), []);
+              return;
+            }
             let rec: Rec;
             try { rec = JSON.parse(text) as Rec; } catch { return; }
+            if (linked) linkable.set(rec.id, rec.flags ?? []);
             if (cls === 'media') media.push({ file, line: i + 1, rec });
             else if (rec.img?.length || rec.flags?.length) pictures.push({ file, line: i + 1, id: rec.id, img: rec.img ?? [], flags: rec.flags ?? [] });
           });
         }
       }
     }
+    // The picture links: the file itself, and then every link as one more `img` under the rules above.
+    const links = readLinks();
+    const flagsOfMedia = new Map(media.map((m) => [m.rec.id, m.rec.flags ?? []]));
+    const ofLinks: Problem[] = linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id));
+    for (const l of links) pictures.push({ file: l.file, line: l.line, id: l.id, img: l.img, flags: linkable.get(l.id) ?? [] });
     const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy?: boolean }>;
-    return licenceProblems(media, pictures, readIndex(join(ROOT, 'derived', 'media')), classes);
+    return [...ofLinks, ...licenceProblems(media, pictures, readIndex(join(ROOT, 'derived', 'media')), classes)];
   },
 };
 

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
 import { loadRiver, riverKm } from '../../tools/ingest/lib/geo.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictures.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
 
 /** A record with the values the build adds. */
@@ -79,6 +80,23 @@ const KIN_TIME = ['under_state', 'in_reign_of', 'member_of', 'commissioned_by', 
 const KIN_PLACE = ['located_in', 'found_at', 'occurred_at', 'made_in', 'born_in', 'buried_in', 'died_in', 'lived_in',
   'worked_in', 'part_of', 'founded_in', 'capital_of'];
 
+/**
+ * Gives the records the pictures of the link files (`derived/pictures/`, written by tools/ingest/pictures.ts).
+ * The pictures that a record already names stay in front; a link to a record or a picture that does not exist,
+ * or to a class that gets no pictures this way, does nothing (the check `licences` reports it).
+ */
+export function applyPictureLinks(byId: Map<string, Pick<R, 'id' | 'img'> & { cls: string }>, links: Link[]): number {
+  let n = 0;
+  for (const l of links) {
+    const r = byId.get(l.id);
+    if (!r || !LINK_CLASSES.includes(r.cls)) continue;
+    const img = [...(r.img ?? [])];
+    for (const m of l.img) if (byId.get(m)?.cls === 'media' && !img.includes(m)) img.push(m);
+    if (img.length) { r.img = img; n++; }
+  }
+  return n;
+}
+
 export function load(): Store {
   const byId = new Map<string, R>();
   const byClass = new Map<string, R[]>();
@@ -109,6 +127,7 @@ export function load(): Store {
       byClass.set(cls, list);
     }
   }
+  applyPictureLinks(byId, readLinks());
   // Inbound edges, in the order of the ids of the records that hold them.
   for (const r of [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     for (const e of r.rel ?? []) byId.get(e[1])?.inb.push([e[0], r.id, e[2]]);
