@@ -88,8 +88,11 @@ html:has(body.p-show) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 .route figcaption { margin-top: .5em; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
 .slide .route figcaption { font-size: max(.42em, .8rem); }
 /* A slide that is taller than the screen gets smaller text (site/scripts/show.js). */
-.slide[data-fit="1"] { font-size: .9em; } .slide[data-fit="2"] { font-size: .8em; } .slide[data-fit="3"] { font-size: .7em; } .slide[data-fit="4"] { font-size: .62em; }
-.slide .views { font-size: .82em; }
+.slide[data-fit="1"] { font-size: .9em; } .slide[data-fit="2"] { font-size: .8em; } .slide[data-fit="3"] { font-size: max(.7em, .8rem); } .slide[data-fit="4"] { font-size: max(.62em, .8rem); }
+/* The text never goes under 12.8 px. On a small phone the picture and the map of the way give room instead. */
+.slide[data-fit="3"] .fig img, .slide[data-fit="3"] .route svg { max-height: 30vh; max-height: 30svh; }
+.slide[data-fit="4"] .fig img, .slide[data-fit="4"] .route svg { max-height: 20vh; max-height: 20svh; }
+.slide .views { font-size: max(.82em, .8rem); }
 .slide .view h3 { font-size: max(.62em, .8125rem); }
 .slide .views-note { font-size: max(.5em, .8125rem); }
 .slide .stops { font-size: max(.7em, .8125rem); columns: 13em; column-gap: 2.5em; }

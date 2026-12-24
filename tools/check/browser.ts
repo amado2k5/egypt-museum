@@ -2,7 +2,9 @@
 // sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode.
 //
 //   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /places/from-here/,/people/]
+//                                          [-- --visitors 4]
 //
+// --visitors is the number of pages that are open at the same time.
 // --only looks at the named pages alone, after a repair. A merge needs the whole list.
 // It serves dist/ on a free local port, opens one page of each template, and reports each problem with the page,
 // the size and the element. It exits with 1 when it finds a problem.
@@ -102,7 +104,9 @@ function samplePages(): string[] {
     '/person/hatshepsut/', '/monument/great-pyramid-of-giza/', '/period/new-kingdom/', '/at/thebes/new-kingdom/', '/person/saladin/',
     // Names in hieroglyphs: Hatshepsut above has a serekh and two cartouches; a ruler with a lost sign, and the
     // ruler with the widest cartouche. A sign with a few rulers, and a sign with more rulers than its page lists.
-    '/person/djoser/', '/person/ptolemy-x-alexander-i/', '/sign/i6/', '/sign/n5/']) {
+    '/person/djoser/', '/person/ptolemy-x-alexander-i/', '/sign/i6/', '/sign/n5/',
+    // A person with a web address in the table of facts: the address and the number of its source are two targets.
+    '/person/georges-moustaki/']) {
     if (urls.includes(u) && !pages.includes(u)) pages.push(u);
   }
   return quick ? pages.slice(0, 6) : pages;
@@ -126,63 +130,89 @@ async function layoutProblems(page: Page): Promise<string[]> {
 const browser = await chromium.launch();
 const pages = only ?? samplePages();
 console.log(`${pages.length} pages × ${SIZES.length} sizes, at ${base}${only ? ' (only the named pages, not the whole check)' : ''}`);
+
+/** Looks at one page, at every size, and writes down what is wrong. */
+async function look(page: Page, url: string, js: boolean): Promise<void> {
+  let name = url;
+  const add = (where: string, message: string) => { findings.push({ page: name, where, message }); };
+  // A new fragment on the same page is no new load: leave the page first.
+  if (url.includes('#')) await page.goto('about:blank');
+  const res = await page.goto(base + url, { waitUntil: 'load' });
+  if (!res || (res.status() !== 200 && url !== '/404.html')) return add('load', `the page answered ${res?.status()}`);
+  if (js && SENDS_ON[url]) {
+    const arrived = await page.waitForURL((u) => SENDS_ON[url].test(u.pathname) && u.pathname !== url, { timeout: 15_000, waitUntil: 'load' }).then(() => true, () => false);
+    const now = new URL(page.url()).pathname;
+    if (!arrived) return add('script', `the script did not send the visitor on in 15 s (the address is ${now})`);
+    // The page of arrival must be a page of the museum. It is another one each time, so a finding names it.
+    const there = await page.evaluate("fetch(location.pathname).then((r) => r.status)");
+    if (there !== 200) return add('script', `the script sent the visitor to ${now}, which answers ${there}`);
+    name = `${url} → ${now}`;
+  }
+  // A page that a script fills is measured when the script has finished. A script that does not finish is a finding.
+  if (js) {
+    const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/places/atlas/') ? '#atlas[data-ready]' : url.startsWith('/connections/') ? '#cx[data-ready]' : '';
+    if (filled) await page.waitForSelector(filled, { state: 'attached', timeout: 60_000 }).catch(() => add('script', `the script of the page did not finish in 60 s (no ${filled})`));
+  }
+  // A show fits its text 200 ms after a change of size (site/scripts/show.js); a measure before that sees the old text.
+  const settled = async () => { if (js && url.endsWith('/show/')) await page.waitForTimeout(400); };
+  // Without JavaScript three sizes are enough: the layout is the same, less the two switches.
+  const sizes = js ? SIZES : [SIZES[0], SIZES[5], SIZES[10]];
+  for (const [label, w, hgt] of sizes) {
+    await page.setViewportSize({ width: w, height: hgt });
+    await settled();
+    for (const message of await layoutProblems(page)) add(`${w}×${hgt} (${label})${js ? '' : ', no JavaScript'}`, message);
+  }
+  if (!js) return;
+  // Room mode, on a television and on a projector.
+  for (const [w, hgt] of [[1920, 1080], [3840, 2160], [1280, 720]]) {
+    await page.setViewportSize({ width: w, height: hgt });
+    await page.evaluate("document.documentElement.setAttribute('data-room', '')");
+    await settled();
+    for (const message of await layoutProblems(page)) add(`${w}×${hgt}, Room mode`, message);
+    await page.evaluate("document.documentElement.removeAttribute('data-room')");
+  }
+  // Accessibility, on a phone and on a laptop, in both themes.
+  for (const scheme of ['dark', 'light'] as const) {
+    // With reduced motion the colours change at once; without it axe can read a colour in the middle of the
+    // 120 ms change from one theme to the other.
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    await page.waitForTimeout(150);
+    for (const [w, hgt] of [[390, 844], [1440, 900]]) {
+      await page.setViewportSize({ width: w, height: hgt });
+      const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      for (const v of result.violations) {
+        add(`axe, ${scheme}, ${w}×${hgt}`, `${v.id}: ${v.help} (${v.nodes.length} element${v.nodes.length > 1 ? 's' : ''}; first: ${v.nodes[0]?.target.join(' ')})`);
+      }
+    }
+  }
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' });
+}
+
+// Several visitors at a time, each with a browser context of its own, take the next page from one list. A page that
+// cannot be looked at (it does not load, the browser loses it) is a finding and does not end the check.
+const VISITORS = Math.max(1, Number(option('--visitors') ?? 4));
 try {
   for (const js of [true, false]) {
-    const context = await browser.newContext({ javaScriptEnabled: js, colorScheme: 'dark' });
-    const page = await context.newPage();
-    for (const url of pages) {
-      // A new fragment on the same page is no new load: leave the page first.
-      if (url.includes('#')) await page.goto('about:blank');
-      const res = await page.goto(base + url, { waitUntil: 'load' });
-      if (!res || (res.status() !== 200 && url !== '/404.html')) { findings.push({ page: url, where: 'load', message: `the page answered ${res?.status()}` }); continue; }
-      if (js && SENDS_ON[url]) {
-        const arrived = await page.waitForURL((u) => SENDS_ON[url].test(u.pathname) && u.pathname !== url, { timeout: 15_000, waitUntil: 'load' }).then(() => true, () => false);
-        if (!arrived) { findings.push({ page: url, where: 'script', message: `the script did not send the visitor on in 15 s (the address is ${new URL(page.url()).pathname})` }); continue; }
-        // The page of arrival must be a page of the museum.
-        const there = await page.evaluate("fetch(location.pathname).then((r) => r.status)");
-        if (there !== 200) { findings.push({ page: url, where: 'script', message: `the script sent the visitor to ${new URL(page.url()).pathname}, which answers ${there}` }); continue; }
-      }
-      // A page that a script fills is measured when the script has finished. A script that does not finish is a finding.
-      if (js) {
-        const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/places/atlas/') ? '#atlas[data-ready]' : url.startsWith('/connections/') ? '#cx[data-ready]' : '';
-        if (filled) await page.waitForSelector(filled, { state: 'attached', timeout: 60_000 }).catch(() => findings.push({ page: url, where: 'script', message: `the script of the page did not finish in 60 s (no ${filled})` }));
-      }
-      // Without JavaScript three sizes are enough: the layout is the same, less the two switches.
-      const sizes = js ? SIZES : [SIZES[0], SIZES[5], SIZES[10]];
-      for (const [label, w, hgt] of sizes) {
-        await page.setViewportSize({ width: w, height: hgt });
-        for (const message of await layoutProblems(page)) findings.push({ page: url, where: `${w}×${hgt} (${label})${js ? '' : ', no JavaScript'}`, message });
-      }
-      if (!js) continue;
-      // Room mode, on a television and on a projector.
-      for (const [w, hgt] of [[1920, 1080], [3840, 2160], [1280, 720]]) {
-        await page.setViewportSize({ width: w, height: hgt });
-        await page.evaluate("document.documentElement.setAttribute('data-room', '')");
-        for (const message of await layoutProblems(page)) findings.push({ page: url, where: `${w}×${hgt}, Room mode`, message });
-        await page.evaluate("document.documentElement.removeAttribute('data-room')");
-      }
-      // Accessibility, on a phone and on a laptop, in both themes.
-      for (const scheme of ['dark', 'light'] as const) {
-        // With reduced motion the colours change at once; without it axe can read a colour in the middle of the
-        // 120 ms change from one theme to the other.
-        await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
-        await page.waitForTimeout(150);
-        for (const [w, hgt] of [[390, 844], [1440, 900]]) {
-          await page.setViewportSize({ width: w, height: hgt });
-          const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-          for (const v of result.violations) {
-            findings.push({ page: url, where: `axe, ${scheme}, ${w}×${hgt}`, message: `${v.id}: ${v.help} (${v.nodes.length} element${v.nodes.length > 1 ? 's' : ''}; first: ${v.nodes[0]?.target.join(' ')})` });
-          }
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(VISITORS, pages.length) }, async () => {
+      const context = await browser.newContext({ javaScriptEnabled: js, colorScheme: 'dark' });
+      let page = await context.newPage();
+      while (next < pages.length) {
+        const url = pages[next++]!;
+        try { await look(page, url, js); } catch (e) {
+          findings.push({ page: url, where: js ? 'browser' : 'browser, no JavaScript', message: `the check could not finish: ${String(e).split('\n')[0]}` });
+          await page.close().catch(() => {});
+          page = await context.newPage();
         }
       }
-      await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' });
-    }
-    await context.close();
+      await context.close();
+    }));
   }
 } finally {
   await browser.close();
   server.close();
 }
+findings.sort((x, y) => pages.indexOf(x.page.split(' ')[0]) - pages.indexOf(y.page.split(' ')[0]));
 // The same problem on many sizes is reported once, with the number of places.
 const grouped = new Map<string, { n: number; first: Finding }>();
 for (const f of findings) {
