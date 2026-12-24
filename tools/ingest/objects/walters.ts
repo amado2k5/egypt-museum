@@ -51,7 +51,8 @@ export function mapWalters(w: Walters, images: { n: number; url?: string; licenc
   const periods = [w.Period ?? '', ...terms.filter((t) => !dynastyTerms([t]))].filter((t, i, all) => t && !all.slice(0, i).some((x) => x.toLowerCase().includes(t.toLowerCase())));
   return {
     sid: w.ObjectID, url: w.ResourceURL || `https://art.thewalters.org/detail/${w.ObjectID}`,
-    name: w.ObjectName, title: w.Title, classification: w.Classification, medium: w.Medium,
+    // The harvested files print a quotation mark inside a title twice.
+    name: w.ObjectName, title: w.Title?.replace(/""/g, '"'), classification: w.Classification, medium: w.Medium,
     about: plainText(w.Description),
     dateText: w.DateText, begin: w.DateBeginYear, end: w.DateEndYear, trustDates: 'numbers',
     // "ca. 2040 BCE (Middle Kingdom)": the date field names the period too.

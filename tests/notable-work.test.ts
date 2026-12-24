@@ -25,6 +25,8 @@ test('where the film, the tower or the stela names the person itself, there is n
   assert.equal(notableWork('Q9', work({ P161: ['Q7', 'Q9'] }), 'work', 'film'), undefined);
   assert.equal(notableWork('Q9', work({ P84: ['Q9'] }), 'monument', 'tower'), undefined);
   assert.equal(notableWork('Q9', work({ P88: ['Q9'] }), 'object', 'stela'), undefined);
+  assert.equal(notableWork('Q9', work({ P86: ['Q9'] }), 'work', 'music'), undefined);
+  assert.equal(notableWork('Q9', work({ P921: ['Q9'] }), 'work', 'inscription'), undefined);
 });
 
 test('a painting has a painter and no author', () => {

@@ -12,6 +12,8 @@ test('a shabti is a shabti by its title, and a box, a mould or a viscera figure 
   assert.deepEqual(thing('shabti', 'Viscera Figure of Imseti'), []);
   assert.deepEqual(thing('box', 'Shabti Box of Khonsu'), []);
   assert.deepEqual(thing('mould', 'Shawabti Mold'), []);
+  assert.deepEqual(thing('model', 'Model Basket for a Shabti'), []);
+  assert.deepEqual(thing('statue', 'Head with tripartite wig, probably from a shabti'), []);
 });
 
 test('a canopic jar, a senet board and a tiraz need the word', () => {

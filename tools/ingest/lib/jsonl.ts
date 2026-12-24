@@ -133,9 +133,32 @@ export function unfitDescription(id: string, desc: string): boolean {
 /** True for a line that is only a year, a span of years or a bare number: "1967–1975", "(1936-1995)", "29201251802071". */
 const onlyNumbers = (desc: string): boolean => /\d/.test(desc) && !/\p{L}/u.test(desc.replace(/\b(?:BCE?|CE|AD|AH|c|ca|circa|b|d|r|or|born|died)\b/gi, ''));
 
+/**
+ * Two statements from the same page of the same source share one row in `src`. The number `s` of every name, fact and
+ * relation that pointed to a second equal row moves to the first, and the numbers after it close up.
+ */
+export function oneRowPerSource(rec: Record<string, unknown>): void {
+  const src = rec.src;
+  if (!Array.isArray(src)) return;
+  const kept: string[] = [];
+  const to = src.map((row) => { const k = JSON.stringify(row); const at = kept.indexOf(k); return at >= 0 ? at : kept.push(k) - 1; });
+  if (kept.length === src.length) return;
+  const walk = (v: unknown): void => {
+    if (Array.isArray(v)) { v.forEach(walk); return; }
+    if (!v || typeof v !== 'object') return;
+    for (const [k, x] of Object.entries(v)) {
+      if (k === 's' && typeof x === 'number') (v as Record<string, unknown>).s = to[x] ?? x;
+      else walk(x);
+    }
+  };
+  for (const [k, v] of Object.entries(rec)) if (k !== 'src') walk(v);
+  rec.src = kept.map((k) => JSON.parse(k));
+}
+
 /** One record as one line: fixed key order, no empty values, NFC. The same record always gives the same bytes. */
 export function recordLine(rec: Rec): string {
   const c = clean(rec) as Record<string, unknown>;
+  oneRowPerSource(c);
   guardNames(c);
   guardLiving(c);
   rankByHand(c);
