@@ -465,3 +465,12 @@ witness of the first months of a year can stand under the later chapter.
 **D193 · The page says that a machine read the book, and leads to the page of the scan.** Why: 3,753 entries cannot
 be read by hand, and the visitor can check their own village in one step. The address names the file of the item
 (`10-library-and-citations.md`, section 1). Cost: a line of doubt on every such page.
+
+**D194 · The numbers of the register of 883 AH are "land" and "assessed for the tax", with the units of the register.**
+The page gives feddans and army dinars and converts neither. Why: the register itself says that the assessed value is
+not the yield, and the museum has no source for the size of its feddan. Cost: a visitor cannot compare the area with
+the area of today.
+
+**D195 · An entry that joins two villages keeps its own words.** The page shows the entry as the register writes it and
+says that the numbers are for all of it. Why: the register gives no share for each. Cost: the same numbers stand on two
+pages.

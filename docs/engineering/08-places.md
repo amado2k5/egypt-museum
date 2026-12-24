@@ -416,6 +416,8 @@ comes from a machine reading, so the rules below are strict and prefer a gap to 
 | `names[]` with `type: "old"` | An older name. `w`: the ids of the witnesses, the books and registers that have the name, as Ramzi cites them. `inf: true`: Ramzi found that the name belongs to this village; the page says "(according to Ramzi)". |
 | `x.units[]` | What it belonged to. With `w`: `u`, a province of an older book. Without `w`: `m`, a district (markaz), with its province `u`, and one of `y` (the state of that year), `from`, `until`. |
 | `x.origin` | How it became a village of its own: `of`, the name of the village it was separated from, `id`, its record when the museum has it, and one date: `ah`, `ce` or `era`. `by: "administration"` when the book speaks of the administration only. |
+| `x.land[]` | The land in the register of 883 AH: `w`, the register; `feddan`, the area; `dinar`, the tax value (ʿibra) in dinars of the army; `was`, the value before it was changed; `t`, the entry as the register writes it, where it joins the place with other land (12h). |
+| `x.pop[]` | The inhabitants in a census: `y`, the year, `n`, all, `m`, men, `f`, women (12i). |
 
 Each of them has `s`, the index of the source with the page: "v.2 p.100" is page 100 of the PDF of part 2. The
 provinces and the districts are in `schema/units.json`, the witnesses with their dates in `schema/witnesses.json`,
@@ -504,3 +506,36 @@ under the chapter of the museum that holds its year; where two chapters meet, un
 the chapter, the names and provinces, and the book that has them. The last line says that a machine read the book,
 that the museum has not checked each entry by hand, and leads to each page of the scan. The older names are in the
 search index.
+
+### 12h. The land in al-Tuhfa al-Saniyya
+
+The register of Ibn al-Jiʿan (883 AH, 1478-1479; the edition of Cairo, 1898) lists the villages of each province with
+the area and the ʿibra, the value by which a village was assessed for the tax. The introduction (pages 11 and 12 of the
+scan) says that the ʿibra is the value to the end of Shawwal 777 AH, and where it was changed since, also the value of
+the time of writing; and that it no longer tells what a village really yields. The page therefore says "assessed for the
+tax", never "paid" or "yielded".
+
+`tools/library/tuhfa.py` reads the entries of three readings of the scan. An entry follows one pattern, so the numbers are
+taken only between the fixed words. The rules:
+
+- **A place comes by way of Ramzi.** Both readings of his entry say that the register has the village; the entry of the
+  register must have the name that he quotes, in the province that he quotes, and be the only one. Of 1,649 villages, 860
+  have an entry. Matches by similar letters or by one of two names (159) were each compared with Ramzi's sentence; two
+  were wrong and are left out by name.
+- **A number stands when two readings have it and none has another.** A zero is a dot in this print: a number beside a stray
+  dot has lost a zero and is not used.
+- **2 and 3 look alike in this print,** and all readings can make the same mistake. All 647 numbers with one of these digits
+  were compared with the picture: two were wrong, three cannot be read. The numbers that are unusual for their area were
+  compared as well. `derived/gazetteer/tuhfa-read-by-eye.jsonl` keeps what was read by eye.
+- **Two villages in one entry** (71 places) keep the entry's own words, because the numbers are of both.
+
+| Fact | Places |
+|---|---|
+| Any number | 798 |
+| Area in feddans | 716 |
+| Tax value | 574 |
+| An earlier tax value | 103 |
+
+Two random samples were read beside the pictures. The first (90 entries): match 0 wrong, area 0 of 73, value 1 of 60,
+earlier value 1 of 16. The second, after the repairs (84 entries): match 0 wrong, area 1 of 70, value 0 of 51, earlier
+value 0 of 9. The wrong ones are repaired, and the comparison of all numbers with a 2 or a 3 came after the second sample.

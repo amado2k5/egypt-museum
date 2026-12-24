@@ -13,6 +13,13 @@ import type { Name, Rec } from './types.ts';
 export const RAMZI = 'source/muhammad-ramzi-d-1945-al-qamus-al-jughrafi-li-l-bilad-al-misriyya-5';
 const READ_AT = '2026-12-24';
 
+/** The register of 883 AH (`derived/gazetteer/tuhfa.jsonl`) and the printed tables of the censuses (`census.jsonl`), by year. */
+export const TUHFA = 'source/ibn-al-jian-al-tuhfa-al-saniyya-bi-asma-al-bilad-al-misriyya-khedivial';
+export const CENSUS: Record<number, string> = {
+  1897: 'source/census-of-egypt-1897-published-1898',
+  1907: 'source/census-of-egypt-1907-al-matbaa-al-amiriyya-1909',
+};
+
 /** What a place belonged to: a province that older books name (`u`, `w`), or a district (`m`) of a province in a year. */
 export type Unit = {
   /** The province: a key of `provinces` in schema/units.json. */
@@ -35,6 +42,23 @@ export type Origin = {
   by?: 'administration';
   s: number;
 };
+
+/** What a register says of the land of a place: its area in feddans and the value by which it was taxed (the ʿibra). */
+export type Land = {
+  /** The register: a key of schema/witnesses.json. */
+  w: string;
+  /** The entry as the register writes it, where it joins the place with other land: the numbers are of all of it. */
+  t?: string;
+  /** Feddans; dinars of the army (dinar jayshi); and the value before it was changed. */
+  feddan?: number; dinar?: number; was?: number;
+  s: number;
+};
+
+/** The inhabitants of a place in a census: all, men and women. */
+export type Count = { y: number; n: number; m: number; f: number; s: number };
+
+type LandLine = Omit<Land, 'w' | 's'> & { id: string; p: number; u: string };
+type CountLine = Omit<Count, 's'> & { id: string; p: number };
 
 type Line = {
   id: string; v: number; p: number;
@@ -67,7 +91,7 @@ export function witnessOf(id: string, table: Record<string, Witness>): Witness |
 /** What is wrong with the history of a place: `x.units`, `x.origin` and its older names. `ids` are all ids of the museum. */
 export function villageProblems(rec: Rec, tables: UnitTables, ids: ReadonlySet<string>): string[] {
   const out: string[] = [];
-  const x = (rec.x ?? {}) as { units?: Unit[]; origin?: Origin };
+  const x = (rec.x ?? {}) as { units?: Unit[]; origin?: Origin; land?: Land[]; pop?: Count[] };
   const witnesses = (w: string[] | undefined, what: string) => {
     for (const id of w ?? []) if (!witnessOf(id, tables.witnesses)) out.push(`${what} names the witness "${id}", which is not in schema/witnesses.json`);
   };
@@ -88,6 +112,20 @@ export function villageProblems(rec: Rec, tables: UnitTables, ids: ReadonlySet<s
     if ([o.ah, o.ce, o.era].filter((y) => y !== undefined).length > 1) out.push('x.origin has more than one date');
     if (o.of === undefined && o.ah === undefined && o.ce === undefined) out.push('x.origin has neither a village nor a year');
   }
+  const whole = (n: number | undefined) => n === undefined || (Number.isInteger(n) && n > 0);
+  for (const l of x.land ?? []) {
+    witnesses([l.w], 'x.land');
+    if (![l.feddan, l.dinar, l.was].every(whole)) out.push('x.land has a number that is not a whole number above 0');
+    if (l.feddan === undefined && l.dinar === undefined) out.push('x.land has neither an area nor a value');
+    if (l.was !== undefined && l.dinar === undefined) out.push('x.land has an earlier value and no later one');
+  }
+  const years = (x.pop ?? []).map((c) => c.y);
+  if (years.some((y, i) => i > 0 && y <= years[i - 1])) out.push('x.pop must have each census once, in the order of time');
+  for (const c of x.pop ?? []) {
+    if (!CENSUS[c.y]) out.push(`x.pop has the year ${c.y}, and the museum has read no census of it`);
+    if (![c.n, c.m, c.f].every(whole) || c.m + c.f !== c.n) out.push(`x.pop: the men and the women of ${c.y} do not make the sum`);
+  }
+  for (const { s } of [...(x.units ?? []), ...(o ? [o] : []), ...(x.land ?? []), ...(x.pop ?? [])]) if (!rec.src[s]) out.push(`the history of the village names the source ${s}, which the record does not have`);
   return out;
 }
 
@@ -141,4 +179,51 @@ export function addVillageHistory(recs: Iterable<Rec>, stats: Record<string, num
     }
     bump('places');
   }
+}
+
+/** The page of a book of one volume among the sources of a record. */
+function sourcePage(rec: Rec, id: string, page: number): number {
+  const loc = `v.1 p.${page}`;
+  const at = rec.src.findIndex((x) => x.id === id && x.loc === loc);
+  return at >= 0 ? at : rec.src.push({ id, loc, at: READ_AT }) - 1;
+}
+
+const derived = <T>(name: string): Iterable<T> => {
+  const file = join(ROOT, 'derived', 'gazetteer', name);
+  return existsSync(file) ? readJsonl<T>(file) : [];
+};
+
+/** Adds the area and the tax value of the register of 883 AH. A line without a number adds nothing. */
+export function addVillageLand(recs: Iterable<Rec>, stats: Record<string, number>, lines: Iterable<LandLine> = derived<LandLine>('tuhfa.jsonl')): void {
+  const byId = new Map<string, Rec>();
+  for (const r of recs) byId.set(r.id, r);
+  const bump = (k: string) => { stats[`village land: ${k}`] = (stats[`village land: ${k}`] ?? 0) + 1; };
+  for (const { id, p, t, feddan, dinar, was } of lines) {
+    const rec = byId.get(id);
+    if (!rec) { bump('the place of a line does not exist any more'); continue; }
+    if (feddan === undefined && dinar === undefined) { bump('no number'); continue; }
+    ((rec.x ??= {}) as Record<string, unknown>).land = [{ w: 'tuhfa', ...(t ? { t } : {}), ...(feddan ? { feddan } : {}), ...(dinar ? { dinar } : {}), ...(was ? { was } : {}), s: sourcePage(rec, TUHFA, p) }] satisfies Land[];
+    bump('places');
+  }
+}
+
+/** Adds the inhabitants of the censuses, in the order of time. */
+export function addVillageCounts(recs: Iterable<Rec>, stats: Record<string, number>, lines: Iterable<CountLine> = derived<CountLine>('census.jsonl')): void {
+  const byId = new Map<string, Rec>();
+  for (const r of recs) byId.set(r.id, r);
+  const bump = (k: string) => { stats[`village census: ${k}`] = (stats[`village census: ${k}`] ?? 0) + 1; };
+  for (const { id, p, y, n, m, f } of lines) {
+    const rec = byId.get(id);
+    if (!rec) { bump('the place of a line does not exist any more'); continue; }
+    const x = (rec.x ??= {}) as { pop?: Count[] };
+    x.pop = [...(x.pop ?? []), { y, n, m, f, s: sourcePage(rec, CENSUS[y], p) }].sort((a, b) => a.y - b.y);
+    bump(`places in ${y}`);
+  }
+}
+
+/** All that the books of `derived/gazetteer/` say of the villages. */
+export function addVillages(recs: Rec[], stats: Record<string, number>): void {
+  addVillageHistory(recs, stats);
+  addVillageLand(recs, stats);
+  addVillageCounts(recs, stats);
 }
