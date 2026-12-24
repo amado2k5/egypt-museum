@@ -44,6 +44,18 @@ export function date(d: DateV): string {
   }
 }
 
+/**
+ * A date that is only a bound, in the words of its source: "after 600 CE", "about 10 CE or earlier". Without such
+ * a word the date is given back as it is.
+ */
+export function bounded(text: string, note?: string): string {
+  if (note === 'after' || note === 'before') return `${note} ${text}`;
+  return note === 'or later' || note === 'or earlier' ? `${text} ${note}` : text;
+}
+const BOUNDS = new Set(['after', 'before', 'or later', 'or earlier']);
+/** True when only this side of a time is known and the source says that it is a bound. */
+export const isBound = (d?: DateV): boolean => !!d?.note && BOUNDS.has(d.note);
+
 /** A span of years, short: "1507–1458 BCE", "30 BCE–14 CE", "1911–2006", "born 1957", "died 705 CE". */
 export function span(start?: DateV, end?: DateV, words: { from?: string; until?: string } = {}): string {
   if (start && end) {
@@ -52,6 +64,8 @@ export function span(start?: DateV, end?: DateV, words: { from?: string; until?:
     if (start.y < 0) return `${approx(start)}${-start.y} BCE–${approx(end)}${end.y} CE`;
     return `${approx(start)}${start.y}–${approx(end)}${end.y}${end.y < 1000 ? ' CE' : ''}`;
   }
+  const one = start ?? end;
+  if (one && isBound(one)) return bounded(`${approx(one)}${year(one.y)}`, one.note);
   if (start) return `${words.from ?? 'from'} ${approx(start)}${year(start.y)}`;
   if (end) return `${words.until ?? 'until'} ${approx(end)}${year(end.y)}`;
   return '';

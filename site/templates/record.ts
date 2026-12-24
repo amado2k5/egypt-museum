@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
-import { date, hijriYears } from '../lib/dates.ts';
+import { bounded, date, hijriYears, isBound } from '../lib/dates.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { licenceOf } from '../lib/licence.ts';
 import { accountSection, Notes, plain, stripCites } from '../lib/prose.ts';
@@ -30,21 +30,29 @@ export const CLASS_INDEX: Record<string, string> = {
   deity: '/life/deities/', story: '/stories/', period: '/time/', reach: '/places/',
 };
 
-export type Group = { key: string; title: string; list: R[]; /** How many records the page shows, when not GROUP_CAP. */ cap?: number };
+export type Group = {
+  key: string; title: string; list: R[];
+  /** The doubt of the source about a connection, by the id of the other record: "possibly", "said to be". */
+  cert: Map<string, string>;
+  /** How many records the page shows, when not GROUP_CAP. */
+  cap?: number;
+};
 
 /** The related records of a record, in groups: its own edges first, then the edges that point to it. */
 export function connections(store: Store, r: R): Group[] {
   const groups = new Map<string, Group>();
-  const add = (key: string, title: string, id: string) => {
+  const add = (key: string, title: string, id: string, cert?: unknown) => {
     const x = store.byId.get(id);
     if (!x || x.cls === 'media' || x.cls === 'period' || x.cls === 'reach') return;
     let g = groups.get(key);
-    if (!g) { g = { key, title, list: [] }; groups.set(key, g); }
-    if (!g.list.includes(x)) g.list.push(x);
+    if (!g) { g = { key, title, list: [], cert: new Map() }; groups.set(key, g); }
+    // Two statements of one connection: the one without a doubt counts.
+    if (!g.list.includes(x)) { g.list.push(x); if (typeof cert === 'string') g.cert.set(id, cert); }
+    else if (typeof cert !== 'string') g.cert.delete(id);
   };
   for (const e of r.rel ?? []) {
     const p = store.schema.predicates[e[0]];
-    if (p) add(`o-${e[0]}`, p.out, e[1]);
+    if (p) add(`o-${e[0]}`, p.out, e[1], e[2]?.cert);
   }
   for (const e of r.inb) {
     const p = store.schema.predicates[e[0]];
@@ -60,7 +68,7 @@ export function connections(store: Store, r: R): Group[] {
     }
     // A place or a holder gathers many kinds of record; name the group by what the records are.
     const many = r.cls === 'place' || r.cls === 'holder' || r.cls === 'state' || r.cls === 'topic';
-    add(`i-${e[0]}${many ? '-' + x.cls : ''}`, many ? `${p.in}: ${store.schema.classes[x.cls]?.plural ?? x.cls}` : p.in, e[1]);
+    add(`i-${e[0]}${many ? '-' + x.cls : ''}`, many ? `${p.in}: ${store.schema.classes[x.cls]?.plural ?? x.cls}` : p.in, e[1], e[2]?.cert);
   }
   const out = [...groups.values()];
   for (const g of out) {
@@ -87,14 +95,14 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     return hy ? h` <span class="derived">${t('rec.hijri', hy)}</span>` : '';
   };
   const dated = (key: string, d: NonNullable<R['start']>) =>
-    row(t(key), h`${date(d)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d.y)}${d.note ? h` <span class="derived">${d.note}</span>` : ''}`, mark());
+    row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d.y)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}`, mark());
   if (r.cls === 'person') {
     if (r.start) dated('rec.born', r.start);
     if (r.end) dated('rec.died', r.end);
   } else if (r.cls !== 'period') {
     if (r.start && r.end) { dated('rec.from', r.start); dated('rec.until', r.end); }
     else if (r.start) dated('rec.dated', r.start);
-    else if (r.end) dated('rec.until', r.end);
+    else if (r.end) dated(isBound(r.end) ? 'rec.dated' : 'rec.until', r.end);
   }
   // Facts with the same key share a row.
   const byKey = new Map<string, Fact[]>();
@@ -287,7 +295,7 @@ export function recordPage(store: Store, r: R): RecordPage {
   const conn = groups.map((g) => {
     const shown = g.list.slice(0, g.cap ?? GROUP_CAP);
     const rest = g.list.length - shown.length;
-    return h`<section class="group">${countHead(3, g.title, g.list.length)}${cards(store, shown, { desc: false, from: r.id })}${
+    return h`<section class="group">${countHead(3, g.title, g.list.length)}${cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
       rest > 0 ? h`<p class="more"><a href="${r.url}${groupSlug(g.key)}/">${t('rec.seeAll', num(g.list.length))}</a></p>` : ''}</section>`;
   });
 

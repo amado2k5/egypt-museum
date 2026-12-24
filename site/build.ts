@@ -60,7 +60,7 @@ for (const [cls, list] of store.byClass) {
     for (const g of groups) {
       if (g.list.length <= (g.cap ?? GROUP_CAP)) continue;
       bump('page:connections', listPages(store, out, {
-        base: `${r.url}${groupSlug(g.key)}/`, title: `${r.label}: ${g.title}`, items: g.list, from: r.id,
+        base: `${r.url}${groupSlug(g.key)}/`, title: `${r.label}: ${g.title}`, items: g.list, from: r.id, cert: g.cert,
         crumbs: [[r.url, r.label]], hall: store.schema.classes[cls].hall, chapter: r.chapter, reach: r.reach,
       }));
     }

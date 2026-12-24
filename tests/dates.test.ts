@@ -15,6 +15,12 @@ test('spans across the year 1 name both eras', () => {
   assert.equal(span({ y: 1911 }, { y: 2006 }), '1911–2006');
   assert.equal(span({ y: -2600, p: 'circa' }, { y: -2500, p: 'circa' }), 'c. 2600–c. 2500 BCE');
   assert.equal(span({ y: 1957 }, undefined, { from: 'born' }), 'born 1957');
+  // A date that its source gives as a bound keeps the word of the source, and is never shown as the year itself.
+  assert.equal(span({ y: -400, p: 'century', note: 'or later' }, undefined, { from: '' }), 'c. 400 BCE or later');
+  assert.equal(span({ y: 600, note: 'after' }, undefined, { from: '' }), 'after 600 CE');
+  assert.equal(span(undefined, { y: 1920, note: 'before' }), 'before 1920');
+  assert.equal(span(undefined, { y: 10, p: 'circa', note: 'or earlier' }), 'c. 10 CE or earlier');
+  assert.equal(span({ y: 1805, note: 'the coronation' }, undefined), 'from 1805');
 });
 
 test('dates say their precision', () => {
