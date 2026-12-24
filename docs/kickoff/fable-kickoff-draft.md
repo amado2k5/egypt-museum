@@ -1,9 +1,11 @@
-# Kickoff prompt for Claude Fable 5.2: draft 2
+# Kickoff prompt for Claude Fable 5.2: draft 3
 
-Draft of 23 December 2026, rewritten the same day for Claude Fable 5.2 at extra-high effort. The founder's
-answers (section A) were filled in the same evening; the prompt is ready to send once its figures are re-read. Figures are from
-`manifests/harvest_manifest.jsonl` and `index/gazetteer/egypt-summary.json` on 23 December 2026. Re-read them on
-the day the prompt is sent.
+Draft of 23 December 2026, rewritten the same day for Claude Fable 5.2 at extra-high effort, and extended on the
+night of 23–24 December with the founder's last instructions: the LaCie as the working ground, the Mac's browsers,
+Apple Vision OCR, freedom to download, harvest, mine and ingest from anywhere, the whole research record, the
+Facebook photo line, the workflows, and the secrets now in place. The founder's answers (section A) were filled in on
+23 December. Figures are from `manifests/harvest_manifest.jsonl` and `index/gazetteer/egypt-summary.json` on
+24 December 2026.
 
 ## How to send it (for the founder, not part of the prompt)
 
@@ -16,17 +18,16 @@ the day the prompt is sent.
 3. **Permission mode.** Choose a mode in which routine steps (editing files, running builds and tests, git, `gh`)
    do not wait for a click. Otherwise the unattended run stops at the first prompt. The prompt itself names the
    few actions that still need the founder (section 9 of the prompt).
-4. **Before pressing Enter:** run `scripts/making-of/unattended.sh check`, then the `sudo` lines it prints, then
-   `unattended.sh start`. Start the screen recorders (no sound). Open the live progress board
-   (`docs/making-of/recording-plan.md`, sections 3b and 3c).
+4. **Before pressing Enter:** run `scripts/making-of/unattended.sh check`, set sleep to 0 and turn automatic
+   updates off, then `unattended.sh start` (all done on 24 December). Hide anything private, turn on Focus, open
+   the live progress board (`docs/making-of/recording-plan.md`, sections 3b and 3c), and click **Start Recording**
+   in OBS (set up and tested on 24 December: Fragmented MP4, H.265, 1920×1240, 30 fps, no sound, hourly files, saved
+   to `making-of/video/obs/`).
 5. **Paste the prompt** (everything under "The prompt" below) as the first message, so the recording shows it.
 
-**Recommended before the run (so the end of the build does not wait on you):** add to the `egypt-museum`
-repository's Actions secrets the same Cloudflare values islam.museum's deploy workflows use: `CLOUDFLARE_ACCOUNT_ID`,
-`CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (and `R2_SYNC_TOKEN` if Fable reuses the R2 sync
-worker). An IndexNow key (`EGYPT_INDEXNOW_KEY`, like `SCHOOL_INDEXNOW_KEY`) can be any random 32-character string. The
-four `NEO4J_*` secrets are already set (23 December 2026). Without the Cloudflare secrets Fable still builds,
-tests and merges everything, and the deploy waits until they are added.
+**Secrets: all in place.** The nine Actions secrets of `amado2k5/egypt-museum` were added on 23–24 December 2026
+and tested by two read-only workflows, `neo4j-check.yml` and `cloudflare-check.yml` (run 51478432503 passed on
+24 December 2026 at 01:01 UTC). Nothing is left for the founder to add before the run.
 
 ## Why the prompt is written this way
 
@@ -164,43 +165,125 @@ only inside English text where it belongs: the Arabic form of a name, a place or
 a second language later, but build none now. This is an exception to islam.museum's seven-language rule and binds
 this museum only.
 
-### 3. Your material
+### 3. Your working ground, your tools and your material
 
-Everything is on the LaCie drive at `/Volumes/LaCie/egypt-museum-raw/`. Start with `START-HERE.md` and
-`GROUNDWORK.md`.
+#### 3a. The LaCie is your working ground
 
-- **The manifest** (`manifests/harvest_manifest.jsonl`): one line for each harvested file (47,541 files and 156 GB
-  on the evening of 23 December 2026, with downloads still adding to it) with its source, URL, licence and sha256.
-  It covers:
+Work on the LaCie drive, at `/Volumes/LaCie/egypt-museum-raw/`. It is this museum's repository and its store of
+material in one folder, with 4.4 TB free on 24 December 2026. Start with `START-HERE.md` and `GROUNDWORK.md`. Keep
+everything you make or download on the LaCie, not on the Mac's internal disk, except caches the tools put there
+themselves.
+
+The LaCie is formatted exFAT, and that has three consequences:
+- exFAT has **no symbolic links**, and it stores many small files slowly and with much wasted space. `node_modules`,
+  build output and anything else that needs symlinks or holds thousands of small files will fail or crawl there. Make
+  an APFS disk image on the LaCie for them (for example `hdiutil create -size 200g -type SPARSEBUNDLE -fs APFS
+  -volname egypt-build /Volumes/LaCie/egypt-build.sparsebundle`, then `hdiutil attach` it), and keep a clone or
+  worktree of the repository there for builds. The image stays on the LaCie, so the work stays on the LaCie.
+- macOS writes `._*` files beside every file it touches on exFAT. They are not ours: never commit them, and delete
+  them from `.git` if they appear there (they break git packs).
+- Unpack the corpus archives in `datasets/corpora/` inside that APFS image, never on the exFAT folder itself.
+
+#### 3b. Your tools
+
+- **The Mac's browsers.** You can use a browser on this Mac: Claude in Chrome (the founder's own Chrome, with his
+  sign-ins) and the built-in browser pane of the Claude app. Use them to read sources, search catalogues, look at
+  museum collections, check how other sites solve a problem, and test the museum itself on localhost and, once it is
+  live, at egypt.islam.museum. Open your own tabs and close them when you are done; never touch the founder's own
+  tabs. A sign-in a site needs is the founder's to give; never sign out of an account, change account settings, solve
+  a CAPTCHA or get around a bot check.
+- **Apple Vision for anything that needs reading.** Use Apple's Vision text recognition (through `ocrmac`) for every
+  scanned book, page image, map label, plate caption or photo with text, in English, French, German, Arabic and the
+  other languages it reads. The tool already in use is islam.museum's
+  `/Users/ahmedabdelaal/islam-museum/scripts/harvest/library/ocr_book.py` (run it with `uv run --with pymupdf --with
+  ocrmac python ocr_book.py <book folder>`); `scripts/build_index.py` adds OCR'd volumes to `index/books.sqlite`. The
+  Facebook photo line (3e) shows the same method on images: two readings in different language pairs, keeping the
+  better one. Eight OCR workers are still running on the microSD for the Egyptology books; mind the Mac's heat and
+  load when you add your own.
+- **Download, harvest, mine and ingest from anywhere.** You may download anything the museum needs, from any
+  website, archive, library, museum collection, API, dataset or book, and harvest, mine and ingest it as you judge
+  best. Read anything, copyrighted or not, and rewrite what you learn in the museum's own words with a citation. What
+  you copy into the museum, as text, images, sound or data, must carry a licence that allows reuse (section 4), and
+  `link-only` material is linked, never copied. Keep the harvest etiquette of this groundwork: respect `robots.txt`
+  and crawl delays, identify the client as `islam.museum research (https://islam.museum)`, prefer an API or a bulk
+  dump to scraping, never get around a login, paywall or bot check, and stop when a site says no. Record every file
+  you keep in `manifests/harvest_manifest.jsonl` with its source, URL, licence and sha256, through `scripts/common.py`
+  as the existing scripts do.
+- **The downloaders already written** (`scripts/`): `books.py` (Internet Archive lists in `scripts/countries/`),
+  `files.py` and `big_files.py` (direct files; `big_files.py` streams and resumes large ones), `commons.py`,
+  `met.py`, `cleveland.py`, `smithsonian.py`, `wellcome.py`, `museums.py`, `zenodo.py`, `wikidata.py`,
+  `gazetteer.py`, `official_docs.py` and `un_docs.sh`. Each needs `EGYPT_RAW=/Volumes/LaCie/egypt-museum-raw` (the
+  default root is the microSD). The country is a parameter: reuse and extend them rather than writing new ones.
+- **No originals in git.** The founder's rule (23 December 2026): books, PDFs, OCR text, page images, scans and other
+  original files stay on the LaCie, the Mac or the microSD, for harvesting, ingesting and mining. They are never
+  committed. Media reach the site through R2.
+
+#### 3c. The material already harvested
+
+- **The manifest** (`manifests/harvest_manifest.jsonl`): one line for each harvested file (51,081 files on the night
+  of 23–24 December 2026, with downloads still adding to it) with its source, URL, licence and sha256. It covers:
   - museum objects: the Met (about 22,700 files), the Walters, Wellcome, Cleveland, the Smithsonian, the Art
     Institute of Chicago, the Getty and Museo Egizio;
-  - Wikimedia Commons sets (about 11,700 images, among them 3,402 *Description de l'Égypte* plates);
+  - Wikimedia Commons sets (about 11,700 images, among them 3,402 *Description de l'Égypte* plates, and newer sets on
+    the 1919 revolution, the Elephantine papyri, Islamic Cairo, Frith and Bonfils, the Suez crisis and 1973);
   - 135,818 Wikidata entities about Egypt;
   - Zenodo excavation datasets;
   - terrain and land: Copernicus 30 m elevation for all of Egypt, ESA WorldCover land cover, Natural Earth and the
     OpenStreetMap extract;
-  - the Papyri.info and Coptic SCRIPTORIUM corpora (`datasets/corpora/`, as archives: unpack them on an APFS disk,
-    not on the exFAT LaCie);
-  - CC BY 3D scans of Petrie Museum stone vessels (`3d/`; use them as models of the objects only);
+  - the Papyri.info and Coptic SCRIPTORIUM corpora (`datasets/corpora/`, as archives);
+  - CC BY 3D scans of Petrie Museum stone vessels (`3d/`; use them as models of the objects only: the project that
+    made them argues for lost ancient machining, which the museum does not repeat);
   - sound, early film, maps, laws, treaties, and UN and government documents.
-- **The books** (`scripts/countries/egypt-books.json`, 413 items): public-domain or Egypt-public-domain books and
-  journal runs, many OCR'd with Apple Vision. Among them: the *Annales du Service des Antiquités* and the *Journal of
+- **The books** (`scripts/countries/egypt-books.json` and the round lists beside it): public-domain or
+  Egypt-public-domain books and journal runs. Among them: the *Annales du Service des Antiquités* and the *Journal of
   Egyptian Archaeology* to 1930; *Patrologia Orientalis*, the *History of the Patriarchs* and Abu Salih; the
   *Bulletin de l'Institut d'Égypte*; al-Jabarti, al-Maqrizi and Ibn Iyas; the *Description de l'Égypte*; *al-Hilal*,
-  *al-Muqtataf* and *al-Manar*; Ramzi, Ali Mubarak and the censuses.
+  *al-Muqtataf* and *al-Manar*; Ramzi, Ali Mubarak and the censuses. Modern editions of pre-modern texts are
+  `read-only`: read and cite them, never republish them.
 - **The full-text index** (`index/books.sqlite`, SQLite FTS5): 1,096 OCR'd books, 1,989 volumes and 1,184,330
   pages, searchable with page numbers. It holds the 2,175-book Egyptology harvest as far as its OCR has gone (still
-  running on the microSD, `/Volumes/exmicroSD/islam-museum-harvest/books/`) and the Arabic chronicles of Egypt. The
-  books downloaded to the LaCie itself (`books-public-domain/`, about 720 PDFs) are **not OCR'd yet**: OCR what you
-  need with the Apple Vision tools in `scripts/` and add it with `scripts/build_index.py`.
+  running on the microSD, `/Volumes/exmicroSD/islam-museum-harvest/`) and the Arabic chronicles of Egypt. The books
+  downloaded to the LaCie itself (`books-public-domain/`, about 720 PDFs) are **not OCR'd yet**: OCR them with Apple
+  Vision (3b) and add them to the index.
 - **The gazetteer** (`index/gazetteer/`): Egypt's places, today and historical, with Arabic names and coordinates.
 - **islam.museum's records on Egypt** (`existing-museum/egypt-records.jsonl`): about 11,600, already cited and linked.
 - **The catalogue of web sources** (`catalogue/web-sources.jsonl`): each marked `harvest` (open; harvest it through
-  its API) or `link-only` (read, cite and link; never copy).
-- **The decision records** (`sources-*-decisions.md`): why each source was taken or left, and the licence classes.
+  its API) or `link-only` (read, cite and link; never copy). Some `harvest` entries are not harvested yet; the
+  "Still to do" list in `START-HERE.md` names them.
 
-If the material is missing something the museum needs, harvest it yourself under the same licence rules, and add it
-to the manifest.
+#### 3d. The research already done
+
+All of it is yours to read and build on. It is the record of how the groundwork was decided.
+
+- **About islam.museum** (`docs/kickoff/islam-museum-survey.md`): its 29 classes, 101 predicates, 96,121 records and
+  96 registered browsers, and in its section 5 what to reuse, adapt or add. The repository itself is at
+  `/Users/ahmedabdelaal/islam-museum`, and section 5a below says what to learn from it.
+- **About digital Egypt museums** (`docs/kickoff/digital-egypt-museums-survey.md`): 35 projects worldwide, their 11
+  common gaps and 14 ways to do better.
+- **Concepts** (`docs/kickoff/concepts-chatgpt/`, its prompt `chatgpt-concepts-prompt.md` and the review
+  `concepts-chatgpt-review.md`): six concepts and 24 mock-ups by ChatGPT, inspiration only.
+- **Six rounds of source research with Gemini and ChatGPT**: the prompts (`chatgpt-sources-prompt.md`,
+  `followup-prompt-gemini*.md`, `followup-prompt-chatgpt*.md`), their raw answers (`sources-raw/`, one JSONL per
+  round), and the decision record for each round (`sources-chatgpt-1-decisions.md`, `sources-round-*-decisions.md`):
+  what was taken, what was left and why, the licence classes (`pd`, `egypt-pd`, `official`, `read-only`) and the
+  sources that block scripts.
+- **The groundwork notes** (`START-HERE.md`, `GROUNDWORK.md`): what each folder holds, its licence and its state, and
+  what is still to do.
+- **The making-of plan** (`docs/making-of/recording-plan.md` and `docs/making-of/live-board/`).
+
+#### 3e. The Facebook photo line
+
+The founder also asked for a separate study of a set of public Facebook photos, most of them Arabic infographics by
+an Egyptologist on the heritage of Aswan and Philae: quarries and obelisks, the Tombs of the Nobles, Philae's
+temples, the Nilometer, the Famine Stela, Nubian islands, Wadi Allaqi's gold, sun alignments at Abu Simbel, Karnak
+and Qasr Qarun, and the eclipse of 2 August 2027. Its folder, its rules and the photographer's name are in
+`NOTES-LOCAL.md` at the top of the working tree, which is kept out of git on purpose; read it before you use the
+line. Each photo has an OCR reading and a description with its places, sites, periods, facts and cautions. Use it as
+a source of topics, exhibit ideas and leads for Aswan and Nubia: rewrite and cite what it states, check its facts
+against a second source where you can (some dates in it are misprinted, and many of its pictures look generated),
+and never publish the photos themselves.
+
+If the material is missing something the museum needs, harvest it yourself (3b).
 
 ### 4. The rules that carry over from islam.museum
 
@@ -336,10 +419,21 @@ Adapt them; every statement must be true for this museum on the day it goes live
   never print them. The Free tier allows up to 200,000 nodes and 400,000 relationships, and Aura deletes a Free
   instance after 30 days without activity, so run the sync often enough to keep it active and plan what to load if
   the graph is larger. Design the pages so every one stays readable without the service.
-- **Workflows.** A build workflow and a production deploy workflow. The deploy starts by hand from the Actions tab
-  and refuses anyone but the repository owner or an admin, as `deploy-env.yml` does. It ends like the main site's
-  deploy: a smoke test of the live pages, a record of what was deployed, and **submission of the changed URLs to
-  IndexNow**, so search engines learn of new pages at once (the founder calls this the "live now" step).
+- **Workflows.** Create every workflow the museum needs, in this repository's `.github/workflows/`. At the least:
+  - a **validate workflow** that runs your checks, tests and the build on every pull request, so CI reports each
+    defect as it appears (section 5);
+  - a **production deploy workflow** that starts by hand from the Actions tab and refuses anyone but the repository
+    owner or an admin, as `deploy-env.yml` does. It uploads only what changed, deploys this museum's Worker(s), and
+    ends like the main site's deploy: a smoke test of the live pages, a record of what was deployed, and
+    **submission of the changed URLs to IndexNow** with `EGYPT_INDEXNOW_KEY`, so search engines learn of new pages at
+    once (the founder calls this the "live now" step). A matching UAT deploy to the `islam-museum-uat` bucket is
+    yours to add if it helps you test before production;
+  - a **Neo4j sync workflow** that loads the graph from git into the AuraDB instance, started by hand and also on a
+    schedule (at least weekly), so the free instance never reaches 30 days without activity;
+  - anything else you judge useful (link checks, scheduled harvest refreshes, a weekly report).
+
+  Two read-only check workflows already exist and passed: `neo4j-check.yml` and `cloudflare-check.yml`. Keep them.
+  Pin actions to versions, give each workflow only the permissions it needs, and never print a secret.
 - **Crawlers: allow everything.** A `robots.txt` that allows every crawler, search engines and AI crawlers included;
   XML sitemaps linked from it; an `llms.txt`; an `X-Robots-Tag: all` response header; no noindex in production; no
   bot challenge in front of the site.
@@ -351,11 +445,22 @@ Adapt them; every statement must be true for this museum on the day it goes live
   Never write into islam.museum's folders. Upload only what changed: islam.museum's R2 bill came from millions of
   Class A writes. The founder's choice: a new top folder in islam.museum's existing bucket, served by this
   museum's own Worker, as school.islam.museum is.
-- **Secrets.** islam.museum's deploys use the secrets `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`,
-  `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_SYNC_TOKEN`, and the variables `R2_BUCKET`, `PAGES_PROJECT`,
-  `SITE_URL`, `WRANGLER_ENV`, `SYNC_WORKER_COUNT` and `INDEXNOW`. GitHub secrets cannot be copied between
-  repositories: workflows in islam.museum's repository can use them as they are; a new repository needs each one
-  entered again. Check first whether the existing token's scopes already cover the new Workers, route and folder.
+- **Secrets: all in place.** These Actions secrets of `amado2k5/egypt-museum` are set and were tested on
+  24 December 2026 (read-only checks, run 51478432503):
+  - `CLOUDFLARE_ACCOUNT_ID`: the account that holds islam.museum, its Workers, Pages projects and R2.
+  - `CLOUDFLARE_API_TOKEN` ("egypt-museum deploy (GitHub Actions)"): active; edits Workers scripts, KV, R2 and
+    Cloudflare Pages across that account, reads its settings, and edits Workers routes on the islam.museum zone.
+  - `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (S3-style keys): object read and write in the `islam-museum-search`
+    bucket (production) and the `islam-museum-uat` bucket only. The endpoint is
+    `https://<CLOUDFLARE_ACCOUNT_ID>.r2.cloudflarestorage.com`.
+  - `EGYPT_INDEXNOW_KEY`: a random 32-character IndexNow key. Serve it as the key file the protocol asks for.
+  - `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE`: the AuraDB instance above.
+
+  There is no `R2_SYNC_TOKEN`: it belongs to islam.museum's own sync Worker. If your design needs a token like it,
+  or a value that is not a secret (bucket name, project name, site URL), set the plain values as repository
+  variables yourself, and ask the founder for any new secret (section 9). Writes were not tested: the first deploy
+  will show whether the token reaches everything your design needs; if it does not, write down the missing
+  permission and ask.
 
 ### 7. Show your work: the film and the live board
 
@@ -399,8 +504,10 @@ suggest a new session because of context.
 ### 9. What needs the founder, and what does not
 
 **Needs nobody's approval** (do it): editing any file in this museum's repository; installing development
-dependencies; running builds, tests and checks; local servers on localhost; harvesting openly licensed material
-within the licence rules; retrying any read-only or idempotent request; committing, pushing, opening and merging
+dependencies; running builds, tests and checks; local servers on localhost; making APFS disk images and folders on
+the LaCie; downloading, reading, OCR'ing, harvesting, mining and ingesting material from anywhere within the licence
+and etiquette rules (section 3b); using the Mac's browsers in your own tabs; creating and changing this repository's
+workflows and its repository variables; retrying any read-only or idempotent request; committing, pushing, opening and merging
 pull requests in this museum's repository once CI passes; reverting your own changes; starting subagents.
 
 **Needs the founder** (prepare everything, then ask once, in plain words, and carry on with other work while you
@@ -411,10 +518,10 @@ wait):
   switched off.
 - **Changing the Neo4j instance's tier or credentials.** It already exists (section 6); a paid tier is the
   founder's decision.
-- **Creating a Cloudflare API token or any secret, or entering a secret value anywhere.** Write down exactly what is
-  needed (the token's name, its permissions and scopes, and which repository and secret name it goes to); the founder
-  creates it on the Cloudflare dashboard and adds it under Settings → Secrets and variables → Actions. Then check by
-  name only, never printing a value, that the workflow sees it.
+- **Creating a new Cloudflare API token or secret, changing an existing one, or entering a secret value anywhere.**
+  The secrets you need are already in place (section 6). If you find one missing, write down exactly what is needed
+  (its name, its permissions and scopes, and the secret name it goes to); the founder creates it and adds it. Then
+  check by name only, never printing a value, that the workflow sees it.
 - **Changing DNS, a Cloudflare route on islam.museum's zone, or billing.**
 - **Merging into `amado2k5/islam-museum`.** Open that pull request (section 10) and leave the merge to the founder,
   unless that repository's own rules let you merge it.
