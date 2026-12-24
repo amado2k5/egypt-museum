@@ -3,7 +3,9 @@
 // left and right keys, the count and the line of progress, and the timed advance for a kiosk (?auto=<seconds>).
 const show = document.querySelector('[data-show]');
 if (show) {
-  const slides = [...show.querySelectorAll('[data-slide]')];
+  const whole = [...show.querySelectorAll('[data-slide]')];
+  // The slides as they stand on this screen: a slide that does not fit is divided, so there can be more of them.
+  let slides = whole;
   const count = show.querySelector('[data-show-count]');
   const bar = document.createElement('div');
   bar.className = 'show-progress';
@@ -27,24 +29,90 @@ if (show) {
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { now = slides.indexOf(e.target); paint(); }
   }, { rootMargin: '-50% 0px -50% 0px' });
-  for (const s of slides) seen.observe(s);
-  paint();
 
-  // A slide that is taller than the screen gets smaller text, in at most four steps. The last slide is a list of
-  // sources: the visitor scrolls it.
-  const fit = () => {
-    for (const s of slides.slice(0, -1)) {
-      for (let step = 0; step <= 4; step++) {
-        if (step) s.dataset.fit = String(step); else delete s.dataset.fit;
-        if (s.scrollHeight <= innerHeight + 2) break;
+  // A slide that is taller than the screen gets smaller text, in at most four steps. On a screen that people sit in
+  // front of, three steps are enough: what still does not fit goes on to a slide of its own, so no word is cut off
+  // and the letters stay large. On a phone the visitor scrolls. The last slide is a list of sources: it scrolls too.
+  const desk = matchMedia('(min-width: 60em) and (min-height: 34em) and (min-aspect-ratio: 5/4)');
+  const fits = (s) => {
+    for (let step = 0; step <= (desk.matches ? 3 : 4); step++) {
+      if (step) s.dataset.fit = String(step); else delete s.dataset.fit;
+      if (s.scrollHeight <= innerHeight + 2) return true;
+    }
+    return false;
+  };
+  const text = (s) => s.querySelector('.slide-text');
+  /** What stands under the heading of a slide: paragraphs, the accounts of a matter, the list of the stops. */
+  const blocks = (s) => [...text(s).children].filter((x) => !x.matches('h2, .where, .slide-more'));
+  /** An empty slide after another one, with the title of the first. */
+  const after = (s) => {
+    const next = document.createElement('section');
+    next.className = `slide${s.classList.contains('slide-saw') ? ' slide-saw' : ''}`;
+    next.dataset.slide = '';
+    next.dataset.more = '';
+    next.setAttribute('aria-labelledby', s.getAttribute('aria-labelledby'));
+    const box = document.createElement('div');
+    box.className = 'slide-text';
+    const head = document.createElement('p');
+    head.className = 'slide-more';
+    head.textContent = `${document.getElementById(s.getAttribute('aria-labelledby')).textContent} (continued)`;
+    box.append(head);
+    next.append(box);
+    s.after(next);
+    return next;
+  };
+  /** Where the children of a block that was cut in two came from. */
+  let cut = [];
+  const divide = (s) => {
+    if (fits(s)) return;
+    const next = after(s);
+    const box = text(next);
+    let moved = 0;
+    while (blocks(s).length > 1 && (!fits(s) || moved < 200)) {
+      const left = blocks(s);
+      const n = left.at(-1).matches('.views-note') && left.length > 2 ? 2 : 1;
+      if (left.length - n < 1) break;
+      for (const x of left.slice(-n).reverse()) { box.firstElementChild.after(x); moved += x.textContent.length; }
+    }
+    if (!fits(s)) {
+      // One block alone is too tall: the accounts of a matter, or the stops of a long walk. Half of them go on.
+      const part = blocks(s)[0];
+      const list = part?.matches('.views') ? part : part?.querySelector('ol.stops');
+      if (list && list.children.length > 1) {
+        const rest = list.cloneNode(false);
+        const kids = [...list.children];
+        rest.append(...kids.slice(Math.ceil(kids.length / 2)));
+        cut.push([rest, list]);
+        box.firstElementChild.after(rest);
+        fits(s);
       }
     }
+    if (blocks(next).length) divide(next); else next.remove();
+  };
+  /** Puts a divided slide together again, for a screen of another size. */
+  const join = () => {
+    for (const [rest, list] of cut.reverse()) { list.append(...rest.children); rest.remove(); }
+    cut = [];
+    for (const s of whole) for (let n = s.nextElementSibling; n?.dataset.more === ''; n = s.nextElementSibling) { text(s).append(...blocks(n)); n.remove(); }
+  };
+  const fit = () => {
+    const here = slides[now];
+    const at = whole.includes(here) ? here : whole.findLast((s) => here && s.compareDocumentPosition(here) & Node.DOCUMENT_POSITION_FOLLOWING);
+    join();
+    for (const s of whole.slice(0, -1)) if (desk.matches) divide(s); else fits(s);
+    slides = [...show.querySelectorAll('[data-slide]')];
+    seen.disconnect();
+    for (const s of slides) seen.observe(s);
+    // The slide that the visitor reads stays on the screen when the slides before it were divided.
+    if (at && now > 0) { now = Math.max(0, slides.indexOf(at)); at.scrollIntoView({ behavior: 'auto', block: 'start' }); }
+    paint();
   };
   fit();
-  document.fonts?.ready.then(fit);
-  for (const img of show.querySelectorAll('img')) if (!img.complete) img.addEventListener('load', fit, { once: true });
   let wait = 0;
-  addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(fit, 200); });
+  const later = () => { clearTimeout(wait); wait = setTimeout(fit, 150); };
+  document.fonts?.ready.then(later);
+  for (const img of show.querySelectorAll('img')) if (!img.complete) img.addEventListener('load', later, { once: true });
+  addEventListener('resize', later);
 
   // The switch between the two themes. The header has one, and the show hides the header: a bright room needs
   // the light theme, a dark room the dark one.

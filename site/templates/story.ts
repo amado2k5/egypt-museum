@@ -171,7 +171,6 @@ export function slideCount(store: Store, story: Story): number {
 function showPage(store: Store, story: Story, r: R): string {
   const notes = new Notes();
   const leaves = leavesFor(story);
-  const total = story.parts.length;
   const stops = stopsOf(store, story);
   const intro = prose(story.intro, notes, 1, leaves);
   const slides = story.parts.map((p) => {
@@ -180,14 +179,14 @@ function showPage(store: Store, story: Story, r: R): string {
     // A stop without a picture shows where it lies: the night picture comes close to it.
     const map = !p.picture && at && !p.views.length ? routeMap(stops.map((s) => ({ n: s.n, geo: whereabouts(store, s.rec) })), p.n) : '';
     return raw(`<section class="slide${p.picture || map ? ' has-pic' : ''}${p.views.length ? ' has-views' : ''}" id="s-${p.n}" aria-labelledby="h-s-${p.n}" data-slide>
-<div class="slide-text"><p class="slide-n">${h`${t('story.slide.n', String(p.n), String(total))}`.s}</p><h2 id="h-s-${p.n}">${h`${p.title}`.s}</h2>
+<div class="slide-text"><h2 id="h-s-${p.n}">${h`${p.title}`.s}</h2>
 ${(whereLine(store, p) || raw('')).s}${p.text ? prose(p.text, notes, 1, leaves).s : ''}${(views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}</div>
 ${p.picture || map ? `<div class="slide-pic">${(p.picture ? figure(store, p.picture) || raw('') : (map as Raw)).s}</div>` : ''}${gauge ? (gauge as Raw).s : ''}</section>`);
   });
   const saw = sawSection(store, story, 2, (n) => `#s-${n}`);
   const address = `${String(store.site.origin).replace(/^https?:\/\//, '')}${r.url}`;
-  const body = h`<div class="show" data-show data-total="${String(total)}" data-play="${t('story.play')}" data-pause="${t('story.pause')}">
-<p class="show-bar"><a class="leave" href="${r.url}">${t('story.leave')}</a> <span class="show-title">${story.title}</span> <span class="show-count" data-show-count></span></p>
+  const body = h`<div class="show" data-show data-play="${t('story.play')}" data-pause="${t('story.pause')}">
+<p class="show-bar"><a class="leave" href="${r.url}">${t('story.leave')}</a> <span class="show-title">${story.title}</span> <span class="show-count" data-show-count>${t('story.teach.meta', String(slideCount(store, story)))}</span></p>
 <section class="slide slide-title" id="s-0" aria-labelledby="h-s-0" data-slide><div class="slide-text"><p class="eyebrow">${t('site.title')}</p>
 <h1 id="h-s-0">${story.title}</h1><p class="lede">${story.line}</p>${intro}<p class="keys">${t('story.keys')}</p></div></section>
 ${slides}
