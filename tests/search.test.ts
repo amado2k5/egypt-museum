@@ -225,7 +225,17 @@ test('the number of an object is found in the short ways in which visitors write
   assert.deepEqual(cut('18th Dynasty').kept, ['18th', 'dynasty']);
 });
 
-test('the number of a gift that hundreds of objects share is not the number of an object', () => {
+// The check found it on 24 December 2026: "12" did not find X12 of Chicago among hundreds of numbers with a 12.
+test('a bare number finds the object that has it after its letters, before the numbers that only hold it', async () => {
+  const many = Array.from({ length: COMMON_ABOVE + 100 }, (_, i) => object(i, `Bowl ${String.fromCharCode(97 + (i % 26))}${i}`, `12.${i + 1}.7`));
+  const { find } = build([...many, object(9001, 'Bracelet with a very long name of its own', 'X12')].map((r) => ({ ...r, url: `/${r.id}/` }) as R));
+  assert.equal((await find('12')).hits[0]?.url, '/object/t-9001/');
+  assert.equal(score(cut('X12'), cut('12')), 95);
+  assert.equal(score(cut('12'), cut('12')), 100);
+  assert.equal(score(cut('12.4.7'), cut('12')), 90);
+});
+
+test('the number of a gift that many objects share is not the number of an object', () => {
   assert.equal(museumNumber(object(1, 'Blade', '042207', 'accession lot')), undefined);
 });
 

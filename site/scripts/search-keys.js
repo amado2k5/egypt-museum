@@ -131,13 +131,14 @@ export function fileOf(prefix) {
 /**
  * How well a name answers a query; both are results of `cut`. 0: not at all. Each word of the query must begin a
  * word of the name.
- * 100: the same name. 90: every word of the query is a whole word of the name, in the same order ("ibn tulun"
+ * 100: the same name. 95: the same number without the letters before it ("12" for "X12"). 90: every word of the query is a whole word of the name, in the same order ("ibn tulun"
  * in "Ahmad ibn Tulun"). 80: the name begins with the query. 70: whole words in another order. 60: the words
  * begin words of the name, in the same order. 50: in another order.
  */
 export function score(name, query) {
   if (!query.kept.length) return 0;
   if (name.sq === query.sq || name.k === query.k) return 100;
+  if (name.tail && name.tail === query.sq) return 95;
   // A name with fewer letters than the query cannot hold all its words.
   if (name.k.length < query.k.length) return name.sq.startsWith(query.sq) ? 80 : 0;
   const inOrder = (same) => {
