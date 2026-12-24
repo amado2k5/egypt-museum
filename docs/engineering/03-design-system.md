@@ -80,7 +80,8 @@ are subset; the check lists any letter of the test string that a family lacks.
 - **Loading.** Fonts are subset into `unicode-range` files, so a page downloads only the scripts it shows
   (`tools/fonts/subset-text.py`; the files and their sizes are in `site/fonts/text/fonts.json`). Each `@font-face`
   has `font-display: swap`, and the two main families have a fallback face (Georgia, Arial) with adjusted metrics,
-  so the swap does not move the layout. Font files have content-hashed names and are cached for a year. No font is
+  so the swap does not move the layout. The hieroglyph subsets are the one exception: they load with
+  `font-display: block` from their own stylesheet (decision D58). Font files have content-hashed names and are cached for a year. No font is
   preloaded from the page: a preload line would put a hashed name into every page, and one font change would then
   rewrite every page (`01`, A7).
 - **Features.** The Latin, Greek and Coptic files keep the features that text needs (marks, kerning, ligatures,

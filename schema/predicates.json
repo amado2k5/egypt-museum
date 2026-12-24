@@ -53,6 +53,7 @@
     "participated_in": {"out": "Took part in", "in": "Participants"},
     "related_to": {"out": "Related to", "in": "Related to"},
     "same_as": {"out": "The same as", "in": "The same as"},
+    "near": {"out": "Near", "in": "Ancient places and structures near here"},
     "plate_of": {"out": "A plate of", "in": "Plates"},
     "inscribed_with": {"out": "Inscribed with", "in": "Appears on"}
   }

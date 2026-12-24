@@ -2,7 +2,7 @@
 import { h, num, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { byName, type R, type Store } from '../lib/store.ts';
-import { cards, crumbs, pager, PER_PAGE } from './parts.ts';
+import { arabicName, cards, crumbs, foreign, pager, PER_PAGE } from './parts.ts';
 import { page } from './shell.ts';
 
 export type ListOpts = {
@@ -16,6 +16,10 @@ export type ListOpts = {
   chapter?: string;
   reach?: string;
   pic?: boolean;
+  /** The record whose list this is: its name is not repeated beside each row. */
+  from?: string;
+  /** True for a list by Arabic name: the Arabic name is the link of each row. */
+  ar?: boolean;
   /** Extra content above the list on the first page. */
   top?: Raw;
 };
@@ -30,7 +34,7 @@ export function listPages(store: Store, out: Out, o: ListOpts): number {
 <header class="list-head"><h1>${o.title}</h1><p class="list-count">${num(o.items.length)}${pages > 1 ? h` · ${`page ${p} of ${pages}`}` : ''}</p>${
       p === 1 && o.intro ? h`<p class="lede">${o.intro}</p>` : ''}</header>
 ${p === 1 && o.top ? o.top : ''}
-${slice.length ? cards(store, slice, { pic: o.pic }) : h`<p>Nothing is recorded here yet.</p>`}
+${slice.length ? cards(store, slice, { pic: o.pic, ar: o.ar, from: o.from }) : h`<p>Nothing is recorded here yet.</p>`}
 ${pager(o.base, p, pages)}</div>`;
     out.page(url, page(store, {
       url, title: pages > 1 ? `${o.title}, page ${p}` : o.title, hall: o.hall, chapter: o.chapter, reach: o.reach,
@@ -77,5 +81,39 @@ ${featured.length ? h`<h2>Start here</h2>${cards(store, featured, { pic: o.pic }
       items: groups.get(l)!.slice().sort(byName), crumbs: [...o.crumbs, [o.base, o.title]],
     });
   }
+  return pages;
+}
+
+// The Arabic alphabet in its order. A name is filed under its first letter after the article "ال".
+const AR_LETTERS = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+
+/** The key that puts an Arabic name in order: no article, no marks, one form of alif, ta marbuta as ha. */
+export function arabicSortKey(name: string): string {
+  const plain = name.normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ء/g, '').replace(/[^\u0621-\u064A0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  return plain.replace(/^ال(?=.{2})/, '');
+}
+
+/**
+ * The index of a list by Arabic name: one page with the letters, then one list for each letter. A visitor who
+ * knows the name of a village only in Arabic finds it here without search and without JavaScript.
+ */
+export function arabicIndex(store: Store, out: Out, o: ListOpts): number {
+  const keyed = o.items.map((r) => ({ r, k: arabicSortKey(arabicName(r) ?? '') })).filter((x) => x.k && AR_LETTERS.includes(x.k.charAt(0)));
+  const groups = new Map<string, { r: R; k: string }[]>();
+  for (const x of keyed) { const l = x.k.charAt(0); const g = groups.get(l); if (g) g.push(x); else groups.set(l, [x]); }
+  const letters = AR_LETTERS.filter((l) => groups.has(l));
+  const nav = h`<nav class="az az-ar" aria-label="By first Arabic letter"><ul dir="rtl">${letters.map((l, i) =>
+    h`<li><a href="${o.base}${i + 1}/">${foreign(l, 'ar')}<span class="count"> ${num(groups.get(l)!.length)}</span></a></li>`)}</ul></nav>`;
+  const body = h`<div class="list-page">${crumbs(o.crumbs)}
+<header class="list-head"><h1>${o.title}</h1><p class="list-count">${num(keyed.length)}</p>${o.intro ? h`<p class="lede">${o.intro}</p>` : ''}</header>
+${nav}</div>`;
+  out.page(o.base, page(store, { url: o.base, title: o.title, hall: o.hall, desc: typeof o.intro === 'string' ? o.intro : undefined, layout: 'p-list' }, body));
+  let pages = 1;
+  letters.forEach((l, i) => {
+    const items = groups.get(l)!.sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : a.r.id < b.r.id ? -1 : 1)).map((x) => x.r);
+    // The address of a letter is its number in the list of letters: an address in Latin letters is safe everywhere.
+    pages += listPages(store, out, { ...o, base: `${o.base}${i + 1}/`, title: `${o.title}: ${l}`, intro: undefined, top: nav, items, ar: true, crumbs: [...o.crumbs, [o.base, o.title]] });
+  });
   return pages;
 }

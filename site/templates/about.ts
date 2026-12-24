@@ -7,6 +7,7 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { esc, h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { Notes, prose } from '../lib/prose.ts';
+import { dataFiles, licenceName, licenceOf } from '../lib/licence.ts';
 import { byName, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { crumbs } from './parts.ts';
@@ -49,7 +50,7 @@ function sourcesTable(store: Store): string {
   const uses = new Map<string, number>();
   for (const r of store.byId.values()) for (const s of r.src) uses.set(s.id, (uses.get(s.id) ?? 0) + 1);
   const rows = (store.byClass.get('source') ?? []).filter((s) => s.prov.by === 'ingest/base').sort(byName).map((s) => {
-    const lic = s.lic ? store.schema.licences[s.lic] : undefined;
+    const lic = licenceOf(store, s);
     const pub = s.facts?.find((f) => f.k === 'publisher')?.v ?? '';
     return `<tr><th scope="row"><a href="${s.url}">${esc(s.label)}</a></th><td>${esc(String(pub))}</td><td>${lic ? (lic.url ? `<a href="${lic.url}" rel="license external">${esc(lic.label)}</a>` : esc(lic.label)) : ''}</td><td class="num">${num(uses.get(s.id) ?? 0)}</td></tr>`;
   });
@@ -57,11 +58,13 @@ function sourcesTable(store: Store): string {
 }
 
 function dataTable(store: Store): string {
-  const rows = [...store.byClass.keys()].sort().map((cls) => {
-    const c = store.schema.classes[cls];
-    return `<tr><th scope="row"><a href="/data/${cls}.jsonl.gz">${cls}.jsonl.gz</a></th><td>${esc(c?.plural ?? cls)}</td><td class="num">${num(store.byClass.get(cls)!.length)}</td></tr>`;
+  const rows = dataFiles(store).map((f) => {
+    const c = store.schema.classes[f.cls];
+    const what = `${esc(c?.plural ?? f.cls)}${f.terms === 'odbl' ? ' from OpenStreetMap' : ''}`;
+    const credit = f.credit.map((x) => `<a href="${x.source.url}">${esc(x.source.label)}</a> (${esc(licenceName(store, x.source))}, ${num(x.records)})`).join('; ');
+    return `<tr><th scope="row"><a href="/data/${f.name}">${f.name}</a></th><td>${what}</td><td class="num">${num(f.ids.size)}</td><td>${esc(f.licence)}</td><td>${credit}</td></tr>`;
   });
-  return `\n\n<div class="table-wrap"><table><caption>The records, one file for each class</caption><thead><tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col">Records</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>\n\n`;
+  return `\n\n<div class="table-wrap"><table><caption>The records, one file for each class, with the terms of each file</caption><thead><tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col">Records</th><th scope="col">Terms</th><th scope="col">Credit these sources (their licence, the records that name them)</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>\n\n`;
 }
 
 /** The changelog is built from the files of changelog.d/, newest first by file name. */

@@ -1,16 +1,16 @@
 {
-  "about": "The eleven reaches of the River, from south to north and then the lands beside the valley. Each governorate (division id) belongs to one reach. A place takes the reach of its governorate. `order` is the order on the River drawing.",
+  "about": "The eleven reaches of the River, from south to north and then the lands beside the valley. Each governorate (division id) belongs to one reach. A place takes the reach of its governorate, except in the districts that a reach lists under `districts` (two oases that belong to governorates of the valley and of the coast). `river` marks the reaches where a place has a position along the Nile. `order` is the order on the River drawing.",
   "reaches": [
-    {"order": 1, "id": "reach/nubia-first-cataract", "label": "Nubia and the First Cataract", "short": "Nubia and Aswan", "governorates": ["EG28"], "note": "Aswan, Elephantine, Philae, Lake Nasser, Abu Simbel"},
-    {"order": 2, "id": "reach/thebes", "label": "Upper Egypt: the Theban region", "short": "Thebes", "governorates": ["EG29", "EG27"], "note": "Luxor, Karnak, the West Bank, Qena, Dendera and Esna. Edfu and Kom Ombo are in Aswan governorate and belong to the reach to the south."},
-    {"order": 3, "id": "reach/abydos-asyut", "label": "Upper Egypt: Abydos to Asyut", "short": "Abydos to Asyut", "governorates": ["EG26", "EG25"], "note": "Sohag, Akhmim, Abydos, Asyut"},
-    {"order": 4, "id": "reach/middle-egypt", "label": "Middle Egypt", "short": "Middle Egypt", "governorates": ["EG24", "EG22"], "note": "Minya, Amarna, Beni Hasan, Hermopolis, Beni Suef"},
+    {"order": 1, "id": "reach/nubia-first-cataract", "river": true, "label": "Nubia and the First Cataract", "short": "Nubia and Aswan", "governorates": ["EG28"], "note": "Aswan, Elephantine, Philae, Lake Nasser, Abu Simbel"},
+    {"order": 2, "id": "reach/thebes", "river": true, "label": "Upper Egypt: the Theban region", "short": "Thebes", "governorates": ["EG29", "EG27"], "note": "Luxor, Karnak, the West Bank, Qena, Dendera and Esna. Edfu and Kom Ombo are in Aswan governorate and belong to the reach to the south."},
+    {"order": 3, "id": "reach/abydos-asyut", "river": true, "label": "Upper Egypt: Abydos to Asyut", "short": "Abydos to Asyut", "governorates": ["EG26", "EG25"], "note": "Sohag, Akhmim, Abydos, Asyut"},
+    {"order": 4, "id": "reach/middle-egypt", "river": true, "label": "Middle Egypt", "short": "Middle Egypt", "governorates": ["EG24", "EG22"], "note": "Minya, Amarna, Beni Hasan, Hermopolis, Beni Suef"},
     {"order": 5, "id": "reach/faiyum", "label": "The Faiyum", "short": "The Faiyum", "governorates": ["EG23"], "note": "Lake Qarun and the oasis fed by the Bahr Yusuf"},
-    {"order": 6, "id": "reach/memphis-cairo", "label": "Memphis and Cairo", "short": "Memphis and Cairo", "governorates": ["EG01", "EG21", "EG14"], "note": "Giza, Saqqara, Memphis, Fustat, Cairo, Heliopolis"},
-    {"order": 7, "id": "reach/delta", "label": "The Delta", "short": "The Delta", "governorates": ["EG17", "EG16", "EG15", "EG12", "EG11", "EG13", "EG18"], "note": "From the fork of the Nile to the sea: Tanta, Mansura, Damietta, Rosetta, Tanis, Bubastis"},
-    {"order": 8, "id": "reach/alexandria-northwest", "label": "Alexandria and the north-west coast", "short": "Alexandria", "governorates": ["EG02", "EG33"], "note": "Alexandria, Abu Mena, El Alamein, Marsa Matruh, Siwa"},
+    {"order": 6, "id": "reach/memphis-cairo", "river": true, "label": "Memphis and Cairo", "short": "Memphis and Cairo", "governorates": ["EG01", "EG21", "EG14"], "note": "Giza, Saqqara, Memphis, Fustat, Cairo, Heliopolis"},
+    {"order": 7, "id": "reach/delta", "river": true, "label": "The Delta", "short": "The Delta", "governorates": ["EG17", "EG16", "EG15", "EG12", "EG11", "EG13", "EG18"], "note": "From the fork of the Nile to the sea: Tanta, Mansura, Damietta, Rosetta, Tanis, Bubastis"},
+    {"order": 8, "id": "reach/alexandria-northwest", "label": "Alexandria and the north-west coast", "short": "Alexandria", "governorates": ["EG02", "EG33"], "note": "Alexandria, Abu Mena, El Alamein, Marsa Matruh"},
     {"order": 9, "beside": true, "id": "reach/canal-sinai", "label": "The Canal and Sinai", "short": "The Canal and Sinai", "governorates": ["EG03", "EG19", "EG04", "EG34", "EG35"], "note": "Port Said, Ismailia, Suez, Pelusium, Saint Catherine"},
     {"order": 10, "beside": true, "id": "reach/eastern-desert-red-sea", "label": "The Eastern Desert and the Red Sea", "short": "The Red Sea", "governorates": ["EG31"], "note": "Quseir, Berenike, the quarries and the gold roads"},
-    {"order": 11, "beside": true, "id": "reach/western-desert-oases", "label": "The Western Desert and the oases", "short": "The oases", "governorates": ["EG32"], "note": "Kharga, Dakhla, Farafra; Bahariya lies in Giza governorate and Siwa in Matrouh"}
+    {"order": 11, "beside": true, "id": "reach/western-desert-oases", "label": "The Western Desert and the oases", "short": "The oases", "governorates": ["EG32"], "districts": ["EG2114", "EG3306"], "note": "Kharga, Dakhla, Farafra, and two districts of other governorates: Bahariya (Giza) and Siwa (Matrouh)"}
   ]
 }

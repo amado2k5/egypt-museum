@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
+import { loadRiver, riverKm } from '../../tools/ingest/lib/geo.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
 
@@ -18,15 +19,20 @@ export type R = Rec & {
   chapter?: string;
   /** The reach id. */
   reach?: string;
-  /** Kilometres along the Nile from the First Cataract, for places in the valley and the Delta. */
+  /** Kilometres along the Nile from Egypt's southern border, for places and monuments in the valley and the Delta. */
   rk?: number;
+  /** The branch of that position ('main', 'rosetta' or 'damietta') and the distance from the channel in kilometres. */
+  rb?: string;
+  ro?: number;
+  /** The administrative places that hold this record, from the governorate down (record ids). */
+  within?: string[];
   /** The year used to put the record in time order. */
   ty?: number;
   /** Neighbours: earlier, later, upstream, downstream (record ids). */
   nb?: { e?: string; l?: string; u?: string; d?: string };
 };
 
-export type Reach = { id: string; order: number; short: string; label: string; note: string; governorates: string[]; /** True for the lands beside the valley, which are not on the line of the River. */ beside?: boolean };
+export type Reach = { id: string; order: number; short: string; label: string; note: string; governorates: string[]; /** Districts that belong to this reach and not to the reach of their governorate. */ districts?: string[]; /** True for a reach on the line of the River. */ river?: boolean; /** True for the lands beside the valley, which are not on the line of the River. */ beside?: boolean };
 
 export type Store = {
   byId: Map<string, R>;
@@ -41,7 +47,7 @@ export type Store = {
     classes: Record<string, { label: string; plural: string; hall: string; page: boolean }>;
     kinds: Record<string, Record<string, [string, string]>>;
     predicates: Record<string, { out: string; in: string }>;
-    licences: Record<string, { label: string; copy: boolean; url?: string; attribution?: boolean }>;
+    licences: Record<string, { label: string; copy: boolean; url?: string; attribution?: boolean; share_alike?: boolean }>;
   };
   site: Record<string, any>;
 };
@@ -212,14 +218,80 @@ function derive(store: Store): void {
       (byId.get(before)!.nb ??= {}).l = r.id;
     }
   }
-  // Neighbours on the River: the next record of the same class upstream and downstream, by river kilometre.
-  for (const cls of ['place', 'monument']) {
-    const list = (store.byClass.get(cls) ?? []).filter((r) => r.rk !== undefined && (r.imp ?? 3) <= 2)
-      .sort((a, b) => a.rk! - b.rk! || byName(a, b));
-    for (let i = 0; i < list.length; i++) {
-      const nb = (list[i].nb ??= {});
-      if (i > 0) nb.u = list[i - 1].id;
-      if (i < list.length - 1) nb.d = list[i + 1].id;
+  // The position on the River. A place carries it; a monument in a reach of the River takes it from its point.
+  const river = loadRiver();
+  const riverReach = new Set(store.reaches.filter((x) => x.river).map((x) => x.id));
+  const round1 = (n: number) => Math.round(n * 10) / 10;
+  for (const r of all) {
+    if (r.cls === 'place' && typeof r.x?.km === 'number') {
+      r.rk = r.x.km as number; r.rb = typeof r.x.branch === 'string' ? (r.x.branch as string) : 'main'; r.ro = typeof r.x.off === 'number' ? (r.x.off as number) : 0;
+    } else if (r.cls === 'monument' && r.geo && r.reach && riverReach.has(r.reach)) {
+      const p = riverKm(r.geo[0], r.geo[1], river);
+      if (p.offsetKm <= RIVER_MAX_KM) { r.rk = round1(p.km); r.rb = p.branch; r.ro = round1(p.offsetKm); }
     }
   }
+  // Neighbours on the River. The line of each class is made of its better-known records near the channel, in
+  // order of river kilometre. Every record near the channel points to the next of the line upstream and
+  // downstream. A branch of the Delta starts where the main stem ends; the main stem goes on into the Rosetta
+  // branch.
+  for (const cls of ['place', 'monument']) {
+    const near = (store.byClass.get(cls) ?? []).filter((r) => r.rk !== undefined && r.ro! <= RIVER_NEAR_KM && r.kind !== 'district' && r.kind !== 'governorate');
+    const lines: Record<string, R[]> = { main: [], rosetta: [], damietta: [] };
+    for (const r of near) if ((r.imp ?? 3) <= 2) lines[r.rb!]?.push(r);
+    for (const l of Object.values(lines)) l.sort((a, b) => a.rk! - b.rk! || byName(a, b));
+    const lastMain = lines.main[lines.main.length - 1];
+    for (const r of near) {
+      const line = lines[r.rb!];
+      if (!line) continue;
+      const at = line.indexOf(r);
+      let up: R | undefined;
+      let down: R | undefined;
+      if (at >= 0) { up = line[at - 1]; down = line[at + 1]; }
+      else {
+        let lo = 0;
+        let hi = line.length;
+        while (lo < hi) { const mid = (lo + hi) >> 1; if (line[mid].rk! < r.rk!) lo = mid + 1; else hi = mid; }
+        up = line[lo - 1]; down = line[lo];
+      }
+      if (!up && r.rb !== 'main') up = lastMain;
+      if (!down && r.rb === 'main') down = lines.rosetta[0];
+      const nb = (r.nb ??= {});
+      if (up && up !== r) nb.u = up.id;
+      if (down && down !== r) nb.d = down.id;
+    }
+  }
+
+  // The administrative places that hold a place or a monument: the chain of "located in", from the top down.
+  const govByCode = new Map<string, R>();
+  for (const p of store.byClass.get('place') ?? []) if (p.kind === 'governorate' && typeof p.x?.gov === 'string') govByCode.set(p.x.gov as string, p);
+  for (const r of all) {
+    if (r.cls !== 'place' && r.cls !== 'monument') continue;
+    const chain: string[] = [];
+    // The district before the city, the city before the governorate: the most exact holder first.
+    const rank = (x: R): number => (x.kind === 'governorate' ? 3 : x.kind === 'district' ? 1 : 2);
+    let at: R | undefined = r;
+    for (let depth = 0; at !== undefined && depth < 5; depth++) {
+      const holders: R[] = [];
+      for (const e of at.rel ?? []) {
+        if (e[0] !== 'located_in' && e[0] !== 'part_of') continue;
+        const x: R | undefined = byId.get(e[1]);
+        if (x && x.cls === 'place' && x !== r && !chain.includes(x.id)) holders.push(x);
+      }
+      holders.sort((a: R, b: R) => rank(a) - rank(b));
+      at = holders[0];
+      if (at) chain.unshift(at.id);
+    }
+    // The governorate leads the chain, also when the way up went through a city and not through the district.
+    if (!chain.some((id) => byId.get(id)?.kind === 'governorate') && r.kind !== 'governorate') {
+      const code = [r, ...chain.map((id) => byId.get(id)!)].map((x) => x.x?.gov).find((c) => typeof c === 'string') as string | undefined;
+      const gov = code ? govByCode.get(code) : undefined;
+      if (gov && gov !== r) chain.unshift(gov.id);
+    }
+    if (chain.length) r.within = chain;
+  }
 }
+
+/** A record farther than this from the channel has no river position. */
+const RIVER_MAX_KM = 80;
+/** A record within this distance of the channel has neighbours upstream and downstream. */
+const RIVER_NEAR_KM = 15;

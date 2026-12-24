@@ -8,10 +8,16 @@ desc: The licence of the museum's own text, data and code, and the licence and c
 | What | Licence |
 |---|---|
 | Text written for the museum | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Records (the data) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Records (the data): the museum's own work | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Records made from a source that asks for credit | The licence of that source; see below |
 | Source code | [MIT](https://opensource.org/license/mit) |
 
-One exception in the data: the summaries of records kept by islam.museum (the field `x.summary`) are text of islam.museum, under CC BY-SA 4.0.
+A record names every source that it is made from. Where a source is a dataset that asks for credit, the record keeps that duty: if you reuse it, credit that source. The page [Download the data](/about/data/) names the terms of each data file and the sources to credit.
+
+- The place records are made from Open Admin Data and GeoNames (CC BY 4.0), Pleiades (CC BY 3.0) and Wikidata (CC0). Open Admin Data names its own source: the administrative boundaries of Egypt published by the United Nations Office for the Coordination of Humanitarian Affairs (OCHA), under CC BY-IGO.
+- Places that only OpenStreetMap has are in a data file of their own, under the Open Database License (ODbL 1.0). © OpenStreetMap contributors. No other record takes anything from OpenStreetMap.
+- The course of the Nile and of the main canals, which the museum uses to measure the river kilometre of a place and to draw its maps, comes from OpenStreetMap, under the ODbL.
+- The summaries of records kept by islam.museum (the field `x.summary`) are text of islam.museum, under CC BY-SA 4.0.
 
 ## Pictures
 

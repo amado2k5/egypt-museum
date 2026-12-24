@@ -7,6 +7,7 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Out } from './out.ts';
 import type { Store } from './store.ts';
 import { CLASS_INDEX } from '../templates/record.ts';
+import { dataFiles, dataTermsLine, licenceName } from './licence.ts';
 
 const SITEMAP_MAX = 45000;
 
@@ -29,7 +30,7 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
   const n = (cls: string) => store.byClass.get(cls)?.length ?? 0;
   out.write('llms.txt', `# ${store.site.title}
 
-> ${store.site.tagline} It is a sister museum of islam.museum. Every record names its sources. The text is CC BY-SA 4.0, the data is CC0, and each picture keeps the licence named beside it. AI agents built the museum; the method page says how.
+> ${store.site.tagline} It is a sister museum of islam.museum. Every record names its sources. The text is CC BY-SA 4.0. ${dataTermsLine(store)} Each picture keeps the licence named beside it. AI agents built the museum; the method page says how.
 
 ## How the museum is organised
 
@@ -49,7 +50,7 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
 
 ## Open data
 
-- [Download the records](${origin}/about/data/): JSON Lines, one file for each class, CC0.
+- [Download the records](${origin}/about/data/): JSON Lines, one file for each class; the terms of each file are in ${origin}/data/index.json.
 - [How to cite](${origin}/about/cite/), [Sources policy](${origin}/about/sources/), [Licences and credits](${origin}/about/licences/), [How it was made](${origin}/about/method/).
 - Source code and data: ${store.site.repository}
 `);
@@ -60,16 +61,31 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
   for (const r of store.byId.values()) for (const a of r.aliases ?? []) redirects[`/${a}/`] = r.url;
   out.write('_meta/redirects.json', JSON.stringify({ v: 1, map: Object.fromEntries(Object.entries(redirects).sort()) }));
 
-  // The open data: the shards of each class as one gzipped file. Records are CC0.
-  const data: { class: string; file: string; records: number; bytes: number }[] = [];
+  // The open data: the records of each class as one gzipped file, and a second file for the records under the
+  // ODbL. The terms of each file come from the data sources of its records (site/lib/licence.ts).
+  const files = dataFiles(store);
+  const lineOf = new Map<string, string>();
   for (const cls of [...store.byClass.keys()].sort()) {
     const dir = join(ROOT, 'data', cls);
-    const text = readdirSync(dir).filter((f) => f.endsWith('.jsonl')).sort().map((f) => readFileSync(join(dir, f), 'utf8')).join('');
-    const gz = gzipSync(Buffer.from(text, 'utf8'), { level: 9 });
-    out.write(`data/${cls}.jsonl.gz`, gz);
-    data.push({ class: cls, file: `/data/${cls}.jsonl.gz`, records: n(cls), bytes: gz.length });
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.jsonl')).sort()) {
+      for (const line of readFileSync(join(dir, f), 'utf8').split('\n')) if (line) lineOf.set((JSON.parse(line) as { id: string }).id, line);
+    }
   }
-  out.write('data/index.json', JSON.stringify({ v: 1, licence: 'CC0-1.0', files: data }, null, 1) + '\n');
+  const data = files.map((f) => {
+    const text = [...f.ids].sort().map((id) => lineOf.get(id)! + '\n').join('');
+    const gz = gzipSync(Buffer.from(text, 'utf8'), { level: 9 });
+    out.write(`data/${f.name}`, gz);
+    return {
+      class: f.cls, file: `/data/${f.name}`, records: f.ids.size, bytes: gz.length,
+      terms: f.terms === 'by' ? 'credit' : f.terms, licence: f.licence,
+      credit: f.credit.map((c) => ({ source: c.source.id, name: c.source.label, licence: licenceName(store, c.source), page: c.source.page ?? '', records: c.records })),
+    };
+  });
+  out.write('data/index.json', JSON.stringify({
+    v: 2,
+    about: 'The work of the museum on a record is CC0 1.0. "terms" of a file is "cc0", "credit" or "odbl". A file with "credit" has records made from sources that ask for credit: credit the sources in "credit", each under its own licence. Records from OpenStreetMap are in files of their own under the ODbL 1.0. The summaries of the records kept by islam.museum (x.summary) are CC BY-SA 4.0.',
+    files: data,
+  }, null, 1) + '\n');
 
   // The build report holds counts only. Times change from run to run and are printed, not written.
   const records: Record<string, number> = {};

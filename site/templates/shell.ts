@@ -3,6 +3,7 @@
 import { HIERO_CSS } from '../lib/assets.ts';
 import { h, raw, type Raw } from '../lib/html.ts';
 import { span, year } from '../lib/dates.ts';
+import { dataTermsLine } from '../lib/licence.ts';
 import { t } from '../lib/strings.ts';
 import type { Store } from '../lib/store.ts';
 
@@ -102,7 +103,7 @@ function footer(store: Store): Raw {
     link('/about/data/', 'foot.data'),
     h`<li><a href="${store.site.repository}" rel="external">${t('foot.code')}</a></li>`,
     h`<li><a href="${store.site.parent.url}" rel="external">${t('foot.parent')}</a></li>`]}</ul></nav>
-<p class="foot-line">${t('foot.line')}</p>
+<p class="foot-line">${t('foot.line', dataTermsLine(store))}</p>
 </footer>`;
   return footerCache;
 }

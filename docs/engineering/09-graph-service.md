@@ -245,7 +245,7 @@ match comes first, then a label that starts with the text, then the more importa
   {"id":"person/merytre-hatshepsut","cls":"person","kind":"person","label":"Merytre-Hatshepsut","imp":2,"start":-1500,"end":-1425},
   {"id":"monument/mortuary-temple-of-hatshepsut","cls":"monument","kind":"temple","label":"mortuary temple of Hatshepsut","imp":2,"lat":25.73806,"lon":32.60694},
   …],
- "counts":{"results":…},"licence":"CC0-1.0"}
+ "counts":{"results":…},"licence":"https://egypt.islam.museum/about/licences/"}
 ```
 
 ### neighbours
@@ -264,7 +264,7 @@ its first `limit` records, the more important first. `limit` is 1 to 100; withou
   {"predicate":"held_office","dir":"out","total":1,"items":[
     {"id":"topic/gods-wife-of-amun","cls":"topic","kind":"title","label":"God's Wife of Amun","imp":2}]},
   …],
- "counts":{…},"licence":"CC0-1.0"}
+ "counts":{…},"licence":"https://egypt.islam.museum/about/licences/"}
 ```
 
 ### path
@@ -291,7 +291,7 @@ of the other), the two paths say the same thing and the answer holds one of them
   {"length":2,"nodes":[{"id":"person/hatshepsut",…},{"id":"person/thutmose-ii",…},{"id":"person/thutmose-iii",…}],
    "steps":[{"predicate":"sibling_of",…},
             {"predicate":"child_of","a":"person/thutmose-iii","b":"person/thutmose-ii","forward":false,"role":"father"}]}],
- "limits":{"steps":6,"paths":3},"licence":"CC0-1.0"}
+ "limits":{"steps":6,"paths":3},"licence":"https://egypt.islam.museum/about/licences/"}
 ```
 
 ### lineage
@@ -313,7 +313,7 @@ edges between the records of the answer, so that a page can draw the tree. One c
     {"id":"person/seti-i",…,"depth":1},{"id":"person/tuya",…,"depth":1},
     {"id":"person/ramesses-i",…,"depth":2},{"id":"person/sitre",…,"depth":2},{"id":"person/seti",…,"depth":3}],"truncated":false}],
  "edges":[{"predicate":"child_of","a":"person/ramesses-i","b":"person/seti","role":"father"},…],
- "limits":{"steps":40,"nodes":200},"licence":"CC0-1.0"}
+ "limits":{"steps":40,"nodes":200},"licence":"https://egypt.islam.museum/about/licences/"}
 ```
 
 ### provenance
@@ -330,7 +330,7 @@ endpoint accepts any record id; a record with none of the four edges gets an emp
   {"predicate":"found_at",
    "target":{"id":"monument/fort-julien","cls":"monument","kind":"fortress","label":"Fort Julien","imp":2,"start":1470,"lat":31.43972,"lon":30.38944},
    "chain":[]}],
- "counts":{"links":1},"licence":"CC0-1.0"}
+ "counts":{"links":1},"licence":"https://egypt.islam.museum/about/licences/"}
 ```
 
 The chain is empty here because the record of Fort Julien has no `located_in` edge yet.

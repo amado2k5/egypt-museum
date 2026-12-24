@@ -240,6 +240,8 @@ but a name and a point (decision D4); a person with no article in the English or
 entity that the hard block matches or that is linked to a listed organisation; and a person or event whose short
 description matches the museum's own caution patterns (`schema/caution.json`, decision D36).
 
+The places tool has its own document, `08-places.md`.
+
 Rules that every tool keeps: only records with an English name get a page; a place with only an Arabic name gets an
 English name romanised from the spellings that GeoNames uses for the same Arabic words elsewhere, and is flagged as
 romanised by the museum; a record needs at least one source; the manifest `license` strings are normalised through

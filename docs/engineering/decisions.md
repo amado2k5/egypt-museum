@@ -234,3 +234,62 @@ each place a label is printed; there are too many, and the next template would f
 ("Οfficer"). File names (`x.p18`) are kept exactly as the source has them, because a changed character names
 another file. `tools/ingest/retidy.ts` applies a new rule to the records in git without a new ingest run; on
 24 December 2026 it changed 9 records.
+
+## Places (added with Set 5)
+
+**D51 · Places that only OpenStreetMap has are in a shard of their own, `data/place/osm-*.jsonl`, under the ODbL.
+No other record takes anything from OpenStreetMap.** An OpenStreetMap entry that is the same place as an
+administrative unit or as an entry of another source is used up and not joined. Why: the ODbL asks that a database
+made from OpenStreetMap stays under the ODbL. One file with one licence is a rule that a tool can keep and a reader
+can check; a name from OpenStreetMap inside a CC BY record cannot be taken out again. Cost: 633 places are in a
+second data file. Reverse: delete the shard and the 633 records leave; nothing else changes.
+
+**D52 · The terms of a data file follow from the data sources of its records; they are not written by hand.**
+The museum's own work on a record is CC0. A record made from a dataset that asks for credit (Open Admin Data,
+GeoNames, Pleiades) keeps that duty, and its file names the licences of those sources ("CC BY 3.0 and CC BY 4.0")
+with a credit list. Records under the ODbL are in a second file of the class (`place-odbl.jsonl.gz`).
+`site/lib/licence.ts` computes this; the footer line, `llms.txt`, the data table and `/data/index.json` (now
+`"v": 2`) read it. The exact licence of a source is the field `terms` of `schema/sources.json`. It is written only
+after the licence statement was read on the source's own site (Pleiades, GeoNames, Open Admin Data and OpenStreetMap
+on 24 December 2026); a source without it shows the name of its licence class. A book or an article that a record
+cites is not a data source, and the record that describes a source is the museum's own text. The graph service no longer says "CC0-1.0" in each answer: it gives the address of the licences page. Why:
+"Data: CC0" on every page became false on the day the place records arrived, and the brief says that every statement
+the site makes about itself is true on the day it is written. Option set aside: one licence for all data (CC BY),
+which is simpler and hides the ODbL file.
+
+**D53 · Where two sources disagree on the country of a place, the page says what each source says and gives no
+verdict.** `schema/place-notes.json` holds the rule for each such place, with identifiers read from the sources.
+Today: Tiran and Sanafir (`08-places.md` section 8). The record keeps `located_in` the district that the Egyptian
+administrative list names, because that is what the list says, and a note with its own source says what Wikidata
+says. Why: the editorial frame of the brief (labelled perspectives, sources, no verdict). This is a decision made
+for the founder; he may want other wording or to leave the two islands out.
+
+**D54 · The labels of districts are the museum's own: "Markaz" or "Qism", the label of the city, and the number.**
+A city that gives its name to its governorate, or to more than one qism, is `located_in` the governorate, and each
+such qism is `part_of` the city. Why: the administrative list names a district as its city ("Zagazig") or with slips
+("Kesm Awal Assuit"); a visitor must see at once which record is the city and which is the district.
+
+**D55 · The museum repairs two things in the names of the administrative list, and says so on the page.** An English
+spelling for a place that has only an Arabic name (the romaniser, flag `romanised`), and the spaces of an Arabic name
+that the list writes without them (the spacer, flag `ar-spaced`, the list's spelling kept in `x.arList`). Both use
+only words that other place names have, and both leave the name alone when the result is not certain
+(`08-places.md` section 5). Why: 426 villages and quarters would show an Arabic name that no Egyptian writes that
+way. Reverse: remove the call in `tools/ingest/places.ts`; the list's spelling comes back.
+
+**D56 · A spelling in Latin letters from GeoNames has the language tag `und-Latn`.** The museum did not take the
+GeoNames file that gives a language for each name, because the `robots.txt` of `download.geonames.org` disallows
+every robot. Why not `en`: the table holds transliterations and names in many languages ("Alejandría"), and a wrong
+language tag is a false statement to a screen reader. Reverse: the founder downloads `alternatenames/EG.zip` by hand
+and the tool tags each spelling.
+
+**D57 · River kilometres are counted for a place within 80 km of the channel; neighbours upstream and downstream
+are given within 15 km.** The line of neighbours is made of the better-known places (importance 1 or 2) on the same
+branch; the main stem goes on into the Rosetta branch. Why: a village 60 km from the Nile has no neighbour "upstream"
+in any sense a visitor would use.
+
+**D58 · The hieroglyph font has `font-display: block` and its own stylesheet.** The family "Museum Hieroglyphs" is
+40 subsets; `/assets/hiero.css` is linked only on a page that has hieroglyphs (`class="hiero`). The other faces of
+the museum keep `swap` (`03-design-system.md`). Why: the place of each sign in a group is computed for this font
+only. With a system font the signs of some groups overlap and the signs of a right-to-left line are not turned, so
+a moment with no signs is better than a moment with wrong ones (`05-hieroglyphs.md`, section 7.6). This records what
+the hieroglyph set (pull request 16) built.

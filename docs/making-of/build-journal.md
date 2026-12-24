@@ -150,3 +150,69 @@ link to a page that is not built would be a false statement.
 
 **Not done in this set.** The pages have no pictures, no map, no search results and no hieroglyphs yet; those
 arrive with the helpers' sets and the sets after. Records have no place on the river until the places are in.
+
+## Sets 4a to 4e · Five sets built by helper agents (24 December 2026)
+
+While the lead agent built the page generator, five helper agents each built one part on a branch of its own. Each
+part came back as a pull request. The lead agent read each one against its files, CI ran, and each was merged.
+
+| Pull request | What it holds | CI |
+|---|---|---|
+| 12 | The site Worker, the publisher that uploads only what changed, and the deploy workflows (production and UAT) | Checks, tests and build: passed |
+| 13 | The graph query service: the projection of the records, the sync script, the read-only Worker with fixed queries, the weekly workflow | Checks, tests and build: passed |
+| 15 | The library: 699 source records for the books, the citation checker, and the "In the library" matches | Both jobs passed |
+| 16 | The hieroglyph engine: Unicode text laid out in quadrats at build time, the font in subsets | Both jobs passed |
+| 17 | The basemap as PMTiles, the geometry files of Egypt and the Nile, and the functions that place a point on the river | Both jobs passed |
+
+Nothing in these sets is deployed. The founder starts every deploy.
+
+## Set 5 · Every place in Egypt (24 December 2026)
+
+**What was built.** The place records of the museum, and the pages that show them.
+
+- 17,801 place records of the museum's own, in five files: 6,106 from the administrative list (27 governorates,
+  365 districts, 5,714 units below the district: villages, quarters and cities), 10,517 more from Wikidata and GeoNames, 633 that only
+  OpenStreetMap has, 516 ancient places from Pleiades, and 29 places outside Egypt that Egyptian history needs.
+  259 ancient monuments from Pleiades came with them. 14,383 places have a name in Arabic; 17,618 have a point;
+  14,250 have a position along the Nile.
+- Each place page says where the place is (governorate, district), shows its names, its point, its place on the
+  River with its neighbours upstream and downstream, and lists what belongs to it. A governorate lists its districts
+  and a district its villages. The people, monuments and objects of the other records now link to their places.
+- An index of the places by the Arabic alphabet, beside the English one.
+- The site has 46,709 pages. The graph would hold 39,886 nodes and 88,347 relationships (a dry run; about a fifth
+  of the free limit).
+
+**Decisions (D51 to D58).** Places that only OpenStreetMap has are in a file of their own under the ODbL, and no
+other record takes anything from OpenStreetMap. The statement "Data: CC0" was no longer true once records came from
+sources that ask for credit, so the terms of each data file are now computed from the sources of its records, and
+the footer, the data page and `llms.txt` read them. The licence of each of the four place sources was read on its
+own site. For the islands of Tiran and Sanafir, where two sources name different countries, the page says what each
+source says and gives no verdict. The museum repairs two things in the names of the administrative list and says so
+on the page: an English spelling for a place that has only an Arabic name, and the spaces of an Arabic name that
+the list writes as one word.
+
+**What went wrong and how it was fixed.**
+
+- The first runs passed every check and were wrong in ways that only reading samples showed: the city of Zagazig
+  had no record; Spanish and Finnish spellings were tagged as English; one record had 84 names; Tiran, Sanafir,
+  Halayeb and Shalateen each had two records. Sixteen runs of the tool, each followed by a sample, found and fixed
+  these. Lesson: `read-samples-of-ingest-output`.
+- GeoNames gives no language for its spellings. The file that does is on a host whose `robots.txt` disallows every
+  robot, so the museum did not fetch it; the spellings carry the tag "language not known". Lesson:
+  `robots-txt-on-a-dump-host`.
+- The spacer for Arabic names made wrong cuts in its first versions ("البح رية"). It now needs the English name
+  of the same list to agree word by word, and leaves the name alone when there is more than one way. A sample of 70
+  changed names had two doubtful ones, both from a slip in the list itself.
+- Five district records had taken a name from OpenStreetMap, against the museum's own licence rule. The last check
+  before the commit found it; the tool now keeps OpenStreetMap out of every unit record.
+- A one-line edit of three schema files was made by loading and writing them, which rewrote every line. They were
+  restored and edited as text. Lesson: `edit-schema-files-as-text`.
+
+**Checks.** All 16 checks of the repository pass. 427 tests: 426 pass, 1 is skipped (the live graph test, which
+needs the database). The browser check passes on 47 pages at 13 screen sizes.
+
+**Not done in this set.** Search does not exist yet, so a visitor cannot yet type the name of a village; the index
+pages and the governorate lists are the way in. Hamlets that no source of the museum names are not in the museum.
+What a place belonged to in each period is recorded only for the nomes and the Pleiades periods. No fresh agent has
+reviewed this set yet.
+

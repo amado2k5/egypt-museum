@@ -1,0 +1,22 @@
+{
+  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join. 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide.",
+  "units": {
+    "EG350508": {
+      "what": "Tiran Island (Geziret Tiran in the administrative list)",
+      "same": "wikidata:Q598889",
+      "kind": "island",
+      "desc": "Island at the Straits of Tiran.",
+      "note": "Two sources of the museum do not agree on the country of this island. The administrative list of Egypt that the museum uses names it as a unit of Sharm El Sheikh. Wikidata names two countries for it, Egypt and Saudi Arabia, and records it as a disputed territory from 1906 until 24 June 2017. The museum gives no verdict.",
+      "noteSource": {"id": "source/wikidata", "loc": "Q598889", "url": "https://www.wikidata.org/wiki/Q598889", "at": "2026-12-24"}
+    },
+    "EG350509": {
+      "what": "Sanafir Island (Geziret Sanafir in the administrative list)",
+      "same": "pleiades:290587550",
+      "wikidata": "Q2000838",
+      "kind": "island",
+      "desc": "Island in the Red Sea, east of Tiran Island.",
+      "note": "Two sources of the museum do not agree on the country of this island. The administrative list of Egypt that the museum uses names it as a unit of Sharm El Sheikh. Wikidata describes it as an island in Saudi Arabia. The museum gives no verdict.",
+      "noteSource": {"id": "source/wikidata", "loc": "Q2000838", "url": "https://www.wikidata.org/wiki/Q2000838", "at": "2026-12-24"}
+    }
+  }
+}
