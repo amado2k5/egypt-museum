@@ -1,7 +1,7 @@
 // Tests of the reading of a statement of rule from the stored Wikidata (tools/ingest/lib/rule.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { officeDates, officeStatements, ruleFile, ruleReader, samePerson, withoutBareRepeats, type RuleFile }
+import { describedAsNoKing, officeDates, officeStatements, ruleFile, ruleReader, samePerson, withoutBareRepeats, type RuleFile }
   from '../tools/ingest/lib/rule.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
 
@@ -107,4 +107,11 @@ test('schema/rulers.json: every office has a Wikidata id of its own, and an offi
   for (const o of file.offices) for (const s of o.of ?? []) assert.ok(states.has(s), `${o.id}: ${s} is not a listed jurisdiction`);
   assert.equal(file.about_dates.qualifier, 'P1480');
   assert.ok(file.about_dates.values.length > 0);
+});
+
+test('the office of a pharaoh with no year is not told of a person whom the source describes as somebody else', () => {
+  for (const d of ['Egyptian architect', 'Queen consort of Egypt, c. 1560–1530 BCE', 'Great Royal Wife of the Egyptian pharaoh Amenhotep III', 'ancient Egyptian prince and vizier', 'ancient Egyptian treasurer', 'eldest son of Ramesses II'])
+    assert.equal(describedAsNoKing(d), true, d);
+  for (const d of [undefined, 'Egyptian pharaoh', 'ancient Egyptian prince or king', 'Egyptian Ptolemaic prince, ruler of Cyprus', 'Egyptian high priest of Amun', 'Queen regnant of Cyrenaica and queen of Ptolemaic Egypt', 'ancient Egyptian queen'])
+    assert.equal(describedAsNoKing(d), false, d);
 });

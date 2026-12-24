@@ -14,6 +14,9 @@
     ["place/askalan", "Ascalon", "the last town that the Fatimids held in Syria"],
     ["person/edward-william-lane", "Edward William Lane", "lived in Cairo and described the people of Egypt in An Account of the Manners and Customs of the Modern Egyptians"],
     ["person/yaqut-al-hamawi", "Yaqut al-Hamawi", "the geographer whose Mu'jam al-Buldan describes the towns of Egypt; he came to Egypt in 1227 (event/yaqut-egypt-624)"],
-    ["person/abd-al-latif-al-baghdadi", "Muwaffaq al-Din Abd al-Latif al-Baghdadi", "the physician who taught in Cairo and wrote an eyewitness account of Egypt and of the famine of 1200 to 1202"]
+    ["person/abd-al-latif-al-baghdadi", "Muwaffaq al-Din Abd al-Latif al-Baghdadi", "the physician who taught in Cairo and wrote an eyewitness account of Egypt and of the famine of 1200 to 1202"],
+    ["person/yusuf", "Yusuf (Joseph)", "the prophet whom the Qur'an brings to Egypt and sets over its storehouses"],
+    ["person/yaqub", "Ya'qub (Jacob)", "the prophet who came to Egypt with his family to Yusuf"],
+    ["person/harun", "Harun (Aaron)", "the prophet who went to Pharaoh with his brother Musa"]
   ]
 }

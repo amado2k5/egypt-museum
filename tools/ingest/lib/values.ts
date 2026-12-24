@@ -12,6 +12,12 @@ export type Values = Record<ValueKind, Lists>;
 export const VALUE_KINDS: ValueKind[] = ['occupation', 'office', 'title'];
 export const isValueKind = (k: string): k is ValueKind => (VALUE_KINDS as string[]).includes(k);
 
+/**
+ * A genre says what form a work has: a comedy, a novel, a tale. "LGBTQ-related film" and "pornographic film" say what the work
+ * shows, or judge it, and the source gives no reason. They are not printed as the genre of a film or of a person.
+ */
+export const isNoGenre = (value: string): boolean => /^(?:LGBTQ?|gay|lesbian|transgender|erotic)\b|\bpornograph/i.test(value);
+
 export function valuesFile(): Values {
   return JSON.parse(readFileSync(join(ROOT, 'schema', 'values.json'), 'utf8')) as Values;
 }

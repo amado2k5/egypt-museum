@@ -175,7 +175,7 @@
   {"fr": ["Puits de Joseph"], "to": ["monument/bir-yusuf-cairo"], "why": "Joseph's Well, Bir Yusuf, in the Citadel."},
   {"fr": ["Mosquée de Soultân Qalâoun"], "to": ["monument/al-nasir-muhammad-mosque"], "why": "The mosque of the Citadel that bears the name of Qalawun in 1809 is that of his son, al-Nasir Muhammad ibn Qalawun."},
   {"fr": ["el Roumeyleh"], "to": [], "why": "The square below the Citadel has no record that is certain."},
-  {"fr": ["Birket el-Hâggy"], "to": ["place/birkat-al-hajj"], "why": "The French spelling and the record are one name."},
+  {"fr": ["Birket el-Hâggy"], "to": ["place/birket-el-haj"], "why": "The French spelling and the record are one name."},
   {"fr": ["Beysous"], "to": [], "why": "The place is not certain."},
   {"fr": ["Chybyn"], "to": [], "why": "Several places are called Shibin; the title does not say which."},
   {"fr": ["Belbeys", "Belbéïs"], "to": ["place/bilbeis"], "why": "The French spelling and the record are one name."},

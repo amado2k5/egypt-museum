@@ -130,7 +130,7 @@ Here a wide plain has the river on one side and cliffs on the other three. {cite
 
 ## Beni Hasan
 
-:: place place/bani-hassan-el-shrouq
+:: place place/beni-hasan
 :: picture media/wellcome-xymhqxpe
 :: see monument/tomb-of-khnumhotep-ii
 
