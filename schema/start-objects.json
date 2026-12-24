@@ -2,7 +2,7 @@
   "about": "The objects that the hall \"Collection\" shows first: chosen by hand (Claude Opus 5.6, December 2026), five ages, each in the order of time. Most of them have a picture in the public domain; the few without one are too well known to leave out. Three quarters come from after the pharaohs, as the museum gives every period its full weight. The build stops on an object that is not there. Read by site/templates/start.ts; decision D310.",
   "pharaonic": ["object/met-544067", "object/narmer-palette", "object/met-543882", "object/met-543937", "object/met-544227", "object/met-544214", "object/met-544232", "object/rhind-mathematical-papyrus", "object/met-544450", "object/bust-of-queen-nefertiti", "object/mask-of-tutankhamun", "object/met-548344"],
   "greek-roman": ["object/met-544118", "object/rosetta-stone", "object/met-551786", "object/met-547802", "object/cleveland-145925", "object/met-547951", "object/met-547376", "object/met-466645"],
-  "coptic": ["object/met-473395", "object/cleveland-130419", "object/met-444327", "object/met-448226", "object/met-443619", "object/met-475416", "object/met-447106"],
+  "coptic": ["object/met-473395", "object/met-473402", "object/met-444327", "object/met-448226", "object/met-443619", "object/met-475416", "object/met-447106"],
   "islamic": ["object/met-326230", "object/cleveland-151072", "object/met-449211", "object/cleveland-113157", "object/met-448558", "object/met-451717", "object/met-446191", "object/met-449014", "object/met-450409", "object/met-447006", "object/met-444812", "object/met-444565", "object/met-702966", "object/met-447510", "object/met-452309"],
   "modern": ["object/met-941902", "object/met-266121", "object/met-260896", "object/met-456947", "object/kiswa", "object/cleveland-147672"]
 }
