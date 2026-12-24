@@ -52,8 +52,11 @@ export function thumb(store: Store, r: R, width = 400): Raw | '' {
   return h`<img class="thumb" src="/media/${m.file.base}-${w}.${m.file.fmt}" width="${w}" height="${Math.round(w * ratio)}" alt="" loading="lazy" decoding="async">`;
 }
 
-/** The facts that hold the number that a museum gives to an object. */
-const NUMBER_FACTS = ['accession number', 'inventory number'];
+/**
+ * The facts that hold the number that a museum gives to one object. The "accession lot" of the Smithsonian is not
+ * among them: it is the number of a gift or a purchase, and hundreds of objects share it.
+ */
+const NUMBER_FACTS = ['accession number', 'inventory number', 'USNM number', 'ID number'];
 
 /** The number that the museum gave to an object, when the record has one. */
 export function museumNumber(r: Pick<R, 'id' | 'facts'>): string | undefined {

@@ -34,14 +34,33 @@ export function norm(text) {
 
 const AR_ARTICLE = /^ال(?=..)/u;
 
+// Where letters meet digits a word is cut: "E6043" is "e" and "6043", "7a" is "7" and "a". An ordinal stays whole.
+const BORDER = /(?<=\p{L})(?=[0-9])|(?<=[0-9])(?=\p{L})/u;
+const ORDINAL = /^[0-9]+(?:st|nd|rd|th)$/;
+
+/**
+ * The words of a plain text. Visitors write the number of an object in more than one way: "6043" for "E6043",
+ * "9.182.7" for "09.182.7a–c", "A466351" for "A466351-0". So a word is cut between letters and digits, and a
+ * number loses the zeros at its start.
+ */
+function words(text) {
+  const out = [];
+  for (const w of norm(text).split(' ')) {
+    if (!w) continue;
+    for (const part of ORDINAL.test(w) ? [w] : w.split(BORDER)) out.push(part.replace(/^0+(?=[0-9]+$)/, ''));
+  }
+  return out;
+}
+
 /**
  * A name or a query, cut for matching.
  * `kept`: the words that count, without stop words and without the Arabic article; `k`: those words as one.
  * `sq`: the whole text as one word, without a stop word or an article at its start. "Kafr El Sheikh",
  * "Kafr el-Sheikh" and "Kafrelsheikh" give one `sq`; so do "كفر الشيخ" and "كفرالشيخ".
+ * `tail`: a number without the letters before it, as one word: "E.433.1982" gives "4331982". Empty for other texts.
  */
 export function cut(text) {
-  const raw = norm(text).split(' ').filter(Boolean);
+  const raw = words(text);
   const all = raw.map((w) => w.replace(AR_ARTICLE, ''));
   let kept = all.filter((w) => !STOP.has(w));
   // A name that is only stop words ("The") keeps them.
@@ -49,15 +68,16 @@ export function cut(text) {
   let lead = 0;
   while (lead < raw.length - 1 && STOP.has(raw[lead])) lead++;
   const sq = raw.slice(lead).join('').replace(AR_ARTICLE, '');
-  return { kept, sq, k: kept.join('') };
+  const tail = /^[a-z]{1,3}$/.test(raw[lead] ?? '') && /^[0-9]/.test(raw[lead + 1] ?? '') ? raw.slice(lead + 1).join('') : '';
+  return { kept, sq, k: kept.join(''), tail };
 }
 
 const long = (k) => [...k].length >= MIN;
 
-/** The keys that a name is filed under: each word that counts, and the whole name as one word. */
+/** The keys that a name is filed under: each word that counts, the whole name as one word, and the tail of a number. */
 export function keysOf(name) {
   const c = cut(name);
-  return [...new Set([...c.kept, c.sq])].filter(long);
+  return [...new Set([...c.kept, c.sq, c.tail])].filter(long);
 }
 
 const LATIN = /^[a-z0-9]+$/;
@@ -65,10 +85,10 @@ const LATIN = /^[a-z0-9]+$/;
 /**
  * The skeleton of a word in Latin letters: what stays the same across the ways of writing one Arabic name.
  * "mansoura" and "mansurah" give "mnsr"; "sohag" and "suhaj" give "shk"; "qena" and "kina" give "kn".
- * A word in another script has no skeleton.
+ * A word in another script has no skeleton, and neither has a number: "1224" is not another way to write "124".
  */
 export function skeleton(word) {
-  if (!LATIN.test(word)) return '';
+  if (!LATIN.test(word) || !/[a-z]/.test(word)) return '';
   let s = word
     .replace(/kh/g, 'x').replace(/sh|ch/g, 'c').replace(/gh/g, 'G').replace(/dh/g, 'd').replace(/th/g, 't').replace(/ph/g, 'f')
     // One letter for jim and qaf: "Giza" and "Jizah", "Zagazig" and "Zaqaziq", "Qena" and "Kena".
@@ -169,7 +189,7 @@ function prep(file, wordsOf) {
   return p;
 }
 
-const strictWords = (c) => new Set([...c.kept, c.sq]);
+const strictWords = (c) => new Set(c.tail ? [...c.kept, c.sq, c.tail] : [...c.kept, c.sq]);
 const looseWords = (c) => new Set(c.kept.map(skeleton).filter(Boolean));
 
 /**

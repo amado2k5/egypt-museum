@@ -1,7 +1,7 @@
 // The names index of the built site: every record is found by every one of its names, with the same code that
 // the search page runs. A name that only a very common word files ("Muhammad") is found among the best-known.
 // A name that very many objects share ("Amulet") leads to the list of all of them, and the list must hold each
-// of them; every object is also found by the number that its museum gave to it.
+// of them; every object is also found by the number that its museum gave to it, and by the short ways to write it.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { nameGroups, namesOf } from '../../site/lib/search.ts';
@@ -25,6 +25,17 @@ function listed(base: string): Set<string> {
     for (const m of readFileSync(f, 'utf8').matchAll(/<li class="card">(?:<img[^>]*>)?<a href="([^"]+)"/g)) out.add(m[1]);
   }
   return out;
+}
+
+/**
+ * The short ways in which a visitor writes the number of an object: "9.182.7" for "09.182.7a–c", "6043" for
+ * "E6043", "A466351" for "A466351-0". The number itself is not among them.
+ */
+export function typedForms(number: string): string[] {
+  const end = number.replace(/(?<=\d)-0$/, '').replace(/(?<=\d)\s?[a-z](?:\s?[-–,]\s?[a-z])*$/i, '');
+  const zeros = end.replace(/(?<![\p{L}\d])0+(?=\d)/gu, '');
+  const letters = zeros.replace(/^[A-Za-z]{1,3}[.\s]?(?=\d)/, '');
+  return [...new Set([zeros, letters])].filter((f) => f !== number);
 }
 
 export async function searchProblems(): Promise<Problem[]> {
@@ -94,6 +105,13 @@ export async function searchProblems(): Promise<Problem[]> {
           const at = found.at.get(url) ?? -1;
           if (at < 0) problems.push({ file, line: i + 1, message: `${r.id} is not found by its name "${name}"` });
           else if (at >= WITHIN) problems.push({ file, line: i + 1, message: `${r.id} is result ${at + 1} for its own name "${name}"` });
+          if (name !== number) continue;
+          for (const form of typedForms(name)) {
+            const res = await lookup(form, index, load, { loose: false });
+            if (res.short) continue;
+            const n = res.hits.findIndex((h) => h.url === url);
+            if (n < 0 || n >= WITHIN) problems.push({ file, line: i + 1, message: `${r.id} is ${n < 0 ? 'not found' : `result ${n + 1}`} for "${form}", a short way to write its number "${name}"` });
+          }
         }
       }
     }

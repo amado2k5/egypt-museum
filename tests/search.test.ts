@@ -1,7 +1,8 @@
 // The keys of the names index and the lookup of the search page (site/scripts/search-keys.js, site/lib/search.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { nameGroups, namesOf, shards, COMMON_ABOVE, GROUP_ABOVE, SPLIT_ABOVE } from '../site/lib/search.ts';
+import { indexName, nameGroups, namesOf, shards, COMMON_ABOVE, GROUP_ABOVE, NAME_MAX, SPLIT_ABOVE } from '../site/lib/search.ts';
+import { typedForms } from '../tools/check/search.ts';
 import { museumNumber } from '../site/templates/parts.ts';
 import type { R } from '../site/lib/store.ts';
 import { cut, fileOf, keysOf, lookup, norm, score, scoreLoose, shardOf, skeleton, skeletonsOf, type Index, type IndexFile } from '../site/scripts/search-keys.js';
@@ -200,4 +201,41 @@ test('the address of a group whose name is not in plain Latin letters is a stabl
   const url = [...nameGroups(objects).values()][0].url;
   assert.match(url, /^\/collection\/named\/x-[0-9a-f]{12}\/$/);
   assert.equal([...nameGroups(objects).values()][0].url, url);
+});
+
+test('the number of an object is found in the short ways in which visitors write it', async () => {
+  // The numbers are of the Met, of Penn, of the Fitzwilliam and of the National Museum of Natural History.
+  const { find } = build([
+    object(1, 'Shabti', '09.182.7a–c'), object(2, 'Statue', 'E6043'), object(3, 'Jar', 'E.1.1932'),
+    object(4, 'Blade', 'A466351-0', 'USNM number'), object(5, 'Bead', '26.7.1394'),
+  ].map((r) => ({ ...r, url: `/${r.id}/` }) as R));
+  const first = async (q: string) => (await find(q)).hits[0]?.url;
+  for (const q of ['09.182.7a–c', '9.182.7', '09.182.7', '9.182.7a-c', '9 182 7']) assert.equal(await first(q), '/object/t-1/', q);
+  for (const q of ['E6043', 'E 6043', 'e.6043', '6043']) assert.equal(await first(q), '/object/t-2/', q);
+  for (const q of ['E.1.1932', '1.1932', 'E1 1932']) assert.equal(await first(q), '/object/t-3/', q);
+  for (const q of ['A466351-0', 'A466351', '466351']) assert.equal(await first(q), '/object/t-4/', q);
+  assert.equal(await first('26.7.1394'), '/object/t-5/');
+  assert.equal(await first('6044'), undefined);
+  assert.deepEqual(typedForms('09.182.7a–c'), ['9.182.7']);
+  assert.deepEqual(typedForms('E6043'), ['6043']);
+  assert.deepEqual(typedForms('A466351-0'), ['A466351', '466351']);
+  assert.deepEqual(typedForms('26.7.1394'), []);
+  // A number is not another spelling of a number, and an ordinal is one word.
+  assert.deepEqual(skeletonsOf('E6043'), []);
+  assert.deepEqual(cut('18th Dynasty').kept, ['18th', 'dynasty']);
+});
+
+test('the number of a gift that hundreds of objects share is not the number of an object', () => {
+  assert.equal(museumNumber(object(1, 'Blade', '042207', 'accession lot')), undefined);
+});
+
+test('a title of many words is found by its first words', async () => {
+  const title = 'Egypt: a man with a water wheel and two oxen beside the river, with palm trees and the pyramids of Giza behind them in the light of the evening. Coloured lithograph by L. Haghe after D. Roberts, 1846';
+  const short = indexName(title);
+  assert.ok(short.length <= NAME_MAX && title.startsWith(short), short);
+  // The cut is between two words.
+  assert.equal(title[short.length], ' ', short);
+  assert.equal(indexName('Tomb of Nefertari'), 'Tomb of Nefertari');
+  const { find } = build([rec('object/wellcome-x', title), rec('object/b', 'Water wheel')]);
+  assert.equal((await find('Egypt: a man with a water wheel')).hits[0].url, '/object/wellcome-x/');
 });

@@ -19,8 +19,19 @@ export const COMMON_ABOVE = 500;
 export const TOP = 60;
 /** No key is split beyond this many letters. */
 const MAX_DEPTH = 10;
-/** A name longer than this is a sentence, not a name. */
-const NAME_MAX = 120;
+/**
+ * A name longer than this is a sentence: the title of a print or a photograph at the Wellcome Collection can be a
+ * whole description. The index holds its first words, as many whole words as fit.
+ */
+export const NAME_MAX = 120;
+
+/** A name as the index holds it: whole, or the first words of a very long one. */
+export function indexName(name: string): string {
+  if (name.length <= NAME_MAX) return name;
+  const head = name.slice(0, NAME_MAX + 1);
+  const at = head.search(/\s\S*$/);
+  return (at > 0 ? head.slice(0, at) : head.slice(0, NAME_MAX)).replace(/[\s,;:.(–-]+$/, '');
+}
 
 /**
  * More objects than this with one whole name: the name says what kind of thing it is ("Amulet", "Scarab",
@@ -102,8 +113,9 @@ export function namesOf(r: R): string[] {
   const number = museumNumber(r);
   const seen = new Map<string, Set<string>>();
   const out: string[] = [];
-  for (const name of [r.label, ...(r.names ?? []).map((n) => n.t), ...listed, ...(number ? [number] : [])]) {
-    if (!name || name.length > NAME_MAX) continue;
+  for (const full of [r.label, ...(r.names ?? []).map((n) => n.t), ...listed, ...(number ? [number] : [])]) {
+    if (!full) continue;
+    const name = indexName(full);
     const sq = cut(name).sq;
     if (!sq) continue;
     // A spelling that adds no key to a name already kept is the same name for the index: "Kafr Abu Sa'd" after
