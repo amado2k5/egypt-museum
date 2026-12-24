@@ -14,6 +14,7 @@ import { arabicIndex, azIndex, listPages } from './templates/lists.ts';
 import { CLASS_INDEX, GROUP_CAP, groupSlug, recordPage } from './templates/record.ts';
 import { governorateList, hallPages, placeWays } from './templates/halls.ts';
 import { axisPages } from './templates/axes.ts';
+import { calendarPages } from './templates/calendar.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
 import { emitSearch } from './lib/search.ts';
@@ -104,6 +105,8 @@ if (!only) {
   lap('indexes');
   bump('page:axis', axisPages(store, out));
   lap('chapters, reaches and crossings');
+  bump('page:calendar', calendarPages(store, out));
+  lap('calendar');
   bump('page:hall', hallPages(store, out));
   lap('halls and home');
   bump('page:about', aboutPages(store, out));

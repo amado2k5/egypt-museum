@@ -1,13 +1,12 @@
-// The two axes: the pages of the thirty chapters (the Ribbon), of the eleven reaches (the River), of their
-// crossings, and the calendar pages (centuries, years, days).
+// The two axes: the pages of the thirty chapters (the Ribbon), of the eleven reaches (the River) and of their
+// crossings. The calendar pages (centuries, years, days) are in calendar.ts.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
-import { centuryName, centuryOf, year } from '../lib/dates.ts';
 import { h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { accountSection, Notes } from '../lib/prose.ts';
-import { byImportance, byName, byTime, STORY_CLASSES, type R, type Store } from '../lib/store.ts';
+import { byName, byTime, type R, type Store } from '../lib/store.ts';
 import { cards, countHead, crumbs, link } from './parts.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
@@ -162,106 +161,5 @@ ${secs.html}
     });
   });
 
-  pages += calendarPages(store, out);
-  return pages;
-}
-
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const DAYS_IN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-const yearSlug = (y: number) => (y < 0 ? `${-y}-bce` : String(y));
-const centurySlug = (c: number) => (c < 0 ? `${-c}-bce` : String(c));
-
-/** Centuries, years and days. A person appears in the year of birth and the year of death. */
-function calendarPages(store: Store, out: Out): number {
-  let pages = 0;
-  type Entry = { r: R; what: string };
-  const byYear = new Map<number, Entry[]>();
-  const byDay = new Map<string, (Entry & { y: number })[]>();
-  const put = (y: number, e: Entry) => { const l = byYear.get(y); if (l) l.push(e); else byYear.set(y, [e]); };
-  const exact = (d?: R['start']) => d && (d.p === 'year' || d.p === 'month' || d.p === 'day' || d.p === undefined);
-  for (const r of store.byId.values()) {
-    if (!STORY_CLASSES.includes(r.cls) || r.cls === 'place' || r.cls === 'topic' || r.cls === 'deity') continue;
-    const s = r.start;
-    const e = r.end;
-    const words: Record<string, [string, string]> = { person: ['born', 'died'], event: ['', 'ended'], state: ['began', 'ended'],
-      monument: ['built or founded', 'ended'], object: ['made', ''], work: ['', ''], group: ['founded', 'ended'] };
-    const [w1, w2] = words[r.cls] ?? ['', ''];
-    if (s && exact(s)) put(s.y, { r, what: w1 });
-    if (e && exact(e) && r.cls !== 'object' && r.cls !== 'work' && e.y !== s?.y) put(e.y, { r, what: w2 });
-    for (const [d, w] of [[s, w1], [e, w2]] as const) {
-      if (d?.p === 'day' && d.m && d.d) {
-        const k = `${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
-        const l = byDay.get(k);
-        const item = { r, what: w, y: d.y };
-        if (l) l.push(item); else byDay.set(k, [item]);
-      }
-    }
-  }
-  const line = (e: Entry) => h`<li class="card"><a href="${e.r.url}">${e.r.label}</a>${e.what ? h` <span class="meta">${e.what}</span>` : ''}${e.r.desc ? h`<span class="desc">${e.r.desc}</span>` : ''}</li>`;
-  const years = [...byYear.keys()].sort((a, b) => a - b);
-  const centuries = new Map<number, number[]>();
-  for (const y of years) { const c = centuryOf(y); const l = centuries.get(c); if (l) l.push(y); else centuries.set(c, [y]); }
-  const cList = [...centuries.keys()].sort((a, b) => a - b);
-
-  years.forEach((y, i) => {
-    const entries = byYear.get(y)!.sort((a, b) => byImportance(a.r, b.r));
-    const shown = entries.slice(0, 100);
-    const url = `/year/${yearSlug(y)}/`;
-    const c = centuryOf(y);
-    const prev = years[i - 1];
-    const next = years[i + 1];
-    const chapter = store.chapters.find((ch) => y >= ch.start && y < (ch.end ?? 9999) && ch.n > 1)?.id;
-    const body = h`<div class="list-page">${crumbs([['/time/', 'Time'], ['/time/centuries/', 'Centuries'], [`/century/${centurySlug(c)}/`, cap(centuryName(c))]])}
-<header class="list-head"><h1>${year(y)}</h1><p class="list-count">${num(entries.length)} dated records</p></header>
-<ul class="cards">${shown.map(line)}</ul>${entries.length > shown.length ? h`<p class="more">The ${num(shown.length)} most important are shown, of ${num(entries.length)}.</p>` : ''}
-<nav class="compass" aria-label="Four directions"><ul>${prev !== undefined ? h`<li class="go-e"><a rel="prev" data-go="e" href="/year/${yearSlug(prev)}/"><span class="dir">Earlier</span> <span class="to">${year(prev)}</span></a></li>` : ''}${
-      next !== undefined ? h`<li class="go-l"><a rel="next" data-go="l" href="/year/${yearSlug(next)}/"><span class="dir">Later</span> <span class="to">${year(next)}</span></a></li>` : ''}</ul></nav></div>`;
-    out.page(url, page(store, { url, title: year(y), desc: `What the museum records for the year ${year(y)}.`, chapter, hall: 'time', layout: 'p-list' }, body));
-    pages++;
-  });
-
-  cList.forEach((c) => {
-    const ys = centuries.get(c)!;
-    const url = `/century/${centurySlug(c)}/`;
-    const top: R[] = [];
-    for (const y of ys) for (const e of byYear.get(y)!) if ((e.r.imp ?? 3) <= 2 && !top.includes(e.r)) top.push(e.r);
-    top.sort(byTime);
-    const mid = c > 0 ? c * 100 - 50 : c * 100 + 50;
-    const chapter = store.chapters.find((ch) => mid >= ch.start && mid < (ch.end ?? 9999) && ch.n > 1)?.id;
-    const body = h`<div class="list-page">${crumbs([['/time/', 'Time'], ['/time/centuries/', 'Centuries']])}
-<header class="list-head"><h1>The ${centuryName(c)}</h1></header>
-<h2>Years with dated records</h2><ul class="tally years">${ys.map((y) => h`<li><a href="/year/${yearSlug(y)}/">${year(y)}</a> <span class="count">${num(byYear.get(y)!.length)}</span></li>`)}</ul>
-${top.length ? h`<h2>In order of time</h2>${cards(store, top.slice(0, 100))}` : ''}</div>`;
-    out.page(url, page(store, { url, title: `The ${centuryName(c)}`, chapter, hall: 'time', layout: 'p-list' }, body));
-    pages++;
-  });
-  const cBody = h`<div class="list-page">${crumbs([['/time/', 'Time']])}<header class="list-head"><h1>Centuries</h1>
-<p class="lede">Every century in which the museum has a dated record, from the earliest to the present.</p></header>
-<ol class="tally">${cList.map((c) => h`<li><a href="/century/${centurySlug(c)}/">The ${centuryName(c)}</a> <span class="count">${num(centuries.get(c)!.reduce((n, y) => n + byYear.get(y)!.length, 0))}</span></li>`)}</ol></div>`;
-  out.page('/time/centuries/', page(store, { url: '/time/centuries/', title: 'Centuries', hall: 'time', layout: 'p-list' }, cBody));
-  pages++;
-
-  // The 366 days of the calendar.
-  const dayUrl = (m: number, d: number) => `/day/${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}/`;
-  for (let m = 1; m <= 12; m++) {
-    for (let d = 1; d <= DAYS_IN[m - 1]; d++) {
-      const k = `${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-      const entries = (byDay.get(k) ?? []).sort((a, b) => byImportance(a.r, b.r) || a.y - b.y).slice(0, 100).sort((a, b) => a.y - b.y);
-      const url = dayUrl(m, d);
-      const pm = d > 1 ? [m, d - 1] : m > 1 ? [m - 1, DAYS_IN[m - 2]] : [12, 31];
-      const nm = d < DAYS_IN[m - 1] ? [m, d + 1] : m < 12 ? [m + 1, 1] : [1, 1];
-      const body = h`<div class="list-page">${crumbs([['/time/', 'Time'], ['/day/', 'The days of the year']])}
-<header class="list-head"><h1>${d} ${MONTHS[m - 1]} in Egypt's history</h1></header>
-${entries.length ? h`<ul class="cards">${entries.map((e) => h`<li class="card"><span class="meta">${year(e.y)}</span> <a href="${e.r.url}">${e.r.label}</a>${e.what ? h` <span class="meta">${e.what}</span>` : ''}${e.r.desc ? h`<span class="desc">${e.r.desc}</span>` : ''}</li>`)}</ul>` : h`<p>The museum has no record dated to this day yet.</p>`}
-<nav class="compass" aria-label="Four directions"><ul><li class="go-e"><a rel="prev" data-go="e" href="${dayUrl(pm[0], pm[1])}"><span class="dir">The day before</span> <span class="to">${pm[1]} ${MONTHS[pm[0] - 1]}</span></a></li><li class="go-l"><a rel="next" data-go="l" href="${dayUrl(nm[0], nm[1])}"><span class="dir">The day after</span> <span class="to">${nm[1]} ${MONTHS[nm[0] - 1]}</span></a></li></ul></nav></div>`;
-      out.page(url, page(store, { url, title: `${d} ${MONTHS[m - 1]} in Egypt's history`, hall: 'time', layout: 'p-list' }, body));
-      pages++;
-    }
-  }
-  const dBody = h`<div class="list-page" data-today>${crumbs([['/time/', 'Time']])}<header class="list-head"><h1>The days of the year</h1>
-<p class="lede">What happened in Egypt on each day of the calendar: events, births and deaths that the sources date to the day.</p></header>
-${MONTHS.map((name, mi) => h`<h2>${name}</h2><ol class="days">${Array.from({ length: DAYS_IN[mi] }, (_x, di) => h`<li><a href="${dayUrl(mi + 1, di + 1)}">${di + 1}</a></li>`)}</ol>`)}</div>`;
-  out.page('/day/', page(store, { url: '/day/', title: 'The days of the year', hall: 'time', layout: 'p-list' }, dBody));
-  pages++;
   return pages;
 }
