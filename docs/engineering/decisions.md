@@ -106,9 +106,10 @@ optional and is also started by the founder.
 **D23 · Two search tiers: a names index for every record, Pagefind for prose.** See `04`, 8. Set aside: Pagefind
 over everything (index size and build time at 150,000 pages), a search service (runtime server code).
 
-**D24 · The museum draws its own basemap and serves it as PMTiles from R2, shown with Leaflet.** See `04`, 9. To
-be confirmed by a test of tile size and drawing time; if the test fails, the fallback is a static shaded-relief
-image per reach with points drawn in SVG.
+**D24 · The museum draws its own basemap and serves it as PMTiles from R2, shown with Leaflet.** See `04`, 9.
+Confirmed by the test of 23 December 2026 (`07-maps.md`): 30.4 MB and 55.2 MB for zooms 4 to 12, no tile error in
+Chromium, WebKit and Firefox, and a median of 0.24 to 0.30 s to draw a view from a local server. The fallback (a
+static shaded-relief image per reach) was not needed.
 
 **D25 · The graph service uses the Neo4j HTTP Query API with fixed statements.** As islam.museum's does. The load
 order for the Free tier is in `04`, 7e.
