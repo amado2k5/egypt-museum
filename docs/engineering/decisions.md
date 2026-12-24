@@ -1913,6 +1913,13 @@ bare year, month or day of that age. The dates of objects stay as the museums gi
 **D320 · A known day has one year of the Hijra.** For a year alone the page gives both ("563–564 AH"). With a day it gives the one that
 holds it. A day near the new year keeps both, because the calendar is computed and old days are counted in two ways.
 
+**D321 · The Egyptian Muslim Brotherhood is named, neutrally, until the founder rules otherwise.** A reviewer found that the US
+Treasury listed the movement on 13 January 2026. The founder's rule is a block on listed organisations "exactly as in islam.museum's"
+document, and that document says that the Brotherhood in general is not blocked. The founder had the question before the build and answered
+"Keep the rule as it stands; no new ruling". To extend the block would be a new ruling, so the agent does not make it. Until the answer:
+no link to the movement's own media, one page and not two, no membership of a living person (D273). The question stands in
+`18-open-points.md` and is put to the founder before the first deploy.
+
 **D322 · A title before a name is dropped when nothing has the name with it.** "الملك فاروق", "الرئيس السادات" and "President Sadat"
 found nothing, because the records have the bare name. The search asks again without the first word and says so on the page.
 Why: Egyptians write a title before a name. Set aside: titles as stop words of the index. "King Mariout" is a town, and "السيدة زينب" a quarter; their title is part of the name.
