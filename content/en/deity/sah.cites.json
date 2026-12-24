@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.148","hash":"43553c707d5320bc","status":"verified","terms":["Sothis","Sirius"],"hint":["played the leading roles"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n147"},
+{"s":"source/breasted-development-of-religion-and-thought-in-ancient-egypt-1912","loc":"p.152","hash":"6b0fe25cb7a0457e","status":"verified","terms":["Unas"],"missing":["Sah"],"hint":["Appointment as","By Orion, father of gods"],"offset":0,"leaf":"https://archive.org/details/developmentofrel00brea/page/n151"},
+{"s":"source/breasted-development-of-religion-and-thought-in-ancient-egypt-1912","loc":"p.168","hash":"ae96af858615c221","status":"verified","terms":["Orion","Texts"],"hint":["The sky conceived thee together with Orion"],"offset":0,"leaf":"https://archive.org/details/developmentofrel00brea/page/n167"},
+{"s":"source/breasted-development-of-religion-and-thought-in-ancient-egypt-1912","loc":"p.301","hash":"2c026e6829c6129d","status":"verified","terms":["Coffin","Texts","Orion"],"hint":["a fragment of ancient celestial belief"],"offset":0,"leaf":"https://archive.org/details/developmentofrel00brea/page/n300"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.351","hash":"290c169d8151a7e3","status":"verified","terms":["Osiris"],"hint":["whose abode was Sah or Orion"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n350"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.51","hash":"42d51359640300c1","status":"verified","missing":["Sah"],"hint":["the father of the gods"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n50"}
+]}

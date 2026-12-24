@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.391","hash":"d391b432698707e4","status":"verified","terms":["Delta"],"hint":["in the Delta"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n390"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.391","hash":"d7e20d12d0faadbd","status":"verified","hint":["is the head of a gazelle"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n390"},
+{"s":"source/met-open-access","loc":"553738","hash":"df9c12754ab25fa2","status":"unverifiable-by-index"},
+{"s":"source/petrie-the-religion-of-ancient-egypt-1906","loc":"p.78","hash":"f4cd4cfaa926e360","status":"verified","missing":["1906"],"hint":["no statues or temples are known"],"offset":0,"leaf":"https://archive.org/details/religionancient00petr/page/n77"},
+{"s":"source/steindorff-the-religion-of-the-ancient-egyptians-1905","loc":"p.87","hash":"9497540839b0f515","status":"verified","terms":["Syria"],"missing":["Resheph"],"hint":["in closer relation with the neighbouring lands","warlike Reshep"],"offset":0,"leaf":"https://archive.org/details/religionofancien00stei/page/n86"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.176","hash":"c2cf393ee50bfa73","status":"verified","terms":["Cyprus","Carthage"],"hint":["both in Cyprus and in Carthage","are simply borrowed"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n175"}
+]}
