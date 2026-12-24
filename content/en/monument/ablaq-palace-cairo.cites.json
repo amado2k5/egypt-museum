@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1847","hash":"0ac476514f629858","status":"verified","hint":["ألف دينار"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1846"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1847","hash":"4b87e460e17fa4f9","status":"verified","missing":["Sultan","Nasir","Muhammad","Citadel","Cairo","1313","1314"],"hint":["القصر الأبلق"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1846"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1848","hash":"d71028e311283ed9","status":"verified","missing":["Oxen","Nile"],"hint":["بدواليب تديرها الأبقار"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1847"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2085","hash":"4d503816f6f2e1e4","status":"verified","hint":["من يسخره من المقيدين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2084"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.152","hash":"4b87e460e17fa4f9","status":"verified","terms":["Sultan","Nasir","Muhammad","Citadel","Cairo","1313"],"missing":["1314"],"hint":["yellow and black stone"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n151"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.152","hash":"70d92e120061fd21","status":"verified","terms":["Nile","Giza"],"hint":["overlooks the stables of the sultan"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n151"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.152","hash":"cae87d7f1d66687b","status":"verified","terms":["Muhammad","Citadel"],"missing":["Ali"],"hint":["rebuilding of the Citadel"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n151"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.153","hash":"3ab36f06fc913c85","status":"verified","terms":["Coloured"],"hint":["resembling necklaces of precious stones"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n152"}
+]}
