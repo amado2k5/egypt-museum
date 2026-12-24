@@ -22,6 +22,8 @@ docs/engineering/                                  design, architecture, decisio
 docs/making-of/                                    the build journal and the live board
 schema/                                            classes, kinds, predicates, licences, periods, reaches, sources (JSON)
 data/<class>/<source>-<nn>.jsonl                   the graph: one record per line (CC0)
+derived/<name>/…                                   data computed from the records and the harvest by a tool on the Mac
+                                                   (library matches, media pack lists); never edited by hand
 content/en/<class>/<slug>.md                       prose with citations (CC BY-SA 4.0)
 content/en/pages/*.md                              the legal and method pages
 site/                                              the generator: templates, components, styles, scripts, fonts
