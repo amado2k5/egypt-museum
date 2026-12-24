@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.63","hash":"30456046b6a05325","status":"verified","terms":["Akhmim","Naqada"],"missing":["1914","Girga"],"hint":["Akhmim, and Nakadeh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n62"},
+{"s":"source/cnewa-coptic-catholic-church","loc":"","hash":"00287eca6ff827cd","status":"unverifiable-by-index"},
+{"s":"source/cnewa-coptic-catholic-church","loc":"","hash":"17bcf87ea0e7d4e4","status":"unverifiable-by-index"},
+{"s":"source/cnewa-coptic-catholic-church","loc":"","hash":"200706d140e3598f","status":"unverifiable-by-index"},
+{"s":"source/cnewa-coptic-catholic-church","loc":"","hash":"4633719f7aeb0df9","status":"unverifiable-by-index"},
+{"s":"source/cnewa-coptic-catholic-church","loc":"","hash":"54977fc603102f06","status":"unverifiable-by-index"},
+{"s":"source/cnewa-coptic-catholic-church","loc":"","hash":"5ad525b41ac85bac","status":"unverifiable-by-index"},
+{"s":"source/cnewa-coptic-catholic-church","loc":"","hash":"a22be51a091381e6","status":"unverifiable-by-index"},
+{"s":"source/cnewa-coptic-catholic-church","loc":"","hash":"a33da8545ea65dda","status":"unverifiable-by-index"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.111","hash":"077abf60c1456a8a","status":"verified","terms":["Rome","Coptic","Church"],"missing":["Orthodox"],"hint":["signatory","union of the Churches"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.111","hash":"4633719f7aeb0df9","status":"verified","terms":["Monastery","Anthony"],"missing":["1440","Saint","Florence"],"hint":["Abbot of the Coptic Monastery of St","long remained in abeyance"],"offset":0},
+{"s":"source/wikidata","loc":"Q49378","hash":"6282086643e414f3","status":"unverifiable-by-index"}
+]}

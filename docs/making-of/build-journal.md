@@ -625,3 +625,27 @@ set closes most of their points; the rest are in work.
   the repository gave 150, and the report itself had other words. A number is now counted again on the day it is written.
 - **Memory that was not memory.** The builds suddenly took eight minutes instead of two. The Mac had moved parts of our disks in
   memory to its swap file. The answer was to run one heavy job at a time.
+
+## 24 December 2026 · Set 27 · The parts of the River, and seven events that were missing
+
+- **The eleven parts of the River.** Each now opens with a picture chosen by hand and an account of its land, its past and what
+  it lives from today. Before, a visitor met only lists.
+- **Seven events that the reviewers missed.** The burning of Fustat, the attacks on Jews in 1945, the assassination of Sadat, Luxor
+  in 1997, Maspero, the two camps of August 2013, and the churches burned on the same day. Each count of the dead says who
+  counted. The state's reasons and the critics' words stand side by side, and no armed organisation is named.
+- **Two witnesses for November 1945.** The page rested on one entry of an open wiki. We found the telegram that the American
+  legation in Cairo sent on 3 November, and a news report of 4 November, and wrote the page again from them.
+- **Names that our own texts cite.** Herodotus, Strabo, Euclid, Archimedes, Lane, Belzoni, Amelia Edwards and four more had no page
+  of their own, although other pages quote them all the time.
+- **Open points in one place.** `docs/engineering/18-open-points.md` says what is doubtful, what is missing, and what only the
+  founder can decide.
+
+**What went wrong, and what it taught.**
+
+- **A check that read a moving page.** The accessibility check failed in GitHub and passed here. A slide show was still dividing
+  its slides while the check read them. The page now says when it is at rest. The search for the cause found a fault for
+  visitors too: on a phone, the show jumped back to the top of a slide when the address bar came or went.
+- **"By 1982 all of it was returned."** So one text said of Sinai, and so says the book that it cites. Taba came back only after judges
+  had decided, and another page of our own museum knew it. A page is now read against its neighbours, not only against its source.
+- **A file that was not ours.** A helper's stray command emptied a file in the Mac's shared temporary folder. It could not be
+  restored. The helper said so at once, and the founder was told. Helpers now write only inside their own work folder.

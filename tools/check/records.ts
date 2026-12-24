@@ -83,6 +83,18 @@ export function listedProblems(listed: Listed[], people: Map<string, Pick<Rec, '
   return out;
 }
 
+/**
+ * A person whose own label or line says that they are a prophet or a Companion must carry the flag `no-depiction`. The
+ * flag comes from statements of the sources, and a change of the ingest once dropped such a statement and the flag
+ * with it. A priest of Egypt was called a prophet too ("Second Prophet of Amun"); he is not meant. Pure.
+ */
+export function unflaggedProphet(rec: Pick<Rec, 'id' | 'label' | 'desc' | 'flags'>): string | undefined {
+  if (rec.flags?.includes('no-depiction')) return undefined;
+  const says = `${rec.label}. ${rec.desc ?? ''}`;
+  const holy = /(?:^|\. )(?:Islamic |Biblical |Hebrew |Quranic |Qur'anic )?prophets?(?: and| in| of (?:Islam|God|Israel)|,|\.|$)|\bcompanion of (?:the prophet|muhammad)\b|\b(?:biblical|quranic|qur'anic) (?:figure|character|patriarch|matriarch)\b/i;
+  return holy.test(says) ? `${rec.id}: "${rec.label}" is described as a prophet, a Companion or a figure of scripture and does not carry the flag no-depiction (schema/no-depiction.json)` : undefined;
+}
+
 export const schemaCheck: Check = {
   name: 'schema',
   about: 'every record has the shape of the schema; kinds, predicates, licences and flags come from the lists; edges resolve',
@@ -143,6 +155,7 @@ export const schemaCheck: Check = {
       if (cls === 'place') for (const p of villageProblems(rec, units, ids)) bad(`${rec.id}: ${p}`);
       if (rec.own !== undefined && rec.own !== 'im') bad(`${rec.id}: own may only be "im"`);
       for (const message of flagProblems(rec, cls, flags)) bad(message);
+      if (cls === 'person') { const holy = unflaggedProphet(rec); if (holy) bad(holy); }
       if (listedIds.has(rec.id)) listedPeople.set(rec.id, { label: rec.label, ext: rec.ext, flags: rec.flags });
     });
     for (const message of listedProblems(listed, listedPeople)) problems.push({ file: 'schema/no-depiction.json', message });

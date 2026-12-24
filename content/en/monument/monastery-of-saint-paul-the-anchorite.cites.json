@@ -3,6 +3,6 @@
 {"s":"source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895","loc":"p.196","hash":"a46ccb36fefa8355","status":"verified","terms":["Saint","Anthony"],"missing":["Ages"],"hint":["deacons come"],"offset":0,"leaf":"https://archive.org/details/churchesmonaster00abusuoft/page/n195"},
 {"s":"source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895","loc":"p.197","hash":"a46ccb36fefa8355","status":"verified","terms":["Ages","Anthony"],"missing":["Saint"],"hint":["by turns"],"offset":0,"leaf":"https://archive.org/details/churchesmonaster00abusuoft/page/n196"},
 {"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.375","hash":"d9cf1c4269fe60c4","status":"verified","missing":["1884"],"hint":["scarcely ever been visited"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n374"},
-{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.375","hash":"f03b0fce2c2e38eb","status":"verified","terms":["Paul"],"missing":["Red","Sea","Thebes"],"hint":["not the apostle"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n374"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.375","hash":"f03b0fce2c2e38eb","status":"verified","missing":["Red","Sea","Paul","Thebes"],"hint":["apostle, but the friend"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n374"},
 {"s":"source/wikidata","loc":"Q488773","hash":"f03b0fce2c2e38eb","status":"unverifiable-by-index"}
 ]}
