@@ -107,7 +107,9 @@ export function quranRef(locator: string): { loc: string; url: string } {
 
 function withCites(html: string, notes: Notes, leaves?: Leaves): string {
   return html.replace(CITE, (_m, slug: string, loc?: string) => {
-    const locator = loc?.replace(/"[^"]*"/g, '').trim();
+    // The words in quotation marks are a hint for the citation checker, not a part of the locator. In prose the
+    // markers arrive after Markdown has escaped the text, so a quotation mark is `&quot;` there.
+    const locator = loc?.replace(/(?:"|&quot;).*?(?:"|&quot;)/g, '').trim();
     if (slug === 'quran') return notes.mark({ id: 'source/quran', ...quranRef(locator ?? '') }).s;
     const leaf = leaves?.get(`source/${slug}|${locator ?? ''}`);
     // Only a marker of prose is reworded: the locator of a record can be a printed page, and stays as it is.

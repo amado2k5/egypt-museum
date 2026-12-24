@@ -218,7 +218,11 @@ function build(k: Kept, id: string): Rec {
   const inv = first<string>(e, 'P217');
   if (typeof inv === 'string') facts.push({ k: 'inventory number', v: inv, s: 0 });
   const site = first<string>(e, 'P856');
-  if (typeof site === 'string' && /^https?:\/\//.test(site)) facts.push({ k: 'website', v: site, s: 0 });
+  // An address that holds an HTML entity or a space was pasted from a page, and does not lead anywhere: left out.
+  if (typeof site === 'string' && /^https?:\/\//.test(site)) {
+    if (/&(?:amp|quot|lt|gt|#\d+);|\s/.test(site)) bump('website: a broken address, left out');
+    else facts.push({ k: 'website', v: site, s: 0 });
+  }
   if (floruit) facts.push({ k: 'active', v: `${floruit[0]?.y ?? ''}/${floruit[1]?.y ?? ''}`, s: 0 });
 
   // Time: the chapter. A dynasty takes it from its number; other records from their dates or their period words.

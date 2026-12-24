@@ -38,6 +38,17 @@ test('prose moves headings down and refuses a first-level heading', () => {
   assert.doesNotMatch(prose('<script>alert(1)</script>', notes).s, /<script>/);
 });
 
+test('the hint of a marker is for the checker: it is not a part of the locator, and the link to the page stays', () => {
+  const notes = new Notes();
+  const leaves = new Map([['source/book-a|v.2 p.64', 'https://archive.example/book-a/page/n63']]);
+  const out = prose('A fact. {cite:book-a v.2 p.64 "three months|twenty thousand"} More. {cite:book-a p.9 "one word"}', notes, 0, leaves).s;
+  assert.doesNotMatch(out, /quot|three months|one word/);
+  assert.deepEqual(notes.list, [
+    { id: 'source/book-a', loc: 'volume 2, page 64 of the scan', url: 'https://archive.example/book-a/page/n63' },
+    { id: 'source/book-a', loc: 'page 9 of the scan' },
+  ]);
+});
+
 test('a missing interface string stops the build', () => {
   assert.equal(t('site.skip'), 'Skip to content');
   assert.throws(() => t('no.such.key'));
@@ -56,6 +67,7 @@ const GOOD = `<!doctype html>
 
 test('the page check accepts a good page and names each defect of a bad one', () => {
   assert.deepEqual(pageProblems('x/index.html', GOOD, 'https://e.example'), []);
+  assert.match(pageProblems('x/index.html', GOOD.replace('</main>', '<p>p.9 &amp;quot;a hint&amp;quot;</p></main>'), 'https://e.example').join('; '), /escaped twice/);
   const bad = (change: (s: string) => string) => pageProblems('x/index.html', change(GOOD), 'https://e.example').join('; ');
   assert.match(bad((s) => s.replace('<h2 id="a">A</h2>', '')), /heading order/);
   assert.match(bad((s) => s.replace('<h1>X</h1>', '<h1>X</h1><h1>Y</h1>')), /2 <h1>/);
