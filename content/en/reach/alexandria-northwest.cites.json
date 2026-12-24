@@ -1,0 +1,15 @@
+{"v":1,"cites":[
+{"s":"source/atlas-egypt-2023-alexandria","loc":"","hash":"d81ad75440485cd9","status":"unverifiable-by-index"},
+{"s":"source/atlas-egypt-2023-alexandria","loc":"","hash":"da5fd9f9a9973e16","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.209","hash":"584a90441d5d0c70","status":"verified","terms":["Delta","Lake"],"missing":["Mariout"],"hint":["narrow sandy strip","Lake Mareotis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n208"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.210","hash":"f39f5e53732b04fb","status":"verified","terms":["Alexander","Alexandria","331","Nile"],"hint":["Rhakotis","Nile mud"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n209"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.230","hash":"bbc384531261073a","status":"verified","terms":["Christian","Saint","Menas"],"missing":["Mena"],"hint":["clay flasks"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n229"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.404","hash":"de3b0e3b200e6ef3","status":"verified","terms":["Marsa","Matrouh"],"hint":["one good haven"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n403"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.152","hash":"10126f71ac4f03ec","status":"verified","terms":["Africa","1798","10,000","1846","164,000"],"hint":["barely 10,000","164,000"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.156","hash":"c94cbc7f47b7c31b","status":"verified","missing":["Farther","Dabaa"],"hint":["summer tourist town"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"06b1f6c5177ab9fd","status":"verified","terms":["1942","Alamein"],"hint":["Eighth Army","October 1942"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/eia-egypt-2024","loc":"","hash":"c94cbc7f47b7c31b","status":"unverifiable-by-index"},
+{"s":"source/eia-egypt-2024","loc":"","hash":"d81ad75440485cd9","status":"unverifiable-by-index"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.150","hash":"c3b4b8d16c7c0a13","status":"verified","terms":["Muslim","Saladin"],"missing":["12"],"hint":["Saladin","madrasa"],"offset":0},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.57","hash":"939d8d039942955d","status":"verified","terms":["1326","India","China"],"missing":["Battuta"],"hint":["1326","magnificent port"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n56"}
+]}

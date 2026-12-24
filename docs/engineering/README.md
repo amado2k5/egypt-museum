@@ -22,6 +22,7 @@ can continue without asking.
 | `14-calendar.md` | The calendar of the Time hall: the pages of the centuries, years and days, the rules that put a record on a page, the rulers in order and their gaps, Today and Surprise me, the numbers, the defects that the calendar makes visible |
 | `16-connections.md` | The Connections explorer: the two views, the address as the state, what the script asks, a way that means something, no script and no service, the local stand-in service |
 | `17-plates.md` | The plates of the Description de l'Égypte and the gallery of early pictures: the hand-written tables, what a plate shows, what "early" means, the pages, the numbers, the limits |
+| `18-open-points.md` | What is doubtful, missing or not yet proved, and the questions for the founder |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson per file. Read the folder again after every compaction |
 | `research/` | Dated notes: the data inventory and other measurements |
