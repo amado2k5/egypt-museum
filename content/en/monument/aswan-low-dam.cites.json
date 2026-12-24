@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.645","hash":"b44bae131d1c7293","status":"verified","terms":["Philae"],"hint":["Phil"],"offset":1,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n645"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.651","hash":"3e487fd48475919e","status":"verified","missing":["1907","1912","300"],"hint":["raised about","185"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n650"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.651","hash":"613de2e80cd125f5","status":"verified","hint":["180 sluice gates","end of November"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n650"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.651","hash":"7606c0e164d985f0","status":"verified","hint":["granite blocks","2160 yds"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n650"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.651","hash":"b3dddeaab3a34f68","status":"verified","terms":["1902"],"hint":["500,000 acres"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n650"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.652","hash":"160ff0e99ad46f8c","status":"verified","terms":["520,000"],"missing":["Nubians"],"hint":["520,000","villages"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n651"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.652","hash":"5bcc8850151d155f","status":"verified","terms":["1902","Khedive"],"missing":["10","Abbas","Hilmi","British"],"hint":["1902","Khedive"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n651"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.652","hash":"7eb61a9418a14c83","status":"verified","terms":["William","Willcocks","Ministry","Public","English"],"hint":["Willcocks","contractors"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n651"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.141","hash":"e3aebb8528a2e120","status":"verified","terms":["1971","High","Dam"],"hint":["completed in 1971"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.240","hash":"8ca70dd5ca839f0c","status":"verified","terms":["Farmers"],"hint":["double and even triple crop"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

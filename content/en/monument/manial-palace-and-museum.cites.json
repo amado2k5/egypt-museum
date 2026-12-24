@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/frus-1943cairotehran","loc":"p.345","hash":"d3b19d096ee6dfa5","status":"verified","terms":["24","Roosevelt","Cairo"],"missing":["American","Franklin"],"hint":["heir apparent","November 24"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/nujum-zahira","loc":"v.6 p.174","hash":"a26639f5620f10b1","status":"verified","terms":["20"],"hint":["الروضة","للزراعة","والقصور"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/wikidata","loc":"Q2586045","hash":"1c8ebf32c0e194d7","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q3774203","hash":"145ad988a4a563a8","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q3774203","hash":"9708bbd066ffe909","status":"unverifiable-by-index"}
+]}
