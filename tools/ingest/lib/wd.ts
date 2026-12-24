@@ -20,7 +20,7 @@ type Words = Record<string, { value: string } | undefined>;
  */
 export function labelsOf(labels: Words | undefined, enwiki: string | undefined): { en?: string; ar?: string } {
   const latin = [labels?.en?.value, labels?.mul?.value, enwiki?.replace(/ \([^()]*\)$/, '')].find((x) => x && !isArabicText(x));
-  const arabic = [labels?.ar?.value, labels?.mul?.value, labels?.en?.value].find((x) => x && isArabicText(x));
+  const arabic = [labels?.ar?.value, labels?.mul?.value, labels?.en?.value].find((x) => x && isArabicText(x) && !/[A-Za-z]/.test(x));
   return { en: latin ?? labels?.en?.value, ar: labels?.ar?.value ?? arabic };
 }
 

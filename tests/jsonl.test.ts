@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { recordLine, tidy, tidyText } from '../tools/ingest/lib/jsonl.ts';
+import { recordLine, tidy, tidyText, oneRowPerSource } from '../tools/ingest/lib/jsonl.ts';
 import { isSlug, slugify } from '../tools/ingest/lib/slug.ts';
 
 test('tidy removes direction controls and stray spaces and keeps line ends', () => {
@@ -45,4 +45,20 @@ test('a record keeps a file name exactly, and tidies its label', () => {
   const rec = JSON.parse(line);
   assert.equal(rec.label, 'Abdul');
   assert.equal(rec.x.p18, '\u25cc\u0650Abdul.jpg');
+});
+
+test('two equal rows of a source become one, and every number still points to its source', () => {
+  const a = { id: 'source/wikidata', loc: 'Q1' }, b = { id: 'source/breasted', loc: 'p. 5' }, c = { id: 'source/ebers', loc: 'p. 7' };
+  const rec = { id: 'monument/x', names: [{ t: 'X', lang: 'en', s: 2 }], start: { y: 5, s: 3 }, rel: [['part_of', 'place/y', { s: 1 }], ['part_of', 'place/z', { s: 3 }]], src: [a, b, a, c] };
+  oneRowPerSource(rec);
+  assert.deepEqual(rec.src, [a, b, c]);
+  assert.equal(rec.names[0]!.s, 0);
+  assert.equal(rec.start.s, 2);
+  assert.deepEqual(rec.rel.map((e) => (e[2] as { s: number }).s), [1, 2]);
+});
+
+test('the note of a source with an address has no full stop at its end: the page writes one', () => {
+  const src = [{ id: 'source/wikidata', url: 'https://www.wikidata.org/wiki/Q1', note: 'The first. The second.' }, { id: 'source/wikidata', note: 'No address.' }];
+  const rec = JSON.parse(recordLine({ id: 'place/x', kind: 'village', label: 'X', src, prov: { by: 'test', v: 1 } } as never));
+  assert.deepEqual(rec.src.map((s: { note: string }) => s.note), ['The first. The second', 'No address.']);
 });
