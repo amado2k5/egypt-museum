@@ -68,6 +68,8 @@ function samplePages(): string[] {
     '/places/to-see/', '/place/luxor-governorate/to-see/',
     // The search page with results that the script wrote: Latin, Arabic, and a common word with the filter.
     '/search/?q=kafr+el', '/search/?q=%D9%83%D9%81%D8%B1+%D8%A7%D8%A8%D9%88', '/search/?q=cairo',
+    // A title before a name ("King Farouk" in Arabic), which the page drops and says so; and a subject asked for in Arabic.
+    '/search/?q=%D8%A7%D9%84%D9%85%D9%84%D9%83+%D9%81%D8%A7%D8%B1%D9%88%D9%82', '/search/?q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86',
     // A name that thousands of objects share (the answer is the list of them), and a museum number.
     '/search/?q=amulet', '/search/?q=26.7.1394',
     // The atlas: the first view, and a close view of the Delta with its villages.
@@ -106,6 +108,8 @@ function samplePages(): string[] {
   for (const u of ['/object/met-543866/', '/object/si-chndm-1902-1-14/', '/object/wellcome-bvfrue4z/', '/object/met-547696/', '/object/met-543952/']) if (urls.includes(u)) pages.push(u);
   first(/^\/places\/arabic\/$/);
   first(/^\/places\/arabic\/\d+\/$/);
+  // A subject with its exhibit at the head, and a reach in a chapter of which no record is dated.
+  for (const u of ['/topic/islam-in-egypt/', '/at/eastern-desert-red-sea/old-kingdom/']) if (urls.includes(u)) pages.push(u);
   for (const u of ['/place/giza-governorate/', '/place/markaz-zagazig/', '/place/cairo/', '/place/abd-al-halim/', '/place/tiran-island/',
     // A chapter that opens with a picture, an account that begins with the line under the title, a tomb with its owner.
     '/period/fatimid/', '/person/ibn-khaldun/', '/monument/kv11/', '/story/the-rosetta-stone/show/',
