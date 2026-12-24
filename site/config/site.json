@@ -23,14 +23,6 @@
     "loc": "Budge, A History of Egypt, volume 5, page 145",
     "url": "https://archive.org/details/historyofegyptfr05budg_0/page/n164"
   },
-  "hall_pictures": {
-    "time": "object/met-576278",
-    "collection": "object/met-544227",
-    "people": "object/met-547951",
-    "writing": "object/met-544692",
-    "life": "object/met-545281",
-    "stories": "object/wellcome-res2k98g"
-  },
   "ages": ["object/met-544067", "person/narmer", "monument/great-pyramid-of-giza", "person/hatshepsut", "person/cleopatra", "object/cleveland-145925",
     "monument/saint-catherine-monastery", "monument/masjid-ibn-tulun", "monument/al-azhar", "person/shajar-al-durr", "monument/masjid-sultan-hasan",
     "monument/al-suhaymi-house", "person/muhammad-ali", "event/1919-egyptian-revolution", "person/umm-kulthum", "monument/aswan-dam"],

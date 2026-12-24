@@ -3,6 +3,7 @@ import { h, join, num, raw, type Raw } from '../lib/html.ts';
 import { span } from '../lib/dates.ts';
 import { hasString, t } from '../lib/strings.ts';
 import type { R, Store } from '../lib/store.ts';
+import { openingOf, type Opening } from '../lib/openings.ts';
 import { modelFigure } from './model.ts';
 
 const RTL = new Set(['ar', 'arz', 'he', 'fa', 'ota', 'ur', 'syr']);
@@ -212,7 +213,7 @@ export function originalFile(m: { page?: string; src?: { url?: string }[]; flags
  * is never shown: this is the second test beside `picturesOf` (decision D74 is the model: two tests, so that one
  * forgotten call does not show a picture).
  */
-export function figure(store: Store, mediaId: string, lead = false, of?: Pick<R, 'flags'>): Raw | '' {
+export function figure(store: Store, mediaId: string, lead = false, of?: Pick<R, 'flags'>, words?: { says: string; alt: string }): Raw | '' {
   if (of && neverShown(of)) return '';
   const m = store.byId.get(mediaId);
   if (!m) return '';
@@ -229,11 +230,11 @@ export function figure(store: Store, mediaId: string, lead = false, of?: Pick<R,
   const srcset = f.w.map((w) => `${src(w)} ${w}w`).join(', ');
   const mid = f.w.find((w) => w >= 960) ?? largest;
   const lic = captionLicence(m, store.schema.licences);
-  const img = h`<img src="${src(mid)}" srcset="${srcset}" sizes="(min-width: 60em) 46rem, 100vw" width="${mid}" height="${Math.round(mid * ratio)}" alt="${m.desc ?? m.label}"${lead ? raw(' fetchpriority="high"') : raw(' loading="lazy"')} decoding="async">`;
+  const img = h`<img src="${src(mid)}" srcset="${srcset}" sizes="(min-width: 60em) 46rem, 100vw" width="${mid}" height="${Math.round(mid * ratio)}" alt="${words?.alt ?? m.desc ?? m.label}"${lead ? raw(' fetchpriority="high"') : raw(' loading="lazy"')} decoding="async">`;
   // The caption links to the page of the holder and gives the address of the original picture file where the
   // record has one. A veiled picture gets no direct address: the link would pass by the notice.
   const original = originalFile(m);
-  const caption = h`<figcaption><span class="cap">${m.label}</span> <span class="credit">${t('fig.credit')}: ${m.credit ?? ''}. ${t('fig.licence')}: ${
+  const caption = h`<figcaption><span class="cap">${words?.says ?? m.label}</span> <span class="credit">${t('fig.credit')}: ${m.credit ?? ''}. ${t('fig.licence')}: ${
     lic?.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : lic?.label ?? ''}.${
     m.page ? h` <a href="${m.page}" rel="external">${t('fig.original')}</a>.` : ''}${
     original ? h` <a href="${original}" rel="external">${t('fig.file')}</a>.` : ''}</span></figcaption>`;
@@ -247,4 +248,12 @@ export function figure(store: Store, mediaId: string, lead = false, of?: Pick<R,
   const still = h`<a href="${src(largest)}">${img}</a>`;
   if (m.kind === 'model' && m.play) return modelFigure(m, still, caption, lead);
   return h`<figure class="fig${lead ? ' lead' : ''}">${still}${caption}</figure>`;
+}
+
+/** The large picture at the head of a chapter or a hall, with the way to the whole record. */
+export function openingFigure(store: Store, o: Opening | undefined): { html: Raw; tall: boolean } | undefined {
+  const x = openingOf(store, o);
+  const pic = x && figure(store, x.media.id, true, x.of, x);
+  if (!x || !pic) return undefined;
+  return { html: h`${pic}<p class="hall-of">${t('hall.pic')} <a href="${x.of.url}">${x.of.label}</a></p>`, tall: x.tall };
 }

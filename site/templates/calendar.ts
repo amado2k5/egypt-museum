@@ -18,9 +18,11 @@ import { byImportance, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { inOrder, namedBefore, rulerRules, type Place } from '../lib/succession.ts';
 import { cards, countHead, crumbs, kindLabel, pager, PER_PAGE, thumb } from './parts.ts';
+import { TIME_CSS } from './axes.ts';
 import { chapterYears, page } from './shell.ts';
 
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** A capital at the start of a line. "c." before a year stays small. */
+const cap = (s: string) => (s.startsWith('c. ') ? s : s.charAt(0).toUpperCase() + s.slice(1));
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 /** The most records of one group on a century page, a year page and a day page. */
 const CENTURY_CAP = 24;
@@ -325,6 +327,23 @@ export function rulersOf(store: Store): { got: ReturnType<typeof rulersByChapter
   return { got, reigns, rules };
 }
 
+/**
+ * The years of a chapter as one line: a block for each rule, a low line for the years with no ruler in the records.
+ * It is a drawing of the list below it, so a screen reader does not hear it.
+ */
+function reignLine(c: ReturnType<typeof rulersByChapter>['chapters'][number], ch: { start: number; end: number | null }): Raw | '' {
+  const spans = c.rows.flatMap((r) => { const y = r.reign ? ruleYears(r.reign) : undefined; return y ? [y] : []; });
+  if (!spans.length) return '';
+  const a = Math.max(ch.start, Math.min(...spans.map((y) => y[0])) - 400);
+  const b = ch.end ?? Math.max(...spans.map((y) => y[1]));
+  if (b <= a) return '';
+  const at = (y: number) => Math.round(((Math.min(b, Math.max(a, y)) - a) / (b - a)) * 1000);
+  // Each block is a thick line from the first year to the last. A small space keeps two rules apart.
+  const line = (list: [number, number][]) => [...new Set(list.map(([p, q]) => `M${at(p)} 6h${Math.max(3, at(q) - at(p) - 2)}`))].join('');
+  const gaps = c.gaps.map((g) => [g[0], g[1]] as [number, number]);
+  return h`<svg class="reign-line" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><path class="r" d="${line(spans as [number, number][])}"/>${gaps.length ? h`<path class="g" d="${line(gaps)}"/>` : ''}</svg>`;
+}
+
 function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps: number } {
   const { got, rules } = rulersOf(store);
   const country = String(store.site.country?.name ?? '');
@@ -335,7 +354,7 @@ function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps
     const life = whenWords(p);
     // A date of rule that the source gives to the decade, the century or the millennium is no year: it is said in words.
     const coarse = reignWords(x);
-    return h`<li><span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x, !inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc && (saysMore(p.desc) || (!x.house && /dynasty/i.test(p.desc))) ? h`<span class="desc">${p.desc}</span>` : ''}</span></li>`;
+    return h`<li><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x, !inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc && (saysMore(p.desc) || (!x.house && /dynasty/i.test(p.desc))) ? h`<span class="desc">${p.desc}</span>` : ''}</li>`;
   };
   // The name of a house is a link in its first row of a chapter: the page is long, and the rows after it say the same.
   const datedRow = (x: Reign, linkHouse = true) => {
@@ -366,19 +385,27 @@ function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps
       const s = house ? store.byId.get(house) : undefined;
       return h`<h4>${s ? h`<a href="${s.url}">${s.label}</a>` : t('cal.rulers.nohouse')}</h4><ul class="reigns undated">${list.map((x) => undatedRow(x, true))}</ul>`;
     })}` : '';
-    return h`<section data-c="${slug}" aria-labelledby="c-${slug}"><h2 id="c-${slug}"><span class="n">${ch.n}</span> <a href="/${ch.id}/">${ch.label}</a> <span class="y">${cap(chapterYears(ch))}</span></h2>${
-      !c.rows.length && !c.undated.length ? h`<p class="none">${t('cal.rulers.none')}</p>` : h`${dated}${undated}`}</section>`;
+    const people = c.rows.filter((r) => r.reign).map((r) => r.reign!);
+    const all = new Set([...people, ...c.undated.flatMap(([, l]) => l)].map((x) => x.person));
+    const named = people.length ? people : c.undated.flatMap(([, l]) => l);
+    const from = named[0] && person(named[0]).label;
+    const to = named.length > 1 ? person(named.at(-1)!).label : undefined;
+    const says = !from ? t('cal.rulers.none') : `${to && to !== from ? t('cal.rulers.from', from, to) : from}${c.gaps.length ? ` · ${c.gaps.length === 1 ? t('cal.rulers.gap.one') : t('cal.rulers.gap.many', num(c.gaps.length))}` : ''}`;
+    // Each chapter is folded: its line says who it holds, and the lines together are the menu of the page.
+    return h`<details class="reign-ch" data-c="${slug}"><summary><span class="n">${ch.n}</span> <h2 id="c-${slug}">${ch.label}</h2> <span class="y">${cap(chapterYears(ch))}</span> <span class="count">${
+      all.size === 1 ? t('cal.rulers.one') : t('cal.rulers.many', num(all.size))}</span> <span class="says">${says}</span>${reignLine(c, ch)}</summary>
+<div class="reign-in"><p class="to-ch"><a href="/${ch.id}/">${t('cal.rulers.read', ch.label)}</a></p>${dated}${undated}</div></details>`;
   });
-  const lost = got.unplaced.length ? h`<section aria-labelledby="c-none"><h2 id="c-none">${t('cal.rulers.unplaced')}</h2><ul class="reigns">${got.unplaced.map((x) => (ruleYears(x) ? datedRow(x) : undatedRow(x)))}</ul></section>` : '';
+  const lost = got.unplaced.length ? h`<details class="reign-ch"><summary><h2 id="c-none">${t('cal.rulers.unplaced')}</h2> <span class="count">${got.unplaced.length === 1 ? t('cal.rulers.one') : t('cal.rulers.many', num(got.unplaced.length))}</span></summary><div class="reign-in"><ul class="reigns">${got.unplaced.map((x) => (ruleYears(x) ? datedRow(x) : undatedRow(x)))}</ul></div></details>` : '';
   const rows = counted.size;
   const url = '/time/rulers/';
   const body = h`<div class="list-page cal rulers">${crumbs([['/time/', 'Time']])}
-<header class="list-head"><h1>${t('cal.rulers.title')}</h1><p class="list-count">${t('cal.rulers.count', num(rows))}</p>
+<header class="list-head"><h1>${t('cal.rulers.title')}</h1><p class="list-count">${t('cal.rulers.count', num(rows), store.chapters.length)}</p>
 <p class="lede">${t('cal.rulers.lede', country)}</p></header>
-<div class="notice"><p>${t('cal.rulers.rule1')}</p><p>${t('cal.rulers.rule2')}</p><p>${t('cal.rulers.rule3', num(rules.exclude.length))}</p></div>
-<nav class="cal-jump" aria-label="${t('cal.rulers.jump')}"><ol class="days">${store.chapters.map((c) => h`<li><a href="#c-${slugOf(c.id)}"><span class="vh">${t('cal.rulers.chapter')} </span>${c.n}<span class="vh">: ${c.label}</span></a></li>`)}</ol></nav>
-${sections}${lost}</div>`;
-  out.page(url, page(store, { url, title: t('cal.rulers.title'), desc: t('cal.rulers.lede', country), hall: 'time', layout: 'p-list' }, body));
+<p class="cal-note">${t('cal.rulers.key')}</p>
+<div class="reign-chs" data-fold="${t('cal.rulers.open')}|${t('cal.rulers.close')}">${sections}${lost}</div>
+<section class="reign-how" aria-labelledby="h-how"><h2 id="h-how">${t('cal.rulers.how')}</h2><p>${t('cal.rulers.rule1')}</p><p>${t('cal.rulers.rule2')}</p><p>${t('cal.rulers.rule3', num(rules.exclude.length))}</p></section></div>`;
+  out.page(url, page(store, { url, title: t('cal.rulers.title'), desc: t('cal.rulers.lede', country), hall: 'time', layout: 'p-list', head: TIME_CSS, scripts: ['/assets/fold.js'] }, body));
   return { pages: 1, rows, gaps };
 }
 

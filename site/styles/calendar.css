@@ -1,4 +1,5 @@
-/* The calendar of the Time hall: centuries, years, days, the rulers in order. See site/templates/calendar.ts. */
+/* The calendar of the Time hall: centuries, years, days. See site/templates/calendar.ts. The page of the rulers has
+   its own styles in time.css. */
 .cal .list-count .derived { font-style: normal; }
 .cal .notice { margin-top: var(--s-5); }
 .cal .chapters .n { margin-inline-end: .2em; }
@@ -6,24 +7,16 @@
 .reigns { list-style: none; margin: 0 0 var(--s-5); padding: 0; max-width: 60rem; }
 .reigns li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--s-5); padding: var(--s-3) 0; border-top: 1px solid var(--line); }
 .reigns .when { font: 600 var(--t--1)/1.5 var(--sans); font-variant-numeric: tabular-nums; color: var(--text); }
-.reigns .what > a { font-size: var(--t-0); line-height: 1.3; }
+.reigns .what > a, .reigns li > a { font-size: var(--t-0); line-height: 1.3; }
 .reigns .meta { display: block; margin-top: .15rem; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
 .reigns .desc { display: block; margin-top: .2rem; font-size: var(--t--1); line-height: 1.45; }
 /* The short form on a century page and a year page: the words of the record stand beside the name. */
 .reigns.brief li { padding: var(--s-2) 0; }
 .reigns.brief .meta { display: inline; margin-inline-start: .5em; }
 .cal-note { max-width: var(--measure); font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); }
-.cal-jump { margin-bottom: var(--s-5); }
 /* A gap: years for which no record gives the ruler. It is marked with a line and with its words, not by colour alone. */
 .reigns .gap { padding-inline-start: var(--s-3); border-inline-start: .25rem solid var(--accent-carnelian); background: var(--bg-raised); }
 .reigns .gap .what { font: 400 var(--t--1)/1.5 var(--sans); color: var(--text); }
-.rulers section { border-inline-start: .5rem solid var(--chapter); padding-inline-start: var(--s-4); margin-bottom: var(--s-6); }
-.rulers h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); }
-.rulers h2 .n { font: 500 var(--t--1)/1 var(--sans); color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.rulers h2 .y { font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
-.rulers h3 { font-size: var(--t-1); margin-top: var(--s-5); }
-.rulers h4 { margin: var(--s-4) 0 var(--s-1); font: 600 var(--t--1)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
-.rulers .none { color: var(--text); }
 /* A list in the order of the years: the year stands first in each entry. */
 .by-year .when { font: 600 var(--t--1)/1.4 var(--sans); font-variant-numeric: tabular-nums; margin-inline-end: .35em; }
 .cal-link { margin-inline-start: .5em; font: 400 var(--t--1)/1.4 var(--sans); white-space: nowrap; }
