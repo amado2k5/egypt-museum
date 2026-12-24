@@ -100,15 +100,15 @@ The schools of law taught in the porticoes of the [Mosque of Amr](/monument/masj
 :: picture media/commons-85406353
 :: see person/jawhar-al-siqilli, person/al-qadi-al-numan, state/fatimid-caliphate
 
-In 969 an army from North Africa took Egypt for the Fatimids, who were Shi'i Muslims in a land of Sunni law. {cite:khitat-maqrizi v.1 p.2158 "جوهر|مذهب الشيعة|مذهب الشافعي"} Their general, [Jawhar](/person/jawhar-al-siqilli/), built [al-Azhar](/monument/al-azhar/). {cite:nujum-zahira v.5 p.34 "بجامع الأزهر"} In 975 a judge taught their law there. {cite:khitat-maqrizi v.1 p.2174 "بالجامع الأزهر|على بن النعمان"}
+In 969 an army from North Africa took Egypt for the Fatimids, who were Shia Muslims in a land of Sunni law. {cite:khitat-maqrizi v.1 p.2158 "جوهر|مذهب الشيعة|مذهب الشافعي"} Their general, [Jawhar](/person/jawhar-al-siqilli/), built [al-Azhar](/monument/al-azhar/). {cite:nujum-zahira v.5 p.34 "بجامع الأزهر"} In 975 a judge taught their law there. {cite:khitat-maqrizi v.1 p.2174 "بالجامع الأزهر|على بن النعمان"}
 
-:: view What the Isma'ili caliphs taught
+:: view What the Ismaili caliphs taught
 
-Shi'i Muslims hold that Ali and his descendants, the imams, inherited the Prophet's religious authority. {cite:yeomans-islamic-cairo-2006 p.52 "imams|religious authority"} For the Isma'ilis the line runs through Isma'il, a son of the sixth imam, to the caliphs. {cite:yeomans-islamic-cairo-2006 p.52 "sixth imam|Isma’il"} A chief missionary held sessions of wisdom on Mondays and Thursdays. {cite:khitat-maqrizi v.1 p.1097 "داعى الدعاة|اثنين وخميس"}
+Shia Muslims hold that Ali and his descendants, the imams, inherited the Prophet's religious authority. {cite:yeomans-islamic-cairo-2006 p.52 "imams|religious authority"} For the Ismailis the line runs through Isma'il, a son of the sixth imam, to the caliphs. {cite:yeomans-islamic-cairo-2006 p.52 "sixth imam|Isma’il"} A chief missionary held sessions of wisdom on Mondays and Thursdays. {cite:khitat-maqrizi v.1 p.1097 "داعى الدعاة|اثنين وخميس"}
 
 :: view How Sunni historians tell it
 
-Al-Maqrizi writes that judges and muftis had to follow the Shi'i school, and every other was rejected. {cite:khitat-maqrizi v.1 p.2158 "القضاء والفتيا"} In 416 AH (1025–6) the caliph al-Zahir expelled the jurists of the Maliki school. {cite:khitat-maqrizi v.1 p.1017 "الفقهاء المالكية"} Al-Suyuti leaves the dynasty out of his book of caliphs, and denies its descent from the Prophet's family. {cite:tarikh-khulafa v.1 p.66 "العبيديين|غير قرشيين"}
+Al-Maqrizi writes that judges and muftis had to follow the Shia school, and every other was rejected. {cite:khitat-maqrizi v.1 p.2158 "القضاء والفتيا"} In 416 AH (1025–6) the caliph al-Zahir expelled the jurists of the Maliki school. {cite:khitat-maqrizi v.1 p.1017 "الفقهاء المالكية"} Al-Suyuti leaves the dynasty out of his book of caliphs, and denies its descent from the Prophet's family. {cite:tarikh-khulafa v.1 p.66 "العبيديين|غير قرشيين"}
 
 :: end
 
@@ -120,7 +120,7 @@ Force had also been used against Shi'is: in 964, before the Fatimids, a man accu
 :: picture media/wellcome-p6pgpmb5
 :: see topic/khanqah, person/abul-hasan-ash-shadhili, person/baybars
 
-[Saladin](/person/salah-al-din-yusuf-ibn-ayyub/) dismissed the Shi'i judges and founded colleges of Sunni law. {cite:khitat-maqrizi v.1 p.2180 "صلاح الدين|الشيعة كلهم"} He also opened Egypt's first khanqah, a house for Sufis from distant lands. {cite:khitat-maqrizi v.1 p.2361 "أول خانكاه|الشاسعة"} In 1265 [Baybars](/person/baybars/) gave each of the four Sunni schools its own chief judge. {cite:nujum-zahira v.8 p.121 "أربعة|ثلاث وستين"}
+[Saladin](/person/salah-al-din-yusuf-ibn-ayyub/) dismissed the Shia judges and founded colleges of Sunni law. {cite:khitat-maqrizi v.1 p.2180 "صلاح الدين|الشيعة كلهم"} He also opened Egypt's first khanqah, a house for Sufis from distant lands. {cite:khitat-maqrizi v.1 p.2361 "أول خانكاه|الشاسعة"} In 1265 [Baybars](/person/baybars/) gave each of the four Sunni schools its own chief judge. {cite:nujum-zahira v.8 p.121 "أربعة|ثلاث وستين"}
 
 :: view What the Sufis sought
 
