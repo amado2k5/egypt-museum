@@ -77,6 +77,10 @@ class WhoCarriesAName(unittest.TestCase):
         ('person', {'id': 'person/menes', 'label': 'Menes', 'imp': 1}), ('person', {'id': 'person/narmer', 'label': 'Narmer', 'imp': 1, 'names': [{'t': 'Menes', 'lang': 'en', 'type': 'variant'}]}),
         ('monument', {'id': 'monument/tomb-of-x', 'label': 'Tomb of X', 'imp': 2, 'names': [{'t': 'Grab 2', 'lang': 'de', 'type': 'variant'}, {'t': 'Tanta', 'lang': 'en', 'type': 'variant'}]}),
         ('person', {'id': 'person/fath', 'label': 'Ibn Qalaqis', 'imp': 2, 'names': [{'t': 'أبو الفتح', 'lang': 'ar', 'type': 'variant'}]}),
+        ('monument', {'id': 'monument/amr-fustat', 'label': 'Mosque of Amr', 'imp': 1, 'names': [{'t': 'مسجد عمرو بن العاص', 'lang': 'ar'}]}),
+        ('monument', {'id': 'monument/amr-damietta', 'label': 'Mosque of Amr in Damietta', 'imp': 3, 'names': [{'t': 'جامع عمرو بن العاص', 'lang': 'ar'}]}),
+        ('event', {'id': 'event/battle-of-tanta', 'label': 'Battle of Tanta', 'imp': 2, 'names': [{'t': 'Tanta', 'lang': 'en', 'type': 'variant'}, {'t': 'الديك', 'lang': 'ar', 'type': 'variant'}]}),
+        ('person', {'id': 'person/qaitbay', 'label': 'Qaitbay', 'imp': 1, 'names': [{'t': 'قايتباي', 'lang': 'ar'}]}),
         ('person', {'id': 'person/amenemhat-1', 'label': 'Amenemhat', 'imp': 2}), ('person', {'id': 'person/amenemhat-2', 'label': 'Amenemhat', 'imp': 2}),
     ]
 
@@ -112,6 +116,14 @@ class WhoCarriesAName(unittest.TestCase):
     def test_a_second_name_of_a_building_that_says_something_else(self):
         self.assertEqual(self.keys('monument/tomb-of-x'), (['tomb of x'], {}, ['grab 2', 'tanta']))
         self.assertEqual(self.keys('person/fath'), (['ibn qalaqis'], {}, ['ابو الفتح']))
+
+    def test_a_mosque_is_masjid_or_jami(self):
+        self.assertEqual(self.keys('monument/amr-fustat')[0], ['mosque of amr', 'مسجد عمرو بن العاص'])
+        self.assertEqual(self.keys('monument/amr-damietta'), (['mosque of amr in damietta'], {}, ['جامع عمرو بن العاص']))
+
+    def test_an_event_is_not_the_place_and_an_arabic_name_of_one_word_is_a_word(self):
+        self.assertEqual(self.keys('event/battle-of-tanta'), (['battle of tanta'], {}, ['tanta', 'الديك']))
+        self.assertEqual(self.keys('person/qaitbay')[0], ['qaitbay', 'قايتباي'])
 
     def test_a_village_with_a_name_of_one_word_needs_its_district(self):
         self.assertEqual(self.keys('place/shaba')[1], {'shabas': ['tamiya', 'faiyum']})
@@ -281,6 +293,13 @@ class WithIndex(unittest.TestCase):
         near = lm.match_record(self.lib, [], shared={'hatshepsut': ['karnak']})
         self.assertLess(sum(h['n'] for h in near['hits']), sum(h['n'] for h in everywhere['hits']))
         self.assertEqual(lm.match_record(self.lib, [], shared={'hatshepsut': ['nowhere']})['hits'], [])
+
+    def test_a_book_that_the_record_links_already_gives_no_second_link(self):
+        hits = lm.match_record(self.lib, ['hatshepsut', 'karnak'], linked={'source/open-one'})['hits']
+        self.assertEqual({h['s'] for h in hits}, {'source/open-two', 'source/a-text'})
+        village = {'src': [{'id': 'source/ramzi', 'loc': 'v.2 p.5'}, {'id': 'source/wikidata'}]}
+        self.assertEqual(lm.linked_books('place', village), {'source/ramzi'})
+        self.assertEqual(lm.linked_books('person', village), set())
 
     def test_a_book_cannot_name_what_is_younger_than_itself(self):
         written = {'source/open-one': 1902, 'source/open-two': 1852}

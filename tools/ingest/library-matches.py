@@ -161,6 +161,11 @@ def bare(key: str) -> str:
     return ' '.join(words)
 
 
+def carrier_key(cls: str, key: str) -> str:
+    """The form in which two records of a class are compared: a mosque is called masjid or jami, with one meaning."""
+    return 'جامع ' + key.removeprefix('مسجد ') if cls == 'monument' and key.startswith('مسجد ') else key
+
+
 class Carriers:
     """
     Which records carry a name. `keys(cls, rec)` gives the names of a record that point to it alone, and
@@ -177,7 +182,7 @@ class Carriers:
         for cls, rec in records:
             table = self.of.setdefault(cls, {})
             for key in names_of(rec):
-                table.setdefault(key, set()).add(rec['id'])
+                table.setdefault(carrier_key(cls, key), set()).add(rec['id'])
             if rec.get('imp') == 1:
                 self.known.add(rec['id'])
                 self.label[rec['id']] = ' '.join(tokens(rec.get('label', '')))
@@ -227,13 +232,15 @@ class Carriers:
                 or any(key in self.of.get(c, {}) for c in ('person', 'deity')))
 
     def not_it(self, cls: str, rec: dict, key: str) -> bool:
-        """A second name of a building or a person that says something else on a page of a book."""
+        """A second name of a building, an event or a person that says something else on a page of a book."""
         if cls == 'monument' and (bare(key) in self.common or key in self.common):
             return True
         if key == ' '.join(tokens(rec.get('label', ''))):
             return False
         if cls == 'monument':             # "Grab 1" for a tomb, and "Hurghada" for its airport
             return bool(NUMBERED.fullmatch(key)) or key in self.of.get('place', {})
+        if cls == 'event':                # "Kafr el-Dawwar" for the battle there
+            return key in self.of.get('place', {})
         return cls == 'person' and key.startswith('ابو ') and len(key.split(' ')) == 2
 
     def near(self, pid: str, key: str, others: list[str]) -> list[str]:
@@ -258,7 +265,7 @@ class Carriers:
             if (self.no_name(key) if cls == 'place' else self.not_it(cls, rec, key)):
                 out.append(key)
                 continue
-            others = sorted(self.of.get(cls, {}).get(key, set()) - {rec['id']})
+            others = sorted(self.of.get(cls, {}).get(carrier_key(cls, key), set()) - {rec['id']})
             if cls == 'place':
                 same = [o for o in others if self.one_place(rec['id'], o)]
                 if any(self.rank(o) < self.rank(rec['id']) for o in same):
@@ -274,8 +281,9 @@ class Carriers:
                 out.append(key)
                 continue
             # Nearly every Arabic name of one word is a word of the language too: al-Hadd is "the border".
-            if cls == 'place' and ' ' not in key and '\u0600' <= key[0] <= '\u06ff' and (
-                    rec.get('imp') != 1 or rec.get('kind') == 'governorate'):
+            # In the same way al-Qurm (the Crimea) is a man in a list of names, and al-Dik (the Rooster) a village.
+            if ' ' not in key and '\u0600' <= key[0] <= '\u06ff' and (
+                    rec.get('imp') != 1 or (cls == 'place' and rec.get('kind') == 'governorate')):
                 out.append(key)
                 continue
             # A village of one short name: "Tatay", "Shaba", "Daher" are words of other languages, people and other
@@ -380,6 +388,11 @@ def named_from(cls: str, rec: dict, rules: dict = RULES) -> int | None:
     if not isinstance(year, int):
         return None
     return year + rules['age_named'] if cls == 'person' and year > 0 else year
+
+
+def linked_books(cls: str, rec: dict) -> set[str]:
+    """The books from which the history of a village comes: its page links the entry on the village itself."""
+    return {s['id'] for s in rec.get('src', []) if s.get('loc')} if cls == 'place' else set()
 
 
 def load_books(rules: dict = RULES) -> dict[str, tuple[str, int, str, bool]]:
@@ -561,11 +574,12 @@ class Library:
 
 def match_record(lib: Library, keys: list[str], works: dict[str, str] | None = None, rules: dict = RULES,
                  since: int | None = None, written: dict[str, int] | None = None,
-                 shared: dict[str, list[str]] | None = None) -> dict:
+                 shared: dict[str, list[str]] | None = None, linked: set[str] = frozenset()) -> dict:
     """
     The hits of one record and what happened to each of its names. `shared` has the names that other places carry too,
     each with the names of its districts: only a page that has one of these near the name counts. With `since`, the first year in which a book
     could name the record, a book whose text is older gives no hit; a book of unknown age gives its hit.
+    `linked` has the books to whose page on this very subject the record leads already: they give no second link.
     """
     pages: dict[int, float] = {}
     used, short, common = [], [], []
@@ -584,6 +598,8 @@ def match_record(lib: Library, keys: list[str], works: dict[str, str] | None = N
         if rows:
             used.append(key)
         for rowid, score in rows:
+            if lib.where(rowid)[0] in linked:
+                continue
             if since is not None and (written or {}).get(lib.where(rowid)[0], since) < since:
                 continue
             if rowid not in pages or score > pages[rowid]:
@@ -651,7 +667,8 @@ def main() -> int:
             if rec['id'] == args.explain:
                 own, shared, out = carriers.keys(cls, rec)
                 print(dump({'id': rec['id'], 'shared': shared, 'left_out': out,
-                            **match_record(lib, own, works, since=named_from(cls, rec), written=written, shared=shared)}))
+                            **match_record(lib, own, works, since=named_from(cls, rec), written=written, shared=shared,
+                                           linked=linked_books(cls, rec))}))
                 lib.close()
                 return 0
         print(f'no record {args.explain} in scope', file=sys.stderr)
@@ -665,7 +682,8 @@ def main() -> int:
         if args.limit and records >= args.limit:
             break
         own, shared, out = carriers.keys(cls, rec)
-        result = match_record(lib, own, works, since=named_from(cls, rec), written=written, shared=shared)
+        result = match_record(lib, own, works, since=named_from(cls, rec), written=written, shared=shared,
+                              linked=linked_books(cls, rec))
         records += 1
         if records % 250 == 0:
             seconds = time.time() - t1

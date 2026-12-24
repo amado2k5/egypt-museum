@@ -16,11 +16,18 @@
     ["source/smith-the-ancient-egyptians-and-the-origin-of-civilization-1923", "It builds the history of civilisation on theories of race."],
     ["source/smith-the-migrations-of-early-culture-a-study-of-the", "It argues from the custom of mummification that peoples carried one early culture over the world."],
     ["source/smith-the-evolution-of-the-dragon", "It argues that the myths of many lands go back to one story; Egypt is one of its examples."],
-    ["source/brother-elias-ancient-egypt-book-collection-1900", "A bundle of several books in one file: the record cannot say which book a page belongs to."]
+    ["source/brother-elias-ancient-egypt-book-collection-1900", "A bundle of several books in one file: the record cannot say which book a page belongs to."],
+    ["source/census-of-egypt-1897-published-1898", "It is a book of tables; the page of a village gives its number from it with the page."]
   ],
   "written": [
     ["source/ia-aalexandrina-166990", 1470, "Ibn Taghribirdi, who died in 1470; the year of the record is the year of the print."],
-    ["source/ancient-alphabets-and-hieroglyphic-characters-1806", 1806, "A text under the name of Ibn Wahshiyya, printed with a translation in 1806."]
+    ["source/ancient-alphabets-and-hieroglyphic-characters-1806", 1806, "A text under the name of Ibn Wahshiyya, printed with a translation in 1806."],
+    ["source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-ba-copy-187967", 1888, "Printed in 1305 and 1306 AH; the record gives no year."],
+    ["source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-ba-copy-164344", 1888, "Another part of the same work."],
+    ["source/ali-mubarak-al-khitat-al-tawfiqiyya-al-jadida-bulaq-1305-1306-1887-1888", 1888, "Another part of the same work."],
+    ["source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-ba-copy-187873", 1888, "Another part of the same work."],
+    ["source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-part-from-vols", 1888, "Another part of the same work."],
+    ["source/muhammad-ramzi-d-1945-al-qamus-al-jughrafi-li-l-bilad-al-misriyya-5", 1945, "Muhammad Ramzi died in 1945; the year of the record is the year of the reprint."]
   ],
   "common_words": [
     "qasr", "kasr", "kom", "koum", "kawm", "deir", "dayr", "der", "izba", "izbah", "ezba", "ezbah", "izbat", "ezbet", "kafr", "naga", "nag", "naj", "nazla", "nazlah", "nazlet", "manshiya", "manshiyah", "manshia", "manashi", "minshat", "hagar", "hajar", "hager", "hajir", "gezira", "gazira", "jazeera", "jazira", "gebel", "gabal", "jabal", "wadi", "bahr", "bahri", "qibli", "sharq", "gharb", "sharqiya", "gharbiya", "birka", "birket", "tell", "tall", "borg", "burg", "burj", "qala", "qalah", "kola", "suq", "souk", "hammam", "hamam", "balad", "bandar", "mahatta", "madina", "madinah", "medina", "madinat", "medinet", "rawda", "rawdah", "roda", "bustan", "basatin", "bassatin", "zawya", "zawiya", "zawiyah", "sahel", "sahil", "sawahil", "hod", "hawd", "saqiya", "tahuna", "hara", "darb", "hayy", "hella", "hilla", "khor", "khalig", "khalij", "birba", "sabil", "gami", "jami", "wakf", "waqf", "haram", "ahram", "geneina", "nahiya", "sahara", "barrage", "marina",
