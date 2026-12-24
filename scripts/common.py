@@ -25,8 +25,15 @@ class RateLimiter:
             self.next = max(now, self.next) + self.interval
 
 
+def safe_url(url):
+    """Percent-encode spaces and non-ASCII characters in a URL; leaves existing escapes and URL syntax alone."""
+    import urllib.parse
+    return urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
+
+
 def fetch(url, limiter, timeout=60, tries=6, accept=None, data=None, content_type=None, ua=None):
     """GET with exponential backoff and jitter on 429, 5xx and network errors. Returns (bytes, final_url, headers)."""
+    url = safe_url(url)
     delay = 2.0
     for attempt in range(tries):
         limiter.wait()
