@@ -1,0 +1,112 @@
+name: Media
+
+# Uploads the museum's media (image derivatives, sound, 3D models) to R2, for production or UAT.
+# Started by hand only, by the repository owner or an admin; production only from main.
+# The media are not in git. They are tar packs attached to the release "media-packs" of this
+# repository, and derived/media/ lists every file. The workflow downloads only the packs that
+# hold a file the bucket does not have yet, one pack at a time, and uploads those files.
+# It never deletes a media file. See docs/engineering/06-hosting-and-deploy.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Where the media go"
+        type: choice
+        options:
+          - uat
+          - production
+        default: uat
+      plan_only:
+        description: "Plan only: print what would be downloaded and uploaded, and change nothing"
+        type: boolean
+        default: false
+      max_writes:
+        description: "Stop if the upload needs more R2 Class A operations than this (the plan prints the number)"
+        type: string
+        default: "20000"
+
+permissions:
+  contents: read
+
+# One media run for an environment at a time. A second run waits for the first.
+concurrency:
+  group: media-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  media:
+    name: Upload the missing media
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      # github.actor is who started the run; github.triggering_actor is who started this attempt
+      # (it differs when another person re-runs the run). Both must be allowed.
+      - name: Only the repository owner or an admin may start this workflow; production only from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          REF: ${{ github.ref }}
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          set -euo pipefail
+          allowed() {
+            if [ "$1" = "$OWNER" ]; then return 0; fi
+            perm=$(gh api "repos/$GH_REPO/collaborators/$1/permission" --jq .permission 2>/dev/null || echo unknown)
+            [ "$perm" = "admin" ]
+          }
+          for who in "$ACTOR" "$TRIGGERING_ACTOR"; do
+            if ! allowed "$who"; then
+              echo "::error::$who may not start this workflow: only the repository owner or an admin may."
+              exit 1
+            fi
+          done
+          case "$ENVIRONMENT" in
+            production)
+              if [ "$REF" != "refs/heads/main" ]; then
+                echo "::error::Media for production are uploaded only from main, not from $REF."
+                exit 1
+              fi
+              ;;
+            uat) ;;
+            *)
+              echo "::error::The environment is production or uat, not \"$ENVIRONMENT\"."
+              exit 1
+              ;;
+          esac
+          echo "Started by $TRIGGERING_ACTOR from $REF for $ENVIRONMENT."
+
+      - name: Check out the commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the development dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Upload the media that the bucket does not hold (or print the plan)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          ENVIRONMENT: ${{ inputs.environment }}
+          PLAN_ONLY: ${{ inputs.plan_only }}
+          MAX_WRITES: ${{ inputs.max_writes }}
+        run: |
+          set -euo pipefail
+          args=(--environment "$ENVIRONMENT" --index derived/media --max-writes "$MAX_WRITES")
+          args+=(--commit "$GITHUB_SHA" --time "$(date -u +%Y-%m-%dT%H:%M:%SZ)")
+          if [ "$PLAN_ONLY" = "true" ]; then args+=(--plan-only); fi
+          node tools/deploy/publish-media.mjs "${args[@]}"

@@ -1,0 +1,41 @@
+# The host of egypt.islam.museum (production). Deployed only by .github/workflows/deploy.yml, which the founder
+# starts. No agent deploys it. The Worker reads objects under egypt/ in the bucket and nothing else.
+#
+# Production: https://egypt.islam.museum, Worker egypt-museum-site, bucket islam-museum-search (folder egypt/).
+# The UAT twin is wrangler.uat.toml: a second file, not a wrangler environment, so nothing is inherited by mistake.
+# tools/deploy/lib/environments.mjs names the same Worker, host and bucket; tests/deploy/guard.test.js fails
+# if the two ever differ.
+name = "egypt-museum-site"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+# A Custom Domain: the first deploy creates the DNS record and the certificate on the islam.museum zone.
+routes = [{ pattern = "egypt.islam.museum", custom_domain = true }]
+# The museum is reached at its own name only: no workers.dev address and no preview addresses, which would be second
+# hosts with the same pages.
+workers_dev = false
+preview_urls = false
+# No log of any request leaves the Worker: not to a log store, not to a tail consumer. The Worker itself writes no
+# log line either (tests/workers/site-worker.test.js).
+logpush = false
+
+[observability]
+enabled = false
+
+[[r2_buckets]]
+binding = "SITE_BUCKET"
+bucket_name = "islam-museum-search"
+
+[vars]
+# "allow" or "noindex". Only the exact word "allow" opens the museum to search engines: every answer then carries
+# X-Robots-Tag: all and /robots.txt is the build's own. Any other value closes it.
+ROBOTS = "allow"
+
+# The IndexNow key is not here. It is the Worker secret INDEXNOW_KEY, set by the deploy workflow from the repository
+# secret EGYPT_INDEXNOW_KEY (wrangler secret bulk, on standard input). A variable of the same name here would clash.
+
+# The graph service is a second Worker (workers/graph/). Until it is deployed, the binding stays off and
+# /api/graph/* answers 503 with a small JSON body. A binding to a Worker that does not exist makes the deploy fail,
+# so remove the comment marks only after the graph Worker's first deploy.
+# [[services]]
+# binding = "GRAPH"
+# service = "egypt-museum-graph"
