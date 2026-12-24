@@ -1,0 +1,16 @@
+{"v":1,"cites":[
+{"s":"source/atlas-egypt-2023-cairo","loc":"","hash":"41f583ddf06cefca","status":"unverifiable-by-index"},
+{"s":"source/atlas-egypt-2023-cairo","loc":"","hash":"5a33b846c3ff2e99","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.315","hash":"d657e1985cd3e182","status":"verified","terms":["Babylon"],"missing":["Romans"],"hint":["Roman citadel of Babylon"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n314"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.363","hash":"89277d6fd1cec45d","status":"verified","terms":["Memphis","Menes"],"hint":["Menes","white walls"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n362"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.150","hash":"05e4ffea349c59dd","status":"verified","missing":["14"],"hint":["500,000","textiles"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.152","hash":"e4f2c28b763e9f0e","status":"verified","terms":["Giza"],"missing":["Saqqara"],"hint":["Giza","Pyramids"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.251","hash":"5be01c4b9820a965","status":"verified","terms":["Cairo","Giza"],"missing":["1991"],"hint":["Cairo and Giza accounted"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.60","hash":"aa32f8bf47d41246","status":"verified","terms":["Delta"],"hint":["apex of the Delta","key to the conquest"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.127","hash":"a930f5e5b11b5962","status":"verified","terms":["Cairo","969"],"missing":["Fatimids"],"hint":["Fustat","palace"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n126"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.72","hash":"43e16e90acd0e5a4","status":"verified","terms":["Amr","Fustat"],"missing":["Beside","641"],"hint":["Fustat","port"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n71"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.56","hash":"da9e555166bada8b","status":"verified","missing":["2015"],"hint":["scratch"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.42","hash":"e4f2c28b763e9f0e","status":"verified","terms":["Saqqara","Giza"],"hint":["cemetery of Memphis","oldest stone building"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n41"},
+{"s":"source/wikidata","loc":"Q19588497","hash":"da9e555166bada8b","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q839456","hash":"43e16e90acd0e5a4","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.427","hash":"a4438130708ddc89","status":"verified","terms":["Ptolemy"],"hint":["Ptolemy Philadelphus","reclaim land"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n426"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.428","hash":"6a2bee8913d238a6","status":"verified","terms":["Crocodilopolis","Sobek"],"hint":["sacred pond"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n427"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.163","hash":"b758baff5052acb9","status":"verified","terms":["Philadelphia","Greek"],"missing":["Papers"],"hint":["cultivated vineyards","pottery works"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n162"},
+{"s":"source/breasted-a-history-of-the-ancient-egyptians-1908","loc":"p.186","hash":"33e1661aa0428acf","status":"verified","missing":["12"],"hint":["filled the entire Fayum","controlling the inflow"],"offset":0,"leaf":"https://archive.org/details/ahistoryancient00breagoog/page/n185"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"138e804421fe4a6d","status":"verified","terms":["1,800"],"missing":["1991"],"hint":["1,800 square kilometers"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"b3ef81f50947872a","status":"verified","terms":["Faiyum","Cairo"],"missing":["60"],"hint":["sixty kilometers southwest of Cairo","brackish lake"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.911","hash":"f9867a17d1e16372","status":"verified","terms":["35","Jews","Joseph"],"missing":["Christians","Muslims"],"hint":["35 monasteries","legend of Joseph"],"offset":0},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.121","hash":"0fd88cb04440c9db","status":"verified","terms":["Theadelphia"],"missing":["25"],"hint":["Theadelphia","three out of twenty-five"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n120"},
+{"s":"source/natgeo-faiyum-2023","loc":"","hash":"16b9e488e779bd08","status":"unverifiable-by-index"},
+{"s":"source/natgeo-faiyum-2023","loc":"","hash":"a841ba51aaf93283","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q501833","hash":"a841ba51aaf93283","status":"unverifiable-by-index"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.94","hash":"36d5cb00d9cf2e32","status":"verified","terms":["Bahr","Nile","Lahun"],"missing":["Yussef"],"hint":["Lahoun a gap"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n93"}
+]}
