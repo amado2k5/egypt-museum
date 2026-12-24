@@ -14,7 +14,7 @@ export type Sidecar = {
   asked?: string[];
 };
 
-const clip = (s: string, max: number): string => {
+export const clip = (s: string, max: number): string => {
   if (s.length <= max) return s;
   const cut = s.slice(0, max - 1);
   const at = cut.lastIndexOf(' ');

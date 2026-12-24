@@ -647,6 +647,16 @@ photograph of an ancient relief: the photographer holds the licence), "Unknown a
 Collection, CC BY 4.0, via Wikimedia Commons". A full stop that ends the author's field goes ("Frith, Francis,
 photographer."), the stop of an initial stays ("Schmoranz, F.").
 
+### The caption
+
+The name of a file on Commons often carries the marks of a collection: a number of the Library of Congress, a camera number,
+"panoramio", "(n.d.) - front - TIMEA". `tools/ingest/lib/plain-caption.ts` takes these marks away and adds nothing. When nothing is
+left that says anything ("AswanHighDamSouth"), the first sentence of the description takes the place, if it is short. Pictures that end
+with one and the same name get a number, in the order of their ids. A caption in `schema/english-titles.json` goes before the rule: use
+it when the source does not tell what the picture shows, and look at the picture first. The name of the file stays on the record as its
+source. The test `tests/plain-caption.test.ts` holds the pages to it: no caption that is a file name, and no page with one caption for
+two of its pictures.
+
 ### The files of a picture that was flagged later
 
 The derivatives are made before anyone looks. When a look flags a picture `prophet-depiction`, its files are
@@ -869,13 +879,23 @@ or an entry under `none`, or waits in `schema/pictures-waiting.json` (section 12
 The tool writes its counts, and every record that a rule left without pictures, to
 `$EGYPT_WORK/pictures/link-stats.json`.
 
+### An object, by hand only
+
+An object shows the pictures of its museum. Some famous objects came from Wikidata without one: the Narmer Palette, the bust of
+Nefertiti, the Merneptah Stele. The list `add` of `schema/picture-links.json` may give such an object a picture that the museum already
+holds (`derived/pictures/object.jsonl`). No rule links an object by itself, and the rule "one picture leads one page" does not count
+an object: the picture of a statue may lead the page of the statue and the page of the king.
+
+A picture of a thing may also stand for a place or a tomb: the statue that was found at Lisht leads the page of Lisht, which showed a map
+before. The record of the object says where it was found; the list says why the picture was chosen.
+
 ### The numbers of 24 December 2026
 
 <!-- links:start -->
-8,598 pictures of Commons and 24,486 records with an image statement, a category or a Wikidata
-entity. 763 records get 1,635 picture links: 240 monuments, 263 places, 229 people, 25 events, 4 states, 2 works. 1,158 links
-come from the category, 413 from the image statement and 64 are plates. 144 second copies were not linked, 3,063 pictures were
-beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 77 links are
+8,598 pictures of Commons and 24,495 records with an image statement, a category or a Wikidata
+entity. 801 records get 1,630 picture links: 243 monuments, 266 places, 251 people, 26 events, 4 states, 2 works. 1,161 links
+come from the category, 413 from the image statement and 56 are plates. 144 second copies were not linked, 3,063 pictures were
+beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 78 links are
 refused by the list.
 <!-- links:end -->
 
