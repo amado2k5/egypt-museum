@@ -17,6 +17,10 @@
     "url": "https://islam.museum/"
   },
   "repository": "https://github.com/amado2k5/egypt-museum",
+  "visitor_site": {
+    "name": "Discover Egypt's Monuments, the site of the Ministry of Tourism and Antiquities",
+    "url": "https://egymonuments.gov.eg/en/"
+  },
   "themes": {
     "dark": "Black Land",
     "light": "Papyrus"

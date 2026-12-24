@@ -70,6 +70,11 @@ const POSSESSIVE = new RegExp(`^${APOS}s(?![A-Za-z])`);
 // A name that follows one of these words is a part of another person's name: "Abdullah ibn Amr ibn al-As".
 const PART_OF_A_NAME = /(?:\bibn|\bbin|\bbint|\bb\.|\bAbu|\bUmm|\bAbi)\s+$/;
 
+// A name that goes on is a longer name, and often another person's: the tax official "Usama ibn Zayd al-Tanukhi"
+// is not the Companion Usama ibn Zayd. A formula that is missing is a small fault; one on the wrong person is not.
+// The longer names of the list ("Uqba ibn Amir al-Juhani") are looked for first, so they still match.
+const NAME_GOES_ON = /^\s+(?:[Aa]l-|ibn\b|bin\b|bint\b|b\.\s)/;
+
 const cache = new WeakMap<HonNames, { one: RegExp; other: { after: RegExp; before: RegExp } }>();
 function patterns(n: HonNames) {
   let c = cache.get(n);
@@ -147,6 +152,7 @@ export function honorify(html: string, state: HonState, n: HonNames = names()): 
       const who = n.companions.get(unApos(m[0]));
       if (!who || state.companions.has(who.key)) continue;
       if (PART_OF_A_NAME.test(before() + text.slice(0, m.index))) continue;
+      if (NAME_GOES_ON.test(text.slice(m.index + m[0].length) + after())) continue;
       state.companions.add(who.key);
       const formula = who.f ? FORMULA.f : FORMULA.m;
       const poss = POSSESSIVE.exec(text.slice(m.index + m[0].length))?.[0] ?? '';

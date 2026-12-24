@@ -3,10 +3,11 @@ import { h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
-import { cards, countHead, crumbs } from './parts.ts';
+import { cards, countHead, crumbs, kindLabel } from './parts.ts';
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
+import { slideCount } from './story.ts';
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -37,6 +38,7 @@ export function placeWays(store: Store): Raw {
   return h`<section aria-labelledby="h-ways"><h2 id="h-ways">Other ways to find a place</h2>${doors([
     ['/places/arabic/', 'By Arabic name', `${num(withArabic)} places have a name in Arabic. They are listed in the order of the Arabic alphabet.`],
     ['/places/#h-govs', 'By governorate and district', 'Each governorate lists its districts. Each district lists its cities, towns, villages and quarters.'],
+    ['/places/to-see/', t('visit.index.title'), t('visit.index.lede')],
     ['/places/#h-river', 'By reach of the River', 'From the border with Sudan to the sea, and the lands beside the valley.']])}</section>`;
 }
 
@@ -95,6 +97,8 @@ export function hallPages(store: Store, out: Out): number {
   if (!ptolemaic || ptolemaic.end === null) throw new Error('The home page needs the chapter period/ptolemaic with an end year.');
   const afterCleo = store.chapters.filter((c) => c.start >= ptolemaic.end!).length;
   const featured = [...store.byId.values()].filter((r) => r.imp === 1 && r.img?.length && ['monument', 'object', 'person', 'place'].includes(r.cls)).sort(byName).slice(0, 12);
+  // The walk along the whole river has its own door.
+  const walk = [...store.stories.values()].find((s) => s.kind === 'walk');
   const home = h`<div class="home">
 <header class="home-head"><p class="home-kemet" lang="egy" aria-hidden="true">${raw(store.site.mark_html ?? '')}</p>
 <h1><span class="h-egypt">Egypt</span> <span class="h-sub">the whole story</span></h1>
@@ -106,7 +110,9 @@ export function hallPages(store: Store, out: Out): number {
 <section aria-labelledby="h-ribbon"><h3 id="h-ribbon">The Ribbon <span class="sub">when</span></h3>${ribbonList(store)}</section></div></section>
 <section class="home-ways" aria-labelledby="h-ways"><h2 id="h-ways">Ways in</h2>${doors([
     ['/places/all/', 'Find your town or village', 'Every governorate, district, town and village, by its English and its Arabic name.'],
-    ['/stories/', 'Walk the river', 'Stories and tours, each with a slide show for a classroom screen.'],
+    ...(walk ? [[`/story/${walk.slug}/`, walk.title, walk.line] as [string, string, string]] : []),
+    ['/stories/#h-teach', t('story.teach'), 'Stories as slide shows for a classroom screen, each with its sources.'],
+    ['/places/to-see/', 'Plan a journey', 'What to see in each governorate, by period: lists to print.'],
     ['/time/', 'Follow the chapters', `${store.chapters.length} chapters, from the first people in the valley to today. ${afterCleo} of them come after Cleopatra.`],
     ['/collection/', 'See what left, and where it is now', 'Objects from Egypt in museums around the world, each with its findspot and its holder.'],
     ['/time/today/', 'Today in Egypt\'s history', 'Events, births and deaths for each day of the year.'],
@@ -209,7 +215,10 @@ ${deities.length ? h`<section aria-labelledby="h-dei">${countHead(2, 'Deities of
   // Stories.
   const stories = (store.byClass.get('story') ?? []).slice().sort(byImportance);
   hall('/stories/', 'stories', 'Stories', 'Feature exhibits on single subjects, and tours along the river. Each story can be shown on a classroom screen, one slide at a time.',
-    stories.length ? cards(store, stories, { pic: true }) : h`<p>The first stories are being written.</p>`);
+    h`${cards(store, stories, { pic: true })}
+<section class="teach" aria-labelledby="h-teach"><h2 id="h-teach">${t('story.teach')}</h2><p>${t('story.teach.lede')}</p><ul class="cards">${stories.map((s) => {
+      return h`<li class="card"><a href="${s.url}show/">${s.label}</a><span class="meta">${kindLabel(store, s)} · ${t('story.teach.meta', num(slideCount(store, store.stories.get(s.slug)!)))}</span></li>`;
+    })}</ul></section>`);
 
   // Search. The script fills the results; without it the page points to the A–Z indexes.
   hall('/search/', 'search', 'Search', 'Type a name in English or in Arabic: a town, a person, a monument, an object, a museum number.',

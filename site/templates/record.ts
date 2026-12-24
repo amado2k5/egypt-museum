@@ -16,6 +16,7 @@ import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, n
 import { exploreLink } from './connections.ts';
 import { page } from './shell.ts';
 import { recordExtras } from './signs.ts';
+import { visitLink } from './visit.ts';
 
 /** How many related records a group shows on the record page before it links to its own list. */
 export const GROUP_CAP = 12;
@@ -317,6 +318,7 @@ ${extra.top || namePlate(r)}
 ${when ? h`<p class="when">${when}</p>` : ''}
 ${desc ? h`<p class="lede">${desc}</p>` : ''}
 ${descCredit(store, r)}
+${visitLink(store, r)}
 ${extra.head}
 </header>
 ${lead}

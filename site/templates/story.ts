@@ -144,6 +144,11 @@ function lead(store: Store, story: Story): string | undefined {
  * The slides are sections of a plain page that snap as the visitor scrolls, so the down key, the space bar and
  * a remote control work without a script. The script adds left and right, the count and the timed advance.
  */
+/** The number of slides of a story's show: the title, one for each part, what you saw (when it has stops), the sources. */
+export function slideCount(store: Store, story: Story): number {
+  return 1 + story.parts.length + (sawSection(store, story, 2, (n) => `#s-${n}`) ? 1 : 0) + 1;
+}
+
 function showPage(store: Store, story: Story, r: R): string {
   const notes = new Notes();
   const leaves = leavesFor(story);

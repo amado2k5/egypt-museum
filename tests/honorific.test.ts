@@ -25,6 +25,13 @@ test('the Prophet takes the sign once on a page, at the first mention', () => {
   assert.equal(run('<p>They heard the Messenger of God.</p>'), `<p>They heard the Messenger of God ${SIGN}.</p>`);
 });
 
+test('a name that goes on is another name, and takes no formula', () => {
+  assert.equal(run('<p>The official Amr ibn al-As al-Tanukhi came.</p>'), '<p>The official Amr ibn al-As al-Tanukhi came.</p>');
+  assert.equal(run('<p>Amr ibn al-As ibn Nobody came.</p>'), '<p>Amr ibn al-As ibn Nobody came.</p>');
+  // The next plain mention of the Companion still takes it.
+  assert.equal(run('<p>Amr ibn al-As al-Tanukhi came. Amr ibn al-As ruled.</p>'), `<p>Amr ibn al-As al-Tanukhi came. Amr ibn al-As ${FORMULA.m} ruled.</p>`);
+});
+
 test('the sign belongs to Muhammad alone: another prophet named beside the title takes none', () => {
   assert.equal(run('<p>The tomb of the Prophet Daniel stands in Alexandria.</p>'), '<p>The tomb of the Prophet Daniel stands in Alexandria.</p>');
   assert.equal(run('<p>Sura 12 tells of Joseph, the Prophet, in Egypt.</p>'), '<p>Sura 12 tells of Joseph, the Prophet, in Egypt.</p>');
