@@ -68,7 +68,7 @@ From 1960 Egypt built a far bigger dam, with help from the Soviet Union. {cite:w
 
 :: see person/hamza-el-din
 
-In 1963 and 1964 the government moved about 50,000 Nubians to 33 villages near Kom Ombo, north of Aswan. It gave them land, houses and some money. Many were unhappy. The cement houses were uncomfortable and nothing like their old homes. Families were parted, and farmers were pressed to grow sugar cane. {cite:egypt-a-country-study-1991 p.155 "thirty-three villages|sugarcane|cement-block"} After 1971 a few went back and built at least four villages on the shore of the lake. {cite:egypt-a-country-study-1991 p.156 "at least four villages"} The constitution of 2014 says that the state works on projects to bring the people of Nubia back to their home areas within ten years. {cite:egypt-constitution-2014 p.59 "سكان النوبة|عشر سنوات"}
+In 1963 and 1964 the government moved about 50,000 Nubians to 33 villages near Kom Ombo, north of Aswan. It gave them land, houses and some money. Many were unhappy. The cement houses were uncomfortable and nothing like their old homes. Families were parted, and farmers were pressed to grow sugar cane. {cite:egypt-a-country-study-1991 p.155 "thirty-three villages|sugarcane|cement-block"} Another count has 70,000 to 120,000 Egyptian Nubians who lost their homes. {cite:encyclopaedia-of-islam-2 v.8 p.103 "120,000 Egyptian Nubians"} After 1971 a few went back and built at least four villages on the shore of the lake. {cite:egypt-a-country-study-1991 p.156 "at least four villages"} The constitution of 2014 says that the state works on projects to bring the people of Nubia back to their home areas within ten years. {cite:egypt-constitution-2014 p.59 "سكان النوبة|عشر سنوات"}
 
 ## Temples that travelled
 

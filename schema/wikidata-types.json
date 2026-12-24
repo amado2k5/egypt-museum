@@ -403,6 +403,7 @@
     ["Q39367", "dog breed", "A breed of animal, not a subject of history"]
   ],
   "named": [
+    ["Q2060638", "Banque Misr", "group", "company", "The bank that Talaat Harb founded in 1920; the source types it as a bank and a business, which have no row"],
     ["Q1318945", "Medinet Maadi", "monument", "archaeological-site", "A town with several temples; the source types it as a temple too"],
     ["Q1462523", "Serabit el-Khadim", "monument", "archaeological-site", "The mines and the temple of Hathor; the source types it as a temple too"],
     ["Q13141716", "Notre Dame de Sion", "group", "school", "The school in Alexandria (ndsalex.org), which the source types as a school and as a Christian denomination"],

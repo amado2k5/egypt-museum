@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The Delta is a fan of river mud between Cairo and the sea, with canals, salt marshes and lakes. {cite:egypt-a-country-study-1991 p.141 "fan-shaped delta"} {cite:egypt-a-country-study-1991 p.144 "salt marshes and lakes"} People needed thousands of years to turn its swamps into fields. {cite:erman-life-in-ancient-egypt-1894 p.39 "thousands of years"}
+
+At [Bubastis](/monument/bubastis/) boats full of singing visitors came to the feast of the cat goddess, Herodotus says. {cite:baedeker-egypt-and-the-sudan-1914 p.395 "Bubastis|Herodotus"} [Naucratis](/place/naucratis/) was for a time the only town where Greeks were allowed to trade. {cite:petrie-ten-years-digging-in-egypt-1881-1891 "exclusive privilege of trade"} In the Middle Ages the weavers of [Tinnis](/place/tinnis/) and Damietta made white linen at a hundred gold dinars a robe. {cite:khitat-maqrizi v.5 p.213 "one hundred dinars"} Crusaders took [Damietta](/place/damietta/) twice, and in 1250 their leader, the king of France, was caught and paid a heavy ransom. {cite:baedeker-egypt-and-the-sudan-1914 p.400 "1221|1249"} {cite:baedeker-egypt-and-the-sudan-1914 p.397 "heavy ransom"} The feast of the saint Ahmad al-Badawi in [Tanta](/place/tanta/) drew half a million people in the 1870s. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.116 "half a million"} By then cotton had changed the land, for it needs canals that run all year. {cite:egypt-a-country-study-1991 p.234 "introduction of cotton|Perennial irrigation"}
+
+In 2017 nearly half of all Egyptians lived in the Delta, and it grew two thirds of the country's harvest. {cite:atlas-egypt-2023-delta} [El-Mahalla el-Kubra](/place/el-mahalla-el-kubra/) has the big textile mills, and Damietta makes furniture. {cite:crs-rl33003-egypt-2008-08-12 p.18 "Mahalla al Kubra|textile"} {cite:atlas-egypt-2023-delta} But the High Dam holds back the mud, the sea is rising, and salt creeps into the fields. {cite:crs-rl33003-egypt-2022-07-13 p.23 "sea levels|sediments"} {cite:atlas-egypt-2023-delta}

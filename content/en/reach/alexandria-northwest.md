@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+West of the Delta a thin strip of sand and rock runs along the sea, with [Lake Mariout](/place/lake-mariout/) or the desert behind it. {cite:baedeker-egypt-and-the-sudan-1914 p.209 "narrow sandy strip|Lake Mareotis"} The one good natural harbour of the long coast is at [Marsa Matrouh](/place/marsa-matrouh/). {cite:british-school-ancient-egypt-1914 v.1914-17 p.404 "one good haven"}
+
+[Alexander the Great](/person/alexander-the-great/) chose the place for [Alexandria](/place/alexandria/) in 331 BCE, where the mud of the Nile could not choke the harbour. {cite:baedeker-egypt-and-the-sudan-1914 p.210 "Rhakotis|Nile mud"} In Christian times pilgrims came to the grave of Saint Menas at [Abu Mena](/monument/abu-mena/) and took its water home in clay flasks. {cite:baedeker-egypt-and-the-sudan-1914 p.230 "clay flasks"} In the 12th century the city got its first Muslim colleges, and Saladin himself came to study there. {cite:encyclopaedia-of-islam-2 v.4 p.150 "Saladin|madrasa"} In 1326 Ibn Battuta compared its port with those of India and China. {cite:ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929 p.57 "1326|magnificent port"} The sea road round Africa ruined the trade, and in 1798 barely 10,000 people were left; by 1846 there were 164,000. {cite:egypt-a-country-study-1991 p.152 "barely 10,000|164,000"} In 1942 two foreign armies fought at [El Alamein](/place/el-alamein/). {cite:egypt-a-country-study-1991 p.341 "Eighth Army|October 1942"}
+
+In the 1950s most of the city's Italians, Greeks and French left, and so did its Jewish community. {cite:atlas-egypt-2023-alexandria} Alexandria now has over five million people, the largest port of the country, factories and refineries. {cite:atlas-egypt-2023-alexandria} {cite:eia-egypt-2024} Farther west the coast lives from summer guests, and at El Dabaa Egypt is building its first nuclear power station. {cite:egypt-a-country-study-1991 p.156 "summer tourist town"} {cite:eia-egypt-2024}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.525","hash":"3f01d7b54d0e0586","status":"verified","terms":["Seti","Ramesses"],"missing":["Karnak"],"hint":["Hypostyle Hall","Ramses II"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n524"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.89","hash":"aeb8298c2b4c0f2c","status":"verified","hint":["even in times of peace"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n88"},
+{"s":"source/met-open-access","loc":"544752","hash":"036b76463aaf393c","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544752","hash":"37517ace6486e456","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544752","hash":"3da89617febda9e8","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544752","hash":"3f01d7b54d0e0586","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544752","hash":"ef3527b31062997d","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.114","hash":"aba0ee77de32952e","status":"verified","hint":["very seldom wears the blue crown"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n113"}
+]}

@@ -209,6 +209,36 @@ export const COARSE = new Set(['decade', 'century', 'millennium']);
 export const isExactDate = (d: DateV | undefined): d is DateV => d !== undefined && EXACT.has(d.p ?? 'year');
 
 /**
+ * Which of two dates stays when the end stands before the start. Wikidata writes "the 13th century" as the year 1300, so a man
+ * who was born in that century and died in 1260 seems to die before his birth. The century holds the exact year, and the two do not
+ * contradict: the exact one stays. Two exact dates, or two that cannot meet, say nothing that can be trusted.
+ */
+export function sharperDate(start: DateV, end: DateV): 'start' | 'end' | undefined {
+  if (isExactDate(start) === isExactDate(end) || earliestYear(start) > latestYear(end)) return undefined;
+  return isExactDate(end) ? 'end' : 'start';
+}
+
+/** The months of the Hijri year, in the spellings of islam.museum. */
+const HIJRI_MONTHS: [RegExp, number][] = [
+  [/^muharram$/i, 1], [/^safar$/i, 2], [/^rabi' (?:i|al-awwal)$/i, 3], [/^rabi' (?:ii|al-thani|al-akhir)$/i, 4],
+  [/^jumada (?:i|al-ula)$/i, 5], [/^jumada (?:ii|al-akhira|al-thaniya)$/i, 6], [/^rajab$/i, 7], [/^sha'ban$/i, 8], [/^ramadan$/i, 9],
+  [/^shawwal$/i, 10], [/^dhu(?:'l| al)-qa'da$/i, 11], [/^dhu(?:'l| al)-hijja$/i, 12],
+];
+/**
+ * The year of the common era of a death, when the text gives the month beside the Hijri year: "died Dhu'l-Hijja 874" is June 1470,
+ * and a table of years alone says 1469. Nothing when the text names no month, or when the month lies in two years.
+ */
+export function yearOfHijriDeath(text: string, ah: number): number | undefined {
+  const plain = text.replace(/[\u2019\u02bf\u02be]/g, "'");
+  const m = new RegExp(`(?:\\bd\\.|\\bdied|\\bdeath)[^.;()0-9]{0,40}?(?:(\\d{1,2})(?:st|nd|rd|th)?\\s+)?((?:muharram|safar|rabi'|jumada|rajab|sha'ban|ramadan|shawwal|dhu(?:'l| al)-(?:qa'da|hijja))(?: (?:ii?|al-[a-z]+))?)\\s+${ah}\\b`, 'i').exec(plain);
+  const month = m && HIJRI_MONTHS.find(([re]) => re.test(m[2]!))?.[1];
+  if (!month) return undefined;
+  const first = hijriNewYear(ah) + 30 * (month - 1) - Math.floor((month - 1) / 2);
+  const [a, b] = m![1] ? [first + Number(m![1]) - 1, first + Number(m![1]) - 1] : [first, first + 28];
+  return yearOfDay(a) === yearOfDay(b) ? yearOfDay(a) : undefined;
+}
+
+/**
  * What is wrong with the two dates of a life, or nothing.
  * - Two exact dates that are more than 130 years apart belong to no one. Which of the two is wrong is not known.
  * - A birth to the day or the month in one of the years 1 to 99, with no death, is a year of two digits: "+0085-03"

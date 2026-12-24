@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CHAPTERS, chapterForDynasty, chapterForYear, chapterNear, chaptersInText, dateFromWikidata, dynastiesInText, endCannotBe, fitsDates, periodChapters, yearFor }
+import { CHAPTERS, chapterForDynasty, chapterForYear, chapterNear, chaptersInText, dateFromWikidata, dynastiesInText, endCannotBe, fitsDates, periodChapters, sharperDate, yearFor, yearOfHijriDeath }
   from '../tools/ingest/lib/chronology.ts';
 
 test('there are thirty chapters, numbered in order, twenty after Cleopatra', () => {
@@ -105,4 +105,20 @@ test('a chapter must come near the dates of a record; the old chronologies have 
   assert.ok(!fitsDates('period/new-kingdom', { y: -1980, p: 'year' }, { y: -1700, p: 'year' }));
   assert.ok(fitsDates('period/new-kingdom', undefined, undefined));
   assert.ok(!fitsDates('period/ptolemaic', { y: 70, p: 'year' }, { y: 140, p: 'year' }));
+});
+
+test('"born in the 13th century, died in 1260": the exact date stays, and two dates that cannot meet say nothing', () => {
+  assert.equal(sharperDate({ y: 1300, p: 'century' }, { y: 1260, m: 10, d: 24, p: 'day' }), 'end');
+  assert.equal(sharperDate({ y: 1300, p: 'century' }, { y: 1160, p: 'year' }), undefined);
+  assert.equal(sharperDate({ y: 1300, p: 'year' }, { y: 1260, p: 'year' }), undefined);
+  assert.equal(sharperDate({ y: -40, p: 'year' }, { y: -100, p: 'century' }), 'start');
+});
+
+test('the month of the Hijri year decides the year of a death', () => {
+  assert.equal(yearOfHijriDeath("caliphs; died Dhu'l-Hijja 874 {cite:x p. 1}", 874), 1470);
+  assert.equal(yearOfHijriDeath("died in Egypt, Rabi\u2019 I 264", 264), 877);
+  assert.equal(yearOfHijriDeath('died 3 Ramadan 658', 658), 1260);
+  // The text names another year, or no month: the table of years stays.
+  assert.equal(yearOfHijriDeath("died Dhu'l-Hijja 873", 874), undefined);
+  assert.equal(yearOfHijriDeath('died in 874', 874), undefined);
 });

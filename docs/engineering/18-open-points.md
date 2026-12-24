@@ -1,0 +1,102 @@
+# 18 · Open points: what is doubtful, missing or not yet proved
+
+By Claude Opus 5.6, 24 December 2026. This page is for the founder and for whoever keeps the museum after this session.
+Everything here was reported by the agent that wrote, harvested or tested the thing, and it was collected by the main agent.
+A point that is settled is deleted here, with the commit that settled it.
+
+## 1. Questions that only the founder can answer
+
+1. **Pictures with "no known copyright restrictions"** (D145). 175 pictures come from libraries that use these words and give no
+   licence. They are shown. May they stay?
+2. **The zone's WebMCP script.** Cloudflare's zone for islam.museum puts a script on every page, this museum's too. The privacy page
+   names it. Should it be there?
+3. **The clean-up script of islam.museum** can delete the folder `egypt/` in the shared bucket, because its list of protected
+   folders does not hold that name (`06`, section 10). Do not run it with the dry run off before that is repaired there.
+4. **Companions who are not on islam.museum's list** and so get no honorific here either: Fatima the daughter of the Prophet, Qays ibn
+   Sa'd, Maslama ibn Mukhallad, Abdullah ibn al-Zubayr. Mu'awiya ibn Hudayj and Muhammad ibn Abi Bakr are disputed.
+5. **Four objects of ancient art with a nude figure** (met-547676, met-552336, met-553485, met-329899) are shown (D140).
+
+## 2. Texts that rest on one source, or on a weak one
+
+- **Wikidata alone**: the cities Sheikh Zayed, El Gouna and New Cairo; Manshiyat Naser and El-Zarqa; the end of the Suez Company
+  (1997); the founding day of the feminist union; two films, falafel, the Grand Egyptian Museum and the Bibliotheca Alexandrina in
+  large part; the day (not the year) of the attack at Luxor in 1997. About seventy people died in 2026
+  by Wikidata; the press was read for one of them, Mohamed Mounir.
+- **One witness**: the two views on the opera house (Blunt); the revolt of 1800; the clash with Libya in 1977; poison gas in
+  Yemen (American papers); the refugees of 1948 (one American thesis); Denshawai and 1919 (one American handbook); the standing of
+  the Brotherhood (mostly American papers); the end of the case of Tiran and Sanafir (one report of 2018); the attempt on the
+  life of Mahfouz (islam.museum's record).
+- **The modern library is mostly American and British.** Napoleon and Kléber rest partly on the Arabic text of al-Jabarti.
+- **Living people** (the presidents after Mubarak, ElBaradei, Emam, Diab, Salah, Hawass, Yacoub, Theodoros II, Mansour): written from
+  linked web pages, neutrally. These pages age first.
+- **Al-Sallabi's history of the Ottomans** is used for single facts only. Its standing is not settled.
+- **Thin for want of sources**: Cyril VI, Musharrafa, Mahmoud Mokhtar, Abd al-Basit Abd al-Samad, El Alamein,
+  the Manial Palace, Cairo Tower.
+- **The news in "What nobody knows yet"** (2014 to 2026) was read by an agent on news pages. The grave of Alexander may
+  change first.
+
+## 3. Dates and numbers on which our own sources differ
+
+The page gives one, or both, as the text says. Nothing here is an error that we know of.
+
+| Matter | The two |
+|---|---|
+| Persian conquest | 525 or 527 BCE |
+| Last hieroglyphs | 394; Milne differs |
+| Serapeum of Alexandria | 385 or 391 |
+| Nilometer of Roda | 861 or 862 |
+| Mosque of Ibn Tulun finished | 879 |
+| Earthquake of the 950s | 955 or 956 |
+| Sitt al-Mulk's death, Ibn Daniyal's birth, Shabaka's reign (Breasted) | our books differ |
+| Madrasa of al-Ghuri | 1503 or 1503–4 |
+| Coffin of Ahhotep found | 1859 or 1860; one queen or two |
+| Amarna tablets found | 1887 or 1888 |
+| The High Dam | 1964 or 1971, for two different steps of the work |
+| Protectorate | 18 December 1914; the American country study has 3 November |
+| Dead of January 1977, 2011, 2012–13 | no final count; the text says who counted |
+| Nubians who lost their homes to the High Dam | about 50,000 moved to Kom Ombo; 70,000 to 120,000 in the Encyclopaedia of Islam |
+| End dates of several dynasties, Yarmouk, Kadesh, Megiddo, the Battle of the Masts | our books differ |
+
+## 4. What the writers inferred
+
+These sentences join two sources that no author of ours joined.
+
+- Tahrir Square is the older Midan Isma'iliyya. The "handsome synagogue" of a guide book is Eliyahu Hanavi. Al-Maqrizi's small pyramid is
+  Menkaure's. El-Mahmoudiyah is the 'Atf of Baedeker.
+- Resettlement by district: all 45 places of Markaz Nasr have the note on the move of the Nubians (D311).
+- "The Germans came no further" (El Alamein); "Egypt was the one that held" (the Sea Peoples).
+- The golden Amun of New York is probably the one that Petrie saw in 1922. The hand on Tutankhamun's crown was probably a god's.
+
+## 5. Left out on purpose
+
+- **For want of a source**: Studio Misr, al-Tahtawi, Latifa al-Zayyat, Yusuf Idris, the national anthem, the music congress of 1932, Salama
+  Higazi, the operettas of Sayyid Darwish, the Reda troupe, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae, the
+  Nubians of Sudan, Egypt's request for the bust of Nefertiti, the unveiling of 1923, the killing of prisoners at Jaffa, the South Saqqara
+  Stone, the Nag Hammadi library, the Blue Qur'an, the stele of Ankh-ef-en-Khonsu, the Wilbour plaque, Mary of Egypt, Yuhanna al-Armani,
+  Nabawiyya Musa, Malak Hifni Nasif.
+- **For the reader's sake or a person's**: the circumstances of the deaths of Asmahan and Soad Hosny, the killing of Princess Fathia, the
+  faith of Laila Mourad, the rumour on Maimonides, cannibalism in the famine, scornful words of old books.
+- **By a rule of the museum**: pictures that show a prophet (described and linked), organisations on the block list (told as "an armed
+  group"), modern nude and erotic prints, 13 living people whom Wikidata describes by a crime or by their faith (D273 has the rule for the words).
+- **By a rule of a server**: GeoNames' alternate names and the American archives' catalogue (`robots.txt`). The Art Institute of Chicago's
+  picture server refused after 65 pictures: ask the museum before anyone starts again.
+
+## 6. Not checked by a person
+
+The museum was built by AI agents. No person has checked: the accounts and chapters, the translations of titles (D246) and of the captions, the
+sentences on the names of 525 villages (84 were compared with the page image, 441 only with machine-read text), the choice of pictures,
+the audio descriptions and captions of the films. The method page says so.
+
+## 7. Not proved
+
+- Everything that only a real deploy can prove (`06`, section 11).
+- Safari, Firefox, a real phone, a screen reader, a printer. The checks use Chromium at fourteen sizes, with and without JavaScript.
+- Audio description of films with sound (WCAG 1.2.5) is not there. The accessibility page says so.
+- What visitors search for. The words of the search guides are the builder's guess.
+
+## 8. Rights and credits to look at again
+
+- Commons picture 75043785 is CC BY-SA. Its credit is shown; a changed version would have to keep the licence.
+- UN documents and theses are linked and cited in our own words; nothing of them is copied.
+- Stowasser's translation of al-Maqrizi is CC BY-NC (D183): cited, never copied.
+- 19 of 39 harvested 3D scans wait for data on their licence or their object.

@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The Faiyum is a bowl of green fields in the desert, 60 kilometres south-west of Cairo, with a brackish lake at its bottom. {cite:egypt-a-country-study-1991 p.145 "sixty kilometers southwest of Cairo|brackish lake"} One stream feeds it: the [Bahr Yussef](/place/bahr-yussef/) leaves the Nile valley through a gap in the hills at [El-Lahun](/place/el-lahun/). {cite:willcocks-egyptian-irrigation-1889 p.94 "Lahoun a gap"}
+
+In prehistoric times high floods filled the whole bowl, and the kings of the 12th Dynasty learned to control the water with walls and sluices. {cite:breasted-a-history-of-the-ancient-egyptians-1908 p.186 "filled the entire Fayum|controlling the inflow"} At [Crocodilopolis](/place/crocodilopolis/) the crocodile of the god Sobek lived in a sacred pond. {cite:baedeker-egypt-and-the-sudan-1914 p.428 "sacred pond"} Under Ptolemy II dykes made the lake small and won new fields. {cite:baedeker-egypt-and-the-sudan-1914 p.427 "Ptolemy Philadelphus|reclaim land"} Papers from the village of [Philadelphia](/place/philadelphia/) show its Greek manager at work, with vineyards and potteries. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.163 "cultivated vineyards|pottery works"} Six hundred years later, at Theadelphia, only three of 25 taxpayers were left, and most of the land was dry. {cite:milne-a-history-of-egypt-under-roman-rule-1924 p.121 "Theadelphia|three out of twenty-five"}
+
+Later the Christians had 35 monasteries here, and an old tale, shared by Jews and Muslims, says that Joseph dug the canal. {cite:encyclopaedia-of-islam-2 v.2 p.911 "35 monasteries|legend of Joseph"} In 1991 the watered land measured more than 1,800 square kilometres. {cite:egypt-a-country-study-1991 p.145 "1,800 square kilometers"} Fishermen still keep their boats on Lake Qarun. {cite:natgeo-faiyum-2023} Visitors come for the glazed pots of the village of Tunis and for the whale bones of [Wadi al-Hitan](/place/wadi-al-hitan/). {cite:natgeo-faiyum-2023} {cite:wikidata Q501833}

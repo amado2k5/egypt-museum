@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.299","hash":"263a58286117531e","status":"verified","terms":["Cairo"],"missing":["Akhenaten"],"hint":["executed heads of Amenophis IV"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n298"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.167","hash":"48e9f0a4e7d2fbd5","status":"verified","hint":["placed in special boxes or jars"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n166"},
+{"s":"source/met-open-access","loc":"544689","hash":"2deafa491ddcd2da","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544689","hash":"53ec8eca52feee32","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544689","hash":"d02e8192709583db","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544689","hash":"d3304c05d7158eb8","status":"unverifiable-by-index"},
+{"s":"source/weigall-the-treasury-of-ancient-egypt-miscellaneous-chapters-on-ancient","loc":"","hash":"4c405ddbe97f90e0","status":"verified","missing":["Tiye"],"hint":["furniture belonged to Queen Tiy"],"leaf":"https://www.gutenberg.org/ebooks/16160"},
+{"s":"source/weigall-the-treasury-of-ancient-egypt-miscellaneous-chapters-on-ancient","loc":"","hash":"795da5d7271dbaea","status":"verified","missing":["1907"],"hint":["recess in the wall above the body"],"leaf":"https://www.gutenberg.org/ebooks/16160"}
+]}

@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"543903","hash":"24e6252fc87eaef7","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543903","hash":"30a4e99b2e269cde","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543903","hash":"758c2b46a829d00f","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543903","hash":"8ad786c4f51cc4d2","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543903","hash":"a604d61ac2e23ce7","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543903","hash":"c578103675ade451","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543903","hash":"e1dd6e1439824765","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543903","hash":"eb87f60f99b1be99","status":"unverifiable-by-index"},
+{"s":"source/petrie-the-arts-and-crafts-of-ancient-egypt","loc":"","hash":"4ffb09b8179b4785","status":"verified","hint":["copper blades fed with emery"],"leaf":"https://www.gutenberg.org/ebooks/52830"},
+{"s":"source/petrie-the-arts-and-crafts-of-ancient-egypt","loc":"","hash":"67aff99c4f1cc4c9","status":"verified","terms":["Large"],"hint":["begun on a large scale by the XIIth dynasty"],"leaf":"https://www.gutenberg.org/ebooks/52830"}
+]}

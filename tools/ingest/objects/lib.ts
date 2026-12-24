@@ -777,6 +777,7 @@ export class ObjectRun {
     // The tool's own media, such as a 3D model. The figure of a prophet is not shown as a shape either.
     if (!flags.includes('prophet-depiction')) for (const make of o.ownMedia ?? []) {
       const m = make(id);
+      this.shardOf.set(m.id, o.shard ?? def.key);
       this.media.push(m);
       stats.pictures.mediaRecords++;
       img.push(m.id);
