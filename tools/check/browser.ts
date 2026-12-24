@@ -27,6 +27,8 @@ const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.c
   '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
 const server = createServer((req, res) => {
   let path = decodeURIComponent((req.url ?? '/').split('?')[0]);
+  // No graph service stands behind this check: the address answers as the site Worker does when the service is away.
+  if (path.startsWith('/api/graph/')) { res.writeHead(503, { 'content-type': 'application/json' }); res.end('{"error":"the graph service is away"}'); return; }
   if (path.endsWith('/')) path += 'index.html';
   const file = join(DIST, normalize(path));
   if (!file.startsWith(DIST) || !existsSync(file) || !statSync(file).isFile()) {
@@ -48,12 +50,19 @@ function samplePages(): string[] {
     '/about/data/', '/404.html',
     // The calendar: the rulers in order, and the two pages whose script sends the visitor on (see SENDS_ON).
     '/time/rulers/', '/time/today/', '/surprise/',
+    // What to see: the choice of the governorate, and the longest list (Luxor), which is also made to be printed.
+    '/places/to-see/', '/place/luxor-governorate/to-see/',
     // The search page with results that the script wrote: Latin, Arabic, and a common word with the filter.
     '/search/?q=kafr+el', '/search/?q=%D9%83%D9%81%D8%B1+%D8%A7%D8%A8%D9%88', '/search/?q=cairo',
     // A name that thousands of objects share (the answer is the list of them), and a museum number.
     '/search/?q=amulet', '/search/?q=26.7.1394',
     // The atlas: the first view, and a close view of the Delta with its villages.
-    '/places/atlas/', '/places/atlas/#12/30.7865/31.0004'];
+    '/places/atlas/', '/places/atlas/#12/30.7865/31.0004',
+    // The Writing hall: every sign on one page, and the list of the rulers with names in hieroglyphs.
+    '/writing/signs/', '/writing/royal-names/',
+    // The Connections explorer: the first view, and a question. The server of this check has no graph service, so
+    // the second page is measured as a visitor sees it when the service is away.
+    '/connections/', '/connections/?id=person/hatshepsut'];
   const urls: string[] = [];
   for (let i = 1; existsSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`)); i++) {
     for (const m of readFileSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) urls.push(m[1]);
@@ -62,6 +71,8 @@ function samplePages(): string[] {
   for (const cls of ['person', 'place', 'monument', 'object', 'event', 'state', 'work', 'source', 'topic', 'deity', 'group', 'holder', 'sign', 'story', 'period', 'reach']) {
     first(new RegExp(`^/${cls}/[^/]+/$`));
   }
+  // The slide show of a story: one slide to a screen, on a phone and on a television.
+  first(/^\/story\/[^/]+\/show\/$/);
   first(/^\/at\/[^/]+\/[^/]+\/$/);
   first(/^\/year\/[^/]+\/$/);
   first(/^\/century\/[^/]+\/$/);
@@ -69,14 +80,18 @@ function samplePages(): string[] {
   // Records chosen because they are long or hold much mixed-script text.
   // Places: the Arabic index, a governorate with its long lists, a district, a city, a village with a name that
   // the museum spaced, and a place with a hand-written note.
-  // Objects: the list of a shared name; an object with a picture, one whose picture is not shown (a depiction
-  // of a prophet), and one whose picture is behind the notice for human remains.
+  // Objects: the list of a shared name; an object with a picture, two whose picture is not shown (a depiction
+  // of a prophet; the second had a picture that the review list hides), one whose picture is behind the notice
+  // for human remains (a wrapped mummy), and a canopic jar whose picture needs no notice.
   first(/^\/collection\/named\/[^/]+\/$/);
-  for (const u of ['/object/met-543866/', '/object/si-chndm-1902-1-14/', '/object/met-543952/']) if (urls.includes(u)) pages.push(u);
+  for (const u of ['/object/met-543866/', '/object/si-chndm-1902-1-14/', '/object/wellcome-bvfrue4z/', '/object/met-547696/', '/object/met-543952/']) if (urls.includes(u)) pages.push(u);
   first(/^\/places\/arabic\/$/);
   first(/^\/places\/arabic\/\d+\/$/);
   for (const u of ['/place/giza-governorate/', '/place/markaz-zagazig/', '/place/cairo/', '/place/abd-al-halim/', '/place/tiran-island/',
-    '/person/hatshepsut/', '/monument/great-pyramid-of-giza/', '/period/new-kingdom/', '/at/thebes/new-kingdom/', '/person/saladin/']) {
+    '/person/hatshepsut/', '/monument/great-pyramid-of-giza/', '/period/new-kingdom/', '/at/thebes/new-kingdom/', '/person/saladin/',
+    // Names in hieroglyphs: Hatshepsut above has a serekh and two cartouches; a ruler with a lost sign, and the
+    // ruler with the widest cartouche. A sign with a few rulers, and a sign with more rulers than its page lists.
+    '/person/djoser/', '/person/ptolemy-x-alexander-i/', '/sign/i6/', '/sign/n5/']) {
     if (urls.includes(u) && !pages.includes(u)) pages.push(u);
   }
   return quick ? pages.slice(0, 6) : pages;
@@ -118,7 +133,7 @@ try {
       }
       // A page that a script fills is measured when the script has finished. A script that does not finish is a finding.
       if (js) {
-        const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/places/atlas/') ? '#atlas[data-ready]' : '';
+        const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/places/atlas/') ? '#atlas[data-ready]' : url.startsWith('/connections/') ? '#cx[data-ready]' : '';
         if (filled) await page.waitForSelector(filled, { state: 'attached', timeout: 60_000 }).catch(() => findings.push({ page: url, where: 'script', message: `the script of the page did not finish in 60 s (no ${filled})` }));
       }
       // Without JavaScript three sizes are enough: the layout is the same, less the two switches.

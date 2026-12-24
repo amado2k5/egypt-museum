@@ -1,7 +1,7 @@
 // The names index of the search page: small JSON files, one for each beginning of a key. The search script loads
 // only the files for what the visitor typed. Design: docs/engineering/11-search.md.
 import { createHash } from 'node:crypto';
-import { cut, fileOf, keysOf, shardOf, skeletonsOf } from '../scripts/search-keys.js';
+import { cut, fileOf, ID_LISTS, idUrl, keysOf, shardOf, skeletonsOf } from '../scripts/search-keys.js';
 import { keptBy, kindLabel, museumNumber, years } from '../templates/parts.ts';
 import { num } from './html.ts';
 import type { Out } from './out.ts';
@@ -19,8 +19,19 @@ export const COMMON_ABOVE = 500;
 export const TOP = 60;
 /** No key is split beyond this many letters. */
 const MAX_DEPTH = 10;
-/** A name longer than this is a sentence, not a name. */
-const NAME_MAX = 120;
+/**
+ * A name longer than this is a sentence: the title of a print or a photograph at the Wellcome Collection can be a
+ * whole description. The index holds its first words, as many whole words as fit.
+ */
+export const NAME_MAX = 120;
+
+/** A name as the index holds it: whole, or the first words of a very long one. */
+export function indexName(name: string): string {
+  if (name.length <= NAME_MAX) return name;
+  const head = name.slice(0, NAME_MAX + 1);
+  const at = head.search(/\s\S*$/);
+  return (at > 0 ? head.slice(0, at) : head.slice(0, NAME_MAX)).replace(/[\s,;:.(–-]+$/, '');
+}
 
 /**
  * More objects than this with one whole name: the name says what kind of thing it is ("Amulet", "Scarab",
@@ -102,8 +113,9 @@ export function namesOf(r: R): string[] {
   const number = museumNumber(r);
   const seen = new Map<string, Set<string>>();
   const out: string[] = [];
-  for (const name of [r.label, ...(r.names ?? []).map((n) => n.t), ...listed, ...(number ? [number] : [])]) {
-    if (!name || name.length > NAME_MAX) continue;
+  for (const full of [r.label, ...(r.names ?? []).map((n) => n.t), ...listed, ...(number ? [number] : [])]) {
+    if (!full) continue;
+    const name = indexName(full);
     const sq = cut(name).sq;
     if (!sq) continue;
     // A spelling that adds no key to a name already kept is the same name for the index: "Kafr Abu Sa'd" after
@@ -130,8 +142,9 @@ export function shards(entries: Entry[], start: number, top: number): { files: M
   const capped = (prefix: string, ended: Entry[]): Entry[] => {
     if (ended.length <= COMMON_ABOVE) return ended;
     common.push(prefix);
-    // A name that is this word and nothing more comes first: it must stay findable by its own name.
-    const whole = (e: Entry) => (cut(e.name).sq === prefix ? 0 : 1);
+    // A name that is this word and nothing more comes first: it must stay findable by its own name. Then a museum
+    // number that is this word after its letters ("X12" under "12"), then the parts of such an object ("E77A" under "77").
+    const whole = (e: Entry) => { const c = cut(e.name); return c.sq === prefix ? 0 : c.tail === prefix ? 1 : c.stems.includes(prefix) ? 2 : 3; };
     return [...ended].sort((a, b) => whole(a) - whole(b) || byRank(a, b)).slice(0, COMMON_ABOVE);
   };
   const place = (list: Entry[], depth: number) => {
@@ -180,6 +193,29 @@ function fileBody(store: Store, entries: Entry[], more: boolean): string {
     r: recs.map((r) => [r.url, r.label, hintOf(store, r), r.imp ?? 3]),
     n: names,
   });
+}
+
+/**
+ * Writes the index of identifiers: the Wikidata, Pleiades, GeoNames and VIAF numbers of the records. A scholar who has
+ * the number of a thing finds its page with it. Returns the count of the numbers.
+ */
+export function emitIds(store: Store, out: Out): number {
+  const files = new Map<string, Record<string, [string, string, string][]>>();
+  let n = 0;
+  for (const r of [...store.byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    if (!r.url || store.schema.classes[r.cls]?.page === false) continue;
+    const keys = [r.ext?.wikidata ? String(r.ext.wikidata).toLowerCase() : '', ...ID_LISTS.map((l) => (r.ext?.[l] ? `${l}/${r.ext[l]}` : ''))];
+    for (const key of keys) {
+      if (!key) continue;
+      const url = idUrl(key).slice(1);
+      let f = files.get(url);
+      if (!f) { f = {}; files.set(url, f); }
+      (f[key] ??= []).push([r.url, r.label, hintOf(store, r)]);
+      n++;
+    }
+  }
+  for (const [url, f] of files) out.write(url, JSON.stringify(f));
+  return n;
 }
 
 /**

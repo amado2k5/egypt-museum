@@ -103,7 +103,7 @@ optional and is also started by the founder.
 
 ## Search, maps, graph
 
-**D23 · Two search tiers: a names index for every record, Pagefind for prose.** See `04`, 8. Set aside: Pagefind
+**D23 · Two search tiers: a names index for every record, Pagefind for prose.** (The second half is replaced by D176.) See `04`, 8. Set aside: Pagefind
 over everything (index size and build time at 150,000 pages), a search service (runtime server code).
 
 **D24 · The museum draws its own basemap and serves it as PMTiles from R2, shown with Leaflet.** See `04`, 9.
@@ -180,7 +180,6 @@ foreign-script text themselves (`<bdi>`), so the marks are not needed.
 **D39 · The Wikidata type table is data** (`schema/wikidata-types.json`): each type id is stored with the label
 read back from Wikidata, and was verified by a tool against the harvested labels (lesson
 `identifiers-from-tools`). The first matching type in the table's order decides the class and the kind.
-
 
 **D40 · Reports go to GitHub issues of this repository and to islam.museum's public address.** The report page
 names `https://github.com/amado2k5/egypt-museum/issues/new` and `discover@islam.museum`. Why: islam.museum's own
@@ -406,11 +405,52 @@ itself, and a printed page number that the index does not hold must not be claim
 time, each on its own branch and worktree, and helpers commit to them. A rebase changes the ids of commits that
 another worktree builds on. Why: one rebase of a stacked branch cost an hour of conflict work on 24 December 2026.
 
+**D79 · An end date that cannot belong to its start is left out, and not repaired.** Wikidata gave "+0715" for
+the end of the Twenty-second Dynasty, which began in 945 BCE, and "+1213" for the death of a vizier of the second
+millennium BCE. The Wikidata tool tests each pair (`endCannotBe` in `tools/ingest/lib/chronology.ts`): a life
+longer than 130 years or a dynasty longer than 1,000 years across the year 1 loses its end, and the run counts
+it. The span is counted from the edges of a date that is not exact. Set aside: turning the sign (a guess, and a
+museum that guesses a date invents it). A chapter writer found the first case while reading the record.
+
+**D80 · A story is one text file, and the build makes its record.** `content/en/story/<slug>.md` holds the
+title, the kind, the parts, the pictures and the places (`15-stories.md`). The record `story/<slug>` and its
+`features` edges are made in memory at each build. Why: a story is prose with a few addresses in it; a writer
+changes one file, and a second copy in `data/` could only fall out of step. The data files of the open data do
+not hold stories. To reverse: write the records to a shard and take the hook out of `site/lib/store.ts`.
+
+**D81 · The show is a page, not a mode of a script.** `/story/<slug>/show/` is plain HTML: one section for each
+slide, as tall as the screen, and the page snaps from one to the next. A small script adds the keys, the count,
+the timed advance and the theme switch. Why: every page is readable without JavaScript, a classroom computer
+may block scripts, and a page has an address that a teacher can keep. Set aside: a slide library (weight, and
+nothing without JavaScript), and a `?show=1` switch on the reading page (two layouts in one page, both worse).
+The show is in the sitemap with an address of its own.
+
+**D82 · A part has at most 120 words and a view at most 90; a longer one stops the build.** A slide is one
+screen on a television across a room. A limit that is only in a guide is broken by the third story.
+
+**D83 · Accounts that differ stand side by side under labels, and one account alone is refused.** `:: view
+<label>` starts an account; the page prints the note that the museum gives no verdict. A part with a single
+view stops the build. Why: the brief asks for labelled perspectives with their sources and no verdict, and a
+form that makes the second account as easy to write as the first is the surest way to get both.
+
+**D84 · A story never shows a picture that has a flag.** A picture of human remains has a veil on a record
+page, where the visitor chooses to open it. A slide on a classroom screen gives no such choice, so the build
+refuses the picture. A record flagged as a depiction of a prophet or of a Companion has no file at all (D72).
+
+**D85 · The Qur'an is cited by the numbers of the sura and the verse, tested against a table, and linked to
+islam.museum's reader.** `{cite:quran 12:21}` becomes the note "sura 12 (Yusuf), verse 21" with a link to
+`https://islam.museum/en/words/quran/12/#v21`. The table of the 114 suras (`schema/quran-suras.json`) is read
+from islam.museum's sura records by `tools/ingest/quran-suras.py`; the build and the citation checker refuse a
+verse that does not exist. No text of a verse is in this repository. Why: the brief allows Qur'an text only from
+a frozen source, never typed; islam.museum has that source and a reader, so this museum links and prints
+nothing. Set aside: copying the frozen text here (a second copy to keep true), and a free locator without a
+test (a wrong number would go live unseen).
+
 ## The calendar (added with Set 8)
 
 The rules of the calendar pages and their numbers are in `14-calendar.md`.
 
-### D-calendar-1 · The addresses of the calendar stay as the first form made them
+### D86 · The addresses of the calendar stay as the first form made them
 
 A year is at `/year/1952/` and `/year/664-bce/`, a century at `/century/15/` and `/century/15-bce/`, a day at
 `/day/07-23/`. The whole list of one group is below its page: `/century/15/people/`, `/year/1952/people/2/`. New
@@ -419,7 +459,7 @@ addresses: `/time/rulers/`, `/time/today/`, `/surprise/`. Why: an address never 
 aside: a minus sign (`/century/-15/`), which is easy to lose in a copy. Reverse: no; an address that changes
 needs a redirect.
 
-### D-calendar-2 · A year page takes a date only to the year, the month or the day
+### D87 · A year page takes a date only to the year, the month or the day
 
 A date with the precision "about", decade, century or millennium is never on a year page. A date that does not
 say its precision is not taken as exact (no record has such a date today). Why: a year page says "in this year",
@@ -427,7 +467,7 @@ and "about 1250" does not say that. The century page lists the coarser dates, ea
 A date to the millennium names no century and is on no calendar page. Reverse: the sets `EXACT` and `TO_CENTURY`
 of `site/lib/calendar.ts`.
 
-### D-calendar-3 · The two dates of an object or a work are one statement, not two moments
+### D88 · The two dates of an object or a work are one statement, not two moments
 
 "664 to 525 BCE" on an object means "made in some year of this span". Such an object is on no year page. It is on
 a century page only when the span is 100 years or shorter; then every century that the span touches lists it. An
@@ -436,19 +476,19 @@ year pages listed 23,673 objects under the first year of their span, as if each 
 every century that a long span touches (an object of "664 to 30 BCE" would stand in seven centuries and say
 little in each; the chapter pages list it). Reverse: `SPAN_CLASSES` and `SPAN_MAX`.
 
-### D-calendar-4 · A person is listed in the century of birth and in the century of death
+### D89 · A person is listed in the century of birth and in the century of death
 
 The centuries between them do not list the person. "Active" is not done: 53 people have a fact `active`, and the
 fact gives a year with no precision, so the museum cannot say which century it names. A person who held an office
 of rule with years is in the list of rulers of the century. Reverse: `centuriesOf`.
 
-### D-calendar-5 · A state, an event, a group and a monument are listed in every century from the first date to the second
+### D90 · A state, an event, a group and a monument are listed in every century from the first date to the second
 
 Their two dates are a beginning and an end, so the record belongs to each century between them. A record with a
 wrong date in the source is then visible on many pages (the Twenty-second Dynasty has an end in 715 CE in its
 source). The museum shows what the record says and reports the record. Reverse: `centuriesOf`.
 
-### D-calendar-6 · A date after the year of the build gets no calendar page
+### D91 · A date after the year of the build gets no calendar page
 
 The build prints each such record. Why: two objects have a first date of 2300 and of 2500, where the text of the
 source means a year BCE. The first form made the pages "2300" and "2500" and the 23rd and 25th centuries for
@@ -456,20 +496,20 @@ them. The record pages still show the date; the cause is in the ingest of the ob
 here.
 Reverse: the argument `lastYear` of `calendarOf`.
 
-### D-calendar-7 · Beside a record the calendar writes the dates of the record, in the words of its own page
+### D92 · Beside a record the calendar writes the dates of the record, in the words of its own page
 
 The first form wrote "made", "built or founded", "began" and "ended". No record says these words: the start of
 a monument record can be a foundation, a building or a first mention. The calendar now writes "born … , died …"
 for a person and "… to …" or "until …" for all other records, with the precision of each date. Reverse:
 `whenWords`.
 
-### D-calendar-8 · A Julian date stays under its own day, and the neighbours of a day are the nearest days with a record
+### D93 · A Julian date stays under its own day, and the neighbours of a day are the nearest days with a record
 
 The museum does not convert a date: the day page lists the record under the day and month that the record gives,
 and the words "Julian calendar" stand beside that date. All 366 days have a page. The links "before" and "after"
 lead to the nearest day that has a record; in a full build that is the next day, because every day has a record.
 
-### D-calendar-9 · The museum reads who ruled from three statements of a record, with the words in `schema/rulers.json`
+### D94 · The museum reads who ruled from three statements of a record, with the words in `schema/rulers.json`
 
 (1) An office of rule: a relation `held_office` to one of three office records (Sultan, King, President of
 Egypt), or an `office` fact with a label that names Egypt or a pharaoh. (2) A relation `ruler_of` to a listed
@@ -483,7 +523,7 @@ relation `successor_of` (sources use it also for offices that are not rule); a l
 is memory, and the rule is "never from memory"). The generator holds none of these words: the file belongs to the
 country. Reverse: edit the file; a test compares each office id with the label of its record.
 
-### D-calendar-10 · A ruler stands under each chapter in which the rule has a year, and a gap is said in words
+### D95 · A ruler stands under each chapter in which the rule has a year, and a gap is said in words
 
 A row with years stands under every chapter in whose own years it has a year; a rule that goes on from one
 chapter into the next is in both. A row with no years goes to the chapter of its numbered dynasty, or else to the
@@ -494,7 +534,7 @@ the museum has no record of its rulers. Why: the brief asks that a gap is shown 
 memory. A gap means that a record is missing; the page says so. Set aside: a row only under the chapter of its
 first year (the Khedivate then had no row, though a record gives its khedive from 1863 to 1879).
 
-### D-calendar-11 · "Today" and "Surprise me" go on by a script of a few lines, and are lists without it
+### D96 · "Today" and "Surprise me" go on by a script of a few lines, and are lists without it
 
 `/time/today/` reads the date from the clock of the device and goes to that day; `/surprise/` goes to one link of
 its own list, chosen by chance. Both use `location.replace`, so that the Back button leaves them. Nothing is
@@ -502,20 +542,20 @@ stored or sent. Without scripts the pages show the twelve months and the list. T
 the records of the first importance that have a picture that the museum may show; today these are objects only,
 because no other class has pictures. Cost: with scripts a visitor cannot read the list at `/surprise/`.
 
-### D-calendar-12 · A page shows the first records of a group, and a long group has its own list
+### D97 · A page shows the first records of a group, and a long group has its own list
 
 A century page shows 24 records of each group, a year page 48, a day page 300, chosen by importance. Where a
 century or a year has more, the page says how many and links to the whole list, 100 on a page. A day page has
 no such list: it says how many records it shows, and no day has more than 300 in one group today. Why: the page
 limit is 200 KB, and the 20th century has thousands of people.
 
-### D-calendar-13 · A date on a record page links to the page of its year or of its century
+### D98 · A date on a record page links to the page of its year or of its century
 
 An exact date links to the year page, a coarser date to the century page, each only where the page exists. An
 object or a work with a span of years gets the link of a century only where that century lists it. The change in
 `site/templates/record.ts` is one import and one call.
 
-### D-rulers-1 · A statement of an office of rule is a relation to a record of the office, with the years of the statement
+### D151 · A statement of an office of rule is a relation to a record of the office, with the years of the statement
 
 The stored Wikidata gives rule as "position held" (P39) or "noble title" (P97) with a first and a last date. The
 Wikidata tool wrote such a statement as a relation only where the office was a record, and as a fact only where the
@@ -532,7 +572,7 @@ loses 25,118 statements of all properties, 11,206 of them "languages spoken": th
 record and needs its own review). Reverse: take an office off the list and run the two tools; the record of the
 office goes, and the statements are facts or nothing again.
 
-### D-rulers-2 · A person that islam.museum keeps gets the statements of rule of Wikidata as relations with their own source
+### D152 · A person that islam.museum keeps gets the statements of rule of Wikidata as relations with their own source
 
 The Wikidata tool writes no record for an entity that islam.museum keeps, so ten of the fifteen well-known rulers
 (Amr ibn al-As to Abdel Fattah el-Sisi) had no office at all: 197 statements of P39 on such people were unread. The
@@ -550,7 +590,7 @@ to the person (it needs a new predicate and a second reading in the calendar); a
 person. Cost: the islam.museum tool reads the stored Wikidata, and it finds a person of the Wikidata tool by the
 records of the last run, so on an empty `data/` it must run once more after the Wikidata tool.
 
-### D-rulers-3 · The dates of a rule are never sharper than the source
+### D153 · The dates of a rule are never sharper than the source
 
 A date to the year, the month or the day gives the year (`from`, `to`). A date to the decade, the century or the
 millennium is kept as a date with its precision (`fromd`, `tod`) and gives no year: Merneith has "the 2960s BCE",
@@ -565,7 +605,7 @@ verified: the label of the value Q5727902 of P1480. Neither the property nor the
 harvest. The file says "circa" and says that it is not checked; a test compares the label on the day the
 harvest holds it. The qualifier marks 17 statements "pharaoh" with a date, 14 of them on records of this tool.
 
-### D-rulers-4 · Which offices are rule over Egypt, and three rules for the ones that are not always so
+### D154 · Which offices are rule over Egypt, and three rules for the ones that are not always so
 
 The list of `schema/rulers.json` holds the offices whose label or description names Egypt or its ruler, and
 "Amir" and "Fatimid Caliph" with a rule each. "Amir" counts only where the statement names the Tulunid dynasty
@@ -580,15 +620,15 @@ it, and the source has 98 statements of a governor of Egypt for one of the three
 Kings" and "king of Macedonia" (the Persian kings and Alexander have the statement "pharaoh" as well); "regent",
 "viceroy" and "mitregent". Reverse: edit the file.
 
-### D-rulers-5 · "Replaces" and "replaced by" become `successor_of` only on a statement of rule
+### D155 · "Replaces" and "replaced by" become `successor_of` only on a statement of rule
 
 The qualifiers P1365 and P1366 stand on statements of every office. Only those of a statement of rule are carried
 over, with the qualifier `office`. "Replaced by" on the record of the earlier person is written on the record of
 the later one, which then names the earlier entity as a source of its own. The rulers page still does not read
-`successor_of` (D-calendar-9): the order of the page is the order of the years. The relation gives the links
+`successor_of` (D94): the order of the page is the order of the years. The relation gives the links
 "earlier" and "later" of a record page, and it gives a chapter to 13 people who had none.
 
-### D-rulers-6 · An office that lasted through more than one chapter gives its holder no chapter
+### D156 · An office that lasted through more than one chapter gives its holder no chapter
 
 The store passes a chapter along `held_office` to a record that has none. The record `topic/pharaoh` has the
 dates 3150 BCE to 30 BCE and the chapter "Before writing"; with the new relations it moved 92 people there, 64 of
@@ -597,7 +637,7 @@ chapters. A comparison of the chapter of all 115,331 records before and after sh
 chapter to the chapter of a predecessor. A pharaoh with no date and no dynasty has no chapter and stands at the
 end of the rulers page (27 rows).
 
-### D-rulers-7 · The compact file keeps the jurisdiction and the mark of an approximate date, and a tool refuses an older file
+### D157 · The compact file keeps the jurisdiction and the mark of an approximate date, and a tool refuses an older file
 
 `wikidata-compact.ts` keeps two more qualifiers: P1001 (on 190 statements of P39) and P1480 (all its values, as a
 list where there are two). It writes `compact.meta.json` with the qualifiers that it kept, and the two tools that
@@ -606,18 +646,181 @@ old file would write every "Amir" as no ruler and every approximate year as exac
 differs from the old one in 1,305 of 135,762 lines, and in nothing when the two qualifiers are taken out. The
 harvested entities were read again from the disk; nothing was fetched.
 
-### D-rulers-8 · The page of a person shows the offices with their years, and a gap after an open rule says so
+### D158 · The page of a person shows the offices with their years, and a gap after an open rule says so
 
 A relation showed on a record page as a card with no years, so the years of an office were visible only on the
 rulers page. The fact rows now hold "Offices, with the years in the record": each office with a date, the words
 of the date, and the mark of the source of that statement. On a record of islam.museum this is where the reader
 sees that the years come from Wikidata. A rule with a first year and no last year covers one year, as before; the
-gap after it now says that the record gives no last year (D-calendar-10 stands for all other gaps). Set aside:
+gap after it now says that the record gives no last year (D95 stands for all other gaps). Set aside:
 reading an open rule as a rule until today. The record does not say it.
+## The Writing hall (added with Set 8)
+
+The signs and the names of rulers are described in `05-hieroglyphs.md`, sections 10 to 12.
+
+### D99 · A sign record for each sign of the first Unicode block, from Unikemet alone
+
+`data/sign/unicode-00.jsonl` has 1,072 records, one for each sign of U+13000 to U+1342F. The code, the
+description, the function and the phonetic value are the fields `kEH_UniK`, `kEH_Desc`, `kEH_Func` and `kEH_FVal`
+of Unikemet. The JSesh sign descriptions are not used. Why: the harvest folder of JSesh has no licence file and
+its XML states no licence, and the brief allows them only with one. The source record of Unikemet said "public
+domain"; it now says "Unicode License V3" (class `open-attribution`), because that is the licence in the file.
+`05-hieroglyphs.md`, section 10.
+
+### D100 · The names of the sign categories are not copied
+
+A sign record has the letter of its category; the pages say "Category A". Why: in the harvest only the Unicode
+code chart has the names of the categories, and its terms of use forbid a copy in a product. The list of signs
+links to a source record for the chart, of the class `link-only`. `NamesList.txt` of the Unicode Character
+Database probably has the same headings under the Unicode License V3; it is not in the harvest and was not read.
+
+### D101 · The names of rulers are a derived file; an article joins exactly one person record
+
+`tools/ingest/royal-names.ts` writes `derived/names/royal-00.jsonl`, and the generator reads it. The person
+shards are not changed. An article joins a record only when its title is the English Wikipedia title of one
+entity and that entity is the `ext.wikidata` of exactly one person record. 334 of 373 articles join; 39 do not,
+and `derived/names/royal-report.json` lists them. Why: another tool owns the person shards, and a join by a like
+name would put the names of one ruler on the page of another.
+
+### D102 · The museum draws the cartouche and the serekh that the infobox template draws
+
+The parameters `prenomen_hiero`, `nomen_hiero` and `horus_hiero` hold a code with no frame, because the template
+of the infobox draws it. The tool adds the cartouche or the serekh when the code has none, and records it as
+`frame`. The code that the page shows stays as the source gives it, and the plate says that the museum draws the
+frame. Why: the brief asks for a cartouche where the source has one, and a visitor of the source sees one. The
+statement about the template rests on the note in `tests/fixtures/hiero/test-set.json`; the template pages were
+not read for this set.
+
+### D103 · Every code of a name parameter is a spelling, and the kind follows the parameter
+
+An older article has several `<hiero>` strings in one parameter. Each is shown as a spelling of that kind; the
+same code twice is shown once. A string of `horus` that is also the value of a `horus_prefix` is the sign before
+a Horus name and is left out. The museum does not move a name to another kind: the cartouche of Khufu is a
+"Throne name" because the source has it under `prenomen`. Why: the museum shows what the source says, and a
+rule that sorts names by their signs would be a guess.
+
+### D104 · The name plate gives the reading of the source, and says so where there is none
+
+The infoboxes of the English Wikipedia also hold the names as text: in English letters, in transliteration and in
+translation. `tools/hiero/fetch-royal-readings.py` takes that text at the same revisions as the signs, and
+`tools/ingest/lib/royal-readings.ts` tells the three apart. The text is free text, so the rule is strict: a field
+whose lines cannot be told apart gives nothing, a line on doubt ("uncertain", "unknown") ends the reading, and a
+second name in the same field is not mixed in. A name without a reading says so on the page. The counts are in
+`derived/names/royal-report.json`. The first form of the plate had no reading at all, which the brief does not
+allow ("with a Manuel de Codage transliteration and an English reading"); a reading from memory stays forbidden.
+
+### D105 · The name plate stands at the end of the page header, and a long name shrinks to its column
+
+The plate comes after the names in other languages, the years and the description. A cartouche does not break;
+a name gets a class for the width of its widest part, and the stylesheet makes it smaller only where the column
+is narrower. Why: one ruler has 16 spellings, and a plate before the years pushed them far down the page; a
+cartouche of 10 em at full size is wider than a phone.
+
+### D106 · All signs on one page; the rulers of a sign are a connection group
+
+`/writing/signs/` has all 1,072 signs in 28 sections: about 150,000 bytes of HTML, under the limit of 200,000. A
+section off the screen is not laid out, so its font file waits. The page of a sign lists the first 24 rulers in
+the order of time, and a list page has the rest (N5 has 239). The rings of a name do not count as signs of the
+name. `/writing/royal-names/` lists the 332 rulers with a plate; the brief did not ask for it. Why: a visitor
+scans the sign list by eye, and 28 small pages would break that; the list of rulers gives the plates a door.
+
+### D107 · The page check reads a language element to its matching closing tag
+
+`pageProblems` in `tools/check/built.ts` took an element with `lang` to end at the first closing tag of its
+name. The hieroglyph engine puts a span for each group and each sign inside the span with `lang`, so the check
+reported every name plate. It now counts the opening and closing tags. An element that is never closed covers
+nothing. Why: the check was wrong about nested elements; it is as strict as before for text outside them.
+
+### D108 · The wordmark has a page in the book index, but not a dictionary page
+
+The four signs I6, G17, X1, O49 stand in Budge, *A History of Egypt*, volume 5, page 165 of the scan. The
+vocabulary of Budge's *Egyptian Reading Book*, page 624 of the scan, spells the name without G17. The index has
+no hieroglyphic dictionary. The rule of `05-hieroglyphs.md`, section 5, asks for a dictionary page, so the
+wordmark stays unpublished and the lead decides. Both pages were read as images.
+
+### D109 · A record that must show no figure gets the codes of its names and no drawn sign
+
+`royalPlate` shows text only for a person with the flag `prophet-depiction`. Why: the brief says that a name
+plate that would show a figure shows text only. No person with names has the flag today.
+
+### D110 · A sample build can name records
+
+`node site/build.ts --sample 300 --with person/hatshepsut,sign/i6` adds the named records to the sample. Why: a
+sample of the first records of each class had no ruler with a cartouche to look at.
+
+### D111 · The converter warns of a small form only for a code of the WikiHiero table
+
+`mdcToUnicode` warned "the small form … is written as the sign itself" for every phonetic code that ends in `s`:
+185 warnings in the royal names, none true. It now warns only when the code is in the WikiHiero table as a small
+form of a sign. Why: the names file records the warnings, and a false warning in a data file is a fault. The
+text that the converter writes did not change.
+
+## The Connections explorer (added with Set 10)
+
+**D112 · The explorer keeps its state in the address and nowhere else.** `/connections/?id=…&to=…` is the whole
+question. Sending the form goes to a new address. Why: a link to an answer can be shared, the back button works,
+and the script needs no storage. Set aside: a view that changes in place with the History API (more code, and a
+half-written answer on a slow line). To reverse: change `viewOf` and the last lines of `site/scripts/connections.js`.
+
+**D113 · The drawing is small, and the lists are the content.** The drawing shows the record and up to 16 linked
+records, one of each group in turn. It is hidden from screen readers and on narrow screens, and the lists under
+it say everything it says. Why: a graph drawing of 150 links cannot be read, cannot be used with a keyboard, and
+would need a layout library. Set aside: a force-directed drawing with zoom (weight, and no gain for a reader).
+
+**D114 · The shortest way does not run through a museum.** The path question leaves out the link from an object
+to its holder, as it leaves out chapters and reaches, unless the question names a museum or a library; the
+weak links are used only when nothing else connects the two records, and the answer then says `shared`. Why:
+the first answer for Hatshepsut and Cleopatra was "two objects in the Metropolitan Museum", which is true and
+says nothing. Set aside: leaving `held_by` out of the graph (the museum's own page of connections needs it).
+To reverse: remove `KEPT_TYPES` in `workers/graph/src/statements.js`.
+
+## Honorifics
+
+**D115 · The builder adds the honorifics, with the rule of islam.museum's interface.** No record and no prose
+file holds a typed honorific. On each page the builder puts the sign ﷺ after the first mention of the Prophet
+Muhammad ("the Prophet Muhammad", "the Prophet", "the Messenger of God") and the formula "(may God be pleased
+with him)" or "(… with her)" after the first mention of each Companion. Headings, tables and the numbers of
+notes are left alone. A name inside a link takes the formula after the link. The sign belongs to Muhammad
+alone: "the Prophet Daniel" and "the Prophet of Atum" (a priest's title in an old translation) take none, and
+the other prophets take no formula, as on islam.museum. Why: the kickoff prompt says "Honorifics are not typed;
+the interface renders them", and for the Islamic era islam.museum's frame applies. The names of the Companions
+come from islam.museum's records (`roles: [companion]`): `tools/ingest/honorifics.ts` copies the id, the English
+label and the gender of each into `derived/names/honorifics.json`, so a Companion with no record in this museum
+takes the formula too. A name of one word ("Salim") is not looked for in running text, because it names many
+other people; it takes the formula through a link to its record. The rule is applied to prose (chapters,
+stories, pages) and to the summary of a record, and not to lists, to search results or to the description of a
+page for search engines. Set aside: typing the formulas in the text (the rule forbids it, and a change of
+policy would need every file changed). To reverse: remove the two calls of `honorify` in `site/lib/prose.ts`.
+
+**D116 · A typed honorific in harvested text is taken away when the record is written.** A Wikidata alias can
+be "… عليه السلام". The function that tidies every label, name and description (`tidyText`) now removes the
+formulas of `tools/ingest/lib/formulas.ts`, and the check `honorifics` reports any that is left in a record or
+a prose file. A file name on Wikimedia Commons and an address stay as the source has them: they are
+identifiers. A praise of God ("عز وجل") is not in the list: it is not an honorific of a person, and the titles
+of old books hold it. A name that the cleaning makes equal to another name of the record is written once.
+
+**D117 · The roles of islam.museum's people are read from both of its lists.** An islam.museum person record
+has `roles` (plain words) and sometimes `occupations` (links to its job records). The ingest read the second
+list where it was present and found no words in it, so 349 of the 907 people lost their roles, the mark of a
+Companion among them. Both lists are read now, and the gender is kept (`x.gender`) for the formula.
+
+**D118 · The check for text of the Qur'an reads a filter, not the text.** The museum shows no verse, in Arabic
+or in translation: a verse is cited by its numbers and read at islam.museum. To test that, a check must know
+the text, and this repository must not hold it. `tools/ingest/quran-grams.ts` reads islam.museum's 6,236 frozen
+verse records and writes a Bloom filter of word groups (`schema/quran-grams.json`): groups of three Arabic words
+of the Tanzil text, and groups of six English words of the translation that the records hold. The check `quran`
+reports four Arabic words in a row in prose (six in a record), seven English words in a row, and the signs that
+frame a verse. Why six in a record: a harvested name can be a short formula that the Qur'an holds too (the
+words of the profession of faith are an Arabic name of the topic "monotheism in Islam"). A record that
+islam.museum owns is not tested: it is islam.museum's text, and the title of a printed book there holds the
+words of a verse. What the check cannot see: another English translation, and a close paraphrase. The writers'
+rule and the reading of each citation against the frozen verse cover those. On its first run the check found
+one sentence of the exhibit on Joseph, Moses and Pharaoh that held seven words of the translation in a row; the
+sentence was reworded. Set aside: a list of hashes of whole verses (it finds only a whole verse), and keeping
+the text in the repository for the comparison (the rule is that the text has one frozen home).
+
 The decisions D119 to D130 come from the second independent review of the place records (24 December 2026). Each rule is
 in `tools/ingest/places.ts`, and the numbers are in `08-places.md`.
-
-(Numbers D71 to D118 belong to sets that were made at the same time on other branches.)
 
 **D119 · A point beyond a land border of Egypt gets no unit of Egypt from the museum.** Only a statement of the source
 that names a unit of the list places such a record. Where Wikidata names two or more countries of today for an
@@ -685,3 +888,285 @@ more slowly; an Arabic chronicler has a side too, and the chapter must say so.
 **D187 · What no source in the library tells stays open, and the chapter says so.** Why: the affair of Denshawai (1906)
 and the revolution of 1919 are well known, but no page in the index told of them when chapter 26 was written. A
 sentence from memory could not be checked. Cost: a visible gap until the documents of the twentieth century are read.
+(Numbers D131 to D170 belong to sets that were made at the same time on other branches.)
+
+**D171 · A list of what to see for each governorate, by rule and not by taste.** The concept promises a traveller
+"a printable list for the governorate". `/place/<governorate>/to-see/` lists the monuments and ancient places of a
+governorate under their chapters, and `/places/to-see/` lets the visitor choose. The rule: every monument that is a
+sight (not an airport, a port, a stadium, a mine, a well or a building that is gone), and the ancient places and
+streets that at least one other source of weight names (`imp` below 3); the page says how many more ancient places
+the museum knows there. Without the limit, Minya listed 73 villages that only papyri name. The list gives no
+opening times and no prices, and links to the visitor site of the Ministry of Tourism and Antiquities. The print
+style has two columns and boxes to tick.
+
+**D172 · "Teach a class" is a section of the Stories hall, not a page of its own.** The door on the home page leads
+to it. It lists every story's slide show with the number of slides, so a teacher sees how long each one is.
+
+**D173 · A name that goes on is another person.** The formula of respect is added only when the listed name is the
+whole name in the text: "Usama ibn Zayd" gets it, "Usama ibn Zayd al-Tanukhi" (a tax official of the Umayyads) does
+not. The rule looks for "al-", "ibn", "bin", "bint" or "b." after the name. A Companion who is written with a longer
+name than islam.museum's list then gets no formula; that is the smaller fault of the two.
+
+**D174 · The privacy page names what the network adds.** Cloudflare's edge puts one script of its own into every page
+of the zone (`06-hosting-and-deploy.md`, section 4). The museum did not choose it and cannot take it out from this
+repository, but a visitor gets it with the page, so the page says what it is and what it does. The same page says
+that the words of a search are part of an address, and that questions to the graph service are counted for one
+minute for each IP address. Each statement was checked against the code before it was written.
+
+**D175 · The subjects of the Life hall are told as long views, and a long view is a kind of story.** Food, law, music and
+faith each get one text that follows the subject from the time before writing to today, in parts that name their
+period. Why: the chapters cut the history by time, and a visitor who comes for one subject would have to put it
+together from thirty pages. As a story, a long view has a reading page, a show for a classroom, checked citations and
+edges to every record that it names, with no new machinery. Half of its parts are later than 640 CE, and the build
+checks it: other sites on Egypt stop at Cleopatra. Set aside: an account on each topic record (the topics are many
+and small, and none of them is "food"), and a new class of pages (a second format for the same thing).
+
+**D176 · The search in the texts is our own index, and not Pagefind.** The prose of the museum is small (about 120,000
+words on 24 December 2026), and the build knows each text at the moment that it makes the page. An index of our own cuts
+Arabic names inside an English text by the rules of the names index, leads to the heading and not only to the page,
+shares its code with the check, and needs no package. The policy of the pages lost two permissions with it: no
+WebAssembly and no worker may run. Limit: there is no search for an exact phrase. Set aside: Pagefind (D23), and a search
+that opens only when the visitor asks for it (the files for one query are small, and a visitor who finds no record would not know that
+a text has the answer).
+
+**D177 · "In the library" stands on the page of each record and chapter that an open book names.** The list was made on
+23 December and no page showed it. It names at most eight books, each with a link to one scanned page, and says that a machine
+made the list and nobody checked it. It stands after the connections and before the sources, because it is not a source of
+the page: nothing in the account rests on it.
+
+**D178 · The mosques of a village stand on its page by name, and are not records.** A visitor from a village knows its mosques,
+and Wikidata has a name and a point for 65,694 of them. As records they would be half of the museum, with one line each.
+As a list under the village they answer "is this my village?" at once. Each name leads to its entry in Wikidata. Limit: the nearest
+point is not always the right village; the section says so. Set aside: a page for each; only a number; the names in Latin letters
+(machine translations).
+
+**D179 · "Nearby" is measured by the build and is not an edge of the graph.** It follows from the points, so it needs no source of
+its own, and it is right again after every correction of a point. On 24 December 2026, 17,177 pages have the section; as edges it would be about 158,000 pairs in the data.
+
+**D180 · Former addresses stand in one file, `schema/former.json`, and a check compares every address with the published version.** The tools make the
+shards again from their sources, so an alias that is written into a line by hand is lost at the next run. The file is kept outside the
+shards; `tools/ingest/former.ts` fills it, the site redirects from it, and the check `addresses` fails when an address of `origin/main` leads
+nowhere. On its first run it found 189 objects of Wikidata whose place the Met's own records had taken. The places tool keeps
+its own aliases in the lines, because it writes them itself. Set aside: a comparison with the live site (it needs the network, and the site
+is behind the main branch between two deploys).
+
+**D181 · Every name and description passes a guard before it is written.** Aliases of Wikidata carried insults against living people. `recordLine()` now drops a name that holds a word of a hashed list, the alias of a modern person, group or holder that shares nothing with its
+name and was not approved by a reader (`schema/names-guard.json`), notes such as a birthday, and descriptions in Arabic letters. The bad words stand in the file as hashes, not as words. Set aside: no aliases from Wikidata at all (the stage
+name "الزعيم" is how many people look for Adel Emam); a list of words only (it misses "hates religious people").
+
+**D182 · A measure is read together with its unit.** The compact work file of Wikidata kept the number of a quantity and dropped the unit, and the ingest wrote "m" or "km" after it: a footballer stood 183 m tall, and the tomb of Tutankhamun was 30.79 km
+long. `tools/ingest/wikidata-measures.ts` reads amount and unit from the harvest, and `tools/ingest/lib/measures.ts` turns them into one form: people and small things in centimetres, buildings in metres, lands in square kilometres. A unit that
+is not in the table and a size that the kind of thing cannot have give no fact. Run it again after every merge that brings older records. Set aside: leaving all measures out (they are worth having: the size of an amulet tells much).
+
+## The picture review of the set "objects and pictures" (24 December 2026)
+
+An independent review of the set found pictures that broke two binding rules: prophets shown, and human remains
+shown without the notice. These decisions repair it. (Their first names were `D-objsafe-1` to `D-objsafe-11`; the
+numbers D79 to D130 belong to branches that were in work at the same time.)
+
+**D131 · What the looking decides is kept in a list: `schema/media-review/<source>.json`.** Words cannot
+see a picture: a print lettered "Exod. XII 30" shows Moses and no title says so, and a title with "Mohammed Ali" is
+a page of calligraphy. So every picture set is also looked at, and the result is four small lists per source:
+`looked` (which pictures, how, when), `flag` (a flag the words did not give), `clear` (a flag the words gave
+wrongly) and `drop` (a record the museum leaves out). One loader (`tools/ingest/lib/media-review.ts`) reads the
+folder, and every tool that writes object or media records applies it after its word rules. An entry for an object
+holds for all its pictures; an entry for a picture holds for that picture and is read after the object's. An
+object whose every picture is hidden carries `prophet-depiction` itself, as in D74, so its page gives the notice
+and the link to the holder. Set aside: writing the flags into `data/` by hand (the next run would lose them) and a
+list inside each tool (nobody could read it or check it).
+
+**D132 · An entry that meets no record stops the run, and the check `reviewed` holds the list to the records.**
+The ids of dropped records are not kept anywhere, so a misspelt `drop` could only be noticed while the tool runs:
+`ObjectRun.finish()` fails when an entry of its source was never used. The check (`tools/check/media-review.ts`, part
+of `npm run check`) says: every listed id exists or is named as dropped; no flagged or dropped picture has a file in
+the pack index, in `derived/media/` or in the work folder of the derived pictures; every published picture belongs to
+a set that `looked` names, and `looked` counts at least as many pictures as are published. Why so strict: a set that
+nobody has thought of must not reach the site by being forgotten. What the check cannot do: it adds up the counts, and
+it does not read the words that say whether a picture was looked at or was covered by the word rules alone
+(D133). A person who reads the list sees that. An entry that no longer meets a record also stops the run when a
+later word rule leaves the record out; then the entry is taken out of the list.
+
+**D133 · `looked` says honestly how each picture was covered, and "by words alone" is a way that must be
+named.** Every picture of Wellcome Collection and of the Walters was looked at (640 and 19). Of the Met and of
+Cleveland the pictures looked at are those of every object that ends after 30 BCE, has no date, has a word of religion
+in its text, has a word of remains, is of the kind mummy, or carries the Met's tag Mummies or Skulls; the rest
+(objects of pharaonic Egypt with none of these words) is entered as "not looked at; covered by the word rules alone".
+The word lists are written out in `met.json`. Why: a prophet of the Bible or the Qur'an is not shown in an object made
+before the Roman period, and the Met's Egyptian department gives each object's date. Set aside: looking at all 13,588
+pictures of the Met in this set (a later pass may do it; the list would then say so). So 12,303 pictures of the Met
+and 810 of Cleveland are published that nobody has looked at. A second reader looked again at the 531 pictures of
+Wellcome Collection that the site then showed and at 444 of the Met and of Cleveland (those with the strongest words,
+with no date, or with figures of after 250 CE). That second look found no prophet and no remains that the first had
+missed; it took out one more print (D140). The counts of `looked` are not raised by a second look: a picture
+counts once.
+
+**D134 · The museum does not hand out what it does not show.** The media record of a hidden picture has no
+`file`, and its source address is the holder's page, not the picture file, so `/data/media.jsonl.gz` gives no
+direct address of a picture of a prophet. A veiled picture keeps its address in the data (the picture is shown to
+the visitor who opens it), but its caption gives no link to the original file.
+
+**D135 · Worked hair is not human remains.** A wig, a hair piece, a bundle of extensions and a braid are
+made things of cut hair, worn in life; they are shown without the notice. A record that says "human remains" in
+plain words is still flagged. One test case was changed by this decision (`Wig`, medium `Human hair`: no flag).
+
+**D136 · The notice stands where remains are in the picture, and the picture does not load before the visitor
+asks.** A veil is right for a photograph of a body or of remains, and for a drawing made as a record of a real body (a
+mummy unwrapped, men hanged, the dead of a battle). It is wrong for a coffin, case or canopic jar when no remains are
+to be seen in it, for the mummy of an animal, for a living person before an execution, for an ancient wall painting of
+a mummy and for imagined scenes; `veil.summary` says "This picture shows human remains", and that must be true. On the
+page the veil is a closed `<details>` with the 64 px blurred preview and a link to the picture file; no `<img>` of the
+sharp picture is in the page. With scripts, opening the notice puts the picture in place of the link; without scripts
+the link opens the picture. Set aside: `loading="lazy"` on a hidden image (browsers may still fetch it).
+
+**D137 · The rule that admits a work of Wellcome Collection was tightened and widened after every title
+was read.** A subject heading "Mummies" or "Pyramids" no longer admits a work (it is also given to a museum of the
+Congo and to a French herbal); a bare "pyramid" or "obelisk" does not (a garden ornament, a troupe of gymnasts);
+the Egyptian Hall of London, the Egyptian Bazaar of Constantinople and Cairo in Illinois are named as things that
+only sound Egyptian; a work that names Sudan, Abyssinia, Constantinople, the Congo, America, Turkey or Petra and
+neither Egypt nor Cairo is of that country. Hathor, Hatshepsut, Deir el-Bahri and "miles from Alexandria" were
+added, which admits works that the first rule left out. What words cannot settle is in the list as `drop`.
+
+**D138 · A work of Wellcome Collection is a picture or a book unless the catalogue says that it is a museum
+object.** The kind comes, in this order, from the technique in the title ("Coloured lithograph by …"), the genre of
+the catalogue (a genre of prints before "Sketches" and "Photographs"), the form of a library title, the picture
+number (N numbers are photographs), and only then from the words of the title. Before, the title decided, and a
+photograph of a bazaar was a "vessel".
+
+**D139 · A modern forgery and a work of another land are not objects of the history of Egypt.** Cleveland:
+a record that the museum calls a "Modern forgery", a "Modern pastiche" or "essentially modern", without an "or",
+is left out; "Roman Empire or modern forgery" stays, with the museum's doubt in its text. A note of a cataloguer is
+not printed as a date. Walters: the "Egypt" selection of the harvest holds Persian folios, a French figurine and a
+Russian icon; a record whose culture names another land (Persian, French, Russian and others) or whose date names
+a court of another land (Safavid, Qajar, Timurid, Mughal) is left out.
+
+**D140 · A nude studio photograph and erotic or bare-breasted prints of the modern period are left out; the
+nudity of ancient art stays.** The builder decided this on the founder's behalf; the founder was not asked, and the
+final report names it. They are `drop` entries with the reason, so the decision can
+be read and undone record by record. A figurine of a goddess, a tomb painting and an engraving of an ancient statue
+stay. One entry was made in doubt by the second reader: "Nubian Females" (1848, `object/wellcome-c985v6rv`) is a print
+of costumes and not of love, but it shows a bare-breasted girl, and the reason of the decision (the museum is for
+children and classrooms too) holds for it. Left for the founder: four ancient objects of the Met whose titles name a
+sexual subject (`object/met-547676`, `met-552336`, `met-553485`, `met-329899`) are shown, because the decision keeps
+ancient art.
+
+**D141 · A caption links to the object's page at its holder and, where the record has it, to the original
+picture file.** Not for a hidden or a veiled picture (D134). A named list ("amulet") puts the objects with
+a picture that can be shown as a thumbnail first, and says "Objects with a picture come first" only when one has.
+
+**D220 · A findspot that could be two places is linked to neither, and importance decides only between a
+well-known site and an obscure one.** "El-Amrah and Abydos", "Tomb of Dagi (MMA 807) and Tomb TT 66" and "Athribis"
+with no region give no closer link than the source is sure of. The words of the source stay on the page. Two sites
+that the source marks as uncertain ("Ballas (uncertain), Naqada (uncertain)") each get a link with the doubt. Why:
+the review of the objects found 204 of them at a wrong place, each because one record was taken where two could answer.
+
+**D221 · `place/nubia` is the findspot only where the source names Nubia and no site that has a record.** On
+24 December 2026 that is 1,048 objects; 620 of them are from Areika, which has no record yet. The page says "Nubia",
+and the fact "place" gives the site. "Fayum" in a museum's record is the oasis (`place/faiyum-oasis`) and not the
+city; "Medinet el-Fayum" is the city. Why: a wide link that is true brings the object to its country, and a record
+for the site, when it comes, gives the closer link in the next run with no change to the code.
+
+**D222 · A date that contradicts itself gives no year, and the label does not repeat it.** An end before
+the start, a year after the present, and an end in the common era for an object whose every period ended before it.
+The words of the museum stay as the fact "date", and each run writes the list. Set aside: turning the two years
+round, or adding a missing "BCE". Why: such a repair is a guess, and the museum cannot know which half is wrong.
+
+**D223 · An id that a run no longer gives becomes an alias, and the check `addresses` compares with the published version.** The
+registry reads the shards that its tool wrote in the run before. When the record of another tool takes the place of
+an entity, it carries the old id as an alias, and the site makes a redirect of it. The check reads the ids of the
+base commit and fails when one is neither a record nor an alias. Why: the tools of the objects took over 189 records
+of the Wikidata tool, and each address was lost while every check passed.
+
+**D224 · A monument that a museum keeps stays a monument, and the museum's record points to it.** This is
+for the Temple of Dendur and the Tomb of Perneb. The monument keeps its id, its point and its Wikidata id; the
+record of the Met has `same_as` to it and no Wikidata id of its own. Set aside: an alias from the monument to the
+object. Why: a temple belongs in the hall of the monuments and on the map of Nubia, and the record of the Met has
+what the Met says about it. Two records of one thing are allowed here because each says that the other exists.
+
+**D225 · Two records of one holder with one inventory number are one object.** The record made from the
+museum's own data stays; the other id becomes its alias, and its names stay with their source. Why: Wikidata does not
+always carry the id of the museum, and three objects had two pages.
+
+**D226 · A size without a unit is left out.** Two helpers found the same fault on the same day: the first
+version gave every height "m" and every length "km", so one man was 198 m tall. One solution stays, the one of D182:
+`tools/ingest/lib/measures.ts` reads the amount and the unit together, and an area in metres or a height in square
+metres gives nothing. The work file of the entities now keeps the unit as well.
+
+**D227 · A holder is made only for a museum, a library, an archive or a collection that holds an object of
+the museum.** The words of the label and the types of the entity say what it is. An object whose source names a
+person, or nothing, has no holder, and the Collection hall counts it. Why: "held by" is a statement about where a
+visitor can see the object.
+
+**D228 · The size of the collection is counted from the records, in one function.** `site/lib/holdings.ts`
+gives the home page, the Collection hall, the About page and `llms.txt` one sentence. Only a holder that keeps an
+object of the collection is counted. Why: three pages said "210 museums and libraries", which was the number of
+holder records and not of keepers.
+
+**D229 · A museum number is found by the forms that people type.** The words of a name are cut between
+letters and digits, and zeros at the start of a number are dropped: "9.182.7" finds "09.182.7a–c", "6043" finds
+"E6043", "77" finds "E77A". Such a short form ranks right after the same name, so that numbers which only hold a 77
+do not hide it. Only the number of the object is a name of it; the number of the lot is not. A title over 120 letters is
+filed by its first words. Why: a visitor copies the number from a label or a book, and the forms differ.
+
+**D230 · A doubt of the source is shown beside the connection, in both directions.** The words are "in the
+source:" and the doubt that the record keeps ("said to be", "uncertain", "near"). A group with a second statement
+of the same connection and no doubt shows none. Why: the records kept the doubt and no template read it, so 3,315
+links from 2,530 objects to a place were shown as certain.
+
+## Pictures on the pages of places, monuments and people (added with Set 9)
+
+(Their first names were `D-pictures-1` to `D-pictures-6`.)
+
+**D142 · A person who is never shown carries the flag `no-depiction`, and the marks that give the flag are
+data.** A prophet, a Companion or a member of the household of the Prophet Muhammad, and a figure of the stories of
+the prophets, never gets a picture: no tool links one, and no template shows one as the picture of that person.
+The flag comes from islam.museum's own marks, from statements of Wikidata and from a short hand list, all in
+`schema/no-depiction.json`; a doubt is decided for the flag. The flags of all records now have a list,
+`schema/flags.json`, and the check `schema` refuses a flag that is not in it. Why: islam.museum's rule covers
+historical art, so a portrait that Wikidata offers for such a person (a miniature, a calligraphic roundel beside
+a figure, the mosque that bears the name) must never become "the picture of" the person; and a list that a
+person can read and correct is better than a rule hidden in code.
+
+
+**D143 · Every picture of Wikimedia Commons is looked at before the museum shows it, and the look is
+written down.** `schema/media-review/commons.json` says which sets were looked at and holds what the look found:
+flags that the words did not give, flags that the words gave wrongly, and pictures to leave out. The Commons
+tool writes no record while a set of its list has a picture that nobody looked at, and the check `reviewed` reads
+the committed records against the list. When in doubt whether a figure is a prophet, the picture is flagged. Why:
+the review of the objects set found a mosaic of Christ under a title that names only a church, and ten place
+photographs that the words had flagged for the name of a gate or a pool. Words read captions; the rule is about
+what a picture shows.
+
+**D144 · A picture that is not of Egypt is left out.** The words of the title and the categories decide
+the clear cases (`schema/commons-places.json`: a place elsewhere and no place of Egypt); a person decides the
+others by looking, with a `drop` entry. The list `elsewhere` holds only names that mean one place. Why: this is a
+museum of Egypt, and 843 of the 1,081 pictures of the set `bonfils` show Jerusalem, Syria, Lebanon, Athens and
+Istanbul; a short list of sure names cannot take a picture of Egypt away in a later set, and what it misses is
+caught by the look that every picture gets anyway.
+
+**D145 · The licence of a Commons file is stored as the source states it; Egyptian public domain alone
+is not copied.** "No restrictions" (No known copyright restrictions, the statement of a holding institution on
+Flickr) has its own class, `no-known-restrictions`, and is no longer stored as public domain. A file whose one
+ground on Commons is "PD Egypt" has the class `egypt-pd` and gets no record, as `schema/licences.json` rules for
+that class; so does a file whose only grounds are the law of one other country that is not the United States. A picture that an AI tool made or changed gets no record. Why: the founder's rule copies "only
+material whose licence allows reuse", so the record must say truly what the source claims; and the museum had
+already decided for its books that public domain in Egypt, with the status elsewhere unchecked, is read and
+cited but not copied. **Open for the founder:** the rule names the public domain and the Creative Commons
+licences; "no known copyright restrictions" is neither. The museum copies these pictures for now (33 in the
+museum on 24 December 2026, from the New York Public Library and Cornell University Library), because the
+holder states that it knows of no restriction and Commons accepts the statement; setting `copy` to `false` for
+the class in `schema/licences.json` takes them all out at the next run.
+
+**D146 · When Commons names no author and the licence asks for a credit, the credit line names whom the
+file credits.** "Unknown artist; credit: Mbzt 2011, CC BY 3.0, via Wikimedia Commons". Why: third-party material
+keeps its credit; for a photograph of an ancient work the "artist" is unknown and the photographer, who holds
+the licence, stands in the other field.
+
+**D147 · Picture links are derived data in `derived/pictures/`, made by two rules, and a person can refuse
+one.** A picture of Commons belongs to a record when its file name is the record's image statement on Wikidata,
+or when one of its categories is the record's Commons category (not for people). The links are written to
+`derived/pictures/<class>.jsonl` and the site adds them to the record when it loads; they are not written into
+the shards. A link that a person looked at and found wrong goes into `schema/picture-links.json`. Why: both
+rules rest on statements that are already sourced, so a link needs no new judgement by a model; a shard belongs
+to the one tool that writes it, and islam.museum's records are read-only copies, so a second tool must not write
+into either; and a category on Commons is wide enough to hold the title page of a book beside the fortress it is
+filed under, which only a look finds.

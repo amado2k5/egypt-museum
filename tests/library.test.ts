@@ -114,6 +114,32 @@ test('the key of a scan', () => {
   // One item of the islam.museum harvest can hold many files, so the folder is the key there.
   assert.equal(scanKey({ indexed: true, cat: 'tareekh', book: 'b', ia: 'item1', folder: 'tareekh/b/item1__1' }), 'folder:tareekh/b/item1__1');
   assert.equal(scanKey({ indexed: false, ia: 'item2', list: { label: 'A', lic: 'pd', lang: 'en', list: 'l' } }), 'ia:item2');
+  // One item of a harvest list with several files in the index: each file has its own key.
+  assert.equal(scanKey({ indexed: true, cat: 'egyptology', book: 'item3', ia: 'item3', files: 5, folder: 'egyptology/item3/part 2' }),
+    'folder:egyptology/item3/part 2');
+});
+
+test('an item with several files in the index is one book with a volume for each file', () => {
+  const part = (name: string, label: string, text = 300): Scan => ({
+    cat: 'egyptology', book: 'RMZ', ia: 'RMZ', indexed: true, files: 3, folder: `egyptology/RMZ/${name}`, pdf: `${name}.pdf`, pages: text + 5,
+    text_pages: text, list: { label, lic: 'egypt-pd', lang: 'ar', list: 'l' },
+  });
+  const label = 'Muhammad Ramzi (d. 1945), al-Qamus al-Jughrafi, 5 parts (GEBO 1994 reprint): every village of Egypt; author dead 50+ years';
+  const scans = [part('03 third', label), part('01 first', label), part('02 second', label)];
+  const [book] = groupScans(scans);
+  assert.deepEqual(book.vols.map((v) => [v.v, v.scan.folder]),
+    [['1', 'egyptology/RMZ/01 first'], ['2', 'egyptology/RMZ/02 second'], ['3', 'egyptology/RMZ/03 third']]);
+  assert.deepEqual(book.alt, []);
+  assert.equal(groupScans(scans).length, 1);
+  // A file keeps the label of an earlier run, and a new file takes the next free number.
+  const later = groupScans([...scans, part('00 index', label)].map((s) => ({ ...s, files: 4 })),
+    new Map([['folder:egyptology/RMZ/01 first', '1'], ['folder:egyptology/RMZ/02 second', '2'], ['folder:egyptology/RMZ/03 third', '3']]))[0];
+  assert.deepEqual(later.vols.map((v) => [v.v, v.scan.folder!.slice(15)]), [['1', '01 first'], ['2', '02 second'], ['3', '03 third'], ['4', '00 index']]);
+  // A label that names a volume: the files are one volume with loose inserts. The file with the most text is cited.
+  const census = 'The Census of Egypt taken in 1917, vol. 2 (Cairo 1920-21)';
+  const [one] = groupScans([part('insert_1', census, 2), part('vol2', census, 450), part('insert_2', census, 1)]);
+  assert.deepEqual(one.vols.map((v) => [v.v, v.scan.folder]), [['2', 'egyptology/RMZ/vol2']]);
+  assert.deepEqual(one.alt.map((s) => s.folder), ['egyptology/RMZ/insert_1', 'egyptology/RMZ/insert_2']);
 });
 
 const eg = (ia: string, title: string, extra: Partial<Scan> & { volume?: string; date?: string; creator?: string } = {}): Scan => ({

@@ -47,6 +47,12 @@
       "label": "Official document",
       "copy": true
     },
+    "no-known-restrictions": {
+      "label": "No known copyright restrictions",
+      "copy": true,
+      "url": "https://www.flickr.com/commons/usage/",
+      "note": "The statement of a library, an archive or a museum that it knows of no copyright in the picture (The Commons on Flickr; Wikimedia Commons shortens it to \"No restrictions\"). It is a statement of the holder, not the public domain mark, so it has a class of its own. Decision D145."
+    },
     "egypt-pd": {
       "label": "Public domain in Egypt",
       "copy": false,

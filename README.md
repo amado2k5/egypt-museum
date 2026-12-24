@@ -1,21 +1,43 @@
 # egypt-museum
 
-Ground work for **egypt.islam.museum**, the Egypt museum of [islam.museum](https://islam.museum).
+The source of **egypt.islam.museum**: a free, open, all-digital museum of the whole history of Egypt, from the first
+people in the Nile valley to today, and the first of a family of country museums of
+[islam.museum](https://islam.museum).
 
-Claude Fable 5.2 will design and build the museum: its architecture, UX, design and flows. This repository holds what
-that work starts from:
+AI agents designed and built it: Claude Fable 5.2 began the work, and Claude Opus 5.6 went on with it. The first
+prompt is in `docs/kickoff/`, the diary of the work in `docs/making-of/build-journal.md`, and every decision, with its
+reason, in `docs/engineering/decisions.md`. The site says the same on its page "How it was made".
 
-- the harvest scripts (`scripts/`), each taking the country as a setting so the same work can be repeated for
-  Morocco and other countries;
-- the source lists (`scripts/countries/`);
-- a decision record for every source considered (`sources-*-decisions.md`);
-- the catalogue of web sources and their licences (`catalogue/`);
-- the manifest of every downloaded file, with its source, URL, licence and checksum (`manifests/`);
-- the notes for the architect (`START-HERE.md`, `GROUNDWORK.md`).
+## What is here
 
-The downloaded material itself is not in git: hundreds of gigabytes of books, images, maps and data. It lives on the
-working drive and can be fetched again from the source lists. The museum covers all of Egypt's history, from
-prehistory to today. Its first version is in English.
+| Folder | What it holds |
+|---|---|
+| `data/`, `schema/` | the records (people, places, monuments, objects, events, works, sources), one JSON object on each line, and the rules they follow |
+| `content/en/` | the chapters, the stories and the pages about the museum, each fact with its citation |
+| `derived/` | what the tools work out from the records and the sources |
+| `site/` | the generator that turns the records into pages: templates, styles, scripts, strings |
+| `workers/` | the two Cloudflare Workers: one serves the files, one answers questions about the graph |
+| `tools/` | the ingest of the sources, the citation tools, the checks, the deploy |
+| `tests/` | the tests |
+| `docs/engineering/` | how it works; start with `README.md` there |
+| `scripts/`, `catalogue/`, `manifests/`, `sources-*-decisions.md` | the harvest: its scripts, its source lists, a decision for every source, and the manifest of every file with its source, licence and checksum |
+
+The downloaded material itself is not in git: hundreds of gigabytes of books, images, maps and data. It lives on a
+working drive and can be fetched again from the source lists.
+
+## Build it
+
+Node 24 or later is enough; the pages need no other service.
+
+```sh
+npm ci
+npm run build     # writes dist/
+npm test
+npm run check     # the checks on the built pages
+```
+
+The country is a setting and not a constant: `site/config/` and `scripts/countries/` hold what is Egyptian about this
+museum.
 
 ## Rules the harvest follows
 

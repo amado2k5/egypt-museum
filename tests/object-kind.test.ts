@@ -9,6 +9,8 @@ const cases: [string, KindText][] = [
   ['scarab', { name: 'Scarab' }],
   ['mask', { name: 'Mummy mask' }],
   ['mummy', { name: 'Mummy' }],
+  ['artefact', { title: 'Tab from Mummy Band', classification: 'Funerary Equipment' }],
+  ['artefact', { title: 'Mummy Band', classification: 'Funerary Equipment' }],
   ['human-remains', { name: 'Human Skull' }],
   ['sample', { name: 'Animal skull' }],
   ['relief', { name: 'Relief fragment' }],
@@ -44,6 +46,39 @@ const cases: [string, KindText][] = [
   ['photograph', { name: 'Photograph' }],
   ['artefact', { name: 'Thing' }],
   ['artefact', {}],
+  // The names that the review of the objects found classed wrongly. Each is a name of a museum, as written.
+  // A bell krater is a wine bowl, and no bell (the Fitzwilliam).
+  ['vessel', { name: 'bell krater' }],
+  ['musical-instrument', { name: 'Bell' }],
+  // The last word of a title names the thing (Cleveland, which gives a title and a class only).
+  ['jewellery', { title: 'Oyster-Shell Pendant', classification: 'Jewelry' }],
+  ['amulet', { title: 'Food Model Amulets', classification: 'Amulets' }],
+  ['amulet', { title: 'Food Model Amulet: Trussed Duck', classification: 'Amulets' }],
+  ['sample', { name: 'Shell' }],
+  ['metalwork', { title: 'Bronze Mount from a "Shawabty Bundle": Head', classification: 'Metalwork' }],
+  ['inlay', { name: 'Mount' }],
+  // A gloss in brackets is no term (the Walters).
+  ['clothing', { name: 'roundels (circular panels); garment' }],
+  ['textile', { name: 'roundels (circular panels); textile', classification: 'Textiles' }],
+  ['woodwork', { name: 'Panel' }],
+  // A cartouche on a piece of a statue, and a cartouche on a ring (the Met, the Walters).
+  ['statue', { name: 'Akhenaten torso, Aten cartouches', title: 'Torso of Akhenaten' }],
+  ['statue', { name: 'Upper left arm and elbow, Aten cartouches' }],
+  ['statue', { name: 'Nefertiti, breast and shoulder, cartouche' }],
+  ['statue', { name: 'Forearm against support, Aten cartouche' }],
+  ['inscription', { name: 'Inscribed fragment, Aten cartouche' }],
+  ['inscription', { name: 'Cartouche of Nefertiti' }],
+  ['jewellery', { name: 'cartouches; finger rings', title: 'Finger Ring with Names of Amun-Re in a Cartouche' }],
+  // Paper money (the Smithsonian).
+  ['banknote', { name: 'Legal Tender Note', title: '10 Piastres', classification: 'Legal Tender Note' }],
+  ['banknote', { name: 'note', title: '25 Piastres, Egypt, 1985-2008', classification: 'note', collection: 'Work and Industry: National Numismatic Collection' }],
+  ['banknote', { name: 'Specimen note', title: 'Egyptian 25 Pound' }],
+  ['coin', { name: 'Coin', title: '10 Piastres', collection: 'Work and Industry: National Numismatic Collection' }],
+  ['artefact', { name: 'Note', title: 'note' }],
+  // Pipes for smoke and pipes for music (the Smithsonian).
+  ['artefact', { name: 'Pipe', title: 'Burnt Clay Pipes 5', classification: 'Pipes (smoking equipment)' }],
+  ['musical-instrument', { name: 'Pipe', title: "Double Pipe (Zoomma'rah Arboouia)", classification: 'Pipes (smoking equipment)' }],
+  ['musical-instrument', { name: 'Panpipes', title: "Pan's-Pipes (Safa Fir)", classification: 'Panpipes' }],
 ];
 
 for (const [want, text] of cases) {

@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { readJsonl } from '../lib/jsonl.ts';
 import { harvestMonth, manifestFor } from '../lib/manifest.ts';
 import { RAW } from '../lib/paths.ts';
+import type { Fact } from '../lib/types.ts';
 import { siSlug, SI_UNITS } from '../../media/lib/originals.ts';
 import { ObjectRun, type ObjIn } from './lib.ts';
 
@@ -49,7 +50,7 @@ export function commaParts(text: string): string[] {
   return out.map((s) => s.trim()).filter(Boolean);
 }
 
-export type SiPlace = { type: string; country: string; region?: string; subregion?: string; site?: string };
+export type SiPlace = { type: string; country: string; region?: string; subregion?: string; site?: string; /** The region is a governorate of today. */ governorate?: boolean };
 
 const WIDE_PART = /^(?:Upper|Lower|Middle|Northern|Southern)(?: Egypt)?$|^(?:Upper|Lower|Middle) Egypt \/ /i;
 
@@ -76,12 +77,13 @@ export function siPlace(label: string | undefined, content: string): SiPlace | u
   let region: string | undefined;
   let subregion: string | undefined;
   let site: string | undefined;
+  let governorate = false;
   const colon = /^Egypt\s*:\s*(.+)$/i.exec(content);
   if (colon) {
     const rest = commaParts(colon[1]).map(note);
     country = 'Egypt';
     site = rest[rest.length - 1];
-    if (rest.length > 1 && rest[0] !== site) region = rest[0];
+    if (rest.length > 1 && rest[0] !== site) { region = rest[0]; governorate = true; }
   } else {
     const raw = commaParts(content).filter((p) => !/^Africa\b/i.test(p));
     const at = raw.findIndex((p) => /^(?:possibly |probably )?Egypt\b(?! \/)|\/ Egypt$/i.test(p) && !WIDE_PART.test(p));
@@ -100,7 +102,7 @@ export function siPlace(label: string | undefined, content: string): SiPlace | u
   const kind = /made|origin/.test(l) ? 'made in' : /issue/.test(l) ? 'issued in' : /used/.test(l) ? 'used in'
     : /associated/.test(l) ? 'associated with' : 'from';
   const words = bought ? 'purchased in' : `${hedge ? `${hedge} ` : ''}${kind}${near ? ' near' : ''}`;
-  return { type: words[0].toUpperCase() + words.slice(1), country, region, subregion, site };
+  return { type: words[0].toUpperCase() + words.slice(1), country, region, subregion, site, ...(governorate ? { governorate } : {}) };
 }
 
 /** The statement that places the object in Egypt, if the record has one. The closest statement wins. */
@@ -108,6 +110,24 @@ export function egyptPlace(r: Si): SiPlace | undefined {
   const all = (r.content?.freetext?.place ?? []).filter((p) => p.content)
     .map((p) => siPlace(p.label, p.content!.trim())).filter((p): p is SiPlace => !!p);
   return all.find((p) => p.site && /made|from/i.test(p.type)) ?? all.find((p) => p.site) ?? all.find((p) => /made|from/i.test(p.type)) ?? all[0];
+}
+
+/**
+ * The number of the object and the number of its lot. The Freer, the Sackler and Cooper Hewitt give each object an
+ * accession number of its own. The two other museums number the gift or the purchase ("003289" is on 93 objects)
+ * and give the object an "ID Number" (American History) or a "USNM Number" (Natural History). "999999" on 91 objects
+ * of Natural History stands for a lot that is not known, and is left out.
+ */
+export function siNumbers(unit: string, ids: Labelled[] | undefined): { accession?: string; own?: Fact; lot?: Fact } {
+  const accession = texts(ids, /^accession number$/i)[0];
+  if (unit !== 'nmah' && unit !== 'nmnhanthro') return { accession };
+  const usnm = texts(ids, /^usnm number$/i)[0];
+  const id = texts(ids, /^id number$/i)[0];
+  const lot = accession ?? texts(ids, /^nonaccession number$/i)[0];
+  return {
+    ...(usnm ? { own: { k: 'USNM number', v: usnm } } : id ? { own: { k: 'ID number', v: id } } : {}),
+    ...(lot && !/^9{5,}$/.test(lot) ? { lot: { k: 'accession lot', v: lot } } : {}),
+  };
 }
 
 export function mapSi(r: Si, unit: string, place: SiPlace): ObjIn {
@@ -118,6 +138,7 @@ export function mapSi(r: Si, unit: string, place: SiPlace): ObjIn {
   const dims = (ft.physicalDescription ?? []).filter((x) => /dimension|measure|width|length|height|diameter|depth|circumference/i.test(x.label ?? ''))
     .map((x) => (/^(?:dimensions|measurements)$/i.test(x.label ?? '') ? x.content : `${x.label}: ${x.content}`)).join('; ');
   const siteName = texts(ft.name, /^site name$/i)[0];
+  const numbers = siNumbers(unit, ft.identifier);
   return {
     sid, slug: siSlug(sid), url: d.record_link || d.guid || `https://collections.si.edu/search/results.htm?q=record_ID:${sid}`,
     name: types.join(', ') || undefined, title: d.title?.content,
@@ -127,12 +148,22 @@ export function mapSi(r: Si, unit: string, place: SiPlace): ObjIn {
     dateText: texts(ft.date, /^(?:date|date made|period of administration|regnal date|associated date)$/i)[0],
     period: texts(ft.date, /^period$/i)[0], culture: texts(ft.culture).join('; ') || undefined,
     dimensions: dims || undefined,
-    accession: texts(ft.identifier, /^(?:accession number|id number|usnm number|catalog number)$/i)[0],
+    accession: numbers.accession,
+    moreFacts: [numbers.own, numbers.lot].filter((f): f is Fact => !!f),
     creditLine: texts(ft.creditLine)[0],
     provenance: texts(ft.notes, /^provenance$/i).join(' ') || undefined,
     maker: texts(ft.name, /^(?:artist|maker|manufacturer|issuing authority)$/i).join('; ') || undefined,
-    spot: { type: place.type, country: place.country, region: place.region, subregion: place.subregion, site: place.site, locale: siteName },
+    spot: {
+      type: place.type, country: place.country, region: place.region, subregion: place.subregion, site: place.site, locale: siteName,
+      ...(place.governorate ? { regionIs: 'governorate' as const } : {}),
+    },
     x: { unit },
+    // "Note" in the National Numismatic Collection is paper money: the name of the collection tells the kind.
+    kindText: {
+      name: types.join(', ') || undefined, title: d.title?.content,
+      classification: (r.content?.indexedStructured?.object_type ?? []).join('; ') || undefined,
+      collection: texts(ft.setName).join('; ') || undefined,
+    },
   };
 }
 

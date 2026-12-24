@@ -11,15 +11,22 @@ import { Out } from './lib/out.ts';
 import { byImportance, byName, load, type R } from './lib/store.ts';
 import { buildAssets } from './lib/assets.ts';
 import { arabicIndex, azIndex, listPages } from './templates/lists.ts';
+import { hasThumb } from './templates/parts.ts';
 import { CLASS_INDEX, GROUP_CAP, groupSlug, recordPage } from './templates/record.ts';
 import { governorateList, hallPages, placeWays } from './templates/halls.ts';
 import { axisPages } from './templates/axes.ts';
 import { calendarPages } from './templates/calendar.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
-import { emitSearch, nameGroups } from './lib/search.ts';
+import { emitIds, emitSearch, nameGroups } from './lib/search.ts';
+import { emitTexts } from './lib/texts.ts';
 import { emitAtlas } from './lib/atlas.ts';
 import { atlasPage } from './templates/atlas.ts';
+import { signsIndex } from './templates/signs.ts';
+import { visitPages } from './templates/visit.ts';
+import { storyPages } from './templates/story.ts';
+import { connectionsPage } from './templates/connections.ts';
+import { setHonPages } from './lib/honorific.ts';
 
 const args = process.argv.slice(2);
 const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -28,12 +35,17 @@ const only = arg('--only')?.split(',');
 const limit = arg('--limit') ? Number(arg('--limit')) : Infinity;
 // --sample <n>: every page family, but only the n most important records of each class (links to the others break).
 const sample = arg('--sample') ? Number(arg('--sample')) : Infinity;
+// --with <id>[,<id>]: records that a sample build makes in any case (a king, a sign).
+const also = new Set(arg('--with')?.split(',') ?? []);
+const sampled = (list: R[]) => { const s = list.slice().sort(byImportance); return [...s.slice(0, sample), ...s.slice(sample).filter((r) => also.has(r.id))]; };
 
 const timings: [string, number][] = [];
 let mark = performance.now();
 const lap = (name: string) => { const now = performance.now(); timings.push([name, Math.round(now - mark)]); mark = now; };
 
 const store = load();
+// The record pages of people that islam.museum owns: a link to one of them can take an honorific after it.
+setHonPages((store.byClass.get('person') ?? []).filter((r) => typeof r.ext?.im === 'string').map((r) => [`/${r.id}/`, r.ext!.im as string]));
 lap('load and derive');
 const assetsOnly = args.includes('--assets');
 const out = new Out(outDir, assetsOnly);
@@ -50,10 +62,10 @@ lap('assets');
 
 // Record pages, and the full list of every group of connections that is longer than the page shows.
 for (const [cls, list] of store.byClass) {
-  if (!store.schema.classes[cls]?.page || cls === 'period' || cls === 'reach') continue;
+  if (!store.schema.classes[cls]?.page || cls === 'period' || cls === 'reach' || cls === 'story') continue;
   if (only && !only.includes(cls)) continue;
   let n = 0;
-  for (const r of sample < Infinity ? list.slice().sort(byImportance).slice(0, sample) : list) {
+  for (const r of sample < Infinity ? sampled(list) : list) {
     if (n++ >= limit) break;
     const { html, groups } = recordPage(store, r);
     out.page(r.url, html);
@@ -61,7 +73,7 @@ for (const [cls, list] of store.byClass) {
     for (const g of groups) {
       if (g.list.length <= (g.cap ?? GROUP_CAP)) continue;
       bump('page:connections', listPages(store, out, {
-        base: `${r.url}${groupSlug(g.key)}/`, title: `${r.label}: ${g.title}`, items: g.list, from: r.id,
+        base: `${r.url}${groupSlug(g.key)}/`, title: `${r.label}: ${g.title}`, items: g.list, from: r.id, cert: g.cert,
         crumbs: [[r.url, r.label]], hall: store.schema.classes[cls].hall, chapter: r.chapter, reach: r.reach,
       }));
     }
@@ -73,6 +85,8 @@ if (!only) {
   // The A–Z index of each class.
   for (const [cls, base] of Object.entries(CLASS_INDEX)) {
     if (cls === 'period' || cls === 'reach' || cls === 'story') continue;
+    // The signs have their own list, by category, and the list of the rulers with names in hieroglyphs.
+    if (cls === 'sign') { bump('page:index', signsIndex(store, out)); continue; }
     const list = store.byClass.get(cls) ?? [];
     const c = store.schema.classes[cls];
     const title = c.plural.charAt(0).toUpperCase() + c.plural.slice(1);
@@ -109,6 +123,10 @@ if (!only) {
   lap('calendar');
   bump('page:hall', hallPages(store, out));
   lap('halls and home');
+  bump('page:visit', visitPages(store, out));
+  bump('page:story', storyPages(store, out));
+  lap('stories');
+  bump('page:connections', connectionsPage(store, out));
   bump('page:about', aboutPages(store, out));
   notFoundPage(store, out);
   lap('about pages');
@@ -119,15 +137,21 @@ if (!only) {
   // A name that very many objects share gets one list, and one entry in the index that leads to it.
   const groups = nameGroups(store.byClass.get('object') ?? []);
   for (const g of groups.values()) {
-    const items = g.ids.map((id) => store.byId.get(id)!).sort((a, b) => Number(!a.img?.length) - Number(!b.img?.length) || byImportance(a, b));
+    // "With a picture" means a picture that the list shows: a veiled picture is not shown in a list.
+    const items = g.ids.map((id) => store.byId.get(id)!).sort((a, b) => Number(!hasThumb(store, a)) - Number(!hasThumb(store, b)) || byImportance(a, b));
+    const anyPicture = items.some((r) => hasThumb(store, r));
     bump('page:named', listPages(store, out, {
       base: g.url, title: `Objects named “${g.name}”`, items, hall: 'collection', pic: true,
-      intro: 'Every object of the collection that has this name. Objects with a picture come first. Each line names the museum that holds the object and the number that the museum gave to it.',
+      // Most shared names are of objects that no museum gave a picture of; the list does not promise pictures then.
+      intro: `Every object of the collection that has this name. ${anyPicture ? 'Objects with a picture come first. ' : ''}Each line names the museum that holds the object and the number that the museum gave to it, where the source gives them.`,
       crumbs: [['/collection/', 'Collection'], [CLASS_INDEX.object, 'Objects']],
     }));
   }
   const idx = emitSearch(store, out, groups);
   console.log(`search index: ${idx.names} names of ${idx.records} records in ${idx.files} files, ${idx.bytes} bytes; ${idx.groups} shared names of objects`);
+  console.log(`search by number: ${emitIds(store, out)} identifiers of Wikidata, Pleiades, GeoNames and VIAF`);
+  const tx = emitTexts(store, out);
+  console.log(`text index: ${tx.passages} passages of ${tx.pages} pages, ${tx.words} different words, in ${tx.files} files, ${tx.bytes} bytes`);
   lap('search index');
 }
 

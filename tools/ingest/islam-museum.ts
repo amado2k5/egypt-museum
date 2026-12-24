@@ -14,10 +14,11 @@
 // Input for that: $EGYPT_WORK/wd/compact.jsonl.
 //
 //   node tools/ingest/islam-museum.ts
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
+import { imMarks, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
 import { addNote, chapterForDate, chapterOfState, dateFromHijriYear, dateFromWikidata } from './lib/chronology.ts';
@@ -265,6 +266,20 @@ function isLivingPolitician(r: Im, start: DateV | undefined, end: DateV | undefi
 
 const workedOut = (v: any): boolean => v?.derived === true && typeof v.edtf === 'string' && v.edtf.includes('~');
 const notesUsed = new Set<unknown>();
+// The people who are never shown (schema/no-depiction.json): the marks of islam.museum's own record, the
+// statements of the Wikidata entity that the record names, and the hand list. The statements are read from the
+// compact work file of the Wikidata ingest when it is there.
+const MARKS = loadMarks();
+const wdOfPeople = new Map<string, { c: Record<string, unknown[]> }>();
+{
+  const wanted = new Set<string>();
+  for (const r of chosen) if (r.class === 'person' && r.external_ids?.wikidata) wanted.add(String(r.external_ids.wikidata));
+  const compact = join(WORK, 'wd', 'compact.jsonl');
+  if (existsSync(compact)) {
+    for (const e of readJsonl<{ q: string; c: Record<string, unknown[]> }>(compact)) if (wanted.has(e.q)) wdOfPeople.set(e.q, e);
+  } else bump('no-depiction: the Wikidata work file is not there, so no statement was read');
+}
+const neverShownWhy: { id: string; label: string; why: string[] }[] = [];
 
 const out = new Map<string, Rec[]>();
 const push = (rec: Rec) => {
@@ -395,9 +410,13 @@ for (const r of chosen) {
     start = undefined; end = undefined;
     bump('dates: two worked-out years less than 15 years apart, kept as years of activity');
   }
-  for (const o of (r.occupations ?? r.roles ?? []) as any[]) {
-    if (typeof o === 'string') facts.push({ k: 'occupation', v: o.replace(/[_-]/g, ' '), s: 0 });
-  }
+  // islam.museum keeps two lists: `roles` (plain words: companion, scholar, ruler) and `occupations` (links to its
+  // job records). The words are the facts here. Both lists are read: a record with an `occupations` list has a
+  // `roles` list too, and reading only the first one lost the roles of a thousand people (the mark of a Companion
+  // among them, which the builder needs for the honorific).
+  const roles = new Set<string>();
+  for (const o of [...(r.roles ?? []), ...(r.occupations ?? [])] as any[]) if (typeof o === 'string') roles.add(o.replace(/[_-]/g, ' '));
+  for (const v of roles) facts.push({ k: 'occupation', v, s: 0 });
   if (typeof r.status_now === 'string') facts.push({ k: 'state today', v: r.status_now.replace(/_/g, ' '), s: 0 });
   for (const m of (r.materials ?? []) as any[]) if (typeof m === 'string') facts.push({ k: 'material', v: m, s: 0 });
 
@@ -410,6 +429,13 @@ for (const r of chosen) {
   if (living && opening && JUDGES.test(opening)) bump('a living person of public life: a sentence that judges, left out');
   const geo = Array.isArray(r.coordinates) && r.coordinates.length === 2 ? r.coordinates
     : r.coordinates && typeof r.coordinates.lat === 'number' ? [r.coordinates.lat, r.coordinates.lon ?? r.coordinates.lng] : undefined;
+  const flags: string[] = r.sensitivity || r.perspectives ? ['contested'] : [];
+  if (r.class === 'person') {
+    const q = r.external_ids?.wikidata ? String(r.external_ids.wikidata) : undefined;
+    const wd = q ? wdOfPeople.get(q) : undefined;
+    const why = [...imMarks(r, MARKS), ...(wd ? wdMarks(wd, MARKS) : []), ...listedMark(id, q, MARKS)];
+    if (why.length) { flags.push(NO_DEPICTION); neverShownWhy.push({ id, label: r.label.en, why }); }
+  }
   const rec: Rec = {
     id, kind: r.class === 'person' ? 'person' : kindOf(CLASS[r.class], r.kind), label: r.label.en, names,
     desc: living && opening && JUDGES.test(opening) ? undefined : opening, start, end,
@@ -417,10 +443,10 @@ for (const r of chosen) {
       : more.geo ? { geo: more.geo, geop: 'approx' as const } : {}),
     rel, facts,
     ext: { im: r.id, ...(wikidataIdOf(r) ? { wikidata: wikidataIdOf(r)! } : {}), ...more.ext },
-    x: { ...(summary ? { summary } : {}), ...more.x },
+    x: { ...(summary ? { summary } : {}), ...more.x, ...(r.class === 'person' && (r.gender === 'female' || r.gender === 'male') ? { gender: r.gender } : {}) },
     src, prov: { by: 'ingest/islam-museum', v: 1 }, own: 'im',
     imp: r.importance === 1 ? 1 : r.importance === 2 || r.class !== 'work' ? 2 : 3,
-    ...(r.sensitivity || r.perspectives ? { flags: ['contested'] } : {}),
+    ...(flags.length ? { flags } : {}),
   };
   if (findBlocked(JSON.stringify(rec)).length) { bump('skip: content-safety'); idOf.delete(r.id); continue; }
   push(rec);
@@ -482,5 +508,11 @@ const lost = [...before.values()].filter((id) => !today.has(id) && !registry.has
 if (lost.length) throw new Error(`${lost.length} ids of the last run have no record now, and schema/record-fixes.json (former) says of none where it leads:\n  ${lost.join('\n  ')}`);
 const written: Record<string, number> = {};
 for (const [cls, recs] of [...out].sort()) written[cls] = writeShards(cls, 'im', recs);
+// The flagged people and the marks that gave the flag, for a person to review.
+const kept = new Set((out.get('person') ?? []).map((r) => r.id));
+mkdirSync(join(WORK, 'no-depiction'), { recursive: true });
+const neverShown = neverShownWhy.filter((x) => kept.has(x.id)).sort((a, b) => (a.id < b.id ? -1 : 1));
+writeFileSync(join(WORK, 'no-depiction', 'im.json'), JSON.stringify({ flagged: neverShown }, null, 1) + '\n');
+stats['flag no-depiction (people who are never shown)'] = neverShown.length;
 console.log('written', written, 'sources copied', nSources);
 console.log(Object.entries(stats).sort((a, b) => b[1] - a[1]).map(([k, v]) => `  ${v}  ${k}`).join('\n'));

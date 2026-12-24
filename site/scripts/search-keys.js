@@ -34,30 +34,61 @@ export function norm(text) {
 
 const AR_ARTICLE = /^ال(?=..)/u;
 
+// Where letters meet digits a word is cut: "E6043" is "e" and "6043", "7a" is "7" and "a". An ordinal stays whole.
+const BORDER = /(?<=\p{L})(?=[0-9])|(?<=[0-9])(?=\p{L})/u;
+const ORDINAL = /^[0-9]+(?:st|nd|rd|th)$/;
+
+/**
+ * The words of a plain text. Visitors write the number of an object in more than one way: "6043" for "E6043",
+ * "9.182.7" for "09.182.7a–c", "A466351" for "A466351-0". So a word is cut between letters and digits, and a
+ * number loses the zeros at its start. A number that would be too short to look up without its zero ("04") keeps it.
+ */
+function words(text) {
+  const out = [];
+  for (const w of norm(text).split(' ')) {
+    if (!w) continue;
+    for (const part of ORDINAL.test(w) ? [w] : w.split(BORDER)) out.push(part.replace(/^0+(?=[0-9]+$)/, ''));
+  }
+  return out.length === 1 && out[0].length < MIN ? [norm(text)] : out;
+}
+
 /**
  * A name or a query, cut for matching.
  * `kept`: the words that count, without stop words and without the Arabic article; `k`: those words as one.
  * `sq`: the whole text as one word, without a stop word or an article at its start. "Kafr El Sheikh",
  * "Kafr el-Sheikh" and "Kafrelsheikh" give one `sq`; so do "كفر الشيخ" and "كفرالشيخ".
+ * `tail`: a number without the letters before it, as one word: "E.433.1982" gives "4331982". Empty for other texts.
+ * `stems`: a number without the letters of its parts at the end, with and without the letters before it: "E77A" gives
+ * "e77" and "77", "09.182.7a–c" gives "91827".
  */
 export function cut(text) {
-  const raw = norm(text).split(' ').filter(Boolean);
+  const raw = words(text);
   const all = raw.map((w) => w.replace(AR_ARTICLE, ''));
   let kept = all.filter((w) => !STOP.has(w));
   // A name that is only stop words ("The") keeps them.
   if (!kept.length) kept = all;
   let lead = 0;
   while (lead < raw.length - 1 && STOP.has(raw[lead])) lead++;
-  const sq = raw.slice(lead).join('').replace(AR_ARTICLE, '');
-  return { kept, sq, k: kept.join('') };
+  let sq = raw.slice(lead).join('').replace(AR_ARTICLE, '');
+  // "بنت ع" without its first word is one letter, which nobody can look up.
+  if ([...sq].length < MIN) sq = raw.join('');
+  const tail = /^[a-z]{1,3}$/.test(raw[lead] ?? '') && /^[0-9]/.test(raw[lead + 1] ?? '') ? raw.slice(lead + 1).join('') : '';
+  let end = raw.length;
+  while (end > lead + 1 && /^[a-z]$/.test(raw[end - 1])) end--;
+  const stems = [];
+  if (end < raw.length && /^[0-9]/.test(raw[end - 1]) && (tail || /^[0-9]/.test(raw[lead]))) {
+    stems.push(raw.slice(lead, end).join(''));
+    if (tail) stems.push(raw.slice(lead + 1, end).join(''));
+  }
+  return { kept, sq, k: kept.join(''), tail, stems };
 }
 
 const long = (k) => [...k].length >= MIN;
 
-/** The keys that a name is filed under: each word that counts, and the whole name as one word. */
+/** The keys that a name is filed under: each word that counts, the whole name as one word, and the tail of a number. */
 export function keysOf(name) {
   const c = cut(name);
-  return [...new Set([...c.kept, c.sq])].filter(long);
+  return [...new Set([...c.kept, c.sq, c.tail])].filter(long);
 }
 
 const LATIN = /^[a-z0-9]+$/;
@@ -65,10 +96,10 @@ const LATIN = /^[a-z0-9]+$/;
 /**
  * The skeleton of a word in Latin letters: what stays the same across the ways of writing one Arabic name.
  * "mansoura" and "mansurah" give "mnsr"; "sohag" and "suhaj" give "shk"; "qena" and "kina" give "kn".
- * A word in another script has no skeleton.
+ * A word in another script has no skeleton, and neither has a number: "1224" is not another way to write "124".
  */
 export function skeleton(word) {
-  if (!LATIN.test(word)) return '';
+  if (!LATIN.test(word) || !/[a-z]/.test(word)) return '';
   let s = word
     .replace(/kh/g, 'x').replace(/sh|ch/g, 'c').replace(/gh/g, 'G').replace(/dh/g, 'd').replace(/th/g, 't').replace(/ph/g, 'f')
     // One letter for jim and qaf: "Giza" and "Jizah", "Zagazig" and "Zaqaziq", "Qena" and "Kena".
@@ -111,13 +142,16 @@ export function fileOf(prefix) {
 /**
  * How well a name answers a query; both are results of `cut`. 0: not at all. Each word of the query must begin a
  * word of the name.
- * 100: the same name. 90: every word of the query is a whole word of the name, in the same order ("ibn tulun"
+ * 100: the same name. 95: the same number without the letters before it ("12" for "X12"). 94: the same number without the letters
+ * of its parts ("E77" for "E77A"). 90: every word of the query is a whole word of the name, in the same order ("ibn tulun"
  * in "Ahmad ibn Tulun"). 80: the name begins with the query. 70: whole words in another order. 60: the words
  * begin words of the name, in the same order. 50: in another order.
  */
 export function score(name, query) {
   if (!query.kept.length) return 0;
   if (name.sq === query.sq || name.k === query.k) return 100;
+  if (name.tail && name.tail === query.sq) return 95;
+  if (name.stems.includes(query.sq)) return 94;
   // A name with fewer letters than the query cannot hold all its words.
   if (name.k.length < query.k.length) return name.sq.startsWith(query.sq) ? 80 : 0;
   const inOrder = (same) => {
@@ -169,7 +203,7 @@ function prep(file, wordsOf) {
   return p;
 }
 
-const strictWords = (c) => new Set([...c.kept, c.sq]);
+const strictWords = (c) => new Set(c.tail ? [...c.kept, c.sq, c.tail] : [...c.kept, c.sq]);
 const looseWords = (c) => new Set(c.kept.map(skeleton).filter(Boolean));
 
 /**
@@ -244,3 +278,24 @@ export async function lookup(q, index, load, opts = {}) {
   }
   return { hits: [...hits.values()].sort(order), loose: [...loose.values()].sort(order), more };
 }
+
+/** The lists of the world whose numbers the museum's records carry, as a visitor may write them. */
+export const ID_LISTS = ['pleiades', 'geonames', 'viaf'];
+
+/**
+ * The keys of a query that is an identifier: "Q1523", "pleiades 736963", the web address of an entry, or a bare
+ * number of five digits or more, which can belong to each of the lists. Any other query gives nothing.
+ */
+export function idKeys(query) {
+  const q = query.trim().toLowerCase();
+  const item = /^(?:https?:\/\/(?:www\.)?wikidata\.org\/(?:wiki|entity)\/)?(q[1-9]\d*)$/.exec(q);
+  if (item) return [item[1]];
+  const bare = /^\d{5,}$/.test(q);
+  if (bare) return ID_LISTS.map((l) => `${l}/${q}`);
+  const list = ID_LISTS.find((l) => q.includes(l));
+  const number = list && /^(?:https?:\/\/)?[a-z.]*(?:\/places|\/viaf)?[\s:/]*(\d+)(?:\/[a-z0-9-]*)*(?:\.html)?$/.exec(q);
+  return number ? [`${list}/${number[1]}`] : [];
+}
+
+/** The file of an identifier: one for each pair of last digits. */
+export const idUrl = (key) => `/search/id/${key.replace(/\D/g, '').padStart(2, '0').slice(-2)}.json`;

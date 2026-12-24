@@ -1,7 +1,7 @@
 // Types of search-keys.js for the build and the tests. The browser does not load this file.
 export const MIN: number;
 export const STOP: Set<string>;
-export type Cut = { kept: string[]; sq: string; k: string };
+export type Cut = { kept: string[]; sq: string; k: string; /** A number without the letters before it; empty for other texts. */ tail: string; /** A number without the letters of its parts. */ stems: string[] };
 export function norm(text: string): string;
 export function cut(text: string): Cut;
 export function keysOf(name: string): string[];
@@ -18,3 +18,6 @@ export const LOOSE_BELOW: number;
 export function idxUrl(key: string, split: { has(prefix: string): boolean }): string;
 export function skUrl(key: string, split: { has(prefix: string): boolean }): string;
 export function lookup(q: string, index: Index, load: (url: string) => Promise<IndexFile | null> | IndexFile | null, opts?: { loose?: boolean }): Promise<{ hits: Hit[]; loose: Hit[]; more: boolean; short?: boolean }>;
+export const ID_LISTS: string[];
+export function idKeys(query: string): string[];
+export function idUrl(key: string): string;

@@ -6,7 +6,7 @@ of the build of 24 December 2026, and it says what is not done.
 Code: `site/lib/calendar.ts` (the rules, as pure functions), `site/templates/calendar.ts` (the pages),
 `site/styles/calendar.css`, `site/scripts/today.js`, `site/scripts/surprise.js`, `schema/rulers.json` (the words
 and offices of rule that belong to Egypt). Tests: `tests/calendar.test.ts`. Decisions: `decisions.md`,
-D-calendar-1 to D-calendar-13.
+D86 to D98.
 
 ## 1. The pages
 
@@ -121,7 +121,7 @@ Egypt by the title alone; the source names the governors of Egypt for each calip
 
 **A person that islam.museum keeps** has no record of the Wikidata tool. The islam.museum tool reads the stored
 entity with the Wikidata id of its record and adds the statements of rule, and nothing else, as relations with
-Wikidata as their own source. No text of islam.museum changes (D-rulers-2).
+Wikidata as their own source. No text of islam.museum changes (D152).
 
 **The words of a row.** "1479 BCE to 1457 BCE"; "about 2570 BCE to about 2530 BCE" where the source marks the
 dates as approximate; "from 2014" and "until 1545 BCE" where the source gives one side; "the 32nd century BCE",
@@ -192,7 +192,7 @@ The numbers come from the output of the build and from the built files.
   other jobs, and the builds wrote to two RAM disks, so the totals do not compare exactly. The stages do: the
   two stages together took 3,366 ms before and take about 5,000 ms now.
 - The limit of a page is 200,000 bytes. The stylesheet is 39,896 bytes of 60,000.
-- The rulers page, before the statements of rule were carried over (decisions D-rulers-1 to D-rulers-8), in the
+- The rulers page, before the statements of rule were carried over (decisions D151 to D158), in the
   words of `tools/dev/rulers.ts`: "rows 311; rows with years 162; rows with no years 149; places of a row with
   years 170; gap rows 40; rows that find no chapter 0; people 291". After: "rows 699; rows with years 298; rows
   with no years 401; places of a row with years 315; gap rows 53; rows that find no chapter 27; people 670". A
@@ -350,9 +350,9 @@ here.
 
 ## 8. What is not done
 
-- "Active" for people. A person is listed by birth and by death only (D-calendar-4).
-- The relation `successor_of` is written for the statements of rule (D-rulers-5) and is still not read for the
-  order of the rulers page (D-calendar-9).
+- "Active" for people. A person is listed by birth and by death only (D89).
+- The relation `successor_of` is written for the statements of rule (D155) and is still not read for the order of the
+  rulers page (D94).
 - A co-regent ("mitregent") and a regent are not listed as rulers.
 - A ruler whose statement in the source has no date has no years: Hussein Kamel, Fuad I, Tusun Pasha, and about
   400 pharaohs of the king lists. The museum writes no year that a record does not give.

@@ -5,10 +5,12 @@ import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
+import { partsOf } from '../lib/texts.ts';
 import { accountSection, Notes } from '../lib/prose.ts';
 import { byImportance, byName, byTime, STORY_CLASSES, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { cards, countHead, crumbs, link } from './parts.ts';
+import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
 
@@ -96,9 +98,10 @@ export function axisPages(store: Store, out: Out): number {
 <header class="rec-head"><p class="kicker">Chapter ${c.n} of ${chapters.length}</p><h1>${c.label}</h1>
 <p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p></header>
 <section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">At a glance</h2><dl class="facts">${facts}</dl></section>
-${text ? accountSection(text, `content/en/period/${slug}.md`, notes, cites) : ''}
+${text ? accountSection(text, `content/en/period/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${c.id}/`, title: c.label, kind: `Chapter ${c.n}`, parts: partsOf(html, 'h-account') })) : ''}
 <section class="along" aria-labelledby="h-along"><h2 id="h-along">Along the River in this chapter</h2><ul class="tally">${river}</ul></section>
 ${secs.html}
+${librarySection(store, c.id)}
 <nav class="compass" aria-label="Four directions"><ul>${prev ? h`<li class="go-e"><a rel="prev" data-go="e" href="/${prev.id}/"><span class="dir">Earlier</span> <span class="to">${prev.label}</span></a></li>` : ''}${
       next ? h`<li class="go-l"><a rel="next" data-go="l" href="/${next.id}/"><span class="dir">Later</span> <span class="to">${next.label}</span></a></li>` : ''}</ul></nav>
 ${sourcesList(store, notes)}</article>`;

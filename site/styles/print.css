@@ -1,9 +1,22 @@
 @media print {
   :root { color-scheme: light; --bg: #fff; --bg-raised: #fff; --bg-sunken: #fff; --text: #000; --text-muted: #333; --heading: #000; --link: #000; --line: #999; --line-strong: #555; }
   body { display: block; border: 0; }
-  .halls, .find, .switches, .ribbon ol, .river ol, .compass, .pager, .az, .site-foot nav, .skip { display: none !important; }
+  .halls, .find, .switches, .ribbon, .river, .compass, .pager, .az, .site-foot nav, .skip { display: none !important; }
   main { border: 0; padding: 0; }
   a { text-decoration: none; }
   .sources a[rel~="external"]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; }
   .fig, .card, .facts > div { break-inside: avoid; }
+  /* The list of a governorate: two columns, and a small box to tick for each place. */
+  .print-hint { display: none; }
+  h2, h3 { break-after: avoid; }
+  .visit .rec-head { margin-bottom: 3mm; }
+  .visit section { margin: 0; padding: 3mm 0 0; }
+  .visit h1 { font-size: 20pt; }
+  .visit h2 { margin: 0 0 1mm; font-size: 13pt; }
+  .visit h3 { margin: 2mm 0 1mm; font-size: 11pt; }
+  .visit .when, .visit section > p, .visit .lede, .visit .notice { margin: 0 0 1.5mm; font-size: 9.5pt; }
+  .to-see .meta { display: inline; font-size: 8pt; }
+  .to-see { margin-bottom: 1mm; columns: 2; column-gap: 8mm; max-width: none; font-size: 9.5pt; }
+  .to-see li { position: relative; padding: 1mm 0 1mm 6mm; break-inside: avoid; }
+  .to-see li::before { content: ""; position: absolute; left: 0; top: 1.8mm; width: 3mm; height: 3mm; border: .3mm solid #000; }
 }

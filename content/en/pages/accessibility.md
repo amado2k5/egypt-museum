@@ -9,7 +9,7 @@ The museum aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at l
 
 ## What was done
 
-- **Every page is complete without JavaScript.** Scripts only add comfort: the theme switch, Room mode, and search as you type.
+- **Every page can be read without JavaScript.** Some things need a script: the search, the map that you can move, the explorer of connections, the choice that Today and Surprise me make for you, and the switches for the theme and for Room mode. Without a script, the pages of the search, the map, the explorer, Today and Surprise me show lists or links that lead to the same records, and the theme follows your device.
 - **Structure.** Each page has one main heading, headings in order, named regions, and a "Skip to content" link as its first link.
 - **Keyboard.** Every link and control can be reached and used with a keyboard. The focus is always visible.
 - **Colour.** There are two complete themes: Black Land (dark) and Papyrus (light). The page follows the setting of your device, and you can switch. Colour never carries meaning alone: links are underlined, and the current chapter and reach are named in words.
@@ -26,7 +26,7 @@ Automated checks run on every change to the museum. They are in the public repos
 ## Known limits
 
 - Text alternatives of object pictures come from the catalogue descriptions of the museums that hold the objects. Some are short.
-- Screen readers differ in how they read Egyptian hieroglyphs. For this reason every hieroglyphic text has a transliteration and an English reading beside it.
+- Screen readers differ in how they read Egyptian hieroglyphs. For this reason every sign has its catalogue number and its description in words, and every name in hieroglyphs has its code in letters (the Manuel de Codage). The names of rulers also have a reading in English letters, and a meaning, wherever their source gives one: {{n:royal-readings}} of {{n:royal-kinds}} names. For the others the page says that there is no reading.
 - Some records hold only a few facts. They are complete as pages, and short.
 
 ## Tell us about a barrier

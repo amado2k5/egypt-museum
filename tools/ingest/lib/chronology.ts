@@ -78,6 +78,29 @@ export function chaptersInText(text: string | undefined): string[] {
   return [...new Set(hits.map((h) => h[1]))];
 }
 
+/**
+ * The chapters that the period words of a museum object may mean. A word that spans two chapters gives both, and
+ * the dates of the object choose between them: "Greco-Roman" is the time of the Ptolemies and of Rome (the word
+ * "Roman" inside it does not make the object Roman), and "Mamluk" with no closer word is the Bahri or the Burji
+ * line.
+ */
+export function periodChapters(text: string | undefined): string[] {
+  if (!text) return [];
+  const greco = /\bgr(?:a?e)co[- ]?roman\b/gi;
+  const out = chaptersInText(text.replace(greco, ' '));
+  const add = (ids: string[]) => { for (const id of ids) if (!out.includes(id)) out.push(id); };
+  if (/\bgr(?:a?e)co[- ]?roman\b/i.test(text)) add(['period/ptolemaic', 'period/roman']);
+  if (/\bmamluk/i.test(text) && !/\b(?:bahri|burji|circassian)\b/i.test(text)) add(['period/bahri-mamluk', 'period/burji-mamluk']);
+  return out;
+}
+
+/** True when a chapter comes within `slack` years of the span from `lo` to `hi`. */
+export function chapterNear(id: string, lo: number, hi: number, slack = 60): boolean {
+  const c = CHAPTERS.find((x) => x.id === id);
+  if (!c) return false;
+  return hi + slack >= c.start && lo - slack <= (c.end ?? THIS_YEAR_CAP);
+}
+
 /** Dynasty numbers named in a text such as "Dynasty 12–13" or "Dynasty 18, early". */
 export function dynastiesInText(text: string | undefined): number[] {
   if (!text) return [];

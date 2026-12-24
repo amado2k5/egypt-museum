@@ -1,10 +1,15 @@
 // The museum in memory: every record, the edges in both directions, and what the build derives from them.
+import { cleanPicture } from './pictext.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { middle } from './dates.ts';
 import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
 import { loadRiver, riverKm } from '../../tools/ingest/lib/geo.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictures.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
+import { loadStories, storyRecord, type Story } from './story.ts';
+import type { TextPage } from './texts.ts';
 
 /** A record with the values the build adds. */
 export type R = Rec & {
@@ -34,6 +39,9 @@ export type R = Rec & {
 
 export type Reach = { id: string; order: number; short: string; label: string; note: string; governorates: string[]; /** Districts that belong to this reach and not to the reach of their governorate. */ districts?: string[]; /** True for a reach on the line of the River. */ river?: boolean; /** True for the lands beside the valley, which are not on the line of the River. */ beside?: boolean };
 
+/** One book that names a record: its source record, the volume and page of the best place, and the pages in all. */
+export type LibraryHit = { s: string; v?: string | number; p?: number; n: number };
+
 export type Store = {
   byId: Map<string, R>;
   byClass: Map<string, R[]>;
@@ -43,6 +51,14 @@ export type Store = {
   inChapter: Map<string, R[]>;
   inReach: Map<string, R[]>;
   inCrossing: Map<string, R[]>;
+  /** The stories, by slug. Their records are in `byClass` under "story". */
+  stories: Map<string, Story>;
+  /** The prose of the pages, for the text search: each template hands in the text of the page that it makes. */
+  texts: TextPage[];
+  /** The pages of open books that name a record, by record (derived/library/, docs/engineering/10, section 7). */
+  library: Map<string, LibraryHit[]>;
+  /** The mosques of a place: Arabic name, latitude, longitude, Wikidata id (derived/local/, decision D178). */
+  mosques: Map<string, [string, number, number, string][]>;
   schema: {
     classes: Record<string, { label: string; plural: string; hall: string; page: boolean }>;
     kinds: Record<string, Record<string, [string, string]>>;
@@ -84,6 +100,44 @@ const KIN_TIME = ['under_state', 'in_reign_of', 'member_of', 'commissioned_by', 
 const KIN_PLACE = ['located_in', 'found_at', 'occurred_at', 'made_in', 'born_in', 'buried_in', 'died_in', 'lived_in',
   'worked_in', 'part_of', 'founded_in', 'capital_of'];
 
+/** The matches of the library: a line for each record that an open book names. */
+function loadLibrary(): Map<string, LibraryHit[]> {
+  const out = new Map<string, LibraryHit[]>();
+  const dir = join(ROOT, 'derived', 'library');
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => /^[a-z]+-\d\d\.jsonl$/.test(x)).sort()) {
+    for (const line of readFileSync(join(dir, f), 'utf8').split('\n')) {
+      if (!line) continue;
+      const { id, hits } = JSON.parse(line) as { id: string; hits: LibraryHit[] };
+      out.set(id, hits);
+    }
+  }
+  return out;
+}
+
+function loadMosques(): Store['mosques'] {
+  const f = join(ROOT, 'derived', 'local', 'mosques-00.jsonl');
+  if (!existsSync(f)) return new Map();
+  return new Map(readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as { id: string; m: [string, number, number, string][] }).map((x) => [x.id, x.m]));
+}
+
+/**
+ * Gives the records the pictures of the link files (`derived/pictures/`, written by tools/ingest/pictures.ts).
+ * The pictures that a record already names stay in front; a link to a record or a picture that does not exist,
+ * or to a class that gets no pictures this way, does nothing (the check `licences` reports it).
+ */
+export function applyPictureLinks(byId: Map<string, Pick<R, 'id' | 'img'> & { cls: string }>, links: Link[]): number {
+  let n = 0;
+  for (const l of links) {
+    const r = byId.get(l.id);
+    if (!r || !LINK_CLASSES.includes(r.cls)) continue;
+    const img = [...(r.img ?? [])];
+    for (const m of l.img) if (byId.get(m)?.cls === 'media' && !img.includes(m)) img.push(m);
+    if (img.length) { r.img = img; n++; }
+  }
+  return n;
+}
+
 export function load(): Store {
   const byId = new Map<string, R>();
   const byClass = new Map<string, R[]>();
@@ -102,6 +156,7 @@ export function load(): Store {
             r.cls = cls;
             r.slug = r.id.slice(cls.length + 1);
             r.url = `/${r.id}/`;
+            if (cls === 'media') { const c = cleanPicture(r.label, r.desc); r.label = c.label; r.desc = c.desc; }
             r.sort = sortKey(r.label);
             r.inb = [];
             byId.set(r.id, r);
@@ -114,6 +169,25 @@ export function load(): Store {
       byClass.set(cls, list);
     }
   }
+  // A story is a file of content/, and not a line of data/: it gets its record here, so that the lists, the
+  // search and the pages of the records that it names know it.
+  const stories = new Map<string, Story>();
+  const all = loadStories();
+  // A story may name another story, also one that comes later in the list.
+  const slugs = new Set(all.map((s) => `story/${s.slug}`));
+  for (const s of all) {
+    const r = storyRecord(s, (id) => byId.has(id) || slugs.has(id)) as R;
+    r.cls = 'story';
+    r.slug = s.slug;
+    r.url = `/${r.id}/`;
+    r.sort = sortKey(r.label);
+    r.inb = [];
+    if (byId.has(r.id)) throw new Error(`${s.file}: a record ${r.id} exists already`);
+    byId.set(r.id, r);
+    byClass.set('story', [...(byClass.get('story') ?? []), r].sort(byName));
+    stories.set(s.slug, s);
+  }
+  applyPictureLinks(byId, readLinks());
   // Inbound edges, in the order of the ids of the records that hold them.
   for (const r of [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     for (const e of r.rel ?? []) byId.get(e[1])?.inb.push([e[0], r.id, e[2]]);
@@ -121,7 +195,7 @@ export function load(): Store {
   const reaches: Reach[] = readJson('schema', 'reaches.json').reaches;
   const store: Store = {
     byId, byClass, chapters: CHAPTERS, reaches,
-    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(),
+    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(), stories, texts: [], library: loadLibrary(), mosques: loadMosques(),
     schema: {
       classes: readJson('schema', 'classes.json').classes,
       kinds: readJson('schema', 'kinds.json').kinds,
@@ -137,12 +211,57 @@ export function load(): Store {
 /** The year that puts a record in time order: a person by the middle of the life, other records by their start. */
 function timeYear(r: R): number | undefined {
   if (r.cls === 'person') {
-    if (r.start && r.end) return Math.round((r.start.y + r.end.y) / 2);
-    if (r.end) return r.end.y - 20;
-    if (r.start) return r.start.y + 30;
+    if (r.start && r.end) return Math.round((middle(r.start) + middle(r.end)) / 2);
+    if (r.end) return middle(r.end) - 20;
+    // "Born in the 20th century" is no reason to place a life after it.
+    if (r.start) return middle(r.start) + (r.start.p === 'century' || r.start.p === 'millennium' ? 0 : 30);
     return undefined;
   }
-  return r.start?.y ?? r.end?.y;
+  const d = r.start ?? r.end;
+  return d && middle(d);
+}
+
+/**
+ * The line of records that a visitor walks along with "Earlier" and "Later". The next painter is of use to the reader
+ * of a painter's page, and the next name in a list of all people is not. A record with no line has no such step.
+ */
+export function timeLine(r: R): string | undefined {
+  if (r.cls === 'event' || r.cls === 'state') return r.cls;
+  if (r.cls === 'monument' || r.cls === 'work') return `${r.cls}|${r.kind}`;
+  if (r.cls === 'person') {
+    const work = r.facts?.find((f) => f.k === 'occupation')?.v;
+    return typeof work === 'string' ? `person|${work.split(';')[0].trim().toLowerCase()}` : undefined;
+  }
+  // An object goes with the objects of its kind that come from the same place.
+  const from = r.cls === 'object' ? r.rel?.find((e) => e[0] === 'found_at')?.[1] : undefined;
+  return from ? `object|${r.kind}|${from}` : undefined;
+}
+
+/**
+ * Neighbours in time: in the line of the record, the nearest year before its own and the nearest year after it. Of
+ * the records of one year the best known stands for the year. Two records of the same year are no earlier and no
+ * later than each other. Rulers follow their succession, which the caller lays over this.
+ */
+export function timeNeighbours(store: Pick<Store, 'byClass'>): void {
+  const lines = new Map<string, R[]>();
+  for (const cls of ['person', 'event', 'state', 'monument', 'object', 'work']) {
+    for (const r of store.byClass.get(cls) ?? []) {
+      const key = r.ty === undefined ? undefined : timeLine(r);
+      if (key) { const l = lines.get(key); if (l) l.push(r); else lines.set(key, [r]); }
+    }
+  }
+  for (const list of lines.values()) {
+    const years = new Map<number, R>();
+    for (const r of list) { const best = years.get(r.ty!); if (!best || byImportance(r, best) < 0) years.set(r.ty!, r); }
+    const order = [...years.keys()].sort((a, b) => a - b);
+    const at = new Map(order.map((y, i) => [y, i]));
+    for (const r of list) {
+      const i = at.get(r.ty!)!;
+      const nb = (r.nb ??= {});
+      if (i > 0) nb.e = years.get(order[i - 1])!.id;
+      if (i < order.length - 1) nb.l = years.get(order[i + 1])!.id;
+    }
+  }
 }
 
 function derive(store: Store): void {
@@ -211,15 +330,7 @@ function derive(store: Store): void {
   }
   for (const m of [store.inChapter, store.inReach, store.inCrossing]) for (const l of m.values()) l.sort(byImportance);
 
-  // Neighbours in time: the record before and after in the same class, by year. Rulers follow their succession.
-  for (const cls of ['person', 'event', 'state', 'monument', 'object', 'work']) {
-    const list = (store.byClass.get(cls) ?? []).filter((r) => r.ty !== undefined).sort(byTime);
-    for (let i = 0; i < list.length; i++) {
-      const nb = (list[i].nb ??= {});
-      if (i > 0) nb.e = list[i - 1].id;
-      if (i < list.length - 1) nb.l = list[i + 1].id;
-    }
-  }
+  timeNeighbours(store);
   for (const r of all) {
     const before = r.rel?.find((e) => e[0] === 'successor_of' || e[0] === 'follows')?.[1];
     if (before && byId.has(before)) {

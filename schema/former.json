@@ -1,0 +1,6 @@
+{
+ "about": "Former addresses. \"former\": an id that a record had once, and the record that took its place; the site sends the old address there. \"gone\": an id with no heir, and the reason. Written by tools/ingest/former.ts; a line can be added by hand.",
+ "former": {
+ },
+ "gone": {}
+}

@@ -11,7 +11,7 @@ egypt.islam.museum is part of islam.museum. The [disclaimer of islam.museum](htt
 
 ## For education
 
-The museum is offered for education, culture and general interest. It is not a school or an accredited course. It is not a travel service: opening times, ticket prices, access to sites and safety on the ground are outside its scope. Check them with the authority that is responsible before you travel.
+The museum is offered for education, culture and general interest. It is not a school or an accredited course. It is not a travel service. The lists of what to see in each governorate name places and say why they matter; opening times, ticket prices, access to sites and safety on the ground are outside its scope. Check them with the authority that is responsible before you travel.
 
 ## Accuracy and its limits
 

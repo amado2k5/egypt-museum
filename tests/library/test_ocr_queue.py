@@ -106,6 +106,37 @@ class State(unittest.TestCase):
         self.assertEqual(s['partial'], 3)
 
 
+class Stage(unittest.TestCase):
+    def test_only_finished_volumes_are_copied_and_they_keep_their_times(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            books, target = Path(tmp) / 'books', Path(tmp) / 'stage'
+            jobs = []
+            for name, done in (('done', True), ('half', False), ('locked', True)):
+                out = books / 'egyptology' / 'item' / name
+                out.mkdir(parents=True)
+                (out / 'pages.json').write_text(pages(0, 4))
+                (out / 'book.txt').write_text('text')
+                (out / 'meta.json').write_text('{}')
+                if not done:
+                    (out / 'pages.partial.json').write_text(pages(0, 2))
+                if name == 'locked':
+                    (out / 'queue.lock').write_text('1')
+                os.utime(out / 'pages.json', (1_700_000_000, 1_700_000_000))
+                jobs.append({'ident': 'item', 'pdf': Path(tmp) / f'{name}.pdf', 'out': out})
+            old = oq.pdf_pages
+            oq.pdf_pages = lambda pdf: 4
+            try:
+                self.assertEqual(oq.stage(jobs, books, target, True), 1)
+            finally:
+                oq.pdf_pages = old
+            copied = target / 'egyptology' / 'item' / 'done'
+            self.assertEqual(sorted(p.name for p in copied.iterdir()), ['book.txt', 'meta.json', 'pages.json'])
+            self.assertEqual(int((copied / 'pages.json').stat().st_mtime), 1_700_000_000)
+            self.assertFalse((target / 'egyptology' / 'item' / 'half').exists())
+            self.assertFalse((target / 'egyptology' / 'item' / 'locked').exists())
+
+
 class Arguments(unittest.TestCase):
     def test_a_slug_gives_the_identifiers_of_its_record(self):
         with tempfile.TemporaryDirectory() as tmp:

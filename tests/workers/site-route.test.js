@@ -237,7 +237,8 @@ test('the headers of every answer', () => {
 test('the policy of a page allows this host only, and no inline script or style', () => {
   const directives = Object.fromEntries(PAGE_CSP.split('; ').map((d) => [d.split(' ')[0], d.split(' ').slice(1)]));
   assert.deepEqual(directives['default-src'], ["'none'"]);
-  assert.deepEqual(directives['script-src'], ["'self'", "'wasm-unsafe-eval'"]);
+  assert.deepEqual(directives['script-src'], ["'self'"]);
+  assert.deepEqual(directives['worker-src'], ["'none'"]);
   assert.deepEqual(directives['style-src'], ["'self'"]);
   assert.deepEqual(directives['img-src'], ["'self'", 'data:', 'blob:']);
   assert.deepEqual(directives['connect-src'], ["'self'"]);
@@ -245,7 +246,7 @@ test('the policy of a page allows this host only, and no inline script or style'
   assert.deepEqual(directives['frame-ancestors'], ["'none'"]);
   assert.deepEqual(directives['base-uri'], ["'none'"]);
   assert.ok(!PAGE_CSP.includes("'unsafe-inline'"));
-  assert.ok(!PAGE_CSP.includes("'unsafe-eval'"));
+  assert.ok(!PAGE_CSP.includes('unsafe-eval'));
   assert.ok(!/https?:/.test(PAGE_CSP), 'no other host is named');
   assert.ok(!PAGE_CSP.includes('*'));
   // A file that is not a page runs no script at all.

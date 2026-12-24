@@ -114,7 +114,7 @@ for (const part of parts) {
         }
         const hasQ = Object.keys(q).length > 0;
         // A preferred claim comes first; a normal claim beside a preferred one is kept but marked. A size without
-        // its unit is no size, so the unit of a quantity stands beside its number (`unitOf` in lib/wd.ts).
+        // its unit is no size, so the unit of a quantity stands beside its number (lib/measures.ts reads it).
         const u = unit(cl.mainsnak);
         const item = hasQ || u || (preferred && cl.rank !== 'preferred')
           ? { v, ...(u ? { u } : {}), ...(hasQ ? { q } : {}), ...(preferred && cl.rank !== 'preferred' ? { n: 1 } : {}) }

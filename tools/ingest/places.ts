@@ -17,7 +17,8 @@ import { formerIds, type OldRecord } from './lib/formerids.ts';
 import { beyondLandBorder, kmToDistrict, kmToGovernorate, loadDivisions, loadRiver, locate, pointOf, riverKm, type Location } from './lib/geo.ts';
 import { allRecords, readJsonl, writeShards } from './lib/jsonl.ts';
 import { labelFile as labelRecords, labelOnly } from './lib/labelonly.ts';
-import { keepRules } from './lib/leftout.ts';
+import { keepRules, typesFile } from './lib/leftout.ts';
+import { measureFacts, readMeasures } from './lib/measures.ts';
 import { RAW, ROOT, WORK } from './lib/paths.ts';
 import { arAgree, arCore, arDistance, arKey, arLoose, arPlain, arSlip, arSpellsLatin, countriesNote, countryOfToday, districtBase, districtType, dropUnitWord, isCodeName, isTerritory, listName, latinMayDecide, latFrame, latKey, latPlain, latSkeleton, likeLabels, namesAHamlet, namesAUnit, pleiadesText, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, translatesNew, unitNameParts } from './lib/placenames.ts';
 import { Registry } from './lib/registry.ts';
@@ -90,7 +91,9 @@ const units = divisionsRaw['shiyakha']!.map(unitOf).sort((a, b) => (a.id < b.id 
 const unitById = new Map<string, Unit>([...govs, ...dists, ...units].map((u) => [u.id, u]));
 
 const settle = new Map<string, Settle>();
-for (const it of readJson(join(RAW, 'wikidata', 'queries', 'egypt-settlements.json')).items as Settle[]) settle.set(it.wikidata, it);
+// An entity that the table names as something else than a place (the Merimde culture) is no village, though the list of settlements has it.
+const notPlaces = new Set((typesFile().named ?? []).filter((row) => row[2] !== 'place').map((row) => row[0]!));
+for (const it of readJson(join(RAW, 'wikidata', 'queries', 'egypt-settlements.json')).items as Settle[]) if (!notPlaces.has(it.wikidata)) settle.set(it.wikidata, it);
 const gnRows = new Map<string, Gn>();
 for (const r of readJsonl<Gn>(join(WORK, 'places', 'geonames.jsonl'))) gnRows.set(r.id, r);
 const gazRows = [...readJsonl<GazRow>(join(gaz, 'egypt-places.jsonl'))];
@@ -1118,16 +1121,14 @@ const GN_LATIN = 'und-Latn';
 /** Latin alternates of GeoNames that are spellings, not machine keys ("albajwr"). */
 const goodAlt = (a: string) => /^[\p{Lu}‘’ʻ0-9]/u.test(a) && a.length <= 60 && !/[a-z][A-Z]/.test(a);
 
+const measures = readMeasures();
 function wdFacts(e: WdEntity, s: number): Fact[] {
   const facts: Fact[] = [];
   const pops = (e.c.P1082 ?? []).map((x) => ({ n: val<number>(x), y: dateFromWikidata(quals(x).P585 as WdTime | undefined)?.y }))
     .filter((x) => typeof x.n === 'number' && x.y !== undefined).sort((a, b) => b.y! - a.y!);
   if (pops.length) facts.push({ k: 'population', v: pops[0]!.n, at: String(pops[0]!.y), s });
-  const num = (p: string, k: string, u: string) => {
-    const v = first<number>(e, p);
-    if (typeof v === 'number' && Number.isFinite(v)) facts.push({ k, v: Math.round(v * 100) / 100, u, s });
-  };
-  num('P2044', 'elevation', 'm'); num('P2046', 'area', 'km²');
+  // Elevation and area come with their own units (decision D182); a place has no height or length of its own.
+  for (const f of measureFacts(measures.get(e.q), 'place', e.q)) if (f.k === 'elevation' || f.k === 'area') facts.push({ ...f, s });
   return facts;
 }
 
@@ -1591,7 +1592,8 @@ for (const g of entries) {
   const inEgypt = wdEgypt || ((Boolean(g.st) || Boolean(g.gn) || Boolean(g.osm)) && !inSudan);
   // A wide land (a desert, a region, a river, a canal, a lake, a peninsula, a depression, a plain) lies in no one
   // unit: the museum computes none for it, and names only the units that its source names (decision D124).
-  const area = g.e ? first<number>(g.e, 'P2046') : undefined;
+  const size = g.e ? measureFacts(measures.get(g.e.q), 'place', g.e.q).find((f) => f.k === 'area') : undefined;
+  const area = size?.u === 'km²' ? Number(size.v) : undefined;
   const wide = WIDE_LAND_KINDS.has(kind) || g.kinds.some((k) => k === 'desert' || k === 'region') || (WIDE_BY_AREA.has(kind) && typeof area === 'number' && area >= WIDE_AREA_KM2);
   let nearestDistrict: string | undefined;
   if (g.lat !== undefined && !loc && inEgypt && !gov && !beyond && !wide) {

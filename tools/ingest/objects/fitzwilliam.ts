@@ -12,13 +12,17 @@ import { harvestMonth, manifestFor } from '../lib/manifest.ts';
 import { RAW, WORK } from '../lib/paths.ts';
 import { isListedPlace } from '../lib/resolve.ts';
 import { tarEntries } from '../lib/tar.ts';
-import { ObjectRun, type ObjIn } from './lib.ts';
+import { dynastyTerms, ObjectRun, type ObjIn } from './lib.ts';
 
 type Place = { title: string; lat?: number; lng?: number };
-type Fitz = {
+export type Fitz = {
   priref: string; accession?: string; names: string[]; title?: string; description?: string; department?: string;
   categories: string[]; materials: string[]; techniques: string[]; dimensions: string[];
   found: Place[]; made: Place[]; periods: string[]; from?: string; to?: string; makers: string[];
+  /** How exact the museum says each end of the date is: "circa", "about", "uncertain", "inferred", "probably". */
+  fromP?: string; toP?: string;
+  /** The era that the museum states for each end, when it states one: "BC", "BCE", "AD", "CE". */
+  fromEra?: string; toEra?: string;
   acquisition?: string;
 };
 
@@ -74,6 +78,8 @@ export function slimFitz(raw: any): Fitz | undefined {
     found: places(arr(d.lifecycle?.collection).flatMap((c) => arr(c?.places))),
     made: places(creation.places), periods: titles(creation.periods),
     from: one(date.from?.value) ?? one(date.value), to: one(date.to?.value) ?? one(date.value),
+    fromP: one(date.from?.precision), toP: one(date.to?.precision),
+    fromEra: one(date.from?.era), toEra: one(date.to?.era),
     makers: arr(creation.maker?.maker ?? creation.maker).map((m) => one(m?.summary_title)).filter((t): t is string => !!t),
     acquisition: acquisition || undefined,
   };
@@ -86,12 +92,20 @@ function year(v: string | undefined): number | undefined {
   return Number.isInteger(y) && y !== 0 ? y : undefined;
 }
 
-/** The years of the data as a reader would write them: "1773–1650 BCE", "30 BCE–14", "1184–1193". */
-export function dateWords(from: number | undefined, to: number | undefined): string | undefined {
+/**
+ * The years of the data as a reader would write them: "1773–1650 BCE", "30 BCE–14 CE", "1184–1193"; with "c."
+ * before them when the museum marks an end of the date as circa, about, inferred or uncertain.
+ */
+export function dateWords(from: number | undefined, to: number | undefined, approximate = false, ceStated = false): string | undefined {
   if (from === undefined && to === undefined) return undefined;
-  if (from === undefined || to === undefined || from === to) return yearText((from ?? to)!);
-  if (from < 0 && to < 0) return `${-from}–${-to} BCE`;
-  return `${yearText(from)}–${yearText(to)}`;
+  const c = approximate ? 'c. ' : '';
+  // "120 CE–4 CE": the museum states the era of both years, and they run backward. The words show it as it is.
+  if (from !== undefined && to !== undefined && from > to && to > 0 && ceStated) return `${c}${from} CE–${to} CE`;
+  if (from === undefined || to === undefined || from === to) return `${c}${yearText((from ?? to)!)}`;
+  if (from < 0 && to < 0) return `${c}${-from}–${-to} BCE`;
+  // Across the eras both ends say theirs: "664 BCE–332" would be read as 332 BCE.
+  if (from < 0 && to > 0) return `${c}${yearText(from)}–${to} CE`;
+  return `${c}${yearText(from)}–${yearText(to)}`;
 }
 
 /**
@@ -121,7 +135,12 @@ export function mapFitz(f: Fitz): ObjIn {
   const found = f.found.filter(isEgyptianPlace);
   const made = f.made.filter(isEgyptianPlace);
   const where = found.length ? found : made;
-  const place = fitzPlace(where.find((p) => !/^\s*\??\s*Egypt\s*(?:\(\?\)|\?)?\s*$/i.test(p.title))?.title ?? where[0]?.title ?? '');
+  const chosen = where.find((p) => !/^\s*\??\s*Egypt\s*(?:\(\?\)|\?)?\s*$/i.test(p.title)) ?? where[0];
+  const place = fitzPlace(chosen?.title ?? '');
+  // "said to be from Dendera Egypt": the words before the site are a doubt about the find, and no spot.
+  const saidToBe = /^said to be(?: from)?$/i.test(place.locale ?? '');
+  const approximate = [f.fromP, f.toP].some((p) => !!p && /circa|about|approx|inferred|uncertain|probabl|poss|nearer/i.test(p));
+  const ceStated = /^(?:CE|AD)$/i.test((f.toEra ?? '').trim());
   const from = year(f.from);
   const to = year(f.to);
   const uniq = (list: string[]) => [...new Set(list)];
@@ -130,13 +149,17 @@ export function mapFitz(f: Fitz): ObjIn {
     name: f.names[0], title: f.title, classification: uniq([...f.categories, f.department ?? '']).filter(Boolean).join('; '),
     kindText: { name: f.names[0], title: f.title, classification: f.categories.join('; ') },
     medium: uniq([...f.materials, ...f.techniques]).join(', ') || undefined, about: f.description,
-    dateText: dateWords(from, to), begin: from, end: to, trustDates: 'numbers',
-    period: uniq(f.periods).join(', ') || undefined, dynasty: f.periods.find((p) => /dynast/i.test(p)),
+    dateText: dateWords(from, to, approximate, ceStated), begin: from, end: to, trustDates: 'numbers', endEraStated: ceStated,
+    period: uniq(f.periods).join(', ') || undefined, dynasty: dynastyTerms(uniq(f.periods)),
     dimensions: f.dimensions.join('; ') || undefined, accession: f.accession,
     maker: uniq(f.makers).join('; ') || undefined,
     spot: {
-      type: `${place.unsure ? 'Possibly ' : ''}${found.length ? 'found in' : 'made in'}`.replace(/^./, (c) => c.toUpperCase()),
-      country: 'Egypt', site: place.site, locale: place.locale,
+      type: saidToBe && found.length ? 'Said to be from'
+        : `${saidToBe ? 'said to be ' : place.unsure ? 'possibly ' : ''}${found.length ? 'found in' : 'made in'}`.replace(/^./, (c) => c.toUpperCase()),
+      country: 'Egypt', site: place.site, locale: saidToBe ? undefined : place.locale,
+      // The point that the museum gives for the place. It comes from a geocoder and is often wrong ("Ballas" lies
+      // in the Western Desert there), so it never places anything: it only confirms a village of the same name.
+      ...(chosen?.lat !== undefined && chosen.lng !== undefined ? { at: [chosen.lat, chosen.lng] as [number, number] } : {}),
     },
     moreFacts: f.acquisition ? [{ k: 'acquisition', v: f.acquisition }] : [],
   };
@@ -146,8 +169,10 @@ async function load(): Promise<{ rows: Fitz[]; scanned: number; cached: boolean 
   const tar = join(RAW, 'museums', 'fitzwilliam', 'fitz-collection-raw-data-main.tar.gz');
   const st = statSync(tar);
   const cacheDir = join(WORK, 'objects', 'raw');
-  const cache = join(cacheDir, 'fitzwilliam.v1.jsonl');
-  const stamp = `${st.size}:${Math.round(st.mtimeMs)}`;
+  // v2 keeps how exact the museum says a date is (v1 did not, and 717 "circa" dates were stored as exact years).
+  const cache = join(cacheDir, 'fitzwilliam.v2.jsonl');
+  // The last part names the set of fields that the work file keeps; it changes when `slimFitz` keeps more.
+  const stamp = `${st.size}:${Math.round(st.mtimeMs)}:eras`;
   if (existsSync(cache) && !process.env.EGYPT_FRESH) {
     const lines = [...readJsonl<any>(cache)];
     if (lines[0]?.stamp === stamp) return { rows: lines.slice(1) as Fitz[], scanned: lines[0].scanned, cached: true };

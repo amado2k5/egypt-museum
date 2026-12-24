@@ -18,6 +18,8 @@ export type ListOpts = {
   pic?: boolean;
   /** The record whose list this is: its name is not repeated beside each row. */
   from?: string;
+  /** The doubt of the source about a connection, by the id of the row. */
+  cert?: Map<string, string>;
   /** True for a list by Arabic name: the Arabic name is the link of each row. */
   ar?: boolean;
   /** Extra content above the list on the first page. */
@@ -34,7 +36,7 @@ export function listPages(store: Store, out: Out, o: ListOpts): number {
 <header class="list-head"><h1>${o.title}</h1><p class="list-count">${num(o.items.length)}${pages > 1 ? h` · ${`page ${p} of ${pages}`}` : ''}</p>${
       p === 1 && o.intro ? h`<p class="lede">${o.intro}</p>` : ''}</header>
 ${p === 1 && o.top ? o.top : ''}
-${slice.length ? cards(store, slice, { pic: o.pic, ar: o.ar, from: o.from }) : h`<p>Nothing is recorded here yet.</p>`}
+${slice.length ? cards(store, slice, { pic: o.pic, ar: o.ar, from: o.from, cert: o.cert }) : h`<p>Nothing is recorded here yet.</p>`}
 ${pager(o.base, p, pages)}</div>`;
     out.page(url, page(store, {
       url, title: pages > 1 ? `${o.title}, page ${p}` : o.title, hall: o.hall, chapter: o.chapter, reach: o.reach,

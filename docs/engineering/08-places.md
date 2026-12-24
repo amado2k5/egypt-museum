@@ -400,3 +400,33 @@ Still not right, and known:
   romaniser does not know the words. One wadi has a hand rule.
 - The check `ids` finds an alias that two records hold or that is a living id. It does not compare the records with
   the published version; only the places tool does that, for its own records. Another tool can still lose an id.
+
+## 12. What the page of a village adds: nearby, and the mosques
+
+Most villages have a name, a point and a district, and no more. Two sections give a visitor somewhere to go from there.
+
+**Nearby** (`site/lib/nearby.ts`). The build measures the distance from the point of a place to the points of the others: up
+to eight monuments and ancient places within 15 km, and up to eight towns and villages within 8 km, the nearest first, each with
+its distance and one of eight directions. The page of a monument has the section too. A record that is connected to the
+page already is not named a second time. Airports, ports, stadiums, mines, wells, streets, squares and parks are left out. A record
+with a doubtful position takes no part. The distance is a straight line, and the page says so.
+
+**Mosques** (`tools/ingest/mosques.ts`, decision D178). Wikidata has 65,694 mosques of Egypt, nearly all of them from one bulk
+import: a name, a point, and nothing else. The tool puts each one under the nearest village, hamlet, town or quarter of its own
+district, up to 3 km away, and writes `derived/local/mosques-00.jsonl`. Run of 24 December 2026:
+
+| | Mosques |
+|---|---|
+| under 10,252 places | 48,196 |
+| no Arabic name that says "mosque" (streets, cemeteries, families; names in Latin letters only) | 15,702 |
+| more than 3 km from every place of the district | 1,519 |
+| a record of the museum already | 174 |
+| no point, entered twice, or in no district | 103 |
+
+- The import gave a number to every repeated name ("مسجد الرحمة 604"). The number is no part of the name, so the tool takes it off.
+- Names in Latin letters only are left out: they are machine translations ("Hubert Grand Mosque").
+- Half of the mosques are less than about 450 metres from the point of their place. The section still says that one of them can belong to
+  the next village, that a machine made the list, and that nobody checked it.
+- Wikidata has no such list of the churches of Egypt: 79 in the harvest. A church, a monastery or a synagogue that the museum knows
+  is a record of its own, and stands in "Nearby".
+- The mosques are not on the atlas. Its map ends at a scale where a village is one point.

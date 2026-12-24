@@ -1062,6 +1062,10 @@
     "reference",
     "references"
    ],
+   "scripture": [
+    "scripture",
+    "scriptures"
+   ],
    "thesis": [
     "thesis",
     "thesises"
@@ -1113,6 +1117,10 @@
    "exhibit": [
     "exhibit",
     "exhibits"
+   ],
+   "long-view": [
+    "long view",
+    "long views"
    ],
    "tour": [
     "tour",

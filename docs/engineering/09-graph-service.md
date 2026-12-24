@@ -272,9 +272,11 @@ its first `limit` records, the more important first. `limit` is 1 to 100; withou
 `GET /api/graph/path?from=person/hatshepsut&to=person/thutmose-iii`: how two records are connected: the
 shortest paths, at most 6 steps long, at most 3 of them.
 
-The search first uses every predicate except `in_period` and `on_reach` (`"via":"direct"`). Only when that finds
-nothing does it also go through chapters and reaches (`"via":"shared"`): two records that share only a chapter
-are connected, but weakly, and the answer says so. A step names the edge as git writes it (`a` to `b`);
+The search first uses every predicate except `in_period`, `on_reach` and `held_by` (`"via":"direct"`). When the
+question names a museum or a library, `held_by` stays in, because the keeping is then what the visitor asks
+about (statement `PATH_HOLDER`). Only when that finds nothing does the search also go through chapters, reaches
+and museums (`"via":"shared"`): two records that share only a chapter, or two objects that one museum keeps,
+are connected, but weakly, and the answer says so. The reasons are in `16-connections.md`, section 5. A step names the edge as git writes it (`a` to `b`);
 `forward` says whether the path walks it from `a` to `b`. When two records name each other (each is the sibling
 of the other), the two paths say the same thing and the answer holds one of them. When there is no path,
 `found` is `false`.

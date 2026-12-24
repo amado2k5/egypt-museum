@@ -1,0 +1,11 @@
+{
+  "about": "Picture links that a person looked at and refused. The linker (tools/ingest/pictures.ts) gives a record the pictures of its category on Wikimedia Commons; a category also holds pictures that do not show the thing itself. An entry here keeps one picture away from one record; the picture stays in the museum and may belong to other records. The check `licences` fails when a refused link is in derived/pictures/.",
+  "not": [
+    {"id": "monument/abu-haggag-mosque", "img": "media/commons-2674629", "why": "Frith's view of the colonnade of Luxor Temple; the mosque is only a corner at the edge"},
+    {"id": "monument/kiosk-of-qertassi", "img": "media/commons-85582319", "why": "a small faded print on a large stained mount; six better pictures of the kiosk follow"},
+    {"id": "monument/qasr-ibrim", "img": "media/commons-26198357", "why": "the title page of Frith's book with a small photograph of a boat; not a picture of the fortress"},
+    {"id": "place/giza", "img": "media/commons-10404175", "why": "the villa of a party's headquarters in Dokki; as the one picture of Giza it would stand for the city"},
+    {"id": "place/heliopolis-cairo", "img": "media/commons-944966", "why": "threshing at ancient Heliopolis in 1884; the record is the modern quarter, founded in 1905"},
+    {"id": "place/saint-catherine", "img": "media/commons-22179320", "why": "a second file of the same print as media/commons-21995679"}
+  ]
+}

@@ -1,8 +1,8 @@
 # 11 · Search
 
 How a visitor finds a record by its name: a town, a village, a person, a monument, an object. This document is the
-design of the first tier of search (`04-architecture.md`, section 8): the names index. The second tier, full text of
-the prose, comes with the prose.
+design of the two tiers of search (`04-architecture.md`, section 8): the names index (sections 1 to 6) and the search
+in the texts of the museum (section 7).
 
 Files: `site/scripts/search-keys.js` (the keys and the lookup; the build and the browser both run it),
 `site/lib/search.ts` (the build writes the index), `site/scripts/search.js` (the search page),
@@ -10,8 +10,8 @@ Files: `site/scripts/search-keys.js` (the keys and the lookup; the build and the
 
 ## 1. What the visitor can type
 
-- A name in English, in Arabic, or in any spelling that a record has. On 24 December 2026 the index holds 103,259
-  names of 40,622 records. A spelling that adds no key to a name already kept is not counted twice.
+- A name in English, in Arabic, or in any spelling that a record has. On 24 December 2026 the index holds 256,381
+  names of 116,913 records. A spelling that adds no key to a name already kept is not counted twice.
 - With or without accents and vowel marks: "Al-Qāhirah" and "al qahirah"; "أَبُو سِمْبِل" and "ابو سمبل".
 - With or without spaces: "Kafr El Sheikh" and "Kafrelsheikh"; "كفر أبو سعد" and "كفرأبوسعد". The administrative
   list of Egypt writes many Arabic names without spaces (`08-places.md`, 5b), and people type them both ways.
@@ -19,6 +19,8 @@ Files: `site/scripts/search-keys.js` (the keys and the lookup; the build and the
 - Some words of the name, in any order, each word begun: "ibn tul", "saad kafr".
 - Another way to write an Arabic name in Latin letters: "Mansoorah" finds Mansoura under the heading "Similar
   spellings".
+- The number of an object, as on a label or in a book, or shorter: "9.182.7" finds "09.182.7a–c", "6043" finds
+  "E6043", "A466351" finds "A466351-0".
 - A year ("1798", "1250 BCE"): the page offers the page of that year, when the museum has one.
 
 ## 2. The keys of a name
@@ -27,13 +29,22 @@ Files: `site/scripts/search-keys.js` (the keys and the lookup; the build and the
 combining mark is dropped, which also turns أ إ آ into ا); one form for ة and ه, for ى and ي; signs of
 transliteration (ʿ ʾ and apostrophes) removed with no gap; every other sign is a space.
 
-`cut` gives two things for a name or a query:
+Where letters meet digits a word is cut ("E6043" is "e" and "6043"), and a number loses the zeros at its start
+("09.182.7" is "9", "182" and "7"). An ordinal ("18th") stays whole.
+
+`cut` gives four things for a name or a query:
 
 - `kept`: the words that count. Stop words are left out ("the", "of", "al", "el", "ibn", "bin", "بن", "ابن"), and an
   Arabic word loses its article.
-- `sq`: the whole text as one word, without a stop word or an article at its start.
+- `sq`: the whole text as one word, without a stop word or an article at its start. When less than two letters would
+  be left ("بنت ع"), the first word stays; and a number such as "04" keeps its zero.
+- `tail`: for a number with up to three letters before it, the number alone as one word: "E.433.1982" gives
+  "4331982". For every other text it is empty.
+- `stems`: for the number of a part of an object, the number without the letters of the part, with and without the
+  letters before it: "E77A" gives "e77" and "77".
 
-A name is filed under each of its `kept` words and under its `sq` (`keysOf`). A key of one letter is not kept.
+A name is filed under each of its `kept` words, under its `sq` and under its `tail` (`keysOf`). A key of one letter
+is not kept.
 
 ## 3. The files
 
@@ -48,23 +59,28 @@ Two limits keep every file small:
 - **A split file** keeps the names whose key ends there, and the 60 best-known names below it. A visitor who has
   typed "ka" sees the best-known names and the line "type more letters".
 - **A common word.** More than 500 names can have one whole word as a key ("izbat", "kafr", "محمد"). Such a file
-  keeps the 500 best-known, the names that are this word and nothing more first. `/search/index.json` lists the
+  keeps the 500 best-known, the names that are this word and nothing more first, then the museum numbers that are
+  this word after their letters ("X12" under "12"), then the parts of an object ("E77A" under "77"). `/search/index.json` lists the
   common words. The script then looks the query up by another word and by `sq`. A hamlet "Izbat X" is found by
   "izbat x" or by "x"; "izbat" alone shows the best-known.
 
-Two rules are for the objects of the collection (decision D75):
+Three rules are for the objects of the collection (decisions D75 and D229):
 
-- **A shared name.** An object has the name of its kind more often than a name of its own: 4,162 objects are named
-  "Amulet", 2,348 "Scarab", 1,796 "Jar". When more than 50 objects have one whole name, the index holds one entry
-  for the name: "Amulet · 4,162 objects have this name: see the list". It leads to `/collection/named/amulet/`, a
+- **A shared name.** An object has the name of its kind more often than a name of its own: 4,138 objects are named
+  "Amulet", 2,348 "Scarab", 1,797 "Jar". When more than 50 objects have one whole name, the index holds one entry
+  for the name: "Amulet · 4,138 objects have this name: see the list". It leads to `/collection/named/amulet/`, a
   list of all of them, 100 on a page, objects with a picture first. The objects are not filed one by one under
-  that name; they stay filed under their other names. On 24 December 2026 there are 163 such names.
+  that name; they stay filed under their other names. On 24 December 2026 there are 162 such names.
+- **A long title.** A name of more than 120 letters is the description of a print or a photograph. The index holds
+  its first words, as many whole words as fit, so the object is found by them (`indexName`).
 - **The museum number.** The number that a museum gave to an object ("26.7.1394", "E.Misc.56.20") is a name of the
-  object for the search. A visitor who has the number from a label or from a book finds the object with it. The line
-  under each object in a result names the museum and the number, because the name alone does not tell two jars apart.
+  object for the search: its accession number, inventory number, USNM number or ID number. The number of the lot
+  in which the Smithsonian received it ("accession lot") is no name of it, because many objects share one ("003289"
+  is on 93). A visitor who has the number from a label or from a book finds the object with it. The line under each
+  object in a result names the museum and the number, because the name alone does not tell two jars apart.
 
-On 24 December 2026, with the objects: 256,072 names of 116,861 records in 8,984 files, 84.3 MB together before
-compression; the largest file has 183 KB. Before the objects came in there were 103,259 names of 40,622 records in
+On 24 December 2026, with the objects: 256,381 names of 116,913 records in 7,419 files, 78.0 MB together before
+compression; the largest file has 195 KB. Before the objects came in there were 103,259 names of 40,622 records in
 5,624 files (31.5 MB).
 
 ## 4. The lookup
@@ -76,6 +92,8 @@ the file), with `score`:
 | Points | When |
 |---|---|
 | 100 | the same name (`sq` or the kept words are equal) |
+| 95 | the same number without the letters before it: "12" for "X12" |
+| 94 | the same number without the letters of its part: "E77" and "77" for "E77A" |
 | 90 | every word of the query is a whole word of the name, in order: "ibn tulun" in "Ahmad ibn Tulun" |
 | 80 | the name begins with the query |
 | 70 | whole words in another order |
@@ -103,14 +121,72 @@ files, and nothing is stored.
 page and reports a record that is not among the first 200 results for its own name. For a shared name of objects it
 asks for more: the entry of the list must be among the first 10 results for that name, and the pages of the list in
 the built site must hold the object. A museum number is a name like any other, so every object must be found by its
-number. The check also reports an index that was built from other data than the repository holds. On 24 December
-2026 it passes for all 256,072 names in 26 seconds.
+number, and by the short ways to write it (`typedForms`: without zeros at the start, without the letters before it,
+without the letters of its parts after it). The check also reports a name of two letters or more that is too short
+to look up, and an index that was built from other data than the repository holds. On 24 December 2026 it passes for
+all 256,381 names and for 38,068 short forms of numbers.
 
 The first run of the check with the objects failed with 21,547 problems: an object was "result 201 for its own name
 Jar". The check was right. The cause was the index, which filed thousands of objects under one name, and the fix is
-the two rules of section 3.
+the first two rules of section 3. When the short numbers came into the check, it failed again with 144 problems:
+"12" did not find X12, and "77" did not find E77A. The fix was the rows of 95 and 94 points, not a softer check.
 
-## 7. Not built yet
+## 7. The search in the texts
 
-- Full text of the prose (Pagefind), loaded only when the visitor asks for it.
+A visitor who looks for "clover", "ransom" or "strike" looks for no record. The words stand in a chapter, a story,
+the account of a record or a page about the museum. The search page shows these passages under the names, with the
+heading "In the texts of the museum".
+
+**A passage** is the text under one heading. Every heading of an account and of a page about the museum has an anchor
+made from its words (`a-the-canal`), and a part of a story has its number (`s-3`). A result leads to that place on the
+page, and not only to the page. The headings of a text can therefore be linked from outside too.
+
+**Where the text comes from.** Each template hands in the HTML of the text that it has just made (`store.texts`), so the
+index holds what the page shows: the numbers of the notes are taken out, and the honorifics are in. The formula of
+honour is shown in a result and is not looked up.
+
+**The words.** `site/scripts/search-text.js` cuts a text and a query in the same way (`norm` of section 2, then `stem`):
+an English plural is filed under its singular, an Arabic word loses its article, and about a hundred very common
+English words are left out. Nothing else is cut. A query word of four letters or more also finds the words that begin
+with it: "farm" finds "farmer", for fewer points.
+
+**The files** (`site/lib/texts.ts`):
+
+| File | What it holds |
+|---|---|
+| `/search/text/index.json` | the number of passages, the length of each, and the page that each belongs to |
+| `/search/text/w/<xx>.json` | the words that begin with two letters; for each word its passages and how often each holds it |
+| `/search/text/p/<n>.json` | sixteen passages: address, title, kind of page, heading, text |
+
+A word of the title counts twice more for its passages, and a word of the heading three times more.
+
+**The order.** Only the passages that hold every word of the query are shown. When there is none, the page says so and
+shows the ones that hold the most of them, and at least half. The points are BM25: a word that few passages have counts
+more, and a long passage does not win by its length. Not more than two passages of one page stand before the passages of
+other pages.
+
+**The result** shows the page, the heading, the kind of page, and a piece of 34 words round the words of the query,
+which are marked by weight and by an underline, and not by a colour alone.
+
+**Why not Pagefind.** The first design named Pagefind for this tier. Decision D176 replaced it: the prose is small, the
+letter rules of the names index serve Arabic names inside an English text, the check can ask the index with the code of
+the page, and the site needs no WebAssembly and no further package.
+
+**The check** `node tools/check/run.ts texts` (in `npm run check:built`) asks the built index, for every passage, for three
+of its own rarest words. The passage must be among the first 20 results, its page must exist, and the page must hold its anchor.
+
+## 8. Not built yet
+
 - Suggestions while typing in the header of other pages: the header field sends the visitor to `/search/`.
+
+## 8. Search by the number of another list
+
+A scholar often has a number and not a name. Two kinds of number work.
+
+- **The number that a museum gave to its object** ("61.263", "E 10776") is a name of the object in the names index (section 2).
+- **The number of a record in a list of the world**: Wikidata, Pleiades, GeoNames and VIAF. `emitIds` in `site/lib/search.ts` writes
+  `/search/id/<nn>.json`, one file for each pair of last digits. The search reads "Q1523", "pleiades 736963", the web
+  address of an entry, and a bare number of five digits or more, which is looked up in all of the lists (`idKeys` in
+  `search-keys.js`). The record stands before the names that the query finds.
+
+The check `search` looks up every such number of every record.

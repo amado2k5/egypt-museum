@@ -59,7 +59,7 @@ async function world(options = {}) {
 
 test('the relationship types of the Worker are the predicates of the schema, in its order', () => {
   assert.deepEqual([...S.REL_TYPES], schemaPredicates().map((p) => p.toUpperCase()));
-  for (const list of [S.HUB_TYPES, S.LINEAGE_TYPES, S.PROVENANCE_TYPES, S.UPWARD_TYPES]) {
+  for (const list of [S.HUB_TYPES, S.KEPT_TYPES, S.LINEAGE_TYPES, S.PROVENANCE_TYPES, S.UPWARD_TYPES]) {
     for (const type of list) assert.ok(S.REL_TYPES.includes(type), type);
   }
 });
@@ -68,10 +68,10 @@ test('every statement is a constant text: no function makes Cypher, and a value 
   // The module exports texts, lists and numbers. It exports no function, so nothing outside it can build a statement.
   for (const [name, value] of Object.entries(S)) assert.notEqual(typeof value, 'function', name);
   assert.ok(Object.isFrozen(S.STATEMENTS));
-  assert.deepEqual(Object.keys(S.STATEMENTS), ['REVISION', 'HEALTH', 'SEARCH', 'RECORDS', 'NEIGHBOURS', 'PATH_DIRECT', 'PATH_ANY', 'LINEAGE_BACK',
+  assert.deepEqual(Object.keys(S.STATEMENTS), ['REVISION', 'HEALTH', 'SEARCH', 'RECORDS', 'NEIGHBOURS', 'PATH_DIRECT', 'PATH_HOLDER', 'PATH_ANY', 'LINEAGE_BACK',
     'LINEAGE_FORWARD', 'LINEAGE_EDGES', 'PROVENANCE', 'HEARTBEAT']);
   const parameters = {
-    REVISION: [], HEALTH: [], SEARCH: ['limit', 'q', 'word'], RECORDS: ['ids'], NEIGHBOURS: ['id', 'limit'], PATH_DIRECT: ['from', 'limit', 'to'],
+    REVISION: [], HEALTH: [], SEARCH: ['limit', 'q', 'word'], RECORDS: ['ids'], NEIGHBOURS: ['id', 'limit'], PATH_DIRECT: ['from', 'limit', 'to'], PATH_HOLDER: ['from', 'limit', 'to'],
     PATH_ANY: ['from', 'limit', 'to'], LINEAGE_BACK: ['id', 'limit'], LINEAGE_FORWARD: ['id', 'limit'], LINEAGE_EDGES: ['ids'], PROVENANCE: ['id'], HEARTBEAT: ['at'],
   };
   for (const [name, text] of Object.entries(S.STATEMENTS)) {
@@ -90,8 +90,11 @@ test('the Worker reads only: the heartbeat is its one write', () => {
     assert.ok(!writes.test(text), `${name} writes`);
   }
   assert.equal(S.HEARTBEAT, "MERGE (m:Meta {id: 'heartbeat'}) SET m.at = $at RETURN m.at AS at");
-  // The path statements differ only in the hub types.
-  assert.ok(!/IN_PERIOD|ON_REACH/.test(S.PATH_DIRECT));
+  // The path statements differ only in the hub types and in the type that names the holder of an object.
+  assert.ok(!/IN_PERIOD|ON_REACH|HELD_BY/.test(S.PATH_DIRECT));
+  assert.ok(!/IN_PERIOD|ON_REACH/.test(S.PATH_HOLDER) && /\|HELD_BY\|/.test(S.PATH_HOLDER));
+  assert.ok(/\|HELD_BY\|/.test(S.PATH_ANY));
+  assert.equal(S.PATH_HOLDER.replace('HELD_BY|', ''), S.PATH_DIRECT);
   assert.ok(/\|IN_PERIOD\|/.test(S.PATH_ANY) && /\|ON_REACH\|/.test(S.PATH_ANY));
   assert.match(S.PATH_ANY, /allShortestPaths\(\(a\)-\[:[A-Z_|]+\*\.\.6\]-\(b\)\)/);
   assert.match(S.LINEAGE_BACK, /-\[:SUCCESSOR_OF\*1\.\.40\]->/);
@@ -331,6 +334,24 @@ test('path prefers the edges that tie two records together, and says when it wen
   assert.deepEqual([far.found, far.paths.length, 'via' in far], [false, 0, false]);
   assert.equal(far.from.id, 'reach/upper-river');
   assert.equal((await w.get('/path?from=person/meret&to=person/nobody')).status, 404);
+});
+
+test('a museum that keeps two objects does not tie them together, but a question about the museum finds its objects', async () => {
+  const w = await world();
+  // The loose bead goes to the same museum as the stela. Nothing else ties the two objects together.
+  await load(w.fake, fixture().map((r) => (r.id === 'object/loose-bead' ? { ...r, rel: [...r.rel, ['held_by', 'holder/reed-museum']] } : r)));
+  const mark = w.mark();
+  const kept = await w.body('/path?from=object/stela-of-sened&to=object/loose-bead');
+  // The way through the museum is found only by the second search, and the answer says that it is the weak kind.
+  assert.deepEqual([kept.found, kept.via, kept.length], [true, 'shared', 2]);
+  assert.deepEqual(kept.paths[0].nodes.map((n) => n.id), ['object/stela-of-sened', 'holder/reed-museum', 'object/loose-bead']);
+  assert.deepEqual(w.sent(mark).map((c) => c.statement).filter((t) => /allShortestPaths/.test(t)), [squeeze(S.PATH_DIRECT), squeeze(S.PATH_ANY)]);
+  // The museum itself is one end of the question: the edge to it is a tie like any other.
+  const mark2 = w.mark();
+  const own = await w.body('/path?from=object/loose-bead&to=holder/reed-museum');
+  assert.deepEqual([own.found, own.via, own.length], [true, 'direct', 1]);
+  assert.deepEqual(own.paths[0].steps.map((s) => s.predicate), ['held_by']);
+  assert.deepEqual(w.sent(mark2).map((c) => c.statement).filter((t) => /allShortestPaths/.test(t)), [squeeze(S.PATH_HOLDER)]);
 });
 
 test('two edges that say the same thing between the same records are one path', async () => {

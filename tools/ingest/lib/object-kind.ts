@@ -13,13 +13,21 @@ export type KindText = {
   title?: string;
   /** A broad class of the source: "Jewelry", "Sculpture". Used last. */
   classification?: string;
+  /**
+   * The collection that holds the thing, in the words of the source: "National Numismatic Collection". It never
+   * decides the kind alone: it tells what a bare name means ("Note" there is paper money).
+   */
+  collection?: string;
 };
 
 // [kind, pattern]. Patterns are tested on lower-case text. The order matters only for matches at the same place.
 const RULES: [string, RegExp][] = [
   // Compound names that would be read wrongly by their first word.
   ['statue', /\bblock statues?\b/],
-  ['vessel', /\b(?:ring|pot|jar|vessel)[- ]stands?\b|\btumblers?\b/],
+  // A leather band or brace that lay on a wrapped mummy is a thing of its own, and not a mummy.
+  ['artefact', /\bmummy[- ](?:bands?|braces|straps?)\b/],
+  // A bell krater is a wine bowl in the shape of a bell, and no bell.
+  ['vessel', /\b(?:ring|pot|jar|vessel)[- ]stands?\b|\btumblers?\b|\b(?:bell|calyx|column|volute)[- ]kraters?\b/],
   ['mould', /\b(?:(?:bread|amulet|shawabti|shabti|ushabti|bead|ring|pendant|inlay|figurine|scarab|coin|brick|jewelry|jewellery|bezel|plaque|tile|rosette|cartouche|open|casting) )?mou?lds?\b/],
   ['sealing', /\b(?:(?:jar|clay|mud|bulla|papyrus|box|door|seal) )?(?:sealings?|seal impressions?|bullae?)\b|\bstopper with seal/],
   ['box', /\b(?:shabti|shawabti|ushabti|canopic|cosmetic|toilet|jewelry|jewellery|game|scribe's|writing)? ?(?:box(?:es)?|chests?|caskets?|coffers?)\b|\bpyxi(?:s|des)\b/],
@@ -54,7 +62,7 @@ const RULES: [string, RegExp][] = [
   ['photograph', /\bphotographs?\b|\bphotos?\b|\balbumen\b|\bcalotypes?\b|\bdaguerreotypes?\b|\bstereo(?:graph|view|card)s?\b|\blantern slides?\b|\bnegatives?\b|\bcartes?[- ]de[- ]visite\b|\bphotoprints?\b|\bphotogravures?\b|\bprocess prints?\b|\bcollotypes?\b|\bpostcards?\b/],
   ['print', /\bprints?\b|\bengravings?\b|\betchings?\b|\blithographs?\b|\bchromolithographs?\b|\bwoodcuts?\b|\baquatints?\b|\bmezzotints?\b|\bposters?\b|\bstipple\b|\bcrayon-manner\b|\bwood engravings?\b|\bhalftones?\b|\blinocuts?\b/],
   ['map', /\bmaps?\b|\bplans?\b|\bcharts?\b/],
-  ['banknote', /\bbank ?notes?\b|\bpaper money\b|\bcurrency notes?\b/],
+  ['banknote', /\bbank ?notes?\b|\bpaper money\b|\bcurrency notes?\b|\blegal tender notes?\b|\bspecimen notes?\b/],
   ['coin', /\bcoins?\b|\btetradrachms?\b|\bdrachms?\b|\bdinars?\b|\bdirhams?\b|\bfals\b|\bfulus\b|\bobols?\b|\bstaters?\b|\bdenari(?:us|i)\b|\bsolid(?:us|i)\b|\bnumismatics?\b|\bpiast(?:er|re)s?\b|\bmilliemes?\b|\bparas?\b|\bfollis\b|\bnummus\b|\bhemidrachms?\b|\bdiobols?\b|\bobverse\b/],
   ['medal', /\bmedals?\b|\bmedallions?\b|\bdecorations?\b(?= of honou?r)|\btokens?\b|\bjetons?\b|\bbadges?\b|\btesserae?\b/],
   ['stamp', /\bpostage stamps?\b|\bstamps?\b(?! seal)/],
@@ -62,7 +70,7 @@ const RULES: [string, RegExp][] = [
   ['mirror', /\bmirrors?\b/],
   ['palette', /\bpalettes?\b/],
   ['lamp', /\b(?:oil |mosque )?lamps?\b|\blanterns?\b|\bcandlesticks?\b(?! unguent)|\blampstands?\b/],
-  ['musical-instrument', /\bsistr(?:um|a)\b|\bclappers?\b|\bflutes?\b|\blyres?\b|\bharps?\b|\blutes?\b|\bcymbals?\b|\bbells?\b|\brattles?\b|\bdrums?\b|\btrumpets?\b|\bcastanets?\b|\bouds?\b|\bmusical instruments?\b|\bmusic\b|\bpipes?\b(?= \()|\btambourines?\b/],
+  ['musical-instrument', /\bsistr(?:um|a)\b|\bclappers?\b|\bflutes?\b|\blyres?\b|\bharps?\b|\blutes?\b|\bcymbals?\b|\bbells?\b|\brattles?\b|\bdrums?\b|\btrumpets?\b|\bcastanets?\b|\bouds?\b|\bmusical instruments?\b|\bmusic\b|\bpipes?\b(?= \((?!smoking))|\b(?:double|single|shepherd'?s?|reed|pandean) pipes?\b|\bpan'?s?[- ]?pipes?\b|\btambourines?\b/],
   ['weapon', /\barrow ?(?:heads?|points?|shafts?|tips?)?\b|\bspears?(?: ?heads?| points?| butts?)?\b|\bjavelins?\b|\bax(?:e|es)?(?: ?heads?| blades?)?\b|\bbattle[- ]ax(?:e|es)?\b|\bbows?\b|\bmace ?heads?\b|\bmaces?\b|\bdaggers?\b|\bswords?\b|\bthrow(?:ing)?[- ]?sticks?\b|\bboomerangs?\b|\barmou?r\b|\barms and armou?r\b|\bshields?\b|\bhelmets?\b|\bsling(?: ?stones?| bullets?)?\b|\bquivers?\b|\bscimitars?\b|\bkhopesh\b|\bprojectile points?\b|\bsabers?\b|\bsabres?\b|\bpistols?\b|\brifles?\b|\bguns?\b|\bbayonets?\b|\bclubs?\b/],
   ['instrument', /\bastrolabes?\b|\bsundials?\b|\bquadrants?\b|\bcompass(?:es)?\b|\bwater[- ]clocks?\b|\bclepsydras?\b|\bscales?\b(?! (?:armou?r|of))|\bbalances?\b|\bsurgical instruments?\b|\bmeasuring (?:rods?|vessels?|instruments?)\b|\bcubit (?:rods?|measures?)\b|\bshadow clocks?\b|\bglobes?\b|\bmicroscopes?\b|\btelescopes?\b|\bscientific instruments?\b/],
   ['tool', /\btools?\b|\bimplements?\b|\bkni(?:fe|ves)\b|\bchisels?\b|\badzes?\b|\bneedles?\b|\bsickles?(?: blades?)?\b|\bawls?\b|\bscrapers?\b|\bflakes?\b|\bflints?\b|\bblades?\b|\bmallets?\b|\brazors?\b|\btweezers\b|\bfish ?hooks?\b|\bspind(?:le|les)(?: whorls?)?\b|\bwhorls?\b|\bspatulas?\b|\bwhetstones?\b|\b(?:grinding|rubbing|polishing|hammer|pounding)[- ]?stones?\b|\bpestles?\b|\bmortars?\b|\bpens?\b|\bkeys?\b|\bnails?\b|\breels?\b|\bcombs?\b|\bkohl[- ]sticks?\b|\bhoes?\b|\bhammers?\b|\bsaws?\b|\bdrills?\b|\bborers?\b|\bburins?\b|\bhand ?ax(?:e|es)?\b|\bbifaces?\b|\bcores?\b|\bmicroliths?\b|\bpounders?\b|\bquerns?\b|\bgrinders?\b|\bploughs?\b|\bplows?\b|\bwinnow(?:er|ing)\b|\bshuttles?\b|\blooms?\b|\bbobbins?\b|\bnet(?:ting)? (?:needles?|sinkers?|floats?)\b|\bsinkers?\b|\bplumb[- ]bobs?\b|\bsquares?\b(?= \()|\bstrainers?\b|\bladles?\b|\bspoons?\b|\bscoops?\b|\bfunnels?\b|\btongs\b|\bshears\b|\bscissors\b|\bpins?\b|\bstyl(?:us|i)\b|\bscribe'?s? (?:palettes?|kits?)\b|\bbrush(?:es)?\b|\bpounder\b|\bwedges?\b|\bpicks?\b|\bfire ?(?:drills?|sticks?)\b|\btools and equipment\b|\bburnishers?\b|\bpoints?\b|\bpercussors?\b|\bchoppers?\b|\bdenticulates?\b|\bbladelets?\b|\bhooks?\b|\bbodkins?\b|\bgravers?\b|\bpiercers?\b|\bcelts?\b|\blithics?\b|\bsharpeners?\b|\bsieves?\b|\bharpoons?\b|\butensils?\b/],
@@ -72,19 +80,19 @@ const RULES: [string, RegExp][] = [
   ['carpet', /\bcarpets?\b|\brugs?\b|\bkilims?\b|\bprayer mats?\b/],
   ['clothing', /\bsandals?\b|\bshoes?\b|\bboots?\b|\bslippers?\b|\bgarments?\b|\btunics?\b|\bdress(?:es)?\b|\bheaddress(?:es)?\b|\bwigs?\b|\bkilts?\b|\bloincloths?\b|\bcloaks?\b|\bshawls?\b|\bcaps?\b|\bhats?\b|\bturbans?\b|\bgloves?\b|\bsocks?\b|\bshirts?\b|\brobes?\b|\bbelts?\b|\bsash(?:es)?\b|\bcostumes?\b|\bveils?\b|\bcoats?\b|\bjackets?\b|\btrousers\b|\bfez(?:zes)?\b|\btarboush\b|\bclothing\b|\bfootwear\b/],
   ['tile', /\btiles?\b(?: inlays?| fragments?)?/],
-  ['inlay', /\binlays?\b|\binlaid\b|\bmosaic (?:glass|inlays?)\b|\battachments?\b|\bappliqu[eé]s?\b|\bfittings?\b|\bmounts?\b/],
+  ['inlay', /\binlays?\b|\binlaid\b|\bmosaic (?:glass|inlays?)\b|\battachments?\b|\bappliqu[eé]s?\b|\bfittings?\b|\bmounts?\b(?! from)/],
   ['plate', /\bplates?\b(?= from)/],
   ['mummy', /\b(?:animal |human |sacred animal |cat |ibis |falcon |crocodile |child )?mumm(?:y|ies)\b(?! (?:beads?|covers?|braces|goods|masks?|labels?|cloths?|cases?|boards?|portraits?|bandages?|wrappings?|nets?|shrouds?|tags?|trappings))|\bmummified\b/],
   ['sample', /\banimal (?:skulls?|bones?|horns?|remains|teeth)\b/],
   ['human-remains', /\bhuman (?:remains?|bones?|skulls?|skeletons?|hair|teeth|mandibles?)\b|\bskeletal remains?\b|\bskeletons?\b|\bskulls?\b|\bcrani(?:um|a)\b/],
   ['glass', /\bglass(?: fragments?| rods?| canes?| vessels?| ingots?)?\b|\bglassware\b/],
   ['ceramic', /\b(?:pot)?sherds?\b|\bshards?\b|\bpottery\b|\bceramics?\b|\bfaience\b(?= fragment)|\bterracottas?\b(?= fragment)|\bearthenware\b|\bstoneware\b|\bporcelain\b|\bwasters?\b|\bkiln\b/],
-  ['vessel', /\bvessels?\b|\bjars?\b|\bbowls?\b|\bvases?\b|\bcups?\b|\bdish(?:es)?\b|\bjugs?\b|\bjuglets?\b|\bbottles?\b|\bchalices?\b|\bbeakers?\b|\bsitulae?\b|\bpots?\b|\bflasks?\b|\bamphora[es]?\b|\bamphoriskos\b|\bpitchers?\b|\bewers?\b|\bbasins?\b|\bgoblets?\b|\bplatters?\b|\bjar (?:lids?|stoppers?|handles?|stands?|fragments?)\b|\blids?\b|\bstoppers?\b|\bhandles?\b|\bstands?\b|\bhes[- ]vases?\b|\bnemset\b|\brhyt(?:on|a)\b|\boinocho(?:e|ai)\b|\blekyth(?:os|oi)\b|\bkrater\b|\bskyphos\b|\bkantharos\b|\bkylix\b|\bbuckets?\b|\bcauldrons?\b|\btrays?\b|\bcanteens?\b|\bpilgrim (?:flasks?|bottles?)\b|\btankards?\b|\bbraziers?\b|\bincense burners?\b|\bcensers?\b|\btureens?\b|\bsaucers?\b|\bteapots?\b|\bcoffee ?pots?\b|\bcontainers?\b|\bcrucibles?\b|\boffering dish(?:es)?\b|\bpans?\b|\burns?\b|\bcosmetic objects\b|\bplates?\b|\bhydria\b|\bmugs?\b/],
+  ['vessel', /\bvessels?\b|\bjars?\b|\bbowls?\b|\bvases?\b|\bcups?\b|\bdish(?:es)?\b|\bjugs?\b|\bjuglets?\b|\bbottles?\b|\bchalices?\b|\bbeakers?\b|\bsitulae?\b|\bpots?\b|\bflasks?\b|\bamphora[es]?\b|\bamphoriskos\b|\bpitchers?\b|\bewers?\b|\bbasins?\b|\bgoblets?\b|\bplatters?\b|\bjar (?:lids?|stoppers?|handles?|stands?|fragments?)\b|\blids?\b|\bstoppers?\b|\bhandles?\b|\bstands?\b|\bhes[- ]vases?\b|\bnemset\b|\brhyt(?:on|a)\b|\boinocho(?:e|ai)\b|\blekyth(?:os|oi)\b|\bkraters?\b|\bskyphos\b|\bkantharos\b|\bkylix\b|\bbuckets?\b|\bcauldrons?\b|\btrays?\b|\bcanteens?\b|\bpilgrim (?:flasks?|bottles?)\b|\btankards?\b|\bbraziers?\b|\bincense burners?\b|\bcensers?\b|\btureens?\b|\bsaucers?\b|\bteapots?\b|\bcoffee ?pots?\b|\bcontainers?\b|\bcrucibles?\b|\boffering dish(?:es)?\b|\bpans?\b|\burns?\b|\bcosmetic objects\b|\bplates?\b|\bhydria\b|\bmugs?\b/],
   ['statue', /\bstatues?\b|\bstatuary\b|\bblock statues?\b|\bsphinx(?:es)?\b|\bbusts?\b|\bsculptures?\b|\bcoloss(?:us|i|al)\b|\bstatue (?:groups?|fragments?|bases?|heads?)\b|\bgroup statues?\b|\bdyads?\b|\btriads?\b|\bpair statues?\b|\b(?:head|torso|bust|face|arm|hand|foot|leg|body|elbow|knee|ear|eye|nose|beard|uraeus|fist|finger|toe|wing) (?:of|from) (?:an? |the )?/],
   ['figurine', /\bstatuettes?\b|\bfigurines?\b|\bfigures?\b|\bpaddle dolls?\b|\bdolls?\b|\bterracotta figures?\b|\bbronzes?\b(?= of)|\bstatuary groups?\b|\bfigure vases?\b/],
-  ['metalwork', /\bmetalwork\b|\bmetal (?:fragments?|objects?|fittings?)\b|\bgold (?:leaf|foil)\b|\bcopper fragments?\b|\bfoil fragments?\b|\bwire\b|\bchains?\b|\brivets?\b|\bferrules?\b|\bbronze (?:fragments?|objects?)\b|\bingots?\b|\bsilver\b(?= \()|\bfinials?\b|\bhinges?\b|\bbronze vessels? fittings?\b/],
+  ['metalwork', /\bmetalwork\b|\bmetal (?:fragments?|objects?|fittings?)\b|\bgold (?:leaf|foil)\b|\bcopper fragments?\b|\bfoil fragments?\b|\bwire\b|\bchains?\b|\brivets?\b|\bferrules?\b|\bbronze (?:fragments?|objects?)\b|\bingots?\b|\bsilver\b(?= \()|\bfinials?\b|\bhinges?\b|\bbronze vessels? fittings?\b|\b(?:bronze|copper|silver|gold|metal) mounts?\b/],
   ['woodwork', /\bwoodwork\b|\bwood(?:en)? (?:fragments?|panels?|objects?|carvings?)\b|\bpanels?\b|\bcarved wood\b|\bwood\b(?=$| \()/],
-  ['sample', /\bsamples?\b|\bspecimens?\b|\bpigments?\b|\braw materials?\b|\bores?\b|\bresins?\b|\bseeds?\b|\bgrain\b|\bbread\b|\bfruits?\b|\bfood\b|\bshells?\b|\bpebbles?\b|\bbotanical\b|\bdry fruit\b|\bnatural (?:stone|object)\b/],
+  ['sample', /\bsamples?\b|\bspecimens?\b|\bpigments?\b|\braw materials?\b|\bores?\b|\bresins?\b|\bseeds?\b|\bgrain\b|\bbread\b|\bfruits?\b|\bfood\b|\bshells?\b(?![- ](?:pendants?|beads?|amulets?|necklaces?|bracelets?|rings?|inlays?))|\bpebbles?\b|\bbotanical\b|\bdry fruit\b|\bnatural (?:stone|object)\b/],
   ['ornament', /\bornaments?\b|\bplaques?\b|\brosettes?\b|\bdecorative (?:elements?|fragments?)\b|\bpommels?\b|\bknobs?\b|\bstuds?\b|\bbuttons?\b|\bdis[ck]s?\b|\bterminals?\b/],
 ];
 
@@ -93,15 +101,22 @@ const STATUE_PART = /^(?:left |right |upper |lower )?(?:heads?|torso|bust|face|a
 // Names that say nothing about the kind of thing; the next text is read.
 const EMPTY_NAME = /^(?:fragments?|objects?|miscellaneous|pieces?|parts?|sets?|groups?|items?|unknown|unidentified(?: objects?)?|ancient art|decorative arts|artifacts?|artefacts?|stones?|stone fragments?|limestone fragments?|funerary equipment)?$/;
 
-function firstHit(text: string): string | undefined {
+function hit(text: string): { kind: string; at: number } | undefined {
   let best: string | undefined;
   let at = Infinity;
   for (const [kind, re] of RULES) {
     const m = re.exec(text);
     if (m && m.index < at) { best = kind; at = m.index; }
   }
-  return best;
+  return best === undefined ? undefined : { kind: best, at };
 }
+
+function firstHit(text: string): string | undefined {
+  return hit(text)?.kind;
+}
+
+// A term of an object name that names a part of the body: "Akhenaten torso", "Upper left arm and elbow".
+const BODY_TERM = /\b(?:torso|bust|arms?|forearm|hands?|shoulders?|breast|waist|elbow|knee|thigh|chest|legs?|feet|foot)\b/;
 
 function norm(text: string | undefined): string {
   return (text ?? '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’`]/g, "'")
@@ -115,13 +130,31 @@ export function objectKind(x: KindText): string {
   if (STATUE_PART.test(head)) return 'statue';
   // In an English compound the last word names the thing: "female sphinx amulet" is an amulet.
   if (/\bamulets?$/.test(head)) return 'amulet';
+  // "Note" in a collection of coins and paper money is a banknote.
+  if (/^n?notes?$/.test(head) && /numismati|paper money|currency/.test(norm(x.collection))) return 'banknote';
   if (!EMPTY_NAME.test(head)) {
     const k = firstHit(head);
+    // A cartouche is the ring around a royal name. As one term beside another ("cartouches; finger rings") it
+    // says what the thing bears, and the other term says what the thing is.
+    const other = k === 'inscription' && /^cartouches?$/.test(head) ? firstHit(name.slice(head.length)) : undefined;
+    if (other) return other;
     if (k) return k;
   }
-  const rest = firstHit(name);
-  if (rest) return rest;
+  // The whole name. A gloss in brackets explains a term and is no term itself: in "roundels (circular panels);
+  // garment" the thing is no panel. So the name is read without its brackets first.
+  const bare = name.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  const inBare = hit(bare);
+  const rest = inBare ?? hit(name);
+  if (rest) {
+    // "Akhenaten torso, Aten cartouches": a term that names a part of the body, before the first word of a rule,
+    // makes the thing a piece of a statue; the terms after it say what is on it.
+    const before = (inBare ? bare : name).slice(0, rest.at).split(/[,;]/).slice(0, -1);
+    if (before.some((t) => BODY_TERM.test(t))) return 'statue';
+    return rest.kind;
+  }
   const title = norm(x.title);
+  // In an English compound the last word names the thing, in a title as in a name: "Food Model Amulets".
+  if (/\bamulets?$/.test(title.split(/[,;(/:]/)[0].trim())) return 'amulet';
   // A title names the thing in its first words: "Head of a king" is a statue, "Relief of …" a relief.
   const lead = /^(?:the |an? )?(?:fragment(?:ary)? (?:of|from) (?:an? |the )?)?(?:upper |lower |left |right )?(head|torso|bust|face) (?:of|from)\b/.exec(title);
   if (lead) return firstHit(title.slice(0, lead.index + lead[0].length + 24).replace(/^.*?\b(?:head|torso|bust|face) (?:of|from) /, '')) === 'relief' ? 'relief' : 'statue';
