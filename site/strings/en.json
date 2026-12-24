@@ -458,7 +458,7 @@
   "cal.rulers.coarse": "rule in the record: {0}",
   "cal.surprise.title": "Surprise me",
   "cal.surprise.count": "Pages: {0}",
-  "cal.surprise.lede": "With scripts on, this page goes to one of the pages below. Your device chooses it by chance, and nothing is sent. With scripts off, choose one here. The list holds the records of the first importance that have a picture.",
+  "cal.surprise.lede": "With scripts on, this page goes to one of the pages below. Your device chooses it by chance, and nothing is sent. With scripts off, choose one here. Each page on the list has a picture and something to read, and every chapter of the history has about the same number of them.",
   "cal.surprise.desc": "One well-illustrated page of the museum, chosen by chance.",
   "cal.surprise.none": "This build of the museum has no page on the list.",
   "name.more": "All the names, with their readings",

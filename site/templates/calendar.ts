@@ -1,6 +1,8 @@
 // The calendar of the Time hall: the pages of the centuries, the years and the 366 days, "Today", the rulers in
 // order, and "Surprise me". The rules that put a record on a page are pure functions in site/lib/calendar.ts.
 // Every line of these pages comes from a record. See docs/engineering/14-calendar.md.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { chapterForDynasty, chapterForYear, chaptersOfDynasty, type Chapter } from '../../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { DateV } from '../../tools/ingest/lib/types.ts';
@@ -360,7 +362,8 @@ ${sections}${lost}</div>`;
 
 function surprisePage(store: Store, out: Out): { pages: number; count: number } {
   const usable = (r: R) => thumb(store, r) !== '' && store.schema.classes[r.cls]?.page === true;
-  const list = surpriseList(store.byId.values(), usable);
+  const hasText = (r: R) => existsSync(join(ROOT, 'content', 'en', `${r.id}.md`));
+  const list = surpriseList(store.byId.values(), usable, hasText);
   const url = '/surprise/';
   const body = h`<div class="list-page cal">${crumbs([])}
 <header class="list-head"><h1>${t('cal.surprise.title')}</h1><p class="list-count">${t('cal.surprise.count', num(list.length))}</p>

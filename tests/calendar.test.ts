@@ -368,9 +368,14 @@ test('the rulers stand under each chapter in which they have a year of rule, wit
   assert.deepEqual(open.map((r) => (r.reign ? r.reign.person : `${r.gap.join('-')}${r.open ? ' open' : ''}`)), ['a', '121-149', 'b', '151-189 open', 'c']);
 });
 
-test('the list for "Surprise me" holds the records of the first importance that have a picture, in a fixed order', () => {
-  const list = [item('object', { id: 'object/b', imp: 1 }), item('object', { id: 'object/a', imp: 1 }), item('object', { id: 'object/c', imp: 2 }), item('object', { id: 'object/d', imp: 1 })];
-  assert.deepEqual(surpriseList(list, (r) => r.id !== 'object/d').map((r) => r.id), ['object/a', 'object/b']);
+test('the list for "Surprise me" has pictures and text, a fixed order, and the same number for every chapter', () => {
+  const it = (cls: string, id: string, imp: 1 | 2 | 3, chapter = 'period/roman') => ({ ...item(cls, { id, imp }), cls, chapter });
+  const list = [it('object', 'object/b', 1), it('object', 'object/a', 1), it('object', 'object/c', 2), it('object', 'object/d', 1), it('person', 'person/z', 2)];
+  const text = (r: { id: string }) => r.id === 'person/z';
+  assert.deepEqual(surpriseList(list, (r) => r.id !== 'object/d', text).map((r) => r.id), ['object/a', 'object/b', 'person/z']);
+  // Two for each chapter: the record with an account comes first, and then the classes take turns.
+  const more = [...list, it('object', 'object/k', 1, 'period/fatimid'), { ...it('story', 'story/s', 3), chapter: undefined }];
+  assert.deepEqual(surpriseList(more, () => true, text, 2).map((r) => r.id), ['object/a', 'object/k', 'person/z', 'story/s']);
 });
 
 test('schema/rulers.json names records that exist, and each office has the label that the file expects', () => {
