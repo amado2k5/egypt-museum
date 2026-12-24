@@ -12,6 +12,9 @@ export type Chapter = {
 export const CHAPTERS: Chapter[] =
   JSON.parse(readFileSync(join(ROOT, 'schema', 'periods.json'), 'utf8')).chapters;
 
+/** The precision of a year of a chapter: before 664 BCE the chronology is approximate. */
+export const chapterPrecision = (y: number): 'circa' | 'year' => (y < -664 ? 'circa' : 'year');
+
 const THIS_YEAR_CAP = 9999;
 
 /** The chapter that holds a year. Where chapters overlap, the shortest one that holds the year wins. */

@@ -15,6 +15,8 @@
 .rec-main > :first-child > h2:first-child, .rec-main > h2:first-child { margin-top: 0; }
 .account { max-width: var(--measure); }
 .account p { hyphens: auto; }
+/* Who wrote the account and when: smaller, after the text, in the colour of secondary text. */
+.account .written { margin-top: var(--s-5); font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); hyphens: manual; }
 .facts { margin: 0 0 var(--s-5); }
 .facts > div { display: grid; grid-template-columns: minmax(5.5rem, 2fr) minmax(0, 3fr); gap: var(--s-3); padding: .5rem 0; border-top: 1px solid var(--line); }
 .facts > div:first-child { border-top: 0; }

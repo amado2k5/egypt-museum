@@ -7,6 +7,15 @@ import { ROOT, isOwn, read, trackedFiles, type Check, type Problem } from './lib
 
 const LINK = /\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
 
+/**
+ * The links of one line of Markdown. Text between backticks is code: Markdown shows it as it is written and
+ * makes no link of it, so a link there is an example and is not tested.
+ */
+export function linksOfLine(line: string): string[] {
+  const text = line.replace(/`[^`]*`/g, '');
+  return [...text.matchAll(LINK)].map((m) => m[1]);
+}
+
 export const doclinks: Check = {
   name: 'doclinks',
   about: 'relative links in the engineering documents resolve',
@@ -19,8 +28,7 @@ export const doclinks: Check = {
       for (let i = 0; i < lines.length; i++) {
         if (lines[i].trimStart().startsWith('```')) fenced = !fenced;
         if (fenced) continue;
-        for (const m of lines[i].matchAll(LINK)) {
-          const target = m[1];
+        for (const target of linksOfLine(lines[i])) {
           if (/^(https?:|mailto:|#)/.test(target)) continue;
           const path = decodeURIComponent(target.split('#')[0]);
           if (!path) continue;

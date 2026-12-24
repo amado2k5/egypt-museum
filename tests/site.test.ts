@@ -2,8 +2,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { esc, h, join, num, raw, markScripts } from '../site/lib/html.ts';
-import { Notes, plain, prose, stripCites } from '../site/lib/prose.ts';
+import { accountSection, leavesOf, locWords, Notes, plain, prose, splitFront, stripCites } from '../site/lib/prose.ts';
 import { t } from '../site/lib/strings.ts';
+import { chapterYears } from '../site/templates/shell.ts';
 import { squeezeCss } from '../site/lib/assets.ts';
 import { pageProblems } from '../tools/check/built.ts';
 import { hex, oklch, ratio, readTokens } from '../tools/check/contrast.ts';
@@ -38,6 +39,17 @@ test('prose moves headings down and refuses a first-level heading', () => {
   assert.doesNotMatch(prose('<script>alert(1)</script>', notes).s, /<script>/);
 });
 
+test('the hint of a marker is for the checker: it is not a part of the locator, and the link to the page stays', () => {
+  const notes = new Notes();
+  const leaves = new Map([['source/book-a|v.2 p.64', 'https://archive.example/book-a/page/n63']]);
+  const out = prose('A fact. {cite:book-a v.2 p.64 "three months|twenty thousand"} More. {cite:book-a p.9 "one word"}', notes, 0, leaves).s;
+  assert.doesNotMatch(out, /quot|three months|one word/);
+  assert.deepEqual(notes.list, [
+    { id: 'source/book-a', loc: 'volume 2, page 64 of the scan', url: 'https://archive.example/book-a/page/n63' },
+    { id: 'source/book-a', loc: 'page 9 of the scan' },
+  ]);
+});
+
 test('a missing interface string stops the build', () => {
   assert.equal(t('site.skip'), 'Skip to content');
   assert.throws(() => t('no.such.key'));
@@ -56,6 +68,7 @@ const GOOD = `<!doctype html>
 
 test('the page check accepts a good page and names each defect of a bad one', () => {
   assert.deepEqual(pageProblems('x/index.html', GOOD, 'https://e.example'), []);
+  assert.match(pageProblems('x/index.html', GOOD.replace('</main>', '<p>p.9 &amp;quot;a hint&amp;quot;</p></main>'), 'https://e.example').join('; '), /escaped twice/);
   const bad = (change: (s: string) => string) => pageProblems('x/index.html', change(GOOD), 'https://e.example').join('; ');
   assert.match(bad((s) => s.replace('<h2 id="a">A</h2>', '')), /heading order/);
   assert.match(bad((s) => s.replace('<h1>X</h1>', '<h1>X</h1><h1>Y</h1>')), /2 <h1>/);
@@ -99,4 +112,76 @@ test('pageProblems reports a word in another script that has no language', () =>
   const page = (body: string) => `<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="d"><link rel="canonical" href="https://x.test/"></head><body><a class="skip" href="#main">Skip</a><main id="main"><h1>T</h1>${body}</main></body></html>`;
   assert.deepEqual(pageProblems('index.html', page('<p>Cairo <bdi lang="ar" dir="rtl">\u0627\u0644\u0642\u0627\u0647\u0631\u0629</bdi></p>'), 'https://x.test'), []);
   assert.match(pageProblems('index.html', page('<p>Cairo \u0627\u0644\u0642\u0627\u0647\u0631\u0629</p>'), 'https://x.test').join('|'), /text in another script with no lang/);
+});
+
+test('a prose file of a record says who wrote it and when', () => {
+  const { front, body } = splitFront('---\nby: Claude Fable 5.2\nwritten: 2026-12-24\n---\n\nText. {cite:a p.1}\n', 'x.md');
+  assert.equal(front.by, 'Claude Fable 5.2');
+  assert.deepEqual(front.written, { y: 2026, m: 12, d: 24, p: 'day' });
+  assert.equal(body, '\nText. {cite:a p.1}\n');
+  // No front part, a missing line, a day in another form and an unknown line all stop the build.
+  assert.throws(() => splitFront('Text.', 'x.md'), /front part/);
+  assert.throws(() => splitFront('---\nwritten: 2026-12-24\n---\nText.', 'x.md'), /who wrote/);
+  assert.throws(() => splitFront('---\nby: A\nwritten: 24 December 2026\n---\nText.', 'x.md'), /written/);
+  assert.throws(() => splitFront('---\nby: A\nwritten: 2026-12-24\ntitle: T\n---\nText.', 'x.md'), /unknown line/);
+});
+
+test('the account section shows the prose and the line of its writer, never the front part', () => {
+  const notes = new Notes();
+  const html = accountSection('---\nby: Claude Fable 5.2\nwritten: 2026-12-24\n---\n\nOpening. {cite:a p.1}\n\n## Part\n\nText.\n', 'x.md', notes).s;
+  assert.match(html, /<h2 id="h-account">The account<\/h2>/);
+  assert.match(html, /<h3>Part<\/h3>/);
+  assert.match(html, /written by an AI model \(Claude Fable 5\.2\) on 24 December 2026/);
+  assert.doesNotMatch(html, /by: Claude|<hr>/);
+  assert.equal(notes.list.length, 1);
+});
+
+test('a checked book citation links to its scanned page and names the page of the scan', () => {
+  const stored = '{"v":1,"cites":[\n{"s":"source/a","loc":"v.2 p.64","hash":"x","status":"verified","offset":1,"leaf":"https://archive.org/details/a2/page/n64"},\n'
+    + '{"s":"source/a","loc":"v.2 p.64","hash":"y","status":"verified","offset":0,"leaf":"https://archive.org/details/a2/page/n63"},\n'
+    + '{"s":"source/b","loc":"p.9","hash":"z","status":"terms-missing","leaf":"https://archive.org/details/b/page/n8"}\n]}';
+  const leaves = leavesOf(stored);
+  // The result with the offset 0 gives the address; a result that is not verified gives none.
+  assert.equal(leaves.get('source/a|v.2 p.64'), 'https://archive.org/details/a2/page/n63');
+  assert.equal(leaves.has('source/b|p.9'), false);
+  const notes = new Notes();
+  accountSection('---\nby: M\nwritten: 2026-12-24\n---\nText. {cite:a v.2 p.64}\n', 'x.md', notes, stored);
+  assert.equal(notes.list[0].url, 'https://archive.org/details/a2/page/n63');
+  assert.equal(notes.list[0].loc, 'volume 2, page 64 of the scan');
+  assert.equal(locWords('v.2 p.64'), 'volume 2, page 64 of the scan');
+  assert.equal(locWords('p.120'), 'page 120 of the scan');
+  assert.equal(locWords('v.3'), 'volume 3');
+  assert.equal(locWords('Q129234'), 'Q129234');
+  assert.equal(locWords('546454'), '546454');
+});
+
+test('the note of an e-book says that it has no page numbers', () => {
+  const stored = '{"v":1,"cites":[\n{"s":"source/f","loc":"","hash":"x","status":"verified","leaf":"https://www.gutenberg.org/ebooks/1"}\n]}';
+  const notes = new Notes();
+  accountSection('---\nby: M\nwritten: 2026-12-24\n---\nText. {cite:f}\n', 'x.md', notes, stored);
+  assert.equal(notes.list[0].loc, 'an e-book without page numbers');
+  assert.equal(notes.list[0].url, 'https://www.gutenberg.org/ebooks/1');
+});
+
+test('a model that changes a text later is named with its day', () => {
+  const file = '---\nby: Claude Fable 5.2\nwritten: 2026-12-24\nrevised: Claude Opus 5.6, 2026-12-24\n---\n\nText.\n';
+  assert.deepEqual(splitFront(file, 'x.md').front.revised, [{ by: 'Claude Opus 5.6', on: { y: 2026, m: 12, d: 24, p: 'day' } }]);
+  assert.match(accountSection(file, 'x.md', new Notes()).s, /\(Claude Fable 5\.2\) on 24 December 2026.*\(Claude Opus 5\.6\) changed parts of it on 24 December 2026/);
+  assert.throws(() => splitFront('---\nby: A\nwritten: 2026-12-24\nrevised: B\n---\nText.', 'x.md'), /revised/);
+});
+
+test('a note of a Wikidata item leads to the item, and a note takes an address that comes later', () => {
+  const notes = new Notes();
+  prose('A. {cite:wikidata Q146055} B. {cite:book-b}', notes);
+  assert.equal(notes.list[0].url, 'https://www.wikidata.org/wiki/Q146055');
+  assert.equal(notes.add({ id: 'source/book-b', url: 'https://example.org/b' }), 2);
+  assert.equal(notes.list[1].url, 'https://example.org/b');
+});
+
+test('the years of a chapter say where they are approximate', () => {
+  assert.equal(chapterYears({ start: -1548, end: -1086 }), 'c. 1548–c. 1086 BCE');
+  assert.equal(chapterYears({ start: -1086, end: -664 }), 'c. 1086–664 BCE');
+  assert.equal(chapterYears({ start: -30, end: 394 }), '30 BCE–394 CE');
+  assert.equal(chapterYears({ start: -700000, end: -2950 }), 'to c. 2950 BCE');
+  assert.equal(chapterYears({ start: 2011, end: null }), '2011 to the present');
 });

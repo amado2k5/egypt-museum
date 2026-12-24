@@ -8,7 +8,7 @@ import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
 import { date, hijriYears } from '../lib/dates.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { licenceOf } from '../lib/licence.ts';
-import { Notes, plain, prose, stripCites } from '../lib/prose.ts';
+import { accountSection, Notes, plain, stripCites } from '../lib/prose.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, years } from './parts.ts';
@@ -236,10 +236,16 @@ function jsonLd(store: Store, r: R): Raw {
 
 /** The prose of a record: the museum's own account in content/, or the summary copied from islam.museum. */
 function account(r: R, notes: Notes): Raw | '' {
-  const file = join(ROOT, 'content', 'en', r.cls, `${r.slug}.md`);
-  if (existsSync(file)) return prose(readFileSync(file, 'utf8'), notes, 1);
+  const rel = `content/en/${r.cls}/${r.slug}.md`;
+  const file = join(ROOT, rel);
+  if (existsSync(file)) {
+    const cites = file.replace(/\.md$/, '.cites.json');
+    return accountSection(readFileSync(file, 'utf8'), rel, notes, existsSync(cites) ? readFileSync(cites, 'utf8') : null);
+  }
   const summary = typeof r.x?.summary === 'string' ? (r.x.summary as string) : '';
-  if (summary && summary !== r.desc) return plain(summary, notes);
+  if (summary && summary !== r.desc) {
+    return h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${t('rec.account')}</h2>${plain(summary, notes)}</section>`;
+  }
   return '';
 }
 
@@ -311,7 +317,7 @@ ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${
 <div class="rec-cols${facts.length || ids ? '' : ' no-side'}">
 ${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
 <div class="rec-main">
-${body ? h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${t('rec.account')}</h2>${body}</section>` : ''}
+${body}
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
 ${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}</section>` : ''}
 </div></div>

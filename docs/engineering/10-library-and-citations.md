@@ -682,6 +682,39 @@ Leave `--force-ocr` out for a book in Latin letters that has a text layer. For a
 other copy of the script and add `--lang fr-FR,en-US` (or `en-US`, or `de-DE,en-US`). This loop was run on
 `Al-Ahram-1876-Egypt-Arabic` (4 pages, 20 s with the start of `uv`).
 
+**The runner.** `tools/library/ocr-queue.py` does the loop for many books, and it can be stopped and started
+again. It takes source slugs (it reads the identifiers from `x.ia` of the record), identifiers, or `@file` with
+one of them on a line. It always uses the copy of the OCR script that takes `--lang`, with `--no-png`.
+
+```
+export EGYPT_RAW=/Volumes/LaCie/egypt-museum-raw EGYPT_WORK=/Volumes/egypt-build/out
+Q="uv run --quiet --with pymupdf python -I tools/library/ocr-queue.py"
+$Q --lang en-US --workers 2 butler-the-arab-conquest-of-egypt-1902 cromer-modern-egypt-1908
+$Q --lang fr-FR,en-US --workers 2 @french.txt          # a list of slugs or identifiers
+$Q --lang ar-SA --force-ocr AAlexandrina-418878       # an Arabic scan: never its text layer
+$Q --status @english.txt                              # runs nothing: one line for each PDF, and the totals
+$Q --sample cu31924028717324                          # runs nothing: three pages from the middle of each PDF
+```
+
+- It leaves out every `…_text.pdf`, and `<name>_bw.pdf` when `<name>.pdf` is in the same folder: that is the
+  black-and-white copy of the same scan (the same number of pages in the nine folders of English books that
+  had one on 24 December 2026), and a second copy in the index would give every hit twice. `--with-bw` reads
+  it too.
+- A PDF whose output is complete is skipped: `meta.json` is there, no `pages.partial.json` is there, and the
+  page count of `pages.json` equals the page count of the PDF. With `--force-ocr` an output is complete only
+  when every page was read by Vision, so a text-layer reading is read again.
+- A stopped PDF goes on from the state that the OCR script keeps every 25 pages. When the options of the
+  stopped run were different (`queue.json` in the output folder), it starts from the first page.
+- `--workers` is 1 or 2. A lock file in the output folder keeps two runners from reading the same PDF.
+- The log is `$EGYPT_WORK/library/ocr/ocr-queue.log`: one JSON line for each PDF (time, identifier, PDF,
+  state `done`, `complete`, `failed`, `busy` or `left-out`, pages, pages from the layer, pages by Vision,
+  characters, seconds, the options). The output of the OCR script is in `ocr.log` in the output folder.
+- Do not run the index builder while the runner works: the OCR script writes `pages.json` in one step at the
+  end of a PDF, and the builder would read half a file.
+
+`--sample` also prints the share of the words that the word list of macOS (`/usr/share/dict/words`) knows. It
+is a help for English only, and it does not see a broken name: read the pages.
+
 Add the result to the index. The builder adds or replaces the volumes that it finds in the books folder and
 leaves all other volumes as they are. Without a third argument it writes to `$EGYPT_RAW/index/books.sqlite`,
 the index on the LaCie; the test used a third argument.
