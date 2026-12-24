@@ -1,4 +1,4 @@
-# Read the museum against itself: many writers contradict each other, and no check of single sentences sees it
+Summary: many writers who do not see each other's pages contradict each other; read the texts against each other, subject by subject, before each launch.
 
 Two contradictions came to light by chance on one day: one page said that all of Sinai was back by 1982, another knew that Taba
 came later; one gave 192,000 Greeks for a year in which a census had 147,220 Europeans in all. Each sentence had a citation, and the
