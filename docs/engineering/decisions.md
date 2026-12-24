@@ -340,17 +340,17 @@ Wikidata here, by a hand rule with a note on each page. Why: the list is older t
 from Esna looks under Luxor. The founder may know a newer official list; the rule is two entries of
 `schema/place-notes.json`.
 
-**D67 · Two entries are one place only on evidence of the name and of the distance; in doubt both stay.** The
-rules are in `08-places.md`, section 3. The like-name rules (the same consonants in a Latin spelling, the same
-Arabic name but for the article, one letter of difference) hold only at short range: 300 m, 500 m, 1 km or 3 km by
-rule. Two entities of Wikidata are never joined. 135 pairs with the same name in one district, 500 m to 3 km
-apart, stay two records each. Why: a wrong join deletes a village from the museum, and a visitor cannot see that;
-a double page is a smaller harm, and a later source (the census gazetteers) can settle it.
+**D67 · Two entries are one place only on evidence of the name and of the distance; in doubt both stay.** The rules
+are in `08-places.md`, section 3. The like-name rules (the same consonants in a Latin spelling, the same Arabic name
+but for the article, one letter of difference) hold only at short range: 300 m, 500 m, 1 km or 3 km by rule. In doubt
+two entries stay two records each. (Made stricter by D120, D121, D122 and D126; the count of pairs that stood here was
+wrong, see `08-places.md`, section 11.) Why: a wrong join deletes a village from the museum, and a visitor cannot see
+that; a double page is a smaller harm, and a later source (the census gazetteers) can settle it.
 
-**D68 · Where the point and the statement of Wikidata name two governorates, the statement stands within 10 km and
-the point beyond.** A rough point or a rough polygon edge explains a small gap; a wide gap is an error in the
-point or in the statement, and the record then keeps its point with the flag `rough-position`. Why: the district
-polygons put parts of Cairo in Qalyubia and the Valley of the Kings in the Qena desert.
+**D68 · (Replaced by D123.) Where the point and the statement of Wikidata name two governorates, the statement stands
+within 10 km and the point beyond.** A rough point or a rough polygon edge explains a small gap; a wide gap is an
+error in the point or in the statement, and the record then keeps its point with the flag `rough-position`. Why: the
+district polygons put parts of Cairo in Qalyubia and the Valley of the Kings in the Qena desert.
 
 **D69 · The source of a computed relation and of a point is named.** A `located_in` that the museum computed from a
 point with the district polygons cites geoBoundaries, with `by: "position"`. The index of the source of a point is
@@ -614,3 +614,61 @@ of the date, and the mark of the source of that statement. On a record of islam.
 sees that the years come from Wikidata. A rule with a first year and no last year covers one year, as before; the
 gap after it now says that the record gives no last year (D-calendar-10 stands for all other gaps). Set aside:
 reading an open rule as a rule until today. The record does not say it.
+The decisions D119 to D130 come from the second independent review of the place records (24 December 2026). Each rule is
+in `tools/ingest/places.ts`, and the numbers are in `08-places.md`.
+
+(Numbers D71 to D118 belong to sets that were made at the same time on other branches.)
+
+**D119 · A point beyond a land border of Egypt gets no unit of Egypt from the museum.** Only a statement of the source
+that names a unit of the list places such a record. Where Wikidata names two or more countries of today for an
+entity, Egypt among them, a note on the page names them as Wikidata does. Why: the tool gave the nearest district to
+wadis in Israel and to mountains in Sudan. A computed unit there is a claim about a border, and the museum makes
+none.
+
+**D120 · When two entries both have an Arabic name, the Arabic names decide whether they are one place.** The
+consonants of the Latin spelling decide only when one of the two has no Arabic name. A number is a part of a name. An
+Arabic name of GeoNames that does not spell the Latin name of its own row does not count. One exception: the same
+Latin spelling letter for letter, in one district, within 1 km. Why: Latin consonants cannot tell "Umar" from "Amr".
+Cost: a village whose two sources differ by one Arabic letter has two pages; D127 links them.
+
+**D121 · An identifier or another name that Wikidata states joins two entries only at a short distance.** 10 km for a
+GeoNames or a Pleiades identifier, 2 km for an alias that names a unit. Why: Wikidata gives the Hermopolis of the
+Delta the GeoNames row of a village in Minya, 358 km away, and gives a quarter the name of its neighbour as an alias.
+
+**D122 · A record holds one entity of Wikidata.** Two entities are two subjects with their own articles. The one
+exception is a village that Wikidata has twice: the names, the articles and the points (2 km) must all allow it.
+
+**D123 · Where the point and the statement of Wikidata do not agree, the statement places the record within 50 km, and
+beyond that the point is not used.** For two districts of one governorate the limit is 10 km, and beyond it the record
+names the governorate only. The page then says that the point is doubtful (`doubtful-position`). Replaces D68. Why: a
+person wrote the statement about this place; the point is often rounded, copied from another place, or read against a
+district polygon that is wrong at its edge.
+
+**D124 · A wide land lies in no one unit.** The museum computes no unit for a desert, a region, a river or a canal, nor
+for a lake, a depression, a plain or a peninsula of 100 km² or more. It names only the units that the source names.
+The limit of 100 km² is the museum's choice.
+
+**D125 · The city of the list is the city of Wikidata with its name in the same governorate, up to 50 km away.** Only
+for a unit named "مدينة …", or when Wikidata states the district of the unit or "capital of" it. The record shows the
+point of Wikidata. Why: the list gives a city in the desert the middle of its district (Dahab, 27 km).
+
+**D126 · Within 300 m two entries with a like name are one place, also across the border of a district.** Two consonants
+are enough there. D120 still holds, and an ancient site stays apart from its town. Why: the line of a district polygon
+is not exact to 300 m, and it cut villages in two.
+
+**D127 · Two places with a like name near each other are linked, not joined.** The relation `namesake_near` is computed
+from the two points and says so. Why: the museum does not know whether they are one place or two, and the visitor of
+one page should know of the other. Reversible: the relation is one block of the tool and one row of
+`schema/predicates.json`.
+
+**D128 · A node of OpenStreetMap whose name is a number, a code or "Unknown" is not a place of the museum.** Why: "73"
+is a mark on a map of plots; nobody looks for it by that name.
+
+**D129 · A note that the list writes into a name is not a part of the name.** The label and the Arabic name are the name
+alone; the page shows the words of the list beside it. Why: a visitor looks for "نشا", not for "نشا_تشمل كفر البشابشة".
+
+**D130 · No published id is lost: a former id is an alias of another record.** It leads to the record of the same place,
+or, for an entry that is left out for good, to the unit that it lay in. Where that unit would be a claim (a wadi beyond
+the border), a hand rule names a neutral record (`heir` in `schema/place-notes.json`). The tool stops when an id would
+be lost. Why: the architecture promises that an id is permanent, and 169 published addresses had been about to lead
+nowhere. Cost: the address of a node named "73" leads to a district page that does not speak of it.

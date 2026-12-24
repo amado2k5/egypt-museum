@@ -6,13 +6,17 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 import {
   type Polygon,
   type RiverLine,
+  beyondLandBorder,
   inBox,
   inPolygon,
+  kmToDistrict,
+  kmToGovernorate,
   loadDivisions,
   loadRiver,
   locate,
   nearestOnLine,
   parseDivisions,
+  pointOf,
   riverKm,
 } from '../tools/ingest/lib/geo.ts';
 
@@ -180,4 +184,64 @@ test('a place beyond a land border is not moved to a district', () => {
   // Rafah and Taba, on the Egyptian side, stay.
   assert.equal(locate(31.28, 34.23)?.governorate, 'EG34');
   assert.equal(locate(29.4925, 34.8936)?.governorate, 'EG35');
+});
+
+test('beyondLandBorder is true south of the 22nd parallel, west of the 25th meridian and east of the line from Rafah to Taba', () => {
+  const divisions = loadDivisions();
+  // Points that Wikidata gives: a mountain in Bir Tawil, Gabal El Uweinat, and two wadis of the Negev.
+  assert.equal(beyondLandBorder(21.88343, 33.97018, divisions), true);
+  assert.equal(beyondLandBorder(21.91944, 24.92222, divisions), true);
+  assert.equal(beyondLandBorder(30.33333, 34.96861, divisions), true);
+  assert.equal(beyondLandBorder(30.93083, 34.48111, divisions), true);
+  // The sea is not a land border: Tiran Island, and a point north of the Delta.
+  assert.equal(beyondLandBorder(27.95194, 34.56611, divisions), false);
+  assert.equal(beyondLandBorder(31.8, 31.0, divisions), false);
+  // No point beyond a land border is moved to a district.
+  assert.equal(locate(30.93083, 34.48111, divisions), null);
+  assert.equal(locate(21.99, 31.5, divisions), null);
+});
+
+test('kmToGovernorate is 0 inside a district of the governorate, else the distance to its nearest edge', () => {
+  const small = smallDivisions();
+  // Inside the square (but not in its hole).
+  assert.equal(kmToGovernorate(25.2, 30.2, 'EG90', small), 0);
+  // One degree of latitude north of the square: 111.195 km.
+  assert.ok(Math.abs(kmToGovernorate(28, 31, 'EG90', small) - 111.195) < 0.01);
+  // A governorate that the divisions do not have is infinitely far.
+  assert.equal(kmToGovernorate(25.2, 30.2, 'EG91', small), Infinity);
+  // The real districts: the pyramids of Giza are in Giza, a few km from Cairo, and far from Aswan.
+  const divisions = loadDivisions();
+  assert.equal(kmToGovernorate(29.9792, 31.1342, 'EG21', divisions), 0);
+  const cairo = kmToGovernorate(29.9792, 31.1342, 'EG01', divisions);
+  assert.ok(cairo > 1 && cairo < 20, `Cairo ${cairo}`);
+  assert.ok(kmToGovernorate(29.9792, 31.1342, 'EG28', divisions) > 500);
+});
+
+test('kmToDistrict is 0 inside the district, else the distance to its nearest edge', () => {
+  const small = smallDivisions();
+  assert.equal(kmToDistrict(25.2, 30.2, 'EG9001', small), 0);
+  // One degree of latitude north of the square: 111.195 km.
+  assert.ok(Math.abs(kmToDistrict(28, 31, 'EG9001', small) - 111.195) < 0.01);
+  // A district that the divisions do not have is infinitely far.
+  assert.equal(kmToDistrict(25.2, 30.2, 'EG9002', small), Infinity);
+  // The real districts: a point in a district is 0 km from it, and never farther from its governorate than from it.
+  const divisions = loadDivisions();
+  const here = locate(29.9792, 31.1342, divisions)!;
+  assert.equal(kmToDistrict(29.9792, 31.1342, here.district, divisions), 0);
+  const other = divisions.districts.find((d) => d.governorate === 'EG28')!;
+  assert.ok(kmToDistrict(29.9792, 31.1342, other.id, divisions) >= kmToGovernorate(29.9792, 31.1342, 'EG28', divisions));
+});
+
+test('pointOf: the point of the whole before the point of a part, and a point inside Egypt first', () => {
+  const inside = (lat: number) => lat < 31.6;
+  // Wadi Watir: the source, the mouth, and a point with no qualifier.
+  assert.deepEqual(pointOf([{ v: [29.48333, 34.46667], q: { P518: 'Q7376362' } }, { v: [29.02139, 34.67278], q: { P518: 'Q1233637' } }, [29.01169, 34.64251]], inside), [29.01169, 34.64251]);
+  // Points of parts only: the first one inside.
+  assert.deepEqual(pointOf([{ v: [40.5, 30.5], q: { P518: 'Q7376362' } }, { v: [31.4653, 30.3667], q: { P518: 'Q1233637' } }], inside), [31.4653, 30.3667]);
+  assert.deepEqual(pointOf([[40.5, 30.5], [30.1, 31.2]], inside), [30.1, 31.2]);
+  assert.deepEqual(pointOf([[40.5, 30.5]], inside), [40.5, 30.5]);
+  // Whole degrees are a placeholder; a qualifier of another kind does not make a part.
+  assert.equal(pointOf([[30, 30]], inside), undefined);
+  assert.deepEqual(pointOf([{ v: [30.1, 31.2], q: { P585: 'x' } }], inside), [30.1, 31.2]);
+  assert.equal(pointOf([], inside), undefined);
 });

@@ -400,7 +400,7 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 |---|---|
 | `check:encoding` | UTF-8, NFC, no U+FFFD, no control characters, balanced bidirectional controls |
 | `check:schema` | every record matches the schema; kinds, predicates and licences come from the lists |
-| `check:ids` | slugs legal on every file system, unique without regard to case; no id lost without an alias |
+| `check:ids` | slugs legal on every file system, unique without regard to case; an alias is no living id and has one record. That no published id is lost is tested by the places tool for its own records (`tools/ingest/lib/formerids.ts`); no check compares all records with the published version yet |
 | `check:sources` | every record has a source; every fact points to one; every `{cite}` is verified |
 | `check:licences` | every media record has an allowed licence, a credit and a source address; no `link-only` media |
 | `check:safety` | the content-safety patterns find nothing in records, prose or built pages |
