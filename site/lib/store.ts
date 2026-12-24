@@ -49,7 +49,7 @@ export type Store = {
   schema: {
     classes: Record<string, { label: string; plural: string; hall: string; page: boolean }>;
     kinds: Record<string, Record<string, [string, string]>>;
-    predicates: Record<string, { out: string; in: string }>;
+    predicates: Record<string, { out: string; in: string; sym?: boolean }>;
     licences: Record<string, { label: string; copy: boolean; url?: string; attribution?: boolean; share_alike?: boolean }>;
   };
   site: Record<string, any>;

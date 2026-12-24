@@ -1,5 +1,5 @@
 {
-  "about": "Every predicate an edge may use. `out` is how the edge reads on the page of its subject, `in` how it reads on the page of its target. Edges are stored once, on the subject; the build computes the other direction. Names are shared with islam.museum where the meaning is the same.",
+  "about": "Every predicate an edge may use. `out` is how the edge reads on the page of its subject, `in` how it reads on the page of its target. Edges are stored once, on the subject; the build computes the other direction. An edge with `sym` reads the same in both directions, and the page shows the two directions as one list. Names are shared with islam.museum where the meaning is the same.",
   "predicates": {
     "located_in": {"out": "Located in", "in": "Contains"},
     "part_of": {"out": "Part of", "in": "Has part"},
@@ -54,6 +54,7 @@
     "related_to": {"out": "Related to", "in": "Related to"},
     "same_as": {"out": "The same as", "in": "The same as"},
     "near": {"out": "Near", "in": "Ancient places and structures near here"},
+    "namesake_near": {"out": "A place with a like name near here", "in": "A place with a like name near here", "sym": true},
     "plate_of": {"out": "A plate of", "in": "Plates"},
     "inscribed_with": {"out": "Inscribed with", "in": "Appears on"}
   }
