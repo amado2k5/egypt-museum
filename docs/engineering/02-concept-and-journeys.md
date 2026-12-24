@@ -64,7 +64,7 @@ without JavaScript.
 | **A student** | Chooses a chapter on the Ribbon | The period page: what happened, who ruled, where the capital was, what was made, what to read; then earlier or later | A century page or a ruler page, each with sources to cite and a "How to cite this page" line |
 | **A teacher** | Chooses "Teach a class" | A story opened in Gallery mode on a projector: full-screen slides, arrow keys or a clicker, bright-room contrast | The story's last slide lists its sources and a short address for pupils' own screens |
 | **A scholar** | Searches an accession number, a Wikidata id or a king's name | The object or person page, its identifiers, its sources; then the graph explorer for connections | The open data: bulk downloads, the graph API, the library with page-level citations |
-| **A traveller** | Chooses a governorate on the River | What to see there by period, with each monument's page and its place on the map | A printable list for the governorate, with links to official visitor information |
+| **A traveller** | Chooses a governorate on the River | What to see there by period, with each monument's page and its place on the map | A printable list for the governorate (`/place/<governorate>/to-see/`, D171), with a link to official visitor information |
 
 Three more doors serve everyone: **Search**, **Today in Egypt's history** (events by calendar day, built ahead of
 time for all 366 days), and **Surprise me** (a fixed list of well-illustrated pages; the browser picks one).

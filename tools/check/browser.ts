@@ -50,6 +50,8 @@ function samplePages(): string[] {
     '/about/data/', '/404.html',
     // The calendar: the rulers in order, and the two pages whose script sends the visitor on (see SENDS_ON).
     '/time/rulers/', '/time/today/', '/surprise/',
+    // What to see: the choice of the governorate, and the longest list (Luxor), which is also made to be printed.
+    '/places/to-see/', '/place/luxor-governorate/to-see/',
     // The search page with results that the script wrote: Latin, Arabic, and a common word with the filter.
     '/search/?q=kafr+el', '/search/?q=%D9%83%D9%81%D8%B1+%D8%A7%D8%A8%D9%88', '/search/?q=cairo',
     // A name that thousands of objects share (the answer is the list of them), and a museum number.

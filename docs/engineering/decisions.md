@@ -719,3 +719,27 @@ one sentence of the exhibit on Joseph, Moses and Pharaoh that held seven words o
 sentence was reworded. Set aside: a list of hashes of whole verses (it finds only a whole verse), and keeping
 the text in the repository for the comparison (the rule is that the text has one frozen home).
 
+(Numbers D119 to D170 belong to sets that were made at the same time on other branches.)
+
+**D171 · A list of what to see for each governorate, by rule and not by taste.** The concept promises a traveller
+"a printable list for the governorate". `/place/<governorate>/to-see/` lists the monuments and ancient places of a
+governorate under their chapters, and `/places/to-see/` lets the visitor choose. The rule: every monument that is a
+sight (not an airport, a port, a stadium, a mine, a well or a building that is gone), and the ancient places and
+streets that at least one other source of weight names (`imp` below 3); the page says how many more ancient places
+the museum knows there. Without the limit, Minya listed 73 villages that only papyri name. The list gives no
+opening times and no prices, and links to the visitor site of the Ministry of Tourism and Antiquities. The print
+style has two columns and boxes to tick.
+
+**D172 · "Teach a class" is a section of the Stories hall, not a page of its own.** The door on the home page leads
+to it. It lists every story's slide show with the number of slides, so a teacher sees how long each one is.
+
+**D173 · A name that goes on is another person.** The formula of respect is added only when the listed name is the
+whole name in the text: "Usama ibn Zayd" gets it, "Usama ibn Zayd al-Tanukhi" (a tax official of the Umayyads) does
+not. The rule looks for "al-", "ibn", "bin", "bint" or "b." after the name. A Companion who is written with a longer
+name than islam.museum's list then gets no formula; that is the smaller fault of the two.
+
+**D174 · The privacy page names what the network adds.** Cloudflare's edge puts one script of its own into every page
+of the zone (`06-hosting-and-deploy.md`, section 4). The museum did not choose it and cannot take it out from this
+repository, but a visitor gets it with the page, so the page says what it is and what it does. The same page says
+that the words of a search are part of an address, and that questions to the graph service are counted for one
+minute for each IP address. Each statement was checked against the code before it was written.
