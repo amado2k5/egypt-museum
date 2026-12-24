@@ -146,7 +146,7 @@ def verify_marker(marker: dict, sources: dict, books: Books, variants: dict) -> 
             raise SystemExit(f'The index does not hold {vol["f"]}. Is this the index that the source records '
                              f'were made from? Run tools/ingest/library_export.py and library.ts again.')
         vol_id, count = row
-        if page > count:
+        if count is not None and page > count:  # a few books came without a page count
             name = f'volume {vol["v"]}' if many else 'the book'
             return done('page-missing', f'{name} has {count} pages in the index; there is no page {page}')
         texts = books.pages(vol_id, page - 1, page + 1)

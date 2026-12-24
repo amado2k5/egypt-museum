@@ -220,7 +220,7 @@ Wikidata id) is never minted twice.
 | 1 | `base` | `schema/periods.json`, `reaches.json`, `sources.json`, `holders.json` | the thirty chapters, the eleven reaches, the sources and the holders |
 | 2 | `places` | administrative divisions, district polygons, the gazetteer, the place entities of Wikidata, Pleiades | every record of the class `place`: governorates, districts, cities, towns, villages, ancient places, natural features |
 | 3 | `islam-museum` | `$EGYPT_WORK/im/records.jsonl`, exported by `im_export.py` from islam.museum's `origin/main` | read-only records with `own: "im"` and a link back, and the sources they cite |
-| 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities | people, monuments, events, works, states, deities, groups, topics, holders, objects |
+| 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities, and `wd/measures.json`, made by `wikidata-measures.ts` | people, monuments, events, works, states, deities, groups, topics, holders, objects |
 | 5 | `objects-*` | the Met, Cleveland, the Walters, AIC, the Smithsonian, Wellcome, Penn, the Fitzwilliam | objects and their media records |
 | 6 | `commons` | the Commons sets | plates, photographs and media, linked to monuments and events through Commons categories |
 | 7 | `signs` | Unikemet, JSesh descriptions | hieroglyphic signs |
