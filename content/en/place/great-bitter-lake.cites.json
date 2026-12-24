@@ -4,6 +4,6 @@
 {"s":"source/frus-1945v08","loc":"p.9","hash":"6cbb57ec63010a15","status":"verified","terms":["Arabia"],"missing":["Farouk","Haile","Selassie","Ethiopia","Saud"],"hint":["Great Bitter Lake"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1945v08.xml"},
 {"s":"source/lepsius-letters-from-egypt-ethiopia-and-the-peninsula-of-sinai","loc":"","hash":"b17c22b81d56cc86","status":"verified","terms":["Ptolemies"],"hint":["Bitter lakes became sweet"],"leaf":"https://www.gutenberg.org/ebooks/78968"},
 {"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.218","hash":"c403e43d83d8fc6a","status":"verified","hint":["salinity barrier"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
-{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.176","hash":"8bbe229a1254ea6f","status":"verified","missing":["Moses"],"hint":["Bitter Lake"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n175"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.176","hash":"b9fa27a6d28bede0","status":"verified","missing":["Moses"],"hint":["Bitter Lake"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n175"},
 {"s":"source/wikidata","loc":"Q526440","hash":"fa598b7539ce9b9e","status":"unverifiable-by-index"}
 ]}
