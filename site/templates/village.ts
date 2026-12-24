@@ -1,17 +1,18 @@
 // "History of the village": the older names of a place, the provinces and the district that it belonged to, and the
 // village that it was separated from, as the books of the record say them (`x.units`, `x.origin`, names of the type
-// "old"), with its land and tax value in the register of 883 AH (`x.land`), its people in the censuses (`x.pop`) and the page
+// "old"), with the event behind the name (`x.event`), its land and tax value in the register of 883 AH (`x.land`), its people in the censuses (`x.pop`) and the page
 // of al-Khitat al-Tawfiqiyya that tells of it (`x.told`). The order is the order of time, under the chapter of the museum that holds the date of each witness.
 // Design: docs/engineering/08-places.md, "The history of the villages".
 import { readFileSync } from 'node:fs';
 import { join as joinPath } from 'node:path';
 import { commonEraYears, year } from '../lib/dates.ts';
-import { h, join, num, type Raw } from '../lib/html.ts';
+import { honorify } from '../lib/honorific.ts';
+import { esc, h, join, markScripts, num, raw, type Raw } from '../lib/html.ts';
 import { locWords, type Notes } from '../lib/prose.ts';
 import { scanAddress, type ScanVolume } from '../lib/scan.ts';
 import type { R, Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
-import { CENSUS, districtOf1888, KHITAT, RAMZI, TUHFA, unitTables, witnessOf, type Count, type District, type Land, type Origin, type Told, type Unit, type UnitTables, type Witness } from '../../tools/ingest/lib/villages.ts';
+import { CENSUS, districtOf1888, KHITAT, RAMZI, TUHFA, unitTables, witnessOf, type Count, type District, type Event, type Land, type Origin, type Told, type Unit, type UnitTables, type Witness } from '../../tools/ingest/lib/villages.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Src } from '../../tools/ingest/lib/types.ts';
 import { foreign } from './parts.ts';
@@ -44,7 +45,8 @@ export function villageSection(store: Store, r: R, notes: Notes): Raw | '' {
   const land = (r.x?.land ?? []) as Land[];
   const counts = (r.x?.pop ?? []) as Count[];
   const told = (r.x?.told ?? []) as Told[];
-  if (![units, old, land, counts, told].some((l) => l.length) && !origin) return '';
+  const events = (r.x?.event ?? []) as Event[];
+  if (![events, units, old, land, counts, told].some((l) => l.length) && !origin) return '';
   const table = (tables ??= unitTables());
   const pages = new Map<string, Src>();
   const scan = (src: Src): string | undefined => src.url ?? scanAddress(store.byId.get(src.id)?.x?.vols as ScanVolume[] | undefined, src.loc);
@@ -134,6 +136,8 @@ export function villageSection(store: Store, r: R, notes: Notes): Raw | '' {
     const head = chapter ? h`<h3>${rec ? h`<a href="${rec.url}">${chapter.label}</a>` : chapter.label}</h3>` : h`<h3>${t('village.noDate')}</h3>`;
     return h`<li>${head}${inside.map(({ i }) => i.html)}</li>`;
   });
+  // The event behind the name stands above the list: it has no witness of its own and often no date.
+  const event = events.map((e) => h`<p class="village-event">${raw(honorify(markScripts(esc(e.t)), notes.hon))}${mark(e.s)}</p>`);
   const book = store.byId.get(RAMZI);
   // Each book that the section uses, with its pages. A book of one volume needs no number of the volume.
   const khitat = [...new Set(Object.values(KHITAT).map((p) => p.src))];
@@ -147,8 +151,8 @@ export function villageSection(store: Store, r: R, notes: Notes): Raw | '' {
   });
   const title = hasString(`village.h.${r.kind}`) ? t(`village.h.${r.kind}`) : t('village.h.place');
   return h`<section class="village" aria-labelledby="h-village"><h2 id="h-village">${title}</h2>
-<p class="intro">${units.length || origin || old.length ? h`${t('village.intro.a')} ${book ? h`<a href="${book.url}">${t('village.intro.book')}</a>` : t('village.intro.book')} ${t('village.intro.b')}` : t(land.length || told.length ? 'village.intro.books' : 'village.intro.count')}</p>
-<ol class="village-list">${list}</ol>
+<p class="intro">${events.length || units.length || origin || old.length ? h`${t('village.intro.a')} ${book ? h`<a href="${book.url}">${t('village.intro.book')}</a>` : t('village.intro.book')} ${t('village.intro.b')}` : t(land.length || told.length ? 'village.intro.books' : 'village.intro.count')}</p>
+${event}<ol class="village-list">${list}</ol>
 <p class="derived">${t('village.machine')} ${join(read, '; ')}.</p></section>`;
 }
 

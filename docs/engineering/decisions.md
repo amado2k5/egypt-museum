@@ -1476,7 +1476,7 @@ relations between places (a province of 1477 is no place of the museum). Cost: t
 **D189 · A fact of a machine-read book stands only when two readings of the page agree, and an older name needs a
 second sign besides.** The second sign is the same name elsewhere in the book or in the list of places, or a
 comparison with the picture of the page. Why: in the first sample 4 of about 52 older names were wrong, and in both
-readings alike. Cost: real facts are left out (`08-places.md` 12d gives the numbers).
+readings alike. Cost: real facts are left out (`08-places.md` 15d gives the numbers).
 
 **D190 · An entry goes to a place only by name and district, and only when one place fits.** Two villages of one name
 in one markaz are both left out. The seat of a district is the city of that name. Why: a history on the wrong
@@ -1681,3 +1681,11 @@ Institute of Chicago gave 65 pictures and then refused three times; the harvest 
 from the museum. The works keep their records and links. One of the 65, a painted nude of 1891, is left out by the rule of D140, and so
 are two photographs of the Met, of 1852 and about 1857, of children without clothes. The pictures of the three museums are the family `later` (`later-0001.tar` and on), so the packs of the first run keep their bytes. Why: a
 refusal is an answer; and two helpers can pack at the same time (D215).
+
+**D278 · The event behind the name of a village is told in one sentence, written by hand.** Ramzi's dictionary says of many villages
+why they are called so, who founded them, or which older village fell to ruin before them. The page of 525 villages now says it in a plain
+sentence with the page of the book (`x.event`, `derived/gazetteer/ramzi-events.jsonl`, `08-places.md` 15k). A script only finds the
+869 entries that may tell something; each was read, and 344 give no clear event and stay without a sentence. Where the vowels of a name
+are not known, the name stays in Arabic letters. Why: this is what a visitor from the village wants to know first, and no rule can read it.
+Set aside: sentences made by a rule from the words "named after", which would give thousands, with founders and saints mixed up; and the
+field name `x.told`, which the entries of Ali Mubarak have.

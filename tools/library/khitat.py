@@ -18,7 +18,7 @@ output:
 
 `ENTRIES` and `MATCHES` are the villages of Ramzi's dictionary and their places (ramzi.py, ramzi_match.py). A line of
 the output is one place: `id`, the part, the scan `i` and its page `p`, the province `u` and the district `m` of the entry.
-Design: docs/engineering/08-places.md, 12j.
+Design: docs/engineering/08-places.md, 15j.
 """
 from __future__ import annotations
 
