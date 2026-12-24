@@ -37,7 +37,7 @@ museum's own.
    never recorded, the page says so.
 5. **Every village.** Every governorate, district, city, town and village has a page with its name in English and in
    Arabic, its position on the river, what is near it, and the pages of old books that mention its name.
-6. **How do we know?** Every fact carries a source marker. Every page ends with its sources, with a page number and
+6. **Sources.** Every fact carries a source marker. Every page ends with its sources, with a page number and
    a link to the scanned page where the source is a public-domain book. Contested matters are shown as labelled
    perspectives, side by side, with no verdict.
 7. **Names are the art.** Each page opens with a name plate: the English name, then the name in hieroglyphs, Coptic,

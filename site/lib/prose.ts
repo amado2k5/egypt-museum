@@ -28,6 +28,9 @@ export class Notes {
       this.list.push(s);
       n = this.list.length;
       this.index.set(key, n);
+    } else if (s.url && !this.list[n - 1].url) {
+      // The same source named again, now with its address: the note takes the address.
+      this.list[n - 1] = { ...this.list[n - 1], url: s.url };
     }
     return n;
   }
@@ -84,9 +87,12 @@ function withCites(html: string, notes: Notes, leaves?: Leaves): string {
     // The words in quotation marks are a hint for the citation checker, not a part of the locator. In prose the
     // markers arrive after Markdown has escaped the text, so a quotation mark is `&quot;` there.
     const locator = loc?.replace(/(?:"|&quot;).*?(?:"|&quot;)/g, '').trim();
-    const leaf = leaves?.get(`source/${slug}|${locator ?? ''}`);
+    const leaf = leaves?.get(`source/${slug}|${locator ?? ''}`)
+      ?? (slug === 'wikidata' && /^Q\d+$/.test(locator ?? '') ? `https://www.wikidata.org/wiki/${locator}` : undefined);
     // Only a marker of prose is reworded: the locator of a record can be a printed page, and stays as it is.
-    return notes.mark({ id: `source/${slug}`, ...(locator ? { loc: locWords(locator) } : {}), ...(leaf ? { url: leaf } : {}) }).s;
+    // The text of an e-book has no pages: the note says so, because its address opens the book and not a passage.
+    const words = locator ? locWords(locator) : leaf?.startsWith('https://www.gutenberg.org/') ? t('rec.note.ebook') : '';
+    return notes.mark({ id: `source/${slug}`, ...(words ? { loc: words } : {}), ...(leaf ? { url: leaf } : {}) }).s;
   });
 }
 
@@ -103,29 +109,46 @@ export function prose(text: string, notes: Notes, down = 0, leaves?: Leaves): Ra
   return raw(withCites(html, notes, leaves));
 }
 
-/** The front part of a prose file: who wrote the text and on which day. */
-export type Written = { by: string; written: { y: number; m: number; d: number; p: 'day' } };
+type Day = { y: number; m: number; d: number; p: 'day' };
+
+/** The front part of a prose file: who wrote the text and on which day, and who changed it later. */
+export type Written = { by: string; written: Day; revised?: { by: string; on: Day }[] };
+
+function dayOf(s: string | undefined): Day | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s ?? '');
+  return m ? { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]), p: 'day' } : null;
+}
 
 /**
  * Splits a prose file into its front part and its text. The front part stands between two lines of `---` and
  * holds `by:` (the writer; for a model, the name of the model) and `written:` (the day, as 2026-12-24). A prose
  * file of a record must have both: the museum says on the page who wrote each text (kickoff prompt, section 4).
+ * When another model changes the text later, a line `revised:` names it with its day ("Claude Opus 5.6,
+ * 2026-12-24"); there can be more than one such line.
  */
 export function splitFront(text: string, file: string): { front: Written; body: string } {
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!m) throw new Error(`${file}: the prose needs a front part between two lines of --- with "by:" and "written:"`);
   const fields = new Map<string, string>();
+  const revised: { by: string; on: Day }[] = [];
   for (const line of m[1].split('\n')) {
     const f = /^([a-z]+):\s*(.+?)\s*$/.exec(line);
     if (!f) throw new Error(`${file}: the line "${line}" of the front part is not "name: value"`);
+    if (f[1] === 'revised') {
+      const r = /^(.+?),\s*(\d{4}-\d{2}-\d{2})$/.exec(f[2]);
+      const on = dayOf(r?.[2]);
+      if (!r || !on) throw new Error(`${file}: "revised:" needs a name and a day, such as "Claude Opus 5.6, 2026-12-24"`);
+      revised.push({ by: r[1], on });
+      continue;
+    }
     fields.set(f[1], f[2]);
   }
   const by = fields.get('by');
-  const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fields.get('written') ?? '');
+  const day = dayOf(fields.get('written'));
   if (!by) throw new Error(`${file}: the front part does not say who wrote the text ("by:")`);
   if (!day) throw new Error(`${file}: the front part needs "written:" with a day such as 2026-12-24`);
   for (const k of fields.keys()) if (k !== 'by' && k !== 'written') throw new Error(`${file}: the front part has an unknown line "${k}:"`);
-  return { front: { by, written: { y: Number(day[1]), m: Number(day[2]), d: Number(day[3]), p: 'day' } }, body: text.slice(m[0].length) };
+  return { front: { by, written: day, ...(revised.length ? { revised } : {}) }, body: text.slice(m[0].length) };
 }
 
 /**
@@ -136,7 +159,9 @@ export function splitFront(text: string, file: string): { front: Written; body: 
 export function accountSection(text: string, file: string, notes: Notes, cites: string | null = null): Raw {
   const { front, body } = splitFront(text, file);
   const leaves = leavesOf(cites);
-  const line = `<p class="written">${esc(t('rec.written', front.by, date(front.written)))} <a href="/about/method/">${esc(t('rec.written.how'))}</a>.</p>`;
+  const who = [t('rec.written', front.by, date(front.written)),
+    ...(front.revised ?? []).map((r) => t('rec.revised', r.by, date(r.on))), t('rec.written.check')].join(' ');
+  const line = `<p class="written">${esc(who)} <a href="/about/method/">${esc(t('rec.written.how'))}</a>.</p>`;
   return raw(`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${esc(t('rec.account'))}</h2>${prose(body, notes, 1, leaves).s}${line}</section>`);
 }
 

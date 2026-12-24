@@ -1,6 +1,9 @@
 # 06 · Hosting and deploy
 
-Written 24 December 2026, before the first deploy. No deploy has run yet. Everything here was built and tested
+Written 24 December 2026, before the first deploy. No deploy has run yet. One plan-only run of "Deploy UAT" on
+`main` passed on that day ([run 51569517417](https://github.com/amado2k5/egypt-museum/actions/runs/51569517417)):
+it built the 45,897 pages of commit 8159b9e on GitHub, read the real bucket, found no manifest there (a first
+deploy) and printed a plan of 52,195 Class A operations. It wrote nothing. Everything else here was built and tested
 against stand-ins: a bucket held in memory, an S3 held in memory, the local server, and the real Workers runtime
 (`workerd`) started on this machine. Section 11 lists what only a real deploy can prove. Section 4 is measured on
 the live islam.museum zone.

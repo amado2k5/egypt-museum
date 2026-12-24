@@ -192,7 +192,7 @@ In Room mode:
 | Facts table | Key and value rows, each with a source mark |
 | Figure | A picture with its caption, credit and licence on the page, and a link to the holder's own record |
 | Veil | A notice over human remains: a `<details>` element with a blurred preview made at build time; the visitor opens it. It works without JavaScript |
-| "How do we know?" | The sources of the page, numbered, with page links where a scan is open |
+| "Sources" | The sources of the page, numbered, with page links where a scan is open |
 | Cards and lists | At most 100 rows a page, with numbered pages and A–Z jumps |
 | Map and locator | See `04-architecture.md`, section 9 |
 | Notice | Labelled perspectives ("Egyptology says…", "The Qur'anic account says…"), a note on contested dating, a "Kept by islam.museum" mark |
