@@ -1,5 +1,6 @@
 // The home page, the seven halls and the search page.
 import { h, num, raw, type Raw } from '../lib/html.ts';
+import { renderHiero } from '../lib/hiero/render.ts';
 import { holdings, holdingsLine } from '../lib/holdings.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
@@ -101,13 +102,17 @@ export function hallPages(store: Store, out: Out): number {
   const featured = [...store.byId.values()].filter((r) => r.imp === 1 && picturesOf(r).length && ['monument', 'object', 'person', 'place'].includes(r.cls)).sort(byName).slice(0, 12);
   // The walk along the whole river has its own door.
   const walk = [...store.stories.values()].find((s) => s.kind === 'walk');
+  // The name of the country in its oldest script, from the page of a book (docs/engineering/05-hieroglyphs.md).
+  const mark = store.site.mark as { text: string; reading: string; name: string; english: string; note: string; loc: string; url: string } | undefined;
   const home = h`<div class="home">
-<header class="home-head"><p class="home-kemet" lang="egy" aria-hidden="true">${raw(store.site.mark_html ?? '')}</p>
+<header class="home-head">
 <h1><span class="h-egypt">Egypt</span> <span class="h-sub">the whole story</span></h1>
+${mark ? h`<p class="home-kemet">${raw(renderHiero(mark.text, { label: `${mark.reading}: ${mark.name}`, sizeClass: 'hiero-xl' }))}
+<span class="kemet-note"><i lang="egy-Latn">${mark.reading}</i>, ${mark.name}, “${mark.english}”: ${mark.note}. <a class="ext" href="${mark.url}" rel="external">${mark.loc}</a></span></p>` : ''}
 <p class="lede">${store.site.tagline}</p>
 <form class="find find-big" action="/search/" role="search"><label for="q2">Find your town, a person, a monument or an object</label><div><input id="q2" name="q" type="search" placeholder="Try: Aswan, أسوان, Hatshepsut, Ibn Tulun" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div></form></header>
 <section class="home-axes" aria-labelledby="h-two"><h2 id="h-two">Two ways through everything</h2>
-<p>Everything in Egypt's history has two addresses: a place on the river and a moment in time. Choose a reach of the River, or a chapter of the Ribbon. On every page of the museum the same two lines show where you are, and four directions take you on: earlier, later, upstream, downstream.</p>
+<p>Everything in Egypt's history has two addresses: a place on the river and a moment in time. Choose a reach of the River, or a chapter of the Ribbon. On every page of the museum the same two lines show where you are. Many pages also take you on: earlier, later, upstream, downstream.</p>
 <div class="axes-2"><section aria-labelledby="h-river"><h3 id="h-river">The River <span class="sub">where</span></h3>${riverList(store)}</section>
 <section aria-labelledby="h-ribbon"><h3 id="h-ribbon">The Ribbon <span class="sub">when</span></h3>${ribbonList(store)}</section></div></section>
 <section class="home-ways" aria-labelledby="h-ways"><h2 id="h-ways">Ways in</h2>${doors([
@@ -213,7 +218,7 @@ ${langs.length ? h`<section aria-labelledby="h-lang">${countHead(2, 'Languages a
   hall('/life/', 'life', 'Life', 'Religions, the Nile and the land, daily life, work, science, law, literature, art, music, cinema, food and living culture.',
     h`${longViews.length ? h`<section class="long-views" aria-labelledby="h-views">${countHead(2, t('life.views'), longViews.length, 'h-views')}<p>${t('life.views.lede')}</p>${cards(store, longViews, { pic: true })}</section>` : ''}
 <section aria-labelledby="h-more"><h2 id="h-more">In this hall</h2>${doors([
-      classDoor(store, 'topic', 'Ideas, offices, crafts, customs and terms.'), classDoor(store, 'deity', 'The gods of ancient Egyptian religion, told in that religion\'s own words.')])}</section>
+      classDoor(store, 'topic', 'Ideas, offices, crafts, customs and terms.'), classDoor(store, 'deity', 'The gods and goddesses of ancient Egyptian religion.')])}</section>
 <section aria-labelledby="h-kinds"><h2 id="h-kinds">Subjects by kind</h2><ul class="tally">${[...tk].sort((a, b) => b[1] - a[1]).map(([k, c]) => h`<li><a href="/life/subjects/kind/${k}/">${cap(store.schema.kinds.topic[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>
 ${deities.length ? h`<section aria-labelledby="h-dei">${countHead(2, 'Deities of ancient Egypt', deities.length, 'h-dei')}${cards(store, deities.slice(0, 48), { desc: false })}</section>` : ''}`);
 

@@ -53,6 +53,9 @@
 /* The list of all signs, by category. A category that is off the screen is not laid out until the visitor
    comes near it, so its font file is not asked for before that. */
 .sign-about { margin: 0; font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); max-width: var(--measure); }
+/* The jump list gives the name of each group where there is room, and the letter alone on a phone. */
+.signs-page .az .cn { margin-inline-start: .4em; }
+@media (max-width: 44.99em) { .signs-page .az .cn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 .sign-cat { margin-bottom: var(--s-6); content-visibility: auto; contain-intrinsic-size: auto 30rem; scroll-margin-top: var(--s-4); }
 .sign-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); }
 .sign-grid a { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--s-2); min-height: 6rem; padding: var(--s-3) var(--s-1) var(--s-2); border: 1px solid var(--line); background: var(--bg-raised); text-decoration: none; overflow: hidden; }

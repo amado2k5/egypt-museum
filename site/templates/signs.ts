@@ -1,6 +1,8 @@
 // The hieroglyphs of the Writing hall: the name plate of a king, the page of one sign, the list of all signs,
 // and the list of the rulers whose names the museum shows in hieroglyphs.
 // The design is in docs/engineering/05-hieroglyphs.md, sections 10 to 12. The styles are site/styles/signs.css.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { categoryOrder, codePointLabel } from '../../tools/ingest/lib/signs.ts';
 import { KINDS, royalSrc } from '../../tools/ingest/lib/royal-names.ts';
 import type { Reading } from '../../tools/ingest/lib/royal-readings.ts';
@@ -84,6 +86,10 @@ export function royalPlate(store: Store, r: R, notes: Notes): Raw | '' {
 
 const cpOf = (r: R): number => parseInt(String(r.x?.cp ?? r.ext?.unicode ?? ''), 16);
 const catOf = (r: R): string => String(r.x?.cat ?? '');
+const CATEGORY_NAMES = (JSON.parse(readFileSync(join(import.meta.dirname, '..', 'lib', 'hiero', 'categories.json'), 'utf8')) as { names: Record<string, string> }).names;
+
+/** "Category G: Birds". A category without a name in the names list keeps its letter alone. */
+export const categoryTitle = (cat: string): string => (CATEGORY_NAMES[cat] ? t('sign.category.named', cat, CATEGORY_NAMES[cat]) : t('sign.category', cat));
 const catId = (cat: string): string => `cat-${cat.toLowerCase()}`;
 const byCodePoint = (a: R, b: R): number => cpOf(a) - cpOf(b);
 
@@ -91,7 +97,7 @@ const byCodePoint = (a: R, b: R): number => cpOf(a) - cpOf(b);
 export function signHead(r: R): Raw {
   const sign = String.fromCodePoint(cpOf(r));
   return h`<p class="sign-big">${raw(renderHiero(sign, { label: t('sign.aria', r.label), sizeClass: 'hiero-xl' }))}</p>
-<p class="sign-where"><a href="${SIGNS_INDEX}#${catId(catOf(r))}">${t('sign.category', catOf(r))}</a> · ${codePointLabel(cpOf(r))}</p>`;
+<p class="sign-where"><a href="${SIGNS_INDEX}#${catId(catOf(r))}">${categoryTitle(catOf(r))}</a> · ${codePointLabel(cpOf(r))}</p>`;
 }
 
 /** How many rulers the page of a sign shows before it links to the full list. */
@@ -148,15 +154,16 @@ export function signsIndex(store: Store, out: Out): number {
   const used = signs.filter((r) => usersOf(cpOf(r)).length).length;
   const chart = store.byId.get('source/unicode-chart-egyptian-hieroglyphs');
   const data = store.byId.get('source/unikemet');
+  const names = store.byId.get('source/unicode-names-list');
   const nav = h`<nav class="az" aria-label="${t('sign.cats')}"><ul>${cats.map((c) =>
-    h`<li><a href="#${catId(c)}">${c}<span class="count"> ${num(inCat.get(c)!.length)}</span></a></li>`)}</ul></nav>`;
-  const sections = cats.map((c) => h`<section class="sign-cat" id="${catId(c)}" aria-labelledby="h-${catId(c)}">${countHead(2, t('sign.category', c), inCat.get(c)!.length, `h-${catId(c)}`)}
+    h`<li><a href="#${catId(c)}">${c}${CATEGORY_NAMES[c] ? h`<span class="cn">${CATEGORY_NAMES[c]}</span>` : ''}<span class="count"> ${num(inCat.get(c)!.length)}</span></a></li>`)}</ul></nav>`;
+  const sections = cats.map((c) => h`<section class="sign-cat" id="${catId(c)}" aria-labelledby="h-${catId(c)}">${countHead(2, categoryTitle(c), inCat.get(c)!.length, `h-${catId(c)}`)}
 <ul class="sign-grid">${inCat.get(c)!.map((r) => h`<li><a href="${r.url}">${glyph(r)}<span class="sc">${r.label}</span></a></li>`)}</ul></section>`);
   const title = t('sign.title');
   const intro = t('sign.intro', num(signs.length), num(cats.length));
   const body = h`<div class="list-page signs-page">${crumbs([['/writing/', t('nav.writing')]])}
 <header class="list-head"><h1>${title}</h1><p class="list-count">${num(signs.length)}</p><p class="lede">${intro}</p>
-<p class="sign-about">${t('sign.about.code')} ${data ? h`${t('sign.about.data')} <a href="${data.url}">${data.label}</a>. ` : ''}${chart ? h`${t('sign.about.names')} <a href="${chart.url}">${chart.label}</a>. ` : ''}${used ? h`${t('sign.about.kings', num(used))} <a href="${ROYAL_INDEX}">${t('name.all')}</a>` : ''}</p></header>
+<p class="sign-about">${t('sign.about.code')} ${data ? h`${t('sign.about.data')} <a href="${data.url}">${data.label}</a>. ` : ''}${names ? h`${t('sign.about.groups')} <a href="${names.url}">${names.label}</a>. ` : ''}${chart ? h`${t('sign.about.names')} <a href="${chart.url}">${chart.label}</a>. ` : ''}${used ? h`${t('sign.about.kings', num(used))} <a href="${ROYAL_INDEX}">${t('name.all')}</a>` : ''}</p></header>
 ${nav}
 ${sections}</div>`;
   out.page(SIGNS_INDEX, page(store, { url: SIGNS_INDEX, title, desc: intro, hall: 'writing', layout: 'p-list' }, body));

@@ -567,7 +567,7 @@ its XML states no licence, and the brief allows them only with one. The source r
 domain"; it now says "Unicode License V3" (class `open-attribution`), because that is the licence in the file.
 `05-hieroglyphs.md`, section 10.
 
-### D100 · The names of the sign categories are not copied
+### D100 · The names of the sign categories are not copied (replaced by D232)
 
 A sign record has the letter of its category; the pages say "Category A". Why: in the harvest only the Unicode
 code chart has the names of the categories, and its terms of use forbid a copy in a product. The list of signs
@@ -631,7 +631,7 @@ name. The hieroglyph engine puts a span for each group and each sign inside the 
 reported every name plate. It now counts the opening and closing tags. An element that is never closed covers
 nothing. Why: the check was wrong about nested elements; it is as strict as before for text outside them.
 
-### D108 · The wordmark has a page in the book index, but not a dictionary page
+### D108 · The wordmark has a page in the book index, but not a dictionary page (replaced by D184)
 
 The four signs I6, G17, X1, O49 stand in Budge, *A History of Egypt*, volume 5, page 165 of the scan. The
 vocabulary of Budge's *Egyptian Reading Book*, page 624 of the scan, spells the name without G17. The index has
@@ -845,6 +845,24 @@ name "الزعيم" is how many people look for Adel Emam); a list of words only
 **D182 · A measure is read together with its unit.** The compact work file of Wikidata kept the number of a quantity and dropped the unit, and the ingest wrote "m" or "km" after it: a footballer stood 183 m tall, and the tomb of Tutankhamun was 30.79 km
 long. `tools/ingest/wikidata-measures.ts` reads amount and unit from the harvest, and `tools/ingest/lib/measures.ts` turns them into one form: people and small things in centimetres, buildings in metres, lands in square kilometres. A unit that
 is not in the table and a size that the kind of thing cannot have give no fact. Run it again after every merge that brings older records. Set aside: leaving all measures out (they are worth having: the size of an amulet tells much).
+
+**D183 · A part of a scan that is a work of its own is cited as that work.** Volumes 4 and 5 of the scan of al-Maqrizi are the English translation of Karl Stowasser (Liège, 2022), and the first volume of al-Jabarti opens with a study by David Ayalon
+and an introduction by Shmuel Moreh. The notes named al-Maqrizi and al-Jabarti as the authors of those pages. `schema/source-parts.json` names the volume, the pages and the source record of the part; the notes of a text and the lists "In the library"
+read it. The markers in the texts keep the address of the scan, so the citation checker still finds the page. The 44 cited pages of the translation were compared with the files of the University of Liège: all 44 hold the same text, so the link opens at
+the page. Set aside: new slugs in the texts and in the index (every marker and every checked result would change for the same page).
+
+**D184 · The wordmark is cited to a page that prints the four signs, though it is no dictionary.** Budge, *A History of Egypt*, volume 5, printed page 145, writes 𓆎𓅓𓏏𓐰𓊖 beside "The land of Qemt … (i.e., Egypt)". This replaces D108. The home page shows the
+signs as text with their reading, their meaning and the link to the page; the header shows a drawing of 4 KB that the browser keeps, so no page loads the sign font for its header. Set aside: waiting for a dictionary (the four signs, the reading and the
+meaning stand on one printed page), and the outlines inside every page (4 KB times 129,186 pages).
+
+**D185 · Labels follow one house style; names and facts keep the source's words.** `tools/ingest/lib/house-style.ts` works on the label and the description of every record as it is written: a first capital ("Mosque of …", but "al-Azhar"), and the eras as "BCE"
+and "CE" after the year. 1,163 records changed. The titles of books and works keep their eras as printed. Set aside: a change in each ingest tool (nine places for one rule).
+
+**D231 · The sizes of the Penn Museum are centimetres, and its weights are left out.** The export says "Centimeters/Inches" on each of its 17,977 rows with a size. Twenty pages of the museum's own site, sixteen chosen by chance and the four largest objects,
+print the same numbers with "cm", and none prints a weight. Set aside: the words of the export as they are (a reader cannot use "8 (Centimeters/Inches)").
+
+**D232 · The groups of signs have their names.** This replaces D100. The names list of the Unicode Standard is a data file under the Unicode License V3, which allows a copy with the notice; only the printed code chart does not. `site/lib/hiero/categories.json`
+holds the 28 names.
 
 ## The picture review of the set "objects and pictures" (24 December 2026)
 

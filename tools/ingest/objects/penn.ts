@@ -67,9 +67,11 @@ export function worthARecord(r: Row): boolean {
 export function mapPenn(r: Row): ObjIn {
   const { unsure, ...place } = pennPlace(r);
   const periods = pennList(r.period);
-  const dims = ['height', 'length', 'width', 'depth', 'thickness', 'outsideDiameter', 'weight']
-    .filter((k) => r[k]?.trim()).map((k) => `${k === 'outsideDiameter' ? 'outside diameter' : k} ${r[k].trim()}`);
-  const unit = r.measurementUnit?.trim();
+  // The column of the unit says "Centimeters/Inches" on every row. The museum's own pages print the same numbers in
+  // centimetres (20 of 20 pages compared on 24 December 2026) and leave the weight out, which has no unit at all.
+  const unit = /^centimeters\b/i.test(r.measurementUnit?.trim() ?? '') ? 'cm' : r.measurementUnit?.trim();
+  const dims = ['height', 'length', 'width', 'depth', 'thickness', 'outsideDiameter']
+    .filter((k) => r[k]?.trim()).map((k) => `${k === 'outsideDiameter' ? 'outside diameter' : k} ${r[k].trim()}${unit === 'cm' ? ' cm' : ''}`);
   return {
     sid: r.identifier.trim(), url: r['Record URL'].trim(),
     name: pennList(r.objectName).join(', ') || undefined, title: pennList(r.title).join(', ') || undefined,
@@ -78,7 +80,7 @@ export function mapPenn(r: Row): ObjIn {
     dateText: r.dateMade?.trim() || undefined, begin: r.earlyDate, end: r.lateDate,
     period: periods.join(', ') || undefined, dynasty: dynastyTerms(periods),
     culture: pennList(r.culture).join(', ') || undefined,
-    dimensions: dims.length ? `${dims.join(', ')}${unit ? ` (${unit})` : ''}` : undefined,
+    dimensions: dims.length ? `${dims.join(', ')}${unit && unit !== 'cm' ? ` (${unit})` : ''}` : undefined,
     accession: r.identifier.trim(), creditLine: pennText(r.creditLine),
     maker: pennList(r.creator).join('; ') || undefined,
     spot: {
