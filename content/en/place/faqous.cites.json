@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.396","hash":"a5b3b3e7082b1f3b","status":"verified","terms":["Khataana","Naville"],"missing":["Édouard"],"hint":["ruins of a large town","Naville"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n395"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.396","hash":"c64f688faf3b2364","status":"verified","terms":["Ramesses"],"missing":["Qantir"],"hint":["temple built by Ramses II"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n395"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.128","hash":"6496258c603a4a29","status":"verified","terms":["Englishman"],"missing":["19"],"hint":["steam-engine","clean cotton"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n127"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.128","hash":"e5c849b9d0c71f3d","status":"verified","terms":["Goshen"],"missing":["Naville","Saft","Hinna"],"hint":["Fakoos","Goshen"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n127"},
+{"s":"source/egypt-exploration-atlas-of-ancient-egypt-1894","loc":"p.17","hash":"e5c849b9d0c71f3d","status":"verified","terms":["Goshen","Naville","Saft"],"missing":["Ebers","Hinna"],"hint":["Saft-el-Henneh","Goshen"],"offset":0,"leaf":"https://archive.org/details/AtlasOfAncientEgypt/page/n16"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.213","hash":"0dd59c4f0927d709","status":"verified","terms":["Nile","Tinnis"],"hint":["Faqus","main canal of Tinnis"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.139","hash":"b45c971f46adcd51","status":"verified","missing":["10","Faqus","Syria"],"hint":["فاقوس","مدينة صالحة"],"offset":0},
+{"s":"source/wikidata","loc":"Q733393","hash":"6a07a45b965a5c4e","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q937930","hash":"5578684985fca2c4","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q937930","hash":"c64f688faf3b2364","status":"unverifiable-by-index"}
+]}

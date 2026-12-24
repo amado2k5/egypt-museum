@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.229","hash":"041879dc6b0714dc","status":"verified","terms":["British","Alexandria","150"],"missing":["1801"],"hint":["destroying 150 villages"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n228"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.229","hash":"246b05368d84eaa2","status":"verified","terms":["Alexandria","Lake","Mariout","Libyan","Desert"],"hint":["Libyan Desert","Mareotis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n228"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.229","hash":"b7cd240ec2dedd62","status":"verified","missing":["Roman"],"hint":["white wines","Horace"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n228"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.229","hash":"d7a8b0fd6c35f89a","status":"verified","terms":["Ages"],"hint":["middle ages the lake dried up"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n228"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.230","hash":"2a9601452a695451","status":"verified","terms":["Farther","Saint","Menas","Christian"],"missing":["Mena"],"hint":["clay flasks","Menas"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n229"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.231","hash":"f7b4203310255277","status":"verified","terms":["Taposiris","Magna"],"hint":["Taposiris","ancient stairway"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n230"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.137","hash":"e006572a1ba121ed","status":"verified","missing":["1990"],"hint":["governorates"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.12","hash":"a4d8c602051eac36","status":"verified","terms":["Alexandria","Damietta"],"missing":["Maqrizi"],"hint":["two cities without a province"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/wikidata","loc":"Q29943","hash":"346faa8327706028","status":"unverifiable-by-index"}
+]}

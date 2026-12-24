@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"7b5d3b94c341f061","status":"verified","terms":["Tanta","Cairo"],"missing":["1914"],"hint":["AshmUn"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"7d9bdafec232b2c5","status":"verified","terms":["Ashmoun","Nile"],"missing":["Monufia"],"hint":["AshmUn"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.298","hash":"aa2ddb912dac6d27","status":"verified","terms":["Shattanawf"],"missing":["Maqrizi","Ashmoun"],"hint":["Shattanawf","divides into two rivers"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/uk-command-paper-egypt-no-1-1910","loc":"p.23","hash":"e644f6c65d7b2d71","status":"verified","terms":["86,000","Barrage"],"missing":["1910","Ashmoun","Delta"],"hint":["to the Barrage","86,000"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf"},
+{"s":"source/wikidata","loc":"Q951186","hash":"53d2996deade243c","status":"unverifiable-by-index"}
+]}

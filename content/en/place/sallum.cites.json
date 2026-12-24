@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.231","hash":"a4f3fcb9ba85f547","status":"verified","terms":["1911"],"hint":["occupied by Egypt in 1911"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n230"},
+{"s":"source/cia-1975-soviet-military-presence-in-egypt","loc":"p.14","hash":"314fe51415df4aea","status":"verified","terms":["Soviet"],"missing":["1960","Sallum"],"hint":["Sollum was frequently used by submarines"],"offset":0,"leaf":"https://archive.org/download/CIA-RDP86T00608R000600150002-9/CIA-RDP86T00608R000600150002-9.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.137","hash":"2882edf5c4ddf6c5","status":"verified","terms":["1925","Italy","Libya"],"hint":["1925","Italy"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.137","hash":"5bc2ed91a9782f8f","status":"verified","terms":["Sallum"],"hint":["As Sallum","Libya"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.137","hash":"6af5eac82c5d5e7a","status":"verified","terms":["World","War"],"hint":["return of the village of As Sallum"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q1245502","hash":"0780f9ab2f86b7eb","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q3625524","hash":"46680c9a117db97c","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q3625524","hash":"cfdcf6dff45e1dab","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q65456004","hash":"bfe5a3bbb0788d54","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q65456004","hash":"cfdcf6dff45e1dab","status":"unverifiable-by-index"}
+]}

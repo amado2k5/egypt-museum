@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.215","hash":"ae2e7ec8f96c0cd0","status":"verified","missing":["Ottoman","Mahmud"],"hint":["reigning Sultan"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n214"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.234","hash":"a0e7c31497ab8518","status":"verified","terms":["Mahmoudiyah","Mahmudiyya","Canal","Nile","Alexandria"],"missing":["19"],"hint":["canal","Alexandria"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n233"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.327","hash":"4507195cf84a3250","status":"verified","terms":["Muhammad","1819"],"missing":["Ali"],"hint":["7th December 1819"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n326"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.327","hash":"7d0db9d6ff5ffb03","status":"verified","terms":["Writers"],"missing":["20,000"],"hint":["twenty thousand labourers","exaggeration"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n326"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.327","hash":"c4901eee728cacce","status":"verified","missing":["250,000"],"hint":["two hundred and fifty thousand"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n326"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.65","hash":"d4b3f6f41879dc7e","status":"verified","terms":["4,564","1900","22,000","1905"],"hint":["4,564","22,000"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/wikidata","loc":"Q1938572","hash":"0413817ee70edfcc","status":"unverifiable-by-index"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.161","hash":"a0e7c31497ab8518","status":"verified","terms":["Canal","Alexandria"],"missing":["Mahmoudiyah","Mahmudiyya","Nile","19"],"hint":["drinking water"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n160"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.163","hash":"bbad2a4c3c9f4863","status":"verified","terms":["1849"],"missing":["Atf"],"hint":["1849","pumps were erected at Atfeh"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n162"}
+]}

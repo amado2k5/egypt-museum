@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"04ddc49a8c31e15a","status":"verified","terms":["Israel","Sinai","1967"],"hint":["June 1967 War"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"4ff970bcdbb37f6b","status":"verified","terms":["Sinai","Suez","Canal"],"missing":["Asia","Mediterranean"],"hint":["sandy coastal plain"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"7cffc99198801d5c","status":"verified","terms":["1982","Arish"],"hint":["1982","Al Arish"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.60","hash":"7d7d3e7110573022","status":"verified","terms":["Armies","639","Amr","4,000"],"hint":["4,000"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.67","hash":"665d6e897b23cb2a","status":"verified","missing":["Bedouin"],"hint":["smooth"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n66"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.67","hash":"9816d43c07df35a0","status":"verified","terms":["1326","Qatya"],"missing":["Battuta"],"hint":["passport"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n66"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.268","hash":"8017da46edae4181","status":"verified","terms":["Jifar","Rafah"],"missing":["Maqrizi","Pelusium"],"hint":["five towns","Rafah"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.269","hash":"cf5dee29d3390de0","status":"verified","hint":["saffron","sugarcane"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

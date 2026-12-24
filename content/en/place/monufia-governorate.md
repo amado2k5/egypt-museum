@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Monufia is the southern point of the Delta, where the Nile divides, and in the 1880s every acre of it was under the plough. {cite:willcocks-egyptian-irrigation-1889 p.167 "every one of which is cultivated"} It lies between the two arms of the river, the Rosetta branch and the Damietta branch. {cite:willcocks-egyptian-irrigation-1889 p.167 "between the Rosetta and Damietta"} The irrigation engineer William Willcocks counted nearly two people to an acre, most of them on small farms, and called their work superb. {cite:willcocks-egyptian-irrigation-1889 p.167 "holdings are nearly all small"} All this land drank from one canal, which starts between the two halves of the [Delta Barrage](/monument/delta-barrage/). {cite:willcocks-egyptian-irrigation-1889 p.167 "Rayah Menoufieh|between the two Barrages"}
+
+In June 1906 British officers came to the village of [Denshawai](/place/denshawai/) to shoot pigeons, and the wife of the imam was hit. {cite:egypt-a-country-study-1991 p.86 "pigeons|imam"} In the fight that followed, one officer was hurt and died on his way back to camp. {cite:egypt-a-country-study-1991 p.86 "died of his wounds"} Soldiers beat a peasant to death beside his body. {cite:egypt-a-country-study-1991 p.87 "beat a peasant to death"} A special court in [Shibin el-Kom](/place/shibin-el-kom/) sentenced four villagers to death and others to prison or the whip. {cite:egypt-a-country-study-1991 p.87 "special court|sentenced to death"} The anger in the country led to the founding of political parties in 1907. {cite:egypt-a-country-study-1991 p.87 "1907|political parties"} In 2017 more than four million people lived in the governorate. {cite:wikidata Q30786}

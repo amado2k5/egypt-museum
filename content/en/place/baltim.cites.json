@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.4 p.486","hash":"f33324b756ea88d8","status":"verified","terms":["Baltim"],"missing":["Sultan","Barquq","60,000"],"hint":["Baltim","sixty thousand dirhams"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/rihla-ibn-battuta","loc":"v.1 p.50","hash":"154e85ffb73a1c19","status":"verified","missing":["Shaykh","Marzuq"],"hint":["الشيخ مرزوق"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n49"},
+{"s":"source/rihla-ibn-battuta","loc":"v.1 p.50","hash":"166d57d7fcb44f9d","status":"verified","missing":["Battuta","14"],"hint":["بلاد الصالحين"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n49"},
+{"s":"source/rihla-ibn-battuta","loc":"v.1 p.50","hash":"f51d4c0402273699","status":"verified","missing":["Baltim","Lake","Burullus"],"hint":["بلطيم","البوري","النخل"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n49"},
+{"s":"source/rihla-ibn-battuta","loc":"v.1 p.51","hash":"7c89b57dbadbb66b","status":"verified","hint":["قاضي البرلس"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n50"},
+{"s":"source/rihla-ibn-battuta","loc":"v.1 p.51","hash":"f40e5513058f02ec","status":"verified","hint":["لزلزلت أرضكم"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n50"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.46","hash":"1842484305b4193c","status":"verified","terms":["1903","1905","169","434","69","113"],"hint":["434","113"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/wikidata","loc":"Q2510445","hash":"0d030a8552948680","status":"unverifiable-by-index"}
+]}

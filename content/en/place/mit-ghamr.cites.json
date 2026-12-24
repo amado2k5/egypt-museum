@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"85b0952f4c22ccc6","status":"verified","terms":["Mit","Ghamr","Damietta","Nile"],"missing":["Zefta"],"hint":["Mit Ghamr","right bank"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"cdb47d981f328a33","status":"verified","terms":["Tell","Muqdam","Osorkon"],"hint":["Osorkon"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"f7258e7ad156e878","status":"verified","terms":["12,000","Delta"],"missing":["1914"],"hint":["12,000","beautiful parts of the Delta"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/uk-command-paper-egypt-no-1-1902","loc":"p.29","hash":"405a0a97973417b8","status":"verified","hint":["Mit-Ghamr","Zifta"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.106729/106729.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1902","loc":"p.58","hash":"033a82fc2760c052","status":"verified","terms":["1901","Alexandria"],"hint":["grocery goods"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.106729/106729.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1902","loc":"p.58","hash":"8445b49c4862d715","status":"verified","terms":["Nineteen"],"hint":["nineteen cases"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.106729/106729.pdf"},
+{"s":"source/wikidata","loc":"Q1391130","hash":"e316daac9549257b","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q337123","hash":"239b0c670f5eb858","status":"unverifiable-by-index"}
+]}

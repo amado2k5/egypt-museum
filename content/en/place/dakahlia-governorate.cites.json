@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.396","hash":"9f5faaba0b637721","status":"verified","terms":["Older","Mendes"],"hint":["Mendes","sacred rams"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n395"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.396","hash":"c501ef358b737c9c","status":"verified","terms":["Amasis"],"hint":["Amasis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n395"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"584596cf7c2eaa69","status":"verified","terms":["German"],"missing":["1914","Matareya"],"hint":["German firms","eels"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"85e3e2619c24e323","status":"verified","terms":["Dakahlia","Damietta","Nile","Lake","Manzala"],"hint":["Lake Menzaleh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.12","hash":"05494addef8bcd5f","status":"verified","terms":["1315","Murtahiyya"],"missing":["Dekernes"],"hint":["1315","joint capital"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.12","hash":"ffa16915eb25caa6","status":"verified","terms":["Rosetta","Mansoura"],"missing":["Maqrizi"],"hint":["Rosetta","Mansurah"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/wikidata","loc":"Q31068","hash":"8a45b7bc2e2389be","status":"unverifiable-by-index"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.178","hash":"85e3e2619c24e323","status":"verified","terms":["Dakahlia","Damietta"],"missing":["Nile","Lake","Manzala"],"hint":["Dakahlia","east of the Damietta branch"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n177"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.183","hash":"94a66c739a7085aa","status":"verified","missing":["Engineers"],"hint":["into drains"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n182"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.183","hash":"9d17c40f65fbe7d5","status":"verified","missing":["1880"],"hint":["worst drained"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n182"}
+]}

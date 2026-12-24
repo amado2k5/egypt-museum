@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.406","hash":"27b42fb97e429b4c","status":"verified","terms":["Naville","Tell"],"missing":["Maskhuta"],"hint":["Naville","grain"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n405"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.406","hash":"37ebb00d4a86dbfb","status":"verified","terms":["Lesseps"],"missing":["Ferdinand"],"hint":["Lesseps"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n405"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.406","hash":"91800888664ae685","status":"verified","terms":["Bible","Pithom","Raamses"],"missing":["Israel"],"hint":["Pithom and Raamses"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n405"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.406","hash":"bf4f10484d9aef5c","status":"verified","missing":["Wadi","Tumilat"],"hint":["30 M. in length","canal"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n405"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.407","hash":"c88d84683b5b47b7","status":"verified","hint":["storehouses","platform of a fort"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n406"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.407","hash":"dbdbe0172c48864e","status":"verified","terms":["Tell","Kebir","Ahmad","British","1882"],"missing":["Urabi"],"hint":["Arabi's defeat"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n406"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.204","hash":"b052220284cfaeef","status":"verified","terms":["Ismailia","Suez","Canal"],"hint":["Ismailia","farmers"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.204","hash":"d152569ebf321523","status":"verified","terms":["2018","1,325,000"],"hint":["1,325,000"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"}
+]}

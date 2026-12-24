@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.2 p.40","hash":"909c11a4f25a0b18","status":"verified","missing":["18","Shaykh","Sadumah"],"hint":["صادومه","سمنود"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"39a94acf962beac7","status":"verified","terms":["Samannud","Damietta","Nile","Sebennytos"],"hint":["Sebennytos","scanty ruins"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.311","hash":"46d5348fed96bf17","status":"verified","terms":["Babylon","Amr","Roman"],"hint":["disastrous results","Theodore"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n310"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.240","hash":"3dfcb8df356c6d32","status":"verified","hint":["turn and flee"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.240","hash":"aff345991700ff63","status":"verified","missing":["Arab"],"hint":["temple","likeness of a shield"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.240","hash":"dc1c1b51d6bb971c","status":"verified","terms":["Manetho"],"missing":["30"],"hint":["Sebennytos","Manetho"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/wikidata","loc":"Q403629","hash":"d25ca0b0d5a808af","status":"unverifiable-by-index"}
+]}

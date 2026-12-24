@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.231","hash":"b991a4184e5af35b","status":"verified","terms":["Alamein"],"missing":["Alexandria","1942"],"hint":["Alamein"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n230"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"09622c3e5ecd47a2","status":"verified","terms":["British"],"hint":["neutral","Egyptians flew patrol"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"643d2c3753aad3bb","status":"verified","terms":["British","Eighth","Army","German"],"hint":["Eighth Army","1942"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"c1da3376c7fc4611","status":"verified","terms":["1941","German","Afrika","Korps","Suez","Canal"],"hint":["Afrika Korps"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q12238614","hash":"7f17110e0144bdb4","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q162250","hash":"9befd9345d4fe848","status":"unverifiable-by-index"}
+]}

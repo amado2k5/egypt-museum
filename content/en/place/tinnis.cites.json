@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.396","hash":"8b6b8855872342bb","status":"verified","terms":["Tinnis","Lake"],"missing":["Manzala"],"hint":["Tinnis stood on an island"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n395"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.397","hash":"57fffbc9fb50f2c2","status":"verified","terms":["Nile"],"hint":["underground cisterns"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n396"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.397","hash":"814752fe720d10f6","status":"verified","terms":["1047","Persian","Khusraw","10,000"],"missing":["Nasir","1,000"],"hint":["10,000 shops","thousand vessels"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n396"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.397","hash":"bf858a14c51125b3","status":"verified","missing":["Byzantine"],"hint":["hundred cities"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n396"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.399","hash":"55c7c7d8cdbfe8da","status":"verified","terms":["Saladin","1192","1227","Kamil"],"hint":["1192","1227"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n398"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.399","hash":"d7fd2ae8fbef49ef","status":"verified","hint":["exposed to raids"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n398"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.147","hash":"8b6b8855872342bb","status":"verified","terms":["Tinnis","Lake","Manzala"],"hint":["Tenees"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n146"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.211","hash":"ceb755de7b8d5037","status":"verified","missing":["Maqrizi","Muslims"],"hint":["one hundred years before"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.213","hash":"70191b9f1be9d1d7","status":"verified","hint":["badanah","neither cutting nor stitching"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.213","hash":"eaec6e58db79ae0d","status":"verified","hint":["badanah","two ugiyahs"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

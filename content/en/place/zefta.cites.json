@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"0ceea40891dfa7b4","status":"verified","terms":["1903","Delta"],"hint":["50 sluices","1903"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.90","hash":"021fd6036b9b5d01","status":"verified","missing":["Protests","Zefta"],"hint":["violent clashes with the police"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.90","hash":"a5457881fb76d377","status":"verified","terms":["1921","British","Zaghloul"],"missing":["Saad"],"hint":["Zaghlul was deported","Seychelles"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.91","hash":"021fd6036b9b5d01","status":"verified","missing":["Protests","Zefta"],"hint":["Zifta"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.223","hash":"d4eb5f6b45c873bc","status":"verified","terms":["826","Abd","Allah","Tahir"],"missing":["Zefta"],"hint":["causeway","826"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/uk-command-paper-egypt-no-1-1902","loc":"p.58","hash":"2677ca5c886c00d3","status":"verified","terms":["Damietta","Nile","Mit","Ghamr"],"missing":["Zefta"],"hint":["Zifta","exactly opposite"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.106729/106729.pdf"},
+{"s":"source/wikidata","loc":"Q733934","hash":"5d0acc0d37cbd773","status":"unverifiable-by-index"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.256","hash":"3e34ec607f675997","status":"verified","missing":["Zefta"],"hint":["Zifta","every village"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n255"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.256","hash":"540598a859280542","status":"verified","terms":["1878"],"hint":["1878"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n255"}
+]}
