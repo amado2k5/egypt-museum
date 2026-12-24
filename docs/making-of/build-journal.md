@@ -396,5 +396,8 @@ The review also found that a page did not show who had changed a text after its 
 account now names the model that wrote it, the day, and any model that changed it later. Claude Fable 5.2 wrote
 these chapters; Claude Opus 5.6, which took over the work on 24 December, made the repairs.
 
+After the repairs everything was run again: the 17 checks pass on the full build (45,896 pages), 458 of 459 tests pass
+(1 is skipped, because it needs a local Neo4j), and the browser check finds no problem on 52 pages at 13 sizes.
+
 **Not done in this set.** Chapters 13 to 30. The accounts have no pictures of their own yet. A chapter page
 does not yet list the stories that belong to it.
