@@ -244,3 +244,24 @@ export async function lookup(q, index, load, opts = {}) {
   }
   return { hits: [...hits.values()].sort(order), loose: [...loose.values()].sort(order), more };
 }
+
+/** The lists of the world whose numbers the museum's records carry, as a visitor may write them. */
+export const ID_LISTS = ['pleiades', 'geonames', 'viaf'];
+
+/**
+ * The keys of a query that is an identifier: "Q1523", "pleiades 736963", the web address of an entry, or a bare
+ * number of five digits or more, which can belong to each of the lists. Any other query gives nothing.
+ */
+export function idKeys(query) {
+  const q = query.trim().toLowerCase();
+  const item = /^(?:https?:\/\/(?:www\.)?wikidata\.org\/(?:wiki|entity)\/)?(q[1-9]\d*)$/.exec(q);
+  if (item) return [item[1]];
+  const bare = /^\d{5,}$/.test(q);
+  if (bare) return ID_LISTS.map((l) => `${l}/${q}`);
+  const list = ID_LISTS.find((l) => q.includes(l));
+  const number = list && /^(?:https?:\/\/)?[a-z.]*(?:\/places|\/viaf)?[\s:/]*(\d+)(?:\/[a-z0-9-]*)*(?:\.html)?$/.exec(q);
+  return number ? [`${list}/${number[1]}`] : [];
+}
+
+/** The file of an identifier: one for each pair of last digits. */
+export const idUrl = (key) => `/search/id/${key.replace(/\D/g, '').padStart(2, '0').slice(-2)}.json`;

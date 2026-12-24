@@ -8,7 +8,7 @@ import { nameGroups, namesOf } from '../../site/lib/search.ts';
 import { museumNumber } from '../../site/templates/parts.ts';
 import type { R } from '../../site/lib/store.ts';
 import { loadStories, storyRecord } from '../../site/lib/story.ts';
-import { cut, lookup, type Index, type IndexFile } from '../../site/scripts/search-keys.js';
+import { cut, ID_LISTS, idUrl, lookup, type Index, type IndexFile } from '../../site/scripts/search-keys.js';
 import { passageUrl, textLookup, wordsOf, type Passage, type PassageFile, type TextIndex, type WordFile } from '../../site/scripts/search-text.js';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
@@ -103,6 +103,13 @@ export async function searchProblems(): Promise<Problem[]> {
     records++;
     const url = `/${r.id}/`;
     const number = museumNumber(r);
+    // The numbers of other lists: each must lead back to the record.
+    for (const [list, id] of Object.entries(r.ext ?? {})) {
+      const key = list === 'wikidata' ? String(id).toLowerCase() : ID_LISTS.includes(list) ? `${list}/${id}` : '';
+      if (!key) continue;
+      const held = (load(idUrl(key).slice(1)) as unknown as Record<string, string[][]> | null)?.[key];
+      if (!held?.some((h) => h[0] === url)) problems.push({ file, ...(line ? { line } : {}), message: `${r.id} is not found by its number "${key}"` });
+    }
     for (const name of namesOf(r)) {
       names++;
       const group = cls === 'object' && name !== number ? groups.get(cut(name).sq) : undefined;
@@ -153,5 +160,5 @@ export async function searchProblems(): Promise<Problem[]> {
   return problems;
 }
 
-export const searchCheck: Check = { name: 'search', about: 'every record is found by each of its names, in English, in Arabic and in the other spellings', run: searchProblems };
+export const searchCheck: Check = { name: 'search', about: 'every record is found by each of its names, in English, in Arabic and in the other spellings, and by its numbers in other lists', run: searchProblems };
 export const textCheck: Check = { name: 'texts', about: 'every passage of prose is found by its own words, and its address leads to its place on a page', run: textProblems };

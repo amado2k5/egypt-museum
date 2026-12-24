@@ -1,7 +1,7 @@
 // The search page. It looks a name up in the names index: small files that the build wrote, one for each
 // beginning of a key. Nothing is sent to a server but the requests for those files.
 // Design: docs/engineering/11-search.md. The page works without this script: it then shows the A–Z lists.
-import { lookup } from './search-keys.js';
+import { idKeys, idUrl, lookup } from './search-keys.js';
 import { passageUrl, snippet, textLookup } from './search-text.js';
 
 const box = document.getElementById('results');
@@ -38,7 +38,21 @@ function start() {
   async function find(q) {
     index ??= await getJson('/search/index.json');
     if (!index) return { q, hits: [], loose: [], more: false, failed: true };
-    return { q, ...(await lookup(q, index, getJson)) };
+    const [names, byId] = await Promise.all([lookup(q, index, getJson), findIds(q)]);
+    // A number that is an identifier leads to one record, or to very few: they stand before the names.
+    if (!byId.length) return { q, ...names };
+    const have = new Set(byId.map((h) => h.url));
+    return { q, ...names, short: false, hits: [...byId, ...names.hits.filter((h) => !have.has(h.url))], loose: names.loose ?? [] };
+  }
+
+  /** The records that carry an identifier of another list: a Wikidata, Pleiades, GeoNames or VIAF number. */
+  async function findIds(q) {
+    const out = [];
+    for (const key of idKeys(q)) {
+      const file = await getJson(idUrl(key));
+      for (const [url, label, hint] of file?.[key] ?? []) out.push({ url, label, name: label, hint });
+    }
+    return out;
   }
 
   /** The passages for a query: their numbers, and the text of the first ones. */

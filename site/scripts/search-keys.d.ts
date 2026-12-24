@@ -18,3 +18,6 @@ export const LOOSE_BELOW: number;
 export function idxUrl(key: string, split: { has(prefix: string): boolean }): string;
 export function skUrl(key: string, split: { has(prefix: string): boolean }): string;
 export function lookup(q: string, index: Index, load: (url: string) => Promise<IndexFile | null> | IndexFile | null, opts?: { loose?: boolean }): Promise<{ hits: Hit[]; loose: Hit[]; more: boolean; short?: boolean }>;
+export const ID_LISTS: string[];
+export function idKeys(query: string): string[];
+export function idUrl(key: string): string;

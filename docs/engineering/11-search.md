@@ -157,3 +157,15 @@ of its own rarest words. The passage must be among the first 20 results, its pag
 ## 8. Not built yet
 
 - Suggestions while typing in the header of other pages: the header field sends the visitor to `/search/`.
+
+## 8. Search by the number of another list
+
+A scholar often has a number and not a name. Two kinds of number work.
+
+- **The number that a museum gave to its object** ("61.263", "E 10776") is a name of the object in the names index (section 2).
+- **The number of a record in a list of the world**: Wikidata, Pleiades, GeoNames and VIAF. `emitIds` in `site/lib/search.ts` writes
+  `/search/id/<nn>.json`, one file for each pair of last digits. The search reads "Q1523", "pleiades 736963", the web
+  address of an entry, and a bare number of five digits or more, which is looked up in all of the lists (`idKeys` in
+  `search-keys.js`). The record stands before the names that the query finds.
+
+The check `search` looks up every such number of every record.

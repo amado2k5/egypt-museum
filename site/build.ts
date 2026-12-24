@@ -17,7 +17,7 @@ import { axisPages } from './templates/axes.ts';
 import { calendarPages } from './templates/calendar.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
-import { emitSearch, nameGroups } from './lib/search.ts';
+import { emitIds, emitSearch, nameGroups } from './lib/search.ts';
 import { emitTexts } from './lib/texts.ts';
 import { emitAtlas } from './lib/atlas.ts';
 import { atlasPage } from './templates/atlas.ts';
@@ -145,6 +145,7 @@ if (!only) {
   }
   const idx = emitSearch(store, out, groups);
   console.log(`search index: ${idx.names} names of ${idx.records} records in ${idx.files} files, ${idx.bytes} bytes; ${idx.groups} shared names of objects`);
+  console.log(`search by number: ${emitIds(store, out)} identifiers of Wikidata, Pleiades, GeoNames and VIAF`);
   const tx = emitTexts(store, out);
   console.log(`text index: ${tx.passages} passages of ${tx.pages} pages, ${tx.words} different words, in ${tx.files} files, ${tx.bytes} bytes`);
   lap('search index');

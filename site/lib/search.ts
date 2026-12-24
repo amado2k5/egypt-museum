@@ -1,7 +1,7 @@
 // The names index of the search page: small JSON files, one for each beginning of a key. The search script loads
 // only the files for what the visitor typed. Design: docs/engineering/11-search.md.
 import { createHash } from 'node:crypto';
-import { cut, fileOf, keysOf, shardOf, skeletonsOf } from '../scripts/search-keys.js';
+import { cut, fileOf, ID_LISTS, idUrl, keysOf, shardOf, skeletonsOf } from '../scripts/search-keys.js';
 import { keptBy, kindLabel, museumNumber, years } from '../templates/parts.ts';
 import { num } from './html.ts';
 import type { Out } from './out.ts';
@@ -180,6 +180,29 @@ function fileBody(store: Store, entries: Entry[], more: boolean): string {
     r: recs.map((r) => [r.url, r.label, hintOf(store, r), r.imp ?? 3]),
     n: names,
   });
+}
+
+/**
+ * Writes the index of identifiers: the Wikidata, Pleiades, GeoNames and VIAF numbers of the records. A scholar who has
+ * the number of a thing finds its page with it. Returns the count of the numbers.
+ */
+export function emitIds(store: Store, out: Out): number {
+  const files = new Map<string, Record<string, [string, string, string][]>>();
+  let n = 0;
+  for (const r of [...store.byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    if (!r.url || store.schema.classes[r.cls]?.page === false) continue;
+    const keys = [r.ext?.wikidata ? String(r.ext.wikidata).toLowerCase() : '', ...ID_LISTS.map((l) => (r.ext?.[l] ? `${l}/${r.ext[l]}` : ''))];
+    for (const key of keys) {
+      if (!key) continue;
+      const url = idUrl(key).slice(1);
+      let f = files.get(url);
+      if (!f) { f = {}; files.set(url, f); }
+      (f[key] ??= []).push([r.url, r.label, hintOf(store, r)]);
+      n++;
+    }
+  }
+  for (const [url, f] of files) out.write(url, JSON.stringify(f));
+  return n;
 }
 
 /**

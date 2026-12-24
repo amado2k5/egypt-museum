@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { nameGroups, namesOf, shards, COMMON_ABOVE, GROUP_ABOVE, SPLIT_ABOVE } from '../site/lib/search.ts';
 import { museumNumber } from '../site/templates/parts.ts';
 import type { R } from '../site/lib/store.ts';
-import { cut, fileOf, keysOf, lookup, norm, score, scoreLoose, shardOf, skeleton, skeletonsOf, type Index, type IndexFile } from '../site/scripts/search-keys.js';
+import { cut, fileOf, idKeys, idUrl, keysOf, lookup, norm, score, scoreLoose, shardOf, skeleton, skeletonsOf, type Index, type IndexFile } from '../site/scripts/search-keys.js';
 
 test('the plain form: no accents, no vowel marks, one form of alef, ya and ta marbuta', () => {
   assert.equal(norm('Al-Qāhirah'), 'al qahirah');
@@ -200,4 +200,16 @@ test('the address of a group whose name is not in plain Latin letters is a stabl
   const url = [...nameGroups(objects).values()][0].url;
   assert.match(url, /^\/collection\/named\/x-[0-9a-f]{12}\/$/);
   assert.equal([...nameGroups(objects).values()][0].url, url);
+});
+
+test('a number of Wikidata, Pleiades, GeoNames or VIAF is read from the forms that a visitor may paste', () => {
+  for (const q of ['Q1523', ' q1523 ', 'https://www.wikidata.org/wiki/Q1523', 'http://www.wikidata.org/entity/Q1523']) assert.deepEqual(idKeys(q), ['q1523'], q);
+  for (const q of ['pleiades 736963', 'Pleiades: 736963', 'https://pleiades.stoa.org/places/736963', 'https://pleiades.stoa.org/places/736963/']) assert.deepEqual(idKeys(q), ['pleiades/736963'], q);
+  assert.deepEqual(idKeys('https://www.geonames.org/358619/kafr-el-sheikh.html'), ['geonames/358619']);
+  assert.deepEqual(idKeys('http://viaf.org/viaf/89597697'), ['viaf/89597697']);
+  assert.deepEqual(idKeys('358619'), ['pleiades/358619', 'geonames/358619', 'viaf/358619']);
+  for (const q of ['Q', 'Queen Tiye', '1250', '1952-1970', 'pleiades', 'room 12345', 'geonames in Egypt 12']) assert.deepEqual(idKeys(q), [], q);
+  assert.equal(idUrl('q1523'), '/search/id/23.json');
+  assert.equal(idUrl('pleiades/736963'), '/search/id/63.json');
+  assert.equal(idUrl('q7'), '/search/id/07.json');
 });
