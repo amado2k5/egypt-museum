@@ -1,0 +1,26 @@
+{
+  "about": "The choice of the exhibit Film, sound and shapes, and the words that the museum wrote for it. `vessels`: one sentence for the still of each 3D scan, written from the still; it is the text that stands for the picture. `pieces`: each film and sound, with the ground of its rights and a description written from the frames or from the sound. tools/ingest/objects/petrie.ts and tools/ingest/film-sound.ts read this file.",
+  "vessels": {
+    "UC14996": "A vessel that is widest at the shoulder and narrows to a flat base, with a thick round rim and two knobs, one on each side.",
+    "UC15581": "A low, wide vessel with a round body, a small mouth with a broken rim, and two pierced handles like tubes, one on each side.",
+    "UC15585": "A low, wide vessel with a round body, a small mouth with part of its edge lost, and two pierced handles like tubes, one on each side.",
+    "UC15603": "A round vessel with a wide flat rim and two small pierced handles high on the body.",
+    "UC15604": "A vessel with a round shoulder, a wide rim with a rough edge, and two pierced handles that stand out from the body.",
+    "UC15606": "A vessel with an egg-shaped body and two small pierced handles. A piece of the flat rim is broken away at the front.",
+    "UC15607": "A vessel with an egg-shaped body, a wide mouth with a thin edge, and two small pierced handles near the top.",
+    "UC15626": "A vessel with an egg-shaped body, a wide flat rim and two pierced handles. The surface has many small pits.",
+    "UC15629": "A round vessel with a flat rim and two small pierced handles. The right side of the surface is worn and pitted.",
+    "UC15655": "A tall vessel with a wide mouth and a body that narrows a little to the base, with two pierced handles just below the rim.",
+    "UC15658": "A tall, narrow vessel that becomes thinner to the base, with a thick rim and two large pierced handles just below it.",
+    "UC15719": "A tall vessel like a barrel, with a wide mouth and a thick round rim. It has no handles.",
+    "UC4354": "A vessel with an egg-shaped body, a wide flat rim and two pierced handles near the top.",
+    "UC4356": "A tall vessel with an egg-shaped body, a flat rim and two pierced handles. Small marks stand on the front of the body.",
+    "UC4649": "A low, wide vessel with a flat round body and a wide flat rim. The handle on the right is pierced; the handle on the left is broken.",
+    "UC4978": "A tall vessel with an egg-shaped body and two pierced handles. The thin flat rim is broken in two places.",
+    "UC5408A": "A vessel with an egg-shaped body, a flat rim and two small pierced handles that stand out from the body.",
+    "UC5607": "A tall vessel with nearly straight sides, two pierced handles and a flat rim. A ring-shaped foot is seen below the body, with a gap that the scan did not reach.",
+    "UC6192": "A low vessel with a wide round body, a flat rim and two pierced handles that rise from the shoulder.",
+    "UC6226": "A vessel with an egg-shaped body, a flat rim and two pierced handles that stand out from the body."
+  },
+  "pieces": []
+}

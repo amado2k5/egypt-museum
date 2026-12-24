@@ -64,6 +64,8 @@ function jobs(): Job[] {
   for (const rec of allRecords(['media'])) {
     // A picture flagged `prophet-depiction` has no file and is never made.
     if (!rec.file || rec.file.fmt !== FORMAT || isHidden(rec)) continue;
+    // The still of a model or a film is made with the model or the film (tools/media/models.py, tools/media/av.ts).
+    if (rec.play) continue;
     if (!rec.lic || !licences[rec.lic]?.copy) continue;
     if (SETS_WANTED && !SETS_WANTED.has(String((rec.x as { set?: unknown } | undefined)?.set))) continue;
     const p = probe.get(rec.file.base);

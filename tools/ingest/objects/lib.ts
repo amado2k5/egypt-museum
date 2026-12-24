@@ -13,7 +13,7 @@ import { DATA, ROOT, WORK } from '../lib/paths.ts';
 import { Registry } from '../lib/registry.ts';
 import { NameIndex, reignNames, resolveFindspot, resolveRuler, type Findspot } from '../lib/resolve.ts';
 import { isSlug, slugify } from '../lib/slug.ts';
-import type { Fact, Rec, Rel } from '../lib/types.ts';
+import type { Fact, Rec, Rel, Src } from '../lib/types.ts';
 import { FORMAT } from '../../media/lib/format.ts';
 import { loadFailed, loadProbe, MIN_SIDE, type Probe } from '../../media/lib/probe.ts';
 import { widthsFor } from '../../media/lib/widths.ts';
@@ -67,7 +67,13 @@ export type ObjIn = {
   spot?: Findspot & { site?: string };
   highlight?: boolean;
   images?: ImageIn[];
+  /** Media records that the tool makes itself, such as a 3D model: each function gets the id of the object. */
+  ownMedia?: ((object: string) => Rec)[];
   moreFacts?: Fact[];
+  /** Further places where the source can be read. They follow the first source, so they never change a fact's `s`. */
+  moreSrc?: Src[];
+  /** The word of the source when it doubts the period: "possibly". It goes on the edge to the chapter. */
+  periodCert?: string;
   x?: Record<string, unknown>;
 };
 
@@ -309,7 +315,7 @@ export class ObjectRun {
       this.duplicates.push({ mine: id, wikidata: q!, duplicate: owner.id });
     }
 
-    const src = [{ id: def.source, loc: o.sid, url: o.url, ...(def.at ? { at: def.at } : {}) }];
+    const src: Src[] = [{ id: def.source, loc: o.sid, url: o.url, ...(def.at ? { at: def.at } : {}) }, ...(o.moreSrc ?? [])];
     const prov = { by: def.by, v: 1 };
     const flags = flagsFor({ name: o.name, title: o.title, medium: o.medium, desc: o.about });
     if (!flags.includes('prophet-depiction') && (o.subjects ?? []).some((t) => isProphetDepiction({ title: t }))) flags.push('prophet-depiction');
@@ -333,7 +339,7 @@ export class ObjectRun {
     const named = chaptersInText(periodText).slice(0, 3);
     if (named.length) {
       stats.period.byText++;
-      for (const c of named) rel.push(['in_period', c, { s: 0, by: 'text' }]);
+      for (const c of named) rel.push(['in_period', c, { s: 0, by: 'text', ...(o.periodCert ? { cert: o.periodCert } : {}) }]);
     } else {
       const byDyn = dynasties.length ? chapterForDynasty(dynasties[0]) : undefined;
       const y = midYear(span);
@@ -444,6 +450,12 @@ export class ObjectRun {
       stats.pictures.mediaRecords++;
       if (hidden) stats.pictures.flaggedNotShown++;
       else img.push(mid);
+    }
+    if (!hidden) for (const make of o.ownMedia ?? []) {
+      const m = make(id);
+      this.media.push(m);
+      stats.pictures.mediaRecords++;
+      img.push(m.id);
     }
     if (img.length) stats.pictures.objectsWithPicture++;
 

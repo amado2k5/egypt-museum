@@ -9,14 +9,15 @@
 
 Input (read only): the packages of Zenodo record 24487860 under $EGYPT_RAW/3d/zenodo-24487860/ (CC BY 4.0,
 ScanCivilization). Of each package it takes one MEASURED capture (role "Publish"), never the "Aesthetic"
-reconstruction. Where a package has two measured captures, it takes the one that the deposit marks as its first
-choice (the capture whose picture variant is "primary").
+reconstruction. Where a package has two measured captures, one that the makers did not repair comes first; of two
+that are alike in this, it takes the one that the deposit shows first (its picture variant is "primary").
 
 Output:
   $EGYPT_WORK/media/petrie/<accession>.glb          the smaller model: standard glTF 2.0, no extension, metres, Y up
   $EGYPT_WORK/media-work/petrie/<accession>.png     the still picture, 1920 by 1440, for tools/media/av.ts
   $EGYPT_WORK/media-work/petrie/<accession>.json    the numbers: triangles before and after, the distance between the
-                                                    two surfaces, the size; the ingest tool reads them
+                                                    two surfaces, the size, and the catalogue data of the package; the ingest
+                                                    tool (tools/ingest/objects/petrie.ts) reads them
 
 The distance is measured in both directions, from points of one surface to the nearest point of the other surface:
 400,000 points spread by area on each, and every vertex of the original. The number that the museum states is the
@@ -38,15 +39,19 @@ SIZE = (1920, 1440)
 STONE, INSIDE, GROUND = (0.80, 0.775, 0.735), (0.42, 0.30, 0.22), (0.105, 0.094, 0.078)
 
 
+UNTOUCHED = "Publication copy of one whole raw capture."
+
+
 def pick(obj):
-    """The measured capture to publish: the only one, or the one that the deposit shows first."""
-    measured = {f["capture"]: f for f in obj["files"] if f["role"] == "Publish"}
-    first = [f["capture"] for f in obj["files"] if f["role"] == "Aesthetic" and f.get("display_variant") == "primary"]
-    if len(measured) == 1:
-        return next(iter(measured.values()))
-    if len(first) == 1 and first[0] in measured:
-        return measured[first[0]]
-    raise SystemExit(f"{obj['accession']}: no rule says which of {sorted(measured)} to take")
+    """The measured capture to publish. A capture that the makers did not repair comes first ("Publication copy of
+    one whole raw capture"); then the one whose picture the deposit shows first; and never a choice without a rule."""
+    left = [f for f in obj["files"] if f["role"] == "Publish"]
+    shown = {f["capture"] for f in obj["files"] if f["role"] == "Aesthetic" and f.get("display_variant") == "primary"}
+    for rule in (lambda f: f["method"].startswith(UNTOUCHED), lambda f: f["capture"] in shown):
+        left = [f for f in left if rule(f)] or left
+    if len(left) != 1:
+        raise SystemExit(f"{obj['accession']}: no rule says which of {sorted(f['capture'] for f in left)} to take")
+    return left[0]
 
 
 def read_stl(data):
@@ -237,7 +242,7 @@ def main(wanted):
                 "original_sha256": take["sha256"], "original_triangles": len(f), "triangles": len(f2), "vertices": len(v2),
                 **{k: round(x, 4) for k, x in gap.items()},
                 "size_mm": [round(float(x), 1) for x in (v.max(0) - v.min(0))],
-                "bytes": len(glb), "sha256": hashlib.sha256(glb).hexdigest()}
+                "bytes": len(glb), "sha256": hashlib.sha256(glb).hexdigest(), "catalogue": obj["catalogue"]}
         with open(os.path.join(NOTES, f"{key}.json"), "w", encoding="utf8") as out:
             json.dump(note, out, indent=1)
             out.write("\n")
