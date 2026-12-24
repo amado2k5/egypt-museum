@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.265","hash":"269e12549bfa84ac","status":"verified","terms":["Qijmas","Ishaqi","Sultan","Qaitbay"],"missing":["Damascus"],"hint":["master of the horse"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n264"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.265","hash":"6b92024757222b49","status":"verified","terms":["Syria"],"hint":["buried in Syria","Abu Hureiba"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n264"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.265","hash":"9d2a8f6eb53b7048","status":"verified","terms":["1851","Sheikh","Hureiba"],"hint":["1851","interred"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n264"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.265","hash":"bde938c313a670a1","status":"verified","terms":["1481"],"missing":["1478","1479"],"hint":["1481"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n264"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.234","hash":"bde938c313a670a1","status":"verified","terms":["1478"],"missing":["1479","1481"],"hint":["Qijmas al-Ishaqi"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n233"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.236","hash":"269e12549bfa84ac","status":"verified","terms":["Qijmas","Sultan","Damascus"],"missing":["Ishaqi","Qaitbay"],"hint":["viceroy of Damascus"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n235"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.236","hash":"a69fac1a8a1f90d7","status":"verified","hint":["cramped nature","over a number of shops","bridge"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n235"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.237","hash":"491247663f19f222","status":"verified","terms":["Ivory"],"hint":["increasing cost of ivory","stained glass"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n236"}
+]}
