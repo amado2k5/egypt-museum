@@ -36,25 +36,27 @@ for (const m of records('media', 'commons-')) {
 }
 
 // The fingerprints of the pictures that share their size with another picture: only those can be two uploads of
-// one scan. A fingerprint is read from the smallest derivative and kept in a work file; where the derivatives
-// are not on the disk the pictures have none, and then no second copy is found.
-const printsFile = join(WORK, 'pictures', 'prints.json');
-const prints: Record<string, string> = existsSync(printsFile) ? JSON.parse(readFileSync(printsFile, 'utf8')) : {};
+// one scan. They are kept in the repository (`derived/picture-prints.json`), because the pictures themselves are not: a run
+// without them would find no second copy, say nothing, and show one picture twice on a page. A new fingerprint is read from the
+// smallest derivative in the work folder; when that file is not there, the run stops.
+const PRINTS = join(ROOT, 'derived', 'picture-prints.json');
+const known: Record<string, string> = existsSync(PRINTS) ? JSON.parse(readFileSync(PRINTS, 'utf8')) : {};
+const prints: Record<string, string> = {};
 const sizes = new Map<string, number>();
 for (const p of pictures) if (p.size) sizes.set(p.size, (sizes.get(p.size) ?? 0) + 1);
-let read = 0;
+const blind: string[] = [];
 for (const p of pictures) {
   if (!p.size || (sizes.get(p.size) ?? 0) < 2) continue;
   const file = smallest.get(p.id);
-  if (!prints[p.id] && file && existsSync(file)) {
-    prints[p.id] = printOf(await sharp(file).greyscale().resize(9, 8, { fit: 'fill' }).raw().toBuffer());
-    read++;
-  }
-  if (prints[p.id]) p.print = prints[p.id];
+  const print = known[p.id] ?? (file && existsSync(file) ? printOf(await sharp(file).greyscale().resize(9, 8, { fit: 'fill' }).raw().toBuffer()) : undefined);
+  if (print) p.print = prints[p.id] = print; else blind.push(p.id);
 }
-if (read && !DRY) {
-  mkdirSync(join(WORK, 'pictures'), { recursive: true });
-  writeFileSync(printsFile, JSON.stringify(Object.fromEntries(Object.entries(prints).sort()), null, 0) + '\n');
+if (blind.length) {
+  throw new Error(`${blind.length} pictures share their size with another picture and have no fingerprint, and their files are not in ${join(WORK, 'media')} `
+    + `(${blind.slice(0, 3).join(', ')} …). Set EGYPT_WORK to the folder that holds them, or run commons-media.ts first.`);
+}
+if (!DRY) {
+  writeFileSync(PRINTS, JSON.stringify(Object.fromEntries(Object.entries(prints).sort(([x], [y]) => (x < y ? -1 : 1))), null, 0).replaceAll('","', '",\n"') + '\n');
 }
 
 // The plates of the Description de l'Égypte, for the records that no other picture fits. Commons holds each plate as

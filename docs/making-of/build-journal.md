@@ -721,3 +721,17 @@ set closes most of their points; the rest are in work.
   names. Most were harmless, nine were not: Selim's killing of the Mamluks, the Persian sack of Alexandria, torture under an Umayyad governor, the dead of Port Said in 1956.
 - **A number that nobody had counted.** The text of pull request 32 said that 453 people had a new line on their page. 453 was a position in a file. The count from the records is
   181, and the text was corrected minutes later.
+
+## 24 December 2026 · Set 34 · The faces of Egypt
+
+- **154 pictures more, each looked at.** Sneferu, Qutuz, Ibn Khaldun, Maimonides, Huda Shaarawi, Umm Kulthum, Taha Hussein, Naguib Mahfouz and Mohamed Salah have a picture
+  now, or a coin or a page of their own hand. Of the 230 people of the first rank 212 have one, 15 have a written reason why not, and three are never shown.
+- **The dynasties show themselves.** 40 dynasties and states open with a thing of their own time: the stela of King Raneb, the blue tiles from under the pyramid of Djoser, a
+  mosque lamp, a coin of the republic.
+- **What was left out.** Three battle pictures with dead or drowning men, a photograph whose licence cannot be true, and a painting of a siege that would have stood for the battle
+  of Ain Jalut. That page has no picture, and the list says why.
+
+**What went wrong, and what it taught.**
+
+- **"Nothing found" and "I could not look".** The tool that keeps a picture from standing twice on a page compares fingerprints. In one run it did not have the files, found 18
+  copies in place of 144 and said nothing. The fingerprints are in the repository now, and the tool stops when one is missing.

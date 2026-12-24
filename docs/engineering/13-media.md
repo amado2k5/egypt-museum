@@ -862,10 +862,10 @@ that gives another record its only one. A page that still has none has no lead p
 - the second copy of a picture among the pictures of one record: a file with the same size and the same
   fingerprint as an earlier one (two uploads of one scan), and a cropped copy of a file that is there. The
   fingerprint is 64 bits, read from a grey copy of 9 by 8 pixels of the smallest derivative; the tool keeps the
-  fingerprints in `$EGYPT_WORK/pictures/prints.json`. Two uploads of one plate differ in 0 to 7 bits, two
+  fingerprints in `derived/picture-prints.json`. Two uploads of one plate differ in 0 to 7 bits, two
   different pictures of one size in 16 or more; the limit is 10 (`SAME_PRINT`). A first rule compared the
   descriptions, and called eight photographs of one street, with one caption and from one camera, copies of
-  each other. Where the derivatives are not on the disk no fingerprint is read and no second copy is found;
+  each other. When a picture has no fingerprint there and its derivative is not on the disk, the tool stops;
 - a link that a person looked at and refused, in `schema/picture-links.json`: a category also holds pictures
   that do not show the thing itself (the title page of an album, a view of the neighbouring temple). An entry
   names the record, the picture (`img`) and the reason; the picture stays in the museum and may belong to other records.
@@ -910,11 +910,11 @@ before. The record of the object says where it was found; the list says why the 
 ### The numbers of 24 December 2026
 
 <!-- links:start -->
-8,752 pictures of Commons and 24,569 records with an image statement, a category, a Wikidata entity or a picture given by hand. 1,004
-records get 2,108 picture links: 299 people, 288 monuments, 268 places, 46 subjects, 41 events, 34 gods, 11 objects, 10 groups, 4
-states, 3 works. 1,210 links come from the category, 420 from the image statement, 435 were given by hand and 43 are plates. 144
+8,752 pictures of Commons and 24,570 records with an image statement, a category, a Wikidata entity or a picture given by hand. 1,049
+records get 2,153 picture links: 299 people, 288 monuments, 268 places, 47 subjects, 44 states, 42 events, 34 gods, 11 objects, 10 groups,
+6 works. 1,210 links come from the category, 420 from the image statement, 480 were given by hand and 43 are plates. 144
 second copies were not linked, 3,065 pictures were beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and
-78 links are refused by the list.
+79 links are refused by the list.
 <!-- links:end -->
 
 Every one of the 111 links that the rules first gave for the five sets was looked at on a contact sheet, and so
