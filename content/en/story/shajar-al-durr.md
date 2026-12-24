@@ -86,7 +86,7 @@ His soldiers held her in the red tower of the citadel. She ground her jewels in 
 
 She was taken to Aybak's first wife, whose slave women beat her to death with wooden clogs. Her body lay in the ditch of the citadel for days before it was buried. {cite:suluk-maqrizi v.3 p.148 "الجواري بالقباقيب|قميص"}
 
-:: view Ibn Taghribirdi, 1409 to 1469
+:: view Ibn Taghribirdi, 1409 to 1470
 
 Aybak's son and his mother urged the soldiers to kill her. About two weeks later she was found dead and robbed outside the citadel. He does not say who did it. {cite:nujum-zahira v.7 p.378 "يحرضان|مقتولة"}
 
