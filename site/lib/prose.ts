@@ -1,7 +1,9 @@
 // Prose: Markdown with citation markers. A marker `{cite:<source-slug> <locator>}` becomes a numbered note that
 // points to the list of sources at the end of the page.
 import MarkdownIt from 'markdown-it';
+import { date } from './dates.ts';
 import { esc, raw, type Raw, markScripts } from './html.ts';
+import { t } from './strings.ts';
 import type { Src } from '../../tools/ingest/lib/types.ts';
 
 const md = new MarkdownIt({ html: false, linkify: false, typographer: false });
@@ -26,6 +28,9 @@ export class Notes {
       this.list.push(s);
       n = this.list.length;
       this.index.set(key, n);
+    } else if (s.url && !this.list[n - 1].url) {
+      // The same source named again, now with its address: the note takes the address.
+      this.list[n - 1] = { ...this.list[n - 1], url: s.url };
     }
     return n;
   }
@@ -46,10 +51,48 @@ function markText(escaped: string): string {
   return out + markScripts(escaped.slice(last));
 }
 
-function withCites(html: string, notes: Notes): string {
+/** The address of the scanned page of each checked citation: "source id|locator" to the address. */
+export type Leaves = Map<string, string>;
+
+/**
+ * Reads the result file of the citation checker (`<slug>.cites.json`, the text of it) and gives the address of
+ * the scanned page for each marker that the checker found on a page. A result with the offset 0 comes first: its
+ * address is the page that the marker names.
+ */
+export function leavesOf(stored: string | null): Leaves {
+  const out: Leaves = new Map();
+  if (!stored) return out;
+  const entries = (JSON.parse(stored) as { cites?: { s?: string; loc?: string; leaf?: string; offset?: number; status?: string }[] }).cites ?? [];
+  for (const e of [...entries].sort((a, b) => Math.abs(a.offset ?? 0) - Math.abs(b.offset ?? 0))) {
+    if (!e.s || !e.leaf || e.status !== 'verified') continue;
+    const key = `${e.s}|${e.loc ?? ''}`;
+    if (!out.has(key)) out.set(key, e.leaf);
+  }
+  return out;
+}
+
+/**
+ * A locator in words. The page of a book marker is the page of the scan, counted from 1, and not the printed
+ * number (lesson index-page-is-the-scan-leaf), so the words say so: "v.2 p.64" gives "volume 2, page 64 of the
+ * scan". Any other locator (an object number, a Wikidata id) is shown as it is.
+ */
+export function locWords(loc: string): string {
+  const m = /^(?:v\.(\S+))?\s*(?:p\.(\d+))?$/.exec(loc.trim());
+  if (!m || (!m[1] && !m[2])) return loc;
+  return [m[1] ? `volume ${m[1]}` : '', m[2] ? `page ${m[2]} of the scan` : ''].filter(Boolean).join(', ');
+}
+
+function withCites(html: string, notes: Notes, leaves?: Leaves): string {
   return html.replace(CITE, (_m, slug: string, loc?: string) => {
-    const locator = loc?.replace(/"[^"]*"/g, '').trim();
-    return notes.mark({ id: `source/${slug}`, ...(locator ? { loc: locator } : {}) }).s;
+    // The words in quotation marks are a hint for the citation checker, not a part of the locator. In prose the
+    // markers arrive after Markdown has escaped the text, so a quotation mark is `&quot;` there.
+    const locator = loc?.replace(/(?:"|&quot;).*?(?:"|&quot;)/g, '').trim();
+    const leaf = leaves?.get(`source/${slug}|${locator ?? ''}`)
+      ?? (slug === 'wikidata' && /^Q\d+$/.test(locator ?? '') ? `https://www.wikidata.org/wiki/${locator}` : undefined);
+    // Only a marker of prose is reworded: the locator of a record can be a printed page, and stays as it is.
+    // The text of an e-book has no pages: the note says so, because its address opens the book and not a passage.
+    const words = locator ? locWords(locator) : leaf?.startsWith('https://www.gutenberg.org/') ? t('rec.note.ebook') : '';
+    return notes.mark({ id: `source/${slug}`, ...(words ? { loc: words } : {}), ...(leaf ? { url: leaf } : {}) }).s;
   });
 }
 
@@ -57,13 +100,69 @@ function withCites(html: string, notes: Notes): string {
  * Markdown prose to HTML. The files of content/ use `##` for their first level of headings, because the title of
  * the page is the h1. `down` moves every heading that many levels down, for prose that sits under an h2 of the page.
  */
-export function prose(text: string, notes: Notes, down = 0): Raw {
+export function prose(text: string, notes: Notes, down = 0, leaves?: Leaves): Raw {
   let html = md.render(text);
   if (/<h1>/.test(html)) throw new Error('Prose must not hold a first-level heading (#); the page title is the h1.');
   if (down > 0) {
     html = html.replace(/<(\/?)h([1-6])>/g, (_m, slash: string, n: string) => `<${slash}h${Math.min(6, Number(n) + down)}>`);
   }
-  return raw(withCites(html, notes));
+  return raw(withCites(html, notes, leaves));
+}
+
+type Day = { y: number; m: number; d: number; p: 'day' };
+
+/** The front part of a prose file: who wrote the text and on which day, and who changed it later. */
+export type Written = { by: string; written: Day; revised?: { by: string; on: Day }[] };
+
+function dayOf(s: string | undefined): Day | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s ?? '');
+  return m ? { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]), p: 'day' } : null;
+}
+
+/**
+ * Splits a prose file into its front part and its text. The front part stands between two lines of `---` and
+ * holds `by:` (the writer; for a model, the name of the model) and `written:` (the day, as 2026-12-24). A prose
+ * file of a record must have both: the museum says on the page who wrote each text (kickoff prompt, section 4).
+ * When another model changes the text later, a line `revised:` names it with its day ("Claude Opus 5.6,
+ * 2026-12-24"); there can be more than one such line.
+ */
+export function splitFront(text: string, file: string): { front: Written; body: string } {
+  const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!m) throw new Error(`${file}: the prose needs a front part between two lines of --- with "by:" and "written:"`);
+  const fields = new Map<string, string>();
+  const revised: { by: string; on: Day }[] = [];
+  for (const line of m[1].split('\n')) {
+    const f = /^([a-z]+):\s*(.+?)\s*$/.exec(line);
+    if (!f) throw new Error(`${file}: the line "${line}" of the front part is not "name: value"`);
+    if (f[1] === 'revised') {
+      const r = /^(.+?),\s*(\d{4}-\d{2}-\d{2})$/.exec(f[2]);
+      const on = dayOf(r?.[2]);
+      if (!r || !on) throw new Error(`${file}: "revised:" needs a name and a day, such as "Claude Opus 5.6, 2026-12-24"`);
+      revised.push({ by: r[1], on });
+      continue;
+    }
+    fields.set(f[1], f[2]);
+  }
+  const by = fields.get('by');
+  const day = dayOf(fields.get('written'));
+  if (!by) throw new Error(`${file}: the front part does not say who wrote the text ("by:")`);
+  if (!day) throw new Error(`${file}: the front part needs "written:" with a day such as 2026-12-24`);
+  for (const k of fields.keys()) if (k !== 'by' && k !== 'written') throw new Error(`${file}: the front part has an unknown line "${k}:"`);
+  return { front: { by, written: day, ...(revised.length ? { revised } : {}) }, body: text.slice(m[0].length) };
+}
+
+/**
+ * The section "The account" of a page, from the text of a prose file of a record: the heading, the prose, and
+ * the line that says who wrote it and when. Every page that shows an account uses this function, so no page can
+ * show the front part as text or leave the line out.
+ */
+export function accountSection(text: string, file: string, notes: Notes, cites: string | null = null): Raw {
+  const { front, body } = splitFront(text, file);
+  const leaves = leavesOf(cites);
+  const who = [t('rec.written', front.by, date(front.written)),
+    ...(front.revised ?? []).map((r) => t('rec.revised', r.by, date(r.on))), t('rec.written.check')].join(' ');
+  const line = `<p class="written">${esc(who)} <a href="/about/method/">${esc(t('rec.written.how'))}</a>.</p>`;
+  return raw(`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${esc(t('rec.account'))}</h2>${prose(body, notes, 1, leaves).s}${line}</section>`);
 }
 
 /** Plain text with citation markers (a summary copied from islam.museum) to paragraphs. */
