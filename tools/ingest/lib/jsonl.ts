@@ -26,7 +26,7 @@ export function* readJsonl<T = unknown>(file: string): Generator<T> {
 
 // Keys of a record in the order they are written. Any other key follows in alphabetical order.
 const ORDER = ['id', 'kind', 'label', 'names', 'desc', 'start', 'end', 'geo', 'geop', 'rel', 'facts', 'ext', 'img',
-  'file', 'lic', 'credit', 'page', 'x', 'src', 'prov', 'own', 'imp', 'flags', 'aliases'];
+  'file', 'play', 'lic', 'credit', 'page', 'x', 'src', 'prov', 'own', 'imp', 'flags', 'aliases'];
 
 const LOOKALIKE: Record<string, string> = {
   '\u0391': 'A', '\u0392': 'B', '\u0395': 'E', '\u0396': 'Z', '\u0397': 'H', '\u0399': 'I', '\u039a': 'K',

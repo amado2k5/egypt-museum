@@ -27,6 +27,7 @@ import { atlasPage } from './templates/atlas.ts';
 import { signsIndex } from './templates/signs.ts';
 import { originsPages } from './templates/origins.ts';
 import { visitPages } from './templates/visit.ts';
+import { avPages } from './templates/av.ts';
 import { storyPages } from './templates/story.ts';
 import { connectionsPage } from './templates/connections.ts';
 import { gallery } from './lib/early.ts';
@@ -139,6 +140,7 @@ if (!only) {
   bump('page:from-here', originsPages(store, out));
   bump('page:story', storyPages(store, out));
   lap('stories');
+  bump('page:film-sound', avPages(store, out));
   bump('page:connections', connectionsPage(store, out));
   bump('page:about', aboutPages(store, out));
   notFoundPage(store, out);

@@ -69,14 +69,24 @@ export type Gallery = {
   groups: ChapterGroup[];
 };
 
-type Files = { strip: string[]; sets: EarlySet[]; chapters: Chapter[]; groups: ChapterGroup[] };
+/** What the look at the pairs of "Then and now" decided for a record: these two pictures, or no pair. */
+export type PairChoice = { then: string; now: string } | 'none';
+
+type Files = { strip: string[]; sets: EarlySet[]; chapters: Chapter[]; groups: ChapterGroup[]; pairs: Map<string, PairChoice> };
 let files: Files | undefined;
 function config(): Files {
   if (!files) {
     const read = (name: string) => JSON.parse(readFileSync(join(ROOT, 'schema', 'early-pictures', name), 'utf8'));
     const { strip, sets } = read('sets.json');
     const { chapters, groups } = read('chapters.json');
-    files = { strip, sets, chapters, groups };
+    const looked = read('pairs.json') as { pairs: { id: string; then: string; now: string }[]; none: { ids: string[] }[] };
+    const pairs = new Map<string, PairChoice>();
+    for (const { id, then, now } of looked.pairs) pairs.set(id, { then, now });
+    for (const { ids } of looked.none) for (const id of ids) {
+      if (pairs.has(id)) throw new Error(`schema/early-pictures/pairs.json names ${id} twice`);
+      pairs.set(id, 'none');
+    }
+    files = { strip, sets, chapters, groups, pairs };
   }
   return files;
 }
@@ -279,15 +289,25 @@ export const NOW_FROM = 1960;
 
 export type Pair = { then: EarlyPicture; now: R; nowWhen: string };
 
+/** The pairs that a person looked at (`schema/early-pictures/pairs.json`), by the id of the record. */
+export function pairChoices(): Map<string, PairChoice> {
+  return config().pairs;
+}
+
 /**
  * A plate and a photograph of our time of one monument, or undefined. The plate must be a view, for a plan beside
  * a photograph shows no change; the photograph must be a picture of the record itself that carries its date.
+ * A rule cannot see whether the two show the same thing: the look at the pairs chooses two pictures or refuses the
+ * pair, and a test asks for that look.
  */
-export function thenAndNow(store: Store, r: Pick<R, 'id' | 'img' | 'flags'>): Pair | undefined {
+export function thenAndNow(store: Store, r: Pick<R, 'id' | 'img' | 'flags'>, choices: Map<string, PairChoice> = config().pairs): Pair | undefined {
+  const choice = choices.get(r.id);
+  if (choice === 'none') return undefined;
   const g = gallery(store);
-  const then = (g.of.get(r.id) ?? []).find((p) => p.set.book && isView(p) && !veiled(p.r) && p.when);
+  const then = (g.of.get(r.id) ?? []).find((p) => p.set.book && isView(p) && !veiled(p.r) && p.when && (!choice || p.r.id === choice.then));
   if (!then) return undefined;
   for (const id of r.img ?? []) {
+    if (choice && id !== choice.now) continue;
     const m = store.byId.get(id);
     if (!m || m.cls !== 'media' || !showable(m) || veiled(m) || !['image', 'photograph'].includes(m.kind) || g.byId.has(id)) continue;
     const date = factOf(m, 'date');

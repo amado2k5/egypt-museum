@@ -13,3 +13,8 @@ museum took the strict reading and did not fetch the file.
 **How to apply.** Check `robots.txt` of the host that serves the file, not only of the main site. When it disallows
 robots, do not fetch; record what is missing, and put it on the list for the founder, who can download a file by
 hand.
+
+**It happened again in another way (24 December 2026).** The first request to the catalogue of the United States
+National Archives (`catalog.archives.gov`) and the request for its `robots.txt` went out in the same step. The file says
+`Disallow: /`. Two automated requests had been sent by then; no more followed. So: read `robots.txt` in a step of its own, read the answer, and
+only then ask for the first page.

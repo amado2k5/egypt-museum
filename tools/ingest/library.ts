@@ -33,7 +33,7 @@ const scans = lines.filter((s): s is Scan => !isDocScan(s));
 const docScans = lines.filter(isDocScan);
 
 // What an earlier run wrote: the id of each scan's book and the label of each cited volume.
-type XVol = { v: string; ia?: string; pg?: string; f?: string; n?: number };
+type XVol = { v: string; ia?: string; pg?: string; f?: string; n?: number; file?: string };
 type X = { ia?: string[]; vols?: XVol[]; indexed?: boolean; pages?: number; alt?: { ia?: string; f?: string }[]; im?: string[]; basis?: string };
 const prevLabel = new Map<string, string>();
 const prevId = new Map<string, string>();
@@ -162,6 +162,8 @@ function buildX(g: Group): X {
   const vols: XVol[] = g.vols.map(({ v, scan }) => ({
     v, ...(scan.ia ? { ia: scan.ia } : {}), ...(scan.pg ? { pg: scan.pg } : {}),
     ...(scan.indexed && scan.folder ? { f: scan.folder, n: scan.text_pages ?? 0 } : {}),
+    // One of several files of an item: the reader's address of a page names the file (docs/engineering/10, section 1).
+    ...(isPart(scan) && scan.ia && scan.pdf ? { file: scan.pdf.replace(/\.pdf$/i, '') } : {}),
   }));
   const ia = [...new Set(vols.map((v) => v.ia).filter((x): x is string => Boolean(x)))];
   const indexed = vols.some((v) => v.f !== undefined);

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"544184","hash":"6a44ea5e44fce45a","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544184","hash":"7f6edad01e2c9f5e","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.95","hash":"1d95560204e6b816","status":"verified","terms":["Amenemhat"],"hint":["Amenemhat III is absurd"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n94"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.96","hash":"272a4eca4fc38822","status":"verified","hint":["Medamud statue is the earliest","the eyes become deeply sunk and round"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n95"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.122","hash":"07196ae3400e0e5a","status":"verified","terms":["Amenemhat"],"hint":["much the same features"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n121"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.122","hash":"5dfc9715f3952233","status":"verified","hint":["tentative assumption"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n121"}
+]}

@@ -1,7 +1,7 @@
 // check:reviewed. The picture review list and the records agree, and every published picture was looked at.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { baseOfMediaId, reviewProblems } from '../tools/check/media-review.ts';
+import { baseOfMediaId, flagsOfNames, reviewProblems } from '../tools/check/media-review.ts';
 import { MediaReview } from '../tools/ingest/lib/media-review.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
 
@@ -37,6 +37,21 @@ test('a list that agrees with the records has no problem', () => {
   const m = [hidden('media/test-1'), media('media/test-2', { flags: ['human-remains'] }), media('media/test-3')];
   const objects = new Map([['object/test-5', object()]]);
   assert.deepEqual(messages(r, m, objects, ['test/2-400.avif', 'test/2-veil.avif', 'test/3-400.avif'], ['test/2-400.avif', 'test/3-400.avif']), []);
+});
+
+test('a word of remains or of a prophet in a title or a file name asks for the flag or for a decision', () => {
+  const file = (name: string) => [{ id: 'source/wikimedia-commons', loc: `File:${name}` }];
+  const names = ['Mummy of Katebet, British Museum.jpg', 'Mummy Masaherta Smith.JPG', 'Nazlet Khater Skeleton.jpg', 'Shoulder of a mummy with ba soul-MAHG 9171-P6130439.JPG'];
+  for (const n of names) assert.deepEqual(flagsOfNames(media('media/test-1', { src: file(n) }).rec).map((x) => x.flag), ['human-remains'], n);
+  assert.deepEqual(flagsOfNames(media('media/test-1', { src: file('Yaqub embraces Yusuf square.jpg') }).rec), [{ flag: 'prophet-depiction', name: 'Yaqub embraces Yusuf square' }]);
+  assert.deepEqual(flagsOfNames(media('media/test-1', { src: file('Mosque of Yusuf Agha al-Hin.jpg') }).rec), []);
+  const m = [media('media/test-1', { src: file(names[0]) }), media('media/test-2', { label: 'Mummy of a man' }), media('media/test-3', { label: 'Mummy of a man', flags: ['human-remains'] })];
+  const got = messages(list(), m, new Map(), []);
+  assert.equal(got.length, 2);
+  assert.match(got[0], /media\/test-1: the name "Mummy of Katebet, British Museum" asks for the flag human-remains/);
+  // A decision for the picture, or for the object that it shows, is enough.
+  const clear = list({ clear: [{ id: 'media/test-1', flag: 'human-remains', why: 'a closed coffin' }, { id: 'object/test-2', flag: 'human-remains', why: 'a drawing' }] });
+  assert.deepEqual(messages(clear, m, new Map([['object/test-2', object()]]), []), []);
 });
 
 test('an id of the list that is no record is reported', () => {

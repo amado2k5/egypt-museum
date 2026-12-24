@@ -79,7 +79,13 @@ export type ObjIn = {
   spot?: SpotIn;
   highlight?: boolean;
   images?: ImageIn[];
+  /** Media records that the tool makes itself, such as a 3D model: each function gets the id of the object. */
+  ownMedia?: ((object: string) => Rec)[];
   moreFacts?: Fact[];
+  /** Further places where the source can be read. They follow the first source, so they never change a fact's `s`. */
+  moreSrc?: Src[];
+  /** The word of the source when it doubts the period: "possibly". It goes on the edge to the chapter. */
+  periodCert?: string;
   x?: Record<string, unknown>;
 };
 
@@ -512,10 +518,11 @@ export class ObjectRun {
     aliases.delete(id);
     stats.wikidata.aliases += aliases.size;
 
-    const src: Src[] = [{ id: def.source, loc: o.sid, url: o.url, ...(def.at ? { at: def.at } : {}) }];
+    const src: Src[] = [{ id: def.source, loc: o.sid, url: o.url, ...(def.at ? { at: def.at } : {}) }, ...(o.moreSrc ?? [])];
     // The names under which the object stood before stay with it, with their source: a visitor who knows the
     // "Metternich Stela" does not know the title of the museum, "Magical Stela (Cippus of Horus)".
-    const names = namesOfTwin(label, replaced[0], before);
+    // Their source stands after the further places of `moreSrc`.
+    const names = namesOfTwin(label, replaced[0], before).map((n) => ({ ...n, s: src.length }));
     if (names.length) src.push((replaced[0]?.src ?? before?.src.find((x) => x.id === 'source/wikidata'))!);
     const prov = { by: def.by, v: 1 };
 
@@ -590,7 +597,7 @@ export class ObjectRun {
     named = named.slice(0, 3);
     if (named.length) {
       stats.period.byText++;
-      for (const c of named) rel.push(['in_period', c, { s: 0, by: 'text' }]);
+      for (const c of named) rel.push(['in_period', c, { s: 0, by: 'text', ...(o.periodCert ? { cert: o.periodCert } : {}) }]);
     } else {
       let byDyn = dynasties.length ? chapterForDynasty(dynasties[0]) : undefined;
       if (byDyn && years && !chapterNear(byDyn.id, years[0], years[1])) { stats.period.dynastyAgainstDate++; byDyn = undefined; }
@@ -713,6 +720,13 @@ export class ObjectRun {
         img.push(mid);
         if (mflags.includes('human-remains')) stats.pictures.veiled++;
       }
+    }
+    // The tool's own media, such as a 3D model. The figure of a prophet is not shown as a shape either.
+    if (!flags.includes('prophet-depiction')) for (const make of o.ownMedia ?? []) {
+      const m = make(id);
+      this.media.push(m);
+      stats.pictures.mediaRecords++;
+      img.push(m.id);
     }
     if (img.length) stats.pictures.objectsWithPicture++;
 

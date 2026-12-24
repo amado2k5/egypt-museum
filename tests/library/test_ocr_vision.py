@@ -83,5 +83,43 @@ class Order(unittest.TestCase):
         self.assertEqual(v.columns_order(boxes), 'a\nb\nc')
 
 
+class ReadingOrder(unittest.TestCase):
+    def test_the_short_last_lines_of_one_column_stay_in_their_paragraphs(self):
+        # Ten paragraphs of an Arabic page: a full line, then a short one that ends the sentence at the right side.
+        boxes, want = [], []
+        for i in range(10):
+            boxes += [box(f'short{i}', 0.6, 0.90 - i * 0.08, 0.3), box(f'full{i}', 0.1, 0.94 - i * 0.08, 0.8)]
+            want += [f'full{i}', f'short{i}']
+        self.assertEqual(v.reading_order(boxes, True).split('\n'), want)
+
+    def two_columns(self):
+        left = [box(f'l{i}', 0.05, 0.9 - i * 0.05, 0.4) for i in range(8)]
+        right = [box(f'r{i}', 0.55, 0.9 - i * 0.05, 0.4) for i in range(8)]
+        head, foot = box('head', 0.1, 0.97, 0.8), box('foot', 0.1, 0.02, 0.8)
+        return left, right, [foot] + right + left + [head]
+
+    def test_two_columns_in_the_direction_of_the_script(self):
+        left, right, boxes = self.two_columns()
+        names = lambda bs: [b[0] for b in bs]   # noqa: E731
+        self.assertEqual(v.reading_order(boxes, False).split('\n'), ['head'] + names(left) + names(right) + ['foot'])
+        self.assertEqual(v.reading_order(boxes, True).split('\n'), ['head'] + names(right) + names(left) + ['foot'])
+
+    def test_a_line_across_the_page_divides_it(self):
+        above = [box(f'{c}{i}', x, 0.9 - i * 0.05, 0.4) for c, x in (('a', 0.05), ('b', 0.55)) for i in range(4)]
+        below = [box(f'{c}{i}', x, 0.5 - i * 0.05, 0.4) for c, x in (('c', 0.05), ('d', 0.55)) for i in range(4)]
+        order = v.reading_order(below + [box('across', 0.05, 0.6, 0.9)] + above, False).split('\n')
+        self.assertEqual(order, [f'{c}{i}' for c in 'ab' for i in range(4)] + ['across'] + [f'{c}{i}' for c in 'cd' for i in range(4)])
+
+    def test_the_pieces_of_one_line_follow_the_script(self):
+        boxes = [box('one', 0.1, 0.5, 0.2), box('two', 0.4, 0.5, 0.2), box('next', 0.1, 0.4, 0.8)]
+        self.assertEqual(v.reading_order(boxes, False), 'one\ntwo\nnext')
+        self.assertEqual(v.reading_order(boxes, True), 'two\none\nnext')
+
+    def test_no_line_is_lost(self):
+        _, _, boxes = self.two_columns()
+        self.assertEqual(sorted(v.reading_order(boxes, True).split('\n')), sorted(b[0] for b in boxes))
+        self.assertEqual(v.reading_order([], True), '')
+
+
 if __name__ == '__main__':
     unittest.main()

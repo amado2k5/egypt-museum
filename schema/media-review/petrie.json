@@ -1,0 +1,9 @@
+{
+  "about": "Pictures of the 3D scans of stone vessels in the Petrie Museum. The museum drew them from the measured surfaces, so they show the shape and no colour.",
+  "looked": [
+    {"set": "petrie", "pictures": 20, "how": "every picture on one contact sheet, 320 px a picture; each one shows a vessel and nothing else", "at": "2026-12-24"}
+  ],
+  "flag": [],
+  "clear": [],
+  "drop": []
+}

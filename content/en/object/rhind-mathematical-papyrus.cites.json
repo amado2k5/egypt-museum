@@ -1,7 +1,6 @@
 {"v":1,"cites":[
 {"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.172","hash":"2823660edaac4709","status":"verified","terms":["Ahmes","Hyksos"],"missing":["33"],"hint":["Aahmes","33rd year","from an ancient copy"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n171"},
 {"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.172","hash":"ec36150e29ff6c47","status":"verified","terms":["Rhind","Luxor","1858"],"hint":["purchased by him at Luxor in 1858"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n171"},
-{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.407","hash":"1d75faabc63a044e","status":"verified","hint":["deducted a ninth","circle"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n406"},
 {"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.407","hash":"7cf458b666b604db","status":"verified","hint":["deviate from the correct result"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n406"},
 {"s":"source/petrie-ancient-egypt","loc":"v.7 p.130","hash":"1e0bf6e6dbbd20ff","status":"verified","hint":["grain required to fill a granary"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n129"},
 {"s":"source/petrie-ancient-egypt","loc":"v.7 p.130","hash":"b4df7579735d445a","status":"verified","missing":["Sloley"],"hint":["With the exception of the so-called Rhind Papyrus","very little to work upon"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n129"},

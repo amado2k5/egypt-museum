@@ -35,7 +35,8 @@ import type { Rec } from './lib/types.ts';
 export const LEADS = 'wikidata-leads';
 export const SETS: string[] = [
   'bonfils', 'david-roberts-egypt', 'egyptian-revolution-1919', 'egyptian-revolution-1952', 'elephantine-papyri', 'frith-egypt',
-  'lepsius-denkmaeler', 'prisse-d-avesnes',
+  'history-of-cairo', 'islamic-architecture-cairo', 'lepsius-denkmaeler', 'prisse-d-avesnes',
+  LEADS,
 ];
 /**
  * Sets of the harvest that are not in the museum: nobody has looked at every one of their pictures yet.
@@ -43,8 +44,7 @@ export const SETS: string[] = [
  * The set `description-de-l-egypte` is not here: it has a tool of its own, `tools/ingest/description-plates.ts`.
  */
 export const WAITING: string[] = [
-  'egyptian-revolution-2011', 'history-of-cairo', 'islamic-architecture-cairo', 'october-war-1973',
-  'suez-crisis',
+  'egyptian-revolution-2011', 'october-war-1973', 'suez-crisis',
 ];
 
 /** A JSON file of the repository whose problems stop the tool. */
