@@ -213,3 +213,14 @@ export function withoutBareRepeats<T extends OfficeDates & { office: string; of?
     return true;
   });
 }
+
+const OTHER_ROLE = /\b(?:queen consort|great royal wife|architect|treasurer|vizier|nomarch|eunuch|prince(?:ss)?|(?:son|daughter|mother) of|high priest of Min)\b/i;
+const HUSBAND = /\b(?:wife|consort)\b\)?,? of\b.*|\b(?:son|daughter|mother|father-in-law) of\b.*/i;
+const RULED = /\b(?:king|ruler|ruled|regnant|sovereign|monarch|pharaoh)\b/i;
+/**
+ * True when the source describes a person as somebody else than a king: "Egyptian architect" (Senenmut), "Queen consort
+ * of Egypt" (Ahhotep I), "Great Royal Wife of the Egyptian pharaoh Amenhotep III" (Tiye). The source gives some of them
+ * the office of a pharaoh, with no year. The office is then left out: a year would be evidence, and the bare word is none.
+ */
+export const describedAsNoKing = (desc: string | undefined): boolean =>
+  desc !== undefined && OTHER_ROLE.test(desc) && !RULED.test(desc.replace(HUSBAND, ''));

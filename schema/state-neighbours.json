@@ -1,0 +1,30 @@
+{
+ "about": "The states of the records that never held Egypt: its neighbours, its allies and its opponents. /time/states/ lists the states that ruled Egypt; these have a list of their own, /time/states/neighbours/. A state that held only a part of Egypt, or held it for a short time, is not here. Chosen by hand (decision D264); the labels are those of the records, and tests/states-page.test.ts reads them back.",
+ "neighbours": [
+  ["state/alodia", "Alodia"],
+  ["state/ancient-greece", "Ancient Greece"],
+  ["state/anglo-egyptian-sudan", "Anglo-Egyptian Sudan"],
+  ["state/babylonia", "Babylonia"],
+  ["state/golden-horde", "The Jochid state of the Dasht (Golden Horde)"],
+  ["state/hamdanid-dynasty", "Hamdanid dynasty"],
+  ["state/hatti", "Hatti"],
+  ["state/ilkhanate", "Ilkhanate"],
+  ["state/jarrahids", "Jarrahids"],
+  ["state/keira-dynasty", "Keira dynasty"],
+  ["state/kingdom-of-cyprus", "Kingdom of Cyprus"],
+  ["state/kingdom-of-jerusalem", "Kingdom of Jerusalem"],
+  ["state/kingdom-of-makuria", "Kingdom of Makuria"],
+  ["state/kingdom-of-sicily", "Kingdom of Sicily"],
+  ["state/mitanni", "Mitanni"],
+  ["state/mongol-empire", "Mongol Empire"],
+  ["state/neo-babylonian-empire", "Neo-Babylonian Empire"],
+  ["state/nobatia", "Nobatia"],
+  ["state/phoenicia", "Phoenicia"],
+  ["state/principality-of-antioch", "Principality of Antioch"],
+  ["state/qarmatian-state-of-bahrayn", "Qarmatian state of Bahrayn"],
+  ["state/seleucid-empire", "Seleucid Empire"],
+  ["state/seljuk-empire", "Seljuk Empire"],
+  ["state/timurid-empire", "Timurid Empire"],
+  ["state/zirid-dynasty", "Zirid Dynasty"]
+ ]
+}

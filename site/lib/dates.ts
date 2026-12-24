@@ -162,12 +162,20 @@ export function commonEraYears(ah: number): { y: number; text: string } {
   return { y: more ? a : a + 1, text: `${a}–${a + 1}${a + 1 < 1000 ? ' CE' : ''}` };
 }
 
-/** The Hijri year or the two Hijri years that a year of the common era falls in: "358–359". Null before 622. */
-export function hijriYears(y: number): string | null {
+/**
+ * The Hijri year or the two Hijri years that a year of the common era falls in: "358–359". Null before 622. With a month,
+ * or a month and a day, it is the year of that time. The calendar here is computed, and the moon was seen a day earlier
+ * or later; and a source may count an old day by the Julian or by the Gregorian calendar, up to ten days apart. So a day
+ * near the new year keeps both years.
+ */
+export function hijriYears(y: number, m?: number, day?: number): string | null {
   if (y < 622) return null;
   const jd = y < 1583 ? julianDayOfJulianDate : julianDayOfGregorianDate;
-  const a = hijriYearOfJulianDay(jd(y, 1, 1));
-  const b = hijriYearOfJulianDay(jd(y, 12, 31));
+  const doubt = m ? (y < 1583 ? 10 : 1) : 0;
+  const first = jd(y, m ?? 1, day ?? 1) - doubt;
+  const last = (m && day ? jd(y, m, day) : m && m < 12 ? jd(y, m + 1, 1) - 1 : jd(y, 12, 31)) + doubt;
+  const a = hijriYearOfJulianDay(first);
+  const b = hijriYearOfJulianDay(last);
   if (b < 1) return null;
   return a === b || a < 1 ? String(b) : `${a}–${b}`;
 }

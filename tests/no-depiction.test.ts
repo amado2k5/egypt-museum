@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { imMarks, labelProblems, listedMark, loadMarks, neverShown, wdMarks, type Marks } from '../tools/ingest/lib/no-depiction.ts';
-import { flagProblems, listedProblems } from '../tools/check/records.ts';
+import { flagProblems, listedProblems, unflaggedProphet } from '../tools/check/records.ts';
 import { licenceProblems } from '../tools/check/media.ts';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -57,6 +57,14 @@ test('a statement of Wikidata gives the flag, with or without qualifiers', () =>
   // The same value under another property says something else.
   assert.deepEqual(wdMarks({ c: { P138: ['Q188711'], P106: ['Q82955'] } }, MARKS), []);
   assert.deepEqual(wdMarks({ c: {} }, MARKS), []);
+});
+
+test('a statement that the museum leaves out of its lists still forbids a picture', () => {
+  const rows = [['Q900', 'A prophet', 'P106', 'Q168827', 'no occupation in a list'], ['Q901', 'A writer', 'P106', 'Q36180', 'another reason']];
+  assert.deepEqual(wdMarks({ q: 'Q900', c: { P106: [] } }, MARKS, rows), ['Wikidata P106 Q168827 (prophet of Islam)']);
+  assert.deepEqual(wdMarks({ q: 'Q901', c: {} }, MARKS, rows), []);
+  // The two rows of the real table for which this was written.
+  assert.ok(wdMarks({ q: 'Q563644', c: {} }, MARKS).length && wdMarks({ q: 'Q2513598', c: {} }, MARKS).length);
 });
 
 test('the hand list finds a record by its id or by its Wikidata id', () => {
@@ -129,4 +137,16 @@ test('the check licences reports a person who is never shown and has a picture',
   assert.deepEqual(messages(['no-depiction'], ['media/commons-1']), ['person/a: is flagged no-depiction (a person who is never shown) and has a picture in img']);
   assert.deepEqual(messages(['no-depiction'], []), []);
   assert.deepEqual(messages(['contested'], ['media/commons-1']), []);
+});
+
+test('a person who is described as a prophet or a Companion and lost the flag is found; a priest of Amun is not', () => {
+  const p = (label: string, desc: string, flags?: string[]) => unflaggedProphet({ id: 'person/x', label, desc, flags });
+  assert.match(p('Joseph in Islam', 'Prophet and son of Jacob in Islam')!, /does not carry the flag/);
+  assert.match(p('A name', 'Companion of the Prophet')!, /does not carry the flag/);
+  assert.match(p('A name', 'Biblical figure')!, /does not carry the flag/);
+  assert.equal(p('Joseph in Islam', 'Prophet and son of Jacob in Islam', ['no-depiction']), undefined);
+  assert.equal(p('Anen', 'Ancient Egyptian priest, Second Prophet of Amun'), undefined);
+  assert.equal(p('Mentuemhat', 'Ancient Egyptian prophet'), undefined);
+  assert.equal(p('Zeno the Prophet', 'Egyptian monk and a Desert Father'), undefined);
+  assert.equal(p('Alaa Hamed', "Preacher known for courses on the Prophet's biography"), undefined);
 });

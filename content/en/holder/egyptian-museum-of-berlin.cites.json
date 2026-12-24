@@ -1,0 +1,15 @@
+{"v":1,"cites":[
+{"s":"source/ap-nefertiti-2011","loc":"","hash":"1536cf1a8f26c18d","status":"unverifiable-by-index"},
+{"s":"source/ap-nefertiti-2011","loc":"","hash":"4cf7088f807899b7","status":"unverifiable-by-index"},
+{"s":"source/ap-nefertiti-2011","loc":"","hash":"a76f5ad9286fce21","status":"unverifiable-by-index"},
+{"s":"source/ap-nefertiti-2011","loc":"","hash":"b20b3c28a2c24fe0","status":"unverifiable-by-index"},
+{"s":"source/lepsius-letters-from-egypt-ethiopia-and-the-peninsula-of-sinai","loc":"","hash":"9c4b0521d3aa083a","status":"verified","terms":["Giza"],"missing":["Muhammad","Ali"],"hint":["three sepulchral chambers","presented from the Viceroy"],"leaf":"https://www.gutenberg.org/ebooks/78968"},
+{"s":"source/smb-egyptian-museum-berlin","loc":"","hash":"1219bf6021f2f3a2","status":"unverifiable-by-index"},
+{"s":"source/smb-egyptian-museum-berlin","loc":"","hash":"1536cf1a8f26c18d","status":"unverifiable-by-index"},
+{"s":"source/smb-egyptian-museum-berlin","loc":"","hash":"55134fd302fdfa70","status":"unverifiable-by-index"},
+{"s":"source/smb-egyptian-museum-berlin","loc":"","hash":"7bedf6ddb1fb1e87","status":"unverifiable-by-index"},
+{"s":"source/smb-egyptian-museum-berlin","loc":"","hash":"e312a2a730a4547e","status":"unverifiable-by-index"},
+{"s":"source/spk-nefertiti-2011","loc":"","hash":"86ebb8e6f309a64f","status":"unverifiable-by-index"},
+{"s":"source/spk-nefertiti-2011","loc":"","hash":"a9639c0393c22953","status":"unverifiable-by-index"},
+{"s":"source/spk-nefertiti-2011","loc":"","hash":"ae3876a3d0caef73","status":"unverifiable-by-index"}
+]}

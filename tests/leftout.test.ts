@@ -24,6 +24,7 @@ const rules = (over: Partial<KeepRules> = {}): KeepRules => ({
   },
   out: new Map(),
   thin: new Set(['mosque']),
+  asked: new Set(),
   keep: new Set(),
   personDesc: /\bconvicted\b/i,
   personOccupation: /\bassassin\b/i,

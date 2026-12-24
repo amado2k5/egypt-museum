@@ -15,6 +15,11 @@ A point that is settled is deleted here, with the commit that settled it.
 4. **Companions who are not on islam.museum's list** and so get no honorific here either: Fatima the daughter of the Prophet, Qays ibn
    Sa'd, Maslama ibn Mukhallad, Abdullah ibn al-Zubayr. Mu'awiya ibn Hudayj and Muhammad ibn Abi Bakr are disputed.
 5. **Four objects of ancient art with a nude figure** (met-547676, met-552336, met-553485, met-329899) are shown (D140).
+6. **The Egyptian Muslim Brotherhood.** The rule of islam.museum blocks only its Lebanese and Sudanese chapters, and on 23 December 2026
+   the founder said: keep the rule as it stands. But the US Treasury has had the Egyptian movement on its list since 13 January 2026
+   (OFAC, recent actions of that day), and islam.museum's document says that no list has it. The museum names the movement neutrally in five chapters
+   and one account, says that Egypt's government declared it a terrorist organisation, and links to none of its media. May this
+   stay? If not, the account goes and the texts say "a religious movement" (D321).
 
 ## 2. Texts that rest on one source, or on a weak one
 
@@ -32,6 +37,11 @@ A point that is settled is deleted here, with the commit that settled it.
 - **Al-Sallabi's history of the Ottomans** is used for single facts only. Its standing is not settled.
 - **Thin for want of sources**: Cyril VI, Musharrafa, Mahmoud Mokhtar, Abd al-Basit Abd al-Samad, El Alamein,
   the Manial Palace, Cairo Tower.
+- **Clubs and churches**: Al Ahly and Zamalek rest on one web page each; the Coptic Catholic Church and the Greek Orthodox Patriarchate on the
+  page of a Catholic aid agency, which its source record says. A magazine gives 1909 as the founding year of Al Ahly, the African
+  football association 1907.
+- **Web sources were first read by an agent that answers questions about a page**, not as a whole text. On 24 December 2026 every
+  sentence on a web source was put against its page a second time; the sentences that said more than the page were corrected.
 - **The news in "What nobody knows yet"** (2014 to 2026) was read by an agent on news pages. The grave of Alexander may
   change first.
 
@@ -55,6 +65,8 @@ The page gives one, or both, as the text says. Nothing here is an error that we 
 | Protectorate | 18 December 1914; the American country study has 3 November |
 | Dead of January 1977, 2011, 2012–13 | no final count; the text says who counted |
 | Nubians who lost their homes to the High Dam | about 50,000 moved to Kom Ombo; 70,000 to 120,000 in the Encyclopaedia of Islam |
+| Greeks in Egypt in 1907 | 62,978 by the census (Baedeker); a web page of a church aid agency has 192,000, more than all Europeans of that census, and is not followed |
+| Members of the Greek Orthodox church of Alexandria | 500,000 or 1.3 million |
 | End dates of several dynasties, Yarmouk, Kadesh, Megiddo, the Battle of the Masts | our books differ |
 
 ## 4. What the writers inferred
@@ -65,13 +77,17 @@ These sentences join two sources that no author of ours joined.
   Menkaure's. El-Mahmoudiyah is the 'Atf of Baedeker.
 - Resettlement by district: all 45 places of Markaz Nasr have the note on the move of the Nubians (D311).
 - "The Germans came no further" (El Alamein); "Egypt was the one that held" (the Sea Peoples).
+- The stela of Userhat (met-544776) is taken for the "part of a fine stela" of Naville's report, because name, temple and season agree.
+  The dolphin jug (met-544822) is not called the pot of Petrie's journal, which was "in dark red". "Two purchases, 77 years apart"
+  (met-547777) reads a double credit line. Amenhotep I (met-544453): the whole statue is guessed from another one, and the text says so.
+- The Kushite official (met-587760) "made to pass for a king" rests on a title that only Wikidata keeps; the text names it.
 - The golden Amun of New York is probably the one that Petrie saw in 1922. The hand on Tutankhamun's crown was probably a god's.
 
 ## 5. Left out on purpose
 
 - **For want of a source**: Studio Misr, al-Tahtawi, Latifa al-Zayyat, Yusuf Idris, the national anthem, the music congress of 1932, Salama
   Higazi, the operettas of Sayyid Darwish, the Reda troupe, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae, the
-  Nubians of Sudan, Egypt's request for the bust of Nefertiti, the unveiling of 1923, the killing of prisoners at Jaffa, the South Saqqara
+  Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the South Saqqara
   Stone, the Nag Hammadi library, the Blue Qur'an, the stele of Ankh-ef-en-Khonsu, the Wilbour plaque, Mary of Egypt, Yuhanna al-Armani,
   Nabawiyya Musa, Malak Hifni Nasif.
 - **For the reader's sake or a person's**: the circumstances of the deaths of Asmahan and Soad Hosny, the killing of Princess Fathia, the

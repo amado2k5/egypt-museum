@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"547687","hash":"18cc9dc029dfe56a","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"547687","hash":"65c4bc73bafc99cd","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"547687","hash":"82257bad6c2e3c33","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"547687","hash":"c95233f2fff46e39","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"547687","hash":"caa9c68a8c3f955e","status":"unverifiable-by-index"},
+{"s":"source/petrie-social-life-in-ancient-egypt-1923","loc":"p.167","hash":"c7b901aa47488e7d","status":"verified","hint":["diagonal stays behind"],"offset":0,"leaf":"https://archive.org/details/sociallifeinanci0000petr_v4n9/page/n166"},
+{"s":"source/wilkinson-manners-and-customs-of-the-ancient-egyptians-1878","loc":"v.1 p.461","hash":"3e09bd5b0440e2f0","status":"verified","terms":["Chairs"],"missing":["Kush","Sudan"],"hint":["ebony inlaid with ivory"],"offset":0,"leaf":"https://archive.org/details/mannerscustomsof01wilk_0/page/n460"}
+]}

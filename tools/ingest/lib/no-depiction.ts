@@ -7,6 +7,7 @@
 // The functions here are pure; `loadMarks` reads the schema file.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fixesFile } from './fixes.ts';
 import { ROOT } from './paths.ts';
 
 export const NO_DEPICTION = 'no-depiction';
@@ -66,11 +67,15 @@ function values(c: Record<string, unknown[]>, p: string): unknown[] {
   return (c[p] ?? []).map((x) => (x && typeof x === 'object' && !Array.isArray(x) && 'v' in (x as object) ? (x as { v: unknown }).v : x));
 }
 
-/** The statements of a Wikidata entity that give the flag, in words. Every rank counts: a doubt is for the flag. */
-export function wdMarks(e: { c: Record<string, unknown[]> }, marks: Marks): string[] {
+/**
+ * The statements of a Wikidata entity that give the flag, in words. Every rank counts: a doubt is for the flag. A statement
+ * that the museum does not print (schema/record-fixes.json, `leftOut`) counts too: "occupation: prophet of Islam" is no
+ * occupation in a list, and it still forbids a picture.
+ */
+export function wdMarks(e: { q?: string; c: Record<string, unknown[]> }, marks: Marks, leftOut: string[][] = fixesFile().leftOut): string[] {
   const out: string[] = [];
   for (const s of marks.wikidata) {
-    if (values(e.c, s.p).includes(s.v)) out.push(`Wikidata ${s.p} ${s.v} (${s.label})`);
+    if (values(e.c, s.p).includes(s.v) || leftOut.some((row) => row[0] === e.q && row[2] === s.p && row[3] === s.v)) out.push(`Wikidata ${s.p} ${s.v} (${s.label})`);
   }
   return out;
 }

@@ -20,12 +20,14 @@ export type FixFile = {
   words: string[][];
   /** Wikidata id, label, description of the source, description of the record, evidence. */
   descs: string[][];
-  /** Dates that the stored Wikidata does not have, or has wrong (then `leftOut` names the wrong one), from a book. */
-  dates: { wikidata: string; label: string; start?: DateV; end?: DateV; src: Src; says: string }[];
+  /** Dates that the stored Wikidata does not have, or has wrong (then `leftOut` names the wrong one), from a book; or the right date for a record of islam.museum (`im`). */
+  dates: { wikidata?: string; im?: string; label: string; start?: DateV; end?: DateV; src: Src; says: string }[];
   /** Relations that the stored Wikidata does not have, from a page of a book. `target` is a Wikidata id or a record. */
   rels: { wikidata: string; label: string; pred: string; target: string; targetLabel: string; src: Src; says: string }[];
-  /** Another year for a date of a record of islam.museum, from a page of a book: it stands in the note of the date. */
-  notes: { im: string; label: string; at: 'start' | 'end'; year: number; note: string; src: Src; says: string }[];
+  /** Names that the stored Wikidata does not have, from a page of a book or from another language of Wikidata: the owner of a numbered tomb. */
+  names: { wikidata: string; label: string; name: string; src: Src; says: string }[];
+  /** Another year (or, with `day`, another day of the same year) for a date of a record of islam.museum (`im`) or of Wikidata: it stands in the note of the date. */
+  notes: { im?: string; wikidata?: string; label: string; at: 'start' | 'end'; year: number; day?: string; note: string; src: Src; says: string }[];
   /** Id at islam.museum (or "*" for every record), words of the text there, words here, reason, and a source that goes with the words. */
   texts: string[][];
   /** Id at islam.museum, label there, Wikidata id, label there, evidence. */
@@ -56,6 +58,16 @@ const count = (text: string, re: RegExp): number => (text.match(re) ?? []).lengt
 
 /** True for a description that is written in Arabic letters: the English field of the source sometimes holds one. */
 export const isArabicText = (text: string): boolean => count(text, /\p{Script=Arabic}/gu) > count(text, /\p{Script=Latin}/gu);
+
+/**
+ * The first sentence of the other record's description, when it says more than the one that the record has: none at all, or
+ * a few words with no name of its own ("Temple", "Archaeological site in Egypt"). "An ancient place, cited: BAtlas …" says nothing.
+ */
+export function betterLine(own: string | undefined, other: string | undefined): string | undefined {
+  if (!other || /^An ancient place, cited/.test(other)) return undefined;
+  const line = other.replace(/\bpharoah/g, 'pharaoh').split(/(?<=[\p{L}\d]\.)\s+(?=\p{Lu})/u)[0]!.trim();
+  return (own ?? '').split(/\s+/).filter(Boolean).length <= 5 && line.split(/\s+/).length > 5 ? line : undefined;
+}
 
 /** A description that says only what kind of thing it is and on which continent: "building in Africa". */
 export const SAYS_ONLY_A_CONTINENT = /^[\p{L} -]{2,40} in (?:north |northern |north-?east(?:ern)? )?africa$/iu;

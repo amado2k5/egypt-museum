@@ -1,8 +1,9 @@
 {"v":1,"cites":[
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.272","hash":"754604c78020282b","status":"verified","terms":["1805","Muhammad","Ali"],"hint":["battery planted"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n271"},
-{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.272","hash":"8963d2ff4c211314","status":"verified","terms":["1857"],"hint":["1857"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n271"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.272","hash":"a0b5d5838451b7cf","status":"verified","terms":["1857"],"missing":["1848"],"hint":["1857"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n271"},
 {"s":"source/met-open-access","loc":"260896","hash":"84742076b81dae84","status":"unverifiable-by-index"},
 {"s":"source/met-open-access","loc":"260896","hash":"9c42620fff293bbb","status":"unverifiable-by-index"},
 {"s":"source/met-open-access","loc":"260896","hash":"e5fb6380b03a6e64","status":"unverifiable-by-index"},
-{"s":"source/met-open-access","loc":"260896","hash":"ee89b9d75e8c3586","status":"unverifiable-by-index"}
+{"s":"source/met-open-access","loc":"260896","hash":"ee89b9d75e8c3586","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.247","hash":"a0b5d5838451b7cf","status":"verified","missing":["1848","1857"],"hint":["1830"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n246"}
 ]}

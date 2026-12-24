@@ -23,6 +23,7 @@ import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
 import { addNote, chapterForDate, chapterOfState, dateFromHijriYear, dateFromWikidata, yearOfHijriDeath } from './lib/chronology.ts';
 import { fixesFile, formerIdsOfFixes, textReader } from './lib/fixes.ts';
+import { sayHijri } from './lib/hijri-text.ts';
 import { chapterInOffice, dateOf, officeStatements, ruleReader, samePerson, withoutBareRepeats, type OfficeStatement } from './lib/rule.ts';
 import { firstSentence } from './lib/sentence.ts';
 import { isSlug } from './lib/slug.ts';
@@ -312,6 +313,7 @@ function isLivingPolitician(r: Im, start: DateV | undefined, end: DateV | undefi
 
 const workedOut = (v: any): boolean => v?.derived === true && typeof v.edtf === 'string' && v.edtf.includes('~');
 const notesUsed = new Set<unknown>();
+const datesUsed = new Set<unknown>();
 const turned: { from: string; pred: string; to: string }[] = [];
 // The people who are never shown (schema/no-depiction.json): the marks of islam.museum's own record, the
 // statements of the Wikidata entity that the record names, and the hand list. The statements are read from the
@@ -351,6 +353,13 @@ for (const r of chosen) {
   }
   let start = parseDate(r.born ?? r.date?.start ?? r.date ?? r.built ?? r.start ?? r.founded ?? r.composed);
   let end = parseDate(r.died ?? r.date?.end ?? r.end);
+  const other = fixesFile().dates.find((x) => x.im === r.id);
+  if (other) {
+    if (r.label.en !== other.label) throw new Error(`schema/record-fixes.json (dates) expects the label "${other.label}" for ${r.id}; islam.museum has "${r.label.en}"`);
+    if (other.start) start = { ...other.start, s: src.push(other.src) - 1 };
+    if (other.end) end = { ...other.end, s: src.push(other.src) - 1 };
+    datesUsed.add(other);
+  }
   // A Hijri year touches two years of the common era. Where the text says the month, that decides.
   const ah = Number(/^AH (\d+)$/.exec(end?.note ?? '')?.[1]);
   if (end && ah && end.p === 'year') {
@@ -360,7 +369,7 @@ for (const r of chosen) {
   for (const n of fixesFile().notes.filter((x) => x.im === r.id)) {
     if (r.label.en !== n.label) throw new Error(`schema/record-fixes.json (notes) expects the label "${n.label}" for ${r.id}; islam.museum has "${r.label.en}"`);
     const d = n.at === 'start' ? start : end;
-    if (!d || d.y === n.year) throw new Error(`schema/record-fixes.json (notes): ${r.id} has ${d ? 'this year already' : 'no such date'}`);
+    if (!d || (d.y === n.year && !n.day)) throw new Error(`schema/record-fixes.json (notes): ${r.id} has ${d ? 'this year already' : 'no such date'}`);
     if (n.at === 'start') start = addNote(d, n.note); else end = addNote(d, n.note);
     src.push(n.src);
     notesUsed.add(n);
@@ -485,7 +494,9 @@ for (const r of chosen) {
   if (typeof r.status_now === 'string') facts.push({ k: 'state today', v: r.status_now.replace(/_/g, ' '), s: 0 });
   for (const m of (r.materials ?? []) as any[]) if (typeof m === 'string') facts.push({ k: 'material', v: m, s: 0 });
 
-  const text = typeof r.summary?.en === 'string' ? r.summary.en.replace(/[\u2066-\u2069]/g, '').trim() : '';
+  const raw = typeof r.summary?.en === 'string' ? r.summary.en.replace(/[\u2066-\u2069]/g, '').trim() : '';
+  const text = sayHijri(raw, { start, end }, r.class);
+  if (text !== raw) bump('text: "AH" written after a bare year of the Hijra');
   // A person of public life who is alive: the museum gives the first sentence only, and none that judges.
   const living = r.class === 'person' && isLivingPolitician(r, start, end, firstSentence(text));
   const summary = living || draftCards.has(r.id) ? '' : text;
@@ -516,7 +527,8 @@ for (const r of chosen) {
   if (findBlocked(JSON.stringify(rec)).length) { bump('skip: content-safety'); idOf.delete(r.id); continue; }
   push(rec);
 }
-for (const n of fixesFile().notes) if (!notesUsed.has(n)) throw new Error(`schema/record-fixes.json (notes) names ${n.im}, and islam.museum publishes no such record about Egypt`);
+for (const d of fixesFile().dates) if (d.im && !datesUsed.has(d)) throw new Error(`schema/record-fixes.json (dates) names ${d.im}, and islam.museum publishes no such record about Egypt`);
+for (const n of fixesFile().notes) if (n.im && !notesUsed.has(n)) throw new Error(`schema/record-fixes.json (notes) names ${n.im}, and islam.museum publishes no such record about Egypt`);
 // Drop edges to records that the content-safety test removed.
 const alive = new Set([...out.values()].flat().map((r) => r.id));
 {

@@ -28,6 +28,10 @@ import type { Fact, Name, Rec, Src } from './lib/types.ts';
 const BY = 'ingest/library';
 const DERIVED = join(ROOT, 'derived', 'library');
 const licences = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, unknown>;
+// Years that the catalogue of a scan has wrong, read on the page of the book itself, and lines about a source that
+// its reader must know (schema/library-books.json, schema/source-parts.json).
+const books = JSON.parse(readFileSync(join(ROOT, 'schema', 'library-books.json'), 'utf8')) as { years: { scan: string; stored: number; year: number; says: string }[] };
+const sourceNotes = new Map((JSON.parse(readFileSync(join(ROOT, 'schema', 'source-parts.json'), 'utf8')) as { notes: [string, string][] }).notes);
 const lines = [...readJsonl<Scan | DocScan>(join(WORK, 'library', 'scans.jsonl'))];
 const scans = lines.filter((s): s is Scan => !isDocScan(s));
 const docScans = lines.filter(isDocScan);
@@ -109,9 +113,13 @@ const firstAuthor = (g: Group): string | undefined => {
   const keys = new Set(stated.map((c) => creatorKey(c)));
   return keys.size === 1 && !keys.has('') ? stated[0].split(';')[0].trim() : undefined;
 };
-const yearOf = (s: Scan): number | undefined =>
-  (s.list ? splitListLabel(s.list.label).year : undefined) ?? parseYear(s.ia_meta?.date) ?? parseYear(s.eg?.date) ??
-  parseYear(s.meta?.date) ?? parseYear(s.reg?.year);
+const yearOf = (s: Scan): number | undefined => {
+  const said = (s.list ? splitListLabel(s.list.label).year : undefined) ?? parseYear(s.ia_meta?.date) ?? parseYear(s.eg?.date) ??
+    parseYear(s.meta?.date) ?? parseYear(s.reg?.year);
+  const row = books.years.find((y) => y.scan === (s.ia ?? s.book));
+  if (row && said !== row.stored) throw new Error(`schema/library-books.json (years) expects the year ${row.stored} for ${row.scan}; the catalogue has ${said}`);
+  return row ? row.year : said;
+};
 
 // Which islam.museum sources belong to each book.
 const imOfGroup = new Map<Group, Match[]>();
@@ -268,7 +276,7 @@ for (const g of [...groups].sort((a, b) => (scanKey(a.vols[0].scan) < scanKey(b.
   const names: Name[] = [];
   if (g.titleAr) names.push({ t: g.titleAr, lang: 'ar', s: sMeta });
   const label = g.title;
-  const desc = g.from === 'list' && g.vols.length === 1 && tidy(first.list!.label) !== label ? first.list!.label : undefined;
+  const desc = g.from === 'list' && g.vols.length === 1 && tidy(first.list!.label) !== label ? first.list!.label : sourceNotes.get(id);
   const rec: Rec = {
     id, kind: g.kind, label, names, desc,
     ...(y0 !== undefined ? { start: { y: y0, p: 'year' as const } } : {}),

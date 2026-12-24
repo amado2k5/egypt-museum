@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.497","hash":"c827452e788c8707","status":"verified","terms":["Muzaffar","Yusuf","Rasulid","1249","1295"],"hint":["Muzaffar Yusuf"],"offset":0},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.225","hash":"3afeec50819893d4","status":"verified","terms":["Cairo"],"missing":["1830"],"hint":["burning charcoal"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n224"},
+{"s":"source/met-open-access","loc":"444540","hash":"2ab337b7de029572","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"444540","hash":"38c114bf78e2d64e","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"444540","hash":"5dc125a6e5cd543b","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"444540","hash":"9d8cf5fa45b81b06","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.180","hash":"a61a1448c3b5ef34","status":"verified","terms":["Rods"],"hint":["lions"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n179"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.180","hash":"f3fd391fd95c063e","status":"verified","terms":["Yemen"],"missing":["Charcoal"],"hint":["portable heater"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n179"}
+]}

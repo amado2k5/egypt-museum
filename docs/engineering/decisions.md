@@ -746,6 +746,83 @@ harvest, or one without a date. `schema/book-records.json` holds such records wi
 `base` writes them into `data/<class>/books-00.jsonl`. It is for a few well-known subjects, not a second way to
 write records.
 
+### D170 · A statement about an entity without a record is told as a fact
+
+Wikidata says of 341 people only that they were citizens of Egypt, and of others that they were born, died or worked at a place
+that is no record here. The ingest dropped such a statement without a word, so 721 people had a page that did not say what they
+have to do with Egypt. Now the statement stands on the page as a fact, in the words of the source. Set aside: a record for every
+such entity. It would have been thousands of empty pages.
+
+### D260 · An occupation, an office, a title and a genre are printed only when a reader has read the value
+
+Wikidata links these statements to any item. King Menkaure held the office "onychomycosis", which is a nail disease.
+`schema/values.json` lists the values that were read: `known`, `out` with a reason, and `as` for a value that gets another word. A
+value on no list stops the ingest. The checks `values` and `rawtext` read the finished records. A genre that says what a film
+shows, or judges it, is not printed (`isNoGenre`). Cost: each new harvest asks somebody to read its new values.
+Code: `tools/ingest/lib/values.ts`, `tools/check/words.ts`; `tests/values.test.ts`.
+
+### D261 · Two people who did not live at one time are not tied to each other
+
+The check `lives` compares the years of a child and a parent, of a husband and a wife, of a pupil and a teacher, and of a person and
+an event. One of the statements of the source is wrong in each case that it finds. The weaker one is left out by a row of
+`schema/record-fixes.json`, with the reason. The check reads only dates that are known to the year.
+
+### D262 · A bare Hijri year in a text of islam.museum gets "AH"
+
+"Killed in 650" is a year of the Hijra in many texts of islam.museum. On a page of this museum a reader takes it for a year of the
+common era. The ingest writes "AH" after a year in two cases: a Hijri month stands before it, or it fits the dates of the record
+only as a Hijri year. A count, a page number, a citation and a year that fits both ways stay as they are. The words of
+islam.museum do not change otherwise. About 190 bare years stay, because the record has no date that could decide.
+Code: `tools/ingest/lib/hijri-text.ts`; `tests/hijri-text.test.ts`.
+
+### D263 · The owner of a numbered tomb can come from the category of its pictures, or from a book
+
+Wikidata calls most tombs of Thebes by their number alone. Its link to the category of the pictures often has the name: "Tomb of
+Piay TT263". The ingest takes that name when the number is the same (`tools/ingest/lib/tomb-name.ts`). For KV10, KV1, KV18 and KV38
+the burial is a relation with a page of a book. Tombs whose owner is disputed (KV55, KV42, KV39) stay a number.
+
+### D264 · The page of the states shows the states that held Egypt
+
+`/time/states/` once listed World War I, an article on the policies of Ali and the Kingdom of Sicily. The records that are no
+states went to their own kind or out (D168). The neighbours, allies and opponents of Egypt keep their pages, and have a list of
+their own under `/time/states/neighbours/`. `schema/state-neighbours.json` names them by hand. A state that held a part of Egypt, or
+held it for a few years, is on the first page.
+
+### D265 · The office "pharaoh" without a year needs a person whom the source calls a ruler
+
+Wikidata gives the office "pharaoh" to queens, princes, viziers and an architect: Senenmut, Tiye, Rekhmire. The statement has no
+year in these cases. The ingest leaves it out when the description of the same entity calls the person something else. An office
+with a year stays, and so do the high priests of Amun who took the names of a king. Doubt: Arsinoe II loses the office by this
+rule, and some scholars count her as a ruler.
+
+### D266 · A subject that the museum asked for by name is not put out for being thin
+
+The rules of the harvest leave out a person with no article and no office, and a building that is only a point on a map. They are
+for the thousands that nobody chose. `schema/wikidata-more.json` holds subjects that somebody chose, with a reason, so these two
+rules do not touch them. The hard block, the caution list and the question what the subject has to do with Egypt stay.
+
+### D267 · The name of a prophet belongs to the prophet
+
+`/person/moses/` was a bishop of Awsim. A person who is no prophet does not have a page whose whole title is a prophet's name: a
+word from the source goes beside it, "Moses, bishop of Awsim", and the old address leads to the new one. The pages of the prophets
+Yusuf, Ya'qub and Harun are the records of islam.museum, and those of Wikidata joined them. The mark that forbids a picture is
+read from every statement of the source, also from one that the museum does not print: when "occupation: prophet of Islam" was
+taken off the page, the mark went with it. No picture was shown. `tests/one-word-names.test.ts`, `tests/no-depiction.test.ts`.
+
+### D268 · The title of an object can correct a date that is the year of a gift
+
+The Smithsonian gives "1966" for a tetradrachm of 305 to 283 BCE. When the date of the source is after 1800, and the title ends with a
+time more than 200 years before it, the title counts, and the fact "date" says what the field of the source holds. Pictures are left
+out of the rule, because a photograph of an old temple is as young as it says. In a label that a tool built, the era stands once and
+after the years: "Scarab, 1479–1425 BCE", not "Scarab, 1479–1425" or "-1000 (BCE)".
+Code: `titleAgainstDate` in `tools/ingest/lib/object-date.ts`, `labelDate` in `tools/ingest/objects/lib.ts`; `tests/object-title-date.test.ts`.
+
+### D269 · A join keeps the better line, and two sources that differ stand side by side
+
+When a record of Pleiades joins one of Wikidata, the description that says more stays: "Temple" gives way to "The larger of the two
+temples at Abu Simbel". When a second source gives another year of birth or death, the record keeps its year and gets a note with
+the other year and its source (`notes` in `schema/record-fixes.json`). A year is replaced only when a page shows that it is wrong.
+
 ## The Writing hall (added with Set 8)
 
 The signs and the names of rulers are described in `05-hieroglyphs.md`, sections 10 to 12.
@@ -1828,3 +1905,17 @@ case. `schema/english-titles.json` takes an English title only with a reason. Ti
 **D318 · The Pharaoh of Moses and his minister Haman have the museum's own accounts.** islam.museum's text gave one modern
 preacher's view as the whole story of Haman. The new text tells the Qur'an's words, the Egyptian story of the winding canal, and
 the two views on who he was, and gives no verdict.
+
+**D319 · A year before 664 BCE from Wikidata is "about" that year.** Wikidata gives 2609 BCE for the death of Sneferu and 16 April for
+the battle of Megiddo as if they were certain, while the chapters say "c.". `tools/ingest/lib/early-years.ts` makes them one: no
+bare year, month or day of that age. The dates of objects stay as the museums give them, because the museum is their witness.
+
+**D320 · A known day has one year of the Hijra.** For a year alone the page gives both ("563–564 AH"). With a day it gives the one that
+holds it. A day near the new year keeps both, because the calendar is computed and old days are counted in two ways.
+
+**D321 · The Egyptian Muslim Brotherhood is named, neutrally, until the founder rules otherwise.** A reviewer found that the US
+Treasury listed the movement on 13 January 2026. The founder's rule is a block on listed organisations "exactly as in islam.museum's"
+document, and that document says that the Brotherhood in general is not blocked. The founder had the question before the build and answered
+"Keep the rule as it stands; no new ruling". To extend the block would be a new ruling, so the agent does not make it. Until the answer:
+no link to the movement's own media, one page and not two, no membership of a living person (D273). The question stands in
+`18-open-points.md` and is put to the founder before the first deploy.

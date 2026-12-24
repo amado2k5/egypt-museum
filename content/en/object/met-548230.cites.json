@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.142","hash":"4596e14ff63225a5","status":"verified","terms":["Greek"],"missing":["Ptolemies"],"hint":["spoke Greek"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n141"},
+{"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.502","hash":"bd55e44e1aa08f57","status":"verified","hint":["conventionally drawn"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n501"},
+{"s":"source/met-open-access","loc":"548230","hash":"29cd9efecef1ac49","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"548230","hash":"39b85df7629df59f","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"548230","hash":"d3ff1c480bfaafa1","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"548230","hash":"e9088dcd4e2db9f7","status":"unverifiable-by-index"}
+]}

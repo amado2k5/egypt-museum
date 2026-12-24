@@ -73,6 +73,14 @@ test('Hijri years of well-known years', () => {
   assert.equal(hijriYears(1517), '922–923');
   // 2000 CE: 1420–1421 AH.
   assert.equal(hijriYears(2000), '1420–1421');
+  // A day has one Hijri year: Fustat burned on 12 November 1168, 9 Safar 564.
+  assert.equal(hijriYears(1168), '563–564');
+  assert.equal(hijriYears(1168, 11, 12), '564');
+  assert.equal(hijriYears(1168, 2), '563');
+  // 1 Muharram 1421 was 6 April 2000; the day beside the new year keeps both.
+  assert.equal(hijriYears(2000, 4, 6), '1420–1421');
+  assert.equal(hijriYears(2000, 4), '1420–1421');
+  assert.equal(hijriYears(2000, 12, 31), '1421');
 });
 
 test('a year of five digits or more has a comma, a shorter year has none', () => {

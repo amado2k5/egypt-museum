@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../../safety/blocked.ts';
 import { ROOT } from './paths.ts';
-import { classify, ids, isSite, type WdEntity, type WdLabel } from './wd.ts';
+import { classify, ids, isSite, moreEntities, type WdEntity, type WdLabel } from './wd.ts';
 
 /** The reasons, in the words of the brief of the report. */
 export type Why = 'type not in the table' | 'type left out on purpose' | 'the content-safety block' | 'no English label' | 'another reason';
@@ -20,6 +20,8 @@ export type KeepRules = {
   out: Map<string, string>;
   /** Kinds with many entities that are a name and a coordinate only. They need one more sign of substance. */
   thin: Set<string>;
+  /** Entities that schema/wikidata-more.json asks for by name: a record or a page needs them, however little the source says. */
+  asked: Set<string>;
   /** The museum's own caution (schema/caution.json). */
   keep: Set<string>;
   personDesc: RegExp;
@@ -60,9 +62,10 @@ export function verdict(e: WdEntity, r: KeepRules): Verdict {
   if (r.out.has(e.q)) return out('type left out on purpose', 'skip: an entity that the table names as not of the history of Egypt');
   if (!e.en || /^Q\d+$/.test(e.en)) return out('no English label', 'skip: no English label');
   // A numbered tomb of Thebes that the source types as an archaeological site is known to scholars: not thin.
-  if (r.thin.has(kind) && !substance(e) && !(cls === 'monument' && isSite(e))) return out('another reason', `skip: thin ${kind}`);
+  // An entity that schema/wikidata-more.json asks for has a record already, or a page that needs one.
+  if (r.thin.has(kind) && !r.asked.has(e.q) && !substance(e) && !(cls === 'monument' && isSite(e))) return out('another reason', `skip: thin ${kind}`);
   if (cls === 'person') {
-    if (!(e.sl.en || e.sl.ar || e.sl.arz || e.c.P39 || e.c.P97)) return out('another reason', 'skip: person with no article and no office');
+    if (!(e.sl.en || e.sl.ar || e.sl.arz || e.c.P39 || e.c.P97 || r.asked.has(e.q))) return out('another reason', 'skip: person with no article and no office');
     const occ = ids(e, 'P106').map((q) => r.labelOf(q) ?? '').join(' | ');
     if (!r.keep.has(e.q) && (r.personOccupation.test(occ) || r.personDesc.test(e.den ?? ''))) return out('another reason', 'skip: caution (the description of a person)');
   }
@@ -95,6 +98,7 @@ export function keepRules(labels: Map<string, WdLabel>): KeepRules {
     classify,
     out: new Map((typesFile().out ?? []).map((row) => [row[0]!, row[2] ?? ''])),
     thin: new Set(THIN),
+    asked: new Set((moreEntities() as string[][]).map((row) => row[0]!)),
     keep: new Set<string>(caution.keep.map((k: { wikidata: string }) => k.wikidata)),
     personDesc: new RegExp(caution.person_desc, 'i'),
     personOccupation: new RegExp(caution.person_occupation, 'i'),
