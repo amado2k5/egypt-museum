@@ -1,6 +1,4 @@
 // The page of one record. The order of the parts is the reading order of docs/engineering/02, section 4c.
-import { FRAME } from '../lib/atlas.ts';
-import { atlasAt } from './atlas.ts';
 import { calendarLink } from './calendar.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,6 +8,7 @@ import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
 import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { licenceOf } from '../lib/licence.ts';
+import { placeMapOf } from '../lib/placemap.ts';
 import { accountSection, Notes, plain, stripCites } from '../lib/prose.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
@@ -19,6 +18,7 @@ import { exploreLink } from './connections.ts';
 import { earlySection, thenNowSection } from './early.ts';
 import { librarySection } from './library.ts';
 import { mosquesSection, nearbySection } from './nearby.ts';
+import { mapLinks, placeMap } from './placemap.ts';
 import { page } from './shell.ts';
 import { recordExtras } from './signs.ts';
 import { visitLink } from './visit.ts';
@@ -110,7 +110,7 @@ export function groupSlug(key: string): string {
   return key.replace(/_/g, '-');
 }
 
-function factRows(store: Store, r: R, notes: Notes): Raw[] {
+function factRows(store: Store, r: R, notes: Notes, mapped: boolean): Raw[] {
   const rows: Raw[] = [];
   const mark = (s?: number) => (r.src[s ?? 0] ? notes.mark(r.src[s ?? 0]) : '');
   const row = (k: string, v: Raw | string, m: Raw | '' = '') => rows.push(h`<div><dt>${k}</dt><dd>${v}${m}</dd></div>`);
@@ -157,9 +157,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     const text = `${Math.abs(la).toFixed(4)}° ${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(4)}° ${lo >= 0 ? 'E' : 'W'}`;
     // What kind of point it is, said plainly: the centre of a unit, a rough position, or a point that does not agree with the stated unit.
     const kindOfPoint = r.flags?.includes('doubtful-position') ? t('rec.geo.doubt') : r.flags?.includes('rough-position') ? t('rec.geo.rough') : r.geop === 'centroid' ? t('rec.geo.centroid') : '';
-    // Two maps of the same point: the museum's own atlas, and OpenStreetMap for the streets of today.
-    const onAtlas = (r.cls === 'place' || r.cls === 'monument') && la >= FRAME.south && la <= FRAME.north && lo >= FRAME.west && lo <= FRAME.east;
-    row(t('rec.coords'), h`${text}${onAtlas ? h` <a href="${atlasAt(la, lo)}">${t('rec.onAtlas')}</a> ·` : ''} <a class="ext" href="https://www.openstreetmap.org/?mlat=${la}&amp;mlon=${lo}#map=13/${la}/${lo}" rel="external">${t('rec.openMap')}</a>${
+    // The links to larger maps stand under the locator map; a record without one has them here.
+    row(t('rec.coords'), h`${text}${mapped ? '' : h` ${mapLinks(la, lo, r.cls === 'place' || r.cls === 'monument')}`}${
       kindOfPoint ? h` <span class="derived">${kindOfPoint}</span>` : ''}`, mark(typeof r.x?.gs === 'number' ? r.x.gs : undefined));
   }
   if (r.rk !== undefined && (r.cls === 'place' || r.cls === 'monument')) {
@@ -339,7 +338,10 @@ export function recordPage(store: Store, r: R): RecordPage {
   // The account comes first, so its sources have the first numbers.
   const body = account(store, r, notes);
   const extra = recordExtras(store, r, notes);
-  const facts = factRows(store, r, notes);
+  const map = placeMapOf(store, r);
+  const locator = map ? placeMap(map, r) : '';
+  // The map of an object shows its findspot, so the links of its own position stay in the row "Position".
+  const facts = factRows(store, r, notes, map !== null && !map.spots.some((m) => m.found));
   const groups: Group[] = [...connections(store, r), ...extra.groups.map((g) => ({ ...g, cert: new Map<string, string>() }))];
   // The pictures: the lead picture under the head, the others in the gallery. A person who is never shown has none.
   const pictures = picturesOf(r);
@@ -377,9 +379,9 @@ ${extra.head}
 ${lead}
 ${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
-<div class="rec-cols${facts.length || ids ? '' : ' no-side'}">
+<div class="rec-cols${locator || facts.length || ids ? '' : ' no-side'}">
 ${body ? h`<div class="rec-story">${body}</div>` : ''}
-${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
+${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${locator}${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
 <div class="rec-main">
 ${extra.names}
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}

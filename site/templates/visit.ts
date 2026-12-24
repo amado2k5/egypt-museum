@@ -5,13 +5,21 @@ import { h, num, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
+import { governorateOf } from '../lib/where.ts';
 import { arabicName, countHead, crumbs, foreign, kindLabel, link, years } from './parts.ts';
 import { chapterYears, page } from './shell.ts';
 
-/** Kinds of monument that a visitor does not go to see, or can no longer see. They keep their own pages and lists. */
-const NOT_A_SIGHT = new Set(['airport', 'port', 'stadium', 'mine', 'well', 'lost-building']);
-/** Streets and squares are in the list only when they are among the better known records. */
-const ONLY_IF_KNOWN = new Set(['street', 'square']);
+/**
+ * Kinds of monument that a visitor does not go to see, or can no longer see. They keep their own pages and lists.
+ * A street or a square is a way to the sights: the mosques and the houses on it have records of their own.
+ */
+const NOT_A_SIGHT = new Set(['airport', 'port', 'stadium', 'railway-station', 'street', 'square', 'mine', 'well', 'lost-building']);
+/**
+ * The kind `building` holds two sorts of record: gates, chapels and old houses, and the offices, hotels and flats
+ * of today. A building begun in 1950 or later is one of the second sort, and so is one that its own record calls so.
+ */
+const OF_TODAY = 1950;
+const DAILY_USE = /\b(skyscraper|hotel|shopping|retail|residential tower|consulate|ministry|bank|headquarters|health cent(?:er|re)|detoxification|megaproject|railway station|metro station|building in africa)\b/i;
 /**
  * Places that are sights in themselves, when they are among the better known records. Most of the other ancient
  * places are names in papyri and in old geographers, and the records do not say that anything can be seen there.
@@ -20,28 +28,14 @@ const PLACE_KINDS = new Set(['ancient-place', 'ancient-city']);
 
 export const visitUrl = (gov: R): string => `${gov.url}to-see/`;
 
-export function isSight(r: Pick<R, 'cls' | 'kind' | 'imp'>): boolean {
+const isDailyUse = (r: Pick<R, 'kind' | 'label' | 'desc' | 'start'>): boolean =>
+  r.kind === 'building' && ((r.start?.y ?? 0) >= OF_TODAY || DAILY_USE.test(`${r.label} ${r.desc ?? ''}`));
+
+/** True for a record that a visitor goes to see. Whether it is in Egypt is the question of `governorateOf`. */
+export function isSight(r: Pick<R, 'cls' | 'kind' | 'imp' | 'label' | 'desc' | 'start'>): boolean {
   if (r.cls === 'holder') return r.kind === 'museum';
   if (r.cls === 'place') return PLACE_KINDS.has(r.kind) && (r.imp ?? 3) < 3;
-  if (r.cls !== 'monument' || NOT_A_SIGHT.has(r.kind)) return false;
-  return !ONLY_IF_KNOWN.has(r.kind) || (r.imp ?? 3) < 3;
-}
-
-/** The governorate of a record: from the chain of places that hold it, or, for a museum, of the place it lies in. */
-export function governorateOf(store: Store, r: R): R | undefined {
-  const chain = [...(r.within ?? [])];
-  if (!chain.length) {
-    for (const e of r.rel ?? []) {
-      if (e[0] !== 'located_in' && e[0] !== 'part_of') continue;
-      const x = store.byId.get(e[1]);
-      if (x) chain.push(x.id, ...(x.within ?? []));
-    }
-  }
-  for (const id of chain) {
-    const x = store.byId.get(id);
-    if (x?.kind === 'governorate') return x;
-  }
-  return undefined;
+  return r.cls === 'monument' && !NOT_A_SIGHT.has(r.kind) && !isDailyUse(r);
 }
 
 /** The ancient places of a governorate that are not in its list. */
@@ -55,12 +49,26 @@ function otherAncient(store: Store): Map<R, number> {
   return out;
 }
 
+/** Words of a record that say: nothing stands there for a visitor. */
+const GONE = /\b(demolished|destroyed|now submerged|flooded by|now covered by|proposed)\b/i;
+/**
+ * True for a sight that is gone: its own record says so, or it is a bridge or a museum with an end date. The end of a
+ * temple or of a town is the end of its use: its ruins can still be there.
+ */
+export function isGone(r: Pick<R, 'cls' | 'kind' | 'desc' | 'end'>): boolean {
+  return GONE.test(r.desc ?? '') || (Boolean(r.end) && (r.kind === 'bridge' || r.cls === 'holder'));
+}
+
+const found = new WeakMap<Store, Map<R, R[]>>();
 /** The sights of every governorate that has one. */
 export function sightsByGovernorate(store: Store): Map<R, R[]> {
+  const known = found.get(store);
+  if (known) return known;
   const out = new Map<R, R[]>();
+  found.set(store, out);
   for (const cls of ['monument', 'place', 'holder']) {
     for (const r of store.byClass.get(cls) ?? []) {
-      if (!isSight(r)) continue;
+      if (!isSight(r) || isGone(r)) continue;
       const g = governorateOf(store, r);
       if (!g) continue;
       const l = out.get(g);
@@ -89,6 +97,13 @@ function line(store: Store, r: R, gov: R): Raw {
 export function visitLink(store: Store, r: R): Raw | '' {
   if (r.cls !== 'place' || r.kind !== 'governorate') return '';
   return h`<p class="visit-link"><a href="${visitUrl(r)}">${t('visit.link')}</a></p>`;
+}
+
+/** The governorates of a reach, each with the link to its list. */
+export function governorateCards(store: Store, govs: R[]): Raw {
+  const sights = sightsByGovernorate(store);
+  return h`<ul class="cards">${govs.map((g) => h`<li class="card"><a href="${g.url}">${g.label}</a>${arabicName(g) ? h` ${foreign(arabicName(g)!, 'ar')}` : ''}<span class="meta"><a href="${visitUrl(g)}">${
+    t('visit.here', num(sights.get(g)?.length ?? 0))}</a></span></li>`)}</ul>`;
 }
 
 export function visitPages(store: Store, out: Out): number {

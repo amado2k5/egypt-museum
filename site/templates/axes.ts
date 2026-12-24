@@ -13,6 +13,7 @@ import { cards, countHead, crumbs, link } from './parts.ts';
 import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
+import { governorateCards } from './visit.ts';
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -126,7 +127,7 @@ ${sourcesList(store, notes)}</article>`;
     const down = !r.beside && reaches[i + 1] && !reaches[i + 1].beside ? reaches[i + 1] : undefined;
     const body = h`<article class="rec rec-reach">${crumbs([['/places/', 'Places']])}
 <header class="rec-head"><p class="kicker">Reach ${r.order} of ${reaches.length} of the River</p><h1>${r.label}</h1><p class="lede">${r.note}</p></header>
-${govs.length ? h`<section class="group">${countHead(2, 'Governorates', govs.length)}${cards(store, govs, { desc: false })}</section>` : ''}
+${govs.length ? h`<section class="group">${countHead(2, t('visit.govs'), govs.length)}${governorateCards(store, govs)}</section>` : ''}
 <section class="along" aria-labelledby="h-along"><h2 id="h-along">This reach through time</h2><ol class="tally">${through}</ol></section>
 ${secs.html}
 <nav class="compass" aria-label="Four directions"><ul>${up ? h`<li class="go-u"><a data-go="u" href="/${up.id}/"><span class="dir">Upstream</span> <span class="to">${up.label}</span></a></li>` : ''}${

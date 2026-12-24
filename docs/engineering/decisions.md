@@ -1179,3 +1179,41 @@ language, the search finds both, and the gallery of early pictures still reads i
 The table works in `recordLine`, the one place where every tool writes a record, so no import can undo it. A test fails when
 a caption in another language comes in. Set aside: a translation by the browser or at build time, which nobody would have read.
 No person has checked the translations.
+
+## The maps and the hall of the places (added with Set 18)
+
+These seven were decided on the founder's behalf on 24 December 2026.
+
+**D233 · One drawing of Egypt serves the map on every page.** `/map-egypt.svg` is made once from sources that the museum
+uses already, and a page refers to it with `<use>`. Why: 72,770 pages have a map, and the outline in each of them would
+cost about 9 KB a page as sent; the reference costs 564 bytes on average. It needs no script and no other site, and it takes the colours
+of the theme. The link to the museum's own atlas stands before the link to OpenStreetMap.
+
+**D234 · The map says how sure the point is, and it draws no point that the museum doubts.** A dot is a point; a ring is
+"about here"; a doubted position has only its governorate, with a sentence. An object shows its findspots, with the
+doubt of the source, and not the museum that keeps it. Why: a dot looks exact, and a visitor believes it. The kind of mark never stands
+alone: the words under the map say the same.
+
+**D235 · A point outside Egypt is drawn when it is near, and has no map when it is far.** The frame goes down to 21.2 degrees
+north, so the forts of the Second Cataract are on it, with the words "Outside the borders of Egypt today". Buhen alone is the
+findspot of 1,442 objects. A place beyond the frame keeps its coordinates and the link to OpenStreetMap. Why: a wider frame would make Egypt small on
+79,000 pages for the sake of a few. The border is the one of D53, with Halayeb in Egypt.
+
+**D236 · The atlas names the seats of the governorates first, then the best known.** The seats come from GeoNames, the rest from
+importance, people, and the number of records that point to a place. Why: a visitor looks for Cairo and Aswan, and the
+review found small villages named at the first view (point 45). A rule follows the data; a list of towns by hand would not.
+
+**D237 · A sight is a thing in Egypt that a visitor can go to see.** Airports, streets, squares, stadiums, offices, hotels and shopping
+centres are not in the to-see lists and not in "to start with"; nor is what stands abroad or what the record calls
+destroyed. They keep their pages. A monument with no stated district is placed by its point. Why: the review found an airport
+and the Dome of the Rock among the sights. The rule by kind, date and words was enough, and there is no hand list. Its cost: the words can miss a
+building whose record does not say what it is ("26 Mahmoud Bassiouny Street").
+
+**D238 · "To start with" shows five ages, six sights each, and says when it does not know the age.** Pharaonic, Greek and Roman, Coptic,
+Islamic, modern. An undated temple is not given an age by guess; the best known of these stand in "Also well known". Why: the choice must cover all ages,
+and a guess would be a fact without a source.
+
+**D239 · A common first word of an Arabic name has a list of its own, in the order of the next word.** More than 100 names make a
+list, and more than 300 are cut by the letter of the next word; the letter of the next word leads there too. Why: 4,941 names begin
+with "عزبة", and a reader who knows the hamlet by its second word had to open up to 55 pages. "أبو" and "بني" are parts of a name and
+stay under their letter.

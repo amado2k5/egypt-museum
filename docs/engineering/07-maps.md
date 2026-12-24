@@ -434,8 +434,8 @@ records. Code: `site/lib/atlas.ts` (the point files), `site/templates/atlas.ts` 
 
 ### 8.1 What the visitor gets
 
-- The map of Egypt with the best-known places at the first view. When the visitor comes closer, the towns come,
-  and then every village.
+- The map of Egypt with the best-known places at the first view, and the names of the seats of the governorates. When
+  the visitor comes closer, the towns come, and then every village.
 - Four groups with a switch each: towns and villages; ancient places; monuments and sites; natural places.
 - A point opens a small card with the name, the Arabic name and a link to the record.
 - **The list "In view"** after the map names the same places as links (40 at most). It is the way in for a
@@ -449,14 +449,15 @@ records. Code: `site/lib/atlas.ts` (the point files), `site/templates/atlas.ts` 
 
 ### 8.2 The point files
 
-A point is `[latitude, longitude, address, label, group, importance, Arabic name]`, with four decimals (about 11 m).
+A point is `[latitude, longitude, address, label, group, importance, rank, Arabic name]`, with four decimals (about
+11 m). The rank puts the names in order (section 8.5).
 An area (governorate, district, region, desert) is not a point: its record is reached through the lists. A record
 outside the frame of the basemap is not a point.
 
 | File | Holds | Loaded |
 |---|---|---|
 | `/atlas/index.json` | the frame, the reach files with their boxes, the names of the cells | at the start |
-| `/atlas/top.json` | the points of importance 1 | at the start |
+| `/atlas/top.json` | the seats of the 27 governorates and the points of importance 1 | at the start |
 | `/atlas/<reach>.json` | the points of importance 2 of one reach | from map zoom 8, when the box of the reach is in view |
 | `/atlas/c/<cell>.json` | the points of importance 3 of one cell of 0.25 degrees | from map zoom 11, for the cells in view |
 
@@ -472,7 +473,107 @@ and the licences page names both.
 
 ### 8.4 Not built
 
-- Names on the basemap itself, borders of governorates and districts as lines, and layers by period (the nomes, the
+- Names as a part of the basemap itself, borders of governorates and districts as lines, and layers by period (the nomes, the
   provinces of each age). The data for the borders is in `schema/geo/`.
 - A search box on the map. The search page finds a place by name, and its page links to the atlas.
 
+### 8.5 The names on the map
+
+A rule from the data chooses the names; there is no list of towns by hand.
+
+**The rank** (`rankOf` in `site/lib/atlas.ts`) is a number from 0 to 99:
+
+| Part | Points |
+|---|---|
+| The seat of a governorate | 75 |
+| Importance 1 | 50 |
+| Importance 2 | 25 |
+| How well known: `3 × log10(1 + people + 200 × records that point to it)`, 24 at most | 0 to 24 |
+
+"People" is the population that the record states. A record with no number has only the second part.
+
+**The seats** are in `derived/geo/seats.json`, made by `tools/maps/build_seats.ts` from GeoNames (feature codes PPLC and
+PPLA). The tool finds the record of each seat by its GeoNames number, and stops when a governorate has not exactly
+one seat.
+
+**The script** (`nameSides` in `site/scripts/atlas.js`) takes the points in view by rank:
+
+- Below zoom 7 only the seats get a name. From zoom 7 every point can have one.
+- It measures the text and tries four sides of the point: right, left, above, below. A name never covers another name
+  or the edge of the map. It keeps clear of the points of the seats; if no side is free of them, it may cover the point
+  of a seat of lower rank. Without this exception a phone showed the name of Damanhur and not the name of Alexandria.
+- The number of names follows the area of the map: one for 12,000 square pixels, 10 at least and 60 at most.
+
+Measured on 24 December 2026 in Chromium at the first view:
+
+| Width | Names |
+|---|---|
+| 1440 | 22: Cairo, Alexandria, Giza, Port Said, Suez, Aswan, Asyut, Damanhur, Damietta, Faiyum, Luxor, Tanta, Zagazig, Arish, Beni Suef, Hurghada, Minya, Qena, Sohag, Marsa Matrouh, El Kharga, El Tor |
+| 390 | 15: Cairo, Alexandria, Giza, Port Said, Suez, Aswan, Asyut, Luxor, Arish, Beni Suef, Hurghada, Qena, Marsa Matrouh, El Kharga, El Tor |
+
+## 9. The locator map of a record
+
+Every page whose record has a position, or a findspot with a position, has a small map at the top of "At a glance":
+Egypt, its lakes, the Nile, the governorate and the point. It is a picture with no script. Under it stand the same
+facts in words, the link to the atlas, the link to OpenStreetMap, and the credit.
+
+Code: `site/lib/where.ts` (in Egypt or not, and in which governorate), `site/lib/placemap.ts` (which mark),
+`site/templates/placemap.ts` (the words and the markup), `site/styles/placemap.css`. The drawing:
+`tools/maps/build_placemap.py`. Tests: `tests/placemap.test.ts`.
+
+### 9.1 One drawing for all pages
+
+The drawing is one file, `/map-egypt.svg` (23,351 bytes; 8.8 KB as gzip sends it). A page holds only this:
+
+```html
+<svg viewBox="0 0 590 540" role="img" aria-label="Map of Egypt. In Giza Governorate (Memphis and Cairo).">
+  <use href="/map-egypt.svg#egypt"/><use class="pm-gov" href="/map-egypt.svg#EG21"/><circle class="pm-dot" …/>
+</svg>
+```
+
+- The file has the group `egypt` and the 27 governorates (`EG01` to `EG35`), each drawn only where a page asks for it.
+- The colours are not in the file. It uses the properties `--pm-land`, `--pm-egypt`, `--pm-line`, `--pm-water` and
+  `--pm-nile`, which the page sets from the theme. Each is registered with `@property`; the lesson
+  `lessons/svg-use-and-the-theme.md` says why this is needed.
+- The frame is 24.2 to 37.4 E and 21.2 to 32.0 N. It holds Egypt and the forts of the Second Cataract. One degree is 44.7
+  units wide and 50 units high. The frame and the scale stand in the tool and in the code, and a test compares the two.
+- On paper the map is black, white and grey. In a forced-colours mode it takes the colours of the system.
+
+Sources: Natural Earth (the land, the lakes, the outline of Egypt, and the Nile south of the border; public domain),
+OpenStreetMap (the Nile in Egypt; ODbL 1.0) and geoBoundaries (the governorates; CC BY 3.0 IGO). The border follows the museum's rule:
+22 degrees north to the Red Sea, with Halayeb inside Egypt (D53).
+
+```sh
+uv run tools/maps/build_placemap.py --raw $RAW --work $WORK
+```
+
+### 9.2 Which mark
+
+| Mark | When | The words |
+|---|---|---|
+| A dot | A point that the museum does not doubt | "In Giza Governorate (Memphis and Cairo)." |
+| A ring | A rough position; a desert, a lake or another wide thing; the centre of a district; one point for a state or a subject | "About here, …", and the reason |
+| No dot, the governorate only | The museum doubts the position (`doubtful-position`) | "The museum doubts the position in the source, so the map has no dot." |
+| No dot, the governorate only | The record is a governorate | Its name |
+
+- An **object** shows where it was found, and never the museum that keeps it. All of its findspots that have a point are drawn. Where the
+  source is not sure, the mark is a ring and the words of the source stand beside the name.
+- **The governorate** is the one that the record states. If it states none, the governorate that holds the point is taken. A line or
+  a land (a river, a canal, a desert, a region) gets none, because one point does not say where it lies.
+- **Outside Egypt.** In the frame the point is drawn, no governorate is filled, and the words are "Outside the borders of
+  Egypt today." (Buhen, Jerusalem). Outside the frame there is no map: the row "Position" and its links stay.
+
+### 9.3 Measured
+
+On 24 December 2026, from all records: 72,770 pages have the map. They are 53,695 of the 54,854 objects that have a point or
+a findspot, 16,766 of 16,782 places with a point, 1,865 of 1,871 monuments, 159 groups, 158 holders, 105 events and 22 others.
+
+In a sample of 214 pages the map adds 564 bytes to a page on average, and 965 at most. The pages had 19,321 bytes on
+average before. The stylesheet grew by 1,778 bytes.
+
+### 9.4 Limits
+
+- About 1,000 objects have "Nubia" as their findspot. The point of that record is south of the frame, so they have no map.
+- The shapes of the governorates are simplified to about one unit of the drawing. A point close to a line can appear on the other side
+  of it. The words come from the records and from the full division lines, not from the drawing.
+- The dot covers about 50 kilometres on the ground. The map says in which part of Egypt a place is; the atlas shows the place.
