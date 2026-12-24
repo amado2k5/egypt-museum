@@ -418,6 +418,7 @@ comes from a machine reading, so the rules below are strict and prefer a gap to 
 | `x.origin` | How it became a village of its own: `of`, the name of the village it was separated from, `id`, its record when the museum has it, and one date: `ah`, `ce` or `era`. `by: "administration"` when the book speaks of the administration only. |
 | `x.land[]` | The land in the register of 883 AH: `w`, the register; `feddan`, the area; `dinar`, the tax value (ʿibra) in dinars of the army; `was`, the value before it was changed; `t`, the entry as the register writes it, where it joins the place with other land (12h). |
 | `x.pop[]` | The inhabitants in a census: `y`, the year, `n`, all, `m`, men, `f`, women; `t`, the words of the line, where it counts more or other land than the place of today (12i). |
+| `x.told[]` | The entry on the place in Ali Mubarak's al-Khitat al-Tawfiqiyya: `part`, the part of the book, and what the entry names: `u`, the province, `m`, the district (12j). |
 
 Each of them has `s`, the index of the source with the page: "v.2 p.100" is page 100 of the PDF of part 2. The
 provinces and the districts are in `schema/units.json`, the witnesses with their dates in `schema/witnesses.json`,
@@ -583,3 +584,48 @@ How good it is: a random sample of 100 lines and a second one of 84 lines of the
 pictures: no wrong number and no wrong place. The 941 names in which no reading has all letters of the place were compared
 one by one with the picture: 5 were wrong places and are repaired. Where a village has both censuses, the change between them was
 the last test; it led to one wrong number, and the totals of the markaz to two others, all repaired before the counts above.
+
+### 12j. The page of Ali Mubarak's Khitat that tells of the place
+
+Parts 8 to 17 of al-Khitat al-Tawfiqiyya (Bulaq, 1305 and 1306 AH) tell of the towns and villages in the order of the
+alphabet. An entry begins with the name in brackets and mostly goes on "a village of the province of X, in the district of
+Y". The museum takes three facts from it: the page, the province and the district. What else the entry tells is a text to be
+read in the book, and the line of the page leads to it.
+
+| Parts | Scan of the Bibliotheca Alexandrina |
+|---|---|
+| 8 | 164344 (the last pages of the part, printed 98 to about 105, are not in the scan) |
+| 9, 10, 11, 12 | 058690 |
+| 13, 14, 15 | 187873 |
+| 16, 17 | 187872 |
+
+With 187967 (parts 1 to 5) and 164344 (parts 5 to 8) these make one set of the twenty parts.
+
+`tools/library/khitat.py` works in two steps. `entries` finds the names in brackets in three readings of the pages and in
+the list of contents of each part, and what each reading gives as province and district. `places` looks for the village:
+the candidates are those of 12i, and the name must be the same after the differences of spelling between the book and today
+(منية and ميت, شبرى and شبرا, سفط and صفط). The province must agree, and a second sign as well: other villages of the same district
+of the book belong to the same district of 1945, or the entry names two neighbours of the place. The rest was decided by
+hand from the words of the entry, or left out (`derived/gazetteer/khitat-read-by-eye.jsonl`).
+
+The districts of the book are not those of 1945. `districts1888` in `schema/units.json` has those that 1945 no longer had
+under the same name; `id` is the district of today with that name.
+
+| Result | Number |
+|---|---|
+| Entries found | 1,063 |
+| Places with an entry | 700 |
+| With the province | 597 |
+| With the district | 476 |
+| Entries left out | 363 |
+
+Of those left out, 259 have a name that no village of the province has, 29 have no second sign, 32 were left out after
+reading, 14 are villages without a place in the museum, 13 share their name with another village, 13 are the same entry
+once more, and 3 compete with another entry.
+
+How good it is: all matches that do not rest on the same name were compared with the picture of the page (the 146 by hand and
+the 131 by a like or an older name; 14 of those by hand were compared with the text of the readings only). Of the matches
+by the same name, 184 of 429 were drawn at random and compared: 2 were wrong places or pages, no province was wrong and 1
+district was. One of the two was an entry that names no province, so the text of all entries of that kind was read, which
+led to 4 more. All of them were repaired or left out before the counts above. A missing district is common, a wrong one is
+not: the rule gives none where the readings do not agree.

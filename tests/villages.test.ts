@@ -10,13 +10,13 @@ import type { R, Store } from '../site/lib/store.ts';
 import { arabicName } from '../site/templates/parts.ts';
 import { chapterOfYear, villageSection } from '../site/templates/village.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
-import { addVillageCounts, addVillageHistory, addVillageLand, CENSUS, RAMZI, TUHFA, unitTables, villageProblems, witnessOf, type UnitTables } from '../tools/ingest/lib/villages.ts';
+import { addVillageBook, addVillageCounts, addVillageHistory, addVillageLand, CENSUS, districtOf1888, KHITAT, RAMZI, TUHFA, unitTables, villageProblems, witnessOf, type UnitTables } from '../tools/ingest/lib/villages.ts';
 
 const root = resolve(import.meta.dirname, '..');
 
 // The tools need Python 3 and nothing else for their tests.
 test('the tools that read the books of the villages pass their unit tests', () => {
-  for (const file of ['test_ramzi.py', 'test_tuhfa.py', 'test_census.py']) {
+  for (const file of ['test_ramzi.py', 'test_tuhfa.py', 'test_census.py', 'test_khitat.py']) {
     const run = spawnSync('python3', [`tests/library/${file}`], { cwd: root, encoding: 'utf8' });
     assert.equal(run.error, undefined, 'python3 must be on the path');
     assert.equal(run.status, 0, `${run.stdout}\n${run.stderr}`);
@@ -58,6 +58,7 @@ test('a witness with a year in its id carries the year', () => {
 const TABLES: UnitTables = {
   provinces: { sharqiyya: { ar: 'الشرقية', en: 'al-Sharqiyya' }, 'of-1945-qalyubia': { ar: 'القليوبية', en: 'Qalyubia' } },
   districts: { 'قليوب': { en: 'Qalyub', of: 'of-1945-qalyubia', id: 'place/qalyub-markaz' }, 'طوخ': { en: 'Toukh', of: 'of-1945-qalyubia' } },
+  districts1888: { 'الخانقاه': { en: 'El Khanka', of: 'of-1945-qalyubia', id: 'place/khanka' } },
   witnesses: unitTables().witnesses,
 };
 const village = (id: string, names: Rec['names']): Rec => ({ id, kind: 'village', label: id, names, src: [{ id: 'source/list' }], prov: { by: 'x', v: 1 } }) as unknown as Rec;
@@ -93,6 +94,34 @@ test('the land of the register and the counts of the censuses go to the record w
   assert.deepEqual(villageProblems(a, TABLES, new Set(['place/a'])), []);
 });
 
+test('the entry in the Khitat goes to the record with its part, its page and what it names', () => {
+  const [a, b] = [village('place/a', []), village('place/b', [])];
+  const stats: Record<string, number> = {};
+  addVillageBook([a, b], stats, [{ id: 'place/a', part: 12, p: 343, u: 'القليوبية', m: 'الخانقاه' }, { id: 'place/b', part: 16, p: 61 }, { id: 'place/gone', part: 8, p: 400 }], TABLES);
+  assert.deepEqual(a.x, { told: [{ part: 12, u: 'of-1945-qalyubia', m: 'الخانقاه', s: 1 }] });
+  assert.deepEqual(a.src[1], { id: KHITAT[12].src, loc: 'v.1 p.343', at: a.src[1].at });
+  assert.deepEqual(b.x, { told: [{ part: 16, s: 1 }] });
+  assert.equal(stats['village book: the place of a line does not exist any more'], 1);
+  assert.deepEqual([a, b].flatMap((r) => villageProblems(r, TABLES, new Set(['place/a', 'place/b']))), []);
+  assert.throws(() => addVillageBook([b], {}, [{ id: 'place/b', part: 8, p: 400, u: 'السودان' }], TABLES), /not in schema\/units\.json/);
+});
+
+test('each part of the Khitat has a scan in the library, and the tables know every district of the derived file', () => {
+  const library = readFileSync(join(root, 'data/source/library-00.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as Rec);
+  for (const part of Object.values(KHITAT)) {
+    const rec = library.find((r) => r.id === part.src);
+    assert.equal((rec?.x?.vols as ScanVolume[] | undefined)?.length, 1, `${part.src} must be one volume, because its pages are "v.1 p.<page>"`);
+  }
+  const tables = unitTables();
+  const lines = readFileSync(join(root, 'derived/gazetteer/khitat.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as { id: string; part: number; p: number; m?: string });
+  assert.equal(new Set(lines.map((l) => l.id)).size, lines.length, 'one entry for one place');
+  for (const l of lines) {
+    assert.ok(l.p >= KHITAT[l.part].from && l.p <= KHITAT[l.part].to, `${l.id}: page ${l.p} is not in part ${l.part}`);
+    if (l.m) assert.ok(districtOf1888(l.m, tables), `${l.id}: ${l.m}`);
+  }
+  for (const [ar, d] of Object.entries(tables.districts1888)) assert.ok(tables.provinces[d.of] && lines.some((l) => l.m === ar), `${ar} has no province or no village`);
+});
+
 test('the check finds each kind of wrong fact', () => {
   const ids = new Set(['place/a']);
   const wrong = (x: Record<string, unknown>, names: Rec['names'] = []) => villageProblems({ ...village('place/a', names), x } as Rec, TABLES, ids);
@@ -113,6 +142,10 @@ test('the check finds each kind of wrong fact', () => {
   assert.match(wrong({ pop: [{ y: 1907, n: 10, m: 5, f: 4, s: 0 }] })[0], /do not make the sum/);
   assert.match(wrong({ pop: [{ y: 1850, n: 9, m: 5, f: 4, s: 0 }] })[0], /no census/);
   assert.match(wrong({ pop: [{ y: 1907, n: 9, m: 5, f: 4, s: 0 }, { y: 1897, n: 9, m: 5, f: 4, s: 0 }] })[0], /order of time/);
+  assert.match(wrong({ told: [{ part: 7, s: 0 }] })[0], /part 7/);
+  assert.match(wrong({ told: [{ part: 8, s: 0 }] })[0], /no page of part 8/);
+  assert.match(wrong({ told: [{ part: 8, u: 'of-1945-qalyubia', m: 'بنها', s: 9 }] })[0], /district "بنها"/);
+  assert.match(wrong({ told: [{ part: 8, m: 'قليوب', s: 9 }] })[0], /has no province/);
   assert.match(wrong({}, [{ t: 'x', lang: 'ar', type: 'variant', w: ['tuhfa'] }])[0], /only an older name/);
   assert.match(wrong({}, [{ t: 'x', lang: 'ar', type: 'old', w: ['no-book'] }])[0], /witness "no-book"/);
 });
@@ -174,6 +207,17 @@ test('the land and the counts stand under their chapters, each with its page', (
   assert.match(html, /The British occupation<\/h3><p>Census of 1907: 2,888 inhabitants, hamlets included \(1,480 male, 1,408 female\)\. The number is for all that the census lists as <bdi lang="ar" dir="rtl">ناى وطنان/);
   assert.ok(html.includes('al-Tuhfa al-Saniyya: <a href="https://archive.org/details/tuhfa/page/n21" rel="external">page 22 of the scan</a>; Census of 1907: <a href="https://archive.org/details/census/page/n480"'), html);
   assert.ok(!html.includes('Ramzi'), 'the dictionary is not named where it gives nothing');
+});
+
+test('the entry in the Khitat is a line with a link to its page of the scan', () => {
+  const store = storeWith({ id: KHITAT[12].src, url: '/source/khitat/', x: { vols: [{ v: '1', ia: 'khitat' }] } }, { id: 'person/ali-mubarak', url: '/person/ali-mubarak/' });
+  const r = { id: 'place/a', cls: 'place', kind: 'village', label: 'Saryaqus', src: [{ id: 'source/list' }, { id: KHITAT[12].src, loc: 'v.1 p.343' }], names: [], x: { told: [{ part: 12, u: 'of-1945-qalyubia', m: 'الخانقاه', s: 1 }] } } as unknown as R;
+  const notes = new Notes();
+  const html = (villageSection(store, r, notes) as { s: string }).s;
+  assert.match(html, /The British occupation<\/h3><p><a href="\/person\/ali-mubarak\/">Ali Mubarak<\/a> <a href="https:\/\/archive\.org\/details\/khitat\/page\/n342" rel="external">tells of this place<\/a> in part 12 of his al-Khitat al-Tawfiqiyya \(printed in 1305 AH, 1887–1888\): district of <b>El Khanka<\/b> <bdi lang="ar" dir="rtl">الخانقاه<\/bdi>, province of <b>Qalyubia<\/b>/);
+  assert.ok(html.includes('What older books and the censuses of Egypt say of this place.'));
+  assert.ok(html.includes('al-Khitat al-Tawfiqiyya: <a href="https://archive.org/details/khitat/page/n342" rel="external">page 343 of the scan</a>'));
+  assert.equal(notes.list.length, 1);
 });
 
 test('a place that no such book tells of has no section', () => {

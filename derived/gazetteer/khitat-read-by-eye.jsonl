@@ -1,0 +1,179 @@
+{"part": 8, "page": 379, "name": "ابسنبول", "is": "place/abu-simbel", "u": null, "m": null}
+{"part": 8, "page": 381, "name": "قرطسا", "is": null}
+{"part": 8, "page": 400, "name": "اخيم", "is": "place/akhmim", "u": null, "m": null}
+{"part": 8, "page": 400, "name": "اخيم", "is": null}
+{"part": 8, "page": 419, "name": "أرمنت", "is": "place/armant", "u": null, "m": null}
+{"part": 8, "page": 422, "name": "اسفون", "is": "place/asfoun", "u": null, "m": null}
+{"part": 8, "page": 424, "name": "اسنا", "is": "place/esna", "u": null, "m": null}
+{"part": 8, "page": 424, "name": "مدينة الاسماعيلية", "is": "place/ismailia", "u": null, "m": null}
+{"part": 8, "page": 442, "name": "اطفيح", "is": "place/atfih", "u": null, "m": null}
+{"part": 8, "page": 447, "name": "الاميرية", "is": "place/el-amireya", "u": "القليوبية", "m": null}
+{"part": 8, "page": 450, "name": "أم دينار", "is": "place/om-dinar", "u": null, "m": null}
+{"part": 9, "page": 14, "name": "البتنون", "is": "place/al-batanun", "u": "المنوفية", "m": "مليج"}
+{"part": 9, "page": 20, "name": "يجيرم", "is": "place/begairam", "u": "الغربية", "m": "زفتة"}
+{"part": 9, "page": 23, "name": "البرشة", "is": "place/el-barsha", "u": "المنية", "m": "المنية"}
+{"part": 9, "page": 23, "name": "بركة الحاج", "is": "place/birket-el-haj", "u": null, "m": null}
+{"part": 9, "page": 37, "name": "بركة غطاس", "is": "place/birket-ghattas", "u": "البحيرة", "m": "دمنهور"}
+{"part": 9, "page": 70, "name": "البسانين ويقال لها بساتين الوزير", "is": "place/al-basatin", "u": "الجيزة", "m": null}
+{"part": 9, "page": 73, "name": "بشواى الرمان", "is": "place/ibsheway", "u": "الفيوم", "m": "العجميين"}
+{"part": 9, "page": 74, "name": "بلاق", "is": "place/philae-island", "u": null, "m": null}
+{"part": 9, "page": 89, "name": "البلاص", "is": "place/al-ballas", "u": "قنا", "m": "قنا"}
+{"part": 9, "page": 89, "name": "البلينا", "is": "place/el-balyana", "u": null, "m": null, "add": true}
+{"part": 9, "page": 97, "name": "بنود", "is": "place/abnud", "u": "قنا", "m": "قنا"}
+{"part": 9, "page": 98, "name": "بنى أحد", "is": "place/bani-ahmed-markaz-minya", "u": "المنية", "m": "المنية"}
+{"part": 9, "page": 104, "name": "بنى محمد", "is": "place/bani-mohamediyat", "u": "أسيوط", "m": "أبنوب"}
+{"part": 9, "page": 104, "name": "بنى مزار", "is": "place/beni-mazar", "u": "المنية", "m": null}
+{"part": 9, "page": 105, "name": "بنى مزار", "is": null}
+{"part": 9, "page": 106, "name": "بهتيم", "is": "place/bahtim", "u": "القليوبية", "m": null}
+{"part": 9, "page": 106, "name": "هجورة", "is": "place/bahgoura", "u": "قنا", "m": "فرشوط"}
+{"part": 10, "page": 114, "name": "بوصير", "read": "بوجرج"}
+{"part": 10, "page": 120, "name": "بنا بوصير", "is": "place/bana-abu-sir", "u": "الغربية", "m": "المحلة الكبرى"}
+{"part": 10, "page": 121, "name": "بوقير", "is": "place/abu-qir", "u": "البحيرة", "m": null}
+{"part": 10, "page": 134, "name": "بيلة", "is": "place/biyala", "u": "الغربية", "m": "سمنود"}
+{"part": 10, "page": 135, "name": "بورت سعيد", "is": "place/port-said", "u": null, "m": null}
+{"part": 10, "page": 139, "name": "التبين", "is": "place/el-tebbin", "u": "الجيزة", "m": "إطفيح"}
+{"part": 10, "page": 153, "name": "الشيخ تى", "is": "place/el-sheikh-tami", "u": "أسيوط", "m": "ملوى"}
+{"part": 10, "page": 153, "name": "تنيس", "is": "place/tinnis", "u": null, "m": null}
+{"part": 10, "page": 167, "name": "الجيزة", "is": "place/giza", "u": null, "m": null}
+{"part": 10, "page": 175, "name": "جيجمون", "is": "place/gamgamoun", "u": "الغربية", "m": "بلاد الأرز"}
+{"part": 10, "page": 179, "name": "جازة", "is": "place/hegaza", "u": "قنا", "m": "قوص"}
+{"part": 10, "page": 180, "name": "حنن", "is": null}
+{"part": 10, "page": 183, "name": "حلموان", "is": "place/helwan", "u": null, "m": null}
+{"part": 10, "page": 194, "name": "الخاء خانقاه سرياق وس", "is": "place/madinet-el-khanka", "u": "القليوبية", "m": "شبرى الخيمة"}
+{"part": 10, "page": 202, "name": "الحربة", "read": "الخربة", "is": null}
+{"part": 10, "page": 207, "name": "الخصوص", "is": "place/qism-el-khusus", "u": "القليوبية", "m": "قليوب"}
+{"part": 11, "page": 233, "name": "دفرا", "is": "place/dafra", "u": "المنوفية", "m": "تلا"}
+{"part": 11, "page": 234, "name": "دفينة", "is": null}
+{"part": 11, "page": 235, "name": "دلجة", "is": "place/dalga", "u": "أسيوط", "m": "ملوى"}
+{"part": 11, "page": 236, "name": "دلحة", "is": null}
+{"part": 11, "page": 239, "name": "دمنهور", "is": "place/damanhur", "u": null, "m": null, "add": true}
+{"part": 11, "page": 252, "name": "دمياط", "is": null}
+{"part": 11, "page": 253, "name": "دمياط", "is": "place/damietta", "u": null, "m": null}
+{"part": 11, "page": 277, "name": "ددرة", "is": "place/dendera", "u": null, "m": null}
+{"part": 11, "page": 284, "name": "دهشور", "is": "place/dahshur", "u": null, "m": null}
+{"part": 11, "page": 286, "name": "ديرب", "is": null}
+{"part": 11, "page": 288, "name": "اهناس", "is": null}
+{"part": 11, "page": 288, "name": "دلاص", "is": "place/dalas", "u": null, "m": null}
+{"part": 11, "page": 296, "name": "الرودانية", "is": "place/al-raydaniya", "u": "الدقهلية", "m": "دكرنس"}
+{"part": 11, "page": 298, "name": "زاوية ألي مسلم", "is": "place/zawiyat-abu-muslim", "u": "الجيزة", "m": "أول"}
+{"part": 11, "page": 305, "name": "الزاوية الحراء", "is": "place/el-zawya-el-hamraa", "u": "القليوبية", "m": null}
+{"part": 11, "page": 307, "name": "الزرقاء", "is": "place/el-zarqa", "u": "الدقهلية", "m": "فارسكور"}
+{"part": 11, "page": 308, "name": "الزقازيق", "is": "place/zagazig", "u": null, "m": null, "add": true}
+{"part": 11, "page": 313, "name": "الفكلون", "is": "place/al-zankaloun", "u": "الشرقية", "m": "العزيزية"}
+{"part": 12, "page": 326, "name": "ساقية أبى شعرة", "is": "place/saqiya-abu-shara", "u": "المنوفية", "m": "سبك"}
+{"part": 12, "page": 335, "name": "سمنود", "is": null}
+{"part": 12, "page": 335, "name": "سيخا", "is": "place/sakha", "u": null, "m": null}
+{"part": 12, "page": 343, "name": "سرياقوس", "is": "place/saryaqus", "u": "القليوبية", "m": "الخانقاه"}
+{"part": 12, "page": 357, "name": "السريرية", "is": "place/el-siririya", "u": "المنية", "m": "قلوصنا"}
+{"part": 12, "page": 358, "name": "سفط أبى جرجى", "is": "place/saft-abu-gorg", "u": "المنية", "m": "بنى مزار"}
+{"part": 12, "page": 360, "name": "سفط الحمار", "is": "place/saft-al-khammar", "u": "المنية", "m": "المنية"}
+{"part": 12, "page": 366, "name": "سلمون الصعيد", "is": "place/salamoun-markaz-tima", "u": "أسيوط", "m": "الدوير"}
+{"part": 12, "page": 366, "name": "سلمون الغبار", "is": "place/salamoun-al-ghobar", "u": "الغربية", "m": "بسيون"}
+{"part": 12, "page": 367, "name": "سلون القماش", "is": "place/salamoun", "u": "الدقهلية", "m": "دكرنس"}
+{"part": 12, "page": 369, "name": "سمنود", "is": "place/samannud", "u": null, "m": null}
+{"part": 12, "page": 380, "name": "سنجرج", "is": null}
+{"part": 12, "page": 380, "name": "منجرج", "is": "place/sanjarg", "u": "المنوفية", "m": "منوف"}
+{"part": 12, "page": 388, "name": "سوهاج", "is": "place/sohag", "u": null, "m": null, "add": true}
+{"part": 12, "page": 392, "name": "السويس", "is": "place/suez", "u": null, "m": null}
+{"part": 12, "page": 421, "name": "سيوط", "is": "place/asyut", "u": null, "m": null}
+{"part": 12, "page": 425, "name": "أشمون الرمان", "is": null}
+{"part": 12, "page": 425, "name": "سسيوط", "is": null}
+{"part": 12, "page": 440, "name": "شبرى خوم", "is": "place/shubra-bakhoum", "u": "الغربية", "m": "زفتة"}
+{"part": 12, "page": 445, "name": "شبرى زنجبى", "is": "place/shubra-zanji", "u": "المنوفية", "m": "سبك"}
+{"part": 12, "page": 447, "name": "شبرى قلوح", "is": null}
+{"part": 12, "page": 449, "name": "شبشير", "is": "place/shabshir-tamlay", "u": "المنوفية", "m": "أشمون"}
+{"part": 12, "page": 451, "name": "شرشيمم", "is": "place/sharshima", "u": "الشرقية", "m": "العلاقمة"}
+{"part": 12, "page": 452, "name": "الشرفا", "is": null}
+{"part": 12, "page": 457, "name": "قصر أقس الوجود", "is": null}
+{"part": 12, "page": 460, "name": "شندويل", "is": "place/shandawil", "u": "جرجا", "m": "سوهاج"}
+{"part": 12, "page": 467, "name": "شويك الجيرة", "is": "place/el-shoubak-el-gharbi", "u": "الجيزة", "m": "ثانى"}
+{"part": 12, "page": 468, "name": "شوبك القليوبية", "is": "place/el-shoubak", "u": "القليوبية", "m": "الخانقاه"}
+{"part": 13, "page": 272, "name": "صان الجز", "is": "place/san-el-hagar-el-qebliya", "u": null, "m": null}
+{"part": 13, "page": 274, "name": "الثالثة الصالحية", "is": "place/el-salheya", "u": "الشرقية", "m": "العرين"}
+{"part": 13, "page": 294, "name": "سلمون الصورة", "is": "place/el-sourah", "u": "الشرقية", "m": "العلاقمة"}
+{"part": 13, "page": 296, "name": "طاروت", "is": "place/tarout", "u": "الشرقية", "m": "منية القمح"}
+{"part": 13, "page": 297, "name": "طها البيشا", "is": "place/taha-el-bisha", "u": "بنى سويف", "m": "ببا"}
+{"part": 13, "page": 299, "name": "طها المرج", "is": "place/taha-el-marg", "u": "الدقهلية", "m": "منية غمر"}
+{"part": 13, "page": 302, "name": "الطرانة", "is": "place/el-taranah", "u": null, "m": null}
+{"part": 13, "page": 313, "name": "طنتدا", "is": "place/tanta", "u": null, "m": null, "add": true}
+{"part": 13, "page": 328, "name": "طهنة", "is": "place/tohna-el-gabal", "u": "المنية", "m": "المنية"}
+{"part": 13, "page": 329, "name": "طوخ البراغة", "is": "place/tukh-al-baraghitah", "u": "المنوفية", "m": "منوف"}
+{"part": 13, "page": 330, "name": "طوخ العسيرات", "is": null}
+{"part": 13, "page": 331, "name": "طوخ الملق", "is": "place/toukh", "u": "القليوبية", "m": "بنها"}
+{"part": 13, "page": 336, "name": "الطيورات", "is": "place/el-tuwayrat", "u": "قنا", "m": "قنا"}
+{"part": 14, "page": 369, "name": "عرود", "is": "place/agroud", "u": null, "m": null}
+{"part": 14, "page": 400, "name": "العربات المدفونة", "is": "place/el-araba-el-madfuna", "u": null, "m": null}
+{"part": 14, "page": 400, "name": "هو", "is": null}
+{"part": 14, "page": 413, "name": "العسيرات", "is": "place/el-usayrat", "u": "جرجا", "m": "المنشأة"}
+{"part": 14, "page": 415, "name": "العلاقة", "is": "place/el-alaqma", "u": "الشرقية"}
+{"part": 14, "page": 416, "name": "عيذاب", "is": "place/aydhab", "u": null, "m": null}
+{"part": 14, "page": 425, "name": "عمازة", "is": "place/ghammazet-el-kubra", "u": "الجيزة", "m": null}
+{"part": 14, "page": 426, "name": "غيفة", "is": null}
+{"part": 14, "page": 429, "name": "فاقوس", "is": "place/faqous", "u": "الشرقية", "m": "الصوالح", "add": true}
+{"part": 14, "page": 430, "name": "فاو", "is": null}
+{"part": 14, "page": 430, "name": "فاو", "is": null}
+{"part": 14, "page": 430, "name": "فاو", "is": null}
+{"part": 14, "page": 430, "name": "فرشوط", "is": "place/farshut", "u": null, "m": null, "add": true}
+{"part": 14, "page": 435, "name": "الفرماء", "is": "place/pelusium", "u": null, "m": null}
+{"part": 14, "page": 446, "name": "الفيوم", "is": "place/faiyum", "u": null, "m": null, "add": true}
+{"part": 14, "page": 446, "name": "فيشة الصغرى", "is": null}
+{"part": 14, "page": 446, "name": "فيشة الكبرى ويقال اهافيشة الحرا", "is": "place/fisha-el-kubra", "u": "المنوفية", "m": "منوف"}
+{"part": 14, "page": 446, "name": "فيشة بلخابة", "is": "place/fisha-belkha", "u": "البحيرة", "m": "دمنهور"}
+{"part": 14, "page": 446, "name": "فيشة سليم ويقال لها فيشة المنارة", "is": "place/fisha-selim", "u": "المنوفية", "m": "تلا"}
+{"part": 14, "page": 447, "name": "دستور", "is": null}
+{"part": 14, "page": 456, "name": "قاو", "is": "place/qaw-el-kebir", "u": null, "m": null}
+{"part": 14, "page": 465, "name": "القصير", "is": "place/el-qoseir", "u": null, "m": null}
+{"part": 14, "page": 465, "name": "قصر رشوان", "is": "place/qasr-rashwan", "u": null, "m": null}
+{"part": 14, "page": 465, "name": "قطية", "is": "place/katia", "u": null, "m": null}
+{"part": 14, "page": 466, "name": "قنط", "is": "place/qift", "u": null, "m": null}
+{"part": 14, "page": 470, "name": "قلشان", "is": "place/quleishan", "u": "البحيرة", "m": "النجيلة"}
+{"part": 14, "page": 470, "name": "قلقشنده وهى", "is": "place/qarqashanda", "u": "القليوبية", "m": "قليوب"}
+{"part": 14, "page": 476, "name": "قليوب", "is": "place/qalyub", "u": "القليوبية", "m": null, "add": true}
+{"part": 14, "page": 477, "name": "بقليوب", "is": null}
+{"part": 14, "page": 481, "name": "قولى", "is": "place/qamula", "u": null, "m": null}
+{"part": 14, "page": 482, "name": "قنا", "is": "place/qena", "u": null, "m": null, "add": true}
+{"part": 14, "page": 490, "name": "قوص", "is": "place/qus", "u": null, "m": null}
+{"part": 14, "page": 503, "name": "قويسنا", "is": "place/quesna", "u": "الغربية", "m": "الجعفرية"}
+{"part": 15, "page": 512, "name": "كانوب", "is": "place/canopus", "u": null, "m": null}
+{"part": 15, "page": 515, "name": "الكريون", "is": "place/el-karyun", "u": null, "m": null}
+{"part": 15, "page": 516, "name": "كفر البرمون", "is": "place/kafr-el-baramoun", "u": "الدقهلية", "m": "فارسكور"}
+{"part": 15, "page": 516, "name": "كفر باز", "is": "place/kafr-el-baz", "u": "الدقهلية", "m": "دكرنس"}
+{"part": 15, "page": 516, "name": "كفر حشاد", "is": "place/kafr-hashad", "u": "المنوفية", "m": "تلا"}
+{"part": 15, "page": 517, "name": "كفر الشيخ جازى", "is": "place/kafr-hegazi", "u": "الغربية", "m": "سمنود"}
+{"part": 15, "page": 517, "name": "كفرداود", "is": "place/kafr-dawoud", "u": "البحيرة", "m": "النجيلة"}
+{"part": 15, "page": 522, "name": "وكنيسة عبد الملك", "is": "place/kaniset-ourin", "u": "البحيرة", "m": "النجيلة"}
+{"part": 15, "page": 524, "name": "كياددجوة", "is": "place/akyad-dagwy", "u": "القليوبية", "m": "بنها"}
+{"part": 15, "page": 535, "name": "محلة ابى الهيتم", "is": "place/al-hayatem", "u": null, "m": null}
+{"part": 15, "page": 535, "name": "مدلة أبى على الغربية", "is": "place/mahallat-abu-ali-el-gharbiya", "u": "الغربية", "m": "دسوق"}
+{"part": 15, "page": 548, "name": "المرج", "is": "place/el-marg", "u": "القليوبية", "m": "الخانقاه"}
+{"part": 15, "page": 580, "name": "معصرة منية غمر", "is": "place/el-masara-wa-kofourha", "u": "الدقهلية", "m": "منية غمر"}
+{"part": 15, "page": 580, "name": "ملوى", "is": "place/mallawi", "u": null, "m": null, "add": true}
+{"part": 15, "page": 585, "name": "المنزلة", "is": "place/el-manzala", "u": null, "m": null, "add": true}
+{"part": 15, "page": 598, "name": "منشأة مسحد الخضر", "is": "place/manshaat-masged-el-khadr", "u": "المنوفية", "m": "سبك"}
+{"part": 15, "page": 603, "name": "المنصورة", "is": "place/al-mansoura", "u": "بنى سويف", "m": "الزاوية"}
+{"part": 15, "page": 604, "name": "منطاى", "is": null}
+{"part": 16, "page": 61, "name": "سنية ابن خصيب", "is": "place/minya", "u": null, "m": null}
+{"part": 16, "page": 66, "name": "منية أبى على", "is": "place/mit-abu-ali", "u": "الشرقية", "m": "منية القمح"}
+{"part": 16, "page": 68, "name": "منسة أبى غالب", "is": "place/mit-abu-ghaleb", "u": "الغربية", "m": "شربين"}
+{"part": 16, "page": 69, "name": "منية الباسل", "is": "place/al-minya-markaz-madinet-el-saff", "u": "الجيزة", "m": "إطفيح"}
+{"part": 16, "page": 71, "name": "منية حبيب الشرقية", "is": "place/mit-habib", "u": "الشرقية", "m": "بلبيس"}
+{"part": 16, "page": 71, "name": "منية حبيب الغربية", "is": "place/mit-habib-el-sharqiya", "u": "الغربية", "m": "سمنود"}
+{"part": 16, "page": 71, "name": "منية حبيش البحرية", "is": "place/mit-habeish-el-bahariya", "u": "الغربية", "m": "الجعفرية"}
+{"part": 16, "page": 71, "name": "منية حميش القبلية", "is": "place/mit-habeish-el-qibliya", "u": "الغربية", "m": "الجعفرية"}
+{"part": 16, "page": 72, "name": "منية الحوفيين", "is": "place/mit-al-hufiyin", "u": "الغربية", "m": "الجعفرية"}
+{"part": 16, "page": 72, "name": "منية حلفه", "is": "place/mit-halfa", "u": "القليوبية", "m": null}
+{"part": 16, "page": 74, "name": "سنية رمسيس", "is": "place/mit-damsis-wa-kafr-abu-garg", "u": "الدقهلية", "m": "منية سمنود"}
+{"part": 16, "page": 75, "name": "دنية رومى", "is": "place/mit-rumi", "u": "الدقهلية", "m": "دكرنس"}
+{"part": 16, "page": 75, "name": "منية سراج الغربية", "is": "place/mit-el-serag", "u": "الغربية", "m": "سمنود"}
+{"part": 16, "page": 76, "name": "منيشبرى ملس", "is": null}
+{"part": 16, "page": 78, "name": "منية طوخ دلكة", "is": "place/minyet-toukh-delka", "u": null, "m": null}
+{"part": 16, "page": 79, "name": "منية العبسى", "is": "place/mit-el-absy", "u": "الغربية", "m": "زفتة"}
+{"part": 16, "page": 88, "name": "منية الغرقى", "is": "place/mit-al-ghuraqa", "u": "الغربية", "m": "سمنود"}
+{"part": 16, "page": 89, "name": "منية غمر", "is": "place/mit-ghamr", "u": "الدقهلية", "m": null, "add": true}
+{"part": 16, "page": 93, "name": "منية مزاح", "is": "place/mit-mazah", "u": null, "m": null}
+{"part": 16, "page": 94, "name": "منية النصارى الدقهلية", "is": "place/minyat-al-nasr", "u": "الدقهلية", "m": "دكرنس"}
+{"part": 17, "page": 108, "name": "التخيلة", "is": "place/al-nakhila", "u": "أسيوط", "m": "أبو تيج"}
+{"part": 17, "page": 120, "name": "المنزلة", "is": null}
+{"part": 17, "page": 128, "name": "هور", "is": null}
+{"part": 17, "page": 130, "name": "هيهيا", "is": "place/hihya", "u": "الشرقية", "m": "الصوالح"}
+{"part": 17, "page": 163, "name": "الوليدية", "is": "place/al-walidiyah", "u": "أسيوط", "m": "أسيوط"}
