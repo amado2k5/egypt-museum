@@ -1623,3 +1623,5 @@ Why: A rule had chosen Hasan-i Sabbah for the Fatimids and Claude François for 
 
 **D277 · The museum's own texts are open data, and its sentences about itself are true.** `/data/texts.jsonl.gz` holds every account, chapter and exhibit with its author, day, citations and Markdown, under CC BY-SA 4.0. The pages about the museum no longer say that copied records are unchanged, that a record holds the day of its making, or that every sign has a description: they say what is so, with figures read from the data.
 Why: The last review compared these sentences with the data and found them wrong.
+
+**D279 · What a traveller should see first is chosen by hand.** The rule took the records of the first rank and the kinds of a sight. So Luxor began without the Valley of the Kings (its kind is "valley"), and Aswan with Faras, which lies under the lake. `schema/to-see.json` now names 2 to 16 sights for each of the 27 governorates, in the order in which a guide would name them. The full list below them keeps its rule. The choice is that of the AI builder; it says nothing on whether a place is open.

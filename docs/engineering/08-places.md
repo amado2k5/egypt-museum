@@ -444,6 +444,10 @@ of importance 1 and 2. `isSight` decides by the kind of the record, and `governo
 - Left out because they stand abroad: a point outside the borders, or a holder in another country. The Dome of the Rock, the
   Luxor Obelisk in Paris and the temple of Dendur in New York have pages and are in no list.
 - A monument that names no district is placed by its point. This put 374 monuments on the lists.
+- **"Where to begin"** at the top of each list is made by hand (`schema/to-see.json`, D279): 2 to 16 sights in the order in
+  which a guide would name them. A valley, an island or a national park can stand there. The build stops on a record that is
+  not in the museum or that lies in another governorate. The same file names the well-known sights that nobody can see
+  (`gone`): Faras and Aniba lie under Lake Nasser, and the tomb of Alexander was never found.
 
 On 24 December 2026 the lists hold 2,015 sights in 27 governorates: Luxor 560, Cairo 340, Giza 186, Qena 130, and 4 in Monufia.
 
