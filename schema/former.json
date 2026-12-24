@@ -2,5 +2,19 @@
  "about": "Former addresses. \"former\": an id that a record had once, and the record that took its place; the site sends the old address there. \"gone\": an id with no heir, and the reason. Written by tools/ingest/former.ts; a line can be added by hand.",
  "former": {
  },
- "gone": {}
+ "gone": {
+  "person/ahmed-ibrahim-2000": "The source gives no account of this person that the museum can use",
+  "person/ali-mohamed": "The source gives no account of this person that the museum can use",
+  "person/bahaa-el-din-ahmed-hussein-el-akkad": "The source gives no account of this person that the museum can use",
+  "person/dina-ovadia": "The source gives no account of this person that the museum can use",
+  "person/el-sayyid-nosair": "The source gives no account of this person that the museum can use",
+  "person/essam-marzouk": "The source gives no account of this person that the museum can use",
+  "person/halal-bae": "The source gives no account of this person that the museum can use",
+  "person/hassan-mustafa-osama-nasr": "The source gives no account of this person that the museum can use",
+  "person/hussein-al-zawahiri": "The source gives no account of this person that the museum can use",
+  "person/majdi-ibrahim-abdel-al-sharif": "The source gives no account of this person that the museum can use",
+  "person/mohammed-hegazy": "The source gives no account of this person that the museum can use",
+  "person/sasha-pearl": "The source gives no account of this person that the museum can use",
+  "person/shaher-elsohemy": "The source gives no account of this person that the museum can use"
+ }
 }

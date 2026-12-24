@@ -524,7 +524,20 @@
     ["Q3973997", "Mamluk Egypt", "A period of the source that is a part of the Mamluk sultanate, with no year and no description; the record of the sultanate is kept"],
     ["Q125912967", "History of the Mamluk Sultanate of Egypt", "The same subject as the entity \"History of Egypt's Mamluk Sultanate\", which has a year and is kept"],
     ["Q54344028", "conquest of Damiate", "The taking of Damietta in 1219, an entity with a year and a place only; the record of the siege of 1218-1219 is kept"],
-    ["Q2993214", "Congregation of the Mother of God", "A congregation of nuns founded in France; the entity says no more of Egypt than its name among three countries"]
+    ["Q2993214", "Congregation of the Mother of God", "A congregation of nuns founded in France; the entity says no more of Egypt than its name among three countries"],
+    ["Q16150418", "Ahmed Ibrahim", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q328775", "Ali Mohamed", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q329307", "Bahaa el-Din Ahmed Hussein el-Akkad", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q43380648", "Dina Ovadia", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q2918749", "El Sayyid Nosair", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q5399356", "Essam Marzouk", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q123115328", "Halal Bae", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q335231", "Hassan Mustafa Osama Nasr", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q16887200", "Hussein al-Zawahiri", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q96356116", "Majdi Ibrahim Abdel al-Sharif", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q726258", "Mohammed Hegazy", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q126919618", "Sasha Pearl", "A person who may be living, and the source tells only a charge or a private matter"],
+    ["Q7461602", "Shaher Elsohemy", "A person who may be living, and the source tells only a charge or a private matter"]
   ],
   "same": [
     ["Q4164858", "Bab al-Futuh", "monument/bab-al-futuh", "islam.museum keeps the gate, with the same year of building (1087)"],
