@@ -4,12 +4,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { DATA, ROOT } from '../tools/ingest/lib/paths.ts';
+import { wdLabels } from '../tools/ingest/lib/wd.ts';
 import {
   allDays, byReign, calendarOf, centuriesOf, centuryUrl, centuryYears, chaptersIn, dateWords, dayKey, dayName,
-  dayNeighbours, daysOf, dayUrl, eraNumber, eraSlug, gapsIn, isExact, knowsCentury, ownYears, reignsIn, reignsOf,
-  reignYears, rulersByChapter, surpriseList, whenWords, yearsBetween, yearsOf, yearsOfAt, yearsWords, yearUrl,
+  dayNeighbours, daysOf, dayUrl, eraNumber, eraSlug, gapsIn, isExact, knowsCentury, officeWords, ownYears, reignsIn, reignsOf,
+  reignWords, reignYears, ruleYears, rulersByChapter, surpriseList, whenWords, yearsBetween, yearsOf, yearsOfAt, yearsWords, yearUrl,
   type Item, type Reign, type RulerRules,
 } from '../site/lib/calendar.ts';
+import { spansChapters } from '../site/lib/store.ts';
 
 const item = (cls: string, more: Partial<Item> = {}): Item => ({ id: `${cls}/x`, cls, label: 'X', ...more });
 
@@ -209,6 +211,87 @@ test('a record says that a person ruled by an office, by "ruler of", or by a wor
   assert.deepEqual(reignsOf(twice, RULES, isHouse).map((x) => [x.office, x.from]), [['Governor of the land', 800]]);
 });
 
+test('an office that names no country counts only where the statement names a state of the country', () => {
+  const rules: RulerRules = { ...RULES, offices: [{ id: 'topic/amir', label: 'Amir', of: ['state/house'] }] };
+  const amir = (q: Record<string, unknown>) => item('person', { id: 'person/a', rel: [['held_office', 'topic/amir', q]] });
+  assert.deepEqual(reignsOf(amir({ from: 868, to: 884, of: 'state/house' }), rules, isHouse).map((x) => [x.office, x.from, x.to]), [['Amir', 868, 884]]);
+  assert.deepEqual(reignsOf(amir({ from: 868, to: 884, of: 'state/elsewhere' }), rules, isHouse), []);
+  assert.deepEqual(reignsOf(amir({ from: 868, to: 884 }), rules, isHouse), []);
+});
+
+test('the office of a state that came to the country later counts for the years of its chapter', () => {
+  const rules: RulerRules = { ...RULES, offices: [{ id: 'topic/caliph', label: 'Caliph of the house', within: 'period/x', years: [969, 1170] }] };
+  const caliph = (from: number, to: number, more: Partial<Item> = {}) => item('person', { id: 'person/c', rel: [['held_office', 'topic/caliph', { from, to }], ['member_of', 'state/house']], ...more });
+  // The rule began before the state came: the row keeps the years of the record, and the page counts the later ones.
+  const [early] = reignsOf(caliph(953, 975), rules, isHouse);
+  assert.deepEqual([early.from, early.to, early.only], [953, 975, [969, 1170]]);
+  assert.deepEqual(reignYears(early), [953, 975]);
+  assert.deepEqual(ruleYears(early), [969, 975]);
+  assert.deepEqual(ruleYears(reignsOf(caliph(996, 1021), rules, isHouse)[0]), [996, 1021]);
+  assert.deepEqual(ruleYears(reignsOf(caliph(1160, 1171), rules, isHouse)[0]), [1160, 1170]);
+  // A rule that ended before the state came is no rule over the country, and a word of rule does not bring it back.
+  assert.deepEqual(reignsOf(caliph(909, 934), rules, isHouse), []);
+  assert.deepEqual(reignsOf(caliph(909, 934, { facts: [{ k: 'occupation', v: 'monarch' }, { k: 'title', v: 'king' }] }), rules, isHouse), []);
+  // The gaps and the order use the counted years.
+  assert.deepEqual(gapsIn([[960, 980]], [early]), [[960, 968], [976, 980]]);
+  assert.deepEqual(reignsIn([early], 950, 960), []);
+  // A reign with no such office counts for all its years.
+  assert.deepEqual(ruleYears(reign('a', 953, 975)), [953, 975]);
+  assert.equal(ruleYears(reign('a')), undefined);
+});
+
+test('the years of rule in words keep what the source says: about, an open side, a date that is no year', () => {
+  assert.equal(reignWords(reign('a', 1260, 1277)), '1260 to 1277');
+  assert.equal(reignWords(reign('a', -1479, -1457)), '1479 BCE to 1457 BCE');
+  assert.equal(reignWords(reign('a', 1967, 1967)), '1967');
+  assert.equal(reignWords({ ...reign('a', -2570, -2530), circa: true }), 'about 2570 BCE to about 2530 BCE');
+  assert.equal(reignWords(reign('a', 2014)), 'from 2014');
+  assert.equal(reignWords(reign('a', undefined, -1545)), 'until 1545 BCE');
+  assert.equal(reignWords({ ...reign('a'), fromd: { y: -3200, p: 'century' } }), 'from the 32nd century BCE');
+  assert.equal(reignWords({ ...reign('a'), fromd: { y: -2960, p: 'decade' }, tod: { y: -2960, p: 'decade' } }), 'the 2960s BCE');
+  assert.equal(reignWords(reign('a')), '');
+  // The qualifiers of a relation "held office" give the same words; a year is a whole number or nothing.
+  assert.equal(officeWords({ s: 0, from: 1940, to: 1941 }), '1940 to 1941');
+  assert.equal(officeWords({ s: 0, from: -1333, to: -1324, circa: true }), 'about 1333 BCE to about 1324 BCE');
+  assert.equal(officeWords({ s: 0, fromd: { y: 1080, p: 'decade' }, to: 1094 }), 'the 1080s to 1094');
+  assert.equal(officeWords({ s: 0 }), '');
+  assert.equal(officeWords(undefined), '');
+  // A statement that gives one moment, and no first or last date.
+  assert.equal(officeWords({ s: 0, atd: { y: -3500, p: 'millennium' } }), 'the 4th millennium BCE');
+  assert.equal(officeWords({ s: 0, at: 1967 }), '1967');
+  assert.equal(officeWords({ s: 0, from: 1966, at: 1967 }), 'from 1966');
+});
+
+test('a relation "held office" carries the mark of an approximate date and a date that is no year', () => {
+  const rules: RulerRules = { ...RULES, offices: [{ id: 'topic/pharaoh', label: 'pharaoh', loose: true }] };
+  const pharaoh = (q: Record<string, unknown>, more: Partial<Item> = {}) => item('person', { id: 'person/p', rel: [['held_office', 'topic/pharaoh', q]], ...more });
+  const [about] = reignsOf(pharaoh({ from: -1333, to: -1324, circa: true }), rules, isHouse);
+  assert.equal(about.circa, true);
+  assert.equal(reignsOf(pharaoh({ from: -1479, to: -1457 }), rules, isHouse)[0].circa, undefined);
+  // A date to the century gives no year: the row has no years, and the words say the century.
+  const [coarse] = reignsOf(pharaoh({ fromd: { y: -3200, p: 'century' } }), rules, isHouse);
+  assert.equal(reignYears(coarse), undefined);
+  assert.equal(reignWords(coarse), 'from the 32nd century BCE');
+  // A date with a wrong shape is no date: there is no year 0, and a date to the year is no coarse date.
+  const [bad] = reignsOf(pharaoh({ from: 13.5, fromd: { y: 0, p: 'century' }, tod: { y: -3100, p: 'year' } }), rules, isHouse);
+  assert.deepEqual([reignYears(bad), bad.fromd, bad.tod, reignWords(bad)], [undefined, undefined, undefined, '']);
+  // An office that the source gives loosely: with no date, a description of doubt leaves the row out; with a date it stays.
+  assert.equal(reignsOf(pharaoh({}), rules, isHouse).length, 1);
+  assert.deepEqual(reignsOf(pharaoh({}, { desc: 'Queen consort of the land' }), rules, isHouse), []);
+  assert.deepEqual(reignsOf(pharaoh({}, { desc: 'A prince and vizier' }), rules, isHouse), []);
+  assert.equal(reignsOf(pharaoh({ from: -1479, to: -1457 }, { desc: 'A prince' }), rules, isHouse).length, 1);
+  assert.equal(reignsOf(pharaoh({ fromd: { y: -2960, p: 'decade' } }, { desc: 'A prince' }), rules, isHouse).length, 1);
+  // An office that is not loose stays with no date (the sultan of the first test).
+  assert.equal(reignsOf(item('person', { id: 'person/s', desc: 'A prince', rel: [['held_office', 'topic/sultan', {}]] }), RULES, isHouse).length, 1);
+});
+
+test('an office that lasted through more than one chapter says nothing about the chapter of its holder', () => {
+  assert.equal(spansChapters({ start: { y: -3150 }, end: { y: -30 } }), true);
+  assert.equal(spansChapters({ start: { y: 1260 }, end: { y: 1277 } }), false);
+  assert.equal(spansChapters({ start: { y: 1953 } }), false);
+  assert.equal(spansChapters({}), false);
+});
+
 const reign = (person: string, from?: number, to?: number): Reign => ({ person, kind: 'office', via: 'fact', office: 'o', from, to });
 
 test('reigns in order, and the reigns of a span of years', () => {
@@ -264,6 +347,9 @@ test('the rulers stand under each chapter in which they have a year of rule, wit
   // A chapter with no reign that has years shows no gap: the page says that it has no ruler on record.
   assert.deepEqual(got.chapters[2], { id: 'three', rows: [], gaps: [], undated: [] });
   assert.deepEqual(got.unplaced.map((x) => x.person), ['early', 'lost']);
+  // A gap after a rule with a first year and no last year is marked: the record does not say when the rule ended.
+  const open = rulersByChapter([reign('a', 100, 120), reign('b', 150), reign('c', 190, 199)], chapters, chapterOf, placeOf, 2026).chapters[0].rows;
+  assert.deepEqual(open.map((r) => (r.reign ? r.reign.person : `${r.gap.join('-')}${r.open ? ' open' : ''}`)), ['a', '121-149', 'b', '151-189 open', 'c']);
 });
 
 test('the list for "Surprise me" holds the records of the first importance that have a picture, in a fixed order', () => {
@@ -273,21 +359,41 @@ test('the list for "Surprise me" holds the records of the first importance that 
 
 test('schema/rulers.json names records that exist, and each office has the label that the file expects', () => {
   const rules = JSON.parse(readFileSync(join(ROOT, 'schema', 'rulers.json'), 'utf8')) as RulerRules;
-  const want = new Set<string>([...rules.offices.map((o) => o.id), ...rules.ruler_of, ...rules.houses, ...rules.exclude.map((x) => x.person)]);
+  const jurisdictions = (rules as unknown as { jurisdictions: { id: string; wikidata: string; label: string }[] }).jurisdictions;
+  const want = new Set<string>([...rules.offices.map((o) => o.id), ...rules.ruler_of, ...rules.houses, ...rules.exclude.map((x) => x.person),
+    ...jurisdictions.map((j) => j.id), ...rules.offices.flatMap((o) => (o.within ? [o.within] : []))]);
   const labels = new Map<string, string>();
+  const wikidata = new Map<string, string | undefined>();
   for (const cls of new Set([...want].map((id) => id.slice(0, id.indexOf('/'))))) {
     for (const f of readdirSync(join(DATA, cls))) {
       if (!f.endsWith('.jsonl')) continue;
       for (const line of readFileSync(join(DATA, cls, f), 'utf8').split('\n')) {
         // Read only the lines that can hold a wanted id.
         const m = /^\{"id":"([^"]+)"/.exec(line);
-        if (m && want.has(m[1])) labels.set(m[1], (JSON.parse(line) as { label: string }).label);
+        if (!m || !want.has(m[1])) continue;
+        const rec = JSON.parse(line) as { label: string; ext?: { wikidata?: string } };
+        labels.set(m[1], rec.label);
+        wikidata.set(m[1], rec.ext?.wikidata);
       }
     }
   }
   for (const id of want) assert.ok(labels.has(id), `schema/rulers.json names ${id}, and no record has that id`);
   for (const o of rules.offices) assert.equal(labels.get(o.id), o.label, `the label of ${o.id}`);
+  // An office and a jurisdiction have the Wikidata id that the file gives: the ingest joins the statements by it.
+  for (const o of [...rules.offices, ...jurisdictions]) assert.equal(wikidata.get(o.id), o.wikidata, `the Wikidata id of ${o.id}`);
+  for (const j of jurisdictions) assert.equal(labels.get(j.id), j.label, `the label of ${j.id}`);
+  for (const o of rules.offices) for (const s of o.of ?? []) assert.ok(jurisdictions.some((j) => j.id === s), `${o.id}: ${s} is no listed jurisdiction`);
   // No value is listed twice, and a word of a consort is not also a generic office.
   for (const list of [rules.office_facts, rules.generic_offices, rules.words, rules.consort, rules.houses]) assert.equal(new Set(list).size, list.length);
   for (const w of rules.consort) assert.ok(!rules.generic_offices.includes(w) && !rules.words.includes(w));
+});
+
+test('schema/rulers.json: the mark of an approximate date has the label of the source, where the harvest holds it', (t) => {
+  const about = JSON.parse(readFileSync(join(ROOT, 'schema', 'rulers.json'), 'utf8')).about_dates as { values: { wikidata: string; label: string }[] };
+  let harvested: ReturnType<typeof wdLabels>;
+  try { harvested = wdLabels(); } catch { t.skip('the harvest of labels is not on this machine'); return; }
+  const known = about.values.filter((v) => harvested.has(v.wikidata));
+  // On 24 December 2026 the harvest held no label for the value. The day it does, the label must be the same.
+  for (const v of known) assert.equal(harvested.get(v.wikidata)?.en, v.label, `the label of ${v.wikidata}`);
+  if (!known.length) t.skip('the harvest of labels holds none of the values: the label in the file is not checked');
 });

@@ -73,6 +73,11 @@ export function byTime(a: R, b: R): number {
 
 // Classes that are part of the story (they appear in chapters, reaches and crossings).
 export const STORY_CLASSES = ['state', 'person', 'place', 'monument', 'object', 'event', 'work', 'topic', 'deity', 'group'];
+/** Whether the first and the last date of a record lie in two chapters. */
+export function spansChapters(r: { start?: { y: number }; end?: { y: number } }): boolean {
+  if (!r.start || !r.end) return false;
+  return chapterForYear(r.start.y)?.id !== chapterForYear(r.end.y)?.id;
+}
 // Edges that pass a chapter or a reach from one record to another when it has none of its own.
 const KIN_TIME = ['under_state', 'in_reign_of', 'member_of', 'commissioned_by', 'founded_by', 'designed_by',
   'written_by', 'directed_by', 'composed_by', 'child_of', 'spouse_of', 'successor_of', 'part_of', 'held_office'];
@@ -179,7 +184,11 @@ function derive(store: Store): void {
       if (!r.chapter) {
         for (const e of r.rel ?? []) {
           if (!KIN_TIME.includes(e[0])) continue;
-          const c = byId.get(e[1])?.chapter;
+          const kin = byId.get(e[1]);
+          // An office that lasted through more than one chapter ("pharaoh", from before writing to the Ptolemies)
+          // says nothing about the chapter of one who held it.
+          if (e[0] === 'held_office' && kin && spansChapters(kin)) continue;
+          const c = kin?.chapter;
           if (c) { r.chapter = c; break; }
         }
       }

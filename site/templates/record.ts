@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
+import { officeWords } from '../lib/calendar.ts';
 import { date, hijriYears } from '../lib/dates.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { licenceOf } from '../lib/licence.ts';
@@ -111,6 +112,12 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
       return `${v}${f.u ? ' ' + f.u : ''}${at}`;
     });
     row(sentence(k), values.join('; '), mark(list[0].s));
+  }
+  // The offices that the record gives with a date, each with the source of the statement. The connections below
+  // name the same offices without their years.
+  const offices = (r.rel ?? []).filter((e) => e[0] === 'held_office' && store.byId.has(e[1]) && officeWords(e[2]));
+  if (offices.length) {
+    row(t('rec.offices'), joinParts(offices.map((e) => h`${link(store.byId.get(e[1])!)}, ${officeWords(e[2])}${mark(typeof e[2]?.s === 'number' ? e[2].s : undefined)}`), '; '));
   }
   const note = r.facts?.find((f) => f.k === 'note');
   if (note) row('Note', String(note.v), mark(note.s));
