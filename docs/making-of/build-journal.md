@@ -98,3 +98,55 @@ polygons and the river line that the map agent is making.
 - A search of the people records for hard cases of the content-safety rule found records that named no listed
   organisation and still did not belong in the museum (for example a description that named a follower of a
   leader of one). That is why the caution rule exists.
+
+## Set 4 · The page generator and the design system (24 December 2026)
+
+**What the set was.** The museum's own static generator and its whole look: the page of a record, the seven
+halls, the pages of the thirty chapters and the eleven reaches of the river, the pages where a reach and a chapter
+cross, the calendar pages (century, year, day), the lists, the legal and about pages, both colour themes, the
+layouts from a small phone to a 4K screen, and Room mode for a TV or a projector. With it came the checks of the
+built site and a browser check. The deploy helper's work (the site Worker, the publisher, three workflows)
+merged just before as pull request 12.
+
+**What the tools measured** (all read from tool output on 24 December 2026):
+
+- One build makes 26,681 pages from 22,639 records in 18 to 19 seconds. The largest page is 57,356 bytes (the
+  limit is 200,000) and the median page is 13,769 bytes.
+- The whole stylesheet is 36,149 bytes and the two scripts are 2,762 and 818 bytes, before compression. A page
+  works with no script at all.
+- The text typefaces are 14 subset files, 652,332 bytes together; a page downloads only the scripts it shows.
+- All 14 checks pass (`npm run check`), 241 tests pass, and the browser check found no problem on 39 pages at 13
+  screen sizes, in both themes, with and without JavaScript, with axe for WCAG 2.2 AA.
+- A sample of 4,061 pages built twice gave the same bytes.
+
+**Decisions it took** (`decisions.md`, D40 to D50). The River is drawn with the south at the top, so the water
+flows down the page and "upstream" is up. Nothing sticks to the top of the window. Font files have hashed names
+and are not preloaded, so no page carries a name that changes. The build's manifest is made by the deploy tool,
+so the publisher and the check read one format. Reports go to GitHub issues and to islam.museum's public address.
+The footer does not link to the graph page and the Places hall does not link to the atlas until those exist: a
+link to a page that is not built would be a false statement.
+
+**What went wrong and how it was fixed.**
+
+- The first run of the new checks failed three of them. The heading colour of the light theme had 6.48:1 where
+  the design promises 7:1; the colour was changed. 1,141 pages had a heading level out of order; the rule for
+  headings in prose was redefined and the facts column always opens with its heading. One link led to the atlas,
+  which is not built yet; the link was removed until it is. No check was changed.
+- The browser check then found text smaller than 12 px in the two locator labels, and chapter segments that it
+  measured as narrower than 24 px at one tablet size (1024 px wide). The label size and the layout were fixed.
+- The design promised that every word in another script carries its language. That check was written last, and
+  it failed on 1,151 pages: Arabic inside English labels and descriptions from the sources. The template helper
+  now marks such words itself, wherever text enters a page, and 9 records with a stray Arabic vowel mark or a
+  Greek letter in an English word were corrected. Lesson: `write-the-check-the-doc-promises`.
+- A build emptied its output folder while a preview server was reading it. The build now keeps the folder and
+  has a mode that rewrites only styles and scripts.
+- Builds slowed from 51 seconds to more than six minutes while the helpers used the drive. The cause was the
+  disk, not the generator. Build output now goes to a RAM disk. Lesson: `build-output-on-a-ram-disk`.
+- The font tool gave different file names on each run, because the font library stamps the time into the file.
+  The stamp is now kept from the source font, and two runs give the same names.
+- The deploy helper measured the live zone and found that Cloudflare adds one script tag to every HTML page of
+  islam.museum's zone and removes the page's ETag. The smoke test allows exactly that tag. Lesson:
+  `the-zone-changes-pages-at-the-edge`.
+
+**Not done in this set.** The pages have no pictures, no map, no search results and no hieroglyphs yet; those
+arrive with the helpers' sets and the sets after. Records have no place on the river until the places are in.

@@ -10,6 +10,7 @@ can continue without asking.
 | `03-design-system.md` | Colour, type, space, layouts by screen, Room mode, motion, components, key screens |
 | `04-architecture.md` | Repository layout, data model, ingest, generator, hosting, media, graph, search, maps, checks, workflows |
 | `05-hieroglyphs.md` | Hieroglyphs and the other scripts as text: what fonts and browsers do, the plan, the test |
+| `06-hosting-and-deploy.md` | The site Worker, the bucket layout, the deploy tools and workflows, the guards, roll back, the founder's runbook |
 | `09-graph-service.md` | The graph service: what Neo4j holds and what it leaves out, the sync and its guards, the Worker's endpoints, the first sync, the Free limits, a paused or deleted instance |
 | `10-library-and-citations.md` | The library: source records for the books, the citation markers and their checker, the search helper, the check `cites`, the data for "In the library", the OCR of the books on the LaCie |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |

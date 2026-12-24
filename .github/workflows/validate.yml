@@ -38,8 +38,49 @@ jobs:
       - name: Check the types
         run: npm run typecheck
 
-      - name: Run the checks
-        run: npm run check
+      - name: Run the checks of the records and the sources
+        run: npm run check:data
 
       - name: Run the tests
         run: npm test
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Run the checks of the built site
+        run: npm run check:built
+
+      # The same input must give the same bytes, or a deploy would upload pages that did not change.
+      - name: Build a sample twice and compare
+        run: |
+          node site/build.ts --sample 20 --out "$RUNNER_TEMP/a" > /dev/null
+          node site/build.ts --sample 20 --out "$RUNNER_TEMP/b" > /dev/null
+          diff -r "$RUNNER_TEMP/a" "$RUNNER_TEMP/b"
+
+  browser:
+    name: Accessibility and every screen size
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the development dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Check accessibility and the layouts at thirteen screen sizes
+        run: npm run check:browser

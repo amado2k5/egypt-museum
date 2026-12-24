@@ -1,0 +1,257 @@
+// The page of one record. The order of the parts is the reading order of docs/engineering/02, section 4c.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
+import { date, hijriYears } from '../lib/dates.ts';
+import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
+import { Notes, plain, prose, stripCites } from '../lib/prose.ts';
+import { byImportance, type R, type Store } from '../lib/store.ts';
+import { t } from '../lib/strings.ts';
+import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, years } from './parts.ts';
+import { page } from './shell.ts';
+
+/** How many related records a group shows on the record page before it links to its own list. */
+export const GROUP_CAP = 12;
+
+const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
+const sentence = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+// Where the list of all records of a class is, and what the hall calls it.
+export const CLASS_INDEX: Record<string, string> = {
+  person: '/people/all/', group: '/people/groups/', place: '/places/all/', monument: '/places/monuments/',
+  object: '/collection/all/', holder: '/collection/holders/', state: '/time/states/', event: '/time/events/',
+  work: '/writing/works/', source: '/writing/library/', sign: '/writing/signs/', topic: '/life/subjects/',
+  deity: '/life/deities/', story: '/stories/', period: '/time/', reach: '/places/',
+};
+
+export type Group = { key: string; title: string; list: R[] };
+
+/** The related records of a record, in groups: its own edges first, then the edges that point to it. */
+export function connections(store: Store, r: R): Group[] {
+  const groups = new Map<string, Group>();
+  const add = (key: string, title: string, id: string) => {
+    const x = store.byId.get(id);
+    if (!x || x.cls === 'media' || x.cls === 'period' || x.cls === 'reach') return;
+    let g = groups.get(key);
+    if (!g) { g = { key, title, list: [] }; groups.set(key, g); }
+    if (!g.list.includes(x)) g.list.push(x);
+  };
+  for (const e of r.rel ?? []) {
+    const p = store.schema.predicates[e[0]];
+    if (p) add(`o-${e[0]}`, p.out, e[1]);
+  }
+  for (const e of r.inb) {
+    const p = store.schema.predicates[e[0]];
+    if (!p) continue;
+    const x = store.byId.get(e[1]);
+    if (!x) continue;
+    // A place or a holder gathers many kinds of record; name the group by what the records are.
+    const many = r.cls === 'place' || r.cls === 'holder' || r.cls === 'state' || r.cls === 'topic';
+    add(`i-${e[0]}${many ? '-' + x.cls : ''}`, many ? `${p.in}: ${store.schema.classes[x.cls]?.plural ?? x.cls}` : p.in, e[1]);
+  }
+  const out = [...groups.values()];
+  for (const g of out) g.list.sort(byImportance);
+  return out;
+}
+
+export function groupSlug(key: string): string {
+  return key.replace(/_/g, '-');
+}
+
+function factRows(store: Store, r: R, notes: Notes): Raw[] {
+  const rows: Raw[] = [];
+  const mark = (s?: number) => (r.src[s ?? 0] ? notes.mark(r.src[s ?? 0]) : '');
+  const row = (k: string, v: Raw | string, m: Raw | '' = '') => rows.push(h`<div><dt>${k}</dt><dd>${v}${m}</dd></div>`);
+  const hijri = (y: number) => {
+    const c = r.chapter ? store.chapters.find((x) => x.id === r.chapter) : undefined;
+    const hy = c && c.n >= 13 && c.n <= 22 ? hijriYears(y) : null;
+    return hy ? h` <span class="derived">${t('rec.hijri', hy)}</span>` : '';
+  };
+  const dated = (key: string, d: NonNullable<R['start']>) =>
+    row(t(key), h`${date(d)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d.y)}${d.note ? h` <span class="derived">${d.note}</span>` : ''}`, mark());
+  if (r.cls === 'person') {
+    if (r.start) dated('rec.born', r.start);
+    if (r.end) dated('rec.died', r.end);
+  } else if (r.cls !== 'period') {
+    if (r.start && r.end) { dated('rec.from', r.start); dated('rec.until', r.end); }
+    else if (r.start) dated('rec.dated', r.start);
+    else if (r.end) dated('rec.until', r.end);
+  }
+  // Facts with the same key share a row.
+  const byKey = new Map<string, Fact[]>();
+  for (const f of r.facts ?? []) {
+    if (f.k === 'website' || f.k === 'note') continue;
+    const l = byKey.get(f.k);
+    if (l) l.push(f); else byKey.set(f.k, [f]);
+  }
+  for (const [k, list] of byKey) {
+    const values = list.map((f) => {
+      const v = typeof f.v === 'number' ? num(f.v) : f.v;
+      const at = f.at ? ` (${f.at.replace(/^(-?\d+)\/(-?\d+)$/, '$1–$2').replace(/^(-?\d+)\/$/, 'from $1').replace(/^\/(-?\d+)$/, 'until $1')})` : '';
+      return `${v}${f.u ? ' ' + f.u : ''}${at}`;
+    });
+    row(sentence(k), values.join('; '), mark(list[0].s));
+  }
+  const note = r.facts?.find((f) => f.k === 'note');
+  if (note) row('Note', String(note.v), mark(note.s));
+  const site = r.facts?.find((f) => f.k === 'website');
+  if (site) row('Website', h`<a href="${String(site.v)}" rel="external">${String(site.v).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>`, mark(site.s));
+  if (r.geo) {
+    const [la, lo] = r.geo;
+    const text = `${Math.abs(la).toFixed(4)}° ${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(4)}° ${lo >= 0 ? 'E' : 'W'}`;
+    row(t('rec.coords'), h`${text} <a class="ext" href="https://www.openstreetmap.org/?mlat=${la}&amp;mlon=${lo}#map=13/${la}/${lo}" rel="external" aria-label="${t('rec.openMap')}">OpenStreetMap</a>`, mark());
+  }
+  return rows;
+}
+
+function namePlate(r: R): Raw | '' {
+  const names = r.names ?? [];
+  if (!names.length) return '';
+  const main = names.filter((n) => n.type !== 'variant');
+  const variants = names.filter((n) => n.type === 'variant' && n.lang === 'en').map((n) => n.t);
+  const variantsOther = names.filter((n) => n.type === 'variant' && n.lang !== 'en');
+  const items = main.map((n) => {
+    const typeKey = n.type ? `rec.name.${n.type}` : '';
+    const what = joinParts([langName(n.lang), n.type && n.type !== 'native' ? t(typeKey) : ''], ', ');
+    return h`<li>${foreign(n.t, n.lang)} <span class="lg">${what}</span></li>`;
+  });
+  return h`<div class="plate">${items.length ? h`<ul class="plate-names">${items}</ul>` : ''}${
+    variants.length ? h`<p class="variants">${sentence(t('rec.name.variant'))}: ${variants.join(', ')}</p>` : ''}${
+    variantsOther.length ? h`<p class="variants">${joinParts(variantsOther.map((n) => foreign(n.t, n.lang)), ', ')}</p>` : ''}</div>`;
+}
+
+function sourcesSection(store: Store, r: R, notes: Notes): Raw {
+  // Every source of the record is listed, used by a mark or not.
+  for (const s of r.src) notes.add(s);
+  const items = notes.list.map((s: Src, i) => {
+    const rec = store.byId.get(s.id);
+    const name = rec ? link(rec) : s.id.replace(/^source\//, '');
+    return h`<li id="src-${i + 1}">${name}${s.loc ? h`, <span class="loc">${s.loc}</span>` : ''}${s.note ? h`. ${s.note}` : ''}${
+      s.url ? h`. <a href="${s.url}" rel="external">See it at the source</a>` : ''}${s.at ? h` <span class="derived">(read ${s.at})</span>` : ''}</li>`;
+  });
+  const site = store.site;
+  return h`<section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2>
+<p>${t('rec.sources.intro')}</p><ol class="src-list">${items}</ol>
+<h3>${t('rec.cite')}</h3><p class="cite-line">“${r.label}.” <cite>${t('site.title')}</cite>. ${site.origin}${r.url}</p></section>`;
+}
+
+function identifiers(r: R): Raw | '' {
+  const ext = r.ext ?? {};
+  const rows: Raw[] = [];
+  const add = (label: string, href: string, text: string) => rows.push(h`<li>${label}: <a href="${href}" rel="external">${text}</a></li>`);
+  if (ext.wikidata) add('Wikidata', `https://www.wikidata.org/wiki/${ext.wikidata}`, ext.wikidata);
+  if (ext.enwiki) add('Wikipedia (English)', `https://en.wikipedia.org/wiki/${encodeURIComponent(ext.enwiki.replace(/ /g, '_'))}`, ext.enwiki);
+  if (ext.arwiki) rows.push(h`<li>Wikipedia (Arabic): <a href="https://ar.wikipedia.org/wiki/${encodeURIComponent(ext.arwiki.replace(/ /g, '_'))}" rel="external">${foreign(ext.arwiki, 'ar')}</a></li>`);
+  if (ext.pleiades) add('Pleiades', `https://pleiades.stoa.org/places/${ext.pleiades}`, ext.pleiades);
+  if (ext.geonames) add('GeoNames', `https://www.geonames.org/${ext.geonames}`, ext.geonames);
+  if (ext.viaf) add('VIAF', `https://viaf.org/viaf/${ext.viaf}`, ext.viaf);
+  if (ext.whs) add('UNESCO World Heritage', `https://whc.unesco.org/en/list/${ext.whs}`, ext.whs);
+  if (ext.im && r.own !== 'im') add(t('rec.also'), `https://islam.museum/en/${ext.im}/`, ext.im);
+  return rows.length ? h`<section class="ids"><h3>${t('rec.ids')}</h3><ul>${rows}</ul></section>` : '';
+}
+
+function compass(store: Store, r: R): Raw | '' {
+  const nb = r.nb;
+  if (!nb) return '';
+  const item = (key: 'e' | 'l' | 'u' | 'd', word: string, rel?: string) => {
+    const x = nb[key] ? store.byId.get(nb[key]!) : undefined;
+    return x ? h`<li class="go-${key}"><a href="${x.url}" data-go="${key}"${rel ? raw(` rel="${rel}"`) : ''}><span class="dir">${word}</span> <span class="to">${x.label}</span></a></li>` : '';
+  };
+  const items = [item('e', t('compass.earlier'), 'prev'), item('l', t('compass.later'), 'next'),
+    item('u', t('compass.upstream')), item('d', t('compass.downstream'))];
+  return items.some(Boolean) ? h`<nav class="compass" aria-label="${t('compass.label')}"><ul>${items}</ul></nav>` : '';
+}
+
+const LD_TYPE: Record<string, string> = {
+  person: 'Person', place: 'Place', monument: 'LandmarksOrHistoricalBuildings', object: 'VisualArtwork', event: 'Event',
+  work: 'CreativeWork', group: 'Organization', holder: 'Museum', state: 'Thing', topic: 'Thing', deity: 'Thing',
+  source: 'CreativeWork', story: 'Article', period: 'Thing', reach: 'Place', sign: 'Thing',
+};
+
+function jsonLd(store: Store, r: R): Raw {
+  const o: Record<string, unknown> = {
+    '@context': 'https://schema.org', '@type': LD_TYPE[r.cls] ?? 'Thing', name: r.label,
+    url: `${store.site.origin}${r.url}`,
+  };
+  if (r.desc) o.description = stripCites(r.desc);
+  const alt = (r.names ?? []).map((n) => n.t);
+  if (alt.length) o.alternateName = alt;
+  const same: string[] = [];
+  if (r.ext?.wikidata) same.push(`https://www.wikidata.org/wiki/${r.ext.wikidata}`);
+  if (r.own === 'im' && r.ext?.im) same.push(`https://islam.museum/en/${r.ext.im}/`);
+  if (same.length) o.sameAs = same;
+  if (r.geo && (r.cls === 'place' || r.cls === 'monument')) o.geo = { '@type': 'GeoCoordinates', latitude: r.geo[0], longitude: r.geo[1] };
+  // The closing tag of a script can not appear in JSON text once "<" is escaped.
+  return raw(`<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`);
+}
+
+/** The prose of a record: the museum's own account in content/, or the summary copied from islam.museum. */
+function account(r: R, notes: Notes): Raw | '' {
+  const file = join(ROOT, 'content', 'en', r.cls, `${r.slug}.md`);
+  if (existsSync(file)) return prose(readFileSync(file, 'utf8'), notes, 1);
+  const summary = typeof r.x?.summary === 'string' ? (r.x.summary as string) : '';
+  if (summary && summary !== r.desc) return plain(summary, notes);
+  return '';
+}
+
+export type RecordPage = { html: string; groups: Group[] };
+
+export function recordPage(store: Store, r: R): RecordPage {
+  const notes = new Notes();
+  const cls = store.schema.classes[r.cls];
+  const hall = cls?.hall;
+  const hallLabel = hall ? t(`nav.${hall}`) : '';
+  const chapter = r.chapter ? store.byId.get(r.chapter) : undefined;
+  const reach = r.reach ? store.byId.get(r.reach) : undefined;
+  const kicker = joinParts([sentence(kindLabel(store, r)), reach ? h`<a href="${reach.url}">${reach.label}</a>` : '',
+    chapter && r.cls !== 'period' ? h`<a href="${chapter.url}">${chapter.label}</a>` : ''], ' · ');
+  const when = years(r);
+  const body = account(r, notes);
+  const facts = factRows(store, r, notes);
+  const groups = connections(store, r);
+  const lead = r.img?.[0] ? figure(store, r.img[0], true) : '';
+  const more = (r.img ?? []).slice(1, 9).map((m) => figure(store, m));
+  const desc = r.desc ? stripCites(r.desc) : '';
+  const ids = identifiers(r);
+
+  const conn = groups.map((g) => {
+    const shown = g.list.slice(0, GROUP_CAP);
+    const rest = g.list.length - shown.length;
+    return h`<section class="group">${countHead(3, g.title, g.list.length)}${cards(store, shown, { desc: false })}${
+      rest > 0 ? h`<p class="more"><a href="${r.url}${groupSlug(g.key)}/">${t('rec.seeAll', num(g.list.length))}</a></p>` : ''}</section>`;
+  });
+
+  const main = h`<article class="rec rec-${r.cls}">
+${crumbs([...(hall ? [[`/${hall}/`, hallLabel] as [string, string]] : []), ...(CLASS_INDEX[r.cls] && CLASS_INDEX[r.cls] !== `/${hall}/` ? [[CLASS_INDEX[r.cls], sentence(cls.plural) === hallLabel ? t('crumb.all', cls.plural) : sentence(cls.plural)] as [string, string]] : [])])}
+<header class="rec-head">
+<p class="kicker">${kicker}</p>
+<h1>${r.label}</h1>
+${namePlate(r)}
+${when ? h`<p class="when">${when}</p>` : ''}
+${desc ? h`<p class="lede">${desc}</p>` : ''}
+</header>
+${lead}
+${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
+<div class="rec-cols${facts.length || ids ? '' : ' no-side'}">
+${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
+<div class="rec-main">
+${body ? h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${t('rec.account')}</h2>${body}</section>` : ''}
+${more.length ? h`<section class="gallery">${more}</section>` : ''}
+${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}</section>` : ''}
+</div></div>
+${compass(store, r)}
+${sourcesSection(store, r, notes)}
+</article>`;
+
+  const leadMedia = r.img?.[0] ? store.byId.get(r.img[0]) : undefined;
+  const image = leadMedia?.file && !leadMedia.flags?.length
+    ? `/media/${leadMedia.file.base}-${leadMedia.file.w.find((w) => w >= 960) ?? leadMedia.file.w[leadMedia.file.w.length - 1]}.${leadMedia.file.fmt}` : undefined;
+  const html = page(store, {
+    url: r.url, title: r.label, desc: desc || `${sentence(kindLabel(store, r))}${when ? ', ' + when : ''}.`,
+    chapter: r.chapter, reach: r.reach, hall, head: jsonLd(store, r), image, layout: 'p-record',
+  }, main);
+  return { html, groups };
+}
+
+export { slugOf };

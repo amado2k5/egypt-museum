@@ -35,7 +35,7 @@ Components use only the semantic tokens. No component names a colour value.
 | `--bg-sunken` | `#070604` | `#ece2cd` | wells, code, the map frame |
 | `--text` | `#efe6cf` | `#1c1710` | body text |
 | `--text-muted` | `#b9ad90` | `#574c39` | captions, metadata |
-| `--heading` | `#d4af37` (gold) | `#9c2f12` (red ochre) | headings, the wordmark |
+| `--heading` | `#d4af37` (gold) | `#8f2a10` (red ochre) | headings, the wordmark |
 | `--link` | `#e7c65f` | `#7a3a00` | links in text (always underlined) |
 | `--link-hover` | `#f6de8f` | `#4d2400` | hovered and active links |
 | `--line` | `#3b311f` | `#d6c9a8` | decorative hairlines only |
@@ -77,10 +77,16 @@ Four open families (all SIL Open Font License), each chosen for the scripts it m
 The coverage claims in this table are checked by `tools/fonts/coverage.py` against the font files before the fonts
 are subset; the check lists any letter of the test string that a family lacks.
 
-- **Loading.** Fonts are subset into `unicode-range` files, so a page downloads only the scripts it shows. Only
-  the Latin text face and the interface face are preloaded. Each `@font-face` has `font-display: swap` and a
-  fallback with adjusted metrics, so the swap does not move the layout. Font files have content-hashed names and
-  are cached for a year.
+- **Loading.** Fonts are subset into `unicode-range` files, so a page downloads only the scripts it shows
+  (`tools/fonts/subset-text.py`; the files and their sizes are in `site/fonts/text/fonts.json`). Each `@font-face`
+  has `font-display: swap`, and the two main families have a fallback face (Georgia, Arial) with adjusted metrics,
+  so the swap does not move the layout. Font files have content-hashed names and are cached for a year. No font is
+  preloaded from the page: a preload line would put a hashed name into every page, and one font change would then
+  rewrite every page (`01`, A7).
+- **Features.** The Latin, Greek and Coptic files keep the features that text needs (marks, kerning, ligatures,
+  small capitals). Gentium's stylistic sets and character variants are left out; they were most of its size. The
+  Arabic file keeps every feature, because Arabic needs them to join its letters.
+- **Arrows.** Noto Sans has no arrow characters, so the arrows of the compass are set in Gentium, which has them.
 - **Scale.** A modular scale of ratio 1.2 on phones and 1.25 from 60 em, set with `clamp()`:
 
   | Step | Use | Size (phone → wide) |
@@ -117,13 +123,21 @@ Breakpoints are in em, so they follow the visitor's text size.
 
 | Name | Width | Layout |
 |---|---|---|
-| Phone, portrait | below 45 em | One column. The header is the wordmark, search and menu. The River and the Ribbon collapse to one line each under the title ("Upper Egypt · New Kingdom") that opens the full locator. The four directions are a bar at the bottom of the page content |
+| Phone, portrait | below 45 em | One column. The header is the wordmark and one row of halls that scrolls sideways, with "Search" as its last link (the search box is on the home page and the search page). The Ribbon and the River are two strips that scroll sideways, each under one line that names where the page is ("When: The New Kingdom", "Where: Thebes"). The four directions are a bar at the end of the page content |
 | Phone, landscape | below 60 em wide and below 30 em high | The header does not stick. A picture and its text sit side by side |
 | Tablet | 45 to 60 em | Two columns on record pages: the story on the left, the facts on the right. The Ribbon is a full strip |
-| Laptop | 60 to 80 em | Three zones: the River rail on the left edge, the content, the facts. The Ribbon runs under the header |
-| Desktop | 80 to 120 em | The same, with a wider picture area and the map beside the list on hall pages |
+| Laptop | 60 to 100 em | Three zones: the River rail on the left edge, the content, the facts. The header has two rows (the wordmark, search and the switches; then the halls). The Ribbon runs under the header as thirty equal segments |
+| Desktop | 100 to 120 em | The same with the header in one row, a wider picture area, and the map beside the list on hall pages |
 | Wide | above 120 em | Content keeps its measure; the extra width goes to pictures, maps and margins. Text grows slowly with the width |
 | Room (TV, projector, kiosk) | by choice, see below | One thing at a time, read from across a room |
+
+**The River is drawn with the south at the top.** The First Cataract is the first reach and the sea is the last,
+so the water flows down the page, "upstream" is up, and the order of the list is the order of the river. In Room
+mode the up arrow goes upstream. A map of the atlas keeps north at the top, as every map does.
+
+**Nothing sticks to the top of the window.** The header and the Ribbon scroll away with the page, so they never
+cover the element that has the focus (WCAG 2.2, 2.4.11) and a phone keeps its whole screen for the content. Only
+the River rail stays in view, at the side, on screens that are tall enough for all of it.
 
 Each row is a designed layout with its own grid template, not a stretched copy of another. `check:screens` opens
 each page template at 13 sizes, from 320 × 568 to 3840 × 2160, and fails on horizontal overflow, clipped controls

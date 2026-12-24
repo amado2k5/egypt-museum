@@ -84,14 +84,17 @@ jobs:
       - name: Install the development dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Run the checks
-        run: npm run check
+      - name: Run the checks of the records and the sources
+        run: npm run check:data
 
       - name: Run the tests
         run: npm test
 
       - name: Build the site
         run: npm run build
+
+      - name: Run the checks of the built site
+        run: npm run check:built
 
       # Pages name media by address. A page must not go live before its pictures are in the bucket.
       # In a plan-only run a missing file is reported and the plan is still printed.
