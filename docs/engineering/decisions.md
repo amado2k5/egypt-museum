@@ -1361,6 +1361,10 @@ of Egypt Sumerians. They stay in the library, because their reading is part of t
 says that most of its books are old. Films, songs and objects without a name of their own are not searched. Why: the lists
 are made by a machine; a wrong line in them looks like a recommendation of the museum. Set aside: a list of good books,
 which would need a reader for each of them.
+Since 24 December a list also needs a name that points to one record. Fourteen places called al-Rawda all showed the same pages
+about the island in Cairo. A name of several places counts only when the page also names the district or the governorate, and a
+common word never counts. 1,205 of 3,183 lists went: a village without a list is better than a village with the pages of another one.
+Exception: when one carrier of a name alone is among the best known of the museum, the name stays with it.
 
 **D246 · Every picture and every object has an English title.** 288 pictures and objects came with a Dutch, French, German,
 Latin or other title, and a title is also the alternative text of its picture. `schema/english-titles.json` gives each one an

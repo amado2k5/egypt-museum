@@ -56,6 +56,68 @@ class Names(unittest.TestCase):
         self.assertNotEqual(lm.work_key('History of Egypt'), lm.work_key('History of Egypt, part two'))
 
 
+def place(slug: str, kind: str, label: str, holder: str | None = None, geo=None, imp: int = 2, *names) -> tuple[str, dict]:
+    return 'place', {'id': f'place/{slug}', 'kind': kind, 'label': label, 'imp': imp, **({'geo': geo} if geo else {}),
+                     'names': [{'t': t, 'lang': 'ar' if ord(t[0]) > 1500 else 'en', **({'type': 'variant'} if ord(t[0]) < 1500 else {})} for t in names],
+                     'rel': [['located_in', f'place/{holder}', {}]] if holder else []}
+
+
+class WhoCarriesAName(unittest.TestCase):
+    """A name says which record is meant only when one record carries it."""
+    RECORDS = [
+        place('minya-governorate', 'governorate', 'Minya Governorate'), place('faiyum-governorate', 'governorate', 'Faiyum Governorate'),
+        place('gharbia-governorate', 'governorate', 'Gharbia Governorate'),
+        place('markaz-mallawi', 'district', 'Markaz Mallawi', 'minya-governorate'), place('markaz-tamiya', 'district', 'Markaz Tamiya', 'faiyum-governorate'),
+        place('al-rawda-1', 'village', 'Al-Rawda Island', 'markaz-mallawi', None, 2, 'Ar Rawdah Village'), place('al-rawda-2', 'village', 'Ar Rawdah Village', 'markaz-tamiya'),
+        place('tanta', 'city', 'Tanta', 'gharbia-governorate', [30.79, 31.0], 1), place('markaz-tanta', 'district', 'Markaz Tanta', 'gharbia-governorate', [30.7, 31.1], 2, 'Tanta'),
+        place('mansoura', 'city', 'Mansoura', 'gharbia-governorate', None, 1), place('mansoura-hamlet', 'hamlet', 'Mansoura', 'markaz-tamiya', None, 3),
+        place('al-qasr', 'village', 'Al-Qasr', 'markaz-tamiya', None, 2, 'القصر'), place('may', 'city', '15th of May', None, None, 2),
+        place('abbas', 'village', 'Abbas', 'markaz-tamiya'), place('shaba', 'village', 'Shabas', 'markaz-tamiya'), place('shabas-ash', 'village', 'Shabas al-Shuhada', 'markaz-tamiya'),
+        ('person', {'id': 'person/abbas-i', 'label': 'Abbas I', 'imp': 1, 'names': [{'t': 'Abbas', 'lang': 'en', 'type': 'variant'}]}),
+        ('person', {'id': 'person/menes', 'label': 'Menes', 'imp': 1}), ('person', {'id': 'person/narmer', 'label': 'Narmer', 'imp': 1, 'names': [{'t': 'Menes', 'lang': 'en', 'type': 'variant'}]}),
+        ('monument', {'id': 'monument/tomb-of-x', 'label': 'Tomb of X', 'imp': 2, 'names': [{'t': 'Grab 2', 'lang': 'de', 'type': 'variant'}, {'t': 'Tanta', 'lang': 'en', 'type': 'variant'}]}),
+        ('person', {'id': 'person/fath', 'label': 'Ibn Qalaqis', 'imp': 2, 'names': [{'t': 'أبو الفتح', 'lang': 'ar', 'type': 'variant'}]}),
+        ('person', {'id': 'person/amenemhat-1', 'label': 'Amenemhat', 'imp': 2}), ('person', {'id': 'person/amenemhat-2', 'label': 'Amenemhat', 'imp': 2}),
+    ]
+
+    def setUp(self):
+        self.carriers = lm.Carriers(self.RECORDS, {'qasr', 'قصر'})
+
+    def keys(self, rid):
+        return self.carriers.keys(*next((c, r) for c, r in self.RECORDS if r['id'] == rid))
+
+    def test_a_name_of_several_places_needs_the_district_near_it(self):
+        own, shared, out = self.keys('place/al-rawda-1')
+        self.assertEqual(own, ['al rawda island'])
+        self.assertEqual(sorted(shared['ar rawdah village']), ['mallawi', 'minya'])
+        self.assertEqual(sorted(self.keys('place/al-rawda-2')[1]['ar rawdah village']), ['faiyum', 'tamiya'])
+
+    def test_a_town_and_its_district_are_one_place(self):
+        self.assertEqual(self.keys('place/tanta')[0], ['tanta'])
+        self.assertEqual(self.keys('place/markaz-tanta'), (['markaz tanta'], {}, ['tanta']))
+
+    def test_the_best_known_record_keeps_its_name(self):
+        self.assertEqual(self.keys('place/mansoura')[0], ['mansoura'])
+        self.assertEqual(self.keys('place/mansoura-hamlet'), ([], {}, ['mansoura']))
+        self.assertEqual(self.keys('person/menes')[0], ['menes'])
+        self.assertEqual(self.keys('person/narmer')[2], ['menes'])
+
+    def test_two_people_of_one_name_have_no_list_by_it(self):
+        self.assertEqual(self.keys('person/amenemhat-1'), ([], {}, ['amenemhat']))
+
+    def test_a_common_word_a_person_or_a_date_is_no_place(self):
+        for rid in ('place/al-qasr', 'place/may', 'place/abbas'):
+            self.assertEqual(self.keys(rid)[:2], ([], {}), rid)
+
+    def test_a_second_name_of_a_building_that_says_something_else(self):
+        self.assertEqual(self.keys('monument/tomb-of-x'), (['tomb of x'], {}, ['grab 2', 'tanta']))
+        self.assertEqual(self.keys('person/fath'), (['ibn qalaqis'], {}, ['ابو الفتح']))
+
+    def test_a_village_with_a_name_of_one_word_needs_its_district(self):
+        self.assertEqual(self.keys('place/shaba')[1], {'shabas': ['tamiya', 'faiyum']})
+        self.assertEqual(self.keys('place/shabas-ash')[0], ['shabas al shuhada'])
+
+
 class Picking(unittest.TestCase):
     WHERE = {1: ('source/a', 0), 2: ('source/a', 0), 3: ('source/a', 1), 4: ('source/b', 0), 5: ('source/c', 0)}
 
@@ -213,6 +275,12 @@ class WithIndex(unittest.TestCase):
         by_source = {h['s']: h for h in result['hits']}
         self.assertEqual(by_source['source/open-two'], {'s': 'source/open-two', 'v': 2, 'p': 3, 'n': 2})
         self.assertEqual(by_source['source/a-text'], {'s': 'source/a-text', 'n': 1}, 'no page for a text without pages')
+
+    def test_a_shared_name_counts_only_near_the_other_name(self):
+        everywhere = lm.match_record(self.lib, ['hatshepsut'])
+        near = lm.match_record(self.lib, [], shared={'hatshepsut': ['karnak']})
+        self.assertLess(sum(h['n'] for h in near['hits']), sum(h['n'] for h in everywhere['hits']))
+        self.assertEqual(lm.match_record(self.lib, [], shared={'hatshepsut': ['nowhere']})['hits'], [])
 
     def test_a_book_cannot_name_what_is_younger_than_itself(self):
         written = {'source/open-one': 1902, 'source/open-two': 1852}
