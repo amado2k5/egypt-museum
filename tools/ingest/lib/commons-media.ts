@@ -212,7 +212,7 @@ export function commonsFlagWords(s: Sidecar): { flag: string; why: string }[] {
   const desc = plain(s.description);
   const out: { flag: string; why: string }[] = [];
   const remains = isHumanRemains({ title, desc }) || isHumanRemainsCaption(title) ? title
-    : cats.find((c) => isHumanRemains({ title: c }) || isHumanRemainsCaption(c));
+    : cats.find((c) => isHumanRemains({ title: c }) || isHumanRemainsCaption(c, 'category'));
   if (remains) out.push({ flag: 'human-remains', why: remains });
   const prophet = prophetWords({ title, desc }) ?? cats.map((c) => prophetWordsInHeading(c)).find((w) => w !== undefined);
   if (prophet) out.push({ flag: 'prophet-depiction', why: prophet });
