@@ -41,7 +41,7 @@ const ORDINAL = /^[0-9]+(?:st|nd|rd|th)$/;
 /**
  * The words of a plain text. Visitors write the number of an object in more than one way: "6043" for "E6043",
  * "9.182.7" for "09.182.7a–c", "A466351" for "A466351-0". So a word is cut between letters and digits, and a
- * number loses the zeros at its start.
+ * number loses the zeros at its start. A number that would be too short to look up without its zero ("04") keeps it.
  */
 function words(text) {
   const out = [];
@@ -49,7 +49,7 @@ function words(text) {
     if (!w) continue;
     for (const part of ORDINAL.test(w) ? [w] : w.split(BORDER)) out.push(part.replace(/^0+(?=[0-9]+$)/, ''));
   }
-  return out;
+  return out.length === 1 && out[0].length < MIN ? [norm(text)] : out;
 }
 
 /**
@@ -69,7 +69,9 @@ export function cut(text) {
   if (!kept.length) kept = all;
   let lead = 0;
   while (lead < raw.length - 1 && STOP.has(raw[lead])) lead++;
-  const sq = raw.slice(lead).join('').replace(AR_ARTICLE, '');
+  let sq = raw.slice(lead).join('').replace(AR_ARTICLE, '');
+  // "بنت ع" without its first word is one letter, which nobody can look up.
+  if ([...sq].length < MIN) sq = raw.join('');
   const tail = /^[a-z]{1,3}$/.test(raw[lead] ?? '') && /^[0-9]/.test(raw[lead + 1] ?? '') ? raw.slice(lead + 1).join('') : '';
   let end = raw.length;
   while (end > lead + 1 && /^[a-z]$/.test(raw[end - 1])) end--;

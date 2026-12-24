@@ -216,6 +216,10 @@ test('the number of an object is found in the short ways in which visitors write
   for (const q of ['A466351-0', 'A466351', '466351']) assert.equal(await first(q), '/object/t-4/', q);
   assert.equal(await first('26.7.1394'), '/object/t-5/');
   assert.equal(await first('6044'), undefined);
+  // One digit is too short to look up, so "04" keeps its zero.
+  assert.deepEqual(cut('04').kept, ['04']);
+  assert.equal(cut('بنت ع').sq, 'بنتع');
+  assert.deepEqual(cut('09.182.7').kept, ['9', '182', '7']);
   assert.deepEqual(typedForms('09.182.7a–c'), ['9.182.7']);
   assert.deepEqual(typedForms('E6043'), ['6043']);
   assert.deepEqual(typedForms('A466351-0'), ['A466351', '466351']);

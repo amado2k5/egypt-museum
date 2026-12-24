@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { nameGroups, namesOf } from '../../site/lib/search.ts';
 import { museumNumber } from '../../site/templates/parts.ts';
 import type { R } from '../../site/lib/store.ts';
-import { cut, lookup, type Index, type IndexFile } from '../../site/scripts/search-keys.js';
+import { cut, lookup, MIN, norm, type Index, type IndexFile } from '../../site/scripts/search-keys.js';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 const DIST = join(ROOT, 'dist');
@@ -101,7 +101,11 @@ export async function searchProblems(): Promise<Problem[]> {
             found = { short: Boolean(res.short), at: new Map(res.hits.map((h, n) => [h.url, n])) };
             asked.set(name, found);
           }
-          if (found.short) continue;
+          if (found.short) {
+            // Only a name of one letter or digit is too short to look up.
+            if ([...norm(name)].length >= MIN) problems.push({ file, line: i + 1, message: `${r.id} cannot be looked up by its name "${name}"` });
+            continue;
+          }
           const at = found.at.get(url) ?? -1;
           if (at < 0) problems.push({ file, line: i + 1, message: `${r.id} is not found by its name "${name}"` });
           else if (at >= WITHIN) problems.push({ file, line: i + 1, message: `${r.id} is result ${at + 1} for its own name "${name}"` });

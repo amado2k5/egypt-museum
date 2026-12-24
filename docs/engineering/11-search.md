@@ -36,7 +36,8 @@ Where letters meet digits a word is cut ("E6043" is "e" and "6043"), and a numbe
 
 - `kept`: the words that count. Stop words are left out ("the", "of", "al", "el", "ibn", "bin", "بن", "ابن"), and an
   Arabic word loses its article.
-- `sq`: the whole text as one word, without a stop word or an article at its start.
+- `sq`: the whole text as one word, without a stop word or an article at its start. When less than two letters would
+  be left ("بنت ع"), the first word stays; and a number such as "04" keeps its zero.
 - `tail`: for a number with up to three letters before it, the number alone as one word: "E.433.1982" gives
   "4331982". For every other text it is empty.
 - `stems`: for the number of a part of an object, the number without the letters of the part, with and without the
@@ -121,8 +122,9 @@ page and reports a record that is not among the first 200 results for its own na
 asks for more: the entry of the list must be among the first 10 results for that name, and the pages of the list in
 the built site must hold the object. A museum number is a name like any other, so every object must be found by its
 number, and by the short ways to write it (`typedForms`: without zeros at the start, without the letters before it,
-without the letters of its parts after it). The check also reports an index that was built from other data than the
-repository holds. On 24 December 2026 it passes for all 256,381 names and for 38,068 short forms of numbers.
+without the letters of its parts after it). The check also reports a name of two letters or more that is too short
+to look up, and an index that was built from other data than the repository holds. On 24 December 2026 it passes for
+all 256,381 names and for 38,068 short forms of numbers.
 
 The first run of the check with the objects failed with 21,547 problems: an object was "result 201 for its own name
 Jar". The check was right. The cause was the index, which filed thousands of objects under one name, and the fix is
