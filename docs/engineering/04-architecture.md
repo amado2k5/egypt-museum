@@ -213,7 +213,8 @@ islam.museum's names where the meaning is the same (`located_in`, `part_of`, `ru
 Each tool in `tools/ingest/` reads one family of harvested material from the LaCie and writes shards under `data/`.
 It is deterministic: the same input gives the same bytes. It asks the id registry (`tools/ingest/lib/registry.ts`)
 for ids, so a re-run never changes an existing slug, and an entity that islam.museum already owns (matched by
-Wikidata id) is never minted twice.
+Wikidata id) is never minted twice. An id that the run before gave and that no record carries now becomes an
+`alias` of the record that took its place (section 5a).
 
 | Order | Tool | Input | Output |
 |---|---|---|---|
@@ -233,6 +234,11 @@ before Wikidata so that its records keep islam.museum's ids, and the Wikidata to
 islam.museum already keeps (the same Wikidata id, or the same name and year of death). After the first run a re-run
 in any order gives the same ids.
 
+**The Wikidata tool and the tool of the objects read each other's records**, so after a change of a rule both run
+twice: `objects/run.ts`, `wikidata.ts`, `objects/run.ts`, `wikidata.ts`. The second round must change no byte. A
+change of the places or of `wikidata-compact.ts` needs the same two rounds, because a findspot becomes a link only
+when a record of the place exists.
+
 **What the Wikidata tool leaves out, and why** (the counts are printed at every run): an entity with no English
 label; a type that `schema/wikidata-types.json` does not map or lists under `skip`; very common kinds with nothing
 but a name and a point (decision D4); a person with no article in the English or Arabic Wikipedia and no office; an
@@ -240,6 +246,44 @@ entity that the hard block matches or that is linked to a listed organisation; a
 description matches the museum's own caution patterns (`schema/caution.json`, decision D36).
 
 The places tool has its own document, `08-places.md`.
+
+### 5a. How the facts of an object are read
+
+`tools/ingest/objects/` has one file for each museum and one common part (`lib.ts`). The museum's file turns a row
+into one shape; the common part makes the record. The rules:
+
+- **The findspot** (`tools/ingest/lib/resolve.ts`). The statements of the source are read from the widest to the
+  closest, each in the light of those above it: "Middle Egypt, Hermopolis" is not the Hermopolis of the Delta, and
+  "Sudan, Nuri" is no hamlet of the Delta. No link is made when the source names two places and does not say which,
+  when it names a country other than Egypt and Sudan, when two known sites have the name and nothing tells them
+  apart, or when only a hamlet of today's map answers and nothing confirms where it lies. The words of the source
+  stay as the fact "place" in every case. Each tool writes the statements that gave no link to its statistics file
+  in `$EGYPT_WORK/objects/`, by reason.
+- **A doubt of the source stays** (`cert` on the link): "possibly", "probably", "said to be", "near", "uncertain".
+  "Ballas (uncertain), Naqada (uncertain)" gives two links, each with the doubt. The page of the object and the page
+  of the place both show it beside the connection ("in the source: said to be"). A word that doubts something closer
+  than the linked place ("near the Tomb of Dagi") is no doubt of the site and gives no `cert`.
+- **The dates** (`object-date.ts`). The words of the source come before its numbers. A date whose end is before its
+  start, a year after the present, and an end in the common era for an object whose every period ended before it
+  are not believed: the record gets no such year, its label does not repeat it, the words stay as the fact "date",
+  and the run counts it (`order`, `future`, `endAgainstPeriod`). A year that the source gives as a bound keeps its
+  word ("after", "or later", "before", "or earlier") in the record and on the page.
+- **The chapter** comes from the period and the dynasty that the source names (`chronology.ts`), and from the years
+  only when the source names none that is known.
+- **The kind** (`object-kind.ts`) comes from the words of the object's name, then of its title, then of its class.
+  The word nearest to the start decides, and a compound is read as a whole: a "bell krater" is a vessel, and no bell.
+- **The number.** "accession number" and "inventory number" name one object. The Smithsonian gives some objects the
+  number of the lot they came in; that is the fact "accession lot", and the number of the object is "USNM number" or
+  "ID number".
+- **Twins.** An object that Wikidata describes too is one record: the one made from the museum's own data. They are
+  joined by the Wikidata id that the museum gives, or by the same holder and the same inventory number. The id of
+  the other record becomes an alias, and its names stay with Wikidata as their source. A monument that a museum
+  keeps (the Temple of Dendur) stays a monument, and the record of the museum points to it with `same_as`.
+
+**What the Wikidata tool takes from a statement.** A height, a length and an area have the unit that the statement
+has; without a unit, or with a unit that cannot be one of the thing measured, the size is left out and counted. The
+keeper of an object is the entity of "collection" or, without one, of "location", when its name or its type says that
+it is a museum, a library, an archive or a collection; a person or a diocese is not made a holder.
 
 Rules that every tool keeps: only records with an English name get a page; a place with only an Arabic name gets an
 English name romanised from the spellings that GeoNames uses for the same Arabic words elsewhere, and is flagged as

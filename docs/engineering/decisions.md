@@ -939,3 +939,62 @@ ancient art.
 **D-objsafe-11 · A caption links to the object's page at its holder and, where the record has it, to the original
 picture file.** Not for a hidden or a veiled picture (D-objsafe-4). A named list ("amulet") puts the objects with
 a picture that can be shown as a thumbnail first, and says "Objects with a picture come first" only when one has.
+
+**D220 · A findspot that could be two places is linked to neither, and importance decides only between a
+well-known site and an obscure one.** "El-Amrah and Abydos", "Tomb of Dagi (MMA 807) and Tomb TT 66" and "Athribis"
+with no region give no closer link than the source is sure of. The words of the source stay on the page. Two sites
+that the source marks as uncertain ("Ballas (uncertain), Naqada (uncertain)") each get a link with the doubt. Why:
+the review of the objects found 204 of them at a wrong place, each because one record was taken where two could answer.
+
+**D221 · `place/nubia` is the findspot only where the source names Nubia and no site that has a record.** On
+24 December 2026 that is 1,048 objects; 620 of them are from Areika, which has no record yet. The page says "Nubia",
+and the fact "place" gives the site. "Fayum" in a museum's record is the oasis (`place/faiyum-oasis`) and not the
+city; "Medinet el-Fayum" is the city. Why: a wide link that is true brings the object to its country, and a record
+for the site, when it comes, gives the closer link in the next run with no change to the code.
+
+**D222 · A date that contradicts itself gives no year, and the label does not repeat it.** An end before
+the start, a year after the present, and an end in the common era for an object whose every period ended before it.
+The words of the museum stay as the fact "date", and each run writes the list. Set aside: turning the two years
+round, or adding a missing "BCE". Why: such a repair is a guess, and the museum cannot know which half is wrong.
+
+**D223 · An id that a run no longer gives becomes an alias, and the check `addresses` compares with the published version.** The
+registry reads the shards that its tool wrote in the run before. When the record of another tool takes the place of
+an entity, it carries the old id as an alias, and the site makes a redirect of it. The check reads the ids of the
+base commit and fails when one is neither a record nor an alias. Why: the tools of the objects took over 189 records
+of the Wikidata tool, and each address was lost while every check passed.
+
+**D224 · A monument that a museum keeps stays a monument, and the museum's record points to it.** This is
+for the Temple of Dendur and the Tomb of Perneb. The monument keeps its id, its point and its Wikidata id; the
+record of the Met has `same_as` to it and no Wikidata id of its own. Set aside: an alias from the monument to the
+object. Why: a temple belongs in the hall of the monuments and on the map of Nubia, and the record of the Met has
+what the Met says about it. Two records of one thing are allowed here because each says that the other exists.
+
+**D225 · Two records of one holder with one inventory number are one object.** The record made from the
+museum's own data stays; the other id becomes its alias, and its names stay with their source. Why: Wikidata does not
+always carry the id of the museum, and three objects had two pages.
+
+**D226 · A size without a unit is left out.** Two helpers found the same fault on the same day: the first
+version gave every height "m" and every length "km", so one man was 198 m tall. One solution stays, the one of D182:
+`tools/ingest/lib/measures.ts` reads the amount and the unit together, and an area in metres or a height in square
+metres gives nothing. The work file of the entities now keeps the unit as well.
+
+**D227 · A holder is made only for a museum, a library, an archive or a collection that holds an object of
+the museum.** The words of the label and the types of the entity say what it is. An object whose source names a
+person, or nothing, has no holder, and the Collection hall counts it. Why: "held by" is a statement about where a
+visitor can see the object.
+
+**D228 · The size of the collection is counted from the records, in one function.** `site/lib/holdings.ts`
+gives the home page, the Collection hall, the About page and `llms.txt` one sentence. Only a holder that keeps an
+object of the collection is counted. Why: three pages said "210 museums and libraries", which was the number of
+holder records and not of keepers.
+
+**D229 · A museum number is found by the forms that people type.** The words of a name are cut between
+letters and digits, and zeros at the start of a number are dropped: "9.182.7" finds "09.182.7a–c", "6043" finds
+"E6043", "77" finds "E77A". Such a short form ranks right after the same name, so that numbers which only hold a 77
+do not hide it. Only the number of the object is a name of it; the number of the lot is not. A title over 120 letters is
+filed by its first words. Why: a visitor copies the number from a label or a book, and the forms differ.
+
+**D230 · A doubt of the source is shown beside the connection, in both directions.** The words are "in the
+source:" and the doubt that the record keeps ("said to be", "uncertain", "near"). A group with a second statement
+of the same connection and no doubt shows none. Why: the records kept the doubt and no template read it, so 3,315
+links from 2,530 objects to a place were shown as certain.

@@ -279,6 +279,7 @@ So the order of work is fixed: a media record is committed together with the ind
 ```
 node tools/media/probe.ts                  # the sizes of new originals
 node tools/ingest/objects/run.ts           # or one source: node tools/ingest/objects/met.ts
+node tools/ingest/wikidata.ts              # the two read each other: run both again until nothing changes
 node tools/ingest/commons-media.ts         # the Commons sets named in its SETS list
 node tools/media/derive.ts                 # make the missing files; read the count of failures
 node tools/media/pack.ts --dry             # read the plan

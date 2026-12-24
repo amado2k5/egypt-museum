@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { harvestMonth, manifestFor } from '../lib/manifest.ts';
 import { RAW } from '../lib/paths.ts';
 import { loadJsonFolder } from '../lib/rawcache.ts';
-import { ObjectRun, type ObjIn } from './lib.ts';
+import { dynastyTerms, ObjectRun, type ObjIn } from './lib.ts';
 
 type Walters = {
   ObjectID: string; AccessionNumber?: string; ObjectName?: string; DateBeginYear?: string; DateEndYear?: string;
@@ -45,12 +45,16 @@ export function plainText(html: string | undefined): string {
 }
 
 export function mapWalters(w: Walters, images: { n: number; url?: string; licence?: string }[]): ObjIn {
+  // The field "Dynasty" also holds periods ("Predynastic", "Ptolemaic"), alone or beside a dynasty with "|".
+  const terms = (w.Dynasty ?? '').split('|').map((t) => t.trim()).filter(Boolean);
+  const dynasty = dynastyTerms(terms);
+  const periods = [w.Period ?? '', ...terms.filter((t) => !dynastyTerms([t]))].filter((t, i, all) => t && !all.slice(0, i).some((x) => x.toLowerCase().includes(t.toLowerCase())));
   return {
     sid: w.ObjectID, url: w.ResourceURL || `https://art.thewalters.org/detail/${w.ObjectID}`,
     name: w.ObjectName, title: w.Title, classification: w.Classification, medium: w.Medium,
     about: plainText(w.Description),
     dateText: w.DateText, begin: w.DateBeginYear, end: w.DateEndYear, trustDates: 'numbers',
-    period: w.Period, dynasty: w.Dynasty, reign: w.Reign, culture: w.Culture,
+    period: periods.join(', ') || undefined, dynasty, reign: w.Reign, culture: w.Culture,
     dimensions: w.Dimensions, accession: w.AccessionNumber,
     creditLine: (w.CreditLine ?? '').trim(), provenance: w.Provenance,
     images: images.map((i) => ({ base: `walters/${w.ObjectID}-${i.n}`, url: i.url, licence: i.licence })),

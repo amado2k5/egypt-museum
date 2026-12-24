@@ -110,7 +110,7 @@ export const schemaCheck: Check = {
 
 export const idsCheck: Check = {
   name: 'ids',
-  about: 'ids are legal on every file system and unique without regard to case; aliases do not collide',
+  about: 'ids are legal on every file system and unique without regard to case; aliases do not collide; no id of the base commit is lost',
   run() {
     const problems: Problem[] = [];
     const seen = new Map<string, string>();

@@ -35,7 +35,7 @@ for (const check of todo) {
   const problems = await check.run();
   const ms = Math.round(performance.now() - start);
   if (problems.length === 0) {
-    console.log(`ok    ${check.name.padEnd(14)} ${check.about} (${ms} ms)`);
+    console.log(`ok    ${check.name.padEnd(14)} ${check.about}${check.note ? `; ${check.note}` : ''} (${ms} ms)`);
     continue;
   }
   failed++;

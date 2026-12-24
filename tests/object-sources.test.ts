@@ -6,20 +6,33 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { paxPath, tarEntries } from '../tools/ingest/lib/tar.ts';
 import { aicSpot } from '../tools/ingest/objects/aic.ts';
-import { dateWords, fitzPlace, inEgypt, isEgyptianPlace } from '../tools/ingest/objects/fitzwilliam.ts';
-import { descFor, dynastyNumbers, isGenericTitle, labelFor, spotCertainty, spotPredicate, spotText, tidyTitle } from '../tools/ingest/objects/lib.ts';
+import { dateWords, fitzPlace, inEgypt, isEgyptianPlace, mapFitz, type Fitz } from '../tools/ingest/objects/fitzwilliam.ts';
+import { datesOf, descFor, dynastyNumbers, dynastyTerms, isGenericTitle, labelDate, labelFor, nameHead, placeHedge, plain, spotCertainty, spotPredicate, spotText, tidyTitle } from '../tools/ingest/objects/lib.ts';
 import { dateWords as clevelandDate, isModernWork, ofEgypt } from '../tools/ingest/objects/cleveland.ts';
 import { address, isModernMet, isPlaceholder, mapMet } from '../tools/ingest/objects/met.ts';
 import { pennList, pennPlace, worthARecord } from '../tools/ingest/objects/penn.ts';
-import { commaParts, siPlace } from '../tools/ingest/objects/smithsonian.ts';
-import { ofAnotherLand } from '../tools/ingest/objects/walters.ts';
+import { commaParts, siNumbers, siPlace } from '../tools/ingest/objects/smithsonian.ts';
+import { mapWalters, ofAnotherLand } from '../tools/ingest/objects/walters.ts';
 import { aboutEgypt, kindWords, splitTitle } from '../tools/ingest/objects/wellcome.ts';
 import { objectKind } from '../tools/ingest/lib/object-kind.ts';
 import { tarHeader, tarPadding, TAR_END } from '../tools/media/lib/tar-write.ts';
 
 test('label: the title, or the object name with the date when the title is empty or generic', () => {
   assert.equal(labelFor({ title: 'Statue of Hatshepsut', name: 'Statue', dateText: 'ca. 1479–1458 B.C.' }, 'statue'), 'Statue of Hatshepsut');
-  assert.equal(labelFor({ title: 'Scarab', name: 'Scarab', dateText: 'ca. 1479–1458 B.C.' }, 'scarab'), 'Scarab, ca. 1479–1458 B.C.');
+  // The date in a label is in the house style ("BCE"); the fact "date" keeps the words of the museum ("B.C.").
+  // (Until the review of the objects the label kept "B.C.", and a page showed both styles.)
+  assert.equal(labelFor({ title: 'Scarab', name: 'Scarab', dateText: 'ca. 1479–1458 B.C.' }, 'scarab'), 'Scarab, ca. 1479–1458 BCE');
+  assert.equal(labelFor({ title: '', name: 'Ink saucer', dateText: 'ca. 1802–1640 B.C. check' }, 'vessel'), 'Ink saucer, ca. 1802–1640 BCE');
+  assert.equal(labelFor({ title: '', name: 'Necklace', dateText: 'ca. 1900–1850 B.C..' }, 'jewellery'), 'Necklace, ca. 1900–1850 BCE');
+  assert.equal(labelDate('30 B.C.–A.D. 364'), '30 BCE–364 CE');
+  assert.equal(labelDate('A.D. 1913–1916; original ca. 1400 B.C.'), '1913–1916 CE; original ca. 1400 BCE');
+  // A doubt on the first term of the name stays in the label.
+  assert.equal(labelFor({ title: '', name: 'Weight (uncertain)', dateText: '' }, 'weight'), 'Weight (uncertain)');
+  assert.equal(labelFor({ title: '', name: 'razor, perhaps', dateText: '' }, 'tool'), 'Razor, perhaps');
+  assert.equal(labelFor({ title: '', name: 'Flesh (?)', dateText: '' }, 'statue'), 'Flesh (?)');
+  assert.equal(nameHead('Hexagonal Jug, Perfume (uncertain)'), 'Hexagonal Jug');
+  assert.equal(nameHead('Shabti, worker, Nauny'), 'Shabti');
+  assert.equal(plain('Wood (<em>Ficus sycomorus</em>?)'), 'Wood (Ficus sycomorus?)');
   assert.equal(labelFor({ title: '', name: 'Shabti, worker', dateText: '' }, 'shabti'), 'Shabti');
   assert.equal(labelFor({ name: undefined, title: undefined }, 'artefact'), 'Artefact');
   assert.ok(isGenericTitle('Relief fragment'));
@@ -32,7 +45,7 @@ test('desc: one sentence from the fields of the source, with no word said twice'
     sid: '1', url: 'https://example.org/1', name: 'Shabti, worker', medium: 'Faience', period: 'Third Intermediate Period',
     dynasty: 'Dynasty 21', dateText: 'ca. 1050 B.C.', spot: { type: 'From', country: 'Egypt', region: 'Upper Egypt, Thebes', subregion: 'Deir el-Bahri' },
   }, 'shabti');
-  assert.equal(d, 'Shabti (faience), Third Intermediate Period, Dynasty 21, ca. 1050 B.C., from Egypt, Upper Egypt, Thebes, Deir el-Bahri.');
+  assert.equal(d, 'Shabti (faience), Third Intermediate Period, Dynasty 21, ca. 1050 BCE, from Egypt, Upper Egypt, Thebes, Deir el-Bahri.');
   const twice = descFor({ sid: '2', url: 'https://example.org/2', name: 'textile', period: 'Mamluk period', dateText: 'Mamluk period (1250–1517), 14th century' }, 'textile');
   assert.equal(twice, 'Textile, Mamluk period (1250–1517), 14th century.');
   const long = descFor({ sid: '3', url: 'https://example.org/3', name: 'Band', medium: 'Warp: S-spun linen. Wefts: S-spun wool.' }, 'textile');
@@ -61,6 +74,19 @@ test('dynasty numbers in the forms of the museums', () => {
   assert.deepEqual(dynastyNumbers('Eighteenth Dynasty'), [18]);
   assert.deepEqual(dynastyNumbers('New Kingdom'), []);
   assert.deepEqual(dynastyNumbers(undefined), []);
+  // A word is read whole. Penn calls the line of the Ptolemies its "Thirty-Third Dynasty" (always beside
+  // "Ptolemaic Period", 305-30 BCE): it is not the Third Dynasty, and it is no dynasty of the numbered list.
+  assert.deepEqual(dynastyNumbers('Ptolemaic Period, Thirty-Third Dynasty'), []);
+  assert.deepEqual(dynastyNumbers('Late Period, Twenty-Sixth Dynasty'), [26]);
+  assert.deepEqual(dynastyNumbers('Third Dynasty'), [3]);
+  assert.deepEqual(dynastyNumbers('Old Kingdom, Fifth Dynasty, Sixth Dynasty'), [5, 6]);
+  assert.deepEqual(dynastyNumbers('Thirtieth Dynasty'), [30]);
+  // The fact "dynasty" holds a dynasty, and no period that has the word in its name.
+  assert.equal(dynastyTerms(['Egyptian Predynastic Period']), undefined);
+  assert.equal(dynastyTerms(['Egyptian Early Dynastic']), undefined);
+  assert.equal(dynastyTerms(['Pre-1st Dynasty']), undefined);
+  assert.equal(dynastyTerms(['New Kingdom', 'Eighteenth Dynasty']), 'Eighteenth Dynasty');
+  assert.equal(dynastyTerms(['Ptolemaic Period', 'Thirty-Third Dynasty']), 'Thirty-Third Dynasty');
 });
 
 test('the Met: placeholder cards and modern replicas', () => {
@@ -84,7 +110,7 @@ test('the Smithsonian writes a place in three ways', () => {
   assert.deepEqual(commaParts('Fayum District (Fayyum, Faiyum), Upper Egypt, Egypt'), ['Fayum District (Fayyum, Faiyum)', 'Upper Egypt', 'Egypt']);
   assert.deepEqual(siPlace('Place', 'Helwan, Cairo, Lower Egypt, Egypt, Africa'),
     { type: 'From', country: 'Egypt', region: 'Lower Egypt', subregion: 'Cairo', site: 'Helwan' });
-  assert.deepEqual(siPlace('place made', 'Egypt: Al Uqşur, Luxor'), { type: 'Made in', country: 'Egypt', region: 'Al Uqşur', subregion: undefined, site: 'Luxor' });
+  assert.deepEqual(siPlace('place made', 'Egypt: Al Uqşur, Luxor'), { type: 'Made in', country: 'Egypt', region: 'Al Uqşur', subregion: undefined, site: 'Luxor', governorate: true });
   assert.deepEqual(siPlace('made in', 'possibly Port Said, Egypt'), { type: 'Possibly made in', country: 'Egypt', region: undefined, subregion: undefined, site: 'Port Said' });
   assert.equal(siPlace('Place', 'Giza Plateau (not certain), Lower Egypt (not certain), Egypt, Africa')?.type, 'Possibly from');
   assert.equal(siPlace('Place', 'Cairo (purchased here), Lower Egypt, Egypt, Africa')?.type, 'Purchased in');
@@ -208,8 +234,8 @@ test('the Walters: a work of another land that only names Egypt is left out', ()
 test('Penn: lists with commas, the place, and the rule for a row that is worth a record', () => {
   assert.deepEqual(pennList('New Kingdom,Eighteenth Dynasty'), ['New Kingdom', 'Eighteenth Dynasty']);
   assert.deepEqual(pennList('Amos II\\, Septuagint Version'), ['Amos II, Septuagint Version']);
-  assert.deepEqual(pennPlace({ placeName: 'Egypt,Mit-Rahineh', siteName: '' }), { country: 'Egypt', region: undefined, site: 'Mit-Rahineh' });
-  assert.deepEqual(pennPlace({ placeName: 'Egypt', siteName: 'Abydos' }), { country: 'Egypt', region: undefined, site: 'Abydos' });
+  assert.deepEqual(pennPlace({ placeName: 'Egypt,Mit-Rahineh', siteName: '' }), { country: 'Egypt', region: undefined, site: 'Mit-Rahineh', unsure: false });
+  assert.deepEqual(pennPlace({ placeName: 'Egypt', siteName: 'Abydos' }), { country: 'Egypt', region: undefined, site: 'Abydos', unsure: false });
   assert.ok(worthARecord({ objectName: 'Amulet', title: '', placeName: 'Egypt,Meydum', siteName: '', dateMade: '', period: '' }));
   assert.ok(worthARecord({ objectName: 'Amulet', title: '', placeName: 'Egypt', siteName: '', dateMade: '', period: 'New Kingdom' }));
   assert.ok(!worthARecord({ objectName: 'Amulet', title: '', placeName: 'Egypt', siteName: '', dateMade: '', period: '' }));
@@ -265,4 +291,61 @@ test('the tar reader gives the wanted files of a .tar.gz and understands long na
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// Fitzwilliam 53969: -664 and 332 for the Late Period, and no word on the era of the end. The label said
+// "Dish, 664 BCE–332 CE" although the end had been left out of the record.
+test('a date that was refused stands in no label and no sentence', () => {
+  const late = datesOf({ sid: '1', url: 'u', dateText: '664 BCE–332 CE', begin: -664, end: 332, trustDates: 'numbers', endEraStated: false, period: 'Late Period' });
+  assert.equal(late.refused, 'end-against-period');
+  // 664 BCE is where a range begins, and not the year of the dish.
+  assert.deepEqual(late.span, { start: { y: -664, p: 'year', note: 'or later' } });
+  assert.equal(late.shown, 'from 664 BCE');
+  assert.equal(late.fact, '-664 to 332');
+  // The museum says itself that the end is in the common era: nothing is changed.
+  assert.equal(datesOf({ sid: '1', url: 'u', dateText: '30 BCE–100 CE', begin: -30, end: 100, trustDates: 'numbers', endEraStated: true, period: 'Ptolemaic' }).shown, '30 BCE–100 CE');
+  // The words are the museum's own, and only the numbers are wrong: the words stay.
+  assert.equal(datesOf({ sid: '1', url: 'u', dateText: 'Ptolemaic Period or later (304 BCE–30 BCE)', begin: -304, end: 30, trustDates: 'numbers', period: 'Ptolemaic Period or later' }).shown, 'Ptolemaic Period or later (304 BCE–30 BCE)');
+  // An end before the start, and a year with five digits: the fact keeps the words of the source.
+  for (const [text, b, e] of [['1292 - 1910 BCE', -1292, -1910], ['1292 - 11890 BCE', undefined, undefined], ['2500', 2500, 2500]] as const) {
+    const d = datesOf({ sid: '1', url: 'u', dateText: text, begin: b, end: e });
+    assert.equal(d.shown, undefined, text);
+    assert.equal(d.fact, text);
+    assert.deepEqual(d.span, {}, text);
+  }
+  // "26th - 30th dynasties" gives no year and is no slip: it stays.
+  assert.equal(datesOf({ sid: '1', url: 'u', dateText: '26th - 30th dynasties' }).shown, '26th - 30th dynasties');
+});
+
+test('the mark "(Near)" behind a name is a doubt; "near" in the words of a spot is not', () => {
+  assert.equal(placeHedge('Thebes (Near)', 'locale'), 'near');
+  assert.equal(placeHedge('Luxor (At Or Near)', 'locale'), 'near');
+  assert.equal(placeHedge('near the Tomb of Dagi (MMA 807)', 'locale'), undefined);
+});
+
+const fitz = (title: string): Fitz => ({ priref: '1', names: ['jar'], categories: [], materials: [], techniques: [], dimensions: [], found: [{ title }], made: [], periods: [], makers: [] }) as unknown as Fitz;
+test('Fitzwilliam: "said to be from" before a site is a doubt about the find and no spot', () => {
+  const spot = mapFitz(fitz('said to be from Dendera Egypt')).spot!;
+  assert.deepEqual([spot.type, spot.site, spot.locale], ['Said to be from', 'Dendera', undefined]);
+  assert.equal(spotCertainty(spot.type), 'said to be');
+  assert.equal(spotPredicate(spot.type), 'found_at');
+  assert.equal(mapFitz(fitz('Dendera Egypt')).spot!.type, 'Found in');
+});
+
+test('the Walters: a period in the field "Dynasty" is a period', () => {
+  const w = (Dynasty: string, Period?: string) => { const o = mapWalters({ ObjectID: '1', Dynasty, Period } as never, []); return [o.dynasty, o.period]; };
+  assert.deepEqual(w('Predynastic'), [undefined, 'Predynastic']);
+  assert.deepEqual(w('Predynastic|First Dynasty'), ['First Dynasty', 'Predynastic']);
+  assert.deepEqual(w('18th Dynasty', 'New Kingdom'), ['18th Dynasty', 'New Kingdom']);
+});
+
+test('the Smithsonian: the number of a lot is not the number of an object', () => {
+  const ids = (...pairs: [string, string][]) => pairs.map(([label, content]) => ({ label, content }));
+  assert.deepEqual(siNumbers('fsg', ids(['Accession Number', 'F1909.1185'])), { accession: 'F1909.1185' });
+  assert.deepEqual(siNumbers('nmnhanthro', ids(['Accession Number', '303644'], ['USNM Number', 'A466351-0'])),
+    { own: { k: 'USNM number', v: 'A466351-0' }, lot: { k: 'accession lot', v: '303644' } });
+  // A row of nines fills the field where the lot is not known.
+  assert.deepEqual(siNumbers('nmnhanthro', ids(['Accession Number', '999999'], ['USNM Number', 'A1-0'])), { own: { k: 'USNM number', v: 'A1-0' } });
+  assert.deepEqual(siNumbers('nmah', ids(['ID Number', 'NU.74.47.37'], ['catalog number', '74.47.37'], ['accession number', '314071'])),
+    { own: { k: 'ID number', v: 'NU.74.47.37' }, lot: { k: 'accession lot', v: '314071' } });
 });

@@ -2,6 +2,7 @@
 import { cleanPicture } from './pictext.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { middle } from './dates.ts';
 import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
 import { loadRiver, riverKm } from '../../tools/ingest/lib/geo.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
@@ -186,12 +187,57 @@ export function load(): Store {
 /** The year that puts a record in time order: a person by the middle of the life, other records by their start. */
 function timeYear(r: R): number | undefined {
   if (r.cls === 'person') {
-    if (r.start && r.end) return Math.round((r.start.y + r.end.y) / 2);
-    if (r.end) return r.end.y - 20;
-    if (r.start) return r.start.y + 30;
+    if (r.start && r.end) return Math.round((middle(r.start) + middle(r.end)) / 2);
+    if (r.end) return middle(r.end) - 20;
+    // "Born in the 20th century" is no reason to place a life after it.
+    if (r.start) return middle(r.start) + (r.start.p === 'century' || r.start.p === 'millennium' ? 0 : 30);
     return undefined;
   }
-  return r.start?.y ?? r.end?.y;
+  const d = r.start ?? r.end;
+  return d && middle(d);
+}
+
+/**
+ * The line of records that a visitor walks along with "Earlier" and "Later". The next painter is of use to the reader
+ * of a painter's page, and the next name in a list of all people is not. A record with no line has no such step.
+ */
+export function timeLine(r: R): string | undefined {
+  if (r.cls === 'event' || r.cls === 'state') return r.cls;
+  if (r.cls === 'monument' || r.cls === 'work') return `${r.cls}|${r.kind}`;
+  if (r.cls === 'person') {
+    const work = r.facts?.find((f) => f.k === 'occupation')?.v;
+    return typeof work === 'string' ? `person|${work.split(';')[0].trim().toLowerCase()}` : undefined;
+  }
+  // An object goes with the objects of its kind that come from the same place.
+  const from = r.cls === 'object' ? r.rel?.find((e) => e[0] === 'found_at')?.[1] : undefined;
+  return from ? `object|${r.kind}|${from}` : undefined;
+}
+
+/**
+ * Neighbours in time: in the line of the record, the nearest year before its own and the nearest year after it. Of
+ * the records of one year the best known stands for the year. Two records of the same year are no earlier and no
+ * later than each other. Rulers follow their succession, which the caller lays over this.
+ */
+export function timeNeighbours(store: Pick<Store, 'byClass'>): void {
+  const lines = new Map<string, R[]>();
+  for (const cls of ['person', 'event', 'state', 'monument', 'object', 'work']) {
+    for (const r of store.byClass.get(cls) ?? []) {
+      const key = r.ty === undefined ? undefined : timeLine(r);
+      if (key) { const l = lines.get(key); if (l) l.push(r); else lines.set(key, [r]); }
+    }
+  }
+  for (const list of lines.values()) {
+    const years = new Map<number, R>();
+    for (const r of list) { const best = years.get(r.ty!); if (!best || byImportance(r, best) < 0) years.set(r.ty!, r); }
+    const order = [...years.keys()].sort((a, b) => a - b);
+    const at = new Map(order.map((y, i) => [y, i]));
+    for (const r of list) {
+      const i = at.get(r.ty!)!;
+      const nb = (r.nb ??= {});
+      if (i > 0) nb.e = years.get(order[i - 1])!.id;
+      if (i < order.length - 1) nb.l = years.get(order[i + 1])!.id;
+    }
+  }
 }
 
 function derive(store: Store): void {
@@ -256,15 +302,7 @@ function derive(store: Store): void {
   }
   for (const m of [store.inChapter, store.inReach, store.inCrossing]) for (const l of m.values()) l.sort(byImportance);
 
-  // Neighbours in time: the record before and after in the same class, by year. Rulers follow their succession.
-  for (const cls of ['person', 'event', 'state', 'monument', 'object', 'work']) {
-    const list = (store.byClass.get(cls) ?? []).filter((r) => r.ty !== undefined).sort(byTime);
-    for (let i = 0; i < list.length; i++) {
-      const nb = (list[i].nb ??= {});
-      if (i > 0) nb.e = list[i - 1].id;
-      if (i < list.length - 1) nb.l = list[i + 1].id;
-    }
-  }
+  timeNeighbours(store);
   for (const r of all) {
     const before = r.rel?.find((e) => e[0] === 'successor_of' || e[0] === 'follows')?.[1];
     if (before && byId.has(before)) {

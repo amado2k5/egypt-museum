@@ -58,8 +58,11 @@ export function thumb(store: Store, r: R, width = 400): Raw | '' {
   return h`<img class="thumb" src="/media/${m.file.base}-${w}.${m.file.fmt}" width="${w}" height="${Math.round(w * ratio)}" alt="" loading="lazy" decoding="async">`;
 }
 
-/** The facts that hold the number that a museum gives to an object. */
-const NUMBER_FACTS = ['accession number', 'inventory number'];
+/**
+ * The facts that hold the number that a museum gives to one object. The "accession lot" of the Smithsonian is not
+ * among them: it is the number of a gift or a purchase, and many objects share it (up to 126).
+ */
+const NUMBER_FACTS = ['accession number', 'inventory number', 'USNM number', 'ID number'];
 
 /** The number that the museum gave to an object, when the record has one. */
 export function museumNumber(r: Pick<R, 'id' | 'facts'>): string | undefined {
@@ -88,18 +91,20 @@ function holderLabel(store: Store, r: R, from?: string): string {
  * One record as an item of a list: name, Arabic name, kind and years, one line. A place also says where it is,
  * because many villages share a name. With `ar`, the Arabic name is the link and comes first.
  */
-export function card(store: Store, r: R, opts: { pic?: boolean; desc?: boolean; ar?: boolean; from?: string } = {}): Raw {
+export function card(store: Store, r: R, opts: { pic?: boolean; desc?: boolean; ar?: boolean; from?: string; cert?: Map<string, string> } = {}): Raw {
   const ar = arabicName(r);
   // A kind that only repeats the class ("person") says nothing in a list.
   // Many objects share a name too: the museum and its number tell them apart. On the page of the museum itself, only the number.
   const where = r.cls === 'place' ? holderLabel(store, r, opts.from)
     : r.cls === 'object' ? (opts.from?.startsWith('holder/') ? museumNumber(r) ?? '' : keptBy(store, r)) : '';
-  const meta = join([r.kind === r.cls ? '' : kindLabel(store, r), where, years(r)], ' · ');
+  // A connection that its source doubts says so, in the word of the source.
+  const doubt = opts.cert?.get(r.id);
+  const meta = join([r.kind === r.cls ? '' : kindLabel(store, r), where, years(r), doubt ? t('rec.cert', doubt) : ''], ' · ');
   if (opts.ar && ar) return h`<li class="card"><a href="${r.url}">${foreign(ar, 'ar')}</a> ${r.label}<span class="meta">${meta}</span></li>`;
   return h`<li class="card">${opts.pic ? thumb(store, r) : ''}<a href="${r.url}">${r.label}</a>${ar ? h` ${foreign(ar, 'ar')}` : ''}<span class="meta">${meta}</span>${opts.desc !== false && r.desc ? h`<span class="desc">${r.desc}</span>` : ''}</li>`;
 }
 
-export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boolean; cls?: string; ar?: boolean; from?: string } = {}): Raw {
+export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boolean; cls?: string; ar?: boolean; from?: string; cert?: Map<string, string> } = {}): Raw {
   return h`<ul class="cards${opts.cls ? ' ' + opts.cls : ''}">${list.map((r) => card(store, r, opts))}</ul>`;
 }
 

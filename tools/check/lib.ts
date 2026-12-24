@@ -6,7 +6,8 @@ import { resolve } from 'node:path';
 export const ROOT = resolve(import.meta.dirname, '..', '..');
 
 export type Problem = { file: string; line?: number; message: string };
-export type Check = { name: string; about: string; run: () => Problem[] | Promise<Problem[]> };
+/** `note` is what a run found out that a reader of the result needs ("compared with commit 1234567"). */
+export type Check = { name: string; about: string; note?: string; run: () => Problem[] | Promise<Problem[]> };
 
 /** Every file that git tracks or would track (not ignored), relative to the repository root. */
 export function trackedFiles(): string[] {

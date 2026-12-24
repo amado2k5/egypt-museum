@@ -14,6 +14,8 @@ import { ROOT } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
 import type { DateV, Fact, Name, Rec, Rel } from './lib/types.ts';
+import { holderKind, inventoryKey } from './lib/holders.ts';
+import { middle } from '../../site/lib/dates.ts';
 import { best, classify, first, ids, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
 const HARVESTED = '2026-12';
@@ -31,13 +33,19 @@ const ORDINALS: Record<string, number> = {};
 const labels = wdLabels();
 // Records that exist already, by class, name and year, to find an entity that another source already keeps.
 const existing = new Map<string, string>();
+// Objects that a museum's own records hold, by holder and accession number.
+const atMuseum = new Map<string, string>();
 const nameKey = (cls: string, label: string, y: number | undefined) => `${cls}|${slugify(label)}|${y ?? ''}`;
 const registry = Registry.load((rec) => {
   if (rec.prov.by === 'ingest/wikidata') return true;
   const cls = rec.id.slice(0, rec.id.indexOf('/'));
   if (cls === 'person' && rec.end) existing.set(nameKey(cls, rec.label, rec.end.y), rec.id);
+  if (cls === 'object') {
+    const n = rec.facts?.find((f) => f.k === 'accession number')?.v;
+    for (const e of rec.rel ?? []) if (e[0] === 'held_by' && n) atMuseum.set(inventoryKey(e[1], String(n)), rec.id);
+  }
   return false;
-});
+}, { remember: true });
 const stats: Record<string, number> = {};
 const bump = (k: string) => { stats[k] = (stats[k] ?? 0) + 1; };
 
@@ -95,6 +103,15 @@ for (const k of kept) {
   const key = `wikidata:${k.e.q}`;
   const known = registry.lookup([key]);
   if (known) { idOf.set(k.e.q, known); bump('already kept by another source (same Wikidata id)'); continue; }
+  // Wikidata has two items for some objects ("50.85" at the Met is the Metternich Stela in one of them), and the
+  // museum's record names one. The other goes as well, once that record carries its id as an alias.
+  const number = k.cls === 'object' ? first<unknown>(k.e, 'P217') : undefined;
+  if (typeof number === 'string') {
+    const former = registry.formerId(key);
+    const at = ids(k.e, 'P195').map((q) => registry.lookup([`wikidata:${q}`])).filter((h): h is string => !!h)
+      .map((h) => atMuseum.get(inventoryKey(h, number))).find((id) => !!id);
+    if (at && (!former || registry.isAlias(former))) { idOf.set(k.e.q, at); bump('already kept by the museum (same holder and inventory number)'); continue; }
+  }
   const base = slugify(k.e.en!);
   if (!base) { bump('skip: label gives no slug'); continue; }
   const born = dateFromWikidata(first<WdTime>(k.e, 'P569'));
@@ -110,6 +127,46 @@ for (const k of kept) {
   mine.add(k.e.q);
 }
 const resolve = (q: string): string | undefined => idOf.get(q) ?? registry.lookup([`wikidata:${q}`]);
+
+// The museums, the libraries and the collections that hold an object of this museum and have no record yet. Most
+// are abroad and not in the harvest (the Louvre), and some museums of Egypt have a type that the type table does
+// not map (the Egyptian Museum in Cairo). Each gets a record, so that an object names where it is now. The
+// collection of the object (P195) always counts; its location (P276) only when it is a museum or a library and
+// the object has no collection: a temple or a square where a statue stands is a place, and no holder.
+const wantedHolders = new Map<string, boolean>();
+for (const k of kept) {
+  if (k.cls !== 'object' || !mine.has(k.e.q)) continue;
+  const qs = (p: string) => best(k.e, p).map((x) => val<unknown>(x)).filter((q): q is string => typeof q === 'string' && /^Q\d+$/.test(q));
+  const held = qs('P195');
+  for (const q of held) if (!resolve(q)) wantedHolders.set(q, true);
+  if (held.length === 0) for (const q of qs('P276')) if (!resolve(q) && !wantedHolders.has(q)) wantedHolders.set(q, false);
+}
+const inHarvest = new Map<string, WdEntity>();
+for (const e of wdEntities()) if (wantedHolders.has(e.q)) inHarvest.set(e.q, e);
+const smallHolders: Rec[] = [];
+for (const [q, isCollection] of [...wantedHolders].sort((a, b) => Number(a[0].slice(1)) - Number(b[0].slice(1)))) {
+  const e = inHarvest.get(q);
+  const l = labels.get(q);
+  const label = e?.en ?? l?.en;
+  if (!label || /^Q\d+$/.test(label) || !slugify(label)) { if (isCollection) bump('holders: the collection has no English label'); continue; }
+  if (blockedRefs.has(q) || findBlocked([label, e?.den ?? l?.den].filter(Boolean).join(' \n ')).length) { bump('holders: content-safety'); continue; }
+  const types = (e ? ids(e, 'P31') : l?.P31 ?? []).map((t) => labelOf(t) ?? '').filter(Boolean);
+  // A collector or a diocese is an owner. The object keeps its name in the fact "collection", and gets no holder.
+  const kind = holderKind(label, types);
+  if (!kind) { if (isCollection) bump('holders: the collection is no museum, library or collection by its words'); continue; }
+  const id = registry.mint('holder', [slugify(label), `${slugify(label)}-${q.toLowerCase()}`], [`wikidata:${q}`]);
+  idOf.set(q, id);
+  if (e) { kept.push({ e, cls: 'holder', kind, imp: e.nsl >= 10 ? 2 : 3 }); mine.add(q); }
+  else {
+    const desc = l?.den ? l.den.charAt(0).toUpperCase() + l.den.slice(1) : undefined;
+    smallHolders.push({
+      id, kind, label, names: l?.ar && /\p{Script=Arabic}/u.test(l.ar) ? [{ t: l.ar, lang: 'ar', s: 0 }] : [], desc, ext: { wikidata: q },
+      src: [{ id: 'source/wikidata', loc: q, url: `https://www.wikidata.org/wiki/${q}`, at: HARVESTED }],
+      prov: { by: 'ingest/wikidata', v: 1 }, imp: 3,
+    });
+  }
+  bump('holders: made for a museum, a library or a collection that holds an object');
+}
 
 // Property → predicate for edges whose target must be a record.
 const EDGE: Record<string, string> = {
@@ -137,9 +194,17 @@ const measures = readMeasures();
 function build(k: Kept, id: string): Rec {
   const e = k.e;
   const names: Name[] = [];
-  if (e.ar) names.push({ t: e.ar, lang: 'ar', s: 0 });
+  // A name stands as Arabic only when it is written in Arabic letters. The Arabic field of Wikidata also holds
+  // Latin text ("Hizb Misr El-Fatah", "TT1") and, for the gold dinar, Japanese.
+  const arabic = (t: string) => /\p{Script=Arabic}/u.test(t);
+  if (e.ar && arabic(e.ar)) names.push({ t: e.ar, lang: 'ar', s: 0 });
   for (const a of (e.aen ?? []).slice(0, 8)) if (a !== e.en) names.push({ t: a, lang: 'en', type: 'variant', s: 0 });
-  for (const a of (e.aar ?? []).slice(0, 4)) if (a !== e.ar) names.push({ t: a, lang: 'ar', type: 'variant', s: 0 });
+  for (const a of [e.ar, ...(e.aar ?? []).slice(0, 4)]) {
+    if (!a || names.some((n) => n.t === a)) continue;
+    if (arabic(a)) names.push({ t: a, lang: 'ar', type: 'variant', s: 0 });
+    else if (/^[\p{Script=Latin}\P{L}]+$/u.test(a) && /\p{L}/u.test(a)) { if (a !== e.en) names.push({ t: a, lang: 'und-Latn', type: 'variant', s: 0 }); }
+    else bump('names: neither Arabic nor Latin letters in the Arabic field');
+  }
   for (const p of ['P1705', 'P1559', 'P1448']) {
     for (const item of e.c[p] ?? []) {
       const v = val<{ mt?: string; l?: string }>(item);
@@ -181,7 +246,8 @@ function build(k: Kept, id: string): Rec {
     for (const item of best(e, p)) {
       const q = val<unknown>(item);
       if (typeof q !== 'string' || !/^Q\d+$/.test(q) || q === e.q || q === 'Q79') continue;
-      const target = pred ? resolve(q) : undefined;
+      // "Collection: British Museum" on a painter says where works of the painter are; nobody holds the painter.
+      const target = pred && !(p === 'P195' && k.cls !== 'object' && k.cls !== 'work' && k.cls !== 'monument') ? resolve(q) : undefined;
       if (target && target !== id) {
         const qual: Record<string, unknown> = { s: 0 };
         for (const [qp, name] of Object.entries(EDGE_QUALS)) {
@@ -207,6 +273,15 @@ function build(k: Kept, id: string): Rec {
         facts.push({ k: factKey, v: label, ...(at ? { at } : {}), s: 0 });
       }
     }
+  }
+  if (k.cls === 'object') {
+    // The holder says where the object is; the same museum as its location says it a second time. An object with a
+    // location and no collection is held by the museum or the library that it is in.
+    const held = new Set(rel.filter((r) => r[0] === 'held_by').map((r) => r[1]));
+    const inMuseum = rel.filter((r) => r[0] === 'located_in' && r[1].startsWith('holder/'));
+    if (held.size === 0) for (const r of inMuseum) { r[0] = 'held_by'; r[2] = { ...r[2], by: 'location' }; }
+    else for (const r of inMuseum) if (held.has(r[1])) rel.splice(rel.indexOf(r), 1);
+    bump(held.size ? 'objects: the holder from the collection' : inMuseum.length ? 'objects: the holder from the location' : 'objects: the source names no holder');
   }
   // The newest population figure.
   const pops = (e.c.P1082 ?? []).map((x) => ({ n: val<number>(x), y: dateFromWikidata(quals(x).P585 as WdTime | undefined)?.y }))
@@ -237,8 +312,10 @@ function build(k: Kept, id: string): Rec {
     chapter = chaptersInText(periodWords)[0];
   }
   if (!chapter) {
-    const y = k.cls === 'person' ? (end?.y !== undefined ? end.y - 10 : start?.y !== undefined ? start.y + 30 : floruit?.[0]?.y)
-      : start?.y ?? end?.y;
+    // "The 20th century" is stored as one year, its last; the middle of the time that a date can mean decides.
+    const rough = (d: { p?: string }) => d.p === 'century' || d.p === 'millennium';
+    const y = k.cls === 'person' ? (end ? middle(end) - (rough(end) ? 0 : 10) : start ? middle(start) + (rough(start) ? 0 : 30) : floruit?.[0]?.y)
+      : start ? middle(start) : end && middle(end);
     if (y !== undefined) chapter = chapterForYear(y)?.id;
   }
   if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]);
@@ -261,11 +338,11 @@ function build(k: Kept, id: string): Rec {
     ...(Array.isArray(geo) && geo.length === 2 ? { geo, geop: 'approx' as const } : {}),
     rel, facts, ext, ...(Object.keys(x).length ? { x } : {}),
     src: [{ id: 'source/wikidata', loc: e.q, url: `https://www.wikidata.org/wiki/${e.q}`, at: HARVESTED }],
-    prov: { by: 'ingest/wikidata', v: 1 }, imp: k.imp,
+    prov: { by: 'ingest/wikidata', v: 1 }, imp: k.imp, aliases: registry.aliasesOf(id),
   };
 }
 
-const byClass = new Map<string, Rec[]>();
+const byClass = new Map<string, Rec[]>([['holder', smallHolders]]);
 for (const k of kept) {
   if (!mine.has(k.e.q)) continue;
   const rec = build(k, idOf.get(k.e.q)!);
@@ -285,3 +362,7 @@ const written: Record<string, number> = {};
 for (const [cls, recs] of [...byClass].sort()) written[cls] = writeShards(cls, 'wikidata', recs);
 console.log('written', written);
 console.log(Object.entries(stats).sort((a, b) => b[1] - a[1]).map(([k, v]) => `  ${v}  ${k}`).join('\n'));
+// The ids that this tool gave before and that nothing carries now. An entity that a museum's own record has taken
+// over is not among them: that record carries the old id as an alias (`objects/lib.ts`).
+const lost = registry.lost(new Set([...byClass.values()].flat().map((r) => r.id)));
+console.log(`ids of the run before that no record carries now: ${lost.length}${lost.length ? `\n  ${lost.slice(0, 40).join('\n  ')}` : ''}`);

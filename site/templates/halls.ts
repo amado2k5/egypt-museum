@@ -1,5 +1,6 @@
 // The home page, the seven halls and the search page.
 import { h, num, raw, type Raw } from '../lib/html.ts';
+import { holdings, holdingsLine } from '../lib/holdings.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
@@ -115,7 +116,7 @@ export function hallPages(store: Store, out: Out): number {
     ['/stories/#h-teach', t('story.teach'), 'Stories as slide shows for a classroom screen, each with its sources.'],
     ['/places/to-see/', 'Plan a journey', 'What to see in each governorate, by period: lists to print.'],
     ['/time/', 'Follow the chapters', `${store.chapters.length} chapters, from the first people in the valley to today. ${afterCleo} of them come after Cleopatra.`],
-    ['/collection/', 'See what left, and where it is now', 'Objects from Egypt in museums around the world, each with its findspot and its holder.'],
+    ['/collection/', 'See what left, and where it is now', 'Objects from Egypt in museums around the world, with the place where each was found and the museum that keeps it, where the sources name them.'],
     ['/time/today/', 'Today in Egypt\'s history', 'Events, births and deaths for each day of the year.'],
     ['/time/rulers/', 'The rulers in order', 'Who ruled, chapter by chapter, as the records say it, with the gaps.'],
     ['/surprise/', 'Surprise me', 'One well-illustrated page, chosen by chance.'],
@@ -124,7 +125,7 @@ ${featured.length ? h`<section aria-labelledby="h-feat"><h2 id="h-feat">Start wi
 <section class="home-halls" aria-labelledby="h-halls"><h2 id="h-halls">The halls</h2>${doors([
     ['/time/', 'Time', `${store.chapters.length} chapters, ${num(n('state'))} states and dynasties, ${num(n('event'))} events.`],
     ['/places/', 'Places', `${store.reaches.length} reaches of the River, ${num(n('place'))} places, ${num(n('monument'))} monuments and sites.`],
-    ['/collection/', 'Collection', `${num(n('object'))} objects in ${num(n('holder'))} museums and libraries.`],
+    ['/collection/', 'Collection', `${holdingsLine(store)}.`],
     ['/people/', 'People', `${num(n('person'))} people and ${num(n('group'))} groups and institutions.`],
     ['/writing/', 'Writing', `${num(n('work'))} works, ${num(n('source'))} sources, and the scripts of Egypt.`],
     ['/life/', 'Life', `${num(n('topic'))} subjects and ${num(n('deity'))} deities.`],
@@ -159,15 +160,15 @@ ${topMon.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">Monuments an
 
   // Collection.
   const objects = store.byClass.get('object') ?? [];
-  const holders = (store.byClass.get('holder') ?? []).map((x) => ({ x, n: x.inb.filter((e) => e[0] === 'held_by').length }))
-    .filter((o) => o.n > 0).sort((a, b) => b.n - a.n || byName(a.x, b.x));
+  const held = holdings(store);
+  const unnamed = held.objects - held.named;
   const kinds = new Map<string, number>();
   for (const o of objects) kinds.set(o.kind, (kinds.get(o.kind) ?? 0) + 1);
   const topObj = objects.filter((r) => r.imp === 1).sort(byImportance).slice(0, 24);
-  hall('/collection/', 'collection', 'Collection', 'Objects of Egypt\'s history that are kept in museums around the world. Each one names where it was found, where that is known, and where it is now.',
+  hall('/collection/', 'collection', 'Collection', 'Objects of Egypt\'s history that are kept in museums around the world. Each one names where it was found and where it is now, where the sources say so.',
     h`<section aria-labelledby="h-more"><h2 id="h-more">Ways into the collection</h2>${doors([
-      classDoor(store, 'object', 'Every object, by name.'), classDoor(store, 'holder', 'The museums and libraries that hold them.')])}</section>
-${holders.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">Where the objects are now</h2><ul class="tally">${holders.slice(0, 40).map((o) => h`<li><a href="${o.x.url}">${o.x.label}</a> <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
+      classDoor(store, 'object', 'Every object, by name.'), classDoor(store, 'holder', `The keepers of the objects, and more museums and libraries of Egypt. ${num(held.holders)} of them keep an object of the collection.`)])}</section>
+${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">Where the objects are now</h2>${unnamed ? h`<p>${num(held.named)} of the ${num(held.objects)} objects name their keeper. For the other ${num(unnamed)} the sources of this museum name none.</p>` : ''}<ul class="tally">${held.keepers.slice(0, 40).map((o) => h`<li><a href="${o.x.url}">${o.x.label}</a> <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
 <section aria-labelledby="h-kinds"><h2 id="h-kinds">By kind of object</h2><ul class="tally">${[...kinds].sort((a, b) => b[1] - a[1]).map(([k, c]) => h`<li><a href="/collection/all/kind/${k}/">${cap(store.schema.kinds.object[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>
 <section aria-labelledby="h-chap"><h2 id="h-chap">By chapter</h2><ol class="tally">${store.chapters.map((c) => { const k = (store.inChapter.get(c.id) ?? []).filter((r) => r.cls === 'object').length; return k ? h`<li><a href="/${c.id}/${k > 12 ? 'object/' : ''}">${c.label}</a> <span class="count">${num(k)}</span></li>` : ''; })}</ol></section>
 ${topObj.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">Objects to start with</h2>${cards(store, topObj, { pic: true })}</section>` : ''}`);
