@@ -238,8 +238,14 @@ function collect(file, key, whole, wordsOf, query, rate, into) {
   return Boolean(file.more);
 }
 
+// A record of the first rank that holds every word of the query as a whole word, or begins with the query, comes before a record that has
+// exactly this name: who types "nasser" looks for the president before the four villages of that name (decision D275). A place of the
+// first rank with exactly this name stays before both: "aswan" is the town.
+const FIRST_RANK = 25;
+const weight = (h) => h.points + (h.imp === 1 && h.points >= 70 ? FIRST_RANK : 0);
+
 // The better answer first; of equal answers the better-known record, then the label before another name.
-const order = (a, b) => b.points - a.points || a.imp - b.imp || b.own - a.own || a.label.length - b.label.length
+const order = (a, b) => weight(b) - weight(a) || a.imp - b.imp || b.own - a.own || a.label.length - b.label.length
   || (a.label < b.label ? -1 : a.label > b.label ? 1 : 0) || (a.url < b.url ? -1 : 1);
 
 /** The address of the index file of a key. */
