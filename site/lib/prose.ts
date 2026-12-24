@@ -91,8 +91,8 @@ function withCites(html: string, notes: Notes, leaves?: Leaves): string {
       ?? (slug === 'wikidata' && /^Q\d+$/.test(locator ?? '') ? `https://www.wikidata.org/wiki/${locator}` : undefined);
     // Only a marker of prose is reworded: the locator of a record can be a printed page, and stays as it is.
     // The text of an e-book has no pages: the note says so, because its address opens the book and not a passage.
-    const loc = locator ? locWords(locator) : leaf?.startsWith('https://www.gutenberg.org/') ? t('rec.note.ebook') : '';
-    return notes.mark({ id: `source/${slug}`, ...(loc ? { loc } : {}), ...(leaf ? { url: leaf } : {}) }).s;
+    const words = locator ? locWords(locator) : leaf?.startsWith('https://www.gutenberg.org/') ? t('rec.note.ebook') : '';
+    return notes.mark({ id: `source/${slug}`, ...(words ? { loc: words } : {}), ...(leaf ? { url: leaf } : {}) }).s;
   });
 }
 
