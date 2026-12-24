@@ -1,4 +1,5 @@
 // The museum in memory: every record, the edges in both directions, and what the build derives from them.
+import { cleanPicture } from './pictext.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
@@ -131,6 +132,7 @@ export function load(): Store {
             r.cls = cls;
             r.slug = r.id.slice(cls.length + 1);
             r.url = `/${r.id}/`;
+            if (cls === 'media') { const c = cleanPicture(r.label, r.desc); r.label = c.label; r.desc = c.desc; }
             r.sort = sortKey(r.label);
             r.inb = [];
             byId.set(r.id, r);
