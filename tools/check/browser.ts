@@ -1,4 +1,4 @@
-// Checks that need a real browser: accessibility (axe-core, WCAG 2.2 AA), and every layout at thirteen screen
+// Checks that need a real browser: accessibility (axe-core, WCAG 2.2 AA), and every layout at fourteen screen
 // sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode.
 //
 //   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /places/from-here/,/people/]
@@ -23,7 +23,7 @@ if (!existsSync(join(DIST, 'index.html'))) { console.error('The site is not buil
 
 export const SIZES: [string, number, number][] = [
   ['small phone', 320, 568], ['phone', 360, 740], ['phone', 390, 844], ['large phone', 430, 932],
-  ['phone on its side', 844, 390], ['tablet', 768, 1024], ['tablet on its side', 1024, 768],
+  ['small phone on its side', 740, 360], ['phone on its side', 844, 390], ['tablet', 768, 1024], ['tablet on its side', 1024, 768],
   ['small laptop', 1280, 720], ['laptop', 1366, 768], ['laptop', 1440, 900], ['desktop or TV', 1920, 1080],
   ['large desktop', 2560, 1440], ['4K projector', 3840, 2160],
 ];
@@ -155,12 +155,15 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
   }
   // A show fits its text 200 ms after a change of size (site/scripts/show.js); a measure before that sees the old text.
   const settled = async () => { if (js && url.endsWith('/show/')) await page.waitForTimeout(400); };
-  // Without JavaScript three sizes are enough: the layout is the same, less the two switches.
-  const sizes = js ? SIZES : [SIZES[0], SIZES[5], SIZES[10]];
+  // Without JavaScript four sizes are enough: the layout is the same, less the two switches.
+  const sizes = js ? SIZES : SIZES.filter(([, w]) => w === 320 || w === 740 || w === 768 || w === 1920);
   for (const [label, w, hgt] of sizes) {
     await page.setViewportSize({ width: w, height: hgt });
     await settled();
     for (const message of await layoutProblems(page)) add(`${w}×${hgt} (${label})${js ? '' : ', no JavaScript'}`, message);
+    // On a low screen the header leaves room for the page: its heading begins in the upper half.
+    const top = hgt < 480 ? await page.evaluate("document.querySelector('h1')?.getBoundingClientRect().top + scrollY") as number : 0;
+    if (top > hgt / 2) add(`${w}×${hgt} (${label})`, `the heading of the page begins at ${Math.round(top)}px, below the middle of the screen`);
   }
   if (!js) return;
   // Room mode, on a television and on a projector.

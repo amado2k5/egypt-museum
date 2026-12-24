@@ -12,6 +12,7 @@ html[data-room] .p-home .halls { order: 3; flex: 1 0 100%; }
 html[data-room] .p-home .halls ul { flex-wrap: wrap; }
 html[data-room] .site-head .find, html[data-room] .mark-s { display: none; }
 html[data-room] .switches { margin-left: auto; }
+html[data-room] .site-head .sw[data-switch] { display: inline-flex; }
 html[data-room] body:not(.p-home) .halls, html[data-room] .ribbon ol, html[data-room] .river ol { display: none; }
 html[data-room] .ribbon, html[data-room] .river { display: block; position: static; background: var(--bg-raised); border-bottom: 1px solid var(--line); padding-top: 0; padding-bottom: var(--s-2); }
 html[data-room] .ribbon { padding-right: 0; }

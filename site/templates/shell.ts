@@ -55,7 +55,9 @@ function locator(store: Store, chapter?: string, reach?: string): Raw {
   const rNow = store.reaches.find((r) => r.id === reach);
   const ribbon = store.chapters.map((c) => {
     const href = rNow ? `/at/${slugOf(rNow.id)}/${slugOf(c.id)}/` : `/${c.id}/`;
-    return h`<li><a href="${href}" data-c="${slugOf(c.id)}"${c.id === chapter ? raw(' aria-current="true"') : ''}><span class="n">${c.n}</span><span class="l">${c.label}<span class="y">, ${chapterYears(c)}</span></span></a></li>`;
+    // The chapter before and the chapter after the one of the page: a wide screen shows their names.
+    const near = cNow && Math.abs(c.n - cNow.n) === 1;
+    return h`<li${near ? raw(' class="nb"') : ''}><a href="${href}" data-c="${slugOf(c.id)}"${c.id === chapter ? raw(' aria-current="true"') : ''}><span class="n">${c.n}</span><span class="l">${c.label}<span class="y">, ${chapterYears(c)}</span></span></a></li>`;
   });
   const river = store.reaches.map((r) => {
     const href = cNow ? `/at/${slugOf(r.id)}/${slugOf(cNow.id)}/` : `/${r.id}/`;
@@ -84,8 +86,8 @@ function header(store: Store, hall?: string): Raw {
 <a class="mark" href="/" aria-label="${t('site.home')}"><span class="mark-g" aria-hidden="true"></span><span class="mark-n">${t('mark.name')}</span> <span class="mark-s">${t('mark.sub')}</span></a>
 <nav class="halls" aria-label="${t('nav.halls')}"><ul>${halls}</ul></nav>
 <a class="find-link" href="/search/"${hall === 'search' ? raw(' aria-current="page"') : ''}>${t('nav.search')}</a>
-<form class="find" action="/search/" role="search"><label class="vh" for="q">${t('find.label')}</label><input id="q" name="q" type="search" placeholder="${t('find.placeholder')}" autocomplete="off" spellcheck="false"><button type="submit">${t('find.button')}</button></form>
-<div class="switches" hidden><button type="button" class="sw" data-switch="theme" aria-pressed="false">${t('switch.theme')}</button><button type="button" class="sw" data-switch="room" aria-pressed="false" title="${t('switch.room.hint')}">${t('switch.room')}</button></div>
+<form class="find" action="/search/" role="search" aria-label="${t('find.name')}"><label class="vh" for="q">${t('find.label')}</label><input id="q" name="q" type="search" placeholder="${t('find.placeholder')}" autocomplete="off" spellcheck="false"><button type="submit">${t('find.button')}</button></form>
+<div class="switches" hidden><button type="button" class="sw" data-switch="theme"><span class="sw-i" aria-hidden="true"></span><span class="sw-t">${t('switch.theme')}</span></button><button type="button" class="sw" data-switch="room" aria-pressed="false" title="${t('switch.room.hint')}">${t('switch.room')}</button></div>
 </header>`;
   headerCache.set(hall ?? '', out);
   return out;

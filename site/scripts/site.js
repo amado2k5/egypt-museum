@@ -12,8 +12,9 @@ if (switches) {
   const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
   const paint = () => {
     // The button names the theme that a press will give.
-    themeBtn.textContent = dark() ? 'Papyrus theme' : 'Black Land theme';
-    themeBtn.setAttribute('aria-pressed', 'false');
+    const name = dark() ? 'Papyrus theme' : 'Black Land theme';
+    themeBtn.querySelector('.sw-t').textContent = name;
+    themeBtn.title = name;
     roomBtn.setAttribute('aria-pressed', String(root.hasAttribute('data-room')));
   };
   themeBtn.addEventListener('click', () => {
