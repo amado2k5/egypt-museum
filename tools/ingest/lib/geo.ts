@@ -6,10 +6,11 @@
 // Coordinates: the files hold [longitude, latitude] pairs (GeoJSON order). The functions of this module take
 // latitude first, then longitude, as the gazetteer does.
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { ROOT } from './paths.ts';
 
-export const GEO_FOLDER = join(dirname(fileURLToPath(import.meta.url)), '../../../schema/geo');
+/** The folder of the geometry files in git. */
+export const GEO_FOLDER = join(ROOT, 'schema', 'geo');
 
 /** A place farther than this from every district is outside Egypt for `locate`. */
 export const SNAP_LIMIT_KM = 5;

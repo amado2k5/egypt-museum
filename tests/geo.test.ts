@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
+import { ROOT } from '../tools/ingest/lib/paths.ts';
 import {
   type Polygon,
   type RiverLine,
@@ -91,6 +94,15 @@ test('the division files hold 27 governorates and 365 districts that nest', () =
   }
   assert.equal(new Set(divisions.districts.map((d) => d.id)).size, 365);
   assert.equal(loadDivisions(), divisions, 'a second call returns the same object');
+});
+
+test('each governorate of the geometry is in exactly one reach of schema/reaches.json', () => {
+  const file = JSON.parse(readFileSync(join(ROOT, 'schema', 'reaches.json'), 'utf8')) as {
+    reaches: { id: string; governorates: string[] }[];
+  };
+  const inReaches = file.reaches.flatMap((reach) => reach.governorates).sort();
+  const inGeometry = loadDivisions().governorates.map((g) => g.id).sort();
+  assert.deepEqual(inReaches, inGeometry);
 });
 
 test('locate puts well-known places in their governorate', () => {

@@ -34,7 +34,8 @@ The map has the same content in two styles, one for each theme of the site.
 
 The harvest holds 106 of the elevation tiles and 16 of the land cover tiles: those that touch Egypt.
 `tools/maps/fetch_margin.py` downloaded the other 46 elevation tiles and 4 land cover tiles from the same public
-buckets into the work folder (50 files, 1,612 MB, 74 s). 2 tiles do not exist in the bucket: they are open sea.
+buckets into the work folder (50 files, 1,612 MB, 74 s). 2 elevation squares are not in the bucket (N22 E037 and
+N25 E035): on the map both are in the Red Sea. An absent square is drawn as flat ground under the sea.
 
 Land cover classes used: cropland (40) and tree cover (10) are "cultivated"; shrubland (20) and grassland (30) are
 "scrub"; built-up (50); permanent water (80) and "no data" (0, which is open sea in this data) are water;
@@ -122,11 +123,25 @@ The colours are in `tools/maps/styles.json`. After a change, run the stages `til
 | Border (strength) | `#8a7440` (0.75) | `#7d6b45` (0.8) |
 
 Black Land is dark and has low contrast: the desert is a very dark warm brown, the cultivated land a deep
-green-black, the water a dark lapis blue. Text in `--text` and markers in gold stay easy to read over every part of
-it. Papyrus has pale sand relief, soft green and muted blue.
+green-black, the water a dark lapis blue. Papyrus has pale sand relief, soft green and muted blue.
 
 The background of each style is the `--bg` token of the design system. The element that holds the map must have
-this background, because the map fades into it.
+this background, because the map fades into it. The design system gives `--bg-sunken` to "the map frame": a
+frame around the map can keep that colour, but the element under the tiles needs `--bg`.
+
+**Contrast of what the site draws over the map** (WCAG contrast ratio, computed from the colour values):
+
+| Drawn over the map | Against | Black Land | Papyrus |
+|---|---|---:|---:|
+| A name in `--text` | The water at the shore (the strongest area colour) | 7.1 | 6.9 |
+| A name in `--text` | The river line | 7.1 | 5.9 |
+| A name in `--text-muted` | The water at the shore | 4.0 | 3.3 |
+| A marker in `--heading` (gold; red ochre) | The water at the shore | 4.2 | 2.9 |
+| A marker in `--heading` | The cultivated land (light; shadow) | 5.5 | 3.5 |
+
+So the atlas must write names on the map in `--text`, never in `--text-muted`. A marker in red ochre over water
+in the Papyrus style is below 3:1: give markers a ring in `--text` or a halo in `--bg`. The test page draws names
+with a halo in the background colour.
 
 ### 1.6 Measured size
 
@@ -242,7 +257,8 @@ describes each file, its source and its licence. Measured results:
 
 **The Nile.** The line is the main stream of the three OpenStreetMap waterway relations of the Nile (the river,
 the Rosetta branch, the Damietta branch). The ways make one tree with three ends and one fork at 31.1419 east,
-30.1712 north. Kilometre 0 is where the line crosses latitude 22 north.
+30.1712 north. Kilometre 0 is where the line crosses latitude 22 north. The kilometres of a branch continue from
+the kilometre of the fork, so a larger number is always farther down the river.
 
 | Stretch | OpenStreetMap, km | Natural Earth 1:10m, km |
 |---|---:|---:|
@@ -261,13 +277,16 @@ position with a name that differs only in an accent (`EG1810`), 0 by a manual ru
 **Assertions of the script** (it stops with an error when one fails): every file is at or below its size limit;
 every coordinate has at most 4 decimals; the outline is one valid polygon of 300 to 500 points; the 27
 governorate ids are exactly those of the divisions file and each has two names; the 365 district ids are exactly
-those of the divisions file and each is inside its governorate; the Nile runs south to north from kilometre 0,
-its distances never fall, and the branches start at the fork; `water.json` holds the 11 lakes and the canal as
+those of the divisions file, and each names the governorate that the divisions file gives it; the Nile runs
+south to north from kilometre 0, its distances never fall, the branches start at the fork with the kilometre of
+the fork, and the two dams are in order; `water.json` holds the 11 lakes and the canal as
 one line from north to south; `cultivated.json` is one multipolygon.
 
 ## 3. The place functions
 
-`tools/ingest/lib/geo.ts` has no dependency. Positions are given as latitude, then longitude.
+`tools/ingest/lib/geo.ts` needs no package. Positions are given as latitude, then longitude. The ids are the
+division ids that `schema/reaches.json` uses: a test checks that each of the 27 governorates is in exactly one
+reach.
 
 | Function | Result |
 |---|---|
@@ -368,8 +387,9 @@ stores and the screenshots are about 1.9 GB.
 | WebP at quality 80 | Every tile is small already (4 to 14 KB). The archives use 12% and 22% of the budget | AVIF: about 25% smaller at the same error, but about 3 times slower to encode, and not tested in a browser here; the size does not need it. Quality 90: 1.9 times the bytes for 2 dB |
 | Tiles of 512 pixels | A quarter of the requests of 256 pixel tiles; sharp on dense screens when shown on 256 CSS pixels | 256 pixel tiles: four times the requests for the same picture |
 | Zoom 12 is kept | The budget allowed it with a wide margin | Stop at zoom 11: saves 13.7 MB and 25.6 MB |
-| Zooms 11 and 12 only where at least 0.4% of a zoom 12 tile is cultivated or built, and the tile touches Egypt | The brief asks for it, and the open desert has no more detail to show | Every tile: 4 and 16 times the zoom 10 count. A lower share: tiles for single huts and desert roads |
+| Zooms 11 and 12 only where at least 0.4% of a zoom 12 tile is cultivated or built, and the tile touches Egypt | The brief asks for it, and the open desert has no more detail to show | Every tile: 4 and 16 times the zoom 10 count. Other shares, counted for zoom 12: 0.2% gives 2,556 tiles, 1% gives 1,713, 5% gives 1,273 |
 | The layer fills a missing zoom 11 or 12 tile from the tile below | No holes at the edge of the valley, and no flat tiles stored | Store enlarged copies: more bytes for no detail |
+| The element under the tiles has the page background `--bg`, as the brief gives it | The fade ends in exactly the colour of the page (a WebP tile differs from it by at most 4 levels in one channel, measured) | `--bg-sunken`, which the design system names for the map frame: the fade would end in a visible step |
 | The map fades to the background outside the extent | A map that ends in a hard edge, or in tiles that stop, looks broken when the screen is wider than Egypt | Flat land and sea to the edge of the tile grid: the grid ends at another place at each zoom |
 | Elevation and land cover of the margin are downloaded to the work folder | Without them the relief stops on a degree line, and the Hala'ib coast has no relief | Use only the harvest: a visible edge inside the map |
 | Water bodies come from the land cover, lines from OpenStreetMap | One source for land and water, so the shore and the fields fit; the lines keep the river visible where it is narrower than a pixel | Natural Earth water: too coarse above zoom 7. OpenStreetMap polygons: a second parser and a second idea of the shore |
@@ -377,7 +397,7 @@ stores and the screenshots are about 1.9 GB.
 | The border is the land border of the OpenStreetMap relation of Egypt | It is the same line as Natural Earth and geoBoundaries draw: latitude 22 north to the Red Sea | Draw the administrative line of the Hala'ib Triangle too. See the note below |
 | Own hill shading with three lights and `tanh` | Soft, readable relief in a dark style; one light leaves north-west slopes without form | The standard single-light formula |
 | Intermediate rasters are compressed files written once, never memory-mapped | On the build image a memory map of a sparse file stalled for minutes, and reading it back ran at 5 MB a second | numpy memory maps |
-| The Nile line comes from OpenStreetMap | One connected tree with the real fork and the real channel length; the dams have Wikidata ids | Natural Earth: about 3% shorter, ends at Cairo, in separate river and lake pieces. It is public domain, which would have been simpler |
+| The Nile line comes from OpenStreetMap | One connected tree with the real fork and the real channel length; the dams have Wikidata ids | Natural Earth: 3.5% shorter from the border to the fork, ends at Cairo, in separate river and lake pieces. It is public domain, which would have been simpler |
 | The Suez Canal line comes from OpenStreetMap | One line from Port Said to Suez | Natural Earth: six pieces, and the line ends 9 km north of the south end of the canal |
 | Lakes are the open water of 2021 | The same data as the basemap, so a locator map and the atlas agree | Legal lake limits: no open source was in the harvest |
 | A lagoon is split from the sea when its mouths are narrower than about 1 km | Lake Bardawil and Lake Manzala are lakes on a map of Egypt | A smaller limit left Lake Bardawil in the sea (24 km² found in place of 563 km²) |
