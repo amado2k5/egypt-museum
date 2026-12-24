@@ -1,10 +1,9 @@
 {"v":1,"cites":[
-{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.101","hash":"1905760cd0bbb7d5","status":"verified","hint":["he later resigned"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
 {"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.101","hash":"6efe21f1916a690b","status":"verified","terms":["60"],"missing":["American"],"hint":["over 60 people"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
 {"s":"source/wikidata","loc":"Q53600","hash":"6aaf29f400d6d0b8","status":"unverifiable-by-index"},
 {"s":"source/zuhur-egypt-security-political-and-islamist-challenges-2007","loc":"p.84","hash":"6aaf29f400d6d0b8","status":"verified","terms":["Hatshepsut","Luxor","1997"],"missing":["17"],"hint":["temple of Hatshepsut"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA472938/DTIC_ADA472938.pdf"},
 {"s":"source/zuhur-egypt-security-political-and-islamist-challenges-2007","loc":"p.84","hash":"79650f6e8067da9a","status":"verified","hint":["public was revolted"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA472938/DTIC_ADA472938.pdf"},
 {"s":"source/zuhur-egypt-security-political-and-islamist-challenges-2007","loc":"p.84","hash":"7cd83d24a55fb883","status":"verified","hint":["attacks on tourists were meant to hurt","small businesses"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA472938/DTIC_ADA472938.pdf"},
 {"s":"source/zuhur-egypt-security-political-and-islamist-challenges-2007","loc":"p.85","hash":"4f55c367c00d9ff2","status":"verified","hint":["arrests, torture, detentions"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA472938/DTIC_ADA472938.pdf"},
-{"s":"source/zuhur-egypt-security-political-and-islamist-challenges-2007","loc":"p.86","hash":"8b0901982f81a4e2","status":"verified","terms":["8,000"],"hint":["8,000"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA472938/DTIC_ADA472938.pdf"}
+{"s":"source/zuhur-egypt-security-political-and-islamist-challenges-2007","loc":"p.86","hash":"8d4462e6dd9a65b0","status":"verified","terms":["8,000"],"hint":["8,000"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA472938/DTIC_ADA472938.pdf"}
 ]}
