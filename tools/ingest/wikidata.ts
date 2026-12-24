@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
-import { chapterForDynasty, chapterForYear, chaptersInText, dateFromWikidata } from './lib/chronology.ts';
+import { chapterForDynasty, chapterForYear, chaptersInText, dateFromWikidata, endCannotBe } from './lib/chronology.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { ROOT } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
@@ -157,6 +157,8 @@ function build(k: Kept, id: string): Rec {
     start = dateFromWikidata(first<WdTime>(e, 'P571') ?? first<WdTime>(e, 'P580') ?? first<WdTime>(e, 'P585'));
     end = dateFromWikidata(first<WdTime>(e, 'P576') ?? first<WdTime>(e, 'P582'));
   }
+  // An end that cannot belong to the start (a slip of the sign in the source) is left out, and not guessed.
+  if (endCannotBe(k.cls, k.kind, start, end)) { end = undefined; bump('dates: an end that cannot belong to the start, left out'); }
   // A person with no dates of life may have dates of activity.
   let floruit: [DateV | undefined, DateV | undefined] | undefined;
   if (k.cls === 'person' && !start && !end) {

@@ -85,6 +85,39 @@ export function dynastiesInText(text: string | undefined): number[] {
   return out;
 }
 
+/** The width in years of a date that is not exact: a century is 100 years wide. */
+const WIDTH: Record<string, number> = { decade: 10, century: 100, millennium: 1000 };
+
+/** The last year that a start can mean: "the 1st century BCE" (y -100) can be as late as 1 BCE (-1). */
+function latestYear(d: DateV): number {
+  const w = WIDTH[d.p ?? ''];
+  if (!w) return d.y;
+  return d.y < 0 ? -((Math.ceil(-d.y / w) - 1) * w + 1) : Math.ceil(d.y / w) * w;
+}
+
+/** The first year that an end can mean: "the 1st century" (y 100) can be as early as the year 1. */
+function earliestYear(d: DateV): number {
+  const w = WIDTH[d.p ?? ''];
+  if (!w) return d.y;
+  return d.y < 0 ? -Math.ceil(-d.y / w) * w : (Math.ceil(d.y / w) - 1) * w + 1;
+}
+
+/**
+ * True when the end of a record cannot belong to its start: the start is before the common era, the end is after
+ * it, and the shortest span that the two dates allow is longer than a life (130 years) or than any dynasty of
+ * Egypt (1,000 years). This is the mark of a slip of the sign in the source: Wikidata had "+0715" for the end of
+ * the Twenty-second Dynasty, which began in 945 BCE, and "+1213" for the death of a man born in the second
+ * millennium BCE. A man born "in the 1st century BCE" who died in 36 CE is not such a case: the span is counted
+ * from the last year of that century. The museum does not guess the right year; the tool leaves the end out.
+ */
+export function endCannotBe(cls: string, kind: string, start: DateV | undefined, end: DateV | undefined): boolean {
+  if (!start || !end || start.y >= 0 || end.y <= 0) return false;
+  const span = earliestYear(end) - latestYear(start);
+  if (cls === 'person') return span > 130;
+  if (cls === 'state' && kind === 'dynasty') return span > 1000;
+  return false;
+}
+
 /** A Wikidata time value ("+1250-00-00" with a precision) as a date. Returns undefined for unusable values. */
 export function dateFromWikidata(v: { t: string; p: number; j?: number } | undefined): DateV | undefined {
   if (!v || typeof v.t !== 'string') return undefined;
