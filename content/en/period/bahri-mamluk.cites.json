@@ -1,4 +1,5 @@
 {"v":1,"cites":[
+{"s":"source/egymonuments-al-zahir-baybars","loc":"","hash":"d638ece322ddcea2","status":"unverifiable-by-index"},
 {"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.325","hash":"665302488cc0a2a7","status":"verified","terms":["Cairo"],"missing":["Battuta","21,000"],"hint":["one thousand a day"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n324"},
 {"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.325","hash":"8cf2a6d957b43342","status":"verified","missing":["Battuta"],"hint":["one thousand a day"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n324"},
 {"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.63","hash":"a1138c774f5e757b","status":"verified","terms":["Battuta","Cairo"],"offset":1,"leaf":"https://archive.org/details/dli.ernet.16353/page/n63"},
@@ -84,7 +85,7 @@
 {"s":"source/tarikh-islam-dhahabi","loc":"v.55 p.86","hash":"4dd02cd85e6c4bf7","status":"verified","missing":["400","4,000"],"hint":["الصالحية","أربعة آلاف"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
 {"s":"source/tarikh-khulafa","loc":"v.1 p.723","hash":"868f7a15dc181fa6","status":"verified","missing":["1261","659","Baybars","Abbasid","Mustansir","Cairo"],"hint":["بالخلافة","الظاهر"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n722"},
 {"s":"source/wikidata","loc":"Q248786","hash":"67fd960a99e2eed8","status":"unverifiable-by-index"},
-{"s":"source/yeomans-islamic-cairo-2006","loc":"p.136","hash":"88aa08be35ba231f","status":"verified","terms":["Baybars"],"hint":["ruinous","northern"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n135"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.136","hash":"d638ece322ddcea2","status":"verified","missing":["2006","2022"],"hint":["ruinous","northern"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n135"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.147","hash":"9aa36530a15d994b","status":"verified","terms":["Khalil","Acre","1291","Crusader"],"missing":["690"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n146"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.150","hash":"a6a6a226ddaa27a3","status":"verified","terms":["1318","1335"],"missing":["Citadel","Cairo"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n149"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.165","hash":"05f6925ba12629fe","status":"verified","terms":["Sultan","Hasan"],"hint":["mausoleum","four madhahib"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n164"}
