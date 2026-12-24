@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { cut } from '../scripts/search-keys.js';
+import { namedIn } from './early-names.ts';
 import type { R, Store } from './store.ts';
 
 export const PICTURES = '/collection/pictures/';
@@ -162,7 +163,8 @@ export function gallery(store: Store): Gallery {
   // The records that name a picture as theirs (`img`, from the record or from the picture links).
   const users = new Map<string, R[]>();
   for (const [cls, list] of store.byClass) {
-    if (cls === 'media' || !store.schema.classes[cls]?.page) continue;
+    // A story uses a picture to tell something; the picture does not show the story.
+    if (cls === 'media' || cls === 'story' || !store.schema.classes[cls]?.page) continue;
     // A person who is never shown (the flag `no-depiction`) is not what a picture shows, whatever a list says.
     for (const r of list) if (!neverShown(r)) for (const m of r.img ?? []) { const l = users.get(m); if (l) l.push(r); else users.set(m, [r]); }
   }
@@ -178,12 +180,22 @@ export function gallery(store: Store): Gallery {
       const linked = (p: string) => (r.rel ?? []).filter((e) => e[0] === p).map((e) => store.byId.get(e[1])).filter((x): x is R => Boolean(x) && !neverShown(x!));
       const shows = linked('depicts');
       for (const x of users.get(r.id) ?? []) if (!shows.includes(x)) shows.push(x);
-      const about = [...linked('related_to'), ...linked('about')].filter((x) => !shows.includes(x));
+      const about = [...linked('related_to'), ...linked('about')];
+      if (!set.book) {
+        const named = namedIn(r.label, r.desc, set.id);
+        for (const [ids, to] of [[named.shows, shows], [named.about, about]] as const) {
+          for (const id of ids) {
+            const x = store.byId.get(id);
+            if (!x) throw new Error(`schema/early-pictures/photograph-names.json names ${id}, which is no record`);
+            if (!to.includes(x) && !neverShown(x)) to.push(x);
+          }
+        }
+      }
       const chapter = set.book ? String(r.x?.chapter) : undefined;
       if (chapter !== undefined && !chapterAt.has(chapter)) throw new Error(`${r.id} names the chapter "${chapter}", which schema/early-pictures/chapters.json does not have`);
       list.push({
         r, set, url: `${PICTURES}${set.id}/${pictureSlug(r.id)}/`, title: set.book ? r.label : shortTitle(r.label, [...(set.strip ?? []), ...strip]),
-        when: d.when, year: d.year, shows, about, ...(chapter ? { chapter } : {}),
+        when: d.when, year: d.year, shows, about: about.filter((x) => !shows.includes(x)), ...(chapter ? { chapter } : {}),
       });
     }
     if (!list.length) continue;
