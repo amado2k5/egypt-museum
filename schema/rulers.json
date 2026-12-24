@@ -1,0 +1,53 @@
+{
+  "about": "How the records say that a person ruled Egypt, for the page /time/rulers/. The generator reads this file and holds no list of its own. `offices` are records of an office of rule; `label` is the label that the record must have, and a test compares it. `office_facts` are values of an `office` fact that name an office of rule over Egypt. `generic_offices` are values of an `office` or `title` fact that name no country: they count only for a member of a ruling house. `ruler_of` are the targets of a `ruler_of` relation that count. `words` are values of an `occupation` or `title` fact: a person with one of them who is a member of a ruling house is listed as named with that word, with no years of reign. `consort` are values that name the wife or the husband of a ruler: a person with one of them is not listed by a word alone. `doubt` are words of a person's own description (whole words, any case): a person with one of them is not listed by a generic office or by a word alone when the record gives no years. `houses` are the ruling houses beside the numbered dynasties (a state record with `x.dynasty` is a ruling house by rule). `exclude` are statements of a source that the museum leaves out, each with its reason. All values are copied from the records as they were on 24 December 2026.",
+  "offices": [
+    {"id": "topic/sultan-of-egypt", "label": "Sultan of Egypt"},
+    {"id": "topic/king-of-egypt", "label": "King of Egypt"},
+    {"id": "topic/president-of-egypt", "label": "President of Egypt"}
+  ],
+  "office_facts": [
+    "pharaohs of old Kingdown of Egypt",
+    "Pharao of the 3rd dynasty",
+    "pharaohs of Fourth Dynasty of Egypt",
+    "pharaohs of Fifth Dynasty of Egypt",
+    "18th dynasty pharaoh",
+    "Pharaoh of the Nineteenth Dynasty of Egypt",
+    "pharaoh in the New Kingdom",
+    "praefectus Aegypti",
+    "Governor of Egypt for the Rashidun Caliphate",
+    "Governor of Egypt for the Umayyad Caliphate",
+    "Governor of Egypt for the Abbasid Caliphate",
+    "Mamluk sultan",
+    "Beylerbey of Egypt",
+    "khedive"
+  ],
+  "generic_offices": ["king", "queen regnant", "caliph", "sultan", "wali"],
+  "ruler_of": ["state/fatimid-caliphate", "state/ayyubid-dynasty", "place/cairo"],
+  "words": ["female pharaoh", "queen regnant", "king", "sultan", "caliph", "sovereign", "monarch", "ruler"],
+  "consort": ["queen consort", "queen"],
+  "doubt": ["consort", "nomarch", "prince", "princess", "priestess", "mother of", "son of", "daughter of"],
+  "houses": [
+    "state/dynasty-00",
+    "state/protodynastic-period-of-egypt",
+    "state/abydos-dynasty",
+    "state/ptolemaic-dynasty",
+    "state/tulunid-dynasty",
+    "state/ikhshidid-dynasty",
+    "state/fatimids",
+    "state/bahri-dynasty",
+    "state/burji-dynasty",
+    "state/muhammad-ali-dynasty"
+  ],
+  "exclude": [
+    {
+      "person": "person/cleopatra-thea",
+      "office": "queen regnant",
+      "why": "The record's own description is \"Queen of Seleucid Empire (c. 164–121 BCE)\": the word names her rule of another country."
+    },
+    {
+      "person": "person/hamoud-bin-mohammed-al-busaidi",
+      "office": "topic/sultan-of-egypt",
+      "why": "The record's own description is \"Omani sultan of Zanzibar\". The statement that he was Sultan of Egypt from 1896 to 1902 comes from one source and contradicts that description and the description of the office (\"Status held by Egyptian rulers from 1174 to 1517\")."
+    }
+  ]
+}
