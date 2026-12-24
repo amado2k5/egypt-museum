@@ -46,7 +46,8 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
 
 - A record is at \`${origin}/<class>/<slug>/\`. Classes: ${Object.keys(CLASS_INDEX).join(', ')}.
 - One reach in one chapter is at \`${origin}/at/<reach>/<period>/\`.
-- A year is at \`${origin}/year/<n>/\` (\`<n>-bce\` before the common era), a day at \`${origin}/day/<mm-dd>/\`.
+- A year is at \`${origin}/year/<n>/\` and a century at \`${origin}/century/<n>/\` (\`<n>-bce\` before the common era), a day at \`${origin}/day/<mm-dd>/\`.
+- The rulers in the order of time, with the gaps of the records, are at \`${origin}/time/rulers/\`.
 
 ## Open data
 
