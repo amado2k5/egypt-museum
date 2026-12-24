@@ -19,8 +19,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import citelib  # noqa: E402
 
-# The categories of the index that hold the library of this museum.
-CATEGORIES = ('egyptology', 'tareekh', 'geography', 'travel', 'extra-architecture')
+# The categories of the index that hold the library of this museum: the books, and the documents on modern Egypt.
+CATEGORIES = ('egyptology', 'tareekh', 'geography', 'travel', 'extra-architecture', 'egypt-modern')
 
 
 def fts_tokens(text: str) -> list[str]:

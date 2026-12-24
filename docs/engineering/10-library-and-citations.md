@@ -3,7 +3,8 @@
 Written 23 December 2026. It describes the tools that connect the museum to its books: the source records of the
 books, the citation checker, the search helper, the check that runs in CI, and the data for the section "In the
 library" of a record page. The rules come from `04-architecture.md`, section 4f. Every number and every output
-in this document came from a command that was run on the day of writing.
+in this document came from a command that was run on the day of writing. Section 10, of 24 December 2026, adds the
+documents on modern Egypt: reports, diplomatic papers, resolutions, laws and debates.
 
 | Part | Tool | Runs | Writes |
 |---|---|---|---|
@@ -23,15 +24,20 @@ harvest folder. Every tool opens the file read-only.
 
 - `books(book_id, category, title, author, ocr_engine)`: 1,096 books in 55 categories. Five categories are the
   library of this museum: `egyptology`, `tareekh`, `geography`, `travel`, `extra-architecture` (512 books). The
-  other categories are the library of islam.museum.
+  other categories are the library of islam.museum. A sixth category of this museum, `egypt-modern`, came on
+  24 December 2026 (section 10).
 - `volumes(vol_id, book_id, folder, source_pdf, pages, stamp)`: 1,989 volumes. `folder` is the stable name of a
   volume. `vol_id` is not stable: the builder gives a new one when it reads a volume again.
 - `pages(rowid, vol_id, page, text)`: 1,184,330 pages. `pages_fts` is the FTS5 table over `text`
   (`unicode61 remove_diacritics 2`: lower case, no Latin diacritics).
 
+These counts are from 23 December 2026. On 24 December 2026 at 11:12 UTC the index had 1,280 books in 61
+categories, 2,173 volumes and 1,217,494 pages; 676 of the books are in the six categories of this museum.
+
 ### What `page` means
 
-**`page` is the scan leaf, counted from 1. It is not the printed page number.** The OCR script
+**`page` is the scan leaf, counted from 1. It is not the printed page number.** (A document of the category
+`egypt-modern` can follow another rule: section 10.) The OCR script
 (`ocr_book.py`) writes `page = i + 1` for the PDF page with index `i`, and the index builder copies that number.
 A page without text has no row, so the numbers of a volume can have gaps. `volumes.pages` is the number of pages
 of the PDF.
@@ -95,7 +101,7 @@ uploader's e-mail address is never copied. The second step has no access to the 
 ### Rules
 
 - **Which books.** Every book of the five index categories, and every item of the harvest lists. A book with no
-  usable title gets no record.
+  usable title gets no record. The documents on modern Egypt have rules of their own (section 10).
 - **One book, many volumes.** A book of the islam.museum harvest (the four categories other than `egyptology`)
   is one book; its scans are the volumes 1, 2, 3 … in the order of their folders. An item of a harvest list
   takes its title and its volume from the label of the list. Any other Egyptology item takes them from the
@@ -225,7 +231,7 @@ For each marker:
 
 1. No record `source/<slug>` in `data/source/`: **`source-missing`**.
 2. The text of the source, or of the named volume, is not in the index: **`unverifiable-by-index`**. This is
-   the status of every source that is not a book.
+   the status of every source that is neither a book nor a document of section 10.
 3. The book has more than one volume and the marker names a page without a volume, or names a volume that the
    record does not have, or the page number is larger than the number of pages of the scan, or the marker names
    a page of a text without pages: **`page-missing`**.
@@ -299,7 +305,7 @@ export const CHECKS: Check[] = [hygiene, encoding, safetyCheck, idsCheck, schema
 uv run python tools/cite/find.py "<words>" [--book <slug>] [--category egyptology] [--limit 20] [--phrase] [--all]
 ```
 
-All words must be on the page; `--phrase` wants them side by side. The tool searches the five categories of
+All words must be on the page; `--phrase` wants them side by side. The tool searches the six categories of
 this museum, or one category, or one book, and shows only volumes that a source record names (`--all` shows the
 others too). It prints the title, the slug, the volume and page, a piece of the text, the marker to paste and
 the leaf address.
@@ -485,7 +491,8 @@ source record: the item of volume `v` in `x.vols`, then `/page/n<p-1>`.
 - **Too short.** A name of one word with fewer than 5 letters is not used.
 - **Too common.** A name on more than 3,000 pages of the open books is not used.
 - **Which books.** Only books with the licence class `pd` or `egypt-pd` and with text in the index: 288 books
-  (346 volumes, 98,575 pages) on the day of the run.
+  (346 volumes, 98,575 pages) on the day of the run. The next run will also take the `pd` documents of section 10.
+  They have no Internet Archive item, so their link is the `page` address of the record, without `/page/n<p-1>`.
 - **Which hits.** One hit per book: the best page of the book. The books with the best pages come first, 8 at
   most. Of two scans or editions of one work (the same first author and the same first four words of the
   title) only the better one is kept. "Best" is the rank of the index (BM25) without its weight for rare words,
@@ -740,10 +747,99 @@ uv run python tools/ingest/library-matches.py
   search, or a second pass that reads the page and wants the capital letter.
 - **The checker compares words.** It does not know that "her sixteenth year" and "year 16" are the same. A
   number written in words is not found; give a hint.
-- **Items with several files** have no leaf address, and a harvest-list item with several PDF files gives one
-  citable volume today. When such items get OCR, `groupScans` needs the folder as the key of a scan for them
-  too, as it already does for the islam.museum harvest.
+- **Items with several files** have no leaf address. A harvest-list item with several PDF files in the index is
+  one book with a citable volume for each file (since 24 December 2026).
 - **Licence of the islam.museum harvest.** 107 books have the class `unknown`. A licence statement in the
   manifest of that harvest would open the Arabic chronicles for "In the library".
 - **`tools/ingest/lib/licence.ts`** maps "Not in copyright" to `read-only`, because the words "in copyright"
   are in it. The library ingest guards against this itself; the shared function should be corrected.
+
+## 10. The documents on modern Egypt
+
+Added 24 December 2026. The books of the library mostly end before 1931. For the years after that, the harvest
+folder `$EGYPT_RAW/modern/` holds reports, diplomatic papers, resolutions, laws and debates. 152 of them are in
+the index, in the category `egypt-modern` (18,913 pages with text), and each is a record `source/<slug>` that a
+marker can cite like a book of one volume: `{cite:frus-1955-57v16 p.1}`.
+
+| Group | Records | Slugs | What they cover | Licence class | Pages with text |
+|---|---|---|---|---|---|
+| Library of Congress country study | 1 | `egypt-a-country-study-1991` | history, society, economy, government and army up to 1990 | `pd` | 454 |
+| *Foreign Relations of the United States* (FRUS) | 19 | `frus-…` | diplomacy of 1882, 1914, 1919, 1922, 1936, 1943, 1945, 1952 to 1954, 1956 to 1962, 1967, and 1969 to 1980 | `cc0` | 12,268 |
+| Congressional Research Service | 22 | `crs-rl33003-egypt-<date>`, `crs-ib93087-…`, `crs-r43053-…`, `crs-r43183-…` | politics, economy and foreign relations at the date of each report, 2005 to 2026 | `pd` | 601 |
+| Central Intelligence Agency papers | 13 | `cia-…` | 1947, 1952, 1954, 1974 to 1976: single papers of 1 to 26 pages | `pd` | 76 |
+| Theses, monographs and audit reports of the United States | 12 | `gao-…`, `status-report-of-united-states-economic-assistance-to-egypt-1984`, and by the name of the author | aid, the army, foreign policy, political life, 1980 to 2017 | `pd` | 1,151 |
+| United Nations | 46 | `un-security-council-resolution-<n>-<year>`, `un-general-assembly-resolution-<n>-<session>`, `un-s-1264-…`, `un-a-ac-183-l-2-…` | the armistice of 1949, Suez 1951 and 1956, the wars of 1967 and 1973, the Emergency Force up to 1978 | 28 `pd`, 18 `unknown` | 329 |
+| British command papers | 8 | `uk-command-paper-…` | cholera 1883; annual reports for 1894, 1901, 1905, 1909 and 1914 to 1919; Fashoda 1898; an affair of 1901 | `pd` | 656 |
+| British Cabinet notebooks (transcripts) | 9 | `uk-cabinet-minutes-cab-195-…` | August 1945 to December 1946, April 1951 to November 1954, July 1955 to November 1957; all subjects of the Cabinet | `ogl` | 2,729 |
+| Hansard | 5 | `hansard-…` | sittings of 1882, 1919, 1936 (two) and 1956 | 3 `read-only`, 2 `ogl` | 52 |
+| Egyptian constitutions and laws (Arabic) | 13 | `egypt-constitution-<year>`, `uar-provisional-constitution-1958`, `egypt-law-…`, `egypt-suez-canal-company-nationalisation-1956`, `egypt-israel-treaty-approval-1979` | constitutions of 1923, 1930, 1956, 1958, 1971, 2012, 2014 and 2019; laws of 1952, 1956, 1979 and 2002 | `official` | 301 |
+| Peace treaty of 1979 (English) | 1 | `peace-treaty-between-israel-and-egypt-1979` | the text with its annexes | `official` | 1 |
+| Presidential election of 2024 (Arabic) | 1 | `egypt-presidential-election-2024-result` | registered voters, turnout, the votes of each candidate | `official` | 1 |
+| A book and an article | 2 | `lutmar-rubinovitz-the-suez-canal-2023`, `radovich-fertility-trends-in-egypt-2018` | the Suez Canal; births before and after 2011 | `cc-by` | 294 |
+
+The list of every document, with its label, its description and the periods it serves, is
+`tools/library/modern-documents.json`. `reading` in that file warns of a text with many reading errors: six
+documents, all of them typescript or two-column scans.
+
+**What stays thin.** Nearly all of this is foreign: American and British papers about Egypt. From 1922 to 1945 there
+are the constitutions of 1923 and 1930, the treaty debates of 1936 and parts of four FRUS volumes. There is little on
+1947 to 1950, 1955, 1963 to 1966 and 1968. From 1981 to 2004 there are the country study, theses, audit reports and
+one law. Daily life, culture, towns and the arts of the 20th century have little more than the country study. The
+Egyptian texts are laws and one election result.
+
+### What the page number means
+
+`x.locator` of the record says it in words:
+
+| Kind | `page` is |
+|---|---|
+| PDF | the page of the PDF, counted from 1 |
+| FRUS (TEI XML) | the printed page of the volume, from the page breaks of the XML |
+| Hansard | the column of the printed volume |
+| Another web page (4 documents) | always 1 |
+
+A document has no Internet Archive leaf address. The tools show the public address of the record instead.
+
+**A FRUS volume is not taken whole.** The index holds the documents that stand under a heading on Egypt, the United
+Arab Republic, Suez, Cairo, Aswan, Sinai or the Arab-Israeli dispute. When no heading of the volume names one of
+these, it holds the documents that name Egypt twice or more (1882; 1961 to 1963). The description of each record
+says how many documents of the volume were taken. A printed page without a taken document has no row.
+
+### The content-safety rule
+
+The rule of `tools/safety/blocked.ts` is applied before the text reaches the index:
+
+- A document of which half the pages or more match the rule gets no label, so it gets no record and no place in the
+  index. This is one document, the report RL33003 of 12 September 2024 (8 of 16 pages).
+- In any other document, a page that matches is replaced by the sentence `[This page is not in the index: the
+  content-safety rule. Do not cite it.]`. These are 163 pages in 25 documents, most of them CRS reports from 2006 on.
+  The search cannot find such a page and the checker cannot verify a marker on it. The page number of the other
+  pages does not move. `x.pages` counts these pages too.
+- No label and no description may match the rule; `tests/documents.test.ts` checks this.
+
+### Adding or changing a document
+
+```
+export EGYPT_RAW=/Volumes/LaCie/egypt-museum-raw EGYPT_WORK=/Volumes/egypt-build/out
+# 1. an entry in tools/library/modern-documents.json: every field read in the document itself
+uv run --with pymupdf --with ocrmac python -I tools/library/modern-text.py --only <key>    # 2. the text, page by page
+node tools/library/modern-stage.ts --stage <folder>                                        # 3. the copy for the index
+uv run --with pyyaml python scripts/build_index.py <folder> \
+  $EGYPT_RAW/index/harvest-register-snapshot.yaml <test index>                             # 4. a test index first,
+uv run --with pyyaml python scripts/build_index.py <folder> \
+  $EGYPT_RAW/index/harvest-register-snapshot.yaml                                          #    then the library index
+uv run --with pyyaml python tools/ingest/library_export.py && node tools/ingest/library.ts # 5. the records
+```
+
+- `modern-text.py` copies the text layer of a PDF where a page has 40 characters or more, and reads the other pages
+  with Apple Vision. `"layer": false` makes it read every page with Vision. Both readings were compared for the 38
+  United Nations files that have a text layer, and 34 of them are now read with Vision, which read more of the dates
+  right ("of 24 July 1975", where the layer had "of 2-1 Jui~ 1975"). In the Arabic constitution of 2012 the text layer
+  had the words of each line in reverse order.
+- The builder never removes a volume that is no longer in the folder. Take it out of the index by hand.
+- Run the builder on the stage folder, never on the output of `modern-text.py`: that text has all pages.
+- The address and the licence of a record come from the harvest manifest; for the United Nations files, which have
+  no manifest line, from `scripts/countries/egypt-files.json` and `egypt-r4-files.json`. The two lists describe the
+  same kind of paper in different words, so 28 files are `pd` and 18 are `unknown`. An `unknown` document can be
+  cited and is not copied.
+- FRUS records point to the XML file of the Office of the Historian, because that is the file that was harvested.
