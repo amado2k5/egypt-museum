@@ -1,0 +1,43 @@
+# Checks that the Cloudflare secrets work, without changing anything in Cloudflare.
+# Started by hand only. Every call is a read; no secret is printed.
+name: Cloudflare secrets check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      INDEXNOW: ${{ secrets.EGYPT_INDEXNOW_KEY }}
+    steps:
+      - name: All secrets present
+        run: |
+          for v in CF_TOKEN CF_ACCOUNT AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY INDEXNOW; do
+            [ -n "${!v}" ] && echo "$v: set" || { echo "$v: MISSING"; exit 1; }
+          done
+          [ ${#INDEXNOW} -ge 8 ] && echo "IndexNow key length: ${#INDEXNOW}"
+      - name: API token is active
+        run: |
+          s=$(curl -s -H "Authorization: Bearer $CF_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify | jq -r '.result.status // "invalid"')
+          echo "token status: $s"; [ "$s" = active ]
+      - name: API token reaches the account (Workers, Pages, R2 buckets)
+        run: |
+          api() { curl -s -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/$1"; }
+          w=$(api workers/scripts | jq -r 'if .success then (.result|length|tostring) else "error: "+(.errors|tostring) end'); echo "Workers scripts visible: $w"
+          p=$(api pages/projects | jq -r 'if .success then (.result|length|tostring) else "error: "+(.errors|tostring) end'); echo "Pages projects visible: $p"
+          b=$(api r2/buckets | jq -r 'if .success then ([.result.buckets[].name]|join(", ")) else "error: "+(.errors|tostring) end'); echo "R2 buckets visible: $b"
+          case "$w$p$b" in *error*) exit 1;; esac
+      - name: R2 keys can list both buckets
+        run: |
+          ep="https://$CF_ACCOUNT.r2.cloudflarestorage.com"
+          for b in islam-museum-search islam-museum-uat; do
+            n=$(aws s3api list-objects-v2 --bucket "$b" --max-keys 1 --endpoint-url "$ep" --query 'KeyCount' --output text)
+            echo "$b: listed (KeyCount on first page: $n)"
+          done
