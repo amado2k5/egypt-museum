@@ -44,9 +44,15 @@ export function arabicName(r: R): string | undefined {
   return r.names?.find((n) => n.lang === 'ar' && n.type !== 'variant')?.t ?? r.names?.find((n) => n.lang === 'ar')?.t;
 }
 
+/** True when a list may show the small picture of a record: it has one, and the picture is neither hidden nor veiled. */
+export function hasThumb(store: Store, r: Pick<R, 'img'>): boolean {
+  const m = r.img?.[0] ? store.byId.get(r.img[0]) : undefined;
+  return Boolean(m?.file) && !m!.flags?.includes('prophet-depiction') && !m!.flags?.includes('human-remains');
+}
+
 export function thumb(store: Store, r: R, width = 400): Raw | '' {
   const m = r.img?.[0] ? store.byId.get(r.img[0]) : undefined;
-  if (!m?.file || m.flags?.includes('prophet-depiction') || m.flags?.includes('human-remains')) return '';
+  if (!m?.file || !hasThumb(store, r)) return '';
   const w = m.file.w.find((x) => x >= width) ?? m.file.w[m.file.w.length - 1];
   const ratio = m.file.ow && m.file.oh ? m.file.oh / m.file.ow : 1;
   return h`<img class="thumb" src="/media/${m.file.base}-${w}.${m.file.fmt}" width="${w}" height="${Math.round(w * ratio)}" alt="" loading="lazy" decoding="async">`;
@@ -158,6 +164,17 @@ export function captionLicence(m: { lic?: string; facts?: { k: string; v: unknow
   return { label: exact ? String(exact) : cls!.label, ...(url ? { url } : {}) };
 }
 
+/**
+ * The address of the original picture file at its source, when the record has one that is not the page of the
+ * holder. A flagged picture has none here: a hidden picture is not handed out, and a veiled one is opened only
+ * behind its notice.
+ */
+export function originalFile(m: { page?: string; src?: { url?: string }[]; flags?: string[] }): string | undefined {
+  if (m.flags?.includes('prophet-depiction') || m.flags?.includes('human-remains')) return undefined;
+  const url = m.src?.[0]?.url;
+  return url && /^https?:\/\//.test(url) && url !== m.page ? url : undefined;
+}
+
 export function figure(store: Store, mediaId: string, lead = false): Raw | '' {
   const m = store.byId.get(mediaId);
   if (!m) return '';
@@ -175,12 +192,19 @@ export function figure(store: Store, mediaId: string, lead = false): Raw | '' {
   const mid = f.w.find((w) => w >= 960) ?? largest;
   const lic = captionLicence(m, store.schema.licences);
   const img = h`<img src="${src(mid)}" srcset="${srcset}" sizes="(min-width: 60em) 46rem, 100vw" width="${mid}" height="${Math.round(mid * ratio)}" alt="${m.desc ?? m.label}"${lead ? raw(' fetchpriority="high"') : raw(' loading="lazy"')} decoding="async">`;
+  // The caption links to the page of the holder and gives the address of the original picture file where the
+  // record has one. A veiled picture gets no direct address: the link would pass by the notice.
+  const original = originalFile(m);
   const caption = h`<figcaption><span class="cap">${m.label}</span> <span class="credit">${t('fig.credit')}: ${m.credit ?? ''}. ${t('fig.licence')}: ${
     lic?.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : lic?.label ?? ''}.${
-    m.page ? h` <a href="${m.page}" rel="external">${t('fig.original')}</a>.` : ''}</span></figcaption>`;
+    m.page ? h` <a href="${m.page}" rel="external">${t('fig.original')}</a>.` : ''}${
+    original ? h` <a href="${original}" rel="external">${t('fig.file')}</a>.` : ''}</span></figcaption>`;
   if (m.flags?.includes('human-remains')) {
+    // The sharp picture is not in the page. An <img> inside a closed <details> is fetched all the same when
+    // scripts are off, because a browser then ignores loading="lazy". So the notice holds a link to the picture,
+    // and the script of the site puts the picture in the place of the link when the visitor opens the notice.
     return h`<figure class="fig veil"><details><summary><img class="veil-img" src="/media/${f.base}-veil.${f.fmt}" width="64" height="${Math.round(64 * ratio)}" alt=""> <span>${t('veil.summary')}</span></summary>${
-      h`<img src="${src(mid)}" width="${mid}" height="${Math.round(mid * ratio)}" alt="${m.desc ?? m.label}" loading="lazy" decoding="async">`}</details><p class="veil-note">${t('veil.note')}</p>${caption}</figure>`;
+      h`<p class="veil-open"><a href="${src(mid)}" data-w="${mid}" data-h="${Math.round(mid * ratio)}" data-alt="${m.desc ?? m.label}">${t('veil.open')}</a></p>`}</details><p class="veil-note">${t('veil.note')}</p>${caption}</figure>`;
   }
   return h`<figure class="fig${lead ? ' lead' : ''}"><a href="${src(largest)}">${img}</a>${caption}</figure>`;
 }
