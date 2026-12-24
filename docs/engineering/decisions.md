@@ -2112,3 +2112,8 @@ statues, a carved stone and a statue. For an airport, a stadium and a new mosque
 filled with sand or closed, and the pictures of the valley show no single tomb. The view, plan and section of R. F. Morgan (CC BY-SA 3.0)
 show what is known of each. A drawing that rebuilds a lost building says so in its caption: "a reconstruction drawing", "a drawing from a
 3D model". Set aside: one view of the valley on twenty pages.
+
+**D341 · Single entities of Wikidata are read from `Special:EntityData`.** The harvest took what names the country Egypt. The Arab League names the
+city of Cairo, so it was missing, although it was founded in Cairo and sits there. `schema/wikidata-more.json` is the list of such subjects, and
+`tools/ingest/wikidata-more.ts` asked the API for them under `/w/`, which the `robots.txt` of Wikidata closes to robots. The same file allows
+`/wiki/Special:EntityData/` by name, so the tool reads that address now, one entity at a time with a pause, with the client name of the brief.
