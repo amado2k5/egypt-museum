@@ -97,6 +97,7 @@ html:has(body.p-show) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 .slide .views-note { font-size: max(.5em, .8125rem); }
 .slide .stops { font-size: max(.7em, .8125rem); columns: 13em; column-gap: 2.5em; }
 .slide .stops li { max-width: none; }
+.slide .stops a { display: inline-block; padding-block: .25rem; }
 .slide .saw { align-items: center; gap: 3vw; }
 .slide .saw .route { flex: 0 1 48%; }
 .slide .saw .gauge { position: static; height: 58vh; height: 58svh; max-height: none; width: auto; }
