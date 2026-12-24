@@ -300,7 +300,7 @@ function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps
     const life = whenWords(p);
     // A date of rule that the source gives to the decade, the century or the millennium is no year: it is said in words.
     const coarse = reignWords(x);
-    return h`<li><span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x, inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc ? h`<span class="desc">${p.desc}</span>` : ''}</span></li>`;
+    return h`<li><span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x, !inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc ? h`<span class="desc">${p.desc}</span>` : ''}</span></li>`;
   };
   const datedRow = (x: Reign) => {
     const p = person(x);

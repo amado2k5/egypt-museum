@@ -176,8 +176,9 @@ islam.museum's names where the meaning is the same (`located_in`, `part_of`, `ru
   12 and 13). This table is written from `schema/periods.json`, which is the truth.
 - **Dates are stored as given by the source** with their precision. Conversions are computed and labelled as derived:
   a Hijri year is shown beside dates from 622 CE in chapters 13 to 22, by the tabular Islamic calendar.
-- **States and dynasties** are `state` records linked to chapters by `in_period`; rulers link to states by
-  `ruler_of` with regnal years as qualifiers, and to each other by `successor_of`.
+- **States and dynasties** are `state` records linked to chapters by `in_period`. A ruler links to the record of
+  the office by `held_office` with the years of rule as qualifiers, and to the one before by `successor_of`
+  (`14-calendar.md`, section 3). islam.museum's own records use `ruler_of` to a state.
 
 ### 4e. Place
 
@@ -220,7 +221,7 @@ Wikidata id) is never minted twice.
 |---|---|---|---|
 | 1 | `base` | `schema/periods.json`, `reaches.json`, `sources.json`, `holders.json` | the thirty chapters, the eleven reaches, the sources and the holders |
 | 2 | `places` | administrative divisions, district polygons, the gazetteer, the place entities of Wikidata, Pleiades | every record of the class `place`: governorates, districts, cities, towns, villages, ancient places, natural features |
-| 3 | `islam-museum` | `$EGYPT_WORK/im/records.jsonl`, exported by `im_export.py` from islam.museum's `origin/main` | read-only records with `own: "im"` and a link back, and the sources they cite |
+| 3 | `islam-museum` | `$EGYPT_WORK/im/records.jsonl`, exported by `im_export.py` from islam.museum's `origin/main`; `$EGYPT_WORK/wd/compact.jsonl` for the statements of rule | read-only records with `own: "im"` and a link back, and the sources they cite |
 | 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities | people, monuments, events, works, states, deities, groups, topics, holders, objects |
 | 5 | `objects-*` | the Met, Cleveland, the Walters, AIC, the Smithsonian, Wellcome, Penn, the Fitzwilliam | objects and their media records |
 | 6 | `commons` | the Commons sets | plates, photographs and media, linked to monuments and events through Commons categories |
@@ -233,6 +234,21 @@ islam.museum so that Cairo is this museum's own place and islam.museum's records
 before Wikidata so that its records keep islam.museum's ids, and the Wikidata tool leaves out any entity that
 islam.museum already keeps (the same Wikidata id, or the same name and year of death). After the first run a re-run
 in any order gives the same ids.
+
+**Statements of rule.** `schema/rulers.json` lists the offices of rule over Egypt with their Wikidata ids. The
+Wikidata tool makes a record of each office (class `topic`, kind `office`) with the id that the file gives,
+whatever the type of the entity, and from the harvest of labels where the entity is not in the stored file. A
+statement "position held" or "noble title" of such an office becomes a relation `held_office` with the years of
+the statement, never sharper than the source, and "replaces" and "replaced by" on it become `successor_of`
+(`tools/ingest/lib/rule.ts`; `14-calendar.md`, section 3; decisions D-rulers-1 to D-rulers-7). For this the
+compact step keeps the qualifiers P1001 and P1480 and writes `compact.meta.json`; a tool that reads statements of
+rule stops when the compact file was made without them. A statement of any other office whose target is not a
+record is still a fact with the label of the harvest, or nothing where the harvest has no label: 25,118
+statements of all properties are lost in this way (measured on 24 December 2026), and that is not repaired.
+
+**A wrong id on a record of another source.** Where another source keeps a person under a Wikidata id and the
+years of life of that record and of the entity contradict, the tool writes no relation to that record through
+that id and prints the case. Three records of islam.museum are such (D-rulers-2).
 
 **What the Wikidata tool leaves out, and why** (the counts are printed at every run): an entity with no English
 label; a type that `schema/wikidata-types.json` does not map or lists under `skip`; very common kinds with nothing
@@ -348,7 +364,9 @@ Records that islam.museum owns are copied by `tools/ingest/islam-museum.ts` from
 commit. They keep islam.museum's id, carry `own: "im"`, link back with `same_as`, and show a "Kept by islam.museum"
 notice. They are regenerated, never edited. Where both museums could describe the same entity, the Wikidata id
 decides: islam.museum's record wins and this museum adds only its own edges (for example an object found at that
-place). The option of building both sites from one repository was set aside: it would add this museum's records to
+place). One kind of edge is added by the islam.museum tool itself: the statements of rule of the stored Wikidata
+for a person that islam.museum keeps, as `held_office` and `successor_of` with Wikidata as their own source. The
+tool joins by the Wikidata id on islam.museum's record and changes nothing else of the record (D-rulers-2). The option of building both sites from one repository was set aside: it would add this museum's records to
 a build that is already heavy.
 
 ## 8. Search
