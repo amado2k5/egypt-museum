@@ -11,6 +11,8 @@ export type Scan = {
   pdf?: string;
   pages?: number | null;
   text_pages?: number;
+  /** The number of files of this item that the index holds, when it is more than one (items outside the islam.museum harvest). */
+  files?: number;
   ia?: string;
   ia_how?: string;
   pg?: string;
@@ -303,12 +305,20 @@ export function compareVolumes(a: string, b: string): number {
 }
 
 /**
- * The identity of a scan. In the Egyptology harvest and the harvest lists one Internet Archive item is one scan,
- * so the identifier is the key. In the islam.museum harvest one item can hold many PDFs, so the folder is the key.
+ * The identity of a scan. In the Egyptology harvest and the harvest lists one Internet Archive item is nearly
+ * always one scan, so the identifier is the key. In the islam.museum harvest one item can hold many PDFs, so the
+ * folder is the key. It is the key too for an item of a harvest list whose several PDF files are in the index
+ * (`files`): the five parts of Ramzi's dictionary are five files of one item.
  */
 export function scanKey(s: Scan): string {
   if (s.cat && s.cat !== 'egyptology') return `folder:${s.folder ?? `${s.cat}/${s.book}`}`;
+  if (isPart(s)) return `folder:${s.folder}`;
   return s.ia ? `ia:${s.ia}` : s.pg ? `gutenberg:${s.pg}` : `folder:${s.folder ?? `${s.cat}/${s.book}`}`;
+}
+
+/** True for one of several files of one item that the index holds (outside the islam.museum harvest). */
+export function isPart(s: Scan): boolean {
+  return (s.files ?? 1) > 1 && Boolean(s.folder) && (!s.cat || s.cat === 'egyptology');
 }
 
 /** Of two scans of the same volume, the one to cite: the indexed one, then the one with more text, then by key. */
@@ -330,12 +340,16 @@ type Draft = { from: Group['from']; key: string; title: string; titleAr?: string
  *  - Any other item of the Egyptology harvest takes them from the Internet Archive's catalogue fields.
  *  Items with the same title key (and, outside the lists, the same author and year) and different volume labels
  *  are the volumes of one book. Two scans of the same volume: one is cited, the other is kept as `alt`.
+ *  - An item with several files in the index, whose label or catalogue names no volume, is one book: its files
+ *    are the volumes 1, 2, 3 … in the order of their folders. When the label names a volume (a volume with
+ *    loose inserts), the file with the most text is that volume and the other files are kept as `alt`.
  *  `prev` holds the scans that an earlier run cited, with their volume labels, so that a citation never moves to
  *  another scan and a volume never changes its label.
  */
 export function groupScans(scans: Scan[], prev: Map<string, string> = new Map()): Group[] {
   const groups: Group[] = [];
   const drafts = new Map<string, Draft[]>();
+  const parts = new Map<string, Draft[]>();
   const harvest = new Map<string, Scan[]>();
   for (const s of scans) {
     if (s.cat && s.cat !== 'egyptology') {
@@ -360,7 +374,34 @@ export function groupScans(scans: Scan[], prev: Map<string, string> = new Map())
       d = { from: 'egyptology', key: `eg|${titleKey(title)}|${creatorKey(s.meta?.creator)}|${year}`, title, volume, scan: s };
     }
     if (!d.title) { groups.push({ from: d.from, title: '', kind: 'book', vols: [{ v: '1', scan: s }], alt: [] }); continue; }
+    if (isPart(s) && !d.volume && s.ia) {
+      const k = `${d.key}|files|${s.ia}`;
+      (parts.get(k) ?? parts.set(k, []).get(k)!).push(d);
+      continue;
+    }
     (drafts.get(d.key) ?? drafts.set(d.key, []).get(d.key)!).push(d);
+  }
+
+  // The files of one item, in the order of their folders. A file keeps the label of an earlier run.
+  for (const [, list] of [...parts].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    const sorted = [...list].sort((a, b) => (a.scan.folder! < b.scan.folder! ? -1 : 1));
+    const labels = new Map<Draft, string>();
+    const used = new Set<string>();
+    for (const d of sorted) {
+      const old = prev.get(scanKey(d.scan));
+      if (old && !used.has(old)) { labels.set(d, old); used.add(old); }
+    }
+    let next = 1;
+    for (const d of sorted) {
+      if (labels.has(d)) continue;
+      while (used.has(String(next))) next++;
+      labels.set(d, String(next));
+      used.add(String(next));
+    }
+    const first = sorted[0];
+    const isMap = first.from === 'list' && splitListLabel(first.scan.list!.label).map === true;
+    groups.push({ from: first.from, title: first.title, kind: isMap ? 'map' : isPeriodical(first.title) ? 'journal' : 'book',
+      vols: sorted.map((d) => ({ v: labels.get(d)!, scan: d.scan })).sort((a, b) => compareVolumes(a.v, b.v)), alt: [] });
   }
 
   const pick = (ds: Draft[]): Draft => {
