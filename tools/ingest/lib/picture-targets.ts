@@ -9,7 +9,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readJsonl } from './jsonl.ts';
 import { DATA, WORK } from './paths.ts';
-import { classOf, LINK_CLASSES, type Target } from './pictures.ts';
+import { classOf, HAND_ONLY, LINK_CLASSES, type Target } from './pictures.ts';
 import type { Rec } from './types.ts';
 import { best, val, type WdEntity } from './wd.ts';
 
@@ -28,11 +28,16 @@ export function* records(cls: string, prefix = '', only?: string[]): Generator<R
 /** A target with what the harvest order needs: how important the record is, and whether it has a picture of its own. */
 export type TargetRec = Target & { imp: number; own: boolean };
 
-/** Every record of the six classes that has an image statement, a Commons category or a Wikidata entity, and those named in `also`. */
+/** Every record of the classes that has an image statement, a Commons category or a Wikidata entity, and those named in `also`. An object counts only there. */
 export function loadTargets(also: Set<string> = new Set()): TargetRec[] {
   const recs: Rec[] = [];
   const ask = new Set<string>();
   for (const cls of LINK_CLASSES) {
+    if (cls === HAND_ONLY) {
+      const named = [...also].filter((id) => classOf(id) === HAND_ONLY).map((id) => `"id":"${id}"`);
+      if (named.length) for (const r of records(cls, '', named)) if (also.has(r.id)) recs.push({ ...r, ext: undefined, x: undefined });
+      continue;
+    }
     for (const r of records(cls, '', ['"p18"', '"commonscat"', '"wikidata"', ...[...also].map((id) => `"id":"${id}"`)])) {
       const q = r.ext?.wikidata;
       const own = typeof r.x?.p18 === 'string' || typeof r.x?.commonscat === 'string';
