@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { withFormerHits } from '../site/lib/store.ts';
-import { accounts, accountsWithoutRecord } from '../tools/check/accounts.ts';
+import { accounts, accountsWithoutRecord, linksToNoRecord, textlinks } from '../tools/check/accounts.ts';
 import { presentAccount, withPresentIds } from '../tools/ingest/content-ids.ts';
 
 const heir = new Map([['person/old-name', 'person/new-name']]);
@@ -37,4 +37,18 @@ test('the library matches of a former id belong to the present record, one line 
   const hits = new Map([['person/old-name', [{ s: 'source/a', p: 1, n: 1 }, { s: 'source/b', p: 2, n: 1 }]], ['person/new-name', [{ s: 'source/a', p: 7, n: 4 }]]]);
   const got = withFormerHits(hits, [{ id: 'person/new-name', aliases: ['person/old-name'] }]);
   assert.deepEqual([...got], [['person/new-name', [{ s: 'source/a', p: 7, n: 4 }, { s: 'source/b', p: 2, n: 1 }]]]);
+});
+
+test('a link of a text to a record that does not exist is a problem, with its line', () => {
+  const ids = new Set(['person/new-name', 'place/cairo']);
+  const classes = new Set(['person', 'place']);
+  const text = 'One [a](/person/new-name/) and [b](/place/cairo/#map).\n\nTwo [c](/person/old-name/), [d](/person/nobody/), [e](/story/any/) and [f](https://a.org/person/nobody/).';
+  const got = linksToNoRecord('x.md', text, ids, heir, classes);
+  assert.deepEqual(got.map((p) => p.line), [3, 3]);
+  assert.match(got[0]!.message, /person\/new-name now/);
+  assert.match(got[1]!.message, /person\/nobody, and there is no such record/);
+});
+
+test('every link of the texts to a record leads to one', async () => {
+  assert.deepEqual(await textlinks.run(), []);
 });

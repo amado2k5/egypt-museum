@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.308","hash":"0e5be425511c2854","status":"verified","terms":["Cairo"],"missing":["Sennedjem"],"hint":["in an arbour playing draughts"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n307"},
+{"s":"source/met-open-access","loc":"544704","hash":"de93f97e83e39d0a","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.105","hash":"16991972f8ce0554","status":"verified","terms":["40"],"hint":["40 boxes of painted wood","squares and plummet"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n104"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.105","hash":"5f312c0dafe283e7","status":"verified","terms":["Deir","1886"],"missing":["Sennedjem","Medina"],"hint":["voyage of inspection in 1886"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n104"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.105","hash":"8527c323df5fbd77","status":"verified","hint":["all broke up in moving"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n104"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.105","hash":"8f8d2a23187d414a","status":"verified","terms":["Part","Cairo","America","Europe"],"hint":["sold to the collections of America"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n104"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.105","hash":"a559980845795775","status":"verified","missing":["Thirty"],"hint":["After 35 years"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n104"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.105","hash":"b5b36cdead94ddd2","status":"verified","terms":["Maspero"],"missing":["Gaston"],"hint":["at once searched by Maspero"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n104"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.105","hash":"ef97d30d74b6afbc","status":"verified","hint":["9 bodies in coffins"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n104"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.285","hash":"987841c62f43246b","status":"verified","hint":["shows the dead man"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n284"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.286","hash":"88faa182a3348245","status":"verified","hint":["HIS WIFE BEFORE THE GODS"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n285"},
+{"s":"source/wikidata","loc":"Q1389207","hash":"5f312c0dafe283e7","status":"unverifiable-by-index"}
+]}

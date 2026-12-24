@@ -1,0 +1,15 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.679","hash":"091f4bca9d1708a3","status":"verified","terms":["Augustus","Nile"],"missing":["Roman"],"hint":["built by Augustus","foot of the mountains"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n678"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.679","hash":"10c49bb74c57c226","status":"verified","hint":["emperor sacrificing to various gods"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n678"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.679","hash":"17ae3bd203f65b54","status":"verified","missing":["Peteese","Pihor"],"hint":["two local deified heroes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n678"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.679","hash":"7297d8b3c8c62b8b","status":"verified","hint":["used as a church","pictures of saints"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n678"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.679","hash":"ae3b8d39ae19d8f4","status":"verified","missing":["Aswan"],"hint":["winter- season"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n678"},
+{"s":"source/met-open-access","loc":"547802","hash":"141467ca38993922","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"547802","hash":"51a38e32d0cad6c2","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"547802","hash":"6e180e634dd1cb8c","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"547802","hash":"c59f625ddd3bca2f","status":"unverifiable-by-index"},
+{"s":"source/museo-egizio-dendur","loc":"","hash":"6e180e634dd1cb8c","status":"unverifiable-by-index"},
+{"s":"source/museo-egizio-dendur","loc":"","hash":"c7a0560b1637a793","status":"unverifiable-by-index"},
+{"s":"source/weigall-the-treasury-of-ancient-egypt-1911","loc":"p.350","hash":"ae3b8d39ae19d8f4","status":"verified","missing":["Aswan"],"hint":["partly inundated"],"offset":0,"leaf":"https://archive.org/details/treasuryofancien00weigrich/page/n349"},
+{"s":"source/wikidata","loc":"Q1140249","hash":"51a38e32d0cad6c2","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.653","hash":"a462b111476759fd","status":"verified","hint":["never completed","water-reservoirs"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n652"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.150","hash":"69c49bd1c9250d01","status":"verified","terms":["Christians"],"hint":["porphyry quarries","convict labour"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n149"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.395","hash":"69c49bd1c9250d01","status":"verified","terms":["Christians"],"hint":["Porphyrites","Christians"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"0d3cc7450c6f36b8","status":"verified","terms":["Basins"],"hint":["fine capitals, the polished basins"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"2379197a3b5181f4","status":"verified","hint":["about 140 miles","less than eight days"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"44599b942c52d0a6","status":"verified","hint":["until about the fifth century"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"69645c2fe2ac5013","status":"verified","hint":["watch-towers"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"85ed39d52d8b15a1","status":"verified","missing":["Red","Sea","Rome","Byzantium"],"hint":["no other place in the world where this porphyry"],"leaf":"https://www.gutenberg.org/ebooks/70394"}
+]}

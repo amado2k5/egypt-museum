@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.313","hash":"086308a18f576c6e","status":"verified","terms":["Heh"],"missing":["Nun","Naunet","Kek"],"hint":["others giving Amen and Ament"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n312"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.489","hash":"8311d064d7118433","status":"verified","terms":["Thebes"],"hint":["the crown of the North"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n488"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.119","hash":"8dfcaab403221714","status":"verified","terms":["Amun"],"hint":["seated himself on this cow"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n118"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.95","hash":"66653ce61d130362","status":"verified","terms":["Amun"],"missing":["Amunet"],"hint":["a feminine form of the name"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n94"},
+{"s":"source/petrie-the-religion-of-ancient-egypt-1906","loc":"p.75","hash":"086308a18f576c6e","status":"verified","terms":["Heh","Kek"],"missing":["Nun","Naunet"],"hint":["Four pairs of elemental gods were worshipped"],"offset":0,"leaf":"https://archive.org/details/religionancient00petr/page/n74"},
+{"s":"source/wikidata","loc":"Q125088744","hash":"2a245dc06603eff1","status":"unverifiable-by-index"}
+]}

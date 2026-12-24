@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+This open hall on the bank of the Nile was never finished, and it became the best known building of the island of Philae. {cite:bell-the-architecture-of-ancient-egypt-1915 p.218 "most familiar feature of Philae"} Travellers called it "Pharaoh's Bed". {cite:bell-the-architecture-of-ancient-egypt-1915 p.218 "so-called Kiosk"} The pictures on its walls date it to about the year 100 CE, in the time of the Roman emperor [Trajan](/person/trajan/). {cite:bell-the-architecture-of-ancient-egypt-1915 p.218 "dedicated to Augustus and Trajan"} It never had a roof, and the blocks above the columns, meant for heads of the goddess [Hathor](/deity/hathor/), are still plain. {cite:bell-the-architecture-of-ancient-egypt-1915 p.218 "still uncarved|never roofed"} Other writers gave it to the emperor Tiberius or to a Ptolemy, so its date was long argued about. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.433 "built by Tiberius"} {cite:bell-the-architecture-of-ancient-egypt-1915 p.218 "Its date seems a little uncertain"}
+
+The first dam at Aswan put the island under water for part of each year. The English writer Robert Hichens described the marks in a book of 1908. The lower half of the walls had turned grey, and above that line the stone still shone. {cite:hichens-egypt-and-its-monuments-1908 p.222 "the mottled gray below the warm white still glowing above"} {cite:hichens-egypt-and-its-monuments-1908 p.226 "cut in two|receded water"} The kiosk now belongs to the World Heritage site of the [Nubian monuments](/monument/nubian-monuments-from-abu-simbel-to-philae/). {cite:wikidata Q7833054}

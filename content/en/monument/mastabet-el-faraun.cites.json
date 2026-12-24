@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/bell-the-architecture-of-ancient-egypt-1915","loc":"p.76","hash":"0a59cb803f01351e","status":"verified","hint":["sloping passage","resembles that of a pyramid"],"offset":0,"leaf":"https://archive.org/details/rsarchitectureof00belluoft/page/n75"},
+{"s":"source/bell-the-architecture-of-ancient-egypt-1915","loc":"p.76","hash":"491c2d4302607482","status":"verified","terms":["66","340","240"],"missing":["20","104","73"],"hint":["Bench","66 feet","340 by 240"],"offset":0,"leaf":"https://archive.org/details/rsarchitectureof00belluoft/page/n75"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.2 p.101","hash":"058f29a4589a5825","status":"verified","terms":["1881","Unas"],"hint":["1881","disproved"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr02budg_0/page/n100"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.2 p.101","hash":"fb29557685de5cb1","status":"verified","terms":["Unas"],"hint":["Mariette","Pharaoh's Bench"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr02budg_0/page/n100"},
+{"s":"source/petrie-ancient-egypt","loc":"v.11 p.68","hash":"382e5fa25379e1b1","status":"verified","terms":["Shepseskaf","Userkaf"],"hint":["royal statue","Userkaf"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34016/page/n67"},
+{"s":"source/petrie-ancient-egypt","loc":"v.11 p.68","hash":"535b10a7eaf39777","status":"verified","hint":["Shepseskaf","re-used"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34016/page/n67"},
+{"s":"source/petrie-ancient-egypt","loc":"v.11 p.68","hash":"7a75a39036d5f983","status":"verified","hint":["granite below","limestone above"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34016/page/n67"}
+]}

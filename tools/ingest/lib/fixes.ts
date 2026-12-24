@@ -113,7 +113,7 @@ export function leftOutReader(rows: string[][] = fixesFile().leftOut) {
 
 /**
  * The words of islam.museum that this museum does not say in its own voice (`texts`). `apply` changes the English
- * label and the English summary of a record; `done` stops the run when a row found nothing.
+ * label, the English summary and the state of a building today; `done` stops the run when a row found nothing.
  */
 export function textReader(rows: string[][] = fixesFile().texts) {
   const used = new Map<string[], string[]>();

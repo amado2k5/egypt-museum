@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/awm-montazah-palace","loc":"","hash":"bbd96adb89e5a8b3","status":"unverifiable-by-index"},
+{"s":"source/awm-montazah-patients-1915","loc":"","hash":"1d481335ebdd48e2","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"536cb671c20099b8","status":"verified","terms":["Rosetta"],"missing":["1914"],"hint":["Montaza","Rosetta"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/gutenberg-barrett-montazah","loc":"","hash":"bbd96adb89e5a8b3","status":"unverifiable-by-index"},
+{"s":"source/gutenberg-barrett-montazah","loc":"","hash":"eff6b9682cd1a935","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1350295","hash":"99814e1c396c0ab0","status":"unverifiable-by-index"}
+]}

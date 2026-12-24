@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.153","hash":"231183cd88d2e21e","status":"verified","terms":["Amarna"],"hint":["Alabaster at Hatnub","Amarna"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n152"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.249","hash":"ca733800e3918368","status":"verified","terms":["172"],"hint":["172 MEN","SLEDGE"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n248"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.249","hash":"cfe411bc13ec5237","status":"verified","missing":["22"],"hint":["sixty tons","ten miles"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n248"},
+{"s":"source/history-hatnub-ramp-2018","loc":"","hash":"2b841affe4613ab3","status":"unverifiable-by-index"},
+{"s":"source/history-hatnub-ramp-2018","loc":"","hash":"584f6fde07e180bf","status":"unverifiable-by-index"},
+{"s":"source/jones-ancient-egypt-from-the-records-microform-1923","loc":"p.61","hash":"b2d19a39517d74c3","status":"verified","hint":["Hatnub","offering table","seventeen days"],"offset":0,"leaf":"https://archive.org/details/MN40051ucmf_2/page/n60"}
+]}

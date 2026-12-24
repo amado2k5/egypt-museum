@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.158","hash":"4c12dc6ab5a2247d","status":"verified","terms":["Coptic","Diocletian"],"missing":["284"],"hint":["first year of Diocletian"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n157"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.110","hash":"2c039770cf819d46","status":"verified","missing":["Delta"],"hint":["large proportion"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n109"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.110","hash":"850ca8cfecf1fbce","status":"verified","terms":["Coptic","Christians","Church","Era","Martyrs"],"hint":["Era of the Martyrs"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n109"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.110","hash":"a252570f0793b9d3","status":"verified","terms":["Christians"],"hint":["sacrifices","nowhere keener"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n109"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.110","hash":"fa62875cb2af5335","status":"verified","hint":["all classes of society"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n109"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.111","hash":"316c8e23091503da","status":"verified","terms":["Church","Maximinus","Daza"],"hint":["Maximinus Daza","special hatred"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n110"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.269","hash":"0cb0cde8fdd04ca6","status":"verified","terms":["Christian","Alexandria"],"hint":["did not, however, wholly stop"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n268"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.269","hash":"f779bb23bfb5d3a7","status":"verified","hint":["judgment seat","thrown into the sea"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n268"},
+{"s":"source/wikidata","loc":"Q1265674","hash":"3ec834f96ebb5137","status":"unverifiable-by-index"}
+]}

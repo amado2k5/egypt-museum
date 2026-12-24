@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.307","hash":"7460dd8dd10c6e9e","status":"verified","missing":["Hathor","Mut","Neith"],"hint":["boundless watery mass"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n306"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.307","hash":"8455959bb150578a","status":"verified","missing":["Heh","Kek"],"hint":["THE FIRST EIGHT GODS"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n306"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.308","hash":"7460dd8dd10c6e9e","status":"verified","terms":["Hathor","Mut","Neith"],"hint":["regarded as the primeval mother","the female counterpart of"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n307"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.308","hash":"809f2e543a86d158","status":"verified","hint":["the head of a uraeus","the head of a cat"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n307"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.308","hash":"f6fc2108a40de505","status":"verified","terms":["Nut"],"missing":["Naunet"],"hint":["the female counterpart of"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n307"},
+{"s":"source/petrie-the-religion-of-ancient-egypt-1906","loc":"p.75","hash":"8455959bb150578a","status":"verified","terms":["Heh","Kek"],"hint":["Four pairs of elemental gods were worshipped"],"offset":0,"leaf":"https://archive.org/details/religionancient00petr/page/n74"},
+{"s":"source/steindorff-the-religion-of-the-ancient-egyptians-1905","loc":"p.68","hash":"f6fc2108a40de505","status":"verified","terms":["Nut","Naunet"],"missing":["Wallis","Budge"],"hint":["Keket, and Naunet"],"offset":0,"leaf":"https://archive.org/details/religionofancien00stei/page/n67"}
+]}

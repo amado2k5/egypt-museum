@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.385","hash":"b93462e1a3b424c3","status":"verified","hint":["March 21, 1801"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n384"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.250","hash":"38ad2d4035e32397","status":"verified","terms":["Abercromby"],"hint":["Death of Abercromby"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n249"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.273","hash":"3648abf8603f7428","status":"verified","hint":["letter written by Menou","Mareotis"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n272"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.273","hash":"ee2dbc6a3b558df9","status":"verified","terms":["Even","Arabs"],"hint":["desolated by the ambition"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n272"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.274","hash":"3ea13b77b33acbaf","status":"verified","terms":["French","Cairo","Menou"],"hint":["27th June"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n273"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.275","hash":"3ea13b77b33acbaf","status":"verified","terms":["French","Cairo"],"missing":["Menou"],"hint":["second of September"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n274"}
+]}

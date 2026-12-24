@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.389","hash":"02d8e537e82626b3","status":"verified","terms":["Saqqara"],"hint":["oldest","texts"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n388"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.389","hash":"91ec7b781988ab3f","status":"verified","hint":["blue pigment","beyond the tomb"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n388"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.2 p.100","hash":"c9b64cb786372ef0","status":"verified","terms":["Unas"],"hint":["last king","Vth Dynasty"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr02budg_0/page/n99"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.2 p.101","hash":"4959ee86e77a2baa","status":"verified","hint":["broken into","pillaged"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr02budg_0/page/n100"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.2 p.101","hash":"cd14f237488bf519","status":"verified","terms":["Maspero","1881"],"missing":["Gaston"],"hint":["Maspero","1881"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr02budg_0/page/n100"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.2 p.102","hash":"bd540e723ce96785","status":"verified","terms":["Cairo"],"hint":["wrenched off","right arm","tibia","Cairo"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr02budg_0/page/n101"},
+{"s":"source/egymonuments-pyramid-of-unas","loc":"","hash":"45d772adba959f62","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-pyramid-of-unas","loc":"","hash":"5220f18fb6c69e45","status":"unverifiable-by-index"}
+]}

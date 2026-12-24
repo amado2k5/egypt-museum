@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/bell-the-architecture-of-ancient-egypt-1915","loc":"p.218","hash":"124650a4c7e8029d","status":"verified","terms":["Bed"],"missing":["Travellers"],"hint":["so-called Kiosk"],"offset":0,"leaf":"https://archive.org/details/rsarchitectureof00belluoft/page/n217"},
+{"s":"source/bell-the-architecture-of-ancient-egypt-1915","loc":"p.218","hash":"84fa7dfd2bdd6f7a","status":"verified","terms":["100","Roman","Trajan"],"hint":["dedicated to Augustus and Trajan"],"offset":0,"leaf":"https://archive.org/details/rsarchitectureof00belluoft/page/n217"},
+{"s":"source/bell-the-architecture-of-ancient-egypt-1915","loc":"p.218","hash":"990d59408f7416e9","status":"verified","terms":["Philae"],"missing":["Nile"],"hint":["most familiar feature of Philae"],"offset":0,"leaf":"https://archive.org/details/rsarchitectureof00belluoft/page/n217"},
+{"s":"source/bell-the-architecture-of-ancient-egypt-1915","loc":"p.218","hash":"e6c4073f326285df","status":"verified","terms":["Ptolemy"],"missing":["Tiberius"],"hint":["Its date seems a little uncertain"],"offset":0,"leaf":"https://archive.org/details/rsarchitectureof00belluoft/page/n217"},
+{"s":"source/bell-the-architecture-of-ancient-egypt-1915","loc":"p.218","hash":"fffea928da0a783c","status":"verified","terms":["Hathor"],"hint":["still uncarved","never roofed"],"offset":0,"leaf":"https://archive.org/details/rsarchitectureof00belluoft/page/n217"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.433","hash":"e6c4073f326285df","status":"verified","terms":["Tiberius","Ptolemy"],"hint":["built by Tiberius"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n432"},
+{"s":"source/hichens-egypt-and-its-monuments-1908","loc":"p.222","hash":"fdac9d8ca5b23167","status":"verified","hint":["the mottled gray below the warm white still glowing above"],"offset":0,"leaf":"https://archive.org/details/egyptitsmonument00hich/page/n221"},
+{"s":"source/hichens-egypt-and-its-monuments-1908","loc":"p.226","hash":"fdac9d8ca5b23167","status":"verified","hint":["cut in two","receded water"],"offset":0,"leaf":"https://archive.org/details/egyptitsmonument00hich/page/n225"},
+{"s":"source/wikidata","loc":"Q7833054","hash":"a7f4d511449fce8b","status":"unverifiable-by-index"}
+]}

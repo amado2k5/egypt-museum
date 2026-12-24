@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"120298","hash":"b479ae825252e3e9","status":"unverifiable-by-index"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.436","hash":"7048a4710cc706b0","status":"verified","hint":["lock of hair, symbolic of youth","the waxing and the waning"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n435"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.436","hash":"ebe42cf727e42ece","status":"verified","terms":["Thoth"],"missing":["Joined","Iah"],"hint":["measurer and regulator of times and seasons"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n435"},
+{"s":"source/read-egyptian-religion-and-ethics-1925","loc":"p.41","hash":"232da984953c50a1","status":"verified","missing":["Say"],"hint":["whose name means"],"offset":0,"leaf":"https://archive.org/details/egyptianreligion0000read/page/n40"},
+{"s":"source/read-egyptian-religion-and-ethics-1925","loc":"p.41","hash":"e25e874fc79c1c6a","status":"verified","missing":["Thebes","Khonsu","Iah"],"hint":["very distinct lunar characteristics"],"offset":0,"leaf":"https://archive.org/details/egyptianreligion0000read/page/n40"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/bas-hyksos-tjaru","loc":"","hash":"0c88ad476139b100","status":"unverifiable-by-index"},
+{"s":"source/bas-hyksos-tjaru","loc":"","hash":"a7e873780f93572c","status":"unverifiable-by-index"},
+{"s":"source/bas-hyksos-tjaru","loc":"","hash":"d3dd4fc60502af76","status":"unverifiable-by-index"},
+{"s":"source/bas-tell-habua-fortress","loc":"","hash":"2836a089bfe2a102","status":"unverifiable-by-index"},
+{"s":"source/bas-tell-habua-fortress","loc":"","hash":"793f60a45a453d49","status":"unverifiable-by-index"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.563","hash":"4625fca3e2b38fa6","status":"verified","missing":["Men","Horemheb"],"hint":["noseless exiles","frontier fort"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n562"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.563","hash":"eeca3bcc50a8956f","status":"verified","terms":["Gaza"],"hint":["Tharu","ten days"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n562"}
+]}

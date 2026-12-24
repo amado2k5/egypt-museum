@@ -1,0 +1,16 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.307","hash":"310ee961c07647ed","status":"verified","missing":["American","1991"],"hint":["self-censor"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.307","hash":"de648d0c3429a3ed","status":"verified","terms":["Muhammad","Hasanayn","Haykal","Nasser"],"missing":["President"],"hint":["influenced by the views"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.491","hash":"41e4557e96417a4e","status":"verified","terms":["Ahram","Arabic"],"missing":["Pyramids"],"hint":["4-page weekly","greatest newspaper"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.491","hash":"5cfb4da73d57bbac","status":"verified","terms":["1876"],"missing":["1875"],"hint":["1876"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.491","hash":"91dd5fe4440d0a02","status":"verified","terms":["Salim","Bishara","Takla","Alexandria"],"missing":["Lebanon"],"hint":["modest start in 1876"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.491","hash":"d770994424f9b0b0","status":"verified","terms":["British"],"missing":["Ottoman"],"hint":["opponent of"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.492","hash":"2ad60c1a8461c4f7","status":"verified","terms":["1960"],"hint":["May 1960"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.956","hash":"5cfb4da73d57bbac","status":"verified","terms":["1876","1875"],"hint":["Alexandria in 1875"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.573","hash":"3f28bba3a21d9093","status":"verified","terms":["1952","Ahram"],"hint":["party journals ceased"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.573","hash":"d70855551f124831","status":"verified","hint":["dismissals and imprisonments"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.573","hash":"de648d0c3429a3ed","status":"verified","terms":["Muhammad","Hasanayn","Haykal","President"],"missing":["Nasser"],"hint":["respected press"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.574","hash":"498f34f7fcfe48a5","status":"verified","terms":["President","Sadat","1973","Haykal"],"hint":["abolition of censorship","dismissal of Muhammad"],"offset":0},
+{"s":"source/wikidata","loc":"Q12216623","hash":"91dd5fe4440d0a02","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q286468","hash":"5cfb4da73d57bbac","status":"unverifiable-by-index"}
+]}

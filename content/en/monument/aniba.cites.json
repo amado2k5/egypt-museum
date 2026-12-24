@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.688","hash":"b6599c9620a273fb","status":"verified","terms":["Aniba","Nubia"],"missing":["Miam"],"hint":["capital of Nubia","viceroy"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n687"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.688","hash":"bf718a605bf50c97","status":"verified","hint":["solitary rock","dilapidated"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n687"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.211","hash":"6453b822b0c06c2b","status":"verified","hint":["revenues","320,000 square cubits"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n210"},
+{"s":"source/egymonuments-new-amada","loc":"","hash":"a12c6c86416d8280","status":"unverifiable-by-index"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.548","hash":"e5cdff95ee27f6d9","status":"verified","hint":["deputy governor","singers"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n547"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.548","hash":"f7935daac5843fbc","status":"verified","terms":["Ekayte"],"hint":["gold districts","captives"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n547"}
+]}

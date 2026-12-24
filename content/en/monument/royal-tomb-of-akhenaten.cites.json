@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/amarna-project-royal-tomb","loc":"","hash":"6fcff289a01b220f","status":"unverifiable-by-index"},
+{"s":"source/amarna-project-royal-tomb","loc":"","hash":"72b386ee4df8eea0","status":"unverifiable-by-index"},
+{"s":"source/amarna-project-royal-tomb","loc":"","hash":"baf77ebb1081c056","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.455","hash":"05590e985843fc29","status":"verified","hint":["mourners","bier"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n454"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.455","hash":"2c58403f75803b38","status":"verified","missing":["Twenty"],"hint":["inclined plane","sloping Corridor"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n454"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.455","hash":"39d882d709047386","status":"verified","hint":["four princesses","sun"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n454"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.552","hash":"9cf7ccc3c2ac4910","status":"verified","hint":["tomb was wrecked","chiselled out"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n551"}
+]}

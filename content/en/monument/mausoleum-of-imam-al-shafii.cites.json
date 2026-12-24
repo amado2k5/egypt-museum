@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2324","hash":"0745c84d475ede8f","status":"verified","missing":["Nile"],"hint":["أربعين ديناراً","راويتين","ماء النيل"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2323"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.209","hash":"2663d7e8338d2c85","status":"verified","hint":["Shafi","demanded the head"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n208"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.121","hash":"d468195d874fa3a5","status":"verified","terms":["Saladin"],"hint":["cenotaph"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n120"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.121","hash":"d760ae23ac7664fd","status":"verified","terms":["Saladin","Kamil"],"hint":["major rebuilding"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n120"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.121","hash":"f2f3756888972310","status":"verified","terms":["1183","Jubayr"],"hint":["superb in beauty and size"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n120"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.122","hash":"ca05a5793b4a7450","status":"verified","hint":["boat-shaped finial"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n121"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.122","hash":"ec47bee63fa3560f","status":"verified","terms":["29","Dome","Rock","Jerusalem"],"hint":["29 metres","Dome of the Rock"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n121"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.123","hash":"6db19af6e1cead79","status":"verified","terms":["Mecca"],"hint":["not aligned with Mecca","fourth mihrab"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n122"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.35","hash":"ae083fba4291f5c0","status":"verified","terms":["Shafi","Sunni"],"missing":["Imam"],"hint":["Shafi"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n34"}
+]}

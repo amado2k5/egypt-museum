@@ -1,6 +1,27 @@
 {
   "about": "Repairs of single records, each with its evidence. A fault that many records share is repaired by a rule in the ingest tools and is not listed here. 'leftOut' names a statement of the stored Wikidata that no tool reads: the Wikidata id, the label, the property (or 'desc' for the English description), the value as the stored file has it, the evidence. 'labels' gives a record another label than its source has: the Wikidata id, the label of the source, the label of the record, the reason; the label of the source stays among the names, and the id does not change, unless 'former' takes the old one away: then the id comes from the new label. A fifth value is the Arabic label. 'words' gives a value of a statement other words than the label of its entity, where that entity has no record: the Wikidata id, the label of the source, the words, the reason. 'descs' gives a record another description than its source has: the Wikidata id, the label, the description of the source, the description of the record, the evidence. 'dates' gives an entity of Wikidata a date that it lacks, or that 'leftOut' took away, from a page of a book: 'says' has the words of the book. 'rels' gives it a relation in the same way: the predicate, the target (a Wikidata id or a record) and the label of the target. 'names' gives a thing a name that the stored file does not have, from a page of a book or from another language of Wikidata: the owner of a tomb that the source knows by its number. 'notes' adds to a date of a record of islam.museum the year that another book gives. 'texts' changes words of the English label or summary of islam.museum: the id there, or * for every record, the words there, the words here, the reason. The change is made in this museum only. 'wikidataOf' gives a record of islam.museum the Wikidata id that it lacks: the id at islam.museum, its label, the Wikidata id, the label there, the evidence that the two are one. No second record is made, and what the entity says and the record lacks is added with Wikidata as its source. 'onePerson' says that a record of islam.museum and the entity of its Wikidata id are one person, though their years of life contradict: the id there, the Wikidata id, the label, the evidence. 'pleiadesOf' gives a monument of Wikidata its id in Pleiades: the Wikidata id, the label, the Pleiades id, the title there, the evidence. 'former' lists the ids that a join took away, and the id that each leads to: the tool that writes that record gives it the former id as an alias. Every label is read back from the stored files, and a row that finds nothing stops the run (tools/ingest/lib/fixes.ts).",
   "leftOut": [
+    ["Q4872816", "Battle of al-Babein", "P276", "Q81788", "Lane-Poole, A History of Egypt in the Middle Ages (1901), p. 205 of the scan: the king came up with Shirkuh \"at 'the two Gates' (el-Baban), ten miles south of Minya\". Giza is far to the north"],
+    ["Q4872816", "Battle of al-Babein", "P625", "30.01667,31.21667", "Lane-Poole, A History of Egypt in the Middle Ages (1901), p. 205 of the scan: the king came up with Shirkuh \"at 'the two Gates' (el-Baban), ten miles south of Minya\". Giza is far to the north"],
+    ["Q335114", "Saint Apollos", "P27", "Q79", "He lived in the first century (the dates of the same entity); Egypt was a province of Rome and had no citizens of its own"],
+    ["Q335114", "Saint Apollos", "P1412", "Q13955", "He lived in the first century (the dates of the same entity), long before Arabic came to Egypt"],
+    ["Q335114", "Saint Apollos", "P1412", "Q29919", "He lived in the first century (the dates of the same entity), long before Arabic came to Egypt"],
+    ["Q3132953", "Heliopolis Palace", "P88", "Q34105", "The palace was built from 1908 to 1910 (the dates of the same entity); Hosni Mubarak was born in 1928 (his own record)"],
+    ["Q270864", "Sitamun", "P3373", "Q181985", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q270864", "Sitamun", "P3373", "Q157966", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q270864", "Sitamun", "P3373", "Q239287", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q270864", "Sitamun", "P3373", "Q447283", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q157966", "Amenhotep I", "P3373", "Q270864", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q181985", "Mutnofret", "P3373", "Q270864", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q239287", "Ahmose-Meritamun", "P3373", "Q270864", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q447283", "Ahmose-Sitamun", "P3373", "Q270864", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q1052959", "Nefer", "P569", "-2550-00-00", "The same entity makes him a king of the Sixth Dynasty and a brother of Merenre Nemtyemsaf II, who lived two centuries after this date"],
+    ["Q5979565", "I Want a Solution", "P58", "Q2424957", "The Egyptian Gazette (source/egyptian-gazette-divorce-films-2026) names Hosn Shah as the writer of the story; Faten Hamama played the leading part"],
+    ["Q2474644", "shakshuka", "P571", "+1500-00-00", "The same entity describes a dish of eggs with tomato, and the tomato came to Egypt from America; no dish of tomatoes was eaten there about 1500"],
+    ["Q1637382", "Hounds and Jackals", "P571", "-4000-00-00", "The same entity gives the Middle Kingdom as the period of the game, and the Middle Kingdom began about 2000 years later"],
+    ["Q276172", "Jewish exodus from the Muslim world", "name", "Jewish Nakba", "A name from an argument of our days; the museum uses the plain names of the source"],
+    ["Q12022157", "Israeli occupation of the Sinai Peninsula", "P571", "+1446-00-00", "The description of the same entity says 1967 to 1982; 1446 is no year of this event"],
+    ["Q3362985", "The so-called “Turin Satirical-Erotic Papyrus”", "P18", "Turin Erotic Papyrus Scene, white.jpg", "A picture for adults; the page of this museum has the words only"],
     ["Q8258", "One Thousand and One Nights", "name", "Noches árabes", "A Spanish title marked as an English one"],
     ["Q8258", "One Thousand and One Nights", "name", "Mil y una noches", "A Spanish title marked as an English one"],
     ["Q3894902", "Papremi", "P1376", "Q223706", "The source says \"capital of: nome\", and names no nome. The town Papremi had a nome of its own; the general word is no answer."],
@@ -100,6 +121,14 @@
     ["Q141572375", "Wakala of Qa’itbay", "P88", "Q34509139", "The source says \"commissioned by: Sultan Qaytbay Roda Mosque\": a building, not a person."]
   ],
   "labels": [
+    ["Q82245", "Shafi'i", "Shafi'i school", "The title of the English article; the imam al-Shafi'i has a record of this name"],
+    ["Q1982996", "Toshka", "Toshka Project", "Another English name of the entity; the village of Toshka and the lakes have records of their own"],
+    ["Q1889662", "The so-called “Goldmine Papyrus” with a map of the Wadi Hammamat on the recto and several texts (letters, administrative, and literary) on the verso", "Turin Papyrus Map", "The title of the English article of the same entity; the label of the source is the full title of the museum"],
+    ["Q3362985", "The so-called “Turin Satirical-Erotic Papyrus”", "Turin Satirical-Erotic Papyrus", "The name in the label of the source, without \"The so-called\""],
+    ["Q39343893", "Papyrus Jarf A and B", "Diary of Merer", "The title of the English article, and the Arabic label says the same"],
+    ["Q5736086", "Ankhhaf", "Bust of Ankhhaf", "The title of the English article; the prince himself has a record of this name"],
+    ["Q1777293", "meh", "Meh (Egyptian cubit)", "The category of the entity at Wikimedia Commons is \"Ancient Egyptian cubit\""],
+    ["Q4116022", "Desouki", "Desuqiyya", "The title of the English article; \"Desouki\" is a name of people"],
     ["Q136542601", "Aswānī, Muḥammad ibn Jābir", "Muhammad Jabir al-Aswani", "The source prints the family name first. The Arabic label is محمد جابر الأسواني"],
     ["Q22686456", "taj al-dyn al-ymany", "Taj al-Din al-Yamani", "The source writes the name without capitals and vowels. The Arabic label is تاج الدين اليماني"],
     ["Q2445756", "Mortuary Temple of Thutmosis III", "Temple of Thutmose III at Deir el-Bahari", "The source has two temples of the king with one name, 1.1 km apart. It puts this one at Deir el-Bahari, the other at the edge of the fields"],
@@ -136,6 +165,16 @@
     ["Q1364550", "Capital University (Egypt)", "Capital University (Helwan)", "The same university; the source describes it as a \"public university in Helwan\""]
   ],
   "descs": [
+    ["Q496002", "Uronarti", "archaeological site in Northern State, Egypt", "Egyptian fortress of the Middle Kingdom on an island in the Nile, in the Northern State of Sudan", "The Northern State is a state of Sudan, and the Arabic description of the same entity says so; the fortress: Breasted, A History of Egypt (1909), and the Uronarti project (source/jaei-uronarti-2014)"],
+    ["Q1312471", "Kefaya", "organization", "Egyptian movement, founded in 2004", "The statements of the same entity: the country Egypt, founded in 2004, and the Arabic name \"the Egyptian movement for change\""],
+    ["Q1756125", "SEKEM", "village in Sharqia Governorate, Egypt", "Organisation in Sharqia Governorate, Egypt, founded in 1977", "The statements of the same entity: an organisation, founded in 1977, with a website"],
+    ["Q240236", "Our Lady of Zeitoun", "Marian apparition that occurred in Zeitoun, a district of Cairo, Egypt, beginning 1968", "Reported apparition of Mary in Zeitoun, a district of Cairo, from 1968 to 1971", "The Arabic description of the same entity says \"said to have occurred\"; the years are its dates of start and end"],
+    ["Q12022157", "Israeli occupation of the Sinai Peninsula", "", "Military occupation of the Sinai Peninsula in Egypt, 1967–1982", "The English field of the source holds a line in Persian, which the tool drops; this is what it says, in English"],
+    ["Q1889662", "The so-called “Goldmine Papyrus” with a map of the Wadi Hammamat on the recto and several texts (letters, administrative, and literary) on the verso", "papyurs of the Twentieth Dynasty of Egypt (Egyptian New Kingdom), 1156–1150 BCE, in the collection of Museo Egizio, Turin, Italy (Cat.1879/+ Cat.1969 + Cat.1899)", "Papyrus of the Twentieth Dynasty with a map of the Wadi Hammamat, now in the Museo Egizio in Turin", "The label and the description of the source, without its misspelled word"],
+    ["Q3362985", "The so-called “Turin Satirical-Erotic Papyrus”", "papyurs of the Twentieth Dynasty of Egypt (Egyptian New Kingdom), 1190–1077 BCE, in the collection of Museo Egizio, Turin, Italy (Cat.2031)", "Papyrus of the Twentieth Dynasty, now in the Museo Egizio in Turin", "The description of the source, without its misspelled word"],
+    ["Q3362981", "Judicial Papyrus of Turin", "papyurs of the Egyptian Dynasty 20 (1190-1077 BCE), New Kingdom of Egypt, in the collection of Museo Egizio, Turin, Italy, from Thebes (?)", "Papyrus of the Twentieth Dynasty, perhaps from Thebes, now in the Museo Egizio in Turin", "The description of the source, without its misspelled word"],
+    ["Q30088321", "Statue of Pharaoh Osorkon I", "Pharaoh Osorkon I, second king of Egypt's 22nd Dynasty (reigned 922–887 BC). The statue bears the cartouche of the king and a Phoenician inscription in the name of Elibaal, king of Byblos, fromerly in the Peytel collection", "Statue with the cartouche of Osorkon I and a Phoenician inscription in the name of Elibaal, king of Byblos", "The description of the source, shorter"],
+    ["Q9133532", "Assessors of Maat", "The 42 judges before whom the deceased stands trial in the afterlife, in accordance with Ancient Egyptian religion (Kemetism; Neterism). / Wikimedia list article", "The 42 judges before whom the dead stand trial in the afterlife", "The description of the source, without the words on its own article"],
     ["Q1578003", "Papyrus Harris I", "manuscript", "Papyrus roll on the gifts of Ramesses III to the temples, written under his son Ramesses IV", "Breasted, A History of Egypt, p. 681 of the scan; the line of the source says only \"manuscript\""],
     ["Q23889472", "Cleopatra's Needles", "set of Egyptian obelisks known as Cleopatra's Needle at some point in time", "Two obelisks of Thutmose III from Heliopolis, now in London and New York", "Baikie, A History of Egypt, p. 168 of the scan; the line of the source says \"at some point in time\""],
     ["Q4664717", "Abdeen Palace Incident of 1942", "attempted British coup in Egypt", "British troops surround the palace, and the king appoints a new prime minister", "The line of the source is a verdict; this one says what the telegram of that night says (Foreign Relations of the United States, 1942, vol. IV, document 73)"],
@@ -152,6 +191,7 @@
     ["Q12195251", "Inshirah Moussa and Ibrahim Shaheen", "Egyptian couple who were Israeli spies", "Egyptian woman who was a spy for Israel, together with her husband Ibrahim Shaheen", "The record is of one of the two"]
   ],
   "dates": [
+    {"wikidata": "Q12022157", "label": "Israeli occupation of the Sinai Peninsula", "start": {"y": 1967, "p": "year"}, "end": {"y": 1982, "p": "year"}, "src": {"id": "source/wikidata", "loc": "Q12022157", "url": "https://www.wikidata.org/wiki/Q12022157", "at": "2026-12"}, "says": "the description of the entity: military occupation of the Sinai Peninsula in Egypt, 1967-1982"},
     {"wikidata": "Q4163289", "label": "The Days", "start": {"y": 1926, "p": "year"}, "end": {"y": 1927, "p": "year"}, "src": {"id": "source/encyclopaedia-of-islam-2", "loc": "vol. 10, p. 111 of the scan"}, "says": "the first volume of his fictionalised autobiography, serialised in al-Hilal ... in 1926-7"},
     {"wikidata": "Q4664717", "label": "Abdeen Palace Incident of 1942", "start": {"y": 1942, "m": 2, "d": 4, "p": "day"}, "src": {"id": "source/frus-1942-v4-d73", "loc": "document 73"}, "says": "The Minister in Egypt (Kirk) to the Secretary of State, 4 February 1942, on what had happened at the palace that night"},
     {"wikidata": "Q6535584", "label": "Muḥammad Ibn-Dāniyāl", "start": {"y": 1248, "p": "circa", "note": "AH 646"}, "src": {"id": "source/encyclopaedia-of-islam-2", "loc": "vol. III, p. 774 of the scan"}, "says": "b. ca. 646/1248, d. 710/1310, Arab writer in Egypt"},
@@ -178,6 +218,7 @@
     {"wikidata": "Q241790", "label": "Kingdom of Kush", "start": {"y": -1070, "p": "year", "c": true}, "src": {"id": "source/wikidata", "loc": "Q241790", "url": "https://www.wikidata.org/wiki/Q241790"}, "says": "c. 1070 BCE – c. CE 350"}
   ],
   "rels": [
+    {"wikidata": "Q4872816", "label": "Battle of al-Babein", "pred": "located_in", "target": "place/minya-governorate", "src": {"id": "source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901", "loc": "p. 205 of the scan"}, "says": "The king pursuing came up with him at \"the two Gates\" (el-Baban), ten miles south of Minya"},
     {"wikidata": "Q302350", "label": "The Eloquent Peasant", "pred": "in_period", "target": "period/middle-kingdom", "src": {"id": "source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909", "loc": "p. 304 of the scan"}, "says": "commonly known at the present day as the Tale of the Eloquent Peasant (in the chapter on the letters of the Middle Kingdom)"},
     {"wikidata": "Q1517484", "label": "Tale of the Shipwrecked Sailor", "pred": "in_period", "target": "period/middle-kingdom", "src": {"id": "source/ancient-records-of-egypt-1906", "loc": "vol. 2, p. 132 of the scan"}, "says": "A fairy-tale in a St. Petersburg papyrus of the Middle Kingdom"},
     {"wikidata": "Q737001", "label": "Great Hymn to the Aten", "pred": "in_period", "target": "period/new-kingdom", "src": {"id": "source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909", "loc": "p. 511 of the scan"}, "says": "the king composed two hymns to Aton, both of which the nobles had engraved on the walls of their tomb chapels"},
@@ -290,11 +331,14 @@
     ["person/al-qadi-al-fadil", "(535–596)", "(529–596 AH)", "al-Maqrizi, al-Khitat, vol. 1, p. 2236 of the scan: born at Ascalon on 15 Jumada II AH 529. The Encyclopaedia of Islam of the Diyanet, which the source record quotes in its own note, gives the same day. The same note names AH 533 for the birth, and no source there gives AH 535."],
     ["person/al-musabbihi", "(306–420)", "(366–420 AH)", "He was born on Sunday 10 Rajab 366 (4 March 977) after the Encyclopaedia of Islam, vol. VII, p. 650. 10 Rajab 306 was a Thursday, and it would make a life of 114 years"],
     ["*", "Ubaydid", "Fatimid", "\"Ubaydid\" denies the descent that the family claimed. It is the word of their opponents: al-Suyuti, whom these records follow, leaves these caliphs out of his line because he holds their imamate void. \"Fatimid\" is the name that both sides understand; the chapter on the Fatimids says that the descent was disputed."],
+    ["building/mosque-of-al-zahir-baybars", "ruined", "restored", "The Ministry of Tourism and Antiquities (egymonuments.gov.eg) says that the repair with Kazakhstan ended in 2022; Yeomans saw the ruin in 2006"],
     ["person/al-muayyad-shaykh", "routed and killed Faraj", "defeated and killed Faraj", "A plain word for a battle lost: the museum does not cheer."],
     ["building/mosque-of-muhammad-ali-cairo", ", on which Yeomans passes a harsh judgement", "", "A judgement that the text names and does not tell says nothing to a reader."],
     ["person/firawn", "Pharaoh as Sheikh Omar Abdelkafy mentions him in the series 'Al Fawzu Al Moubeen': his dream, which his counsellors read as the loss of his kingdom to a boy from the Children of Israel; his arrogance in what he said; a comparison between the sending of Musa to him and the sending of the prophets to their peoples; and what the Sheikh says of his words to Musa about his upbringing.", "The king of Egypt in the story of Musa (Moses) that the Qur'an tells.", "The text retold what one preacher of today says in a television series, with his judgement. The exhibit \"Joseph, Moses and Pharaoh\" gives the words of the Qur'an with the verses, beside the Egyptian evidence.", "source/assabile-omar-abdelkafy"]
   ],
   "wikidataOf": [
+    ["person/ibn-al-farid", "Ibn al-Farid", "Q203142", "Ibn al-Farid", "The Sufi poet of Cairo; both have his death in 632 AH, which is 1235"],
+    ["person/youssef-chahine", "Youssef Chahine", "Q312611", "Youssef Chahine", "The film director; both have his birth in Alexandria in 1926 and his death in Cairo in 2008"],
     ["person/yusuf", "Yusuf (Joseph)", "Q563644", "Joseph in Islam", "One prophet: the entity is \"prophet and son of Jacob in Islam\", and islam.museum calls Yusuf the son of Ya'qub"],
     ["person/abbas-hilmi-ii", "Abbas Hilmi II", "Q157159", "Abbas II", "The same name, the same day of birth (14 July 1874), the same year of death (1944) and the same office (Khedive of Egypt)"],
     ["person/yaqub-sanu-abu-naddara", "Yaqub Sanu (Abu Naddara)", "Q2918978", "Yaqub Sanu", "The same name (James Sanua among the other names of both), the same years (1839-1912), the same work"],
@@ -408,6 +452,9 @@
     ["person/abdullah-ibn-sad-ibn-abi-sarh", "Q423552", "Abd Allah ibn Sa'ad", "Both are the governor of Egypt under Uthman, after Amr ibn al-As. Wikidata has his death in 656; islam.museum has 679"]
   ],
   "pleiadesOf": [
+    ["Q768515", "Thebaid", "786131", "Thebais", "The land of Thebes: \"Thebais\" is among the names of the entity. Each source gives one point for a wide land"],
+    ["Q391260", "Triakontaschoinos", "795873", "Triakontaschoinos", "The same name for the same part of Lower Nubia"],
+    ["Q1711677", "Khufu ship", "324631564", "Khufu's ship", "The ship beside the Great Pyramid, in both sources"],
     ["Q202661", "White Monastery", "756530", "Apa Senouthou (monastery)", "The source of the points says \"White Monastery\" too; 16 m between the points"],
     ["Q613037", "Temple of Edfu", "903328167", "Temple of Horus at Edfu", "The temple of Horus at Edfu; \"Temple of Horus\" is among the names of the entity"],
     ["Q112115736", "Monastery of Saint Jeremiah in Saqqara", "989554833", "Deir Apa Jeremiah", "The monastery of Jeremiah at Saqqara in both"],
@@ -427,6 +474,8 @@
     ["Q3114835", "Great Temple of Abu Simbel", "424487311", "Temple to Ramesses II at Abu Simbel", "The larger of the two temples of Abu Simbel in both"]
   ],
   "former": [
+    ["monument/an-nusb-at-tadhkari", "monument/unknown-soldier-memorial"],
+    ["holder/khufu-ships-museum", "holder/khufus-boats-museum"],
     ["monument/giza-pyramid-complex", "monument/giza-necropolis"],
     ["person/moses", "person/musa"],
     ["person/death-of-khaled-mohamed-saeed", "person/khaled-mohamed-saeed"],
@@ -441,7 +490,8 @@
     ["person/dioscorus", "person/antipope-dioscorus"],
     ["person/joseph-in-islam", "person/yusuf"],
     ["person/jacob-in-islam", "person/yaqub"],
-    ["monument/new-amada", "monument/amada"],
+    ["monument/new-amada", "monument/temple-of-amada"],
+    ["monument/amada", "monument/temple-of-amada"],
     ["place/birkat-al-hajj", "place/birket-el-haj"],
     ["event/1945-cairo-alexandria-pogrom", "event/attacks-of-november-1945-in-cairo-and-alexandria"],
     ["monument/necropolis-deir-el-medina", "place/deir-el-medina"],

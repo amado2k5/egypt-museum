@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.92","hash":"4118e25de5266a03","status":"verified","terms":["British"],"hint":["too economical"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n91"},
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.92","hash":"57e15dfa891300e7","status":"verified","terms":["Ptah","Memphis"],"hint":["great Temple of Ptah","one of two"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n91"},
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.92","hash":"6ef6cf7c2defbb65","status":"verified","terms":["Nile"],"hint":["face downward","drowned once a year"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n91"},
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.92","hash":"fdec5f7eeebe3ece","status":"verified","missing":["Britain"],"hint":["belongs to the British nation","colossus"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n91"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.364","hash":"2630de93aec22175","status":"verified","terms":["Caviglia","Sloane","1820"],"hint":["Caviglia and Sloane","1820"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n363"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.364","hash":"e5d68941317b4d95","status":"verified","missing":["1914"],"hint":["mud-hut","platform"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n363"},
+{"s":"source/kenrick-ancient-egypt-under-the-pharaohs-1885","loc":"p.117","hash":"4e4246b1b8284498","status":"verified","missing":["43","13"],"hint":["crystalline limestone","girdle"],"offset":0,"leaf":"https://archive.org/details/ancientegyptunde00kenr/page/n116"}
+]}

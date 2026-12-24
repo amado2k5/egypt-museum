@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.113","hash":"453ec8bd2d2e668f","status":"verified","terms":["Greek"],"missing":["Persia"],"hint":["relied for support chiefly upon Greek"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n112"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.113","hash":"8d65f171db0810b8","status":"verified","terms":["Mendes"],"missing":["Delta"],"hint":["This dynasty came from Mendes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n112"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.518","hash":"e416dda010359cdc","status":"verified","missing":["Hakor","Karnak"],"hint":["by King Achoris and his successor Psamuthis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n517"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.112","hash":"64a3949f4e0ec13f","status":"verified","terms":["Rhodes","Persian"],"hint":["500,000 bushels of wheat","seized by Conon"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n111"},
+{"s":"source/kenrick-ancient-egypt-under-the-pharaohs-1850","loc":"v.2 p.511","hash":"286e8ec2f9379be9","status":"verified","missing":["Hakor","Salamis","Cyprus"],"hint":["sent him fifty triremes"],"offset":0,"leaf":"https://archive.org/details/ancientegyptunde02kenruoft/page/n510"},
+{"s":"source/kenrick-ancient-egypt-under-the-pharaohs-1850","loc":"v.2 p.511","hash":"6790e3bbaf615338","status":"verified","terms":["Nepherites","Amyrtaeus"],"hint":["put Tamos and his children to death","we cannot tell whether"],"offset":0,"leaf":"https://archive.org/details/ancientegyptunde02kenruoft/page/n510"},
+{"s":"source/kenrick-ancient-egypt-under-the-pharaohs-1850","loc":"v.2 p.513","hash":"3940ce765a25cbf7","status":"verified","terms":["Persia"],"missing":["12,000","20,000","Greeks"],"hint":["large body of Greek mercenaries"],"offset":0,"leaf":"https://archive.org/details/ancientegyptunde02kenruoft/page/n512"},
+{"s":"source/wikidata","loc":"Q511257","hash":"453ec8bd2d2e668f","status":"unverifiable-by-index"}
+]}

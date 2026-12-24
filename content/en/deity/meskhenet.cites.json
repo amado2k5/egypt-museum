@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/boylan-thoth-the-hermes-of-egypt-1922","loc":"p.99","hash":"1e698e0867df88da","status":"verified","hint":["stone or brick"],"offset":0,"leaf":"https://archive.org/details/thoththehermes00boyluoft/page/n98"},
+{"s":"source/boylan-thoth-the-hermes-of-egypt-1922","loc":"p.99","hash":"63bbf13851a0689e","status":"verified","terms":["Thoth"],"hint":["determines at a man's birth"],"offset":0,"leaf":"https://archive.org/details/thoththehermes00boyluoft/page/n98"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.226","hash":"0da4929305f189be","status":"verified","terms":["Ani"],"hint":["On the left of the Balance","goddess of nursing"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n225"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.393","hash":"1e698e0867df88da","status":"verified","hint":["the goddess of birth, presides"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n392"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.393","hash":"e7faaf39cbf0df8c","status":"verified","terms":["Hatshepsut"],"hint":["birth of the great queen"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n392"},
+{"s":"source/petrie-egyptian-tales-translated-from-the-papyri-first-series-ivth","loc":"","hash":"dd3c707606966c3f","status":"verified","missing":["Meskhenet"],"hint":["This is a king who shall reign over all the land"],"leaf":"https://www.gutenberg.org/ebooks/7386"},
+{"s":"source/spence-myths-and-legends-1910","loc":"p.279","hash":"9cf00677589c4f5e","status":"verified","hint":["Meskhent","dancing-girls"],"offset":0,"leaf":"https://archive.org/details/mythslegendsanci00spen/page/n278"}
+]}

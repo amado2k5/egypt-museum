@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.699","hash":"513ec32683d9d85f","status":"verified","terms":["Thutmose"],"missing":["Hatshepsut","Dedun","Nubia"],"hint":["massive fortifications","girdle-walls"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n698"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.699","hash":"d9005245affeaccc","status":"verified","hint":["S. limit of Egypt"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n698"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.700","hash":"513ec32683d9d85f","status":"verified","terms":["Thutmose","Hatshepsut"],"missing":["Dedun","Nubia"],"hint":["Nubian deity","Hatshepsut"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n699"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.700","hash":"76696a47cdcd2e21","status":"verified","terms":["Marks","26"],"missing":["1914"],"hint":["flood-marks","26 ft"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n699"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.278","hash":"6aadbc8fe9fe24b6","status":"verified","hint":["burnt their harvests","second proclamation"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n277"},
+{"s":"source/jones-ancient-egypt-from-the-records-microform-1923","loc":"p.108","hash":"ffb88bf538f5deb5","status":"verified","hint":["Southern boundary","Iken"],"offset":0,"leaf":"https://archive.org/details/MN40051ucmf_2/page/n107"},
+{"s":"source/wikidata","loc":"Q1485667","hash":"2d35e98a2396a4b8","status":"unverifiable-by-index"}
+]}

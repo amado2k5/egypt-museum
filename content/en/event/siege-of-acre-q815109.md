@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Cairo followed this siege through letters, and the letters did not tell the truth. On 11 April 1799 couriers on camels brought the news that the French had broken a part of the wall of Acre and would have the town in twenty-four hours. {cite:ajaib-athar-jabarti v.3 p.94 "اربعة وعشرين ساعة"} In May [Bonaparte](/person/napoleon/) wrote to the council in Cairo that he had destroyed the town and left no stone upon another. {cite:ajaib-athar-jabarti v.3 p.108 "حجر على حجر"} In fact he had failed. To his own officers in Cairo he gave the reasons: the English had come to help the town, his big guns had been taken at sea, and the plague killed fifty or sixty soldiers a day. [Al-Jabarti](/person/abd-al-rahman-al-jabarti/) put both letters on the same page. {cite:ajaib-athar-jabarti v.3 p.108 "ولما عجز الفرنساويه|الطاعون"}
+
+The town belonged to the Ottoman governor [Ahmad Pasha](/person/jazzar-pasha/), called al-Jazzar, "the butcher". {cite:ajaib-athar-jabarti v.3 p.112 "لكثرة قتله الانفس"} On the way to Acre the French had taken Jaffa. Their own notice, put up in the markets of Cairo, said that about four thousand people were killed there, because they had not accepted the terms. {cite:ajaib-athar-jabarti v.3 p.112 "نحو اربعة الاف"} The army went back to Egypt through the desert, and its way was marked by the bodies of its soldiers. {cite:russell-history-of-ancient-and-modern-egypt-1852 p.271 "dead bodies of his soldiers"} In July it fought [at Abu Qir](/event/first-battle-of-abukir/). {cite:ajaib-athar-jabarti v.3 p.118 "قلعة ابو قير"}

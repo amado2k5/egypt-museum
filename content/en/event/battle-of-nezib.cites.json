@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.127","hash":"0da25d618b3d8db4","status":"verified","terms":["1839"],"missing":["24"],"hint":["June 24th"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n126"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.127","hash":"b1ecf94e6b4ce048","status":"verified","terms":["Ibrahim","Pasha"],"missing":["Euphrates"],"hint":["decisively defeated"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n126"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.128","hash":"0da25d618b3d8db4","status":"verified","terms":["1839"],"missing":["24"],"hint":["high admiral","entire Turkish fleet"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n127"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.128","hash":"975e019522ed33cb","status":"verified","missing":["Ottoman"],"hint":["entire Turkish fleet"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n127"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.72","hash":"744b7f5b223e7973","status":"verified","terms":["Britain","Syria"],"missing":["Europe","1841"],"hint":["allied themselves with the Ottoman"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.73","hash":"744b7f5b223e7973","status":"verified","terms":["Britain","1841","Syria"],"missing":["Europe"],"hint":["stripped"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

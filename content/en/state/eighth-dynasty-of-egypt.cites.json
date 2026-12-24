@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"89a8c19ffb4999bc","status":"verified","missing":["Eighth"],"hint":["hopeless decay of the Memphite kingship"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"cb65c741a8bb0ab1","status":"verified","terms":["Neferkauhor"],"missing":["Shemay","22"],"hint":["Several decrees of King Neferkauhor","twenty-two nomes"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"d1bba9e1fede3f2c","status":"verified","hint":["Vizier gets his own son attached to him"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.264","hash":"19bb6a6db7255a92","status":"verified","terms":["Osiris"],"hint":["held and bound prisoners of King Osiris"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n263"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.313","hash":"9d605e6879f0614f","status":"verified","hint":["followed by 106 years"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n312"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.314","hash":"e51d6e6fb5f08003","status":"verified","terms":["Manetho","19","27","Abydos"],"missing":["Copies"],"hint":["all belong to kings of the"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n313"},
+{"s":"source/wikidata","loc":"Q1400616","hash":"9d605e6879f0614f","status":"unverifiable-by-index"}
+]}

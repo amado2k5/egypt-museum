@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"140907","hash":"30614cdb7b145cef","status":"unverifiable-by-index"},
+{"s":"source/blanchard-handbook-of-egyptian-gods-and-mummy-amulets-1909","loc":"p.15","hash":"58f6aebc7216d587","status":"verified","terms":["Maahes"],"hint":["attributes which readily enable us"],"offset":0,"leaf":"https://archive.org/details/HandbookOfEgyptianGodsAndMummyAmulets/page/n14"},
+{"s":"source/blanchard-handbook-of-egyptian-gods-and-mummy-amulets-1909","loc":"p.15","hash":"79c37b5bb875bfc3","status":"verified","terms":["Shu"],"hint":["called the fascinator lion"],"offset":0,"leaf":"https://archive.org/details/HandbookOfEgyptianGodsAndMummyAmulets/page/n14"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.474","hash":"049d2343c77c3b93","status":"verified","terms":["Leontopolis","Delta"],"hint":["great strength and courage","the city of Leontopolis"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n473"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.474","hash":"d5360a5f350b7ce2","status":"verified","hint":["a calf was introduced","sang songs to him"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n473"}
+]}

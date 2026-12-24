@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.309","hash":"661b1e817416fb84","status":"verified","hint":["undefined and unlimited number","millions of years"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n308"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.309","hash":"e01333b17cf2f43a","status":"verified","hint":["the head of a serpent, and"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n308"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.313","hash":"eb4efe506afd4463","status":"verified","terms":["Amun"],"missing":["Nun","Naunet","Kek","Keket","Amunet"],"hint":["others giving Amen and Ament"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n312"},
+{"s":"source/met-open-access","loc":"551329","hash":"ff48a42ceedb5352","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"554624","hash":"30446bd47742deec","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"555806","hash":"30446bd47742deec","status":"unverifiable-by-index"},
+{"s":"source/petrie-the-religion-of-ancient-egypt-1906","loc":"p.75","hash":"eb4efe506afd4463","status":"verified","terms":["Kek"],"missing":["Nun","Naunet","Keket","Amun","Amunet"],"hint":["Four pairs of elemental gods were worshipped"],"offset":0,"leaf":"https://archive.org/details/religionancient00petr/page/n74"}
+]}

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.156","hash":"bcd2a5357c128f5c","status":"verified","missing":["Heryshaf"],"hint":["ram-headed god of Heracleopolis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n155"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.428","hash":"ad2fd650f3487463","status":"verified","hint":["consecrated to Herishef"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n427"},
+{"s":"source/naville-the-old-egyptian-faith-1909","loc":"p.262","hash":"1cb431e4ef34edfe","status":"verified","terms":["Greeks","Arsaphes","Heracles"],"hint":["translated his name by Heracles"],"offset":0,"leaf":"https://archive.org/details/oldegyptianfaith00navi/page/n261"},
+{"s":"source/penn-museum","loc":"E635","hash":"9fb22dd813c8dd36","status":"unverifiable-by-index"},
+{"s":"source/petrie-religious-life-in-ancient-egypt-1924","loc":"p.76","hash":"d3f26a8669b84e2b","status":"verified","terms":["Herodotus"],"hint":["those of Hershefi"],"offset":0,"leaf":"https://archive.org/details/religiouslifeina00petr/page/n75"},
+{"s":"source/petrie-the-religion-of-ancient-egypt-1906","loc":"p.37","hash":"ad2fd650f3487463","status":"verified","hint":["at Herakleopolis identified with Hershefi"],"offset":0,"leaf":"https://archive.org/details/religionancient00petr/page/n36"}
+]}

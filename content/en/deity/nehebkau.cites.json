@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"140647","hash":"8040d1c0253e005c","status":"unverifiable-by-index"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.105","hash":"8e4aca505e85c396","status":"verified","terms":["Texts"],"hint":["Nehebkau"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n104"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.110","hash":"36fd122b5205dafc","status":"verified","missing":["Heracleopolis"],"hint":["form of a huge serpent"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n109"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.110","hash":"3ccfaba3c68d3d0d","status":"verified","hint":["celestial food made of light"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n109"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.110","hash":"4fc8754d6c65f757","status":"verified","hint":["provided for the dead meat and drink"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n109"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.110","hash":"7c2ca85bedf008dd","status":"verified","hint":["Forty-two Assessors"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n109"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.110","hash":"88f357ebf7046faa","status":"verified","missing":["Nehebkau"],"hint":["serpent with human legs and arms"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n109"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.110","hash":"a24f10f399bbf6c4","status":"verified","missing":["Wiedemann"],"hint":["very ancient goddess"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n109"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.495","hash":"4fc8754d6c65f757","status":"verified","hint":["personification of all evil"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n494"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.327","hash":"a24f10f399bbf6c4","status":"verified","missing":["Wallis","Budge"],"hint":["snake god figured with arms and legs"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n326"}
+]}

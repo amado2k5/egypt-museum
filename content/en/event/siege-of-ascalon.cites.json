@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.187","hash":"31700477f666802e","status":"verified","hint":["فثقلت على الأجناد","ضعف"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n186"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.197","hash":"2a0b6163d6934937","status":"verified","terms":["1153","Abbas","Cairo"],"hint":["'Abbas"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n196"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.197","hash":"31f36767a004a43b","status":"verified","hint":["summer of 1153"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n196"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.197","hash":"61bfd211d59ffddd","status":"verified","terms":["Twice"],"hint":["renewed twice a year"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n196"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.197","hash":"d40fdfc5ca280e9d","status":"verified","terms":["Ascalon","Cairo","Palestine"],"missing":["Fatimid"],"hint":["last hold of the Fatimids on Palestine"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n196"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.40 p.43","hash":"7a1788b7b8f12246","status":"verified","missing":["Aleppo","Damascus"],"hint":["عسقلان","نور الدّين"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.40 p.44","hash":"7a1788b7b8f12246","status":"verified","missing":["Aleppo","Damascus"],"hint":["واختلافهم"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/wafayat-ayan","loc":"v.1 p.178","hash":"6ae429058753becc","status":"verified","missing":["Saladin","35","Muslim"],"hint":["خمس وثلاثون سنة"],"offset":0,"leaf":"https://archive.org/details/7_20211208_20211208/page/n177"}
+]}

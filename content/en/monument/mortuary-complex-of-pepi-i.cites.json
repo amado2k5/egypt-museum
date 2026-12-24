@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.364","hash":"bbe2f23cd6371495","status":"verified","terms":["Greeks","Memphis"],"hint":["Memphis","whole city"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n363"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.364","hash":"de66222d67f36bc9","status":"verified","missing":["Pepi"],"hint":["Men-nefru","The beauty of King","remains"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n363"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.390","hash":"17637d9973f40e31","status":"verified","missing":["1914","Pepi"],"hint":["dilapidated","Phiops I"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n389"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the","loc":"","hash":"249d65bf32cf1750","status":"verified","hint":["1880","five pyramids"],"leaf":"https://www.gutenberg.org/ebooks/75684"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.89","hash":"30cce007c94e80d1","status":"verified","terms":["Mariette"],"missing":["Auguste"],"hint":["Mariette","dumb"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n88"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.89","hash":"a1b1e72c1ab01d3d","status":"verified","hint":["earliest large body","ancient East"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n88"},
+{"s":"source/petrie-personal-religion-in-egypt-before-christianity-1912","loc":"p.147","hash":"6ef696e5eb3540f4","status":"verified","hint":["Pepy I","punning"],"offset":0,"leaf":"https://archive.org/details/personalreligion0000petr/page/n146"}
+]}

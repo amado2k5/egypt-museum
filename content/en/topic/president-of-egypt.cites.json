@@ -1,0 +1,16 @@
+{"v":1,"cites":[
+{"s":"source/crs-r43183-egypt-in-crisis-2013","loc":"p.13","hash":"9744f51ecb68d541","status":"verified","terms":["Adly","Mansour"],"hint":["Mansour"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20130912_R43183_50a6b56be773e98752087d486bbd52de1d565a40.pdf"},
+{"s":"source/crs-r43183-egypt-in-crisis-2013","loc":"p.14","hash":"ac9cdd01d06b4ee0","status":"verified","terms":["2012","Mohamed","Morsi"],"hint":["first competitive presidential election"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20130912_R43183_50a6b56be773e98752087d486bbd52de1d565a40.pdf"},
+{"s":"source/crs-rl33003-egypt-2006-02-08","loc":"p.10","hash":"2c2fa82feed4bf53","status":"verified","terms":["2005"],"hint":["multi-candidate"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20060208_RL33003_33c1b242001438c69634c17c886ce7c82885c45c.pdf"},
+{"s":"source/crs-rl33003-egypt-2011-03-29","loc":"p.4","hash":"9ebac12b1e8ead1e","status":"verified","terms":["Mubarak"],"missing":["2011"],"hint":["February 11"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20110329_RL33003_e295df3fa5fa4ac8d189c88f1b660331bd7bd1b6.pdf"},
+{"s":"source/crs-rl33003-egypt-2025-06-12","loc":"p.6","hash":"83c01997491310c8","status":"verified","hint":["produced four Presidents"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2025-06-12_RL33003_edab0e9017cf9010d37cd9d0f30f74538ada72b1.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"3cffa2ceb95563b2","status":"verified","terms":["18","1953","Muhammad","Ali"],"hint":["declared a republic","Muhammad Ali's dynasty"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"55cff128aa08c6ec","status":"verified","terms":["Mohamed","Naguib"],"missing":["General"],"hint":["first president"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.128","hash":"8cf9efe066b7ecda","status":"verified","terms":["Sadat","1981"],"hint":["Sadat was assassinated"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.277","hash":"d94196473ffd2c38","status":"verified","hint":["single presidential candidate","plebiscite"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-2014-amended-2019","loc":"p.1","hash":"503032bafb31090e","status":"verified","terms":["2019"],"hint":["ست سنوات ميلادية"],"offset":0,"leaf":"https://manshurat.org/node/14675"},
+{"s":"source/egypt-constitution-2014-amended-2019","loc":"p.1","hash":"b4a9e374bf6b9595","status":"verified","hint":["أربعين سنة ميلادية","أبوين مصريين"],"offset":0,"leaf":"https://manshurat.org/node/14675"},
+{"s":"source/egypt-constitution-2014-amended-2019","loc":"p.1","hash":"b68f22062e96c144","status":"verified","terms":["2018"],"hint":["يجوز إعادة انتخابه لمرة تالية"],"offset":0,"leaf":"https://manshurat.org/node/14675"},
+{"s":"source/wikidata","loc":"Q307871","hash":"a2e1b5455ecbd192","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q39524","hash":"cc3f8a225b338799","status":"unverifiable-by-index"}
+]}

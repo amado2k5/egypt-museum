@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/egypt-constitution-2014","loc":"p.57","hash":"024af921a038f83d","status":"verified","hint":["جريمة"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/egypt-constitution-2014","loc":"p.57","hash":"b1d91cb350150e38","status":"verified","missing":["Saladin"],"hint":["نسر"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.16","hash":"22b7c05a4d31e612","status":"verified","terms":["Saladin"],"missing":["13"],"hint":["Eagle on Citadel"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n15"},
+{"s":"source/lane-poole-the-art-of-the-saracens-in-egypt-1886","loc":"p.39","hash":"9787392b69e98e9f","status":"verified","terms":["Karakush","Black","Eagle"],"missing":["1886"],"hint":["Black Eagle"],"offset":0,"leaf":"https://archive.org/details/artofsaracensine00lane/page/n38"},
+{"s":"source/wikidata","loc":"Q106605","hash":"4e37de3bed65197a","status":"unverifiable-by-index"}
+]}

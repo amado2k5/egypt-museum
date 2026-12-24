@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.66","hash":"990668ec94bb3655","status":"verified","hint":["strong wall","warships, galleys"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n65"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.66","hash":"e343f631311d9b27","status":"verified","hint":["wild fowl"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n65"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.72","hash":"a4aa50c3b207959d","status":"verified","hint":["archery","swords and spears"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n71"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.72","hash":"a4b4434116288208","status":"verified","terms":["Ramesses"],"missing":["Medinet","Habu"],"hint":["one of the northern ships has capsized"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n71"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.72","hash":"bfab031ba4a59600","status":"verified","missing":["Men"],"hint":["swim ashore"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n71"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.73","hash":"6aabba2c67097dc9","status":"verified","hint":["hands severed"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n72"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.73","hash":"e343f631311d9b27","status":"verified","hint":["net was made ready"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n72"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.651","hash":"e6391b25a8e86362","status":"verified","terms":["Sea","Peoples","Syria"],"hint":["ox-carts","numerous fleet"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n650"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.652","hash":"a7e46481742466d4","status":"verified","missing":["Phoenicia"],"hint":["northern harbours on the coast"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n651"}
+]}
