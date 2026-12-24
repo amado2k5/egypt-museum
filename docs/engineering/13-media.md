@@ -872,9 +872,9 @@ The tool writes its counts, and every record that a rule left without pictures, 
 ### The numbers of 24 December 2026
 
 <!-- links:start -->
-8,598 pictures of Commons and 24,488 records with an image statement, a category or a Wikidata
-entity. 761 records get 1,633 picture links: 240 monuments, 263 places, 227 people, 25 events, 4 states, 2 works. 1,158 links
-come from the category, 411 from the image statement and 64 are plates. 144 second copies were not linked, 3,063 pictures were
+8,598 pictures of Commons and 24,486 records with an image statement, a category or a Wikidata
+entity. 763 records get 1,635 picture links: 240 monuments, 263 places, 229 people, 25 events, 4 states, 2 works. 1,158 links
+come from the category, 413 from the image statement and 64 are plates. 144 second copies were not linked, 3,063 pictures were
 beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 77 links are
 refused by the list.
 <!-- links:end -->
