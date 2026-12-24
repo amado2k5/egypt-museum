@@ -8,6 +8,7 @@ const licences = {
   cc0: { label: 'CC0 1.0', copy: true },
   'cc-by': { label: 'CC BY', copy: true, attribution: true },
   odbl: { label: 'ODbL 1.0', copy: true, attribution: true, share_alike: true },
+  'cc-by-sa': { label: 'CC BY-SA', copy: true, attribution: true, share_alike: true },
   'link-only': { label: 'Link only', copy: false },
 };
 
@@ -81,4 +82,12 @@ test('with open sources only, the line says CC0 and nothing more', () => {
   const s = store([SOURCES[0], { id: 'place/a', kind: 'village', src: src('source/open-list') }]);
   assert.equal(dataTermsLine(s), 'Data: CC0.');
   assert.deepEqual(dataFiles(s).map((f) => [f.name, f.licence]), [['place.jsonl.gz', 'CC0 1.0'], ['source.jsonl.gz', 'CC0 1.0']]);
+});
+
+test('a data source under a share-alike licence other than the ODbL stops the build', () => {
+  const s = store([...SOURCES,
+    { id: 'source/share-list', kind: 'dataset', lic: 'cc-by-sa' },
+    { id: 'place/f', kind: 'village', src: src('source/share-list') },
+  ]);
+  assert.throws(() => termsOf(s, s.byId.get('place/f')!), /share-alike licence/);
 });

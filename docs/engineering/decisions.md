@@ -293,3 +293,44 @@ the museum keep `swap` (`03-design-system.md`). Why: the place of each sign in a
 only. With a system font the signs of some groups overlap and the signs of a right-to-left line are not turned, so
 a moment with no signs is better than a moment with wrong ones (`05-hieroglyphs.md`, section 7.6). This records what
 the hieroglyph set (pull request 16) built.
+
+The numbers D59 to D64 belong to the set of search and the atlas (`11-search.md`, `07-maps.md` section 8).
+
+**D65 · Three kinds of place are told neutrally by a rule, not by hand.** A settlement in Sinai that Wikidata
+records as Israeli is a former settlement, with one fixed sentence. A place that is known from the Bible is a "place
+named in scripture": the page says that the point is the position that the source gives, and states no
+identification as a fact. A name that Pleiades writes with a question mark carries a note of that doubt. Where
+Wikidata does not say what a settlement was (Ofira, Sadot), the museum leaves it out and does not guess. Why: the
+editorial frame of the brief asks for labelled perspectives and no verdict, and the first version showed these
+places as plain settlements of Egypt today (`08-places.md`, section 8). Reversible: the rules are a few lines of
+`tools/ingest/places.ts` and the entries of `schema/place-notes.json`.
+
+**D66 · Markaz Esna and Markaz Armant belong to the Luxor Governorate.** The administrative list that the museum
+uses has both under Qena. Wikidata has both in the Luxor Governorate, which it dates from 2009. The museum follows
+Wikidata here, by a hand rule with a note on each page. Why: the list is older than the governorate, and a visitor
+from Esna looks under Luxor. The founder may know a newer official list; the rule is two entries of
+`schema/place-notes.json`.
+
+**D67 · Two entries are one place only on evidence of the name and of the distance; in doubt both stay.** The
+rules are in `08-places.md`, section 3. The like-name rules (the same consonants in a Latin spelling, the same
+Arabic name but for the article, one letter of difference) hold only at short range: 300 m, 500 m, 1 km or 3 km by
+rule. Two entities of Wikidata are never joined. 135 pairs with the same name in one district, 500 m to 3 km
+apart, stay two records each. Why: a wrong join deletes a village from the museum, and a visitor cannot see that;
+a double page is a smaller harm, and a later source (the census gazetteers) can settle it.
+
+**D68 · Where the point and the statement of Wikidata name two governorates, the statement stands within 10 km and
+the point beyond.** A rough point or a rough polygon edge explains a small gap; a wide gap is an error in the
+point or in the statement, and the record then keeps its point with the flag `rough-position`. Why: the district
+polygons put parts of Cairo in Qalyubia and the Valley of the Kings in the Qena desert.
+
+**D69 · The source of a computed relation and of a point is named.** A `located_in` that the museum computed from a
+point with the district polygons cites geoBoundaries, with `by: "position"`. The index of the source of a point is
+`x.gs` where it is not the first source; the index of the source of a description that is the source's own text is
+`x.ds`, and the page credits that source under its licence. Why: the brief asks that every fact cites its source,
+and the first version cited the administrative list for a district that the museum had computed.
+
+**D70 · The data files have a rule for one share-alike licence, the ODbL; another one stops the build.** The
+descriptions and summaries of the records that islam.museum keeps are its text, under CC BY-SA 4.0; the data index
+says so and counts those records in each file (`im_text`). Why: the first version would have filed a record from a
+CC BY-SA dataset under "credit only", without a word.
+

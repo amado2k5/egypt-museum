@@ -29,6 +29,39 @@ export function arCore(name: string): string {
   return (cut || f).replace(/ /g, '');
 }
 
+const noArticleWord = (w: string) => (w.startsWith('ال') && w.length >= 5 ? w.slice(2) : w);
+
+/**
+ * A looser key than `arCore`: without the article of each word. "الشلاتين" and "شلاتين" give the same key.
+ * A name that the administrative list writes without spaces keeps the articles inside it, so compare with
+ * `arCore` as well.
+ */
+export function arLoose(name: string): string {
+  const f = fold(name);
+  const cut = f.replace(UNIT_WORD, '').replace(/^مدينه(?=[\u0621-\u064a]{3})/, '') || f;
+  return cut.split(' ').map(noArticleWord).join('');
+}
+
+// Words that begin with the letter waw and are not "and" with a name after it.
+const NOT_AND = /^و(?:ادي|احه|احات|سط|قف|ابور|رثه)(?:\s|$)/;
+
+/**
+ * The names that the name of a unit holds. The administrative list joins names: "مدينة ميت غمر و تشمل دقادوس"
+ * (the city of Mit Ghamr, which includes Daqadus), "طناش ونزلة الزمر" (Tannash and Nazlat al-Zumur), "X وحصتها"
+ * (X and its share). The whole name comes first, then the name of the first place.
+ */
+export function unitNameParts(ar: string): string[] {
+  const f = fold(ar);
+  const out = [f];
+  const add = (t: string) => { const x = t.trim(); if (x.length >= 3 && !out.includes(x)) out.push(x); };
+  const whole = f.replace(/\s+و\s*(?:تشمل|يشمل)\s.*$/, '').replace(/\s+و\s*حصتها$/, '').replace(/\s+و\s*توابعها$/, '');
+  add(whole);
+  // "X وY Z": the first of two names, when the second has two words or more.
+  const m = /^(.{3,}?)\s+(و\s?\S+\s+\S.*)$/.exec(whole);
+  if (m && !NOT_AND.test(m[2]!)) add(m[1]!);
+  return out;
+}
+
 /** The word for the kind of district at the start of its Arabic name. */
 export function districtType(arName: string): 'markaz' | 'qism' | 'new-city' | 'outside' | 'other' {
   const f = fold(arName);
@@ -47,6 +80,25 @@ export function latKey(name: string): string {
   const words = bare(name).replace(/[‘’ʻʿʾ'`]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
   while (words.length > 1 && ARTICLE.test(words[0]!)) words.shift();
   return words.join('');
+}
+
+/**
+ * The consonants of a Latin spelling, to compare two spellings of one Arabic name that differ in their vowels:
+ * "Kafr Gharin" and "Kafr Gharein", "Qalhanah" and "Qalhana", "Kafr ash Shaykh" and "Kafr El-Sheikh".
+ */
+export function latSkeleton(name: string): string {
+  const words = bare(name).replace(/[‘’ʻʿʾ'`´]/g, '').split(/[^a-z0-9]+/).filter((w) => w && !ARTICLE.test(w) && !/^(?:il|ed|en|er|es|esh|et|ez)$/.test(w));
+  return words.map((w) => {
+    let s = w.replace(/^(?:el|al)(?=[a-z]{3})/, '');
+    s = s.replace(/kh/g, 'x').replace(/sh|ch/g, 'c').replace(/gh/g, 'g').replace(/dh/g, 'd').replace(/th/g, 't').replace(/ou/g, 'u');
+    s = s.replace(/[qk]/g, 'k').replace(/[jg]/g, 'g').replace(/h$/, '').replace(/(?<=.)[aeiouy]/g, '').replace(/^[aeiou]/, '');
+    return s.replace(/(.)\1+/g, '$1');
+  }).join('');
+}
+
+/** The name in the title of an article, without the words that tell two articles apart: "Mansoura, Egypt", "Abu Simbel (village)". */
+export function titleName(title: string): string {
+  return title.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*,.*$/, '').replace(/_/g, ' ').trim();
 }
 
 /** The words of a Latin name, with an article joined to the word after it: "Kafr", "ash Shaykh". */
@@ -125,7 +177,9 @@ export function tidyOad(name: string): string {
   const words = name.replace(/\s+/g, ' ').trim().split(' ');
   const out: string[] = [];
   for (const w of words) {
-    const fixed = w.replace(/([a-z])([A-Z])/g, (_m, a: string, b: string) => a + b.toLowerCase());
+    // "KhalidIbn" and "MIt": a capital inside a word, after a small letter or after the first capital.
+    const fixed = w.replace(/([a-z])([A-Z])/g, (_m, a: string, b: string) => a + b.toLowerCase())
+      .replace(/^([A-Z])([A-Z])(?=[a-z])/, (_m, a: string, b: string) => a + b.toLowerCase());
     if (out.length && out[out.length - 1]!.toLowerCase() === fixed.toLowerCase()) continue;
     out.push(fixed);
   }
@@ -138,6 +192,9 @@ export function districtBase(ar: string): { core: string; n?: number } {
   const words = arWords(ar);
   if (['مركز', 'قسم', 'بندر'].includes(words[0] ?? '')) words.shift();
   let n: number | undefined;
+  // The list writes some names without spaces: "ثانمدينةنصر" is the second district of Madinat Nasr.
+  const glued = /^(اول|ثاني|ثان|ثالث|رابع)(?=مدين)/.exec(words[0] ?? '');
+  if (glued) { n = ORDINAL[glued[1]!]; words[0] = words[0]!.slice(glued[1]!.length); }
   const rest = words.filter((w) => { if (ORDINAL[w]) { n = ORDINAL[w]; return false; } return true; });
   return { core: arCore(rest.join(' ')), n };
 }

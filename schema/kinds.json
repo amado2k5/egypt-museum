@@ -920,6 +920,10 @@
     "settlement",
     "settlements"
    ],
+   "scripture-place": [
+    "place named in scripture",
+    "places named in scripture"
+   ],
    "site": [
     "site",
     "sites"

@@ -91,7 +91,9 @@ const AR_LETTERS = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.sp
 export function arabicSortKey(name: string): string {
   const plain = name.normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه')
     .replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ء/g, '').replace(/[^\u0621-\u064A0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-  return plain.replace(/^ال(?=.{2})/, '');
+  // A number before the name ("6 أكتوبر") does not file it: the first letter does. The article "ال" is joined
+  // to its word; "آل" (the family of) is a word of its own and stays.
+  return plain.replace(/^[0-9 ]+(?=[\u0621-\u064A])/, '').replace(/^ال(?=[^ ]{2})/, '');
 }
 
 /**

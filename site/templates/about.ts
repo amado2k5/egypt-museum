@@ -48,7 +48,8 @@ function fill(store: Store, text: string, file: string): string {
 /** The collections and datasets that records come from, with the licence of each and the number of records. */
 function sourcesTable(store: Store): string {
   const uses = new Map<string, number>();
-  for (const r of store.byId.values()) for (const s of r.src) uses.set(s.id, (uses.get(s.id) ?? 0) + 1);
+  // One record counts once for a source, also when it cites the source in several places.
+  for (const r of store.byId.values()) for (const id of new Set(r.src.map((s) => s.id))) uses.set(id, (uses.get(id) ?? 0) + 1);
   const rows = (store.byClass.get('source') ?? []).filter((s) => s.prov.by === 'ingest/base').sort(byName).map((s) => {
     const lic = licenceOf(store, s);
     const pub = s.facts?.find((f) => f.k === 'publisher')?.v ?? '';

@@ -119,7 +119,7 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     // What kind of point it is, said plainly: the centre of a unit, a rough position, or a point moved to a district.
     const kindOfPoint = r.flags?.includes('rough-position') ? t('rec.geo.rough') : r.geop === 'centroid' ? t('rec.geo.centroid') : '';
     row(t('rec.coords'), h`${text} <a class="ext" href="https://www.openstreetmap.org/?mlat=${la}&amp;mlon=${lo}#map=13/${la}/${lo}" rel="external" aria-label="${t('rec.openMap')}">OpenStreetMap</a>${
-      kindOfPoint ? h` <span class="derived">${kindOfPoint}</span>` : ''}`, mark());
+      kindOfPoint ? h` <span class="derived">${kindOfPoint}</span>` : ''}`, mark(typeof r.x?.gs === 'number' ? r.x.gs : undefined));
   }
   if (r.rk !== undefined && (r.cls === 'place' || r.cls === 'monument')) {
     const branch = r.rb === 'rosetta' || r.rb === 'damietta' ? `, ${t(`rec.river.${r.rb}`)}` : '';
@@ -237,6 +237,25 @@ function account(r: R, notes: Notes): Raw | '' {
 
 export type RecordPage = { html: string; groups: Group[] };
 
+/**
+ * Credit for text and data that keep their own terms. A description that is the text of a source (`x.ds` is the
+ * index of that source) is credited under the licence of the source. A record made from OpenStreetMap carries
+ * the credit that the ODbL asks for.
+ */
+function descCredit(store: Store, r: R): Raw | '' {
+  const lines: Raw[] = [];
+  const at = typeof r.x?.ds === 'number' ? r.x.ds : undefined;
+  const source = at !== undefined && r.desc && r.src[at] ? store.byId.get(r.src[at]!.id) : undefined;
+  if (source) {
+    const lic = licenceOf(store, source);
+    const name = h`<a href="${source.url}">${source.label}</a>`;
+    const licence = lic ? (lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : h`${lic.label}`) : h``;
+    if (lic) lines.push(h`<p class="credit">${raw(t('rec.desc.by', String(name), String(licence)))}</p>`);
+  }
+  if (r.src.some((x) => x.id === 'source/openstreetmap')) lines.push(h`<p class="credit">${t('rec.osm.credit')}</p>`);
+  return lines.length ? h`${lines}` : '';
+}
+
 export function recordPage(store: Store, r: R): RecordPage {
   const notes = new Notes();
   const cls = store.schema.classes[r.cls];
@@ -277,6 +296,7 @@ ${crumbs(trail)}
 ${namePlate(r)}
 ${when ? h`<p class="when">${when}</p>` : ''}
 ${desc ? h`<p class="lede">${desc}</p>` : ''}
+${descCredit(store, r)}
 </header>
 ${lead}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}

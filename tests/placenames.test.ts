@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { arCore, arKey, arPlain, countWords, districtBase, districtType, latKey, latinWords, namesAHamlet, Romaniser, Spacer, tidyOad } from '../tools/ingest/lib/placenames.ts';
+import { arCore, arKey, arLoose, arPlain, countWords, districtBase, districtType, latKey, latinWords, latSkeleton, namesAHamlet, Romaniser, Spacer, tidyOad, titleName, unitNameParts } from '../tools/ingest/lib/placenames.ts';
 
 test('arPlain removes the words that only tell two places apart', () => {
   assert.equal(arPlain('السالمية (دمياط)'), 'السالمية');
@@ -146,4 +146,42 @@ test('the spacer changes nothing when the result is not certain', () => {
   assert.equal(sp.space('شياخة الوليدية البحرية', 'Shiakhet El-Walideya El-Bahareya'), null);
   // The article stays with its word: not "طرةال" and "أسمنت".
   assert.notEqual(sp.space('طرةالحاج', 'Tora El-Haj'), 'طرةال حاج');
+});
+
+test('arLoose is the same with and without the article inside a name', () => {
+  // An article that is joined to a preposition ("بالمشط") is not taken off: such a pair is joined by its Latin spelling.
+  assert.notEqual(arLoose('بالمشط'), arLoose('بلمشط'));
+  assert.equal(arLoose('كفر الغرين'), arLoose('كفر غرين'));
+  assert.notEqual(arLoose('أرمنت'), arLoose('إسنا'));
+});
+
+test('unitNameParts gives the names inside the name of a unit', () => {
+  // "X and its dependencies": the village is X.
+  assert.ok(unitNameParts('ميت غمر وتوابعها').includes('ميت غمر'));
+  // A whole name is always one of the parts.
+  assert.ok(unitNameParts('كفر الشيخ').includes('كفر الشيخ'));
+});
+
+test('latSkeleton is the same for two spellings of one name, and differs for two names', () => {
+  assert.equal(latSkeleton('Kafr Gharīn'), latSkeleton('Kafr Gharein'));
+  assert.equal(latSkeleton('Bilmishţ'), latSkeleton('Bel-Masht'));
+  assert.equal(latSkeleton('Shalātīn'), latSkeleton('Shalateen'));
+  assert.equal(latSkeleton('‘Izbat al Qinn'), latSkeleton('Ezbet El Qunn'));
+  assert.notEqual(latSkeleton('Hermonthis'), latSkeleton('Armant'));
+  assert.notEqual(latSkeleton('Rosetta'), latSkeleton('Rashid'));
+  assert.notEqual(latSkeleton('Luxor'), latSkeleton('Al-Uqsur'));
+});
+
+test('titleName is the title of an article without the words that tell two articles apart', () => {
+  assert.equal(titleName('Armant, Egypt'), 'Armant');
+  assert.equal(titleName('Abu Simbel (village)'), 'Abu Simbel');
+  assert.equal(titleName('Sohag'), 'Sohag');
+});
+
+test('districtBase reads a number that is joined to the next word', () => {
+  assert.equal(districtBase('ثانمدينةنصر').n, 2);
+});
+
+test('tidyOad repairs "MIt"', () => {
+  assert.equal(tidyOad('MIt Ghamr'), 'Mit Ghamr');
 });

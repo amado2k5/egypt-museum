@@ -216,3 +216,46 @@ pages and the governorate lists are the way in. Hamlets that no source of the mu
 What a place belonged to in each period is recorded only for the nomes and the Pleiades periods. No fresh agent has
 reviewed this set yet.
 
+## Set 5, reviewed · What an independent review found in the places, and the fixes (24 December 2026)
+
+**What happened.** The pull request of the places was open and its checks were green. Before the merge, a fresh
+agent with no part in the work read the set against the founder's brief. Its verdict: do not go live as it is. The
+author checked a sample of every finding against the records; all were real. The pull request stayed open until
+they were fixed.
+
+**What was wrong, in the words of a visitor.**
+
+- A person from Sohag would not have found the city: it was inside the page of its district. So were about twenty
+  other cities.
+- About 675 villages had two pages, because the administrative list and the other sources spell a name in
+  different ways ("Bel-Masht", "Bilmisht").
+- The towns of Esna and Armant were under Qena. The list is older than the Luxor Governorate.
+- Settlements of the years of Israeli rule in Sinai were shown as settlements of Egypt today. Halayeb had no note.
+  A site in Israel and a site in Sudan lay in Egyptian districts. Two places of the Bible were stated as fact.
+- A page said "Attested 2600000 BCE to 2100". The town of Armant was labelled "Hermonthis", and a village in Qena
+  "Continent".
+- 11,666 relations and about 2,800 points cited a source that did not hold that fact. Pages with a description
+  from Pleiades did not credit it.
+
+**What was done.** The rules of the tool were changed, not the records by hand (`docs/engineering/08-places.md`,
+sections 3 to 8 and 11; decisions D65 to D70). A city is a district only when its own name or type says so. A
+village joins its unit also by the consonants of its Latin spelling, at short range. A place beyond a land border
+is never moved into a district. Former Israeli settlements in Sinai are former settlements; places of the Bible
+are "places named in scripture" with no verdict; Halayeb carries a note that names both sources. The label of a
+living town is its name of today. Each computed relation names the district polygons as its source, and each point
+names the source that gave it. The page of a place credits Pleiades and OpenStreetMap where their terms ask for it.
+
+**The numbers, read from the tool and the records on 24 December 2026.** 17,015 place records of the museum's own
+(14,121 with a name in Arabic, 16,838 with a point), and 251 monument records from Pleiades. By the reviewer's own
+measure the double pages went from about 675 to 135 pairs; 6 pairs lie within 500 m, and each of the 6 is an
+ancient site beside the town of today or a park beside its quarter. The other pairs are hamlets with a common name
+500 m to 3 km apart: the sources do not say whether they are one hamlet or two, and both stay.
+
+**Checks.** All 16 checks pass on a full build (45,896 pages). 435 tests: 434 pass, 1 is skipped (the live graph
+test). A second run of the tool writes the same files.
+
+**Not done, and known.** 2,894 place records have no name in Arabic and 177 have no point. 202 points are shared by
+two or more records, because GeoNames gives several hamlets one rounded point. Two entities of Wikidata for one
+quarter stay two pages. "What it belonged to in each period" is still recorded only for the nomes and the Pleiades
+periods. Lesson: `a-reviewer-with-no-stake-before-the-merge`.
+

@@ -23,6 +23,7 @@ export function dataSources(store: Store, r: R): R[] {
 /** The page of an exact licence. A name that is not here is shown without a link. */
 const EXACT_URL: Record<string, string> = {
   'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',
+  'CC BY 3.0 IGO': 'https://creativecommons.org/licenses/by/3.0/igo/',
   'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
   'ODbL 1.0': 'https://opendatacommons.org/licenses/odbl/1-0/',
 };
@@ -43,8 +44,12 @@ export function licenceName(store: Store, source: R): string {
 
 /** The terms that a record carries: share-alike (ODbL) before credit (CC BY and the like) before none (CC0). */
 export function termsOf(store: Store, r: R): Terms {
-  const lics = dataSources(store, r).map((s) => (s.lic ? store.schema.licences[s.lic] : undefined));
-  if (lics.some((l) => l?.share_alike)) return 'odbl';
+  const sources = dataSources(store, r);
+  const lics = sources.map((s) => (s.lic ? store.schema.licences[s.lic] : undefined));
+  if (sources.some((s) => s.lic === 'odbl')) return 'odbl';
+  // The data files have a rule for one share-alike licence, the ODbL. Another one must not pass as credit only.
+  const other = sources.find((s) => s.lic && s.lic !== 'odbl' && store.schema.licences[s.lic]?.share_alike);
+  if (other) throw new Error(`${r.id}: the data source ${other.id} is under a share-alike licence (${other.lic}) that the data files have no rule for`);
   if (lics.some((l) => l?.attribution)) return 'by';
   return 'cc0';
 }

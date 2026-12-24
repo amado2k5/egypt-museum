@@ -78,12 +78,13 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
     return {
       class: f.cls, file: `/data/${f.name}`, records: f.ids.size, bytes: gz.length,
       terms: f.terms === 'by' ? 'credit' : f.terms, licence: f.licence,
+      im_text: [...f.ids].filter((id) => { const r = store.byId.get(id); return r?.own === 'im' && Boolean(r.desc || r.x?.summary); }).length,
       credit: f.credit.map((c) => ({ source: c.source.id, name: c.source.label, licence: licenceName(store, c.source), page: c.source.page ?? '', records: c.records })),
     };
   });
   out.write('data/index.json', JSON.stringify({
     v: 2,
-    about: 'The work of the museum on a record is CC0 1.0. "terms" of a file is "cc0", "credit" or "odbl". A file with "credit" has records made from sources that ask for credit: credit the sources in "credit", each under its own licence. Records from OpenStreetMap are in files of their own under the ODbL 1.0. The summaries of the records kept by islam.museum (x.summary) are CC BY-SA 4.0.',
+    about: 'The work of the museum on a record is CC0 1.0. "terms" of a file is "cc0", "credit" or "odbl". A file with "credit" has records made from sources that ask for credit: credit the sources in "credit", each under its own licence. Records from OpenStreetMap are in files of their own under the ODbL 1.0. The descriptions and the summaries of the records kept by islam.museum (the fields desc and x.summary of a record with own = "im") are text of islam.museum, under CC BY-SA 4.0; "im_text" is the number of such records in a file. The description of a record with x.ds is the text of the source at that index of its src list, under the licence of that source.',
     files: data,
   }, null, 1) + '\n');
 

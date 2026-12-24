@@ -14,10 +14,10 @@ desc: The licence of the museum's own text, data and code, and the licence and c
 
 A record names every source that it is made from. Where a source is a dataset that asks for credit, the record keeps that duty: if you reuse it, credit that source. The page [Download the data](/about/data/) names the terms of each data file and the sources to credit.
 
-- The place records are made from Open Admin Data and GeoNames (CC BY 4.0), Pleiades (CC BY 3.0) and Wikidata (CC0). Open Admin Data names its own source: the administrative boundaries of Egypt published by the United Nations Office for the Coordination of Humanitarian Affairs (OCHA), under CC BY-IGO.
-- Places that only OpenStreetMap has are in a data file of their own, under the Open Database License (ODbL 1.0). © OpenStreetMap contributors. No other record takes anything from OpenStreetMap.
-- The course of the Nile and of the main canals, which the museum uses to measure the river kilometre of a place and to draw its maps, comes from OpenStreetMap, under the ODbL.
-- The summaries of records kept by islam.museum (the field `x.summary`) are text of islam.museum, under CC BY-SA 4.0.
+- The place records are made from Open Admin Data and GeoNames (CC BY 4.0), Pleiades (CC BY 3.0) and Wikidata (CC0). Where a place page shows a description that is the text of Pleiades, the page says so under the description. The museum finds the district of a point with the district polygons of geoBoundaries (CC BY 3.0 IGO), and the record names that source. Open Admin Data names its own source: the administrative boundaries of Egypt published by the United Nations Office for the Coordination of Humanitarian Affairs (OCHA), under CC BY-IGO.
+- Places that only OpenStreetMap has are in a data file of their own, under the Open Database License (ODbL 1.0). © OpenStreetMap contributors. No other record takes a name or a position from OpenStreetMap.
+- The course of the Nile and of the main canals, which the museum uses to measure the river kilometre of a place and to draw its maps, comes from OpenStreetMap, under the ODbL. The river kilometre of a record is a number that the museum computed from that line.
+- The descriptions and the summaries of records kept by islam.museum (the fields `desc` and `x.summary`) are text of islam.museum, under CC BY-SA 4.0.
 
 ## Pictures
 

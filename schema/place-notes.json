@@ -1,5 +1,5 @@
 {
-  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join. 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide.",
+  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join. 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. 'districts' can move a district to another governorate ('gov') with a note. 'entities' are rules for one Wikidata entity: 'skip' leaves it out, 'noDesc' does not use its description, 'dropNames' does not use the names listed, 'noPoint' does not use its point, 'kind' and 'desc' replace the values that the rules give. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide.",
   "units": {
     "EG350508": {
       "what": "Tiran Island (Geziret Tiran in the administrative list)",
@@ -17,6 +17,66 @@
       "desc": "Island in the Red Sea, east of Tiran Island.",
       "note": "Two sources of the museum do not agree on the country of this island. The administrative list of Egypt that the museum uses names it as a unit of Sharm El Sheikh. Wikidata describes it as an island in Saudi Arabia. The museum gives no verdict.",
       "noteSource": {"id": "source/wikidata", "loc": "Q2000838", "url": "https://www.wikidata.org/wiki/Q2000838", "at": "2026-12-24"}
+    },
+    "EG310701": {
+      "what": "Halayeb (the city of the administrative list)",
+      "note": "Two sources of the museum do not say the same about this town. The administrative list of Egypt that the museum uses names it as a city of the Red Sea Governorate. Wikidata names Egypt as its country, and it also records that Sudan claims the territory. The museum gives no verdict.",
+      "noteSource": {"id": "source/wikidata", "loc": "Q2577574", "url": "https://www.wikidata.org/wiki/Q2577574", "at": "2026-12-24"}
+    },
+    "EG280701": {
+      "what": "Abu Simbel, the town beside the temples (Madinat Abu Simbel al-Siyahiya in the administrative list). The point of the list is about 150 km from the town; the point of Wikidata is at the town.",
+      "same": "wikidata:Q6655437"
+    }
+  },
+  "districts": {
+    "EG2704": {
+      "what": "Markaz Armant. The administrative list has it in Qena (EG27). Wikidata has the markaz (Q23955163) in Luxor Governorate (Q30797), which it dates from 2009.",
+      "gov": "EG29",
+      "note": "The administrative list that the museum uses is older than the Luxor Governorate and names this district under Qena. Wikidata records the district as a part of the Luxor Governorate, which it dates from 2009. The museum follows the newer record.",
+      "noteSource": {"id": "source/wikidata", "loc": "Q23955163", "url": "https://www.wikidata.org/wiki/Q23955163", "at": "2026-12-23"}
+    },
+    "EG2705": {
+      "what": "Markaz Esna. The administrative list has it in Qena (EG27). Wikidata has the markaz (Q22928852) in Luxor Governorate (Q30797), which it dates from 2009.",
+      "gov": "EG29",
+      "note": "The administrative list that the museum uses is older than the Luxor Governorate and names this district under Qena. Wikidata records the district as a part of the Luxor Governorate, which it dates from 2009. The museum follows the newer record.",
+      "noteSource": {"id": "source/wikidata", "loc": "Q22928852", "url": "https://www.wikidata.org/wiki/Q22928852", "at": "2026-12-23"}
+    }
+  },
+  "entities": {
+    "Q3392": {
+      "what": "The Nile. The first point of Wikidata is at Khartoum, where the river begins. The record has no point: the river is the line of the map.",
+      "noPoint": true,
+      "inEgypt": true
+    },
+    "Q2909975": {
+      "what": "Ofira, the Israeli settlement of 1969 to 1982 at Sharm El Sheikh. Wikidata (read 24 Dec 2026) records it only as a settlement of Egypt founded in 1969. No source record of the museum says what it was, so the museum does not show it as a settlement of today.",
+      "skip": "the source does not say that the settlement is no more"
+    },
+    "Q2899889": {
+      "what": "Sadot, an Israeli settlement in north Sinai. Wikidata (read 24 Dec 2026) records it only as a settlement of Egypt founded in 1971. No source record of the museum says what it was, so the museum does not show it as a settlement of today.",
+      "skip": "the source does not say that the settlement is no more"
+    },
+    "Q8073157": {
+      "what": "Zoan, the name of Tanis in the Hebrew Bible. Wikidata gives it a point in Brazil. The city has its own record (Tanis).",
+      "skip": "a wrong point; the same city is another record"
+    },
+    "Q4497166": {
+      "what": "Helwan (the district of Cairo). The description of Wikidata is of another thing, an observatory.",
+      "noDesc": true,
+      "dropNames": ["Helwan Observatory"]
+    },
+    "Q4887910": {
+      "what": "Bani Mar (Beni Mur), Asyut. The label and the description of Wikidata are of another village; the titles of its articles are right.",
+      "noDesc": true,
+      "dropNames": ["العوكلية", "البلينا سوهاج", "Elawaklia"]
+    },
+    "Q4518971": {
+      "what": "Wardeyan, a quarter of Alexandria. The label of Wikidata is the name of the city; the titles of its articles are right.",
+      "dropNames": ["الإسكندرية", "Alexandria"]
+    },
+    "Q12191100": {
+      "what": "Al Qarah, Qena. The English label of Wikidata is a translation of the word (\"continent\"); the title of its article is right.",
+      "dropNames": ["Continent (qena)"]
     }
   }
 }
