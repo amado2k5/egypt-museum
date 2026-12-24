@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Qalyub, about ten miles north of [Cairo](/place/cairo/), was once known for its gardens, among the richest spots in Egypt. {cite:abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895 p.55 "ten miles to the north|gardens which adorned"} The caliph [al-Amir](/person/al-amir-bi-ahkam-allah/) had rose gardens here in the 12th century. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.190 "rosaries at Kalyub"} After taking the city of Misr, the Arab army ordered its prefect, George, to have a bridge built over the canal at Qalyub. {cite:butler-the-arab-conquest-of-egypt-1902 p.278 "George was ordered|bridge built"} John of Nikiou wrote that people then "began to help the Muslims". {cite:butler-the-arab-conquest-of-egypt-1902 p.278 "began to help the Muslims"} The historian Alfred Butler thought that they were forced to. {cite:butler-the-arab-conquest-of-egypt-1902 p.278 "forced, not voluntary"} Under the Mamluks, Qalyub gave its name to one of the six provinces of Lower Egypt. {cite:khitat-maqrizi v.5 p.12 "six provinces|province of Qalyub"} In 1914 two branch railways began here, and travellers on the way to Cairo got their first sight of the pyramids. {cite:baedeker-egypt-and-the-sudan-1914 p.236 "Kalyub|loom in the distance"}

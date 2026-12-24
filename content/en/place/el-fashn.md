@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+El Fashn is a town of [Beni Suef Governorate](/place/beni-suef-governorate/) where, in the 1870s, factory chimneys stood beside minarets. {cite:stuart-nile-gleanings-concerning-the-ethnolgy-history-and-art-of-1879 p.78 "tall chimneys|minarets"} They belonged to a large sugar factory of the khedive. {cite:stuart-nile-gleanings-concerning-the-ethnolgy-history-and-art-of-1879 p.78 "sugar factory belonging"} A traveller who sailed past thought that Manchester had been moved into the Arabian Nights. {cite:stuart-nile-gleanings-concerning-the-ethnolgy-history-and-art-of-1879 p.78 "Manchester"} In 1914 El Fashn was the capital of a district and a railway junction. {cite:baedeker-egypt-and-the-sudan-1914 p.445 "Feshn|junction"} A little to the south-east lie the ruins of a much older town, [El Hiba](/place/el-hiba/). {cite:baedeker-egypt-and-the-sudan-1914 p.445 "El-Hibeh"} Its thick walls are of the 21st Dynasty, and we know this from the bricks. {cite:baedeker-egypt-and-the-sudan-1914 p.445 "21st Dyn|bricks stamped"} Many carry the stamped names of the high priest [Menkheperre](/person/menkheperre/) and Princess Isetemkheb, his wife. {cite:baedeker-egypt-and-the-sudan-1914 p.445 "bricks stamped|her husband"}

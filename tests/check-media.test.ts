@@ -43,6 +43,19 @@ test('every file of a picture that may be shown must be in the pack index', () =
   assert.deepEqual(got, ['media/met-1: the file met/1-veil.avif is not in the pack index']);
 });
 
+test('a model, a film and a sound need their own file in the pack index, and a picture must not have one', () => {
+  const model = media('media/petrie-uc1', { kind: 'model', play: { key: 'petrie/uc1.glb', n: 10 } });
+  const own = (n: number) => packs(n).map((p) => ({ ...p, name: 'av-0001.tar' }));
+  const lines = [line('petrie/uc1-400.avif', 'av-0001.tar'), line('petrie/uc1.glb', 'av-0001.tar')];
+  assert.deepEqual(messages([model], [], { packs: own(2), lines }, licences), []);
+  // Films, sounds and scans have packs of their own (`tools/media/lib/pack-family.ts`).
+  assert.deepEqual(messages([model], [], { packs: packs(2), lines: [line('petrie/uc1-400.avif'), line('petrie/uc1.glb')] }, licences),
+    ['petrie/uc1-400.avif is of the family "av" and is in pack-0001.tar', 'petrie/uc1.glb is of the family "av" and is in pack-0001.tar']);
+  assert.deepEqual(messages([model], [], { packs: own(1), lines: lines.slice(0, 1) }, licences), ['media/petrie-uc1: the file petrie/uc1.glb is not in the pack index']);
+  const both = messages([media('media/met-1', { play: { key: 'met/1.glb', n: 10 } })], [], { packs: packs(2), lines: [line('met/1-400.avif'), line('met/1.glb')] }, licences);
+  assert.deepEqual(both, ['media/met-1: a record of the kind "image" has no file to play']);
+});
+
 test('a picture flagged prophet-depiction has no file, is in no pack and is shown by no record', () => {
   const hidden = media('media/met-1', { flags: ['prophet-depiction'], file: undefined, x: { base: 'met/1' } });
   assert.deepEqual(messages([hidden], [], { packs: [], lines: [] }, licences), []);

@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The Nile Delta is a fan of river mud, about 250 kilometres wide at the sea and 160 from north to south. {cite:egypt-a-country-study-1991 p.141 "250 kilometers|160 kilometers"} It begins at Cairo, and it fills what was once a broad bay. {cite:egypt-a-country-study-1991 p.141 "estuary|silt"} In the first century seven branches of the Nile ran through it, and by about the twelfth only six. {cite:egypt-a-country-study-1991 p.144 "seven branches|twelfth century"} Two are left, and each has the name of the port at its mouth, [Damietta](/place/damietta/) and [Rosetta](/place/rosetta/). {cite:egypt-a-country-study-1991 p.144 "Damietta|Rosetta"}
+
+In the Old Kingdom the north was wetter than now, and rich men of the south sent their herds there to graze. {cite:erman-life-in-ancient-egypt-1894 p.40 "pasture land"} It took thousands of years to turn the swamps into fields. {cite:erman-life-in-ancient-egypt-1894 p.39 "thousands of years"} Some of the work was lost again: salt water of [Lake Manzala](/place/lake-manzala/) covers land that was once among the richest in Egypt. {cite:erman-life-in-ancient-egypt-1894 p.39 "brackish waters|most productive"} Little can be read here about the oldest times, because damp soil keeps no papyrus and the farmers need every field. {cite:moret-the-nile-and-egyptian-civilization-1927 p.111 "damper|intensive cultivation"}
+
+In the reign of [Muhammad Ali](/person/muhammad-ali/) cotton changed the Delta. {cite:egypt-a-country-study-1991 p.234 "introduction of cotton"} It is thirsty in summer, when the river is low, and so the old yearly flooding gave way to canals that carry water all year. {cite:egypt-a-country-study-1991 p.234 "water in summer|perennial"} Now the dam at Aswan holds back the mud, and the coast is being washed away. {cite:egypt-a-country-study-1991 p.144 "Aswan High Dam|erosion"} The rising sea adds to the danger of floods. {cite:crs-rl33003-egypt-2022-07-13 p.23 "sea levels|flood risk"}

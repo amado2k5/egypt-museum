@@ -6,6 +6,8 @@ import { englishTitle } from './english-titles.ts';
 import { formerIdsOfFixes, withFormer } from './fixes.ts';
 import { stripHonorifics } from './formulas.ts';
 import { houseStyle } from './house-style.ts';
+import { guardLiving } from './living.ts';
+import { rankByHand } from './rank.ts';
 import { guardNames } from './names-guard.ts';
 import { DATA } from './paths.ts';
 import type { Rec } from './types.ts';
@@ -26,19 +28,29 @@ export function* readJsonl<T = unknown>(file: string): Generator<T> {
 
 // Keys of a record in the order they are written. Any other key follows in alphabetical order.
 const ORDER = ['id', 'kind', 'label', 'names', 'desc', 'start', 'end', 'geo', 'geop', 'rel', 'facts', 'ext', 'img',
-  'file', 'lic', 'credit', 'page', 'x', 'src', 'prov', 'own', 'imp', 'flags', 'aliases'];
+  'file', 'play', 'lic', 'credit', 'page', 'x', 'src', 'prov', 'own', 'imp', 'flags', 'aliases'];
 
 const LOOKALIKE: Record<string, string> = {
   '\u0391': 'A', '\u0392': 'B', '\u0395': 'E', '\u0396': 'Z', '\u0397': 'H', '\u0399': 'I', '\u039a': 'K',
   '\u039c': 'M', '\u039d': 'N', '\u039f': 'O', '\u03a1': 'P', '\u03a4': 'T', '\u03a5': 'Y', '\u03a7': 'X',
 };
 
+const ENTITY: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+/** The few character references that some sources leave in their text: "Sinai &amp; Plain" gives "Sinai & Plain". */
+export function entities(text: string): string {
+  return text.replace(/&(?:#(\d{1,6})|#x([0-9a-f]{1,5})|(amp|lt|gt|quot|apos|nbsp));/gi, (whole, dec, hex, name) => {
+    if (name) return ENTITY[name.toLowerCase()];
+    const code = dec ? Number(dec) : parseInt(hex, 16);
+    return code > 31 && code < 0x110000 ? String.fromCodePoint(code) : whole;
+  });
+}
+
 /**
  * Tidies a string from a source: NFC, no bidirectional control characters (the templates isolate foreign-script
  * text themselves), no control characters, single spaces, no space at either end. Line ends are kept.
  */
 export function tidy(text: string): string {
-  return text.normalize('NFC')
+  return entities(text).normalize('NFC')
     .replace(/[\u202a-\u202e\u2066-\u2069\u200e\u200f\ufeff\ufffd]/g, '')
     .replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, ' ')
     .replace(/[^\S\n]+/g, ' ')
@@ -120,6 +132,8 @@ export function unfitDescription(id: string, desc: string): boolean {
 export function recordLine(rec: Rec): string {
   const c = clean(rec) as Record<string, unknown>;
   guardNames(c);
+  guardLiving(c);
+  rankByHand(c);
   englishTitle(c);
   houseStyle(c);
   if (typeof c.desc === 'string' && unfitDescription(String(c.id), c.desc)) delete c.desc;

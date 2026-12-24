@@ -63,7 +63,7 @@ Al-Maqrizi copied a count that found sixty-six sugar kitchens at work in the old
 ## Coffee came from Yemen to al-Azhar
 
 :: period period/ottoman
-:: picture media/description-1268843
+:: picture media/wellcome-jb7pahwy
 :: see monument/al-azhar, person/abd-al-rahman-al-jabarti
 
 Coffee reached Egypt around 1500 {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.49 "imported into Egypt|sixteenth century"}. Students from Yemen, Mecca and Medina drank it in [al-Azhar](/monument/al-azhar/) to stay fresh while they recited prayers {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.50 "refreshing|reciting prayers"}. Scholars of Islam disputed whether it was lawful {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.50 "disputes|lawful"}. Its sale was banned and allowed again more than once {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.50 "prohibited|legalized"}. [Al-Jabarti](/person/abd-al-rahman-al-jabarti/), born in 1753 or 1754, remembered the great houses of Cairo {cite:ajaib-athar-jabarti v.1 p.281 "مولدي|بيوت الاعيان"}. Each had two kitchens, one below for the men and one in the women's rooms {cite:ajaib-athar-jabarti v.1 p.281 "مطبخين|الحريم"}. Nobody who came at the hour of a meal was turned away {cite:ajaib-athar-jabarti v.1 p.281 "السماط|يمنعون"}. On feast days they gave the needy rice cooked with milk {cite:ajaib-athar-jabarti v.1 p.281 "الارز باللبن|المحتاجين"}.

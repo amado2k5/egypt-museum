@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/myers-ancient-history-1904","loc":"p.401","hash":"2745f61fc6c6aebc","status":"verified","terms":["Aristarchus","Samos","Greek","Copernicus"],"hint":["the Greek Copernicus"],"offset":0,"leaf":"https://archive.org/details/ancienthistory02myergoog/page/n400"},
+{"s":"source/myers-ancient-history-1904","loc":"p.401","hash":"dde2229f7194d6db","status":"verified","hint":["rotates on its own axis"],"offset":0,"leaf":"https://archive.org/details/ancienthistory02myergoog/page/n400"},
+{"s":"source/myers-ancient-history-1904","loc":"p.402","hash":"e742af8a0a41c54d","status":"verified","terms":["Ptolemy"],"hint":["combated the theory of Aristarchus"],"offset":0,"leaf":"https://archive.org/details/ancienthistory02myergoog/page/n401"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.338","hash":"81ae4e947db064b0","status":"verified","missing":["Beside"],"hint":["yearly path bore no greater proportion"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n337"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.338","hash":"824a1cb837bedb9f","status":"verified","terms":["Alexandria","Ptolemy"],"hint":["most likely came to Alexandria"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n337"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.338","hash":"cae2d71043f96e81","status":"verified","hint":["clung to the old belief"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n337"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.338","hash":"ce323d185761b04b","status":"verified","hint":["short work on the distances and magnitude"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n337"}
+]}

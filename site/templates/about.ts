@@ -12,6 +12,7 @@ import { partsOf } from '../lib/texts.ts';
 import { dataFiles, licenceName, licenceOf } from '../lib/licence.ts';
 import { royalCounts } from '../lib/royal.ts';
 import { byName, type Store } from '../lib/store.ts';
+import { TEXTS_FILE, TEXTS_LICENCE, writings } from '../lib/writings.ts';
 import { t } from '../lib/strings.ts';
 import { crumbs } from './parts.ts';
 import { page } from './shell.ts';
@@ -35,7 +36,10 @@ function parse(text: string, file: string): Front {
 /** Replaces the tokens of a page with values read from the data. An unknown token stops the build. */
 function fill(store: Store, text: string, file: string): string {
   return text.replace(/\{\{([a-z-]+)(?::([a-z0-9-]+))?\}\}/g, (_m, name: string, arg?: string) => {
-    if (name === 'n' && arg === 'records') return num(store.byId.size);
+    // The records of the data files: the exhibits are texts and are counted with the texts.
+    if (name === 'n' && arg === 'records') return num(store.byId.size - (store.byClass.get('story')?.length ?? 0));
+    if (name === 'n' && arg === 'texts') return num(writings(store).length);
+    if (name === 'n' && arg === 'signs-in-words') return num((store.byClass.get('sign') ?? []).filter((r) => r.desc).length);
     if (name === 'n' && arg === 'chapters') return String(store.chapters.length);
     if (name === 'n' && arg === 'reaches') return String(store.reaches.length);
     if (name === 'n' && (arg === 'royal-kinds' || arg === 'royal-readings')) return num(royalCounts()[arg === 'royal-kinds' ? 'kinds' : 'readings']);
@@ -46,7 +50,7 @@ function fill(store: Store, text: string, file: string): string {
     if (name === 'repo') return String(store.site.repository);
     if (name === 'sources-table') return sourcesTable(store);
     if (name === 'data-table') return dataTable(store);
-    if (name === 'changelog') return changelog();
+    if (name === 'changelog') return fill(store, changelog(), 'changelog.d');
     throw new Error(`${file}: unknown token {{${name}${arg ? ':' + arg : ''}}}`);
   });
 }
@@ -71,6 +75,7 @@ function dataTable(store: Store): string {
     const credit = f.credit.map((x) => `<a href="${x.source.url}">${esc(x.source.label)}</a> (${esc(licenceName(store, x.source))}, ${num(x.records)})`).join('; ');
     return `<tr><th scope="row"><a href="/data/${f.name}">${f.name}</a></th><td>${what}</td><td class="num">${num(f.ids.size)}</td><td>${esc(f.licence)}</td><td>${credit}</td></tr>`;
   });
+  rows.push(`<tr><th scope="row"><a href="/data/${TEXTS_FILE}">${TEXTS_FILE}</a></th><td>Texts written for the museum: accounts, chapters and exhibits</td><td class="num">${num(writings(store).length)}</td><td>${TEXTS_LICENCE}</td><td>islam.museum, egypt.islam.museum; each line names the sources that the text cites</td></tr>`);
   return `\n\n<div class="table-wrap"><table><caption>The records, one file for each class, with the terms of each file</caption><thead><tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col">Records</th><th scope="col">Terms</th><th scope="col">Credit these sources (their licence, the records that name them)</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>\n\n`;
 }
 

@@ -10,20 +10,24 @@ import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { licenceOf } from '../lib/licence.ts';
 import { placeMapOf } from '../lib/placemap.ts';
-import { accountSection, Notes, plain, stripCites } from '../lib/prose.ts';
+import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
+import { volumeAndPage } from '../lib/scan.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { partsOf } from '../lib/texts.ts';
 import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, picturesOf, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
 import { earlySection, thenNowSection } from './early.ts';
+import { filmSection } from './av.ts';
 import { librarySection } from './library.ts';
+import { modelSection } from './model.ts';
 import { mosquesSection, nearbySection } from './nearby.ts';
 import { mapLinks, placeMap } from './placemap.ts';
 import { page } from './shell.ts';
 import { recordExtras } from './signs.ts';
 import { originsLink } from './origins.ts';
 import { visitLink } from './visit.ts';
+import { movedNote, villageSection } from './village.ts';
 
 /** How many related records a group shows on the record page before it links to its own list. */
 export const GROUP_CAP = 12;
@@ -226,7 +230,7 @@ export function sourceItems(store: Store, notes: Notes): Raw[] {
   return notes.list.map((s: Src, i) => {
     const rec = store.byId.get(s.id);
     const name = rec ? link(rec) : s.id.replace(/^source\//, '');
-    return h`<li id="src-${i + 1}">${name}${s.loc ? h`, <span class="loc">${s.loc}</span>` : ''}${s.note ? h`. ${s.note}` : ''}${
+    return h`<li id="src-${i + 1}">${name}${s.loc ? h`, <span class="loc">${volumeAndPage(s.loc) ? locWords(s.loc) : s.loc}</span>` : ''}${s.note ? h`. ${s.note}` : ''}${
       s.url ? h`. <a href="${s.url}" rel="external">See it at the source</a>` : ''}${readWords(s.at)}</li>`;
   });
 }
@@ -318,10 +322,10 @@ export type RecordPage = { html: string; groups: Group[] };
  * index of that source) is credited under the licence of the source. A record made from OpenStreetMap carries
  * the credit that the ODbL asks for.
  */
-function descCredit(store: Store, r: R): Raw | '' {
+function descCredit(store: Store, r: R, hidden: boolean): Raw | '' {
   const lines: Raw[] = [];
   const at = typeof r.x?.ds === 'number' ? r.x.ds : undefined;
-  const source = at !== undefined && r.desc && r.src[at] ? store.byId.get(r.src[at]!.id) : undefined;
+  const source = at !== undefined && r.desc && !hidden && r.src[at] ? store.byId.get(r.src[at]!.id) : undefined;
   if (source) {
     const lic = licenceOf(store, source);
     const name = h`<a href="${source.url}">${source.label}</a>`;
@@ -356,8 +360,12 @@ export function recordPage(store: Store, r: R): RecordPage {
   const lead = pictures[0] ? figure(store, pictures[0], true, r) : '';
   const more = pictures.slice(1, GALLERY_CAP + 1).map((m) => figure(store, m, false, r));
   const desc = r.desc ? stripCites(r.desc) : '';
+  // The line under the title is left out when the account opens with the same words.
+  const repeated = desc !== '' && body !== '' && opensWith(String(body), desc);
   const ids = identifiers(r);
 
+  const moved = movedNote(store, r, notes);
+  const village = r.cls === 'place' ? villageSection(store, r, notes) : '';
   const conn = groups.map((g) => {
     const shown = g.list.slice(0, g.cap ?? GROUP_CAP);
     const rest = g.list.length - shown.length;
@@ -379,20 +387,24 @@ ${crumbs(trail)}
 <h1>${r.label}</h1>
 ${extra.top || namePlate(r)}
 ${when ? h`<p class="when">${when}</p>` : ''}
-${desc ? h`<p class="lede">${desc}</p>` : ''}
-${descCredit(store, r)}
+${desc && !repeated ? h`<p class="lede">${desc}</p>` : ''}
+${descCredit(store, r, repeated)}
 ${visitLink(store, r)}${originsLink(r)}
 ${extra.head}
 </header>
 ${lead}
 ${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
+${moved}
 <div class="rec-cols${locator || facts.length || ids ? '' : ' no-side'}">
 ${body ? h`<div class="rec-story">${body}</div>` : ''}
 ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${locator}${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
 <div class="rec-main">
 ${extra.names}
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
+${village}
+${modelSection(store, r)}
+${filmSection(store, r)}
 ${thenNowSection(store, r)}
 ${earlySection(store, r)}
 ${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}

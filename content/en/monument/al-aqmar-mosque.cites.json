@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2044","hash":"90b05de54135d4e1","status":"verified","hint":["علافون","البطايحى","دكاكين","حمام شمول"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2043"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2044","hash":"f4f01c84025009e1","status":"verified","hint":["يلبغا","بركة","منبراً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2043"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2045","hash":"13759954b8a9d756","status":"verified","missing":["Christian","Cairo"],"hint":["وبئر هذا الجامع","دير"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2044"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2045","hash":"2f4caaf5d99f80e0","status":"verified","hint":["قد أعجبنى","تضيق الصحن","عون على الصلاة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2044"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.72","hash":"e56954dd7b749090","status":"verified","terms":["Mecca"],"hint":["bent plan","Mecca"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n71"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.72","hash":"fdb964ad668baa96","status":"verified","terms":["Ali"],"missing":["Muhammad"],"hint":["sunrise","repeating the name of Ali","a repetition of"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n71"}
+]}

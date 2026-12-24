@@ -9,6 +9,7 @@ import type { Out } from './out.ts';
 import type { Store } from './store.ts';
 import { CLASS_INDEX } from '../templates/record.ts';
 import { dataFiles, dataTermsLine, licenceName } from './licence.ts';
+import { TEXTS_FILE, TEXTS_LICENCE, writings } from './writings.ts';
 
 const SITEMAP_MAX = 45000;
 
@@ -91,10 +92,14 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
       credit: f.credit.map((c) => ({ source: c.source.id, name: c.source.label, licence: licenceName(store, c.source), page: c.source.page ?? '', records: c.records })),
     };
   });
+  const texts = writings(store);
+  const textsGz = gzipSync(Buffer.from(texts.map((w) => JSON.stringify(w) + '\n').join(''), 'utf8'), { level: 9 });
+  out.write(`data/${TEXTS_FILE}`, textsGz);
   out.write('data/index.json', JSON.stringify({
     v: 2,
     about: 'The work of the museum on a record is CC0 1.0. "terms" of a file is "cc0", "credit" or "odbl". A file with "credit" has records made from sources that ask for credit: credit the sources in "credit", each under its own licence. Records from OpenStreetMap are in files of their own under the ODbL 1.0. The descriptions and the summaries of the records kept by islam.museum (the fields desc and x.summary of a record with own = "im") are text of islam.museum, under CC BY-SA 4.0; "im_text" is the number of such records in a file. The description of a record with x.ds is the text of the source at that index of its src list, under the licence of that source.',
     files: data,
+    texts: { file: `/data/${TEXTS_FILE}`, texts: texts.length, bytes: textsGz.length, licence: TEXTS_LICENCE, about: 'The accounts, chapters and exhibits written for this museum by AI models: by, written, revised, the sources in cites, and the Markdown in text.' },
   }, null, 1) + '\n');
 
   // The build report holds counts only. Times change from run to run and are printed, not written.

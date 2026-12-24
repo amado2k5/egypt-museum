@@ -23,17 +23,7 @@ const clip = (s: string, max: number): string => {
 
 /** Text of a sidecar field with no markup, on one line. */
 export function plain(s: string | undefined): string {
-  return tidy(entities((s ?? '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' '));
-}
-
-const ENTITY: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-/** The few character references that the Commons API leaves in its text: "Sinai &amp; Plain" gives "Sinai & Plain". */
-function entities(text: string): string {
-  return text.replace(/&(?:#(\d{1,6})|#x([0-9a-f]{1,5})|(amp|lt|gt|quot|apos|nbsp));/gi, (whole, dec, hex, name) => {
-    if (name) return ENTITY[name.toLowerCase()];
-    const code = dec ? Number(dec) : parseInt(hex, 16);
-    return code > 31 && code < 0x110000 ? String.fromCodePoint(code) : whole;
-  });
+  return tidy((s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
 }
 
 /** The title of a file without "File:" and without the ending: "File:Karnak (Bonfils).jpg" gives "Karnak (Bonfils)". */
@@ -212,7 +202,7 @@ export function commonsFlagWords(s: Sidecar): { flag: string; why: string }[] {
   const desc = plain(s.description);
   const out: { flag: string; why: string }[] = [];
   const remains = isHumanRemains({ title, desc }) || isHumanRemainsCaption(title) ? title
-    : cats.find((c) => isHumanRemains({ title: c }) || isHumanRemainsCaption(c));
+    : cats.find((c) => isHumanRemains({ title: c }) || isHumanRemainsCaption(c, 'category'));
   if (remains) out.push({ flag: 'human-remains', why: remains });
   const prophet = prophetWords({ title, desc }) ?? cats.map((c) => prophetWordsInHeading(c)).find((w) => w !== undefined);
   if (prophet) out.push({ flag: 'prophet-depiction', why: prophet });

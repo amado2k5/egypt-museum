@@ -92,7 +92,7 @@ Blood was shed on both sides. A crowd in Alexandria killed the council's patriar
 
 Islam came to Egypt with the army of [Amr ibn al-As](/person/amr-ibn-al-as/). The peace that he made, as Ibn Kathir copies it, promised the people safety for their faith, their churches and their crosses. {cite:bidaya-nihaya v.4 p.100 "وملتهم|وكنائسهم|وصلبهم"} They paid a tax in return. {cite:bidaya-nihaya v.4 p.100 "الجزية"} By the ninth century most Egyptians were Muslims. {cite:egypt-a-country-study-1991 p.179 "ninth century|converted to Islam"}
 
-The schools of law taught in the porticoes of the [Mosque of Amr](/monument/masjid-amr-fustat/). {cite:lane-poole-the-story-of-cairo-1902 p.121 "porticoes|mosque of 'Amr"} Abd al-Rahim ibn Khalid first brought the teaching of Malik of Medina. {cite:khitat-maqrizi v.1 p.2157 "عبدالرحيم بن خالد|مالك"} [Al-Shafi'i](/person/al-shafii/) came in 198 AH (814) and taught here until he died. {cite:nujum-zahira v.3 p.163 "الإمام الشافعى"} [Al-Layth ibn Sa'd](/person/al-layth-ibn-sad/) advised a governor to let ruined churches be rebuilt. {cite:khitat-maqrizi v.1 p.2559 "الليث بن سعد|عمارة البلاد"}
+The schools of law taught in the porticoes of the [Mosque of Amr](/monument/masjid-amr-fustat/). {cite:lane-poole-the-story-of-cairo-1902 p.121 "porticoes|mosque of 'Amr"} Abd al-Rahim ibn Khalid first brought the teaching of Malik of Medina. {cite:khitat-maqrizi v.1 p.2157 "عبدالرحيم بن خالد|مالك"} [Al-Shafi'i](/person/al-shafii/) came in 198 AH (814) and taught here until he died. {cite:nujum-zahira v.3 p.163 "الإمام الشافعى"} One governor had pulled down churches in Fustat, and the next one let the Christians build them again. {cite:khitat-maqrizi v.1 p.2559 "كنيسة مريم|أذن لهم فى بنائها"} [Al-Layth ibn Sa'd](/person/al-layth-ibn-sad/) had advised it: to build is to make the country thrive. {cite:khitat-maqrizi v.1 p.2559 "الليث بن سعد|عمارة البلاد"}
 
 ## The Fatimid caliphs
 
@@ -155,13 +155,27 @@ Lane, who lived in Cairo in the 1830s, counted about 5,000 Jews, with eight syna
 
 By 1914 Cairo had a new synagogue, and its Jews were of two groups, Talmudists and Karaites. {cite:baedeker-egypt-and-the-sudan-1914 p.246 "New Synagogue|Karaites"} [Muhammad Abduh](/person/muhammad-abduh/), who led the party of reform at al-Azhar, became Grand Mufti, the highest religious office in Egypt. {cite:blunt-secret-history-of-the-english-occupation-of-egypt-1907 p.122 "Grand Mufti|Azhar"}
 
-## The communities today
+## Most of the Jews leave
+
+:: period period/republic-nasser
+:: see topic/history-of-the-jews-in-egypt, event/suez-crisis, monument/eliyahu-hanavi-synagogue
+
+Before 1948 about 80,000 Jews lived in Egypt. {cite:egypt-a-country-study-1991 p.174} Most left in the Nasser years, and several thousand without citizenship were expelled in the [Suez crisis](/event/suez-crisis/). {cite:egypt-a-country-study-1991 p.109 "Most Jews left Egypt|expelled"} In 1990 about 1,000 were left. {cite:egypt-a-country-study-1991 p.174 "1,000 Jews|1990"}
+
+## Violence, and a new cathedral
 
 :: period period/egypt-today
 :: see person/pope-shenouda-iii-of-alexandria, person/pope-theodoros-ii-of-alexandria, monument/saint-mark-coptic-orthodox-church
 
-Before 1948 about 80,000 Jews lived in Egypt. {cite:egypt-a-country-study-1991 p.174} Most left in the Nasser years, and several thousand without citizenship were expelled in the Suez crisis. {cite:egypt-a-country-study-1991 p.109 "Most Jews left Egypt|expelled"} In 1990 about 1,000 were left. {cite:egypt-a-country-study-1991 p.174 "1,000 Jews|1990"}
+In 1981 riots in Cairo killed at least 17 Copts and Muslims. {cite:egypt-a-country-study-1991 p.186 "17 Copts"} [Pope Shenouda III](/person/pope-shenouda-iii-of-alexandria/) said that the government kept silent. President [Sadat](/person/anwar-sadat/) accused him of stirring up the strife and banished him until 1985. {cite:egypt-a-country-study-1991 p.186 "blamed government|inciting the Coptic-Muslim strife"} {cite:egypt-a-country-study-1991 p.187 "1985"}
 
-In 1981 riots in Cairo killed at least 17 Copts and Muslims. President Sadat banished [Pope Shenouda III](/person/pope-shenouda-iii-of-alexandria/); he returned to his duties in 1985. {cite:egypt-a-country-study-1991 p.186} {cite:egypt-a-country-study-1991 p.187} A report of 2008 names about 2,000 Baha'is, and discrimination against them, Shi'is and Jews. {cite:crs-rl33003-egypt-2008-08-12 p.26 "2,000 Baha’is|Shiites"} Suicide attacks on Coptic churches in 2011, 2016 and 2017 killed more than 95 people. {cite:crs-rl33003-egypt-2022-07-13 p.20}
+On 9 October 2011 a march of Copts in Cairo ended with 25 dead, most of them under army vehicles and army fire. {cite:crs-rl33003-egypt-2011-11-18 p.14 "armored personnel carriers"} Suicide attacks on Coptic churches in 2011, 2016 and 2017 killed more than 95 people. {cite:crs-rl33003-egypt-2022-07-13 p.20}
 
-Perhaps nine Egyptians in ten are Sunni Muslims. {cite:crs-rl33003-egypt-2026-02-25 p.11 "perhaps 90%"} In 2019 a new Coptic cathedral opened in the New Administrative Capital. {cite:crs-rl33003-egypt-2026-02-25 p.11} The same report says that Copts still meet discrimination. {cite:crs-rl33003-egypt-2026-02-25 p.11 "discrimination"}
+In 2019 a new Coptic cathedral opened in the New Administrative Capital. {cite:crs-rl33003-egypt-2026-02-25 p.11}
+
+## The communities today
+
+:: period period/egypt-today
+:: see topic/islam-in-egypt, topic/christianity-in-egypt, period/egypt-today
+
+Perhaps nine Egyptians in ten are Sunni Muslims. {cite:crs-rl33003-egypt-2026-02-25 p.11 "perhaps 90%"} Copts still meet discrimination, an American report says. {cite:crs-rl33003-egypt-2026-02-25 p.11 "discrimination"} An older report, of 2008, names about 2,000 Baha'is, and discrimination against them, Shi'is and Jews. {cite:crs-rl33003-egypt-2008-08-12 p.26 "2,000 Baha’is|Shiites"}

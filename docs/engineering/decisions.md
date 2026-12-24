@@ -711,7 +711,40 @@ entities that nobody asked for.
 
 A join or a rename leaves an alias, and the site sends the old address on. A story that names the old id stopped the
 build. `tools/ingest/content-ids.ts` puts the present id into `content/`, `schema/` and `site/config/`. It runs after an
-ingest or a merge that joined records.
+ingest or a merge that joined records. The Wikidata tool stops when a
+record that it would leave out is named in a text of `content/` or in `schema/search-guides.json`, so that a person
+decides: the text or the record.
+
+### D167 · A record is in the museum when one line says what it has to do with Egypt
+
+The harvest held every event that names the Mediterranean Sea and every person who died on it: the Franco-Dutch War, the
+Punic Wars, 165 politicians of Syria. An event, a person, a topic, a group or a work of the Wikidata tool now keeps its
+record only when a word of its name or description, a statement, or a close link to such a record names Egypt, an
+Egyptian place, state or office (`tools/ingest/lib/belong.ts`, `schema/belong.json`; `04-architecture.md`, section 5b).
+A citizenship of the United Arab Republic alone, 1958 to 1961, is no tie for a Syrian. `keep` holds the 21 entities that
+a person kept against the rule, each with a page of a book or with the text of the museum that needs it. The whole list
+of what the rule drops was read before it was used, and each id that went stands in `schema/former.json`. The same
+rule says what may be of the first importance: a thing that is itself in Egypt or of Egypt; an accident never is.
+
+Our choice, and open to change: Lady Strangford, Operation Tiger, the Aterian, Latifi, Umayyad
+architecture and the Dom people have a tie that a reader could argue for, and they are left out. So are Tony Fasson and
+Colin Grazier, who died taking the code books out of the submarine U-559 off Port Said on 30 October 1942: they come
+back when the museum has a record of that event.
+
+### D168 · The states are a list that a person wrote, and a new one stops the ingest
+
+Wikidata types as a state what a book calls a period, a dynasty, a chapter or a policy; "Roman Egypt" had two records and
+the Fatimids four. `schema/states.json` names each state of the museum: the line of the states that ruled Egypt, from
+the first kings to the Arab Republic, the numbered dynasties, the names of eras, and the states abroad with what ties
+each to Egypt. An entity that Wikidata types as a state and that is not on the list stops the run. Set aside: a rule
+by type, which gave the two and the four.
+
+### D169 · A subject that the harvest lacks can come from a book
+
+The opening of the Suez Canal, the building of the High Dam and the Arab Republic of Egypt had no entity in the stored
+harvest, or one without a date. `schema/book-records.json` holds such records with a page for every fact, and
+`base` writes them into `data/<class>/books-00.jsonl`. It is for a few well-known subjects, not a second way to
+write records.
 
 ## The Writing hall (added with Set 8)
 
@@ -1248,6 +1281,25 @@ to the one tool that writes it, and islam.museum's records are read-only copies,
 into either; and a category on Commons is wide enough to hold the title page of a book beside the fortress it is
 filed under, which only a look finds.
 
+**D148 · What the look leaves out of a set, besides what the rules forbid.** A close picture of a living person
+or a child whom no caption names; a picture whose subject is a modern work of art, a poster, a banknote or a board of
+photographs, because the maker's rights may still stand although the photographer gave the photograph free; a news
+picture of a visit or a conference with no monument in it; the back of a card, a cover, an empty page; a scan that
+lies on its side, or that is dyed or blurred. What stays: a street or a crowd seen from a distance, performers on a
+public stage, and every historical photograph of people, because there the person is part of the history and the
+museum shows no name. Why: the licence of a photograph covers the photographer's right, not the right of the
+person in it or of the sculptor whose work fills it; a page of the museum gains nothing from the visit of a minister;
+and a picture that is left out can come back by deleting one line.
+
+**D149 · (Replaced by D211.) All copies of one plate stay in the museum.** The Description de l'Égypte came in for a few
+hours as a set of Commons with 3,177 pictures of about 900 plates. It left again when the plates got a tool of their
+own (`17-plates.md`). The look at the 3,335 pictures of the set was not in vain: the two looks were made by two
+helpers who did not know of each other, and they agree on 897 of the 898 plates (`17-plates.md`, section 7).
+
+**D150 · A picture that nobody could open is not shown.** Eight files of the harvest cannot be read by the picture library
+(a damaged JPEG, a TIFF with a broken field). They stand under `drop` with that reason, although they may be harmless.
+Why: "looked at" must be true for every picture of a set; a file that a later library can read is looked at then.
+
 ## The plates of the Description de l'Égypte and the early pictures (added with Set 17)
 
 **D210 · A plate is known by the number of its library.** The record is `media/description-<number>`, the number of
@@ -1342,6 +1394,10 @@ of Egypt Sumerians. They stay in the library, because their reading is part of t
 says that most of its books are old. Films, songs and objects without a name of their own are not searched. Why: the lists
 are made by a machine; a wrong line in them looks like a recommendation of the museum. Set aside: a list of good books,
 which would need a reader for each of them.
+Since 24 December a list also needs a name that points to one record. Fourteen places called al-Rawda all showed the same pages
+about the island in Cairo. A name of several places counts only when the page also names the district or the governorate, and a
+common word never counts. 1,205 of 3,183 lists went: a village without a list is better than a village with the pages of another one.
+Exception: when one carrier of a name alone is among the best known of the museum, the name stays with it.
 
 **D246 · Every picture and every object has an English title.** 288 pictures and objects came with a Dutch, French, German,
 Latin or other title, and a title is also the alternative text of its picture. `schema/english-titles.json` gives each one an
@@ -1407,3 +1463,237 @@ and a guess would be a fact without a source.
 list, and more than 300 are cut by the letter of the next word; the letter of the next word leads there too. Why: 4,941 names begin
 with "عزبة", and a reader who knows the hamlet by its second word had to open up to 55 pages. "أبو" and "بني" are parts of a name and
 stay under their letter.
+
+
+## The history of the villages (Set 7, second part)
+
+**D188 · The history of a village is data in its record: `old` names with their witnesses, `x.units`, `x.origin`; a
+template writes the sentences.** Why: the founder asks that a visitor finds what a village belonged to in each period.
+As data, each fact carries its page, the search finds the village by its older name, and one correction of the
+wording reaches all pages. Set aside: a written summary for each village (nobody can check 3,753 texts), and
+relations between places (a province of 1477 is no place of the museum). Cost: the sentences are plain and alike.
+
+**D189 · A fact of a machine-read book stands only when two readings of the page agree, and an older name needs a
+second sign besides.** The second sign is the same name elsewhere in the book or in the list of places, or a
+comparison with the picture of the page. Why: in the first sample 4 of about 52 older names were wrong, and in both
+readings alike. Cost: real facts are left out (`08-places.md` 15d gives the numbers).
+
+**D190 · An entry goes to a place only by name and district, and only when one place fits.** Two villages of one name
+in one markaz are both left out. The seat of a district is the city of that name. Why: a history on the wrong
+village is worse than none. Cost: 517 of 4,270 entries have no place.
+
+**D191 · A date of the Hijra is shown with both years of the common era that it touches, by the calendar.** Ramzi
+gives 883 AH, the date of al-Tuhfa al-Saniyya, as 1477; the calendar gives April 1478 to March 1479, and the page says
+"883 AH, 1478-1479". A book without a year of its own has the year in which its author died, and the page says that.
+Why: one rule for all witnesses, and no year that a visitor can prove wrong. Cost: the page differs from the title
+that modern authors give the register ("of 1477").
+
+**D192 · A fact stands under the chapter that holds its year; where two chapters meet, under the one that begins.**
+Why: 923 AH and 1882 are both an end and a beginning, and a register of the new rulers belongs to them. Cost: a
+witness of the first months of a year can stand under the later chapter.
+
+**D193 · The page says that a machine read the book, and leads to the page of the scan.** Why: 3,753 entries cannot
+be read by hand, and the visitor can check their own village in one step. The address names the file of the item
+(`10-library-and-citations.md`, section 1). Cost: a line of doubt on every such page.
+
+**D194 · The numbers of the register of 883 AH are "land" and "assessed for the tax", with the units of the register.**
+The page gives feddans and army dinars and converts neither. Why: the register itself says that the assessed value is
+not the yield, and the museum has no source for the size of its feddan. Cost: a visitor cannot compare the area with
+the area of today.
+
+**D195 · An entry that joins two villages keeps its own words.** The page shows the entry as the register writes it and
+says that the numbers are for all of it. Why: the register gives no share for each. Cost: the same numbers stand on two
+pages.
+
+**D196 · A number of a census stands only when the printed sums prove it.** Men and women must make the sum of the row, and
+the rows of a markaz its printed totals. Why: the scan of 1907 is poor, and single readings confuse 1 with 6 and 2 with 3;
+two sums leave almost no room for a wrong figure. Cost: a row whose sum is wrong in the book itself is left out.
+
+**D197 · The page gives the number of the line of the census, and says so where the line is not the village of today.** The
+museum does not divide a number between two villages and does not estimate. Why: the census gives no share. Cost: the same
+number can stand on two pages, and the numbers of 1897 and 1907 can be of different land.
+
+**D198 · From Ali Mubarak's Khitat the museum takes the page, the province and the district, and no more.** The line of
+the place leads to the page of the scan where the book tells of it. Why: an entry is a text of a few lines to twenty
+pages about mosques, markets, families and crops, which a machine reading cannot give without mistakes; the page itself
+is one click away. Cost: what the book tells stands in no record, so the search does not find it.
+
+**D199 · A village that is gone stands on the page of the village that has its land.** Part 1 of Ramzi's dictionary tells of the places that
+older books name and that were no villages any more in 1945. The museum shows 388 of them on 306 pages, with their books and provinces and with
+what stood there in his time, and the search finds the page by the lost name (`x.gone`, `08-places.md` 15l). A place gets no record of its
+own: the book gives the land on which it lay and no point. Why: a point in the middle of the other village would be an invention. Set aside:
+an entry whose village of the land has no record, or whose two readings name different land (118 with the ones that nobody could decide).
+
+**D200 · "Film, sound and shapes" is one page in the Collection hall, and each film and sound has a page of its own.** A visitor who
+wants to hear or see Egypt finds everything in one place, by kind and by year. A film needs room for its words, its ground and its
+sources, so it has its own page (`/collection/film-sound-shapes/<name>/`). A vessel is an object, so its page is its object page.
+The page of a person, a place or an event names its films and sounds. Set aside: a hall of its own (42 pieces are too few); films
+inside the pages of records only (nobody would find them).
+
+**D201 · The museum has its own small viewer for 3D models, and it starts only when a visitor asks.** `site/scripts/model.js` is
+11.1 kB. It draws only after an input, so nothing moves by itself. The wheel and a finger that moves up or down scroll the page, and
+buttons, keys and a pinch change the size: a page must not catch a visitor who only wants to go on. Without JavaScript or
+WebGL the picture and the link to the file stay. Set aside: three.js and `<model-viewer>` (a library for one kind of surface, and
+the policy of the site allows no worker and no inline style). Reverse: the files are plain glTF; any viewer reads them.
+
+**D202 · A model is a smaller copy of the measured scan, and its page says how much was lost.** A scan has up to 2.3 million
+triangles; the copy has 40,000 and is about half a megabyte. The page gives both numbers and the measured distance. The museum takes the
+capture that the makers call "Publish", never their "Aesthetic" reconstruction, and first the one that they did not repair. Gaps stay open and
+the grey is said to be ours: a scan without colour must not look like a photograph of the stone.
+
+**D203 · Two sets of vessel scans wait, because nobody can say what they show.** The 11 scans of December 2025 (Zenodo 24487867)
+have no catalogue data. The eight "ME" vessels (Zenodo 24487877) have no find-place and no owner in the deposit. The licence would allow
+them; the rule that every fact has a source does not. Reverse: when the makers add the data.
+
+**D204 · A film or a sound is shown only when its page can say why the museum may show it.** The ground is one of four: the
+maker gave a free licence; an agency of the United States Government made it; the owner gave the rights away in public (the Universal newsreels);
+or it is old enough. The ground stands on the page and the check asks for it. A mark "public domain" that an uploader chose is not a
+ground. Why: such marks are often wrong for films, and a visitor who copies a film trusts us. Cost: well-known recordings are missing,
+such as the speeches on Egyptian radio. The list is in `13-media.md`, section 14.
+
+**D205 · The museum plays no recitation of the Qur'an, no scene with dead or wounded people, and no film of private people from near.** The
+museum holds the text of the Qur'an only as its frozen source gives it, and a recitation cannot be checked in that way. People who are
+filmed close on a street did not agree to stand in a museum. A crowd, a public ceremony and a person who speaks in public may be shown.
+
+**D206 · A part of a long film is one piece, with nothing taken out of it, and its page says which part it is.** Four reels have long
+stretches about something else. A new film made of the best moments would be our film and not the source. Set aside: the whole
+reels (up to 20 minutes, for one minute of the Suez Canal).
+
+**D207 · Every film and sound has its words on the page.** Speech and sounds are captions; the same file is printed as the transcript, so
+that the two cannot differ. What is seen, and what is heard in music or on a street, stands in sentences with times. The page works
+for a visitor who cannot see, cannot hear, or has no sound now. The text of what is seen is also a track of the kind `descriptions`. Limit: there is no
+spoken description, which WCAG 2.2 AA asks for (1.2.5) in a film with sound; the page says so. Reverse: record one and offer it as a second film.
+
+**D208 · A machine wrote the captions and the descriptions, the page says so, and it says that no person has checked them.** Two speech
+models had to agree, or the passage was heard again; `[unclear]` stands where the words stayed unclear. The descriptions hold only what frames of the
+film or the source support: no name for a face that the source does not name, no feeling, no guess. Reverse: when a person has checked
+a piece, change its line in `schema/film-sound-shapes.json`.
+
+**D209 · The player is the browser's own, one file for each piece, and it loads nothing before the visitor starts it.** H.264 and AAC in MP4
+play in the current versions of Chrome, Edge, Firefox and Safari without a script; at most 960 wide keeps the 22 pieces at 151 MB. The captions lie with the pages and not
+with the media files, because media files are kept for a year and a corrected caption must be seen at once. Set aside: streaming in
+pieces, a second format, our own buttons (each would need a script).
+
+## The pictures of Commons, second part (added with Set 09)
+
+**D247 · The rules on the looks of Commons live in one place, the shared loader and the check `reviewed`.** Two
+branches had written them twice, once with a reader for Commons alone and a part of the check `licences`, once for
+all sources. The merge kept the shared one and removed the other with its test; every rule of the removed reader is
+in the shared one or in `commons-media.ts` (an entry stands in one list only; a flag or a clear needs a record; a
+`drop` of Commons must meet a picture of the sets; the number of pictures must be the number looked at). Why: two
+readers of one list drift apart, and the five entries that stood under `flag` and `drop` at once showed it.
+
+**D248 · A picture's own category is not proof enough: every link is read beside its record.** The rule of the
+category (D147) gave wrong links in 8 of 140 pictures of a random sample. So all links were read, and three rules were
+added to the linker: a category that names a class of things links nothing; of a long series three pictures come first;
+maps and plans come last. A category that belongs to another thing, or that Commons uses loosely, is refused as a whole
+for that record, and pictures of it that do show the record are named one by one. Why: Commons files a picture by where
+it was taken or by who took it, not by what a visitor sees; twelve photographs of one prayer hide the mosque; and a
+refusal of single pictures comes back with every new upload of the same kind. The size of a file says nothing about
+what it shows, so a person can also choose the lead picture of a record, out of the pictures that the rules give it.
+A record that has no picture after that gets one plate of the Description de l'Égypte as its lead picture, on the word of the
+plate's own record or of its category on Commons: a drawing of 1800 tells a visitor more than an empty place. The rule of
+"Then and now" (D218) is a join of the same kind, and has the same answer: `schema/early-pictures/pairs.json` holds what a look at
+every pair decided.
+
+**D249 · A word of human remains or of a prophet in a title or a file name needs a flag or a decision.** The check
+`reviewed` reads the title and the file name of every picture that is published ("Mummy of Katebet, British Museum.jpg",
+"Yaqub embraces Yusuf square.jpg") and fails when neither the flag nor an entry under `clear` stands beside it. Why: a
+later harvest brings new files, and the name is the one thing that is known before anybody has looked.
+
+**D270 · The films, the sounds and the 3D scans have their own family of packs.** The packs of the pictures were ready and
+uploaded when the 131 files of the gallery came in. A new file in the family `main` would change its last pack; a family
+`av` leaves all others as they are (`tools/media/lib/pack-family.ts`). The same holds for a take-down: one small pack is made
+again and not one of 780 MB.
+
+**D271 · "Surprise me" takes a fair share from each chapter and each part of Egypt.** The first list held every page with a
+picture. With the pictures of places it weighed 234,044 bytes, and most surprises were tombs of the New Kingdom, because that is
+where most pictures are. `surpriseList()` in `site/lib/calendar.ts` takes all exhibits, then at most eight pages of each
+chapter and eight places of each reach. A surprise from the time of the Tulunids is now as likely as one from the time
+of Ramesses.
+
+**D272 · The line under a title is left out when the account below opens with the same words.** The short lines of
+islam.museum are often the beginning of their text, cut with "…". 996 pages said the same sentence twice
+(`opensWith()` in `site/lib/prose.ts`). The line stays in the lists, in the search and in the data.
+
+**D273 · A person who may be living is told by work and office only.** The line under the name of a person who may be living, when it comes from Wikidata, is printed only when every word in it stands in a list of words that were read and found plain (`schema/living.json`). Otherwise the line is made from the occupations. Occupations and genres have such a list too. Membership of a movement that can be a charge is not written. 13 records that told nothing but a charge or a private matter are left out.
+Why: The last review found a football player called "Assassin", a "Terror suspect", and people whose faith or sexuality was their headline, on the word of one open wiki. Such a line can harm a person. A list of bad words misses the next bad word; a list of plain words does not.
+Cost: A new plain word is not printed until somebody adds it. 5,984 records are under the rule; 64 of 1,847 lines were refused.
+Code: `tools/ingest/lib/living.ts`, called by `recordLine()`; `tests/living.test.ts`.
+
+**D274 · The first rank of people, events and monuments is chosen by hand.** `schema/first-rank.json` names 231 people, 42 events and 60 monuments. No other record of these three classes has the first rank.
+Why: The rank was a count of Wikipedia languages. Rudolf Hess and a French singer stood before Gamal Abdel Nasser, and no person of islam.museum could reach the first rank at all.
+Cost: The choice is ours, made by an AI model, and anybody may question it. The question that it answers is written in the file: would a teacher in Egypt miss this record at the head of its chapter?
+
+**D275 · The search puts a chosen person before a hamlet of the same name.** A person, an event or a monument of the first rank whose name holds every word of the query as a whole word comes before a record with exactly this name. A record of the first rank with exactly this name stays before both.
+Why: "nasser" gave four hamlets before the president, who was the 19th answer.
+
+**D276 · The home page: sixteen records chosen by hand, and a day that belongs to Egypt.** The row "one from every age" is a list in `site/config/site.json` (`ages`). More than half of it comes after Cleopatra; a test holds that. The four entries of the day are events, and people of the first rank or whose own line names Egypt.
+Why: A rule had chosen Hasan-i Sabbah for the Fatimids and Claude François for the twentieth century, and the day showed the birth of Galba.
+
+**D277 · The museum's own texts are open data, and its sentences about itself are true.** `/data/texts.jsonl.gz` holds every account, chapter and exhibit with its author, day, citations and Markdown, under CC BY-SA 4.0. The pages about the museum no longer say that copied records are unchanged, that a record holds the day of its making, or that every sign has a description: they say what is so, with figures read from the data.
+Why: The last review compared these sentences with the data and found them wrong.
+
+**D279 · What a traveller should see first is chosen by hand.** The rule took the records of the first rank and the kinds of a sight. So Luxor began without the Valley of the Kings (its kind is "valley"), and Aswan with Faras, which lies under the lake. `schema/to-see.json` now names 2 to 16 sights for each of the 27 governorates, in the order in which a guide would name them. The full list below them keeps its rule. The choice is that of the AI builder; it says nothing on whether a place is open.
+
+## The objects of later Egypt (added with Set 20)
+
+These seven were decided on the founder's behalf on 24 December 2026. The founder was not asked.
+
+**D250 · Egypt after the pharaohs is harvested by the place of the object, not by the department of the museum.** The first
+harvests took the Egyptian departments, so the museum had 13 objects with a picture from the Umayyads to the Mamluks. The tools
+now read every department of the Met but Egyptian Art (its open-access file, for a place, a culture or a title that names Egypt), what the
+first harvest left out at Cleveland, and the 280 works that the search of the Art Institute of Chicago had cut off. What is only about
+Egypt is left out: European paintings and prints, the "Flight into Egypt", the Alexandria of Virginia, Greek and Roman things
+that end before 250 CE, a maker born in Egypt who worked elsewhere, and 97 leaves of an Indian copy "probably based on an Egyptian original".
+Why: a museum of the 19th century put the Egypt of the Copts and of Islam into other departments, and the hole followed its
+floor plan. The records stand in shards of their own (`met-later`, `cleveland-later`, `aic-later`), so the old lines did not move.
+
+**D251 · The doubt of the source about the land stays in its own words.** "Attributed to Egypt", "Egypt or Syria" and "probably Egypt" are
+on the page as the museum wrote them. "Attributed to Egypt, Akhmim" is a link to the place where the thing was made, with the word kept in the
+fact "place"; two lands give no link. A museum that names two places has both of them: the interface of the Met gives only one, so
+the open-access file wins. A thing that the museum says was made in another land and not found in Egypt is left out. A museum's "Egypt" for the
+dirhams and dinars of Abydos on the Dardanelles is not believed. Why: a Mamluk bowl is often "Egypt or Syria", and a museum that
+drops the second word invents an origin.
+
+**D252 · The dates of later objects have a reader of their own.** `tools/ingest/lib/later-date.ts` reads parts of a century, decades, months, Hijri
+years beside common ones, and "printed 1852". A part of a century ("early 14th century") takes its years from the museum's own numbers, and only when
+they lie inside the century that the words name. A ruler is linked only from a table read by hand, and only when the
+dates of the object meet the years of the rule (`later-rulers.ts`). Why: the old reader was made for dynasties and gave the year
+850 for November 1850; and "al-Mustansir" is three men in this museum.
+
+**D253 · A photograph of Egypt is an object, and it shows the monument that its title names.** The Met keeps 19th-century photographs of Egypt by
+Du Camp, Teynard, Greene, Frith and others. Their titles name the temple, so the record has the edge `depicts` to the monument
+or the place, from a table that reads the English title (`photograph-places.ts`). A name that nobody has placed gives no link, and
+no person is linked from a title. The chapter is that of the day of the photograph, not of the temple. Why: the picture of the
+Ramesseum in 1851 belongs on the page of the Ramesseum and in the chapter of Muhammad Ali. Set aside: a link by the
+general search for names, which finds "Luxor" in the obelisk of Paris.
+
+**D254 · The first objects of a hall are named by hand, with a reason.** The rule gave importance 1 to a museum's highlight and 2 to a
+picture with a findspot. Most Islamic pieces have no findspot, so a Fatimid bowl stood behind a potsherd. `schema/object-importance.json`
+names 92 objects with their importance and one line why, and wins over the rule; a run stops when an entry meets no object. A
+fragment and the back of a sherd get 3 from the rule. Why: a choice that a reader can check is better than a formula that hides one.
+
+**D255 · A figure with a halo that the museum does not name is not shown.** Every one of the 6,470 new pictures was looked at. Many Coptic
+textiles show small figures in the scheme of the story of Joseph or of the childhood of Jesus, and the catalogue says only "Textile
+fragment". Where a prophet, or Mary with the Child, cannot be ruled out, the picture stays away and the page gives the link to the
+museum (40 objects). Angels, named saints, riders, the figures of Greek myth and unnamed people without a halo are shown. **A leaf of the
+Quran may be shown as the picture of an object;** its text is not copied, completed or translated, and the record says so little about it as
+the museum does. The earlier decisions did not speak of it. Why: the rule of the museum says "when unsure, do not show", and a page of the
+Quran is among the finest things that Egypt made.
+
+**D256 · The harvest of pictures stops where a server says no, and the new pictures have packs of their own.** The picture server of the Art
+Institute of Chicago gave 65 pictures and then refused three times; the harvest ended there and is not to be started again without a word
+from the museum. The works keep their records and links. One of the 65, a painted nude of 1891, is left out by the rule of D140, and so
+are two photographs of the Met, of 1852 and about 1857, of children without clothes. The pictures of the three museums are the family `later` (`later-0001.tar` and on), so the packs of the first run keep their bytes. Why: a
+refusal is an answer; and two helpers can pack at the same time (D215).
+
+**D278 · The event behind the name of a village is told in one sentence, written by hand.** Ramzi's dictionary says of many villages
+why they are called so, who founded them, or which older village fell to ruin before them. The page of 525 villages now says it in a plain
+sentence with the page of the book (`x.event`, `derived/gazetteer/ramzi-events.jsonl`, `08-places.md` 15k). A script only finds the
+869 entries that may tell something; each was read, and 344 give no clear event and stay without a sentence. Where the vowels of a name
+are not known, the name stays in Arabic letters. Why: this is what a visitor from the village wants to know first, and no rule can read it.
+Set aside: sentences made by a rule from the words "named after", which would give thousands, with founders and saints mixed up; and the
+field name `x.told`, which the entries of Ali Mubarak have.
+
+**D310 · The objects to start with are chosen by hand, by age.** A rule showed the first 24 objects of the first rank, and by the alphabet and the size of the collections they were almost all of the New Kingdom. `schema/start-objects.json` names 48 objects in five ages; three quarters come after the pharaohs. The page says that the AI builder chose them. The later objects of Set 20 (D250 to D256) made this possible: before them the museum had hardly a picture of a Coptic or Islamic object.

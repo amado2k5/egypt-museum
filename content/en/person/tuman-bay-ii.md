@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Tuman Bay II was the last Mamluk sultan of Egypt; he reigned for three and a half months.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.262 "three|months|reigned"} He was about forty when the emirs chose him in October 1516, after the old sultan had died in battle in Syria.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.256 "forty|1516"} The royal insignia had been lost, so the ceremony was plain.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.256 "insignia|throne|Caliph"} The Ottoman sultan [Selim](/person/selim-i/) offered to leave him Egypt as a vassal. He was ready to agree, but his emirs had the envoys killed.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.257 "infatuated|messengers|Coinage"}
+
+On 22 January 1517 he lost [the battle of Raydaniyya](/event/battle-of-ridaniya/), although he broke through to Selim's own tent.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.258 "tent|January|Selim"} A few nights later he came back, took Cairo, and held it for two days.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.259 "night|days"} In March he was beaten a last time near the pyramids.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.261 "Pyramids|March"} A Bedouin chief whose life he had once saved gave him up.{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.261 "Bedouin|chief|life"} On 15 April he was hanged at [Bab Zuwayla](/monument/bab-zuwayla/).{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.383 "hanged|gate|betrayed"}{cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.262 "April|hung|gate"}

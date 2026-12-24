@@ -39,7 +39,7 @@ The museum's typefaces are open, under the [SIL Open Font License 1.1](https://o
 
 ## Records of islam.museum
 
-Records about the Islamic era that are kept by [islam.museum](https://islam.museum/) are copied without change and link back to their pages there.
+Records about the Islamic era that are kept by [islam.museum](https://islam.museum/) are copied, and link back to their pages there. The few corrections that the museum made in its copy are listed, each with its reason, in the open file [schema/record-fixes.json]({{repo}}/blob/main/schema/record-fixes.json).
 
 ## Takedown
 

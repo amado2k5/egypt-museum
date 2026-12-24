@@ -224,6 +224,7 @@
   "same": [
     ["Q346", "Louis IX of France", "person/louis-ix", "islam.museum keeps the king, with the captivity after al-Mansura and the death in AH 668-669 (1270)"],
     ["Q317519", "Arab conquest of Egypt", "event/conquest-of-egypt", "islam.museum keeps the conquest, from al-Tabari"],
-    ["Q11905346", "Al-Amir al-Kabir", "topic/al-amir-al-kabir", "islam.museum keeps the title, with the same meaning"]
+    ["Q11905346", "Al-Amir al-Kabir", "topic/al-amir-al-kabir", "islam.museum keeps the title, with the same meaning"],
+    ["Q105747936", "Roman Egypt Era", "state/roman-egypt", "The same time and the same state"]
   ]
 }

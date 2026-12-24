@@ -1,9 +1,10 @@
 // What to see in a governorate: which records are sights, and which governorate a record lies in.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import type { R, Store } from '../site/lib/store.ts';
 import { governorateOf } from '../site/lib/where.ts';
-import { isSight, sightsByGovernorate } from '../site/templates/visit.ts';
+import { firstSights, isSight, sightsByGovernorate, type ToSee } from '../site/templates/visit.ts';
 
 const rec = (id: string, kind: string, extra: Partial<R> = {}): R =>
   ({ id, cls: id.slice(0, id.indexOf('/')), slug: id.slice(id.indexOf('/') + 1), url: `/${id}/`, kind, label: id, src: [], inb: [], sort: id, ...extra }) as unknown as R;
@@ -63,4 +64,27 @@ test('a record is listed under the governorate that holds it, also when the way 
   assert.equal(governorateOf(s, museum), gov);
   assert.equal(governorateOf(s, nowhere), undefined);
   assert.deepEqual([...sightsByGovernorate(s)].map(([g, l]) => [g.id, l.map((r) => r.id)]), [[gov.id, ['monument/t', 'holder/m']]]);
+});
+
+test('the first sights are chosen by hand: a valley can be one, a wrong governorate stops the build', () => {
+  const gov = rec('place/x-governorate', 'governorate');
+  const other = rec('place/y-governorate', 'governorate');
+  const valley = rec('place/v', 'valley', { within: [gov.id] });
+  const temple = rec('monument/t', 'temple', { within: [gov.id] });
+  const s = store([gov, other, valley, temple]);
+  assert.deepEqual(firstSights(s, gov, ['place/v', 'monument/t']).map((r) => r.id), ['place/v', 'monument/t']);
+  assert.throws(() => firstSights(s, other, ['place/v']), /lies in place\/x-governorate/);
+  assert.throws(() => firstSights(s, gov, ['monument/none']), /not in the museum/);
+});
+
+test('every governorate has its list, no sight stands twice in one, and none is a sight that is gone', () => {
+  const d = JSON.parse(readFileSync(new URL('../schema/to-see.json', import.meta.url), 'utf8')) as ToSee;
+  assert.equal(Object.keys(d.first).length, 27);
+  for (const [g, l] of Object.entries(d.first)) {
+    assert.ok(l.length >= 2 && l.length <= 16, `${g}: ${l.length}`);
+    assert.equal(new Set(l).size, l.length, g);
+    for (const id of l) assert.ok(!d.gone[id], `${g}: ${id}`);
+  }
+  // A traveller in Luxor is told of the Valley of the Kings: its kind is "valley", so the rule alone would miss it.
+  assert.ok(d.first['luxor-governorate'].includes('place/valley-of-the-kings'));
 });

@@ -5,7 +5,7 @@
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
-export const SOURCES = ['met', 'cleveland', 'walters', 'aic', 'smithsonian', 'wellcome', 'penn', 'fitzwilliam'];
+export const SOURCES = ['met', 'cleveland', 'walters', 'aic', 'smithsonian', 'wellcome', 'penn', 'fitzwilliam', 'petrie'];
 
 function main(): void {
   const asked = process.argv.slice(2);

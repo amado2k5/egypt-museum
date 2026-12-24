@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.554","hash":"074e90c923376d96","status":"verified","terms":["African","Qoseir","Suakin"],"missing":["Sailors","Elba"],"hint":["only tolerable harbour"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n553"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.554","hash":"b1b84c03f2d5849e","status":"verified","missing":["Bisharin"],"hint":["regular market","two dollars"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n553"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.554","hash":"b2acc561a1f30149","status":"verified","missing":["1814","Johann","Ludwig"],"hint":["suspect has remained"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n553"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.554","hash":"f34f3b3152b04aa2","status":"verified","hint":["excavated habitations"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n553"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.153","hash":"fbf65541bf34b6aa","status":"verified","terms":["Sudan"],"hint":["Jebel Elba","Slave Trade"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/wikidata","loc":"Q1496829","hash":"6892f21c6af21b6f","status":"unverifiable-by-index"}
+]}

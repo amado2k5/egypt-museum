@@ -10,10 +10,14 @@
 //   4. Every picture that the site publishes belongs to a set that the list names under `looked`, and the counts
 //      of that set there cover at least as many pictures. The words of each entry say how: the check cannot tell
 //      an entry "looked at" from an entry "not looked at; covered by the word rules alone".
+//   5. A published picture whose title or file name has a word of human remains ("Mummy of Katebet, British
+//      Museum.jpg") or names a prophet in a scene ("Yaqub embraces Yusuf square.jpg") carries the flag of that
+//      word, or a decision stands beside it: an entry under `clear` for the picture or for its object.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MediaReview, REVIEW_DIR, setOfMedia } from '../ingest/lib/media-review.ts';
 import type { Rec } from '../ingest/lib/types.ts';
+import { isHumanRemains, isHumanRemainsCaption, prophetWords, prophetWordsInHeading } from '../ingest/lib/flags.ts';
 import { readIndex } from '../media/lib/pack-index.ts';
 import { baseOf, baseOfKey, isHidden } from '../media/lib/published.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
@@ -27,6 +31,23 @@ type Obj = { file: string; line: number; flags: string[] };
 /** The base of the files of a picture from its id: `media/walters-80062-0` gives `walters/80062-0`. */
 export function baseOfMediaId(id: string): string {
   return id.slice('media/'.length).replace('-', '/');
+}
+
+/** The title of a picture and, for a file of Wikimedia Commons, its file name without the ending. */
+function namesOf(rec: Rec): string[] {
+  const files = (rec.src ?? []).map((s) => s.loc ?? '').filter((l) => l.startsWith('File:')).map((l) => l.slice(5).replace(/\.[A-Za-z0-9]+$/, ''));
+  return [...new Set([rec.label ?? '', ...files])].filter(Boolean);
+}
+
+/** The flags that the title or the file name of a picture asks for, each with the name that says so. */
+export function flagsOfNames(rec: Rec): { flag: string; name: string }[] {
+  const names = namesOf(rec);
+  const out: { flag: string; name: string }[] = [];
+  const remains = names.find((n) => isHumanRemains({ title: n }) || isHumanRemainsCaption(n));
+  if (remains) out.push({ flag: 'human-remains', name: remains });
+  const prophet = names.find((n) => prophetWords({ title: n }) ?? prophetWordsInHeading(n));
+  if (prophet) out.push({ flag: 'prophet-depiction', name: prophet });
+  return out;
 }
 
 /**
@@ -97,6 +118,17 @@ export function reviewProblems(
     const l = looked.get(set);
     if (l === undefined) problems.push({ file: LIST, message: `the set "${set}": ${n} pictures are published and the list does not say that anybody looked at them` });
     else if (l < n) problems.push({ file: LIST, message: `the set "${set}": ${n} pictures are published and the list says of ${l} that they were looked at` });
+  }
+
+  // 5. A word in the title or in the file name asks for a flag or for a decision.
+  const cleared = new Set(review.entries.filter((e) => e.list === 'clear').map((e) => `${e.id} ${e.flag}`));
+  for (const m of media) {
+    if (!m.rec.file || isHidden(m.rec)) continue;
+    const ids = [m.rec.id, ...(m.rec.rel ?? []).filter((r) => r[0] === 'depicts').map((r) => r[1])];
+    for (const { flag, name } of flagsOfNames(m.rec)) {
+      if (m.rec.flags?.includes(flag) || ids.some((id) => cleared.has(`${id} ${flag}`))) continue;
+      problems.push({ file: m.file, line: m.line, message: `${m.rec.id}: the name "${name}" asks for the flag ${flag}; the picture does not carry it and the list has no decision (an entry under "clear")` });
+    }
   }
   return problems;
 }

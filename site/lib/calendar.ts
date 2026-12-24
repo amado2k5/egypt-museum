@@ -586,9 +586,34 @@ export function rulersByChapter(reigns: Reign[], chapters: YearSpan[], chapterOf
 // ---------------------------------------------------------------------------------------------------------------
 // Surprise me.
 
-/** The records of the first importance that have a picture to show, in a fixed order. */
-export function surpriseList<T extends Item>(records: Iterable<T>, hasPicture: (r: T) => boolean): T[] {
+/** What the list needs of a record: its chapter, or the reach of a place. */
+type Surprise = Item & { chapter?: string; reach?: string };
+
+/**
+ * The pages to which "Surprise me" can lead, in a fixed order. Each has a picture and something to read: an exhibit,
+ * a record with an account, or a record of the first importance. Every chapter gives the same number at most, and so
+ * does every reach for its places: without this rule two pages of three were of the time of the pharaohs. A record
+ * with an account comes before one without, and the classes of a chapter take turns.
+ */
+export function surpriseList<T extends Surprise>(records: Iterable<T>, hasPicture: (r: T) => boolean, hasText: (r: T) => boolean, most = 8): T[] {
+  const groups = new Map<string, T[]>();
   const out: T[] = [];
-  for (const r of records) if (r.imp === 1 && hasPicture(r)) out.push(r);
+  for (const r of records) {
+    if (!(r.imp === 1 || r.cls === 'story' || hasText(r)) || !hasPicture(r)) continue;
+    if (r.cls === 'story') { out.push(r); continue; }
+    const key = (r.cls === 'place' ? r.reach : r.chapter) ?? r.cls;
+    groups.set(key, [...(groups.get(key) ?? []), r]);
+  }
+  for (const list of groups.values()) {
+    const rank = (r: T) => (hasText(r) ? 0 : 4) + (r.imp ?? 3);
+    list.sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id));
+    const queues = new Map<string, T[]>();
+    for (const r of list) queues.set(r.cls, [...(queues.get(r.cls) ?? []), r]);
+    const taken: T[] = [];
+    while (taken.length < most && taken.length < list.length) {
+      for (const q of queues.values()) if (q.length && taken.length < most) taken.push(q.shift()!);
+    }
+    out.push(...taken);
+  }
   return out.sort((a, b) => a.id.localeCompare(b.id));
 }

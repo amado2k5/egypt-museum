@@ -13,6 +13,9 @@ export function baseOf(rec: Pick<Rec, 'file' | 'x'>): string | undefined {
   return rec.file?.base ?? (typeof x === 'string' ? x : undefined);
 }
 
+/** The kinds of media record that open, turn or play, and the one type of file that each may have. */
+export const PLAY_TYPES: Readonly<Record<string, string>> = { model: '.glb', film: '.mp4', sound: '.m4a' };
+
 /**
  * The name of a record's original in the probe index. Most pictures are published under the name that the harvest
  * gives them. A plate is published under the number of its library, and `x.original` names the harvested file.
@@ -23,12 +26,16 @@ export function originalOf(rec: Pick<Rec, 'file' | 'x'>): string | undefined {
 }
 
 /**
- * The keys of the files that a media record publishes: one for each width, and the veil for human remains.
- * A hidden picture publishes nothing.
+ * The keys of the files that a media record publishes: one for each width of its picture, the veil for human
+ * remains, and the model, film or sound itself. A hidden picture publishes nothing.
  */
-export function publishedKeys(rec: Pick<Rec, 'file' | 'flags'>): string[] {
-  if (!rec.file || isHidden(rec)) return [];
-  return keysOf({ base: rec.file.base, w: rec.file.w ?? [], fmt: rec.file.fmt }, Boolean(rec.flags?.includes('human-remains')));
+export function publishedKeys(rec: Pick<Rec, 'file' | 'play' | 'flags'>): string[] {
+  if (isHidden(rec)) return [];
+  const keys = rec.file
+    ? keysOf({ base: rec.file.base, w: rec.file.w ?? [], fmt: rec.file.fmt }, Boolean(rec.flags?.includes('human-remains')))
+    : [];
+  if (rec.play) keys.push(rec.play.key);
+  return keys;
 }
 
 /** True when a key of the index belongs to the picture with this base: `met/5-960.avif` belongs to `met/5`. */

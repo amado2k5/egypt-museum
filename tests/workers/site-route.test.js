@@ -125,6 +125,9 @@ test('the content type comes from the name', () => {
   assert.equal(contentType('a.wasm'), 'application/wasm');
   assert.equal(contentType('a.glb'), 'model/gltf-binary');
   assert.equal(contentType('a.mp3'), 'audio/mpeg');
+  assert.equal(contentType('media/film/a.mp4'), 'video/mp4');
+  assert.equal(contentType('media/sound/a.m4a'), 'audio/mp4');
+  assert.equal(contentType('site/assets/captions/a.en.vtt'), 'text/vtt; charset=utf-8');
   // An unknown ending, or none, is never a page.
   assert.equal(contentType('a.unknown'), 'application/octet-stream');
   assert.equal(contentType('folder.d/file'), 'application/octet-stream');

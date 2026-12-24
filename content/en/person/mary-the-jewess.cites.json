@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/kenrick-ancient-egypt-under-the-pharaohs-1885","loc":"p.874","hash":"b33f97556783969a","status":"verified","terms":["Scaliger","Panodorus"],"hint":["thinks an interpolation of the monk Panodorus"],"offset":0,"leaf":"https://archive.org/details/ancientegyptunde00kenr/page/n873"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.239","hash":"65dd35e7760b79f3","status":"verified","terms":["Memphis","Mede","Ostanes","Greek","Democritus"],"hint":["Maria a learned Jewess"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n238"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.143","hash":"90e3fe6bfb2d5b65","status":"verified","terms":["Arabs","Alchemia"],"hint":["the Egyptian art"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n142"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.265","hash":"33fa85e3a73e6e4d","status":"verified","terms":["Diocletian"],"hint":["These books he ordered to be burnt"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n264"},
+{"s":"source/wikidata","loc":"Q7499","hash":"74bbf315e08d1b93","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q7499","hash":"d3a25776ec4b96ee","status":"unverifiable-by-index"}
+]}

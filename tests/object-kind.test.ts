@@ -92,3 +92,8 @@ test('every kind that the classifier can give is an object kind of the schema', 
   assert.ok(named.length > 30, 'the rules were not found in the source');
   for (const k of [...named, 'artefact', 'statue', 'amulet']) assert.ok(kinds[k], `"${k}" is not in schema/kinds.json`);
 });
+
+test('a boat from a tomb is a model, and what stands after "with" does not name the thing', () => {
+  assert.equal(objectKind({ name: 'Travelling boat, Meketre, music, harp;', title: 'Travelling Boat being Rowed' }), 'model');
+  assert.equal(objectKind({ name: 'Arch', title: 'Arch with Running Vines, Leaves, and Fruit' }), 'architectural-element');
+});

@@ -1,6 +1,8 @@
 // The calendar of the Time hall: the pages of the centuries, the years and the 366 days, "Today", the rulers in
 // order, and "Surprise me". The rules that put a record on a page are pure functions in site/lib/calendar.ts.
 // Every line of these pages comes from a record. See docs/engineering/14-calendar.md.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { chapterForDynasty, chapterForYear, chaptersOfDynasty, type Chapter } from '../../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { DateV } from '../../tools/ingest/lib/types.ts';
@@ -222,12 +224,26 @@ function monthLists(): Raw {
 }
 
 const rank = (r: R): number => r.imp ?? 3;
-/** What the home page shows of a day: at most four entries, the best known first, events before births and deaths; then by year. */
+/** Words of a line under a name that tie a person to Egypt. */
+const OF_EGYPT = /Egypt|Cair|Alexandri|Copt|Nile\b|Nubia|Suez|pharaoh|Ptolemai|Mamluk|Fatimid|Ayyubid|Tulunid|Ikhshidid|Khediv/i;
+
+/**
+ * How near an entry of a day stands to the history of Egypt: 0 for the first rank, which is chosen by hand; 1 for a well-known event; 2 for a
+ * well-known person whose own line names Egypt; 3 and 4 for the lesser known of both. Undefined for everybody else: the birth of a Roman
+ * emperor or of a Norwegian author is in the list of the day, but it is no day in the history of Egypt (decision D276).
+ */
+export function dayPlace(r: { cls: string; imp?: 1 | 2 | 3; desc?: string; own?: string }): number | undefined {
+  if (r.imp === 1) return 0;
+  const low = (r.imp ?? 3) > 2 ? 2 : 0;
+  if (r.cls === 'event') return 1 + low;
+  return r.own === 'im' || OF_EGYPT.test(r.desc ?? '') ? 2 + low : undefined;
+}
+
+/** What the home page shows of a day: at most four entries, those that stand nearest to the history of Egypt; then by year. */
 export function dayBest(list: DayEntry<R>[], n = 4): DayEntry<R>[] {
-  const known = list.filter((e) => rank(e.r) <= 2);
-  return (known.length >= 2 ? known : list).slice()
-    .sort((p, q) => rank(p.r) - rank(q.r) || Number(q.r.cls === 'event') - Number(p.r.cls === 'event') || byImportance(p.r, q.r) || p.y - q.y)
-    .slice(0, n).sort((p, q) => p.y - q.y || p.r.sort.localeCompare(q.r.sort));
+  return list.map((e) => ({ e, at: dayPlace(e.r) })).filter((x): x is { e: DayEntry<R>; at: number } => x.at !== undefined)
+    .sort((p, q) => p.at - q.at || byImportance(p.e.r, q.e.r) || p.e.y - q.e.y)
+    .slice(0, n).map((x) => x.e).sort((p, q) => p.y - q.y || p.r.sort.localeCompare(q.r.sort));
 }
 
 /** "Born", "Died", or the kind of the record. */
@@ -360,7 +376,8 @@ ${sections}${lost}</div>`;
 
 function surprisePage(store: Store, out: Out): { pages: number; count: number } {
   const usable = (r: R) => thumb(store, r) !== '' && store.schema.classes[r.cls]?.page === true;
-  const list = surpriseList(store.byId.values(), usable);
+  const hasText = (r: R) => existsSync(join(ROOT, 'content', 'en', `${r.id}.md`));
+  const list = surpriseList(store.byId.values(), usable, hasText);
   const url = '/surprise/';
   const body = h`<div class="list-page cal">${crumbs([])}
 <header class="list-head"><h1>${t('cal.surprise.title')}</h1><p class="list-count">${t('cal.surprise.count', num(list.length))}</p>

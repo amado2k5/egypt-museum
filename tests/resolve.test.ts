@@ -221,6 +221,9 @@ test('several site names in one field: one place, either of two, or no link', ()
   // Two sites and no word on which: nothing is guessed.
   assert.deepEqual(resolveFindspot(lx, { country: 'Egypt', sites: ['Ballas', 'Naqada'] }), { why: 'several', tried: 'Ballas | Naqada' });
   assert.deepEqual(resolveFindspot(lx, { country: 'Egypt', sites: ['Abydos', 'Nowhere Hill'] }), { why: 'several', tried: 'Abydos | Nowhere Hill' });
+  // "Said to be from Upper Egypt, Thebes or Northern Upper Egypt, Akhmim": the second place is no better than the first.
+  assert.deepEqual(resolveFindspot(lx, { country: 'Egypt', region: 'Upper Egypt, Thebes or Northern Upper Egypt', subregion: 'Abydos' }), { why: 'several', tried: 'Upper Egypt, Thebes or Northern Upper Egypt' });
+  assert.deepEqual(resolveFindspot(lx, { country: 'Egypt', site: 'Abydos or Naqada' }), { why: 'several', tried: 'Abydos or Naqada' });
   // With a region, the region is still true.
   assert.equal(resolveFindspot(lx, { country: 'Sudan', region: 'Nubia', sites: ['Halfa', 'Buhen'] })?.id, 'place/nubia');
 });

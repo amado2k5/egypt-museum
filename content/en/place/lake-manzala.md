@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Lake Manzala is a wide, shallow lagoon between [Damietta](/place/damietta/) and [Port Said](/place/port-said/), cut off from the sea by a narrow strip of land. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.146 "narrow strip of land|shallow"} It is a drowned country. {cite:baedeker-egypt-and-the-sudan-1914 p.415 "most fertile districts"} Three arms of the ancient Nile once ran here through some of the best land in Egypt, with many towns. {cite:baedeker-egypt-and-the-sudan-1914 p.415 "most fertile districts|Pelusiac|Mendesian"} One of them, [Tinnis](/place/tinnis/), was already surrounded by water in the Middle Ages. {cite:khitat-maqrizi v.4 p.240 "Tinnis is surrounded by the sea"}
+
+Georg Ebers crossed it in the 19th century with fishermen from el-Matareya. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.146 "fishermen|Matareeyeh"} The zoologist Brehm had reckoned that its birds ate about 27 tonnes of fish a day. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.146 "Brehm|sixty thousand pounds"} The people who caught the rest carried little money home, because the right to fish was leased out for about 60,000 pounds. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.146 "but little money|farmed out"} In 1914 some 7,000 boats worked on the lake, and each paid a tax of two pounds a month. {cite:baedeker-egypt-and-the-sudan-1914 p.415 "7000 boats|monthly tax"} The builders of the [Suez Canal](/place/suez-canal/) cut straight through it, and the part to the east was drained. {cite:baedeker-egypt-and-the-sudan-1914 p.415 "perfectly straight line|has been drained"}

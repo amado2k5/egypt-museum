@@ -26,7 +26,7 @@ Automated checks run on every change to the museum. They are in the public repos
 ## Known limits
 
 - Text alternatives of object pictures come from the catalogue descriptions of the museums that hold the objects. Some are short.
-- Screen readers differ in how they read Egyptian hieroglyphs. For this reason every sign has its catalogue number and its description in words, and every name in hieroglyphs has its code in letters (the Manuel de Codage). The names of rulers also have a reading in English letters, and a meaning, wherever their source gives one: {{n:royal-readings}} of {{n:royal-kinds}} names. For the others the page says that there is no reading.
+- Screen readers differ in how they read Egyptian hieroglyphs. For this reason every sign has its catalogue number, and {{n:signs-in-words}} of the {{n:sign}} signs have a description in words. For the others the source has none. Every name in hieroglyphs has its code in letters (the Manuel de Codage). The names of rulers also have a reading in English letters, and a meaning, wherever their source gives one: {{n:royal-readings}} of {{n:royal-kinds}} names. For the others the page says that there is no reading.
 - Some records hold only a few facts. They are complete as pages, and short.
 
 ## Tell us about a barrier

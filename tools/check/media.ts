@@ -1,16 +1,16 @@
-// check:licences. Every picture of the museum may be copied, says whose it is and where it came from; every
+// check:licences. Every picture, model, film and sound of the museum may be copied, says whose it is and where it came from; every
 // `img` points to a picture; and the pack index holds exactly the files that the media records publish. A
 // picture flagged `prophet-depiction` has no file in a pack, and no record shows it. A person flagged
 // `no-depiction` has no picture. The picture links of `derived/pictures/` are held to the same rules as `img`.
 // The list of the pictures that a person looked at (schema/media-review/) is held by the check `reviewed`.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { LINK_CLASSES, linkProblems, readLinks, readRefused, REFUSED_FILE, type Refused } from '../ingest/lib/pictures.ts';
+import { LINK_CLASSES, linkProblems, readLeads, readLinks, readRefused, staleEntries, REFUSED_FILE, type Refused } from '../ingest/lib/pictures.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { familyOfKey, familyOfPack, type Family } from '../media/lib/pack-family.ts';
 import { readIndex } from '../media/lib/pack-index.ts';
 import { PACK_LIMIT } from '../media/lib/pack-plan.ts';
-import { baseOf, baseOfKey, isHidden, publishedKeys } from '../media/lib/published.ts';
+import { baseOf, baseOfKey, isHidden, PLAY_TYPES, publishedKeys } from '../media/lib/published.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 const DATA = join(ROOT, 'data');
@@ -19,6 +19,35 @@ const DATA = join(ROOT, 'data');
 const LISTED = 25;
 
 type Media = { file: string; line: number; rec: Rec };
+
+const MINUTES = /^\d+(?:\.\d+)?$/;
+
+/**
+ * The faults of the played file of one media record. A model, a film and a sound have one; a picture has none. A
+ * film and a model have a still. A film and a sound have words for the visitor who does not see or hear them: a
+ * list of what is seen or heard (`x.seen`, `x.heard`), and captions when there is speech (`x.speech`) or when a film
+ * has sound.
+ */
+export function playFaults(rec: Rec): string[] {
+  const out: string[] = [];
+  const type = PLAY_TYPES[rec.kind];
+  const p = rec.play;
+  if (!type) return p ? [`a record of the kind "${rec.kind}" has no file to play`] : [];
+  if (!p) return ['no file to play'];
+  if (!/^[a-z0-9]+(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)+\.[a-z0-9]+$/.test(p.key) || !p.key.endsWith(type)) out.push(`the file ${p.key} is not the address of a ${type} file`);
+  if (/-(?:\d+|veil)\.[a-z0-9]+$/.test(p.key)) out.push(`the name of the file ${p.key} ends like the width of a picture`);
+  if (!Number.isInteger(p.n) || p.n <= 0) out.push('the size of the file in bytes is missing');
+  if (rec.kind !== 'sound' && !rec.file) out.push('no still picture');
+  if (rec.kind === 'model') return out;
+  if (!(typeof p.dur === 'number' && p.dur > 0 && MINUTES.test(String(p.dur)))) out.push('the length in seconds is missing');
+  if (rec.kind === 'film' && !(p.w && p.h)) out.push('the size of the film in pixels is missing');
+  const words = rec.x?.[rec.kind === 'film' ? 'seen' : 'heard'];
+  if (!Array.isArray(words) || !words.length) out.push(`no description of what is ${rec.kind === 'film' ? 'seen' : 'heard'}`);
+  // The captions of a film also name the sounds that are not speech, so every film that has sound needs them.
+  if ((rec.x?.speech || (rec.kind === 'film' && !rec.x?.silent)) && !p.captions?.length) out.push('sound without captions');
+  if (typeof rec.x?.ground !== 'string' || !rec.x.ground) out.push('no ground for the right to show it');
+  return out;
+}
 
 /** The problems of the media records and the index. Pure: the caller reads the files. */
 export function licenceProblems(
@@ -33,7 +62,7 @@ export function licenceProblems(
     if (n <= LISTED) problems.push(p);
   };
   const byId = new Map(media.map((m) => [m.rec.id, m]));
-  const inIndex = new Set(index.lines.map((l) => l.k));
+  const inIndex = new Map(index.lines.map((l) => [l.k, l.n]));
   const packNames = new Set(index.packs.map((p) => p.name));
 
   // 1. Licence, credit and source address.
@@ -42,6 +71,7 @@ export function licenceProblems(
     if (!rec.credit || !rec.credit.trim()) add('credit', { file, line, message: `${rec.id}: no credit` });
     if (!rec.page || !/^https?:\/\//.test(rec.page)) add('page', { file, line, message: `${rec.id}: no address of the original` });
     if (!rec.src?.length) add('src', { file, line, message: `${rec.id}: no source` });
+    if (!isHidden(rec)) for (const fault of playFaults(rec)) add('play', { file, line, message: `${rec.id}: ${fault}` });
   }
 
   // 2. Every `img` points to a media record, and never to a hidden picture.
@@ -67,12 +97,13 @@ export function licenceProblems(
     if (isHidden(rec)) {
       const base = baseOf(rec);
       if (base) hiddenBases.add(base);
-      if (rec.file) add('hidden-file', { file, line, message: `${rec.id}: is flagged prophet-depiction and still has a file` });
+      if (rec.file || rec.play) add('hidden-file', { file, line, message: `${rec.id}: is flagged prophet-depiction and still has a file` });
       continue;
     }
     for (const k of publishedKeys(rec)) {
       wanted.add(k);
       if (!inIndex.has(k)) add('missing', { file, line, message: `${rec.id}: the file ${k} is not in the pack index` });
+      else if (k === rec.play?.key && inIndex.get(k) !== rec.play.n) add('play-size', { file, line, message: `${rec.id}: the record says ${rec.play.n} bytes for ${k}, the pack index ${inIndex.get(k)}` });
     }
   }
 
@@ -112,7 +143,7 @@ export function licenceProblems(
 
 export const licences: Check = {
   name: 'licences',
-  about: 'pictures have an open licence, a credit and a source address; img and the pack index agree with the media records',
+  about: 'pictures, models, films and sounds have an open licence, a credit and a source address; img and the pack index agree with the media records',
   run() {
     const media: Media[] = [];
     const pictures: { file: string; line: number; id: string; img: string[]; flags: string[] }[] = [];
@@ -148,7 +179,10 @@ export const licences: Check = {
     const flagsOfMedia = new Map(media.map((m) => [m.rec.id, m.rec.flags ?? []]));
     let refused: Refused[] = [];
     const ofRefused: Problem[] = [];
-    try { refused = readRefused(); } catch (e) { ofRefused.push({ file: REFUSED_FILE, message: (e as Error).message }); }
+    try {
+      refused = readRefused();
+      ofRefused.push(...staleEntries([...readLeads(), ...refused], (id) => linkable.has(id)));
+    } catch (e) { ofRefused.push({ file: REFUSED_FILE, message: (e as Error).message }); }
     const ofLinks: Problem[] = [...ofRefused, ...linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id), refused)];
     for (const l of links) pictures.push({ file: l.file, line: l.line, id: l.id, img: l.img, flags: linkable.get(l.id) ?? [] });
     const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy?: boolean }>;

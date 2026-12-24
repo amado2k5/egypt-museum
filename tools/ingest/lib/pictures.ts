@@ -2,10 +2,11 @@
 // event or work. The functions are pure; `tools/ingest/pictures.ts` reads the records and writes the link files,
 // and the store, the checks and the tests read them back through `readLinks`.
 //
-// A link is derived data. It is made from two statements that the museum already holds: the picture's own
-// categories on Commons, and the record's image statement (P18) and Commons category (P373) on Wikidata. So the
-// links live in `derived/pictures/<class>.jsonl`, not in the shards of `data/`: a shard belongs to the one tool
-// that writes it, and the records of islam.museum are read-only copies.
+// A link is derived data. It is made from statements that the museum already holds: the picture's own categories on
+// Commons, the record's image statement (P18) and Commons category (P373) on Wikidata, and, for a record that these leave
+// without a picture, what a plate of the Description de l'Égypte says that it depicts. So the links live in
+// `derived/pictures/<class>.jsonl`, not in the shards of `data/`: a shard belongs to the one tool that writes it, and
+// the records of islam.museum are read-only copies.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { prophetWords } from './flags.ts';
@@ -37,6 +38,12 @@ export type Picture = {
   print?: string;
 };
 
+/**
+ * One plate of the Description de l'Égypte (`media/description-…`, 17-plates.md). `shows` are the records that the
+ * plate's own record says it depicts, and the work that it is a plate of; the categories are those that Commons gives to any file of the plate.
+ */
+export type Plate = Pick<Picture, 'id' | 'categories' | 'flags' | 'pixels'> & { shows: string[]; title: string };
+
 /** One record that may get pictures. */
 export type Target = {
   id: string; cls: string; label: string; flags: string[];
@@ -44,16 +51,25 @@ export type Target = {
   p18: string[];
   /** The Commons category (P373). */
   commonscat?: string;
+  /** True for a record that has a picture of its own in its shard. */
+  own?: boolean;
 };
 
 /** One line of a link file: the pictures of a record, the lead picture first, and the rule that gave each one. */
-export type Link = { id: string; img: string[]; by: ('p18' | 'category')[] };
+export type Link = { id: string; img: string[]; by: ('p18' | 'category' | 'plate')[] };
 
 /**
- * One link that a person looked at and refused: the picture is in the record's category on Commons and does not
- * show the record (schema/picture-links.json). The picture itself stays in the museum.
+ * One link that a person looked at and refused: the picture (`img`) is in the record's category on Commons and does
+ * not show the record (schema/picture-links.json). With `cat` in place of `img` the whole category is refused for
+ * this record: it is the category of another thing, or Commons uses its name too loosely; `but` names the pictures of the
+ * category that do show the record. The pictures themselves stay in the museum.
  */
-export type Refused = { id: string; img: string; why: string };
+export type Refused = { id: string; img?: string; cat?: string; but?: string[]; why: string };
+/**
+ * The picture that leads the page of a record, chosen by a person among the pictures that the rules give the record.
+ * Without an entry the picture of the image statement leads, then the largest one of the category.
+ */
+export type Lead = { id: string; img: string; why: string };
 /** The file of the refused links, from the root of the repository. */
 export const REFUSED_FILE = 'schema/picture-links.json';
 
@@ -66,13 +82,41 @@ export function refusedProblems(v: unknown): string[] {
   for (const e of list as Partial<Refused>[]) {
     const cls = typeof e?.id === 'string' ? e.id.slice(0, e.id.indexOf('/')) : '';
     if (!LINK_CLASSES.includes(cls)) { out.push(`"${String(e?.id)}" is not a record that gets pictures from the linker`); continue; }
-    if (typeof e.img !== 'string' || !e.img.startsWith('media/')) out.push(`${e.id}: "${String(e.img)}" is not a media record`);
-    if (typeof e.why !== 'string' || !e.why.trim()) out.push(`${e.id}: the entry for ${String(e.img)} does not say why`);
-    const key = `${e.id} ${e.img}`;
-    if (seen.has(key)) out.push(`${e.id}: ${String(e.img)} is refused twice`);
+    if (e.img !== undefined && e.cat !== undefined) { out.push(`${e.id}: an entry names a picture or a category, not both`); continue; }
+    const what = e.cat ?? e.img;
+    if (e.cat !== undefined ? typeof e.cat !== 'string' || !e.cat.trim() : typeof e.img !== 'string' || !e.img.startsWith('media/')) out.push(`${e.id}: "${String(what)}" is not a ${e.cat !== undefined ? 'category' : 'media record'}`);
+    if (e.but !== undefined && (e.cat === undefined || !Array.isArray(e.but) || !e.but.length || e.but.some((m) => typeof m !== 'string' || !m.startsWith('media/')))) out.push(`${e.id}: "but" is not a list of media records of a category`);
+    if (typeof e.why !== 'string' || !e.why.trim()) out.push(`${e.id}: the entry for ${String(what)} does not say why`);
+    const key = `${e.id} ${what}`;
+    if (seen.has(key)) out.push(`${e.id}: ${String(what)} is refused twice`);
     seen.add(key);
   }
   return out;
+}
+
+/** The problems of the list of chosen lead pictures itself. */
+export function leadProblems(v: unknown): string[] {
+  const list = (v as { lead?: unknown } | null)?.lead;
+  if (!Array.isArray(list)) return ['"lead" is not a list'];
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const e of list as Partial<Lead>[]) {
+    if (!LINK_CLASSES.includes(classOf(String(e?.id)))) { out.push(`"${String(e?.id)}" is not a record that gets pictures from the linker`); continue; }
+    if (typeof e.img !== 'string' || !e.img.startsWith('media/')) out.push(`${e.id}: "${String(e.img)}" is not a media record`);
+    if (typeof e.why !== 'string' || !e.why.trim()) out.push(`${e.id}: the lead picture ${String(e.img)} has no reason`);
+    if (seen.has(e.id!)) out.push(`${e.id}: has two lead pictures`);
+    seen.add(e.id!);
+  }
+  return out;
+}
+
+/** Reads the chosen lead pictures; a list with a problem stops the caller. */
+export function readLeads(file = join(ROOT, REFUSED_FILE)): Lead[] {
+  if (!existsSync(file)) return [];
+  const v = JSON.parse(readFileSync(file, 'utf8')) as { lead: Lead[] };
+  const problems = leadProblems(v);
+  if (problems.length) throw new Error(`${REFUSED_FILE}:\n  ${problems.join('\n  ')}`);
+  return v.lead;
 }
 
 /** Reads the list of refused links; a list with a problem stops the caller. */
@@ -82,6 +126,15 @@ export function readRefused(file = join(ROOT, REFUSED_FILE)): Refused[] {
   const problems = refusedProblems(v);
   if (problems.length) throw new Error(`${REFUSED_FILE}:\n  ${problems.join('\n  ')}`);
   return v.not;
+}
+
+/**
+ * The entries of the two lists (chosen lead pictures, refused links) whose record is not there. When two records are
+ * joined, the entry of the one that went refuses nothing any more, and the refused picture comes back on the page of the other.
+ */
+export function staleEntries(entries: { id: string }[], isRecord: (id: string) => boolean): { file: string; message: string }[] {
+  return [...new Set(entries.map((e) => e.id))].filter((id) => !isRecord(id))
+    .map((id) => ({ file: REFUSED_FILE, message: `${id} is no record; give its entries the id of the record that took its place (node tools/ingest/content-ids.ts), or remove them` }));
 }
 
 /**
@@ -96,6 +149,17 @@ export function commonsName(text: string): string {
 
 /** A Commons category that says a file shows the back of a card or of a print: text, not a picture of the thing. */
 const BACK = /^(?:reverses|versos?|backs? of [^,]+|reverses? of [^,]+)$/i;
+/**
+ * A Commons category that names a class of things in a country or a town ("Mosques in Egypt"), not one thing.
+ * Wikidata gives such a category to some single mosques; it links any mosque to the record.
+ */
+const WIDE = /^[A-Z][a-z]+s in [A-Z]/;
+/** A Commons category that says a file is a map or a plan. */
+const MAP = /\b(?:maps?|plans?)\b/i;
+/** So many pictures of one series come before the pictures of other makers; the rest of the series comes after. */
+export const SERIES_FIRST = 3;
+/** The title without its numbers, its brackets and its ending: the pictures of one series have the same. */
+const series = (title: string): string => commonsName(title).replace(/\.[A-Za-z0-9]+$/, '').replace(/[\d()\[\].,_-]+/g, ' ').replace(/\s+/g, ' ').trim();
 /** The name of a file without the mark of a cropped copy: "A (cropped).jpg" is a part of "A.jpg". */
 /**
  * Two fingerprints that differ in at most this many of their 64 bits are one picture. Measured on the 948 pictures
@@ -153,6 +217,28 @@ const isRemains = (p: Picture) => p.flags.includes('human-remains');
 /** The larger picture first; the id decides between equal sizes, so the order never depends on the input order. */
 const bySize = (a: Picture, b: Picture) => b.pixels - a.pixels || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
+/**
+ * The pictures of a category in the order of a page: the largest first; then what is over after the first three
+ * of one series (twelve photographs of one prayer say less than the building); then maps and plans.
+ */
+function inOrder(list: Picture[]): Picture[] {
+  const seen = new Map<string, number>();
+  const place = (p: Picture): number => {
+    if (p.categories.some((c) => MAP.test(c))) return 2;
+    const key = p.titles.length ? series(p.titles[0]) : '';
+    const n = (seen.get(key) ?? 0) + 1;
+    seen.set(key, n);
+    return key && n > SERIES_FIRST ? 1 : 0;
+  };
+  const rows = [...list].sort(bySize).map((p) => ({ p, at: place(p) }));
+  return [0, 1, 2].flatMap((at) => rows.filter((r) => r.at === at).map((r) => r.p));
+}
+
+/** A plate that is one view comes first, then a plate with several drawings and a view among them, then details; a plan or a map comes last. */
+const VIEW = /(?<!\p{L})vues?(?!\p{L})/iu;
+const PLAN = /(?<!\p{L})(?:plans?|cartes?|coupes?|map)(?!\p{L})/iu;
+const plateRank = (p: Plate): number => VIEW.test(p.title) ? (/\d\. /.test(p.title) ? 1 : 0) : PLAN.test(p.title) ? 3 : 2;
+
 export type LinkResult = {
   links: Link[];
   stats: Record<string, number>;
@@ -167,8 +253,16 @@ export type LinkResult = {
  * the picture is the record's Commons category. A person gets a picture only by the first rule: the Commons
  * category of a person holds what the person made, owned or built as often as it holds a portrait.
  *
- * The order of the pictures of one record: the pictures of the image statement first, then the others, the
- * largest first. At most MAX_PICTURES. A second copy of a picture of the same record is left out.
+ * A category that names a class of things ("Mosques in Egypt") links nothing.
+ *
+ * The third rule, `plate`: a record that the two rules leave without a picture, and that has none of its own, gets
+ * one plate of the Description de l'Égypte as its lead picture: a plate that says it depicts the record, else a plate in the
+ * record's Commons category; a view first, a plan last. One is enough: the page shows the other plates of the
+ * record in its section "Early pictures". A person never gets a plate.
+ *
+ * The order of the pictures of one record: the picture that a person chose, then the pictures of the image
+ * statement, then the others, the largest first, with the rest of a long series and then maps and plans behind
+ * (`inOrder`). At most MAX_PICTURES. A second copy of a picture of the same record is left out.
  *
  * What is never linked:
  * - a picture flagged `prophet-depiction` (it has no file);
@@ -180,7 +274,7 @@ export type LinkResult = {
  * A picture flagged `human-remains` is never the lead picture: it comes after every other picture, and a record
  * that would have only such pictures gets none. The page shows it behind the notice, like every such picture.
  */
-export function linkPictures(pictures: Picture[], targets: Target[], refused: Refused[] = []): LinkResult {
+export function linkPictures(pictures: Picture[], targets: Target[], refused: Refused[] = [], leads: Lead[] = [], plates: Plate[] = []): LinkResult {
   const stats: Record<string, number> = {};
   const bump = (k: string, n = 1) => { stats[k] = (stats[k] ?? 0) + n; };
   const left: { id: string; why: string }[] = [];
@@ -211,7 +305,9 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
     for (const c of new Set(cats)) byCat.set(c, [...(byCat.get(c) ?? []), p]);
   }
 
-  const not = new Set(refused.map((r) => `${r.id} ${r.img}`));
+  const not = new Set(refused.filter((r) => r.img).map((r) => `${r.id} ${r.img}`));
+  const notCat = new Map(refused.filter((r) => r.cat).map((r) => [`${r.id} ${commonsName(r.cat!)}`, new Set(r.but ?? [])]));
+  const chosen = new Map(leads.map((l) => [l.id, l.img]));
   const links: Link[] = [];
   for (const t of [...targets].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     if (!LINK_CLASSES.includes(t.cls)) continue;
@@ -226,9 +322,29 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
       const p = byTitle.get(commonsName(f));
       if (p && !first.includes(p) && allowed(p)) first.push(p);
     }
-    const others = t.cls !== 'person' && t.commonscat
-      ? (byCat.get(commonsName(t.commonscat)) ?? []).filter((p) => !first.includes(p) && allowed(p)).sort(bySize) : [];
-    if (!first.length && !others.length) continue;
+    const wide = t.cls !== 'person' && t.commonscat !== undefined && WIDE.test(commonsName(t.commonscat));
+    if (wide && byCat.has(commonsName(t.commonscat!))) bump('record whose Commons category names a class of things: no link by category');
+    const but = t.commonscat === undefined ? undefined : notCat.get(`${t.id} ${commonsName(t.commonscat)}`);
+    if (but) bump('record whose Commons category was refused after a look: at most the pictures named there');
+    const others = t.cls !== 'person' && t.commonscat && !wide
+      ? inOrder((byCat.get(commonsName(t.commonscat)) ?? []).filter((p) => !first.includes(p) && (!but || but.has(p.id)) && allowed(p))) : [];
+    if (!first.length && !others.length) {
+      if (t.cls === 'person' || t.own || neverShown(t) || ((t.cls === 'event' || t.cls === 'work') && prophetWords({ title: t.label }))) continue;
+      const cat = t.commonscat && !wide && !but ? commonsName(t.commonscat) : undefined;
+      const fit = plates.filter((p) => !p.flags.length && !not.has(`${t.id} ${p.id}`));
+      const shown = fit.filter((p) => p.shows.includes(t.id));
+      const own = shown.length ? shown : fit.filter((p) => cat !== undefined && p.categories.some((c) => commonsName(c) === cat));
+      if (!own.length) continue;
+      const plate = own.find((p) => p.id === chosen.get(t.id))
+        ?? [...own].sort((a, b) => plateRank(a) - plateRank(b) || b.pixels - a.pixels || (a.id < b.id ? -1 : 1))[0];
+      if (plate.id === chosen.get(t.id)) { chosen.delete(t.id); bump('lead picture chosen by a person'); }
+      links.push({ id: t.id, img: [plate.id], by: ['plate'] });
+      bump(`record with pictures: ${t.cls}`);
+      bump('record with pictures');
+      bump(shown.length ? 'link by plate, which says that it depicts the record' : 'link by plate, from the category');
+      bump("lead picture from the Description de l'Égypte");
+      continue;
+    }
     if (neverShown(t)) {
       bump('person who is never shown: no picture');
       left.push({ id: t.id, why: 'a person who is never shown; a picture matched and was not linked' });
@@ -243,7 +359,10 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
       }
     }
     // Human remains come last and never lead.
-    const { kept: all, dropped } = withoutCopies([...first.map((p) => ({ p, by: 'p18' as const })), ...others.map((p) => ({ p, by: 'category' as const }))]);
+    const rows: { p: Picture; by: 'p18' | 'category' }[] = [...first.map((p) => ({ p, by: 'p18' as const })), ...others.map((p) => ({ p, by: 'category' as const }))];
+    const lead = rows.findIndex((x) => x.p.id === chosen.get(t.id));
+    if (lead >= 0) { rows.unshift(...rows.splice(lead, 1)); chosen.delete(t.id); bump('lead picture chosen by a person'); }
+    const { kept: all, dropped } = withoutCopies(rows);
     if (dropped) bump('second copy of a picture of the same record, not linked', dropped);
     const shown = [...all.filter((x) => !isRemains(x.p)), ...all.filter((x) => isRemains(x.p))];
     if (isRemains(shown[0].p)) {
@@ -259,6 +378,7 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
     for (const x of kept) bump(`link by ${x.by}`);
     bump(kept[0].by === 'p18' ? 'lead picture from the image statement' : 'lead picture from the category');
   }
+  for (const [id, img] of chosen) left.push({ id, why: `the chosen lead picture ${img} is not among the pictures that the rules give this record` });
   return { links, stats, left };
 }
 
@@ -295,7 +415,8 @@ export function linkProblems(
   refused: Refused[] = [],
 ): { file: string; line: number; message: string }[] {
   const out: { file: string; line: number; message: string }[] = [];
-  const not = new Set(refused.map((r) => `${r.id} ${r.img}`));
+  const not = new Set(refused.filter((r) => r.img).map((r) => `${r.id} ${r.img}`));
+  const notCat = new Map(refused.filter((r) => r.cat).map((r) => [r.id, { cat: r.cat!, but: r.but ?? [] }]));
   const seen = new Set<string>();
   let prev = '';
   let prevFile = '';
@@ -314,7 +435,9 @@ export function linkProblems(
     if (!l.img.length) bad('has a line and no picture');
     if (l.img.length > MAX_PICTURES) bad(`has ${l.img.length} pictures; the limit is ${MAX_PICTURES}`);
     if (new Set(l.img).size !== l.img.length) bad('names a picture twice');
-    if (l.by.length !== l.img.length || l.by.some((b) => b !== 'p18' && b !== 'category')) bad('the rules in "by" do not fit the pictures');
+    if (l.by.length !== l.img.length || l.by.some((b) => b !== 'p18' && b !== 'category' && b !== 'plate')) bad('the rules in "by" do not fit the pictures');
+    const away = notCat.get(l.id);
+    if (away && l.img.some((m, i) => l.by[i] === 'category' && !away.but.includes(m))) bad(`the category "${away.cat}" was refused after a look (${REFUSED_FILE})`);
     l.img.forEach((m, i) => {
       const pf = picture(m);
       if (not.has(`${l.id} ${m}`)) bad(`the link to ${m} was refused after a look (${REFUSED_FILE})`);

@@ -145,6 +145,23 @@ function hijriYearOfJulianDay(jd: number): number {
   return Math.floor((30 * (jd - 1948440) + 10646) / 10631);
 }
 
+/** The day before 1 Muharram of a Hijri year, as a Julian day number. */
+const beforeHijriYear = (ah: number): number => Math.floor((11 * ah + 3) / 30) + 354 * ah + 30 + 1948440 - 385;
+
+/**
+ * The year of the common era that holds most days of a Hijri year (`y`), and the years that it touches in words:
+ * 883 AH is 1478 and "1478–1479". Before 15 October 1582 the years are those of the Julian calendar.
+ */
+export function commonEraYears(ah: number): { y: number; text: string } {
+  const start = beforeHijriYear(ah) + 1, end = beforeHijriYear(ah + 1);
+  const newYear = (y: number) => (y < 1583 ? julianDayOfJulianDate : julianDayOfGregorianDate)(y, 1, 1);
+  let a = Math.floor(622 + (ah - 1) * 0.970224) - 1;
+  while (newYear(a + 1) <= start) a++;
+  if (newYear(a + 1) > end) return { y: a, text: year(a) };
+  const more = newYear(a + 1) - start >= end + 1 - newYear(a + 1);
+  return { y: more ? a : a + 1, text: `${a}–${a + 1}${a + 1 < 1000 ? ' CE' : ''}` };
+}
+
 /** The Hijri year or the two Hijri years that a year of the common era falls in: "358–359". Null before 622. */
 export function hijriYears(y: number): string | null {
   if (y < 622) return null;

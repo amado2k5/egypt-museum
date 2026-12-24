@@ -1,0 +1,11 @@
+{
+  "about": "The stills of the films of the page \"Film, sound and shapes\". Every film was also watched from frames before its page was written: `x.seen` of its record says what is seen, with the times.",
+  "looked": [
+    {"set": "film", "pictures": 16, "how": "every still on one contact sheet, 320 px a picture; no human remains and no figure of a prophet or a Companion", "at": "2026-12-24"}
+  ],
+  "flag": [],
+  "clear": [
+    {"id": "media/sadat-camp-david", "flag": "prophet-depiction", "why": "President Anwar Sadat at a desk in 1978; the word is a part of the place name Camp David"}
+  ],
+  "drop": []
+}

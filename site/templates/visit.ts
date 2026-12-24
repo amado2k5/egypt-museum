@@ -1,7 +1,10 @@
 // What to see in a governorate: one page for each, made to be printed and carried, and the page that lists them.
 // The list holds the monuments, the ancient places and the museums that the records place in the governorate, by
 // chapter of time. It says nothing about tickets or hours: it leads to the ministry's own site for that.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { h, num, type Raw } from '../lib/html.ts';
+import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
@@ -59,6 +62,26 @@ export function isGone(r: Pick<R, 'cls' | 'kind' | 'desc' | 'end'>): boolean {
   return GONE.test(r.desc ?? '') || (Boolean(r.end) && (r.kind === 'bridge' || r.cls === 'holder'));
 }
 
+export type ToSee = { first: Record<string, string[]>; gone: Record<string, string> };
+let lists: ToSee | undefined;
+/** The lists made by hand (schema/to-see.json): what to see first, and what a visitor cannot see. */
+const toSee = (): ToSee => (lists ??= JSON.parse(readFileSync(join(ROOT, 'schema', 'to-see.json'), 'utf8')) as ToSee);
+
+/**
+ * What a guide would name first in a governorate, in the order of the list. A record that is not in the museum, or
+ * that lies in another governorate, stops the build: a traveller would go to the wrong place.
+ */
+export function firstSights(store: Store, gov: R, list: string[] = toSee().first[gov.slug] ?? []): R[] {
+  return list.map((id) => {
+    const r = store.byId.get(id);
+    if (!r) throw new Error(`schema/to-see.json: ${id} is not in the museum`);
+    const g = governorateOf(store, r);
+    // A long water such as the canal lies in more than one governorate: its record names them all.
+    if (g !== gov && !(r.rel ?? []).some(([p, to]) => p === 'located_in' && to === gov.id)) throw new Error(`schema/to-see.json: ${id} lies in ${g?.id ?? 'no governorate'}, not in ${gov.id}`);
+    return r;
+  });
+}
+
 const found = new WeakMap<Store, Map<R, R[]>>();
 /** The sights of every governorate that has one. */
 export function sightsByGovernorate(store: Store): Map<R, R[]> {
@@ -68,7 +91,7 @@ export function sightsByGovernorate(store: Store): Map<R, R[]> {
   found.set(store, out);
   for (const cls of ['monument', 'place', 'holder']) {
     for (const r of store.byClass.get(cls) ?? []) {
-      if (!isSight(r) || isGone(r)) continue;
+      if (!isSight(r) || isGone(r) || toSee().gone[r.id]) continue;
       const g = governorateOf(store, r);
       if (!g) continue;
       const l = out.get(g);
@@ -113,7 +136,7 @@ export function visitPages(store: Store, out: Out): number {
   const places: [string, string] = ['/places/', t('nav.places')];
   for (const g of govs) {
     const all = (sights.get(g) ?? []).slice().sort(byImportance);
-    const top = all.filter((r) => r.imp === 1).slice(0, 12);
+    const top = firstSights(store, g);
     const museums = all.filter((r) => r.cls === 'holder');
     const rest = all.filter((r) => r.cls !== 'holder');
     const sections: Raw[] = [];
@@ -137,7 +160,7 @@ export function visitPages(store: Store, out: Out): number {
     const body = h`<article class="rec visit">${crumbs([places, ['/places/to-see/', t('visit.index.title')], [g.url, g.label]])}
 <header class="rec-head"><h1>${title}</h1><p class="lede">${t('visit.lede', num(all.length))}</p></header>
 <aside class="notice"><p>${t('visit.note')} <a href="${store.site.visitor_site.url}" rel="external">${store.site.visitor_site.name}</a>.</p><p class="print-hint">${t('visit.print')}</p></aside>
-${top.length && all.length > 24 ? h`<section aria-labelledby="h-first">${countHead(2, t('visit.first'), top.length, 'h-first')}<ul class="to-see">${top.map((r) => line(store, r, g))}</ul></section>` : ''}
+${top.length ? h`<section aria-labelledby="h-first">${countHead(2, t('visit.first'), top.length, 'h-first')}<ul class="to-see">${top.map((r) => line(store, r, g))}</ul></section>` : ''}
 ${sections.length ? sections : h`<p>${t('visit.none')}</p>`}
 ${others.get(g) ? h`<p class="more">${t('visit.others', num(others.get(g)!))} <a href="${g.url}">${g.label}</a></p>` : ''}
 <p class="from">${store.site.origin}${visitUrl(g)}</p></article>`;

@@ -8,7 +8,16 @@
   "flag": [],
   "clear": [
     {"id": "media/met-543952", "flag": "human-remains", "why": "a closed stone canopic jar; the remains that it may hold are not in the picture"},
-    {"id": "media/met-555729", "flag": "human-remains", "why": "a closed wooden canopic jar; the remains that it may hold are not in the picture"}
+    {"id": "media/met-555729", "flag": "human-remains", "why": "a closed wooden canopic jar; the remains that it may hold are not in the picture"},
+    {"id": "media/met-553243", "flag": "human-remains", "why": "the painted footboard of a coffin: a bull that carries a painted mummy; no body"},
+    {"id": "media/met-555733", "flag": "human-remains", "why": "a wooden model of a boat with a small wooden figure on a bier; no body"},
+    {"id": "media/met-557322", "flag": "human-remains", "why": "a sherd with a sketch of three standing figures in ink; no body"},
+    {"id": "media/met-564885", "flag": "human-remains", "why": "a piece of linen with an ink mark; it came from a mummy, and no body is in the picture"},
+    {"id": "media/met-570616", "flag": "human-remains", "why": "a small faience amulet of Anubis at a bier; no body"},
+    {"id": "media/met-571621", "flag": "human-remains", "why": "a carved stela of Anubis at a bier; no body"},
+    {"id": "media/met-572160", "flag": "human-remains", "why": "a piece of linen with an ink mark; it came from a mummy, and no body is in the picture"},
+    {"id": "media/met-572161", "flag": "human-remains", "why": "a piece of linen with an ink inscription; it came from a mummy, and no body is in the picture"},
+    {"id": "media/met-572174", "flag": "human-remains", "why": "a folded shawl of linen; it came from a mummy, and no body is in the picture"}
   ],
   "drop": []
 }

@@ -52,9 +52,11 @@ def fetch(url, limiter, timeout=60, tries=6, accept=None, data=None, content_typ
             if e.code not in (403, 429) and e.code < 500: raise
             retry_after = e.headers.get("Retry-After") if e.headers else None
             wait = float(retry_after) if retry_after and retry_after.isdigit() else delay
+            why = f"HTTP {e.code}"
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             wait = delay
-        if attempt == tries - 1: raise RuntimeError(f"gave up after {tries} tries: {url}")
+            why = f"{type(e).__name__}: {e}"
+        if attempt == tries - 1: raise RuntimeError(f"gave up after {tries} tries ({why}): {url}")
         time.sleep(wait + random.uniform(0, 1)); delay = min(delay * 2, 120)
 
 

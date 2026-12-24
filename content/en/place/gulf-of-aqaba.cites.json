@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.111","hash":"6be107ff13a08a3e","status":"verified","terms":["Tiran"],"missing":["Straits","20"],"hint":["Strait of Tiran","casus belli"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/lane-poole-saladin-and-the-fall-of-the-kingdom-of-1898","loc":"p.166","hash":"107e30998e6021f4","status":"verified","terms":["Ayla","Mecca"],"missing":["Muslim"],"hint":["Eyla at the head of the gulf","pilgrims to Mekka"],"offset":0,"leaf":"https://archive.org/details/saladinfallofkin00lane/page/n165"},
+{"s":"source/lane-poole-saladin-and-the-fall-of-the-kingdom-of-1898","loc":"p.166","hash":"650b63ea3ae344c7","status":"verified","terms":["Saladin","1170"],"hint":["December, 1170"],"offset":0,"leaf":"https://archive.org/details/saladinfallofkin00lane/page/n165"},
+{"s":"source/lane-poole-saladin-and-the-fall-of-the-kingdom-of-1898","loc":"p.167","hash":"f02ff345cf2d9416","status":"verified","terms":["Cairo"],"hint":["built in sections at Cairo","camels"],"offset":0,"leaf":"https://archive.org/details/saladinfallofkin00lane/page/n166"},
+{"s":"source/peace-treaty-between-israel-and-egypt-1979","loc":"p.1","hash":"9fc8a997e2826d48","status":"verified","terms":["1979","Israel"],"hint":["international waterways open to all nations"],"offset":0,"leaf":"https://avalon.law.yale.edu/20th_century/isregypt.asp"},
+{"s":"source/wikidata","loc":"Q81611","hash":"c0be41c91244064d","status":"unverifiable-by-index"}
+]}

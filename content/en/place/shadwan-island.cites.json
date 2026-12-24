@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.710","hash":"1e9c25d17c183008","status":"verified","hint":["rocks and islets"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n709"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.710","hash":"20f74e60c27d0770","status":"verified","missing":["Reefs"],"hint":["rocks and islets","4 M. wide"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n709"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.710","hash":"69177118be14261f","status":"verified","terms":["Shadwan","Port","Sudan"],"missing":["1914","Suez"],"hint":["flash-light"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n709"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.710","hash":"e09624ea09f1cd28","status":"verified","terms":["Shadwan","Gulf","Red","Sea"],"missing":["42","Suez"],"hint":["rugged islet","enters the Red Sea"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n709"},
+{"s":"source/wikidata","loc":"Q2915166","hash":"e09624ea09f1cd28","status":"unverifiable-by-index"}
+]}

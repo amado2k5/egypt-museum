@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/muqaddima-ibn-khaldun","loc":"v.4 p.53","hash":"c352232acd3c29b9","status":"verified","missing":["Tunis","1332","Muqaddima","Algeria"],"hint":["أشهر","خمسة","سلامة"],"offset":0,"leaf":"https://archive.org/details/diwan_20170911_2151/page/n52"},
+{"s":"source/suluk-maqrizi","loc":"v.11 p.36","hash":"d5be45c63db1d8e4","status":"verified","missing":["Sultan","Barquq","Maliki"],"hint":["خلدون","القضاء","المالكية"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/tarikh-ibn-khaldun","loc":"v.3 p.2094","hash":"2e68f6e7da105ec8","status":"verified","missing":["1382"],"hint":["الإسكندرية","شعبان","وثمانين"],"offset":0,"leaf":"https://archive.org/details/Heliopolis1957_gmail_20180516_1044/page/n2093"},
+{"s":"source/tarikh-ibn-khaldun","loc":"v.3 p.2094","hash":"3f26bc9ac156829a","status":"verified","missing":["Cairo"],"hint":["الدنيا","بستان","العالم"],"offset":0,"leaf":"https://archive.org/details/Heliopolis1957_gmail_20180516_1044/page/n2093"},
+{"s":"source/tarikh-ibn-khaldun","loc":"v.3 p.2094","hash":"a0fdd5b3d3ebde81","status":"verified","missing":["Students","Azhar"],"hint":["الأزهر","التدريس","طلبة"],"offset":0,"leaf":"https://archive.org/details/Heliopolis1957_gmail_20180516_1044/page/n2093"},
+{"s":"source/tarikh-ibn-khaldun","loc":"v.3 p.2115","hash":"0634d931b581c1de","status":"verified","missing":["Alexandria"],"hint":["السفين","الأهل","البحر"],"offset":0,"leaf":"https://archive.org/details/Heliopolis1957_gmail_20180516_1044/page/n2114"},
+{"s":"source/tarikh-ibn-khaldun","loc":"v.3 p.2124","hash":"082b6a41d66722f9","status":"verified","missing":["Qur","Cairo"],"hint":["مصحفا","وسجادة","البردة","حلاوة"],"offset":0,"leaf":"https://archive.org/details/Heliopolis1957_gmail_20180516_1044/page/n2123"},
+{"s":"source/tarikh-ibn-khaldun","loc":"v.3 p.2124","hash":"33b1aff1af5720fa","status":"verified","missing":["1401","Damascus","Timur"],"hint":["السور","تمر"],"offset":0,"leaf":"https://archive.org/details/Heliopolis1957_gmail_20180516_1044/page/n2123"},
+{"s":"source/tarikh-ibn-khaldun","loc":"v.3 p.8","hash":"06ff1e7874440e83","status":"verified","missing":["1406","Bab","Nasr"],"hint":["النصر","الصوفية","رمضان"],"offset":0,"leaf":"https://archive.org/details/Heliopolis1957_gmail_20180516_1044/page/n7"},
+{"s":"source/tarikh-ibn-khaldun","loc":"v.3 p.8","hash":"41516f1374f14b89","status":"verified","missing":["Cairo"],"hint":["تونس","٨٠٨","المالكية"],"offset":0,"leaf":"https://archive.org/details/Heliopolis1957_gmail_20180516_1044/page/n7"}
+]}

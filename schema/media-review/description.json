@@ -1,5 +1,5 @@
 {
-  "about": "The plates of the Description de l'Égypte that were looked at before the museum shows them, and what the look found. A model (Claude) looked at every picture on contact sheets: the right way up, not blank, and what the title says. `looked` counts every plate that was looked at, with those that `drop` leaves out. `flag` puts a drawing behind the notice for human remains; the plates of animal mummies and of painted coffins do not carry it. `drop` leaves a plate out.",
+  "about": "The plates of the Description de l'Égypte that were looked at before the museum shows them, and what the look found. A model (Claude) looked at every picture on contact sheets: the right way up, not blank, and what the title says. `looked` counts every plate that was looked at, with those that `drop` leaves out. `flag` puts a drawing behind the notice for human remains; the plates of animal mummies and of painted coffins do not carry it. `clear` names the plates whose title has a word of remains or the name of a prophet and that show neither. `drop` leaves a plate out.",
   "looked": [
     {"set": "description-de-l-egypte", "pictures": 903, "how": "891 plates of the New York Public Library and 12 scans of the University of Heidelberg Library: every picture on contact sheets; doubtful ones, all plate numbers and all captions of poor titles at a larger size", "at": "2026-12-24"}
   ],
@@ -10,7 +10,16 @@
     {"id": "media/description-1267981", "flag": "human-remains", "why": "the skull of the mummy of a woman, with mummies of cats"},
     {"id": "media/description-1267982", "flag": "human-remains", "why": "the wrapping of the fingers of a mummy, with mummies of ibises and jackals; flagged to be careful"}
   ],
-  "clear": [],
+  "clear": [
+    {"id": "media/description-1267984", "flag": "human-remains", "why": "mummies and skeletons of birds, a cat or a dog; no human remains"},
+    {"id": "media/description-1267989", "flag": "human-remains", "why": "painted wrappings of mummies and cloth, drawn alone; no human remains"},
+    {"id": "media/description-1268191", "flag": "human-remains", "why": "a stone sarcophagus and its bands of writing; no human remains"},
+    {"id": "media/description-1268244", "flag": "human-remains", "why": "vases, pots and lamps (the source calls the pots \"pots de momie\"); no human remains"},
+    {"id": "media/description-1268468", "flag": "human-remains", "why": "skulls and bones of bats; no human remains"},
+    {"id": "media/description-1268472", "flag": "human-remains", "why": "skulls and teeth of meat-eating animals; no human remains"},
+    {"id": "media/description-1268709", "flag": "prophet-depiction", "why": "stones and corals from the cape called Ras Muhammad; no figure"},
+    {"id": "media/description-1268717", "flag": "prophet-depiction", "why": "plans of the canal called Bahr Yusuf; no figure"}
+  ],
   "drop": [
     {"id": "media/description-1267887", "why": "the title says Antiquities, volume 1, plate 58, but both files show plate 59, which is description-1267888; the harvest has no picture of plate 58"},
     {"id": "media/description-1268120", "why": "the title says Antiquities, volume 4, plate 25, but both files show plate 26, which is description-1268121; plate 25 is description-w87705324"},

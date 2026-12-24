@@ -7,7 +7,7 @@ written: 2026-12-24
 revised: Claude Opus 5.6, 2026-12-24
 ---
 
-This exhibit sets two accounts side by side. The first is what the Qur'an tells of Joseph (Yusuf), of Moses (Musa) and of Pharaoh (Fir'awn) in Egypt. The second is what the Egyptian evidence holds: inscriptions, papyri and the finds of excavators. The parts on the Qur'an are short summaries in the museum's own words. They are not the text of the Qur'an. Each one cites its sura and verses, and its note at the end of the page leads to the text at islam.museum. Each account has its own sources, and the museum gives no verdict between them. The scholars cited for the Egyptian evidence wrote between 1878 and 1924, and later finds may have changed what they say. The order of the two accounts in a part is not a rank.
+This exhibit sets two accounts side by side. The first is what the Qur'an tells of [Joseph](/person/joseph-in-islam/) (Yusuf), of Moses (Musa) and of [Pharaoh](/person/firawn/) (Fir'awn) in Egypt. The second is what the Egyptian evidence holds: inscriptions, papyri and the finds of excavators. The parts on the Qur'an are short summaries in the museum's own words. They are not the text of the Qur'an. Each one cites its sura and verses, and its note at the end of the page leads to the text at islam.museum. The Bible of Jews and Christians tells of both men too. In Genesis, Pharaoh sets Joseph over all the land of Egypt {cite:schmidt-a-self-verifying-chronological-history-of-ancient-egypt-1900 p.424 "Genesis, chapter 41|ruler over all"}, and Passover, al-Maqrizi wrote in Cairo, is kept by the Jews in memory of the way out {cite:khitat-maqrizi v.1 p.2512 "الفطير|خرجوا من مصر"}. Many of the scholars cited here set out from the Bible. Each account has its own sources, and the museum gives no verdict between them. The scholars cited for the Egyptian evidence wrote between 1878 and 1924, and later finds may have changed what they say. The order of the two accounts in a part is not a rank.
 
 ## Joseph is brought to Egypt
 
@@ -46,7 +46,7 @@ Both accounts know years of hunger in Egypt and an officer who had care of the g
 
 ## The family of Jacob comes to Egypt
 
-The third point is the coming of a whole family from the desert to live in Egypt.
+The third point is the coming of a whole family, that of [Jacob](/person/jacob-in-islam/), from the desert to live in Egypt.
 
 :: view What the Qur'an tells
 

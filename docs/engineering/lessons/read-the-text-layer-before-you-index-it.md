@@ -13,3 +13,6 @@ Summary: a PDF that has a text layer can still have a bad text; score the layer,
   Where both readings are poor, write a warning in `reading`.
 - **Not a reason to touch the safety list.** Vision read a stamp as the name of a listed organisation. The fix went
   into the reading of the stamp (`cia_stamp`), not into `tools/safety/blocked.ts`.
+- **Read a page of the Vision text beside its picture too.** All words can be there in a wrong order. The rule for
+  columns took the short last lines of an Arabic law for a second column and tore the sentences apart. A count of
+  words does not see this; one look at one page did (`reading_order` in `tools/library/ocr-vision.py`).

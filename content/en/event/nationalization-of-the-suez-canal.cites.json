@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.104","hash":"701f0c791d5fd382","status":"verified","terms":["Lesseps"],"hint":["de Lesseps"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.104","hash":"b630b3ee86a4f760","status":"verified","terms":["British"],"hint":["theft"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.105","hash":"d86bbd979965d6b3","status":"verified","terms":["Soviet","Union"],"missing":["Asia","Africa"],"hint":["right of access","Third World countries"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-suez-canal-company-nationalisation-1956","loc":"p.1","hash":"2459d60a6a83e978","status":"verified","missing":["Shareholders","Paris"],"hint":["تؤمم","بورصة"],"offset":0,"leaf":"https://manshurat.org/node/38836"},
+{"s":"source/egypt-suez-canal-company-nationalisation-1956","loc":"p.2","hash":"1d69d287ed88fe82","status":"verified","hint":["الحاليين"],"offset":0,"leaf":"https://manshurat.org/node/38836"},
+{"s":"source/frus-1955-57v16","loc":"p.1","hash":"563c7f6940174674","status":"verified","hint":["while he spoke","broadcast address"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml"},
+{"s":"source/frus-1955-57v16","loc":"p.1","hash":"6a5cd5819f83dd72","status":"verified","terms":["Nasser","High","Dam","Aswan","United","States"],"hint":["High Dam without American aid"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml"}
+]}

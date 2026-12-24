@@ -23,6 +23,9 @@ import { RAW, ROOT, WORK } from './lib/paths.ts';
 import { arAgree, arCore, arDistance, arKey, arLoose, arPlain, arSlip, arSpellsLatin, countriesNote, countryOfToday, districtBase, districtType, dropUnitWord, isCodeName, isTerritory, listName, latinMayDecide, latFrame, latKey, latPlain, latSkeleton, likeLabels, namesAHamlet, namesAUnit, pleiadesText, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, translatesNew, unitNameParts } from './lib/placenames.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
+import { tellApart } from './lib/tellapart.ts';
+import { ownFigures, type Count } from './lib/townfigures.ts';
+import { addVillages } from './lib/villages.ts';
 import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { best, classify, first, ids, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
@@ -1122,10 +1125,12 @@ const GN_LATIN = 'und-Latn';
 const goodAlt = (a: string) => /^[\p{Lu}‘’ʻ0-9]/u.test(a) && a.length <= 60 && !/[a-z][A-Z]/.test(a);
 
 const measures = readMeasures();
+/** The dated counts of the inhabitants, the newest first. */
+const countsOf = (e: WdEntity): Count[] => (e.c.P1082 ?? []).map((x) => ({ n: val<number>(x), y: dateFromWikidata(quals(x).P585 as WdTime | undefined)?.y }))
+  .filter((x): x is Count => typeof x.n === 'number' && x.y !== undefined).sort((a, b) => b.y - a.y);
 function wdFacts(e: WdEntity, s: number): Fact[] {
   const facts: Fact[] = [];
-  const pops = (e.c.P1082 ?? []).map((x) => ({ n: val<number>(x), y: dateFromWikidata(quals(x).P585 as WdTime | undefined)?.y }))
-    .filter((x) => typeof x.n === 'number' && x.y !== undefined).sort((a, b) => b.y! - a.y!);
+  const pops = countsOf(e);
   if (pops.length) facts.push({ k: 'population', v: pops[0]!.n, at: String(pops[0]!.y), s });
   // Elevation and area come with their own units (decision D182); a place has no height or length of its own.
   for (const f of measureFacts(measures.get(e.q), 'place', e.q)) if (f.k === 'elevation' || f.k === 'area') facts.push({ ...f, s });
@@ -2200,6 +2205,13 @@ for (const { d, id } of recs) {
     }
     if (best) rel.push(['near', best.id, { s: 0, km: Math.round(best.km * 10) / 10, by: 'distance' }]);
   }
+  // A town that gives its name to the markaz around it bears the figures of the whole markaz in some statements.
+  if (d.cls === 'place' && d.facts.length) {
+    const unit = parentUnit ? unitById.get(parentUnit) : undefined;
+    const ofMarkaz = Boolean(unit) && districtType(unit!.ar) === 'markaz' && d.names.some((n) => n.lang === 'ar' && arCore(n.t) === districtBase(unit!.ar).core);
+    const e = d.ext.wikidata ? byQ.get(d.ext.wikidata)?.e : undefined;
+    d.facts = ownFigures(d.facts, d.kind, e ? countsOf(e) : [], gnRows.get(d.ext.geonames ?? '')?.pop, ofMarkaz, (why) => leave('a figure that is not of the place itself', `${id}: ${why}`));
+  }
   const rec: Rec = {
     id, kind: d.kind, label: d.label, ...(d.names.length ? { names: d.names } : {}), ...(d.desc ? { desc: d.desc } : {}),
     ...(d.lat !== undefined ? { geo: [Math.round(d.lat * 1e5) / 1e5, Math.round(d.lon! * 1e5) / 1e5] as [number, number], geop: d.geop } : {}),
@@ -2272,6 +2284,9 @@ for (const { d, id } of recs) {
   stats['pairs of places with a like name near each other: each page leads to the other'] = n;
 }
 
+// Places that share a label, where the title of the article says which one it is: "Heliopolis, Cairo" (lib/tellapart.ts).
+for (const c of tellApart('place', Object.entries(out).filter(([k]) => k.startsWith('place/')).flatMap(([, l]) => l), () => undefined)) leave('a label that two places share gets the word of the article title', `${c.id}: ${c.to}`);
+addVillages(Object.values(out).flat(), stats);
 if (!DRY) {
   for (const [key, list] of Object.entries(out)) {
     const [cls, shard] = key.split('/') as [string, string];

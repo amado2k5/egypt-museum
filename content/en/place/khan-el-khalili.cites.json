@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.258","hash":"1d604cae5dad6534","status":"verified","missing":["1914"],"hint":["silk and carpet","red shoes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n257"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.258","hash":"3a5bd4c51a479be8","status":"verified","terms":["Lyons"],"missing":["Damascus"],"hint":["Lyons"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n257"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.258","hash":"de76def334fe06b8","status":"verified","hint":["Patience and time"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n257"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1137","hash":"0d4caf9bf3dc000b","status":"verified","missing":["Fatimid"],"hint":["بتربة الزعفران","الخلفاء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1136"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1554","hash":"0263101c3baae0e3","status":"verified","missing":["Khan","Khalili","Cairo"],"hint":["خان الخليلى","قبور الخلفاء الفاطميين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1553"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1554","hash":"3b4cf522212c0b9f","status":"verified","missing":["Jaharkas","Khalili","Sultan","Barquq"],"hint":["جهاركس الخليلى","برقوق"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1553"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1554","hash":"3ffc9d9271f3096f","status":"verified","hint":["عظام الأموات","الحمير"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1553"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1555","hash":"6cad4ba5962a68b1","status":"verified","hint":["كثير الصدقة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1554"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1555","hash":"7833ff400bcab67f","status":"verified","missing":["Mecca"],"hint":["بمكة","رغيفان"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1554"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1555","hash":"d2467577d6d2f23a","status":"verified","missing":["Maqrizi","Khalili","Damascus","791","Hijra","1389"],"hint":["دمشق","إحدى وتسعين وسبعمائة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1554"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.273","hash":"8425ee5980e9147e","status":"verified","terms":["Mamluk"],"hint":["shut up for a week","stout gates"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n272"}
+]}

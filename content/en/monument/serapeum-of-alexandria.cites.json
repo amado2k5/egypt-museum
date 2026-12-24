@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.216","hash":"683092525851842d","status":"verified","terms":["Diocletian"],"hint":["Diocletian"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n215"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.217","hash":"b8b5fe978876051a","status":"verified","hint":["two sphinxes","passages"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n216"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.153","hash":"37b5228b65e97f6c","status":"verified","terms":["42,800"],"hint":["42,800"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n152"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.72","hash":"498419593f41455f","status":"verified","terms":["Greeks"],"hint":["bearded god","Cerberus"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n71"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.72","hash":"712980b7cb47aee1","status":"verified","terms":["Ptolemy","Greeks"],"hint":["some form of religion"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n71"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.74","hash":"4f393cdc48db9c49","status":"verified","terms":["Greek","Alexandria"],"hint":["Rakoti","Parmeniscus"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n73"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.457","hash":"e31117a184615ce2","status":"verified","terms":["391"],"hint":["read aloud","391"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n456"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.458","hash":"3891008496f44b46","status":"verified","missing":["Nobody"],"hint":["no specific evidence"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n457"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.123","hash":"acad43c9b0b69d90","status":"verified","missing":["Serapeum"],"hint":["sacred symbols","fortified themselves"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n122"}
+]}

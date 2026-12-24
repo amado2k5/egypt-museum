@@ -28,6 +28,9 @@
 .facts > div:first-child { border-top: 0; }
 .facts dt { font: 600 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
 .facts dd { margin: 0; font: 400 var(--t--1)/1.45 var(--sans); }
+/* A row with a web address alone holds two targets side by side: the address and the number of its source. */
+.facts dd > a[rel="external"] { display: inline-block; max-width: calc(100% - 2.2rem); padding-block: .2rem; overflow-wrap: anywhere; }
+.facts dd > a[rel="external"] + sup.cite { margin-left: .6rem; }
 .group { margin-bottom: var(--s-5); }
 .group h3, .group h2 { display: flex; align-items: baseline; gap: var(--s-3); }
 .gallery { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
@@ -77,3 +80,13 @@
 }
 /* The link from a record's connections to the Connections explorer. */
 .conn .cx-link { margin-top: var(--s-4); font: 400 var(--t--1)/1.5 var(--sans); }
+/* The history of a village: one block for each chapter of the museum, in the order of time. Lines of text and not a
+   table, so that it reads the same on a phone. */
+.village { max-width: var(--measure); }
+.village-event { margin: 0 0 var(--s-4); font-size: var(--t-1); }
+.village-list { list-style: none; margin: 0 0 var(--s-4); padding: 0; }
+.village-list > li { padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+.village-list > li:first-child { border-top: 0; }
+.village-list h3 { margin: 0 0 var(--s-2); }
+.village-list p { margin: 0 0 var(--s-2); }
+.village-list .by { display: block; font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }

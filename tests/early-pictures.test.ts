@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import {
-  bookParts, cutPages, earlyDate, gallery, isView, lastYearOf, pictureHint, pictureNames, pictureSlug, pieces, riverSteps, shortTitle, storiesOf, thenAndNow, yearsOf,
+  bookParts, cutPages, earlyDate, gallery, isView, lastYearOf, pairChoices, pictureHint, pictureNames, pictureSlug, pieces, riverSteps, shortTitle, storiesOf, thenAndNow, yearsOf,
   type Chapter, type EarlySet,
 } from '../site/lib/early.ts';
 import { namedIn, plainTitle, wholeTitle, type NameEntry } from '../site/lib/early-names.ts';
@@ -256,6 +256,31 @@ test('then and now: a plate that is a view, and a dated photograph of our time o
   assert.equal(pairSection(store, undefined), '');
   // The plate of the pair does not stand a second time under "Early pictures".
   assert.deepEqual(earlyOf(store, store.byId.get('monument/philae')!).shown, []);
+});
+
+// The rule paired the tombs of Damietta with a road of today, and Memphis with a map that was scanned in 2013.
+test('every pair of "Then and now" was looked at, and the page shows the pair that the look chose', () => {
+  const store = load();
+  const choices = pairChoices();
+  const records = [...(store.byClass.get('monument') ?? []), ...(store.byClass.get('place') ?? [])];
+  const open = records.filter((r) => !choices.has(r.id)).map((r) => ({ id: r.id, pair: thenAndNow(store, r) })).filter((x) => x.pair);
+  assert.deepEqual(open.map((x) => `${x.id}: ${x.pair!.then.r.id} and ${x.pair!.now.id}`), [], 'look at these pictures and write each pair into schema/early-pictures/pairs.json, under "pairs" or "none"');
+  for (const [id, choice] of choices) {
+    const r = store.byId.get(id);
+    assert.ok(r, `${id} is no record`);
+    const pair = thenAndNow(store, r);
+    assert.deepEqual(pair && { then: pair.then.r.id, now: pair.now.id }, choice === 'none' ? undefined : choice, id);
+  }
+});
+
+test('the look at the pairs can refuse a pair and can choose other pictures than the rule', () => {
+  const now = (n: number) => rec(`media/commons-${n}`, { kind: 'photograph', label: `Philae ${n}`, lic: 'pd', file: { ...FILE, base: `commons/${n}` }, facts: [{ k: 'date', v: '2015', s: 0 }] });
+  const philae = rec('monument/philae', { img: ['media/commons-7', 'media/commons-8'] });
+  const store = museum([philae, plate(1, 'Vue générale.', ['monument/philae']), plate(2, 'Vue du temple.', ['monument/philae']), now(7), now(8)]);
+  const pair = (c?: Parameters<typeof thenAndNow>[2]) => { const p = thenAndNow(store, philae, c); return p && [p.then.r.id, p.now.id]; };
+  assert.deepEqual(pair(new Map()), ['media/description-1', 'media/commons-7']);
+  assert.equal(pair(new Map([['monument/philae', 'none' as const]])), undefined);
+  assert.deepEqual(pair(new Map([['monument/philae', { then: 'media/description-2', now: 'media/commons-8' }]])), ['media/description-2', 'media/commons-8']);
 });
 
 test('a view is known by the word "vue" and not by a part of a word', () => {

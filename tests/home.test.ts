@@ -1,6 +1,7 @@
 // Tests of the home page and of the night picture: the lights, the way of a story, the records from every age, the
 // records of a day.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { frameOf, lights, nightSvg, routeMap } from '../site/lib/night.ts';
 import type { R, Store } from '../site/lib/store.ts';
@@ -36,20 +37,26 @@ test('the way of a story: all stops, or one stop close by; nothing for a stop wi
   assert.match(near, /viewBox="[\d.]+ [\d.]+ 260 200"/);
 });
 
-test('one from every age: in the order of time, with a picture, and at most two of one keeper', () => {
-  const chapters = [1, 2, 3, 4].map((n) => ({ id: `period/${n}`, n }));
-  const inChapter = new Map(chapters.map((c) => [c.id, [
-    rec(`object/plain-${c.n}`, { imp: 1 }),
-    rec(`object/pic-${c.n}`, { imp: 1, img: ['media/a'], rel: [['held_by', 'collection/met', {}]] }),
-  ]]));
+test('one from every age: the hand-made list in its own order, only with a picture; an unknown address stops the build', () => {
   const media = rec('media/a', { file: { base: 'a', w: [320], fmt: 'avif', ow: 10, oh: 10 } });
-  const got = acrossAges(storeOf({ chapters, inChapter, byId: new Map([['media/a', media]]) }), 4).map((r) => r.id);
-  assert.deepEqual(got, ['object/pic-1', 'object/pic-2'], 'the third and fourth would be of the same keeper');
+  const byId = new Map([media, rec('person/narmer', { img: ['media/a'] }), rec('person/umm-kulthum'), rec('monument/al-azhar', { img: ['media/a'] })].map((r) => [r.id, r]));
+  const row = (ages: string[]) => acrossAges(storeOf({ byId, site: { ages } })).map((r) => r.id);
+  assert.deepEqual(row(['person/narmer', 'person/umm-kulthum', 'monument/al-azhar']), ['person/narmer', 'monument/al-azhar']);
+  assert.throws(() => row(['person/nobody']), /not in the museum/);
 });
 
-test('the records of a day: the well-known ones first, shown in the order of the years', () => {
-  const day = (id: string, y: number, imp: number) => ({ r: rec(id, { imp }), y, what: 'start' }) as unknown as Parameters<typeof dayBest>[0][number];
-  const list = [day('person/a', 1950, 3), day('event/b', 1952, 1), day('person/c', 1805, 2), day('person/d', 1700, 3)];
-  assert.deepEqual(dayBest(list).map((e) => e.r.id), ['person/c', 'event/b']);
-  assert.deepEqual(dayBest([list[0], list[3]]).map((e) => e.r.id), ['person/d', 'person/a']);
+test('the ages on the home page: most of them after Cleopatra, and no two of the same record', () => {
+  const ages = (JSON.parse(readFileSync(new URL('../site/config/site.json', import.meta.url), 'utf8')) as { ages: string[] }).ages;
+  assert.equal(new Set(ages).size, ages.length);
+  assert.ok(ages.length >= 12 && ages.length % 4 === 0);
+  assert.ok(ages.length - 1 - ages.indexOf('person/cleopatra') > ages.length / 2, 'more than half of the row comes after Cleopatra');
+});
+
+test('the records of a day: events and people of Egypt, shown in the order of the years', () => {
+  const day = (id: string, y: number, imp: number, desc = '') => ({ r: rec(id, { imp, desc }), y, what: 'start' }) as unknown as Parameters<typeof dayBest>[0][number];
+  const singer = day('person/a', 1950, 3, 'Egyptian singer'), revolt = day('event/b', 1952, 2), khedive = day('person/c', 1805, 2, 'Khedive of Egypt');
+  const galba = day('person/galba', -3, 2, 'Roman emperor'), nasser = day('person/nasser', 1918, 1, 'President');
+  assert.deepEqual(dayBest([singer, revolt, khedive, galba, nasser]).map((e) => e.r.id), ['person/c', 'person/nasser', 'person/a', 'event/b']);
+  assert.deepEqual(dayBest([singer, revolt, khedive, nasser], 2).map((e) => e.r.id), ['person/nasser', 'event/b']);
+  assert.deepEqual(dayBest([galba]), [], 'the birth of a Roman emperor is no day in the history of Egypt');
 });

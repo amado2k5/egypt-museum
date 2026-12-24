@@ -7,8 +7,9 @@ import { harvestMonth, manifestFor } from '../lib/manifest.ts';
 import { RAW } from '../lib/paths.ts';
 import { loadJsonFolder } from '../lib/rawcache.ts';
 import { ObjectRun, type ObjIn } from './lib.ts';
+import { laterClevelandLeftOut, mapClevelandLater } from './cleveland-later.ts';
 
-type Cma = {
+export type Cma = {
   id: number; accession_number?: string; share_license_status?: string; title?: string; creation_date?: string;
   creation_date_earliest?: number; creation_date_latest?: number; culture?: string[]; technique?: string; type?: string;
   measurements?: string; provenance?: { description?: string }[]; find_spot?: string; description?: string;
@@ -103,6 +104,17 @@ function main(): void {
     if (isModernWork(data)) { run.leftOut('a modern forgery or a modern work in an ancient style'); continue; }
     const line = manifest.get(`cleveland-open-access/images/${data.id}.jpg`);
     run.add(mapCleveland(data, line ? { url: line.source_url, licence: line.license } : undefined));
+  }
+  // The works of Egypt in the other departments: textiles, Islamic and medieval art, photographs, coins.
+  const later = loadJsonFolder<Cma>('cleveland-later', join(RAW, 'cleveland-open-access', 'metadata-later'), slim);
+  const pictures = manifestFor(['cleveland-open-access/images-later/']);
+  const have = new Set(items.map((i) => i.data?.id));
+  for (const { data } of later.items) {
+    if (!data || typeof data.id !== 'number' || have.has(data.id)) continue;
+    const why = isModernWork(data) ? 'a modern forgery or a modern work in an ancient style' : laterClevelandLeftOut(data);
+    if (why) { run.leftOut(why); continue; }
+    const line = pictures.get(`cleveland-open-access/images-later/${data.id}.jpg`);
+    run.add(mapClevelandLater(data, line ? { url: line.source_url, licence: line.license } : undefined));
   }
   if (unreadable.length) console.log(`cleveland: ${unreadable.length} files could not be read`);
   run.finish();

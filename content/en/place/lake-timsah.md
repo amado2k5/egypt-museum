@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Lake Timsah, "the crocodile lake", is a small blue lake on the [Suez Canal](/place/suez-canal/), with the city of [Ismailia](/place/ismailia/) on its northern shore. {cite:baedeker-egypt-and-the-sudan-1914 p.416 "Crocodile Lake|pale-blue"} Its name remembers a time when Nile water reached it. {cite:stuart-nile-gleanings-concerning-the-ethnolgy-history-and-art-of-1879 p.45 "fed in ancient times by the Nile|crocodiles"} Crocodiles do not live in salt water, as Villiers Stuart remarked. {cite:stuart-nile-gleanings-concerning-the-ethnolgy-history-and-art-of-1879 p.45 "never inhabit salt water"} Before the canal was dug, it was only a pond of brackish water, full of reeds. {cite:baedeker-egypt-and-the-sudan-1914 p.416 "mere pond|reeds"} North of it the diggers met their worst obstacle, the ridge of El-Gisr, where some 14 million cubic metres of earth had to go. {cite:baedeker-egypt-and-the-sudan-1914 p.416 "most serious obstacle|18,800,000"} In 1914 the khedive had a chalet above the shore. {cite:baedeker-egypt-and-the-sudan-1914 p.416 "khedivial chalet"} Later the lake was made deeper, so that oil tankers could anchor in it. {cite:lutmar-rubinovitz-the-suez-canal-2023 p.251 "tanker anchorages were deepened"}

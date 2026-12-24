@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.472","hash":"7b106d4446951d1c","status":"verified","terms":["Abnub","Nile","Asyut","6,878","4,291","Copts"],"missing":["Christians","1914"],"hint":["6878","4291 Copts"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n471"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2615","hash":"aecc41b74e691d7b","status":"verified","missing":["Maqrizi","Mary","John","Short","Gabriel"],"hint":["أبنوب","غبريال"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2614"},
+{"s":"source/khitat-maqrizi","loc":"v.2 p.42","hash":"4544deb776936bf0","status":"verified","missing":["Christians"],"hint":["عيد يجتمع"],"offset":0,"leaf":"https://archive.org/details/2_20201209_202012/page/n41"},
+{"s":"source/khitat-maqrizi","loc":"v.2 p.42","hash":"a976f4151522315b","status":"verified","missing":["Victor","Diocletian"],"hint":["رومانوس","وزراء"],"offset":0,"leaf":"https://archive.org/details/2_20201209_202012/page/n41"},
+{"s":"source/khitat-maqrizi","loc":"v.2 p.42","hash":"b4d01466b3183900","status":"verified","missing":["Christian"],"hint":["عبادة الاصنام"],"offset":0,"leaf":"https://archive.org/details/2_20201209_202012/page/n41"},
+{"s":"source/khitat-maqrizi","loc":"v.2 p.42","hash":"f946751b727cda43","status":"verified","missing":["Saint","Victor"],"hint":["بحاجر أبنوب"],"offset":0,"leaf":"https://archive.org/details/2_20201209_202012/page/n41"}
+]}

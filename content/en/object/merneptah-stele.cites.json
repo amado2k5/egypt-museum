@@ -1,9 +1,9 @@
 {"v":1,"cites":[
-{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.382","hash":"3c80a80f08e497d0","status":"verified","terms":["Petrie"],"missing":["Thebes","Flinders","1896"],"hint":["it fell down and remained until taken out by Petrie"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n381"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.382","hash":"87646c3036ce5a3b","status":"verified","terms":["Petrie"],"missing":["Thebes","Flinders","1896"],"hint":["it fell down and remained until taken out by Petrie"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n381"},
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.382","hash":"b00392366be4e60c","status":"verified","terms":["Merneptah","Amenhotep"],"hint":["demolished the splendid temple of Amenhotep III","the hymn of victory"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n381"},
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.291","hash":"5e86a934d03622aa","status":"verified","terms":["People"],"hint":["there is no fear in the heart of the people","soldiers lie sleeping","without herdmen"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n290"},
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.292","hash":"1821d845367c1dee","status":"verified","missing":["Libyans","Asia"],"hint":["Yenoam","Israel"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n291"},
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.292","hash":"d25fac62e64f2a72","status":"verified","terms":["Israel"],"hint":["his seed is not"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n291"},
 {"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.90","hash":"20f49b9b33e37fca","status":"verified","terms":["Israel"],"hint":["first mention of Israel in the Egyptian language"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n89"},
-{"s":"source/wikidata","loc":"Q754378","hash":"3c80a80f08e497d0","status":"unverifiable-by-index"}
+{"s":"source/wikidata","loc":"Q754378","hash":"87646c3036ce5a3b","status":"unverifiable-by-index"}
 ]}

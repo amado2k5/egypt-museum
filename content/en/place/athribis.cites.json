@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"9fc7012d07dde54b","status":"verified","terms":["White"],"missing":["Monastery"],"hint":["ancient columns","probably taken"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"e3b476ca28832758","status":"verified","terms":["Christian"],"hint":["Athribis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.731","hash":"7df49f3bc8d7867d","status":"verified","terms":["Athribis"],"missing":["Delta","Banha"],"hint":["near Benba","near Sohag"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n730"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.137","hash":"6e5729e4cce9901e","status":"verified","terms":["Triphis"],"hint":["House of Triphis"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n136"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.137","hash":"75d6ff868974ef0d","status":"verified","hint":["hardly mentioned in inscriptions","popular"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n136"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.137","hash":"e775907e147a4cb2","status":"verified","terms":["Athribis","Triphis"],"missing":["Sohag"],"hint":["southern Athribis","Triphis"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n136"},
+{"s":"source/petrie-social-life-in-ancient-egypt-1923","loc":"p.174","hash":"ec575df8570001ce","status":"verified","terms":["Roman"],"hint":["complete dyer's workshop","Athribis"],"offset":0,"leaf":"https://archive.org/details/sociallifeinanci0000petr_v4n9/page/n173"}
+]}

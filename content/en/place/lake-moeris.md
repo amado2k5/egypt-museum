@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Lake Moeris was the great lake that filled much of the [Faiyum](/place/faiyum-oasis/) in ancient times; what is left of it is Lake Qarun. {cite:baedeker-egypt-and-the-sudan-1914 p.427 "Lake Moeris|Karun"} Greek travellers admired it as a wonder made by hand. {cite:breasted-a-history-of-the-ancient-egyptians-1908 p.187 "artificial product|Strabo"} They were mistaken: in prehistoric times the high Nile had filled this basin by itself. {cite:breasted-a-history-of-the-ancient-egyptians-1908 p.186 "prehistoric times|filled the entire Fayum"} The work of the kings of the [12th Dynasty](/state/twelfth-dynasty-of-egypt/) was to control the water with walls and locks. {cite:breasted-a-history-of-the-ancient-egyptians-1908 p.186 "controlling the inflow and outflow"} The lake took in what was too much in a high flood, and gave it back in the dry months. {cite:baedeker-egypt-and-the-sudan-1914 p.427 "superabundance of water"}
+
+Herodotus wrote of two pyramids that stood in the lake, each with a seated figure on top. {cite:maspero-manual-of-egyptian-archaeology-and-guide-to-the-study "Two pyramids|sitting colossus"} What he saw was probably at [Biahmu](/place/biahmu/). {cite:baedeker-egypt-and-the-sudan-1914 p.429 "little doubt"} Two heaps of stone stand there, the bases of giant statues of [Amenemhat III](/person/amenemhat-iii/), which the water once touched. {cite:baedeker-egypt-and-the-sudan-1914 p.429 "pedestals of two colossal|washed by the waters"} Under Ptolemy II dykes and drains made the lake small, and farmers moved in. {cite:baedeker-egypt-and-the-sudan-1914 p.427 "Ptolemy Philadelphus|reclaim land"}

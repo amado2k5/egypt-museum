@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.427","hash":"02e3eab86cd1979c","status":"verified","terms":["Suez","Aqaba"],"missing":["1882"],"hint":["isolated fort halfway"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n426"},
+{"s":"source/nujum-zahira","loc":"v.10 p.300","hash":"9af368d1241f98e3","status":"verified","hint":["آبار ماه عذب"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.10 p.300","hash":"c1cce4f22368e495","status":"verified","missing":["Bakri"],"hint":["تخيل ولا شجر"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.10 p.300","hash":"e8220aa80d979a47","status":"verified","missing":["Nekhel","Sinai","Mecca"],"hint":["محطات طريق الحج"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.14 p.122","hash":"7c6f8e7fa563716c","status":"verified","missing":["Shaykh","Mahmudi"],"hint":["المحمودى"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.14 p.122","hash":"dfefc46537cc0b27","status":"verified","missing":["1411","Cairo","Nekhel","Arabs"],"hint":["درب الحاج","نخل"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

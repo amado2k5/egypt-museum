@@ -63,9 +63,14 @@ was fetched, read with Apple Vision, and compared with the index pages `k-1` to 
 
 Two limits:
 
-- **An item with several PDF files has no leaf address.** The reader address `page/n<k>` opens the first file
-  of the item. The six volumes of al-Jabarti are six files of the item `pdfarabic_106`; for such a volume the
-  tools give the address of the item only.
+- **An item with several PDF files needs the name of the file in the address.** The address `page/n<k>` alone
+  opens the first file of the item. The address `https://archive.org/details/<identifier>/<file>/page/n<k>` opens
+  the file that it names: `<file>` is the name of the PDF without `.pdf`, percent-encoded. This was checked in a
+  browser on part 2 of Ramzi's dictionary (`RMZ1994AR-5`, five files): `n99` opens page 100 of the scan. The
+  volume of the source record keeps the name in `x.vols[].file`, and `leaf_address` (`tools/cite/citelib.py`) and
+  `scanAddress` (`site/lib/scan.ts`) make the address. Where a record does not know the name of the file, the
+  tools give the address of the item only: the six volumes of al-Jabarti are six files of the item
+  `pdfarabic_106`, and their files have other names in the harvest.
 - **A Project Gutenberg text has no pages.** The index holds 68 such texts in pieces of 3,000 characters. A
   marker for such a text has no page (section 4).
 
@@ -501,6 +506,22 @@ source record: the item of volume `v` in `x.vols`, then `/page/n<p-1>`.
   has no books on them. Two more records are named in `schema/library-books.json`, `not_searched`.
 - **Exact phrase.** The name is one FTS5 phrase: the words of the name side by side, without regard to case and
   Latin diacritics. An Arabic name can only match Arabic text.
+- **A name must point to one record.** Fourteen places are called al-Rawda, and a page that says "al-Rawda" means none of
+  them for certain. A name that several records of one class carry is not used (class `Carriers`). There are three cases
+  in which it is:
+  - **One place with two records.** A town and the district (markaz) around it, or two records less than 4 km apart. The name
+    is the town's; the district has no list by it.
+  - **One of them is by far the best known.** When only one of the carriers has `imp` 1, a book means that one. The others
+    get no list by the name.
+  - **The page says which place it means.** The name counts for a village when its district or its governorate stands within
+    40 words of it on the page, and no other place of the name lies in that district or governorate.
+- **No common word.** `schema/library-books.json`, `common_words`, lists the words that say something else on a page: kinds of
+  places (`qasr`, `kom`, `deir`, `ezba`), words of other languages, names of people. A place gets no list by such a word, nor by
+  the name of a person or god that has a record, by a first name, or by a date. A building gets none by a second name such as "Grab 1",
+  or by the name of the town it stands in ("Hurghada" for the airport).
+- **A village with a short name needs its district.** "Tatay", "Shabas", "Abu Talib" and "Salah el-Din" are also words, people and
+  tribes. The name of one word of a village, quarter or district without `imp` 1 counts only near its district or governorate.
+  An Arabic name of one word is used for the best-known places only: nearly each of them is a word of the language too.
 - **Too short.** A name of one word with fewer than 5 letters is not used.
 - **Too common.** A name on more than 3,000 pages of the open books is not used.
 - **Which books.** Only books with the licence class `pd` or `egypt-pd` and with text in the index: 288 books
@@ -545,31 +566,33 @@ its record. The section says that a machine made the list, and that most of the 
 
 ### Coverage and speed
 
-On 24 December 2026, with the index on a RAM disk, a run without kept searches took under half a minute. The numbers of
-that run are in `derived/library/matches-report.json`. The table is the run of 23 December 2026, before the modern
-documents came:
+The run of 24 December 2026, with 385 open books in the index. "Before" is the number of lists before the rule that a name must
+point to one record:
 
+| Class | Records in scope | Lists before | Lists now | No usable name |
+|---|---|---|---|---|
+| deity | 126 | 68 | 67 | 34 |
+| event | 706 | 108 | 80 | 0 |
+| group | 130 | 60 | 58 | 2 |
+| holder | 39 | 11 | 10 | 0 |
+| monument | 2,274 | 372 | 294 | 268 |
+| object | 32 | 16 | 15 | 0 |
+| period | 30 | 19 | 19 | 0 |
+| person | 3,441 | 792 | 723 | 30 |
+| place | 5,599 | 1,501 | 477 | 32 |
+| reach | 11 | 2 | 2 | 1 |
+| state | 140 | 89 | 89 | 0 |
+| topic | 223 | 126 | 125 | 0 |
+| work | 38 | 19 | 19 | 1 |
+| **all** | **12,789** | **3,183** | **1,978** | **368** |
 
-| Class | Records in scope | With a match | No usable name |
-|---|---|---|---|
-| deity | 85 | 48 | 17 |
-| event | 534 | 34 | 0 |
-| group | 86 | 12 | 0 |
-| holder | 29 | 8 | 0 |
-| monument | 1,987 | 262 | 258 |
-| object | 33 | 19 | 0 |
-| period | 30 | 13 | 0 |
-| person | 3,272 | 539 | 24 |
-| reach | 11 | 2 | 1 |
-| state | 82 | 35 | 0 |
-| topic | 130 | 51 | 0 |
-| work | 66 | 33 | 0 |
-| **all** | **6,345** | **1,056** | **300** |
+1,205 lists went, 1,024 of them on places, and 182 others changed. "No usable name" means that every name of the record is too
+short or too common (most are tombs such as `KV17` and `TT98`).
 
-413 records have the full 8 hits; 245 have one. The hits name 270 of the 288 open books. "No usable name"
-means that every name of the record is too short or too common (most are tombs such as `KV17` and `TT98`).
-Coverage is low for a plain reason: the open books in the index are 288, nearly all in English and printed
-before 1931, and most records in scope are people and buildings of later times.
+**How many are still wrong.** Random lists were read on the words of the page around the name. After the first form of the rule,
+20 of 60 place lists had a page about something else (a person, a word, a place in another country). The words that caused it
+went into the rule and the table. In the last sample, 5 of 60 places and 5 of 50 monuments had such a page; the causes found there were
+repaired too, and no new sample was drawn after that. A list of a machine keeps some errors, and the section says who made it.
 
 The first run made 17,260 searches in 714 s: **8.9 records a second** (24 searches a second) on a cold disk
 with other heavy jobs on the Mac. Every search is kept in `$EGYPT_WORK/library/search-cache.jsonl`, so the run
@@ -772,6 +795,36 @@ node tools/ingest/library.ts
 uv run python tools/ingest/library-matches.py
 ```
 
+### Four books for two exhibits (24 December 2026)
+
+The harvest list `scripts/countries/egypt-r7-books.json` holds four books for the exhibits on the fossil whales of
+the Faiyum and on the Cairo Geniza. All are open items of the Internet Archive. The title page of each volume was
+read in the picture of the scan.
+
+| Slug | Scan | Pages with text | How it was read |
+|---|---|---|---|
+| `beadnell-the-topography-and-geology-of-the-fayum-province-1905` | `topographygeolo00egyp` | 131 of 158 | Vision, every page |
+| `andrews-a-descriptive-catalogue-of-the-tertiary-vertebrata-of-1906` | `descriptivecatal00andr` | 426 of 476 | Vision, every page |
+| `schechter-studies-in-judaism-second-series-1908` | `studiesinjud00scheuoft` | 370 of 384 | the text layer; Vision for the 19 pages without one |
+| `mann-the-jews-in-egypt-and-in-palestine-under`, v.1 (1920) | `jewsinegyptinpal01mannuoft` | 284 of 292 | the text layer; Vision for 9 pages |
+| the same, v.2 (1922) | `cu31924082467980` | 432 of 440 | Vision, every page |
+
+What a reader of the text must know:
+
+- **Hebrew words** are letters without sense in Mann and in Schechter. A quotation in Hebrew letters must be read
+  in the picture of the page. In volume 2 of Mann about a third of the pages (137 of 440) are Hebrew or mixed: less
+  than 70 % of their Latin words are English.
+- **Names with æ, œ or a sign on a letter** have many spellings in Andrews and in volume 2 of Mann. Search for
+  `Moritherium`, `Mæritherium` and `Meritherium`, for `Palæomastodon` and `Palœomastodon`; Vision writes the `ṭ` of
+  "Fusṭāṭ" in ten ways. Compare a scientific name with the picture before a text prints it.
+- **Tables**: the text of the tables of measurements in Andrews is one column after the other, and the decimal point
+  is often a hyphen ("68-5"). Take a measurement from the picture of the page.
+- The catalogue of the Internet Archive names the Survey Department as the author of Beadnell's book, and gives
+  1920 for volume 2 of Mann. The title pages say Beadnell, and 1922; the labels follow the title pages.
+
+They are in a small index of their own with the same tables, `/Volumes/egypt-build/out/library/four/books-four.sqlite`
+(5 volumes, 1,643 pages with text). `find.py`, `page.py` and `verify.py` read it through `EGYPT_INDEX`.
+
 ## 9. Limits, and what comes next
 
 - **The printed page number is not known.** A marker and a hit carry the scan leaf. A note on the site should
@@ -811,8 +864,8 @@ marker can cite like a book of one volume: `{cite:frus-1955-57v16 p.1}`.
 | A book and an article | 2 | `lutmar-rubinovitz-the-suez-canal-2023`, `radovich-fertility-trends-in-egypt-2018` | the Suez Canal; births before and after 2011 | `cc-by` | 294 |
 
 The list of every document, with its label, its description and the periods it serves, is
-`tools/library/modern-documents.json`. `reading` in that file warns of a text with many reading errors: six
-documents, all of them typescript or two-column scans.
+`tools/library/modern-documents.json`. `reading` in that file warns of a text with many reading errors: seven
+documents, all of them typescript, damaged or two-column scans.
 
 **What stays thin.** Nearly all of this is foreign: American and British papers about Egypt. From 1922 to 1945 there
 are the constitutions of 1923 and 1930, the treaty debates of 1936 and parts of four FRUS volumes. There is little on
@@ -835,7 +888,7 @@ A document has no Internet Archive leaf address. The tools show the public addre
 
 **A FRUS volume is not taken whole.** The index holds the documents that stand under a heading on Egypt, the United
 Arab Republic, Suez, Cairo, Aswan, Sinai or the Arab-Israeli dispute. When no heading of the volume names one of
-these, it holds the documents that name Egypt twice or more (1882; 1961 to 1963). The description of each record
+these, it holds the documents that name Egypt twice or more (1882; 1961 to 1962). The description of each record
 says how many documents of the volume were taken. A printed page without a taken document has no row.
 
 ### The content-safety rule
@@ -846,8 +899,9 @@ The rule of `tools/safety/blocked.ts` is applied before the text reaches the ind
   index. This is one document, the report RL33003 of 12 September 2024 (8 of 16 pages).
 - In any other document, a page that matches is replaced by the sentence `[This page is not in the index: the
   content-safety rule. Do not cite it.]`. These are 163 pages in 25 documents, most of them CRS reports from 2006 on.
-  The search cannot find such a page and the checker cannot verify a marker on it. The page number of the other
-  pages does not move. `x.pages` counts these pages too.
+  The search cannot find such a page. The checker finds no name on it, but it also reads the pages beside it, so a
+  marker on such a page can still pass: do not write one. The numbers of the other pages do not move. `x.pages` counts
+  these pages too.
 - No label and no description may match the rule; `tests/documents.test.ts` checks this.
 
 ### Adding or changing a document
@@ -869,6 +923,13 @@ uv run --with pyyaml python tools/ingest/library_export.py && node tools/ingest/
   United Nations files that have a text layer, and 34 of them are now read with Vision, which read more of the dates
   right ("of 24 July 1975", where the layer had "of 2-1 Jui~ 1975"). In the Arabic constitution of 2012 the text layer
   had the words of each line in reverse order.
+- The lines of a page that Vision read follow `reading_order` of `tools/library/ocr-vision.py`: two columns are lines
+  that stand side by side at a common gutter, the right column first in Arabic and the left one first in English and
+  French. The usual OCR script has a coarser rule (`columns_order`). In a book that it read, the short last lines of
+  the paragraphs of a page can stand apart from their paragraphs, and the right column of an English page can come first.
+  The words of the page are the same, so the checker is not affected; look at the scan before you quote.
+- An Arabic word with a particle in front of it is another word for the search: the decree of 1956 has `بتأميم` and
+  `لقناة`, so a search for `تأميم قناة` does not find it. Search for the form with the particle too.
 - The builder never removes a volume that is no longer in the folder. Take it out of the index by hand.
 - Run the builder on the stage folder, never on the output of `modern-text.py`: that text has all pages.
 - The address and the licence of a record come from the harvest manifest; for the United Nations files, which have

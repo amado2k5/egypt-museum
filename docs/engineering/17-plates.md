@@ -19,6 +19,7 @@ schema/media-review/description.json             what the look at every picture 
   tools/media/derive.ts, tools/media/pack.ts --family plates → the AVIF files, plates-0001.tar, the index
 schema/early-pictures/sets.json                  the eight sets of the gallery, and what dates a picture
 schema/early-pictures/photograph-names.json      what the titles of the other sets show
+schema/early-pictures/pairs.json                 the pairs of "Then and now" that a look chose, and those that it refused
 content/en/gallery/*.md                          the museum's own words, with checked citations
   site/lib/early.ts, site/lib/early-names.ts     the rules (pure functions over the store)
   site/templates/pictures.ts, site/templates/early.ts → the pages
@@ -94,7 +95,9 @@ not written into the records of `commons-media.ts`, because a shard belongs to t
 - **The page of a place or a monument** has the section "Early pictures": at most six, views first, one of each set in
   turn, and never a picture that the page shows elsewhere.
 - **"Then and now"** (`thenAndNow`) needs a plate whose title says that it is a view, and a photograph of the same record
-  whose source gives a date of 1960 or later. It takes no guess: an undated photograph makes no pair.
+  whose source gives a date of 1960 or later. It takes no guess: an undated photograph makes no pair. The rule cannot see whether
+  the two show the same thing, so every pair is looked at: `pairs.json` names the two pictures that the page shows, or says why
+  a record has no pair, and a test asks for an entry for every pair that the rule finds.
 - **Human remains.** A flagged picture is named in a list and not shown there. Its own page has the
   notice, and no address on that page passes by it: the data for search engines names no picture file, and the source
   leads to the page of the holder.
@@ -119,7 +122,7 @@ From `gallery()` over the whole store:
 
 | Set | Pictures | With a link to what they show | Not early by their record |
 |---|---|---|---|
-| Description de l'Égypte | 898 | 485 | 0 |
+| Description de l'Égypte | 898 | 486 | 0 |
 | David Roberts | 7 | 4 | 0 (and 2 figures of prophets) |
 | Lepsius | 1 | 1 | 0 |
 | Prisse d'Avennes | 356 | 120 | 26 |
@@ -128,7 +131,7 @@ From `gallery()` over the whole store:
 | The time of 1919 | 21 | 15 | 57 |
 | The time of 1952 | 6 | 4 | 7 |
 
-Together 1,723 pictures; 242 records have an early picture and 50 have more than six.
+Together 1,723 pictures; 252 records have an early picture and 50 have more than six.
 
 The files: 2,699 files of 293,354,083 bytes, in one pack of 295,416,320 bytes. The quality of the AVIF is the same as for
 the other pictures (60). It was tested on six plates at 1920 pixels: 45 smears the fine lines, 70 costs more and shows
@@ -139,15 +142,20 @@ One title of the book was in English, because the library had typed it so (12684
 a city that stands on another sheet (1534503); two plates lacked a link that they should have (1267859, 1268039).
 All four are put right. No translation was wrong.
 
+**A second look by another helper.** The set was also looked at in the work on the pictures of Commons, all 3,335 files, before
+the two branches met. The two looks agree on 897 of the 898 plates: no plate here lacks a flag or a refusal that the second look asked
+for. The one difference is `w87154391` (map sheet 47, Tyre and Sidon): the second look left it out as a place that is not in Egypt; here it
+stays, because it is a sheet of the book. Eight plates stand under `clear` in the review list, because their titles have a word of
+remains or a prophet's name and they show neither (bones of birds and bats, painted wrappings, a sarcophagus, "Ras Muhammad", "Bahr Yusuf").
+
 ## 8. Not done, and known limits
 
-- **"Then and now" shows no pair today.** 111 records have a plate that is a view; none of them has a photograph with a
-  date of our time in the data. The section appears by itself when such a photograph comes in.
+- **"Then and now" shows 15 pairs.** 114 records have a plate that is a view. The first photographs with a date of our time gave
+  43 pairs by the rule. The look kept 15, some with another plate than the rule had taken, and refused 28: tombs beside a road of today,
+  a view of a town beside a picture from space, and a map whose date was the day of its scan.
 - **Two plates wait for the owner**: "Chirurgie" (1268848, drawings of the bodies of sick people) and 1268851
   (dancers drawn half undressed). They are in the harvest and not in the museum.
 - Antiquities, volume 1, plate 58 is not in the harvest: both files with that title show plate 59.
-- The titles of the photographs stand in the language of their source and have no language mark. A rule for the language
-  of a title from Commons is missing.
 - The set of Prisse d'Avennes holds some plates two times, from two libraries.
 - The records of the photographs keep the links that `tools/ingest/pictures.ts` gives them. Some of its links rest on a
   wide category; a wrong one is refused in `schema/picture-links.json`.

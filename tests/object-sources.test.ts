@@ -11,6 +11,7 @@ import { datesOf, descFor, dynastyNumbers, dynastyTerms, isGenericTitle, labelDa
 import { dateWords as clevelandDate, isModernWork, ofEgypt } from '../tools/ingest/objects/cleveland.ts';
 import { address, isModernMet, isPlaceholder, mapMet } from '../tools/ingest/objects/met.ts';
 import { pennList, pennPlace, worthARecord } from '../tools/ingest/objects/penn.ts';
+import { dimensionText, mapVessel, modelRecord, periodDoubt, vesselSpot, vesselText, type ModelNote } from '../tools/ingest/objects/petrie.ts';
 import { commaParts, siNumbers, siPlace } from '../tools/ingest/objects/smithsonian.ts';
 import { mapWalters, ofAnotherLand } from '../tools/ingest/objects/walters.ts';
 import { aboutEgypt, kindWords, splitTitle } from '../tools/ingest/objects/wellcome.ts';
@@ -24,6 +25,7 @@ test('label: the title, or the object name with the date when the title is empty
   assert.equal(labelFor({ title: 'Scarab', name: 'Scarab', dateText: 'ca. 1479–1458 B.C.' }, 'scarab'), 'Scarab, ca. 1479–1458 BCE');
   assert.equal(labelFor({ title: '', name: 'Ink saucer', dateText: 'ca. 1802–1640 B.C. check' }, 'vessel'), 'Ink saucer, ca. 1802–1640 BCE');
   assert.equal(labelFor({ title: '', name: 'Necklace', dateText: 'ca. 1900–1850 B.C..' }, 'jewellery'), 'Necklace, ca. 1900–1850 BCE');
+  assert.equal(labelFor({ title: '', name: 'Anklet', dateText: 'A.D. 3rd century' }, 'jewellery'), 'Anklet, 3rd century CE');
   assert.equal(labelDate('30 B.C.–A.D. 364'), '30 BCE–364 CE');
   assert.equal(labelDate('A.D. 1913–1916; original ca. 1400 B.C.'), '1913–1916 CE; original ca. 1400 BCE');
   // A doubt on the first term of the name stays in the label.
@@ -260,6 +262,26 @@ test('the Fitzwilliam: one string for the spot, the site and the country; coordi
   assert.ok(!isEgyptianPlace({ title: 'Thebes', lat: 38.3, lng: 23.3 }));
   assert.equal(dateWords(-1773, -1650), '1773–1650 BCE');
   assert.equal(dateWords(undefined, undefined), undefined);
+});
+
+test('the Petrie vessels: the words of the deposit with its doubt, and no place where it gives none', () => {
+  const catalogue = { accession: 'UC4356', catalogue_identifier: 'LDUCE-UC4356', material: 'Basalt', period: 'Possibly Naqada II', site: 'Naqada, Cemetery T', tomb: 'T16',
+    dimensions: [{ label: 'Height', value: 8, unit: 'cm' }, { label: 'Diameter', value: 6.8, unit: 'cm', qualifier: '(rim)' }] };
+  assert.equal(vesselText(catalogue), 'Stone vessel of basalt, possibly Naqada II, from Naqada, Cemetery T, tomb T16.');
+  assert.equal(vesselText({ accession: 'x', catalogue_identifier: 'x', material: 'Andesite' }), 'Stone vessel of andesite.');
+  assert.deepEqual(vesselSpot(catalogue), { type: 'From', country: 'Egypt', site: 'Naqada', locale: 'Cemetery T, tomb T16' });
+  assert.equal(vesselSpot({ ...catalogue, site: undefined }), undefined);
+  assert.equal(dimensionText(catalogue), 'Height 8 cm; diameter (rim) 6.8 cm');
+  assert.equal(periodDoubt('Possibly Naqada II'), 'possibly');
+  assert.equal(periodDoubt('Naqada period (research attribution)'), 'research attribution');
+  assert.equal(periodDoubt('Naqada II'), undefined);
+  const n: ModelNote = { accession: 'UC4356', capture: 'UC4356-hi', member: 'Publish/UC4356-hi.stl', method: 'Holes were filled.', original_triangles: 900000, triangles: 39999,
+    p95_mm: 0.01, max_mm: 0.2, bytes: 490000, catalogue };
+  const rec = modelRecord(n, 'A round vessel.')('object/petrie-uc4356');
+  assert.deepEqual(rec.play, { key: 'petrie/uc4356.glb', n: 490000 });
+  assert.equal(rec.x?.repaired, true, 'a file that the makers repaired says so');
+  assert.equal(modelRecord({ ...n, method: 'Publication copy of one whole raw capture. No mesh completion.' }, 'x')('object/x').x?.repaired, undefined);
+  assert.equal(mapVessel(n, 'x').periodCert, 'possibly');
 });
 
 test('the tar reader gives the wanted files of a .tar.gz and understands long names', async () => {

@@ -7,6 +7,7 @@ import { dataTermsLine } from '../lib/licence.ts';
 import { t } from '../lib/strings.ts';
 import { chapterPrecision } from '../../tools/ingest/lib/chronology.ts';
 import type { Store } from '../lib/store.ts';
+import { AV_HEAD, hasModel, MODEL_JS } from './model.ts';
 
 export type PageOpts = {
   /** The address of the page, starting and ending with a slash. */
@@ -119,7 +120,9 @@ export function page(store: Store, o: PageOpts, body: Raw): string {
   const desc = (o.desc ?? site.tagline).replace(/\s+/g, ' ').trim().slice(0, 300);
   const cSlug = o.chapter ? slugOf(o.chapter) : undefined;
   const rSlug = o.reach ? slugOf(o.reach) : undefined;
-  const scripts = ['/assets/site.js', ...(o.scripts ?? [])];
+  // A page with a 3D model loads the viewer and its style.
+  const model = hasModel(body);
+  const scripts = ['/assets/site.js', ...(o.scripts ?? []), ...(model ? [MODEL_JS] : [])];
   // A page that shows hieroglyphs loads their stylesheet (the font subsets and the layout classes).
   const hiero = body.s.includes('class="hiero');
   return h`<!doctype html>
@@ -131,7 +134,8 @@ export function page(store: Store, o: PageOpts, body: Raw): string {
 <meta name="description" content="${desc}">
 ${o.index === false ? raw('<meta name="robots" content="noindex">') : h`<link rel="canonical" href="${canonical}">`}
 <meta name="color-scheme" content="dark light">
-<link rel="stylesheet" href="/assets/site.css">${hiero ? raw(`\n<link rel="stylesheet" href="${HIERO_CSS}">`) : ''}
+<link rel="stylesheet" href="/assets/site.css">${hiero ? raw(`\n<link rel="stylesheet" href="${HIERO_CSS}">`) : ''}${model ? h`
+${AV_HEAD}` : ''}
 <script src="/assets/theme.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:site_name" content="${t('site.title')}">

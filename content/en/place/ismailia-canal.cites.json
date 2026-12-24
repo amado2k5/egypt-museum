@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.406","hash":"00a21b6d007f920e","status":"verified","terms":["1858"],"missing":["1863","1870"],"hint":["1858-63","enlarged"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n405"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.406","hash":"c1d89fadc01f178b","status":"verified","terms":["1858"],"missing":["1863","1870"],"hint":["frequently been followed"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n405"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.406","hash":"d76e8bd69936153a","status":"verified","terms":["4,000","12,000"],"missing":["19","1914"],"hint":["4000","12,000 prosperous"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n405"},
+{"s":"source/de-leon-the-khedives-egypt-1878","loc":"p.442","hash":"12cad068506b7ff5","status":"verified","hint":["several thousands of camels and donkeys"],"offset":0,"leaf":"https://archive.org/details/khedivesegyptoro00dele/page/n441"},
+{"s":"source/de-leon-the-khedives-egypt-1878","loc":"p.442","hash":"709aa9605b6b4fd1","status":"verified","terms":["Ismailia","Canal","Nile","Cairo","Suez"],"hint":["essential advantage in the construction"],"offset":0,"leaf":"https://archive.org/details/khedivesegyptoro00dele/page/n441"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.210","hash":"3f5fbf6c87656ad6","status":"verified","terms":["Nile","Red","Sea","Ismailia"],"missing":["1991"],"hint":["just north of Cairo to the Suez Canal at Ismailia"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

@@ -288,7 +288,7 @@ def pdf_pages(path: Path, lang: str, layer: bool, vision: bool, work: Path) -> t
         page.get_pixmap(dpi=dpi).save(str(png))
         res = ocrmac.OCR(str(png), language_preference=lang.split(','), recognition_level='accurate').recognize()
         boxes = [(unicodedata.normalize('NFC', r[0]), r[1], tuple(r[2])) for r in res]
-        pages.append({'page': i + 1, 'text': ov.columns_order(boxes), 'source': 'ocr'})
+        pages.append({'page': i + 1, 'text': ov.reading_order(boxes, lang.startswith('ar')), 'source': 'ocr'})
     if need:
         png.unlink(missing_ok=True)
     return pages, doc.page_count

@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { commonsName, linkLine, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readLinks, readRefused, refusedProblems, type LinkLine, type Picture, type Target } from '../tools/ingest/lib/pictures.ts';
+import { commonsName, linkLine, leadProblems, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readLeads, readLinks, readRefused, refusedProblems, staleEntries, type Lead, type LinkLine, type Picture, type Plate, type Refused, type Target } from '../tools/ingest/lib/pictures.ts';
 import { applyPictureLinks } from '../site/lib/store.ts';
 
 const pic = (n: number, x: Partial<Picture> = {}): Picture => ({ id: `media/commons-${n}`, titles: [`File:Picture ${n}.jpg`], categories: [], flags: [], pixels: 1000, ...x });
@@ -47,6 +47,33 @@ test('the picture of the image statement leads; the others follow, the largest f
   assert.deepEqual(linkPictures([...pictures].reverse(), t).links[0].img, want);
   // The picture of the statement is not named twice when it also stands in the category.
   assert.deepEqual(linkPictures(pictures, t).links[0].by, ['p18', 'category', 'category', 'category']);
+});
+
+test('a map or a plan comes after the views, and the rest of a long series after the pictures of others', () => {
+  const at = 'Kom Ombo';
+  const pictures = [
+    pic(1, { titles: ['File:Kom Ombo (NYPL 1534467).tif'], categories: [at, '1800s maps of Egypt'], pixels: 9000 }),
+    ...[2, 3, 4, 5, 6].map((n) => pic(n, { titles: [`File:Feast at the temple ${n} (big).jpg`], categories: [at], pixels: 8000 - n })),
+    pic(7, { titles: ['File:The temple, by Frith.jpg'], categories: [at], pixels: 10 }),
+  ];
+  const t = [target('place/kom-ombo', { commonscat: at })];
+  const want = [2, 3, 4, 7, 5, 6, 1].map((n) => `media/commons-${n}`);
+  assert.deepEqual(linkPictures(pictures, t).links[0].img, want);
+  assert.deepEqual(linkPictures([...pictures].reverse(), t).links[0].img, want);
+  // Where there is only a map, the map leads.
+  assert.deepEqual(linkPictures([pictures[0]], t).links[0].img, ['media/commons-1']);
+  // A map that is the image statement leads too.
+  assert.equal(linkPictures(pictures, [target('place/kom-ombo', { commonscat: at, p18: ['Kom Ombo (NYPL 1534467).tif'] })]).links[0].img[0], 'media/commons-1');
+});
+
+test('a category that names a class of things links nothing', () => {
+  const pictures = [pic(1, { categories: ['Mosques in Egypt', 'Al-Hakim Mosque'] })];
+  const { links, stats } = linkPictures(pictures, [
+    target('monument/sidi-arif-mosque', { commonscat: 'Mosques in Egypt' }), target('monument/al-hakim-mosque', { commonscat: 'Al-Hakim Mosque' })]);
+  assert.deepEqual(links.map((l) => l.id), ['monument/al-hakim-mosque']);
+  assert.equal(stats['record whose Commons category names a class of things: no link by category'], 1);
+  // A name with a place in it that is one thing stays.
+  assert.equal(linkPictures([pic(2, { categories: ['Statue of Saad Zaghloul in Alexandria'] })], [target('monument/statue-of-saad-zaghloul', { commonscat: 'Statue of Saad Zaghloul in Alexandria' })]).links.length, 1);
 });
 
 test('a record gets at most twelve pictures', () => {
@@ -246,6 +273,27 @@ test('a link that a person refused is not made, and the picture stays for other 
   assert.equal(stats['link refused after a look'], 2);
 });
 
+test('a whole category that a person refused links nothing to that record, and the check says so', () => {
+  const at = 'Bayt al-Suhaymi';
+  const pictures = [pic(1, { categories: [at] }), pic(2, { titles: ['File:The other house.jpg'] })];
+  const targets = [target('monument/al-suhaymi-house', { commonscat: at }), target('monument/other-house', { commonscat: 'Bayt_al-Suhaymi', p18: ['The other house.jpg'] })];
+  const refused = [{ id: 'monument/other-house', cat: at, why: 'the category of the house beside it' }];
+  const { links, stats } = linkPictures(pictures, targets, refused);
+  assert.deepEqual(links.map((l) => [l.id, l.img.join()]), [['monument/al-suhaymi-house', 'media/commons-1'], ['monument/other-house', 'media/commons-2']]);
+  assert.equal(stats['record whose Commons category was refused after a look: at most the pictures named there'], 1);
+  // A picture of the category that does show the record is named in "but".
+  const but = [{ ...refused[0], but: ['media/commons-3'] }];
+  const more = linkPictures([...pictures, pic(3, { categories: [at] })], targets, but).links;
+  assert.deepEqual(more[1], { id: 'monument/other-house', img: ['media/commons-2', 'media/commons-3'], by: ['p18', 'category'] });
+  assert.deepEqual(linkProblems([{ ...more[1], file: 'derived/pictures/monument.jsonl', line: 1 }], () => [], () => [], but), []);
+  assert.deepEqual(refusedProblems({ not: [{ id: 'monument/a', img: 'media/commons-1', but: ['media/commons-2'], why: 'x' }] }), ['monument/a: "but" is not a list of media records of a category']);
+  const line: LinkLine = { id: 'monument/other-house', img: ['media/commons-1'], by: ['category'], file: 'derived/pictures/monument.jsonl', line: 1 };
+  assert.deepEqual(linkProblems([line], () => [], () => [], refused).map((p) => p.message),
+    ['monument/other-house: the category "Bayt al-Suhaymi" was refused after a look (schema/picture-links.json)']);
+  assert.deepEqual(refusedProblems({ not: [{ id: 'monument/a', cat: 'A', img: 'media/commons-1', why: 'x' }, { id: 'monument/a', cat: ' ', why: 'x' }] }),
+    ['monument/a: an entry names a picture or a category, not both', 'monument/a: " " is not a category']);
+});
+
 test('the list of refused links: its shape, the file of the repository, and the check of a refused link', () => {
   assert.deepEqual(refusedProblems({ not: [] }), []);
   assert.deepEqual(refusedProblems({}), ['"not" is not a list']);
@@ -267,4 +315,59 @@ test('the list of refused links: its shape, the file of the repository, and the 
     linkProblems([line], () => [], () => [], [{ id: 'monument/karnak', img: 'media/commons-1', why: 'x' }]).map((p) => p.message),
     ['monument/karnak: the link to media/commons-1 was refused after a look (schema/picture-links.json)'],
   );
+});
+
+// Two records of the mosque of al-Hakim were joined; the refusals of the one that went were silent, and two refused pictures came back.
+test('an entry of the list whose record is gone is a problem', () => {
+  const got = staleEntries([{ id: 'monument/a' }, { id: 'monument/gone' }, { id: 'monument/gone' }], (id) => id === 'monument/a');
+  assert.deepEqual(got.map((p) => p.message.split(';')[0]), ['monument/gone is no record']);
+});
+
+test('a person can choose the picture that leads a page, among the pictures that the rules give', () => {
+  const pictures = [pic(1, { titles: ['File:Sign.jpg'], pixels: 9000 }), pic(2, { categories: ['Citadel'], pixels: 8000 }), pic(3, { categories: ['Citadel'], pixels: 10 })];
+  const targets = [target('monument/citadel', { p18: ['Sign.jpg'], commonscat: 'Citadel' })];
+  const { links, stats } = linkPictures(pictures, targets, [], [{ id: 'monument/citadel', img: 'media/commons-3', why: 'the building' }]);
+  assert.deepEqual(links, [{ id: 'monument/citadel', img: ['media/commons-3', 'media/commons-1', 'media/commons-2'], by: ['category', 'p18', 'category'] }]);
+  assert.equal(stats['lead picture chosen by a person'], 1);
+
+  // A choice never brings in a picture that the rules did not give, and the run says so.
+  const other = linkPictures(pictures, targets, [], [{ id: 'monument/citadel', img: 'media/commons-9', why: 'the building' }]);
+  assert.deepEqual(other.links[0].img, ['media/commons-1', 'media/commons-2', 'media/commons-3']);
+  assert.deepEqual(other.left.map((l) => l.id), ['monument/citadel']);
+
+  // A picture of human remains does not lead, also when somebody chose it.
+  const veiled = linkPictures([pic(1, { categories: ['Citadel'] }), pic(2, { categories: ['Citadel'], flags: ['human-remains'] })], targets, [], [{ id: 'monument/citadel', img: 'media/commons-2', why: 'x' }]);
+  assert.deepEqual(veiled.links[0].img, ['media/commons-1', 'media/commons-2']);
+});
+
+test('the list of chosen lead pictures is well formed', () => {
+  assert.ok(readLeads().length > 0);
+  assert.deepEqual(leadProblems({ lead: [{ id: 'object/met-1', img: 'media/commons-1', why: 'x' }, { id: 'place/cairo', img: 'commons-1', why: '' }, { id: 'place/cairo', img: 'media/commons-2', why: 'x' }] }), [
+    '"object/met-1" is not a record that gets pictures from the linker', 'place/cairo: "commons-1" is not a media record',
+    'place/cairo: the lead picture commons-1 has no reason', 'place/cairo: has two lead pictures']);
+  assert.deepEqual(leadProblems({}), ['"lead" is not a list']);
+});
+
+test('a record that no other picture fits is led by one plate of the Description de l\'Égypte', () => {
+  const plate = (n: number, title: string, x: Partial<Plate> = {}): Plate => ({ id: `media/description-${n}`, title, shows: ['place/esna'], categories: [], flags: [], pixels: 1000, ...x });
+  const plates = [
+    plate(1, 'Esné. Plan des environs', { pixels: 9000 }), plate(2, 'Esné. 1. Vue de la ville; 2. Plan', { pixels: 8000 }),
+    plate(3, 'Esné. Détails du portique', { pixels: 7000 }), plate(4, 'Esné. Vue du portique'),
+    plate(5, 'Edfou. Vue du temple', { shows: [], categories: ['Edfu'] }),
+  ];
+  const lead = (t: Target, own = plates, refused: Refused[] = [], leads: Lead[] = []) => linkPictures([], [t], refused, leads, own).links[0];
+  // One picture that is a view, although others are larger; the rule stands beside it.
+  assert.deepEqual(lead(target('place/esna')), { id: 'place/esna', img: ['media/description-4'], by: ['plate'] });
+  assert.deepEqual(lead(target('place/esna'), plates.slice(0, 3))?.img, ['media/description-2']);
+  // Without a plate that depicts the record, the Commons category of the plate counts.
+  assert.deepEqual(lead(target('place/edfu', { commonscat: 'Edfu' }))?.img, ['media/description-5']);
+  // Never for a person, for a record with a picture of its own, for a flagged plate or after a refusal.
+  assert.equal(lead(target('person/esna'), [plate(1, 'Vue', { shows: ['person/esna'] })]), undefined);
+  assert.equal(lead(target('place/esna', { own: true })), undefined);
+  assert.equal(lead(target('place/esna'), [plate(4, 'Vue', { flags: ['human-remains'] })]), undefined);
+  assert.deepEqual(lead(target('place/esna'), plates, [{ id: 'place/esna', img: 'media/description-4', why: 'x' }])?.img, ['media/description-2']);
+  assert.deepEqual(lead(target('place/esna'), plates, [], [{ id: 'place/esna', img: 'media/description-3', why: 'x' }])?.img, ['media/description-3']);
+  // A picture of Commons comes first, and then no plate is added.
+  const both = linkPictures([pic(1, { categories: ['Esna'] })], [target('place/esna', { commonscat: 'Esna' })], [], [], plates);
+  assert.deepEqual(both.links[0], { id: 'place/esna', img: ['media/commons-1'], by: ['category'] });
 });
