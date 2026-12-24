@@ -1099,3 +1099,11 @@ clock, a blue hippopotamus, the face of a boy, a king as a scribe, a granary wit
 and the night map for the places. "Start here" on the home page is not a hand-made list: `acrossAges` takes the
 best-known record with a picture from each part of the thirty chapters, of a kind that changes from one to the
 next, with at most two of one keeper. Why: a list made by the rank alone showed the pyramid age only.
+
+**D244 · A record page tells first, and lists after.** The order is: the names, the dates, one line, the account,
+then the table of facts (beside the account on a wide screen, after it on a phone), the names of a king with their
+readings, the pictures and the connections. On the page of a place the connections begin with the monuments, the
+finds, the people and the events; what holds the place comes last, because the path at the top says it already.
+Why: the page of Ramesses II opened with five names in hieroglyphs and their codes, and the page of Luxor with
+twenty ancient names and a balloon crash; a visitor asks "who was he?" and "what is here?" first. The height of a
+person who died before 1850 is not shown: the source took it from the mummy and does not say so.

@@ -191,7 +191,8 @@ In Room mode:
 | The Ribbon | Thirty chapters as equal segments, the current one marked; each segment is a link. A switch shows true scale |
 | The River | A drawing of the Nile from the First Cataract to the sea with the eleven reaches; the current reach is marked; each reach is a link |
 | The compass | Four links on every record: earlier, later, upstream, downstream |
-| Name plate | The names of the record in each script: hieroglyphs in a cartouche for a king, transliteration, Coptic, Greek, Arabic, each with its language named |
+| Name plate | The names of the record in each script, each with its language named. A king shows his throne name and his birth name in their cartouches; the five names with their readings follow the account. A city with many ancient names shows the names in use, and the older ones open under them |
+| The account | The story of the record. It stands before the table of facts in the page, so a phone and a screen reader meet it first (decision D244) |
 | Record header | Kind, title, dates, place, the lead picture |
 | Facts table | Key and value rows, each with a source mark |
 | Figure | A picture with its caption, credit and licence on the page, and a link to the holder's own record |
