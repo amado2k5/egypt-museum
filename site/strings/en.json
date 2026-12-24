@@ -93,6 +93,8 @@
   "rec.inOneLine": "In one line",
   "rec.atAGlance": "At a glance",
   "rec.account": "The account",
+  "rec.written": "This account was written by an AI model ({0}) on {1}, from the sources that the numbers name. A program compared each cited sentence with the cited page.",
+  "rec.written.how": "How the museum was made",
   "rec.names": "Names",
   "rec.connections": "Connections",
   "rec.onTheRiver": "On the River",

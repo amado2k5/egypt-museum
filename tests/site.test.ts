@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { esc, h, join, num, raw, markScripts } from '../site/lib/html.ts';
-import { Notes, plain, prose, stripCites } from '../site/lib/prose.ts';
+import { accountSection, leavesOf, locWords, Notes, plain, prose, splitFront, stripCites } from '../site/lib/prose.ts';
 import { t } from '../site/lib/strings.ts';
 import { squeezeCss } from '../site/lib/assets.ts';
 import { pageProblems } from '../tools/check/built.ts';
@@ -99,4 +99,45 @@ test('pageProblems reports a word in another script that has no language', () =>
   const page = (body: string) => `<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="d"><link rel="canonical" href="https://x.test/"></head><body><a class="skip" href="#main">Skip</a><main id="main"><h1>T</h1>${body}</main></body></html>`;
   assert.deepEqual(pageProblems('index.html', page('<p>Cairo <bdi lang="ar" dir="rtl">\u0627\u0644\u0642\u0627\u0647\u0631\u0629</bdi></p>'), 'https://x.test'), []);
   assert.match(pageProblems('index.html', page('<p>Cairo \u0627\u0644\u0642\u0627\u0647\u0631\u0629</p>'), 'https://x.test').join('|'), /text in another script with no lang/);
+});
+
+test('a prose file of a record says who wrote it and when', () => {
+  const { front, body } = splitFront('---\nby: Claude Fable 5.2\nwritten: 2026-12-24\n---\n\nText. {cite:a p.1}\n', 'x.md');
+  assert.equal(front.by, 'Claude Fable 5.2');
+  assert.deepEqual(front.written, { y: 2026, m: 12, d: 24, p: 'day' });
+  assert.equal(body, '\nText. {cite:a p.1}\n');
+  // No front part, a missing line, a day in another form and an unknown line all stop the build.
+  assert.throws(() => splitFront('Text.', 'x.md'), /front part/);
+  assert.throws(() => splitFront('---\nwritten: 2026-12-24\n---\nText.', 'x.md'), /who wrote/);
+  assert.throws(() => splitFront('---\nby: A\nwritten: 24 December 2026\n---\nText.', 'x.md'), /written/);
+  assert.throws(() => splitFront('---\nby: A\nwritten: 2026-12-24\ntitle: T\n---\nText.', 'x.md'), /unknown line/);
+});
+
+test('the account section shows the prose and the line of its writer, never the front part', () => {
+  const notes = new Notes();
+  const html = accountSection('---\nby: Claude Fable 5.2\nwritten: 2026-12-24\n---\n\nOpening. {cite:a p.1}\n\n## Part\n\nText.\n', 'x.md', notes).s;
+  assert.match(html, /<h2 id="h-account">The account<\/h2>/);
+  assert.match(html, /<h3>Part<\/h3>/);
+  assert.match(html, /written by an AI model \(Claude Fable 5\.2\) on 24 December 2026/);
+  assert.doesNotMatch(html, /by: Claude|<hr>/);
+  assert.equal(notes.list.length, 1);
+});
+
+test('a checked book citation links to its scanned page and names the page of the scan', () => {
+  const stored = '{"v":1,"cites":[\n{"s":"source/a","loc":"v.2 p.64","hash":"x","status":"verified","offset":1,"leaf":"https://archive.org/details/a2/page/n64"},\n'
+    + '{"s":"source/a","loc":"v.2 p.64","hash":"y","status":"verified","offset":0,"leaf":"https://archive.org/details/a2/page/n63"},\n'
+    + '{"s":"source/b","loc":"p.9","hash":"z","status":"terms-missing","leaf":"https://archive.org/details/b/page/n8"}\n]}';
+  const leaves = leavesOf(stored);
+  // The result with the offset 0 gives the address; a result that is not verified gives none.
+  assert.equal(leaves.get('source/a|v.2 p.64'), 'https://archive.org/details/a2/page/n63');
+  assert.equal(leaves.has('source/b|p.9'), false);
+  const notes = new Notes();
+  accountSection('---\nby: M\nwritten: 2026-12-24\n---\nText. {cite:a v.2 p.64}\n', 'x.md', notes, stored);
+  assert.equal(notes.list[0].url, 'https://archive.org/details/a2/page/n63');
+  assert.equal(notes.list[0].loc, 'volume 2, page 64 of the scan');
+  assert.equal(locWords('v.2 p.64'), 'volume 2, page 64 of the scan');
+  assert.equal(locWords('p.120'), 'page 120 of the scan');
+  assert.equal(locWords('v.3'), 'volume 3');
+  assert.equal(locWords('Q129234'), 'Q129234');
+  assert.equal(locWords('546454'), '546454');
 });
