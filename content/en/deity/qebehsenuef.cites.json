@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/budge-a-short-history-of-the-egyptian-people-with-chapters-1914","loc":"p.253","hash":"39bec8d0f448c322","status":"verified","terms":["Horus"],"missing":["Qebehsenuef"],"hint":["four sons of Horus","a hawk respectively"],"offset":0,"leaf":"https://archive.org/details/shorthistoryofeg00budgrich/page/n252"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.516","hash":"42d7c391278fd659","status":"verified","hint":["protected the liver and the gall bladder"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n515"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.516","hash":"b04a411fe77271a6","status":"verified","missing":["Serket"],"hint":["represented the west"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n515"},
+{"s":"source/met-open-access","loc":"544334","hash":"098874a503dd6642","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"546137","hash":"a7dbd91f00438809","status":"unverifiable-by-index"},
+{"s":"source/petrie-religious-life-in-ancient-egypt-1924","loc":"p.160","hash":"4ff0edba21f91dd2","status":"verified","terms":["Animal"],"missing":["19"],"hint":["sented with animal heads"],"offset":0,"leaf":"https://archive.org/details/religiouslifeina00petr/page/n159"},
+{"s":"source/smith-a-contribution-to-the-study-of-mummification-in-egypt-1906","loc":"p.41","hash":"42d7c391278fd659","status":"verified","hint":["in the parcel of intestines"],"offset":0,"leaf":"https://archive.org/details/b22288661/page/n40"},
+{"s":"source/smith-a-contribution-to-the-study-of-mummification-in-egypt-1906","loc":"p.43","hash":"42d7c391278fd659","status":"verified","hint":["mother of Amenhotep"],"offset":0,"leaf":"https://archive.org/details/b22288661/page/n42"}
+]}

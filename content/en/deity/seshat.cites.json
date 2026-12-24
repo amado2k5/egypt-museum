@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.596","hash":"fee42f5339c057c7","status":"verified","terms":["Thoth","Ramesses"],"missing":["Medinet","Habu"],"hint":["on the leaves of the tree"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n595"},
+{"s":"source/boylan-thoth-the-hermes-of-egypt-1922","loc":"p.105","hash":"e17a41b91f95d828","status":"verified","terms":["Thoth"],"hint":["the goddess of script","sacred architecture"],"offset":0,"leaf":"https://archive.org/details/thoththehermes00boyluoft/page/n104"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.448","hash":"418803ebc1053a3e","status":"verified","terms":["Sefkhet","Aabut"],"hint":["both readings are merely guesses"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n447"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.448","hash":"440a39f15dbcd90a","status":"verified","missing":["Seshat"],"hint":["mistress of the house of books"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n447"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.448","hash":"a78e6aede1f166fb","status":"verified","hint":["holds a notched palm branch"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n447"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.448","hash":"f6e175b2041d5dcd","status":"verified","hint":["panther skin garment","pair of horns inverted over a seven-rayed star"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n447"}
+]}

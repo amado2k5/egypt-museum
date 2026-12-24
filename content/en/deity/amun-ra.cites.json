@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/blanchard-handbook-of-egyptian-gods-and-mummy-amulets-1909","loc":"p.11","hash":"7fca8351a020e871","status":"verified","hint":["crown surmounted by two falcon feathers","goose and ram"],"offset":0,"leaf":"https://archive.org/details/HandbookOfEgyptianGodsAndMummyAmulets/page/n10"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.27","hash":"6b23558ce97fabb0","status":"verified","terms":["Priests","Amun"],"missing":["Thebes"],"hint":["adding his name to that of"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n26"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.35","hash":"16079ef7ba30b236","status":"verified","hint":["the fashioner of mortals"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n34"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.36","hash":"41f6d7eb0166ac23","status":"verified","hint":["Dynasty of priest-kings"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n35"},
+{"s":"source/cleveland-open-access","loc":"94002","hash":"f49de3d24e4e4e21","status":"unverifiable-by-index"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.95","hash":"fc18ffffa31d3cea","status":"verified","hint":["the hybrid Amon-Re","foremost of all the Egyptian gods"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n94"},
+{"s":"source/steindorff-the-religion-of-the-ancient-egyptians-1905","loc":"p.71","hash":"60a7126ccae3ffa7","status":"verified","hint":["the chief part of the booty"],"offset":0,"leaf":"https://archive.org/details/religionofancien00stei/page/n70"},
+{"s":"source/steindorff-the-religion-of-the-ancient-egyptians-1905","loc":"p.84","hash":"f49de3d24e4e4e21","status":"verified","terms":["Karnak"],"missing":["Cleveland"],"hint":["lord of Karnak"],"offset":0,"leaf":"https://archive.org/details/religionofancien00stei/page/n83"}
+]}

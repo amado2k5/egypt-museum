@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.156","hash":"22f0f24fd9b801f3","status":"verified","terms":["Sebennytos"],"missing":["Thinis","Delta"],"hint":["the god of This and Sebennytos"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n155"},
+{"s":"source/blanchard-handbook-of-egyptian-gods-and-mummy-amulets-1909","loc":"p.13","hash":"7642b4e03280411d","status":"verified","terms":["Greeks","Ares"],"hint":["with ARES"],"offset":0,"leaf":"https://archive.org/details/HandbookOfEgyptianGodsAndMummyAmulets/page/n12"},
+{"s":"source/blanchard-handbook-of-egyptian-gods-and-mummy-amulets-1909","loc":"p.13","hash":"df92de830192fe8a","status":"verified","missing":["People"],"hint":["four plumes and","efficacious against evil creatures"],"offset":0,"leaf":"https://archive.org/details/HandbookOfEgyptianGodsAndMummyAmulets/page/n12"},
+{"s":"source/boylan-thoth-the-hermes-of-egypt-1922","loc":"p.49","hash":"dccc1f9924bf7bb6","status":"verified","hint":["who brings the one that was far away","goddess in leonine form"],"offset":0,"leaf":"https://archive.org/details/thoththehermes00boyluoft/page/n48"},
+{"s":"source/met-open-access","loc":"555621","hash":"4dfbe2365c41872b","status":"unverifiable-by-index"},
+{"s":"source/petrie-the-religion-of-ancient-egypt-1906","loc":"p.69","hash":"0120f0a2df883cf0","status":"verified","hint":["he who goes in heaven"],"offset":0,"leaf":"https://archive.org/details/religionancient00petr/page/n68"}
+]}
