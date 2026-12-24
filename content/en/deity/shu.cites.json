@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"135860","hash":"c399896b7a015fd7","status":"unverifiable-by-index"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.137","hash":"4d8f11390203e37c","status":"verified","terms":["Tefnut"],"hint":["personification of the moisture"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n136"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.145","hash":"33f83015b4f066a6","status":"verified","hint":["grateful to him for his breezes"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n144"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.145","hash":"9a11f6aa08e1f475","status":"verified","terms":["Shu"],"hint":["space which is filled with the atmosphere"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n144"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.148","hash":"f3045c490ef42bf7","status":"verified","terms":["Shu"],"hint":["commanded Shu to be a support"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n147"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.48","hash":"052b052a1f5d9999","status":"verified","terms":["Osiris","Isis","Nephthys"],"missing":["Seth"],"hint":["earth god and sky goddess"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n47"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.48","hash":"971dc6b6a9554307","status":"verified","terms":["Shu"],"missing":["Tefnut"],"hint":["spat it out"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n47"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.194","hash":"9a11f6aa08e1f475","status":"verified","terms":["Shu"],"hint":["separating"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n193"},
+{"s":"source/wikidata","loc":"Q170138","hash":"4d8f11390203e37c","status":"unverifiable-by-index"}
+]}

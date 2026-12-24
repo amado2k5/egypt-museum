@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.107","hash":"12984655eea39ac6","status":"verified","missing":["Persia"],"hint":["contained one king"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n106"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.108","hash":"d63f7b13ceef2e92","status":"verified","terms":["Amyrtaeus","Sais"],"missing":["Greek"],"hint":["Amyrtaeus collected an army"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n107"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.109","hash":"62066cff4bc50721","status":"verified","hint":["rule extended over all Egypt","founder of a new dynasty"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n108"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.109","hash":"cff38bb81baa4114","status":"verified","hint":["short reign of six years we know nothing"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n108"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.109","hash":"d63f7b13ceef2e92","status":"verified","terms":["Amyrtaeus"],"missing":["Sais","Greek"],"hint":["driving out the revenue officers"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n108"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.111","hash":"40316d0209cee258","status":"verified","hint":["ascended the throne are unknown"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n110"},
+{"s":"source/wikidata","loc":"Q386303","hash":"b5a2a8b286c12213","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q511257","hash":"b5a2a8b286c12213","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q833118","hash":"15a0de4806e7f98b","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q926624","hash":"191a0375a91eaee8","status":"unverifiable-by-index"}
+]}
