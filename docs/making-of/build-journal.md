@@ -649,3 +649,28 @@ set closes most of their points; the rest are in work.
   had decided, and another page of our own museum knew it. A page is now read against its neighbours, not only against its source.
 - **A file that was not ours.** A helper's stray command emptied a file in the Mac's shared temporary folder. It could not be
   restored. The helper said so at once, and the founder was told. Helpers now write only inside their own work folder.
+
+## 24 December 2026 · Sets 28 and 29 · The museum read against itself
+
+- **The last large round of accounts.** 32 objects, 16 people, eight groups, the Egyptian Museum of Berlin and the congress of
+  Arab music of 1932. The last ones close known gaps: Yusuf Idris, Latifa al-Zayyat, Nabawiyya Musa, Malak Hifni Nasif, the Reda Troupe.
+- **Our pages against each other.** One helper cut all texts into 19,837 sentences, put together those that speak of one subject, and
+  read the 1,322 groups that could disagree. Nine facts were wrong. In 20 more places two pages gave two answers and did not say so.
+  The Great Sphinx was 57 metres long, by an old measure from a time when much of it lay under sand. It is 73.
+- **Our sentences against the web pages they cite.** All 50 pages were read a second time. About one sentence in six said a
+  little more than its page: a "probably" was lost, or a view stood under the wrong name. All are corrected.
+- **"About" for the early years.** Wikidata gives the day of the battle of Megiddo, 16 April 1457 BCE, as if someone had
+  kept a diary. No year before 664 BCE is certain. The museum now says "about", as its chapters always did.
+- **A third fresh reviewer.** The verdict: "Not yet, but close". 163,792 links inside the site and none broken; 45 villages drawn
+  at random and all found, in Arabic and in English. Six points had to be repaired first, among them a line in a copied text that
+  read as an insult, and memberships of living people that a filter let through.
+
+**What went wrong, and what it taught.**
+
+- **A citation is not the end of the check.** Every wrong fact above had a citation, and the program that checks citations had passed it.
+  Two books can differ, and one page can be right while its neighbour is wrong. The lesson is in `lessons/`.
+- **A decision taken too fast.** The reviewer found that an American list has named the Egyptian Muslim Brotherhood since January 2026. The
+  builder first told two helpers to take the name out of the museum, and then found the founder's answer to this question, given
+  the day before the build: keep the rule as it stands. The order was withdrawn within minutes. The new fact now goes to the founder.
+- **A correction that broke a rule.** One corrected paragraph grew to 127 words, and a part of a story has at most 120, so that a slide
+  fits one screen. The build refused it and said why.
