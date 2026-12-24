@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Shabaka came from Nubia, ruled Egypt about 700 BCE, and saved an old text on how the world was made. {cite:budge-a-short-history-of-the-egyptian-people-with-chapters-1914 p.161 "Nubians|SHABAKA"} {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.733 "About 700 B. C.|ancient religious text"} He was a son of [Kashta](/person/kashta/) and a brother of [Piye](/person/piye/). {cite:budge-a-short-history-of-the-egyptian-people-with-chapters-1914 p.161 "son of KASHTA"} He had the old writing of the priests of Memphis copied on stone. {cite:moret-the-nile-and-egyptian-civilization-1927 p.412 "venerable manuscript|Memphis, on stone"} It tells how the god Ptah made all things by the thought of his mind and the word of his tongue. {cite:weigall-a-history-of-the-pharaohs-1925 p.273 "thought of his mind|word of his tongue"} Later the stone was used to grind grain, and many of its lines were rubbed away. It has been in the British Museum since 1805. {cite:breasted-development-of-religion-and-thought-in-ancient-egypt-1912 p.70 "nether millstone|1805"}
+
+At [Karnak](/monument/karnak-temple-complex/) Shabaka built a chapel with his sister Amenardis. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.733 "chapel at Karnak|Amenardis"} A piece of clay with his seal beside that of an Assyrian king was found at Nineveh; it may come from a treaty. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.733 "Kuyunjik|some agreement"} The story goes that he had his rival [Bakenranef](/person/bakenranef/) burned alive. {cite:budge-a-short-history-of-the-egyptian-people-with-chapters-1914 p.161 "said to have burned"}

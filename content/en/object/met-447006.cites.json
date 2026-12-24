@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/durar-kamina","loc":"v.4 p.257","hash":"caafb3ff35ea6b33","status":"verified","hint":["وزوجه بنته"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.471","hash":"c434b79718ebf6ba","status":"verified","hint":["started his career as a cupbearer"],"offset":0},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2088","hash":"5b4dba8e42b43fc1","status":"verified","missing":["1330","Qawsun","Bab","Zuwayla"],"hint":["خارج باب زويلة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2087"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2089","hash":"a9a923a714fb6db3","status":"verified","missing":["Tabriz"],"hint":["بنَّاء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2088"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2089","hash":"caafb3ff35ea6b33","status":"verified","hint":["أسواق القاهرة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2088"},
+{"s":"source/met-open-access","loc":"447006","hash":"463755b2a173c088","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"447006","hash":"9b51a70d021aae44","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"447006","hash":"b6ae779f29a80a64","status":"unverifiable-by-index"}
+]}

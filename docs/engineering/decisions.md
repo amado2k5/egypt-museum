@@ -1696,7 +1696,7 @@ are not known, the name stays in Arabic letters. Why: this is what a visitor fro
 Set aside: sentences made by a rule from the words "named after", which would give thousands, with founders and saints mixed up; and the
 field name `x.told`, which the entries of Ali Mubarak have.
 
-**D310 · The objects to start with are chosen by hand, by age.** A rule showed the first 24 objects of the first rank, and by the alphabet and the size of the collections they were almost all of the New Kingdom. `schema/start-objects.json` names 48 objects in five ages; three quarters come after the pharaohs. The page says that the AI builder chose them. The later objects of Set 20 (D250 to D256) made this possible: before them the museum had hardly a picture of a Coptic or Islamic object.
+**D310 · The objects to start with are chosen by hand, by age.** A rule showed the first 24 objects of the first rank, and by the alphabet and the size of the collections they were almost all of the New Kingdom. `schema/start-objects.json` names 48 objects in five ages; three quarters come after the pharaohs. The page says that the AI builder chose them. The later objects of Set 20 (D250 to D256) made this possible: before them the museum had hardly a picture of a Coptic or Islamic object. A nude figure of ancient art keeps its page (D140) but does not stand in this list: it is the first row that a class sees.
 
 **D311 · Villages that had to move say so, and say whose history the page tells.** The 45 places of Markaz Nasr carry names
 of the old valley of Nubia. `schema/moved.json` puts one note at the head of each page: the lake covered the valley, the
