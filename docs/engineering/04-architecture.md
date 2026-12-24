@@ -335,6 +335,9 @@ for R2 keys on the Mac; it would put a production secret on a development machin
   visitor input is passed as parameters after validation. Answers are cached with the synced revision in the key. A
   daily cron trigger writes a heartbeat so the instance stays active.
 - Every page is complete without the service. Only the "Connections" explorer calls it.
+- [09-graph-service.md](09-graph-service.md) has the details as built: the properties of a node, the exact order of
+  the cut, the guards of the sync, each endpoint with an example, the deploy steps, and what to do when the
+  instance was paused or deleted.
 
 ### 7f. Sharing the graph with islam.museum
 

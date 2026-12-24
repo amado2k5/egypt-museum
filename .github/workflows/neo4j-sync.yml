@@ -1,0 +1,81 @@
+name: Neo4j sync
+
+# Loads the graph of the museum into the AuraDB Free instance (docs/engineering/09-graph-service.md).
+#
+# The records in git are the truth; the database is a read copy for the graph query service. The sync reads the
+# hashes that the database holds, compares them with the projection of data/, and writes only what is new, changed
+# or removed. A second run on the same commit writes nothing.
+#
+# Started by hand it is a dry run unless the box is cleared: it reads the database, prints the plan and writes
+# nothing. Every Monday it runs for real, but only on a database that a sync started by hand has filled before:
+# the first load is a person's decision, and until then the Monday run does nothing and says so. A run that writes
+# must run on main.
+#
+# The four secrets are read from the environment of one step and are never printed. The database name always
+# comes from its secret: an Aura database is named after its instance.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run - read the database, print the plan, write nothing
+        type: boolean
+        default: true
+      allow_large_delete:
+        description: Allow a run that removes more than 2% of the stored nodes, or more than 500
+        type: boolean
+        default: false
+  schedule:
+    # Every Monday at 05:17 UTC.
+    - cron: '17 5 * * 1'
+
+permissions:
+  contents: read
+
+# One sync at a time. A run that is writing is never cancelled.
+concurrency:
+  group: neo4j-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Project the records and sync them
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      # The projection and the sync use Node's own modules only, so nothing is installed: no package of another
+      # author runs in the job that holds the database secrets.
+      - name: Sync
+        env:
+          NEO4J_URI: ${{ secrets.NEO4J_URI }}
+          NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
+          NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+          NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
+          EVENT: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          ALLOW_LARGE_DELETE: ${{ inputs.allow_large_delete }}
+          # The sync refuses a projection with fewer nodes than this: a sign that records are missing from the
+          # checkout. Raise it as the museum grows.
+          MIN_NODES: '15000'
+        run: |
+          args=(--min-nodes "$MIN_NODES" --summary "$GITHUB_STEP_SUMMARY")
+          write=false
+          if [ "$EVENT" = "schedule" ]; then write=true; args+=(--no-first-load); fi
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$DRY_RUN" = "false" ]; then write=true; fi
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$ALLOW_LARGE_DELETE" = "true" ]; then args+=(--allow-large-delete); fi
+          if [ "$write" = "true" ] && [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::A sync that writes runs on main only. This run is on $GITHUB_REF. Start it on main, or keep the dry run box set."
+            exit 1
+          fi
+          if [ "$write" = "true" ]; then echo "This run writes."; else args+=(--dry-run); echo "This run is a dry run."; fi
+          node tools/graph/sync.ts "${args[@]}"

@@ -1,0 +1,43 @@
+# The graph query service of egypt.islam.museum (production). See docs/engineering/09-graph-service.md.
+# Deployed only by .github/workflows/deploy.yml, which the founder starts. No agent deploys it.
+#
+# This Worker has no address of its own: no route, no workers.dev address, no preview address. The site Worker
+# (workers/site/) reaches it through the service binding GRAPH and passes /api/graph/* to it, so a visitor only ever
+# talks to egypt.islam.museum. The UAT twin is wrangler.uat.toml: a second file, not a wrangler environment, so
+# nothing is inherited by mistake.
+#
+# Secrets (never in this file, never in git): NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE. The deploy
+# workflow copies them from the repository secrets of the same names with `wrangler secret bulk`, on standard input.
+# An Aura database is named after its instance, so the database name is a secret like the other three.
+name = "egypt-museum-graph"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+# No log of any request leaves the Worker. The Worker writes one log line a day, from the heartbeat, with no
+# visitor data in it: a scheduled event has no request.
+logpush = false
+
+[observability]
+enabled = false
+
+# The heartbeat. AuraDB Free pauses an instance after 72 hours without activity and deletes it after more than 30
+# days paused. Once a day is well inside the 72 hours; a cron cannot say "every 36 hours".
+[triggers]
+crons = ["23 4 * * *"]
+
+[vars]
+ENVIRONMENT = "production"
+# The origins that may read an answer from another origin, separated by commas. The word `localhost` allows any
+# port of the developer's own computer over http.
+ALLOWED_ORIGINS = "https://egypt.islam.museum,https://uat-egypt.islam.museum,localhost"
+# How long a browser may keep an answer, in seconds. Copies in the Workers cache live longer: their key holds the
+# synced revision, so a sync leaves them behind within a minute.
+CACHE_SECONDS = "300"
+
+# Sixty requests a minute for each address, counted only when an answer is not in the cache. The Worker stores no
+# address: Cloudflare keeps the count. Without this binding the Worker answers the same, with no limit.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "7311"
+simple = { limit = 60, period = 60 }
