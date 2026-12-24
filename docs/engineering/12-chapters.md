@@ -38,7 +38,8 @@ heading. Its headings are `##`. No pictures, no tables of dates, no raw HTML.
 - **A last section "How we know":** one short paragraph on the kinds of evidence for this chapter (king
   lists, papyri, chronicles, travellers, state papers, excavation) and on what is not certain.
 - **Links.** The first time a ruler, a place, a monument or a state is named, link it to its record when the
-  museum has one: `[Saladin](/person/saladin/)`. The address is the id of the record between two slashes.
+  museum has one: `[Saladin](/person/salah-al-din-yusuf-ibn-ayyub/)`. The address is the id of the record
+  between two slashes.
   Find the id with a search in `data/`, never from memory:
   `grep -h -i -o '"id":"person/[^"]*","kind":"[^"]*","label":"[^"]*saladin[^"]*"' data/person/*.jsonl`
   gives `person/salah-al-din-yusuf-ibn-ayyub`, so the address is `/person/salah-al-din-yusuf-ibn-ayyub/`.
