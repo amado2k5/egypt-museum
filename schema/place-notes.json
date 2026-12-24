@@ -1,5 +1,5 @@
 {
-  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join. 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. 'districts' can move a district to another governorate ('gov') with a note. 'entities' are rules for one Wikidata entity: 'skip' leaves it out, 'noDesc' does not use its description, 'dropNames' does not use the names listed, 'noPoint' does not use its point, 'kind' and 'desc' replace the values that the rules give. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide.",
+  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join ('wikidata:Q…' or 'geonames:…'; 'pleiades:…' gives the identifier only). 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. 'districts' can move a district to another governorate ('gov') with a note. 'entities' are rules for one Wikidata entity: 'skip' leaves it out, 'noDesc' does not use its description, 'dropNames' does not use the names listed, 'noPoint' does not use its point, 'kind' and 'desc' replace the values that the rules give, 'label' replaces the label and 'labelSource' is the source that spells it so. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide.",
   "units": {
     "EG350508": {
       "what": "Tiran Island (Geziret Tiran in the administrative list)",
@@ -16,12 +16,16 @@
       "kind": "island",
       "desc": "Island in the Red Sea, east of Tiran Island.",
       "note": "Two sources of the museum do not agree on the country of this island. The administrative list of Egypt that the museum uses names it as a unit of Sharm El Sheikh. Wikidata describes it as an island in Saudi Arabia. The museum gives no verdict.",
-      "noteSource": {"id": "source/wikidata", "loc": "Q2000838", "url": "https://www.wikidata.org/wiki/Q2000838", "at": "2026-12-24"}
+      "noteSource": {"id": "source/wikidata", "loc": "Q2000838", "url": "https://www.wikidata.org/wiki/Q2000838", "at": "2026-12-24", "note": "Read from Wikidata itself on 24 December 2026 (Special:EntityData/Q2000838.json, last changed there on 26 November 2026): the English description is \"island in Saudi Arabia\" and the statement of the country names Saudi Arabia. The museum's stored copy of Wikidata does not have this entity"}
     },
     "EG310701": {
       "what": "Halayeb (the city of the administrative list)",
       "note": "Two sources of the museum do not say the same about this town. The administrative list of Egypt that the museum uses names it as a city of the Red Sea Governorate. Wikidata names Egypt as its country, and it also records that Sudan claims the territory. The museum gives no verdict.",
-      "noteSource": {"id": "source/wikidata", "loc": "Q2577574", "url": "https://www.wikidata.org/wiki/Q2577574", "at": "2026-12-24"}
+      "noteSource": {"id": "source/wikidata", "loc": "Q2577574", "url": "https://www.wikidata.org/wiki/Q2577574", "at": "2026-12-24", "note": "Read from Wikidata itself on 24 December 2026 (Special:EntityData/Q2577574.json, last changed there on 20 December 2026): the statement of the country (P17) names Egypt, and the statement \"territory claimed by\" (P1336) names Sudan. The museum's stored copy of Wikidata does not keep the statement of the claim"}
+    },
+    "EG260720": {
+      "what": "The village الهماص of Markaz al-Manshah, Sohag. The English spelling of the administrative list meets the content-safety rule of the museum, so the unit had no record. GeoNames has the village as row 445220, \"Al Hīmāş\" (الهيماص), 1.0 km from the point of the list, in the same district; the two Arabic spellings differ in one letter. The spelling of GeoNames is the label; the spelling of the list is not shown. Read from the stored GeoNames file on 24 Dec 2026.",
+      "same": "geonames:445220"
     },
     "EG280701": {
       "what": "Abu Simbel, the town beside the temples (Madinat Abu Simbel al-Siyahiya in the administrative list). The point of the list is about 150 km from the town; the point of Wikidata is at the town.",
@@ -55,6 +59,41 @@
     "Q2899889": {
       "what": "Sadot, an Israeli settlement in north Sinai. Wikidata (read 24 Dec 2026) records it only as a settlement of Egypt founded in 1971. No source record of the museum says what it was, so the museum does not show it as a settlement of today.",
       "skip": "the source does not say that the settlement is no more"
+    },
+    "Q6999737": {
+      "what": "Netiv HaAsara in Sinai. Wikidata (the stored copy, and the entity itself on 24 Dec 2026) records only a human settlement of Egypt founded in 1973; its articles are \"Netiv HaAsara, Sinai\" (English) and \"נתיב העשרה (סיני)\" (Hebrew), and its point is 1.5 km from Avshalom (Q2897490), which Wikidata types as an Israeli settlement of 1973. The general rule reads none of these signs, so this rule gives the kind and the sentence that the other settlements of those years have.",
+      "kind": "former-settlement",
+      "desc": "Former Israeli settlement in Sinai."
+    },
+    "Q7680251": {
+      "what": "Talmei Yosef in Sinai. Wikidata (the stored copy, and the entity itself on 24 Dec 2026) records only a human settlement of Egypt founded in 1977; its articles are \"Talmei Yosef, Sinai\" (English) and \"תלמי יוסף (סיני)\" (Hebrew), and its point is 1.7 km from Pri'el (Q12046985), which Wikidata types as a moshav and a former entity, founded in 1978. The general rule reads none of these signs, so this rule gives the kind and the sentence that the other settlements of those years have.",
+      "kind": "former-settlement",
+      "desc": "Former Israeli settlement in Sinai."
+    },
+    "Q45534972": {
+      "what": "Buqbuq concentration camp. Wikidata types it as a concentration camp and describes it as a labour camp of the Second World War. It is not a settlement, and the museum has no kind of place for a camp.",
+      "skip": "a camp, not a settlement; the museum has no kind for it"
+    },
+    "Q1246960": {
+      "what": "Hittin, a place outside Egypt that a record of the museum names. The description of Wikidata tells the events of 1948 to 1950 in one clause; the museum shows the name and the point only.",
+      "noDesc": true
+    },
+    "Q598889": {
+      "what": "Tiran Island. Wikidata lists the other name \"Yotvat Island\" with no language and no date. The second review of the place records (24 Dec 2026) found that it is a name of the years of Israeli rule, and the lead of the build decided that the museum does not list it.",
+      "dropNames": ["Yotvat Island"]
+    },
+    "Q1011488": {
+      "what": "Nuweiba. The other name \"Neviot\" of Wikidata is the name of the Israeli settlement beside the town, which Wikidata has as an entity of its own (Q6640103, \"Neviot (moshav)\") and the museum as a record of its own. Wikidata records Israel as the country of the town from June 1967 to 1982. The museum does not list the name on the town.",
+      "dropNames": ["Neviot"]
+    },
+    "Q1323804": {
+      "what": "El-Qusaima (القسيمة), North Sinai. The English article of this settlement has the title \"Azmon\", a place of the Hebrew Bible that some identify with it. The museum states no such identification as a fact: the label is the label of Wikidata, El-Qusaima.",
+      "dropNames": ["Azmon"]
+    },
+    "Q7218373": {
+      "what": "The wadi that Wikidata labels \"Nahal Paran\" (the Hebrew name) with the Arabic name وادي الجرافي; Wikidata names two countries for it, Israel and Egypt. The romaniser of the museum cannot spell the Arabic name. GeoNames row 355029, which Wikidata names for this wadi, lists the spelling \"Wadi al Jirafi\" (read from the GeoNames country file on 24 Dec 2026). That spelling is the label; \"Nahal Paran\" stays as another name.",
+      "label": "Wadi al Jirafi",
+      "labelSource": {"id": "source/geonames", "loc": "355029", "url": "https://www.geonames.org/355029", "at": "2026-12-24", "note": "The spelling \"Wadi al Jirafi\" is one of the names of this row"}
     },
     "Q8073157": {
       "what": "Zoan, the name of Tanis in the Hebrew Bible. Wikidata gives it a point in Brazil. The city has its own record (Tanis).",

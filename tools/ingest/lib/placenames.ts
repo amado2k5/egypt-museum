@@ -312,3 +312,46 @@ export class Spacer {
     return tokens.join(' ');
   }
 }
+
+// ---------------------------------------------------------------------------------------------------------
+// Countries that a source names for a place
+// ---------------------------------------------------------------------------------------------------------
+
+/** "A", "A and B", "A, B and C". */
+export function listAnd(items: string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+// Wikidata types of the value of a "country" statement: sovereign state, country, disputed territory; and the
+// type that marks a state of the past (historical country). The labels were read from the stored copy.
+const COUNTRY_TYPES = ['Q3624078', 'Q6256', 'Q15239622'];
+const TERRITORY_TYPE = 'Q15239622';
+const PAST_COUNTRY_TYPE = 'Q3024240';
+
+/**
+ * True when the types of an entity say that it is a country or a territory of today. "Khedivate of Egypt" and
+ * "United Arab Republic" are countries of the past: Wikidata types them as historical countries.
+ */
+export function countryOfToday(types: string[]): boolean {
+  return types.some((t) => COUNTRY_TYPES.includes(t)) && !types.includes(PAST_COUNTRY_TYPE);
+}
+
+/** True when the types say "disputed territory" and not "country": Bir Tawil. */
+export function isTerritory(types: string[]): boolean {
+  return types.includes(TERRITORY_TYPE) && !types.includes('Q3624078') && !types.includes('Q6256');
+}
+
+/**
+ * The sentence for a place that a source gives two or more countries. It says what the source says, in the order
+ * of the source, and no more (decision D53: no verdict).
+ */
+export function countriesNote(source: string, labels: string[], withTerritory: boolean): string {
+  return `${source} names these ${withTerritory ? 'countries and territories' : 'countries'} for this place: ${listAnd(labels)}.`;
+}
+
+/** True for a description that says only that the place is in one country: "Mountain in Egypt", "village in Israel". */
+export function saysOneCountryOnly(desc: string, countries: string[]): boolean {
+  const d = desc.trim().replace(/\.$/, '').toLowerCase();
+  return countries.some((c) => d.endsWith(` in ${c.toLowerCase()}`) || d.endsWith(` of ${c.toLowerCase()}`));
+}

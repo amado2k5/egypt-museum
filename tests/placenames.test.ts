@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { arCore, arKey, arLoose, arPlain, countWords, districtBase, districtType, latKey, latinWords, latSkeleton, namesAHamlet, Romaniser, Spacer, tidyOad, titleName, unitNameParts } from '../tools/ingest/lib/placenames.ts';
+import { arCore, arKey, arLoose, arPlain, countWords, countriesNote, countryOfToday, districtBase, districtType, isTerritory, latKey, latinWords, latSkeleton, listAnd, namesAHamlet, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, unitNameParts } from '../tools/ingest/lib/placenames.ts';
 
 test('arPlain removes the words that only tell two places apart', () => {
   assert.equal(arPlain('السالمية (دمياط)'), 'السالمية');
@@ -184,4 +184,43 @@ test('districtBase reads a number that is joined to the next word', () => {
 
 test('tidyOad repairs "MIt"', () => {
   assert.equal(tidyOad('MIt Ghamr'), 'Mit Ghamr');
+});
+
+test('listAnd joins a list as a reader says it', () => {
+  assert.equal(listAnd([]), '');
+  assert.equal(listAnd(['Egypt']), 'Egypt');
+  assert.equal(listAnd(['Egypt', 'Sudan']), 'Egypt and Sudan');
+  assert.equal(listAnd(['Libya', 'Egypt', 'Sudan']), 'Libya, Egypt and Sudan');
+});
+
+test('countryOfToday tells a country of today from a state of the past', () => {
+  // The type ids were read from the stored copy of Wikidata: sovereign state, country, disputed territory, historical country.
+  assert.equal(countryOfToday(['Q3624078', 'Q6256']), true);
+  assert.equal(countryOfToday(['Q6256']), true);
+  assert.equal(countryOfToday(['Q312461', 'Q15239622']), true);
+  // "United Arab Republic": a sovereign state and a historical country.
+  assert.equal(countryOfToday(['Q3024240', 'Q512187', 'Q3624078']), false);
+  // "Khedivate of Egypt".
+  assert.equal(countryOfToday(['Q3024240', 'Q3241965']), false);
+  assert.equal(countryOfToday(['Q48349']), false);
+  assert.equal(countryOfToday([]), false);
+});
+
+test('isTerritory is true for a disputed territory that is not a country', () => {
+  assert.equal(isTerritory(['Q312461', 'Q15239622']), true);
+  assert.equal(isTerritory(['Q3624078', 'Q15239622']), false);
+  assert.equal(isTerritory(['Q6256']), false);
+});
+
+test('countriesNote says what the source says and no more', () => {
+  assert.equal(countriesNote('Wikidata', ['Libya', 'Egypt', 'Sudan'], false), 'Wikidata names these countries for this place: Libya, Egypt and Sudan.');
+  assert.equal(countriesNote('Wikidata', ['Bir Tawil', 'Egypt'], true), 'Wikidata names these countries and territories for this place: Bir Tawil and Egypt.');
+});
+
+test('saysOneCountryOnly finds a description that names one of the countries only', () => {
+  assert.equal(saysOneCountryOnly('Mountain in Egypt', ['Libya', 'Egypt', 'Sudan']), true);
+  assert.equal(saysOneCountryOnly('mountain in Egypt.', ['Libya', 'Egypt', 'Sudan']), true);
+  assert.equal(saysOneCountryOnly('Mountain in Bir Tawil', ['Bir Tawil', 'Egypt']), true);
+  assert.equal(saysOneCountryOnly('Occasionally dry riverbed in the Negev Desert and the Sinai Peninsula', ['Israel', 'Egypt']), false);
+  assert.equal(saysOneCountryOnly('Region along the Nile river, which is located in northern Sudan and southern Egypt', ['Egypt', 'Sudan']), false);
 });

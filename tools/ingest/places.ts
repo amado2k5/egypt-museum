@@ -15,11 +15,11 @@ import { dateFromWikidata, yearText } from './lib/chronology.ts';
 import { beyondLandBorder, loadDivisions, loadRiver, locate, riverKm, type Location } from './lib/geo.ts';
 import { allRecords, readJsonl, writeShards } from './lib/jsonl.ts';
 import { RAW, ROOT, WORK } from './lib/paths.ts';
-import { arCore, arKey, arLoose, arPlain, districtBase, districtType, latKey, latSkeleton, namesAHamlet, Romaniser, Spacer, tidyOad, titleName, unitNameParts } from './lib/placenames.ts';
+import { arCore, arKey, arLoose, arPlain, countriesNote, countryOfToday, districtBase, districtType, isTerritory, latKey, latSkeleton, namesAHamlet, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, unitNameParts } from './lib/placenames.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
 import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
-import { classify, first, ids, quals, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
+import { best, classify, first, ids, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
 const DRY = process.argv.includes('--dry');
 // --fresh gives every place a new id. Use it only before the first records are published.
@@ -53,7 +53,7 @@ type Pl = { id: string; title: string; desc: string; types: string[]; lat: numbe
 // The hand-written rules (schema/place-notes.json). Each rule names the source that it was read from.
 type PlaceNote = { same?: string; wikidata?: string; kind?: string; desc?: string; note?: string; noteSource?: Src };
 type DistrictNote = { gov?: string; note?: string; noteSource?: Src };
-type EntityNote = { skip?: string; noDesc?: boolean; dropNames?: string[]; kind?: string; desc?: string; noPoint?: boolean; inEgypt?: boolean };
+type EntityNote = { skip?: string; noDesc?: boolean; dropNames?: string[]; kind?: string; desc?: string; noPoint?: boolean; inEgypt?: boolean; label?: string; labelSource?: Src };
 const NOTES = readJson(join(ROOT, 'schema', 'place-notes.json')) as { units: Record<string, PlaceNote>; districts?: Record<string, DistrictNote>; entities?: Record<string, EntityNote> };
 const placeNotes = NOTES.units;
 const districtNotes = NOTES.districts ?? {};
@@ -95,13 +95,50 @@ const referenced = new Set<string>();
 // settlement" (Q1962175), the region Hevel Yamit (Q7211966), the country Israel (Q801) or the territories that
 // Israel occupied (Q575187), or a description that says so. In Sinai they are former settlements.
 const israeliQ = new Set<string>();
+// The English label and the types of every entity of the stored copy: to name the countries of a place, and to tell
+// a country of today from a state of the past.
+const labelOfQ = new Map<string, string>();
+const typesOfQ = new Map<string, string[]>();
+// An item of the settlement list whose type is not a kind of place of the museum (a refugee camp): the entity is
+// read only for the countries that it names.
+const settleOther = new Map<string, WdEntity>();
 for (const e of wdEntities()) {
+  if (e.en) labelOfQ.set(e.q, e.en);
+  if (e.c.P31) typesOfQ.set(e.q, ids(e, 'P31'));
   if (ids(e, 'P31').some((t) => t === 'Q582706' || t === 'Q1962175') || ids(e, 'P131').some((t) => t === 'Q7211966' || t === 'Q575187')
     || ids(e, 'P17').some((t) => t === 'Q801' || t === 'Q575187') || /\bisraeli\b/i.test(e.den ?? '')) israeliQ.add(e.q);
   const c = classify(e);
+  if ((!c || c === 'skip' || c.cls !== 'place') && settle.has(e.q)) settleOther.set(e.q, e);
   if (!c || c === 'skip') continue;
   if (c.cls === 'place') compact.set(e.q, e);
   else for (const prop of PLACE_LINKS) for (const q of ids(e, prop)) referenced.add(q);
+}
+
+// An entity that the stored copy does not have (Sudan, Libya) has its label and its types in the harvested labels.
+let labelFile: ReturnType<typeof wdLabels> | undefined;
+const labelOf = (q: string): string | undefined => labelOfQ.get(q) ?? (labelFile ??= wdLabels()).get(q)?.en;
+const typesOf = (q: string): string[] => typesOfQ.get(q) ?? (labelFile ??= wdLabels()).get(q)?.P31 ?? [];
+/**
+ * The countries and territories that Wikidata names for an entity today, in the order of Wikidata: a statement
+ * with an end date is not one of them ("Israel, 1967 to 1982" on Nuweiba), and a state of the past is not one
+ * ("Khedivate of Egypt" on Cairo). A value with no English label in the museum's copy is not used.
+ */
+function countriesOf(e: WdEntity | undefined): string[] {
+  const out: string[] = [];
+  if (!e) return out;
+  for (const x of best(e, 'P17')) {
+    const q = val<unknown>(x);
+    if (typeof q !== 'string' || quals(x).P582 || out.includes(q)) continue;
+    if (countryOfToday(typesOf(q)) && labelOf(q)) out.push(q);
+  }
+  return out;
+}
+/** Two or more countries of today, and Egypt is one: the museum says what the source says (decision D71). */
+function severalCountries(e: WdEntity | undefined): { ids: string[]; labels: string[]; note: string } | undefined {
+  const c = countriesOf(e);
+  if (c.length < 2 || !c.includes('Q79')) return undefined;
+  const labels = c.map((q) => labelOf(q)!);
+  return { ids: c, labels, note: countriesNote('Wikidata', labels, c.some((q) => isTerritory(typesOf(q)))) };
 }
 
 const divisions = loadDivisions();
@@ -391,7 +428,18 @@ for (const [uid, n] of Object.entries(placeNotes)) {
     if (!g) throw new Error(`schema/place-notes.json: no entry for ${n.same}.`);
     join_(u, g, 'unit');
   }
+  if (n.same?.startsWith('geonames:')) {
+    const g = entries.find((x) => x.gn?.id === n.same!.slice(9));
+    if (!g) throw new Error(`schema/place-notes.json: no entry for ${n.same}.`);
+    if (g.role) throw new Error(`schema/place-notes.json: the entry for ${n.same} has a unit already.`);
+    join_(u, g, 'unit');
+  }
 }
+/** True when a hand-written rule says that this entry is the unit. */
+const sameByHand = (uid: string, g: G): boolean => {
+  const same = placeNotes[uid]?.same;
+  return Boolean(same) && (same === `wikidata:${g.q}` || same === `geonames:${g.gn?.id}`);
+};
 
 // Shiyakhas (villages, cities, quarters): the same name in the same district, or within 4 km.
 // A unit is found by each name that its list name holds, with and without the article of each word.
@@ -488,7 +536,7 @@ for (const [uid, gs] of merged) {
   const u = unitById.get(uid)!;
   if (u.level !== 3) continue;
   const limit = reachKm(u);
-  const close = gs.filter((g) => g.lat === undefined || km(g.lat, g.lon!, u.lat, u.lon) <= limit || placeNotes[uid]?.same === `wikidata:${g.q}`
+  const close = gs.filter((g) => g.lat === undefined || km(g.lat, g.lon!, u.lat, u.lon) <= limit || sameByHand(uid, g)
     // A city or a town with the name of the unit, in the district of the unit, is the unit.
     || (g.loc?.district === u.parent && ['city', 'town'].includes(settledKind(g) ?? '')));
   // With no entry close to the point of the unit, the list and the gazetteer do not agree: an entry within 15 km stays.
@@ -815,12 +863,19 @@ for (const u of units) {
   // another name in English ("Rosetta" for "Rashid"). An ancient name does not replace it: the village of Sakha
   // is not "Xois".
   const listName = tidyLabel(saysCity ? u.en.replace(/^Mad[iy]n[ae][th]?\s+(?=\S{3})/i, '') : u.en);
-  const title = wdTitle(main?.e);
+  const dropped = new Set(gs.flatMap((g) => g.note?.dropNames ?? []));
+  const title = [wdTitle(main?.e)].find((t) => t && !dropped.has(t));
   const sameName = title !== undefined && latSkeleton(title) === latSkeleton(listName);
   const oldByWords = /^(?:ancient|archaeological)\b/i.test(main?.e?.den ?? '');
-  const label = title && (sameName || (main!.e!.nsl >= 15 && !gs.some(isOldPlace) && !oldByWords)) ? title : listName;
+  let label = title && (sameName || (main!.e!.nsl >= 15 && !gs.some(isOldPlace) && !oldByWords)) ? title : listName;
   if (title && label !== title) bump('unit: the name of the list is the label, not the title of the article');
-  if (blocked(label, u.ar, main?.e?.den)) { bump('left out: the hard block'); continue; }
+  // The content-safety rule matches the English spelling of the list: the spelling that another source of the
+  // unit gives is the label then. The rule itself is not changed, and it still reads every name of the record.
+  if (blocked(label)) {
+    const other = gs.flatMap((g) => [wdTitle(g.e), g.e?.en, g.st?.en, g.gn?.name]).find((t) => t && isLatin(t) && !dropped.has(t) && !blocked(t));
+    if (other) { label = tidyLabel(other); bump('unit: the spelling of the list meets the content-safety rule, the spelling of another source is the label'); }
+  }
+  if (blocked(label, u.ar, main?.e?.den)) { leave('left out: the hard block', `${u.id} ${u.ar}`); continue; }
   const src: Src[] = [SRC.oad(u)];
   const names = new Names(label);
   const ext: Record<string, string> = { oad: u.id };
@@ -831,7 +886,7 @@ for (const u of units) {
   addListArabic(u, names, x, flags);
   unitNameFirst(names, u, false);
   names.add(u.en, 'en', 0, 'official');
-  const point = gs.find((g) => g.lat !== undefined && byHand?.same === `wikidata:${g.q}`)
+  const point = gs.find((g) => g.lat !== undefined && sameByHand(u.id, g))
     ?? gs.find((g) => g.lat !== undefined && g.loc && !g.loc.snapped && (g.loc.district === u.parent || km(g.lat!, g.lon!, u.lat, u.lon) <= 4));
   // Which source gave the point: the page names it beside the position.
   const gs_ = pointSource(point);
@@ -843,12 +898,19 @@ for (const u of units) {
   if (byHand?.note && byHand.noteSource) {
     let at = src.findIndex((x) => x.id === byHand.noteSource!.id && x.loc === byHand.noteSource!.loc);
     if (at < 0) at = src.push(byHand.noteSource) - 1;
+    // The page lists a source once: what the rule says about its own reading of the source goes to that entry.
+    else if (byHand.noteSource.note) src[at] = { ...src[at]!, note: byHand.noteSource.note };
     facts.push({ k: 'note', v: byHand.note, s: at });
     bump('place with a hand-written note (schema/place-notes.json)');
   }
+  // Wikidata names two or more countries for the entity: the page says so, and a description that names one
+  // country only is not used.
+  const several = byHand?.note ? undefined : severalCountries(main?.e);
+  if (several && main?.sWd !== undefined) { facts.push({ k: 'note', v: several.note, s: main.sWd }); bump('place for which Wikidata names two or more countries: a note says which'); }
+  const uDesc = descOf(main?.e);
   drafts.push({
     cls: 'place', shard: 'admin', keys: Object.entries(ext).filter(([k]) => !['enwiki', 'arwiki'].includes(k)).map(([k, v]) => `${k}:${v}`), label, kind, names: names.list,
-    desc: byHand?.desc ?? (byHand?.note || main?.note?.noDesc || (oldByWords && !sameName) ? undefined : fits(descOf(main?.e), u.gov)), lat: point?.lat ?? u.lat, lon: point?.lon ?? u.lon, geop: 'approx', gov: u.gov, dist: u.parent, unitId: u.id,
+    desc: byHand?.desc ?? (byHand?.note || main?.note?.noDesc || (oldByWords && !sameName) || (several && uDesc && saysOneCountryOnly(uDesc, several.labels)) ? undefined : fits(uDesc, u.gov)), lat: point?.lat ?? u.lat, lon: point?.lon ?? u.lon, geop: 'approx', gov: u.gov, dist: u.parent, unitId: u.id,
     parentUnit: u.parent, facts, ext, x, src, imp: gs.length ? impOf(main?.e) : 3, flags, rank: 2 + (main?.e?.sl.en ? 0 : 1), rel: [],
   });
 }
@@ -903,7 +965,14 @@ for (const g of entries) {
   // A place that its source puts in Sudan is a place abroad, also when its point falls inside a district: the
   // polygons follow the 22nd parallel, and the land north of it at Wadi Halfa is administered by Sudan.
   const inSudan = Boolean(g.e && ids(g.e, 'P131').includes('Q1049'));
-  const loc = inSudan ? null : g.loc;
+  // Two or more countries of today in Wikidata, and Egypt is one. A point of such an entity outside every
+  // district polygon can be in the other country: it is not moved to the nearest district.
+  const several = severalCountries(g.e ?? (g.q ? settleOther.get(g.q) : undefined));
+  const loc = inSudan || (several && g.loc?.snapped) ? null : g.loc;
+  // A point beyond a land border of Egypt (or outside the polygons, for an entity of several countries): the
+  // museum computes no governorate, no district and no reach for it. Only a statement of the source that names
+  // a unit of the list places it (decision D71).
+  const beyond = g.lat !== undefined && !loc && (Boolean(several) || beyondLandBorder(g.lat, g.lon!, divisions));
   // Position: the point, or the district or governorate that Wikidata names as its unit.
   let gov = loc?.governorate;
   let dist = loc?.district;
@@ -924,7 +993,12 @@ for (const g of entries) {
       doubtfulPoint = true;
     }
   }
-  if (!loc && !inSudan) {
+  if (!loc && !inSudan && beyond) {
+    // Only the unit that the statement names itself: a district or a governorate of the list.
+    dist = g.parents.map((p) => districtOfQ.get(p)).find(Boolean);
+    gov = dist ? govOfDistrict(dist) : g.parents.map((p) => govOfQ.get(p)).find(Boolean);
+    trace(g, `own place: the point is beyond a land border or outside the polygons (several countries: ${Boolean(several)}); stated district ${dist}, stated governorate ${gov}`);
+  } else if (!loc && !inSudan) {
     dist = g.parents.map(districtOfParent).find(Boolean);
     // The unit that Wikidata names: a governorate, or a city, a town or a village (the place lies where that
     // settlement lies). A region ("Upper Egypt") is no unit: its point says nothing about the place.
@@ -952,10 +1026,10 @@ for (const g of entries) {
   // A point outside every district: an island or a reef of Egypt (the source names the country), or a place abroad.
   const wdEgypt = Boolean(g.e && ids(g.e, 'P17').includes('Q79')) && !inSudan;
   const inEgypt = wdEgypt || ((Boolean(g.st) || Boolean(g.gn) || Boolean(g.osm)) && !inSudan);
-  if (g.lat !== undefined && !loc && inEgypt && !gov) {
+  if (g.lat !== undefined && !loc && inEgypt && !gov && !beyond) {
     const nearest = dists.map((u) => ({ u, d: km(g.lat!, g.lon!, u.lat, u.lon) })).sort((a, b) => a.d - b.d)[0]!;
     // An island of the Red Sea can be far from the centre of its wide district.
-    if (nearest.d <= (wdEgypt && !beyondLandBorder(g.lat, g.lon!, divisions) ? 400 : 150)) { gov = nearest.u.gov; parentUnit = gov; }
+    if (nearest.d <= (wdEgypt ? 400 : 150)) { gov = nearest.u.gov; parentUnit = gov; trace(g, `own place: outside every district; the governorate of the nearest district centre, ${nearest.u.id}, ${nearest.d.toFixed(0)} km`); }
     else if (wdEgypt && !(g.e && ids(g.e, 'P17').length > 1)) { leave('left out: its source names Egypt, but its point is far from Egypt', what(g)); continue; }
   }
   const abroad = g.lat !== undefined && !loc && !gov;
@@ -975,9 +1049,19 @@ for (const g of entries) {
   if (kind && WIDE_KINDS.includes(kind) && gov && parentUnit !== gov) { if (byPosition && dist && parentUnit === dist) wideByPosition = dist; parentUnit = gov; dist = undefined; }
 
   // The English name: the title of the article, a source's own name, or the museum's spelling from GeoNames words.
-  const named = wdTitle(g.e) ?? (g.e?.en && !/^Q\d+$/.test(g.e.en) ? g.e.en : g.st?.en ?? g.gn?.name ?? g.osm?.en);
+  // A name that a hand-written rule drops is not the label either; a hand-written label names its source.
+  const dropped = new Set(g.note?.dropNames ?? []);
+  const named = g.note?.label ?? [wdTitle(g.e), g.e?.en && !/^Q\d+$/.test(g.e.en) ? g.e.en : undefined, g.st?.en, g.gn?.name, g.osm?.en].find((t) => t && !dropped.has(t));
   let label = named ? tidyLabel(named) : undefined;
   if (label && /[\u0600-\u06ff]/.test(label)) label = undefined;
+  // A watercourse of two countries whose English name is the Hebrew one ("Nahal …"), and that has an Arabic
+  // name: the label is the museum's spelling of the Arabic name. The romaniser does not guess: where it cannot
+  // spell the name, the label of the source stays.
+  if (label && several && !g.note?.label && ['wadi', 'river', 'valley'].includes(kind) && /^Na[hẖḥ]al\s/i.test(label) && g.ar.length) {
+    const made = romaniser.romanise(g.ar[0]!);
+    if (made) { label = made; flags.push('romanised'); bump('watercourse of two countries: the label is the museum\'s spelling of the Arabic name'); }
+    else bump('watercourse of two countries with a Hebrew name in English: the romaniser cannot spell the Arabic name');
+  }
   if (!label) {
     const made = g.ar.length ? romaniser.romanise(g.ar[0]!) : null;
     if (!made) { leave(g.ar.length ? 'left out: Arabic name only, with a word that GeoNames does not spell' : 'left out: no name', what(g)); continue; }
@@ -995,6 +1079,10 @@ for (const g of entries) {
   const x: Record<string, unknown> = {};
   const facts: Fact[] = [];
   fromEntries([g, ...(g.also ?? [])], label, src, names, ext, x, facts);
+  if (g.note?.label && g.note.labelSource) x.ls = src.push(g.note.labelSource) - 1;
+  // A place outside Egypt carries no picture of Wikidata: a photograph of the news of today is not the museum's choice.
+  if (abroad) delete x.p18;
+  if (several && !israeli && g.sWd !== undefined) { facts.push({ k: 'note', v: several.note, s: g.sWd }); bump('place for which Wikidata names two or more countries: a note says which'); }
   const gs_ = pointSource(g);
   if (g.lat !== undefined && gs_ !== undefined && gs_ > 0) x.gs = gs_;
   if (gov) x.gov = gov;
@@ -1002,7 +1090,8 @@ for (const g of entries) {
   // The height of a river in Wikidata is the height of its source: not a fact of the river in Egypt.
   const kept = kind === 'river' ? facts.filter((f) => f.k !== 'elevation') : facts;
   const shard = g.osm ? 'osm' : abroad ? 'world' : 'gazetteer';
-  const desc = ownDesc ?? (g.note?.noDesc ? undefined : gov ? fits(descOf(g.e), gov) : descOf(g.e));
+  const wdDesc = several && descOf(g.e) && saysOneCountryOnly(descOf(g.e)!, several.labels) ? undefined : descOf(g.e);
+  const desc = ownDesc ?? (g.note?.noDesc ? undefined : gov ? fits(wdDesc, gov) : wdDesc);
   drafts.push({
     cls: 'place', shard, keys: Object.entries(ext).filter(([k]) => !['enwiki', 'arwiki'].includes(k)).map(([k, v]) => `${k}:${v}`), label, kind, names: names.list, desc,
     lat: g.lat, lon: g.lon, geop: g.lat !== undefined ? 'approx' : undefined, gov, dist, parentUnit, facts: kept, ext, x, src,

@@ -6,6 +6,7 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 import {
   type Polygon,
   type RiverLine,
+  beyondLandBorder,
   inBox,
   inPolygon,
   loadDivisions,
@@ -180,4 +181,19 @@ test('a place beyond a land border is not moved to a district', () => {
   // Rafah and Taba, on the Egyptian side, stay.
   assert.equal(locate(31.28, 34.23)?.governorate, 'EG34');
   assert.equal(locate(29.4925, 34.8936)?.governorate, 'EG35');
+});
+
+test('beyondLandBorder is true south of the 22nd parallel, west of the 25th meridian and east of the line from Rafah to Taba', () => {
+  const divisions = loadDivisions();
+  // Points that Wikidata gives: a mountain in Bir Tawil, Gabal El Uweinat, and two wadis of the Negev.
+  assert.equal(beyondLandBorder(21.88343, 33.97018, divisions), true);
+  assert.equal(beyondLandBorder(21.91944, 24.92222, divisions), true);
+  assert.equal(beyondLandBorder(30.33333, 34.96861, divisions), true);
+  assert.equal(beyondLandBorder(30.93083, 34.48111, divisions), true);
+  // The sea is not a land border: Tiran Island, and a point north of the Delta.
+  assert.equal(beyondLandBorder(27.95194, 34.56611, divisions), false);
+  assert.equal(beyondLandBorder(31.8, 31.0, divisions), false);
+  // No point beyond a land border is moved to a district.
+  assert.equal(locate(30.93083, 34.48111, divisions), null);
+  assert.equal(locate(21.99, 31.5, divisions), null);
 });
