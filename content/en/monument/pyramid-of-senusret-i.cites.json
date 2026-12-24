@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.290","hash":"006bc2f5f6d4f1d4","status":"verified","missing":["Cairo"],"hint":["statues of Sesostris I"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n289"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.443","hash":"cc96981f408e86cf","status":"verified","terms":["Senusret"],"hint":["tomb of his successor Sesostris I"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n442"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.145","hash":"4083efbe3ddd311b","status":"verified","terms":["Lisht"],"hint":["nothing is left of it now but a heap"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n144"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.145","hash":"b8fc8bf6336ba5ae","status":"verified","hint":["cache of the seated statues","lying on their"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n144"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.176","hash":"1b90e8df51f21c96","status":"verified","terms":["1914","York"],"hint":["Museum Expedition during the season"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n175"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.176","hash":"5571cc8c9e91dac7","status":"verified","hint":["two small pyramids","completely plundered"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n175"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.177","hash":"42be2c174cbecabd","status":"verified","terms":["Imhotep"],"hint":["Superintendent of all works","Imhotep"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n176"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.179","hash":"1b90e8df51f21c96","status":"verified","terms":["1914"],"missing":["York"],"hint":["crack had remained open"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n178"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.179","hash":"ffc8f11bafe507e4","status":"verified","missing":["Behind"],"hint":["two wooden statuettes","white crown of Upper Egypt"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n178"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.181","hash":"4083efbe3ddd311b","status":"verified","terms":["Lisht"],"hint":["finer qualities in sculpture"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n180"}
+]}
