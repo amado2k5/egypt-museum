@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.358","hash":"96b1d23424cee2e6","status":"verified","missing":["Layer"],"hint":["low mound of rubbish"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n357"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.188","hash":"2fa7226d319a74ab","status":"verified","terms":["Khaba"],"hint":["Khaba"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n187"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.189","hash":"51175d7f568c7010","status":"verified","hint":["titles of all Pharaohs"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n188"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.189","hash":"58aaa314a2c14bcc","status":"verified","terms":["Horus","Seth"],"hint":["Falcon Horus standing over Nubti"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n188"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.569","hash":"9c22fef6f2972a3c","status":"verified","terms":["Djoser"],"hint":["Horus-name of Zeser II"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n568"},
+{"s":"source/wikidata","loc":"Q220320","hash":"6c679672e1de1332","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q740691","hash":"96b1d23424cee2e6","status":"unverifiable-by-index"}
+]}

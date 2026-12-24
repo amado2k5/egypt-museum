@@ -586,9 +586,26 @@ export function rulersByChapter(reigns: Reign[], chapters: YearSpan[], chapterOf
 // ---------------------------------------------------------------------------------------------------------------
 // Surprise me.
 
-/** The records of the first importance that have a picture to show, in a fixed order. */
-export function surpriseList<T extends Item>(records: Iterable<T>, hasPicture: (r: T) => boolean): T[] {
+/** So many pages the list for "Surprise me" holds. A card of the list is about 370 bytes, and a page has at most 200,000. */
+export const SURPRISES = 400;
+
+/**
+ * The records of the first importance that have a picture to show, at most `max`, in a fixed order. When there are more,
+ * the classes take turns, and of each class the record with the most pictures comes first: so the few works and events are
+ * all on the list, and the many places do not crowd it.
+ */
+export function surpriseList<T extends Item>(records: Iterable<T>, pictures: (r: T) => number, max = SURPRISES): T[] {
+  const byClass = new Map<string, { r: T; n: number }[]>();
+  for (const r of records) {
+    const n = r.imp === 1 ? pictures(r) : 0;
+    if (n <= 0) continue;
+    const list = byClass.get(r.cls);
+    if (list) list.push({ r, n }); else byClass.set(r.cls, [{ r, n }]);
+  }
+  const queues = [...byClass.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, list]) => list.sort((a, b) => b.n - a.n || a.r.id.localeCompare(b.r.id)));
   const out: T[] = [];
-  for (const r of records) if (r.imp === 1 && hasPicture(r)) out.push(r);
+  for (let turn = 0; out.length < max && queues.some((q) => turn < q.length); turn++) {
+    for (const q of queues) if (turn < q.length && out.length < max) out.push(q[turn]!.r);
+  }
   return out.sort((a, b) => a.id.localeCompare(b.id));
 }

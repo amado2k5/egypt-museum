@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.228","hash":"c5ecb5f423804c31","status":"verified","terms":["Saqqara"],"hint":["begins with his name"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n227"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.26","hash":"4c75b75ce588f3b5","status":"verified","hint":["kept back for his successor's use"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n25"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.26","hash":"99eccae43aaa0826","status":"verified","missing":["Semerkhet"],"hint":["eight of his found","erased by his successor"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n25"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.26","hash":"9b3d848af449e306","status":"verified","hint":["carelessly"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n25"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.26","hash":"b1e72896d11f6f4e","status":"verified","hint":["only one piece of inscribed vase"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n25"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.156","hash":"1e703e68bda0817e","status":"verified","missing":["Anedjib"],"hint":["erased the name of that king"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n155"}
+]}

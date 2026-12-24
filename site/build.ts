@@ -25,6 +25,7 @@ import { emitTexts } from './lib/texts.ts';
 import { emitAtlas } from './lib/atlas.ts';
 import { atlasPage } from './templates/atlas.ts';
 import { signsIndex } from './templates/signs.ts';
+import { originsPages } from './templates/origins.ts';
 import { visitPages } from './templates/visit.ts';
 import { storyPages } from './templates/story.ts';
 import { connectionsPage } from './templates/connections.ts';
@@ -135,6 +136,7 @@ if (!only) {
   bump('page:hall', hallPages(store, out));
   lap('halls and home');
   bump('page:visit', visitPages(store, out));
+  bump('page:from-here', originsPages(store, out));
   bump('page:story', storyPages(store, out));
   lap('stories');
   bump('page:connections', connectionsPage(store, out));

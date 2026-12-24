@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"544502","hash":"b1ef0fa5d3baf335","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544502","hash":"e3bb05b59812f9d0","status":"unverifiable-by-index"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.113","hash":"380248ace4083cd1","status":"verified","hint":["flowers, birds, and fish","pond fringed with water-plants"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n112"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.113","hash":"921d163ab0c3b4ed","status":"verified","missing":["Excavators"],"hint":["carefully gathered up"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n112"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.113","hash":"c7cbcd75fbb82967","status":"verified","missing":["Tiye"],"hint":["artificial lake"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n112"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.113","hash":"e1829f65f9f90449","status":"verified","hint":["low lines of brick walls"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n112"}
+]}

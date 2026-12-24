@@ -186,7 +186,10 @@ chosen by chance. Both use `location.replace`. No personal data is read, stored 
 file of its own; the pages have no inline script.
 
 The list for "Surprise me" is fixed at build time: the records of importance 1 for which the function `thumb` of
-the site gives a picture (it gives none for a picture with the flag `prophet-depiction` or `human-remains`).
+the site gives a picture (it gives none for a picture with the flag `prophet-depiction` or `human-remains`). It holds at most
+400 records (`SURPRISES` in `site/lib/calendar.ts`): with the pictures of Commons 586 records qualify, and a page with all of
+them was 233,617 bytes, over the limit of 200,000. The classes take turns, and of each class the record with the most
+pictures comes first, so all works, events, states, monuments and stories are on the list.
 
 ## 5. The numbers of the build of 24 December 2026
 

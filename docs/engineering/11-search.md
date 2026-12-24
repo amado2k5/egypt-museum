@@ -175,10 +175,6 @@ the page, and the site needs no WebAssembly and no further package.
 **The check** `node tools/check/run.ts texts` (in `npm run check:built`) asks the built index, for every passage, for three
 of its own rarest words. The passage must be among the first 20 results, its page must exist, and the page must hold its anchor.
 
-## 8. Not built yet
-
-- Suggestions while typing in the header of other pages: the header field sends the visitor to `/search/`.
-
 ## 8. Search by the number of another list
 
 A scholar often has a number and not a name. Two kinds of number work.
@@ -190,3 +186,28 @@ A scholar often has a number and not a name. Two kinds of number work.
   `search-keys.js`). The record stands before the names that the query finds.
 
 The check `search` looks up every such number of every record.
+
+## 9. Where to begin
+
+A visitor who types "mummies" or "Suez Canal" meets hundreds of names. A guide at the desk of a museum would name five pages. The
+file `schema/search-guides.json` holds that answer for the words that visitors search most: 84 guides, 503 words (24 December 2026).
+
+- **A guide** has its words, a heading, and two to seven pages: a record (`deity/anubis`), a story or one part of it
+  (`story/the-dead-and-their-tombs#3`), or an address with its name.
+- **The key.** `guideKey` in `search-keys.js` takes the plain words of the query and leaves out those that name no
+  subject ("the", "ancient", "Egypt", "history", "who was"). A query of such words only keeps them: "history of Egypt"
+  is a question of its own. One word belongs to one guide.
+- **The file** is `/search/guides.json`. The search page loads it with the first query and shows the guide above the
+  names. The names stay: a guide adds and never hides.
+- **Without a script** the page `/search/subjects/`, "Where to begin", shows every guide.
+- **The build stops** when a guide names a page that is not in the museum, or when two guides claim one word. The test
+  `tests/guides.test.ts` says the same without a build.
+- **"start"** in the same file names the people whom the hall of the people shows first. The hall took the first 48
+  by date before, so that it ended long before Cleopatra. Each person stands with a year in which that person lived, and
+  the build stops when the record is of another age: the list once led to a bishop of our time in place of Saint Pachomius.
+
+The words were chosen by the builders of the museum. No record of real searches stands behind them: the museum keeps none.
+
+## 10. Not built yet
+
+- Suggestions while typing in the header of other pages: the header field sends the visitor to `/search/`.

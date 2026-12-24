@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.241","hash":"44ca768906367416","status":"verified","terms":["British","Museum"],"hint":["stele bearing his Set name"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n240"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.241","hash":"c91f2aa6eba852d2","status":"verified","terms":["Horus"],"missing":["Weigall","Sekhemib"],"hint":["his Horus name was"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n240"},
+{"s":"source/met-open-access","loc":"570770","hash":"a16a1139a2109a41","status":"unverifiable-by-index"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.168","hash":"97c3e13f2a516b2b","status":"verified","missing":["Peribsen","Seth","Horus"],"hint":["a very remarkable innovation"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n167"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.168","hash":"fe5232d6c02acc3f","status":"verified","hint":["making peace with the Set-tribes"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n167"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.169","hash":"7b4c0dfbc0fd4d06","status":"verified","hint":["Two tombstones were discovered"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n168"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.169","hash":"bc94c82d1dd1cee1","status":"verified","terms":["Sheri"],"hint":["Libation-priest"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n168"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.169","hash":"c91f2aa6eba852d2","status":"verified","terms":["Sekhemib"],"missing":["Wallis","Budge","Horus"],"hint":["as Hawk-king he was called Sekhemib"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n168"},
+{"s":"source/wikidata","loc":"Q310878","hash":"95bb5ee6b25748e7","status":"unverifiable-by-index"}
+]}

@@ -54,7 +54,8 @@ export function wordCount(text: string): number {
 }
 const ID = /^[a-z]+\/[a-z0-9][a-z0-9-]*$/;
 /** A link of the prose to a record: the address is the id between slashes. */
-const RECORD_LINK = /\]\(\/([a-z]+\/[a-z0-9][a-z0-9-]*)\/\)/g;
+// The pages about the museum itself (/about/…) are no records; the check of the built links covers them.
+const RECORD_LINK = /\]\(\/((?!about\/)[a-z]+\/[a-z0-9][a-z0-9-]*)\/\)/g;
 
 /**
  * Reads a story file. The directives are lines that start with two colons:

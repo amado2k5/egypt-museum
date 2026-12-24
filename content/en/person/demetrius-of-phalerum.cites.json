@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.152","hash":"29ca89afa340fa7e","status":"verified","terms":["Museum","Alexandria"],"hint":["exempt from taxation"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n151"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.152","hash":"9a5b7e600acabdba","status":"verified","terms":["Athens","Aristotle","Museum"],"hint":["preserved the library of Aristotle"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n151"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.210","hash":"d52c105d2693f4ef","status":"verified","hint":["to the south, where he died"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n209"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.218","hash":"b49d9fae4a221cd2","status":"verified","terms":["Ptolemy"],"missing":["200,000"],"hint":["Twenty times ten thousand"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n217"},
+{"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.124","hash":"307513b82b588ee5","status":"verified","terms":["Demetrius","Athens"],"missing":["Phalerum","Alexandria"],"hint":["governed for Casander during at least ten years"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n123"},
+{"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.124","hash":"cb44055a67e93b9b","status":"verified","hint":["rise of one produced the fall of the other"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n123"}
+]}

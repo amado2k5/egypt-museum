@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.148","hash":"0549df3ac150fc6d","status":"verified","terms":["Darius","Diodorus"],"hint":["handing a cup of poison to him"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n147"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.152","hash":"41fd130d1b0c69c9","status":"verified","terms":["Issus"],"missing":["Nile"],"hint":["BATTLE OF ISSUS"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n151"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.153","hash":"133d0631138fe9b9","status":"verified","hint":["Darius escaped"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n152"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.153","hash":"386cfe8532427640","status":"verified","terms":["Alexander"],"hint":["great kindness"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n152"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.153","hash":"fc34a6ce22f82f7b","status":"verified","hint":["contingent of Egyptians was present"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n152"},
+{"s":"source/kenrick-ancient-egypt-under-the-pharaohs-1885","loc":"p.897","hash":"adc60c46f12e58eb","status":"verified","terms":["Mazaces"],"hint":["did not attempt resistance"],"offset":0,"leaf":"https://archive.org/details/ancientegyptunde00kenr/page/n896"},
+{"s":"source/wikidata","loc":"Q102865","hash":"ee83e2075c096846","status":"unverifiable-by-index"}
+]}

@@ -67,6 +67,10 @@
 .results .find-year a { font-weight: 600; }
 .results .guide { padding: var(--s-4) var(--s-4) var(--s-3); border: 1px solid var(--line-strong); background: var(--bg-raised); }
 .results .guide h2 { margin-top: 0; }
+.bars .n { display: inline-block; min-width: 4rem; font-variant-numeric: tabular-nums; }
+.bars td { width: 45%; }
+.bars .bar { width: calc(100% - 4.5rem); height: .5rem; vertical-align: middle; }
+.bars .bar rect { fill: var(--accent-lapis); }
 .guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--s-5) var(--s-6); }
 .guides h2 { font-size: var(--t-1); margin: 0 0 var(--s-2); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s-1); margin: 0 0 var(--s-4); }

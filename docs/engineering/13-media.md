@@ -840,7 +840,7 @@ all the others, and then what came in the place of the refused ones. In the samp
 was hard to say; so the look did not end with the sample. Of the 277 lead pictures that no image statement of the lead
 harvest had brought, 15 were wrong or a bad choice. The 75 plates that the third rule first gave were looked at too; 2 were
 refused (a plate that names a town and shows only its map or its neighbour). When the records of the
-rulers and the repaired joins came in, 56 more links were read: 4 were refused and 3 lead pictures were chosen by hand.
+rulers and the repaired joins came in, 60 more links were read: 4 were refused and 3 lead pictures were chosen by hand.
 `schema/picture-links.json` refuses 79 links and, for 6 records, a whole category. The causes, the most frequent first:
 
 - the photographer filed the picture under the place of the walk, not under the thing in it: the category "Fustat" holds

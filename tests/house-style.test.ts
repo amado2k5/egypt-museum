@@ -1,7 +1,7 @@
 // The house style of labels and descriptions (tools/ingest/lib/house-style.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { capital, eras, houseStyle, linkWords } from '../tools/ingest/lib/house-style.ts';
+import { capital, eras, opening, houseStyle, linkWords } from '../tools/ingest/lib/house-style.ts';
 
 test('the eras are BCE and CE, after the year', () => {
   for (const [from, to] of [
@@ -33,4 +33,23 @@ test('the mark of a link gives its words, and the title of a book stays as it is
   const book = { id: 'source/x', label: 'Egypt, 332 BC to AD 642', desc: 'A history.' };
   houseStyle(book);
   assert.equal(book.label, 'Egypt, 332 BC to AD 642');
+});
+
+test('eras with points are written as the others', () => {
+  assert.equal(eras('1 Tetradrachm, Egypt, 305-283 B.C.E'), '1 Tetradrachm, Egypt, 305-283 BCE');
+  assert.equal(eras('Marriage Document, July 3, 449 B.C.E. Papyrus, ink'), 'Marriage Document, July 3, 449 BCE. Papyrus, ink');
+  assert.equal(eras('June 12, 427 B.C.E. (date written). Papyrus'), 'June 12, 427 BCE (date written). Papyrus');
+  assert.equal(eras('Statuette, 2nd century B.C., 200–101 BCE, found in Egypt.'), 'Statuette, 2nd century BCE, 200–101 BCE, found in Egypt.');
+  assert.equal(eras('Dynasty 19 1295–1186 B.C.'), 'Dynasty 19 1295–1186 BCE.');
+  assert.equal(eras('Egyptian Surgical Instruments: B.C. 146'), 'Egyptian Surgical Instruments: 146 BCE');
+  assert.equal(eras('7th-1st Century BC (Late Period)'), '7th-1st Century BCE (Late Period)');
+  assert.equal(eras('Shabti, 664–343 B.C'), 'Shabti, 664–343 BCE');
+  assert.equal(eras('A coin of A.D. 300'), 'A coin of 300 CE');
+  assert.equal(eras('A house in Vancouver, B.C.'), 'A house in Vancouver, B.C.');
+});
+
+test('a description starts with words, and not with a code', () => {
+  assert.equal(opening('= Q12211846 — archaeological site in Egypt'), 'Archaeological site in Egypt');
+  assert.equal(opening('C. 1246–c. 1316, nagid of Egyptian Jewry'), 'c. 1246–c. 1316, nagid of Egyptian Jewry');
+  assert.equal(opening('C.8'), 'C.8');
 });

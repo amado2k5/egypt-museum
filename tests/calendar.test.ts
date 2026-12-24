@@ -370,7 +370,14 @@ test('the rulers stand under each chapter in which they have a year of rule, wit
 
 test('the list for "Surprise me" holds the records of the first importance that have a picture, in a fixed order', () => {
   const list = [item('object', { id: 'object/b', imp: 1 }), item('object', { id: 'object/a', imp: 1 }), item('object', { id: 'object/c', imp: 2 }), item('object', { id: 'object/d', imp: 1 })];
-  assert.deepEqual(surpriseList(list, (r) => r.id !== 'object/d').map((r) => r.id), ['object/a', 'object/b']);
+  assert.deepEqual(surpriseList(list, (r) => (r.id !== 'object/d' ? 1 : 0)).map((r) => r.id), ['object/a', 'object/b']);
+});
+
+// The pictures of Commons took the list from 123 to 586 cards, and the page to 233,617 bytes; a page has at most 200,000.
+test('a long list for "Surprise me" is cut: the classes take turns, and the record with the most pictures comes first', () => {
+  const pictures: Record<string, number> = { 'place/a': 1, 'place/b': 9, 'place/c': 4, 'work/z': 1, 'event/y': 2 };
+  const list = Object.keys(pictures).map((id) => item(id.split('/')[0]!, { id, imp: 1 }));
+  assert.deepEqual(surpriseList(list, (r) => pictures[r.id]!, 4).map((r) => r.id), ['event/y', 'place/b', 'place/c', 'work/z']);
 });
 
 test('schema/rulers.json names records that exist, and each office has the label that the file expects', () => {

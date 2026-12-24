@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.240","hash":"5010e0257182ce05","status":"verified","terms":["Intef","Thebes"],"hint":["nomarchs, the Intefs and Mentuhoteps"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n239"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.240","hash":"9e9b7dfd79e5ad0f","status":"verified","terms":["Intef","Door"],"missing":["Prince","Wahankh"],"hint":["keeper of the Door of the South"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n239"},
+{"s":"source/met-open-access","loc":"544273","hash":"b458969fe4abcc41","status":"unverifiable-by-index"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.343","hash":"9e9b7dfd79e5ad0f","status":"verified","terms":["Prince","Intef","Wahankh"],"missing":["Door"],"hint":["WAHENKH INTEF"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n342"},
+{"s":"source/wikidata","loc":"Q310881","hash":"b3642034bf72a4ea","status":"unverifiable-by-index"}
+]}

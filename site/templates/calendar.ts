@@ -6,7 +6,7 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { DateV } from '../../tools/ingest/lib/types.ts';
 import {
   allDays, calendarOf, centuriesOf, centuryUrl, centuryYears, chaptersIn, dayKey, dayName, dayNeighbours, dayUrl, DAYS_IN,
-  isExact, knowsCentury, MONTHS, reignsIn, reignsOf, reignWords, reignYears, ruleYears, rulersByChapter, surpriseList, whenWords,
+  isExact, knowsCentury, MONTHS, reignsIn, reignsOf, reignWords, reignYears, ruleYears, rulersByChapter, SURPRISES, surpriseList, whenWords,
   yearsWords, yearUrl, CALENDAR_CLASSES, SPAN_CLASSES, type Calendar, type DayEntry, type Reign, type RulerRules,
 } from '../lib/calendar.ts';
 import { centuryName, centuryOf, hijriYears, year } from '../lib/dates.ts';
@@ -15,7 +15,7 @@ import type { Out } from '../lib/out.ts';
 import { byImportance, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { rulerRules } from '../lib/succession.ts';
-import { cards, countHead, crumbs, kindLabel, pager, PER_PAGE, thumb } from './parts.ts';
+import { cards, countHead, crumbs, kindLabel, pager, PER_PAGE, picturesOf, thumb } from './parts.ts';
 import { chapterYears, page } from './shell.ts';
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -359,12 +359,12 @@ ${sections}${lost}</div>`;
 }
 
 function surprisePage(store: Store, out: Out): { pages: number; count: number } {
-  const usable = (r: R) => thumb(store, r) !== '' && store.schema.classes[r.cls]?.page === true;
-  const list = surpriseList(store.byId.values(), usable);
+  const pictures = (r: R) => (store.schema.classes[r.cls]?.page === true && thumb(store, r) !== '' ? picturesOf(r).length : 0);
+  const list = surpriseList(store.byId.values(), pictures);
   const url = '/surprise/';
   const body = h`<div class="list-page cal">${crumbs([])}
 <header class="list-head"><h1>${t('cal.surprise.title')}</h1><p class="list-count">${t('cal.surprise.count', num(list.length))}</p>
-<p class="lede">${t('cal.surprise.lede')}</p></header>
+<p class="lede">${t('cal.surprise.lede', num(SURPRISES))}</p></header>
 ${list.length ? h`<div data-surprise>${cards(store, list.slice().sort(byTime), { pic: true })}</div>` : h`<p>${t('cal.surprise.none')}</p>`}</div>`;
   out.page(url, page(store, { url, title: t('cal.surprise.title'), desc: t('cal.surprise.desc'), layout: 'p-list', scripts: ['/assets/surprise.js'] }, body));
   return { pages: 1, count: list.length };

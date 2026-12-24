@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.46","hash":"2abff8ec5fa41bd9","status":"verified","terms":["Perdiccas","Alexander"],"missing":["Nile"],"hint":["act as supreme regent of the empire"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n45"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.47","hash":"e14398d3c90ed99d","status":"verified","terms":["Ptolemy","Alexander","Syria"],"hint":["Ptolemy forestalled him","took control"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n46"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.51","hash":"28ec269700aafe5f","status":"verified","terms":["Ptolemy"],"hint":["safer to be ruler of Egypt"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n50"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.51","hash":"2abff8ec5fa41bd9","status":"verified","terms":["Perdiccas","Alexander","Nile"],"hint":["failed to get across the eastern branch of the Nile"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n50"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.202","hash":"2dcb20b68670796d","status":"verified","hint":["sudden rise of the Nile"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n201"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.202","hash":"7dea95fb03856455","status":"verified","missing":["2,000"],"hint":["eaten by crocodiles"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n201"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.202","hash":"ea0e60b5eda91b97","status":"verified","hint":["went to his tent and murdered him"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n201"}
+]}

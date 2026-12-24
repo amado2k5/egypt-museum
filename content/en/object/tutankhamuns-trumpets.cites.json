@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.248","hash":"8da179042eb3b924","status":"verified","terms":["Luxor","Amun","Tutankhamun"],"hint":["Colonnade of Horemheb in the Temple of Luxor"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n247"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.249","hash":"8da179042eb3b924","status":"verified","terms":["Amun","Tutankhamun"],"missing":["Luxor"],"hint":["blows a trumpet","soldiers are seen dancing"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n248"},
+{"s":"source/wikidata","loc":"Q2539852","hash":"1e2814018e4eebd3","status":"unverifiable-by-index"},
+{"s":"source/wilkinson-manners-and-customs-of-the-ancient-egyptians-1842","loc":"p.322","hash":"fd11304962f398f9","status":"verified","missing":["Seth"],"hint":["resembling the braying of an ass","Typhonian"],"offset":0,"leaf":"https://archive.org/details/mannersandcusto11wilkgoog/page/n321"},
+{"s":"source/wilkinson-manners-and-customs-of-the-ancient-egyptians-1878","loc":"v.1 p.512","hash":"03cc5e305a693681","status":"verified","hint":["used to marshal the troops, summon them to the charge","held with both hands"],"offset":0,"leaf":"https://archive.org/details/mannerscustomsof01wilk_0/page/n511"}
+]}
