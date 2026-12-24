@@ -54,7 +54,7 @@ export function thumb(store: Store, r: R, width = 400): Raw | '' {
 
 /**
  * The facts that hold the number that a museum gives to one object. The "accession lot" of the Smithsonian is not
- * among them: it is the number of a gift or a purchase, and hundreds of objects share it.
+ * among them: it is the number of a gift or a purchase, and many objects share it (up to 126).
  */
 const NUMBER_FACTS = ['accession number', 'inventory number', 'USNM number', 'ID number'];
 
