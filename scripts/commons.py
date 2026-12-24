@@ -11,7 +11,7 @@ images/commons/<set>/<pageid>.<ext> (the original if 30 MB or less, else a 3000 
 (title, URL, licence, author, credit, description). Resumable through the manifest.
 
 The list of --titles is a JSON list of file titles, or of objects with a "title" (tools/ingest/lead-titles.ts writes
-it: the image statements of Wikidata for records that have no picture). This mode asks the API only, one request
+it: the image statements of Wikidata for records that have no picture), or schema/pictures-waiting.json. This mode asks the API only, one request
 a second, and it never retries: an error of the API, a refusal or a failed download other than "404 not found"
 stops the run, and the next run goes on where this one stopped. The sidecar also keeps the titles that were asked
 for ("asked"), because Commons answers for a renamed file under its new title. After a refusal (HTTP 429) wait an hour
@@ -98,7 +98,9 @@ LEADS = "wikidata-leads"
 
 def run_titles(path, offset, limit, name=LEADS):
     """The files of a list of titles, into one set. Stops at the first error; see the head of the file."""
-    titles = [x["title"] if isinstance(x, dict) else x for x in json.load(open(path, encoding="utf8"))]
+    asked_for = json.load(open(path, encoding="utf8"))
+    if isinstance(asked_for, dict): asked_for = asked_for["chosen"]  # schema/pictures-waiting.json
+    titles = [x["title"] if isinstance(x, dict) else x for x in asked_for]
     part = titles[offset:offset + limit] if limit else titles[offset:]
     done = load_manifest()
     n = {"set": name, "asked": len(part), "saved": 0, "kept": 0, "skipped_licence": 0, "not_a_picture": 0,

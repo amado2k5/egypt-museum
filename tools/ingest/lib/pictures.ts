@@ -173,16 +173,48 @@ export const readWithout = (file = join(ROOT, REFUSED_FILE)): Without[] => readL
 
 /**
  * Every record of the first rank (schema/first-rank.json) has a picture, or an entry under "none" that says why it has
- * none, or is a person who is never shown; and an entry under "none" goes when its record gets a picture.
+ * none, or is a person who is never shown, or waits: its picture is chosen but not fetched yet (schema/pictures-waiting.json).
+ * An entry under "none" goes when its record gets a picture.
  */
-export function firstRankProblems(first: Iterable<string>, hasPicture: (id: string) => boolean, neverShownId: (id: string) => boolean, none: Without[]): string[] {
+export function firstRankProblems(first: Iterable<string>, hasPicture: (id: string) => boolean, neverShownId: (id: string) => boolean, none: Without[], waiting: ReadonlySet<string> = new Set()): string[] {
   const out: string[] = [];
   const named = new Set(none.map((e) => e.id));
   for (const id of first) {
     if (hasPicture(id)) { if (named.has(id)) out.push(`${id} has a picture and an entry under "none"`); continue; }
-    if (!named.has(id) && !neverShownId(id)) out.push(`${id} is of the first rank and has no picture; give it one under "add", or say under "none" why there is no free picture`);
+    if (!named.has(id) && !neverShownId(id) && !waiting.has(id)) out.push(`${id} is of the first rank and has no picture; give it one under "add", say under "none" why there is no free picture, or put the chosen file into ${WAITING_FILE}`);
   }
   return out;
+}
+
+/**
+ * The pictures that a later harvest fetches: `chosen` were looked at and chosen, `look` are files that nobody has looked at
+ * yet. The file is empty when nothing waits. `node tools/ingest/pictures-waiting.ts` moves an entry when its file is there.
+ */
+export type Waiting = { id: string; img: string; title: string; why: string; lang?: string; caption?: string; us?: string };
+export type WaitingFile = { about: string; stopped: string; chosen: Waiting[]; look: { id: string; titles: string[] }[] };
+export const WAITING_FILE = join('schema', 'pictures-waiting.json');
+export function waitingProblems(v: unknown): string[] {
+  const out: string[] = [];
+  const { chosen, look } = (v ?? {}) as Partial<WaitingFile>;
+  if (!Array.isArray(chosen) || !Array.isArray(look)) return ['"chosen" and "look" must be lists'];
+  const seen = new Set<string>();
+  for (const e of chosen) {
+    if (!LINK_CLASSES.includes(classOf(String(e?.id)))) { out.push(`"${String(e?.id)}" is not a record that gets pictures from the linker`); continue; }
+    if (!/^media\/commons-\d+$/.test(e.img ?? '')) out.push(`${e.id}: "${String(e.img)}" is not the id of a Commons picture`);
+    if (!e.title?.startsWith('File:')) out.push(`${e.id}: "title" must be the title of a file on Commons`);
+    if (!e.why?.trim()) out.push(`${e.id}: the picture has no reason`);
+    if (!e.lang !== !e.caption) out.push(`${e.id}: a caption needs the language of the title that it replaces`);
+    if (seen.has(e.img)) out.push(`${e.img} waits twice`);
+    seen.add(e.img);
+  }
+  for (const e of look) if (!LINK_CLASSES.includes(classOf(String(e?.id))) || !e.titles?.length || e.titles.some((t) => !t.startsWith('File:'))) out.push(`"${String(e?.id)}": an entry under "look" names a record and the titles of files`);
+  return out;
+}
+export function readWaiting(file = join(ROOT, WAITING_FILE)): WaitingFile {
+  const v = JSON.parse(readFileSync(file, 'utf8')) as WaitingFile;
+  const problems = waitingProblems(v);
+  if (problems.length) throw new Error(`${WAITING_FILE}:\n  ${problems.join('\n  ')}`);
+  return v;
 }
 
 /** Reads the chosen lead pictures. */
@@ -314,30 +346,57 @@ type Row = { p: Picture; by: Rule };
 type Found = { t: Target; rows: Row[]; byHand: boolean; most: number; says?: boolean };
 
 /**
- * One picture leads one page only. The records choose one after the other: first those whose lead picture a person
- * gave or chose, then those that have one picture only, then the more important ones. Each takes the first of its pictures that leads no
- * other page: a view before a map, and never human remains. A record whose pictures all lead other pages gets none. The result
- * stands in the order of the ids and does not depend on the order of the input.
+ * One picture leads one page only. A lead picture that a person gave or chose stays where it is. Then the records choose one after the
+ * other, the most important first; each takes the first of its pictures that leads no other page. When all of them lead other pages, a
+ * record that has one more picture moves on to its next one. So a page loses its lead picture only when no such step helps, and then
+ * it is the less important page. Only views take part; a record that is still without one may lead with a map that is free. Human
+ * remains never lead. The result stands in the order of the ids and does not depend on the order of the input.
  */
 function oneLeadEach(found: Found[], bump: (k: string) => void, left: { id: string; why: string }[]): Found[] {
-  const taken = new Map<string, string>();
-  const order = (f: Found) => [f.byHand ? 0 : 1, f.rows.length === 1 ? 0 : 1, f.t.imp ?? 3, f.rows.length, RULES.indexOf(f.rows[0].by)];
+  const order = (f: Found) => [f.byHand ? 0 : 1, f.t.imp ?? 3, f.rows.length, RULES.indexOf(f.rows[0].by)];
   const queue = found.map((f) => ({ f, o: order(f) })).sort((a, b) => {
     for (let i = 0; i < a.o.length; i++) if (a.o[i] !== b.o[i]) return a.o[i] - b.o[i];
     return a.f.t.id < b.f.t.id ? -1 : 1;
   }).map((x) => x.f);
+  const holder = new Map<string, Found>();
+  const lead = new Map<Found, Row>();
+  const fixed = new Set<Found>();
+  const take = (f: Found, row: Row) => {
+    const before = lead.get(f);
+    if (before && holder.get(before.p.id) === f) holder.delete(before.p.id);
+    holder.set(row.p.id, f);
+    lead.set(f, row);
+  };
+  const views = new Map(found.map((f) => [f, f.rows.filter((x) => !isRemains(x.p) && !isMap(x.p))]));
+  /** Finds a view for the record. A record that leads with one of its views moves on to another, if it can. */
+  const settle = (f: Found, asked: Set<string>): boolean => {
+    const mine = views.get(f)!;
+    const free = mine.find((x) => !holder.has(x.p.id));
+    if (free) { take(f, free); return true; }
+    for (const row of mine) {
+      if (asked.has(row.p.id)) continue;
+      asked.add(row.p.id);
+      const other = holder.get(row.p.id)!;
+      if (other !== f && !fixed.has(other) && settle(other, asked)) { take(f, row); return true; }
+    }
+    return false;
+  };
+  for (const f of queue) if (f.byHand && !isRemains(f.rows[0].p) && !holder.has(f.rows[0].p.id)) { take(f, f.rows[0]); fixed.add(f); }
+  for (const f of queue) if (!lead.has(f)) settle(f, new Set());
+  for (const f of queue) {
+    const map = lead.has(f) ? undefined : f.rows.find((x) => !isRemains(x.p) && !holder.has(x.p.id));
+    if (map) take(f, map);
+  }
   const out: Found[] = [];
   for (const f of queue) {
-    const free = f.rows.filter((x) => !isRemains(x.p) && !taken.has(x.p.id));
-    const lead = f.byHand && free[0] === f.rows[0] ? free[0] : free.find((x) => !isMap(x.p)) ?? free[0];
-    if (!lead) {
+    const row = lead.get(f);
+    if (!row) {
       bump('record whose every picture leads the page of another record: no picture');
-      left.push({ id: f.t.id, why: `the picture ${f.rows[0].p.id} already leads the page of ${taken.get(f.rows[0].p.id)}, and there is no other` });
+      left.push({ id: f.t.id, why: `the picture ${f.rows[0].p.id} already leads the page of ${holder.get(f.rows[0].p.id)?.t.id}, and there is no other` });
       continue;
     }
-    if (lead !== f.rows[0]) bump('record whose first picture leads the page of another record: its next picture leads');
-    taken.set(lead.p.id, f.t.id);
-    out.push({ ...f, rows: [lead, ...f.rows.filter((x) => x !== lead)] });
+    if (row !== f.rows[0]) bump('record whose first picture leads the page of another record: its next picture leads');
+    out.push({ ...f, rows: [row, ...f.rows.filter((x) => x !== row)] });
   }
   return out.sort((a, b) => (a.t.id < b.t.id ? -1 : 1));
 }

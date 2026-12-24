@@ -25,6 +25,7 @@ import { writeShards } from './lib/jsonl.ts';
 import { harvestMonth, manifestFor } from './lib/manifest.ts';
 import { MediaReview } from './lib/media-review.ts';
 import { DATA, RAW, ROOT, WORK } from './lib/paths.ts';
+import { readAdded } from './lib/pictures.ts';
 import { loadJsonFolder } from './lib/rawcache.ts';
 import type { Rec } from './lib/types.ts';
 
@@ -77,6 +78,9 @@ function main(): void {
   const review = MediaReview.load();
   const us = new Map(readChecked<UsGrounds>(['schema', 'commons-us-grounds.json'], usGroundProblems).grounds.map((g) => [g.id, g.why]));
   const usMet = new Set<string>();
+  // A picture that was chosen by hand may lie in a set that waits: it enters alone, as a picture of the set "hand-picked".
+  const chosen = new Set(readAdded().map((e) => e.img));
+  const waits = (path: string) => WAITING.some((w) => path.startsWith(`images/commons/${w}/`));
   const recs: Rec[] = [];
   const stats: Record<string, number> = {};
   const bump = (k: string) => { stats[k] = (stats[k] ?? 0) + 1; };
@@ -95,13 +99,22 @@ function main(): void {
     // The sidecars are read once and kept in a work file: the harvest drive is slow with many small files.
     const loaded = loadJsonFolder<Sidecar>(`commons-${set}`, dir, (raw) => raw as Sidecar);
     for (const f of loaded.unreadable) { bump('the sidecar is not JSON'); console.log(`  not JSON: ${set}/${f}`); }
-    for (const { file: f, data: s } of loaded.items) {
+    const items = [...loaded.items];
+    if (set === HAND) {
+      const have = new Set(items.map((x) => x.file));
+      for (const img of chosen) {
+        const f = `${img.slice('media/commons-'.length)}.json`;
+        const from = img.startsWith('media/commons-') && !have.has(f) ? WAITING.map((w) => join(root, w, f)).find((x) => existsSync(x)) : undefined;
+        if (from) items.push({ file: f, data: JSON.parse(readFileSync(from, 'utf8')) as Sidecar });
+      }
+    }
+    for (const { file: f, data: s } of items) {
       if (!/^\d+\.json$/.test(f)) continue;
       const pageid = f.slice(0, -5);
       const p = pictures.get(`commons/${pageid}`);
       // A file is kept by the first set that holds it; the probe index says which path that is.
       if (!p) { bump('no usable picture (not a raster file, too small, unreadable, or failed)'); continue; }
-      if (!p.path.startsWith(`images/commons/${set}/`)) { bump('kept by another set'); continue; }
+      if (!p.path.startsWith(`images/commons/${set}/`) && !(set === HAND && waits(p.path) && chosen.has(`media/commons-${pageid}`))) { bump('kept by another set'); continue; }
       const side: Sidecar = { ...s, pageid, set };
       const id = `media/commons-${pageid}`;
       const drop = review.dropped(id);

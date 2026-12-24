@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { addedProblems, commonsName, firstRankProblems, linkLine, leadProblems, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readAdded, readLeads, readLinks, readRefused, readWithout, refusedProblems, staleEntries, withoutProblems, type Added, type Lead, type LinkLine, type Picture, type Plate, type Refused, type Target } from '../tools/ingest/lib/pictures.ts';
+import { addedProblems, commonsName, firstRankProblems, linkLine, leadProblems, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readAdded, readLeads, readLinks, readRefused, readWaiting, readWithout, refusedProblems, staleEntries, waitingProblems, withoutProblems, type Added, type Lead, type LinkLine, type Picture, type Plate, type Refused, type Target } from '../tools/ingest/lib/pictures.ts';
 import { applyPictureLinks } from '../site/lib/store.ts';
 
 const pic = (n: number, x: Partial<Picture> = {}): Picture => ({ id: `media/commons-${n}`, titles: [`File:Picture ${n}.jpg`], categories: [], flags: [], pixels: 1000, ...x });
@@ -406,6 +406,20 @@ test('one picture leads one page only; the others go on to their next picture, o
   assert.deepEqual(linkPictures(pictures, targets).links.map((l) => [l.id, l.img[0]]).filter((l) => l[1] === 'media/commons-1'), [['monument/kv12', 'media/commons-1']]);
 });
 
+test('the more important page keeps the shared picture, and a page with several moves on for a page with one', () => {
+  const pictures = [pic(1, { categories: ['Siwa', 'Shali'], pixels: 900 }), pic(2, { categories: ['Siwa', 'Dunes'], pixels: 800 }), pic(3, { categories: ['Cairo', 'Gate'], pixels: 900 }), pic(4, { categories: ['Cairo'], pixels: 100 })];
+  const targets = [
+    // Both pictures of the oasis are the only ones of another page. The oasis and the dunes are important, the old town is less so.
+    target('place/siwa', { commonscat: 'Siwa', imp: 1 }), target('place/shali', { commonscat: 'Shali', imp: 2 }), target('place/dunes', { commonscat: 'Dunes', imp: 1 }),
+    // The city has a second picture, so the gate keeps its only one, though the city is more important.
+    target('place/cairo', { commonscat: 'Cairo', imp: 1 }), target('monument/gate', { commonscat: 'Gate', imp: 3 }),
+  ];
+  const { links, left } = linkPictures(pictures, targets);
+  assert.deepEqual(links.map((l) => [l.id, l.img[0]]), [
+    ['monument/gate', 'media/commons-3'], ['place/cairo', 'media/commons-4'], ['place/dunes', 'media/commons-2'], ['place/siwa', 'media/commons-1']]);
+  assert.deepEqual(left.map((x) => x.id), ['place/shali']);
+});
+
 test('a person can give a record a picture that no rule gives, from any source, but none that may not be shown', () => {
   const pictures = [pic(1, { titles: ['File:Statue.jpg'], pixels: 9000 }), pic(2), pic(3, { flags: ['prophet-depiction'] }), pic(4, { titles: ['File:Miniature.jpg'] })];
   const coin: Picture = { id: 'media/met-1', titles: [], categories: [], flags: [], pixels: 10 };
@@ -439,4 +453,25 @@ test('a record of the first rank has a picture, or a reason why it has none', ()
   const got = firstRankProblems(['person/a', 'person/b', 'person/c', 'person/d', 'person/e'], (id) => id === 'person/a' || id === 'person/e', (id) => id === 'person/b',
     [{ id: 'person/c', why: 'no free picture' }, { id: 'person/e', why: 'no free picture' }]);
   assert.deepEqual(got.map((x) => x.slice(0, 40)), ['person/d is of the first rank and has no', 'person/e has a picture and an entry unde']);
+  // A picture that is chosen and not fetched yet counts as a reason too.
+  assert.deepEqual(firstRankProblems(['person/d'], () => false, () => false, [], new Set(['person/d'])), []);
+});
+
+test('the list of the pictures that wait for the harvest is in order', () => {
+  const { chosen, look } = readWaiting();
+  const with_ = new Set([...readAdded().map((e) => `${e.id} ${e.img}`)]);
+  assert.deepEqual(chosen.filter((e) => with_.has(`${e.id} ${e.img}`)), [], 'a picture that is given waits no more');
+  const none = new Set(readWithout().map((e) => e.id));
+  assert.deepEqual(chosen.filter((e) => none.has(e.id)), [], 'a record under "none" has no picture that waits');
+  assert.ok(look.every((e) => e.titles.length > 0));
+  const good = { id: 'person/a', img: 'media/commons-1', title: 'File:A.jpg', why: 'a photograph' };
+  const say = (e: object) => waitingProblems({ chosen: [e], look: [] });
+  assert.deepEqual(say(good), []);
+  assert.equal(say({ ...good, why: ' ' }).length, 1);
+  assert.equal(say({ ...good, title: 'A.jpg' }).length, 1);
+  assert.equal(say({ ...good, caption: 'A in 1920' }).length, 1, 'a caption without the language of the title');
+  assert.equal(say({ ...good, id: 'object/a' }).length, 1);
+  assert.equal(waitingProblems({ chosen: [good, good], look: [] }).length, 1);
+  assert.equal(waitingProblems({ chosen: [], look: [{ id: 'place/a', titles: [] }] }).length, 1);
+  assert.equal(waitingProblems({}).length, 1);
 });

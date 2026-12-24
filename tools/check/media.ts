@@ -5,7 +5,7 @@
 // The list of the pictures that a person looked at (schema/media-review/) is held by the check `reviewed`.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { firstRankProblems, LINK_CLASSES, linkProblems, readAdded, readLeads, readLinks, readRefused, readWithout, staleEntries, REFUSED_FILE, type Added, type Refused } from '../ingest/lib/pictures.ts';
+import { firstRankProblems, LINK_CLASSES, linkProblems, readAdded, readLeads, readLinks, readRefused, readWaiting, readWithout, staleEntries, REFUSED_FILE, type Added, type Refused } from '../ingest/lib/pictures.ts';
 import { FIRST } from '../ingest/lib/rank.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { familyOfKey, familyOfPack, type Family } from '../media/lib/pack-family.ts';
@@ -185,11 +185,12 @@ export const licences: Check = {
       refused = readRefused();
       added = readAdded();
       const none = readWithout();
-      ofRefused.push(...staleEntries([...readLeads(), ...refused, ...added, ...none], (id) => linkable.has(id)));
+      ofRefused.push(...staleEntries([...readLeads(), ...refused, ...added, ...none, ...readWaiting().chosen, ...readWaiting().look], (id) => linkable.has(id)));
       const withPicture = new Set(links.map((l) => l.id));
       // Every person, event and monument of the first rank has a picture, or a reason why there is none.
+      const waiting = new Set(readWaiting().chosen.map((e) => e.id));
       const first = [...FIRST.values()].flatMap((ids) => [...ids]).filter((id) => linkable.has(id));
-      ofRefused.push(...firstRankProblems(first, (id) => withPicture.has(id), (id) => linkable.get(id)!.includes('no-depiction'), none).map((message) => ({ file: REFUSED_FILE, message })));
+      ofRefused.push(...firstRankProblems(first, (id) => withPicture.has(id), (id) => linkable.get(id)!.includes('no-depiction'), none, waiting).map((message) => ({ file: REFUSED_FILE, message })));
     } catch (e) { ofRefused.push({ file: REFUSED_FILE, message: (e as Error).message }); }
     const ofLinks: Problem[] = [...ofRefused, ...linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id), refused, added)];
     for (const l of links) pictures.push({ file: l.file, line: l.line, id: l.id, img: l.img, flags: linkable.get(l.id) ?? [] });
