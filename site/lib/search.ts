@@ -106,6 +106,18 @@ export function hintOf(store: Store, r: R): string {
 }
 
 /**
+ * The governorates, for a query such as "Tala, Monufia": the label of each, then the keys of its names. Only the names
+ * that say "governorate" count: other names of a governorate are often those of its town, or of more than it.
+ */
+export function provincesOf(places: Pick<R, 'kind' | 'label' | 'names'>[]): [string, ...string[]][] {
+  const own = /\s*\bGovernorate\b\s*(?:of\s+)?|^محافظ[ةه]\s+/giu;
+  return places.filter((r) => r.kind === 'governorate').map((r) => {
+    const names = [r.label, ...(r.names ?? []).map((n) => n.t)].filter((t) => t.search(own) >= 0).map((t) => cut(t.replace(own, '')).k);
+    return [r.label, ...new Set(names.filter((k) => k.length > 2 || /[^a-z]/.test(k)))];
+  });
+}
+
+/**
  * The names of a record that a visitor may type: the label, every name, the list's own Arabic spelling, for an
  * object the number that its museum gave to it, and for a village the lost places on its land.
  */
@@ -279,7 +291,7 @@ export function emitSearch(store: Store, out: Out, groups: Map<string, NameGroup
   const b = shards(loose, 3, 0);
   write('idx', a);
   write('sk', b);
-  out.write('search/index.json', JSON.stringify({ v: 1, records, names, split: a.split, common: a.common, sk: b.split, skCommon: b.common }) + '\n');
+  out.write('search/index.json', JSON.stringify({ v: 1, records, names, split: a.split, common: a.common, sk: b.split, skCommon: b.common, provinces: provincesOf(store.byClass.get('place') ?? []) }) + '\n');
   // The self-check of the index: every key leads to the file that holds it.
   const splitA = new Set(a.split);
   const held = new Map<string, Set<Entry>>();

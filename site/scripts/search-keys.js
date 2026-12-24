@@ -110,14 +110,17 @@ export function skeleton(word) {
   return s.replace(/(.)\1+/g, '$1');
 }
 
-/** The skeleton keys of a name: one for each word with a skeleton of three letters or more. */
+/** The skeletons of a cut name that are long enough to look up. A name of short words only ("Mit Abu El Kom") has one: that of its words as one. */
+function longSkeletons(c) {
+  const out = c.kept.map(skeleton).filter((s) => s.length >= 3);
+  // The number of an object has no other way to be written.
+  if (out.length || c.kept.length < 2 || /[^a-z]/.test(c.k)) return out;
+  return [skeleton(c.k)].filter((s) => s.length >= 3);
+}
+
+/** The skeleton keys of a name: one for each word with a skeleton of three letters or more, or one for the whole name. */
 export function skeletonsOf(name) {
-  const out = new Set();
-  for (const w of cut(name).kept) {
-    const s = skeleton(w);
-    if (s.length >= 3) out.add(s);
-  }
-  return [...out];
+  return [...new Set(longSkeletons(cut(name)))];
 }
 
 /**
@@ -173,11 +176,17 @@ export function score(name, query) {
   return begins === 2 ? 60 : begins === 1 ? 50 : 0;
 }
 
-/** The same for skeletons: every word of the query has the skeleton of a word of the name. 30 or 0. */
+/**
+ * The same for skeletons: every word of the query has the skeleton of a word of the name. 30, 20 or 0.
+ * A short word ("Meet", "Kom") says little, so one word of three letters or more must carry the query: "Meet Ghamr" is
+ * another way to write "Mit Ghamr", and "Meet" alone is not looked up. Two names of short words only are compared as one word:
+ * 30 with as many words, 20 with more or fewer.
+ */
 export function scoreLoose(name, query) {
   const have = name.kept.map(skeleton).filter(Boolean);
   const want = query.kept.map(skeleton);
-  if (!want.length || want.some((s) => s.length < 3)) return 0;
+  if (!want.length || want.includes('')) return 0;
+  if (want.every((s) => s.length < 3)) return longSkeletons(query)[0] !== undefined && skeleton(name.k) === skeleton(query.k) ? (name.kept.length === query.kept.length ? 30 : 20) : 0;
   return want.every((s) => have.includes(s)) ? 30 : 0;
 }
 
@@ -204,7 +213,7 @@ function prep(file, wordsOf) {
 }
 
 const strictWords = (c) => new Set(c.tail ? [...c.kept, c.sq, c.tail] : [...c.kept, c.sq]);
-const looseWords = (c) => new Set(c.kept.map(skeleton).filter(Boolean));
+const looseWords = (c) => new Set(longSkeletons(c));
 
 /**
  * The names of one index file that answer the query: the best name for each record. Only names with a word
@@ -275,12 +284,30 @@ export function untitled(q) {
 /** The same for the title of a person only. */
 const unnamed = (q) => (KINDS.has(cut(/^\s*(?:(?:the|al|el)\s+)?(\S*)/iu.exec(String(q))[1]).k) ? '' : untitled(q));
 
+const AROUND = plainSet('governorate province in at near محافظة بمحافظة في');
+
+/**
+ * A query with the name of a governorate at its end: "Tala, Monufia" gives the governorate and "tala". Many villages have one
+ * name, and people say which one they mean in this way. `provinces` is the list of the index: the label of each, then its keys.
+ */
+export function inProvince(q, provinces) {
+  const all = norm(q).split(' ').filter((w) => w && !AROUND.has(w));
+  for (let n = Math.min(3, all.length - 1); n > 0; n--) {
+    const { k } = cut(all.slice(-n).join(' '));
+    const sk = skeleton(k);
+    const rest = all.slice(0, -n).join(' ');
+    const at = provinces?.find(([, ...keys]) => keys.includes(k) || (sk.length >= 3 && keys.some((x) => skeleton(x) === sk)));
+    if (at && long(cut(rest).sq)) return { rest, label: at[0] };
+  }
+  return null;
+}
+
 /**
  * Looks a query up. `index` is /search/index.json; `load(url)` gives the JSON of an index file, or null.
  * Returns the records that have a name for the query (`hits`), records with a name that is written in a
  * similar way (`loose`; not looked for with `opts.loose` false), and `more` when a file held only its
  * best-known names. When no record has the name, and it begins with a title ("الملك فاروق"), the rest is looked up,
- * and `as` says what was asked in its place.
+ * and `as` says what was asked in its place. The same for a name with its governorate ("Tala, Monufia"): `province` is its label.
  */
 export async function lookup(q, index, load, opts = {}) {
   const query = cutOf(q);
@@ -307,10 +334,23 @@ export async function lookup(q, index, load, opts = {}) {
       return { hits: [top, ...others], loose: [], more };
     }
   }
+  // "Kom Ombo Aswan" is in the title of one photograph. The town itself has the name without the governorate: it comes first.
+  const placed = [...hits.keys()].some((url) => /^\/(?:place|monument)\//.test(url));
+  const at = placed || opts.titles === false ? null : inProvince(q, index.provinces);
+  if (at && hits.size) {
+    const top = (await lookup(at.rest, index, load, { titles: false, loose: false })).hits.filter((h) => h.points === 100 && h.hint.includes(at.label));
+    for (const h of top) hits.delete(h.url);
+    if (top.length) return { hits: [...top, ...[...hits.values()].sort(order)], loose: [], more };
+  } else if (at) {
+    const found = await lookup(at.rest, index, load, opts);
+    const here = (list) => list.filter((h) => h.hint.includes(at.label));
+    const [there, near] = [here(found.hits), here(found.loose)];
+    if (there.length || near.length) return { ...found, hits: there, loose: near, as: found.as ?? at.rest, province: at.label };
+  }
   const loose = new Map();
   if (hits.size < LOOSE_BELOW && opts.loose !== false) {
     const skCommon = new Set(index.skCommon);
-    const sks = query.kept.map(skeleton).filter((x) => x.length >= 3).sort((a, b) => Number(skCommon.has(a)) - Number(skCommon.has(b)) || b.length - a.length);
+    const sks = longSkeletons(query).sort((a, b) => Number(skCommon.has(a)) - Number(skCommon.has(b)) || b.length - a.length);
     if (sks.length) {
       collect(await load(skUrl(sks[0], new Set(index.sk))), sks[0], true, looseWords, query, scoreLoose, loose);
       for (const url of hits.keys()) loose.delete(url);
@@ -372,7 +412,7 @@ export async function answer(q, index, load, file) {
   const own = guided(q, file);
   const rest = names.as ?? untitled(q);
   const more = rest ? guided(rest, file) : own;
-  const first = own.first.length ? own.first : names.as ? more.first : [];
+  const first = own.first.length ? own.first : names.as && !names.province ? more.first : [];
   const have = new Set(first.map((f) => f[0]));
   const hits = [...first.map(([url, label, hint]) => ({ url, label, name: label, hint })), ...names.hits.filter((h) => !have.has(h.url))];
   return { ...names, hits, loose: first.length ? [] : names.loose, guide: own.guide ?? more.guide, ...(own.first.length ? { as: undefined } : {}) };

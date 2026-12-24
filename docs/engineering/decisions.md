@@ -2042,3 +2042,18 @@ one from the list `add`. For the palette it is a photograph of a copy in Toronto
 **D330 · A thing that a person left stands for a person without a portrait.** Shoshenq I has a ring with his name, Senusret II a jewel,
 Tawfiq his tomb, Tuman Bay the gate where he was hanged, al-Shafi'i the cemetery that bears his name. The caption says what the picture
 shows, so nobody takes it for a face. When the chosen picture of `schema/pictures-waiting.json` comes, it goes first.
+
+## Names as people write them (added with Set 32)
+
+**D331 · A short word may differ, when a longer word carries the query.** "Meet Ghamr", "Shebeen El Kom" and "Sers El Lyan" are the
+spellings on road signs and in letters, and all three found nothing: one word of the query had a skeleton of two letters, and the whole
+query was given up. Now a short word is compared too, and a name of short words only is compared as one word. Set aside: a table of
+spellings ("meet" for "mit"), which would grow for ever. Cost: "Menia El Qamh" also shows two women whose names sound like it; they
+stand under the heading "written in a similar way".
+
+**D332 · A governorate after a name says which place is meant.** "Tala, Monufia" keeps the Tala of Monufia. The page says what it did.
+Set aside: the districts, because a list of 350 names with their Arabic forms would be loaded by every visitor.
+
+**D333 · A part takes no chapter from a whole that lasted through many.** Seven hieroglyphic signs and the art of Amarna stood in
+the chapter "Before writing", because the script and the art of Egypt began there. The rule for offices (a holder of "pharaoh" takes no
+chapter from the office) now holds for "part of" too. Cost: these eight records have no chapter.
