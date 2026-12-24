@@ -189,8 +189,8 @@ The check `search` looks up every such number of every record.
 
 ## 9. Where to begin
 
-A visitor who types "mummies" or "Suez Canal" meets hundreds of names. A person at a desk would name five pages. The
-file `schema/search-guides.json` holds that answer for the words that visitors search most: 83 guides, 493 words.
+A visitor who types "mummies" or "Suez Canal" meets hundreds of names. A guide at the desk of a museum would name five pages. The
+file `schema/search-guides.json` holds that answer for the words that visitors search most: 84 guides, 503 words (24 December 2026).
 
 - **A guide** has its words, a heading, and two to seven pages: a record (`deity/anubis`), a story or one part of it
   (`story/the-dead-and-their-tombs#3`), or an address with its name.
@@ -203,7 +203,8 @@ file `schema/search-guides.json` holds that answer for the words that visitors s
 - **The build stops** when a guide names a page that is not in the museum, or when two guides claim one word. The test
   `tests/guides.test.ts` says the same without a build.
 - **"start"** in the same file names the people whom the hall of the people shows first. The hall took the first 48
-  by date before, so that it ended long before Cleopatra.
+  by date before, so that it ended long before Cleopatra. Each person stands with a year in which that person lived, and
+  the build stops when the record is of another age: the list once led to a bishop of our time in place of Saint Pachomius.
 
 The words were chosen by the builders of the museum. No record of real searches stands behind them: the museum keeps none.
 

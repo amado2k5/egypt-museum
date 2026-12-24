@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.100","hash":"1a69bc8140201b87","status":"verified","missing":["James","Breasted","Hall"],"hint":["Hacking up of the city"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n99"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.100","hash":"3ce2d76e20cb206d","status":"verified","terms":["Apis"],"hint":["Running of Apis","numbering"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n99"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.100","hash":"6b143035916ad1df","status":"verified","terms":["Shem","House"],"hint":["House-of-the-North"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n99"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.100","hash":"d53c28e2dae54262","status":"verified","missing":["Nile"],"hint":["cubits, 4 palms, 2 fingers"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n99"},
+{"s":"source/cleveland-open-access","loc":"1916.2044","hash":"3cc0c61474e1f723","status":"unverifiable-by-index"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.99","hash":"1a69bc8140201b87","status":"verified","missing":["James","Breasted","Hall"],"hint":["were founded"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n98"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.99","hash":"1d403d9c75f61613","status":"verified","terms":["Palermo","Stone"],"hint":["sixteen yearly entries"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n98"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.99","hash":"83b63bd902ee5fc5","status":"verified","missing":["Nynetjer"],"hint":["the name of only one, Neneter"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n98"}
+]}

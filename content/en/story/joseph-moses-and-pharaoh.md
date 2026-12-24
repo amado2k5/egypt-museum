@@ -54,7 +54,7 @@ Sura 12 tells that the brothers of Joseph came to him for provisions and did not
 
 :: view What the Egyptian evidence holds
 
-Egyptian texts show groups from Asia who entered Egypt. A tomb at [Beni Hasan](/place/bani-hassan-el-shrouq/) records 37 people of the desert who came to [Khnumhotep II](/person/khnumhotep-ii/) with eye-paint {cite:ancient-records-of-egypt-1906 v.1 p.307}. A letter from the reign of [Merneptah](/person/merneptah/) reports that herders from Edom passed a border fort to reach the pools of [Pithom](/place/pithom/) {cite:ancient-records-of-egypt-1906 v.3 p.301}. James Breasted wrote that the Hyksos, a people from Asia, ruled Egypt from [Avaris](/place/avaris/) {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.318}. Barton wrote in 1917 that Egypt gave no direct evidence that Jacob came under the Hyksos, and nothing against it {cite:barton-archaeology-and-the-bible}.
+Egyptian texts show groups from Asia who entered Egypt. A tomb at [Beni Hasan](/place/beni-hasan/) records 37 people of the desert who came to [Khnumhotep II](/person/khnumhotep-ii/) with eye-paint {cite:ancient-records-of-egypt-1906 v.1 p.307}. A letter from the reign of [Merneptah](/person/merneptah/) reports that herders from Edom passed a border fort to reach the pools of [Pithom](/place/pithom/) {cite:ancient-records-of-egypt-1906 v.3 p.301}. James Breasted wrote that the Hyksos, a people from Asia, ruled Egypt from [Avaris](/place/avaris/) {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.318}. Barton wrote in 1917 that Egypt gave no direct evidence that Jacob came under the Hyksos, and nothing against it {cite:barton-archaeology-and-the-bible}.
 
 :: end
 

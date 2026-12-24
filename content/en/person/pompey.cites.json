@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.217","hash":"8672794177e61325","status":"verified","missing":["Ages"],"hint":["belief that it marked the tomb"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n216"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.58","hash":"ad0e5859e0a2de8f","status":"verified","missing":["Ptolemy"],"hint":["took Auletes into his house"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n57"},
+{"s":"source/weigall-the-life-and-times-of-cleopatra-queen-of-egypt","loc":"","hash":"12508f941a0c7c00","status":"verified","terms":["Philip"],"hint":["old Roman soldier who had once served"],"leaf":"https://www.gutenberg.org/ebooks/54038"},
+{"s":"source/weigall-the-life-and-times-of-cleopatra-queen-of-egypt","loc":"","hash":"296382f7aa20cbeb","status":"verified","hint":["stabbed him in the back"],"leaf":"https://www.gutenberg.org/ebooks/54038"},
+{"s":"source/weigall-the-life-and-times-of-cleopatra-queen-of-egypt","loc":"","hash":"7c49f2c669c45abc","status":"verified","terms":["Pompey","Rome"],"missing":["48"],"hint":["most powerful personage in Rome"],"leaf":"https://www.gutenberg.org/ebooks/54038"},
+{"s":"source/weigall-the-life-and-times-of-cleopatra-queen-of-egypt","loc":"","hash":"a227230f547d8a5a","status":"verified","hint":["a dead man cannot bite"],"leaf":"https://www.gutenberg.org/ebooks/54038"},
+{"s":"source/weigall-the-life-and-times-of-cleopatra-queen-of-egypt","loc":"","hash":"e4df2b846da1fed0","status":"verified","missing":["Julius","Caesar"],"hint":["regain the mastery of the Roman world"],"leaf":"https://www.gutenberg.org/ebooks/54038"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-a-short-history-of-the-egyptian-people-with-chapters-1914","loc":"p.169","hash":"e65e777d2649a896","status":"verified","terms":["Nubia","Greek"],"hint":["host of Greek mercenaries"],"offset":0,"leaf":"https://archive.org/details/shorthistoryofeg00budgrich/page/n168"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.267","hash":"15f0529318dc9dec","status":"verified","terms":["Simbel","Ramesses"],"hint":["famous Greek inscription"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n266"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.267","hash":"41eaddfbfcdaf472","status":"verified","terms":["Psamtik"],"missing":["Older"],"hint":["usually been regarded as belonging to the reign"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n266"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"70e543d20b990a42","status":"verified","terms":["Games"],"missing":["Psamtik","Olympic"],"hint":["Psammis was king of Egypt"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"8d9587d49e0981f0","status":"verified","terms":["Men"],"missing":["Elis","Greece"],"hint":["most just and honourable manner possible"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"a028df1221bbfc17","status":"verified","hint":["king of Egypt for only six years"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"c068080135894f06","status":"verified","hint":["wholly missed the mark of justice"],"leaf":"https://www.gutenberg.org/ebooks/2131"}
+]}

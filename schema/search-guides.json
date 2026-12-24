@@ -82,20 +82,23 @@
   {"words": ["photo", "photos", "photograph", "photographs", "picture", "pictures", "image", "images"], "title": "Pictures", "to": [["/collection/pictures/", "Early pictures of Egypt"], ["/about/licences/", "Which pictures you may use, and how"]]},
   {"words": ["today", "modern", "now", "population", "government", "president", "presidents"], "title": "Egypt today", "to": ["period/egypt-today", "topic/president-of-egypt", "topic/history-of-modern-egypt", "story/the-faiths-of-egypt#12"]},
   {"words": ["prehistory", "prehistoric", "stone age", "before pharaohs", "predynastic"], "title": "Before the pharaohs", "to": ["period/before-writing", "event/neolithic-revolution", "topic/merimde-culture", "topic/naqada-culture"]},
+  {"words": ["mystery", "mysteries", "unsolved", "secret", "secrets", "riddle", "riddles", "unknown", "lost city", "lost cities"], "title": "Open questions", "to": ["story/what-nobody-knows-yet", "story/what-nobody-knows-yet#1", "story/what-nobody-knows-yet#5", "story/what-nobody-knows-yet#8", "story/what-nobody-knows-yet#10", "story/what-nobody-knows-yet#11"]},
   {"words": ["teacher", "teachers", "classroom", "lesson", "lessons", "kids"], "title": "For the classroom", "to": [["/stories/#h-teach", "Stories to show on a classroom screen"], ["/surprise/", "Surprise me"], ["/about/cite/", "How to cite a page"]]},
   {"words": ["tour", "visit", "travel guide", "sightseeing", "things to see"], "title": "What to see", "to": [["/places/to-see/", "What to see, by governorate"], "story/walk-the-river", "story/a-walk-along-al-muizz-street", "story/aswan-stone-and-island"]}
  ],
- "start": {"people": [
-  "person/narmer", "person/imhotep", "person/khufu", "person/weni-the-elder", "person/harkhuf", "person/heqanakht",
-  "person/hatshepsut", "person/thutmose-iii", "person/akhenaten", "person/nefertiti", "person/tutankhamun",
-  "person/ramesses-ii", "person/manetho", "person/eratosthenes", "person/cleopatra", "person/hypatia",
-  "person/athanasius-of-alexandria", "person/pachomius", "person/john-of-nikiu", "person/al-layth-ibn-sad",
-  "person/al-sayyida-nafisa", "person/ahmad-ibn-tulun", "person/jawhar-al-siqilli", "person/ibn-al-haytham",
-  "person/sitt-al-mulk", "person/salah-al-din-yusuf-ibn-ayyub", "person/moshe-ben-maimon", "person/shajar-al-durr",
-  "person/baybars", "person/ibn-al-nafis", "person/al-maqrizi", "person/qaitbay", "person/al-suyuti",
-  "person/abd-al-rahman-al-jabarti", "person/muhammad-ali", "person/rifaa-at-tahtawi", "person/ali-mubarak",
-  "person/huda-shaarawi", "person/saad-zaghloul", "person/taha-hussein", "person/lotfia-elnadi",
-  "person/umm-kulthum", "person/gamal-abdel-nasser", "person/naguib-mahfouz", "person/sameera-moussa",
-  "person/hassan-fathi", "person/youssef-chahine", "person/ahmed-zewail", "person/mohamed-salah"
- ]}
+ "start": {"people": {
+  "person/narmer": -3125, "person/imhotep": -2750, "person/khufu": -2633, "person/weni-the-elder": -2350,
+  "person/harkhuf": -2280, "person/ahmes": -1640, "person/hatshepsut": -1482, "person/thutmose-iii": -1453,
+  "person/akhenaten": -1368, "person/nefertiti": -1350, "person/tutankhamun": -1334, "person/ramesses-ii": -1258,
+  "person/manetho": -280, "person/eratosthenes": -235, "person/cleopatra": -50, "person/hypatia": 388,
+  "person/athanasius-of-alexandria": 334, "person/pachomius-the-great": 320, "person/john-of-nikiu": 690, "person/al-layth-ibn-sad": 752,
+  "person/al-sayyida-nafisa": 793, "person/ahmad-ibn-tulun": 860, "person/jawhar-al-siqilli": 952, "person/ibn-al-haytham": 1002,
+  "person/sitt-al-mulk": 996, "person/salah-al-din-yusuf-ibn-ayyub": 1165, "person/moshe-ben-maimon": 1171, "person/shajar-al-durr": 1247,
+  "person/baybars": 1250, "person/ibn-al-nafis": 1249, "person/al-maqrizi": 1403, "person/qaitbay": 1456,
+  "person/al-suyuti": 1475, "person/abd-al-rahman-al-jabarti": 1789, "person/muhammad-ali": 1809, "person/rifaa-at-tahtawi": 1837,
+  "person/ali-mubarak": 1858, "person/huda-shaarawi": 1913, "person/saad-zaghloul": 1893, "person/taha-hussein": 1931,
+  "person/lotfia-elnadi": 1954, "person/umm-kulthum": 1936, "person/gamal-abdel-nasser": 1944, "person/naguib-mahfouz": 1958,
+  "person/sameera-moussa": 1934, "person/hassan-fathi": 1944, "person/youssef-chahine": 1967, "person/ahmed-zewail": 1981,
+  "person/mohamed-salah": 2012
+ }}
 }

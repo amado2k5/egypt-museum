@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.334","hash":"2d46eebdf513c307","status":"verified","terms":["Messengers","Luxor"],"hint":["canal-wall","great flood"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n333"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.334","hash":"3df205cdcf48985b","status":"verified","terms":["3,000"],"hint":["3,000 men"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n333"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.334","hash":"4cb79315ac8c21b6","status":"verified","terms":["Thebes"],"missing":["James","Breasted"],"hint":["only surviving inscription"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n333"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.689","hash":"8032084defa255b8","status":"verified","terms":["Delta","Ramesses","Thebes"],"hint":["absorbed the entire Delta"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n688"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.689","hash":"dc7eaca69d392a5b","status":"verified","terms":["Smendes","Tanis"],"missing":["Nesbanebdjed"],"hint":["local noble at Tanis"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n688"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.691","hash":"7397781f9a472f27","status":"verified","missing":["Smendes"],"hint":["passage in a ship"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n690"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.692","hash":"ee2e3fca3d9d0ee7","status":"verified","missing":["Byblos"],"hint":["twenty ships here in my harbour"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n691"},
+{"s":"source/met-open-access","loc":"553732","hash":"c62043b410ea4ca3","status":"unverifiable-by-index"}
+]}

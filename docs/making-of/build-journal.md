@@ -530,7 +530,15 @@ the day of the merge.
 - **Maps.** Every page with a position shows where it lies in Egypt.
 - **English titles.** 288 pictures and objects came with a Dutch, French, German or Danish title. They have an English
   one now, and the title of the source stays beside it.
-- **Where to begin.** A search for "mummies" or "Suez Canal" is answered first with a few pages that a person chose.
+- **Where to begin.** A search for "mummies" or "Suez Canal" is answered first with a few pages that the main agent
+  chose.
+- **From here.** Each of the 27 governorates has a page that says who was born there, what was found there, and who keeps
+  it now. It is made from the records. It shows at a glance how much left its place: of 10,787 finds from Luxor in the
+  museum, the records place 34 with a keeper in Egypt. The page says that the museum's own collection leans towards
+  museums abroad that publish their lists.
+- **What nobody knows yet.** An exhibit of open questions in 16 parts: the land of Punt, the tomb of Alexander, the
+  Meroitic language, the dead of the Suez Canal. For these the old books are not enough, so nine pages and papers of 2014
+  to 2026 stand beside them. The last part tells what this museum itself does not know.
 
 **What went wrong, and what it taught.**
 
@@ -543,6 +551,8 @@ the day of the merge.
   page found it; no test had measured it.
 - **The object harvest had stopped too early.** The museum has 14,000 objects of the New Kingdom and fewer than 200 of the
   Bahri Mamluks, because the harvest took one department of the Metropolitan Museum. A helper now reads the others.
+- **The wrong Pachomius.** The list of people to start with led to a bishop born in 1935 and not to the saint of the 4th
+  century. The id existed, so every check passed. Each person on the list now has a year, and the build compares it.
 - **Hidden pictures left a trace.** 233 picture files of photographs that the review had taken out still lay in the work
   folder. A check found them before a pack could carry them to the site.
 

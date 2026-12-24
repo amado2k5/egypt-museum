@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"544228","hash":"01d88beb5a3145b1","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544228","hash":"077d031676ad683a","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544228","hash":"1a2b8f0622287fd2","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544228","hash":"d56e586f67df4af6","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544228","hash":"f87cd9584019181d","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.9 p.107","hash":"9dcde26c7f30a649","status":"verified","terms":["1920"],"missing":["York"],"hint":["complete burial of a retainer","supposed to have been exhausted"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34014/page/n106"},
+{"s":"source/petrie-ancient-egypt","loc":"v.9 p.107","hash":"ee905c4bad6c4b68","status":"verified","missing":["Meketre"],"hint":["burial of a retainer of that chieftain"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34014/page/n106"}
+]}

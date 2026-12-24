@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.233","hash":"1df2f08a854e08f2","status":"verified","terms":["Nitocris"],"hint":["possibly that of the queen Nitocris"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n232"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.233","hash":"f6b42171a8699691","status":"verified","terms":["Pepi"],"hint":["absurdest legends"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n232"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"531bddbad5b3adfc","status":"verified","hint":["secret conduit of large size","full of embers"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"8884e18c9ccf6112","status":"verified","terms":["Priests"],"missing":["Greek"],"hint":["had slain when he was their king"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.309","hash":"13e4ab36f1f7f859","status":"verified","hint":["single contemporary relic"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n308"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.311","hash":"27f67b77bd4a1e1c","status":"verified","terms":["Greeks","Giza","Menkaure"],"hint":["actually built by Menkeure"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n310"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.311","hash":"60b78d413b77986d","status":"verified","terms":["Turin"],"hint":["Turin Papyrus seems to have been Nitokri"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n310"}
+]}

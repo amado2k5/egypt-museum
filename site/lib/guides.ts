@@ -14,7 +14,8 @@ export type Target = string | [url: string, name: string];
 export type GuideSource = { words: string[]; title: string; to: Target[] };
 export type GuideLink = { url: string; label: string; hint: string };
 export type Guide = { title: string; words: string[]; slug: string; links: GuideLink[] };
-export type StartLists = { people: string[] };
+/** Each person with a year in which that person lived. */
+export type StartLists = { people: Record<string, number> };
 
 type File = { guides: GuideSource[]; start: StartLists };
 const file = (): File => JSON.parse(readFileSync(join(ROOT, 'schema', 'search-guides.json'), 'utf8')) as File;
@@ -64,9 +65,12 @@ export function guides(store: Store, source: GuideSource[] = file().guides): Gui
 
 /** The people that the hall of the people shows first, in the order of time. */
 export function peopleToStartWith(store: Store): R[] {
-  return file().start.people.map((id) => {
+  return Object.entries(file().start.people).map(([id, year]) => {
     const r = store.byId.get(id);
     if (!r) throw new Error(`schema/search-guides.json: the list of people names ${id}, and the museum has no such record`);
+    // Many people share a name: a bishop of our time is also called Pachomius. The year says who is meant.
+    const [from, to] = [r.start?.y ?? r.end?.y ?? year, r.end?.y ?? r.start?.y ?? year];
+    if (year < from - 100 || year > to + 100) throw new Error(`schema/search-guides.json: ${id} lived about ${from} to ${to}, and the list means a person of the year ${year}`);
     return r;
   });
 }

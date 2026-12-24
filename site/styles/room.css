@@ -7,6 +7,7 @@ html[data-room] :focus-visible { outline-width: 6px; outline-offset: 4px; }
    and where the page is. The halls stand on the home page and at the foot; the arrow keys go earlier and later, up
    and down the river. */
 html[data-room] body:not(.p-home) .site-head { flex-wrap: nowrap; }
+html[data-room] .p-home .site-head { flex-wrap: wrap; }
 html[data-room] .p-home .halls { order: 3; flex: 1 0 100%; }
 html[data-room] .p-home .halls ul { flex-wrap: wrap; }
 html[data-room] .site-head .find, html[data-room] .mark-s { display: none; }

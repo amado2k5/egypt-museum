@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.521","hash":"a28ef9c15341bd0a","status":"verified","terms":["Sethe"],"missing":["Kurt"],"hint":["identical with King Ka"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n520"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.100","hash":"c65e0c161ee3fb89","status":"verified","terms":["Narmer"],"missing":["Hall"],"hint":["probably identical with"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n99"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.71","hash":"4db0dd3f9e9feac7","status":"verified","terms":["Scorpion","Hierakonpolis"],"hint":["mace-heads and vases of Narmer"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n70"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.127","hash":"656cfa4c4477b006","status":"verified","hint":["He succeeded King Ket"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n126"},
+{"s":"source/wikidata","loc":"Q219809","hash":"2eea9f55cc584077","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q219809","hash":"b0b04aef6a7467f2","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q318613","hash":"2eea9f55cc584077","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q318613","hash":"a6186f54cf516791","status":"unverifiable-by-index"}
+]}
