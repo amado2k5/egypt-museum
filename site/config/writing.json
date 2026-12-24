@@ -1,10 +1,13 @@
 {
-  "about": "The six that the hall \"Writing\" shows first, in the order of time: one of the pharaohs' stories, the best-known sayings for the dead, the last hieroglyphs, and three writers of Arabic. Chosen by hand (Claude Opus 5.6, December 2026); each line repeats what the museum's own account of the record says. The build stops on a record that is not there. Read by site/templates/start.ts; decision D326.",
+  "about": "The nine that the hall \"Writing\" shows first, in the order of time: one of the pharaohs' stories, the best-known sayings for the dead, two poets who wrote in Greek, the last hieroglyphs, a writer of Coptic, and three writers of Arabic. Chosen by hand (Claude Opus 5.6, December 2026); each line repeats what the museum's own account of the record says. The build stops on a record that is not there. Read by site/templates/start.ts; decision D326.",
   "first": {
     "work/story-of-sinuhe": "A man of the court runs away when his king dies, and grows old far from home.",
     "work/book-of-the-dead": "Sayings that a dead person needed on the way to a new life.",
+    "person/callimachus": "A Greek poet who made the first great book list of the library in Alexandria.",
     "work/graffito-of-esmet-akhom": "The last hieroglyphs that we know, on the island of Philae, from the year 394.",
+    "person/shenute": "An abbot who wrote in Coptic, and scolded Aristophanes for his silly words.",
     "person/al-maqrizi": "He wrote down old Cairo street by street.",
+    "person/konstantinos-p-cavafy": "A poet of Alexandria who wrote in Greek.",
     "person/naguib-mahfouz": "He put the lanes of old Cairo into novels, and was the first Arab writer to win the Nobel Prize for literature.",
     "person/nawal-el-saadawi": "A doctor who wrote some forty books against the power of men over women and of rulers over people."
   }

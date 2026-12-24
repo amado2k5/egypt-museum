@@ -2005,10 +2005,10 @@ Why: "Islam in Egypt", "Christianity in Egypt" and "History of the Jews in Egypt
 Cost: A new exhibit needs a row by hand. Beside the name of a prophet the card has no picture.
 Code: `site/config/exhibits.json`, `site/templates/exhibit.ts`; `tests/start.test.ts`.
 
-**D326 · The hall of writing begins with six chosen by hand.** Sinuhe, the Book of the Dead, the last hieroglyphs, al-Maqrizi, Naguib
-Mahfouz and Nawal El Saadawi, each with a line that repeats its own account.
+**D326 · The hall of writing begins with nine chosen by hand.** Sinuhe, the Book of the Dead, Callimachus, the last hieroglyphs, Shenute, al-Maqrizi,
+Cavafy, Naguib Mahfouz and Nawal El Saadawi, each with a line that repeats its own account. (It began with six; Greek and Coptic were missing.)
 Why: After four boxes the hall went on with names of languages and single signs. Set aside: the first by rank, which are texts of the pharaohs and a book of French engravings.
-Cost: No Coptic writer is among the six: the accounts of Shenute and Athanasius do not speak of their writings yet.
+Cost: Nine is a small number for five thousand years. The exhibit on books has more.
 Code: `site/config/writing.json`, `firstWritings` in `site/templates/start.ts`.
 
 **D327 · A line that says only "Building in Egypt" is not shown in a list.** The list names the kind already. The home page has a line by
