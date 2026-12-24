@@ -26,6 +26,12 @@ test('a media record publishes its widths, a veil for human remains, and nothing
   assert.deepEqual(publishedKeys({ file, flags: ['human-remains'] }), ['met/5-400.avif', 'met/5-960.avif', 'met/5-veil.avif']);
   assert.deepEqual(publishedKeys({ file, flags: ['prophet-depiction'] }), []);
   assert.deepEqual(publishedKeys({}), []);
+  // A model, a film and a sound publish their own file beside the still.
+  assert.deepEqual(publishedKeys({ file, play: { key: 'petrie/uc1.glb', n: 5 } }), ['met/5-400.avif', 'met/5-960.avif', 'petrie/uc1.glb']);
+  assert.deepEqual(publishedKeys({ play: { key: 'sound/a.m4a', n: 5 } }), ['sound/a.m4a']);
+  assert.deepEqual(publishedKeys({ file, play: { key: 'film/a.mp4', n: 5 }, flags: ['prophet-depiction'] }), []);
+  assert.ok(!keyOfBase('petrie/uc1.glb', 'petrie/uc1'));
+  assert.equal(baseOfKey('petrie/uc1.glb'), 'petrie/uc1.glb');
   assert.equal(baseOfKey('walters/10062-3-1920.avif'), 'walters/10062-3');
   assert.ok(keyOfBase('met/5-960.avif', 'met/5'));
   assert.ok(keyOfBase('met/5-veil.avif', 'met/5'));
