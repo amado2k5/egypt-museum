@@ -2,7 +2,8 @@
 
 Written 23 December 2026, with the first run of the pipeline. The plan this document carries out is in
 `04-architecture.md`, section 7d. The other end of the packs (the upload to R2) is in `06-hosting-and-deploy.md`.
-Every number here comes from a run on this Mac; section 8 gives the numbers of the first run.
+Every number here comes from a run on this Mac; section 8 gives the numbers of the first run. Section 11 is about
+the files that are not pictures: 3D models, films and sounds.
 
 ## 1. The short version
 
@@ -215,6 +216,7 @@ media record publishes (do not use it while the derive tool runs).
   `prophet-depiction` has an `img`;
 - a media record flagged `prophet-depiction` has a `file`, or any file of its base is in the pack index;
 - a file of a media record that is not hidden is missing from the pack index;
+- a model, a film or a sound has no file to play, no words, or sound without captions (`playFaults`, section 11);
 - the index has a file that no media record publishes, a key twice, keys out of order, a pack that
   `packs.json` does not list, a wrong count of files for a pack, a pack above the limit, or a bad hash.
 
@@ -325,3 +327,113 @@ release before the commit with its index is deployed, or the workflow `media.yml
   or how browsers decode AVIF.
 - The pack tool reads every file once to hash it (about two minutes for 42,274 files) and keeps the hashes in a
   work file. A file is trusted while its size and time are the same.
+
+## 11. Film, sound and shapes
+
+Added on 24 December 2026. The exhibit is at `/collection/film-sound-shapes/`: 16 films, 6 sounds and 20 stone
+vessels that a visitor can turn. Each film and sound has a page below that address. Each vessel is an object with its
+own object page. The decisions are D200 to D209 in `decisions.md`.
+
+### The record
+
+A media record can have the kind `model`, `film` or `sound`. It then has a field `play`, beside the picture in `file`:
+
+```json
+{"id":"media/suez-canal-seized","kind":"film",
+ "file":{"base":"film/suez-canal-seized","w":[400,640],"ow":640,"oh":480,"fmt":"avif"},
+ "play":{"key":"film/suez-canal-seized.mp4","n":3024921,"w":640,"h":480,"dur":40.8,"captions":["en"]}}
+```
+
+| Kind | The one file type | `file` (the still) | Words that the check asks for |
+|---|---|---|---|
+| `model` | `.glb` | must be there | none; the vessel page has them |
+| `film` | `.mp4` (H.264 and AAC, at most 960 wide) | must be there | `x.seen`; captions, unless `x.silent` is true |
+| `sound` | `.m4a` (AAC) | none | `x.heard`; captions when somebody speaks |
+
+- `play.key` is the address below `/media/`. The files there are kept for a year by browsers. So a file that
+  changes needs a new key. A key must not end like a picture (`-960.mp4`): the pack tool reads that end as a width.
+- `x.ground` says in one or two sentences why the museum may show the piece. The check refuses a film or a sound without it.
+- The rule "only a picture has widths, only these three kinds have a file to play" is in `playFaults` in
+  `tools/check/media.ts`. `publishedKeys` in `tools/media/lib/published.ts` gives the pack tool the file of `play` too.
+
+### The words
+
+The words of the exhibit are in `schema/film-sound-shapes.json`. The captions are in
+`content/en/av/<slug>.<language>.vtt`. One caption file has three uses: the browser shows it, the page prints it as
+the transcript, and the check reads it. The build writes the captions to `/assets/captions/`, not to `/media/`, so
+that a corrected caption is seen at once.
+
+How the captions were made: two speech models (`tools/media/transcribe.py`) wrote a draft on this Mac. The places
+where the two do not agree were heard again in short pieces, and compared with a text of the source where there is
+one. `[unclear]` stands where the words stayed unclear. The descriptions "What is seen" come from single frames of the
+**finished** file, and from what the source says. The descriptions "What is heard" come from the source and from a
+program that names sounds. An AI model wrote all of them, and each page says so. **No person has checked them.**
+
+### The tools
+
+```
+scripts/film_sound.py                 fetches the originals → film/opus-1/, sound/opus-1/ on the harvest drive
+uv run tools/media/models.py          the small models, the big still pictures, the numbers → media/petrie/, media-work/petrie/
+node tools/media/av.ts                the films, the sounds and all stills → media/film/, media/sound/, media-work/
+uv run tools/media/transcribe.py      a draft of the captions of one piece
+node tools/ingest/objects/run.ts petrie   the vessels → data/object/petrie-00.jsonl, data/media/petrie-00.jsonl
+node tools/ingest/film-sound.ts       the films and sounds → data/media/film-sound-00.jsonl
+```
+
+To add a piece: name its file in `scripts/countries/egypt-film-sound.json` and fetch it; write the piece in
+`schema/film-sound-shapes.json` (`ground` first); run `av.ts <slug>`; write the captions; look at frames of the
+finished file and write `seen` or `heard`; run `film-sound.ts`; then the pack tool and the checks.
+
+### The numbers
+
+| | Pieces | Bytes to play | |
+|---|---|---|---|
+| Films and sounds | 16 and 6 | 151,023,082 | 44 minutes |
+| Vessels | 20 | 10,045,620 | 487 to 574 kB each; about 40,000 triangles instead of 494,143 to 2,349,245 |
+
+The distance between a small model and its scan is measured in both directions. In the worst of the 20 models, 95 of 100
+measured points lie within 0.024 mm, and the largest distance is 0.42 mm. Each vessel page gives its own numbers.
+
+### The viewer
+
+`site/scripts/model.js` (10.9 kB, no library) draws a model with WebGL. It loads only on a page that has a model, and
+the model loads only when the visitor asks for it. Without JavaScript, or without WebGL, the page keeps the picture
+and the link to the file. It draws only after an input, so nothing moves by itself. The mouse wheel and a finger that
+moves up or down scroll the page as always.
+
+### What was left out
+
+**Two sets of vessel scans.** The 11 scans of December 2025 (Zenodo 24487867) have no catalogue data: nobody can say
+what they show. The eight "ME" vessels (Zenodo 24487877) have no find-place and no owner in the deposit. The museum does
+not show an object from Egypt whose owner and origin it cannot name. Both sets can come when the makers add the data.
+
+**Films and sounds, by reason:**
+
+- *The right is not proven.* The Movietone film of Suez, outtakes of "The March of Time", films of the Ford company, GM's
+  "Around the World" (1927), the reel "Gifts of Friendship", reels whose maker is not named (111-ADC-773 and the Armat
+  reel), reel 111-ADC-3372 (the archive says that it may be restricted), a British Pathé film of Ismailia in 1952, the
+  excavation film of the Metropolitan Museum (no date), songs of the 1930s on Berlin and Parlophone records, "Ala fi
+  sabil Allah" by Sayed el-Safti (no proven date), "Walla zaman ya selahy" and "Islami ya Misr" (a work whose author or
+  performer is not named or is still protected), radio recordings of Mustafa el-Nahhas, Naguib el-Rihani and Gamal Abdel
+  Nasser, a recording of the epic al-Sira al-Hilaliyya, and compilations by the Soviet Union and by the CIA that use
+  the films of others. A mark "public domain" that an uploader chose is not a ground.
+- *What it shows.* Dead or wounded people (Ismailia 1952; El Alamein 1942, F07021). A listed organisation (Nasser's
+  speech on it). Private people filmed close ("Cairo Wakes Up", "Chaos in Cairo", a clip on the history of Cairo).
+- *Recitation of the Qur'an.* All recordings of al-Minshawi and of Umm Kulthum's recitation; and President Obama's speech in
+  Cairo (2009), which quotes the Qur'an. The recording "Evening over Aswan" too: nobody here could say what is heard.
+- *Not Egypt, or not certain.* A film of Nubia in colour (1911, Wadi Halfa), a camel caravan (Jerusalem), travel films
+  without a named place, and the newsreel of 24 July 1958 (most of it is not about Egypt).
+- *Enough of the same kind.* More streets of Cairo, Luxor and Alexandria from Radio Aporee, more short films of Lake Burullus and
+  Alexandria, and President Sadat's arrival at Camp David on 5 September 1978.
+- *Recordings of one word* that were made for a dictionary.
+
+### Not done, and known limits
+
+- **No spoken description.** WCAG 2.2 AA asks for one in films with sound (success criterion 1.2.5). The museum gives
+  the description as text on the page and as a `descriptions` track. Browsers do not speak such a track by
+  themselves. So the exhibit does not claim that it meets 1.2.5; the page says that there is no spoken description yet.
+- No person has checked the captions, the translation from German, and the descriptions.
+- The 131 files of the exhibit (89 pictures, 20 models, 16 films, 6 sounds) are not in the pack index yet. Until the pack
+  tool runs, the check `licences` names them as missing. That is right.
+- `riq-rhythm` leads to no record: the museum has no record of the riq.
+- "In the public domain" for a work of the United States Government is stated for the United States, and each page says so.

@@ -35,7 +35,7 @@ export function modelSection(store: Store, r: R): Raw | '' {
   const page = typeof r.x?.record_url === 'string' ? r.x.record_url : '';
   const refs = Array.isArray(r.x?.refs) ? (r.x.refs as [string, string][]) : [];
   return h`<section class="about-model" aria-labelledby="h-model"><h2 id="h-model">${t('av.model.about')}</h2>
-<p>${t('av.model.shape')}</p><p>${t('av.model.gaps')}</p>
+<p>${t('av.model.shape')}</p><p>${x.repaired ? t('av.model.gaps.repaired') : t('av.model.gaps')}</p>
 ${typeof scan === 'number' && typeof x.triangles === 'number' ? h`<p>${t('av.model.small', num(x.triangles), num(scan), mm(Number(x.p95_mm)), mm(Number(x.max_mm)))}</p>` : ''}
 ${typeof method === 'string' ? h`<p>${x.repaired ? t('av.model.repaired') : t('av.model.raw')} <q>${method}</q></p>` : ''}
 ${page || refs.length ? h`<h3>${t('av.model.read')}</h3><ul>${page ? h`<li><a href="${page}" rel="external">${t('av.model.record')}</a></li>` : ''}${refs.map(([label, url]) => h`<li><a href="${url}" rel="external">${label}</a></li>`)}</ul>` : ''}

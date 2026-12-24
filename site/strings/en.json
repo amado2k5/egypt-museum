@@ -480,6 +480,7 @@
   "av.model.about": "About this 3D model",
   "av.model.shape": "The model comes from a scan of the vessel. The scan holds the shape and not the colour: the grey of the picture is the museum's, and it does not show the stone.",
   "av.model.gaps": "The scanner could not reach every part. The gaps stay as they are. Where you look through a gap, you see the inner side of the surface in brown.",
+  "av.model.gaps.repaired": "The scanner could not reach every part. The makers of the scan repaired some places, as they write below. The other gaps stay as they are. Where you look through a gap, you see the inner side of the surface in brown.",
   "av.model.small": "This is a smaller copy of the scan, with {0} triangles instead of {1}. Between the two, 95 of 100 measured points lie within {2} mm, and the largest distance is {3} mm.",
   "av.model.raw": "The makers of the scan write about this file:",
   "av.model.repaired": "The makers of the scan repaired this file. They write:",

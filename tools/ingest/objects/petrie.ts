@@ -8,7 +8,7 @@
 // The museum states what the deposit states, and nothing more:
 //   the period in the words of the deposit, with its doubt ("Possibly Naqada II", "research attribution");
 //   no years, because the deposit gives none;
-//   the site and the tomb where the deposit names them, and no place for the ten vessels that have none.
+//   the site and the tomb where the deposit names them, and no place for a vessel that has none.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, WORK } from '../lib/paths.ts';

@@ -830,3 +830,53 @@ point is not always the right village; the section says so. Set aside: a page fo
 
 **D179 · "Nearby" is measured by the build and is not an edge of the graph.** It follows from the points, so it needs no source of
 its own, and it is right again after every correction of a point. On 24 December 2026, 17,177 pages have the section; as edges it would be about 158,000 pairs in the data.
+
+**D200 · "Film, sound and shapes" is one page in the Collection hall, and each film and sound has a page of its own.** A visitor who
+wants to hear or see Egypt finds everything in one place, by kind and by year. A film needs room for its words, its ground and its
+sources, so it has its own page (`/collection/film-sound-shapes/<name>/`). A vessel is an object, so its page is its object page.
+The page of a person, a place or an event names its films and sounds. Set aside: a hall of its own (42 pieces are too few); films
+inside the pages of records only (nobody would find them).
+
+**D201 · The museum has its own small viewer for 3D models, and it starts only when a visitor asks.** `site/scripts/model.js` is
+10.9 kB. It draws only after an input, so nothing moves by itself. The wheel and a finger that moves up or down scroll the page, and
+buttons, keys and a pinch change the size: a page must not catch a visitor who only wants to go on. Without JavaScript or
+WebGL the picture and the link to the file stay. Set aside: three.js and `<model-viewer>` (a library for one kind of surface, and
+the policy of the site allows no worker and no inline style). Reverse: the files are plain glTF; any viewer reads them.
+
+**D202 · A model is a smaller copy of the measured scan, and its page says how much was lost.** A scan has up to 2.3 million
+triangles; the copy has 40,000 and is about half a megabyte. The page gives both numbers and the measured distance. The museum takes the
+capture that the makers call "Publish", never their "Aesthetic" reconstruction, and first the one that they did not repair. Gaps stay open and
+the grey is said to be ours: a scan without colour must not look like a photograph of the stone.
+
+**D203 · Two sets of vessel scans wait, because nobody can say what they show.** The 11 scans of December 2025 (Zenodo 24487867)
+have no catalogue data. The eight "ME" vessels (Zenodo 24487877) have no find-place and no owner in the deposit. The licence would allow
+them; the rule that every fact has a source does not. Reverse: when the makers add the data.
+
+**D204 · A film or a sound is shown only when its page can say why the museum may show it.** The ground is one of four: the
+maker gave a free licence; an agency of the United States Government made it; the owner gave the rights away in public (the Universal newsreels);
+or it is old enough. The ground stands on the page and the check asks for it. A mark "public domain" that an uploader chose is not a
+ground. Why: such marks are often wrong for films, and a visitor who copies a film trusts us. Cost: well-known recordings are missing,
+such as the speeches on Egyptian radio. The list is in `13-media.md`, section 11.
+
+**D205 · The museum plays no recitation of the Qur'an, no scene with dead or wounded people, and no film of private people from near.** The
+museum holds the text of the Qur'an only as its frozen source gives it, and a recitation cannot be checked in that way. People who are
+filmed close on a street did not agree to stand in a museum. A crowd, a public ceremony and a person who speaks in public may be shown.
+
+**D206 · A part of a long film is one piece, with nothing taken out of it, and its page says which part it is.** Four reels have long
+stretches about something else. A new film made of the best moments would be our film and not the source. Set aside: the whole
+reels (up to 20 minutes, for one minute of the Suez Canal).
+
+**D207 · Every film and sound has its words on the page.** Speech and sounds are captions; the same file is printed as the transcript, so
+that the two cannot differ. What is seen, and what is heard in music or on a street, stands in sentences with times. The page works
+for a visitor who cannot see, cannot hear, or has no sound now. The text of what is seen is also a track of the kind `descriptions`. Limit: there is no
+spoken description, which WCAG 2.2 AA asks for (1.2.5) in a film with sound; the page says so. Reverse: record one and offer it as a second film.
+
+**D208 · A machine wrote the captions and the descriptions, the page says so, and it says that no person has checked them.** Two speech
+models had to agree, or the passage was heard again; `[unclear]` stands where the words stayed unclear. The descriptions hold only what frames of the
+film or the source support: no name for a face that the source does not name, no feeling, no guess. Reverse: when a person has checked
+a piece, change its line in `schema/film-sound-shapes.json`.
+
+**D209 · The player is the browser's own, one file for each piece, and it loads nothing before the visitor starts it.** H.264 and AAC in MP4
+play in the current versions of Chrome, Edge, Firefox and Safari without a script; at most 960 wide keeps the 22 pieces at 151 MB. The captions lie with the pages and not
+with the media files, because media files are kept for a year and a corrected caption must be seen at once. Set aside: streaming in
+pieces, a second format, our own buttons (each would need a script).

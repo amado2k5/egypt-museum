@@ -172,6 +172,11 @@ test('the page of a vessel says what the scan does not hold, and how much smalle
   assert.match(s, /the shape and not the colour/);
   assert.match(s, /39,999 triangles instead of 1,337,751/);
   assert.match(s, /href="https:\/\/example\.org\/v"/);
+  assert.match(s, /The gaps stay as they are/);
+  const mended = { ...m, x: { ...m.x, repaired: true } } as unknown as R;
+  const t = String((modelSection(store([mended]), r) as { s: string }).s);
+  assert.match(t, /repaired some places/);
+  assert.ok(!t.includes('The gaps stay as they are'));
   assert.equal(modelSection(store([]), { ...r, img: [] } as R), '');
 });
 
