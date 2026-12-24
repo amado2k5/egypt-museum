@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"120300","hash":"3da76d969e238261","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.156","hash":"1249882fa7848176","status":"verified","terms":["Heliopolis"],"hint":["He was the god of Heliopolis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n155"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.158","hash":"e75392a51602a043","status":"verified","terms":["Horus"],"missing":["Horakhty"],"hint":["He was identified at an early period"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n157"},
+{"s":"source/blanchard-handbook-of-egyptian-gods-and-mummy-amulets-1909","loc":"p.16","hash":"e3f2a453b2550642","status":"verified","hint":["wearing the sun disk"],"offset":0,"leaf":"https://archive.org/details/HandbookOfEgyptianGodsAndMummyAmulets/page/n15"},
+{"s":"source/breasted-development-of-religion-and-thought-in-ancient-egypt-1912","loc":"p.33","hash":"97f35f77b0530e6c","status":"verified","hint":["daily flight across the heavens"],"offset":0,"leaf":"https://archive.org/details/developmentofrel00brea/page/n32"},
+{"s":"source/breasted-development-of-religion-and-thought-in-ancient-egypt-1912","loc":"p.33","hash":"e75392a51602a043","status":"verified","terms":["Horus"],"missing":["Horakhty"],"hint":["As falcon he bore the name"],"offset":0,"leaf":"https://archive.org/details/developmentofrel00brea/page/n32"},
+{"s":"source/steindorff-the-religion-of-the-ancient-egyptians-1905","loc":"p.71","hash":"4efeafa8196fae37","status":"verified","terms":["Ptah","Amun"],"hint":["no other god played any considerable part"],"offset":0,"leaf":"https://archive.org/details/religionofancien00stei/page/n70"},
+{"s":"source/wikidata","loc":"Q64019372","hash":"7e0410527921beae","status":"unverifiable-by-index"}
+]}
