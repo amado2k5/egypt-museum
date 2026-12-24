@@ -1476,6 +1476,11 @@ two sums leave almost no room for a wrong figure. Cost: a row whose sum is wrong
 museum does not divide a number between two villages and does not estimate. Why: the census gives no share. Cost: the same
 number can stand on two pages, and the numbers of 1897 and 1907 can be of different land.
 
+**D198 · From Ali Mubarak's Khitat the museum takes the page, the province and the district, and no more.** The line of
+the place leads to the page of the scan where the book tells of it. Why: an entry is a text of a few lines to twenty
+pages about mosques, markets, families and crops, which a machine reading cannot give without mistakes; the page itself
+is one click away. Cost: what the book tells stands in no record, so the search does not find it.
+
 **D200 · "Film, sound and shapes" is one page in the Collection hall, and each film and sound has a page of its own.** A visitor who
 wants to hear or see Egypt finds everything in one place, by kind and by year. A film needs room for its words, its ground and its
 sources, so it has its own page (`/collection/film-sound-shapes/<name>/`). A vessel is an object, so its page is its object page.
