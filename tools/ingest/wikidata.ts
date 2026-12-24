@@ -11,9 +11,10 @@ import { join } from 'node:path';
 import { loadFormer } from '../check/addresses.ts';
 import { findBlocked } from '../safety/blocked.ts';
 import { middle } from '../../site/lib/dates.ts';
-import { COARSE, addNote, chapterForDate, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, lifeCannotBe, longLife, shortDate, otherYearInDescription, yearsInName } from './lib/chronology.ts';
+import { COARSE, activeText, addNote, chapterForDate, chaptersOfSpan, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, lifeCannotBe, longLife, shortDate, otherYearInDescription, signIsMissing, twoParents, yearsInName } from './lib/chronology.ts';
 import { belongFile, belonging, egyptianPlaces } from './lib/belong.ts';
 import { fixesFile, formerIdsOfFixes } from './lib/fixes.ts';
+import { loadDivisions, locate, kmToGovernorate } from './lib/geo.ts';
 import { holderKind, inventoryKey } from './lib/holders.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
 import { labelFile, labelOnly, WIKIMEDIA_DESC } from './lib/labelonly.ts';
@@ -27,6 +28,7 @@ import { chapterInOffice, dateOf, officeDates, officeStatements, ruleReader, sam
 import { slugify } from './lib/slug.ts';
 import { idsInTexts } from './lib/textids.ts';
 import { stateFile, stateReader } from './lib/states.ts';
+import { TOLD_APART, tellApart } from './lib/tellapart.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { best, first, HARVESTED, ids, moreEntities, needQualifiers, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
@@ -52,11 +54,18 @@ const lifeOf = new Map<string, { start?: DateV; end?: DateV }>();
 // Objects that a museum's own records hold, by holder and accession number.
 const atMuseum = new Map<string, string>();
 const nameKey = (cls: string, label: string, y: number | undefined) => `${cls}|${slugify(label)}|${y ?? ''}`;
+// The labels of the records of the other tools: a place that says which mosque is meant, and a label that is taken.
+const labelAt = new Map<string, string>();
+const takenLabels = new Set<string>();
+const governorateOf = new Map<string, string>();
 // The ids of the last run of this tool: an entity keeps its id when the table of types grows, and a new record
 // takes a slug that is free (lesson `ingest-run-order`). The registry remembers them (`remember`).
 const registry = Registry.load((rec) => {
   if (rec.prov.by === 'ingest/wikidata') return true;
   const cls = rec.id.slice(0, rec.id.indexOf('/'));
+  labelAt.set(rec.id, rec.label);
+  if (rec.kind === 'governorate' && rec.ext?.oad) governorateOf.set(rec.id, rec.ext.oad);
+  if (TOLD_APART.has(cls) && !formerIdsOfFixes().has(rec.id)) takenLabels.add(`${cls}|${rec.label.toLowerCase()}`);
   if (cls === 'person' && rec.end) existing.set(nameKey(cls, rec.label, rec.end.y), rec.id);
   if (cls === 'person' && rec.ext?.wikidata) lifeOf.set(rec.id, { start: rec.start, end: rec.end });
   if (cls === 'object') {
@@ -264,6 +273,10 @@ for (const [q, , id] of LABELS.same) {
   if (!registry.has(id!)) throw new Error(`schema/label-records.json (same) joins ${q} to ${id}, and no record of another source has that id`);
   if (!idOf.has(q!)) idOf.set(q!, id!);
 }
+const kindOfQ = new Map(kept.map((k) => [k.e.q, k.kind]));
+// The source gives this church as the residence of the popes from the first century to the tenth, and says of the building
+// neither when it was built nor what stood there before.
+const ST_MARK_ALEXANDRIA = 'Q1581553';
 const resolve = (q: string): string | undefined => (notSame.has(q) ? undefined : idOf.get(q) ?? registry.lookup([`wikidata:${q}`]));
 
 // The museums, the libraries and the collections that hold an object of this museum and have no record yet. Most
@@ -355,6 +368,31 @@ const kmApart = (a: [number, number], b: [number, number]): number => {
 };
 const EDGE_QUALS: Record<string, string> = { P580: 'from', P582: 'to', P585: 'at', P1545: 'ordinal' };
 
+// A building of Egypt and the unit that it stands in. The source sometimes names a governorate that is far from the
+// point that it gives (the pyramid of Ahmose in Matruh, 427 km away): then the point is right, because the pictures and
+// the maps show it, and the governorate is left out. A building with a point and no unit gets the district by the
+// district polygons, as the places tool does it for the points of Pleiades.
+const FAR_FROM_UNIT_KM = 40;
+const divisions = loadDivisions();
+function rightPlaces(id: string, geo: [number, number], rel: Rel[], src: Src[]): Rel[] {
+  const kept = rel.filter(([p, to]) => {
+    const oad = p === 'located_in' ? governorateOf.get(to) : undefined;
+    if (!oad) return true;
+    const far = kmToGovernorate(geo[0], geo[1], oad, divisions);
+    if (far <= FAR_FROM_UNIT_KM || !Number.isFinite(far)) return true;
+    console.log(`  ${id}: the governorate ${to} is ${far.toFixed(0)} km from the point of the source, left out`);
+    bump('a governorate more than 40 km from the point of the building, left out');
+    return false;
+  });
+  if (kept.some(([p, to]) => p === 'located_in' && to.startsWith('place/')) || kept.some(([p]) => p === 'part_of' || p === 'located_in')) return kept;
+  const at = locate(geo[0], geo[1], divisions);
+  const district = at && registry.lookup([`oad:${at.district}`]);
+  if (!at || !district) return kept;
+  const s = src.push({ id: 'source/geoboundaries', loc: `EGY ADM2, ${at.district}`, url: 'https://www.geoboundaries.org/', at: HARVESTED }) - 1;
+  bump('a building with a point and no place: the district from the polygons');
+  return [...kept, ['located_in', district, { s, by: 'position' }]];
+}
+
 const measures = readMeasures();
 function build(k: Kept, id: string): Rec {
   const e = k.e;
@@ -389,6 +427,9 @@ function build(k: Kept, id: string): Rec {
   if (k.cls === 'person') {
     start = at('P569');
     end = at('P570');
+    // "Ancient Egyptian high priest", who died in 1259: the source lost the minus of the year. The museum does not
+    // put it back by guessing, and leaves the date out.
+    if (signIsMissing(e.den, start, end)) { start = undefined; end = undefined; bump('dates: a person of ancient Egypt with a year of the Middle Ages or later (a lost minus), left out'); }
     const wrong = lifeCannotBe(start, end);
     if (wrong) {
       start = undefined;
@@ -452,6 +493,12 @@ function build(k: Kept, id: string): Rec {
     for (const item of best(e, p)) {
       const q = val<unknown>(item);
       if (typeof q !== 'string' || !/^Q\d+$/.test(q) || q === e.q || q === 'Q79') continue;
+      // "Residence: Hanging Church" on a pope names the seat of his office, and nobody lives in a church: he worked there.
+      const pred = p === 'P551' && kindOfQ.get(q) === 'church' ? 'worked_in' : EDGE[p];
+      if (pred === 'worked_in' && p === 'P551') {
+        if (q === ST_MARK_ALEXANDRIA) { bump('residence: the cathedral of Alexandria of today, for a pope of the early church, left out'); continue; }
+        bump('residence: a church is the seat of an office, worked_in and not lived_in');
+      }
       // "Collection: British Museum" on a painter says where works of the painter are; nobody holds the painter.
       const target = pred && !(p === 'P195' && k.cls !== 'object' && k.cls !== 'work' && k.cls !== 'monument') ? resolve(q) : undefined;
       if (target && target !== id) {
@@ -487,6 +534,9 @@ function build(k: Kept, id: string): Rec {
         facts.push({ k: factKey, v: label, ...(at ? { at } : {}), s: 0 });
       }
     }
+  }
+  if (k.cls === 'person') {
+    if (twoParents(rel, start?.y ?? end?.y)) bump('child_of: two fathers or two mothers of a person before the Romans, marked as uncertain');
   }
   // The source often gives an office twice, as a position with years and as a title with none. The relation with
   // no date is left out where the same office, in the same jurisdiction, has one with a date.
@@ -569,7 +619,7 @@ function build(k: Kept, id: string): Rec {
   }
   const found = k.cls === 'event' ? undefined : at('P575');
   if (found && !COARSE.has(found.p ?? '')) facts.push({ k: 'discovered', v: shortDate(found), s: 0 });
-  if (floruit) facts.push({ k: 'active', v: `${floruit[0]?.y ?? ''}/${floruit[1]?.y ?? ''}`, s: 0 });
+  if (floruit) facts.push({ k: 'active', v: activeText(floruit[0], floruit[1]), s: 0 });
 
   // Time: the chapter. A dynasty takes it from its number, and a person of a dynasty from the dynasty. Another
   // person takes it from the years in office, and else from the dates of life. A state takes it from its name, and
@@ -609,9 +659,19 @@ function build(k: Kept, id: string): Rec {
       // A state with a last year only: the year before it, for in its last year the next one begins.
       : start ? chapterForDate(start, middle(start)) : chapterForDate(end, end && end.y !== 1 ? middle(end) - 1 : end?.y))?.id;
   }
+  // A person with no date of any kind, whose description names the dynasty: "18th Dynasty".
+  if (!chapter && k.cls === 'person') {
+    const n = /\b(\d{1,2})(?:st|nd|rd|th) dynasty\b/i.exec(e.den ?? '')?.[1];
+    if (n) { chapter = chapterForDynasty(Number(n))?.id; by = 'text'; if (chapter) bump('chapter of a person from the dynasty that the description names'); }
+  }
+  if (k.cls === 'state' && by === 'date') {
+    const all = chaptersOfSpan(start, end);
+    if (all.length) { chapter = undefined; for (const c of all) rel.push(['in_period', c, { s: 0, by }]); bump('chapters of a state from the years that it lived in each'); }
+  }
   if (chapter) rel.push(['in_period', chapter, { s: 0, by }]);
 
   const geo = first<[number, number]>(e, 'P625');
+  if (k.cls === 'monument' && Array.isArray(geo) && geo.length === 2 && ids(e, 'P17').every((q) => q === 'Q79')) rel = rightPlaces(id, geo as [number, number], rel, src);
   const ext: Record<string, string> = { wikidata: e.q };
   const put = (key: string, p: string) => { const v = first<string>(e, p); if (typeof v === 'string') ext[key] = v; };
   put('geonames', 'P1566'); put('pleiades', 'P1584'); put('viaf', 'P214'); put('imdb', 'P345'); put('whs', 'P757');
@@ -668,8 +728,10 @@ for (const k of kept) {
   if (findBlocked(JSON.stringify(rec)).length) { bump('skip: content-safety (finished record)'); continue; }
   (byClass.get(k.cls) ?? byClass.set(k.cls, []).get(k.cls)!).push(rec);
 }
+// The islam.museum tool uses the Pleiades id of an entity that it keeps.
+const atIslamMuseum = new Set(FIXES.wikidataOf.map((row) => row[2]!));
 for (const [what, rows] of [['labels', FIXES.labels], ['descs', FIXES.descs], ['pleiadesOf', FIXES.pleiadesOf], ['dates', FIXES.dates.map((d) => [d.wikidata])], ['rels', FIXES.rels.map((d) => [d.wikidata])]] as [string, string[][]][]) {
-  for (const row of rows) if (!fixed.has(`${what} ${row[0]}`)) throw new Error(`schema/record-fixes.json (${what}) names ${row[0]}, and this tool makes no record of it`);
+  for (const row of rows) if (!fixed.has(`${what} ${row[0]}`) && !(what === 'pleiadesOf' && atIslamMuseum.has(row[0]!))) throw new Error(`schema/record-fixes.json (${what}) names ${row[0]}, and this tool makes no record of it`);
 }
 for (const q of RULE.reigns.keys()) if (mine.has(q) && !reignsUsed.has(q)) throw new Error(`schema/rulers.json (reigns) names ${q}, and the tool did not use the row`);
 // Edges may point to a record that the last test removed. Drop those edges.
@@ -678,6 +740,14 @@ for (const recs of byClass.values()) for (const r of recs) alive.add(r.id);
 for (const recs of byClass.values()) {
   for (const r of recs) {
     r.rel = (r.rel ?? []).filter(([, target]) => alive.has(target) || registry.has(target));
+  }
+}
+// Records of one class that share a label get a word more (lib/tellapart.ts).
+for (const [cls, recs] of byClass) {
+  for (const r of recs) labelAt.set(r.id, r.label);
+  for (const c of tellApart(cls, recs, (id) => labelAt.get(id), (label) => takenLabels.has(`${cls}|${label}`))) {
+    bump(`a label that two records share gets a word more: ${cls}`);
+    console.log(`  ${c.id}: "${c.to}"`);
   }
 }
 // An id is permanent (docs/engineering/04-architecture.md, section 5). An id of the last run must be the id of a record

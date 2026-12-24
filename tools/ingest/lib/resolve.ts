@@ -503,7 +503,9 @@ const BESIDE = /\b(?:below|beneath|above|near|outside|between|beside|behind|oppo
 /** "Tomb of Dagi (MMA 807) and Tomb TT 66": two tombs. "Tomb of Hatnefer and Ramose" is one tomb of two people. */
 const TWO_TOMBS = /\btombs?\b.*\band\s+(?:the\s+)?tombs?\b/i;
 /** "El-Amrah and Abydos": two sites. "Tomb of Iniuia and Iuy, Saqqara" is one site; its two names are people. */
-const TWO_SITES = /^(?!.*\b(?:tombs?|burials?|graves?|mastabas?|chapels?|temples?|houses?|pyramids?) of\b).*\S\s+and\s+\S/i;
+const TWO_SITES = /^(?!.*\b(?:tombs?|burials?|graves?|mastabas?|chapels?|temples?|houses?|pyramids?) of\b).*\S\s+(?:and|or)\s+\S/i;
+/** "Upper Egypt, Thebes or Northern Upper Egypt": the source does not say in which of two regions a thing was found. */
+const TWO_REGIONS = /\S\s+or\s+\S/i;
 
 /**
  * True when a locale names exactly one tomb as the place of the object: one tomb number, and no word that puts
@@ -737,7 +739,8 @@ export function resolveFindspot(ix: NameIndex, f: SpotIn): SpotAnswer | undefine
     : level('region', f.region, f.region ? namesFor(f.region) : [], []);
   ctx.boxes = whole;
   const up = (...hits: ({ id: string } | undefined)[]) => hits.filter((h): h is Got => !!h).map((h) => h.id);
-  // "El-Amrah and Abydos": two sites in one string, and no word on which.
+  if (f.region && TWO_REGIONS.test(f.region) && !isListedPlace(f.region)) return { why: 'several', tried: f.region };
+  // "El-Amrah and Abydos", "Lahun or Haraga": two sites in one string, and no word on which.
   if ([f.site, f.subregion].some((s) => !!s && TWO_SITES.test(s) && !isListedPlace(s))) {
     return region ?? { why: 'several', tried: (f.site && TWO_SITES.test(f.site) ? f.site : f.subregion)! };
   }

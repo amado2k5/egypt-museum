@@ -24,10 +24,12 @@ export type FixFile = {
   rels: { wikidata: string; label: string; pred: string; target: string; targetLabel: string; src: Src; says: string }[];
   /** Another year for a date of a record of islam.museum, from a page of a book: it stands in the note of the date. */
   notes: { im: string; label: string; at: 'start' | 'end'; year: number; note: string; src: Src; says: string }[];
-  /** Id at islam.museum (or "*" for every record), words of the text there, words here, reason. */
+  /** Id at islam.museum (or "*" for every record), words of the text there, words here, reason, and a source that goes with the words. */
   texts: string[][];
   /** Id at islam.museum, label there, Wikidata id, label there, evidence. */
   wikidataOf: string[][];
+  /** Id at islam.museum, label there, id at islam.museum of the record that stays, evidence: two records there for one thing. */
+  imSame: string[][];
   /** Id at islam.museum, Wikidata id, label there, evidence: one person, though the years of life of the two differ widely. */
   onePerson: string[][];
   /** Wikidata id, label, Pleiades id, title there, evidence. */
@@ -45,6 +47,7 @@ type Entity = { q: string; en?: string; den?: string; dar?: string; c: Record<st
 
 const plain = (item: unknown): unknown => {
   const v = item && typeof item === 'object' && !Array.isArray(item) && 'v' in item ? (item as { v: unknown }).v : item;
+  if (Array.isArray(v)) return v.join(',');
   return v && typeof v === 'object' && 't' in v ? (v as { t: string }).t : v;
 };
 const count = (text: string, re: RegExp): number => (text.match(re) ?? []).length;
