@@ -362,36 +362,42 @@ had left the first two packs. The second run kept the five packs and wrote 2 new
 (2,457,038,848 bytes). All packs of the family "main": 66,805 files, 6,008,794,624 bytes. With the
 plates: 69,504 files, 6,304,210,944 bytes.
 
-The state in git after the fourth run:
+**The fifth run, the pictures chosen by hand** (decisions D300 to D309). 71 new pictures made 183 files (`pack-0008.tar`, 18,767,872
+bytes). 182 pictures left: 163 plates of Prisse d'Avennes with a word printed on them, 18 weaker copies, and one whose status in the
+United States is not known. So `pack-0003.tar`, `pack-0005.tar`, `pack-0006.tar` and `pack-0007.tar` were written again. All packs of the
+family "main": 66,451 files, 5,959,110,656 bytes. With the plates: 69,150 files, 6,254,526,976 bytes.
+
+The state in git after the fifth run:
 
 | Source | Media records | Without files (`prophet-depiction`) | Pictures with files | With a veil | Files | Bytes |
 |---|--:|--:|--:|--:|--:|--:|
-| The Met (`met/`) | 13,588 | 0 | 13,588 | 8 | 38,318 | 2,543,685,138 |
+| The Met (`met/`) | 13,588 | 0 | 13,588 | 10 | 38,320 | 2,543,685,934 |
 | Cleveland (`cleveland/`) | 882 | 0 | 882 | 0 | 1,983 | 50,255,686 |
 | The Walters (`walters/`) | 19 | 0 | 19 | 0 | 47 | 1,555,239 |
 | Wellcome (`wellcome/`) | 593 | 63 | 530 | 10 | 1,597 | 365,773,325 |
-| Commons, eleven sets (`commons/`) | 8,709 | 9 | 8,700 | 14 | 24,860 | 2,996,198,561 |
+| Commons, twelve sets (`commons/`) | 8,598 | 9 | 8,589 | 14 | 24,504 | 2,946,785,235 |
 | The plates of the Description de l'Égypte (`description/`) | 898 | 0 | 898 | 5 | 2,699 | 293,356,187 |
-| **All** | **24,689** | **72** | **24,617** | **37** | **69,504** | **6,250,824,136** |
+| **All** | **24,578** | **72** | **24,506** | **39** | **69,150** | **6,201,411,606** |
 
 | Width | Files | Bytes |
 |---|--:|--:|
-| 400 | 23,844 | 324,172,096 |
-| 960 | 21,087 | 1,358,808,947 |
-| 1920 | 16,662 | 3,713,293,672 |
-| the width of the original, below 1920 | 7,874 | 854,533,830 |
-| veil | 37 | 15,591 |
+| 400 | 23,729 | 321,913,716 |
+| 960 | 20,957 | 1,346,811,789 |
+| 1920 | 16,646 | 3,712,622,716 |
+| the width of the original, below 1920 | 7,779 | 820,046,998 |
+| veil | 39 | 16,387 |
 
 | Pack | Files | Bytes | SHA-256 |
 |---|--:|--:|---|
 <!-- packs:start -->
 | `pack-0001.tar` | 29,272 | 1,899,122,688 | `7ef311f1afe75f25b79f777f8135c2b19372cc57940c49eef89854af97e3c701` |
 | `pack-0002.tar` | 12,602 | 1,077,043,200 | `db13cd20b263e8871ca170124e764058f7964792b154dbda49ad6ce165c5ab5a` |
-| `pack-0003.tar` | 2,468 | 281,148,928 | `c7ea2b7eeb2d4b0a6fa099b90836094f3934c4f77ba01efb7a86837e14f45a5c` |
+| `pack-0003.tar` | 1,956 | 214,940,160 | `73d2e238a108ed07bff43bc4624b1b45b6df7b6a616bdaf07c2982983fc89679` |
 | `pack-0004.tar` | 68 | 15,582,720 | `f023cfd711aaea8aa205c89f5419e2a2590ad321b9211eb1f2a09e2608e0245e` |
-| `pack-0005.tar` | 2,460 | 278,858,240 | `6bfda2200666c0b978cefa17a1faf16422e3f31ff64c7fb5fee5424da13e4133` |
-| `pack-0006.tar` | 14,930 | 1,899,938,304 | `dcfff74d96effaa2ab6981a1f4b0860a8e4ee25e840ec6e50bb13c411ea90116` |
-| `pack-0007.tar` | 5,005 | 557,100,544 | `a1229bdff31393257b7bd962ff8baad49e88d58f63d04b35fa3746bb8d79a0cb` |
+| `pack-0005.tar` | 2,457 | 278,720,000 | `b9c92a1bff28334b5645c79499a58e44416d74f969a6302e2b6c1d3730fc60d8` |
+| `pack-0006.tar` | 14,913 | 1,898,170,368 | `f359a4ca3d7506fcacfe10330655bb7e52849ba72220bead15c4ed29dd3bb742` |
+| `pack-0007.tar` | 5,000 | 556,763,648 | `08f33b446267a563ccc5a55fad9c69e10d1b1465aec9a72a4f74c12b302686ef` |
+| `pack-0008.tar` | 183 | 18,767,872 | `9bade1d184795fffd4dd67fd4952a3a489a80fa15767fad99ef84dcdfbce3734` |
 | `plates-0001.tar` | 2,699 | 295,416,320 | `c88a4f6249e2d4f2b460563ddde0c9440530c6e15cdeebcd918dcb5c4e20daf1` |
 <!-- packs:end -->
 
@@ -419,11 +425,11 @@ Sources without pictures:
 ## 9. The release
 
 The pack tool uploads nothing. The packs of an index lie in the folder `media-packs/` of the work folder that the pack tool
-ran with. On 24 December 2026 the nine packs of the index lay in three places on the build disk:
+ran with. On 24 December 2026 the packs of these families lay in three places on the build disk:
 
 | Packs | Folder |
 |---|---|
-| `pack-0001.tar` to `pack-0007.tar` | `/Volumes/egypt-build/out/scratch-pictures/work/media-packs/` |
+| `pack-0001.tar` to `pack-0008.tar` | `/Volumes/egypt-build/out/scratch-pictures/work/media-packs/` |
 | `plates-0001.tar` | `/Volumes/egypt-build/out/plates/work/media-packs/` |
 | `av-0001.tar` | `/Volumes/egypt-build/out/media-packs/` (the packs `pack-0001` to `pack-0003` in this folder are old: never upload them) |
 
@@ -666,18 +672,19 @@ afterwards. "The licence allows" is the number that the `looked` entry of the li
 <!-- sets:start -->
 | Set | Looked at | Of these, the licence allows | Left out by the place words | Dropped after the look | In the museum |
 |---|--:|--:|--:|--:|--:|
-| `bonfils` | 1,081 | 1,070 | 772 | 64 | 234 |
-| `david-roberts-egypt` | 9 | 9 | 0 | 0 | 9 |
-| `egyptian-revolution-1919` | 99 | 95 | 0 | 17 | 78 |
-| `egyptian-revolution-1952` | 21 | 19 | 0 | 6 | 13 |
+| `bonfils` | 1,081 | 1,070 | 772 | 66 | 232 |
+| `david-roberts-egypt` | 9 | 9 | 0 | 1 | 8 |
+| `egyptian-revolution-1919` | 99 | 96 | 0 | 18 | 78 |
+| `egyptian-revolution-1952` | 21 | 20 | 0 | 6 | 14 |
 | `elephantine-papyri` | 743 | 743 | 0 | 1 | 742 |
-| `frith-egypt` | 235 | 233 | 0 | 2 | 231 |
-| `history-of-cairo` | 2,776 | 2,776 | 0 | 365 | 2,411 |
-| `islamic-architecture-cairo` | 4,498 | 4,498 | 0 | 253 | 4,245 |
+| `frith-egypt` | 235 | 233 | 0 | 7 | 226 |
+| `history-of-cairo` | 2,776 | 2,775 | 0 | 369 | 2,406 |
+| `islamic-architecture-cairo` | 4,498 | 4,498 | 0 | 256 | 4,242 |
 | `lepsius-denkmaeler` | 1 | 1 | 0 | 0 | 1 |
-| `prisse-d-avesnes` | 382 | 382 | 0 | 0 | 382 |
+| `prisse-d-avesnes` | 382 | 382 | 0 | 165 | 217 |
 | `wikidata-leads` | 397 | 397 | 0 | 34 | 363 |
-| **All** | **10,242** | **10,223** | **772** | **742** | **8,709** |
+| `hand-picked` | 80 | 78 | 0 | 9 | 69 |
+| **All** | **10,322** | **10,302** | **772** | **932** | **8,598** |
 <!-- sets:end -->
 
 **The look of the first five sets (24 December 2026).** 1,708 pictures on 39 contact sheets of 48 pictures; 31
@@ -865,10 +872,10 @@ The tool writes its counts, and every record that a rule left without pictures, 
 ### The numbers of 24 December 2026
 
 <!-- links:start -->
-8,709 pictures of Commons and 24,929 records with an image statement, a category or a Wikidata
-entity. 769 records get 1,766 picture links: 284 monuments, 302 places, 168 people, 9 events, 4 states, 2 works. 1,251 links
-come from the category, 442 from the image statement and 73 are plates. 181 second copies were not linked, 3,065 pictures were
-beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 76 links are
+8,598 pictures of Commons and 24,488 records with an image statement, a category or a Wikidata
+entity. 761 records get 1,633 picture links: 240 monuments, 263 places, 227 people, 25 events, 4 states, 2 works. 1,158 links
+come from the category, 411 from the image statement and 64 are plates. 144 second copies were not linked, 3,063 pictures were
+beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 77 links are
 refused by the list.
 <!-- links:end -->
 

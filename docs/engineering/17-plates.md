@@ -151,7 +151,8 @@ remains or a prophet's name and they show neither (bones of birds and bats, pain
 
 ## 8. Not done, and known limits
 
-- **"Then and now" shows 15 pairs.** 114 records have a plate that is a view. The first photographs with a date of our time gave
+- **"Then and now" shows 16 pairs.** The pictures chosen by hand added Bab al-Futuh, and four more pairs that were refused. Before
+  them: 114 records have a plate that is a view. The first photographs with a date of our time gave
   43 pairs by the rule. The look kept 15, some with another plate than the rule had taken, and refused 28: tombs beside a road of today,
   a view of a town beside a picture from space, and a map whose date was the day of its scan.
 - **Two plates wait for the owner**: "Chirurgie" (1268848, drawings of the bodies of sick people) and 1268851
