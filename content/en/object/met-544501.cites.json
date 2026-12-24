@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"544501","hash":"049a349c70988241","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544501","hash":"63fa176cd6f0a147","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544501","hash":"6e989e1814fba116","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544501","hash":"b5c713e26b393e80","status":"unverifiable-by-index"},
+{"s":"source/petrie-the-arts-and-crafts-of-ancient-egypt","loc":"","hash":"e4d0da3e49055204","status":"verified","terms":["Amenhotep"],"missing":["Painters"],"hint":["The use of blue paint, of copper frit"],"leaf":"https://www.gutenberg.org/ebooks/52830"},
+{"s":"source/weigall-the-treasury-of-ancient-egypt-1911","loc":"p.247","hash":"73bd3e66e8ab7d9e","status":"verified","terms":["Thebes"],"missing":["Malkata"],"hint":["wine-jars"],"offset":0,"leaf":"https://archive.org/details/treasuryofancien00weigrich/page/n246"}
+]}
