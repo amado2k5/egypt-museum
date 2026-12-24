@@ -107,8 +107,10 @@ const pleiades = [...readJsonl<Pl>(join(WORK, 'places', 'pleiades.jsonl'))];
 
 const TYPES = readJson(join(ROOT, 'schema', 'wikidata-types.json')) as { map: string[][] };
 const PLACE_KIND = new Map<string, string>(TYPES.map.filter((r) => r[2] === 'place').map((r) => [r[0]!, r[3]!]));
+/** The kind of one entity by hand (`named`): it wins over the kinds of its types. */
+const NAMED_KIND = new Map<string, string>((typesFile().named ?? []).filter((r) => r[2] === 'place').map((r) => [r[0]!, r[3]!]));
 const SETTLED = ['city', 'town', 'village', 'quarter', 'hamlet', 'settlement'];
-const NATURAL_OR_OLD = new Set([...PLACE_KIND.values()].filter((k) => !SETTLED.includes(k) && k !== 'governorate' && k !== 'district'));
+const NATURAL_OR_OLD = new Set([...PLACE_KIND.values(), ...NAMED_KIND.values()].filter((k) => !SETTLED.includes(k) && k !== 'governorate' && k !== 'district'));
 
 // The Wikidata entities that are places, and the ids of all the others (another tool may keep them).
 const compact = new Map<string, WdEntity>();
@@ -270,7 +272,8 @@ function makeG(key: string, q: string | undefined, gnId: string | undefined, row
   const g: G = { key, q, e, st, gn, kinds: [], parents: [], ar: [], en: [], note: (q ? entityNotes[q] : undefined) ?? entityNotes[key] };
   if (osmOnly) g.osm = { id: row!.sources.osm!, place: row!.osm_place, en: row!.en ?? undefined, ar: row!.ar ?? undefined };
   const types = e ? ids(e, 'P31') : st?.types ?? [];
-  g.kinds = [...new Set(types.map((t) => PLACE_KIND.get(t)).filter((k): k is string => Boolean(k)))];
+  const byHand = q ? NAMED_KIND.get(q) : undefined;
+  g.kinds = byHand ? [byHand] : [...new Set(types.map((t) => PLACE_KIND.get(t)).filter((k): k is string => Boolean(k)))];
   g.parents = e ? ids(e, 'P131') : st?.parents ?? [];
   const wdGeo = e ? wdPoint(e) : undefined;
   const whole = (c?: [number, number] | null) => Boolean(c) && Number.isInteger(c![0]) && Number.isInteger(c![1]);
@@ -1446,7 +1449,7 @@ const SINAI = new Set(['EG34', 'EG35']);
 // depression, a plain or a peninsula for which the source gives an area of 100 km² or more (Lake Manzala, the
 // Qattara Depression). A cape ("Ra's …") and a pond are not wide.
 // A sea, a gulf, a strait and a delta are wide in the same way.
-const WIDE_LAND_KINDS = new Set(['river', 'canal', 'region', 'desert', 'sea', 'gulf', 'strait', 'delta']);
+const WIDE_LAND_KINDS = new Set(['river', 'canal', 'road', 'region', 'desert', 'sea', 'gulf', 'strait', 'delta']);
 const WIDE_BY_AREA = new Set(['lake', 'depression', 'plain', 'peninsula']);
 const WIDE_AREA_KM2 = 100;
 const what = (g: G): string => `${g.key} ${g.en[0] ?? ''} | ${g.ar[0] ?? ''} | ${g.kinds.join(',')} ${g.gn?.fc ?? ''} ${g.osm?.place ?? ''}`;
@@ -1603,7 +1606,7 @@ for (const g of entries) {
   // unit: the museum computes none for it, and names only the units that its source names (decision D124).
   const size = g.e ? measureFacts(measures.get(g.e.q), 'place', g.e.q).find((f) => f.k === 'area') : undefined;
   const area = size?.u === 'km²' ? Number(size.v) : undefined;
-  const wide = WIDE_LAND_KINDS.has(kind) || g.kinds.some((k) => k === 'desert' || k === 'region') || (WIDE_BY_AREA.has(kind) && typeof area === 'number' && area >= WIDE_AREA_KM2);
+  const wide = WIDE_LAND_KINDS.has(kind) || Boolean(g.note?.noPoint) || g.kinds.some((k) => k === 'desert' || k === 'region') || (WIDE_BY_AREA.has(kind) && typeof area === 'number' && area >= WIDE_AREA_KM2);
   let nearestDistrict: string | undefined;
   if (g.lat !== undefined && !loc && inEgypt && !gov && !beyond && !wide) {
     const nearest = dists.map((u) => ({ u, d: km(g.lat!, g.lon!, u.lat, u.lon) })).sort((a, b) => a.d - b.d)[0]!;
@@ -1896,23 +1899,26 @@ function sameNameNear(lat: number, lon: number, slug: string, title: string): Sp
   return best?.sp;
 }
 
-// The places of Pleiades that are a monument of the Wikidata tool (schema/record-fixes.json, `pleiadesOf`).
-const pleiadesJoined = new Map(fixesFile().pleiadesOf.map((row) => [row[2]!, row[3]!]));
+// The places of Pleiades that are an entity of Wikidata by hand (schema/record-fixes.json, `pleiadesOf`): a monument of the
+// Wikidata tool, or a place of this tool. The points of a wide land ("Thebaid") can lie far apart.
+const pleiadesJoined = new Map(fixesFile().pleiadesOf.map((row) => [row[2]!, row]));
 for (const p of pleiades) {
   const joined = pleiadesJoined.get(p.id);
-  if (joined !== undefined) {
-    if (joined !== p.title) throw new Error(`schema/record-fixes.json (pleiadesOf) expects the title "${joined}" for ${p.id}; the stored file has "${p.title}"`);
-    bump('Pleiades: a monument of the Wikidata tool, by schema/record-fixes.json');
-    continue;
+  const byHand = joined && draftOfQ.get(joined[0]!);
+  if (joined) {
+    if (joined[3] !== p.title) throw new Error(`schema/record-fixes.json (pleiadesOf) expects the title "${joined[3]}" for ${p.id}; the stored file has "${p.title}"`);
+    if (!byHand) { bump('Pleiades: a monument of the Wikidata tool, by schema/record-fixes.json'); continue; }
+    if (byHand.ext.pleiades !== p.id) { byHand.ext.pleiades = p.id; byHand.keys.push(`pleiades:${p.id}`); }
+    bump('Pleiades: joined to a place by schema/record-fixes.json');
   }
   const loc = locate(p.lat, p.lon, divisions);
-  if (!loc) { bump('Pleiades: outside Egypt'); continue; }
-  let known = byPleiades.get(p.id);
+  if (!loc && !byHand) { bump('Pleiades: outside Egypt'); continue; }
+  let known = byHand ?? byPleiades.get(p.id);
   // The Pleiades id that Wikidata states joins the place of Pleiades to the record only when the two points are
   // within 10 km of each other (decision D121): "Abusir" of Lake Mariout bore the id of the Abusir of the pyramids.
   // A wide land (a lake, a nome, a river) has no one point. The point of an ancient place is a proposal: there
   // the same name is enough.
-  if (known && known.lat !== undefined && !WIDE_LAND.has(known.kind) && km(known.lat, known.lon!, p.lat, p.lon) > 10
+  if (known && !byHand && known.lat !== undefined && !WIDE_LAND.has(known.kind) && km(known.lat, known.lon!, p.lat, p.lon) > 10
     && !(OLD_KINDS.has(known.kind) && plLike(p, known))) {
     leave('a Pleiades id that Wikidata states is not used: more than 10 km apart', `${known.label} ${known.ext.wikidata ?? ''} | Pleiades ${p.id} ${p.title} | ${km(known.lat, known.lon!, p.lat, p.lon).toFixed(0)} km`);
     delete known.ext.pleiades;
@@ -1935,6 +1941,7 @@ for (const p of pleiades) {
     bump('Pleiades: ancient names added to a place');
     continue;
   }
+  if (!loc) continue;
   if (registry.lookup([`pleiades:${p.id}`])) { bump('Pleiades: another tool keeps this place'); continue; }
   const pks = p.types.map((t) => PL_PLACE[t]).filter(Boolean);
   // "Nile Delta", which Pleiades types as a river: a delta is a land.
