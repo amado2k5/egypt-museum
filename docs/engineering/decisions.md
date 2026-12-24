@@ -1987,7 +1987,7 @@ no link to the movement's own media, one page and not two, no membership of a li
 
 **D322 · A caption is made plain by a rule, and by hand where the rule finds nothing.** A reviewer read "121012-N-WO496-004 SUEZ CANAL"
 and "... at Luxor - panoramio" under pictures. A rule takes the marks of collections and cameras away from the names of files on Wikimedia
-Commons (`tools/ingest/lib/plain-caption.ts`); it changed 2,331 captions. 172 more were written by hand, from the words of the file page
+Commons (`tools/ingest/lib/plain-caption.ts`); it changed 2,328 captions. 218 more were written by hand, from the words of the file page
 and after a look where the page says little. The name of the file stays on the record as its source.
 Cost: a rule can cut a word that a person would keep. The name of the source stands on the page of the picture.
 

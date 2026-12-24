@@ -893,7 +893,7 @@ before. The record of the object says where it was found; the list says why the 
 
 <!-- links:start -->
 8,598 pictures of Commons and 24,495 records with an image statement, a category or a Wikidata
-entity. 801 records get 1,630 picture links: 243 monuments, 266 places, 251 people, 26 events, 4 states, 2 works. 1,161 links
+entity. 801 records get 1,630 picture links: 243 monuments, 266 places, 251 people, 26 events, 4 states, 2 works, 9 objects. 1,161 links
 come from the category, 413 from the image statement and 56 are plates. 144 second copies were not linked, 3,063 pictures were
 beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 78 links are
 refused by the list.
