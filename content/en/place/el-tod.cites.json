@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.604","hash":"05d8fd16d7aa22f4","status":"verified","missing":["1914"],"hint":["inhabited by a sheikh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n603"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.604","hash":"5601dae465cfe810","status":"verified","missing":["Ptolemies","Romans"],"hint":["Ptolemaic and imperial"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n603"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.604","hash":"9723dc414b8a5f93","status":"verified","terms":["Tod","Luxor"],"missing":["Monthu"],"hint":["dedicated to Mont"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n603"},
+{"s":"source/champollion-lettres-ecrites-degypte-et-de-nubie-en-1828-et","loc":"","hash":"4641dfdd840c4f81","status":"verified","missing":["Monthu"],"hint":["Triade","Harphré"],"leaf":"https://www.gutenberg.org/ebooks/10764"},
+{"s":"source/champollion-lettres-ecrites-degypte-et-de-nubie-en-1828-et","loc":"","hash":"fabae69e3f1b0d6f","status":"verified","missing":["1829"],"hint":["Tuphium","fellahs"],"leaf":"https://www.gutenberg.org/ebooks/10764"},
+{"s":"source/pleiades","loc":"786132","hash":"9c0cf1f3eb0a4e58","status":"unverifiable-by-index"}
+]}

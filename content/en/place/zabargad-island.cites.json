@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895","loc":"p.94","hash":"96383cf66cc22c87","status":"verified","terms":["Bruce"],"missing":["James"],"hint":["sinkings or shafts","probably that of Zabargad"],"offset":0,"leaf":"https://archive.org/details/churchesmonaster00abusuoft/page/n93"},
+{"s":"source/lucas-ancient-egyptian-materials-1926","loc":"p.179","hash":"499d585d94259128","status":"verified","missing":["1926"],"hint":["found only in St. John's island","green"],"offset":0,"leaf":"https://archive.org/details/AncientEgyptianMaterials/page/n178"},
+{"s":"source/lucas-ancient-egyptian-materials-1926","loc":"p.179","hash":"5d92b2e11eec1dd3","status":"verified","terms":["Strabo","Pliny"],"missing":["Greeks","Topazios"],"hint":["Strabo and Pliny call topaz"],"offset":0,"leaf":"https://archive.org/details/AncientEgyptianMaterials/page/n178"},
+{"s":"source/lucas-ancient-egyptian-materials-1926","loc":"p.179","hash":"7772c5c83ccb10b9","status":"verified","terms":["Red","Sea"],"missing":["Zabargad"],"hint":["St. John's island in the Red Sea"],"offset":0,"leaf":"https://archive.org/details/AncientEgyptianMaterials/page/n178"},
+{"s":"source/lucas-ancient-egyptian-materials-1926","loc":"p.179","hash":"aea60d3ec2fade0b","status":"verified","missing":["18"],"hint":["scarab of the Eighteenth Dynasty"],"offset":0,"leaf":"https://archive.org/details/AncientEgyptianMaterials/page/n178"},
+{"s":"source/pleiades","loc":"789002572","hash":"5d92b2e11eec1dd3","status":"unverifiable-by-index"}
+]}

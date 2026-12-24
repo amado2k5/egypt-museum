@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The Canal of the Pharaohs joined the Nile to the [Red Sea](/place/red-sea/) more than two thousand years before the [Suez Canal](/place/suez-canal/). {cite:baedeker-egypt-and-the-sudan-1914 p.408 "Necho|Red Sea"} It did not run from sea to sea: ships left the Nile near Bubastis and sailed east through a dry valley. {cite:baedeker-egypt-and-the-sudan-1914 p.408 "Bubastis|Wadi Tumilat"} King [Necho II](/person/necho-ii/) began the last part. {cite:baedeker-egypt-and-the-sudan-1914 p.408 "Necho"} Herodotus was told that 120,000 Egyptians died in the work, and that an oracle stopped it: the king was working for the foreigner. {cite:baedeker-egypt-and-the-sudan-1914 p.408 "120,000 Egyptians perished|oracle"} A hundred years later [Darius I](/person/darius-i/) of Persia finished the canal and set up great stones along its bank to say so. {cite:baedeker-egypt-and-the-sudan-1914 p.408 "Darius commemorate|various monuments"}
+
+Ptolemies and Romans repaired it, and it fell to ruin again. {cite:baedeker-egypt-and-the-sudan-1914 p.408 "disrepair|Trajan"} [Amr ibn al-As](/person/amr-ibn-al-as/) cleared it once more in less than a year, and corn went by ship to Medina. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.44 "less than a year|Medina"} In the eighth century the caliph al-Mansur is said to have had it filled in. {cite:abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895 p.203 "said to have filled it up"} The canal that brings Nile water to Ismailia follows its bed in many places. {cite:baedeker-egypt-and-the-sudan-1914 p.406 "restoration of an earlier canal|frequently been followed"}

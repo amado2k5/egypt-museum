@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.75","hash":"0c0d63abc9f3695f","status":"verified","missing":["Faiyum","Lake","Qarun"],"hint":["marine mammals"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n74"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.75","hash":"2c7e38a63866c353","status":"verified","terms":["Geological","Museum","Cairo"],"missing":["1914"],"hint":["Geological Museum"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n74"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.75","hash":"6532d0bb8b1e8d58","status":"verified","hint":["marine mammals","carried down by the river"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n74"},
+{"s":"source/wikidata","loc":"Q501833","hash":"641031aaa5dffe87","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q501833","hash":"9f95f3d9b2b8a2b2","status":"unverifiable-by-index"}
+]}

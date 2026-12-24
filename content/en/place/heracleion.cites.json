@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.239","hash":"415925c738a448c6","status":"verified","terms":["Heracleion"],"hint":["Heracleion"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n238"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.239","hash":"f48057a10c880681","status":"verified","terms":["Osiris","Canopus"],"hint":["sacred boat of Osiris"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n238"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"0103a7328cabcc14","status":"verified","terms":["Thonis"],"hint":["Thonis"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"6710008beeddfe07","status":"verified","hint":["Canobic mouth"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"6882546a67a3861e","status":"verified","terms":["Helen","Alexander","Sparta"],"missing":["Paris"],"hint":["contrary winds drove him","Helen"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"bf60f3d08c417772","status":"verified","terms":["Heracles"],"hint":["temple of Heracles","take refuge"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/wikidata","loc":"Q1607758","hash":"1c229b4cced8ee4a","status":"unverifiable-by-index"}
+]}

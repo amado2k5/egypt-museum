@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.545","hash":"8364b1d4a0c9c906","status":"verified","terms":["Beside"],"hint":["libraries","prisons","workmen"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n544"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.545","hash":"d8505dc04a6b7412","status":"verified","terms":["Theban","Necropolis","Thebes"],"missing":["Nile"],"hint":["City of the Dead"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n544"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the","loc":"","hash":"446aa0d48eca044a","status":"verified","terms":["Ramesses","Paser"],"hint":["Paser seized the opportunity"],"leaf":"https://www.gutenberg.org/ebooks/75684"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the","loc":"","hash":"6e43ec5cd6afbfa9","status":"verified","hint":["eight parts"],"leaf":"https://www.gutenberg.org/ebooks/75684"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the","loc":"","hash":"7ac7c9239e17b55d","status":"verified","terms":["Paser"],"hint":["found on examination to be untouched"],"leaf":"https://www.gutenberg.org/ebooks/75684"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the","loc":"","hash":"c8d89c58be788d63","status":"verified","missing":["Sobekemsaf"],"hint":["We stripped off the gold"],"leaf":"https://www.gutenberg.org/ebooks/75684"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the","loc":"","hash":"f5d2e167eb19fe9b","status":"verified","terms":["Prince"],"hint":["Prince of the West"],"leaf":"https://www.gutenberg.org/ebooks/75684"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.687","hash":"7d9082be604a6419","status":"verified","terms":["Bahari"],"missing":["Deir"],"hint":["royal bodies were concealed"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n686"},
+{"s":"source/weigall-the-treasury-of-ancient-egypt-1911","loc":"p.373","hash":"cfcc6eaf0779fa38","status":"verified","missing":["1911"],"hint":["Theban Necropolis on the telephone"],"offset":0,"leaf":"https://archive.org/details/treasuryofancien00weigrich/page/n372"}
+]}

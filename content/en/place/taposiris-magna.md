@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Taposiris Magna, today Abusir, is a temple on a ridge above the sea west of [Alexandria](/place/alexandria/), beside an ancient lighthouse. {cite:baedeker-egypt-and-the-sudan-1914 p.231 "Taposiris Magna|ridge rising from the seashore"} {cite:baedeker-egypt-and-the-sudan-1914 p.231 "probably a lighthouse of the Roman period"} Its name speaks of [Osiris](/deity/osiris/), and many towns with such names claimed to be the place where he lay buried. {cite:baedeker-egypt-and-the-sudan-1914 p.231 "dedicated to Osiris"} {cite:sharpe-the-history-of-egypt-1859 v.1 p.139 "burial-place|Taposiris"} The outer walls are of limestone and stand well; the rooms inside are gone. {cite:baedeker-egypt-and-the-sudan-1914 p.231 "good preservation|interior are destroyed"} Old stairs lead up the two towers of the gate, to a view of the blue sea, the desert and the fields. {cite:baedeker-egypt-and-the-sudan-1914 p.231 "ancient stairway|blue sea"} In the sixth century the high officials of the emperor preferred to live here, a day's journey from the city, in palaces with baths. {cite:butcher-the-story-of-the-church-of-egypt-1897 p.354 "Byzantine officials|palaces and baths"}

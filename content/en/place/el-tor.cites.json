@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.710","hash":"1bb0503c790d7035","status":"verified","missing":["1914"],"hint":["quarantine-station"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n709"},
+{"s":"source/lepsius-discoveries-in-egypt-ethiopia-and-the-peninsula-of-sinai","loc":"","hash":"3b3b6eaaa55f5cfe","status":"verified","terms":["Raithu"],"hint":["Raithu, i. e. Tor"],"leaf":"https://www.gutenberg.org/ebooks/70375"},
+{"s":"source/lepsius-discoveries-in-egypt-ethiopia-and-the-peninsula-of-sinai","loc":"","hash":"51d45f64f9c5db52","status":"verified","missing":["1840"],"hint":["such confusions"],"leaf":"https://www.gutenberg.org/ebooks/70375"},
+{"s":"source/lepsius-discoveries-in-egypt-ethiopia-and-the-peninsula-of-sinai","loc":"","hash":"c29214d2019aeb78","status":"verified","terms":["Elim","Moses"],"missing":["Saint","Catherine","Bible"],"hint":["Elim for Raithu","the convent there"],"leaf":"https://www.gutenberg.org/ebooks/70375"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.147","hash":"40a7d6e83ce97588","status":"verified","hint":["monastic establishment","cells, oratories"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n146"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.147","hash":"897a40fb71fdac70","status":"verified","terms":["Tor","Sinai"],"missing":["Gulf","Suez","1870"],"hint":["single port and village"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n146"},
+{"s":"source/uk-command-paper-egypt-no-1-1902","loc":"p.37","hash":"61eed9a7c069f44c","status":"verified","terms":["African","Mecca"],"missing":["1902"],"hint":["quarantine or observation at Tor"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.106729/106729.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1902","loc":"p.37","hash":"81f3a6c480af9aca","status":"verified","terms":["Sudan","500"],"hint":["500 miles","sailing-boat"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.106729/106729.pdf"}
+]}

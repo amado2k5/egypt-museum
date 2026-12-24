@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Gezira means simply "island", and this one lies in the Nile in the middle of [Cairo](/place/cairo/). {cite:baedeker-egypt-and-the-sudan-1914 p.283 "an island in the Nile"} In 1914 it was the garden of the rich. {cite:baedeker-egypt-and-the-sudan-1914 p.283 "fashionable resort"} It had villas, public gardens, a sporting club with a racecourse, and a grotto with fish from the Nile. {cite:baedeker-egypt-and-the-sudan-1914 p.283 "Sporting Club|Aquarium"} A palace had become a hotel, like many of the great houses that the rulers of the 19th century had put up along the river. {cite:baedeker-egypt-and-the-sudan-1914 p.283 "Ghezireh Palace Hotel"} {cite:lane-poole-cairo-sketches-of-its-history-monuments-and-social-1898 p.307 "islands of|Gezira"} Stanley Lane-Poole hated them all and called every one of them an eyesore. {cite:lane-poole-cairo-sketches-of-its-history-monuments-and-social-1898 p.307 "eyesore"} A new bridge with a middle part that could be lifted for boats joined the island to Bulaq in 1912. {cite:baedeker-egypt-and-the-sudan-1914 p.283 "1909-12|lifting span"} The northern part of the island is now the quarter of [Zamalek](/place/zamalek/). {cite:wikidata Q512874}

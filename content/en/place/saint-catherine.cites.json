@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"04ddc49a8c31e15a","status":"verified","terms":["Israel","Sinai","1967"],"hint":["occupied Sinai during the June 1967 War"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1977-80v08","loc":"p.1189","hash":"8b7bf5bf63b04d55","status":"verified","terms":["Israelis","Moses"],"hint":["pray next Bairam","God spoke to Moses"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v08.xml"},
+{"s":"source/frus-1977-80v08","loc":"p.1268","hash":"b2b106865cad57fd","status":"verified","terms":["Catherine","Sinai"],"missing":["Saint"],"hint":["foot of Mount Sinai"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v08.xml"},
+{"s":"source/frus-1977-80v09ed2","loc":"p.1025","hash":"06bfd2f7fe7c0a32","status":"verified","terms":["Israel","15","1979"],"hint":["November 15","two months ahead"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v09Ed2.xml"},
+{"s":"source/frus-1977-80v09ed2","loc":"p.886","hash":"889aafafbbb21f73","status":"verified","terms":["President","Sadat"],"hint":["early return of Santa Katherina"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v09Ed2.xml"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.22","hash":"3f4ed5334629fdc4","status":"verified","terms":["Tor","Suez"],"hint":["conducting pilgrims"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n21"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.22","hash":"92b42304696ccf8a","status":"verified","missing":["Long","Bedouin"],"hint":["Bedaween","tribes"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n21"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.22","hash":"fd36d473cf3dc273","status":"verified","terms":["Jebeliyya","Arab"],"hint":["Serfs of the Convent","pure Arab descent"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n21"},
+{"s":"source/wikidata","loc":"Q1042005","hash":"b2b106865cad57fd","status":"unverifiable-by-index"}
+]}

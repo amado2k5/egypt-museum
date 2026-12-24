@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/aljazeera-tiran-sanafir-2018","loc":"","hash":"18b817af21e7c28a","status":"unverifiable-by-index"},
+{"s":"source/aljazeera-tiran-sanafir-2018","loc":"","hash":"d29b5ba74a52b384","status":"unverifiable-by-index"},
+{"s":"source/crs-rl33003-egypt-2017-03-24","loc":"p.21","hash":"3866b5c0d57926e3","status":"verified","terms":["Tiran","Sanafir"],"hint":["Tiran and Sanafir"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20170324_RL33003_011a3a6e2964c5af734303647290cf16b6efbfc1.pdf"},
+{"s":"source/crs-rl33003-egypt-2017-03-24","loc":"p.21","hash":"c292d0425f5556b3","status":"verified","terms":["Thousands"],"hint":["thousands of demonstrators","voided"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20170324_RL33003_011a3a6e2964c5af734303647290cf16b6efbfc1.pdf"},
+{"s":"source/crs-rl33003-egypt-2017-03-24","loc":"p.21","hash":"e18dfe6dff1fd7d6","status":"verified","terms":["United","States","2017","Israel","1967"],"missing":["Congress","1950"],"hint":["administered by Egypt from the 1950s"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20170324_RL33003_011a3a6e2964c5af734303647290cf16b6efbfc1.pdf"},
+{"s":"source/crs-rl33003-egypt-2017-03-24","loc":"p.21","hash":"f9785e799b2ae7d3","status":"verified","terms":["2016","Saudi","Arabia"],"hint":["temporarily administered by Egypt at Saudi"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20170324_RL33003_011a3a6e2964c5af734303647290cf16b6efbfc1.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.111","hash":"942bb9b9c327254d","status":"verified","terms":["1967","Nasser","Israeli","Israel"],"missing":["President"],"hint":["closing the Strait of Tiran","casus belli"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1955-57v17","loc":"p.498","hash":"34e530841eb43b4c","status":"verified","terms":["Saudi","1957"],"hint":["sovereignty over the islands of Tiran and Sanafir"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v17.xml"},
+{"s":"source/peace-treaty-between-israel-and-egypt-1979","loc":"p.1","hash":"5f510b781c084408","status":"verified","terms":["1979"],"hint":["Strait of Tiran and the Gulf of Aqaba to be international waterways"],"offset":0,"leaf":"https://avalon.law.yale.edu/20th_century/isregypt.asp"},
+{"s":"source/wikidata","loc":"Q208157","hash":"2fa881e5b1999ddf","status":"unverifiable-by-index"}
+]}

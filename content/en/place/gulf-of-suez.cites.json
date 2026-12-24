@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.709","hash":"bf0bc6d3f4f4980d","status":"verified","terms":["Port","Sudan","Sinai"],"missing":["1914"],"hint":["reddish cliffs on both sides","mountains of Sinai"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n708"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.244","hash":"db67d9c654fb74eb","status":"verified","terms":["1980"],"hint":["75 percent to 80 percent"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.244","hash":"f3d030c7254f2817","status":"verified","hint":["Gulf of Suez fields"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.17","hash":"0936dde29dbf0cb0","status":"verified","hint":["from the town of Heroopolis"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n16"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.17","hash":"0d13d6f5db5ad594","status":"verified","terms":["Gulf","Suez","Red","Sea","Sinai"],"missing":["African"],"hint":["western arm, the modern Gulf of Suez"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n16"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.17","hash":"306c18a2652ad46d","status":"verified","terms":["Heroopolis","Qulzum","Suez"],"missing":["Greeks","Arabs"],"hint":["Bahr el Kolzum","Clysma"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n16"}
+]}

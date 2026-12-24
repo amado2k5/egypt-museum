@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Pharaoh's Island is a rock in the north of the [Gulf of Aqaba](/place/gulf-of-aqaba/), only 315 metres long, in waters that Egypt and the crusaders fought for. {cite:wikidata Q933219} Its name made Edward Palmer think in the 19th century that people here, too, once told of Pharaoh and the crossing of the sea. {cite:palmer-ancient-history-from-the-monuments-1878 p.175 "Pharaoh's island near"} The great struggle of these waters was over the castle of Ayla, and the chronicler Ibn al-Athir does not say whether it stood on this island. {cite:kamil-tarikh v.4 p.31 "أيلة"} [Saladin](/person/salah-al-din-yusuf-ibn-ayyub/) took it from the crusaders in 1170, with ships that camels had carried in pieces from Cairo. {cite:kamil-tarikh v.4 p.31 "مراكب مفصلة|الجمال"} Some twelve years later the crusader lord of Kerak, Reynald, had ships carried here in pieces himself. {cite:kamil-tarikh v.4 p.117 "صاحب الكرك|أسطولا"} His ships cut the castle off from its water, and the people in it suffered greatly. {cite:kamil-tarikh v.4 p.117 "حصن أيلة|شدة شديدة"} An Egyptian fleet came and drove them off. {cite:lane-poole-saladin-and-the-fall-of-the-kingdom-of-1898 p.250 "blockade of Eyla|Lulu"}
