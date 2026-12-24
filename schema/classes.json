@@ -1,0 +1,22 @@
+{
+  "about": "The classes of records. `hall` is the hall of the museum that lists the class; `page` says whether each record has a page of its own. The classes person, place, object, event, work, group, source, period and media mean what they mean at islam.museum; monument is its `building`, state its `polity`, topic its `concept`, story its `exhibit`.",
+  "classes": {
+    "period": {"label": "chapter", "plural": "chapters", "hall": "time", "page": true},
+    "state": {"label": "state or dynasty", "plural": "states and dynasties", "hall": "time", "page": true},
+    "event": {"label": "event", "plural": "events", "hall": "time", "page": true},
+    "reach": {"label": "reach of the River", "plural": "reaches of the River", "hall": "places", "page": false},
+    "place": {"label": "place", "plural": "places", "hall": "places", "page": true},
+    "monument": {"label": "monument or site", "plural": "monuments and sites", "hall": "places", "page": true},
+    "object": {"label": "object", "plural": "objects", "hall": "collection", "page": true},
+    "holder": {"label": "museum or library", "plural": "museums and libraries", "hall": "collection", "page": true},
+    "media": {"label": "picture, sound or model", "plural": "pictures, sounds and models", "hall": "collection", "page": false},
+    "person": {"label": "person", "plural": "people", "hall": "people", "page": true},
+    "group": {"label": "group or institution", "plural": "groups and institutions", "hall": "people", "page": true},
+    "sign": {"label": "hieroglyph", "plural": "hieroglyphs", "hall": "writing", "page": true},
+    "work": {"label": "work", "plural": "works", "hall": "writing", "page": true},
+    "source": {"label": "source", "plural": "sources", "hall": "writing", "page": true},
+    "topic": {"label": "subject", "plural": "subjects", "hall": "life", "page": true},
+    "deity": {"label": "deity", "plural": "deities", "hall": "life", "page": true},
+    "story": {"label": "story", "plural": "stories", "hall": "stories", "page": true}
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "about": "Licence classes of this museum. `copy` says whether material under the class may be copied into the museum. Free-text licence strings from the harvest manifest and from sidecar files are mapped to a class by tools/ingest/lib/licence.ts; a string that maps to no class is not copied.",
+  "classes": {
+    "pd": {
+      "label": "Public domain",
+      "copy": true,
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "cc0": {
+      "label": "CC0 1.0",
+      "copy": true,
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "cc-by": {
+      "label": "CC BY",
+      "copy": true,
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": true
+    },
+    "cc-by-sa": {
+      "label": "CC BY-SA",
+      "copy": true,
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": true,
+      "share_alike": true
+    },
+    "ogl": {
+      "label": "Open Government Licence",
+      "copy": true,
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "attribution": true
+    },
+    "odbl": {
+      "label": "ODbL 1.0",
+      "copy": true,
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": true,
+      "share_alike": true
+    },
+    "open-attribution": {
+      "label": "Open with attribution",
+      "copy": true,
+      "attribution": true,
+      "note": "A provider's own open licence that allows reuse with credit, for example the Copernicus data licence."
+    },
+    "official": {
+      "label": "Official document",
+      "copy": true
+    },
+    "egypt-pd": {
+      "label": "Public domain in Egypt",
+      "copy": false,
+      "note": "Read and cite; the status in other countries is not checked."
+    },
+    "read-only": {
+      "label": "Read and cite only",
+      "copy": false
+    },
+    "link-only": {
+      "label": "Link only",
+      "copy": false
+    },
+    "nc": {
+      "label": "Non-commercial licence",
+      "copy": false,
+      "note": "The founder's rule for this museum is open licences only."
+    },
+    "unknown": {
+      "label": "Unknown",
+      "copy": false
+    }
+  }
+}

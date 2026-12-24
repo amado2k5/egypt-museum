@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 
 ROOT = os.environ.get("EGYPT_RAW", "/Volumes/exmicroSD/egypt-museum-raw")
 MANIFEST = os.path.join(ROOT, "manifests", "harvest_manifest.jsonl")
-UA = "egypt-museum-raw-harvest/1.0 (open-access research archive)"
+UA = "islam.museum research (https://islam.museum)"
 _lock = threading.Lock()
 
 

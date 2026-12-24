@@ -144,3 +144,39 @@ reads the counts from git, GitHub and the build report. Why: a hand-typed time o
 `/Volumes/LaCie/egypt-museum-raw/making-of/live/` from this session, so the board files are in the session
 worktree's `making-of/live/` and shown in the app's browser pane on localhost. The founder's recording window may
 need to point there.
+
+## Records and ingest (added with Set 3)
+
+**D34 · The chapter dates of ancient Egypt follow the chronology of the UCLA Encyclopedia of Egyptology, read from
+PeriodO.** Why: it is a published scholarly chronology with a CC0 machine-readable record, so every boundary has
+an identifier that a check can read. Set aside: the dates typed from general works in the first draft of `04`
+(no identifier to verify). Reverse: edit `schema/periods.json`; the period records are regenerated.
+
+**D35 · Every record of the class `place` is made by one tool, and islam.museum's places are not copied when this
+museum has the same place.** Why: a visitor from Cairo must find one Cairo page, with its governorate, its river
+position and its neighbours, which only this museum's place records have. islam.museum's records point to this
+museum's place, and the place carries the link to islam.museum (`ext.im`). An islam.museum place that this museum
+does not have (a city outside Egypt) is copied read-only like any other record.
+
+**D36 · The museum's own caution rule for Wikidata's short descriptions** (`schema/caution.json`). Wikidata
+describes a person in a few words and gives no account. Version 1 leaves out a person whose description or
+occupation names violence, crime or detention, and an event described as terrorism or a massacre. Why: the hard
+block catches the names of listed organisations, but a description such as "follower of …" names none; and a
+bare claim of a crime against a living person, with no account and no source beyond Wikidata, is not something a
+museum should publish. The rule is the museum's own and is separate from the hard block; the `keep` list relaxes
+it one entity at a time, each with a reason. On 24 December 2026 it left out 55 people and 1 event. Reverse: edit
+the patterns or the `keep` list and run the ingest again.
+
+**D37 · islam.museum's rulings (works of the kind `fatwa`) are not copied.** Why: this museum describes and does
+not prescribe; a ruling is guidance for a believer and belongs to islam.museum, where its frame is explained.
+680 such records were left out. Lecture series and web sites are left out for the same reason of scope.
+
+**D38 · Strings are tidied once, where records are written.** `recordLine` removes bidirectional control
+characters, control characters and stray spaces, and normalises to NFC. Why: harvested labels carry invisible
+direction marks that break the encoding check and, on a page, reorder brackets. The templates isolate
+foreign-script text themselves (`<bdi>`), so the marks are not needed.
+
+**D39 · The Wikidata type table is data** (`schema/wikidata-types.json`): each type id is stored with the label
+read back from Wikidata, and was verified by a tool against the harvested labels (lesson
+`identifiers-from-tools`). The first matching type in the table's order decides the class and the kind.
+
