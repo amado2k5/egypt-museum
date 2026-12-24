@@ -7,6 +7,7 @@
 {"s":"source/british-museum-a-guide-to-the-egyptian-collections-in-the-british","loc":"","hash":"856f487aeb20596c","status":"verified","hint":["dam","boat","rowed"],"leaf":"https://www.gutenberg.org/ebooks/76000"},
 {"s":"source/british-museum-a-guide-to-the-egyptian-collections-in-the-british","loc":"","hash":"b4554cc6574e8ac5","status":"verified","terms":["1066","1072"],"leaf":"https://www.gutenberg.org/ebooks/76000"},
 {"s":"source/british-museum-a-guide-to-the-egyptian-collections-in-the-british","loc":"","hash":"f06235e8708d301b","status":"verified","terms":["Aristotle"],"leaf":"https://www.gutenberg.org/ebooks/76000"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.481","hash":"934b8638eeab996d","status":"verified","hint":["mere, legend","human sacrifice in Christian Egypt"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n480"},
 {"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.45","hash":"f7b2d2620b73b090","status":"verified","terms":["Muhammad","Ali","Cairo","Nile"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n44"},
 {"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.46","hash":"57663e76f6328f18","status":"verified","hint":["irrigating","machinery","unnecessary"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n45"},
 {"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.46","hash":"9d509285b47d777b","status":"verified","hint":["unfinished","bridge"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n45"},
@@ -31,7 +32,9 @@
 {"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"e1d18513261eb8be","status":"verified","terms":["Nile"],"hint":["melting","snow"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
 {"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"f21bb8f57ac3855a","status":"verified","terms":["Nile","Ocean"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
 {"s":"source/khitat-maqrizi","loc":"v.4 p.279","hash":"5e741dfb41abbffc","status":"verified","terms":["Maqrizi","Mutawakkil","Nilometer","Cairo","861"],"missing":["Rawda"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.280","hash":"01178a4316ee293f","status":"verified","hint":["Hakam relates"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/khitat-maqrizi","loc":"v.4 p.280","hash":"bf61ba79d200a43e","status":"verified","terms":["Raddad"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.281","hash":"01178a4316ee293f","status":"verified","hint":["young virgin","If you only flow","sixteen cubits in one night"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/khitat-maqrizi","loc":"v.4 p.285","hash":"98a1c85a0e84646a","status":"verified","hint":["octagonal","marble","cubits","fingers"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/khitat-maqrizi","loc":"v.4 p.286","hash":"0ef6e5d535bd123f","status":"verified","terms":["Greeks","Copts","Nile"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/khitat-maqrizi","loc":"v.4 p.286","hash":"6637fbc0fd00f56e","status":"verified","hint":["north","wind"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
@@ -46,6 +49,8 @@
 {"s":"source/khitat-maqrizi","loc":"v.4 p.292","hash":"be6737cd681136ef","status":"verified","terms":["973","Fatimid"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.491","hash":"3d8cecd8e815adee","status":"verified","hint":["storage","flood","November"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n490"},
 {"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.491","hash":"e0771fe852d2568e","status":"verified","terms":["1898","Shellal","Aswan"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n490"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.286","hash":"60aea108f647ac5f","status":"verified","hint":["truncated cone","or bride","washed down"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n285"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.287","hash":"fc545d163d1f6e86","status":"verified","hint":["hard to be believed"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n286"},
 {"s":"source/moret-kings-and-gods-of-egypt-1912","loc":"p.282","hash":"970dfbf037c6625d","status":"verified","hint":["seedtime","harvest"],"offset":0,"leaf":"https://archive.org/details/kingsgodsofegypt00more/page/n281"},
 {"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.535","hash":"dd5b8ebafa034e1e","status":"verified","terms":["Akhet","Inundation","Pert","Shemu"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n534"},
 {"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.66","hash":"98ea7ad0549fd540","status":"verified","terms":["Nile"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n65"},
@@ -58,5 +63,6 @@
 {"s":"source/petrie-social-life-in-ancient-egypt-1923","loc":"p.206","hash":"494f6497bcbe6f50","status":"verified","hint":["dam","canal","Cairo","festival"],"offset":0,"leaf":"https://archive.org/details/sociallifeinanci0000petr_v4n9/page/n205"},
 {"s":"source/petrie-social-life-in-ancient-egypt-1923","loc":"p.206","hash":"b2080a8744984328","status":"verified","missing":["1923"],"hint":["basin","perennial"],"offset":0,"leaf":"https://archive.org/details/sociallifeinanci0000petr_v4n9/page/n205"},
 {"s":"source/weigall-the-glory-of-the-pharaohs-1923","loc":"p.238","hash":"22b1b4270086a761","status":"verified","terms":["Nubia"],"missing":["130"],"hint":["eighty","compensated","hillsides"],"offset":0,"leaf":"https://archive.org/details/gloryofpharaohs0000unse/page/n237"},
+{"s":"source/wikidata","loc":"Q12224763","hash":"7dc58d79a201da59","status":"unverifiable-by-index"},
 {"s":"source/wilkinson-manners-and-customs-of-the-ancient-egyptians-1878","loc":"v.2 p.406","hash":"3487f9e1b0c145cd","status":"verified","terms":["Nilometer","Elephantine","Nile"],"offset":0,"leaf":"https://archive.org/details/mannerscustomsof02wilk/page/n405"}
 ]}
