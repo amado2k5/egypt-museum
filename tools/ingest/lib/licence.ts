@@ -10,6 +10,8 @@ export function normaliseLicence(raw: string | undefined | null): Licence {
   const l = s.toLowerCase();
   const done = (cls: string, version?: string): Licence => ({ cls, ...(version ? { version } : {}), copy: COPY.has(cls) });
   if (!l) return done('unknown');
+  // "Not in copyright" is a statement of the public domain. It comes first, because the words "in copyright" are in it.
+  if (/\bnot in copyright\b/.test(l)) return done('pd');
   // Restrictions come first: they win over any open words in the same string.
   if (/\bnc\b|non-?commercial|\bnd\b|no ?deriv/.test(l)) return done('nc');
   if (/may be in copyright|read and cite|never republish|in copyright|all rights reserved/.test(l)) return done('read-only');

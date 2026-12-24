@@ -38,3 +38,10 @@ test('the version is kept when the string has one', () => {
   assert.equal(normaliseLicence('CC BY-SA 3.0').version, '3.0');
   assert.equal(normaliseLicence('CC BY 2.5').version, '2.5');
 });
+
+test('"Not in copyright" is the public domain, and "In copyright" is not', () => {
+  assert.equal(normaliseLicence('Not in copyright').cls, 'pd');
+  assert.equal(normaliseLicence('NOT_IN_COPYRIGHT'.replaceAll('_', ' ')).cls, 'pd');
+  assert.equal(normaliseLicence('In copyright').cls, 'read-only');
+  assert.equal(normaliseLicence('May be in copyright').cls, 'read-only');
+});

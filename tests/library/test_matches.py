@@ -1,0 +1,210 @@
+"""Unit tests of tools/ingest/library-matches.py. Run by tests/library-matches.test.ts, or:
+python3 tests/library/test_matches.py
+
+The index of the library is not needed: the tests build a small index of their own in a temporary folder.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import sqlite3
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location('library_matches', ROOT / 'tools' / 'ingest' / 'library-matches.py')
+lm = importlib.util.module_from_spec(spec)
+sys.modules['library_matches'] = lm
+spec.loader.exec_module(lm)
+
+
+class Names(unittest.TestCase):
+    def test_words_as_the_index_sees_them(self):
+        self.assertEqual(lm.tokens("St. Michael's Monastery"), ['st', 'michael', 's', 'monastery'])
+        self.assertEqual(lm.tokens('Dayr al-Baḥrī'), ['dayr', 'al', 'bahri'])
+        self.assertEqual(lm.tokens('معبد آمون'), ['معبد', 'امون'])
+        self.assertEqual(lm.tokens('—'), [])
+
+    def test_names_of_a_record(self):
+        rec = {'label': 'Amun', 'names': [
+            {'t': 'آمون', 'lang': 'ar'}, {'t': 'Amon Ra', 'lang': 'en', 'type': 'variant'},
+            {'t': 'amon-ra', 'lang': 'en', 'type': 'variant'}, {'t': '𓇋𓏠𓈖', 'lang': 'und', 'type': 'native'},
+            {'t': 'Amón', 'lang': 'es'}, {'t': 'Ἄμμων', 'lang': 'grc', 'type': 'variant'}]}
+        self.assertEqual(lm.names_of(rec), ['amun', 'امون', 'amon ra'])
+
+    def test_short_names(self):
+        self.assertTrue(lm.too_short(['amun']))
+        self.assertTrue(lm.too_short(['kv17']))
+        self.assertFalse(lm.too_short(['horus']))
+        self.assertFalse(lm.too_short(['abu', 'mina']))
+        self.assertFalse(lm.too_short(['ra', 'ii']))
+
+    def test_volume_labels(self):
+        self.assertEqual(lm.volume_label('2'), 2)
+        self.assertEqual(lm.volume_label('35-n4-6'), '35-n4-6')
+        self.assertEqual(lm.volume_label('02'), '02')
+
+    def test_one_key_for_the_editions_of_a_work(self):
+        a = lm.work_key('Monumental history of Egypt', 'Osburn, William, 1793-1875')
+        b = lm.work_key('The monumental history of Egypt [microform] as recorded on the ruins', 'Osburn, William')
+        self.assertEqual(a, b)
+        self.assertNotEqual(a, lm.work_key('Monumental history of Egypt', 'Sharpe, Samuel'))
+        self.assertNotEqual(lm.work_key('A history of Egypt from the earliest times', 'Budge, E. A. Wallis'),
+                            lm.work_key('A history of Egypt under the Pharaohs', 'Budge, E. A. Wallis'))
+        self.assertNotEqual(lm.work_key('History of Egypt'), lm.work_key('History of Egypt, part two'))
+
+
+class Picking(unittest.TestCase):
+    WHERE = {1: ('source/a', 0), 2: ('source/a', 0), 3: ('source/a', 1), 4: ('source/b', 0), 5: ('source/c', 0)}
+
+    def test_one_hit_per_book_best_pages_first(self):
+        pages = {1: 0.5, 2: 1.9, 3: 1.2, 4: 2.0, 5: 0.1}
+        hits = lm.pick(pages, self.WHERE.get)
+        self.assertEqual(hits, [{'s': 'source/b', 'row': 4, 'n': 1}, {'s': 'source/a', 'row': 2, 'n': 3},
+                                {'s': 'source/c', 'row': 5, 'n': 1}])
+
+    def test_equal_scores_give_a_fixed_order(self):
+        pages = {1: 1.0, 3: 1.0, 4: 1.0, 5: 1.0}
+        hits = lm.pick(pages, self.WHERE.get)
+        self.assertEqual([(h['s'], h['row']) for h in hits], [('source/a', 1), ('source/b', 4), ('source/c', 5)])
+
+    def test_only_one_edition_of_a_work(self):
+        pages = {1: 0.5, 4: 2.0, 5: 1.0}
+        works = {'source/a': 'osburn|history', 'source/b': 'osburn|history', 'source/c': 'petrie|history'}
+        hits = lm.pick(pages, self.WHERE.get, works)
+        self.assertEqual([h['s'] for h in hits], ['source/b', 'source/c'])
+
+    def test_at_most_eight_hits(self):
+        pages = {i: float(i) for i in range(1, 21)}
+        hits = lm.pick(pages, lambda rowid: (f'source/book-{rowid:02d}', 0))
+        self.assertEqual(len(hits), 8)
+        self.assertEqual(hits[0]['s'], 'source/book-20')
+
+
+class Shards(unittest.TestCase):
+    def test_files_stay_under_the_limit_and_old_files_go(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old_out, old_max = lm.OUT, lm.MAX_FILE
+            lm.OUT, lm.MAX_FILE = Path(tmp), 100
+            try:
+                (Path(tmp) / 'person-07.jsonl').write_text('old\n', encoding='utf-8')
+                (Path(tmp) / 'im-sources.jsonl').write_text('keep\n', encoding='utf-8')
+                lines = [json.dumps({'id': f'person/p{i:02d}', 'hits': []}) for i in range(10)]
+                files = lm.write_shards('person', lines)
+                self.assertGreater(len(files), 1)
+                self.assertFalse((Path(tmp) / 'person-07.jsonl').exists())
+                self.assertTrue((Path(tmp) / 'im-sources.jsonl').exists())
+                read = []
+                for name in files:
+                    data = (Path(tmp) / name).read_bytes()
+                    self.assertLessEqual(len(data), 100)
+                    read += data.decode('utf-8').splitlines()
+                self.assertEqual(read, lines)
+                self.assertEqual(lm.write_shards('deity', []), [])
+            finally:
+                lm.OUT, lm.MAX_FILE = old_out, old_max
+
+
+def build_index(folder: Path) -> Path:
+    index = folder / 'books.sqlite'
+    db = sqlite3.connect(index)
+    db.executescript('''
+        CREATE TABLE books(book_id TEXT PRIMARY KEY, category TEXT, title TEXT, author TEXT, ocr_engine TEXT);
+        CREATE TABLE volumes(vol_id INTEGER PRIMARY KEY, book_id TEXT, folder TEXT UNIQUE, source_pdf TEXT,
+                             pages INT, stamp TEXT);
+        CREATE TABLE pages(rowid INTEGER PRIMARY KEY, vol_id INT, page INT, text TEXT);
+        CREATE INDEX pages_vol ON pages(vol_id);
+        CREATE VIRTUAL TABLE pages_fts USING fts5(text, content='pages', content_rowid='rowid',
+                                                  tokenize='unicode61 remove_diacritics 2');
+        CREATE TRIGGER pages_ai AFTER INSERT ON pages BEGIN
+            INSERT INTO pages_fts(rowid, text) VALUES (new.rowid, new.text); END;
+    ''')
+    filler = 'the river and the fields and the people of the land ' * 6
+    volumes = [
+        ('egyptology/open-1/open-1', {1: 'Title page', 5: 'Hatshepsut. Hatshepsut. Hatshepsut built here.',
+                                      9: 'A long page. ' + filler + ' Hatshepsut is named once.'}),
+        ('egyptology/open-2/open-2', {2: 'The queen Hatasu and the temple of Karnak.', 3: 'Karnak again.'}),
+        ('egyptology/closed/closed', {4: 'Hatshepsut in a book that is in copyright.'}),
+        ('egyptology/gutenberg-9/pg9', {1: 'Hatshepsut in a text without pages.'}),
+    ]
+    for vol_id, (path, pages) in enumerate(volumes, start=1):
+        db.execute('INSERT INTO books VALUES (?, ?, ?, ?, ?)', (f'b{vol_id}', 'egyptology', '', '', 'test'))
+        db.execute('INSERT INTO volumes VALUES (?, ?, ?, ?, ?, ?)', (vol_id, f'b{vol_id}', path, '', 10, ''))
+        for page, text in pages.items():
+            db.execute('INSERT INTO pages(vol_id, page, text) VALUES (?, ?, ?)', (vol_id, page, text))
+    db.commit()
+    db.close()
+    return index
+
+
+class WithIndex(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        folder = Path(cls.tmp.name)
+        cls.index = build_index(folder)
+        # Folder -> (source id, order of the volume, volume label, no pages). The closed book is not listed.
+        cls.books = {
+            'egyptology/open-1/open-1': ('source/open-one', 0, '1', False),
+            'egyptology/open-2/open-2': ('source/open-two', 1, '2', False),
+            'egyptology/gutenberg-9/pg9': ('source/a-text', 0, '1', True),
+        }
+        cls.cache = folder / 'work' / 'search-cache.jsonl'
+        cls.lib = lm.Library(cls.index, cls.books, cls.cache)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.lib.close()
+        cls.lib.db.close()
+        cls.tmp.cleanup()
+
+    def test_a_search_sees_only_the_open_books(self):
+        found = self.lib.search('hatshepsut')
+        self.assertEqual(found['n'], 3, 'two pages of the open book and the text without pages')
+        scores = dict((row, score) for row, score in found['rows'])
+        dense, thin = [r for r in scores if self.lib.page(r) == 5][0], [r for r in scores if self.lib.page(r) == 9][0]
+        self.assertGreater(scores[dense], scores[thin], 'a page that names her three times is better')
+        self.assertTrue(all(0 < s <= 2.2 for s in scores.values()))
+        self.assertEqual(self.lib.search('no such name')['n'], 0)
+
+    def test_the_hits_of_a_record(self):
+        result = lm.match_record(self.lib, ['hatshepsut', 'hatasu', 'amun', 'karnak'])
+        self.assertEqual(result['short'], ['amun'])
+        self.assertEqual(result['used'], ['hatshepsut', 'hatasu', 'karnak'])
+        self.assertEqual(result['hits'][0], {'s': 'source/open-one', 'v': 1, 'p': 5, 'n': 2})
+        by_source = {h['s']: h for h in result['hits']}
+        self.assertEqual(by_source['source/open-two'], {'s': 'source/open-two', 'v': 2, 'p': 3, 'n': 2})
+        self.assertEqual(by_source['source/a-text'], {'s': 'source/a-text', 'n': 1}, 'no page for a text without pages')
+
+    def test_a_name_on_too_many_pages_is_left_out(self):
+        rules = dict(lm.RULES, max_pages=1)
+        result = lm.match_record(self.lib, ['hatshepsut', 'hatasu'], None, rules)
+        self.assertEqual((result['common'], result['used']), (['hatshepsut'], ['hatasu']))
+        self.assertEqual([h['s'] for h in result['hits']], ['source/open-two'])
+
+    def test_searches_are_kept_for_the_next_run(self):
+        self.lib.search('karnak')
+        self.lib.cache_out.flush()
+        again = lm.Library(self.index, self.books, self.cache)
+        try:
+            self.assertIn('karnak', again.cache)
+            before = again.queries
+            self.assertEqual(again.search('karnak')['n'], 2)
+            self.assertEqual(again.queries, before, 'no new search')
+        finally:
+            again.close()
+            again.db.close()
+        # Another set of open books makes the kept searches void.
+        fewer = dict(list(self.books.items())[:1])
+        other = lm.Library(self.index, fewer, Path(self.tmp.name) / 'work' / 'other-cache.jsonl')
+        try:
+            self.assertNotEqual(other.setup, self.lib.setup)
+        finally:
+            other.close()
+            other.db.close()
+
+
+if __name__ == '__main__':
+    unittest.main()
