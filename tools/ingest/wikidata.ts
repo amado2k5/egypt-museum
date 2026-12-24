@@ -20,6 +20,7 @@ import { labelFile, labelOnly, WIKIMEDIA_DESC } from './lib/labelonly.ts';
 import { keepRules, typesFile, verdict } from './lib/leftout.ts';
 import { tombNameIn } from './lib/tomb-name.ts';
 import { measureFacts, readMeasures } from './lib/measures.ts';
+import { notableWork } from './lib/notable.ts';
 import { labelProblems, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { WORK } from './lib/paths.ts';
 import { timeInDescription } from './lib/object-date.ts';
@@ -32,7 +33,7 @@ import { stateFile, stateReader } from './lib/states.ts';
 import { TOLD_APART, portLabel, tellApart } from './lib/tellapart.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { dynastyNumbers } from './objects/lib.ts';
-import { isNoGenre, isValueKind, valueReader, valuesFile } from './lib/values.ts';
+import { isNoGenre, isValueKind, ownMedium, valueReader, valuesFile } from './lib/values.ts';
 import { best, first, HARVESTED, ids, moreEntities, needQualifiers, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
 const DRY = process.argv.includes('--dry');
@@ -451,8 +452,9 @@ function build(k: Kept, id: string): Rec {
   // The first Arabic name is the title of the Arabic page: a label row can give that one too.
   if (relabel?.[4]) names.push({ t: relabel[4], lang: 'ar' });
   if (e.ar && arabic(e.ar)) names.push({ t: e.ar, lang: 'ar', ...(relabel?.[4] ? { type: 'variant' as const } : {}), s: 0 });
-  // The label of the source stays among the names of a record that has another label (schema/record-fixes.json).
-  for (const a of [...(relabel ? [e.en!] : []), ...(e.aen ?? []).slice(0, 8)]) if (a !== label && !names.some((n) => n.t === a)) names.push({ t: a, lang: 'en', type: 'variant', s: 0 });
+  // The label of the source stays among the names of a record that has another label (schema/record-fixes.json), when the
+  // new label does not hold it: "Moses" says nothing beside "Moses, bishop of Awsim", and stands for a prophet.
+  for (const a of [...(relabel && !label.includes(e.en!) ? [e.en!] : []), ...(e.aen ?? []).slice(0, 8)]) if (a !== label && !names.some((n) => n.t === a)) names.push({ t: a, lang: 'en', type: 'variant', s: 0 });
   for (const a of [e.ar, ...(e.aar ?? []).slice(0, 4)]) {
     if (!a || names.some((n) => n.t === a)) continue;
     if (arabic(a)) names.push({ t: a, lang: 'ar', type: 'variant', s: 0 });
@@ -671,14 +673,12 @@ function build(k: Kept, id: string): Rec {
       if (r[2]?.circa) bump('rule: held_office to an office of rule, marked as approximate');
     }
   }
-  // "Notable work" is a book, a picture or a film that the person made. Of a tower or a university it says that the person planned
-  // or founded it, and nobody writes a building: the name stands as a fact.
-  for (const r of rel.filter((x) => x[0] === 'author_of' && !/^(?:work|object)\//.test(x[1]))) {
-    rel.splice(rel.indexOf(r), 1);
-    const q = ids(e, 'P800').find((x) => resolve(x) === r[1]);
-    const v = q && (entityOf.get(q)?.en ?? labelOf(q));
-    if (v) facts.push({ k: 'notable work', v, s: 0 });
-    bump('notable work: a building or an institution is told as a fact');
+  // "Notable work" is said of the book that a writer wrote and of the film that an actor played in (lib/notable.ts).
+  for (const r of rel.filter((x) => x[0] === 'author_of')) {
+    const q = ids(e, 'P800').find((x) => resolve(x) === r[1])!;
+    const says = notableWork(e.q, entityOf.get(q), r[1].slice(0, r[1].indexOf('/')), kindOfQ.get(q));
+    if (says) r[0] = says; else rel.splice(rel.indexOf(r), 1);
+    bump(`notable work: ${says ?? 'the work names the person itself, no second relation'}`);
   }
   // The years of a rule from a museum or a book, where Wikidata has none (schema/rulers.json, reigns).
   if (k.cls === 'person' && RULE.reigns.has(e.q)) {
@@ -719,8 +719,10 @@ function build(k: Kept, id: string): Rec {
   if (typeof inv === 'string') facts.push({ k: 'inventory number', v: inv, s: 0 });
   const site = first<string>(e, 'P856');
   // An address that holds an HTML entity or a space was pasted from a page, and does not lead anywhere: left out.
+  // The site of a party or a movement is its own medium, and the museum leads to none of them.
   if (typeof site === 'string' && /^https?:\/\//.test(site)) {
-    if (/&(?:amp|quot|lt|gt|#\d+);|\s/.test(site)) bump('website: a broken address, left out');
+    if (ownMedium(k.cls, k.kind)) bump('website: of a political party or a movement, left out');
+    else if (/&(?:amp|quot|lt|gt|#\d+);|\s/.test(site)) bump('website: a broken address, left out');
     else facts.push({ k: 'website', v: site, s: 0 });
   }
   const found = k.cls === 'event' ? undefined : at('P575');

@@ -312,6 +312,8 @@ function isLivingPolitician(r: Im, start: DateV | undefined, end: DateV | undefi
 }
 
 const workedOut = (v: any): boolean => v?.derived === true && typeof v.edtf === 'string' && v.edtf.includes('~');
+// The two years that one pass of islam.museum took from one book, where the year is written without the "~".
+const onePass = (b: any, d: any): boolean => b?.derived === true && d?.derived === true && /^Date-enrichment pass; source: /.test(b.note ?? '') && b.note === d.note;
 const notesUsed = new Set<unknown>();
 const datesUsed = new Set<unknown>();
 const turned: { from: string; pred: string; to: string }[] = [];
@@ -479,7 +481,9 @@ for (const r of chosen) {
   const facts: Fact[] = [];
   // Two dates that a later pass of islam.museum worked out ("derived") from the books that name a person, and that are
   // fewer than 15 years apart, are no birth and death: they are the years in which the person was active.
-  if (r.class === 'person' && start && end && workedOut(r.born) && workedOut(r.died) && end.y - start.y < 15) {
+  // A rebel with followers who lived for one year is the same fault.
+  const active = start && end ? (workedOut(r.born) && workedOut(r.died) && end.y - start.y < 15) || (onePass(r.born, r.died) && end.y - start.y < 8) : false;
+  if (r.class === 'person' && start && end && active) {
     facts.push({ k: 'active', v: `${start.y}/${end.y}`, s: 0 });
     start = undefined; end = undefined;
     bump('dates: two worked-out years less than 15 years apart, kept as years of activity');

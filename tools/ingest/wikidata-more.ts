@@ -14,9 +14,9 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { readJsonl } from './lib/jsonl.ts';
 import { WORK } from './lib/paths.ts';
-import { moreEntities } from './lib/wd.ts';
+import { labelsOf, moreEntities } from './lib/wd.ts';
 
-type Entity = { id: string; missing?: string; labels?: { en?: { value: string } } };
+type Entity = { id: string; missing?: string; labels?: Record<string, { value: string } | undefined>; sitelinks?: { enwiki?: { title: string } } };
 const rows = moreEntities() as [string, string, string][];
 const file = join(WORK, 'wd', 'more.jsonl.gz');
 const have = new Map<string, Entity>();
@@ -28,7 +28,7 @@ if (process.argv.includes('--dry')) process.exit(0);
 const wait = (s: number) => new Promise((ok) => setTimeout(ok, s * 1000));
 for (let i = 0; i < ask.length; i += 50) {
   const url = `https://www.wikidata.org/w/api.php?${new URLSearchParams({ action: 'wbgetentities', format: 'json', maxlag: '5',
-    ids: ask.slice(i, i + 50).join('|'), props: 'labels|descriptions|aliases|claims|sitelinks', languages: 'en|ar' })}`;
+    ids: ask.slice(i, i + 50).join('|'), props: 'labels|descriptions|aliases|claims|sitelinks', languages: 'en|ar|mul' })}`;
   for (let n = 1; ; n++) {
     const res = await fetch(url, { headers: { 'User-Agent': 'museum-data-ingest/1.0 (read only, low rate)' } });
     const body = res.ok ? await res.json() as { entities?: Record<string, Entity>; error?: { code: string } } : undefined;
@@ -42,6 +42,6 @@ for (let i = 0; i < ask.length; i += 50) {
 // The answers are kept before the labels are tested, so that a wrong label does not make the tool ask for all of them again.
 mkdirSync(join(WORK, 'wd'), { recursive: true });
 writeFileSync(file, gzipSync(rows.filter(([q]) => have.has(q)).map(([q]) => JSON.stringify(have.get(q))).join('\n') + '\n'));
-const wrong = rows.map(([q, label]) => ({ q, label, got: have.get(q)?.labels?.en?.value })).filter((x) => x.got !== x.label);
+const wrong = rows.map(([q, label]) => ({ q, label, got: labelsOf(have.get(q)?.labels, have.get(q)?.sitelinks?.enwiki?.title).en })).filter((x) => x.got !== x.label);
 if (wrong.length) throw new Error(`schema/wikidata-more.json has labels that Wikidata does not have:\n${wrong.map((x) => `  ${x.q} "${x.label}": Wikidata has "${x.got}"`).join('\n')}`);
 console.log(`${rows.length} entities in ${file}`);
