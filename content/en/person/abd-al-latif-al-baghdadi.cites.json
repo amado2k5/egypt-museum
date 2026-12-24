@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.863","hash":"cda8f180fbdf32f3","status":"verified","terms":["Azhar"],"missing":["Jewish","Maimonides"],"hint":["taught medicine there"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.93","hash":"0c2c74b683d5e57c","status":"verified","terms":["Abd","Latif","Baghdad"],"hint":["short description of Egypt"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.93","hash":"94d4ed0bdf5f97e4","status":"verified","terms":["Cairo","Saladin"],"hint":["camp of Saladin","then to Cairo"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.909","hash":"cda8f180fbdf32f3","status":"verified","terms":["Jewish","Maimonides"],"missing":["Azhar"],"hint":["who knew Maimonides in Cairo"],"offset":0},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.368","hash":"36eb7b48c72ded74","status":"verified","hint":["الهرم الصغير","ألف دينار"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n367"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.518","hash":"36eb7b48c72ded74","status":"verified","hint":["hidden treasure"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.45 p.30","hash":"5970f578bfbd0caf","status":"verified","missing":["1200","Nile"],"hint":["نقص النّيل"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.45 p.32","hash":"93497b50ebe4333d","status":"verified","hint":["لم نتقصّده"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.45 p.37","hash":"106becf7f1ef6a2a","status":"verified","hint":["ما أفادنا عِلماً"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.48 p.354","hash":"7dadbafbaac4e9d2","status":"verified","hint":["دعاويه أكثر من علومه"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

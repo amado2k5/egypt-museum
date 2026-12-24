@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The army of modern Egypt began about 1820, when [Muhammad Ali](/person/muhammad-ali/) made soldiers of peasants. {cite:wikidata Q1075553} {cite:baedeker-egypt-and-the-sudan-1914 p.127 "army of fellahin"} Families wept as at a funeral when recruits were led away in chains. {cite:milner-england-in-egypt-1892 p.211 "chains|funeral"} This army came close to Constantinople. {cite:egypt-a-country-study-1991 p.340 "advanced nearly to Constantinople"} In 1882 the British beat it, dissolved it and built a new one with British officers. {cite:egypt-a-country-study-1991 p.341 "disbanded the Egyptian army"}
+
+After 1936 sons of ordinary families could become officers, among them [Nasser](/person/gamal-abdel-nasser/) and Sadat. {cite:egypt-a-country-study-1991 p.99 "Military Academy"} In July 1952 their group, the Free Officers, [took power](/event/1952-egyptian-revolution/). {cite:egypt-a-country-study-1991 p.98 "Free Officers"} In the [war of June 1967](/event/six-day-war/) Egypt counted 11,500 soldiers and officers as casualties. {cite:egypt-a-country-study-1991 p.345 "1,500 officers were casualties"} On 6 October 1973 the army crossed the Suez Canal, and by midnight 80,000 men stood on the other bank. {cite:egypt-a-country-study-1991 p.346 "80,000 Egyptian"}
+
+In 1989 about 445,000 people served, many of them drafted for three years. {cite:egypt-a-country-study-1991 p.22 "445,000|three years"} After President Mubarak resigned in 2011, a council of generals ruled for a time. {cite:crs-rl33003-egypt-2011-03-29 p.4 "temporary control"} In July 2013 the army removed President [Morsi](/person/mohamed-morsi/) after [great protests](/event/2012-2013-egyptian-protests/) against him; his supporters called it a coup. {cite:crs-r43183-egypt-in-crisis-2013 p.13 "suspended the constitution|hundreds of thousands"} {cite:crs-rl33003-egypt-2025-06-12 p.6 "coup"} The army also grows food, builds and runs factories. {cite:crs-rl33003-egypt-2025-06-12 p.5 "food production, construction"}

@@ -40,9 +40,9 @@ function norm(text: string): string {
     .replace(/\b\d{1,4}(?: ?- ?\d{1,4})? ah\b ?\/?/g, ' ')
     .replace(/\ba\.? ?h\.? ?\d{1,4}(?: ?- ?\d{1,4})? ?\/?/g, ' ')
     // Numbers that are not years: "Dynasty 21-25", "Year 7", and the days of a month: "January 4-9, 1868",
-    // "4-9 January 1868", "12/27/1922".
+    // "4-9 January 1868", "12/27/1922". "April 1924" has no day: the "1" of the year is none.
     .replace(/\bdynast(?:y|ies) \d{1,2}(?: ?- ?\d{1,2})?\b/g, ' ').replace(/\b(?:regnal )?year \d{1,2}\b/g, ' ')
-    .replace(new RegExp(`\\b(${MONTH}) \\d{1,2}(?:st|nd|rd|th)?(?: ?- ?\\d{1,2}(?:st|nd|rd|th)?)?,?(?= ?\\d{3,4}\\b)`, 'g'), ' ')
+    .replace(new RegExp(`\\b(${MONTH}) \\d{1,2}(?!\\d)(?:st|nd|rd|th)?(?: ?- ?\\d{1,2}(?!\\d)(?:st|nd|rd|th)?)?,?(?= ?\\d{3,4}\\b)`, 'g'), ' ')
     .replace(new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?(?: ?- ?\\d{1,2}(?:st|nd|rd|th)?)? (?=${MONTH} \\d{3,4}\\b)`, 'g'), ' ')
     .replace(/\b\d{1,2}\/\d{1,2}\/(?=\d{4}\b)/g, ' ')
     .replace(/\s+/g, ' ').trim();
@@ -284,4 +284,21 @@ export function midYear(s: Span): number | undefined {
     return m === 0 ? 1 : m;
   }
   return s.start?.y ?? s.end?.y;
+}
+
+/** A year or a span with its era at the end of a title: "1 Tetradrachm, Egypt, 305-283 BCE". */
+const TITLE_DATE = /(?:^|[,(;] ?)((?:ca?\. ?)?\d{1,4}(?: ?(?:BCE|CE|B\.?C\.?|A\.?D\.?))?(?: ?(?:-|–|to) ?(?:ca?\. ?)?\d{1,4})? ?(?:B\.?C\.?E?\.?|C\.?E\.?|A\.?D\.?))\)?$/;
+
+/**
+ * The date words of the title, when the date of the source cannot be the time of the object: it is a year after 1800 and the
+ * title names a time more than 200 years before it. The Smithsonian has "1966" for a tetradrachm of Ptolemy I.
+ * A photograph or a drawing of an old thing is as young as it says.
+ */
+export function titleAgainstDate(title: string | undefined, span: Span, isPicture: boolean): string | undefined {
+  const from = span.start?.y ?? span.end?.y;
+  const said = TITLE_DATE.exec((title ?? '').trim())?.[1];
+  if (isPicture || from === undefined || from < 1800 || !said) return undefined;
+  const p = parseDateText(said);
+  const last = p?.e ?? p?.b;
+  return last !== undefined && from - last > 200 ? said.trim() : undefined;
 }

@@ -55,6 +55,8 @@ The page gives one, or both, as the text says. Nothing here is an error that we 
 | Protectorate | 18 December 1914; the American country study has 3 November |
 | Dead of January 1977, 2011, 2012–13 | no final count; the text says who counted |
 | Nubians who lost their homes to the High Dam | about 50,000 moved to Kom Ombo; 70,000 to 120,000 in the Encyclopaedia of Islam |
+| Greeks in Egypt in 1907 | 62,978 by the census (Baedeker); a web page of a church aid agency has 192,000, more than all Europeans of that census, and is not followed |
+| Members of the Greek Orthodox church of Alexandria | 500,000 or 1.3 million |
 | End dates of several dynasties, Yarmouk, Kadesh, Megiddo, the Battle of the Masts | our books differ |
 
 ## 4. What the writers inferred
@@ -71,7 +73,7 @@ These sentences join two sources that no author of ours joined.
 
 - **For want of a source**: Studio Misr, al-Tahtawi, Latifa al-Zayyat, Yusuf Idris, the national anthem, the music congress of 1932, Salama
   Higazi, the operettas of Sayyid Darwish, the Reda troupe, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae, the
-  Nubians of Sudan, Egypt's request for the bust of Nefertiti, the unveiling of 1923, the killing of prisoners at Jaffa, the South Saqqara
+  Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the South Saqqara
   Stone, the Nag Hammadi library, the Blue Qur'an, the stele of Ankh-ef-en-Khonsu, the Wilbour plaque, Mary of Egypt, Yuhanna al-Armani,
   Nabawiyya Musa, Malak Hifni Nasif.
 - **For the reader's sake or a person's**: the circumstances of the deaths of Asmahan and Soad Hosny, the killing of Princess Fathia, the

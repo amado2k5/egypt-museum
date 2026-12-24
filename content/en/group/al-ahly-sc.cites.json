@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/caf-al-ahly-2024","loc":"","hash":"6d61cccd75fc4a52","status":"unverifiable-by-index"},
+{"s":"source/caf-al-ahly-2024","loc":"","hash":"8dd4c6ba7f4ac9b4","status":"unverifiable-by-index"},
+{"s":"source/caf-al-ahly-2024","loc":"","hash":"df122b437d25a3b8","status":"unverifiable-by-index"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.42","hash":"a3e4daed54247c2f","status":"verified","terms":["2011","Tahrir","Square"],"hint":["ultras","soccer fans"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.43","hash":"a3e4daed54247c2f","status":"verified","terms":["2011","Tahrir","Square"],"hint":["tactics of CSF on the way to Tahrir"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/wikidata","loc":"Q223566","hash":"ef2121fb91d3845e","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q286504","hash":"ef2121fb91d3845e","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q2918972","hash":"f6fa465970a562ae","status":"unverifiable-by-index"}
+]}
