@@ -456,6 +456,7 @@ that state, and the manifest still names the deploy before. Start the workflow a
 
 ### The first UAT deploy
 
+0. The packs must be in the public release `media-packs` (`13-media.md`, section 9). A draft release is not enough.
 1. Media first, if `derived/media/packs.json` is in the repository: start "Media" with `environment: uat`,
    `plan_only: true`. Read the plan. Start it again with `plan_only: false` and `max_writes` at least the number
    the plan printed.
