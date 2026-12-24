@@ -8,7 +8,7 @@ import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { Notes, plain, prose, stripCites } from '../lib/prose.ts';
 import { byImportance, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
-import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, years } from './parts.ts';
+import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, years } from './parts.ts';
 import { page } from './shell.ts';
 
 /** How many related records a group shows on the record page before it links to its own list. */
@@ -232,6 +232,7 @@ ${when ? h`<p class="when">${when}</p>` : ''}
 ${desc ? h`<p class="lede">${desc}</p>` : ''}
 </header>
 ${lead}
+${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
 <div class="rec-cols${facts.length || ids ? '' : ' no-side'}">
 ${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}

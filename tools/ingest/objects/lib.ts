@@ -417,6 +417,13 @@ export class ObjectRun {
       if (!p || p.err || !p.ow || !p.oh || Math.max(p.ow, p.oh) < MIN_SIDE || this.failed.has(im.base)) { stats.pictures.notUsable++; continue; }
       const lic = normaliseLicence(im.licence);
       if (!lic.copy) { stats.pictures.licenceNoCopy++; continue; }
+      // CC BY and CC BY-SA have several versions, and each has its own text. The caption names the exact one, with
+      // the address of that version. A picture whose source does not say which version is not copied.
+      const versioned = lic.cls === 'cc-by' || lic.cls === 'cc-by-sa';
+      if (versioned && !lic.version) { stats.pictures.licenceNoCopy++; continue; }
+      const exact = versioned
+        ? { name: `CC ${lic.cls === 'cc-by' ? 'BY' : 'BY-SA'} ${lic.version}`, url: `https://creativecommons.org/licenses/${lic.cls === 'cc-by' ? 'by' : 'by-sa'}/${lic.version}/` }
+        : undefined;
       const mid = `media/${im.base.replace('/', '-')}`;
       const holderName = typeof def.creditName === 'string' ? def.creditName : def.creditName(o);
       const credit = im.credit ?? [holderName, tidy(o.creditLine ?? '')].filter(Boolean).join(', ');
@@ -425,9 +432,11 @@ export class ObjectRun {
       this.media.push({
         id: mid, kind: 'image', label: clip(label, 90), desc: clip(alt, 240),
         rel: [['depicts', id, { s: 0 }]],
+        ...(exact ? { facts: [{ k: 'licence', v: exact.name, s: 0 }] } : {}),
         // A picture that must not be shown has no `file`: nothing can show it by mistake. Its base is kept so
         // that the check can prove that no file of it is in the packs.
-        ...(hidden ? { x: { base: im.base } } : { file: { base: im.base, w: widthsFor(p.ow), ow: p.ow, oh: p.oh, fmt: FORMAT } }),
+        ...(hidden ? { x: { base: im.base, ...(exact ? { licence_url: exact.url } : {}) } }
+          : { file: { base: im.base, w: widthsFor(p.ow), ow: p.ow, oh: p.oh, fmt: FORMAT }, ...(exact ? { x: { licence_url: exact.url } } : {}) }),
         lic: lic.cls, credit, page: o.url,
         src: [{ id: def.source, loc: o.sid, url: im.url ?? o.url, ...(def.at ? { at: def.at } : {}) }],
         prov, ...(flags.length ? { flags } : {}),

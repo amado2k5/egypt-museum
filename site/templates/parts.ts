@@ -96,19 +96,49 @@ export function countHead(level: 2 | 3, text: string, n: number, id?: string): R
 }
 
 /** The picture of a record with its caption, credit and licence. Human remains are behind a notice. */
+/**
+ * The notice on the page of a record whose picture is a depiction of a prophet or of a Companion. Such a picture
+ * has no file in the museum and is not in the record's list of pictures, so the page itself must say why no
+ * picture is there and where the holder shows the object.
+ */
+export function notShownNotice(flags: string[] | undefined, holderUrl: string | undefined): Raw | '' {
+  if (!flags?.includes('prophet-depiction')) return '';
+  return h`<aside class="notice not-shown"><p>${t('notHere.prophet')}</p>${holderUrl ? h`<p><a href="${holderUrl}" rel="external">${t('fig.original')}</a></p>` : ''}</aside>`;
+}
+
+/**
+ * The licence of a picture for its caption: the exact name that the source gives (the fact `licence`: "CC BY-SA
+ * 2.0"), else the name of the class. CC BY and CC BY-SA have several versions, each with its own text, so the
+ * link goes only to the address that the record itself holds (`x.licence_url`), never to a version that the
+ * museum chose. The other classes have one address.
+ */
+export function captionLicence(m: { lic?: string; facts?: { k: string; v: unknown }[]; x?: Record<string, unknown> },
+  classes: Record<string, { label: string; url?: string }>): { label: string; url?: string } | undefined {
+  const cls = m.lic ? classes[m.lic] : undefined;
+  const exact = m.facts?.find((x) => x.k === 'licence')?.v;
+  if (!cls && !exact) return undefined;
+  const given = typeof m.x?.licence_url === 'string' && /^https:\/\/creativecommons\.org\//.test(m.x.licence_url) ? m.x.licence_url : undefined;
+  const versioned = m.lic === 'cc-by' || m.lic === 'cc-by-sa';
+  const url = given ?? (versioned ? undefined : cls?.url);
+  return { label: exact ? String(exact) : cls!.label, ...(url ? { url } : {}) };
+}
+
 export function figure(store: Store, mediaId: string, lead = false): Raw | '' {
   const m = store.byId.get(mediaId);
-  if (!m?.file) return '';
+  if (!m) return '';
+  // A picture of a prophet or of a Companion has no file here: the notice stands in its place, with the link to
+  // the holder. This test comes first, because such a record never has a file.
   if (m.flags?.includes('prophet-depiction')) {
     return h`<aside class="notice"><p>${t('notHere.prophet')}</p>${m.page ? h`<p><a href="${m.page}" rel="external">${t('fig.original')}</a></p>` : ''}</aside>`;
   }
+  if (!m.file) return '';
   const f = m.file;
   const ratio = f.ow && f.oh ? f.oh / f.ow : 0.75;
   const largest = f.w[f.w.length - 1];
   const src = (w: number) => `/media/${f.base}-${w}.${f.fmt}`;
   const srcset = f.w.map((w) => `${src(w)} ${w}w`).join(', ');
   const mid = f.w.find((w) => w >= 960) ?? largest;
-  const lic = m.lic ? store.schema.licences[m.lic] : undefined;
+  const lic = captionLicence(m, store.schema.licences);
   const img = h`<img src="${src(mid)}" srcset="${srcset}" sizes="(min-width: 60em) 46rem, 100vw" width="${mid}" height="${Math.round(mid * ratio)}" alt="${m.desc ?? m.label}"${lead ? raw(' fetchpriority="high"') : raw(' loading="lazy"')} decoding="async">`;
   const caption = h`<figcaption><span class="cap">${m.label}</span> <span class="credit">${t('fig.credit')}: ${m.credit ?? ''}. ${t('fig.licence')}: ${
     lic?.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : lic?.label ?? ''}.${
