@@ -20,7 +20,7 @@ A point that is settled is deleted here, with the commit that settled it.
 
 - **Wikidata alone**: the cities Sheikh Zayed, El Gouna and New Cairo; Manshiyat Naser and El-Zarqa; the end of the Suez Company
   (1997); the founding day of the feminist union; two films, falafel, the Grand Egyptian Museum and the Bibliotheca Alexandrina in
-  large part; the attacks of November 1945; the day (not the year) of the attack at Luxor in 1997. About seventy people died in 2026
+  large part; the day (not the year) of the attack at Luxor in 1997. About seventy people died in 2026
   by Wikidata; the press was read for one of them, Mohamed Mounir.
 - **One witness**: the two views on the opera house (Blunt); the revolt of 1800; the clash with Libya in 1977; poison gas in
   Yemen (American papers); the refugees of 1948 (one American thesis); Denshawai and 1919 (one American handbook); the standing of
