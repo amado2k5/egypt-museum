@@ -34,7 +34,8 @@
     ["Q563644", "Joseph in Islam", "P106", "Q432386", "The source says \"occupation: preacher\" for a prophet. Prophethood is no occupation in a list."],
     ["Q563644", "Joseph in Islam", "P106", "Q168827", "The source says \"occupation: prophet of Islam\". Prophethood is no occupation in a list; the line under the name says it."],
     ["Q2513598", "Jacob in Islam", "P106", "Q168827", "The source says \"occupation: prophet of Islam\". Prophethood is no occupation in a list; the line under the name says it."],
-    ["Q47876129", "Tomb of Hetpet", "P625", "28.76662,29.23208", "The point lies in the desert near Bahariya, 235 km from Giza, where the tomb was found (the description and the place of finding of the source)."]
+    ["Q47876129", "Tomb of Hetpet", "P625", "28.76662,29.23208", "The point lies in the desert near Bahariya, 235 km from Giza, where the tomb was found (the description and the place of finding of the source)."],
+    ["Q614684", "Cairo Tower", "P131", "Q30832", "The source says \"Giza Governorate\" and also \"Zamalek\"; Zamalek is a part of the island of Gezira in the Governorate of Cairo."]
   ],
   "labels": [
     ["Q49100", "Yom Kippur War", "October War of 1973", "A neutral name, and one of the other names that the source gives; the label of the source stays among the names"],

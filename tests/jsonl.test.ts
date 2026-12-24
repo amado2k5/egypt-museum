@@ -7,6 +7,7 @@ test('tidy removes direction controls and stray spaces and keeps line ends', () 
   assert.equal(tidy('  Pope  Athanasios\u00a0III '), 'Pope Athanasios III');
   assert.equal(tidy('\u202bمسجد\u202c'), 'مسجد');
   assert.equal(tidy('a \n b'), 'a\nb');
+  assert.equal(tidy('Underwood &amp; Underwood; Ka&#39;ba'), "Underwood & Underwood; Ka'ba");
   assert.equal(tidy('e\u0301'), '\u00e9');
 });
 
