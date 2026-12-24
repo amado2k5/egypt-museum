@@ -545,6 +545,16 @@ place, 2 that claim a place with another entry.
   a person or an agent compared it with the picture of the page; `derived/gazetteer/ramzi-read-by-eye.jsonl` keeps
   each of these readings with its page. A name that nobody compared is left out.
 - **A form that the book calls distorted** is not a name.
+- **A village that changed its name.** "Its original name is Qambasha, it came in the History of the Fayyum and in al-Tuhfa, then
+  its name was altered to Qalamsha, and by it it came in the survey of 933." From the words of the change on, "it" is the later
+  name. The first version gave the survey to the older name in five entries (among them `place/qalmashat` and
+  `place/shaqlqil`).
+- **The books that follow the original name at once have it.** "Its original name is X, it came in Ibn Mammati and in the Tuhfa of
+  the province Y" says that X stands in these books, until one of them gets a form of its own or another sentence begins. The first version
+  took only "it came by it" and left 581 names without a date; now 204 have none. Tested in two ways: of 70 new
+  dates read beside the words of the entry one was wrong (repaired), and of 70 places that al-Tuhfa al-Saniyya itself has, two had
+  another name there than Ramzi's words let one think (both taken out by hand, `"k": "not"` in the file of the readings by eye).
+- **"ن م د"** is the copy of Tuhfat al-Irshad in the Institute of Damietta (part 2, page 56), the same book as `irshad`.
 - **Another village.** From the words that begin the story of another village, the rest of the paragraph is not used.
 - **A new village.** Where the book calls a village new, a witness of before its founding speaks of another place, and
   is left out.
@@ -553,13 +563,13 @@ place, 2 that claim a place with another entry.
 |---|---|
 | District and province in 1945 | 3,753 |
 | A province in an older book or register | 1,752 |
-| An older name | 1,492 (2,045 names) |
+| An older name | 1,492 (2,048 names, 1,844 of them with a book or a register) |
 | The year in which it became a village of its own | 1,251 |
 | The village that it was separated from | 1,130 (841 with a record in the museum) |
 | A move from one district to another, with its year | 153 |
 
-Left out, among others: 265 witnesses in one reading only, 206 provinces given once for several books, 143 names and
-85 provinces on which the readings differ, 70 names that nothing confirms, 72 entries that tell of an older village on
+Left out, among others: 265 witnesses in one reading only, 206 provinces given once for several books, 195 names and
+84 provinces on which the readings differ, 71 names that nothing confirms, 72 entries that tell of an older village on
 the same land.
 
 ### 15e. How good it is

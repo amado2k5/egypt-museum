@@ -9,7 +9,10 @@
       "egypt-pd",
       "pd"
     ],
-    "age_named": 15
+    "age_named": 15,
+    "same_place_km": 4,
+    "near_words": 40,
+    "first_name_of": 2
   },
   "index": {
     "books": 1280,
@@ -20,81 +23,94 @@
   "classes": {
     "deity": {
       "records": 126,
-      "with_hits": 68,
-      "hits": 389,
-      "no_usable_name": 33
+      "with_hits": 67,
+      "hits": 385,
+      "no_usable_name": 34,
+      "name_not_its_own": 0
     },
     "event": {
       "records": 607,
-      "with_hits": 107,
-      "hits": 455,
-      "no_usable_name": 0
+      "with_hits": 79,
+      "hits": 332,
+      "no_usable_name": 0,
+      "name_not_its_own": 3
     },
     "group": {
       "records": 125,
-      "with_hits": 57,
-      "hits": 295,
-      "no_usable_name": 1
+      "with_hits": 55,
+      "hits": 287,
+      "no_usable_name": 2,
+      "name_not_its_own": 0
     },
     "holder": {
       "records": 39,
-      "with_hits": 11,
-      "hits": 48,
-      "no_usable_name": 0
+      "with_hits": 10,
+      "hits": 47,
+      "no_usable_name": 0,
+      "name_not_its_own": 0
     },
     "monument": {
       "records": 2262,
-      "with_hits": 369,
-      "hits": 1573,
-      "no_usable_name": 261
+      "with_hits": 291,
+      "hits": 1157,
+      "no_usable_name": 268,
+      "name_not_its_own": 18
     },
     "object": {
       "records": 32,
-      "with_hits": 16,
-      "hits": 79,
-      "no_usable_name": 0
+      "with_hits": 15,
+      "hits": 78,
+      "no_usable_name": 0,
+      "name_not_its_own": 0
     },
     "period": {
       "records": 30,
       "with_hits": 19,
       "hits": 98,
-      "no_usable_name": 0
+      "no_usable_name": 0,
+      "name_not_its_own": 0
     },
     "person": {
       "records": 3384,
-      "with_hits": 784,
-      "hits": 3695,
-      "no_usable_name": 28
+      "with_hits": 720,
+      "hits": 3312,
+      "no_usable_name": 30,
+      "name_not_its_own": 50
     },
     "place": {
       "records": 5599,
-      "with_hits": 1502,
-      "hits": 6128,
-      "no_usable_name": 33
+      "with_hits": 478,
+      "hits": 2165,
+      "no_usable_name": 32,
+      "name_not_its_own": 175
     },
     "reach": {
       "records": 11,
       "with_hits": 2,
       "hits": 11,
-      "no_usable_name": 1
+      "no_usable_name": 1,
+      "name_not_its_own": 0
     },
     "state": {
       "records": 119,
       "with_hits": 78,
-      "hits": 431,
-      "no_usable_name": 0
+      "hits": 425,
+      "no_usable_name": 0,
+      "name_not_its_own": 0
     },
     "topic": {
       "records": 195,
-      "with_hits": 106,
-      "hits": 615,
-      "no_usable_name": 0
+      "with_hits": 105,
+      "hits": 609,
+      "no_usable_name": 0,
+      "name_not_its_own": 0
     },
     "work": {
       "records": 38,
       "with_hits": 19,
       "hits": 97,
-      "no_usable_name": 1
+      "no_usable_name": 1,
+      "name_not_its_own": 0
     }
   },
   "files": [

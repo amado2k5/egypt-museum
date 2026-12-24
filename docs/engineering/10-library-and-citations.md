@@ -506,6 +506,22 @@ source record: the item of volume `v` in `x.vols`, then `/page/n<p-1>`.
   has no books on them. Two more records are named in `schema/library-books.json`, `not_searched`.
 - **Exact phrase.** The name is one FTS5 phrase: the words of the name side by side, without regard to case and
   Latin diacritics. An Arabic name can only match Arabic text.
+- **A name must point to one record.** Fourteen places are called al-Rawda, and a page that says "al-Rawda" means none of
+  them for certain. A name that several records of one class carry is not used (class `Carriers`). There are three cases
+  in which it is:
+  - **One place with two records.** A town and the district (markaz) around it, or two records less than 4 km apart. The name
+    is the town's; the district has no list by it.
+  - **One of them is by far the best known.** When only one of the carriers has `imp` 1, a book means that one. The others
+    get no list by the name.
+  - **The page says which place it means.** The name counts for a village when its district or its governorate stands within
+    40 words of it on the page, and no other place of the name lies in that district or governorate.
+- **No common word.** `schema/library-books.json`, `common_words`, lists the words that say something else on a page: kinds of
+  places (`qasr`, `kom`, `deir`, `ezba`), words of other languages, names of people. A place gets no list by such a word, nor by
+  the name of a person or god that has a record, by a first name, or by a date. A building gets none by a second name such as "Grab 1",
+  or by the name of the town it stands in ("Hurghada" for the airport).
+- **A village with a short name needs its district.** "Tatay", "Shabas", "Abu Talib" and "Salah el-Din" are also words, people and
+  tribes. The name of one word of a village, quarter or district without `imp` 1 counts only near its district or governorate.
+  An Arabic name of one word is used for the best-known places only: nearly each of them is a word of the language too.
 - **Too short.** A name of one word with fewer than 5 letters is not used.
 - **Too common.** A name on more than 3,000 pages of the open books is not used.
 - **Which books.** Only books with the licence class `pd` or `egypt-pd` and with text in the index: 288 books
@@ -550,31 +566,33 @@ its record. The section says that a machine made the list, and that most of the 
 
 ### Coverage and speed
 
-On 24 December 2026, with the index on a RAM disk, a run without kept searches took under half a minute. The numbers of
-that run are in `derived/library/matches-report.json`. The table is the run of 23 December 2026, before the modern
-documents came:
+The run of 24 December 2026, with 385 open books in the index. "Before" is the number of lists before the rule that a name must
+point to one record:
 
+| Class | Records in scope | Lists before | Lists now | No usable name |
+|---|---|---|---|---|
+| deity | 126 | 68 | 67 | 34 |
+| event | 706 | 108 | 80 | 0 |
+| group | 130 | 60 | 58 | 2 |
+| holder | 39 | 11 | 10 | 0 |
+| monument | 2,274 | 372 | 294 | 268 |
+| object | 32 | 16 | 15 | 0 |
+| period | 30 | 19 | 19 | 0 |
+| person | 3,441 | 792 | 723 | 30 |
+| place | 5,599 | 1,501 | 477 | 32 |
+| reach | 11 | 2 | 2 | 1 |
+| state | 140 | 89 | 89 | 0 |
+| topic | 223 | 126 | 125 | 0 |
+| work | 38 | 19 | 19 | 1 |
+| **all** | **12,789** | **3,183** | **1,978** | **368** |
 
-| Class | Records in scope | With a match | No usable name |
-|---|---|---|---|
-| deity | 85 | 48 | 17 |
-| event | 534 | 34 | 0 |
-| group | 86 | 12 | 0 |
-| holder | 29 | 8 | 0 |
-| monument | 1,987 | 262 | 258 |
-| object | 33 | 19 | 0 |
-| period | 30 | 13 | 0 |
-| person | 3,272 | 539 | 24 |
-| reach | 11 | 2 | 1 |
-| state | 82 | 35 | 0 |
-| topic | 130 | 51 | 0 |
-| work | 66 | 33 | 0 |
-| **all** | **6,345** | **1,056** | **300** |
+1,205 lists went, 1,024 of them on places, and 182 others changed. "No usable name" means that every name of the record is too
+short or too common (most are tombs such as `KV17` and `TT98`).
 
-413 records have the full 8 hits; 245 have one. The hits name 270 of the 288 open books. "No usable name"
-means that every name of the record is too short or too common (most are tombs such as `KV17` and `TT98`).
-Coverage is low for a plain reason: the open books in the index are 288, nearly all in English and printed
-before 1931, and most records in scope are people and buildings of later times.
+**How many are still wrong.** Random lists were read on the words of the page around the name. After the first form of the rule,
+20 of 60 place lists had a page about something else (a person, a word, a place in another country). The words that caused it
+went into the rule and the table. In the last sample, 5 of 60 places and 5 of 50 monuments had such a page; the causes found there were
+repaired too, and no new sample was drawn after that. A list of a machine keeps some errors, and the section says who made it.
 
 The first run made 17,260 searches in 714 s: **8.9 records a second** (24 searches a second) on a cold disk
 with other heavy jobs on the Mac. Every search is kept in `$EGYPT_WORK/library/search-cache.jsonl`, so the run
