@@ -372,7 +372,7 @@ function derive(store: Store): void {
   // The rulers follow each other in the order of their rule (succession.ts): no other line in time says more of them.
   const rules = rulerRules(ROOT, store.chapters);
   const isHouse = (id: string) => rules.houses.includes(id) || typeof byId.get(id)?.x?.dynasty === 'number';
-  for (const [id, nb] of succession(store.byClass.get('person') ?? [], rules, isHouse)) {
+  for (const [id, nb] of succession(store.byClass.get('person') ?? [], rules, isHouse, (id) => { const n = byId.get(id)?.x?.dynasty; return typeof n === 'number' ? n : undefined; })) {
     const r = byId.get(id)!;
     const river = r.nb ?? {};
     r.nb = { ...river, e: nb.e, l: nb.l };

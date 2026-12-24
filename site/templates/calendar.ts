@@ -16,7 +16,7 @@ import { h, num, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
-import { rulerRules } from '../lib/succession.ts';
+import { inOrder, namedBefore, rulerRules, type Place } from '../lib/succession.ts';
 import { cards, countHead, crumbs, kindLabel, pager, PER_PAGE, thumb } from './parts.ts';
 import { chapterYears, page } from './shell.ts';
 
@@ -312,8 +312,16 @@ export function rulersOf(store: Store): { got: ReturnType<typeof rulersByChapter
   const houseOf = (x: Reign) => { const c = x.dynasty === undefined ? [] : chaptersOfDynasty(x.dynasty); return c.length === 1 ? c[0]!.id : undefined; };
   const placeOf = (x: Reign) => (x.dynasty === undefined ? undefined : chapterForDynasty(x.dynasty)?.id) ?? person(x).chapter ?? (x.house ? store.byId.get(x.house)?.chapter : undefined);
   const houseOrder = (id?: string) => { const s = id ? store.byId.get(id) : undefined; return s ? (typeof s.x?.dynasty === 'number' ? s.x.dynasty * 10 - 100000 : s.ty ?? 99999) : 100000; };
-  const inOrder = reigns.slice().sort((p, q) => houseOrder(p.house) - houseOrder(q.house) || (person(p).ty ?? 99999) - (person(q).ty ?? 99999) || person(p).sort.localeCompare(person(q).sort));
-  const got = rulersByChapter(inOrder, store.chapters, (y) => chapterForYear(y)?.id, placeOf, new Date().getUTCFullYear(), houseOf);
+  const byHouse = reigns.slice().sort((p, q) => houseOrder(p.house) - houseOrder(q.house) || (person(p).ty ?? 99999) - (person(q).ty ?? 99999) || person(p).sort.localeCompare(person(q).sort));
+  const got = rulersByChapter(byHouse, store.chapters, (y) => chapterForYear(y)?.id, placeOf, new Date().getUTCFullYear(), houseOf);
+  // The page and the steps "Earlier" and "Later" of the rulers keep one order (succession.ts).
+  const said = namedBefore(store.byClass.get('person') ?? [], rules);
+  const at = (r: (typeof got.chapters)[number]['rows'][number]): Place => {
+    if (!r.reign) return { person: '', a: r.gap[0], b: r.gap[1], dynasty: 999 };
+    const y = ruleYears(r.reign)!;
+    return { person: r.reign.person, a: y[0], b: y[1], dynasty: r.reign.dynasty };
+  };
+  for (const c of got.chapters) c.rows = inOrder(c.rows, at, said);
   return { got, reigns, rules };
 }
 

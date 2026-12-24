@@ -3,7 +3,7 @@
 // come from the same table and the same reading as the page /time/rulers/ (schema/rulers.json, calendar.ts).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { reignsOf, ruleYears, type Item, type Reign, type RulerRules } from './calendar.ts';
+import { reignsOf, ruleYears, type Item, type RulerRules } from './calendar.ts';
 
 export type Person = Item & { nb?: Partial<Record<string, string>> };
 export type Office = { id: string; under?: boolean };
@@ -21,60 +21,90 @@ export function rulerRules(root: string, chapters: { id: string; start: number; 
   return rules;
 }
 
-/** Two rules that lie this many years apart still follow each other: the sources differ by a year or two. */
-const BESIDE = 3;
-/** Beyond this the ruler before is no neighbour. */
+/** Beyond this many years the ruler before is no neighbour. */
 const FAR = 100;
 
-type Rule = { p: Person; x: Reign; a: number; b: number };
+/** What the order of the rulers needs of one rule: who, the years, and the number of the dynasty where there is one. */
+export type Place = { person: string; a: number; b: number; dynasty?: number };
 
-/** The ruler before and the ruler after each ruler whose years are known, by the id of the person. */
-export function succession(people: Iterable<Person>, rules: RulerRules, isHouse: (id: string) => boolean): Map<string, { e?: string; l?: string }> {
-  const list: Rule[] = [];
-  for (const p of people) {
-    for (const x of reignsOf(p, rules, isHouse)) {
-      const y = x.kind === 'office' ? ruleYears(x) : undefined;
-      if (y) list.push({ p, x, a: y[0], b: y[1] });
-    }
-  }
-  const under = new Set(rules.offices.filter((o) => o.under).map((o) => o.id));
+/** For each ruler, the people whom the source names as the one before in an office of rule. */
+export function namedBefore(people: Iterable<Person>, rules: RulerRules): Map<string, Set<string>> {
   const offices = new Set(rules.offices.map((o) => o.id));
-  // The source itself says who came before in an office of rule.
   const said = new Map<string, Set<string>>();
-  for (const { p } of list) {
+  for (const p of people) {
     const before = (p.rel ?? []).filter((e) => e[0] === 'successor_of' && offices.has(String(e[2]?.office ?? ''))).map((e) => e[1]);
     if (before.length) said.set(p.id, new Set(before));
   }
-  const rank = (me: Rule, o: Rule, before: boolean): number => {
-    if (before ? said.get(me.p.id)?.has(o.p.id) : said.get(o.p.id)?.has(me.p.id)) return 0;
-    if (me.x.officeId === o.x.officeId) return me.x.house === o.x.house ? 1 : 2;
-    return under.has(me.x.officeId ?? '') === under.has(o.x.officeId ?? '') ? 3 : 4;
-  };
-  const best = (me: Rule, before: boolean): string | undefined => {
-    let found: { id: string; key: number[] } | undefined;
-    for (const o of list) {
-      if (o.p.id === me.p.id) continue;
-      const gap = before ? me.a - o.b : o.a - me.b;
-      const late = before ? o.a < me.a || (o.a === me.a && o.b <= me.a) : o.b > me.b || (o.b === me.b && o.a >= me.b);
-      if (!late || gap < -BESIDE || gap > FAR) continue;
-      const k = rank(me, o, before);
-      // A ruler of another office is a neighbour only where the years touch.
-      if (gap > BESIDE && k > 2) continue;
-      const key = [k === 0 ? 0 : gap > BESIDE ? 2 : 1, k, Math.abs(gap), before ? -o.a : o.b];
-      const less = !found || key.some((v, i) => v < found!.key[i] && key.slice(0, i).every((w, j) => w === found!.key[j]));
-      if (less) found = { id: o.p.id, key };
+  return said;
+}
+
+/**
+ * The order of the rulers, on the page of the rulers and in the steps from one ruler to the next: by the first year,
+ * then the dynasty, then the last year. Four emperors of the year 238 began in the same year: among those the source
+ * itself says who came after whom.
+ */
+export function inOrder<T>(list: T[], at: (x: T) => Place, said: Map<string, Set<string>>): T[] {
+  const sorted = list.map((x) => ({ x, y: at(x) })).sort((p, q) => p.y.a - q.y.a || (p.y.dynasty ?? 99) - (q.y.dynasty ?? 99) || p.y.b - q.y.b || (p.y.person < q.y.person ? -1 : p.y.person > q.y.person ? 1 : 0));
+  const out: typeof sorted = [];
+  // One whom somebody follows stands after one whom nobody follows: Pupienus comes straight before Gordian III.
+  const leads = new Set([...said.values()].flatMap((before) => [...before]));
+  for (let i = 0; i < sorted.length;) {
+    let j = i;
+    while (j < sorted.length && sorted[j]!.y.a === sorted[i]!.y.a) j++;
+    const open = sorted.slice(i, j);
+    // The first of the group whom nobody else of the group comes before; in a ring the first one.
+    while (open.length) {
+      const free = open.filter((p) => !open.some((q) => q !== p && q.y.person !== p.y.person && said.get(p.y.person)?.has(q.y.person)));
+      const next = free.find((p) => !leads.has(p.y.person)) ?? free[0] ?? open[0]!;
+      open.splice(open.indexOf(next), 1);
+      out.push(next);
     }
-    return found?.id;
-  };
-  const mine = new Map<string, Rule[]>();
-  for (const r of list) { const l = mine.get(r.p.id); if (l) l.push(r); else mine.set(r.p.id, [r]); }
+    i = j;
+  }
+  return out.map((o) => o.x);
+}
+
+/**
+ * The ruler before and the ruler after each ruler whose years are known, by the id of the person. The rulers stand in
+ * one line, in the order of the page of the rulers, and each stands in it once, at the first rule: so a step "Later"
+ * and a step "Earlier" lead back to the same page. A governor under an emperor or a sultan is no neighbour of the
+ * emperor: such governors have a line of their own. Where the country had no ruler above the governor for most of
+ * these years, as under the caliphs of Damascus and Baghdad, the governors are the line.
+ */
+export function succession(people: Iterable<Person>, rules: RulerRules, isHouse: (id: string) => boolean, dynastyOf: (house: string) => number | undefined = () => undefined): Map<string, { e?: string; l?: string }> {
+  const all = [...people];
+  const under = new Set(rules.offices.filter((o) => o.under).map((o) => o.id));
+  const list: (Place & { under: boolean })[] = [];
+  for (const p of all) {
+    for (const x of reignsOf(p, rules, isHouse)) {
+      const y = x.kind === 'office' ? ruleYears(x) : undefined;
+      if (y) list.push({ person: p.id, a: y[0], b: y[1], under: under.has(x.officeId ?? ''), dynasty: x.house ? dynastyOf(x.house) : undefined });
+    }
+  }
+  const held = new Set<number>();
+  for (const r of list) if (!r.under) for (let y = r.a; y <= r.b; y++) held.add(y);
+  const alone = (r: Place) => { let n = 0; for (let y = r.a; y <= r.b; y++) if (!held.has(y)) n++; return n * 2 > r.b - r.a + 1; };
+  const first = [new Map<string, Place>(), new Map<string, Place>()] as const;
+  // The last year of all rules of a person: a second reign can reach nearer to the next ruler.
+  const last = new Map<string, number>();
+  for (const r of list) {
+    const line = first[r.under && !alone(r) ? 1 : 0];
+    last.set(r.person, Math.max(last.get(r.person) ?? r.b, r.b));
+    const had = line.get(r.person);
+    if (!had || r.a < had.a) line.set(r.person, r);
+  }
+  // A governor who later ruled alone stands in the first line only.
+  for (const id of first[0].keys()) first[1].delete(id);
+  const said = namedBefore(all, rules);
   const out = new Map<string, { e?: string; l?: string }>();
-  for (const [id, own] of mine) {
-    const first = own.reduce((p, q) => (q.a < p.a ? q : p));
-    const last = own.reduce((p, q) => (q.b > p.b ? q : p));
-    const e = best(first, true);
-    const l = best(last, false);
-    if (e || l) out.set(id, { ...(e ? { e } : {}), ...(l ? { l } : {}) });
+  for (const line of first) {
+    const order = inOrder([...line.values()], (x) => x, said);
+    for (let i = 1; i < order.length; i++) {
+      const [p, q] = [order[i - 1]!, order[i]!];
+      if (q.a - last.get(p.person)! > FAR) continue;
+      out.set(p.person, { ...out.get(p.person), l: q.person });
+      out.set(q.person, { ...out.get(q.person), e: p.person });
+    }
   }
   return out;
 }

@@ -77,12 +77,42 @@ test('a page of a ruler leads to the ruler before and to the ruler after', () =>
   assert.deepEqual(nb('fuad-i-of-egypt'), ['person/hussein-kamel-of-egypt', 'person/farouk-of-egypt']);
 });
 
+test('the steps of the rulers follow the page of the rulers, and "later" and then "earlier" leads back', () => {
+  const ruled = new Set(reigns.map((x) => x.person));
+  let steps = 0;
+  for (const id of ruled) {
+    const r = store.byId.get(id)!;
+    const dated = reigns.some((x) => x.person === id && x.kind === 'office' && ruleYears(x));
+    if (!dated) continue;
+    if (r.nb?.l) { steps++; assert.equal(store.byId.get(r.nb.l)!.nb?.e, id, `${id} -> ${r.nb.l} does not lead back`); }
+    if (r.nb?.e) assert.equal(store.byId.get(r.nb.e)!.nb?.l, id, `${r.nb.e} -> ${id} does not lead on`);
+  }
+  assert.ok(steps > 250, `only ${steps} rulers have a ruler after them`);
+  const nb = (slug: string) => store.byId.get(`person/${slug}`)!.nb!;
+  assert.deepEqual([nb('hatshepsut').e, nb('hatshepsut').l, nb('thutmose-iii').l], ['person/thutmose-ii', 'person/thutmose-iii', 'person/amenhotep-ii']);
+  // No king stands on the page between a king and the one that his page leads to.
+  const rows = got.chapters.find((c) => c.id === 'period/new-kingdom')!.rows.flatMap((x) => (x.reign ? [x.reign.person] : []));
+  for (let i = 1; i < rows.length; i++) assert.equal(store.byId.get(rows[i - 1]!)!.nb?.l, rows[i], `after ${rows[i - 1]}`);
+});
+
 const RULES = {
   offices: [{ id: 'topic/king', label: 'King' }, { id: 'topic/governor', label: 'Governor', under: true }],
   office_facts: [], generic_offices: [], words: [], consort: [], ruler_of: [], houses: [], exclude: [], doubt: [],
 } as unknown as RulerRules;
 const ruler = (id: string, office: string, from: number, to: number, more: Rel[] = []): Person =>
   ({ id: `person/${id}`, cls: 'person', label: id, rel: [['held_office', office, { s: 0, from, to }], ...more] });
+
+test('among rulers of one year the source says who came after whom', () => {
+  const after = (id: string): Rel => ['successor_of', `person/${id}`, { s: 0, office: 'topic/king' }];
+  const people = [ruler('d', 'topic/king', 193, 193, [after('p')]), ruler('p', 'topic/king', 193, 193, [after('c')]), ruler('c', 'topic/king', 180, 192)];
+  const s = succession(people, RULES, () => false);
+  assert.deepEqual([s.get('person/c')?.l, s.get('person/p')?.l, s.get('person/d')?.l], ['person/p', 'person/d', undefined]);
+});
+
+test('a governor with no ruler above stands in the line of the rulers', () => {
+  const s = succession([ruler('e', 'topic/king', 610, 641), ruler('w', 'topic/governor', 640, 664), ruler('t', 'topic/king', 700, 720)], RULES, () => false);
+  assert.deepEqual([s.get('person/e')?.l, s.get('person/w')?.l, s.get('person/t')?.e], ['person/w', 'person/t', 'person/w']);
+});
 
 test('succession: the same office comes first, then a rule whose years touch; a hundred years apart is no neighbour', () => {
   const people = [
