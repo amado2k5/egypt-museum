@@ -200,7 +200,8 @@ test('the tar reader gives the wanted files of a .tar.gz and understands long na
 test('a date that was refused stands in no label and no sentence', () => {
   const late = datesOf({ sid: '1', url: 'u', dateText: '664 BCE–332 CE', begin: -664, end: 332, trustDates: 'numbers', endEraStated: false, period: 'Late Period' });
   assert.equal(late.refused, 'end-against-period');
-  assert.deepEqual(late.span, { start: { y: -664, p: 'year' } });
+  // 664 BCE is where a range begins, and not the year of the dish.
+  assert.deepEqual(late.span, { start: { y: -664, p: 'year', note: 'or later' } });
   assert.equal(late.shown, 'from 664 BCE');
   assert.equal(late.fact, '-664 to 332');
   // The museum says itself that the end is in the common era: nothing is changed.
@@ -245,6 +246,8 @@ test('the Smithsonian: the number of a lot is not the number of an object', () =
   assert.deepEqual(siNumbers('fsg', ids(['Accession Number', 'F1909.1185'])), { accession: 'F1909.1185' });
   assert.deepEqual(siNumbers('nmnhanthro', ids(['Accession Number', '303644'], ['USNM Number', 'A466351-0'])),
     { own: { k: 'USNM number', v: 'A466351-0' }, lot: { k: 'accession lot', v: '303644' } });
+  // A row of nines fills the field where the lot is not known.
+  assert.deepEqual(siNumbers('nmnhanthro', ids(['Accession Number', '999999'], ['USNM Number', 'A1-0'])), { own: { k: 'USNM number', v: 'A1-0' } });
   assert.deepEqual(siNumbers('nmah', ids(['ID Number', 'NU.74.47.37'], ['catalog number', '74.47.37'], ['accession number', '314071'])),
     { own: { k: 'ID number', v: 'NU.74.47.37' }, lot: { k: 'accession lot', v: '314071' } });
 });

@@ -299,7 +299,8 @@ export function datesOf(o: ObjIn): { span: Span; refused?: Refused; words: strin
     // fact. The label says only the start then, and the fact gives the numbers as the source has them.
     const made = o.endEraStated !== undefined;
     const from = `${/^c\. /.test(o.dateText ?? '') ? 'c. ' : ''}${-span.start.y} BCE`;
-    return { ...base, span: { start: span.start }, refused: 'end-against-period', shown: made ? `from ${from}` : o.dateText, fact: made ? `${String(o.begin)} to ${String(o.end)}` : o.dateText };
+    // The start is where a range begins that has no end now, and not the year of the object.
+    return { ...base, span: { start: { ...span.start, note: 'or later' } }, refused: 'end-against-period', shown: made ? `from ${from}` : o.dateText, fact: made ? `${String(o.begin)} to ${String(o.end)}` : o.dateText };
   }
   // An end before the start, a year that has not come, a "year" of five digits: the fact keeps the words of the
   // source, and the label and the sentence state no date.

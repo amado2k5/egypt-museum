@@ -115,7 +115,8 @@ export function egyptPlace(r: Si): SiPlace | undefined {
 /**
  * The number of the object and the number of its lot. The Freer, the Sackler and Cooper Hewitt give each object an
  * accession number of its own. The two other museums number the gift or the purchase ("003289" is on 93 objects)
- * and give the object an "ID Number" (American History) or a "USNM Number" (Natural History).
+ * and give the object an "ID Number" (American History) or a "USNM Number" (Natural History). "999999" on 91 objects
+ * of Natural History stands for a lot that is not known, and is left out.
  */
 export function siNumbers(unit: string, ids: Labelled[] | undefined): { accession?: string; own?: Fact; lot?: Fact } {
   const accession = texts(ids, /^accession number$/i)[0];
@@ -125,7 +126,7 @@ export function siNumbers(unit: string, ids: Labelled[] | undefined): { accessio
   const lot = accession ?? texts(ids, /^nonaccession number$/i)[0];
   return {
     ...(usnm ? { own: { k: 'USNM number', v: usnm } } : id ? { own: { k: 'ID number', v: id } } : {}),
-    ...(lot ? { lot: { k: 'accession lot', v: lot } } : {}),
+    ...(lot && !/^9{5,}$/.test(lot) ? { lot: { k: 'accession lot', v: lot } } : {}),
   };
 }
 
