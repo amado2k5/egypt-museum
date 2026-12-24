@@ -60,6 +60,30 @@ export function arAgree(a: string[], b: string[]): boolean {
 }
 
 /**
+ * Are the names of two records alike, for the link between two places beside each other (decision D79)? When
+ * one of them has no Arabic name, the labels have the same consonants: two or more, or one with the letter y
+ * after it ("El-Aziziya", "Al ‘Azīzīyah"). This joins nothing: it only says that the visitor of one page should
+ * know of the other, so it is wider than every rule that joins.
+ */
+export function likeLabels(labelA: string, arA: string[], labelB: string, arB: string[]): boolean {
+  const a = latSkeleton(labelA);
+  if (arA.length && arB.length) {
+    // Both have an Arabic name: the names agree; or the labels are one spelling ("Mokattam", "Al Mokattam"); or
+    // the labels have the same consonants and one or two Arabic letters differ ("Al-Nasseriya" النصرية,
+    // "An Nāşirīyah" الناصرية). The consonants alone would call "Izbat Imām" and "Izbat al Mā’ah" alike, and
+    // the letters alone "الكلح شرق" (east) and "الكلح غرب" (west).
+    if (arAgree(arA, arB)) return true;
+    const p = latPlain(labelA);
+    if (p.length >= 4 && p === latPlain(labelB)) return true;
+    return a.length >= 2 && a === latSkeleton(labelB) && arA.some((x) => arB.some((y) => arDistance(x, y) <= 2));
+  }
+  if (!a || a !== latSkeleton(labelB)) return false;
+  if (a.length >= 2) return true;
+  const fa = latFrame(labelA);
+  return fa.length >= 2 && fa === latFrame(labelB);
+}
+
+/**
  * May two entries be one place by the consonants of their Latin spellings? Only when one of them has no Arabic
  * name. The consonants of "Hasan" and "Husayn", of "ʿUmar" and "ʿAmr" are the same: when both entries have an
  * Arabic name, the Arabic names decide (decision D72).
@@ -125,10 +149,19 @@ export function arSpellsLatin(ar: string, lat: string): boolean {
  * "حسين" are one letter apart too, and they are two names.
  */
 export function arSlip(a: string, b: string): boolean {
+  const x = fold(a).replace(/ /g, '');
+  const y = fold(b).replace(/ /g, '');
+  if (x === y || Math.abs([...x].length - [...y].length) > 2 || Math.min([...x].length, [...y].length) < 4) return false;
+  return arDistance(a, b) <= 2;
+}
+
+/**
+ * How many letters two Arabic names differ in, after `fold` and without spaces: the distance of Damerau and
+ * Levenshtein, where a change, a gap, or two letters that changed places count one.
+ */
+export function arDistance(a: string, b: string): number {
   const x = [...fold(a).replace(/ /g, '')];
   const y = [...fold(b).replace(/ /g, '')];
-  if (x.join('') === y.join('') || Math.abs(x.length - y.length) > 2 || Math.min(x.length, y.length) < 4) return false;
-  // The distance of Damerau and Levenshtein: a change, a gap, or two letters that changed places count one.
   const d: number[][] = Array.from({ length: x.length + 1 }, (_, i) => [i, ...new Array<number>(y.length).fill(0)]);
   for (let j = 0; j <= y.length; j++) d[0]![j] = j;
   for (let i = 1; i <= x.length; i++) {
@@ -138,7 +171,7 @@ export function arSlip(a: string, b: string): boolean {
       if (i > 1 && j > 1 && x[i - 1] === y[j - 2] && x[i - 2] === y[j - 1]) d[i]![j] = Math.min(d[i]![j]!, d[i - 2]![j - 2]! + 1);
     }
   }
-  return d[x.length]![y.length]! <= 2;
+  return d[x.length]![y.length]!;
 }
 
 // Words that begin with the letter waw and are not "and" with a name after it.
@@ -156,7 +189,9 @@ export function unitNameParts(ar: string): string[] {
   // "مدينة جمصة - مصيف جمصة" (the city of Gamasa - the resort of Gamasa): the name before the dash.
   const dash = arPlain(ar).split(/\s+[-–—]\s+/);
   if (dash.length > 1) add(fold(dash[0]!));
-  const whole = f.replace(/\s+و\s*(?:تشمل|يشمل)\s.*$/, '').replace(/\s+و\s*حصتها$/, '').replace(/\s+و\s*توابعها$/, '');
+  // "X وتشمل Y" (X, and it includes Y) is a note of the list; the list also writes it with no spaces
+  // ("الزعفرانةوتشملالأديرة": Zafarana, and it includes the monasteries).
+  const whole = f.replace(/\s+و\s*(?:تشمل|يشمل)\s.*$/, '').replace(/(?<=.{3})وتشمل.*$/, '').replace(/\s+و\s*حصتها$/, '').replace(/\s+و\s*توابعها$/, '');
   add(whole);
   // "X وY Z": the first of two names, when the second has two words or more.
   const m = /^(.{3,}?)\s+(و\s?\S+\s+\S.*)$/.exec(whole);
@@ -185,15 +220,37 @@ export function latKey(name: string): string {
 }
 
 /**
+ * A Latin spelling with its vowels, without the things that two romanisations of one Arabic spelling differ in:
+ * marks, the article, a doubled letter, and the h that some write for the feminine ending ("Tasa" and "Tāsā",
+ * "El-Attara" and "Al ‘Aţţārah", "Sila" and "Sīlah"). The vowels are compared: "Hasan" is not "Husayn".
+ */
+export function latPlain(name: string): string {
+  return latKey(name).replace(/(?<=[aeiou])h$/, '').replace(/(sh|kh|gh|th|dh)\1/g, '$1').replace(/(.)\1+/g, '$1');
+}
+
+/**
  * The consonants of a Latin spelling, to compare two spellings of one Arabic name that differ in their vowels:
  * "Kafr Gharin" and "Kafr Gharein", "Qalhanah" and "Qalhana", "Kafr ash Shaykh" and "Kafr El-Sheikh".
  */
 export function latSkeleton(name: string): string {
+  return consonantsOf(name, false);
+}
+
+/**
+ * The consonants with the letter y kept. For a short name only, where y is one of its three consonants and the
+ * skeleton has two letters left: "Galya" and "Jāliyah" (g-l-y), "Al-Nihaya" and "An Nihāyah" (n-h-y). Longer
+ * names are compared by `latSkeleton`, because y is also written for a vowel ("Shaykh", "Sheikh").
+ */
+export function latFrame(name: string): string {
+  return consonantsOf(name, true);
+}
+
+function consonantsOf(name: string, keepY: boolean): string {
   const words = bare(name).replace(/[‘’ʻʿʾ'`´]/g, '').split(/[^a-z0-9]+/).filter((w) => w && !ARTICLE.test(w) && !/^(?:il|ed|en|er|es|esh|et|ez)$/.test(w));
   return words.map((w) => {
     let s = w.replace(/^(?:el|al)(?=[a-z]{3})/, '');
     s = s.replace(/kh/g, 'x').replace(/sh|ch/g, 'c').replace(/gh/g, 'g').replace(/dh/g, 'd').replace(/th/g, 't').replace(/ou/g, 'u');
-    s = s.replace(/[qk]/g, 'k').replace(/[jg]/g, 'g').replace(/h$/, '').replace(/(?<=.)[aeiouy]/g, '').replace(/^[aeiou]/, '');
+    s = s.replace(/[qk]/g, 'k').replace(/[jg]/g, 'g').replace(/h$/, '').replace(keepY ? /(?<=.)[aeiou]/g : /(?<=.)[aeiouy]/g, '').replace(/^[aeiou]/, '');
     return s.replace(/(.)\1+/g, '$1');
   }).join('');
 }

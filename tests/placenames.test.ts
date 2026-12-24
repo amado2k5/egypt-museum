@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { arAgree, arCore, arKey, arLoose, arPlain, arSlip, arSpellsLatin, dropUnitWord, latinMayDecide, westernDigits, countWords, countriesNote, countryOfToday, districtBase, districtType, isTerritory, latKey, latinWords, latSkeleton, listAnd, namesAHamlet, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, unitNameParts } from '../tools/ingest/lib/placenames.ts';
+import { arAgree, arCore, arDistance, arKey, arLoose, arPlain, arSlip, arSpellsLatin, latFrame, latPlain, likeLabels, dropUnitWord, latinMayDecide, westernDigits, countWords, countriesNote, countryOfToday, districtBase, districtType, isTerritory, latKey, latinWords, latSkeleton, listAnd, namesAHamlet, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, unitNameParts } from '../tools/ingest/lib/placenames.ts';
 
 test('arPlain removes the words that only tell two places apart', () => {
   assert.equal(arPlain('السالمية (دمياط)'), 'السالمية');
@@ -311,4 +311,55 @@ test('arSlip: one or two letters of difference, and not the same name', () => {
   assert.equal(arSlip('مكين', 'نزلة مكين'), false);
   // A short name is not judged.
   assert.equal(arSlip('حسن', 'حسين'), false);
+});
+
+test('arDistance counts the letters that two Arabic names differ in', () => {
+  assert.equal(arDistance('النصرية', 'الناصرية'), 1);
+  assert.equal(arDistance('طوخ الأقلام', 'طوخ الأقالم'), 1);
+  assert.equal(arDistance('حسن', 'حسين'), 1);
+  assert.equal(arDistance('الكلح شرق', 'الكلح غرب'), 2);
+  assert.equal(arDistance('كفر الشيخ', 'كفرالشيخ'), 0);
+});
+
+test('latFrame keeps the letter y, which the skeleton drops', () => {
+  assert.equal(latSkeleton('Galya'), 'gl');
+  assert.equal(latFrame('Galya'), 'gly');
+  assert.equal(latFrame('Jāliyah'), 'gly');
+  assert.equal(latFrame('An Nihāyah'), latFrame('Al-Nihaya'));
+  assert.equal(latFrame('Al Kuddāyah'), latFrame('Al-Kadaya'));
+  assert.notEqual(latFrame('Shaykh'), latFrame('Sheikh'));
+});
+
+test('latPlain is one spelling for two romanisations, and it keeps the vowels', () => {
+  assert.equal(latPlain('Tāsā'), latPlain('Tasa'));
+  assert.equal(latPlain('Al ‘Aţţārah'), latPlain('El-Attara'));
+  assert.equal(latPlain('Sīlah'), latPlain('Sila'));
+  assert.equal(latPlain('Al Qashshīsh'), latPlain('Al-Qashish'));
+  assert.equal(latPlain('Al ‘Azīzīyah'), latPlain('El-Aziziya'));
+  assert.notEqual(latPlain('Hasan'), latPlain('Husayn'));
+  assert.notEqual(latPlain('Umar'), latPlain('Amr'));
+  // The h of "kh" and "sh" is a part of the letter.
+  assert.equal(latPlain('Shaykh'), 'shaykh');
+});
+
+test('likeLabels: the names of two neighbours are alike', () => {
+  // The Arabic names agree.
+  assert.equal(likeLabels('Imbaba', ['إمبابة'], 'Imbabah', ['إمبابة']), true);
+  // One has no Arabic name: the consonants of the labels.
+  assert.equal(likeLabels('Tuţūn', [], 'Tatoun', ['تطون']), true);
+  assert.equal(likeLabels('Al ‘Azīzīyah', [], 'El-Aziziya', ['العزيزية']), true);
+  assert.equal(likeLabels('Ihwah', [], 'Ahwa', ['إهوه']), true);
+  assert.equal(likeLabels('Kafr Sa‘d', [], 'Kafr Hasan', ['كفر حسن']), false);
+  // Both have one: the same consonants and one or two letters of difference, or one spelling.
+  assert.equal(likeLabels('An Nāşirīyah', ['الناصرية'], 'Al-Nasseriya', ['النصرية']), true);
+  assert.equal(likeLabels('Mokattam', ['هضبة المقطم'], 'Al Mokattam', ['المقطم']), true);
+  assert.equal(likeLabels('Izbat Imām', ['عزبة إمام'], 'Izbat al Mā’ah', ['عزبة المائة']), false);
+  assert.equal(likeLabels('Al-Kalh Sharq', ['الكلح شرق'], 'Al-Kalh Gharb', ['الكلح غرب']), false);
+  // A number is a part of a name.
+  assert.equal(likeLabels('Abis 3', ['أبيس 3'], 'Abis 4', ['أبيس 4']), false);
+});
+
+test('unitNameParts reads the note "and it includes" also when the list writes it with no spaces', () => {
+  assert.ok(unitNameParts('الزعفرانةوتشملالأديرة').some((p) => arKey(p) === arKey('الزعفرانة')));
+  assert.ok(unitNameParts('النزلة وتشمل الربع').some((p) => arKey(p) === arKey('النزلة')));
 });

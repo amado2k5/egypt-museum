@@ -15,7 +15,7 @@ import { dateFromWikidata, yearText } from './lib/chronology.ts';
 import { beyondLandBorder, kmToDistrict, kmToGovernorate, loadDivisions, loadRiver, locate, riverKm, type Location } from './lib/geo.ts';
 import { allRecords, readJsonl, writeShards } from './lib/jsonl.ts';
 import { RAW, ROOT, WORK } from './lib/paths.ts';
-import { arAgree, arCore, arKey, arLoose, arPlain, arSlip, arSpellsLatin, countriesNote, countryOfToday, districtBase, districtType, dropUnitWord, isTerritory, latinMayDecide, latKey, latSkeleton, namesAHamlet, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, unitNameParts } from './lib/placenames.ts';
+import { arAgree, arCore, arKey, arLoose, arPlain, arSlip, arSpellsLatin, countriesNote, countryOfToday, districtBase, districtType, dropUnitWord, isTerritory, latinMayDecide, latFrame, latKey, latPlain, latSkeleton, likeLabels, namesAHamlet, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, unitNameParts } from './lib/placenames.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
 import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
@@ -165,9 +165,15 @@ const reachOf = (gov: string | undefined, dist: string | undefined): string | un
 // ---------------------------------------------------------------------------------------------------------
 
 const prev = new Map<string, string>();
+/** The first key of each record of the last run: the source that the record was made for. */
+const prevFirstKey = new Map<string, string>();
 const registry = Registry.load((rec) => {
   if (rec.prov.by !== BY) return false;
-  if (!FRESH) for (const k of Registry.keysOf(rec)) if (!prev.has(k)) prev.set(k, rec.id);
+  if (!FRESH) {
+    const keys = Registry.keysOf(rec);
+    for (const k of keys) if (!prev.has(k)) prev.set(k, rec.id);
+    if (keys[0]) prevFirstKey.set(rec.id, keys[0]);
+  }
   return true;
 });
 
@@ -643,9 +649,17 @@ const addUnitKey = (k: string, u: Unit) => {
 };
 const unitsBySpelling = new Map<string, Unit[]>();
 const unitsBySkeleton = new Map<string, Unit[]>();
-const addUnitSkeleton = (name: string, u: Unit) => {
+const unitsByPlain = new Map<string, Unit[]>();
+/** The key of a name for the join by consonants: three consonants, with the letter y counted in a short name. */
+const consonantKey = (name: string): string | undefined => {
   const sk = latSkeleton(name);
-  if (sk.length < 3) return;
+  if (sk.length >= 3) return sk;
+  const frame = latFrame(name);
+  return sk.length === 2 && frame.length >= 3 ? `y:${frame}` : undefined;
+};
+const addUnitSkeleton = (name: string, u: Unit) => {
+  const sk = consonantKey(name);
+  if (!sk) return;
   const k = `${u.parent}|${sk}`;
   const l = unitsBySkeleton.get(k);
   if (!l) unitsBySkeleton.set(k, [u]); else if (!l.includes(u)) l.push(u);
@@ -654,6 +668,7 @@ for (const u of units) {
   for (const part of unitNameParts(u.ar)) { addUnitKey(arCore(part), u); addUnitKey(arLoose(part), u); }
   addUnitSkeleton(u.en, u);
   if (latKey(u.en).length >= 4) unitsBySpelling.set(`${u.parent}|${latKey(u.en)}`, [...(unitsBySpelling.get(`${u.parent}|${latKey(u.en)}`) ?? []), u]);
+  if (latPlain(u.en).length >= 4) unitsByPlain.set(`${u.parent}|${latPlain(u.en)}`, [...(unitsByPlain.get(`${u.parent}|${latPlain(u.en)}`) ?? []), u]);
 }
 // How far the point of an entry can be from the point of its unit: 5 km in the valley, more in a district of the
 // desert, where one unit covers a wide land (a quarter of the diagonal of the district, at most 150 km).
@@ -669,6 +684,21 @@ const reachKm = (u: Unit): number => {
 /** How far an entry is from a unit: from the point of the list, or from the point of an entry that the unit has already. */
 const kmToUnit = (g: G, u: Unit): number => Math.min(km(g.lat!, g.lon!, u.lat, u.lon),
   ...(merged.get(u.id) ?? []).filter((o) => o.lat !== undefined).map((o) => km(g.lat!, g.lon!, o.lat!, o.lon!)));
+/**
+ * The city of the list. The list names the city of a district "مدينة …" and gives it a point that can be the
+ * middle of a wide district, far from the town (Dahab, 27 km; Bawiti; El Alamein; Baris). A city or a town of
+ * Wikidata with that name, in the same governorate, is that city when its statement names the district of the
+ * unit, or its point is within 50 km of the point of the list (decision D77).
+ */
+/** Within this distance two entries with a like name are one place, and two consonants are enough (decision D78). */
+const NEAR_KM = 0.3;
+const isCityUnit = (u: Unit): boolean => u.level === 3 && /^مدين[ةه]\s?/.test(arPlain(u.ar));
+const isCityOfList = (g: G, u: Unit): boolean => {
+  if (!g.q || !isCityUnit(u) || !['city', 'town'].includes(settledKind(g) ?? '')) return false;
+  if ((g.loc?.governorate ?? statedGov(g)) !== u.gov) return false;
+  if (!arAgree(g.ar.filter((n) => !g.alias?.has(n)), unitNameParts(u.ar))) return false;
+  return g.parents.some((p) => districtOfQ.get(p) === u.parent) || (g.lat !== undefined && km(g.lat, g.lon!, u.lat, u.lon) <= 50);
+};
 function unitFor(g: G): Unit | undefined {
   const here = new Set<string>([g.loc?.district, ...g.parents.map(districtOfParent)].filter((x): x is string => Boolean(x)));
   // A city is not the unit that is named for its police district ("قسم المنصورة" is a quarter of Mansoura).
@@ -699,6 +729,11 @@ function unitFor(g: G): Unit | undefined {
     const near = cands.map((u) => ({ u, d: kmToUnit(g, u) })).sort((a, b) => a.d - b.d)[0]!;
     if (near.d <= 4) pick = near.u;
   }
+  if (!pick) {
+    // The one city of the list with this name in the governorate.
+    const cities = byMain.filter((u) => isCityOfList(g, u));
+    if (cities.length === 1) { pick = cities[0]; bump('joined: a city of Wikidata and the city of the list with its name, in another district polygon'); logJoin('city of Wikidata and city of the list, Arabic name, 50 km or the stated district', g, { id: pick!.id, en: pick!.en, ar: pick!.ar }, g.lat !== undefined ? km(g.lat, g.lon!, pick!.lat, pick!.lon) : 0); }
+  }
   if (!pick && g.lat === undefined && !here.size && cands.length) {
     // No point, and the statement names a governorate, or a district that the list does not have (Wikidata's
     // "markaz Monshaat Elkanater", whose villages the list keeps in markaz Imbaba): the one unit of that
@@ -721,8 +756,11 @@ function unitFor(g: G): Unit | undefined {
     // name only ("Kafr Gharīn" of GeoNames is "Kafr Gharein" of the list). An entry with an Arabic name is the
     // unit when the Arabic names agree, and those were compared above (decision D72).
     const limit = 3;
-    const same = [...new Set(g.en.flatMap((n) => unitsBySkeleton.get(`${g.loc!.district}|${latSkeleton(n)}`) ?? []))].filter(ok)
-      .map((u) => ({ u, d: kmToUnit(g, u) })).filter((x) => x.d <= limit).sort((a, b) => a.d - b.d);
+    const near = (list: Unit[]) => [...new Set(list)].filter(ok).map((u) => ({ u, d: kmToUnit(g, u) })).filter((x) => x.d <= limit).sort((a, b) => a.d - b.d);
+    let same = near(g.en.flatMap((n) => unitsBySkeleton.get(`${g.loc!.district}|${consonantKey(n)}`) ?? []));
+    // A short name has two consonants only ("Tasa", "Sila"): the same spelling with its vowels, without marks,
+    // doubled letters and the h of the feminine ending ("Tāsā", "Sīlah").
+    if (!same.length) same = near(g.en.flatMap((n) => unitsByPlain.get(`${g.loc!.district}|${latPlain(n)}`) ?? []));
     pick = same[0]?.u;
     if (pick) {
       bump('joined: an entry and a unit by the consonants of the Latin spelling');
@@ -808,6 +846,7 @@ for (const [uid, gs] of merged) {
   const close = gs.filter((g) => g.lat === undefined || km(g.lat, g.lon!, u.lat, u.lon) <= limit || sameByHand(uid, g)
     // A city or a town with the name of the unit, in the district of the unit, is the unit.
     || (g.loc?.district === u.parent && ['city', 'town'].includes(settledKind(g) ?? ''))
+    || isCityOfList(g, u)
     // A lake is a wide water: its point in Wikidata can be far from the point of the list.
     || (g.kinds.includes('lake') && /^بحير[ةه]/.test(u.ar)));
   // With no entry close to the point of the unit, the list and the gazetteer do not agree: an entry within 15 km stays.
@@ -861,6 +900,38 @@ for (const r of gnRows.values()) if (r.fc.startsWith('P.') && r.ar.length === 1)
     if (u.level !== 3) continue;
     for (const g of gs) if (g.lat !== undefined) inUnits.set(cellOf(g), [...(inUnits.get(cellOf(g)) ?? []), { g, u }]);
   }
+  // Within 300 m two entries with a like name are one place, also across the border of a district, and two
+  // consonants are enough at this distance ("Abij" and "Abbīj"). The distance is the smallest one between a
+  // point of the one and a point of the other: a unit has the point of the list and the points of its entries.
+  // The Arabic names decide as everywhere when both have one, and a number is a part of a name (decision D78).
+  const unitPoints = new Map<string, { u: Unit; lat: number; lon: number }[]>();
+  for (const u of units) {
+    if (u.level !== 3) continue;
+    for (const p of [{ lat: u.lat, lon: u.lon }, ...(merged.get(u.id) ?? []).filter((o) => o.lat !== undefined).map((o) => ({ lat: o.lat!, lon: o.lon! }))]) {
+      const c = `${Math.round(p.lat * 50)}|${Math.round(p.lon * 50)}`;
+      unitPoints.set(c, [...(unitPoints.get(c) ?? []), { u, ...p }]);
+    }
+  }
+  const short = (names: (string | undefined)[]) => new Set(names.filter((n): n is string => Boolean(n)).map(latSkeleton).filter((k) => k.length >= 2));
+  const likeUnitNear = (g: G, u: Unit): 'Arabic name' | 'Latin consonants' | undefined => {
+    const gs = merged.get(u.id) ?? [];
+    if (arAgree(g.ar, [...unitNameParts(u.ar), ...gs.flatMap((o) => o.ar.filter((n) => !o.alias?.has(n)))])) return 'Arabic name';
+    if (!latinMayDecide(firmAr(g), [u.ar])) return undefined;
+    const mine = short([...g.en, g.gn?.name]);
+    for (const k of short([u.en, dropUnitWord(u.en, u.ar), ...gs.flatMap((o) => [...o.en, o.gn?.name])])) if (mine.has(k)) return 'Latin consonants';
+    return undefined;
+  };
+  // One of the two can have an Arabic name only and the other a Latin name only (a village of Wikidata with no
+  // English label beside a row of GeoNames with no Arabic name): the Arabic name spells the Latin one.
+  const spells = (x: G, y: G) => x.ar.some((n) => [...y.en, y.gn?.name].some((l) => l !== undefined && latSkeleton(l).length >= 2 && arSpellsLatin(n, l)));
+  const likeNear = (a: G, b: G): 'Arabic name' | 'Latin consonants' | 'Arabic name that spells the Latin name' | undefined => {
+    if (arAgree(a.ar, b.ar)) return 'Arabic name';
+    if (!latinMayDecide(firmAr(a), firmAr(b))) return undefined;
+    const mine = short([...a.en, a.gn?.name]);
+    for (const k of short([...b.en, b.gn?.name])) if (mine.has(k)) return 'Latin consonants';
+    if ((!a.ar.length && !b.en.length && !b.gn && spells(b, a)) || (!b.ar.length && !a.en.length && !a.gn && spells(a, b))) return 'Arabic name that spells the Latin name';
+    return undefined;
+  };
   const free = new Map<string, G[]>();
   for (const g of entries) {
     if (g.role || g.osm || g.lat === undefined || !settledish(g) || isOldEntry(g)) continue;
@@ -870,10 +941,16 @@ for (const r of gnRows.values()) if (r.fc.startsWith('P.') && r.ar.length === 1)
       logJoin(`entry and entry of a unit, ${like(g, unit.g)}, 1 km`, g, { id: unit.u.id, en: unit.g.en[0] ?? unit.g.gn?.name ?? unit.u.en, ar: unit.g.ar[0] ?? '' }, km(g.lat!, g.lon!, unit.g.lat!, unit.g.lon!));
       join_(unit.u, g, 'unit'); bump('joined: an entry and a unit by a like name within 1 km of an entry of the unit'); continue;
     }
+    const nearUnit = around(g, unitPoints).map((o) => ({ ...o, d: km(g.lat!, g.lon!, o.lat, o.lon) })).filter((o) => o.d <= NEAR_KM && likeUnitNear(g, o.u)
+      && (!g.q || !firstEntity(o.u.id, merged.get(o.u.id) ?? []) || twiceInWikidata(o.u, firstEntity(o.u.id, merged.get(o.u.id) ?? [])!, g))).sort((a, b) => a.d - b.d)[0];
+    if (nearUnit) {
+      logJoin(`entry and unit, ${likeUnitNear(g, nearUnit.u)}, 300 m`, g, { id: nearUnit.u.id, en: nearUnit.u.en, ar: nearUnit.u.ar }, nearUnit.d);
+      join_(nearUnit.u, g, 'unit'); bump('joined: an entry and a unit by a like name within 300 m of a point of the unit'); continue;
+    }
     // Two entities of Wikidata stay two records: each has its own articles.
-    const twin = around(g, free).find((o) => !(o.q && g.q) && km(g.lat!, g.lon!, o.lat!, o.lon!) <= 0.5 && like(g, o));
+    const twin = around(g, free).find((o) => !(o.q && g.q) && ((km(g.lat!, g.lon!, o.lat!, o.lon!) <= 0.5 && like(g, o)) || (km(g.lat!, g.lon!, o.lat!, o.lon!) <= NEAR_KM && likeNear(g, o))));
     if (twin) {
-      logJoin(`two entries, ${like(g, twin)}, 500 m`, g, sideOf(twin), km(g.lat!, g.lon!, twin.lat!, twin.lon!));
+      logJoin(`two entries, ${like(g, twin) ?? likeNear(g, twin)}, ${like(g, twin) ? '500 m' : '300 m'}`, g, sideOf(twin), km(g.lat!, g.lon!, twin.lat!, twin.lon!));
       // The entry with a Wikidata entity, or with an Arabic name, is the record; the other gives its names and its source.
       const [first, second] = (g.q && !twin.q) || (!twin.q && g.ar.length && !twin.ar.length) ? [g, twin] : [twin, g];
       first.also = [...(first.also ?? []), second, ...(second.also ?? [])];
@@ -1195,7 +1272,9 @@ for (const u of units) {
   if (listName !== tidyLabel(u.en)) bump('unit: the word for the unit (Madinet, Qism, Hayy) is not in the label');
   const dropped = new Set(gs.flatMap((g) => g.note?.dropNames ?? []));
   const title = [wdTitle(main?.e)].find((t) => t && !dropped.has(t));
-  const sameName = title !== undefined && latSkeleton(title) === latSkeleton(listName);
+  // Arabic has no letter p: the list writes "Paris" for باريس, which the article calls "Baris".
+  const noP = (t: string) => latSkeleton(t).replace(/p/g, 'b');
+  const sameName = title !== undefined && noP(title) === noP(listName);
   const oldByWords = /^(?:ancient|archaeological)\b/i.test(main?.e?.den ?? '');
   let label = title && (sameName || (main!.e!.nsl >= 15 && !gs.some(isOldPlace) && !oldByWords)) ? title : listName;
   if (title && label !== title) bump('unit: the name of the list is the label, not the title of the article');
@@ -1218,6 +1297,8 @@ for (const u of units) {
   dropSlips(names, gs);
   names.add(u.en, 'en', 0, 'official');
   const point = gs.find((g) => g.lat !== undefined && sameByHand(u.id, g))
+    // The city of the list: its point in the list can be the middle of a wide district; the point of Wikidata is the town.
+    ?? gs.find((g) => g.lat !== undefined && isCityOfList(g, u))
     ?? gs.find((g) => g.lat !== undefined && g.loc && !g.loc.snapped && (g.loc.district === u.parent || km(g.lat!, g.lon!, u.lat, u.lon) <= 4));
   // Which source gave the point: the page names it beside the position.
   const gs_ = pointSource(point);
@@ -1301,6 +1382,9 @@ for (const g of entries) {
   if (!kind && g.osm) kind = OSM_KIND[g.osm.place ?? ''];
   // Wikidata types it as a settlement only, and describes it as an ancient city ("Hermopolis Parva").
   if ((!kind || kind === 'settlement') && /^ancient (?:city|town|settlement|capital)\b/i.test(g.e?.den ?? '')) kind = 'ancient-city';
+  // Wikidata types it as a settlement or a village, and describes it as one that is no more: "Medieval port on
+  // the west coast of the Red Sea" (Aydhab), "Abandoned village in the Egyptian depression of el-Kharga".
+  if (kind && ['settlement', 'village', 'hamlet', 'town'].includes(kind) && /^(?:medieval|abandoned|ruined|deserted)\b/i.test(g.e?.den ?? '')) { kind = 'former-settlement'; bump('kind: Wikidata describes the settlement as medieval or abandoned: a former settlement'); }
   // A "former place" that is an archaeological site (a mine of the pharaohs) is an ancient place, not a former settlement.
   if (kind === 'former-settlement' && g.e && ids(g.e, 'P31').includes('Q839954')) kind = 'ancient-place';
   // OpenStreetMap alone calls it a city or a town, and its name calls it an ezba: a hamlet.
@@ -1791,20 +1875,44 @@ if (existsSync(imFile)) {
   const keysOf = (d: Draft) => new Set([...d.names.filter((n) => n.lang === 'ar').slice(0, 4).flatMap((n) => [arCore(n.t), arLoose(n.t)]), latSkeleton(d.label)].filter((k) => k.length >= 3));
   const twinOf = (d: Draft): Draft | undefined => {
     const mine = keysOf(d);
+    const short = latSkeleton(d.label);
     const reach = d.kind === 'city' || d.kind === 'town' ? 10 : 2;
     const span = reach > 5 ? 2 : 1;
     for (let i = -span; i <= span; i++) for (let j = -span; j <= span; j++) {
       for (const c of grid.get(`${Math.round(d.lat! * 10) + i}|${Math.round(d.lon! * 10) + j}`) ?? []) {
-        if (km(d.lat!, d.lon!, c.lat!, c.lon!) > reach) continue;
+        const far = km(d.lat!, d.lon!, c.lat!, c.lon!);
+        if (far > reach) continue;
         for (const k of keysOf(c)) if (mine.has(k)) return c;
+        // Within 300 m two consonants are enough: "Sebua" and "As Subū‘" at one point (decision D78).
+        if (far <= NEAR_KM && short.length >= 2 && latSkeleton(c.label) === short) return c;
       }
     }
     return undefined;
   };
+  // An oasis is a wide land: a node that bears its whole Arabic name ("الواحات الخارجة", the Kharga Oases) and
+  // stands within 30 km of its point is the oasis, not a village of that name.
+  const oases = drafts.filter((c) => c.shard !== 'osm' && c.cls === 'place' && c.kind === 'oasis' && c.lat !== undefined);
+  const oasisOf = (d: Draft): Draft | undefined => {
+    const mine = new Set(d.names.filter((n) => n.lang === 'ar').map((n) => arKey(n.t)));
+    return mine.size ? oases.find((c) => km(d.lat!, d.lon!, c.lat!, c.lon!) <= 30 && c.names.some((n) => n.lang === 'ar' && /^(?:ال)?واح/.test(arPlain(n.t)) && mine.has(arKey(n.t)))) : undefined;
+  };
   for (let i = drafts.length - 1; i >= 0; i--) {
     const d = drafts[i]!;
     if (d.shard !== 'osm' || d.lat === undefined) continue;
-    if (twinOf(d)) { drafts.splice(i, 1); bump('OpenStreetMap place that another source has: not used'); }
+    const oasis = oasisOf(d);
+    if (oasis) { drafts.splice(i, 1); leave('OpenStreetMap node with the whole name of an oasis within 30 km: it is the oasis, not used', `${d.keys[0]} ${d.label} | ${d.names.find((n) => n.lang === 'ar')?.t} -> ${oasis.label}`); continue; }
+    const twin = twinOf(d);
+    if (!twin) continue;
+    // The one thing that is taken from the node: its Arabic name, when the other record has none, the two
+    // points are within 300 m, and the Arabic name spells the label of the other record. The name is given
+    // with OpenStreetMap as its source.
+    const ar = d.names.find((n) => n.lang === 'ar');
+    if (ar && ar.s !== undefined && !twin.names.some((n) => n.lang === 'ar') && km(d.lat, d.lon!, twin.lat!, twin.lon!) <= NEAR_KM && arSpellsLatin(ar.t, twin.label)) {
+      const s = twin.src.push({ ...d.src[ar.s]!, note: `the Arabic name; this node is ${Math.round(km(d.lat, d.lon!, twin.lat!, twin.lon!) * 1000)} m from the point of this record and bears a like name` }) - 1;
+      twin.names.push({ t: ar.t, lang: 'ar', s });
+      leave('OpenStreetMap place that another source has within 300 m: its Arabic name is taken, with its source', `${d.label} | ${ar.t} -> ${twin.label} ${twin.keys[0]}`);
+    }
+    drafts.splice(i, 1); bump('OpenStreetMap place that another source has: not used');
   }
 }
 
@@ -1814,16 +1922,18 @@ for (const d of drafts) if (d.cls === 'place') labelCount.set(slugify(d.label), 
 oneOwnerForEachKey();
 
 // The ids. A place keeps the id that it had in the last run. When a record of the last run is two records now,
-// the one whose label gave the id keeps it (the exact slug first, then a slug that begins with it); then every
-// other record takes the id that one of its keys had. A new record gets a new id last, so that it cannot take
-// the id of a record that is still there.
+// the one whose label gave the id keeps it (the exact slug first, then a slug that begins with it); then a
+// record takes the id that one of its keys had, when it still holds the first key of that old record (the
+// source that the old record was made for: a GeoNames row that has left the record of "New Nubariya" does not
+// take the id "new-nubariya"). A new record gets a new id last, so that it cannot take the id of a record that
+// is still there.
 const idKept = new Map<Draft, string>();
 {
   const oldIdsOf = (d: Draft) => [...new Set(d.keys.map((k) => prev.get(k)).filter((p): p is string => Boolean(p) && p!.startsWith(d.cls + '/')))];
   const fits: ((old: string, d: Draft, base: string) => boolean)[] = [
     (old, d, base) => old === `${d.cls}/${base}`,
     (old, d, base) => old.startsWith(`${d.cls}/${base}-`),
-    () => true,
+    (old, d) => { const first = prevFirstKey.get(old); return !first || d.keys.includes(first); },
   ];
   for (const fit of fits) {
     for (const d of drafts) {
@@ -1871,6 +1981,7 @@ const districtDraft = new Map<string, Draft>();
 for (const d of drafts) if (d.kind === 'district' && d.ext.oad) districtDraft.set(d.ext.oad, d);
 
 const out: Record<string, Rec[]> = {};
+const recOf = new Map<Draft, Rec>();
 for (const { d, id } of recs) {
   const rel: Rel[] = [];
   let parentUnit = d.parentUnit;
@@ -1927,8 +2038,67 @@ for (const { d, id } of recs) {
   };
   const key = `${d.cls}/${d.shard}`;
   (out[key] ??= []).push(rec);
+  recOf.set(d, rec);
   bump(`${d.cls} records: ${d.shard}`);
   bump(`kind: ${d.kind}`);
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Two places with a like name beside each other
+// ---------------------------------------------------------------------------------------------------------
+// The rules above keep some pairs as two records though their names are alike: two entities of Wikidata for one
+// quarter, a row of GeoNames whose Arabic name differs in a letter from the name of the village beside it, two
+// hamlets with one name. The museum does not know that such a pair is one place, and it does not know that it
+// is two: each page leads to the other (decision D79). The relation is computed, not read: two place records
+// within 1.5 km of each other, or within 3 km in the same district, whose first Arabic names agree (the loose
+// comparison of lib/placenames.ts) or whose labels have the same consonants; and two cities or towns of one
+// governorate within 10 km whose Arabic names agree, because the point of a city can be far from its centre.
+// It is stored once: on the record from OpenStreetMap when one of the two is, else on the less important one,
+// else on the later id. It names the source of each of the two points (`s` and `s2`) and carries the distance
+// and `by: "distance"`.
+{
+  const LINK_KM = 1.5;
+  const LINK_KM_DISTRICT = 3;
+  const LINK_KM_CITY = 10;
+  const pool = recs.filter(({ d }) => d.cls === 'place' && d.lat !== undefined && !d.noPos && Boolean(d.gov) && !d.statedUnits
+    && d.kind !== 'governorate' && d.kind !== 'district' && !WIDE_LAND_KINDS.has(d.kind) && recOf.has(d));
+  const cellOf = (d: Draft, i = 0, j = 0) => `${Math.round(d.lat! * 20) + i}|${Math.round(d.lon! * 20) + j}`;
+  const grid = new Map<string, typeof pool>();
+  for (const p of pool) grid.set(cellOf(p.d), [...(grid.get(cellOf(p.d)) ?? []), p]);
+  const firstAr = (d: Draft) => d.names.filter((n) => n.lang === 'ar').slice(0, 1).map((n) => n.t);
+  const pointSrc = (d: Draft): Src => d.src[typeof d.x.gs === 'number' ? d.x.gs : 0]!;
+  const lesser = (a: { d: Draft; id: string }, b: { d: Draft; id: string }) =>
+    (a.d.shard === 'osm') !== (b.d.shard === 'osm') ? a.d.shard === 'osm' : a.d.imp !== b.d.imp ? a.d.imp > b.d.imp : a.id > b.id;
+  let n = 0;
+  const link = (a: { d: Draft; id: string }, b: { d: Draft; id: string }, far: number) => {
+    {
+      const ra = recOf.get(a.d)!, rb = recOf.get(b.d)!;
+      // A pair that another relation joins already (a quarter and its city, an ancient place and the town near it) needs no second one.
+      if (ra.rel!.some((e) => e[1] === b.id) || rb.rel!.some((e) => e[1] === a.id)) return;
+      const [from, to] = lesser(a, b) ? [a, b] : [b, a];
+      const rec = recOf.get(from.d)!;
+      const other = pointSrc(to.d);
+      let s2 = rec.src.findIndex((x) => x.id === other.id && x.loc === other.loc);
+      if (s2 < 0) s2 = rec.src.push({ id: other.id, ...(other.loc ? { loc: other.loc } : {}), ...(other.url ? { url: other.url } : {}), ...(other.at ? { at: other.at } : {}), note: `the point of "${to.d.label}", for the distance to it` }) - 1;
+      rec.rel!.push(['namesake_near', to.id, { s: typeof from.d.x.gs === 'number' ? from.d.x.gs : 0, s2, km: Math.round(far * 10) / 10, by: 'distance' }]);
+      n++;
+    }
+  };
+  for (const a of pool) {
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const b of grid.get(cellOf(a.d, i, j)) ?? []) {
+      if (a.id >= b.id) continue;
+      const far = km(a.d.lat!, a.d.lon!, b.d.lat!, b.d.lon!);
+      if (far > (a.d.dist && a.d.dist === b.d.dist ? LINK_KM_DISTRICT : LINK_KM)) continue;
+      if (likeLabels(a.d.label, firstAr(a.d), b.d.label, firstAr(b.d))) link(a, b, far);
+    }
+  }
+  const cities = pool.filter(({ d }) => d.kind === 'city' || d.kind === 'town');
+  for (const a of cities) for (const b of cities) {
+    if (a.id >= b.id || a.d.gov !== b.d.gov) continue;
+    const far = km(a.d.lat!, a.d.lon!, b.d.lat!, b.d.lon!);
+    if (far <= LINK_KM_CITY && firstAr(a.d).length > 0 && arAgree(firstAr(a.d), firstAr(b.d))) link(a, b, far);
+  }
+  stats['pairs of places with a like name near each other: each page leads to the other'] = n;
 }
 
 if (!DRY) {

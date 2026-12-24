@@ -115,6 +115,14 @@
       "what": "\"Schlumberger Karama Base\": a node that OpenStreetMap alone has, tagged as a town, with no Arabic name, in the desert of Matruh. Its name is the name of a company's base, not of a town or a village.",
       "skip": "a company base, not a settlement"
     },
+    "osm:node/295462147": {
+      "what": "\"Heliopolis\" (مصر الجديدة): a node that OpenStreetMap has, tagged as a quarter, 3.6 km from the point that Wikidata gives for Heliopolis (Q2739389), which bears the same English and the same Arabic name and has the articles. The node is the same quarter; the rule for a place of OpenStreetMap that another source has reaches 2 km only.",
+      "skip": "the quarter Heliopolis, which the record of Q2739389 has"
+    },
+    "gn:349685": {
+      "what": "\"Sammūḩah\" (سموحة): a second row of GeoNames for the quarter Smouha of Alexandria, 1.0 km from the point of Q2177676 (Smouha, سموحة) in the same section (qism Sidi Gabir). Wikidata states another row of GeoNames for the quarter (6544317), and the rule for a second row of GeoNames reaches 300 m only.",
+      "skip": "the quarter Smouha, which the record of Q2177676 has"
+    },
     "osm:node/10606685444": {
       "what": "\"entercoil\" (إنتركويل): a node that OpenStreetMap alone has, tagged as a town in the district of Dekernes. The second independent review of the records (24 Dec 2026) read it as the name of a company; no other source of the museum has a place of this name.",
       "skip": "a company name, not a settlement"

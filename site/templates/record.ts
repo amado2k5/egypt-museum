@@ -51,6 +51,8 @@ export function connections(store: Store, r: R): Group[] {
     if (!p) continue;
     const x = store.byId.get(e[1]);
     if (!x) continue;
+    // An edge that reads the same in both directions (two places with a like name beside each other): one list.
+    if (p.sym) { add(`o-${e[0]}`, p.out, e[1]); continue; }
     // A governorate lists its districts, and a district its cities, towns, villages and quarters, in full.
     if (r.cls === 'place' && x.cls === 'place' && (e[0] === 'located_in' || e[0] === 'part_of') && (r.kind === 'governorate' || r.kind === 'district')) {
       if (x.kind === 'district') add('i-districts', t('rec.group.districts'), e[1]);
