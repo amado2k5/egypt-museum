@@ -15,7 +15,7 @@ The Nile flows through Egypt from south to north, and this river made the land. 
 :: picture media/commons-91570307
 :: see person/ramesses-ii, monument/small-temple-of-abu-simbel, story/drowned-temples
 
-King Ramesses II of the 19th Dynasty (about 1292 to 1189 BCE) had this temple cut into a cliff by the Nile. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.608 "Abu Simbel|rock-temple"} {cite:wikidata Q157956} In the 1960s engineers cut it into more than a thousand blocks and built it up again on higher ground, safe from the new lake. {cite:natgeo-abu-simbel-2019} {cite:pleiades 424487311} Look at the four statues of the king, each about 20 metres high: small figures of his family stand by their legs. {cite:bell-the-architecture-of-ancient-egypt-1915 p.178 "sixty-five|family|legs"}
+King Ramesses II of the 19th Dynasty (about 1292 to 1189 BCE) had this temple cut into a cliff by the Nile. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.608 "Abu Simbel|rock-temple"} {cite:wikidata Q157956} In the 1960s the two temples of Abu Simbel were cut into more than a thousand blocks and built up again on higher ground, safe from the new lake. {cite:natgeo-abu-simbel-2019} {cite:pleiades 424487311} Look at the four statues of the king, each about 20 metres high: small figures of his family stand by their legs. {cite:bell-the-architecture-of-ancient-egypt-1915 p.178 "sixty-five|family|legs"}
 
 ## The High Dam
 
@@ -130,7 +130,7 @@ Here a wide plain has the river on one side and cliffs on the other three. {cite
 
 ## Beni Hasan
 
-:: place place/bani-hassan-el-shrouq
+:: place place/beni-hasan
 :: picture media/wellcome-xymhqxpe
 :: see monument/tomb-of-khnumhotep-ii
 

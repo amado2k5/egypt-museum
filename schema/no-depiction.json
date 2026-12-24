@@ -17,8 +17,8 @@
     {"p": "P31", "v": "Q12405827", "label": "biblical character"}
   ],
   "records": [
-    {"id": "person/jacob-in-islam", "wikidata": "Q2513598", "label": "Jacob in Islam", "why": "A prophet. The statement that named him so (occupation: prophet of Islam) is no longer read, and the flag went with it on 24 December 2026; the flag stands here by name."},
-    {"id": "person/joseph-in-islam", "wikidata": "Q563644", "label": "Joseph in Islam", "why": "A prophet. The same loss of the statement, and the same repair."},
+    {"id": "person/yaqub", "wikidata": "Q2513598", "label": "Ya'qub (Jacob)", "why": "A prophet. The statement that named him so (occupation: prophet of Islam) is no longer read, and the flag went with it on 24 December 2026; the flag stands here by name."},
+    {"id": "person/yusuf", "wikidata": "Q563644", "label": "Yusuf (Joseph)", "why": "A prophet. The same loss of the statement, and the same repair."},
     {"id": "person/abdullah-ibn-al-zubayr", "wikidata": "Q307665", "label": "'Abd Allah ibn al-Zubayr", "why": "Born in Medina about 624, in the Prophet's lifetime, a son of al-Zubayr and of Asma bint Abi Bakr, and counted among the young Companions. islam.museum's record has no mark. In doubt, flagged."},
     {"id": "person/asiya", "wikidata": "Q3240241", "label": "Asiya, wife of Pharaoh", "why": "The wife of Pharaoh in the Quran, a figure of the story of Musa (theme: prophets)."},
     {"id": "person/hagar", "wikidata": "Q1711668", "label": "Hagar", "why": "Wikidata: 'Islamic figure, cognate to the Biblical Hagar'; of the household of the prophet Ibrahim and mother of the prophet Ismail. The entity carries no statement that names this."},

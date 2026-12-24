@@ -100,7 +100,7 @@ In 2022 two petitions in Egypt asked for the return of the stone {cite:pbs-ap-ro
 
 :: view What the petitions say
 
-One petition came from [Zahi Hawass](/person/zahi-hawass/), a former minister of antiquities, and it had more than 100,000 signatures by the end of November {cite:pbs-ap-rosetta-stone-petitions-2022 "more than 100,000"}. He argues that Egypt had no say in the treaty of 1801 {cite:pbs-ap-rosetta-stone-petitions-2022 "no say"}. [Monica Hanna](/person/monica-hanna/), an Egyptologist and dean, started the other. It calls the stone a "spoil of war" {cite:pbs-ap-rosetta-stone-petitions-2022 "spoil of war"}.
+One petition came from [Zahi Hawass](/person/zahi-hawass/), a former minister of antiquities, and it had more than 100,000 signatures by the end of November {cite:pbs-ap-rosetta-stone-petitions-2022 "more than 100,000"}. He argues that Egypt had no say in the treaty of 1801 {cite:pbs-ap-rosetta-stone-petitions-2022 "no say"}. [Monica Hanna](/person/monica-hanna/), a dean at the Arab Academy for Science, Technology and Maritime Transport, started the other. It calls the stone a "spoil of war" {cite:pbs-ap-rosetta-stone-petitions-2022 "spoil of war"}.
 
 :: view What the British Museum answered
 

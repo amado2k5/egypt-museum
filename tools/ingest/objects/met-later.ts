@@ -60,6 +60,8 @@ export function laterPlace(m: Met): LaterPlace {
   const country = countries.find((c) => EGYPT.test(c)) ?? countries.find((c) => /\bcairo\b/i.test(c)) ?? (cities.some((c) => /\bcairo\b/i.test(c)) ? 'Egypt' : '');
   // "Used, Ottoman Empire, Istanbul" of a Mamluk thing: the place is told in words, and there is no spot.
   if (!country) {
+    // "probably Egyptian", and "Country of origin: Syria" beside it: the two fields contradict, and the culture is what the page says.
+    if (/^country of origin$/i.test(types[0] ?? '') && EGYPT.test(m.culture ?? '')) return {};
     const far = [...cities, county, region, ...countries].filter(Boolean).join(', ');
     return far && !/^current location$/i.test(types[0]) ? { other: `${types[0] ? typeWords(types[0]) : 'From'} ${far}` } : {};
   }

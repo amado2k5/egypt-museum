@@ -26,6 +26,7 @@
 {"s":"source/khitat-maqrizi","loc":"v.1 p.487","hash":"780d66ef51fb3e9e","status":"verified","hint":["ويذكر","كتب أحرقها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n486"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.487","hash":"ae5b852acdabb935","status":"verified","missing":["Salah","Din"],"hint":["أربعمائة عمود","البحر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n486"},
 {"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.486","hash":"46bc66d6906198fb","status":"verified","hint":["fabrication","Cicero"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n485"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.91","hash":"5b6e839c0eeb2d5d","status":"verified","terms":["215","Caracalla"],"missing":["216"],"hint":["Caracalla","215"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n90"},
 {"s":"source/penn-museum","loc":"E2748","hash":"3ebd29f7b072220a","status":"unverifiable-by-index"},
 {"s":"source/penn-museum","loc":"E2815","hash":"3ebd29f7b072220a","status":"unverifiable-by-index"},
 {"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.307","hash":"d07a25e9dbe24ed8","status":"verified","hint":["Herophilus","hateful"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n306"},

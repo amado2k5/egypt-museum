@@ -1,9 +1,9 @@
 {"v":1,"cites":[
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.353","hash":"4f47d8a106e20faa","status":"verified","terms":["Khafra"],"hint":["likeness of Khephren"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n352"},
-{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.353","hash":"c59bc60f19d74c86","status":"verified","missing":["57","20"],"hint":["66 ft","187 ft"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n352"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.353","hash":"fc0df804398fc881","status":"verified","terms":["Sphinx"],"hint":["natural rock","recumbent lion"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n352"},
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.449","hash":"337505f048b6e523","status":"verified","terms":["Sphinx"],"hint":["Sphinx","sand","shadow"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n448"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.387","hash":"8fbba594ba09146f","status":"verified","missing":["Cairo","Hawl","Giza"],"hint":["أبو الهول","طلسم للرمل"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n386"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.388","hash":"755e621e13f9f4b6","status":"verified","missing":["Shaykh","Muhammad","Dahr","Sufi","780","Hijra"],"hint":["صائم الدهر","وشوه وجه أبى الهول"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n387"},
-{"s":"source/khitat-maqrizi","loc":"v.1 p.388","hash":"977b81a145fc2fbe","status":"verified","hint":["غلب الرمل","فساد وجه أبى الهول"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n387"}
+{"s":"source/khitat-maqrizi","loc":"v.1 p.388","hash":"977b81a145fc2fbe","status":"verified","hint":["غلب الرمل","فساد وجه أبى الهول"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n387"},
+{"s":"source/wikidata","loc":"Q130958","hash":"04bc54116ed92152","status":"unverifiable-by-index"}
 ]}

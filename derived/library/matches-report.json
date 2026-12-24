@@ -23,10 +23,10 @@
   "classes": {
     "deity": {
       "records": 126,
-      "with_hits": 67,
-      "hits": 385,
-      "no_usable_name": 34,
-      "name_not_its_own": 0
+      "with_hits": 70,
+      "hits": 412,
+      "no_usable_name": 27,
+      "name_not_its_own": 1
     },
     "event": {
       "records": 613,
@@ -43,18 +43,18 @@
       "name_not_its_own": 0
     },
     "holder": {
-      "records": 39,
-      "with_hits": 10,
-      "hits": 47,
+      "records": 64,
+      "with_hits": 20,
+      "hits": 79,
       "no_usable_name": 0,
       "name_not_its_own": 0
     },
     "monument": {
-      "records": 2257,
-      "with_hits": 290,
-      "hits": 1153,
-      "no_usable_name": 268,
-      "name_not_its_own": 17
+      "records": 2256,
+      "with_hits": 298,
+      "hits": 1158,
+      "no_usable_name": 207,
+      "name_not_its_own": 18
     },
     "object": {
       "records": 32,
@@ -71,16 +71,16 @@
       "name_not_its_own": 0
     },
     "person": {
-      "records": 3382,
-      "with_hits": 726,
-      "hits": 3371,
-      "no_usable_name": 30,
-      "name_not_its_own": 50
+      "records": 3521,
+      "with_hits": 768,
+      "hits": 3531,
+      "no_usable_name": 36,
+      "name_not_its_own": 61
     },
     "place": {
       "records": 5598,
       "with_hits": 477,
-      "hits": 2163,
+      "hits": 2166,
       "no_usable_name": 32,
       "name_not_its_own": 175
     },
