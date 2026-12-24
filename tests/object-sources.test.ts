@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { paxPath, tarEntries } from '../tools/ingest/lib/tar.ts';
 import { aicSpot } from '../tools/ingest/objects/aic.ts';
 import { dateWords, fitzPlace, inEgypt, isEgyptianPlace, mapFitz, type Fitz } from '../tools/ingest/objects/fitzwilliam.ts';
-import { datesOf, descFor, dynastyNumbers, dynastyTerms, isGenericTitle, labelDate, labelFor, nameHead, placeHedge, plain, spotCertainty, spotPredicate, spotText, tidyTitle } from '../tools/ingest/objects/lib.ts';
+import { ancientOrModern, datesOf, descFor, dynastyNumbers, dynastyTerms, isGenericTitle, labelDate, labelFor, nameHead, placeHedge, plain, sharedEntities, spotCertainty, spotPredicate, spotText, tidyTitle } from '../tools/ingest/objects/lib.ts';
 import { dateWords as clevelandDate, isModernWork, ofEgypt } from '../tools/ingest/objects/cleveland.ts';
 import { address, isModernMet, isPlaceholder, mapMet } from '../tools/ingest/objects/met.ts';
 import { pennList, pennPlace, worthARecord } from '../tools/ingest/objects/penn.ts';
@@ -369,4 +369,30 @@ test('the Smithsonian: the number of a lot is not the number of an object', () =
   assert.deepEqual(siNumbers('nmnhanthro', ids(['Accession Number', '999999'], ['USNM Number', 'A1-0'])), { own: { k: 'USNM number', v: 'A1-0' } });
   assert.deepEqual(siNumbers('nmah', ids(['ID Number', 'NU.74.47.37'], ['catalog number', '74.47.37'], ['accession number', '314071'])),
     { own: { k: 'ID number', v: 'NU.74.47.37' }, lot: { k: 'accession lot', v: '314071' } });
+});
+
+test('a piece that is ancient or modern gets no year and no chapter; its words stay', () => {
+  assert.ok(ancientOrModern('ca. 1380–1360 BCE (?); 20th century (?)'));
+  assert.ok(ancientOrModern('ca. 1340 BCE or early 20th century'));
+  // A modern copy of a known ancient original, and a plain date, are no doubt.
+  assert.ok(!ancientOrModern('early 20th century; original ca. 1400 BCE'));
+  assert.ok(!ancientOrModern('ca. 1340 BCE'));
+  const when = datesOf({ sid: '1', url: '', title: 'Signet ring', dateText: 'ca. 1380–1360 BCE (?); 20th century (?)', begin: 1901, end: 2000 } as never);
+  assert.deepEqual(when.span, {});
+  assert.equal(when.refused, 'ancient-or-modern');
+});
+
+test('one Wikidata id on two objects of a museum belongs to neither', () => {
+  const r = (id: string, q?: string) => ({ id, ext: { met: id, ...(q ? { wikidata: q } : {}) } }) as never;
+  assert.deepEqual(sharedEntities([r('object/a', 'Q1'), r('object/b', 'Q2'), r('object/c', 'Q1'), r('object/d')]).map((x) => x.id), ['object/a', 'object/c']);
+});
+
+test('the Walters: the period in the brackets of the date', () => {
+  assert.equal(mapWalters({ ObjectID: '1', DateText: 'ca. 2040 BCE (Middle Kingdom)' } as never, []).periodWords, 'Middle Kingdom');
+  assert.equal(mapWalters({ ObjectID: '1', DateText: 'ca. 2040 BCE' } as never, []).periodWords, undefined);
+});
+
+test('the Fitzwilliam: "unknown" is no name of an object', () => {
+  const f = mapFitz({ ...fitz('Dendera Egypt'), names: ['unknown'], categories: ['Vessels'] });
+  assert.equal(f.name, undefined);
 });

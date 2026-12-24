@@ -54,6 +54,8 @@ export function mapWalters(w: Walters, images: { n: number; url?: string; licenc
     name: w.ObjectName, title: w.Title, classification: w.Classification, medium: w.Medium,
     about: plainText(w.Description),
     dateText: w.DateText, begin: w.DateBeginYear, end: w.DateEndYear, trustDates: 'numbers',
+    // "ca. 2040 BCE (Middle Kingdom)": the date field names the period too.
+    periodWords: /\(([^()]*)\)\s*$/.exec(w.DateText ?? '')?.[1],
     period: periods.join(', ') || undefined, dynasty, reign: w.Reign, culture: w.Culture,
     dimensions: w.Dimensions, accession: w.AccessionNumber,
     creditLine: (w.CreditLine ?? '').trim(), provenance: w.Provenance,

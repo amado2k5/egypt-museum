@@ -68,6 +68,8 @@ export type ObjIn = {
    */
   endEraStated?: boolean;
   period?: string;
+  /** Period words that stand inside another field, such as the date: they choose the chapter and are no fact of their own. */
+  periodWords?: string;
   dynasty?: string;
   reign?: string;
   culture?: string;
@@ -286,15 +288,19 @@ export function dynastyTerms(terms: string[]): string | undefined {
 // Words with which a museum says that an object is not of the time that its style shows.
 const NOT_ANCIENT = /\b(?:modern|forger(?:y|ies)|fake|pastiche|imitation)\b/i;
 
+/** "ca. 1340 BCE or early 20th century", "ca. 1380–1360 BCE (?); 20th century (?)": the museum doubts whether the piece is ancient. */
+export const ancientOrModern = (text: string | undefined): boolean =>
+  /\b(?:BCE|B\.?C\.?)/.test(text ?? '') && /\b(?:19|20)th\s?(?:-\s?\d+th\s?)?century|\bmodern\b/i.test(text ?? '') && /\?|\bor\b/.test(text ?? '');
+
 /** Why a date was not taken whole: a refusal of `readSpan`, or an end that no period of the object reaches. */
-type Refused = DateRefusal | 'end-against-period';
+type Refused = DateRefusal | 'end-against-period' | 'ancient-or-modern';
 
 /**
  * The time of an object: its dates, what was refused, the chapters that its period words name, and the date words
  * that its label and its sentence (`shown`) and its fact "date" (`fact`) may state.
  */
 export function datesOf(o: ObjIn): { span: Span; refused?: Refused; words: string[]; doubted: boolean; periodText: string; shown?: string; fact?: string } {
-  const periodText = [o.period, o.culture, o.dynasty].filter(Boolean).join('; ');
+  const periodText = [o.period, o.periodWords, o.culture, o.dynasty].filter(Boolean).join('; ');
   // "Modern forgery", "Style of late Dynasty 18 but essentially modern": the period words describe a style.
   const doubted = NOT_ANCIENT.test(`${o.period ?? ''} ${o.dynasty ?? ''} ${o.dateText ?? ''}`);
   const words = doubted ? [] : periodChapters(periodText);
@@ -316,6 +322,9 @@ export function datesOf(o: ObjIn): { span: Span; refused?: Refused; words: strin
   }
   // An end before the start, a year that has not come, a "year" of five digits: the fact keeps the words of the
   // source, and the label and the sentence state no date.
+  // "ca. 1380–1360 BCE (?); 20th century (?)", "ca. 1340 BCE or early 20th century": the museum does not know whether the piece is ancient
+  // or a modern imitation. No year of the two is given, and no chapter; the page tells the words of the museum.
+  if (ancientOrModern(o.dateText)) return { ...base, span: {}, words: [], doubted: true, refused: 'ancient-or-modern' as const, shown: o.dateText };
   const broken = refused === 'order' || refused === 'future' || (refused === 'unread' && /(?<![\d,])\d{5,}(?![\d,])/.test(o.dateText ?? ''));
   return { ...base, ...(refused ? { refused } : {}), shown: broken ? undefined : o.dateText };
 }
@@ -368,13 +377,24 @@ type Stats = {
    * `unread`: the date text holds a number, and no date was read from it with certainty. `order`: the end was
    * before the start. `future`: a year after the year of the run. `numbersAgainstText`: the numbers of the museum
    * had another era than its text, and the text was taken. `endAgainstPeriod`: the end was in the common era
-   * although every period that the museum names ended before it; the end was left out.
+   * although every period that the museum names ended before it; the end was left out. `ancientOrModern`: the museum doubts
+   * whether the piece is ancient or modern, and no year was given.
    */
-  dates: { withStart: number; withEnd: number; none: number; unread: number; order: number; future: number; numbersAgainstText: number; endAgainstPeriod: number };
+  dates: { withStart: number; withEnd: number; none: number; unread: number; order: number; future: number; numbersAgainstText: number; endAgainstPeriod: number; ancientOrModern: number };
 };
 
 /** What the object run needs of a record of another tool. */
 type Owner = { id: string; q?: string; by: string; aliases: string[]; label: string; names: Name[]; src?: Src };
+
+/**
+ * The objects of one museum that have the same Wikidata id. The Met gives the id of one amulet to the amulet and to the
+ * group that it belongs to; nothing says which of the two is meant.
+ */
+export function sharedEntities(objects: Rec[]): Rec[] {
+  const byQ = new Map<string, Rec[]>();
+  for (const r of objects) if (r.ext?.wikidata) byQ.set(r.ext.wikidata, [...(byQ.get(r.ext.wikidata) ?? []), r]);
+  return [...byQ.values()].filter((l) => l.length > 1).flat();
+}
 
 export class ObjectRun {
   readonly def: SourceDef;
@@ -413,7 +433,7 @@ export class ObjectRun {
     reign: { stated: 0, linked: 0, edges: 0 },
     dynasty: { stated: 0, linked: 0 },
     period: { byText: 0, byDynasty: 0, byDate: 0, none: 0, textAgainstDate: 0, dynastyAgainstDate: 0, doubted: 0 },
-    dates: { withStart: 0, withEnd: 0, none: 0, unread: 0, order: 0, future: 0, numbersAgainstText: 0, endAgainstPeriod: 0 },
+    dates: { withStart: 0, withEnd: 0, none: 0, unread: 0, order: 0, future: 0, numbersAgainstText: 0, endAgainstPeriod: 0, ancientOrModern: 0 },
   };
 
   constructor(def: SourceDef, review: MediaReview = MediaReview.load()) {
@@ -572,7 +592,7 @@ export class ObjectRun {
     const { span, words, doubted, periodText } = when;
     if (when.refused === 'numbers-against-text') stats.dates.numbersAgainstText++;
     else if (when.refused) {
-      stats.dates[when.refused === 'end-against-period' ? 'endAgainstPeriod' : when.refused]++;
+      stats.dates[when.refused === 'end-against-period' ? 'endAgainstPeriod' : when.refused === 'ancient-or-modern' ? 'ancientOrModern' : when.refused]++;
       this.bump(this.refusedDates, `${when.refused}: ${tidy(o.dateText ?? '') || `${String(o.begin)} to ${String(o.end)}`}${when.refused === 'end-against-period' ? ` | ${tidy(o.period ?? '')}` : ''}`);
     }
     if (span.start) stats.dates.withStart++;
@@ -600,7 +620,8 @@ export class ObjectRun {
       for (const c of named) rel.push(['in_period', c, { s: 0, by: 'text', ...(o.periodCert ? { cert: o.periodCert } : {}) }]);
     } else {
       let byDyn = dynasties.length ? chapterForDynasty(dynasties[0]) : undefined;
-      if (byDyn && years && !chapterNear(byDyn.id, years[0], years[1])) { stats.period.dynastyAgainstDate++; byDyn = undefined; }
+      // The first dynasties: the chronologies of the museums differ by up to two centuries, and the dynasty decides.
+      if (byDyn && years && !chapterNear(byDyn.id, years[0], years[1], dynasties[0]! <= 3 ? 200 : 60)) { stats.period.dynastyAgainstDate++; byDyn = undefined; }
       const y = years ? midYear(span) : undefined;
       let byYear = y !== undefined ? chapterForYear(y) : undefined;
       // "New Kingdom or modern": the museum itself doubts the ancient date, so no ancient chapter is given.
@@ -620,11 +641,12 @@ export class ObjectRun {
       const r = reignNames(o.reign);
       let any = false;
       for (const n of r.names) {
-        const a = resolveRuler(this.index, n);
+        // Two kings are called Aya: the one of Dynasty 13 is Merneferre Aya.
+        const a = resolveRuler(this.index, /^Aya?$/.test(n) && dynasties[0] === 13 ? 'Merneferre Aya' : n);
         if (a.id) {
           any = true;
           stats.reign.edges++;
-          if (!rel.some((e) => e[0] === 'in_reign_of' && e[1] === a.id)) rel.push(['in_reign_of', a.id, { s: 0, ...(r.uncertain ? { cert: 'uncertain' } : {}) }]);
+          if (!rel.some((e) => e[0] === 'in_reign_of' && e[1] === a.id)) rel.push(['in_reign_of', a.id, { s: 0, ...(r.uncertain || when.refused === 'ancient-or-modern' ? { cert: 'uncertain' } : {}) }]);
         } else this.bump(this.unlinkedReigns, `${n}${a.why === 'ambiguous' ? ' (ambiguous)' : ''}`);
       }
       if (r.names.length === 0) this.bump(this.unlinkedReigns, `[no name read] ${tidy(o.reign)}`);
@@ -758,6 +780,9 @@ export class ObjectRun {
       throw new Error(`The picture review list names ${unused.length} records that the ${def.key} run did not meet. Correct the list:\n` +
         unused.map((e) => `  ${e.file}: ${e.list} ${e.id}`).join('\n'));
     }
+    const twice = sharedEntities(this.objects);
+    for (const r of twice) delete r.ext!.wikidata;
+    if (twice.length) console.log(`${def.key}: ${twice.length} objects share a Wikidata id with another object of the museum, and none of them keeps it: ${twice.map((r) => r.id).join(', ')}`);
     writeShards('object', def.key, this.objects);
     if (this.media.length) writeShards('media', def.key, this.media);
     else {

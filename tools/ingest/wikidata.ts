@@ -10,8 +10,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadFormer } from '../check/addresses.ts';
 import { findBlocked } from '../safety/blocked.ts';
-import { middle } from '../../site/lib/dates.ts';
-import { COARSE, activeText, addNote, chapterForDate, chaptersOfSpan, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, lifeCannotBe, longLife, shortDate, otherYearInDescription, signIsMissing, twoParents, yearsInName } from './lib/chronology.ts';
+import { COARSE, activeText, addNote, chapterForDate, chaptersOfSpan, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, fitsDates, lifeCannotBe, longLife, shortDate, otherYearInDescription, periodChapters, signIsMissing, twoParents, yearFor, yearsInName } from './lib/chronology.ts';
 import { belongFile, belonging, egyptianPlaces } from './lib/belong.ts';
 import { fixesFile, formerIdsOfFixes } from './lib/fixes.ts';
 import { loadDivisions, locate, kmToGovernorate } from './lib/geo.ts';
@@ -22,14 +21,17 @@ import { keepRules, typesFile, verdict } from './lib/leftout.ts';
 import { measureFacts, readMeasures } from './lib/measures.ts';
 import { labelProblems, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { WORK } from './lib/paths.ts';
+import { timeInDescription } from './lib/object-date.ts';
 import { Registry } from './lib/registry.ts';
 import { capital } from './lib/house-style.ts';
 import { chapterInOffice, dateOf, officeDates, officeStatements, ruleReader, samePerson } from './lib/rule.ts';
 import { slugify } from './lib/slug.ts';
 import { idsInTexts } from './lib/textids.ts';
 import { stateFile, stateReader } from './lib/states.ts';
-import { TOLD_APART, tellApart } from './lib/tellapart.ts';
+import { TOLD_APART, portLabel, tellApart } from './lib/tellapart.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
+import { dynastyNumbers } from './objects/lib.ts';
+import { isValueKind, valueReader, valuesFile } from './lib/values.ts';
 import { best, first, HARVESTED, ids, moreEntities, needQualifiers, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
 const DRY = process.argv.includes('--dry');
@@ -274,6 +276,7 @@ for (const [q, , id] of LABELS.same) {
   if (!idOf.has(q!)) idOf.set(q!, id!);
 }
 const kindOfQ = new Map(kept.map((k) => [k.e.q, k.kind]));
+const TOMB_KINDS = new Set(['tomb', 'mausoleum', 'pyramid', 'necropolis', 'cemetery']);
 // The source gives this church as the residence of the popes from the first century to the tenth, and says of the building
 // neither when it was built nor what stood there before.
 const ST_MARK_ALEXANDRIA = 'Q1581553';
@@ -394,12 +397,13 @@ function rightPlaces(id: string, geo: [number, number], rel: Rel[], src: Src[]):
 }
 
 const measures = readMeasures();
+const VALUES = valueReader(valuesFile());
 function build(k: Kept, id: string): Rec {
   const e = k.e;
   const names: Name[] = [];
   const relabel = LABEL.get(e.q);
   if (relabel) useFix('labels', e.q, relabel[1]!, e);
-  const label = relabel?.[2] ?? e.en!;
+  const label = k.kind === 'port' && /^port in /i.test(e.den ?? '') ? portLabel(relabel?.[2] ?? e.en!) : relabel?.[2] ?? e.en!;
   // A name stands as Arabic only when it is written in Arabic letters. The Arabic field of Wikidata also holds
   // Latin text ("Hizb Misr El-Fatah", "TT1") and, for the gold dinar, Japanese.
   const arabic = (t: string) => /\p{Script=Arabic}/u.test(t);
@@ -444,6 +448,12 @@ function build(k: Kept, id: string): Rec {
     // The date of a discovery (P575) is the date of the event and not the age of the tomb that was found.
     start = at('P571', 'P580', 'P585', ...(k.cls === 'event' ? ['P575'] : []));
     end = at('P576', 'P582');
+  }
+  // The description of an object can hold its period and both years, where the date field has the first year alone.
+  const told = k.cls === 'object' ? timeInDescription(e.den) : undefined;
+  if (told?.span.start && told.span.end && (!start || start.p === 'millennium' || start.p === 'century')) {
+    start = { ...told.span.start, p: 'circa' }; end = { ...told.span.end, p: 'circa' };
+    bump('objects: the years from the description, where the date field is coarser');
   }
   // A date from a page of a book, where the source has none, or one that `leftOut` took away.
   const book = DATES.get(e.q);
@@ -494,13 +504,18 @@ function build(k: Kept, id: string): Rec {
       const q = val<unknown>(item);
       if (typeof q !== 'string' || !/^Q\d+$/.test(q) || q === e.q || q === 'Q79') continue;
       // "Residence: Hanging Church" on a pope names the seat of his office, and nobody lives in a church: he worked there.
-      const pred = p === 'P551' && kindOfQ.get(q) === 'church' ? 'worked_in' : EDGE[p];
+      // A monastery or a church keeps icons and books. "Collection: TT69" on a picture says where it is, and a tomb keeps nothing.
+      const pred = p === 'P551' && kindOfQ.get(q) === 'church' ? 'worked_in' : p === 'P195' && TOMB_KINDS.has(kindOfQ.get(q) ?? '') ? 'located_in' : EDGE[p];
       if (pred === 'worked_in' && p === 'P551') {
         if (q === ST_MARK_ALEXANDRIA) { bump('residence: the cathedral of Alexandria of today, for a pope of the early church, left out'); continue; }
         bump('residence: a church is the seat of an office, worked_in and not lived_in');
       }
       // "Collection: British Museum" on a painter says where works of the painter are; nobody holds the painter.
       const target = pred && !(p === 'P195' && k.cls !== 'object' && k.cls !== 'work' && k.cls !== 'monument') ? resolve(q) : undefined;
+      // An election or a parliament is no office.
+      if (target && pred === 'held_office' && !target.startsWith('topic/')) { bump('held_office: the target is no office, left out'); continue; }
+      // Nobody is born in a university: the statement names the town where the person studied, or nothing at all.
+      if (target && pred === 'born_in' && target.startsWith('group/')) { bump('born_in: the target is an institution, left out'); continue; }
       if (target && target !== id) {
         const qual: Record<string, unknown> = { s: 0 };
         // The years of an office are never sharper than the source: a date to the decade or coarser gives no
@@ -521,9 +536,14 @@ function build(k: Kept, id: string): Rec {
         const key = `${pred}|${target}|${qual.from ?? ''}${of ? '|' + of : ''}`;
         if (!seenRel.has(key)) { seenRel.add(key); rel.push([pred, target, qual]); }
       } else if (factKey) {
-        const label = labelOf(q);
+        let label = labelOf(q);
         if (!label || /^Q\d+$/.test(label)) continue;
         if (findBlocked(label).length) continue;
+        // Only a value that was read is printed as an occupation, an office or a title (schema/values.json).
+        if (k.cls === 'person' && isValueKind(factKey)) {
+          label = VALUES.read(factKey, label, id);
+          if (!label) { bump(`${factKey}: a value that is none, or a judgement, left out`); continue; }
+        }
         const qv = quals(item);
         const from = dateFromWikidata(qv.P580 as WdTime | undefined)?.y;
         const to = dateFromWikidata(qv.P582 as WdTime | undefined)?.y;
@@ -641,10 +661,19 @@ function build(k: Kept, id: string): Rec {
     if (chapter && chapter !== life?.id) bump(`chapter of a person by the ${by}, where the dates of life give another or none`);
   }
   if (!chapter && k.cls === 'state') { chapter = chapterOfState(e.en!, start, end); if (chapter) by = 'name'; }
+  // The words of the description name the chapters of an object: "Twelfth Dynasty of Egypt (Egyptian Middle Kingdom)".
+  if (!chapter && told) {
+    const byDynasty = dynastyNumbers(told.words).map((n) => chapterForDynasty(n)?.id).filter((c): c is string => !!c);
+    const all = [...new Set([...periodChapters(told.words), ...byDynasty])].filter((c) => fitsDates(c, start, end)).slice(0, 3);
+    if (all.length) { by = 'text'; for (const c of all.slice(1)) rel.push(['in_period', c, { s: 0, by }]); chapter = all[0]; bump('chapter of an object from the words of its description'); }
+  }
   if (!chapter) {
     const periodWords = ids(e, 'P2348').map((q) => labelOf(q) ?? '').join(' | ');
-    chapter = chaptersInText(periodWords)[0];
+    // "Period: Hellenistic Egypt" on a philosopher of the 2nd century: where the dates are far from the period, the dates decide.
+    const all = chaptersInText(periodWords);
+    chapter = all.find((c) => fitsDates(c, start ?? floruit?.[0], end ?? floruit?.[1]));
     if (chapter) by = 'period';
+    else if (all.length) bump('chapter: the period of the source is far from the dates of the record, and the dates decide');
   }
   // A monument of the time before the common era that a king of a dynasty ordered.
   if (!chapter && k.cls === 'monument' && (!start || start.y < 0)) {
@@ -655,9 +684,9 @@ function build(k: Kept, id: string): Rec {
     // "The 20th century" is stored as one year, its last; the middle of the time that a date can mean decides.
     const rough = (d: DateV) => d.p === 'century' || d.p === 'millennium';
     chapter = (k.cls === 'person'
-      ? (end ? chapterForDate(end, middle(end) - (rough(end) ? 0 : 10)) : start ? chapterForDate(start, middle(start) + (rough(start) ? 0 : 30)) : chapterForDate(floruit?.[0]))
+      ? (end ? chapterForDate(end, yearFor(end) - (rough(end) ? 0 : 10)) : start ? chapterForDate(start, yearFor(start) + (rough(start) ? 0 : 30)) : chapterForDate(floruit?.[0]))
       // A state with a last year only: the year before it, for in its last year the next one begins.
-      : start ? chapterForDate(start, middle(start)) : chapterForDate(end, end && end.y !== 1 ? middle(end) - 1 : end?.y))?.id;
+      : start ? chapterForDate(start, yearFor(start)) : chapterForDate(end, end && end.y !== 1 ? yearFor(end) - 1 : end?.y))?.id;
   }
   // A person with no date of any kind, whose description names the dynasty: "18th Dynasty".
   if (!chapter && k.cls === 'person') {
@@ -785,6 +814,7 @@ if (NEW_FILE) {
   console.log(`${lines.length} records that the last run did not have: ${NEW_FILE}`);
 }
 const written: Record<string, number> = {};
+VALUES.done();
 for (const [cls, recs] of [...byClass].sort()) written[cls] = DRY ? recs.length : writeShards(cls, 'wikidata', recs);
 // The flagged people and the statements that gave the flag, for a person to review.
 const neverShown = neverShownWhy.filter((x) => alive.has(x.id)).sort((a, b) => (a.id < b.id ? -1 : 1));

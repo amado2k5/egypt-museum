@@ -1,7 +1,7 @@
 // Records that share a label, and the figures of a town that are the district's (decision D260).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { placeInDescription, tellApart, wordOfTitle } from '../tools/ingest/lib/tellapart.ts';
+import { placeInDescription, portLabel, tellApart, wordOfTitle } from '../tools/ingest/lib/tellapart.ts';
 import { ownFigures } from '../tools/ingest/lib/townfigures.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
 
@@ -81,4 +81,9 @@ test('the inhabitants of the district are not those of the town', () => {
   assert.deepEqual(run([{ k: 'area', v: 215.2, u: 'km²', s: 0 }], [], undefined), []);
   assert.equal(run([{ k: 'area', v: 12, u: 'km²', s: 0 }], [], undefined).length, 1);
   assert.equal(said.length, 5);
+});
+
+test('a port that a list of ports calls by its town gets its word', () => {
+  assert.equal(portLabel('Bur Said'), 'Bur Said port');
+  for (const l of ['Damietta Port', 'Zeit Bay Terminal', 'Mīnā al-Bassal', 'Marina Taba Heights', 'Port of Al Tor']) assert.equal(portLabel(l), l);
 });
