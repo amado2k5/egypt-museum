@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { middle } from './dates.ts';
+import { nameTombs } from './tombs.ts';
 import { cleanPicture } from './pictext.ts';
 import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
 import { loadRiver, riverKm } from '../../tools/ingest/lib/geo.ts';
@@ -220,6 +221,8 @@ export function load(): Store {
   for (const r of [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     for (const e of r.rel ?? []) byId.get(e[1])?.inb.push([e[0], r.id, e[2]]);
   }
+  // "KV11" becomes "KV11, tomb of Ramesses III", where a record names the owner.
+  if (nameTombs(byClass, byId)) byClass.get('monument')!.sort(byName);
   const reaches: Reach[] = readJson('schema', 'reaches.json').reaches;
   const store: Store = {
     byId, byClass, chapters: CHAPTERS, reaches,
