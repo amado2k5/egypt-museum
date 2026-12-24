@@ -41,7 +41,7 @@ export function placeWays(store: Store): Raw {
 }
 
 /** The governorates under their reach, from south to north, with the number of districts and places of each. */
-function governorateList(store: Store): Raw {
+export function governorateList(store: Store): Raw {
   const places = store.byClass.get('place') ?? [];
   const govs = places.filter((p) => p.kind === 'governorate');
   const inGov = new Map<string, { districts: number; places: number }>();
@@ -138,6 +138,7 @@ ${featured.length ? h`<section aria-labelledby="h-feat"><h2 id="h-feat">Start wi
   const topMon = (store.byClass.get('monument') ?? []).filter((r) => r.imp === 1).sort(byImportance).slice(0, 24);
   hall('/places/', 'places', 'Places', `The River: ${store.reaches.length} reaches from the First Cataract to the sea, and the lands beside the valley.`,
     h`<section aria-labelledby="h-river"><h2 id="h-river" class="vh">The reaches of the River</h2>${riverList(store)}</section><section aria-labelledby="h-more"><h2 id="h-more">More ways through the land</h2>${doors([
+      ['/places/atlas/', 'The atlas', 'A map of Egypt with the places and the monuments of the museum. Come closer to see the villages.'],
       classDoor(store, 'place', 'Governorates, districts, cities, towns, villages, ancient places and natural features, by name.'),
       ['/places/arabic/', 'Places by Arabic name', 'Every place that has a name in Arabic, in the order of the Arabic alphabet.'],
       classDoor(store, 'monument', 'Pyramids, temples, tombs, mosques, churches, monasteries, forts, dams and archaeological sites.')])}</section>

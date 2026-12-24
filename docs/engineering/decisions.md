@@ -311,6 +311,20 @@ says that there are more.
 heading, after the records with a name that the visitor typed. Why: a skeleton also joins names that are not the same
 ("Tantah" and "Tantawi"), and the visitor must see which is which.
 
+**D62 · The atlas loads its points in three steps of detail.** The best-known points come at the start; a reach
+file comes when the map is near; a cell file of 0.25 degrees comes when the map is close. Why: the Delta alone has
+about 9,000 points, and one file of them was 860 KB. Cost: 566 small cell files. Reverse: write one file for each
+reach again in `site/lib/atlas.ts`.
+
+**D63 · The map software is served from the museum's own address.** Leaflet and PMTiles are copied from their
+packages to `/assets/vendor/` by the build, and only the atlas page loads them. Why: no visitor is sent to another
+company's server, and the content security policy stays "own origin only". Cost: two files to update by hand when a
+new version is wanted (the version is pinned in `package.json`).
+
+**D64 · The points of the atlas are drawn on a canvas, and a list after the map names them.** Why: 1,200 points as
+elements of the page make a phone slow, and a point on a map is a small target. The list has links of full size.
+Cost: the map itself is not the way in for a keyboard; the list is.
+
 **D65 · Three kinds of place are told neutrally by a rule, not by hand.** A settlement in Sinai that Wikidata
 records as Israeli is a former settlement, with one fixed sentence. A place that is known from the Bible is a "place
 named in scripture": the page says that the point is the position that the source gives, and states no

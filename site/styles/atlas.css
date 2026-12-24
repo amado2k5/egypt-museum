@@ -1,0 +1,47 @@
+/* The atlas. Linked only on the atlas page, after the stylesheet of the site and the stylesheet of Leaflet. */
+.atlas[hidden] { display: none; }
+.atlas { margin: var(--s-5) 0; }
+.atlas-map {
+  height: min(72vh, 46rem); min-height: 22rem; border: 1px solid var(--line-strong); border-radius: 2px;
+  background: #0c0a07; font: inherit;
+  --atlas-line: #0c0a07; --atlas-s: #d4af37; --atlas-a: #f08a5d; --atlas-m: #8aa6f0; --atlas-n: #7fd39a;
+}
+.atlas-map[data-style="light"] {
+  background: #f6efe0;
+  --atlas-line: #fffaf0; --atlas-s: #7a4b00; --atlas-a: #9c2f12; --atlas-m: #1f3f93; --atlas-n: #1f6b3a;
+}
+.atlas-map:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.atlas-tools { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0 0 var(--s-3); font: 500 var(--t--1)/1.3 var(--sans); }
+.atlas-g { display: inline-flex; align-items: center; gap: .4em; min-height: 2.75rem; cursor: pointer; }
+.atlas-g input { width: 1.25rem; height: 1.25rem; accent-color: var(--heading); }
+.atlas-g .dot { width: .8rem; height: .8rem; border-radius: 50%; border: 1px solid var(--text); }
+.atlas-g-s .dot { background: #d4af37; } .atlas-g-a .dot { background: #f08a5d; } .atlas-g-m .dot { background: #8aa6f0; } .atlas-g-n .dot { background: #7fd39a; }
+:root[data-theme="light"] .atlas-g-s .dot { background: #7a4b00; } :root[data-theme="light"] .atlas-g-a .dot { background: #9c2f12; }
+:root[data-theme="light"] .atlas-g-m .dot { background: #1f3f93; } :root[data-theme="light"] .atlas-g-n .dot { background: #1f6b3a; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .atlas-g-s .dot { background: #7a4b00; } :root:not([data-theme]) .atlas-g-a .dot { background: #9c2f12; }
+  :root:not([data-theme]) .atlas-g-m .dot { background: #1f3f93; } :root:not([data-theme]) .atlas-g-n .dot { background: #1f6b3a; }
+}
+.atlas-count, .atlas-note, .atlas-credit { max-width: 60rem; color: var(--text-muted); font: 400 var(--t--1)/1.5 var(--sans); }
+.atlas-note[hidden] { display: none; }
+.atlas-credit { margin-top: var(--s-3); }
+
+/* Leaflet in the colours of the museum. */
+.atlas-map .leaflet-bar a { background: var(--bg-raised); color: var(--text); border-color: var(--line-strong); width: 2.75rem; height: 2.75rem; line-height: 2.75rem; font-size: 1.4rem; }
+.atlas-map .leaflet-bar a:hover { background: var(--bg-sunken); color: var(--link-hover); }
+.atlas-map .leaflet-bar { border: 1px solid var(--line-strong); box-shadow: none; }
+.atlas-map .leaflet-popup-content-wrapper, .atlas-map .leaflet-popup-tip { background: var(--bg-raised); color: var(--text); box-shadow: 0 2px 10px rgb(0 0 0 / .45); border-radius: 2px; }
+.atlas-map .leaflet-popup-content { margin: var(--s-3) var(--s-4); font: 400 var(--t-0)/1.4 var(--serif); }
+.atlas-map .leaflet-popup-content a { color: var(--link); font-weight: 600; }
+.atlas-map .leaflet-container a.leaflet-popup-close-button { color: var(--text); width: 2.75rem; height: 2.75rem; font-size: 1.5rem; line-height: 2.75rem; }
+.atlas-pop .meta { display: block; margin-top: .15rem; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.atlas-label {
+  background: none; border: 0; box-shadow: none; padding: 0; color: #efe6cf; font: 500 .875rem/1.2 var(--sans);
+  text-shadow: 0 0 3px #0c0a07, 0 0 3px #0c0a07, 0 0 2px #0c0a07;
+}
+.atlas-map[data-style="light"] .atlas-label { color: #1c1710; text-shadow: 0 0 3px #f6efe0, 0 0 3px #f6efe0, 0 0 2px #f6efe0; }
+.atlas-label::before { display: none; }
+.atlas-here { stroke: var(--focus); }
+html[data-room] .atlas-map { height: 80vh; }
+html[data-room] .atlas-label { font-size: 1.1rem; }
+@media print { .atlas { display: none; } }

@@ -47,7 +47,9 @@ function samplePages(): string[] {
     '/people/all/', '/people/all/a/', '/time/centuries/', '/day/', '/day/07-23/', '/about/', '/about/licences/',
     '/about/data/', '/404.html',
     // The search page with results that the script wrote: Latin, Arabic, and a common word with the filter.
-    '/search/?q=kafr+el', '/search/?q=%D9%83%D9%81%D8%B1+%D8%A7%D8%A8%D9%88', '/search/?q=cairo'];
+    '/search/?q=kafr+el', '/search/?q=%D9%83%D9%81%D8%B1+%D8%A7%D8%A8%D9%88', '/search/?q=cairo',
+    // The atlas: the first view, and a close view of the Delta with its villages.
+    '/places/atlas/', '/places/atlas/#12/30.7865/31.0004'];
   const urls: string[] = [];
   for (let i = 1; existsSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`)); i++) {
     for (const m of readFileSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) urls.push(m[1]);
@@ -89,8 +91,15 @@ try {
     const context = await browser.newContext({ javaScriptEnabled: js, colorScheme: 'dark' });
     const page = await context.newPage();
     for (const url of pages) {
+      // A new fragment on the same page is no new load: leave the page first.
+      if (url.includes('#')) await page.goto('about:blank');
       const res = await page.goto(base + url, { waitUntil: 'load' });
       if (!res || (res.status() !== 200 && url !== '/404.html')) { findings.push({ page: url, where: 'load', message: `the page answered ${res?.status()}` }); continue; }
+      // A page that a script fills is measured when the script has finished. A script that does not finish is a finding.
+      if (js) {
+        const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/places/atlas/') ? '#atlas[data-ready]' : '';
+        if (filled) await page.waitForSelector(filled, { state: 'attached', timeout: 60_000 }).catch(() => findings.push({ page: url, where: 'script', message: `the script of the page did not finish in 60 s (no ${filled})` }));
+      }
       // Without JavaScript three sizes are enough: the layout is the same, less the two switches.
       const sizes = js ? SIZES : [SIZES[0], SIZES[5], SIZES[10]];
       for (const [label, w, hgt] of sizes) {

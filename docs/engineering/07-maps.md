@@ -422,6 +422,57 @@ places to change.
   was used. The time to draw over a real network, from R2 through the Worker, is not measured.
 - The basemap has no roads, no railways and no names. That is the design: street detail is a link to
   OpenStreetMap.
-- `basemap-layer.js` is in `tools/maps/`. When the site has its script folder, the build must copy or import this
-  file: there must be one copy only.
+- `basemap-layer.js` is in `tools/maps/`. The build copies it to `/assets/basemap-layer.js` (section 8): there is
+  one copy only.
 - The short credit line of section 4 is a proposal.
+
+## 8. The atlas page
+
+The atlas is the page `/places/atlas/`. It shows the basemap of the theme and the points of the place and monument
+records. Code: `site/lib/atlas.ts` (the point files), `site/templates/atlas.ts` (the page), `site/scripts/atlas.js`
+(the map), `site/styles/atlas.css`.
+
+### 8.1 What the visitor gets
+
+- The map of Egypt with the best-known places at the first view. When the visitor comes closer, the towns come,
+  and then every village.
+- Four groups with a switch each: towns and villages; ancient places; monuments and sites; natural places.
+- A point opens a small card with the name, the Arabic name and a link to the record.
+- **The list "In view"** after the map names the same places as links (40 at most). It is the way in for a
+  keyboard and for a screen reader: the points of the map are drawn on a canvas and cannot take the focus.
+- The address keeps the view (`#zoom/latitude/longitude`), so a view can be sent to another person. A place page and
+  a monument page link to the atlas at their own point ("See it on the atlas"); the atlas marks that point with a
+  ring.
+- **Without JavaScript** the page shows the governorates by reach with their districts, the same lists as the
+  Places hall. Every place is in those lists.
+- When the basemap does not load, the points are still drawn and the page says so.
+
+### 8.2 The point files
+
+A point is `[latitude, longitude, address, label, group, importance, Arabic name]`, with four decimals (about 11 m).
+An area (governorate, district, region, desert) is not a point: its record is reached through the lists. A record
+outside the frame of the basemap is not a point.
+
+| File | Holds | Loaded |
+|---|---|---|
+| `/atlas/index.json` | the frame, the reach files with their boxes, the names of the cells | at the start |
+| `/atlas/top.json` | the points of importance 1 | at the start |
+| `/atlas/<reach>.json` | the points of importance 2 of one reach | from map zoom 8, when the box of the reach is in view |
+| `/atlas/c/<cell>.json` | the points of importance 3 of one cell of 0.25 degrees | from map zoom 11, for the cells in view |
+
+The build prints the number of points and files and the size of the largest file. The page draws 1,200 points at
+most, the best-known first, and it says so when more are in view.
+
+### 8.3 The software
+
+Leaflet 1.9.4 and PMTiles 4.5.0 are served from the museum's own address (`/assets/vendor/`), as their packages give
+them. Nothing is loaded from another site: the content security policy of the pages allows only the museum's own
+origin. Only the atlas page loads them. Both licences ask that the notice stays with the code; it is in the files,
+and the licences page names both.
+
+### 8.4 Not built
+
+- Names on the basemap itself, borders of governorates and districts as lines, and layers by period (the nomes, the
+  provinces of each age). The data for the borders is in `schema/geo/`.
+- A search box on the map. The search page finds a place by name, and its page links to the atlas.
+
