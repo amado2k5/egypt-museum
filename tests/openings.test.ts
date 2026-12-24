@@ -8,11 +8,13 @@ import type { R, Store } from '../site/lib/store.ts';
 
 const json = (f: string) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const chapters = (json('schema/periods.json').chapters as { id: string; n: number }[]).map((c) => c.id.slice(c.id.indexOf('/') + 1));
-const { chapters: ofChapters, halls } = openings();
-const all: [string, Opening][] = [...Object.entries(ofChapters), ...Object.entries(halls)];
+const reaches = (json('schema/reaches.json').reaches as { id: string }[]).map((r) => r.id.slice(r.id.indexOf('/') + 1));
+const { chapters: ofChapters, reaches: ofReaches, halls } = openings();
+const all: [string, Opening][] = [...Object.entries(ofChapters), ...Object.entries(ofReaches), ...Object.entries(halls)];
 
-test('every chapter and every hall opens with a picture, and no picture stands twice', () => {
+test('every chapter, every part of the River and every hall opens with a picture, and no picture stands twice', () => {
   assert.deepEqual(Object.keys(ofChapters), chapters);
+  assert.deepEqual(Object.keys(ofReaches), reaches);
   // The hall of the places opens with the map of the night.
   assert.deepEqual(Object.keys(halls).sort(), (json('site/config/site.json').halls as { id: string }[]).map((h) => h.id).filter((id) => id !== 'places').sort());
   assert.equal(new Set(all.map(([, o]) => o.media)).size, all.length);

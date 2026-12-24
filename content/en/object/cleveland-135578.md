@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+[Alexander the Great](/person/alexander-the-great/) still rides on this cloth, more than a thousand years after his death. {cite:cleveland-open-access 135578} It was woven in Egypt in the 8th century, under the caliphs. {cite:cleveland-open-access 135578} His name stands above in Greek letters. He is there twice, to the left and to the right, as if a mirror stood in the middle. {cite:cleveland-open-access 135578} Over each rider two small figures hold a crown, and an animal runs under the horse. Half of the picture is gone. {cite:cleveland-open-access 135578} The round piece once decorated a tunic. Such double pictures were the fashion on the costly silks of Byzantium, and the weaver followed them in wool. {cite:cleveland-open-access 135578} In Egypt Alexander was honoured for centuries. {cite:cleveland-open-access 135578} He had founded [Alexandria](/place/alexandria/), and there he lay in a coffin of gold. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.32 "founding of Alexandria"} {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.121 "coffin of gold"} The museum in Cleveland received the piece as a gift. {cite:cleveland-open-access 135578}

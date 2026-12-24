@@ -6,11 +6,12 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { partsOf } from '../lib/texts.ts';
+import { frontRow } from '../lib/front.ts';
 import { accountSection, Notes } from '../lib/prose.ts';
 import { byImportance, byName, byTime, STORY_CLASSES, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { openings } from '../lib/openings.ts';
-import { cards, countHead, crumbs, link, openingFigure } from './parts.ts';
+import { cards, countHead, crumbs, link, openingFigure, hasThumb } from './parts.ts';
 import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
@@ -45,7 +46,7 @@ function classSections(store: Store, out: Out, base: string, heading: string, li
     const sorted = cls === 'event' || cls === 'state' ? items.slice().sort(byTime) : items;
     here.push([`h-${cls}`, cap(c.plural), items.length]);
     parts.push(h`<section class="group" aria-labelledby="h-${cls}">${countHead(2, cap(c.plural), items.length, `h-${cls}`)}${
-      cards(store, (cls === 'event' ? items : sorted).slice(0, SHOW), { pic: cls === 'object' || cls === 'monument' })}${
+      cards(store, cls === 'object' ? frontRow(items, SHOW, (r) => hasThumb(store, r)) : (cls === 'event' ? items : sorted).slice(0, SHOW), { pic: cls === 'object' || cls === 'monument' })}${
       items.length > SHOW ? h`<p class="more"><a href="${base}${cls}/">See all ${num(items.length)} ${c.plural}</a></p>` : ''}</section>`);
     if (items.length > SHOW) {
       pages += listPages(store, out, {
@@ -136,15 +137,25 @@ ${sourcesList(store, notes)}</article>`;
     pages += secs.pages;
     const up = !r.beside ? reaches[i - 1] : undefined;
     const down = !r.beside && reaches[i + 1] && !reaches[i + 1].beside ? reaches[i + 1] : undefined;
+    const notes = new Notes();
+    const text = contentFile('reach', slug);
+    const cites = contentFile('reach', slug, '.cites.json') ?? null;
+    const story = text ? accountSection(text, `content/en/reach/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${r.id}/`, title: r.label, kind: 'Part of the River', parts: partsOf(html, 'h-account') })) : '';
+    const pic = openingFigure(store, openings().reaches[slug]);
+    const jump: [string, string, number?][] = [...(story ? [['h-account', t('rec.account')] as [string, string]] : []), ...(govs.length ? [['h-govs', t('reach.govs.short'), govs.length] as [string, string, number]] : []),
+      ['h-along', t('reach.along.short')], ...secs.here];
+    const along = h`<section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('reach.along')}</h2><ol class="tally">${through}</ol></section>`;
     const body = h`<article class="rec rec-reach">${crumbs([['/places/', 'Places']])}
-<header class="rec-head"><p class="kicker">Reach ${r.order} of ${reaches.length} of the River</p><h1>${r.label}</h1><p class="lede">${r.note}</p></header>
-${govs.length ? h`<section class="group">${countHead(2, t('visit.govs'), govs.length)}${governorateCards(store, govs)}</section>` : ''}
-<section class="along" aria-labelledby="h-along"><h2 id="h-along">This reach through time</h2><ol class="tally">${through}</ol></section>
+<header class="open${pic ? (pic.tall ? ' open-tall' : ' open-wide') : ''}"><div class="open-words"><p class="kicker">Reach ${r.order} of ${reaches.length} of the River</p><h1>${r.label}</h1><p class="lede">${r.note}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
+<nav class="open-jump" aria-label="${t('chapter.jump')}"><ul>${jump.map(([id, label, n]) => h`<li><a href="#${id}">${label}</a>${n === undefined ? '' : h` <span class="count">${num(n)}</span>`}</li>`)}</ul></nav></header>
+${story ? h`<div class="rec-cols"><div class="rec-story">${story}</div><div class="rec-side">${along}</div></div>` : ''}
+${govs.length ? h`<section class="group">${countHead(2, t('visit.govs'), govs.length, 'h-govs')}${governorateCards(store, govs)}</section>` : ''}
+${story ? '' : along}
 ${secs.html}
 <nav class="compass" aria-label="Four directions"><ul>${up ? h`<li class="go-u"><a data-go="u" href="/${up.id}/"><span class="dir">Upstream</span> <span class="to">${up.label}</span></a></li>` : ''}${
       down ? h`<li class="go-d"><a data-go="d" href="/${down.id}/"><span class="dir">Downstream</span> <span class="to">${down.label}</span></a></li>` : ''}</ul></nav>
-</article>`;
-    out.page(`/${r.id}/`, page(store, { url: `/${r.id}/`, title: r.label, desc: r.note, reach: r.id, hall: 'places', layout: 'p-record' }, body));
+${sourcesList(store, notes)}</article>`;
+    out.page(`/${r.id}/`, page(store, { url: `/${r.id}/`, title: r.label, desc: r.note, reach: r.id, hall: 'places', layout: 'p-record', head: TIME_CSS }, body));
     pages++;
   });
 

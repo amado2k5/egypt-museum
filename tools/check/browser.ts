@@ -162,7 +162,11 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
     if (filled) await page.waitForSelector(filled, { state: 'attached', timeout: 60_000 }).catch(() => add('script', `the script of the page did not finish in 60 s (no ${filled})`));
   }
   // A show fits its text 200 ms after a change of size (site/scripts/show.js); a measure before that sees the old text.
-  const settled = async () => { if (js && url.endsWith('/show/')) await page.waitForTimeout(400); };
+  const settled = async () => {
+    if (!js || !url.endsWith('/show/')) return;
+    await page.waitForTimeout(400);
+    await page.waitForSelector('[data-fitting]', { state: 'detached', timeout: 30_000 }).catch(() => add('script', 'the slides of the show did not come to rest in 30 s'));
+  };
   // Without JavaScript four sizes are enough: the layout is the same, less the two switches.
   const sizes = js ? SIZES : SIZES.filter(([, w]) => w === 320 || w === 740 || w === 768 || w === 1920);
   for (const [label, w, hgt] of sizes) {
@@ -190,6 +194,8 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
     await page.waitForTimeout(150);
     for (const [w, hgt] of [[390, 844], [1440, 900]]) {
       await page.setViewportSize({ width: w, height: hgt });
+      // axe loses its place when a slide is divided while it reads.
+      await settled();
       const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       for (const v of result.violations) {
         add(`axe, ${scheme}, ${w}×${hgt}`, `${v.id}: ${v.help} (${v.nodes.length} element${v.nodes.length > 1 ? 's' : ''}; first: ${v.nodes[0]?.target.join(' ')})`);
@@ -205,7 +211,8 @@ async function lookAtShow(page: Page, url: string): Promise<void> {
   await page.evaluate("for (const i of document.querySelectorAll('img')) i.loading = 'eager'");
   for (const [w, hgt] of [[1920, 1080], [1280, 720], [1366, 768], [1024, 768]]) {
     await page.setViewportSize({ width: w!, height: hgt! });
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(400);
+    await page.waitForSelector('[data-fitting]', { state: 'detached', timeout: 30_000 }).catch(() => findings.push({ page: url, where: `${w}×${hgt}, the show`, message: 'the slides did not come to rest in 30 s' }));
     const bad = await page.evaluate(`[...document.querySelectorAll('[data-slide]:not(.slide-end)')].flatMap((s, i) => {
       const small = [...s.querySelectorAll('h1, h2, h3, h4, p, li, figcaption')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 12).length;
       return [...(s.scrollHeight > innerHeight + 2 ? ['slide ' + (i + 1) + ' is ' + (s.scrollHeight - innerHeight) + ' pixels taller than the screen'] : []), ...(small ? ['slide ' + (i + 1) + ' has type under 12 pixels'] : [])];
