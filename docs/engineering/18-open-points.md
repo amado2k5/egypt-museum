@@ -138,6 +138,8 @@ the audio descriptions and captions of the films. The method page says so.
 - `schema/commons-us-grounds.json`: Egyptian photographs that Commons holds by the law of Egypt alone. The word on the United States is our
   reading of that law (D306). A person who knows the law should read the list once.
 - Pictures of new buildings that came with the image statements of Wikidata (D309).
+- Set 36 (D339): the staircase of the Grand Egyptian Museum with the statues of kings, the Suez Canal Bridge and the railway bridge of
+  El Ferdan are works of our time in part or whole. The museum shows them as things in use. A person who knows the law should look.
 - The picture of Philo of Alexandria is an engraving of 1584, taken from a book of 1952. Commons says public domain; the retouching of 1952 is the doubt.
 - al-Mansur, al-Muqtadir, al-Musta'sim, Harun al-Rashid and Hasan-i Sabbah still show a picture that a painter made up centuries later. The
   page of al-Shafi'i lost its own for that reason (D301) and shows the cemetery that bears his name.
