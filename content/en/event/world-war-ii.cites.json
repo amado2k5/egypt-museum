@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/awm-el-alamein-battles","loc":"","hash":"7eae9c99d1a07685","status":"unverifiable-by-index"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"483cd497fd0bda2e","status":"verified","missing":["Allies"],"hint":["principal Allied base","technically neutral"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"be1f533419e83261","status":"verified","terms":["British","1936"],"hint":["1936 treaty"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"5d003a4170e523b2","status":"verified","terms":["German","Britain"],"hint":["European conflict","enemy"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"620fd266613db6d2","status":"verified","terms":["1942","British"],"hint":["ordered the king"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/nam-second-battle-of-el-alamein","loc":"","hash":"63f06fce77b18813","status":"unverifiable-by-index"}
+]}

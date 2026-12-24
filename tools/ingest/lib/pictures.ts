@@ -14,7 +14,12 @@ import { prophetWords } from './flags.ts';
 import { ROOT } from './paths.ts';
 
 /** The classes whose records get pictures from the linker. */
-export const LINK_CLASSES = ['event', 'monument', 'person', 'place', 'state', 'work'];
+export const LINK_CLASSES = ['event', 'monument', 'object', 'person', 'place', 'state', 'work'];
+/**
+ * An object gets a picture here only by hand (`add`), when its museum gave none: the Narmer Palette, the bust of Nefertiti. The picture
+ * of a thing may lead the page of the thing and one other page, for example the page of the king that it shows.
+ */
+export const HAND_ONLY = 'object';
 /** At most this many pictures for one record: the lead picture and eleven more. */
 export const MAX_PICTURES = 12;
 /** The folder of the link files, from the root of the repository. */
@@ -352,7 +357,9 @@ type Found = { t: Target; rows: Row[]; byHand: boolean; most: number; says?: boo
  * it is the less important page. Only views take part; a record that is still without one may lead with a map that is free. Human
  * remains never lead. The result stands in the order of the ids and does not depend on the order of the input.
  */
-function oneLeadEach(found: Found[], bump: (k: string) => void, left: { id: string; why: string }[]): Found[] {
+function oneLeadEach(all: Found[], bump: (k: string) => void, left: { id: string; why: string }[]): Found[] {
+  const things = all.filter((f) => f.t.cls === HAND_ONLY);
+  const found = all.filter((f) => f.t.cls !== HAND_ONLY);
   const order = (f: Found) => [f.byHand ? 0 : 1, f.t.imp ?? 3, f.rows.length, RULES.indexOf(f.rows[0].by)];
   const queue = found.map((f) => ({ f, o: order(f) })).sort((a, b) => {
     for (let i = 0; i < a.o.length; i++) if (a.o[i] !== b.o[i]) return a.o[i] - b.o[i];
@@ -387,7 +394,7 @@ function oneLeadEach(found: Found[], bump: (k: string) => void, left: { id: stri
     const map = lead.has(f) ? undefined : f.rows.find((x) => !isRemains(x.p) && !holder.has(x.p.id));
     if (map) take(f, map);
   }
-  const out: Found[] = [];
+  const out: Found[] = [...things];
   for (const f of queue) {
     const row = lead.get(f);
     if (!row) {
@@ -619,8 +626,9 @@ export function linkProblems(
     if (l.img.length > MAX_PICTURES) bad(`has ${l.img.length} pictures; the limit is ${MAX_PICTURES}`);
     if (new Set(l.img).size !== l.img.length) bad('names a picture twice');
     if (l.by.length !== l.img.length || l.by.some((b) => !RULES.includes(b))) bad('the rules in "by" do not fit the pictures');
-    if (leads.has(l.img[0])) bad(`the lead picture ${l.img[0]} also leads the page of ${leads.get(l.img[0])}`);
-    leads.set(l.img[0], l.id);
+    if (cls === HAND_ONLY && l.by.some((b) => b !== 'hand')) bad('an object gets a picture from the linker only by hand');
+    if (cls !== HAND_ONLY && leads.has(l.img[0])) bad(`the lead picture ${l.img[0]} also leads the page of ${leads.get(l.img[0])}`);
+    if (cls !== HAND_ONLY) leads.set(l.img[0], l.id);
     l.img.forEach((m, i) => { if (l.by[i] === 'hand' && !hand.has(`${l.id} ${m}`)) bad(`${m} is given by hand and does not stand under "add" (${REFUSED_FILE})`); });
     const away = notCat.get(l.id);
     if (away && l.img.some((m, i) => l.by[i] === 'category' && !away.but.includes(m))) bad(`the category "${away.cat}" was refused after a look (${REFUSED_FILE})`);

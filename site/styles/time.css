@@ -15,6 +15,7 @@
 .open-jump { margin-top: var(--s-5); }
 .open-jump ul { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); margin: 0; padding: 0; list-style: none; font: 600 var(--t--1)/1.4 var(--sans); }
 .open-jump a { display: inline-block; padding: .3rem 0; }
+.rec-reach .rec-main { margin-top: var(--s-6); }
 .rec-period .rec-side .along h2 { margin-top: var(--s-6); }
 .rec-period .rec-side h2 { font-size: var(--t-2); }
 .rec-period .rec-side .facts > div { display: block; }

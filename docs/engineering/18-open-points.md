@@ -122,4 +122,6 @@ the audio descriptions and captions of the films. The method page says so.
   reading of that law (D306). A person who knows the law should read the list once.
 - Pictures of new buildings that came with the image statements of Wikidata (D309).
 - al-Mansur, al-Muqtadir, al-Musta'sim, Harun al-Rashid and Hasan-i Sabbah still show a picture that a painter made up centuries later. The
-  page of al-Shafi'i lost its own for that reason (D301).
+  page of al-Shafi'i lost its own for that reason (D301) and shows the cemetery that bears his name.
+- 22 pages still open with a map or a plan (Damanhur, Gaza, Tahta, Wadi el-Natrun and others): the museum holds no photograph of them. The
+  Narmer Palette is shown by a photograph of a copy, the Serapeum of Saqqara, Kom el-Shoqafa and the White and the Red Monastery by none.

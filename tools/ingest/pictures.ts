@@ -5,7 +5,7 @@
 //   node tools/ingest/pictures.ts --dry    # prints the counts and writes nothing
 //
 // The rules are in `tools/ingest/lib/pictures.ts`. This file reads: the media records of Commons; the records of
-// the six classes with their image statement (`x.p18`) and Commons category (`x.commonscat`); and, for a record
+// the classes with their image statement (`x.p18`) and Commons category (`x.commonscat`); and, for a record
 // that names a Wikidata entity and carries neither (the records of islam.museum), the statements P18 and P373 of
 // that entity in the compact work file of the Wikidata ingest.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

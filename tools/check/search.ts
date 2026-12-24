@@ -9,7 +9,7 @@ import { nameGroups, namesOf, pictureEntry } from '../../site/lib/search.ts';
 import { museumNumber } from '../../site/templates/parts.ts';
 import { load as loadStore, type R } from '../../site/lib/store.ts';
 import { loadStories, storyRecord } from '../../site/lib/story.ts';
-import { cut, ID_LISTS, idUrl, lookup, MIN, norm, type Index, type IndexFile } from '../../site/scripts/search-keys.js';
+import { answer, cut, ID_LISTS, idUrl, lookup, MIN, norm, type GuideFile, type Index, type IndexFile } from '../../site/scripts/search-keys.js';
 import { passageUrl, textLookup, wordsOf, type Passage, type PassageFile, type TextIndex, type WordFile } from '../../site/scripts/search-text.js';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
@@ -83,6 +83,18 @@ export function typedForms(number: string): string[] {
   return [...new Set([zeros, letters])].filter((f) => f !== number);
 }
 
+/**
+ * What visitors type, and the page that must come first. These queries once found nothing, or a namesake: an Arabic title
+ * before a name, and famous names that a village or another person has too.
+ */
+const TYPED: [query: string, first: string][] = [
+  ['الملكة حتشبسوت', '/person/hatshepsut/'], ['Queen Hatshepsut', '/person/hatshepsut/'], ['الملك فاروق', '/person/farouk-of-egypt/'],
+  ['King Farouk', '/person/farouk-of-egypt/'], ['الرئيس السادات', '/person/anwar-sadat/'], ['President Nasser', '/person/gamal-abdel-nasser/'],
+  ['سيدنا الحسين', '/monument/masjid-al-husayn-cairo/'], ['جامع الحسين', '/monument/masjid-al-husayn-cairo/'],
+  ['الدكتور طه حسين', '/person/taha-hussein/'], ['الشيخ محمد عبده', '/person/muhammad-abduh/'], ['Cleopatra', '/person/cleopatra/'],
+  ['Tutankhamun', '/person/tutankhamun/'], ['القاهرة', '/place/cairo/'],
+];
+
 export async function searchProblems(): Promise<Problem[]> {
   const indexFile = join(DIST, 'search', 'index.json');
   if (!existsSync(indexFile)) return [{ file: 'dist/search/index.json', message: 'the site is not built: run `npm run build` first' }];
@@ -134,7 +146,7 @@ export async function searchProblems(): Promise<Problem[]> {
         // The name leads to the list of the group, and the list holds this object.
         let found = asked.get(name);
         if (!found) {
-          const res = await lookup(name, index, load, { loose: false });
+          const res = await lookup(name, index, load, { loose: false, titles: false });
           found = { short: Boolean(res.short), at: new Map(res.hits.map((h, n) => [h.url, n])) };
           asked.set(name, found);
         }
@@ -148,7 +160,7 @@ export async function searchProblems(): Promise<Problem[]> {
       // Many villages share a name: one lookup answers for all of them.
       let found = asked.get(name);
       if (!found) {
-        const res = await lookup(name, index, load, { loose: false });
+        const res = await lookup(name, index, load, { loose: false, titles: false });
         found = { short: Boolean(res.short), at: new Map(res.hits.map((h, n) => [h.url, n])) };
         asked.set(name, found);
       }
@@ -162,7 +174,7 @@ export async function searchProblems(): Promise<Problem[]> {
       else if (at >= WITHIN) problems.push({ file, ...(line ? { line } : {}), message: `${r.id} is result ${at + 1} for its own name "${name}"` });
       if (name !== number) continue;
       for (const form of typedForms(name)) {
-        const res = await lookup(form, index, load, { loose: false });
+        const res = await lookup(form, index, load, { loose: false, titles: false });
         if (res.short) continue;
         const n = res.hits.findIndex((h) => h.url === url);
         if (n < 0 || n >= WITHIN) problems.push({ file, ...(line ? { line } : {}), message: `${r.id} is ${n < 0 ? 'not found' : `result ${n + 1}`} for "${form}", a short way to write its number "${name}"` });
@@ -185,6 +197,13 @@ export async function searchProblems(): Promise<Problem[]> {
   for (const s of loadStories()) await ask({ ...storyRecord(s, () => true), cls: 'story' } as unknown as R, 'story', s.file);
   // The early pictures have pages of their own in the Collection hall: each is found by its titles and by what it shows.
   for (const p of gallery(store).byId.values()) await ask(pictureEntry(p), 'media', 'data/media');
+  // The whole answer of the page: the famous names and the titles before a name.
+  const guideFile = load('search/guides.json') as unknown as GuideFile | null;
+  if (!guideFile) problems.push({ file: 'dist/search/guides.json', message: 'the file of the guides is not built' });
+  for (const [query, first] of [...TYPED, ...Object.entries(guideFile?.f ?? {}).map(([q, rows]) => [q, rows[0][0]] as [string, string])]) {
+    const res = await answer(query, index, load, guideFile);
+    if (res.hits[0]?.url !== first) problems.push({ file: 'schema/search-guides.json', message: `"${query}" gives ${res.hits[0]?.url ?? 'nothing'} first, and not ${first}` });
+  }
   if (records !== index.records || names !== index.names) {
     problems.push({ file: 'dist/search/index.json', message: `the index was built from ${index.records} records and ${index.names} names; the data has ${records} and ${names}: build again` });
   }

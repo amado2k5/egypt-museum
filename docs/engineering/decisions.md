@@ -1313,7 +1313,6 @@ historical art, so a portrait that Wikidata offers for such a person (a miniatur
 a figure, the mosque that bears the name) must never become "the picture of" the person; and a list that a
 person can read and correct is better than a rule hidden in code.
 
-
 **D143 · Every picture of Wikimedia Commons is looked at before the museum shows it, and the look is
 written down.** `schema/media-review/commons.json` says which sets were looked at and holds what the look found:
 flags that the words did not give, flags that the words gave wrongly, and pictures to leave out. The Commons
@@ -1540,7 +1539,6 @@ and a guess would be a fact without a source.
 list, and more than 300 are cut by the letter of the next word; the letter of the next word leads there too. Why: 4,941 names begin
 with "عزبة", and a reader who knows the hamlet by its second word had to open up to 55 pages. "أبو" and "بني" are parts of a name and
 stay under their letter.
-
 
 ## The history of the villages (Set 7, second part)
 
@@ -1982,3 +1980,53 @@ document, and that document says that the Brotherhood in general is not blocked.
 "Keep the rule as it stands; no new ruling". To extend the block would be a new ruling, so the agent does not make it. Until the answer:
 no link to the movement's own media, one page and not two, no membership of a living person (D273). The question stands in
 `18-open-points.md` and is put to the founder before the first deploy.
+
+**D322 · A title before a name is dropped when nothing has the name with it.** "الملك فاروق", "الرئيس السادات" and "President Sadat"
+found nothing, because the records have the bare name. The search asks again without the first word and says so on the page.
+Why: Egyptians write a title before a name. Set aside: titles as stop words of the index. "King Mariout" is a town, and "السيدة زينب" a quarter; their title is part of the name.
+Cost: The list of titles is written by hand (`TITLES`, `KINDS`). The check of the index asks without this help, so that it cannot hide a gap.
+Code: `untitled`, `lookup` in `site/scripts/search-keys.js`; `tests/search.test.ts`.
+
+**D323 · Famous names have a short table by hand, and the guides know Arabic.** 15 rows say which records come first for "صلاح الدين",
+"mary" or "christmas"; 600 Arabic words lead to the 112 guides, and every exhibit and hall can be asked for in Arabic.
+Why: No rule of points can know that "الحسين" is the mosque in Cairo and not Umar Makram, whose full name holds the word. A table is honest: it can be read, and the build stops when a record is gone.
+Cost: 71 KB for the file of the guides, once for each visit of the search page. New exhibits need a guide with Arabic words, or a test fails.
+Code: `schema/search-guides.json` (`ar`, `lead`, `first`), `site/lib/guides.ts`, `answer` in `search-keys.js`; `tests/guides.test.ts`, `TYPED` in `tools/check/search.ts`.
+
+**D324 · A crossing with no record is a name with a 0, and no link.** 83 of the 330 pages of one reach in one chapter are empty. The
+tallies no longer lead there, a line says what the number counts, and the empty page leads to the two accounts.
+Why: The page of the Eastern Desert in the Old Kingdom said that the museum has nothing, while the account of the reach tells of a king of that time in Wadi Hammamat. The records there have no date.
+Cost: The pages stay, because the four directions pass through them.
+Code: `crossingLine` in `site/templates/axes.ts`; `along.note` and `crossing.*` in `site/strings/en.json`; `tests/start.test.ts`.
+
+**D325 · The exhibit stands at the head of the page of its subject.** 35 records are the subject of an exhibit, or of one part of it. The
+card of the exhibit, with its picture, comes before everything else on the page of the record.
+Why: "Islam in Egypt", "Christianity in Egypt" and "History of the Jews in Egypt" were a name and one line, with the exhibit behind a small link far down. Set aside: a rule from the links of the exhibits, because an exhibit names up to 99 records and has one subject.
+Cost: A new exhibit needs a row by hand. Beside the name of a prophet the card has no picture.
+Code: `site/config/exhibits.json`, `site/templates/exhibit.ts`; `tests/start.test.ts`.
+
+**D326 · The hall of writing begins with six chosen by hand.** Sinuhe, the Book of the Dead, the last hieroglyphs, al-Maqrizi, Naguib
+Mahfouz and Nawal El Saadawi, each with a line that repeats its own account.
+Why: After four boxes the hall went on with names of languages and single signs. Set aside: the first by rank, which are texts of the pharaohs and a book of French engravings.
+Cost: No Coptic writer is among the six: the accounts of Shenute and Athanasius do not speak of their writings yet.
+Code: `site/config/writing.json`, `firstWritings` in `site/templates/start.ts`.
+
+**D327 · A line that says only "Building in Egypt" is not shown in a list.** The list names the kind already. The home page has a line by
+hand for the house of al-Suhaymi (`age_lines` in `site/config/site.json`).
+Code: `saysNothing` and `lines` in `site/templates/parts.ts`.
+
+## Captions and old pictures (added with Set 09, second part)
+
+**D328 · A caption is made plain by a rule, and by hand where the rule finds nothing.** A reviewer read "121012-N-WO496-004 SUEZ CANAL"
+and "... at Luxor - panoramio" under pictures. A rule takes the marks of collections and cameras away from the names of files on Wikimedia
+Commons (`tools/ingest/lib/plain-caption.ts`); it changed 2,328 captions. 218 more were written by hand, from the words of the file page
+and after a look where the page says little. The name of the file stays on the record as its source.
+Cost: a rule can cut a word that a person would keep. The name of the source stands on the page of the picture.
+
+**D329 · An object may borrow a picture that the museum holds, by hand only.** The Narmer Palette, the bust of Nefertiti, the mask of
+Tutankhamun and six more objects of Wikidata had no picture, although the museum held one for the page of a king. The linker gives them
+one from the list `add`. For the palette it is a photograph of a copy in Toronto, and the caption says so.
+
+**D330 · A thing that a person left stands for a person without a portrait.** Shoshenq I has a ring with his name, Senusret II a jewel,
+Tawfiq his tomb, Tuman Bay the gate where he was hanged, al-Shafi'i the cemetery that bears his name. The caption says what the picture
+shows, so nobody takes it for a face. When the chosen picture of `schema/pictures-waiting.json` comes, it goes first.

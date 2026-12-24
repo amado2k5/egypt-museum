@@ -352,8 +352,8 @@ test('a person can choose the picture that leads a page, among the pictures that
 
 test('the list of chosen lead pictures is well formed', () => {
   assert.ok(readLeads().length > 0);
-  assert.deepEqual(leadProblems({ lead: [{ id: 'object/met-1', img: 'media/commons-1', why: 'x' }, { id: 'place/cairo', img: 'commons-1', why: '' }, { id: 'place/cairo', img: 'media/commons-2', why: 'x' }] }), [
-    '"object/met-1" is not a record that gets pictures from the linker', 'place/cairo: "commons-1" is not a media record',
+  assert.deepEqual(leadProblems({ lead: [{ id: 'deity/isis', img: 'media/commons-1', why: 'x' }, { id: 'place/cairo', img: 'commons-1', why: '' }, { id: 'place/cairo', img: 'media/commons-2', why: 'x' }] }), [
+    '"deity/isis" is not a record that gets pictures from the linker', 'place/cairo: "commons-1" is not a media record',
     'place/cairo: the lead picture commons-1 has no reason', 'place/cairo: has two lead pictures']);
   assert.deepEqual(leadProblems({}), ['"lead" is not a list']);
 });
@@ -441,8 +441,8 @@ test('a person can give a record a picture that no rule gives, from any source, 
 
 test('the lists of given pictures and of records without a free picture are well formed', () => {
   assert.deepEqual(addedProblems({}), ['"add" is not a list']);
-  assert.deepEqual(addedProblems({ add: [{ id: 'object/a', img: 'media/a', why: 'x' }, { id: 'person/a', img: 'a', why: ' ' }, { id: 'person/b', img: 'media/b', why: 'x' }, { id: 'person/b', img: 'media/b', why: 'x' }], not: [{ id: 'person/b', img: 'media/b', why: 'x' }] }), [
-    '"object/a" is not a record that gets pictures from the linker', 'person/a: "a" is not a media record', 'person/a: the picture a has no reason',
+  assert.deepEqual(addedProblems({ add: [{ id: 'deity/a', img: 'media/a', why: 'x' }, { id: 'person/a', img: 'a', why: ' ' }, { id: 'person/b', img: 'media/b', why: 'x' }, { id: 'person/b', img: 'media/b', why: 'x' }], not: [{ id: 'person/b', img: 'media/b', why: 'x' }] }), [
+    '"deity/a" is not a record that gets pictures from the linker', 'person/a: "a" is not a media record', 'person/a: the picture a has no reason',
     'person/b: media/b is given and refused', 'person/b: media/b is given twice', 'person/b: media/b is given and refused']);
   assert.deepEqual(withoutProblems({}), ['"none" is not a list']);
   assert.deepEqual(withoutProblems({ none: [{ id: 'person/a', why: '' }, { id: 'person/a', why: 'x' }] }), ['person/a: the entry does not say why there is no picture', 'person/a: stands twice under "none"']);
@@ -470,7 +470,7 @@ test('the list of the pictures that wait for the harvest is in order', () => {
   assert.equal(say({ ...good, why: ' ' }).length, 1);
   assert.equal(say({ ...good, title: 'A.jpg' }).length, 1);
   assert.equal(say({ ...good, caption: 'A in 1920' }).length, 1, 'a caption without the language of the title');
-  assert.equal(say({ ...good, id: 'object/a' }).length, 1);
+  assert.equal(say({ ...good, id: 'deity/a' }).length, 1);
   assert.equal(waitingProblems({ chosen: [good, good], look: [] }).length, 1);
   assert.equal(waitingProblems({ chosen: [], look: [{ id: 'place/a', titles: [] }] }).length, 1);
   assert.equal(waitingProblems({}).length, 1);

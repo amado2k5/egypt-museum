@@ -1,8 +1,8 @@
 {"id":"monument/abgig-obelisk","img":["media/description-1268166"],"by":["plate"]}
 {"id":"monument/ablaq-palace-cairo","img":["media/commons-83913312"],"by":["category"]}
-{"id":"monument/abu-mena","img":["media/description-1534492"],"by":["plate"]}
+{"id":"monument/abu-mena","img":["media/later-met-442902"],"by":["hand"]}
 {"id":"monument/abu-simbel","img":["media/commons-91570307","media/commons-22529572"],"by":["p18","category"]}
-{"id":"monument/abydos","img":["media/commons-8161010"],"by":["category"]}
+{"id":"monument/abydos","img":["media/wellcome-uyqhx9wu","media/commons-85407052","media/commons-8161010"],"by":["hand","hand","category"]}
 {"id":"monument/ahmad-al-badawi-mosque","img":["media/commons-14960521"],"by":["hand"]}
 {"id":"monument/ahmad-katkhuda-mosque","img":["media/commons-148096111","media/commons-194427566"],"by":["p18","category"]}
 {"id":"monument/al-amri-mosque","img":["media/commons-32907796"],"by":["category"]}
@@ -39,7 +39,7 @@
 {"id":"monument/aqsunqur-mosque-cairo","img":["media/commons-108077401","media/commons-193005382","media/commons-193008576","media/commons-193008578","media/commons-193008579","media/commons-193008571","media/commons-193008573","media/commons-193273449","media/commons-193273450","media/commons-193273453","media/commons-193234344","media/commons-193234345"],"by":["p18","category","category","category","category","category","category","category","category","category","category","category"]}
 {"id":"monument/aswan-dam","img":["media/commons-22529425"],"by":["hand"]}
 {"id":"monument/aswan-low-dam","img":["media/commons-7058358"],"by":["hand"]}
-{"id":"monument/athribis","img":["media/description-1268195"],"by":["plate"]}
+{"id":"monument/athribis","img":["media/commons-1651279"],"by":["hand"]}
 {"id":"monument/attaba-square","img":["media/commons-11481117"],"by":["category"]}
 {"id":"monument/attarine-mosque-alexandria","img":["media/description-1268207"],"by":["plate"]}
 {"id":"monument/azbakeya-garden","img":["media/commons-20167081","media/commons-68075282","media/commons-68075235","media/commons-84881202","media/commons-35010011","media/commons-35010012","media/commons-3255064","media/commons-15396001","media/commons-11512315","media/commons-137085276","media/commons-11513235","media/commons-11510943"],"by":["p18","category","category","category","category","category","category","category","category","category","category","category"]}
@@ -55,6 +55,7 @@
 {"id":"monument/birket-habu","img":["media/description-1267931"],"by":["plate"]}
 {"id":"monument/bubastis","img":["media/commons-30088031"],"by":["hand"]}
 {"id":"monument/cairo-international-airport","img":["media/commons-6575751"],"by":["p18"]}
+{"id":"monument/cairo-tower","img":["media/commons-116753382"],"by":["hand"]}
 {"id":"monument/cairo-university-square","img":["media/commons-4729096"],"by":["p18"]}
 {"id":"monument/central-bark-shrine-in-karnak","img":["media/commons-67458009"],"by":["category"]}
 {"id":"monument/church-of-st-george","img":["media/commons-11481772"],"by":["category"]}
@@ -82,6 +83,7 @@
 {"id":"monument/giza-pyramid-complex","img":["media/commons-132559802","media/commons-2258048","media/commons-163329065","media/commons-163544514"],"by":["hand","category","category","category"]}
 {"id":"monument/great-hypostyle-hall","img":["media/description-1268041"],"by":["plate"]}
 {"id":"monument/great-pyramid-of-giza","img":["media/commons-138278511"],"by":["p18"]}
+{"id":"monument/hanging-church","img":["media/commons-11510800"],"by":["hand"]}
 {"id":"monument/heliopolis-temple-cairo","img":["media/commons-822907","media/commons-2325507","media/commons-15859869"],"by":["category","category","category"]}
 {"id":"monument/hurghada-international-airport","img":["media/commons-1513427"],"by":["p18"]}
 {"id":"monument/jawhar-al-lala-mosque","img":["media/commons-194455629"],"by":["p18"]}
@@ -145,6 +147,7 @@
 {"id":"monument/necropolis-of-asyut","img":["media/description-1268138"],"by":["plate"]}
 {"id":"monument/nilometer-of-rawda","img":["media/commons-4302688","media/commons-139669343","media/commons-85765938","media/commons-88929329","media/commons-88929330","media/commons-88929335","media/commons-62785017","media/commons-95647897","media/commons-190757541","media/commons-190759121","media/commons-190759122","media/commons-190759123"],"by":["p18","category","category","category","category","category","category","category","category","category","category","category"]}
 {"id":"monument/northern-cemetery","img":["media/commons-11179500","media/commons-63446343","media/commons-63446345","media/commons-63481383","media/commons-86380186","media/commons-86380308","media/commons-63390742","media/commons-63390743","media/commons-63390744","media/commons-63431891","media/commons-63431892","media/commons-63431893"],"by":["category","category","category","category","category","category","category","category","category","category","category","category"]}
+{"id":"monument/northern-mazghuna-pyramid","img":["media/commons-2201964"],"by":["category"]}
 {"id":"monument/obelisk-of-hatshepsut","img":["media/commons-85528644"],"by":["category"]}
 {"id":"monument/obelisk-of-senusret-i","img":["media/commons-156145412","media/commons-156145419","media/commons-66477741","media/commons-156145435","media/commons-156145407","media/commons-156145429","media/commons-67158671","media/commons-84795720","media/commons-156117458","media/commons-110779843","media/commons-156145427"],"by":["category","category","category","category","category","category","category","category","category","category","category"]}
 {"id":"monument/omar-makram-mosque","img":["media/commons-103196982"],"by":["category"]}
@@ -219,7 +222,7 @@
 {"id":"monument/tt161","img":["media/commons-75306508"],"by":["category"]}
 {"id":"monument/tt223","img":["media/commons-75306389"],"by":["category"]}
 {"id":"monument/tt27","img":["media/commons-75306341","media/commons-60733442","media/commons-202698674"],"by":["category","category","category"]}
-{"id":"monument/tt33","img":["media/commons-75306301"],"by":["category"]}
+{"id":"monument/tt33","img":["media/met-550756","media/commons-75306301"],"by":["hand","category"]}
 {"id":"monument/tt40","img":["media/commons-181840986","media/commons-75306479"],"by":["category","category"]}
 {"id":"monument/tt50","img":["media/commons-75306324","media/commons-75306325","media/commons-75306327"],"by":["category","category","category"]}
 {"id":"monument/tt57","img":["media/commons-75306406","media/commons-75306405","media/commons-75306408","media/commons-75306410","media/commons-75306401","media/commons-75306423","media/commons-75306407"],"by":["category","category","category","category","category","category","category"]}
@@ -236,5 +239,5 @@
 {"id":"monument/wakala-of-al-ghuri","img":["media/commons-65212115"],"by":["hand"]}
 {"id":"monument/wikala-of-nafisa-al-bayda","img":["media/commons-63566460","media/commons-47129846"],"by":["category","category"]}
 {"id":"monument/wikalet-al-ghuri","img":["media/commons-65212116","media/commons-65212115"],"by":["category","category"]}
-{"id":"monument/wv22","img":["media/description-1268009"],"by":["plate"]}
+{"id":"monument/wv22","img":["media/met-544492"],"by":["hand"]}
 {"id":"monument/zawiya-and-khanqah-of-aydakin-al-bunduqdari","img":["media/commons-189490298","media/commons-188598662","media/commons-188598664","media/commons-188598669","media/commons-189506271","media/commons-189506272","media/commons-189506273","media/commons-189490299","media/commons-189490301","media/commons-189490310","media/commons-188687229","media/commons-188687241"],"by":["p18","category","category","category","category","category","category","category","category","category","category","category"]}

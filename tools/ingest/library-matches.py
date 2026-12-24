@@ -142,11 +142,17 @@ KIND_WORDS = {'markaz', 'qism', 'governorate', 'district', 'city', 'province', '
 MONTHS = {'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november',
           'december', 'ramadan', 'يناير', 'فبراير', 'مارس', 'ابريل', 'مايو', 'يونيو', 'يوليو', 'اغسطس', 'سبتمبر',
           'اكتوبر', 'نوفمبر', 'ديسمبر', 'رمضان'}
+# The Arabic name of Beheira is "the lake": near a name on a page it proves nothing.
+LAKE = {'بحيرة', 'بحيره'}
 # The kinds of places of which few books speak: such a name alone is no proof.
 SMALL = {'village', 'hamlet', 'settlement', 'former-settlement', 'quarter', 'district'}
 # The first words of the names of people, families and tribes.
 KIN = {'abu', 'abou', 'aboo', 'bani', 'beni', 'banu', 'umm', 'om', 'ibn', 'awlad', 'aulad', 'sidi', 'sheikh',
        'ابو', 'بنى', 'بني', 'ام', 'اولاد', 'سيدى', 'سيدي', 'الشيخ'}
+# Half of the pashas and beys share their first name: "Tusun Pasha" is a son of Muhammad Ali and a son of Said.
+TITLES = {'باشا', 'بك', 'بيك', 'افندى', 'افندي', 'هانم'}
+# What makes a ruler's name of two words his own: "al-Mustansir bi-llah", "Mustafa the Third".
+RULER = {'بالله', 'لله', 'الله', 'الاول', 'الثانى', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'}
 NUMBERED = re.compile(r'(grab|grave|tomb|tombe|temple|pyramid|chapel|house) (no )?\d+')
 ARTICLES = {'al', 'el', 'the', 'at', 'as', 'ash', 'ad', 'ar', 'az', 'an'}
 
@@ -159,6 +165,36 @@ def bare(key: str) -> str:
     if len(words) == 1 and words[0].startswith('ال') and len(words[0]) > 4:
         words = [words[0][2:]]
     return ' '.join(words)
+
+
+def arabic(key: str) -> bool:
+    return '\u0600' <= key[0] <= '\u06ff'
+
+
+def a_word(cls: str, rec: dict, key: str) -> bool:
+    """
+    True for an Arabic name that says something else on most pages. Nearly each Arabic name of one word is a word of the
+    language too: al-Hadd is "the border", al-Dakhla "the one inside", al-Qurm (the Crimea) a man in a list of names. Only the best-known records keep
+    such a name, and only one without the article. A person's name of two words belongs to many people (Muhammad
+    Fawzi) unless it is a son's, a ruler's, or that of one of the best-known people without a title.
+    """
+    if not arabic(key):
+        return False
+    words = [w for w in key.split(' ') if w not in ('قرية', 'قريه')]
+    if len(words) <= 1:
+        spellings = set(names_of(rec))
+        return (rec.get('imp') != 1 or rec.get('kind') == 'governorate' or not words or words[0].startswith('ال')
+                or 'ال' + words[0] in spellings)
+    if cls == 'monument' and len(words) == 2 and words[0] in ('جامع', 'مسجد'):      # each town has a Mosque of the River
+        return rec.get('imp') != 1
+    if cls == 'person' and len(words) == 2 and words[0] != 'ابن' and words[1] not in RULER:
+        return rec.get('imp') != 1 or words[1] in TITLES
+    return False
+
+
+def carrier_key(cls: str, key: str) -> str:
+    """The form in which two records of a class are compared: a mosque is called masjid or jami, with one meaning."""
+    return 'جامع ' + key.removeprefix('مسجد ') if cls == 'monument' and key.startswith('مسجد ') else key
 
 
 class Carriers:
@@ -177,7 +213,7 @@ class Carriers:
         for cls, rec in records:
             table = self.of.setdefault(cls, {})
             for key in names_of(rec):
-                table.setdefault(key, set()).add(rec['id'])
+                table.setdefault(carrier_key(cls, key), set()).add(rec['id'])
             if rec.get('imp') == 1:
                 self.known.add(rec['id'])
                 self.label[rec['id']] = ' '.join(tokens(rec.get('label', '')))
@@ -227,13 +263,16 @@ class Carriers:
                 or any(key in self.of.get(c, {}) for c in ('person', 'deity')))
 
     def not_it(self, cls: str, rec: dict, key: str) -> bool:
-        """A second name of a building or a person that says something else on a page of a book."""
+        """A second name of a building, an event or a person that says something else on a page of a book."""
         if cls == 'monument' and (bare(key) in self.common or key in self.common):
             return True
         if key == ' '.join(tokens(rec.get('label', ''))):
             return False
         if cls == 'monument':             # "Grab 1" for a tomb, and "Hurghada" for its airport
-            return bool(NUMBERED.fullmatch(key)) or key in self.of.get('place', {})
+            return (bool(NUMBERED.fullmatch(key)) or key in self.of.get('place', {})
+                    or (rec.get('kind') == 'airport' and not {'airport', 'مطار'} & set(key.split(' '))))
+        if cls == 'event':                # "Kafr el-Dawwar" for the battle there
+            return key in self.of.get('place', {})
         return cls == 'person' and key.startswith('ابو ') and len(key.split(' ')) == 2
 
     def near(self, pid: str, key: str, others: list[str]) -> list[str]:
@@ -245,7 +284,7 @@ class Carriers:
                 continue
             for name in names_of(self.places[h]):
                 name = ' '.join(w for w in name.split(' ') if w not in KIND_WORDS)
-                if not name or name in out or bare(name) in self.common or bare(name) == bare(key) or bare(key) in name or bare(name) in key:
+                if not name or name in out or bare(name) in LAKE or bare(name) in self.common or bare(name) == bare(key) or bare(key) in name or bare(name) in key:
                     continue
                 if len(bare(name).replace(' ', '')) >= 4:
                     out.append(name)
@@ -258,7 +297,7 @@ class Carriers:
             if (self.no_name(key) if cls == 'place' else self.not_it(cls, rec, key)):
                 out.append(key)
                 continue
-            others = sorted(self.of.get(cls, {}).get(key, set()) - {rec['id']})
+            others = sorted(self.of.get(cls, {}).get(carrier_key(cls, key), set()) - {rec['id']})
             if cls == 'place':
                 same = [o for o in others if self.one_place(rec['id'], o)]
                 if any(self.rank(o) < self.rank(rec['id']) for o in same):
@@ -273,9 +312,7 @@ class Carriers:
             elif known:
                 out.append(key)
                 continue
-            # Nearly every Arabic name of one word is a word of the language too: al-Hadd is "the border".
-            if cls == 'place' and ' ' not in key and '\u0600' <= key[0] <= '\u06ff' and (
-                    rec.get('imp') != 1 or rec.get('kind') == 'governorate'):
+            if a_word(cls, rec, key):
                 out.append(key)
                 continue
             # A village of one short name: "Tatay", "Shaba", "Daher" are words of other languages, people and other
@@ -284,7 +321,9 @@ class Carriers:
             parts = key.split(' ')
             word = cls == 'place' and rec.get('imp') != 1 and rec.get('kind') in SMALL and (
                 len(bare(key).split(' ')) == 1 or len(bare(key).replace(' ', '')) < 8
-                or (parts[0] in KIN and len([w for w in parts if w not in ARTICLES]) == 2) or parts[-1] in ('din', 'الدين'))
+                or (parts[0] in KIN and len([w for w in parts if w not in ARTICLES]) == 2) or parts[-1] in ('din', 'الدين')
+                # Zawiyat Salim is a village of Beheira and a chapel in Cairo; Geziret el-Sheikh begins the name of an island.
+                or (arabic(key) and len(parts) == 2))
             if not others and not word:
                 own.append(key)
                 continue
@@ -380,6 +419,54 @@ def named_from(cls: str, rec: dict, rules: dict = RULES) -> int | None:
     if not isinstance(year, int):
         return None
     return year + rules['age_named'] if cls == 'person' and year > 0 else year
+
+
+def of_words(key: str) -> int:
+    """The number of words of a name without its article: one for "al-Mustansir"."""
+    return len(bare(key).split(' '))
+
+
+def sure(carriers: Carriers, cls: str, rec: dict, own: list[str], shared: dict[str, list[str]]):
+    """
+    The names from which a new list may come (--add): of a place or a person, and of two words or more. An Arabic name of a
+    village or a town counts only near its district or governorate, and not when it begins like a man's ("al-Shaykh Abd Allah" is
+    also a street). An Arabic name of a person has three words, or begins with "ibn".
+    """
+    if cls not in ('place', 'person'):
+        return [], {}
+    keep, near = [], {}
+    for key in [*own, *shared]:
+        words = key.split(' ')
+        if of_words(key) < 2:
+            continue
+        if not arabic(key) or (cls == 'place' and rec.get('kind') in ('district', 'governorate')):
+            if key in shared:
+                near[key] = shared[key]
+            else:
+                keep.append(key)
+        elif cls == 'person':
+            if len(words) > 2 or words[0] == 'ابن':
+                keep.append(key)
+        elif words[0] not in KIN and words[-1] != 'الدين':
+            by = shared.get(key) or carriers.near(rec['id'], key, [])
+            if by:
+                near[key] = by
+    return keep, near
+
+
+def lists_there() -> dict[str, str]:
+    """Record id -> the line that an earlier run wrote for it."""
+    out: dict[str, str] = {}
+    for file in sorted(OUT.glob('*-[0-9][0-9].jsonl')):
+        for line in file.read_text(encoding='utf-8').splitlines():
+            if line.strip():
+                out[json.loads(line)['id']] = line
+    return out
+
+
+def linked_books(cls: str, rec: dict) -> set[str]:
+    """The books from which the history of a village comes: its page links the entry on the village itself."""
+    return {s['id'] for s in rec.get('src', []) if s.get('loc')} if cls == 'place' else set()
 
 
 def load_books(rules: dict = RULES) -> dict[str, tuple[str, int, str, bool]]:
@@ -561,11 +648,12 @@ class Library:
 
 def match_record(lib: Library, keys: list[str], works: dict[str, str] | None = None, rules: dict = RULES,
                  since: int | None = None, written: dict[str, int] | None = None,
-                 shared: dict[str, list[str]] | None = None) -> dict:
+                 shared: dict[str, list[str]] | None = None, linked: set[str] = frozenset()) -> dict:
     """
     The hits of one record and what happened to each of its names. `shared` has the names that other places carry too,
     each with the names of its districts: only a page that has one of these near the name counts. With `since`, the first year in which a book
     could name the record, a book whose text is older gives no hit; a book of unknown age gives its hit.
+    `linked` has the books to whose page on this very subject the record leads already: they give no second link.
     """
     pages: dict[int, float] = {}
     used, short, common = [], [], []
@@ -584,6 +672,8 @@ def match_record(lib: Library, keys: list[str], works: dict[str, str] | None = N
         if rows:
             used.append(key)
         for rowid, score in rows:
+            if lib.where(rowid)[0] in linked:
+                continue
             if since is not None and (written or {}).get(lib.where(rowid)[0], since) < since:
                 continue
             if rowid not in pages or score > pages[rowid]:
@@ -628,6 +718,8 @@ def main() -> int:
     ap.add_argument('--classes', default=DEFAULT_CLASSES, help='classes of which every record is in scope')
     ap.add_argument('--explain', metavar='ID', help='show the names and the hits of one record; write nothing')
     ap.add_argument('--limit', type=int, default=0, help='stop after this number of new records (a test run)')
+    ap.add_argument('--add', action='store_true', help='keep every list that is there; add lists for places and people '
+                    'that have none, from names of two words or more')
     ap.add_argument('--fresh', action='store_true', help='do not use the results of earlier runs')
     args = ap.parse_args()
     classes = {c for c in args.classes.split(',') if c}
@@ -651,7 +743,8 @@ def main() -> int:
             if rec['id'] == args.explain:
                 own, shared, out = carriers.keys(cls, rec)
                 print(dump({'id': rec['id'], 'shared': shared, 'left_out': out,
-                            **match_record(lib, own, works, since=named_from(cls, rec), written=written, shared=shared)}))
+                            **match_record(lib, own, works, since=named_from(cls, rec), written=written, shared=shared,
+                                           linked=linked_books(cls, rec))}))
                 lib.close()
                 return 0
         print(f'no record {args.explain} in scope', file=sys.stderr)
@@ -661,11 +754,18 @@ def main() -> int:
     stats: dict[str, dict[str, int]] = {}
     records = 0
     t1 = time.time()
+    there = lists_there() if args.add else {}
     for cls, rec in load_records(classes):
         if args.limit and records >= args.limit:
             break
         own, shared, out = carriers.keys(cls, rec)
-        result = match_record(lib, own, works, since=named_from(cls, rec), written=written, shared=shared)
+        if args.add:
+            own, shared = sure(carriers, cls, rec, own, shared)
+        if rec['id'] in there:
+            result = {'hits': json.loads(there[rec['id']])['hits'], 'short': [], 'common': []}
+        else:
+            result = match_record(lib, own, works, since=named_from(cls, rec), written=written, shared=shared,
+                                  linked=linked_books(cls, rec))
         records += 1
         if records % 250 == 0:
             seconds = time.time() - t1
@@ -677,6 +777,8 @@ def main() -> int:
             s['with_hits'] += 1
             s['hits'] += len(result['hits'])
             out_lines.setdefault(cls, []).append((rec['id'], dump({'id': rec['id'], 'hits': result['hits']})))
+        elif args.add:                    # the names were cut down to the sure ones: nothing to count
+            pass
         elif out and not own and not shared:
             s['name_not_its_own'] += 1
         elif len(result['short']) + len(result['common']) == len(own) + len(shared):
@@ -695,6 +797,7 @@ def main() -> int:
     report = {
         'by': 'ingest/library-matches',
         'rules': RULES,
+        'mode': 'add: the lists that were there, and new ones from sure names' if args.add else 'every list new',
         'index': {'books': lib.stamp[0], 'volumes': lib.stamp[1], 'pages': lib.rows},
         'open_books_in_index': len(sources),
         'classes': {cls: stats[cls] for cls in sorted(stats)},

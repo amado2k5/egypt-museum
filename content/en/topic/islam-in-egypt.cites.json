@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/bidaya-nihaya","loc":"v.4 p.100","hash":"c40ca317ab612d20","status":"verified","missing":["Amr"],"hint":["وملتهم","وكنائسهم"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-146772/page/n99"},
+{"s":"source/crs-rl33003-egypt-2026-02-25","loc":"p.11","hash":"dea335d0254f825c","status":"verified","terms":["Sunni","Muslims"],"hint":["perhaps 90%"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2026-02-25_RL33003_9d8cc9b3cb48abcb41d4fd33163c7aabb3c7b8d7.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.179","hash":"5fe3c156e379577e","status":"verified","terms":["Muslims"],"hint":["ninth century","converted to Islam"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-2014","loc":"p.6","hash":"504cf60175465974","status":"verified","terms":["2014"],"missing":["Islam"],"hint":["دين الدولة"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2158","hash":"2ffb498f67787c6d","status":"verified","missing":["Shafi","Shia","969","Sufis"],"hint":["مذهب الشيعة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2157"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2361","hash":"2ffb498f67787c6d","status":"verified","missing":["Shafi","Shia","969","Sufis"],"hint":["أول خانكاه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2360"},
+{"s":"source/nujum-zahira","loc":"v.3 p.163","hash":"2ffb498f67787c6d","status":"verified","missing":["Shafi","Shia","969","Sufis"],"hint":["الإمام الشافعى"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}
