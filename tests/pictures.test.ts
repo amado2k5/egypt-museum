@@ -93,6 +93,15 @@ test('a person gets a picture by the image statement only, never by the category
   assert.deepEqual(linkPictures([pictures[1]], [target('person/a-painter', { commonscat: 'A painter' })]).links, []);
 });
 
+test('a museum gets the picture that Wikidata names, and neither a picture of its category nor a plate', () => {
+  const pictures = [pic(1, { titles: ['File:The front.jpg'], categories: ['A museum'] }), pic(2, { categories: ['A museum'] })];
+  const plate: Plate = { id: 'media/description-1', categories: ['A museum'], shows: ['holder/another-museum'], title: 'View of a museum', flags: [], pixels: 1 };
+  const { links } = linkPictures(pictures, [
+    target('holder/a-museum', { p18: ['The front.jpg'], commonscat: 'A museum' }), target('holder/another-museum', { commonscat: 'A museum' }),
+  ], [], [], [plate]);
+  assert.deepEqual(links, [{ id: 'holder/a-museum', img: ['media/commons-1'], by: ['p18'] }]);
+});
+
 test('a person who is never shown gets no picture, and the pictures of that person go to no record', () => {
   const pictures = [
     pic(1, { titles: ['File:A miniature.jpg'] }),               // the image statement of the person

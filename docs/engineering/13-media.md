@@ -806,10 +806,10 @@ Look at every new file, correct the number in the `looked` entry of `hand-picked
 `--list`, and go on as section 7 says. For the records under `look`, look first and choose: an entry moves from `look` to
 `chosen` with a reason and, where the title says little, a caption.
 
-## 13. The picture linker: pictures for places, monuments, people, states, events and works
+## 13. The picture linker: pictures for places, monuments, museums, people, states, events and works
 
 A media record of Commons has no edge, so until now only museum objects had pictures. `tools/ingest/pictures.ts`
-gives the records of six classes (`event`, `monument`, `person`, `place`, `state`, `work`) the pictures that
+gives the records of seven classes (`event`, `holder`, `monument`, `person`, `place`, `state`, `work`) the pictures that
 belong to them. Run it after every run of `commons-media.ts`:
 
 ```
@@ -823,11 +823,12 @@ already holds:
 1. the file name of the picture is the record's image statement on Wikidata (P18);
 2. one of the picture's categories on Commons is the record's Commons category on Wikidata (P373). This rule
    does not hold for people: the category of a person holds everything about the person, and a picture "of" a
-   person must be the one that Wikidata names;
+   person must be the one that Wikidata names. Nor does it hold for a museum or a library (`holder`): the category of a museum
+   holds everything that stands in it;
 3. a record that the first two rules leave without a picture, and that has none of its own, gets **one plate of the Description
    de l'Égypte** as its lead picture: a plate whose record says that it shows the record (`depicts`, `17-plates.md`, section 3), else
    a plate that Commons files under the record's category. A plate with one view comes first, then one that has a view among its drawings,
-   then a detail; a plan or a map comes last. A plate with human remains is never taken, and a person never gets a plate. The
+   then a detail; a plan or a map comes last. A plate with human remains is never taken, and a person or a museum never gets a plate. The
    other plates of a record stand on its page under "Early pictures", and not in the links.
 
 A record of the Wikidata ingest carries the two statements in `x.p18` and `x.commonscat`. A record of

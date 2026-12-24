@@ -2073,3 +2073,10 @@ takes the best object by itself (it chose a worn grain figure for Osiris). Cost:
 slavery, plunder or persecution, and our text does not. `tools/cite/hard-facts.py` lists such places for all four kinds, and the list is read
 before each launch. It is a list for a reader and not a check that stops a build, because nine lines in ten are another sense of a word. Cost:
 about 270 lines to read each time, and the reader must know the museum's texts.
+
+## Pictures for the well-known records (added with Set 36)
+
+**D336 · A museum or a library shows the picture that Wikidata names, and nothing from its category.** The linker left out the class
+`holder`, so the page of the Egyptian Museum had no picture. Now it takes the image statement, as it does for a person. The Commons category
+of a museum holds everything that stands in the museum, so it would put a stela where the reader expects the building. Set aside: a picture
+of each museum by hand, which is needed only where Wikidata names a building of our time (D309) or a small file.
