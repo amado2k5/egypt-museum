@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/crs-rl33003-egypt-2011-01-28","loc":"p.5","hash":"dfa0163c8566121c","status":"verified","terms":["2011","Vienna","Mubarak"],"hint":["ElBaradei","Vienna"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20110128_RL33003_b7aeb1745fb2b7a93b37773bed2eff3cd4bfb143.pdf"},
+{"s":"source/encyclopedia-com-elbaradei","loc":"","hash":"28657f3c3b0a7f8b","status":"unverifiable-by-index"},
+{"s":"source/encyclopedia-com-elbaradei","loc":"","hash":"5dddfbde510f5d64","status":"unverifiable-by-index"},
+{"s":"source/encyclopedia-com-elbaradei","loc":"","hash":"e80d56c111a40ea6","status":"unverifiable-by-index"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.109","hash":"2f49b0893ffa16ea","status":"verified","terms":["2013","General","Sisi","President","Morsi"],"hint":["ElBaradei","flanked"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.123","hash":"f828e5f159a6bff8","status":"verified","terms":["14"],"hint":["ElBaradei Resigns in Protest"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/wikidata","loc":"Q133308","hash":"017d81abb806dc95","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q133308","hash":"2f49b0893ffa16ea","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q133308","hash":"5dddfbde510f5d64","status":"unverifiable-by-index"}
+]}

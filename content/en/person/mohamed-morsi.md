@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Mohamed Morsi was the first civilian whom Egyptians freely elected as president, and he governed for one year. {cite:crs-rl33003-egypt-2025-06-12 p.6 "truly competitive presidential election|one-year presidency"} {cite:pbs-morsi-2019} He was an engineer and a university professor from the [Muslim Brotherhood](/group/muslim-brotherhood/). {cite:islam-museum person/mohamed-morsi} In June 2012 he won with 51.7 percent. {cite:crs-r43183-egypt-in-crisis-2013 p.12 "51.7%|June 2012"} In November he put his own decrees above the courts, and mass protests began. {cite:read-allegiance-egypt-security-forces-2013 p.68 "22 November|judicial supervision"} Prices rose and fuel ran short; his supporters said that men of the old regime were working against him. {cite:crs-r43183-egypt-in-crisis-2013 p.12 "fuel shortages|former Mubarak regime"}
+
+On 3 July 2013, after days of [demonstrations](/event/2012-2013-egyptian-protests/) by hundreds of thousands, the army removed and arrested him. {cite:crs-r43183-egypt-in-crisis-2013 p.13 "July 3, 2013|hundreds of thousands"} {cite:crs-r43183-egypt-in-crisis-2013 p.14 "arrested Morsi"} In August soldiers and police cleared the camps of his followers, and at least 1,150 people were killed. {cite:crs-rl33003-egypt-2025-06-12 p.6 "1,150 demonstrators"} Courts gave him twenty years over a deadly clash with protesters, and a death sentence that was later overturned. {cite:pbs-morsi-2019} On 17 June 2019 he collapsed in court in Cairo and died. {cite:pbs-morsi-2019} Human Rights Watch blamed the conditions of his prison; the government called that false. {cite:pbs-morsi-2019}

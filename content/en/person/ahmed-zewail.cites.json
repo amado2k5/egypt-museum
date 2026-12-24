@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/caltech-oral-history-zewail","loc":"","hash":"0310347f212f7ac6","status":"unverifiable-by-index"},
+{"s":"source/caltech-oral-history-zewail","loc":"","hash":"0e04cb3d9a3feca0","status":"unverifiable-by-index"},
+{"s":"source/caltech-oral-history-zewail","loc":"","hash":"1ac8b26925188ddd","status":"unverifiable-by-index"},
+{"s":"source/caltech-oral-history-zewail","loc":"","hash":"287afb825608f2fe","status":"unverifiable-by-index"},
+{"s":"source/caltech-oral-history-zewail","loc":"","hash":"6cc9d61a95269faa","status":"unverifiable-by-index"},
+{"s":"source/caltech-oral-history-zewail","loc":"","hash":"b6af6361da56cf15","status":"unverifiable-by-index"},
+{"s":"source/caltech-oral-history-zewail","loc":"","hash":"f30e6bd39230a840","status":"unverifiable-by-index"},
+{"s":"source/crs-rl33003-egypt-2011-01-28","loc":"p.25","hash":"6508797301b50a86","status":"verified","terms":["President"],"missing":["Obama"],"hint":["Ahmed Zewail","science envoys"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20110128_RL33003_b7aeb1745fb2b7a93b37773bed2eff3cd4bfb143.pdf"},
+{"s":"source/islam-museum","loc":"person/ahmed-zewail","hash":"90fe0c825f3f0f6e","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q21062258","hash":"1ac8b26925188ddd","status":"unverifiable-by-index"}
+]}
