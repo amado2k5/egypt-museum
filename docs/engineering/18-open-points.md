@@ -15,6 +15,11 @@ A point that is settled is deleted here, with the commit that settled it.
 4. **Companions who are not on islam.museum's list** and so get no honorific here either: Fatima the daughter of the Prophet, Qays ibn
    Sa'd, Maslama ibn Mukhallad, Abdullah ibn al-Zubayr. Mu'awiya ibn Hudayj and Muhammad ibn Abi Bakr are disputed.
 5. **Four objects of ancient art with a nude figure** (met-547676, met-552336, met-553485, met-329899) are shown (D140).
+6. **The Egyptian Muslim Brotherhood.** The rule of islam.museum blocks only its Lebanese and Sudanese chapters, and on 23 December 2026
+   the founder said: keep the rule as it stands. But the US Treasury has had the Egyptian movement on its list since 13 January 2026
+   (OFAC, recent actions of that day), and islam.museum's document says that no list has it. The museum names the movement neutrally in five chapters
+   and one account, says that Egypt's government declared it a terrorist organisation, and links to none of its media. May this
+   stay? If not, the account goes and the texts say "a religious movement" (D321).
 
 ## 2. Texts that rest on one source, or on a weak one
 
