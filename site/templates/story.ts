@@ -12,7 +12,7 @@ import { longViewFaults, LONG_VIEW, type Part, type Story } from '../lib/story.t
 import { t } from '../lib/strings.ts';
 import { plainOf } from '../lib/texts.ts';
 import { routeMap } from '../lib/night.ts';
-import { crumbs, figure, kindLabel, link } from './parts.ts';
+import { citeLine, crumbs, figure, kindLabel, link } from './parts.ts';
 import { sourceItems } from './record.ts';
 import { page } from './shell.ts';
 
@@ -101,10 +101,6 @@ function writtenLine(story: Story): Raw {
   return h`<p class="written">${[t('story.written', story.front.by, date(story.front.written)), ...(story.front.revised ?? []).map((r) => t('rec.revised', r.by, date(r.on)))].join(' ')} <a href="/about/method/">${t('rec.written.how')}</a>.</p>`;
 }
 
-function citeLine(store: Store, r: R): Raw {
-  return h`<p class="cite-line">“${r.label}.” <cite>${t('site.title')}</cite>. ${store.site.origin}${r.url}</p>`;
-}
-
 function leavesFor(story: Story): Leaves {
   const f = join(ROOT, story.file.replace(/\.md$/, '.cites.json'));
   return leavesOf(existsSync(f) ? readFileSync(f, 'utf8') : null);
@@ -145,7 +141,7 @@ ${saw ? h`<section class="story-saw" aria-labelledby="h-saw">${saw}</section>` :
 <section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2>
 <p>${t('story.sources.intro')}</p><ol class="src-list">${sourceItems(store, notes)}</ol>
 ${writtenLine(story)}
-<h3>${t('rec.cite')}</h3>${citeLine(store, r)}</section></article>`;
+<h3>${t('rec.cite')}</h3>${citeLine(store, r.label, r.url)}</section></article>`;
   return page(store, { url: r.url, title: story.title, desc: story.line, hall: home, layout: 'p-story', head: STORY_CSS,
     ...(lead(store, story) ? { image: lead(store, story) } : {}) }, body);
 }

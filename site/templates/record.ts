@@ -15,7 +15,8 @@ import { volumeAndPage } from '../lib/scan.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { partsOf } from '../lib/texts.ts';
-import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, picturesOf, years } from './parts.ts';
+import { citedName, fullName } from '../lib/titles.ts';
+import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, keptBy, picturesOf, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
 import { earlySection, thenNowSection } from './early.ts';
 import { filmSection } from './av.ts';
@@ -239,10 +240,9 @@ function sourcesSection(store: Store, r: R, notes: Notes): Raw {
   // Every source of the record is listed, used by a mark or not.
   for (const s of r.src) notes.add(s);
   const items = sourceItems(store, notes);
-  const site = store.site;
   return h`<section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2>
 <p>${t('rec.sources.intro')}</p><ol class="src-list">${items}</ol>
-<h3>${t('rec.cite')}</h3><p class="cite-line">“${r.label}${/[.!?]$/.test(r.label) ? '' : '.'}” <cite>${t('site.title')}</cite>. ${site.origin}${r.url}</p></section>`;
+<h3>${t('rec.cite')}</h3>${citeLine(store, citedName(store, r), r.url)}</section>`;
 }
 
 function identifiers(r: R): Raw | '' {
@@ -346,6 +346,8 @@ export function recordPage(store: Store, r: R): RecordPage {
   const kicker = joinParts([sentence(kindLabel(store, r)), reach ? h`<a href="${reach.url}">${reach.label}</a>` : '',
     chapter && r.cls !== 'period' ? h`<a href="${chapter.url}">${chapter.label}</a>` : ''], ' · ');
   const when = years(r);
+  // The museum that holds an object, and its number there: many objects share a name.
+  const kept = r.cls === 'object' ? keptBy(store, r) : '';
   // The hieroglyphs of a king's names, or the large sign of a sign page (site/templates/signs.ts).
   // The account comes first, so its sources have the first numbers.
   const body = account(store, r, notes);
@@ -384,6 +386,7 @@ ${crumbs(trail)}
 <header class="rec-head">
 <p class="kicker">${kicker}</p>
 <h1>${r.label}</h1>
+${kept ? h`<p class="rec-no">${kept}</p>` : ''}
 ${extra.top || namePlate(r)}
 ${when ? h`<p class="when">${when}</p>` : ''}
 ${desc && !repeated ? h`<p class="lede">${desc}</p>` : ''}
@@ -418,8 +421,13 @@ ${sourcesSection(store, r, notes)}
   const leadMedia = pictures[0] ? store.byId.get(pictures[0]) : undefined;
   const image = leadMedia?.file && !leadMedia.flags?.length
     ? `/media/${leadMedia.file.base}-${leadMedia.file.w.find((w) => w >= 960) ?? leadMedia.file.w[leadMedia.file.w.length - 1]}.${leadMedia.file.fmt}` : undefined;
+  const name = fullName(store, r);
+  // A search engine shows this line under the title. An object says where it was found and who keeps it.
+  const found = r.cls === 'object' ? r.rel?.find((e) => e[0] === 'found_at')?.[1] : undefined;
+  const plainLine = `${sentence(kindLabel(store, r))}${found && store.byId.has(found) ? `, found at ${store.byId.get(found)!.label}` : ''}${when ? ', ' + when : ''}.`;
+  const line = `${desc ? `${desc}${/[.!?…]$/.test(desc) ? '' : '.'}` : plainLine}${kept ? ` ${kept}.` : name !== r.label ? ` ${name}.` : ''}`;
   const html = page(store, {
-    url: r.url, title: r.label, desc: desc || `${sentence(kindLabel(store, r))}${when ? ', ' + when : ''}.`,
+    url: r.url, title: name, desc: line,
     chapter: r.chapter, reach: r.reach, hall, head: jsonLd(store, r), image, layout: 'p-record',
   }, main);
   return { html, groups };

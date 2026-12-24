@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { date } from './dates.ts';
-import { honorify, newHonState } from './honorific.ts';
+import { FORMULA, honorify, newHonState, SIGN } from './honorific.ts';
 import { esc, raw, type Raw, markScripts } from './html.ts';
 import { partAt } from './source-parts.ts';
 import { t } from './strings.ts';
@@ -204,18 +204,22 @@ export function splitFront(text: string, file: string, more: readonly string[] =
 }
 
 /** The words of a piece of HTML alone, in lower case: no tags, no numbers of notes, no punctuation. */
-const words = (html: string): string => html.replace(/<sup[\s\S]*?<\/sup>|<[^>]+>/g, '').replace(/&#?\w+;/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
+const words = (html: string): string => html.replaceAll(SIGN, ' ').replaceAll(FORMULA.m, ' ').replaceAll(FORMULA.f, ' ')
+  .replace(/<sup[\s\S]*?<\/sup>|<[^>]+>/g, '').replace(/&#?\w+;/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
 
 /**
  * True when an account opens with the same words as the line under the title. The short line of a record of
  * islam.museum is often the beginning of its text, cut with "…": a page that shows both says one thing twice.
+ * The builder adds the honorifics to the account and not to the line, so they do not count.
  */
 export function opensWith(account: string, line: string): boolean {
-  const first = /<section class="account"[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/.exec(account);
+  const first = /<section class="account"[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/.exec(account)?.[1];
   const said = words(line.replace(/[&<>]/g, ' '));
-  if (!first || said.length < 25) return false;
+  if (!first || !said) return false;
+  // A few words are a label ("Sufi poet") and stay, unless they are the whole first sentence of the account.
+  if (said.length < 25) return words(first.replace(/<sup[\s\S]*?<\/sup>/g, '').split(/(?<=[.!?])\s/)[0]!) === said;
   // The cut can fall inside a word, so the last four letters do not count.
-  return words(first[1]!).startsWith(/…\s*$/.test(line) ? said.slice(0, -4) : said);
+  return words(first).startsWith(/…\s*$/.test(line) ? said.slice(0, -4) : said);
 }
 
 /**

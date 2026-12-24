@@ -50,6 +50,17 @@ for (const veil of document.querySelectorAll('.veil details')) {
   });
 }
 
+// The line "How to cite" says which state of the museum was read. The day is in one small file, not in the pages:
+// a day in the HTML would change every page with every build.
+const cite = document.querySelector('.cite-line cite');
+if (cite) {
+  new IntersectionObserver((seen, watch) => {
+    if (!seen.some((x) => x.isIntersecting)) return;
+    watch.disconnect();
+    fetch('/about/cite/edition.json').then((r) => r.json()).then(({ words }) => { cite.after(`, state of ${words}`); }).catch(() => { /* the line stands without the day */ });
+  }, { rootMargin: '600px' }).observe(cite);
+}
+
 // On a narrow screen the halls, the Ribbon and the River scroll sideways: bring the current one into view.
 for (const now of document.querySelectorAll('.halls [aria-current], .ribbon [aria-current], .river [aria-current]')) {
   const strip = now.closest('ol, ul');

@@ -1,14 +1,15 @@
 // The museum in memory: every record, the edges in both directions, and what the build derives from them.
-import { cleanPicture } from './pictext.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { middle } from './dates.ts';
+import { cleanPicture } from './pictext.ts';
 import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
 import { loadRiver, riverKm } from '../../tools/ingest/lib/geo.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictures.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
+import { t } from './strings.ts';
 import { rulerRules, succession } from './succession.ts';
 import type { TextPage } from './texts.ts';
 
@@ -159,6 +160,7 @@ export function applyPictureLinks(byId: Map<string, Pick<R, 'id' | 'img'> & { cl
 export function load(): Store {
   const byId = new Map<string, R>();
   const byClass = new Map<string, R[]>();
+  const unnamed = new Set<string>();
   if (existsSync(DATA)) {
     for (const cls of readdirSync(DATA).sort()) {
       const list: R[] = [];
@@ -174,7 +176,7 @@ export function load(): Store {
             r.cls = cls;
             r.slug = r.id.slice(cls.length + 1);
             r.url = `/${r.id}/`;
-            if (cls === 'media') { const c = cleanPicture(r.label, r.desc); r.label = c.label; r.desc = c.desc; }
+            if (cls === 'media') { const c = cleanPicture(r.label, r.desc); r.label = c.label; r.desc = c.desc; if (c.unnamed) unnamed.add(r.id); }
             r.sort = sortKey(r.label);
             r.inb = [];
             byId.set(r.id, r);
@@ -206,6 +208,14 @@ export function load(): Store {
     stories.set(s.slug, s);
   }
   applyPictureLinks(byId, readLinks());
+  // A picture whose source gave it a file name and nothing else takes the name of the record that it shows. One that
+  // no record shows is "A picture from Egypt": a raw file name is never a caption.
+  if (unnamed.size) {
+    for (const r of byId.values()) {
+      for (const id of r.img ?? []) if (unnamed.delete(id)) byId.get(id)!.label = r.label;
+    }
+    for (const id of unnamed) byId.get(id)!.label = t('fig.unnamed');
+  }
   // Inbound edges, in the order of the ids of the records that hold them.
   for (const r of [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     for (const e of r.rel ?? []) byId.get(e[1])?.inb.push([e[0], r.id, e[2]]);
