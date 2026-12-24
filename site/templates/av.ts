@@ -170,7 +170,7 @@ export function avPages(store: Store, out: Out): number {
 <section aria-labelledby="h-years"><h2 id="h-years">${t('av.years')}</h2>${years}</section>
 ${kind('films', films.map((m) => pieceCard(store, m)))}
 ${kind('sounds', sounds.map((m) => pieceCard(store, m)))}
-${models.length ? h`<section aria-labelledby="h-shapes">${countHead(2, t('av.shapes'), models.length, 'h-shapes')}<p>${t('av.shapes.lede')}</p>${cards(store, models, { pic: true, cls: 'av-cards' })}</section>` : ''}</div>`;
+${models.length ? h`<section aria-labelledby="h-shapes">${countHead(2, t('av.shapes'), models.length, 'h-shapes')}<p>${t('av.shapes.lede')}</p>${cards(store, models, { pic: true, cls: 'av-cards', from: 'holder/petrie-museum' })}</section>` : ''}</div>`;
   const lead = films.find((m) => m.file)?.file;
   out.page(AV_URL, page(store, {
     url: AV_URL, title: t('av.title'), desc: t('av.lede', num(films.length), num(sounds.length), num(models.length)), hall: 'collection', head: AV_HEAD,

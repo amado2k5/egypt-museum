@@ -79,7 +79,7 @@ export function modelRecord(n: ModelNote, seen: string): (object: string) => Rec
     ],
     file: { base: `petrie/${key}`, ...STILL },
     play: { key: `petrie/${key}.glb`, n: n.bytes },
-    lic: 'cc-by', credit: 'Scan: ScanCivilization; vessel: Petrie Museum of Egyptian and Sudanese Archaeology, UCL', page: DEPOSIT,
+    lic: 'cc-by', credit: 'ScanCivilization (scan); Petrie Museum of Egyptian and Sudanese Archaeology, UCL (vessel)', page: DEPOSIT,
     x: {
       licence_url: 'https://creativecommons.org/licenses/by/4.0/',
       // What the museum did: numbers of tools/media/models.py, not of the deposit.

@@ -1,7 +1,7 @@
 /* Film, sound and shapes: the players, the texts with times, and the viewer of a 3D model. Served alone, to the
    pages that need it. Design: docs/engineering/13-media.md, section 11. */
 .av-play video { display: block; width: 100%; height: auto; max-height: 80vh; background: #000; }
-.av-play audio { display: block; width: 100%; padding: var(--s-4); }
+.av-play audio { display: block; width: calc(100% - 2 * var(--s-4)); min-height: 3.375rem; margin: var(--s-4); }
 .av-play :focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 .rec-av .fig { max-width: 60rem; }
 .av-text { max-width: var(--measure); }
@@ -18,6 +18,7 @@
 .hall-av .card .thumb { width: 7rem; height: 5.25rem; }
 
 /* The model. The stage has the shape of the still picture, so the page does not move when the viewer opens. */
+.model-still { background: #1b1814; }
 .model-stage { position: relative; aspect-ratio: 4 / 3; max-height: 80vh; width: 100%; background: #1b1814; }
 .model-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .model-stage canvas:active { cursor: grabbing; }

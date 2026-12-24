@@ -52,7 +52,7 @@
       "rel": [["depicts", "monument/the-great-sphinx"], ["depicts", "monument/great-pyramid-of-giza"], ["made_in", "place/giza"]],
       "src": [
         {"id": "source/lumiere-catalogue", "loc": "No. 381", "url": "https://catalogue-lumiere.com/les-pyramides-vue-generale/", "at": "2026-12"},
-        {"id": "source/wikimedia-commons", "loc": "File:Les Pyramides, 1897.webm", "url": "https://commons.wikimedia.org/wiki/File:Les_Pyramides,_1897.webm", "at": "2026-12", "note": "The copy comes from the disc “Lumière, Le cinématographe 1895–1905” (2015)."}
+        {"id": "source/wikimedia-commons", "loc": "File:Les Pyramides, 1897.webm", "url": "https://commons.wikimedia.org/wiki/File:Les_Pyramides,_1897.webm", "at": "2026-12", "note": "The copy comes from the disc “Lumière, Le cinématographe 1895–1905” (2015)"}
       ]
     },
     {
@@ -76,22 +76,23 @@
       "page": "https://archive.org/details/gov.archives.arc.3069",
       "ground": "The film is a work of the United States Government, made by the Army Air Forces as a part of their duty. Such a work has no copyright in the United States.",
       "seen": [
-        ["0:00", "A wide street with spectators. Light has spoiled the first seconds of the film."],
-        ["0:08", "A band with bagpipes and drums comes past. The players wear kilts."],
-        ["0:28", "Soldiers march past in long rows, with rifles on their shoulders."],
-        ["0:45", "Soldiers in turbans, also with rifles."],
-        ["1:24", "A dark flag is carried past the crowd."],
-        ["1:30", "Several groups of women in uniform march past, one group after the other."],
-        ["2:50", "Soldiers again, in rows, with rifles."],
-        ["3:46", "Soldiers in red caps, with red sashes."],
-        ["4:05", "Two small groups in white, each behind a flag. The second flag is red with a cross."],
-        ["4:22", "More rows of soldiers."],
+        ["0:00", "A wide street with spectators, and a row of flags. Light has spoiled some of the first seconds."],
+        ["0:05", "A band with bagpipes and drums comes past. The players wear kilts."],
+        ["0:27", "Soldiers march past in long rows, with rifles on their shoulders."],
+        ["0:40", "Soldiers in turbans, also with rifles."],
+        ["1:20", "A flag with the British Union Jack in its corner hangs on a pole above the crowd."],
+        ["1:27", "Several groups of women in uniform march past, one group after the other."],
+        ["2:46", "The women march away, seen from behind."],
+        ["2:51", "Soldiers again, in rows, with rifles. One group carries a yellow flag."],
+        ["3:44", "Soldiers in red caps, with red belts."],
+        ["4:04", "Two small groups in white, each behind a flag. The second flag is red with a cross."],
+        ["4:12", "More rows of soldiers. One group carries a white and red flag with a round sign and golden edges."],
         ["4:48", "The crowd at the side of the street: people in uniform, men in light suits, women in summer dresses."],
-        ["4:54", "The flags of many countries are carried together, first along the street and then in front of tall buildings."]
+        ["4:53", "The flags of many countries are carried together, first along the street and then in front of tall buildings."]
       ],
       "rel": [["depicts", "place/cairo"], ["about", "state/world-war-ii"]],
       "src": [
-        {"id": "source/internet-archive", "loc": "ARC Identifier 3069, Local Identifier 18-CS-224", "url": "https://archive.org/details/gov.archives.arc.3069", "at": "2026-12", "note": "The item repeats the catalogue text of the National Archives."}
+        {"id": "source/internet-archive", "loc": "ARC Identifier 3069, Local Identifier 18-CS-224", "url": "https://archive.org/details/gov.archives.arc.3069", "at": "2026-12", "note": "The item repeats the catalogue text of the National Archives"}
       ]
     },
     {
@@ -115,17 +116,17 @@
       "page": "https://archive.org/details/NPC-1593a",
       "ground": "The film is a work of the United States Navy, made as a part of its duty. Such a work has no copyright in the United States.",
       "seen": [
-        ["0:00", "Small sailing boats lie near a large statue on the breakwater. Men of the crew stand at the rail, below a French flag."],
-        ["0:07", "The statue, seen from nearer, with the masts of a sailing boat beside it."],
-        ["0:14", "A tug goes ahead of the battleship into the canal. Men stand on the deck."],
+        ["0:00", "Small sailing boats lie near a large statue on the breakwater. Men of the crew stand at the front of the ship, beside a French flag."],
+        ["0:08", "The statue, seen from nearer, with the masts of a sailing boat beside it."],
+        ["0:15", "A tug goes ahead of the battleship into the canal. Men stand on the deck."],
         ["0:21", "The same view from higher up, between two barrels of the main guns."],
-        ["0:32", "From the top of the ship: the long deck, the tug, and the canal between its low banks."],
-        ["0:41", "The picture is dark for a moment. Then, from the air, the front of the battleship and the water of the canal."],
+        ["0:33", "From the top of the ship: the long deck, the tug, and the canal between its low banks."],
+        ["0:41", "The picture is dark for a moment. Then, from the air, the battleship in the water of the canal."],
         ["0:50", "From the air: the whole battleship and its tugs, with sand on both sides of the canal."]
       ],
       "rel": [["depicts", "monument/ferdinand-de-lesseps-statue"], ["depicts", "place/port-said"], ["about", "state/world-war-ii"]],
       "src": [
-        {"id": "source/internet-archive", "loc": "NPC-1593a, shots 18 to 21", "url": "https://archive.org/details/NPC-1593a", "at": "2026-12", "note": "The item repeats the shot list of the National Archives (identifier 76084)."}
+        {"id": "source/internet-archive", "loc": "NPC-1593a, shots 18 to 21", "url": "https://archive.org/details/NPC-1593a", "at": "2026-12", "note": "The item repeats the shot list of the National Archives (identifier 76084)"}
       ]
     },
     {
@@ -148,22 +149,22 @@
       "ground": "The owner of the Universal newsreels, MCA/Universal, gave their copyright to the United States Government, and they are in the public domain. The National Archives of the United States say so on their page about newsreels.",
       "seen": [
         ["0:00", "A title: “Suez Canal Seized by Egyptians. Voice: Ed Herlihy.”"],
-        ["0:04", "A large crowd of men sits in the open air."],
-        ["0:07", "Evening. President Nasser stands at a table with a lamp and papers. Strings of light bulbs hang behind him."],
-        ["0:12", "He speaks into microphones, and people near him look up at him."],
-        ["0:17", "The crowd, seen from far. Then the president from the side."],
-        ["0:25", "Men in the crowd clap their hands."],
-        ["0:27", "A harbour with many boats, seen from a balcony."],
-        ["0:31", "Boxes and boats at a quay."],
-        ["0:35", "A cargo ship goes along the canal behind a tree."],
-        ["0:38", "Another ship comes nearer. A man stands at the side and looks."]
+        ["0:04", "A large crowd sits in the open air."],
+        ["0:08", "Evening. President Nasser stands at a table with a lamp. Strings of light bulbs hang behind him. Then the front row of the listeners."],
+        ["0:12", "He speaks into a group of microphones. A photographer behind him holds up a camera."],
+        ["0:17", "The crowd, seen from far, with a banner in Arabic. Then the president from the side."],
+        ["0:25", "Men and women in the crowd clap their hands."],
+        ["0:27", "A harbour, seen from a balcony. A building with domes stands at the water."],
+        ["0:31", "A high pile of boxes, and behind it a harbour full of boats."],
+        ["0:35", "A cargo ship goes along the canal."],
+        ["0:38", "Another ship comes nearer. A man in a dark cap stands at the side and looks."]
       ],
       "speech": {"lang": "en", "how": "Two speech models heard the same words, and so did the writers of the captions on Wikimedia Commons."},
       "captions": ["en"],
       "rel": [["about", "group/suez-canal-authority"], ["depicts", "person/gamal-abdel-nasser"], ["depicts", "place/alexandria"]],
       "src": [
         {"id": "source/internet-archive", "loc": "Suez Canal Seized By Egyptians, 1956/07/30", "url": "https://archive.org/details/1956-07-30_Suez_Canal_Seized", "at": "2026-12"},
-        {"id": "source/us-national-archives", "loc": "Newsreels: Universal Newsreels", "url": "https://www.archives.gov/research/motion-pictures/newsreels", "at": "2026-12", "note": "The page says that MCA/Universal gave the copyright of the collection to the United States Government."}
+        {"id": "source/us-national-archives", "loc": "Newsreels: Universal Newsreels", "url": "https://www.archives.gov/research/motion-pictures/newsreels", "at": "2026-12", "note": "The page says that MCA/Universal gave the copyright of the collection to the United States Government"}
       ]
     },
     {
@@ -189,19 +190,19 @@
       "seen": [
         ["0:00", "A title: “Egypt, Syria merge in new Arab Republic.”"],
         ["0:05", "A gate with two flags, then the two flags, nearer."],
-        ["0:10", "The two presidents stand in front of a large door with arches and greet the crowd."],
-        ["0:19", "They ride through the streets of Cairo in an open car. People fill the pavements."],
-        ["0:31", "A minaret and the courtyard of a mosque."],
-        ["0:37", "The two presidents walk across the courtyard with officers and other men."],
+        ["0:10", "The two presidents stand up in an open car, in front of a building with carved arches."],
+        ["0:19", "They ride through the streets of Cairo between motorcycles. People fill the pavements and run beside the car."],
+        ["0:32", "A minaret and the courtyard of a mosque. The presidents walk across the courtyard with officers and other men."],
         ["0:49", "They sit side by side at a table and sign papers. Many men stand behind them."],
-        ["0:59", "They embrace."]
+        ["0:58", "They stand up."],
+        ["1:00", "They embrace."]
       ],
       "speech": {"lang": "en", "how": "Two speech models heard the same words, but for two passages. A second run on those passages settled them."},
       "captions": ["en"],
       "rel": [["about", "state/united-arab-republic"], ["about", "event/1958-egyptian-united-arab-republic-referendum"], ["depicts", "person/gamal-abdel-nasser"], ["depicts", "person/shukri-al-quwatli"], ["depicts", "monument/al-azhar"], ["depicts", "place/cairo"]],
       "src": [
         {"id": "source/internet-archive", "loc": "First U.S. Satellite Launched! 1958/02/03, story 2", "url": "https://archive.org/details/1958-02-03_First_US_Satellite_Launched", "at": "2026-12"},
-        {"id": "source/us-national-archives", "loc": "Newsreels: Universal Newsreels", "url": "https://www.archives.gov/research/motion-pictures/newsreels", "at": "2026-12", "note": "The page says that MCA/Universal gave the copyright of the collection to the United States Government."}
+        {"id": "source/us-national-archives", "loc": "Newsreels: Universal Newsreels", "url": "https://www.archives.gov/research/motion-pictures/newsreels", "at": "2026-12", "note": "The page says that MCA/Universal gave the copyright of the collection to the United States Government"}
       ]
     },
     {
@@ -226,24 +227,26 @@
       "ground": "The film is a record of the United States Army in the National Archives, and the archives list it as a work of the Army. A work of the United States Government has no copyright in the United States.",
       "seen": [
         ["0:00", "A title: “Military parade, 22 July 1959, Cairo–UAR.”"],
-        ["0:10", "Guests sit on chairs in the open air: officers in the uniforms of several countries, and women."],
-        ["0:52", "A row of men in turbans and long robes."],
-        ["1:05", "Motorcycles and open cars arrive. President Nasser stands in one of the cars."],
-        ["1:24", "The stand, below a wide concrete roof. The president sits down beside an officer."],
-        ["1:43", "Soldiers carry flags past the stand."],
-        ["1:50", "An officer reads from a paper to the people in the stand."],
-        ["2:27", "The parade: motorcycles, then soldiers on horses and on camels."],
-        ["2:46", "Blocks of soldiers march, and then run, along the bank of the river."],
-        ["3:12", "Armoured cars with soldiers."],
-        ["3:49", "Aircraft and helicopters in the sky."],
-        ["4:14", "Lorries pull guns past the stand."],
-        ["4:40", "Tanks."],
-        ["4:52", "Spectators on long rows of seats: men, women and children."],
-        ["5:17", "More tanks and guns on tracks pass, with one more view of the spectators."]
+        ["0:11", "Guests sit on chairs in the open air: officers in the uniforms of several countries, women, and children."],
+        ["0:53", "A row of men in turbans and long robes."],
+        ["1:01", "Motorcycles and open cars arrive. President Nasser stands in one of the cars."],
+        ["1:20", "A long stand below a wide concrete roof. Everyone in it stands."],
+        ["1:33", "The president sits down beside an officer."],
+        ["1:42", "Soldiers carry flags past the stand."],
+        ["1:47", "An officer reads from a paper to the people in the stand."],
+        ["2:22", "The parade: motorcycles, then soldiers on horses and on camels."],
+        ["2:44", "Blocks of soldiers march, and then run, along the bank of the river."],
+        ["3:11", "Armoured cars with soldiers."],
+        ["3:45", "Aircraft and helicopters in the sky."],
+        ["4:11", "Lorries pull guns past the stand."],
+        ["4:36", "Tanks."],
+        ["4:51", "Spectators on long rows of seats: men, women and children."],
+        ["5:13", "More tanks and guns pass."],
+        ["5:44", "The words “The End”."]
       ],
       "rel": [["depicts", "person/gamal-abdel-nasser"], ["about", "state/united-arab-republic"], ["depicts", "place/cairo"]],
       "src": [
-        {"id": "source/internet-archive", "loc": "ARC Identifier 28449, Local Identifier 111-LC-44772", "url": "https://archive.org/details/gov.archives.arc.28449", "at": "2026-12", "note": "The item repeats the catalogue text of the National Archives."}
+        {"id": "source/internet-archive", "loc": "ARC Identifier 28449, Local Identifier 111-LC-44772", "url": "https://archive.org/details/gov.archives.arc.28449", "at": "2026-12", "note": "The item repeats the catalogue text of the National Archives"}
       ]
     },
     {
@@ -266,8 +269,9 @@
       "seen": [
         ["0:00", "President Sadat sits at a table in front of yellow curtains. He reads from sheets of paper into a microphone."],
         ["0:35", "The camera comes nearer and stays on his face."],
-        ["2:55", "The picture becomes wider. President Carter sits beside him and looks at him."],
-        ["3:18", "Now Prime Minister Begin is in the picture too. The two men clap their hands."]
+        ["2:50", "The picture becomes wider. President Carter sits beside him and looks at him."],
+        ["3:08", "Now Prime Minister Begin is in the picture too. The flags of the United States, Egypt and Israel stand behind the three men."],
+        ["3:20", "Carter and Begin clap their hands. Then all three stand up."]
       ],
       "speech": {"lang": "en", "how": "The words agree with the printed text of the remarks at the American Presidency Project."},
       "captions": ["en"],
@@ -297,9 +301,9 @@
       "ground": "The pictures are a work of NASA, an agency of the United States Government. Such a work has no copyright in the United States, and the item says “Public Domain”.",
       "seen": [
         ["0:00", "The desert from above. Lake Nasser is the dark blue shape at the lower right. One small new lake lies in the desert."],
-        ["0:04", "The small lake grows. A thin line of water leads to it from Lake Nasser."],
-        ["0:07", "A second and a third lake appear further to the west."],
-        ["0:09", "Four groups of dark blue lakes lie in the desert."]
+        ["0:03", "The small lake grows. A thin line of water leads to it from Lake Nasser."],
+        ["0:06", "More lakes appear further to the west."],
+        ["0:08", "Four groups of dark blue lakes lie in the desert."]
       ],
       "rel": [["depicts", "place/buhayrat-nasser"]],
       "src": [
@@ -328,10 +332,11 @@
         ["0:00", "A title: “Red Sea Day Pass – 09.17.11”, with the sign of NASA."],
         ["0:03", "The sea and the islands of southern Greece, from high above."],
         ["0:04", "The Mediterranean Sea and the coast of Africa."],
-        ["0:05", "The dark triangle of the Nile Delta, and the thin green line of the Nile valley in the desert."],
-        ["0:07", "The Red Sea opens. The great bend of the Nile is at the right."],
-        ["0:11", "Clouds of a thunderstorm at the southern end of the Red Sea."],
-        ["0:13", "The picture is dark until the end."]
+        ["0:05", "The dark triangle of the Nile Delta, and the thin line of the Nile in the desert."],
+        ["0:06", "The two narrow gulfs on the sides of Sinai, the Red Sea, and a great bend of the Nile."],
+        ["0:07", "The Red Sea between its bare coasts."],
+        ["0:10", "High white clouds at the southern end of the Red Sea."],
+        ["0:12", "The sign of NASA and the words “International Space Station September 17, 2011, Expedition 29”."]
       ],
       "rel": [["depicts", "place/nile-delta"], ["depicts", "place/nile"], ["depicts", "place/red-sea-coast"]],
       "src": [
@@ -357,14 +362,15 @@
       "page": "https://commons.wikimedia.org/wiki/File:Footage_of_Egyptian_protests_from_Al_Jazeera_office.ogv",
       "ground": "Al Jazeera published the film in its Creative Commons Repository with this licence. A reviewer of Wikimedia Commons checked the licence at the source.",
       "seen": [
-        ["0:00", "From high above: a bridge with a long curve beside the Nile, and a wide road below it. The sign of Al Jazeera is in the corner."],
-        ["0:11", "The camera goes down to a dense crowd on the road."],
-        ["0:33", "White clouds of gas spread over the road and beside a building."],
-        ["0:55", "People run across the open road."],
-        ["1:10", "The bridge and the river again, with gas in the air."],
-        ["1:36", "The road is almost empty now."],
-        ["2:14", "The camera turns to a tall building and to the low sun above the river."],
-        ["2:40", "The curve of the bridge. Cars stand still on it."]
+        ["0:00", "From high above: a bridge with a long curve beside the Nile, and a dense crowd on the wide road below it. The sign of Al Jazeera is in the corner."],
+        ["0:12", "The camera comes nearer to the crowd."],
+        ["0:32", "White clouds of gas spread over the road. People move away."],
+        ["0:55", "The bridge, the road and the river. People run."],
+        ["1:09", "More clouds of gas, in several places."],
+        ["1:41", "The bridge, seen nearer. People and cars are on it."],
+        ["1:53", "The road is almost empty now."],
+        ["2:13", "The camera turns to a tall building and to the low sun above the city."],
+        ["2:43", "The curve of the bridge, seen nearer. People stand below it."]
       ],
       "speech": {"lang": "en", "how": "Two speech models and the captions on Wikimedia Commons agree on almost every word. Two short passages stay unclear."},
       "captions": ["en"],
@@ -391,7 +397,7 @@
       "page": "https://commons.wikimedia.org/wiki/File:People_celebrating_the_fall_of_Mubarak.ogv",
       "ground": "The person who made the film gave up all rights in it (CC0).",
       "seen": [
-        ["0:00", "A dense crowd in a street, in front of a shop with a red sign in Arabic. Some men stand higher than the crowd, dance and wave Egyptian flags."],
+        ["0:00", "A dense crowd in a street, in front of a shop with a red sign in Arabic. Some people stand higher than the crowd, children too, and wave Egyptian flags."],
         ["0:33", "The camera turns quickly along the street, which is full of people."],
         ["0:38", "Back to the red sign, the flags and the raised arms."]
       ],
@@ -424,20 +430,20 @@
       "ground": "The film is a work of NASA, an agency of the United States Government. Such a work has no copyright in the United States.",
       "seen": [
         ["0:00", "Africa from space, on a turning globe."],
-        ["0:14", "A map of rain, month by month: red is little rain and blue is much rain. The names of the months change in the corner."],
-        ["0:33", "Only the Nile basin keeps its colours. The rain moves north in summer and south in winter."],
-        ["0:57", "A map of the water that goes back into the air. Dark red is little, green is much."],
+        ["0:13", "A map of rain, month by month: red is little rain and blue is much rain. The names of the months change in the corner."],
+        ["0:30", "Only the Nile basin keeps its colours. The rain moves north in summer and south in winter."],
+        ["0:55", "A map of the water that goes back into the air. Dark red is little, green is much."],
         ["1:21", "A map of the water in the soil, from yellow (dry) to blue (wet)."],
-        ["1:42", "A map of the plants. Green spreads over the highlands of Ethiopia and South Sudan in summer."],
-        ["2:03", "A map of all the water that is stored. Blue is more than usual, red is less."],
-        ["2:32", "All the maps side by side."],
-        ["2:47", "The words “NASA Earth Science”."]
+        ["1:43", "A map of the plants. Green spreads over the highlands of Ethiopia and South Sudan in summer."],
+        ["2:04", "A map of all the water that is stored. Blue is more than usual, red is less."],
+        ["2:31", "All the maps side by side."],
+        ["2:46", "The words “NASA Earth Science”."]
       ],
       "speech": {"lang": "en", "how": "Two speech models agree. The captions on Wikimedia Commons have the same words, but for one that is plainly a slip."},
       "captions": ["en"],
       "rel": [["about", "place/nile"]],
       "src": [
-        {"id": "source/wikimedia-commons", "loc": "File:Narrated Distributed Water Balance of the Nile Basin.webm", "url": "https://commons.wikimedia.org/wiki/File:Narrated_Distributed_Water_Balance_of_the_Nile_Basin.webm", "at": "2026-12", "note": "Commons names the page of NASA: https://svs.gsfc.nasa.gov/11223."}
+        {"id": "source/wikimedia-commons", "loc": "File:Narrated Distributed Water Balance of the Nile Basin.webm", "url": "https://commons.wikimedia.org/wiki/File:Narrated_Distributed_Water_Balance_of_the_Nile_Basin.webm", "at": "2026-12", "note": "Commons names the page of NASA: https://svs.gsfc.nasa.gov/11223"}
       ]
     },
     {
@@ -449,7 +455,7 @@
       "from": "sound/chatgpt-6/wm9475264.webm",
       "poster": 46,
       "date": {"y": 2020, "p": "year"},
-      "desc": "A short animated film of the German series Terra X about the frog, the goddess Heqet and the god Ptah. It is spoken in German. The museum adds the German captions and an English translation of its own.",
+      "desc": "A short animated film of the German series Terra X about the frog, the goddess Heket and the god Ptah. It is spoken in German. The museum adds the German captions and an English translation of its own.",
       "maker": "ZDF, Terra X: Daniela Busch, Kerstin Kockler, Maximilian Heß",
       "credit": "ZDF/Terra X/Daniela Busch/Kerstin Kockler/Maximilian Heß, CC BY 4.0, via Wikimedia Commons",
       "lic": "cc-by",
@@ -458,14 +464,14 @@
       "page": "https://commons.wikimedia.org/wiki/File:Die_Bedeutung_von_Fr%C3%B6schen_im_alten_%C3%84gypten.webm",
       "ground": "The German broadcaster ZDF published the film with this licence.",
       "seen": [
-        ["0:00", "A cartoon frog that is wrapped like a mummy. The sign of Terra X is in the corner."],
-        ["0:08", "A blue coffin opens. Inside lies a mummy with a small frog."],
-        ["0:17", "A man in white holds a frog in a dish above a mummy. Signs that look like hieroglyphs are on the wall."],
-        ["0:32", "A large green frog with question marks above its head."],
-        ["0:37", "Three gods with the heads of a jackal, a falcon and an ibis, above a winged scarab."],
+        ["0:00", "A cartoon frog that is wrapped like a mummy. The signs of ZDF and Terra X are in the corners."],
+        ["0:07", "A blue coffin opens. Inside lies a mummy with small frogs."],
+        ["0:18", "A man in white holds a dish with a frog and puts it down on a mummy. Signs that look like hieroglyphs are on the wall."],
+        ["0:30", "A large green frog. Question marks appear above its head."],
+        ["0:38", "Three gods with the heads of a jackal, a falcon and an ibis, above a winged scarab."],
         ["0:44", "A goddess with the head of a frog."],
-        ["0:49", "A pyramid beside the Nile. Frogs swim in the water and climb on a stem."],
-        ["1:03", "A god with green skin and a long staff stands beside the pyramid. He sinks into the water and rises again."],
+        ["0:50", "A pyramid beside the Nile. Frogs swim in the water, and one climbs on a stem."],
+        ["1:04", "A god with green skin and a long staff stands in the water near a pyramid. He sinks and rises again."],
         ["1:16", "A woman holds an amulet in the form of a frog."]
       ],
       "speech": {"lang": "de", "how": "The German words come from two speech models that agree but for the spelling of a few words. The English is the translation of the museum, not of the makers."},
@@ -547,7 +553,7 @@
       "from": "film/opus-1/157527654.webm",
       "poster": 43,
       "date": {"y": 2025, "m": 1, "d": 3, "p": "day"},
-      "desc": "The view from a ferry at the northern end of the Suez Canal on 3 January 2025. Another ferry comes the other way, and gulls take bread from the water.",
+      "desc": "The view from a ferry at the northern end of the Suez Canal on 3 January 2025. Another ferry comes the other way, and gulls come down to the water.",
       "maker": "Minamorcose",
       "credit": "Minamorcose, CC BY-SA 4.0, via Wikimedia Commons",
       "lic": "cc-by-sa",
@@ -557,12 +563,12 @@
       "ground": "The person who made the film published it with this licence.",
       "seen": [
         ["0:00", "Dark green water in evening light. Gulls fly low. A red ship and the cranes of the harbour are far away."],
-        ["0:32", "A ferry comes from the right."],
-        ["0:45", "The blue and white ferry passes very near, with people on board."],
-        ["1:05", "The white water behind the ferry."],
+        ["0:30", "A ferry comes from the right."],
+        ["0:43", "The blue and white ferry passes very near, with people on board."],
+        ["1:04", "The white water behind the ferry."],
         ["1:16", "Many gulls fly over the water and come down to it."],
-        ["1:50", "The harbour: cranes, a large ship, and the houses of the town."],
-        ["2:03", "Gulls again, and then the harbour until the end."]
+        ["1:54", "The harbour: cranes, a large ship, and low buildings at the water."],
+        ["2:01", "Gulls again, and then the harbour until the end."]
       ],
       "heard": [
         ["0:00", "Gulls call. Water and wind."],
@@ -602,7 +608,7 @@
       "basis": "The words of the song are not written here. The models gave no text of the old recording that the museum can trust.",
       "rel": [["features", "person/monira-elmahdiyya"]],
       "src": [
-        {"id": "source/wikimedia-commons", "loc": "File:Aldahre Kata Awsali (c. 1914).ogg", "url": "https://commons.wikimedia.org/wiki/File:Aldahre_Kata_Awsali_(c._1914).ogg", "at": "2026-12", "note": "The file page names the study of the record at https://excavatedshellac.com/2007/11/18/munira-al-mahdiyya-aldahre-kataa-awsali/, which gives the date and the instruments."}
+        {"id": "source/wikimedia-commons", "loc": "File:Aldahre Kata Awsali (c. 1914).ogg", "url": "https://commons.wikimedia.org/wiki/File:Aldahre_Kata_Awsali_(c._1914).ogg", "at": "2026-12", "note": "The file page names the study of the record at https://excavatedshellac.com/2007/11/18/munira-al-mahdiyya-aldahre-kataa-awsali/, which gives the date and the instruments"}
       ]
     },
     {
@@ -687,7 +693,7 @@
     {
       "slug": "evening-tahrir-square",
       "kind": "sound",
-      "label": "An evening beside Tahrir Square, 2012",
+      "label": "An evening at Tahrir Square, 2012",
       "title": "Tahrir Square, Al-Qahira, Ägypten - Tahrir Square",
       "title_lang": "de",
       "from": "sound/opus-1/aporee_13522_15774.mp3",
