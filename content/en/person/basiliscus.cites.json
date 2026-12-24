@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.130","hash":"6c47745dd87b7183","status":"verified","terms":["Timothy","Aelurus","Alexandrians"],"hint":["restored Timothy"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n129"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.130","hash":"c58de7305196e74f","status":"verified","terms":["Basiliscus","Zeno","475"],"hint":["succeeded in expelling Zeno"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n129"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.360","hash":"25f0852a67648049","status":"verified","missing":["Timothy"],"hint":["that of a conqueror"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n359"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.360","hash":"52d0240ac97f1ac3","status":"verified","terms":["Chalcedon"],"hint":["repeals the decrees"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n359"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.360","hash":"a31f2e0eb66c58a9","status":"verified","terms":["Zeno"],"missing":["Basiliscus"],"hint":["defeated and put to death by Zeno"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n359"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.360","hash":"affef4b9cd39d1e2","status":"verified","terms":["Constantinople","Church"],"hint":["held their opinions in religion"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n359"}
+]}

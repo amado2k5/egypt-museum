@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.48","hash":"103120fbdfbfa065","status":"verified","terms":["Ptolemy"],"hint":["thought rather discreditable"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n47"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.49","hash":"5bf25c22124fd209","status":"verified","terms":["Lagus","Macedonian"],"hint":["petite noblesse"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n48"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.49","hash":"fd0b35605c5897b0","status":"verified","terms":["Arsinoe"],"missing":["Macedonia"],"hint":["official genealogy"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n48"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.265","hash":"860ee7a384858f6a","status":"verified","terms":["Philip"],"hint":["always thought to be the king's son"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n264"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.270","hash":"273d7792413f135e","status":"verified","terms":["Lagus"],"hint":["ennobled it"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n269"}
+]}

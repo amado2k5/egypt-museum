@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.129","hash":"29085a6c7da73eba","status":"verified","terms":["Alexandrians","Timothy","Aelurus","Proterius"],"hint":["chose a monk named"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n128"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.129","hash":"792becb902abbf80","status":"verified","terms":["Timothy"],"hint":["nominee of his own"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n128"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.130","hash":"c40eb1044c77e5e3","status":"verified","hint":["proof of military"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n129"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.358","hash":"29085a6c7da73eba","status":"verified","terms":["Alexandrians","Aelurus","Proterius"],"missing":["Timothy"],"hint":["murdered Proterius in the baptistery"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n357"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.358","hash":"2da222031e77b9b0","status":"verified","missing":["Timothy"],"hint":["contractors for the freight"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n357"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.358","hash":"8d0beb1720a04914","status":"verified","terms":["Leo"],"hint":["ask their advice"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n357"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.359","hash":"453573dc776c7e6a","status":"verified","missing":["People","Timothy"],"hint":["Timotheus Salophaciolus"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n358"}
+]}
