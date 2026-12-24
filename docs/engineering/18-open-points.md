@@ -107,6 +107,13 @@ the audio descriptions and captions of the films. The method page says so.
 
 ## 7. Not proved
 
+- **Lines that a scan lost.** Eight books have no second reading of their scan, so lines may be missing from the index: Blunt, Cromer (both
+  volumes), Ibn Battuta, *Cairo Sketches*, Milner, Muir and Murray. A machine can also misread a number: the title page of Lane's book reads
+  1925 for 1825 in the new index. Take a number from the picture of the page.
+- **The lists "In the library".** 219 new lists were drawn on 24 December 2026, and 60 of them were read: none was wrong. The older lists were last
+  sampled before their repair, with about 5 wrong of 60 for places and 5 of 50 for monuments.
+- Left out of the library: the census of 1882 (two pictures only), volume 2 of the census of 1917 (no table of villages), and the end of part 8 of the
+  Khitat, which the scan does not have.
 - Everything that only a real deploy can prove (`06`, section 11).
 - Safari, Firefox, a real phone, a screen reader, a printer. The checks use Chromium at fourteen sizes, with and without JavaScript.
 - Audio description of films with sound (WCAG 1.2.5) is not there. The accessibility page says so.
@@ -121,6 +128,7 @@ the audio descriptions and captions of the films. The method page says so.
 - `schema/commons-us-grounds.json`: Egyptian photographs that Commons holds by the law of Egypt alone. The word on the United States is our
   reading of that law (D306). A person who knows the law should read the list once.
 - Pictures of new buildings that came with the image statements of Wikidata (D309).
+- The picture of Philo of Alexandria is an engraving of 1584, taken from a book of 1952. Commons says public domain; the retouching of 1952 is the doubt.
 - al-Mansur, al-Muqtadir, al-Musta'sim, Harun al-Rashid and Hasan-i Sabbah still show a picture that a painter made up centuries later. The
   page of al-Shafi'i lost its own for that reason (D301) and shows the cemetery that bears his name.
 - 22 pages still open with a map or a plan (Damanhur, Gaza, Tahta, Wadi el-Natrun and others): the museum holds no photograph of them. The

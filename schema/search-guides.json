@@ -129,7 +129,8 @@
   {"words": ["sadat", "السادات"], "to": ["person/anwar-sadat"]},
   {"words": ["mubarak", "مبارك"], "to": ["person/hosni-mubarak"]},
   {"words": ["tahrir", "التحرير"], "to": ["monument/tahrir-square"]},
-  {"words": ["mo salah"], "to": ["person/mohamed-salah"]}
+  {"words": ["mo salah"], "to": ["person/mohamed-salah"]},
+  {"words": ["mummy portrait", "mummy portraits", "fayum portrait", "fayum portraits", "faiyum portrait", "faiyum portraits", "fayoum portraits", "وجوه الفيوم", "بورتريهات الفيوم"], "to": ["topic/fayum-mummy-portraits"]}
  ],
  "start": {"people": {
   "person/narmer": -3125, "person/imhotep": -2750, "person/khufu": -2633, "person/weni-the-elder": -2350,

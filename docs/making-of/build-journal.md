@@ -674,3 +674,27 @@ set closes most of their points; the rest are in work.
   the day before the build: keep the rule as it stands. The order was withdrawn within minutes. The new fact now goes to the founder.
 - **A correction that broke a rule.** One corrected paragraph grew to 127 words, and a part of a story has at most 120, so that a slide
   fits one screen. The build refused it and said why.
+
+## 24 December 2026 · Sets 30 and 31 · Faces, names and the way people ask
+
+- **A wall of people.** The hall of the people was a long list. It now opens with 49 people, from Narmer to Mohamed Salah: a picture where the
+  museum has a free one, and the name in large Arabic letters where it has none. The chapters and the parts of the River have their pictures too.
+- **43 more accounts.** Nine events of the modern country, from the tanks before the Abdeen Palace in 1942 to the funeral of Nasser; and 34
+  more, from Khufu's ship to koshari. The museum has 1,427 texts.
+- **A title before a name.** Egyptians ask for "الملك فاروق", King Farouk, and the record says only "Farouk". The search found nothing. It now
+  drops the title, asks again, and says that it did.
+- **The books read again.** Some old scans had a poor text behind them, and were read again with a better reader. Then all 15,494 citations were run against
+  the new index: 12,921 stand on their page, the others point to web pages and to data that the index does not hold, and none fails.
+- **Captions for people.** "121012-N-WO496-004 SUEZ CANAL" is the name of a file, not a caption. A rule made 2,328 of them plain, and 218 were
+  written by hand.
+- **A picture of the right age.** The First Intermediate Period opened with tombs that are mostly younger. It opens now with the painted stela
+  of a man named Indi and his wife Mutmuti, of about 2100 BCE.
+
+**What went wrong, and what it taught.**
+
+- **A reviewer's good advice against the brief.** It was sensible to hide 2,315 thin pages from search engines. The brief says: allow everything. Two of our
+  own checks stopped the change, and the search for their reason led back to the brief. The lesson is in `lessons/`.
+- **A better reader makes new mistakes.** The new reading of Lane's title page says 1925 where the page says 1825. The check of citations found
+  it, because one of our sentences rests on that year. We looked at both readings, and the text was right.
+- **A job that would have run for hours.** The program that finds the books for each page lost its store of earlier searches after a merge and began again on
+  the slow disk. It was stopped, and the finished lists of the helper were joined by hand in seconds.
