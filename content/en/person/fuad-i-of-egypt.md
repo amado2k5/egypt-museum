@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Fuad was the first king of modern Egypt, and much of his reign was a contest with its parliament. {cite:encyclopaedia-of-islam-2 v.2 p.976 "title of king|constitution|Parliament"} He was born in the palace at [Giza](/place/giza/) in 1868. At eleven he followed his father, the deposed khedive [Ismail](/person/ismail-pasha/), into exile. {cite:encyclopaedia-of-islam-2 v.2 p.976 "26 March 1868|exile|1879"} He grew up in Geneva and Turin and served as a young officer of the Italian artillery. {cite:encyclopaedia-of-islam-2 v.2 p.976 "Geneva|Turin|artillery"} From 1908 to 1913 he was the first rector of the new university in Cairo. {cite:encyclopaedia-of-islam-2 v.2 p.976 "Rectorship|1908-13"}
+
+In 1917 he became sultan under British protection, and on 15 March 1922 king. {cite:encyclopaedia-of-islam-2 v.2 p.976 "9 October 1917|15 March 1922"} Nearly every free election gave the [Wafd](/group/wafd-party/) the majority, yet it governed for only three short periods. {cite:encyclopaedia-of-islam-2 v.2 p.976 "Wafdist majority|three rather brief"} In 1930 the constitution was abolished for one that gave the king more power; the old one returned in 1935. {cite:encyclopaedia-of-islam-2 v.2 p.976 "abrogated|1935"} {cite:egypt-a-country-study-1991 p.92 "constitution in 1930|monarch"} He also founded schools and learned societies, and supported historians. {cite:encyclopaedia-of-islam-2 v.2 p.976 "founded schools|historical studies"} He died on 28 April 1936, and his son [Farouk](/person/farouk-of-egypt/) followed him. {cite:egypt-a-country-study-1991 p.92 "April 28, 1936|Faruk"}

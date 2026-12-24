@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.93","hash":"48798c868686bf40","status":"verified","hint":["secret apparatus"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.97","hash":"aa79ffffff2b49c3","status":"verified","terms":["1949","Banna"],"hint":["February 1949","security branch"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.97","hash":"de49e00713dad4ae","status":"verified","terms":["Nuqrashi"],"missing":["1948"],"hint":["ordered to dissolve","murdered Nuqrashi"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1078","hash":"1980ccb05f47b090","status":"verified","terms":["Canal","Zone"],"hint":["Canal Zone","cell principle"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1078","hash":"21f53a760a356db9","status":"verified","terms":["Hassan","Banna","Muslim","Brotherhood"],"missing":["1928"],"hint":["1906","schoolteacher","Brotherhood"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1078","hash":"3686024ed3acf68b","status":"verified","terms":["1933","Cairo"],"hint":["1933","prime ministers"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1078","hash":"7ce9188a116db224","status":"verified","terms":["Muslim"],"hint":["sicknesses","springs"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1078","hash":"8307d86c005f7572","status":"verified","terms":["Cairo","1927","Ismailia","Suez","Canal"],"hint":["1927","government schoolteacher"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1078","hash":"d1ed4743c62881ce","status":"verified","missing":["Prophet"],"hint":["watch-maker","editor"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1079","hash":"b205d0e49d0b1c4f","status":"verified","terms":["War"],"missing":["World"],"hint":["brief periods"],"offset":0}
+]}

@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/amer-egypt-between-the-superpowers-1984","loc":"p.20","hash":"0741a5bb6da9db45","status":"verified","terms":["Novels","Karnak","1974","1967"],"missing":["Café"],"hint":["Al-Karnak","mood of the country"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA152686/DTIC_ADA152686.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.197","hash":"0d03ce6ab4ffc6ab","status":"verified","hint":["poor and the middle class","political"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.197","hash":"f42072dd41e9d1c4","status":"verified","terms":["1988","Nobel","Prize"],"missing":["Arab"],"hint":["Nobel Prize for Literature in 1988"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.209","hash":"8a2d1e54fe7e2648","status":"verified","terms":["Arabic"],"missing":["Palace","Walk","Cairo","1919"],"hint":["Trilogy","realism"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.570","hash":"7595136fdff59a27","status":"verified","terms":["1983","Fattouma","Battuta"],"hint":["Nobel Prize","allegorical"],"offset":0},
+{"s":"source/islam-museum","loc":"person/naguib-mahfouz","hash":"abd4d8129070c84e","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/naguib-mahfouz","hash":"d0c030754f0ead41","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/naguib-mahfouz","hash":"ef3dac231e305a7a","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/naguib-mahfouz","hash":"f42072dd41e9d1c4","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q3149381","hash":"8a2d1e54fe7e2648","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q510850","hash":"848dc7eb69bdc1cf","status":"unverifiable-by-index"}
+]}

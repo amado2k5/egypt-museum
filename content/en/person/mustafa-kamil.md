@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Mustafa Kamil brought the struggle against the British occupation back to life after Urabi's defeat, and he was dead at thirty-four. {cite:encyclopaedia-of-islam-2 v.7 p.769 "second nationalist movement"} {cite:encyclopaedia-of-islam-2 v.7 p.770 "age of 34"} He was born in Cairo in 1874, the son of an army engineer, and took a law degree at Toulouse. {cite:encyclopaedia-of-islam-2 v.7 p.769 "1874|engineer|Toulouse"} He founded a school and, in 1900, the newspaper *al-Liwa*, "The Banner". {cite:encyclopaedia-of-islam-2 v.7 p.769 "school|1900"}
+
+In June 1906, British officers shooting pigeons at the village of [Denshawai](/event/denshawai-incident/) got into a fight with the villagers. One officer died, and a special court had four peasants put to death. {cite:egypt-a-country-study-1991 p.86 "pigeons|1906|officers"} {cite:egypt-a-country-study-1991 p.87 "Four peasants|special"} Kamil hurried to London and tried to convince the prime minister that [Lord Cromer](/person/evelyn-baring-1st-earl-of-cromer/) must go. {cite:encyclopaedia-of-islam-2 v.7 p.769 "hurried to London|recalling"} In December 1907 more than a thousand delegates met in Cairo for the first congress of his [National Party](/group/watani-party/) and made him president for life. {cite:encyclopaedia-of-islam-2 v.7 p.769 "1,017 delegates"} {cite:encyclopaedia-of-islam-2 v.7 p.770 "life-President"} Its demand was simple: the British must leave at once. {cite:egypt-a-country-study-1991 p.87 "evacuate Egypt immediately"} He died nine weeks later, on 10 February 1908. {cite:encyclopaedia-of-islam-2 v.7 p.770 "10 February 1908"}
