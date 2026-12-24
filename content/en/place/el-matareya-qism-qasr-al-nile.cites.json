@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.334","hash":"b663a5221fd0a953","status":"verified","terms":["Virgin","Tree"],"missing":["1914"],"hint":["Virgin's Tree"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n333"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.681","hash":"6354e8283de7f80b","status":"verified","missing":["Christian"],"hint":["المارستانات","المطرية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n680"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.683","hash":"6735161b25862e4f","status":"verified","hint":["مريم","البلسان"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n682"},
+{"s":"source/wikidata","loc":"Q130216010","hash":"5e2ac8a3e0703ef2","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q398152","hash":"b2237d2fa1b3b0d1","status":"unverifiable-by-index"}
+]}

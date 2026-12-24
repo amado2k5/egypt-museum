@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Egyptian was written from about 3300 BCE on. In its last form, [Coptic](/topic/coptic/), people probably still spoke it until the 15th century, and churches still use it. {cite:encyclopaedia-of-islam-2 v.8 p.1082 "3300 B.C.|probably spoken until"} Its nearest relatives are the Semitic languages, such as Arabic and Hebrew, and Berber. {cite:encyclopaedia-of-islam-2 v.8 p.1082 "Egyptian and Berber"} Like Arabic it builds words on two or three consonants, and it has a special form for two of a thing. {cite:moret-from-tribe-to-empire-1926 p.192 "duals in|triliteral"} People wrote it in several scripts, one after the other or side by side: [hieroglyphs](/topic/egyptian-hieroglyphs/), [hieratic](/topic/egyptian-hieratic/) and [Demotic](/topic/egyptian-demotic/). Coptic uses Greek letters. {cite:encyclopaedia-of-islam-2 v.8 p.1082 "hieratic|Greek alphabet"} Spoken Egyptian kept changing, while scribes held on to the old [Middle Egyptian](/topic/middle-egyptian/) of the classic books. {cite:moret-the-nile-and-egyptian-civilization-1927 p.540 "classical literature in Egypt"} The exhibit [Languages and scripts](/story/languages-and-scripts/) follows the whole road.

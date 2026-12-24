@@ -1,6 +1,6 @@
 /* The locator: the Ribbon (when) and the River (where). Both are on every page.
-   Small screens: two strips that scroll sideways. From 60em: the Ribbon is a full strip of thirty equal segments
-   under the header, and the River is a rail down the left edge, drawn from the First Cataract at the top to the
+   Small screens: two strips of names that scroll sideways. From 60em: the Ribbon is a full strip of thirty segments
+   under the header, where the chapter of the page shows its name, and the River is a rail down the left edge, drawn from the First Cataract at the top to the
    sea at the bottom, so "upstream" is up. */
 .ribbon, .river {
   background: var(--bg-raised); min-width: 0;
@@ -11,64 +11,81 @@
 .now { margin: 0; padding: var(--s-1) 0; font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); }
 .now .k { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-right: .5em; }
 .now a { color: var(--text); font-weight: 600; }
-.ribbon ol, .river ol { list-style: none; margin: 0; padding: 0 0 var(--s-2); display: flex; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
-
-/* The Ribbon. Each segment carries the colour of its chapter as a band; the text stays in the text colours. */
-.ribbon ol { gap: 2px; }
-.ribbon li { flex: 1 0 2.75rem; position: relative; }
-.ribbon li a {
-  display: block; min-height: 2.25rem; padding-top: .4rem; border-top: .5rem solid var(--chapter);
-  background: var(--bg); color: var(--text-muted); text-align: center; text-decoration: none;
-  font: 500 var(--t--1)/1 var(--sans); font-variant-numeric: tabular-nums;
+.ribbon ol, .river ol {
+  list-style: none; margin: 0; padding: 0 1.5rem var(--s-2) 0; display: flex; overflow-x: auto; scrollbar-width: none;
+  scroll-padding-inline: 2.5rem; -webkit-mask: var(--fade); mask: var(--fade);
 }
-.ribbon li a:hover { color: var(--text); background: var(--bg-sunken); }
+
+/* The Ribbon. Each segment carries the colour of its chapter as a band; the text stays in the text colours. On a
+   small screen a segment is a tab with the number and the name of the chapter. */
+.ribbon ol { gap: 2px; }
+.ribbon li { flex: 0 0 auto; display: flex; position: relative; }
+.ribbon li a {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: .45em; min-height: 2.25rem; padding: 0 .7rem;
+  border-top: .3rem solid var(--chapter); background: var(--bg); color: var(--text); text-decoration: none; white-space: nowrap;
+  font: 500 var(--t--1)/1.1 var(--sans);
+}
+.ribbon .n { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.ribbon .l .y { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ribbon li a:hover { color: var(--link-hover); background: var(--bg-sunken); }
 .ribbon li a[aria-current] {
-  color: var(--text); background: var(--bg-sunken); font-weight: 700;
+  color: var(--heading); background: var(--bg-sunken); font-weight: 700;
   box-shadow: inset 0 -.2rem 0 var(--chapter); view-transition-name: ribbon-now;
 }
-.ribbon .l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The River as a strip: beads on a line. The three lands beside the valley are off the line. */
 .river ol { gap: var(--s-3); align-items: center; }
 .river li { position: relative; flex: 0 0 auto; }
 .river li a {
-  display: block; padding: .6rem .75rem; min-height: 2.5rem; white-space: nowrap; text-decoration: none;
+  display: flex; align-items: center; padding: 0 .75rem; min-height: 2.25rem; white-space: nowrap; text-decoration: none;
   background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); border-radius: 2px;
   font: 500 var(--t--1)/1.2 var(--sans);
 }
 .river li a:hover { color: var(--link-hover); background: var(--bg-sunken); }
-.river li a[aria-current] { border-color: var(--heading); box-shadow: inset 0 -.2rem 0 var(--heading); font-weight: 700; view-transition-name: river-now; }
+.river li a[aria-current] { border-color: var(--heading); box-shadow: inset 0 -.2rem 0 var(--heading); color: var(--heading); font-weight: 700; view-transition-name: river-now; }
 .river li.on-river + li.on-river::before {
   content: ""; position: absolute; right: 100%; top: 50%; width: var(--s-3); height: 2px; background: var(--accent-lapis);
 }
 .river li.beside a { border-style: dashed; }
+/* The two strips name the chapter and the reach, and a script brings them into view: the lines above the strips
+   would say the same again. Without a script the lines stay, because a strip then begins at its first name. */
+@media (max-width: 59.99em), (max-height: 30em) {
+  [data-js]:not([data-room]) .now { display: none; }
+  [data-js] .ribbon { padding-top: var(--s-1); }
+}
 
-@media (min-width: 60em) {
+@media (min-width: 60em) and (min-height: 30.01em) {
   body {
     grid-template-columns: calc(10.5rem + var(--gutter)) minmax(0, 1fr);
     grid-template-rows: auto auto 1fr auto;
     grid-template-areas: "head head" "ribbon ribbon" "river main" "foot foot";
   }
   .ribbon { border-bottom: 1px solid var(--line); }
-  .ribbon ol { overflow: visible; padding: var(--s-2) 0 var(--s-3); }
-  .ribbon li { flex: 1 1 0; min-width: 0; }
-  .ribbon li a { min-height: 2.25rem; }
-  /* The name of a chapter shows under its segment when the pointer or the keyboard is on it. */
-  .ribbon li a:hover .l, .ribbon li a:focus-visible .l {
-    width: auto; height: auto; overflow: visible; clip-path: none; z-index: 5;
+  .ribbon ol { overflow: visible; padding: var(--s-2) 0 var(--s-3); -webkit-mask: none; mask: none; }
+  .ribbon li { flex: 1 1 0; min-width: 1.5rem; }
+  .ribbon li a { min-height: 2.5rem; padding: 0; border-top-width: .5rem; color: var(--text-muted); white-space: normal; }
+  .ribbon .l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* The chapter of the page shows its name on the strip. */
+  .ribbon li:has(> [aria-current]) { flex: 0 1 11rem; }
+  .ribbon li a[aria-current] { padding: 0 .4rem; }
+  .ribbon a[aria-current] .l { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: .8rem; }
+  /* The name of another chapter shows under its segment when the pointer or the keyboard is on it. */
+  .ribbon li a:not([aria-current]):hover .l, .ribbon li a:not([aria-current]):focus-visible .l {
+    width: max-content; max-width: 20rem; height: auto; overflow: visible; clip-path: none; z-index: 5;
     top: calc(100% + 2px); left: 50%; transform: translateX(-50%);
     padding: var(--s-2) var(--s-3); background: var(--bg-raised); color: var(--text);
     border: 1px solid var(--line-strong); border-top: .2rem solid var(--chapter);
     font: 400 var(--t--1)/1.3 var(--sans); text-align: left;
   }
-  .ribbon li:nth-child(-n+5) a .l { left: 0; transform: none; }
-  .ribbon li:nth-last-child(-n+5) a .l { left: auto; right: 0; transform: none; }
+  .ribbon li a:not([aria-current]) .l .y { position: static; width: auto; height: auto; clip-path: none; }
+  .ribbon li:nth-child(-n+5) a:not([aria-current]) .l { left: 0; transform: none; }
+  .ribbon li:nth-last-child(-n+5) a:not([aria-current]) .l { left: auto; right: 0; transform: none; }
 
   /* The River as a rail. */
   .river { border-bottom: 0; background: transparent; padding: var(--s-5) var(--s-3) var(--s-6) max(var(--gutter), env(safe-area-inset-left)); align-self: start; }
   .river .now { padding: 0 0 var(--s-3); }
   .river .now a { display: block; }
-  .river ol { flex-direction: column; align-items: stretch; gap: 0; overflow: visible; padding: 0; }
+  .river ol { flex-direction: column; align-items: stretch; gap: 0; overflow: visible; padding: 0; -webkit-mask: none; mask: none; }
   .river li { padding-left: 1.7rem; }
   .river li a { border: 0; background: transparent; white-space: normal; padding: .55rem .4rem; min-height: 2.5rem; border-radius: 2px; }
   .river li a[aria-current] { box-shadow: none; background: var(--bg-raised); color: var(--heading); }
@@ -90,7 +107,7 @@
 }
 /* From 80em the name of the chapter stands beside the strip, above the River rail. Below that the strip needs the
    whole width, so that each of its thirty segments stays a target of at least 24 CSS px. */
-@media (min-width: 80em) {
+@media (min-width: 80em) and (min-height: 30.01em) {
   .ribbon { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); align-items: start; }
   .ribbon .now { padding-top: var(--s-3); }
   .ribbon .now a { display: block; }
@@ -101,7 +118,7 @@
 }
 /* The drawing of this country's river: the Delta opens as a fan, and the last reach lies on the sea.
    Another country museum replaces these two rules. */
-@media (min-width: 60em) {
+@media (min-width: 60em) and (min-height: 30.01em) {
   .river li:has([data-r="delta"])::after {
     left: 0; width: 1.2rem; height: .9rem; margin-top: -.45rem; border: 0; border-radius: 0;
     background: var(--accent-lapis); clip-path: polygon(50% 0, 100% 100%, 0 100%);
@@ -110,6 +127,37 @@
   .river li:has([data-r="delta"]) + li.on-river::before { left: 0; top: 50%; width: 1.2rem; height: 2px; }
   .river li:has([data-r="delta"]) + li.on-river::after { display: none; }
   .river li:has([data-r="delta"]) + li.on-river:has(a[aria-current])::before { background: var(--heading); height: 4px; margin-top: -1px; }
+}
+/* From 90em the chapter before and the chapter after show their names too. */
+@media (min-width: 90em) and (min-height: 30.01em) {
+  .ribbon li:has(> [aria-current]) { flex-basis: 13rem; }
+  .ribbon li.nb { flex: 0 1 8.5rem; }
+  .ribbon li.nb a:not([aria-current]) { padding: 0 .4rem; color: var(--text); }
+  .ribbon li.nb a:not([aria-current]) .l {
+    position: static; width: auto; max-width: none; height: auto; overflow: visible; clip-path: none; transform: none;
+    padding: 0; border: 0; background: none; font: 500 .8rem/1.1 var(--sans);
+  }
+  .ribbon li.nb a .l .y { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+}
+/* A low and wide screen (a phone on its side): one row for the header, and one for the two strips side by side, so
+   that the page itself begins in the upper half of the screen. */
+@media (max-height: 30em) and (min-width: 30em) {
+  body {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "head head" "ribbon river" "main main" "foot foot";
+  }
+  .site-head { flex-wrap: nowrap; }
+  .halls { order: 0; flex: 1 1 auto; margin: 0; }
+  .mark { margin-right: var(--s-3); }
+  .mark-s { display: none; }
+  .ribbon { border-bottom: 1px solid var(--line); padding-right: var(--s-2); }
+  .river { padding-left: var(--s-2); }
+  .ribbon, .river { padding-top: var(--s-1); }
+  .ribbon ol, .river ol { padding-bottom: var(--s-1); }
+  html:not([data-js]) .ribbon ol, html:not([data-js]) .river ol { display: none; }
+  main { padding-top: var(--s-2); padding-bottom: var(--s-6); }
+  main .crumbs ol { flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: var(--s-1); }
+  main .kicker { font-size: .8rem; letter-spacing: .06em; margin-bottom: var(--s-1); }
 }
 @media (forced-colors: active) {
   .ribbon li a { border-top-color: CanvasText; }

@@ -9,15 +9,19 @@ import { partsOf } from '../lib/texts.ts';
 import { accountSection, Notes } from '../lib/prose.ts';
 import { byImportance, byName, byTime, STORY_CLASSES, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
-import { cards, countHead, crumbs, link } from './parts.ts';
+import { openings } from '../lib/openings.ts';
+import { cards, countHead, crumbs, link, openingFigure } from './parts.ts';
 import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
 import { governorateCards } from './visit.ts';
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** A capital at the start of a line. "c." before a year stays small. */
+const cap = (s: string) => (s.startsWith('c. ') ? s : s.charAt(0).toUpperCase() + s.slice(1));
 const SHOW = 12;
+/** The styles of the opening of a chapter and of the page of the rulers: site/styles/time.css. */
+export const TIME_CSS = raw('<link rel="stylesheet" href="/assets/time.css">');
 // The order of the classes on a chapter, a reach or a crossing page.
 const ORDER = ['state', 'person', 'event', 'place', 'monument', 'object', 'work', 'topic', 'deity', 'group'];
 
@@ -29,16 +33,18 @@ function byClassOf(list: R[]): Map<string, R[]> {
 
 /** The sections of a chapter, reach or crossing: the first records of each class and a link to the whole list. */
 function classSections(store: Store, out: Out, base: string, heading: string, list: R[],
-  ctx: { crumbs: [string, string][]; chapter?: string; reach?: string; hall: string }): { html: Raw; pages: number } {
+  ctx: { crumbs: [string, string][]; chapter?: string; reach?: string; hall: string }): { html: Raw; pages: number; here: [string, string, number][] } {
   const groups = byClassOf(list);
   let pages = 0;
   const parts: Raw[] = [];
+  const here: [string, string, number][] = [];
   for (const cls of ORDER) {
     const items = groups.get(cls);
     if (!items?.length) continue;
     const c = store.schema.classes[cls];
     const sorted = cls === 'event' || cls === 'state' ? items.slice().sort(byTime) : items;
-    parts.push(h`<section class="group">${countHead(2, cap(c.plural), items.length)}${
+    here.push([`h-${cls}`, cap(c.plural), items.length]);
+    parts.push(h`<section class="group" aria-labelledby="h-${cls}">${countHead(2, cap(c.plural), items.length, `h-${cls}`)}${
       cards(store, (cls === 'event' ? items : sorted).slice(0, SHOW), { pic: cls === 'object' || cls === 'monument' })}${
       items.length > SHOW ? h`<p class="more"><a href="${base}${cls}/">See all ${num(items.length)} ${c.plural}</a></p>` : ''}</section>`);
     if (items.length > SHOW) {
@@ -48,7 +54,7 @@ function classSections(store: Store, out: Out, base: string, heading: string, li
       });
     }
   }
-  return { html: h`${parts}`, pages };
+  return { html: h`${parts}`, pages, here };
 }
 
 function contentFile(cls: string, slug: string, ending = '.md'): string | undefined {
@@ -79,6 +85,8 @@ export function axisPages(store: Store, out: Out): number {
     const notes = new Notes();
     const text = contentFile('period', slug);
     const cites = contentFile('period', slug, '.cites.json') ?? null;
+    // The story stands first on the page, so its sources have the first numbers.
+    const story = text ? accountSection(text, `content/en/period/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${c.id}/`, title: c.label, kind: `Chapter ${c.n}`, parts: partsOf(html, 'h-account') })) : '';
     const facts: Raw[] = [];
     facts.push(h`<div><dt>Years</dt><dd>${cap(chapterYears(c))}${rec.src[0] ? notes.mark(rec.src[0]) : ''}</dd></div>`);
     const note = rec.facts?.find((f) => f.k === 'note');
@@ -95,18 +103,21 @@ export function axisPages(store: Store, out: Out): number {
     for (const s of rec.src) notes.add(s);
     const prev = chapters[i - 1];
     const next = chapters[i + 1];
+    const pic = openingFigure(store, openings().chapters[slug]);
+    const jump: [string, string, number?][] = [...(story ? [['h-account', t('chapter.story')] as [string, string]] : []), ['h-along', t('chapter.along.short')], ...secs.here];
     const body = h`<article class="rec rec-period">${crumbs([['/time/', 'Time']])}
-<header class="rec-head"><p class="kicker">Chapter ${c.n} of ${chapters.length}</p><h1>${c.label}</h1>
-<p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p></header>
-<section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">At a glance</h2><dl class="facts">${facts}</dl></section>
-${text ? accountSection(text, `content/en/period/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${c.id}/`, title: c.label, kind: `Chapter ${c.n}`, parts: partsOf(html, 'h-account') })) : ''}
-<section class="along" aria-labelledby="h-along"><h2 id="h-along">Along the River in this chapter</h2><ul class="tally">${river}</ul></section>
+<header class="open${pic ? (pic.tall ? ' open-tall' : ' open-wide') : ''}"><div class="open-words"><p class="kicker">${t('chapter.of', c.n, chapters.length)}</p><h1>${c.label}</h1>
+<p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
+<nav class="open-jump" aria-label="${t('chapter.jump')}"><ul>${jump.map(([id, label, n]) => h`<li><a href="#${id}">${label}</a>${n === undefined ? '' : h` <span class="count">${num(n)}</span>`}</li>`)}</ul></nav></header>
+<div class="rec-cols">${story ? h`<div class="rec-story">${story}</div>` : ''}
+<div class="rec-side"><section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">${t('chapter.glance')}</h2><dl class="facts">${facts}</dl></section>
+<section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('chapter.along')}</h2><ul class="tally">${river}</ul></section></div></div>
 ${secs.html}
 ${librarySection(store, c.id)}
 <nav class="compass" aria-label="Four directions"><ul>${prev ? h`<li class="go-e"><a rel="prev" data-go="e" href="/${prev.id}/"><span class="dir">Earlier</span> <span class="to">${prev.label}</span></a></li>` : ''}${
       next ? h`<li class="go-l"><a rel="next" data-go="l" href="/${next.id}/"><span class="dir">Later</span> <span class="to">${next.label}</span></a></li>` : ''}</ul></nav>
 ${sourcesList(store, notes)}</article>`;
-    out.page(`/${c.id}/`, page(store, { url: `/${c.id}/`, title: c.label, desc: `${c.long}. ${cap(chapterYears(c))}.`, chapter: c.id, hall: 'time', layout: 'p-record' }, body));
+    out.page(`/${c.id}/`, page(store, { url: `/${c.id}/`, title: c.label, desc: `${c.long}. ${cap(chapterYears(c))}.`, chapter: c.id, hall: 'time', layout: 'p-record', head: TIME_CSS }, body));
     pages++;
   });
 

@@ -62,7 +62,8 @@ def main():
             wanted[e["id"]] = e
     more = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "schema", "im-more.json")
     for rid, label, _why in json.load(open(more, encoding="utf8"))["records"]:
-        if rid in wanted:
+        # The first list can hold it as a record that only another record names. This list makes it a record of its own.
+        if wanted.get(rid, {}).get("strong"):
             continue
         rec = load(im_data, rid)
         if rec is None or rec.get("label", {}).get("en") != label or rec.get("status", {}).get("review") != "published":

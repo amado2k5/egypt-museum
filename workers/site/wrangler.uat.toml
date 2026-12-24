@@ -24,7 +24,7 @@ bucket_name = "islam-museum-uat"
 # and /robots.txt disallows everything. UAT has no IndexNow key and never announces a page.
 ROBOTS = "noindex"
 
-# The graph service of UAT, when there is one (see wrangler.production.toml).
-# [[services]]
-# binding = "GRAPH"
-# service = "egypt-museum-graph-uat"
+# The graph service of UAT, a Worker of its own (see wrangler.production.toml). deploy-uat.yml deploys it first.
+[[services]]
+binding = "GRAPH"
+service = "egypt-museum-graph-uat"

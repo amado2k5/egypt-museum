@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.233","hash":"696cd61f709f3371","status":"verified","missing":["Ali","Nafisa","Bayda"],"hint":["نفيسة","مات على بيك"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.233","hash":"6b89392781c9930f","status":"verified","missing":["Ali","Bey"],"hint":["وضربه بالسيف","وجهه"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.233","hash":"cfbd7b8e1c4c9849","status":"verified","missing":["Ibrahim","Bey"],"hint":["ابراهيم بيك","الاموال","بالروضة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.234","hash":"03718704008974b5","status":"verified","missing":["Greek"],"hint":["الحدادين","والفحم","مراكب"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.234","hash":"830d6c05d856a65e","status":"verified","missing":["Giza"],"hint":["بقصر الجيزة","بستانا","النخيل"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.235","hash":"def03835d0b22dfd","status":"verified","hint":["الست سنوات","البر الشرقى"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.236","hash":"791d4c9730c9696c","status":"verified","missing":["Amr","Fustat"],"hint":["عمارة","جامع عمرو بن العاص"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.69","hash":"37d11cb7db110e9e","status":"verified","terms":["Murad","Bey","Napoleon","1798"],"hint":["Murad Bey","Ibrahim Bey","Imbabah"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.69","hash":"c4722aa6dc5f62da","status":"verified","terms":["1798","French","Imbaba","Cairo"],"hint":["Imbabah","fled","Upper Egypt"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

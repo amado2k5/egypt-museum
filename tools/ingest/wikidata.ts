@@ -646,6 +646,15 @@ function build(k: Kept, id: string): Rec {
       if (r[2]?.circa) bump('rule: held_office to an office of rule, marked as approximate');
     }
   }
+  // "Notable work" is a book, a picture or a film that the person made. Of a tower or a university it says that the person planned
+  // or founded it, and nobody writes a building: the name stands as a fact.
+  for (const r of rel.filter((x) => x[0] === 'author_of' && !/^(?:work|object)\//.test(x[1]))) {
+    rel.splice(rel.indexOf(r), 1);
+    const q = ids(e, 'P800').find((x) => resolve(x) === r[1]);
+    const v = q && (entityOf.get(q)?.en ?? labelOf(q));
+    if (v) facts.push({ k: 'notable work', v, s: 0 });
+    bump('notable work: a building or an institution is told as a fact');
+  }
   // The years of a rule from a museum or a book, where Wikidata has none (schema/rulers.json, reigns).
   if (k.cls === 'person' && RULE.reigns.has(e.q)) {
     const row = RULE.reigns.get(e.q)![0]!;
@@ -783,7 +792,8 @@ function build(k: Kept, id: string): Rec {
   const said = DESC.get(e.q);
   if (said) {
     useFix('descs', e.q, said[1]!, e);
-    if (e.den !== said[2]) throw new Error(`schema/record-fixes.json (descs) expects the description "${said[2]}" for ${e.q}; the stored file has "${e.den}"`);
+    // The harvest and the API differ in the first letter of some descriptions.
+    if (e.den?.toLowerCase() !== said[2]!.toLowerCase()) throw new Error(`schema/record-fixes.json (descs) expects the description "${said[2]}" for ${e.q}; the stored file has "${e.den}"`);
   }
   const den = said?.[3] ?? e.den;
   const desc = den && !findBlocked(den).length ? den.charAt(0).toUpperCase() + den.slice(1) : undefined;

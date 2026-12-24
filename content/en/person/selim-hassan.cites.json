@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.34","hash":"071bb9871bce835d","status":"verified","hint":["serdabs","statues"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n33"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.34","hash":"62f5ebc0a6592c9e","status":"verified","missing":["Rawer"],"hint":["RA-WER","High Priest","vth dynasty"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n33"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.34","hash":"a28143c51a059e81","status":"verified","terms":["University","Giza","Sphinx"],"missing":["1929"],"hint":["Egyptian University","December 11th","Sphinx"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n33"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.35","hash":"4e74d4737221f058","status":"verified","hint":["largest private tomb"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n34"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.35","hash":"aa00a1c4a8c2e4cf","status":"verified","hint":["robber","necklace","sarcophagus"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n34"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.4","hash":"dcd25ca2f3e84596","status":"verified","terms":["Selim","Hassan"],"missing":["Egyptologist","Sphinx"],"hint":["EXCAVATIONS AT GIZEH","SELIM HASAN"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n3"},
+{"s":"source/steindorff-steindorff-translated-by-selim-hassan-1923","loc":"p.5","hash":"b5d28bc4c5534275","status":"verified","terms":["1923"],"missing":["Arab","German"],"hint":["ديانة قدماء المصريين","١٩٢٣"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-140905/page/n4"},
+{"s":"source/wikidata","loc":"Q1391130","hash":"90389faa13c76efd","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1391130","hash":"efd3d925d15d8bfc","status":"unverifiable-by-index"}
+]}

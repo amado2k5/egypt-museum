@@ -15,18 +15,23 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 const workflow = readFileSync(join(ROOT, '.github', 'workflows', 'neo4j-sync.yml'), 'utf8');
 const validate = readFileSync(join(ROOT, '.github', 'workflows', 'validate.yml'), 'utf8');
 const uses = (text: string): string[] => [...text.matchAll(/^\s*uses:\s*(\S+)/gm)].map((m) => m[1]);
-/** The shell script of the one step that runs the sync, without its indent. */
-const script = ((): string => {
+/** The shell script of a step, without its indent. The workflow has two scripts: who may start it, and the sync. */
+const scriptOf = (step: string): string => {
   const lines = workflow.split('\n');
-  const start = lines.findIndex((line) => /^ {8}run: \|$/.test(line));
-  assert.ok(start > 0, 'the workflow has one script');
+  assert.equal(lines.filter((line) => /^ {8}run: /.test(line)).length, 2, 'the workflow has two scripts');
+  const at = lines.indexOf(`      - name: ${step}`);
+  assert.ok(at > 0, `the workflow has the step "${step}"`);
+  const start = lines.findIndex((line, i) => i > at && /^ {8}run: \|$/.test(line));
+  const next = lines.findIndex((line, i) => i > at && /^ {6}- name: /.test(line));
+  assert.ok(start > at && (next < 0 || start < next), `the step "${step}" has a script`);
   const body: string[] = [];
   for (const line of lines.slice(start + 1)) {
     if (line.trim() !== '' && !line.startsWith(' '.repeat(10))) break;
     body.push(line.slice(10));
   }
   return body.join('\n');
-})();
+};
+const script = scriptOf('Sync');
 const minNodes = Number(/^\s*MIN_NODES: '(\d+)'$/m.exec(workflow)?.[1]);
 
 test('the sync workflow starts by hand as a dry run, and every Monday', () => {
@@ -50,6 +55,27 @@ test('the sync workflow may read the repository and nothing else, and its action
   // Nothing is installed in the job that holds the secrets.
   assert.ok(!/npm (ci|install|i)\b|npx |pip install|curl |wget /.test(workflow));
   assert.match(workflow, /^concurrency:\n {2}group: neo4j-sync\n {2}cancel-in-progress: false$/m);
+});
+
+test('by hand, only the owner or an admin starts the sync; the schedule needs nobody', (t) => {
+  const first = workflow.slice(workflow.indexOf('    steps:\n'));
+  assert.match(first, /^ {4}steps:\n(?: {6}#.*\n)* {6}- name: Only the repository owner or an admin may start this workflow by hand\n {8}if: \$\{\{ github\.event_name == 'workflow_dispatch' \}\}\n/);
+  const dir = mkdtempSync(join(tmpdir(), 'graph-guard-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  // A stand-in for `gh`: it knows two people besides the owner.
+  writeFileSync(join(dir, 'gh'), '#!/bin/sh\ncase "$2" in\n  repos/o/r/collaborators/an-admin/permission) echo admin ;;\n  repos/o/r/collaborators/a-writer/permission) echo write ;;\n  *) exit 1 ;;\nesac\n');
+  chmodSync(join(dir, 'gh'), 0o755);
+  writeFileSync(join(dir, 'guard.sh'), scriptOf('Only the repository owner or an admin may start this workflow by hand'));
+  const run = (actor: string, again = actor) => spawnSync('bash', ['-e', join(dir, 'guard.sh')], {
+    encoding: 'utf8', env: { PATH: `${dir}:/usr/bin:/bin`, OWNER: 'owner', GH_REPO: 'o/r', ACTOR: actor, TRIGGERING_ACTOR: again },
+  });
+  assert.equal(run('owner').status, 0);
+  assert.equal(run('an-admin').status, 0);
+  for (const [actor, again] of [['a-writer', 'a-writer'], ['stranger', 'stranger'], ['owner', 'a-writer'], ['a-writer', 'owner'], ['', '']]) {
+    const r = run(actor, again);
+    assert.equal(r.status, 1, `${actor}, then ${again}`);
+    assert.match(r.stdout, /::error::.* may not start this workflow/);
+  }
 });
 
 test('the four secrets reach one step through its environment and are never written into a script', () => {

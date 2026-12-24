@@ -6,8 +6,8 @@ name: Neo4j sync
 # hashes that the database holds, compares them with the projection of data/, and writes only what is new, changed
 # or removed. A second run on the same commit writes nothing.
 #
-# Started by hand it is a dry run unless the box is cleared: it reads the database, prints the plan and writes
-# nothing. Every Monday it runs for real, but only on a database that a sync started by hand has filled before:
+# Only the repository owner or an admin may start it by hand. Started by hand it is a dry run unless the box is
+# cleared: it reads the database, prints the plan and writes nothing. Every Monday it runs for real, but only on a database that a sync started by hand has filled before:
 # the first load is a person's decision, and until then the Monday run does nothing and says so. A run that writes
 # must run on main.
 #
@@ -43,6 +43,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # github.actor is who started the run; github.triggering_actor is who started this attempt
+      # (it differs when another person re-runs the run). Both must be allowed.
+      - name: Only the repository owner or an admin may start this workflow by hand
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        run: |
+          set -euo pipefail
+          allowed() {
+            if [ "$1" = "$OWNER" ]; then return 0; fi
+            perm=$(gh api "repos/$GH_REPO/collaborators/$1/permission" --jq .permission 2>/dev/null || echo unknown)
+            [ "$perm" = "admin" ]
+          }
+          for who in "$ACTOR" "$TRIGGERING_ACTOR"; do
+            if ! allowed "$who"; then
+              echo "::error::$who may not start this workflow: only the repository owner or an admin may."
+              exit 1
+            fi
+          done
+          echo "Started by $TRIGGERING_ACTOR."
+
       - name: Check out the commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

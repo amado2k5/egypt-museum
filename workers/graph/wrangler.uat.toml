@@ -1,11 +1,11 @@
 # The graph query service of uat-egypt.islam.museum (UAT). See docs/engineering/09-graph-service.md.
-# Deployed only by .github/workflows/deploy.yml, which the founder starts. No agent deploys it.
+# Deployed only by .github/workflows/deploy-uat.yml, which the founder starts. No agent deploys it.
 #
 # The same code as production, as a second, independent Worker. It has no address of its own: the UAT site Worker
 # reaches it through the service binding GRAPH. Nothing in this file names a production Worker.
 #
 # Secrets (never in this file, never in git): NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE, copied by
-# the deploy workflow with `wrangler secret bulk`, on standard input. The museum has one AuraDB instance, so UAT
+# deploy-uat.yml with `wrangler secret bulk`, on standard input. The museum has one AuraDB instance, so UAT
 # reads the same graph as production. Its answers are cached apart: the cache key holds the environment.
 name = "egypt-museum-graph-uat"
 main = "src/index.js"

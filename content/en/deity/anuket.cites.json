@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.317","hash":"619cd9cac759aefc","status":"verified","terms":["Nubia"],"hint":["Anuket, mistress","canal"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n316"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.276","hash":"b3590429fc07496d","status":"verified","hint":["expedition then passing up"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n275"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.101","hash":"78a48f590cd2d0e2","status":"verified","terms":["Philae"],"hint":["At Philae"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n100"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.101","hash":"c2fb18afa005fb0f","status":"verified","terms":["Elephantine","Sehel"],"missing":["Khnum","Satis"],"hint":["crown of feathers","triad of Elephantine","Sahal"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n100"}
+]}

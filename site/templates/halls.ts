@@ -5,7 +5,8 @@ import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { nightFigure } from '../lib/night.ts';
-import { cards, countHead, crumbs, figure, kindLabel, picturesOf } from './parts.ts';
+import { openings } from '../lib/openings.ts';
+import { cards, countHead, crumbs, kindLabel, openingFigure } from './parts.ts';
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
@@ -19,7 +20,8 @@ import { homePage } from './home.ts';
 import { gallery, PICTURES } from '../lib/early.ts';
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** A capital at the start of a line. "c." before a year stays small. */
+const cap = (s: string) => (s.startsWith('c. ') ? s : s.charAt(0).toUpperCase() + s.slice(1));
 
 /** The Ribbon as a full list: each chapter with its years, its line and its number of records. */
 export function ribbonList(store: Store): Raw {
@@ -97,14 +99,12 @@ function searchClasses(store: Store): Record<string, string> {
 export function hallPages(store: Store, out: Out): number {
   let pages = 0;
   const n = (cls: string) => store.byClass.get(cls)?.length ?? 0;
-  // Each hall opens with one large thing: an object, a face, a street, and the night map in the hall of the places.
-  const heads = (store.site.hall_pictures ?? {}) as Record<string, string>;
+  // Each hall opens with one large picture; together they show the ages of Egypt (site/config/openings.json). The
+  // hall of the places opens with the night map.
   const head = (id: string): Raw | '' => {
     if (id === 'places') return nightFigure(store).html;
-    const r = store.byId.get(heads[id] ?? '');
-    const first = r && picturesOf(r)[0];
-    if (!r || !first) return '';
-    return h`<div class="hall-pic">${figure(store, first, true, r)}<p class="hall-of">${t('hall.pic')} <a href="${r.url}">${r.label}</a></p></div>`;
+    const pic = openingFigure(store, openings().halls[id]);
+    return pic ? h`<div class="hall-pic">${pic.html}</div>` : '';
   };
   const hall = (url: string, id: string, title: string, lede: string, body: Raw, extra: { desc?: string; scripts?: string[]; top?: Raw } = {}) => {
     out.page(url, page(store, { url, title, hall: id, desc: extra.desc ?? lede, layout: 'p-hall', scripts: extra.scripts },
@@ -225,7 +225,7 @@ ${deities.length ? h`<section aria-labelledby="h-dei">${countHead(2, 'Deities of
   pages++;
   // Search. The script fills the results; without it the page points to the A–Z indexes.
   hall('/search/', 'search', 'Search', 'Type a name in English or in Arabic (a town, a person, a monument, an object, a museum number), or a subject such as cotton or medicine.',
-    h`<form class="find find-big" action="/search/" role="search"><label for="q2">Search the museum</label><div><input id="q2" name="q" type="search" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div></form>
+    h`<form class="find find-big" action="/search/" role="search" aria-label="Search the museum"><label for="q2">Search the museum</label><div><input id="q2" name="q" type="search" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div></form>
 <div id="results" class="results" aria-live="polite" data-strings="${JSON.stringify(searchStrings())}" data-classes="${JSON.stringify(searchClasses(store))}"></div>
 <section aria-labelledby="h-begin"><h2 id="h-begin">${t('guide.title')}</h2>${doors([['/search/subjects/', t('guide.title'), t('guide.door', num(guideList.length))]])}</section>
 <section class="nojs-search" aria-labelledby="h-az"><h2 id="h-az">Find by name, from A to Z</h2><p>These lists hold every record of the museum and need no script.</p>${doors([

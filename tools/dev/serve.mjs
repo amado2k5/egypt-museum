@@ -11,7 +11,7 @@
 //   --tiles    a folder that stands for egypt/tiles/
 //   --robots   the Worker's ROBOTS variable: "allow" (the default, as production) or "noindex" (as UAT)
 //   --graph    the origin of a graph service on this machine (for example http://127.0.0.1:8787); without it
-//              /api/graph/* answers 503, as production does before the graph Worker is connected
+//              /api/graph/* answers 503, and the explorer says that the graph service is resting
 //
 // What differs from production, and why:
 //   - There is no edge cache, so a new build is seen at once. In production a page can be five minutes old.
