@@ -367,7 +367,7 @@
 {"id":"1268191","in":"babylon","part":"antiquities","vol":5,"pl":"23","en":"Around Babylon (Cairo): sarcophagus in the form of a mummy, found on the bank of the Nile at Bulaq","things":true}
 {"id":"1268192","in":"babylon","part":"antiquities","vol":5,"pl":"24","en":"Around Babylon (Cairo): a fragment from the Citadel; outside of a granite sarcophagus from below the mosque of Ibn Tulun","things":true}
 {"id":"1268193","in":"babylon","part":"antiquities","vol":5,"pl":"25","en":"Around Babylon (Cairo): inside of the granite sarcophagus found at Qal'at el-Kabsh, below the mosque of Ibn Tulun","things":true}
-{"id":"1268194","in":"delta","part":"antiquities","vol":5,"pl":"26","en":"Heliopolis: plan of the ruins and the enclosure of the city; the obelisk"}
+{"id":"1268194","in":"delta","part":"antiquities","vol":5,"pl":"26","en":"Heliopolis: plan of the ruins and the enclosure of the city; the obelisk","fr":"Héliopolis. 1. Plan des ruines et de l'enceinte de la ville; 2.3.4. Détails de l'obélisque."}
 {"id":"1268195","in":"delta","part":"antiquities","vol":5,"pl":"27","en":"Around Heliopolis and Athribis: fragments from Qalyub; plan, view and details of Athribis; bridges on Roman foundations"}
 {"id":"1268196","in":"delta","part":"antiquities","vol":5,"pl":"28","en":"Tanis: plan of the ruins and their surroundings"}
 {"id":"1268197","in":"delta","part":"antiquities","vol":5,"pl":"29","en":"Isthmus of Suez, Bubastis, Tanis and Thmuis: Persian fragments; antiquities; a shrine cut from one stone at Thmuis"}
@@ -702,7 +702,7 @@
 {"id":"w87767779","in":"cairo","part":"modern-state","pl":"26","en":"Cairo: detailed plan of the city","fr":"Le Kaire. Plan particulier de la ville.","note":"The number is that of the file name; the scan does not show the printed number.","kind":"map"}
 {"id":"1268738","in":"cairo","part":"modern-state","vol":1,"pl":"27","en":"Cairo: plans of several large mosques; the mosque called Gama' el-Zahir; bridges on the canal of Cairo"}
 {"id":"1268739","in":"cairo","part":"modern-state","vol":1,"pl":"28","en":"Cairo: view of an old mosque near Bab al-Nasr"}
-{"id":"1268740","in":"cairo","part":"modern-state","vol":1,"pl":"29","en":"Cairo: view of the mosque of Ibn Tulun"}
+{"id":"1268740","in":"cairo","part":"modern-state","vol":1,"pl":"29","en":"Cairo: outside view of the mosque of Ibn Tulun","fr":"Le Kaire. Vue extérieure de la mosquée de Touloun."}
 {"id":"1268741","in":"cairo","part":"modern-state","vol":1,"pl":"30","en":"Cairo: plan, elevation, sections and ornament of the mosque of Ibn Tulun"}
 {"id":"1268742","in":"cairo","part":"modern-state","vol":1,"pl":"31","en":"Cairo: perspective view inside the mosque of Ibn Tulun"}
 {"id":"1268743","in":"cairo","part":"modern-state","vol":1,"pl":"32","en":"Cairo: view of the mosque of Sultan Hasan"}

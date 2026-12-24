@@ -98,7 +98,7 @@
   {"fr": ["Qala't el-Kabch"], "to": [], "why": "The museum has no record of Qal'at el-Kabsh."},
   {"fr": ["Château du Kaire"], "to": ["monument/citadel-of-cairo"], "why": "The \"Château\" is the Citadel of Cairo."},
   {"fr": ["Héliopolis"], "in": ["delta"], "to": ["place/heliopolis"], "why": "The French spelling and the record are one name."},
-  {"fr": ["obeslique"], "in": ["delta"], "to": ["monument/obelisk-of-senusret-i"], "why": "The one obelisk that stands at Heliopolis is that of Senusret I."},
+  {"fr": ["obélisque"], "in": ["delta"], "to": ["monument/obelisk-of-senusret-i"], "why": "The one obelisk that stands at Heliopolis is that of Senusret I."},
   {"fr": ["Athribis"], "in": ["delta"], "to": ["monument/athribis"], "why": "The library gives Tell Atrib, in the Delta."},
   {"fr": ["Qelyoub"], "to": ["place/qalyub"], "why": "The French spelling and the record are one name."},
   {"fr": ["Tanis", "Sân"], "to": ["place/san-el-hagar-el-qebliya"], "why": "Tanis is San el-Hagar; the plate prints both names."},
