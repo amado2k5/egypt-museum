@@ -12,7 +12,7 @@ documents on modern Egypt: reports, diplomatic papers, resolutions, laws and deb
 | Source records of the books | `tools/ingest/library_export.py`, then `tools/ingest/library.ts` | on the Mac | `data/source/library-*.jsonl`, `derived/library/im-sources.jsonl` |
 | Citation checker | `tools/cite/verify.py` | on the Mac | `content/…/<slug>.cites.json` |
 | Search helper | `tools/cite/find.py` | on the Mac | nothing |
-| Finder of facts left out | `tools/cite/hard-facts.py` | on the Mac | nothing |
+| Finder of facts left out: killing, slavery, plunder, persecution (D335) | `tools/cite/hard-facts.py` | on the Mac | nothing |
 | Check `cites` | `tools/check/cites.ts` | in CI | nothing |
 | "In the library" | `tools/ingest/library-matches.py` | on the Mac | `derived/library/<class>-<nn>.jsonl` |
 

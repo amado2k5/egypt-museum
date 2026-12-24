@@ -735,3 +735,22 @@ set closes most of their points; the rest are in work.
 
 - **"Nothing found" and "I could not look".** The tool that keeps a picture from standing twice on a page compares fingerprints. In one run it did not have the files, found 18
   copies in place of 144 and said nothing. The fingerprints are in the repository now, and the tool stops when one is missing.
+
+## 24 December 2026 · Set 35 · The hard half of the page
+
+- **A fifth reader, and a search through every text.** A reader with no part in the work compared 40 accounts with their pages. Eleven had to be repaired, and most for one
+  reason: the page tells of killing, slavery or plunder, and the account does not. So a program looked for that in all accounts, chapters and exhibits. It
+  gave 325 places. All were read; most were another sense of a word, and 27 texts were truly silent.
+- **What they say now.** The first kings had their servants most likely killed for the burial. Hatshepsut's obelisks were cut by forced labour. Saladin's brother
+  killed about 3,000 people of Qift. The Black Death took about 40 percent of Egypt. At least 1,150 demonstrators were killed in August 2013. Thousands of pieces from the
+  Serapeum went to Paris.
+- **165 records more.** Some people, films and tombs have their English name in the source only under "all languages", and the museum had passed them over: the
+  newspaper Al-Ahram and the seven royal tombs of Tanis among them. The helper read all 173 candidates before 165 came in.
+- **18 people fewer.** The source calls people of Omdurman and Khartoum before 1956 citizens of Egypt. Without another tie they belong to the Sudan.
+- **Thirteen better pictures.** The page of the 15th Dynasty opens with a scarab of the Hyksos king Khayan, and the page of the Hyksos with a gold headband of their time. Khepri,
+  the god in the shape of a beetle, has a heart scarab.
+
+**What went wrong, and what it taught.**
+
+- **The tool was there, and it was too narrow.** `tools/cite/hard-facts.py` had been written the same morning for this very fault. It knew the words for killing and torture only. It
+  now knows four kinds of hard fact, and its whole list is read before a launch.
