@@ -3,7 +3,7 @@ by: Claude Opus 5.6
 written: 2026-12-24
 ---
 
-For 350 years after 1517 Egypt was an eyalet, a province of the [Ottoman Empire](/state/ottoman-empire/). {cite:wikidata Q491507} [Selim I](/person/selim-i/), who conquered it, pardoned the Mamluks who were left, and their lords soon had the power again. {cite:ajaib-athar-jabarti v.1 p.72 "الجراكسة"} The sultan's pasha feared his own soldiers, and the chief lord was stronger than he was. {cite:lane-poole-the-story-of-cairo-1902 p.312 "far more powerful personage than the pasha|terror"}
+For 350 years after 1517 Egypt was an eyalet, a province of the [Ottoman Empire](/state/ottoman-empire/). {cite:wikidata Q491507} [Selim I](/person/selim-i/), who conquered it, had as many Mamluks killed as he could catch. {cite:lane-poole-the-story-of-cairo-1902 p.312 "massacred as many"} Later he pardoned those who were left, and their lords soon had the power again. {cite:ajaib-athar-jabarti v.1 p.72 "الجراكسة"} The sultan's pasha feared his own soldiers, and the chief lord was stronger than he was. {cite:lane-poole-the-story-of-cairo-1902 p.312 "far more powerful personage than the pasha|terror"}
 
 The Sharaybi, merchants of [Cairo](/place/cairo/), lent their books to any student, known to them or not, and never asked for one that did not come back. {cite:ajaib-athar-jabarti v.1 p.282 "الشرايبي|للاعارة|الطالب معروفا"}
 
