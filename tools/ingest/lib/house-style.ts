@@ -1,12 +1,17 @@
 // The house style of labels and descriptions that come from a source: a first capital, and one way to write the eras.
 // The names of a record (`names`) and its facts keep the text as the source wrote it.
 
-const ERA_BEFORE = String.raw`(?:\d|\bcentury|\bcenturies|\bmillennium|\bmillennia|\bcent\.)`;
+const ERA_BEFORE = String.raw`(?:\d|\b[Cc]entury|\b[Cc]enturies|\bmillennium|\bmillennia|\bcent\.)`;
 
 /** "332BC-642AD" becomes "332 BCE-642 CE", "AD 300-700" becomes "300-700 CE". A "BC" that is no era stays ("Vancouver, BC"). */
 export function eras(text: string): string {
   return text
-    .replace(new RegExp(String.raw`(?<=${ERA_BEFORE})\s?BC(?![A-Za-z])`, 'g'), ' BCE')
+    // With points: "B.C.E.", "305–283 B.C.", "B.C. 146", "A.D. 300". A point that ends the sentence stays.
+    .replace(/\bB\.\s?C\.\s?E\b\.?(?=[\s,;)\]]+[\p{Ll}\d(]|[,;)\]])/gu, 'BCE').replace(/\bB\.\s?C\.\s?E\b/g, 'BCE')
+    .replace(new RegExp(String.raw`(?<=${ERA_BEFORE}\s?)B\.\s?C\b\.?(?=[\s,;)\]–-]+[\p{Ll}\d(]|[,;)\]–-])`, 'gui'), 'BC').replace(new RegExp(String.raw`(?<=${ERA_BEFORE}\s?)B\.\s?C\b`, 'gi'), 'BC')
+    .replace(/\bB\.\s?C\.\s(\d{1,4})(?!\d)/g, '$1 BCE')
+    .replace(/\bA\.\s?D\.\s(?=\d)/g, 'AD ')
+    .replace(new RegExp(String.raw`(?<=${ERA_BEFORE})\s?BC(?![A-Za-z])`, 'gi'), ' BCE')
     .replace(/\bBC(?=\s\d)/g, 'BCE')
     .replace(/\bAD\s(\d+(?:st|nd|rd|th)(?:\s?[–-]\s?\d+(?:st|nd|rd|th))?\s(?:century|centuries))/g, '$1 CE')
     .replace(/\bAD\s(\d{1,4}(?:\s?[–/-]\s?\d{1,4})?)(?!\d)/g, '$1 CE')
@@ -31,11 +36,14 @@ export function capital(cls: string, label: string): string {
 /** The mark of a link inside a text of islam.museum, "[[work/slug|The title]]", gives its words. */
 export const linkWords = (text: string): string => text.replace(/\[\[[^\]|]*\|([^\]]+)\]\]/g, '$1');
 
+/** A description that starts with a code of its source or with a capital "circa": "= Q12 — a village" becomes "A village". */
+export const opening = (text: string): string => text.replace(/^=?\s?Q\d+\s[—–-]\s(\p{L})/u, (_, c: string) => c.toUpperCase()).replace(/^C\.\s?(?=\d{3,4}\b)/, 'c. ');
+
 /** Changes the label, the description and the summary of a record in place. The title of a book stays as it is printed. */
 export function houseStyle(rec: Record<string, unknown>): void {
   const cls = String(rec.id).split('/')[0];
   if (typeof rec.label === 'string') rec.label = capital(cls, cls === 'source' || cls === 'work' ? rec.label : eras(rec.label));
-  if (typeof rec.desc === 'string') rec.desc = linkWords(cls === 'source' ? rec.desc : eras(rec.desc));
+  if (typeof rec.desc === 'string') rec.desc = linkWords(cls === 'source' ? rec.desc : opening(eras(rec.desc)));
   const x = rec.x as Record<string, unknown> | undefined;
   if (x && typeof x.summary === 'string') x.summary = linkWords(x.summary);
 }
