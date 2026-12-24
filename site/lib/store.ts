@@ -248,6 +248,8 @@ function timeYear(r: R): number | undefined {
     if (r.start) return middle(r.start) + (r.start.p === 'century' || r.start.p === 'millennium' ? 0 : 30);
     return undefined;
   }
+  // "Before 1968" is the year in which a museum had the object, and not the age of the object.
+  if (!r.start && r.end?.note === 'before' && r.end.y > 1800) return undefined;
   const d = r.start ?? r.end;
   return d && middle(d);
 }

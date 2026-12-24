@@ -1,5 +1,5 @@
 {
-  "about": "The picture that opens each chapter and each hall. A person or a model chose every picture by hand and looked at it. \"media\" is the picture, \"of\" is the record that the picture leads to, \"says\" is the caption, \"alt\" is what a visitor sees. A caption says only what the record or the holder of the picture says. No picture shows a prophet, a Companion or a mummy. The halls together show the ages of Egypt, not only the pharaohs. tests/openings.test.ts reads this file.",
+  "about": "The picture that opens each chapter, each part of the River and each hall. A person or a model chose every picture by hand and looked at it. \"media\" is the picture, \"of\" is the record that the picture leads to, \"says\" is the caption, \"alt\" is what a visitor sees. A caption says only what the record or the holder of the picture says. No picture shows a prophet, a Companion or a mummy. The halls together show the ages of Egypt, not only the pharaohs. tests/openings.test.ts reads this file.",
   "chapters": {
     "before-writing": { "media": "met-544067", "of": "object/met-544067", "says": "An ivory comb with rows of wild animals, about 3200 to 3100 BCE", "alt": "A small ivory comb without its teeth, carved with rows of animals" },
     "early-dynastic": { "media": "commons-1568226", "of": "person/narmer", "says": "King Narmer, on a full-size copy of the Narmer Palette", "alt": "A relief in dark stone: a king in a tall crown lifts a mace over a man who kneels" },
@@ -31,6 +31,19 @@
     "republic-nasser": { "media": "commons-22529425", "of": "monument/aswan-dam", "says": "The south side of the Aswan High Dam, seen from New Kalabsha", "alt": "A long low dam across blue water, with ruins on the near shore" },
     "republic-sadat-mubarak": { "media": "commons-3576753", "of": "monument/cairo-opera-house", "says": "Cairo and the Nile from the Cairo Tower in 2007, with the Cairo Opera House in the gardens", "alt": "White domed buildings among gardens beside the Nile, with high towers on the other bank" },
     "egypt-today": { "media": "commons-167196059", "of": "place/the-new-capital", "says": "Towers of the New Capital in 2023", "alt": "One very tall tower and a group of blocks beside an empty road" }
+  },
+  "reaches": {
+    "nubia-first-cataract": { "media": "commons-107892669", "of": "place/aswan", "says": "The Nile at Aswan, with its islands", "alt": "Wide blue water around a green island, with a city on the far bank" },
+    "thebes": { "media": "commons-107810935", "of": "place/luxor-governorate", "says": "The west bank of the Nile at Luxor", "alt": "A sailing boat on bright water, with palms and dark hills behind it" },
+    "abydos-asyut": { "media": "commons-29986847", "of": "place/dairut", "says": "The regulator at Dairut, where the Ibrahimiya Canal divides", "alt": "Still water before a long low dam with many gates; a town with a minaret behind it" },
+    "middle-egypt": { "media": "description-1268715", "of": "place/minya", "says": "Minya about 1800, on a plate of the Description de l’Égypte", "alt": "An engraving of a town with a minaret on the bank of a wide river, with hills behind it" },
+    "faiyum": { "media": "commons-7871411", "of": "place/hawara", "says": "The pyramid of Hawara, at the way into the Faiyum", "alt": "A worn brown mound of a pyramid on yellow desert ground" },
+    "memphis-cairo": { "media": "commons-98470250", "of": "place/cairo", "says": "Cairo, with the Citadel above the old cemetery of Bab al-Wazir", "alt": "Low roofs as far as the eye can see, and a mosque with thin minarets on a hill above them" },
+    "delta": { "media": "commons-35244309", "of": "place/lake-burullus", "says": "A boat on Lake Burullus, on the north coast of the Delta", "alt": "Two people stand in a small boat on grey, still water" },
+    "alexandria-northwest": { "media": "commons-63990738", "of": "place/alexandria", "says": "Alexandria, seen from the Citadel of Qaitbay", "alt": "A stone wall and a court with visitors; behind it a blue bay and a long row of tall houses" },
+    "canal-sinai": { "media": "commons-12137555", "of": "place/port-said", "says": "The way into the Suez Canal at Port Said", "alt": "A cargo ship on a wide blue waterway, and a mosque with tall minarets on the bank" },
+    "eastern-desert-red-sea": { "media": "commons-52691520", "of": "monument/monastery-of-saint-anthony", "says": "The Monastery of Saint Anthony, near the Red Sea", "alt": "Two slim towers with crosses between palms, before bare mountains" },
+    "western-desert-oases": { "media": "commons-48051369", "of": "place/shali", "says": "Shali, the old town of Siwa, built of salt and mud", "alt": "A hill of ruined earth houses above a town, with palm groves on the horizon" }
   },
   "halls": {
     "time": { "media": "commons-189647474", "of": "monument/al-rifai-mosque", "says": "Two ages side by side in Cairo: the Mosque-Madrasa of Sultan Hasan, begun in 1356, and the Al-Rifa'i Mosque of 1912", "alt": "Domes and minarets of two great mosques above the brick houses of a city" },

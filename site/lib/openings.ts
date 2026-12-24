@@ -1,11 +1,11 @@
-// The picture that opens a chapter and a hall. Every picture was chosen by hand: site/config/openings.json.
+// The picture that opens a chapter, a part of the River and a hall. Every picture was chosen by hand: site/config/openings.json.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { R, Store } from './store.ts';
 
 export type Opening = { media: string; of: string; says: string; alt: string };
-export type Openings = { chapters: Record<string, Opening>; halls: Record<string, Opening> };
+export type Openings = { chapters: Record<string, Opening>; reaches: Record<string, Opening>; halls: Record<string, Opening> };
 
 let read: Openings | undefined;
 export function openings(): Openings {
