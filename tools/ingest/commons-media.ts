@@ -17,12 +17,15 @@ import { findBlocked } from '../safety/blocked.ts';
 import { FORMAT } from '../media/lib/format.ts';
 import { usablePictures } from '../media/lib/probe.ts';
 import { widthsFor } from '../media/lib/widths.ts';
-import { categoriesOf, commonsFlagWords, commonsMediaRecord, fileTitle, lookedProblems, plain, type Sidecar } from './lib/commons-media.ts';
+import {
+  categoriesOf, commonsFlagWords, commonsMediaRecord, fileTitle, localPd, lookedProblems, plain, usGroundProblems, type Sidecar, type UsGrounds,
+} from './lib/commons-media.ts';
 import { placeReader, placesProblems, type Places } from './lib/commons-places.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { harvestMonth, manifestFor } from './lib/manifest.ts';
 import { MediaReview } from './lib/media-review.ts';
 import { DATA, RAW, ROOT, WORK } from './lib/paths.ts';
+import { readAdded } from './lib/pictures.ts';
 import { loadJsonFolder } from './lib/rawcache.ts';
 import type { Rec } from './lib/types.ts';
 
@@ -33,10 +36,15 @@ import type { Rec } from './lib/types.ts';
 // index together (the check `licences` asks for every file of every record).
 /** The set of the lead pictures: files that were harvested by name, each the image statement of a record. */
 export const LEADS = 'wikidata-leads';
+/**
+ * The set of the pictures that a person chose one by one: for the people, events and monuments of the first rank, and for
+ * places whose page opened with a map or with the picture of another page.
+ */
+export const HAND = 'hand-picked';
 export const SETS: string[] = [
   'bonfils', 'david-roberts-egypt', 'egyptian-revolution-1919', 'egyptian-revolution-1952', 'elephantine-papyri', 'frith-egypt',
   'history-of-cairo', 'islamic-architecture-cairo', 'lepsius-denkmaeler', 'prisse-d-avesnes',
-  LEADS,
+  LEADS, HAND,
 ];
 /**
  * Sets of the harvest that are not in the museum: nobody has looked at every one of their pictures yet.
@@ -68,6 +76,11 @@ function main(): void {
   const at = harvestMonth(manifestFor(['images/commons/']).values());
   const where = placeReader(readChecked<Places>(['schema', 'commons-places.json'], placesProblems));
   const review = MediaReview.load();
+  const us = new Map(readChecked<UsGrounds>(['schema', 'commons-us-grounds.json'], usGroundProblems).grounds.map((g) => [g.id, g.why]));
+  const usMet = new Set<string>();
+  // A picture that was chosen by hand may lie in a set that waits: it enters alone, as a picture of the set "hand-picked".
+  const chosen = new Set(readAdded().map((e) => e.img));
+  const waits = (path: string) => WAITING.some((w) => path.startsWith(`images/commons/${w}/`));
   const recs: Rec[] = [];
   const stats: Record<string, number> = {};
   const bump = (k: string) => { stats[k] = (stats[k] ?? 0) + 1; };
@@ -86,24 +99,38 @@ function main(): void {
     // The sidecars are read once and kept in a work file: the harvest drive is slow with many small files.
     const loaded = loadJsonFolder<Sidecar>(`commons-${set}`, dir, (raw) => raw as Sidecar);
     for (const f of loaded.unreadable) { bump('the sidecar is not JSON'); console.log(`  not JSON: ${set}/${f}`); }
-    for (const { file: f, data: s } of loaded.items) {
+    const items = [...loaded.items];
+    if (set === HAND) {
+      const have = new Set(items.map((x) => x.file));
+      for (const img of chosen) {
+        const f = `${img.slice('media/commons-'.length)}.json`;
+        const from = img.startsWith('media/commons-') && !have.has(f) ? WAITING.map((w) => join(root, w, f)).find((x) => existsSync(x)) : undefined;
+        if (from) items.push({ file: f, data: JSON.parse(readFileSync(from, 'utf8')) as Sidecar });
+      }
+    }
+    for (const { file: f, data: s } of items) {
       if (!/^\d+\.json$/.test(f)) continue;
       const pageid = f.slice(0, -5);
       const p = pictures.get(`commons/${pageid}`);
       // A file is kept by the first set that holds it; the probe index says which path that is.
       if (!p) { bump('no usable picture (not a raster file, too small, unreadable, or failed)'); continue; }
-      if (!p.path.startsWith(`images/commons/${set}/`)) { bump('kept by another set'); continue; }
+      if (!p.path.startsWith(`images/commons/${set}/`) && !(set === HAND && waits(p.path) && chosen.has(`media/commons-${pageid}`))) { bump('kept by another set'); continue; }
       const side: Sidecar = { ...s, pageid, set };
       const id = `media/commons-${pageid}`;
       const drop = review.dropped(id);
-      const made = commonsMediaRecord(side, { base: p.base, w: widthsFor(p.ow!), ow: p.ow!, oh: p.oh!, fmt: FORMAT }, at, (flags) => review.apply(id, flags));
+      const made = commonsMediaRecord(side, { base: p.base, w: widthsFor(p.ow!), ow: p.ow!, oh: p.oh!, fmt: FORMAT }, at, (flags) => review.apply(id, flags), us.get(id));
+      if (us.has(id)) {
+        usMet.add(id);
+        // An entry that the file does not need would hide a change of its ground on Commons.
+        if (!localPd(side)) throw new Error(`schema/commons-us-grounds.json: Commons names no ground of one country for ${id}; take the entry out`);
+      }
       if ('why' in made) { bump(made.why.replace(/"[^"]*"/, '…')); continue; }
       if (findBlocked(JSON.stringify(made.rec)).length) { bump('left out by the content-safety rule'); continue; }
       candidates[set]++;
       const words = commonsFlagWords(side);
       // A lead picture was asked for by name, as the image statement of a record of the museum: the place words
       // of its title do not decide whether it belongs here.
-      const place = set === LEADS ? { cls: 'egypt' as const } : where([fileTitle(s.title), ...categoriesOf(side)]);
+      const place = set === LEADS || set === HAND ? { cls: 'egypt' as const } : where([fileTitle(s.title), ...categoriesOf(side)]);
       const line = `${made.rec.id} | ${set} | ${made.rec.label}`;
       if (listOnly) {
         listed.push({
@@ -151,6 +178,7 @@ function main(): void {
     if (e.list !== 'drop' && !written.has(e.id)) problems.push(`${e.list} ${e.id}: the picture has no record; take the entry out, or make it a drop`);
   }
   for (const e of review.unused('commons')) if (e.list === 'drop') problems.push(`drop ${e.id}: no set of SETS has this picture`);
+  for (const id of us.keys()) if (!usMet.has(id)) problems.push(`schema/commons-us-grounds.json: ${id}: no set of SETS has this picture`);
   if (problems.length) throw new Error(`schema/media-review/commons.json:\n  ${problems.join('\n  ')}\nNo record was written.`);
   if (recs.length) writeShards('media', 'commons', recs);
   else for (const f of existsSync(join(DATA, 'media')) ? readdirSync(join(DATA, 'media')) : []) if (/^commons-\d\d\.jsonl$/.test(f)) rmSync(join(DATA, 'media', f));

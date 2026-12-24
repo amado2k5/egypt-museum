@@ -97,7 +97,8 @@ not written into the records of `commons-media.ts`, because a shard belongs to t
 - **"Then and now"** (`thenAndNow`) needs a plate whose title says that it is a view, and a photograph of the same record
   whose source gives a date of 1960 or later. It takes no guess: an undated photograph makes no pair. The rule cannot see whether
   the two show the same thing, so every pair is looked at: `pairs.json` names the two pictures that the page shows, or says why
-  a record has no pair, and a test asks for an entry for every pair that the rule finds.
+  a record has no pair, and a test asks for an entry for every pair that the rule finds. The photograph that leads the page is
+  taken last. When the pair has no other, a sentence points to it, and no page shows one picture twice (decision D304).
 - **Human remains.** A flagged picture is named in a list and not shown there. Its own page has the
   notice, and no address on that page passes by it: the data for search engines names no picture file, and the source
   leads to the page of the holder.
@@ -150,7 +151,8 @@ remains or a prophet's name and they show neither (bones of birds and bats, pain
 
 ## 8. Not done, and known limits
 
-- **"Then and now" shows 15 pairs.** 114 records have a plate that is a view. The first photographs with a date of our time gave
+- **"Then and now" shows 16 pairs.** The pictures chosen by hand added Bab al-Futuh, and four more pairs that were refused. Before
+  them: 114 records have a plate that is a view. The first photographs with a date of our time gave
   43 pairs by the rule. The look kept 15, some with another plate than the rule had taken, and refused 28: tombs beside a road of today,
   a view of a town beside a picture from space, and a map whose date was the day of its scan.
 - **Two plates wait for the owner**: "Chirurgie" (1268848, drawings of the bodies of sick people) and 1268851
