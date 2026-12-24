@@ -1697,3 +1697,18 @@ Set aside: sentences made by a rule from the words "named after", which would gi
 field name `x.told`, which the entries of Ali Mubarak have.
 
 **D310 · The objects to start with are chosen by hand, by age.** A rule showed the first 24 objects of the first rank, and by the alphabet and the size of the collections they were almost all of the New Kingdom. `schema/start-objects.json` names 48 objects in five ages; three quarters come after the pharaohs. The page says that the AI builder chose them. The later objects of Set 20 (D250 to D256) made this possible: before them the museum had hardly a picture of a Coptic or Islamic object.
+
+**D311 · Villages that had to move say so, and say whose history the page tells.** The 45 places of Markaz Nasr carry names
+of the old valley of Nubia. `schema/moved.json` puts one note at the head of each page: the lake covered the valley, the
+people moved to new villages near Kom Ombo in 1963 and 1964, and the history on the page is that of the old village. Why:
+without it a visitor reads a history of 1478 under a point where no village stood before 1963. The note rests on one page of
+the American country study, which names no single village; that every place of the district is meant is this museum's reading.
+Set aside: two records for each village, an old one and a new one, because no source gives the points of all the old ones.
+Reversible: the file is the only place where the rule lives.
+
+**D312 · The Encyclopaedia of Islam is cited by volume and page of its scan.** Its thirteen volumes were in the library, but their
+scans carry no title, so the source record of islam.museum had no volumes and nobody could cite a page. `schema/im-volumes.json`
+names the volumes by hand, and `tools/ingest/library.ts` adds them to `derived/library/im-sources.jsonl`. Volume 5 is bound in
+three parts: 5-1, 5-2 and 5-3. Why: it is the best single witness for the people and places of the Islamic era; it gave the number
+of the dead of the earthquake of 1992 and the teaching of Ibn al-Nafis on the blood. The work is in copyright: the museum cites
+it, in its own words, and copies nothing. Reversible: take the entry out of the file.

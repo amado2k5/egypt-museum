@@ -3,6 +3,8 @@
 {"s":"source/alam-zirikli","loc":"v.2 p.266","hash":"8f4f99154f1f79e9","status":"verified","missing":["Mujaz","Canon","Sina"],"hint":["الموجز","الطب","قانون"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n265"},
 {"s":"source/alam-zirikli","loc":"v.2 p.266","hash":"b975908d73408c68","status":"verified","hint":["حفظه","ومشاهداته"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n265"},
 {"s":"source/alam-zirikli","loc":"v.2 p.266","hash":"bd306ad27dcfc217","status":"verified","missing":["Sultan","Qalawun"],"hint":["المارستان","المنصوري","كتبه"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n265"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.930","hash":"87a2a9fbd3e276c7","status":"verified","terms":["Arab"],"hint":["Galen","experiment","reasoning","ignored"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.930","hash":"8f239917dc0a4c83","status":"verified","hint":["circulation","right","lung","left"],"offset":0},
 {"s":"source/islam-museum","loc":"person/ibn-al-nafis","hash":"443bfbe127e5f396","status":"unverifiable-by-index"},
 {"s":"source/islam-museum","loc":"person/ibn-al-nafis","hash":"5dff29f1ee1ab77b","status":"unverifiable-by-index"},
 {"s":"source/suluk-maqrizi","loc":"v.4 p.86","hash":"879a1503e5b8f961","status":"verified","missing":["Nafis","Mamluk"],"hint":["النفيس","الأطباء","بالقاهرة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
