@@ -96,8 +96,9 @@ const units = divisionsRaw['shiyakha']!.map(unitOf).sort((a, b) => (a.id < b.id 
 const unitById = new Map<string, Unit>([...govs, ...dists, ...units].map((u) => [u.id, u]));
 
 const settle = new Map<string, Settle>();
-// An entity that the table names as something else than a place (the Merimde culture) is no village, though the list of settlements has it.
-const notPlaces = new Set((typesFile().named ?? []).filter((row) => row[2] !== 'place').map((row) => row[0]!));
+// An entity that the table names as something else than a place (the Merimde culture), or as one with a record that is no place
+// (New Amada, where the temple of Amada stands now), is no village, though the list of settlements has it.
+const notPlaces = new Set([...(typesFile().named ?? []).filter((row) => row[2] !== 'place'), ...(typesFile().same ?? []).filter((row) => !row[2]!.startsWith('place/'))].map((row) => row[0]!));
 for (const it of readJson(join(RAW, 'wikidata', 'queries', 'egypt-settlements.json')).items as Settle[]) if (!notPlaces.has(it.wikidata)) settle.set(it.wikidata, it);
 const gnRows = new Map<string, Gn>();
 for (const r of readJsonl<Gn>(join(WORK, 'places', 'geonames.jsonl'))) gnRows.set(r.id, r);
