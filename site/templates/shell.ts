@@ -2,9 +2,10 @@
 // Nothing here may change between builds of the same schema: no date, no count, no version (decision D18).
 import { HIERO_CSS } from '../lib/assets.ts';
 import { h, raw, type Raw } from '../lib/html.ts';
-import { span, year } from '../lib/dates.ts';
+import { span } from '../lib/dates.ts';
 import { dataTermsLine } from '../lib/licence.ts';
 import { t } from '../lib/strings.ts';
+import { chapterPrecision } from '../../tools/ingest/lib/chronology.ts';
 import type { Store } from '../lib/store.ts';
 
 export type PageOpts = {
@@ -31,11 +32,12 @@ export type PageOpts = {
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 
-/** The label of a chapter with its years: "The New Kingdom, 1548–1086 BCE". */
+/** The years of a chapter, with "c." where the chronology is approximate: "c. 1548–c. 1086 BCE". */
 export function chapterYears(c: { start: number; end: number | null; shown_start?: string }): string {
-  if (c.start < -100000) return `to ${year(c.end!)}`;
+  const at = (y: number) => ({ y, p: chapterPrecision(y) });
+  if (c.start < -100000) return span(undefined, at(c.end!), { until: 'to' });
   if (c.end === null) return `${c.start} to the present`;
-  return span({ y: c.start }, { y: c.end });
+  return span(at(c.start), at(c.end));
 }
 
 const locatorCache = new Map<string, Raw>();

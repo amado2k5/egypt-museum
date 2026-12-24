@@ -20,8 +20,9 @@ written: 2026-12-24
 ---
 ```
 
-`by` is the name of the model that wrote the text. `written` is the day. The page prints both under the
-account, because the museum says who wrote each text. A prose file without this front part stops the build
+`by` is the name of the model that wrote the text. `written` is the day. When another model changes the text
+later, it adds a line `revised: <its name>, <the day>`. The page prints all of it under the account, because the
+museum says who wrote each text. A prose file without this front part stops the build
 (`splitFront` in `site/lib/prose.ts`).
 
 After the front part comes Markdown. The title of the page is the label of the record, so the file has no `#`
