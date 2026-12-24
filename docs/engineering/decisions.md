@@ -672,3 +672,16 @@ or, for an entry that is left out for good, to the unit that it lay in. Where th
 the border), a hand rule names a neutral record (`heir` in `schema/place-notes.json`). The tool stops when an id would
 be lost. Why: the architecture promises that an id is permanent, and 169 published addresses had been about to lead
 nowhere. Cost: the address of a node named "73" leads to a district page that does not speak of it.
+
+## Chapters from 639 CE (Set 6, second part)
+
+**D186 · From the Arab conquest on, a chapter starts from the Arabic histories, and it tells the dead of every side.**
+Why: the founder's frame starts from Sunni sources, and the library holds them; the first text of chapters 13 to 26
+rested mostly on English authors of 1890 to 1910. The review also found pages that told of a killing while the
+chapter spoke of "unrest". Now each account names who did what, who suffered and who reports it, and "How we know"
+says which books were read and from which side they were written. Cost: the Arabic text is scanned text and is read
+more slowly; an Arabic chronicler has a side too, and the chapter must say so.
+
+**D187 · What no source in the library tells stays open, and the chapter says so.** Why: the affair of Denshawai (1906)
+and the revolution of 1919 are well known, but no page in the index told of them when chapter 26 was written. A
+sentence from memory could not be checked. Cost: a visible gap until the documents of the twentieth century are read.

@@ -30,7 +30,8 @@ heading. Its headings are `##`. No pictures, no tables of dates, no raw HTML.
 
 ## 2. The shape of a chapter
 
-- **Length:** 800 to 1,200 words.
+- **Length:** 800 to 1,200 words. A chapter in which a story has two sides may have up to 1,350: the other side is
+  never what is cut to stay inside the length.
 - **An opening paragraph without a heading:** what this chapter of Egypt's history is, in three to five
   sentences. A visitor who reads only this paragraph knows when it was, who ruled and what changed.
 - **Four to six sections.** Give each a heading in plain words that fits the chapter. Together they answer, in
@@ -99,6 +100,13 @@ not state either view. Leave the point out, and say in your report what you left
 - **The Islamic era:** the frame of islam.museum. Sunni sources are the starting point; another view is
   labelled before it is stated. Never write "enemy of Islam" or a like phrase in the museum's voice. A
   person's faith is recorded only with its basis.
+- **From 639 CE the Arabic histories come first** (decision D186). Read the page of Ibn Abd al-Hakam, al-Maqrizi,
+  Ibn Taghribirdi, al-Dhahabi, Ibn al-Athir or al-Jabarti before the page of Lane-Poole or Butler, and cite it for
+  the main events. An English history stands beside them for what they do not tell, and where it differs, the
+  chapter says who says what.
+- **The other half of the page.** When a cited page tells of a killing, an expulsion, a forced conversion or a
+  burning, the chapter tells who did it, who suffered it and who reports it, in plain words and without a verdict:
+  the same way for every side. A chapter does not say "there was unrest" when the page says who died.
 - **No Qur'anic text is typed,** not in Arabic and not in translation. Name the sura and the verse if you
   must, and nothing more.
 - **Honorifics are not typed.** Write "the Prophet Muhammad", "Amr ibn al-As", "Ali ibn Abi Talib", with no
