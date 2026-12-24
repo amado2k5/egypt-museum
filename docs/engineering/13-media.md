@@ -2,7 +2,8 @@
 
 Written 23 December 2026, with the first run of the pipeline. The plan this document carries out is in
 `04-architecture.md`, section 7d. The other end of the packs (the upload to R2) is in `06-hosting-and-deploy.md`.
-Every number here comes from a run on this Mac; section 8 gives the numbers of the first run.
+Every number here comes from a run on this Mac; section 8 gives the numbers of the state in git and of the runs
+before it.
 
 ## 1. The short version
 
@@ -17,6 +18,8 @@ harvested originals (read-only drive)
   tools/media/pack.ts           puts the files into tar packs, writes the index → $EGYPT_WORK/media-packs/,
                                                                                   derived/media/ (in git)
   tools/check/media.ts          the check `licences`
+  tools/check/media-review.ts   the check `reviewed`
+schema/media-review/<source>.json  what a person or a model saw in the pictures; read by the ingest tools
 ```
 
 `$EGYPT_WORK` is `/Volumes/egypt-build/out` unless the environment says otherwise. Nothing in this chain uploads
@@ -47,18 +50,55 @@ One record for each picture, in `data/media/<source>-<nn>.jsonl`:
   A picture whose licence class does not allow copying gets no media record.
 - `desc` is the alternative text. It is built from the object's own name and title, never from what a person
   might see in the picture.
-- The first picture of an object is the object's `img`.
+- The first picture of an object that is not hidden is the object's `img`.
+- `page` is the page of the object at its holder and `src[0].url` the address of the original picture file. The
+  caption on the site links to both. A hidden picture gives no address of a file: its `src[0].url` is the page of
+  the holder (D134). A veiled picture keeps the address in the data, and its caption does not link to it.
+- `credit` is one line: a credit line that the museum gives in two lines is joined with "; ".
 
-Two flags change what happens to a picture. Both come from the tested text classifiers in
-`tools/ingest/lib/flags.ts`.
+Two flags change what happens to a picture. They are first decided by the tested text classifiers in
+`tools/ingest/lib/flags.ts`, and then by the picture review list (below), which can give a flag or take it away.
 
 | Flag | The record | The files |
 |---|---|---|
-| `human-remains` | as above | the widths, and `/media/<base>-veil.avif`: 64 pixels wide, blurred (sigma 5). The page shows the veil behind a notice until the visitor chooses to look |
+| `human-remains` | as above | the widths, and `/media/<base>-veil.avif`: 64 pixels wide, blurred (sigma 5). The page shows the veil and a notice; the picture itself is not in the page until the visitor opens the notice |
 | `prophet-depiction` | the record is kept with the flag, **without `file`**; the base is in `x.base`. The object keeps its record and its text and has no `img` | none. The picture is not derived, not packed and not shown |
 
 The rule for the second flag is islam.museum's: no figurative depiction of a prophet or of a Companion of the
 Prophet Muhammad is ever shown, historical art included. When the classifier is in doubt, it flags.
+
+The rule for the first flag (D136): the notice says "This picture shows human remains", so it stands only
+where remains are to be seen: a photograph of a body, or a drawing made as a record of a real one. A coffin, a
+canopic jar, a mask, a wig, the mummy of an animal and an ancient painting of a mummy have no notice.
+
+On the page, a veiled picture is a closed `<details>` with the 64-pixel preview and a link to the picture file.
+There is no `<img>` of the sharp picture in the page. `site/scripts/site.js` puts the picture in the place of the
+link when the visitor opens the notice; without scripts the link opens the picture. A list shows no small picture
+of a hidden or a veiled record.
+
+### The picture review list
+
+Words cannot see a picture. So the pictures are looked at, and what the looking decides is kept by hand in
+`schema/media-review/<source>.json`:
+
+```json
+{"about":"…",
+ "looked":[{"set":"wellcome","pictures":640,"how":"…","at":"2026-12-24"}],
+ "flag":[{"id":"media/wellcome-geu4yk68","flag":"prophet-depiction","why":"…"}],
+ "clear":[{"id":"object/wellcome-bk3xqrwf","flag":"prophet-depiction","why":"…"}],
+ "drop":[{"id":"object/wellcome-kj5hdaaw","why":"…"}]}
+```
+
+- `looked` names a set, how many of its pictures the entry covers, how, and on which day. `how` says honestly when
+  pictures were **not** looked at and are covered by the word rules alone (D133).
+- `flag` gives a flag that the words did not give, `clear` takes one away, `drop` leaves a record out.
+- An entry for an object holds for the object and for all its pictures; an entry for a picture holds for that
+  picture and is read after the entries of its object.
+- The loader is `tools/ingest/lib/media-review.ts`. It refuses a file with another shape, an entry that is there
+  twice, and a record that is dropped and also has a flag entry. The object tools apply the list after their word
+  rules, and a run stops when an entry of its source met no record. So when a word rule begins to leave a record
+  out, its entry must leave the list.
+- The Commons tool reads `commons.json` with the same loader, and has two more rules (section 12).
 
 ### Pictures of Wikimedia Commons
 
@@ -224,15 +264,28 @@ media record publishes (do not use it while the derive tool runs).
 - an `img` points to a record that is not a media record, or to a hidden picture; or an object flagged
   `prophet-depiction` has an `img`;
 - a person flagged `no-depiction` has an `img` (section 11);
-- the pictures of Commons do not agree with the list of looks (section 12): a set has pictures in the museum and
-  no `looked` entry, or more pictures than were looked at; a picture that the list drops has a record; a flag
-  that a look gave is missing, or a flag that a look cleared is still there; or the list has a wrong shape;
 - a media record flagged `prophet-depiction` has a `file`, or any file of its base is in the pack index;
 - a file of a media record that is not hidden is missing from the pack index;
 - the index has a file that no media record publishes, a key twice, keys out of order, a pack that
   `packs.json` does not list, a wrong count of files for a pack, a pack above the limit, or a bad hash.
 
 So the order of work is fixed: a media record is committed together with the index that holds its files.
+
+### The check `reviewed`
+
+`tools/check/media-review.ts` holds the picture review list to the records (alone:
+`node tools/check/media-review.ts`). It fails when:
+
+- a file of the list has the wrong shape;
+- an id under `flag` or `clear` is not the id of a record, a flagged picture does not carry its flag, or a cleared
+  one still does; a dropped record is still there, or a picture shows a dropped object;
+- a file of a hidden or dropped picture is in the pack index or, when `EGYPT_WORK` is set, in the work folder of
+  the derived pictures;
+- a picture is published whose set is not under `looked`, or `looked` covers fewer pictures of the set than are
+  published. The check adds up the counts; it does not judge the words of `how`.
+
+It reads the lists of all sources, that of Commons too. The branch of the pictures had these rules for Commons a
+second time in the check `licences`; they left it when the two branches met.
 
 ## 7. How to add pictures
 
@@ -243,53 +296,88 @@ node tools/ingest/commons-media.ts         # the Commons sets named in its SETS 
 node tools/media/derive.ts                 # make the missing files; read the count of failures
 node tools/media/pack.ts --dry             # read the plan
 node tools/media/pack.ts                   # new packs and the index
-node tools/check/media.ts && npm run check
+node tools/check/media.ts && node tools/check/media-review.ts && npm run check
 ```
+
+Look at the new pictures before they are published, write what you saw into `schema/media-review/`, and run the
+ingest tool again. When the list hides or drops a picture whose files were already made, delete those files below
+`$EGYPT_WORK/media/` by name. The check `reviewed` names the files that are left of a hidden picture and of a
+picture that is dropped by its own id. It cannot know the pictures of a dropped object, because they have no record
+any more; the check `licences` keeps their files out of the packs.
 
 Then commit `data/` and `derived/media/` together, and upload the new packs to the release (section 9).
 
 A set of Commons has two more steps before the first of these commands; section 12 gives them (list the
 pictures, look at every one, write the list of looks).
 
-## 8. The numbers of the first two runs (23 and 24 December 2026)
+## 8. The numbers (24 December 2026)
 
-**The museum pictures.** `derive.ts --all` made the files of 16,208 originals in 6,021 seconds: 45,360 files, no
-failure. `pack.ts --prune` then removed the 3,105 files that no media record publishes and wrote two packs with
-42,274 files.
+**The first run, the museum pictures.** `derive.ts --all` made the files of 16,208 originals in 6,021 seconds:
+45,360 files, no failure. `pack.ts --prune` then removed the 3,105 files that no media record publishes and wrote
+two packs with 42,274 files.
 
-**Five sets of Commons** (Bonfils, David Roberts, Frith, Lepsius, Prisse d'Avennes) came in a second run, to
-prove the rule of the packs. 1,697 pictures took 806 seconds with four workers when 464 of them were made already.
-The pack tool kept `pack-0001.tar` and `pack-0002.tar` as they were (same bytes, same SHA-256, same time on the
-disk) and wrote `pack-0003.tar` with the 4,917 new files. Three of those are of one Wellcome picture that lost its
+**The second run, five sets of Commons** (Bonfils, David Roberts, Frith, Lepsius, Prisse d'Avennes), proved the
+rule of the packs. 1,697 pictures took 806 seconds with four workers when 464 of them were made already. The pack
+tool kept `pack-0001.tar` and `pack-0002.tar` as they were (same bytes, same SHA-256, same time on the disk) and
+wrote `pack-0003.tar` with the 4,917 new files. Three of those are of one Wellcome picture that lost its
 `prophet-depiction` flag when the classifier was corrected (a plate of the plant "Jacobæa").
 
-| Source | Media records | Without files (`prophet-depiction`) | Pictures with files | Files | Bytes |
-|---|--:|--:|--:|--:|--:|
-| The Met (`met/`) | 13,588 | 0 | 13,588 | 38,327 | 2,543,688,938 |
-| Cleveland (`cleveland/`) | 892 | 0 | 892 | 2,005 | 50,818,076 |
-| The Walters (`walters/`) | 19 | 0 | 19 | 47 | 1,555,239 |
-| Wellcome (`wellcome/`) | 693 | 60 | 633 | 1,898 | 454,357,133 |
-| Commons, five sets (`commons/`) | 1,708 | 12 | 1,696 | 4,914 | 512,262,814 |
-| **All** | **16,900** | **72** | **16,828** | **47,191** | **3,562,682,200** |
+**The third run, the picture review** (decisions D131 to D141). Pictures were hidden, left out,
+unveiled and added, so files left the packs `pack-0001.tar` and `pack-0002.tar`, and both were written again (2.98 GB);
+`pack-0004.tar` holds the 68 new files; `pack-0003.tar` stayed as it was.
 
-21 pictures are flagged `human-remains` and have a veil: 17 of the Met, 2 of Wellcome, 2 of Commons.
+| | Before the review | Now |
+|---|--:|--:|
+| Media records | 16,900 | 16,790 |
+| Without files (`prophet-depiction`) | 72 | 75 |
+| Pictures with files | 16,828 | 16,715 |
+| With a veil (`human-remains`) | 21 | 20 |
+| Files in the packs | 47,191 | 46,859 |
+| Bytes of the files | 3,562,682,200 | 3,473,532,202 |
+
+The state in git after the third run (the numbers of the sources other than Commons still hold; for Commons see section 12):
+
+| Source | Media records | Without files (`prophet-depiction`) | Pictures with files | With a veil | Files | Bytes |
+|---|--:|--:|--:|--:|--:|--:|
+| The Met (`met/`) | 13,588 | 0 | 13,588 | 8 | 38,318 | 2,543,685,138 |
+| Cleveland (`cleveland/`) | 882 | 0 | 882 | 0 | 1,983 | 50,255,686 |
+| The Walters (`walters/`) | 19 | 0 | 19 | 0 | 47 | 1,555,239 |
+| Wellcome (`wellcome/`) | 593 | 63 | 530 | 10 | 1,597 | 365,773,325 |
+| Commons, five sets (`commons/`) | 1,708 | 12 | 1,696 | 2 | 4,914 | 512,262,814 |
+| **All** | **16,790** | **75** | **16,715** | **20** | **46,859** | **3,473,532,202** |
 
 | Width | Files | Bytes |
 |---|--:|--:|
-| 400 | 16,126 | 178,775,031 |
-| 960 | 14,226 | 761,928,786 |
-| 1920 | 10,906 | 1,999,740,685 |
-| the width of the original, below 1920 | 5,912 | 622,228,799 |
-| veil | 21 | 8,899 |
+| 400 | 16,013 | 175,577,711 |
+| 960 | 14,121 | 740,760,635 |
+| 1920 | 10,836 | 1,957,794,711 |
+| the width of the original, below 1920 | 5,869 | 599,390,742 |
+| veil | 20 | 8,403 |
 
 | Pack | Files | Bytes | SHA-256 |
 |---|--:|--:|---|
-| `pack-0001.tar` | 29,300 | 1,899,869,696 | `1c426eea640592e62f5a5424f5eae0c35a4f79027cd1a624745465f1c52ab877` |
-| `pack-0002.tar` | 12,974 | 1,181,279,744 | `a2760bfa5b4de56e9f14bd64c82d7e4d1cd85368a5c680a65431d3b08446cc9c` |
-| `pack-0003.tar` | 4,917 | 517,752,320 | `592fce351993a1bb172b8bd1e0828cd0bce2b5dbc05ebd5ab6ad639f57fce851` |
+<!-- packs:start -->
+| `pack-0001.tar` | 29,272 | 1,899,122,688 | `7ef311f1afe75f25b79f777f8135c2b19372cc57940c49eef89854af97e3c701` |
+| `pack-0002.tar` | 12,602 | 1,077,043,200 | `db13cd20b263e8871ca170124e764058f7964792b154dbda49ad6ce165c5ab5a` |
+| `pack-0003.tar` | 2,468 | 281,148,928 | `c7ea2b7eeb2d4b0a6fa099b90836094f3934c4f77ba01efb7a86837e14f45a5c` |
+| `pack-0004.tar` | 68 | 15,582,720 | `f023cfd711aaea8aa205c89f5419e2a2590ad321b9211eb1f2a09e2608e0245e` |
+| `pack-0005.tar` | 2,460 | 278,858,240 | `6bfda2200666c0b978cefa17a1faf16422e3f31ff64c7fb5fee5424da13e4133` |
+<!-- packs:end -->
 
-Checked after the runs: the system `tar` lists the 12,974 members of `pack-0002.tar`; `shasum -a 256` of each
-pack gives the hash of the index; a member taken out with `tar -x` has the hash of its line in the index.
+Checked after the third run: every pack was read again. The SHA-256 of the four tar files is that of the index;
+each of the 46,859 members has the size and the hash of its line; no member belongs to a hidden or a dropped
+picture.
+
+**The pictures that were looked at** (the entries under `looked`):
+
+| Source | Pictures with files | Looked at | Covered by the word rules alone |
+|---|--:|--:|--:|
+| Wellcome | 530 | all (640, with those that were then hidden or left out) | 0 |
+| The Walters | 19 | all | 0 |
+| The Met | 13,588 | 1,285 | 12,303 |
+| Cleveland | 882 | 72 | 810 |
+
+Every picture of Commons is looked at; their list is `commons.json` (section 12).
 
 Sources without pictures:
 
@@ -299,8 +387,17 @@ Sources without pictures:
 
 ## 9. The release (not done here)
 
-The pack tool uploads nothing. The packs are on this Mac in `/Volumes/egypt-build/out/media-packs/`. The
-publisher downloads `https://github.com/amado2k5/egypt-museum/releases/download/media-packs/<pack name>`, so the
+The pack tool uploads nothing. The packs of an index are on this Mac in the folder `media-packs/` of the work folder
+that the pack tool ran with. The third run had a work folder of its own,
+`/Volumes/egypt-build/out/scratch-objsafe/work/`, because other branches read the packs in
+`/Volumes/egypt-build/out/media-packs/`; there lie the packs 0001 to 0003 of the second run. After the merge, copy the
+new ones over (2,991,748,608 bytes):
+
+```
+cp /Volumes/egypt-build/out/scratch-objsafe/work/media-packs/pack-000{1,2,4}.tar /Volumes/egypt-build/out/media-packs/
+```
+
+The publisher downloads `https://github.com/amado2k5/egypt-museum/releases/download/media-packs/<pack name>`, so the
 packs must be assets of the release with the tag `media-packs`, under their own names:
 
 ```
@@ -310,8 +407,12 @@ gh release create media-packs --repo amado2k5/egypt-museum --target main \
 gh release upload media-packs --repo amado2k5/egypt-museum \
   /Volumes/egypt-build/out/media-packs/pack-0001.tar \
   /Volumes/egypt-build/out/media-packs/pack-0002.tar \
-  /Volumes/egypt-build/out/media-packs/pack-0003.tar
+  /Volumes/egypt-build/out/media-packs/pack-0003.tar \
+  /Volumes/egypt-build/out/media-packs/pack-0004.tar
 ```
+
+If the release already holds the packs 0001 and 0002 of the second run, upload these two with `--clobber`: the old
+ones hold pictures that must not be shown.
 
 After a later run that adds packs, upload only the new ones with `gh release upload`. When the pack tool says
 that an old pack was written again (a picture left it), upload that pack with `--clobber`. A pack must be in the
@@ -342,7 +443,9 @@ release before the commit with its index is deployed, or the workflow `media.yml
   `human-remains` and 24 `prophet-depiction`, left out 64 records by the content-safety rule, and found 99 files
   that are not usable pictures. 1,540 of the
   16,373 titles are in Hebrew, Arabic, Cyrillic or Chinese letters: the label of such a record is not English.
-- The flags come from words. A picture whose record does not name what it shows is not flagged. Every run of an
+- The flags come from words and from the picture review list. A picture that nobody looked at and whose record does
+  not name what it shows is not flagged: that can be so for the 12,303 pictures of the Met and the 810 of Cleveland
+  that the word rules alone cover (objects that end before 30 BCE). Every run of an
   ingest tool writes the flagged records, with the words that gave the flag, to its statistics file in
   `$EGYPT_WORK/objects/` for a person to review. For the pictures of Commons this is no longer the only reader:
   every one of them is looked at (section 12).
@@ -411,9 +514,12 @@ person looked at it.**
 | List | An entry | What it does |
 |---|---|---|
 | `looked` | `set`, `pictures`, `how`, `at` | says that every picture of this set of the harvest was looked at, how many they were, how (the size on the contact sheet) and on which day |
-| `flag` | `id`, `flag`, `why` | gives a flag that the words did not give: `prophet-depiction` or `human-remains` |
-| `clear` | `id`, `flag`, `why` | takes away a flag that the words gave wrongly |
+| `flag` | `id`, `flag`, `why` | gives a flag that the words did not give: `prophet-depiction` or `human-remains`; only for a picture that has a record |
+| `clear` | `id`, `flag`, `why` | takes away a flag that the words gave wrongly; only for a picture that has a record |
 | `drop` | `id`, `why` | leaves the picture out: not of Egypt, not usable (a blank page, the back of a card), or not needed |
+
+A picture stands in one list only. When a picture that a rule leaves out (the place words) also shows a prophet, it
+has a `drop` entry whose reason says both, so that it stays out if the rule ever changes.
 
 When in doubt whether a figure is a prophet, the picture is flagged: a hidden picture costs little, a shown one
 breaks the rule. A church interior hung with icons that are too small to read is flagged for that reason.
@@ -423,12 +529,11 @@ Two tests hold the list, as decision D74 asks for flags:
 1. `tools/ingest/commons-media.ts` applies it when it writes the records, and **stops without writing** when a
    set of `SETS` has no `looked` entry or a different number of pictures than the entry says. The number is the
    number of pictures of the set that the licence allows. A different number means that the harvest or a rule
-   changed after the look; then the new pictures are looked at and the entry is corrected.
-2. The check `licences` reads the committed records against the list (section 6).
+   changed after the look; then the new pictures are looked at and the entry is corrected. It also stops when a
+   `flag` or `clear` entry has no record, or when a `drop` entry met no picture of the sets.
+2. The check `reviewed` reads the committed records and the work folder against the list (section 6).
 
-The small reader of the list is `tools/ingest/lib/commons-review.ts`. The folder `schema/media-review/` is shared
-with the museums' catalogues; when the shared reader of that folder is in this branch it takes the place of the
-small one.
+The list has the loader of all the lists, `tools/ingest/lib/media-review.ts` (section 2).
 
 ### How to look at a set
 
@@ -466,7 +571,7 @@ with the word that did it (`notOfEgypt`), and every picture that the list droppe
   library or a museum on Flickr that it knows of no copyright in the picture. It is not the public domain mark,
   so it has a class of its own, `no-known-restrictions` (`schema/licences.json`). The fact `licence` and the
   caption say "No known copyright restrictions", the credit line says "no known copyright restrictions", and the
-  link goes to the statement's own page. The museum copies these pictures; decision D-pictures-4 says why, and
+  link goes to the statement's own page. The museum copies these pictures; decision D145 says why, and
   that the founder may decide otherwise.
 - **"PD Egypt" alone.** Commons holds some files as public domain on the ground of Egyptian law only (the
   category "PD Egypt" and no other ground: no "PD-old", no "PD US expired"). Such a file is public domain in
@@ -500,8 +605,8 @@ still below `$EGYPT_WORK/media/commons/`.
   them. The check `licences` fails when a file of a hidden picture is in the index. So no flagged and no dropped
   picture has a file in a pack.
 - **The local server** answers for every file of the folder, in a pack or not. `node tools/media/hidden-files.ts`
-  lists the files of every Commons picture that is hidden or that the list flags `prophet-depiction`;
-  `--remove` removes exactly those. `pack.ts --prune` removes every file that no record publishes, which is far
+  lists the files of every Commons picture that is hidden, that the list flags `prophet-depiction` or that the
+  list drops; `--remove` removes exactly those. `pack.ts --prune` removes every file that no record publishes, which is far
   more: read its list before you use it, and not while another branch still has records for those files.
 - **The bucket.** The publisher (`tools/deploy/publish-media.mjs`) never deletes: a file that was uploaded
   before its picture was flagged stays in R2, and the plan only says how many such files there are. After a
@@ -528,11 +633,11 @@ afterwards. "The licence allows" is the number that the `looked` entry of the li
 **The look of the first five sets (24 December 2026).** 1,708 pictures on 39 contact sheets of 48 pictures; 31
 doubtful pictures were enlarged.
 
-- The list got 15 `flag` entries (all `prophet-depiction`: the mosaic of the Chora church, the altars of Calvary,
-  the grotto of the Nativity, the chapel of Ecce Homo, and church interiors hung with icons), 10 `clear` entries
-  (the photographs of places that the words had flagged) and 68 `drop` entries. All 25 flagged or cleared
-  pictures are of Jerusalem, Bethlehem, Damascus or Istanbul, so none of them is in the museum; their entries
-  stay, so that the flags hold if the place rule ever changes.
+- The look found 15 pictures that show, or may show, a prophet (the mosaic of the Chora church, the altars of
+  Calvary, the grotto of the Nativity, the chapel of Ecce Homo, and church interiors hung with icons), and 10
+  photographs of places that the words had flagged for nothing. All 25 are of Jerusalem, Bethlehem, Damascus or
+  Istanbul, so none of them is in the museum. The 15 stand under `drop` with both reasons, so that they stay out
+  if the place rule ever changes; the 10 have no entry.
 - Two pictures of the museum are hidden: David Roberts's "The Israelites Leaving Egypt" in two files (the words
   flagged them; the look kept the flag, because the scene is the story of Moses). Two are veiled as human
   remains: Bonfils's "Mumienhändler" in two files.
@@ -611,7 +716,7 @@ record whose pictures all show human remains gets none. At most 12 pictures a re
 **Where the links live.** One line a record in `derived/pictures/<class>.jsonl`, sorted by id:
 `{"id":"monument/kv2","img":["media/commons-20098846"],"by":["category"]}`; `by` names the rule of each picture.
 The links are not written into the shards of `data/`: a shard belongs to the one tool that writes it, and the
-records of islam.museum are read-only copies (decision D-pictures-6). `load()` in `site/lib/store.ts` reads the
+records of islam.museum are read-only copies (decision D147). `load()` in `site/lib/store.ts` reads the
 files and adds the pictures to the record's `img`, after the pictures that the record has of its own. The
 templates need no change: the first picture is the lead picture of the page, the others are the gallery, lazy.
 

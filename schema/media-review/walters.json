@@ -1,0 +1,9 @@
+{
+  "about": "The pictures of the Walters Art Museum that the harvest holds: 19 pictures of 3 objects. Kept by hand; read by tools/ingest/lib/media-review.ts and checked by tools/check/media-review.ts.",
+  "looked": [
+    {"set": "walters", "pictures": 19, "how": "every picture, on contact sheets of 35 with each picture 224 px wide: a spacer bead, an unfinished ring and a faience bowl of the New Kingdom", "at": "2026-12-24"}
+  ],
+  "flag": [],
+  "clear": [],
+  "drop": []
+}

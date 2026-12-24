@@ -1,7 +1,7 @@
 // The caption of a picture and the notice for a picture that the museum does not show.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { captionLicence, notShownNotice } from '../site/templates/parts.ts';
+import { captionLicence, figure, hasThumb, notShownNotice, originalFile } from '../site/templates/parts.ts';
 
 const CLASSES = {
   pd: { label: 'Public domain', url: 'https://creativecommons.org/publicdomain/mark/1.0/' },
@@ -47,7 +47,7 @@ import { join } from 'node:path';
 import { CHAPTERS } from '../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import type { R, Store } from '../site/lib/store.ts';
-import { figure, neverShown, picturesOf, thumb } from '../site/templates/parts.ts';
+import { neverShown, picturesOf, thumb } from '../site/templates/parts.ts';
 import { recordPage } from '../site/templates/record.ts';
 
 const readJson = (...parts: string[]) => JSON.parse(readFileSync(join(ROOT, ...parts), 'utf8'));
@@ -114,4 +114,58 @@ test('the page of a person who is never shown has no picture, even when the reco
   assert.doesNotMatch(never, /<figure/);
   assert.doesNotMatch(never, /commons\/7/);
   assert.doesNotMatch(never, /og:image/);
+});
+
+// ── The caption, the notices and the small pictures ─────────────────────────────────────────────────────────
+// A store with one media record is all that figure() asks for.
+const oneStore = (m: Record<string, unknown>) => ({ byId: new Map([[m.id as string, m]]), schema: { licences: CLASSES } }) as unknown as Parameters<typeof figure>[0];
+const picture = (more: Record<string, unknown> = {}) => ({
+  id: 'media/met-1', kind: 'image', label: 'Mummy of Nesiamun', desc: 'Mummy: Mummy of Nesiamun', lic: 'cc0',
+  credit: 'The Metropolitan Museum of Art, New York', page: 'https://www.metmuseum.org/art/collection/search/1',
+  file: { base: 'met/1', w: [400, 960, 1920], ow: 2000, oh: 1000, fmt: 'avif' },
+  src: [{ id: 'source/met-open-access', url: 'https://images.metmuseum.org/CRDImages/eg/original/1.jpg' }], ...more,
+});
+const figHtml = (m: Record<string, unknown>): string => (figure(oneStore(m), m.id as string) as { s: string }).s;
+
+test('a caption links to the page of the holder and gives the address of the original picture file', () => {
+  const page = figHtml(picture());
+  assert.match(page, /<a href="https:\/\/www\.metmuseum\.org\/art\/collection\/search\/1" rel="external">The original at its holder<\/a>/);
+  assert.match(page, /<a href="https:\/\/images\.metmuseum\.org\/CRDImages\/eg\/original\/1\.jpg" rel="external">The picture file at its source<\/a>/);
+  // A record whose source address is the page of the holder has no second link.
+  assert.doesNotMatch(figHtml(picture({ src: [{ id: 'source/met-open-access', url: 'https://www.metmuseum.org/art/collection/search/1' }] })), /The picture file at its source/);
+  assert.equal(originalFile({ page: 'https://example.org/1', src: [{ url: 'https://example.org/1.jpg' }] }), 'https://example.org/1.jpg');
+  assert.equal(originalFile({ page: 'https://example.org/1', src: [{ url: 'https://example.org/1.jpg' }], flags: ['human-remains'] }), undefined);
+  assert.equal(originalFile({ page: 'https://example.org/1', src: [{ url: 'https://example.org/1.jpg' }], flags: ['prophet-depiction'] }), undefined);
+  assert.equal(originalFile({ page: 'https://example.org/1', src: [{}] }), undefined);
+});
+
+test('a veiled picture is not in the page before the visitor opens the notice, with scripts or without', () => {
+  const page = figHtml(picture({ flags: ['human-remains'] }));
+  // The only <img> is the blurred preview. The sharp picture is a link inside the closed notice: nothing can
+  // fetch it before the visitor opens the notice and follows the link, or the script puts the picture there.
+  const imgs = page.match(/<img\b[^>]*>/g) ?? [];
+  assert.equal(imgs.length, 1);
+  assert.match(imgs[0], /src="\/media\/met\/1-veil\.avif"/);
+  assert.doesNotMatch(page, /srcset|<source\b|preload|background/);
+  assert.match(page, /<details><summary>.*This picture shows human remains.*<\/summary><p class="veil-open"><a href="\/media\/met\/1-960\.avif" data-w="960" data-h="480" data-alt="Mummy: Mummy of Nesiamun">Show the picture<\/a><\/p><\/details>/);
+  assert.doesNotMatch(page, /<details open/);
+  assert.match(page, /never without this notice/);
+  // The caption keeps the link to the holder and gives no direct address of the picture.
+  assert.match(page, /The original at its holder/);
+  assert.doesNotMatch(page, /images\.metmuseum\.org/);
+});
+
+test('a hidden picture gives the notice and the link to the holder, and nothing of the picture', () => {
+  const page = figHtml(picture({ flags: ['prophet-depiction'], file: undefined, x: { base: 'met/1' } }));
+  assert.match(page, /does not show pictures of prophets/);
+  assert.match(page, /href="https:\/\/www\.metmuseum\.org\/art\/collection\/search\/1"/);
+  assert.doesNotMatch(page, /<img|\/media\/|images\.metmuseum\.org/);
+});
+
+test('a list shows the small picture of a record only when the picture is neither hidden nor veiled', () => {
+  const plain = picture();
+  assert.ok(hasThumb(oneStore(plain), { img: ['media/met-1'] }));
+  assert.ok(!hasThumb(oneStore(picture({ flags: ['human-remains'] })), { img: ['media/met-1'] }));
+  assert.ok(!hasThumb(oneStore(plain), { img: [] }));
+  assert.ok(!hasThumb(oneStore(plain), {}));
 });

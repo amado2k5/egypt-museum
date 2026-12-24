@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { aiMade, authorOf, authorUnknown, captionOf, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle, flagsAfterLook, originOf, plain } from '../tools/ingest/lib/commons-media.ts';
+import { aiMade, authorOf, authorUnknown, captionOf, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle, lookedProblems, originOf, plain } from '../tools/ingest/lib/commons-media.ts';
 
 const picture = { base: 'commons/123', w: [400, 960], ow: 1500, oh: 1000, fmt: 'avif' };
 const side = {
@@ -293,21 +293,27 @@ test('a picture that an AI tool made or changed gets no record', () => {
 });
 
 test('what a person saw in the picture adds a flag or clears a flag of the words', () => {
-  assert.deepEqual(flagsAfterLook([], undefined), []);
-  assert.deepEqual(flagsAfterLook(['prophet-depiction'], { remove: ['prophet-depiction'] }), []);
-  assert.deepEqual(flagsAfterLook(['prophet-depiction'], { add: ['human-remains'] }), ['human-remains', 'prophet-depiction']);
-  assert.deepEqual(flagsAfterLook(['human-remains'], { add: ['human-remains'] }), ['human-remains']);
   // A mosaic of Christ that no word names: the record has the flag and no file.
-  const hidden = commonsMediaRecord(side, picture, '2026-12', { add: ['prophet-depiction'] });
+  const hidden = commonsMediaRecord(side, picture, '2026-12', (flags) => [...flags, 'prophet-depiction']);
   assert.ok('rec' in hidden);
   assert.deepEqual(hidden.rec.flags, ['prophet-depiction']);
   assert.equal(hidden.rec.file, undefined);
   assert.equal((hidden.rec.x as { base: string }).base, 'commons/123');
+  // The record gives the address of the file page, not of the picture (D134).
+  assert.equal(hidden.rec.src![0].url, side.description_url);
   // A place whose name holds the name of a prophet: the look clears the flag and the picture has its file.
   const place = { ...side, title: 'File:Flight into Egypt - David Roberts.jpg' };
   assert.deepEqual((commonsMediaRecord(place, picture) as { rec: { flags?: string[] } }).rec.flags, ['prophet-depiction']);
-  const shown = commonsMediaRecord(place, picture, '2026-12', { remove: ['prophet-depiction'] });
+  const shown = commonsMediaRecord(place, picture, '2026-12', (flags) => flags.filter((f) => f !== 'prophet-depiction'));
   assert.ok('rec' in shown);
   assert.equal(shown.rec.flags, undefined);
   assert.ok(shown.rec.file);
+});
+
+test('a set enters only when the list says that exactly its pictures were looked at', () => {
+  const looked = new Map([['bonfils', 3]]);
+  assert.deepEqual(lookedProblems(looked, { bonfils: 3 }), []);
+  assert.match(lookedProblems(looked, { bonfils: 4 })[0], /has 4 pictures and the list says that 3 were looked at/);
+  assert.match(lookedProblems(looked, { bonfils: 2 })[0], /has 2 pictures and the list says that 3/);
+  assert.match(lookedProblems(looked, { bonfils: 3, 'history-of-cairo': 10 })[0], /"history-of-cairo" has 10 pictures and the list does not say that anyone looked/);
 });

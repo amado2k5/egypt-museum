@@ -1,6 +1,7 @@
 // Objects of the Walters Art Museum, Baltimore, from its open data (CC0).
 //   node tools/ingest/objects/walters.ts
 // The harvest holds more than Egypt; the harvester's list `egypt-selection.txt` says which objects belong here.
+// The list was made by words, so it also holds works of other lands that only name Egypt (`ofAnotherLand`).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { harvestMonth, manifestFor } from '../lib/manifest.ts';
@@ -26,6 +27,16 @@ const slim = (d: any): Walters => {
     media: (d.media ?? []).map((m: any) => ({ ImageURL: m.ImageURL, Rank: m.Rank, IsPrimary: m.IsPrimary })),
   };
 };
+
+/**
+ * True for a work that the museum gives to another land: a French ivory, a Russian icon, a Persian painting of
+ * the Safavid court. Such a work names Egypt only in its story ("Yusuf and Zulaykha", a saint of Alexandria) and
+ * is not an object of Egypt (decision D139).
+ */
+export function ofAnotherLand(w: Pick<Walters, 'Culture' | 'DateText'>): boolean {
+  return /\b(?:Persian|Iranian|French|Russian|Chinese|Japanese|Korean|Indian|Mughal|Flemish|Sicilian|Georgian|Armenian)\b/i.test(w.Culture ?? '') ||
+    /\bSafavid\b|\bQajar\b|\bTimurid\b|\bMughal\b/i.test(w.DateText ?? '');
+}
 
 /** The museum's text without its markup and without its closing note to the reader. */
 export function plainText(html: string | undefined): string {
@@ -59,6 +70,7 @@ function main(): void {
   for (const { data } of items) {
     if (!data?.ObjectID) { run.leftOut('not a record'); continue; }
     if (!selection.has(data.ObjectID)) { outside++; continue; }
+    if (ofAnotherLand(data)) { run.leftOut('a work of another land that only names Egypt'); continue; }
     const images: { n: number; url?: string; licence?: string }[] = [];
     for (let n = 0; n < 40; n++) {
       const line = manifest.get(`museums/walters/images/${data.ObjectID}-${n}.jpg`);

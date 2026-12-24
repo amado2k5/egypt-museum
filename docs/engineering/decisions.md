@@ -406,11 +406,105 @@ itself, and a printed page number that the index does not hold must not be claim
 time, each on its own branch and worktree, and helpers commit to them. A rebase changes the ids of commits that
 another worktree builds on. Why: one rebase of a stacked branch cost an hour of conflict work on 24 December 2026.
 
+## The picture review of the set "objects and pictures" (24 December 2026)
+
+An independent review of the set found pictures that broke two binding rules: prophets shown, and human remains
+shown without the notice. These decisions repair it. (Their first names were `D-objsafe-1` to `D-objsafe-11`; the
+numbers D79 to D130 belong to branches that were in work at the same time.)
+
+**D131 · What the looking decides is kept in a list: `schema/media-review/<source>.json`.** Words cannot
+see a picture: a print lettered "Exod. XII 30" shows Moses and no title says so, and a title with "Mohammed Ali" is
+a page of calligraphy. So every picture set is also looked at, and the result is four small lists per source:
+`looked` (which pictures, how, when), `flag` (a flag the words did not give), `clear` (a flag the words gave
+wrongly) and `drop` (a record the museum leaves out). One loader (`tools/ingest/lib/media-review.ts`) reads the
+folder, and every tool that writes object or media records applies it after its word rules. An entry for an object
+holds for all its pictures; an entry for a picture holds for that picture and is read after the object's. An
+object whose every picture is hidden carries `prophet-depiction` itself, as in D74, so its page gives the notice
+and the link to the holder. Set aside: writing the flags into `data/` by hand (the next run would lose them) and a
+list inside each tool (nobody could read it or check it).
+
+**D132 · An entry that meets no record stops the run, and the check `reviewed` holds the list to the records.**
+The ids of dropped records are not kept anywhere, so a misspelt `drop` could only be noticed while the tool runs:
+`ObjectRun.finish()` fails when an entry of its source was never used. The check (`tools/check/media-review.ts`, part
+of `npm run check`) says: every listed id exists or is named as dropped; no flagged or dropped picture has a file in
+the pack index, in `derived/media/` or in the work folder of the derived pictures; every published picture belongs to
+a set that `looked` names, and `looked` counts at least as many pictures as are published. Why so strict: a set that
+nobody has thought of must not reach the site by being forgotten. What the check cannot do: it adds up the counts, and
+it does not read the words that say whether a picture was looked at or was covered by the word rules alone
+(D133). A person who reads the list sees that. An entry that no longer meets a record also stops the run when a
+later word rule leaves the record out; then the entry is taken out of the list.
+
+**D133 · `looked` says honestly how each picture was covered, and "by words alone" is a way that must be
+named.** Every picture of Wellcome Collection and of the Walters was looked at (640 and 19). Of the Met and of
+Cleveland the pictures looked at are those of every object that ends after 30 BCE, has no date, has a word of religion
+in its text, has a word of remains, is of the kind mummy, or carries the Met's tag Mummies or Skulls; the rest
+(objects of pharaonic Egypt with none of these words) is entered as "not looked at; covered by the word rules alone".
+The word lists are written out in `met.json`. Why: a prophet of the Bible or the Qur'an is not shown in an object made
+before the Roman period, and the Met's Egyptian department gives each object's date. Set aside: looking at all 13,588
+pictures of the Met in this set (a later pass may do it; the list would then say so). So 12,303 pictures of the Met
+and 810 of Cleveland are published that nobody has looked at. A second reader looked again at the 531 pictures of
+Wellcome Collection that the site then showed and at 444 of the Met and of Cleveland (those with the strongest words,
+with no date, or with figures of after 250 CE). That second look found no prophet and no remains that the first had
+missed; it took out one more print (D140). The counts of `looked` are not raised by a second look: a picture
+counts once.
+
+**D134 · The museum does not hand out what it does not show.** The media record of a hidden picture has no
+`file`, and its source address is the holder's page, not the picture file, so `/data/media.jsonl.gz` gives no
+direct address of a picture of a prophet. A veiled picture keeps its address in the data (the picture is shown to
+the visitor who opens it), but its caption gives no link to the original file.
+
+**D135 · Worked hair is not human remains.** A wig, a hair piece, a bundle of extensions and a braid are
+made things of cut hair, worn in life; they are shown without the notice. A record that says "human remains" in
+plain words is still flagged. One test case was changed by this decision (`Wig`, medium `Human hair`: no flag).
+
+**D136 · The notice stands where remains are in the picture, and the picture does not load before the visitor
+asks.** A veil is right for a photograph of a body or of remains, and for a drawing made as a record of a real body (a
+mummy unwrapped, men hanged, the dead of a battle). It is wrong for a coffin, case or canopic jar when no remains are
+to be seen in it, for the mummy of an animal, for a living person before an execution, for an ancient wall painting of
+a mummy and for imagined scenes; `veil.summary` says "This picture shows human remains", and that must be true. On the
+page the veil is a closed `<details>` with the 64 px blurred preview and a link to the picture file; no `<img>` of the
+sharp picture is in the page. With scripts, opening the notice puts the picture in place of the link; without scripts
+the link opens the picture. Set aside: `loading="lazy"` on a hidden image (browsers may still fetch it).
+
+**D137 · The rule that admits a work of Wellcome Collection was tightened and widened after every title
+was read.** A subject heading "Mummies" or "Pyramids" no longer admits a work (it is also given to a museum of the
+Congo and to a French herbal); a bare "pyramid" or "obelisk" does not (a garden ornament, a troupe of gymnasts);
+the Egyptian Hall of London, the Egyptian Bazaar of Constantinople and Cairo in Illinois are named as things that
+only sound Egyptian; a work that names Sudan, Abyssinia, Constantinople, the Congo, America, Turkey or Petra and
+neither Egypt nor Cairo is of that country. Hathor, Hatshepsut, Deir el-Bahri and "miles from Alexandria" were
+added, which admits works that the first rule left out. What words cannot settle is in the list as `drop`.
+
+**D138 · A work of Wellcome Collection is a picture or a book unless the catalogue says that it is a museum
+object.** The kind comes, in this order, from the technique in the title ("Coloured lithograph by …"), the genre of
+the catalogue (a genre of prints before "Sketches" and "Photographs"), the form of a library title, the picture
+number (N numbers are photographs), and only then from the words of the title. Before, the title decided, and a
+photograph of a bazaar was a "vessel".
+
+**D139 · A modern forgery and a work of another land are not objects of the history of Egypt.** Cleveland:
+a record that the museum calls a "Modern forgery", a "Modern pastiche" or "essentially modern", without an "or",
+is left out; "Roman Empire or modern forgery" stays, with the museum's doubt in its text. A note of a cataloguer is
+not printed as a date. Walters: the "Egypt" selection of the harvest holds Persian folios, a French figurine and a
+Russian icon; a record whose culture names another land (Persian, French, Russian and others) or whose date names
+a court of another land (Safavid, Qajar, Timurid, Mughal) is left out.
+
+**D140 · By the founder's decision, a nude studio photograph and erotic or bare-breasted prints of the modern
+period are left out; the nudity of ancient art stays.** They are `drop` entries with the reason, so the decision can
+be read and undone record by record. A figurine of a goddess, a tomb painting and an engraving of an ancient statue
+stay. One entry was made in doubt by the second reader: "Nubian Females" (1848, `object/wellcome-c985v6rv`) is a print
+of costumes and not of love, but it shows a bare-breasted girl, and the reason of the decision (the museum is for
+children and classrooms too) holds for it. Left for the founder: four ancient objects of the Met whose titles name a
+sexual subject (`object/met-547676`, `met-552336`, `met-553485`, `met-329899`) are shown, because the decision keeps
+ancient art.
+
+**D141 · A caption links to the object's page at its holder and, where the record has it, to the original
+picture file.** Not for a hidden or a veiled picture (D134). A named list ("amulet") puts the objects with
+a picture that can be shown as a thumbnail first, and says "Objects with a picture come first" only when one has.
+
 ## Pictures on the pages of places, monuments and people (added with Set 9)
 
-The numbers of these decisions are provisional; they get their final numbers when the branch is merged.
+(Their first names were `D-pictures-1` to `D-pictures-6`.)
 
-**D-pictures-1 · A person who is never shown carries the flag `no-depiction`, and the marks that give the flag are
+**D142 · A person who is never shown carries the flag `no-depiction`, and the marks that give the flag are
 data.** A prophet, a Companion or a member of the household of the Prophet Muhammad, and a figure of the stories of
 the prophets, never gets a picture: no tool links one, and no template shows one as the picture of that person.
 The flag comes from islam.museum's own marks, from statements of Wikidata and from a short hand list, all in
@@ -421,23 +515,23 @@ a figure, the mosque that bears the name) must never become "the picture of" the
 person can read and correct is better than a rule hidden in code.
 
 
-**D-pictures-2 · Every picture of Wikimedia Commons is looked at before the museum shows it, and the look is
+**D143 · Every picture of Wikimedia Commons is looked at before the museum shows it, and the look is
 written down.** `schema/media-review/commons.json` says which sets were looked at and holds what the look found:
 flags that the words did not give, flags that the words gave wrongly, and pictures to leave out. The Commons
-tool writes no record while a set of its list has a picture that nobody looked at, and the check `licences` reads
+tool writes no record while a set of its list has a picture that nobody looked at, and the check `reviewed` reads
 the committed records against the list. When in doubt whether a figure is a prophet, the picture is flagged. Why:
 the review of the objects set found a mosaic of Christ under a title that names only a church, and ten place
 photographs that the words had flagged for the name of a gate or a pool. Words read captions; the rule is about
 what a picture shows.
 
-**D-pictures-3 · A picture that is not of Egypt is left out.** The words of the title and the categories decide
+**D144 · A picture that is not of Egypt is left out.** The words of the title and the categories decide
 the clear cases (`schema/commons-places.json`: a place elsewhere and no place of Egypt); a person decides the
 others by looking, with a `drop` entry. The list `elsewhere` holds only names that mean one place. Why: this is a
 museum of Egypt, and 843 of the 1,081 pictures of the set `bonfils` show Jerusalem, Syria, Lebanon, Athens and
 Istanbul; a short list of sure names cannot take a picture of Egypt away in a later set, and what it misses is
 caught by the look that every picture gets anyway.
 
-**D-pictures-4 · The licence of a Commons file is stored as the source states it; Egyptian public domain alone
+**D145 · The licence of a Commons file is stored as the source states it; Egyptian public domain alone
 is not copied.** "No restrictions" (No known copyright restrictions, the statement of a holding institution on
 Flickr) has its own class, `no-known-restrictions`, and is no longer stored as public domain. A file whose one
 ground on Commons is "PD Egypt" has the class `egypt-pd` and gets no record, as `schema/licences.json` rules for
@@ -450,12 +544,12 @@ museum on 24 December 2026, from the New York Public Library and Cornell Univers
 holder states that it knows of no restriction and Commons accepts the statement; setting `copy` to `false` for
 the class in `schema/licences.json` takes them all out at the next run.
 
-**D-pictures-5 · When Commons names no author and the licence asks for a credit, the credit line names whom the
+**D146 · When Commons names no author and the licence asks for a credit, the credit line names whom the
 file credits.** "Unknown artist; credit: Mbzt 2011, CC BY 3.0, via Wikimedia Commons". Why: third-party material
 keeps its credit; for a photograph of an ancient work the "artist" is unknown and the photographer, who holds
 the licence, stands in the other field.
 
-**D-pictures-6 · Picture links are derived data in `derived/pictures/`, made by two rules, and a person can refuse
+**D147 · Picture links are derived data in `derived/pictures/`, made by two rules, and a person can refuse
 one.** A picture of Commons belongs to a record when its file name is the record's image statement on Wikidata,
 or when one of its categories is the record's Commons category (not for people). The links are written to
 `derived/pictures/<class>.jsonl` and the site adds them to the record when it loads; they are not written into

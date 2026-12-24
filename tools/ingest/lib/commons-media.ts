@@ -182,17 +182,20 @@ export function aiMade(s: Sidecar): string | undefined {
   return AI_MADE.exec([plain(s.title), ...rawCategories(s)].join(' | '))?.[0];
 }
 
-/** The order in which a record lists its flags. */
-const FLAG_ORDER = ['human-remains', 'prophet-depiction'];
-
 /**
- * The flags of a picture after a person looked at it: the flags that the words gave, without those that the look
- * cleared, with those that the look added. The list of the looks is schema/media-review/commons.json.
+ * A set enters the museum only when the list of looks says that every one of its pictures was looked at.
+ * `candidates` is, for each set, the number of pictures that the licence allows: exactly that many must have been
+ * looked at. A different number means that the harvest or a rule changed after the look, and the look must be made
+ * again. (The check `reviewed` is wider: there the list may count more pictures than the museum shows.)
  */
-export function flagsAfterLook(words: string[], look?: { add?: string[]; remove?: string[] }): string[] {
-  const set = new Set(words.filter((f) => !look?.remove?.includes(f)));
-  for (const f of look?.add ?? []) set.add(f);
-  return [...set].sort((a, b) => (FLAG_ORDER.indexOf(a) + 1 || 99) - (FLAG_ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b));
+export function lookedProblems(looked: Map<string, number>, candidates: Record<string, number>): string[] {
+  const out: string[] = [];
+  for (const [set, n] of Object.entries(candidates)) {
+    const l = looked.get(set);
+    if (l === undefined) out.push(`the set "${set}" has ${n} pictures and the list does not say that anyone looked at them`);
+    else if (l !== n) out.push(`the set "${set}" has ${n} pictures and the list says that ${l} were looked at`);
+  }
+  return out;
 }
 
 const LATIN = /^[\u0000-\u024f\u1e00-\u1eff\u2000-\u206f]*$/;
@@ -222,12 +225,12 @@ export function commonsFlags(s: Sidecar): string[] {
 
 /**
  * The media record, or the reason why there is none. `picture` is the size from the probe index and the widths
- * to make; `at` is the month of the harvest; `look` is what a person who looked at the picture decided about its
- * flags (see `flagsAfterLook`).
+ * to make; `at` is the month of the harvest; `look` gives the flags after a person looked at the picture (the
+ * flags of the words, without those that the look cleared and with those that it added: `MediaReview.apply`).
  */
 export function commonsMediaRecord(
   s: Sidecar, picture: { base: string; w: number[]; ow: number; oh: number; fmt: string }, at?: string,
-  look?: { add?: string[]; remove?: string[] },
+  look: (flags: string[]) => string[] = (flags) => flags,
 ): { rec: Rec } | { why: string } {
   const id = String(s.pageid ?? '');
   if (!/^\d+$/.test(id)) return { why: 'no page id' };
@@ -242,7 +245,7 @@ export function commonsMediaRecord(
   // A title that says nothing of the picture gives way to what the description says before its closing phrase.
   const said = (desc ?? '').replace(/[.,;]?\s*Digitally enhanced\b.*$/i, '').trim();
   const label = EMPTY_TITLE.test(title) && said && LATIN.test(said) ? said : title;
-  const flags = flagsAfterLook(commonsFlags(s), look);
+  const flags = look(commonsFlags(s));
   const hidden = flags.includes('prophet-depiction');
   const facts: Fact[] = [];
   const fact = (k: string, v: string) => { if (v) facts.push({ k, v: clip(v, 300), s: 0 }); };
@@ -262,7 +265,9 @@ export function commonsMediaRecord(
       facts,
       ...(hidden ? {} : { file: { base: picture.base, w: picture.w, ow: picture.ow, oh: picture.oh, fmt: picture.fmt } }),
       lic: lic.cls, credit: creditLine(s), page: s.description_url,
-      src: [{ id: 'source/wikimedia-commons', loc: plain(s.title), url: (s.file_url ?? s.description_url).split('?')[0], ...(at ? { at } : {}) }],
+      // The data does not hand out what the museum does not show: a hidden picture gives the address of its file page
+      // only, not of the picture (decision D134).
+      src: [{ id: 'source/wikimedia-commons', loc: plain(s.title), url: (hidden ? s.description_url : s.file_url ?? s.description_url).split('?')[0], ...(at ? { at } : {}) }],
       prov: { by: 'ingest/commons-media', v: 1 },
       ...(flags.length ? { flags } : {}),
       x: {
