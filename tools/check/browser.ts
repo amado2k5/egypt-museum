@@ -46,6 +46,8 @@ function samplePages(): string[] {
   const pages = ['/', '/time/', '/places/', '/collection/', '/people/', '/writing/', '/life/', '/stories/', '/search/',
     '/people/all/', '/people/all/a/', '/time/centuries/', '/day/', '/day/07-23/', '/about/', '/about/licences/',
     '/about/data/', '/404.html',
+    // The calendar: the rulers in order, and the two pages whose script sends the visitor on (see SENDS_ON).
+    '/time/rulers/', '/time/today/', '/surprise/',
     // The search page with results that the script wrote: Latin, Arabic, and a common word with the filter.
     '/search/?q=kafr+el', '/search/?q=%D9%83%D9%81%D8%B1+%D8%A7%D8%A8%D9%88', '/search/?q=cairo',
     // The atlas: the first view, and a close view of the Delta with its villages.
@@ -74,6 +76,12 @@ function samplePages(): string[] {
   return quick ? pages.slice(0, 6) : pages;
 }
 
+/**
+ * Pages whose script sends the visitor to another page, with the form of the address where the visitor must
+ * arrive. With JavaScript the page that is measured is the page of arrival; without it, the page itself.
+ */
+const SENDS_ON: Record<string, RegExp> = { '/time/today/': /^\/day\/\d\d-\d\d\/$/, '/surprise/': /^\/[a-z]+\/[^/]+\/$/ };
+
 type Finding = { page: string; where: string; message: string };
 const findings: Finding[] = [];
 
@@ -95,6 +103,13 @@ try {
       if (url.includes('#')) await page.goto('about:blank');
       const res = await page.goto(base + url, { waitUntil: 'load' });
       if (!res || (res.status() !== 200 && url !== '/404.html')) { findings.push({ page: url, where: 'load', message: `the page answered ${res?.status()}` }); continue; }
+      if (js && SENDS_ON[url]) {
+        const arrived = await page.waitForURL((u) => SENDS_ON[url].test(u.pathname) && u.pathname !== url, { timeout: 15_000, waitUntil: 'load' }).then(() => true, () => false);
+        if (!arrived) { findings.push({ page: url, where: 'script', message: `the script did not send the visitor on in 15 s (the address is ${new URL(page.url()).pathname})` }); continue; }
+        // The page of arrival must be a page of the museum.
+        const there = await page.evaluate("fetch(location.pathname).then((r) => r.status)");
+        if (there !== 200) { findings.push({ page: url, where: 'script', message: `the script sent the visitor to ${new URL(page.url()).pathname}, which answers ${there}` }); continue; }
+      }
       // A page that a script fills is measured when the script has finished. A script that does not finish is a finding.
       if (js) {
         const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/places/atlas/') ? '#atlas[data-ready]' : '';

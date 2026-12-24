@@ -109,7 +109,9 @@ export function hallPages(store: Store, out: Out): number {
     ['/stories/', 'Walk the river', 'Stories and tours, each with a slide show for a classroom screen.'],
     ['/time/', 'Follow the chapters', `${store.chapters.length} chapters, from the first people in the valley to today. ${afterCleo} of them come after Cleopatra.`],
     ['/collection/', 'See what left, and where it is now', 'Objects from Egypt in museums around the world, each with its findspot and its holder.'],
-    ['/day/', 'Today in Egypt\'s history', 'Events, births and deaths for each day of the year.'],
+    ['/time/today/', 'Today in Egypt\'s history', 'Events, births and deaths for each day of the year.'],
+    ['/time/rulers/', 'The rulers in order', 'Who ruled, chapter by chapter, as the records say it, with the gaps.'],
+    ['/surprise/', 'Surprise me', 'One well-illustrated page, chosen by chance.'],
     ['/about/data/', 'Take the data', 'Every record is open data. Download it, or ask the graph service.']])}</section>
 ${featured.length ? h`<section aria-labelledby="h-feat"><h2 id="h-feat">Start with these</h2>${cards(store, featured, { pic: true })}</section>` : ''}
 <section class="home-halls" aria-labelledby="h-halls"><h2 id="h-halls">The halls</h2>${doors([
@@ -129,8 +131,11 @@ ${featured.length ? h`<section aria-labelledby="h-feat"><h2 id="h-feat">Start wi
     h`${ribbonList(store)}<section aria-labelledby="h-more"><h2 id="h-more">More ways through time</h2>${doors([
       classDoor(store, 'state', 'Dynasties, kingdoms, caliphates, sultanates and republics, in order.'),
       classDoor(store, 'event', 'Battles, treaties, foundations, revolutions and elections.'),
-      ['/time/centuries/', 'Centuries and years', 'Every year in which the museum has a dated record.'],
-      ['/day/', 'The days of the year', 'What happened on each day of the calendar.']])}</section>
+      ['/time/rulers/', 'The rulers in order', 'Who ruled, chapter by chapter, as the records say it, with the gaps.'],
+      ['/time/centuries/', 'Centuries and years', 'Every century and every year that a dated record names.'],
+      ['/day/', 'The days of the year', 'What happened on each day of the calendar.'],
+      ['/time/today/', 'Today in Egypt\'s history', 'The page of today\'s date.'],
+      ['/surprise/', 'Surprise me', 'One well-illustrated page, chosen by chance.']])}</section>
 <section aria-labelledby="h-states">${countHead(2, 'States and dynasties in order of time', states.length, 'h-states')}${cards(store, states.slice(0, 100), { desc: false })}</section>`);
 
   // Places.

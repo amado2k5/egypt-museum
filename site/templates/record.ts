@@ -1,6 +1,7 @@
 // The page of one record. The order of the parts is the reading order of docs/engineering/02, section 4c.
 import { FRAME } from '../lib/atlas.ts';
 import { atlasAt } from './atlas.ts';
+import { calendarLink } from './calendar.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
@@ -87,7 +88,7 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     return hy ? h` <span class="derived">${t('rec.hijri', hy)}</span>` : '';
   };
   const dated = (key: string, d: NonNullable<R['start']>) =>
-    row(t(key), h`${date(d)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d.y)}${d.note ? h` <span class="derived">${d.note}</span>` : ''}`, mark());
+    row(t(key), h`${date(d)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d.y)}${d.note ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark());
   if (r.cls === 'person') {
     if (r.start) dated('rec.born', r.start);
     if (r.end) dated('rec.died', r.end);
