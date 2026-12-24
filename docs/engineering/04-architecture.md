@@ -190,7 +190,7 @@ islam.museum's names where the meaning is the same (`located_in`, `part_of`, `ru
   administrative divisions data (CC BY 4.0). Gazetteer places are attached to districts by a point-in-polygon join
   against the district polygons (geoBoundaries ADM2), which the gazetteer did not have.
 - **River order.** Places in the valley are ordered by their distance along the Nile's centre line, measured from
-  the First Cataract. That gives every valley place an upstream and a downstream neighbour. Places off the river are
+  Egypt's southern border at 22° N (`riverKm` in `tools/ingest/lib/geo.ts`; the Low Dam at Aswan is at km 344.6). That gives every valley place an upstream and a downstream neighbour. Places off the river are
   ordered within their reach from south to north.
 - **Ancient and medieval layers** come from Pleiades (CC BY), al-Thurayya (CC BY) and the AWMC data (ODbL). A modern
   place and an ancient place are linked by `same_as` only where Wikidata or Pleiades records the identity;
