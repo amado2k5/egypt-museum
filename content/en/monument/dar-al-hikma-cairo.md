@@ -9,6 +9,6 @@ Anyone in [Cairo](/place/cairo/) could walk into this house, ask for a book and 
 
 It served the Ismaili teaching of the caliphs. It was looted in 1068, during the civil wars. {cite:encyclopaedia-of-islam-2 v.2 p.141 "Ismaili doctrine"}
 
-The vizier [al-Afdal](/person/al-afdal-ibn-badr-al-jamali/) closed it because of the teaching of one man, Barakat. Five of his followers and a boy would not curse him, and al-Afdal had them beheaded. {cite:khitat-maqrizi v.1 p.1252 "بغلق دار العلم"} It opened again in 1123 in another building. {cite:encyclopaedia-of-islam-2 v.2 p.141 "reopened it in"} Then a teacher who came there claimed to be God. He was tied to a beam and shot with arrows, and so were the followers who would not renounce him. {cite:khitat-maqrizi v.1 p.1253 "وضربوا بالنشاب"}
+The vizier [al-Afdal](/person/al-afdal-ibn-badr-al-jamali/) closed it because of the teaching of one man, Barakat. Five of his followers and a boy would not curse him, and al-Afdal had them beheaded. {cite:khitat-maqrizi v.1 p.1252 "بغلق دار العلم"} It opened again in 1123 in another building. {cite:encyclopaedia-of-islam-2 v.2 p.141 "reopened it in"} Then a teacher who came there claimed to be God. He and the followers who would not renounce him were tied to beams and shot with arrows. {cite:khitat-maqrizi v.1 p.1253 "وضربوا بالنشاب"}
 
 Saladin ended the house and sold the books of the palace. {cite:encyclopaedia-of-islam-2 v.2 p.141 "sold the palace treasures"}
