@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+King [Khafra](/person/khafra/), builder of the second [pyramid of Giza](/monument/pyramid-of-khafre/), sits on his throne, and behind him a falcon spreads its wings. {cite:weigall-ancient-egyptian-works-of-art-1924 p.53 "BUILDER OF THE SECOND PYRAMID"} {cite:brugsch-a-history-of-egypt-under-the-pharaohs-derived-entirely-1879 p.143 "Behind the king seated|spreads its wings"} The bird seems to protect him. {cite:brugsch-a-history-of-egypt-under-the-pharaohs-derived-entirely-1879 p.143 "as if to protect the royal lord"} The stone is diorite, which is very hard to cut, and it was polished until it shone. {cite:weigall-ancient-egyptian-works-of-art-1924 p.53 "diorite|very hard and very difficult to cut"} {cite:brugsch-a-history-of-egypt-under-the-pharaohs-derived-entirely-1879 p.143 "The polish of the stone"}
+
+The statue lay at the bottom of a well. The well is in a hall of the king's [valley temple](/monument/valley-temple-of-khafre/), beside the Great Sphinx. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.204 "In a well in one hall of the building seven statues|beside the Great Sphinx"} Somebody had thrown a number of statues of the king into it in ancient times, and nobody knows why. {cite:brugsch-a-history-of-egypt-under-the-pharaohs-derived-entirely-1879 p.143 "for reasons to us unknown|thrown"} Most of them broke, and this one came through the fall with small injuries. {cite:brugsch-a-history-of-egypt-under-the-pharaohs-derived-entirely-1879 p.143 "Only one survived the fall|slight injuries"} Auguste [Mariette](/person/auguste-mariette/) found them. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.204 "found by Mariette"}

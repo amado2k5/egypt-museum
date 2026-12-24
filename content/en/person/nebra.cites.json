@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.239","hash":"ca2d58219aa40870","status":"verified","terms":["Manetho","Apis","Mnevis"],"missing":["Mendes"],"hint":["appointed to","be gods"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n238"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.240","hash":"13506020df3d1a7e","status":"verified","terms":["Abydos"],"missing":["Nynetjer","Nebra"],"hint":["inscribed his name over"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n239"},
+{"s":"source/met-open-access","loc":"545799","hash":"3b121e556ad3c83d","status":"unverifiable-by-index"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.159","hash":"f6f05e6a3a78f694","status":"verified","terms":["Nebra"],"hint":["for the first time in Egyptian history"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n158"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.162","hash":"391eb0be8a4451fc","status":"verified","hint":["Re is the Lord"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n161"}
+]}

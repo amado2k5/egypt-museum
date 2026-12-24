@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.242","hash":"0dc29b7de4f57082","status":"verified","terms":["Slabs","Sheri","Oxford"],"missing":["London"],"hint":["preserved at Oxford"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n241"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.169","hash":"4d99b951a5dcc009","status":"verified","missing":["Senedj"],"hint":["no contemporary remains known"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n168"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.170","hash":"2244c565cc17b58e","status":"verified","terms":["Twenty"],"hint":["bronze statue inscribed with his name"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n169"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.170","hash":"5f173058afdf8c02","status":"verified","terms":["Berlin"],"hint":["now in Berlin"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n169"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.170","hash":"85084d1c42d681f9","status":"verified","terms":["Anubis"],"missing":["Senedj"],"hint":["revised a certain medical papyrus"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n169"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.170","hash":"b4c8e36108b92422","status":"verified","terms":["Sheri"],"missing":["Peribsen"],"hint":["in charge of the tomb of the last Pharaoh"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n169"}
+]}

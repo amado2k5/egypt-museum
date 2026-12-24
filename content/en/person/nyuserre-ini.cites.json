@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.358","hash":"0060184d9d95460f","status":"verified","terms":["1898","1901"],"missing":["German"],"hint":["1898-1901"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n357"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.358","hash":"12d2503c95d8e74b","status":"verified","terms":["Channels"],"missing":["1914"],"hint":["nine alabaster basins"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n357"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.358","hash":"6a7bdb532b1c1748","status":"verified","terms":["Gorab"],"missing":["Nyuserre"],"hint":["Sanctuary of the Sun God"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n357"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.211","hash":"ab247cf64ef12f37","status":"verified","hint":["production of life"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n210"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.253","hash":"eb05cc5d98e67739","status":"verified","hint":["great blocks of alabaster"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n252"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.253","hash":"fdc7236fb49dd3cf","status":"verified","missing":["Others"],"hint":["jubilee celebrations"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n252"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.254","hash":"5c199c9c76638b5a","status":"verified","terms":["Abusir"],"hint":["middle one in the Abusir group"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n253"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.256","hash":"6290649bdb49431e","status":"verified","terms":["Senusret","British","Museum"],"hint":["statue of him made in the reign of Sesostris I"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n255"}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.357","hash":"f81e7ff1b105f61d","status":"verified","hint":["look down into the hollow"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n356"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.213","hash":"175818ea19474156","status":"verified","terms":["Khafra"],"hint":["placed Redadef after Khefre"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n212"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.213","hash":"bfa041b4ba81eb19","status":"verified","hint":["whose name means"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n212"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.213","hash":"e01661a3052803eb","status":"verified","missing":["Rawash"],"hint":["5 or 6 miles north of the Great Pyramid"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n212"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.213","hash":"e154e43de9d0454c","status":"verified","terms":["Twenty"],"hint":["revival in the Twenty-Sixth Dynasty"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n212"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.214","hash":"3e0cf1ef6928f579","status":"verified","hint":["cased in granite"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n213"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.214","hash":"9961a2dbac6f0fcc","status":"verified","hint":["fine head of the king"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n213"},
+{"s":"source/wikidata","loc":"Q209397","hash":"ed7eafb05174f8b1","status":"unverifiable-by-index"}
+]}

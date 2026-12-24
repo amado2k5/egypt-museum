@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"141183","hash":"b2e2480c899f7d22","status":"unverifiable-by-index"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.539","hash":"17ee0d7574fb76d0","status":"verified","missing":["Older"],"hint":["a noble named Sakere"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n538"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.540","hash":"543060f847901f01","status":"verified","terms":["Akhenaten"],"missing":["Smenkhkare","Tutankhamun"],"hint":["obscure and ephemeral reign"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n539"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.260","hash":"72da6a45ec223683","status":"verified","terms":["Amarna"],"hint":["no wine dates of the third year"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n259"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.260","hash":"e401ead97da0fcb1","status":"verified","hint":["co-regent with Akhenaten"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n259"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.269","hash":"f6981831209a0cc9","status":"verified","missing":["Meritaten"],"hint":["married to this Smenkhkara"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n268"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.270","hash":"19ddf750898764c9","status":"verified","terms":["Akhenaten"],"missing":["Rings"],"hint":["beloved of"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n269"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.282","hash":"63e80c33846c926b","status":"verified","hint":["died, or was deposed"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n281"},
+{"s":"source/wikidata","loc":"Q158003","hash":"8f2de12a9edba349","status":"unverifiable-by-index"}
+]}

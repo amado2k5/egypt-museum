@@ -1,19 +1,22 @@
 // Checks that need a real browser: accessibility (axe-core, WCAG 2.2 AA), and every layout at thirteen screen
 // sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode.
 //
-//   npm run build && npm run check:browser [-- --quick]
+//   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /places/from-here/,/people/]
 //
+// --only looks at the named pages alone, after a repair. A merge needs the whole list.
 // It serves dist/ on a free local port, opens one page of each template, and reports each problem with the page,
 // the size and the element. It exits with 1 when it finds a problem.
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, normalize, resolve } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium, type Page } from 'playwright';
 import { ROOT } from './lib.ts';
 
-const DIST = join(ROOT, 'dist');
+const option = (name: string): string | undefined => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
+const DIST = resolve(ROOT, option('--dist') ?? 'dist');
 const quick = process.argv.includes('--quick');
+const only = option('--only')?.split(',').filter(Boolean);
 if (!existsSync(join(DIST, 'index.html'))) { console.error('The site is not built; run `npm run build` first.'); process.exit(2); }
 
 export const SIZES: [string, number, number][] = [
@@ -118,8 +121,8 @@ async function layoutProblems(page: Page): Promise<string[]> {
 }
 
 const browser = await chromium.launch();
-const pages = samplePages();
-console.log(`${pages.length} pages × ${SIZES.length} sizes, at ${base}`);
+const pages = only ?? samplePages();
+console.log(`${pages.length} pages × ${SIZES.length} sizes, at ${base}${only ? ' (only the named pages, not the whole check)' : ''}`);
 try {
   for (const js of [true, false]) {
     const context = await browser.newContext({ javaScriptEnabled: js, colorScheme: 'dark' });

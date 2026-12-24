@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.151","hash":"5d3c16a14f0c3a94","status":"verified","terms":["Ptahshepses"],"missing":["Menkaure"],"hint":["more honored by the king"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n150"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.247","hash":"60d59ec90ffba32e","status":"verified","missing":["1925"],"hint":["probably small and unfinished"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n246"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.247","hash":"e546763b34f21e7b","status":"verified","terms":["Neferefre","Divine"],"hint":["Divine in its souls"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n246"},
+{"s":"source/wikidata","loc":"Q240579","hash":"a7bcee1136cd2890","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q55633932","hash":"4f206abe123b97cd","status":"unverifiable-by-index"}
+]}

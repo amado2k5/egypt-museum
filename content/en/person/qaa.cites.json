@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"547392","hash":"f81d3f1b7c557b75","status":"unverifiable-by-index"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.28","hash":"2355598a4303dba2","status":"verified","hint":["less than a week"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n27"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.28","hash":"47a098d61929ae46","status":"verified","hint":["turned to the north"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n27"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.28","hash":"5bc121ca67155017","status":"verified","hint":["last of the Dynasty","hasty and defective"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n27"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.29","hash":"87263cbef296384c","status":"verified","hint":["limestone portcullis","bars the way"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n28"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.29","hash":"a6726572e661b87c","status":"verified","hint":["bed of currants, ten inches thick"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n28"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.158","hash":"5d2167f2db384eac","status":"verified","hint":["more than five centuries after his death"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n157"}
+]}

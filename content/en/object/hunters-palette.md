@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+This broken slab of stone shows men hunting lions together, before the time of the first kings. {cite:frankfort-the-birth-of-civilization-in-the-near-east "The Hunters’ palette (British Museum and Louvre"} {cite:frankfort-the-birth-of-civilization-in-the-near-east "an attempt to destroy lions"} Two groups have joined forces, and each carries its own standard on a pole. {cite:frankfort-the-birth-of-civilization-in-the-near-east "two groups are identified by standards"} Between them the wild animals run for their lives. {cite:frankfort-the-birth-of-civilization-in-the-near-east "headlong flight"} Some of the hunters use a lasso. {cite:petrie-ancient-egypt v.4 p.43 "The hunters lasso the wild animals"}
+
+Small slabs of this kind were everyday things. People ground a green powder on them, which protected the eyes from the sun. {cite:frankfort-the-birth-of-civilization-in-the-near-east "grinding of a green powder"} The maker of this one left a space for the paint, as on the [Narmer Palette](/object/narmer-palette/). {cite:petrie-ancient-egypt v.4 p.43 "either side of its central paint-well"} What is new here is the group. Many men act as one, and no picture before had shown that. {cite:frankfort-the-birth-of-civilization-in-the-near-east "rendering of communal action"} Is there a chief among them? Henri Frankfort looked for one, but nothing marks him. {cite:frankfort-the-birth-of-civilization-in-the-near-east "nothing by which we can identify them"} The pieces are divided between London and Paris. {cite:frankfort-the-birth-of-civilization-in-the-near-east "British Museum and Louvre"}

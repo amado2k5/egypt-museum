@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.155","hash":"3ab89bdfe0c08298","status":"verified","hint":["punning"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n154"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.155","hash":"ca0f4868dc84c28f","status":"verified","terms":["Isesi"],"missing":["Djedkare"],"hint":["wrote with his own hand","himself wrote with his"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n154"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.155","hash":"ee7fb33de3c43318","status":"verified","terms":["1,200"],"missing":["Senedjemib"],"hint":["lake of 1,200 cubits"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n154"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.191","hash":"7b833e7ccf90346a","status":"verified","terms":["Punt","Burded","Pepi"],"hint":["which the treasurer of the god Burded"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n190"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.214","hash":"fe85a2566fb18460","status":"verified","terms":["Wadi","Hammamat"],"hint":["first of the Pharaohs to leave his name"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n213"},
+{"s":"source/met-open-access","loc":"543937","hash":"fac9bba032c721c9","status":"unverifiable-by-index"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.261","hash":"93b0fa6d7b5edd17","status":"verified","missing":["Ptahhotep"],"hint":["book of maxims"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n260"}
+]}

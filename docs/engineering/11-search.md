@@ -189,7 +189,7 @@ The check `search` looks up every such number of every record.
 
 ## 9. Where to begin
 
-A visitor who types "mummies" or "Suez Canal" meets hundreds of names. A person at a desk would name five pages. The
+A visitor who types "mummies" or "Suez Canal" meets hundreds of names. A guide at the desk of a museum would name five pages. The
 file `schema/search-guides.json` holds that answer for the words that visitors search most: 84 guides, 503 words (24 December 2026).
 
 - **A guide** has its words, a heading, and two to seven pages: a record (`deity/anubis`), a story or one part of it

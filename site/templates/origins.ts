@@ -138,8 +138,8 @@ ${o.finds.length ? h`<section aria-labelledby="h-now">${countHead(2, t('from.now
   out.page(ORIGINS_INDEX, page(store, { url: ORIGINS_INDEX, title: t('from.index.title'), desc: t('from.index.desc'), hall: 'places', layout: 'p-list' },
     h`<article class="rec from-here">${crumbs([places])}<header class="rec-head"><h1>${t('from.index.title')}</h1><p class="lede">${t('from.index.lede', num(total))}</p></header>
 <p>${t('from.limits')}</p>
-<table><thead><tr><th scope="col">${t('from.gov')}</th><th scope="col">${t('from.people')}</th><th scope="col">${t('from.finds')}</th><th scope="col">${t('from.most')}</th></tr></thead><tbody>${
+<div class="table-wrap"><table><thead><tr><th scope="col">${t('from.gov')}</th><th scope="col">${t('from.people')}</th><th scope="col">${t('from.finds')}</th><th scope="col">${t('from.most')}</th></tr></thead><tbody>${
       rows.map(({ g, o }) => h`<tr><th scope="row"><a href="${originsUrl(g)}">${g.label}</a>${arabicName(g) ? h` ${foreign(arabicName(g)!, 'ar')}` : ''}</th><td>${num(o.people.length)}</td><td>${num(o.finds.length)}</td><td>${
-        o.keepers[0] ? h`${link(o.keepers[0].x)} (${num(o.keepers[0].n)})` : '–'}</td></tr>`)}</tbody></table></article>`));
+        o.keepers[0] ? h`${link(o.keepers[0].x)} (${num(o.keepers[0].n)})` : '–'}</td></tr>`)}</tbody></table></div></article>`));
   return pages + 1;
 }
