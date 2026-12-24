@@ -15,6 +15,7 @@ import { volumeAndPage } from '../lib/scan.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { partsOf } from '../lib/texts.ts';
+import { listWay } from '../lib/ways.ts';
 import { citedName, fullName } from '../lib/titles.ts';
 import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, keptBy, picturesOf, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
@@ -261,15 +262,23 @@ function identifiers(r: R): Raw | '' {
 }
 
 function compass(store: Store, r: R): Raw | '' {
-  const nb = r.nb;
-  if (!nb) return '';
+  const nb = r.nb ?? {};
   const item = (key: 'e' | 'l' | 'u' | 'd', word: string, rel?: string) => {
     const x = nb[key] ? store.byId.get(nb[key]!) : undefined;
-    return x ? h`<li class="go-${key}"><a href="${x.url}" data-go="${key}"${rel ? raw(` rel="${rel}"`) : ''}><span class="dir">${word}</span> <span class="to">${x.label}</span></a></li>` : '';
+    return x ? h`<li class="go-${key}"><a href="${x.url}" data-go="${key}"${rel ? raw(` rel="${rel}"`) : ''}><span class="dir">${word}</span> <span class="to">${fullName(store, x)}</span></a></li>` : '';
   };
   const items = [item('e', t('compass.earlier'), 'prev'), item('l', t('compass.later'), 'next'),
     item('u', t('compass.upstream')), item('d', t('compass.downstream'))];
-  return items.some(Boolean) ? h`<nav class="compass" aria-label="${t('compass.label')}"><ul>${items}</ul></nav>` : '';
+  if (items.some(Boolean)) return h`<nav class="compass" aria-label="${t('compass.label')}"><ul>${items}</ul></nav>`;
+  // No neighbour in time and none on the River: the list that the record stands in.
+  const index = CLASS_INDEX[r.cls];
+  // The page of a sign has the signs before and after it at its head (signs.ts).
+  if (!index || r.cls === 'sign') return '';
+  const way = listWay(store, r, index);
+  const step = (key: string, word: string, url: string, label: string, rel = '') =>
+    h`<li class="go-${key}"><a href="${url}" data-go="${key}"${rel ? raw(` rel="${rel}"`) : ''}><span class="dir">${word}</span> <span class="to">${label}</span></a></li>`;
+  return h`<nav class="compass" aria-label="${t('way.label')}"><ul>${way.prev ? step('e', t('way.prev'), way.prev.url, fullName(store, way.prev), 'prev') : ''}${
+    way.next ? step('l', t('way.next'), way.next.url, fullName(store, way.next), 'next') : ''}${step('u', t(r.cls === 'place' && r.within?.length ? 'way.in' : 'way.list'), way.up.url, way.up.label)}</ul></nav>`;
 }
 
 const LD_TYPE: Record<string, string> = {

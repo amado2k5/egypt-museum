@@ -127,6 +127,8 @@ export function page(store: Store, o: PageOpts, body: Raw): string {
   const scripts = ['/assets/site.js', ...(o.scripts ?? []), ...(model ? [MODEL_JS] : [])];
   // A page that shows hieroglyphs loads their stylesheet (the font subsets and the layout classes).
   const hiero = body.s.includes('class="hiero');
+  // From the home page the walk along the whole river comes next: the right key of a remote control starts it.
+  const walk = o.url === '/' ? [...store.stories.values()].find((s) => s.kind === 'walk') : undefined;
   return h`<!doctype html>
 <html lang="${site.lang}"${cSlug ? raw(` data-chapter="${cSlug}"`) : ''}${rSlug ? raw(` data-reach="${rSlug}"`) : ''}>
 <head>
@@ -139,7 +141,7 @@ ${o.index === false ? raw('<meta name="robots" content="noindex">') : h`<link re
 <link rel="stylesheet" href="/assets/site.css">${hiero ? raw(`\n<link rel="stylesheet" href="${HIERO_CSS}">`) : ''}${model ? h`
 ${AV_HEAD}` : ''}
 <script src="/assets/theme.js"></script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${walk ? h`<link rel="next" href="/story/${walk.slug}/show/" title="${walk.title}">\n` : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:site_name" content="${t('site.title')}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${o.title}">

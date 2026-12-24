@@ -1,7 +1,8 @@
 /* Room mode: a television, a projector or a kiosk, read from across a room. It is a choice (the switch in the
    header, or ?room=1), because a television reports the same size as a desktop screen. */
-html[data-room] { font-size: 160%; --measure: 30em; --text-muted: var(--text); --gutter: 5vw; }
-html[data-room] body { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "head head" "ribbon river" "main main" "foot foot"; padding: 4vh 0; }
+/* A television that reports 3840 x 2160 gets the letters of one that reports 1920 x 1080, twice as many points high. */
+html[data-room] { font-size: max(160%, min(1.3334vw, 2.3704vh)); --measure: 30em; --text-muted: var(--text); --gutter: 5vw; }
+html[data-room] body { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "head head" "ribbon river" "main main" "foot foot"; padding: 4vh 0 calc(4vh + 4.2rem); }
 html[data-room] :focus-visible { outline-width: 6px; outline-offset: 4px; }
 /* One thing at a time: the header is one line with the wordmark and the two switches, then one line that says when
    and where the page is. The halls stand on the home page and at the foot; the arrow keys go earlier and later, up
@@ -22,6 +23,11 @@ html[data-room] .ribbon .now a, html[data-room] .ribbon .now .y, html[data-room]
 /* The show has a size of its own, made for a room: it does not grow a second time. */
 html[data-room]:has(body.p-show) { font-size: 100%; }
 html[data-room] body.p-show { padding: 0; }
+/* The keys of the remote control, in one quiet line at the foot of the screen. */
+.room-keys { position: fixed; z-index: 20; inset: auto 0 0; margin: 0; padding: .8rem var(--gutter) calc(.6rem + 1.5vh); display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.8rem; max-height: 6.4rem; overflow: hidden; background: var(--bg-raised); border-top: 1px solid var(--line-strong); font: 500 .75rem/1.5 var(--sans); }
+.room-keys span { max-width: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room-keys b { font-weight: 700; }
+.room-keys kbd { display: inline-block; min-width: 1.9em; margin-right: .3em; padding: 0 .4em; border: 1px solid var(--line-strong); border-radius: 3px; text-align: center; font: 600 1em/1.4 var(--serif); }
 html[data-room] main { border-left: 0; }
 html[data-room] .rec-cols { display: block; }
 html[data-room] .rec-side { margin-bottom: var(--s-5); }

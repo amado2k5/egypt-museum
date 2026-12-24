@@ -1,4 +1,4 @@
-// Adds to a page that is already complete: the theme switch, the Room switch, the arrow keys of Room mode,
+// Adds to a page that is already complete: the theme switch, the Room switch, the remote control of Room mode,
 // and the current chapter brought into view on a narrow screen.
 const root = document.documentElement;
 const store = (name) => { try { return window[name]; } catch { return null; } };
@@ -30,6 +30,7 @@ if (switches) {
       if (on) local?.setItem('room', '1'); else { local?.removeItem('room'); session?.removeItem('room'); }
     } catch { /* not stored */ }
     paint();
+    room();
   });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
   paint();
@@ -70,15 +71,6 @@ for (const now of document.querySelectorAll('.halls [aria-current], .ribbon [ari
   }
 }
 
-// Room mode: the arrow keys are the four directions. Left and right are earlier and later; up and down are
-// upstream and downstream. Typing in a field and keys with a modifier are left alone.
-const GO = { ArrowLeft: 'e', ArrowRight: 'l', ArrowUp: 'u', ArrowDown: 'd' };
-document.addEventListener('keydown', (ev) => {
-  if (!root.hasAttribute('data-room') || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-  const el = ev.target;
-  if (el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
-  const key = GO[ev.key];
-  if (!key) return;
-  const link = document.querySelector(`.compass a[data-go="${key}"]`);
-  if (link) { ev.preventDefault(); link.click(); }
-});
+// Room mode is read from a sofa: the arrow keys and Enter of a remote control lead through the museum.
+const room = () => import('/assets/room.js').then((m) => m.room(root.hasAttribute('data-room')));
+if (root.hasAttribute('data-room')) room();
