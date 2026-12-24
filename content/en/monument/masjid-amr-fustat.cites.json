@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.236","hash":"3faffce237c7395b","status":"verified","missing":["Murad","Bey"],"hint":["الجامع العتيق","رمضان","الحواة","من غير حلها"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.237","hash":"41e52a0a87c1a50a","status":"verified","missing":["Months","French"],"hint":["رمضان","اخشابه","الفرنساوية"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.122","hash":"c58fec25bd3633f4","status":"verified","hint":["الاستسقا","النصاري","الاقباط"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1936","hash":"70ed3abf49538d83","status":"verified","missing":["Qaysaba","Babylon"],"hint":["قيسبة","جنانا","اتصدق به"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1935"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1961","hash":"7af7feb217b98173","status":"verified","missing":["1348"],"hint":["وأربعين حلقة","الوباء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1960"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.29","hash":"51dfff09200b1f55","status":"verified","terms":["641"],"missing":["Amr","642"],"hint":["641","palm","pebbles"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n28"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.30","hash":"7b196da672120b04","status":"verified","terms":["Tahir","827"],"missing":["Abdallah"],"hint":["present size","827"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n29"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.30","hash":"fcec06f5b366ff0f","status":"verified","hint":["survives today","cradle of Islam"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n29"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.34","hash":"d0980f5a56de3081","status":"verified","missing":["Judges"],"hint":["tribunals","education"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n33"}
+]}

@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Al-Kamil, sultan of Egypt from 1218 to 1238, drove back one crusade by water and settled the next by treaty.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.252 "Kamil|crusaders"} The Fifth Crusade was at [Damietta](/place/damietta/) when he came to power.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.249 "Damietta|Kamil"} He offered to give back Jerusalem if the army would leave Egypt, and was refused.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.250 "Jerusalem|Damietta"} Behind a branch of the Nile he built a camp with houses, markets and a wall, and named it al-Mansura, "the victorious".{cite:khitat-maqrizi v.1 p.683 "المنصورة|الأسواق"} In the summer of 1221 the Crusaders marched on it. The Nile was rising; his men cut the dams, and the invaders stood in a lake.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.251 "Nile|dams|inundation|Crusaders"} Some of his allies wished to kill them all, but he let them go home.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.252 "Kamil|generous|depart"}
+
+In 1229 he made a treaty with the emperor [Frederick II](/person/frederick-ii/), who received Jerusalem without a battle.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.255 "Frederick|1229|Jerusalem"} At home he was his own chief minister, finished the Citadel, and looked after the canals himself.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.258 "Citadel|canals|minister|irrigation"} On Thursday evenings he sat with scholars and debated with them.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.258 "Thursday|scholars"}

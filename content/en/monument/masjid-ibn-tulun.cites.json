@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1984","hash":"32b3900664f40a26","status":"verified","hint":["ثلاثمائة عمود","النصرانى","الجلود"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1983"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1985","hash":"6030a9311084ec9c","status":"verified","hint":["النصرانى","الأمان","عشرة آلاف"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1984"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1986","hash":"789a856636c74bd6","status":"verified","missing":["Ahmad","Tulun","Qata","879"],"hint":["خمس وستين ومائتين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1985"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1990","hash":"948d8a45a6ddb155","status":"verified","missing":["Maghreb"],"hint":["المغاربة","بأباعرها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1989"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1991","hash":"4ae604344ed4d0ff","status":"verified","hint":["فاختفى لاجين","خراب"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1990"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1992","hash":"0ab0ccae62b88b7e","status":"verified","hint":["ودرساً للطب","أيتام"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1991"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.41","hash":"3ef85a2add848e44","status":"verified","hint":["largest, oldest","pointed arches"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n40"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.42","hash":"f34d07cb027dd8b7","status":"verified","terms":["Tulun"],"missing":["People"],"hint":["twisting a piece of paper"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n41"}
+]}

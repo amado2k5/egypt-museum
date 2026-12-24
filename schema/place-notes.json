@@ -34,6 +34,10 @@
     "EG280701": {
       "what": "Abu Simbel, the town beside the temples (Madinat Abu Simbel al-Siyahiya in the administrative list). The point of the list is about 150 km from the town; the point of Wikidata is at the town.",
       "same": "wikidata:Q6655437"
+    },
+    "EG270510": {
+      "what": "Al-Gharira (الغريرة), the village at the ancient site of Gebelein. Wikidata has one entity for both (Q1496830, English article \"Gebelein\"), so the objects that were found at Gebelein lead to this record. Its line says so.",
+      "desc": "Village near Esna at the ancient site of Gebelein"
     }
   },
   "districts": {
@@ -51,6 +55,15 @@
     }
   },
   "entities": {
+    "Q817286": {
+      "what": "Beni Hasan. The objects and the texts of the museum that name it mean the rock tombs, and Wikidata has one entity for the village and the tombs (its Arabic article is \"مقابر بني حسن\", the tombs of Beni Hasan). The line under the name says both.",
+      "desc": "Rock tombs of the Middle Kingdom and a village in Middle Egypt"
+    },
+    "gn:353219": {
+      "what": "\"6th of October City\": a second row of GeoNames for the city of this name. Wikidata names another row for the city (7577132). The point of this row lies 18 km from the city, in the desert, and no other source has a second place of this name; the rule for a second row of GeoNames reaches 300 m only.",
+      "skip": "the city 6th of October, which the record of Q335708 has",
+      "heir": "wikidata:Q335708"
+    },
     "Q3392": {
       "what": "The Nile. The first point of Wikidata is at Khartoum, where the river begins. The record has no point: the river is the line of the map.",
       "noPoint": true,

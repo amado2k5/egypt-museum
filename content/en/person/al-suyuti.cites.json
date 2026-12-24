@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.26","hash":"62f614c06075e895","status":"verified","hint":["vanity","pugnacity","unpopular"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n25"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.26","hash":"80c5b8eb6e491108","status":"verified","terms":["1505"],"missing":["Roda"],"hint":["Raudah","1505","died"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n25"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.26","hash":"e68d7c1e978bbc30","status":"verified","missing":["Asyut"],"hint":["Siut","Suyuti","family","Egypt"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n25"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.30","hash":"a0c290fabb20b1a8","status":"verified","hint":["الكتب","المخاض","القاهرة"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n29"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.31","hash":"b43552094abdc398","status":"verified","missing":["Qur"],"hint":["والده","خمس","ثماني","القرآن"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n30"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.35","hash":"ff0ea7419b59f813","status":"verified","hint":["وأربعون","النساء","شيخ"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n34"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.39","hash":"7b4c527af4f4a391","status":"verified","terms":["1,194"],"missing":["Cairo","Muslim"],"hint":["١١٩٤","مؤلف"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n38"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.39","hash":"ae2c0651f4955368","status":"verified","hint":["كراريس","واحد","يوم"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n38"}
+]}

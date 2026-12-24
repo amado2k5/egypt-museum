@@ -54,7 +54,7 @@ Under Rome a woman could act for herself if she could write and had three childr
 :: place monument/caesareum-of-alexandria
 :: see person/theon-of-alexandria, person/cyril-of-alexandria, person/pachomius-the-great
 
-[Hypatia](/person/hypatia/) taught philosophy in Alexandria, and students came to her from far away. {cite:butcher-the-story-of-the-church-of-egypt-1897 p.295 "Hypatia|principles of philosophy|from a distance"} In 415 she was murdered. {cite:milne-a-history-of-egypt-under-roman-rule-1924 p.126 "415|murdered her"} Historians do not agree on the reason.
+[Hypatia](/person/hypatia/) taught philosophy in Alexandria, and students came to her from far away. {cite:butcher-the-story-of-the-church-of-egypt-1897 p.295 "Hypatia|principles of philosophy|from a distance"} In 415 a Christian mob, monks among them, dragged her into a church and murdered her there. {cite:milne-a-history-of-egypt-under-roman-rule-1924 p.126 "415|murdered her"} {cite:butcher-the-story-of-the-church-of-egypt-1897 p.296 "dragged her from it"} Historians do not agree on the reason.
 
 :: view Milne, 1924
 
@@ -152,7 +152,7 @@ Lane saw poor women fetch water, spin cotton and linen and make fuel; some kept 
 
 Other women were bought and sold. A girl called Abyssinian cost ten to fifteen pounds, and a white slave three to ten times as much. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.291 "ten to fifteen pounds|treble to tenfold"} The traders treated children with brutal violence. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.293 "eight or nine years|brutal violence"} Many, Lane writes, drowned themselves on the way down the Nile. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.294 "Abyssinians|voyage down the Nile"} A slave who had borne her master a child could not be sold, and at his death she was free. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.293 "cannot sell a slave who has borne him a child|freedom on his death"}
 
-In 1877 Egypt and Britain signed a convention to abolish slavery. {cite:cromer-modern-egypt-1908 v.1 p.504 "1877|abolition of slavery"}
+In 1877 Egypt and Britain signed a convention to end slavery. {cite:cromer-modern-egypt-1908 v.1 p.504 "1877|abolition of slavery"} It forbade the trade, but one family could still sell a slave to another until August 1884. {cite:cromer-modern-egypt-1908 v.2 p.519 "formally forbidden|family to family|August 1884"}
 
 ## From the school to the street
 
@@ -175,15 +175,24 @@ On 16 March 1919 between 150 and 300 women of the upper class, in veils, marched
 
 In the villages of Upper Egypt, Blackman wrote in 1927, a midwife brought her own birth chair. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.71 "midwife|confinement chair"}
 
-## The vote, the law and the wage
+## Marriage and the law
+
+:: period period/republic-sadat-mubarak
+:: see person/nawal-el-saadawi, person/aisha-abd-al-rahman
+
+A decree of 1979 gave a wife the right to sue for divorce if her husband married a second wife. {cite:egypt-a-country-study-1991 p.172 "1979"} {cite:egypt-a-country-study-1991 p.173 "entitled her to sue for divorce"} In 1985 it was ruled unconstitutional, and a new law took back many of the rights of 1979. {cite:egypt-a-country-study-1991 p.173 "1985|unconstitutional|reversed many of the rights"}
+
+Twice, opponents of the writer [Nawal El Saadawi](/person/nawal-el-saadawi/) went to court to end her marriage, because of words in an interview. Both cases failed. {cite:zuhur-egypt-security-political-and-islamist-challenges-2007 p.82 "interview|unsuccessful in two"}
+
+The cutting of girls was still widely accepted in 2008, though the government had tried to end it. {cite:crs-rl33003-egypt-2008-08-12 p.26 "Female genital mutilation|attempts to eliminate"} The law forbids it. {cite:crs-rl33003-egypt-2023-05-02 p.15 "despite laws against them"}
+
+## The vote and the wage
 
 :: period period/republic-sadat-mubarak
 :: picture media/wellcome-pyzupvkh
-:: see topic/minister-of-social-affairs, group/arab-socialist-union, topic/member-of-the-house-of-representatives-of-egypt
+:: see person/hikmat-abu-zayd, group/arab-socialist-union, topic/member-of-the-house-of-representatives-of-egypt
 
-[Hikmat Abu Zayd](/person/hikmat-abu-zayd/) was minister of social affairs from 1962 to 1965. {cite:wikidata Q12052714}
-
-A decree of 1979 gave a wife the right to sue for divorce if her husband married a second wife. {cite:egypt-a-country-study-1991 p.172 "1979"} {cite:egypt-a-country-study-1991 p.173 "entitled her to sue for divorce"} In 1985 it was ruled unconstitutional, and a new law took back many of the rights of 1979. {cite:egypt-a-country-study-1991 p.173 "1985|unconstitutional|reversed many of the rights"}
+[Hikmat Abu Zayd](/person/hikmat-abu-zayd/) was minister of social affairs from 1962 to 1965. {cite:wikidata Q12052714} The physician and writer [Nawal El Saadawi](/person/nawal-el-saadawi/) wanted to run for president in 2005, but the rules admitted only the candidates of recognised parties. {cite:zuhur-egypt-security-political-and-islamist-challenges-2007 p.54 "2005|recognized|feminist writer"}
 
 In 1982 women were 14 percent of all employees. {cite:egypt-a-country-study-1991 p.174 "1982 women accounted for 14 percent"} Of women aged 15 to 49 who had married, 20 percent had finished secondary school in 1992 and 52 percent in 2014. {cite:radovich-fertility-trends-in-egypt-2018 p.3 "52%|20% in 1992"}
 

@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHAPTERS, chapterPrecision, yearText } from './lib/chronology.ts';
 import { writeShards } from './lib/jsonl.ts';
+import { classOf } from './lib/types.ts';
 import { ROOT } from './lib/paths.ts';
 import type { Rec, Src } from './lib/types.ts';
 
@@ -61,6 +62,14 @@ const holders: Rec[] = read('holders.json').holders.map((h: any) => ({
   ext: { wikidata: h.wikidata },
   src: [{ id: h.source }], prov: PROV, imp: 2,
 }) satisfies Rec);
+
+// Records whose source is a book of the library (schema/book-records.json).
+const books = new Map<string, Rec[]>();
+for (const r of read('book-records.json').records as Omit<Rec, 'prov'>[]) {
+  const cls = classOf(r.id);
+  books.set(cls, [...(books.get(cls) ?? []), { ...r, prov: PROV }]);
+}
+for (const [cls, recs] of books) console.log(`${cls} from books ${writeShards(cls, 'books', recs)}`);
 
 console.log(`periods ${writeShards('period', 'schema', periods)}, reaches ${writeShards('reach', 'schema', reaches)}, ` +
   `sources ${writeShards('source', 'schema', sources)}, holders ${writeShards('holder', 'schema', holders)}`);

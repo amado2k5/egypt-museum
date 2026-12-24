@@ -12,9 +12,9 @@ No AI runs when you visit. The museum is a set of pages that were built ahead of
 ## Where the facts come from
 
 1. **Harvest.** Before the build, material was gathered from open collections, datasets, libraries and archives. Each file that was kept is recorded with its source, its address, its licence and a checksum.
-2. **Records.** Tools read that material and write the records of the museum: people, places, monuments, objects, events, works. A tool copies facts; it does not invent them. Each record names its source, and each record carries a note of which tool made it and when.
+2. **Records.** Tools read that material and write the records of the museum: people, places, monuments, objects, events, works. A tool copies facts; it does not invent them. Each record names its source, and each record carries a note of which tool made it. The day of every change is in the public history of the [repository]({{repo}}/commits/main).
 3. **Text.** Where a page has a longer account, an AI agent wrote it from the sources listed on that page, in the museum's own words. The line under the account names the model that wrote it, the day, and any model that changed it later. The page lists those sources under "Sources". Where there is no account yet, the page shows only the facts of the record.
-4. **Records kept by islam.museum.** Records about the Islamic era that islam.museum already holds are copied from it without change. Each one is marked "Kept by islam.museum" and links back to its page there.
+4. **Records kept by islam.museum.** Records about the Islamic era that islam.museum already holds are copied from it. The museum corrects a few words, dates and links in its copy where it found a reason, and lists each correction with the reason in the open file [schema/record-fixes.json]({{repo}}/blob/main/schema/record-fixes.json). Each copy is marked "Kept by islam.museum" and links back to its page there.
 
 ## How the work is checked
 
@@ -26,7 +26,7 @@ The accounts of the chapters have two more checks. For each citation of a scanne
 
 - A source can be wrong, and sources disagree. The museum reports what its source says and names it.
 - A tool can misread a source, and an AI agent can make a mistake when it writes. This is why the sources are on every page.
-- Dates in early history are estimates. The chronology that the museum follows for each chapter is named on that chapter's page.
+- Dates in early history are estimates. For the chapters of ancient Egypt, the page of the chapter names the chronology that the museum follows.
 - Dates in the Islamic calendar that are worked out from a Gregorian year are approximate, and are marked as worked out.
 
 Treat every page as a start, with its sources, and not as the last word. If you find an error, please [report it](/about/report/).

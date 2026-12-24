@@ -8,8 +8,8 @@ desc: The rules that decide what the museum states, what it shows, and where eac
 - Every record names at least one source. One source is enough.
 - The museum never invents a date, a quotation, a page number or a citation.
 - Anything may be read. What the museum learns from a source is written in the museum's own words, with a citation.
-- Text, pictures and data are copied only when their licence allows reuse: public domain, CC0, CC BY, CC BY-SA, and works of governments and public bodies that are free to reuse. Other material is linked, and not copied.
-- Everything an AI model wrote is marked as such in the record's data.
+- Text, pictures and data are copied only when their licence allows reuse: public domain, CC0, CC BY, CC BY-SA, works of governments and public bodies that are free to reuse, and open data licences such as the Open Database License. A small number of old photographs come from libraries that know of no copyright restriction on them; their captions say so. The page [Licences and credits](/about/licences/) names each licence. Other material is linked, and not copied.
+- The line under each account names the AI model that wrote it and the day. The [data file of the texts](/data/texts.jsonl.gz) says the same for each text.
 
 ## How subjects are told
 

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.497","hash":"b31dddd1de91007d","status":"verified","missing":["18","Ali","Bey","Ottoman"],"hint":["قلاع"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.352","hash":"de2d8bba86d4bb56","status":"verified","terms":["Ghuri","1501"],"hint":["castle of","Alexandria, 1501"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n351"},
+{"s":"source/nujum-zahira","loc":"v.9 p.202","hash":"18064f08544fbfe3","status":"verified","missing":["Qaitbay"],"hint":["تخرب","داخل"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.9 p.202","hash":"3201e9a0c9672802","status":"verified","terms":["883"],"missing":["Hijra","1478","1479"],"hint":["٨٨٣","٨٨٤","حصن"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.9 p.202","hash":"34f63a28fa1919ff","status":"verified","hint":["وطاحونا","بالدافع"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.9 p.202","hash":"426e3e0269458a27","status":"verified","terms":["1848"],"missing":["Muhammad","Ali","Ras","Tin"],"hint":["١٨٤٨","راس التين"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.170","hash":"561d3117a1ebb973","status":"verified","missing":["1923"],"hint":["finely-dressed blocks"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n169"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.234","hash":"d57ad1b5c4701355","status":"verified","terms":["Alexandria"],"missing":["Sultan","Qaitbay"],"hint":["fortress in Alexandria"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n233"}
+]}

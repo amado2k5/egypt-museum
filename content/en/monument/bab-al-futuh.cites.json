@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.195","hash":"742c3bbeed0d6372","status":"verified","hint":["باب الفتوح","والمساجد","والحمامات"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.259","hash":"f8fc5963ddeb85d9","status":"verified","missing":["French","1801"],"hint":["وباب الفتوح مسدود"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.270","hash":"36abf9917828f27b","status":"verified","hint":["المحمل","لمتانة","يهدمون"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1075","hash":"ca14a87d2fed11f5","status":"verified","missing":["Badr","Jamali","Gate","Conquests","1087"],"hint":["باب الفتوح","ثمانين وأربعمائة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1074"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1077","hash":"b1a034b820774c90","status":"verified","missing":["Maqrizi"],"hint":["جوهر","عقده","بالكوفي"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1076"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.54","hash":"6ca3ad22291b03e7","status":"verified","terms":["Cairo","Bab","Zuwayla"],"hint":["terminating at the gates"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n53"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.55","hash":"ca14a87d2fed11f5","status":"verified","terms":["Badr","Jamali","Gate","1087"],"missing":["Conquests"],"hint":["1087","reconstruction in brick and stone"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n54"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.58","hash":"2d11845d77209b5e","status":"verified","hint":["arrow slits","dome on pendentives","chambers"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n57"}
+]}

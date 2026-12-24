@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1456","hash":"10af22382c78324e","status":"verified","hint":["عتبة عظيمة","جهاركس الخليلى","المزملة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1455"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1562","hash":"a9bfda455deff449","status":"verified","hint":["الصيارف","الظاهرية المستجدة","السرج"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1561"},
+{"s":"source/suluk-maqrizi","loc":"v.9 p.112","hash":"bd27e0fe7d472159","status":"verified","hint":["كُملت عمارة","أولاد السلطان الخمسة","مشاة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.9 p.404","hash":"cd5ddd0309d3b564","status":"verified","missing":["Barquq"],"hint":["مدرسته بين القصرين","قبر أبيه"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.209","hash":"1cb78b3afe71ce31","status":"verified","missing":["Sufis"],"hint":["Eastern Cemetery"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n208"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.209","hash":"ce8dbb7d211dfd44","status":"verified","missing":["Sufis"],"hint":["khanqah","all four madhahib"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n208"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.210","hash":"a2aee4f02dfa8d81","status":"verified","hint":["fleur-de-lis"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n209"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.211","hash":"a2aee4f02dfa8d81","status":"verified","hint":["polychrome marble","painted and gilded"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n210"}
+]}

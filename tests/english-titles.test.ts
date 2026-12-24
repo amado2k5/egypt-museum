@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { englishTitle, englishTitles, sourceTitle, titleProblems, type EnglishTitle } from '../tools/ingest/lib/english-titles.ts';
+import { englishTitle, englishTitles, sourceTitle, titleOf, titleProblems, type EnglishTitle } from '../tools/ingest/lib/english-titles.ts';
 import { readJsonl } from '../tools/ingest/lib/jsonl.ts';
 import { DATA } from '../tools/ingest/lib/paths.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
@@ -35,6 +35,9 @@ test('a record of the table gets its English title and keeps the title of the so
   const other = { id: 'object/b', label: 'Bowl' };
   englishTitle(other, table);
   assert.deepEqual(other, { id: 'object/b', label: 'Bowl' });
+  // The picture of a later object takes the entry of its object.
+  assert.equal(titleOf('media/later-met-7', new Map([['object/met-7', { id: 'object/met-7', lang: 'fr', en: 'Philae' }]]))?.en, 'Philae');
+  assert.equal(titleOf('media/met-7', new Map([['object/met-7', { id: 'object/met-7', lang: 'fr', en: 'Philae' }]])), undefined);
 });
 
 test('a title that was cut is made whole from the name of the file or from the description', () => {

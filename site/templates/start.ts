@@ -1,7 +1,10 @@
 // The monuments and sites to start with, for the hall "Places": a few of the best known of each age of Egypt.
 // The choice is a rule and not a list, so it follows the records. See docs/engineering/08-places.md, section 13.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { byName, type R, type Store } from '../lib/store.ts';
 import { governorateOf } from '../lib/where.ts';
+import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { isGone, isSight } from './visit.ts';
 
 /** The five ages, each with its first chapter. An age ends where the next one begins. */
@@ -65,4 +68,13 @@ export function startWith(store: Store): { age: Age | 'undated'; list: R[] }[] {
     if (l.length < PER_AGE && (age !== 'undated' || r.imp === 1) && !l.some((x) => sameName(x, r))) l.push(r);
   }
   return [...groups].filter(([, l]) => l.length).map(([age, list]) => ({ age, list }));
+}
+
+/** The objects that the hall "Collection" shows first, by age: a list made by hand, schema/start-objects.json. */
+export function firstObjects(store: Pick<Store, 'byId'>, lists = JSON.parse(readFileSync(join(ROOT, 'schema', 'start-objects.json'), 'utf8')) as Record<Age, string[]>): { age: Age; list: R[] }[] {
+  return AGES.map(([age]) => ({ age, list: lists[age].map((id) => {
+    const r = store.byId.get(id);
+    if (!r) throw new Error(`schema/start-objects.json: ${id} is not in the museum`);
+    return r;
+  }) }));
 }

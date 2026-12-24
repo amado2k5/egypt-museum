@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { load, type R, type Store } from '../site/lib/store.ts';
-import { ageOf, AGES, PER_AGE, startWith } from '../site/templates/start.ts';
+import { ageOf, AGES, PER_AGE, startWith, firstObjects } from '../site/templates/start.ts';
 import { isGone, isSight, sightsByGovernorate } from '../site/templates/visit.ts';
 import { governorateOf, isAbroad } from '../site/lib/where.ts';
 
@@ -55,4 +55,14 @@ test('no list of a governorate holds an airport, a street, a square, a stadium, 
     assert.ok(!ids.has(id), id);
   }
   for (const id of ['monument/karnak-temple-complex', 'monument/masjid-ibn-tulun', 'monument/hanging-church']) assert.ok(ids.has(id), id);
+});
+
+test('the first objects: five ages, most of them after the pharaohs, no object twice, a picture for most', () => {
+  const groups = firstObjects(store);
+  assert.deepEqual(groups.map((g) => g.age), ['pharaonic', 'greek-roman', 'coptic', 'islamic', 'modern']);
+  const all = groups.flatMap((g) => g.list);
+  assert.equal(new Set(all).size, all.length);
+  assert.ok(all.filter((r) => (r.start?.y ?? 0) >= -332 || !r.start).length >= all.length * 2 / 3);
+  assert.ok(all.filter((r) => r.img).length >= all.length * 3 / 4);
+  assert.throws(() => firstObjects(store, { pharaonic: ['object/none'], 'greek-roman': [], coptic: [], islamic: [], modern: [] }), /not in the museum/);
 });

@@ -7,16 +7,17 @@ import { test } from 'node:test';
 import { Notes } from '../site/lib/prose.ts';
 import { scanAddress, volumeAndPage, type ScanVolume } from '../site/lib/scan.ts';
 import type { R, Store } from '../site/lib/store.ts';
+import { namesOf } from '../site/lib/search.ts';
 import { arabicName } from '../site/templates/parts.ts';
-import { chapterOfYear, villageSection } from '../site/templates/village.ts';
+import { chapterOfYear, movedNote, villageSection } from '../site/templates/village.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
-import { addVillageBook, addVillageCounts, addVillageHistory, addVillageLand, CENSUS, districtOf1888, KHITAT, RAMZI, TUHFA, unitTables, villageProblems, witnessOf, type UnitTables } from '../tools/ingest/lib/villages.ts';
+import { addVillageBook, addVillageCounts, addVillageEvents, addVillageGone, addVillageHistory, addVillageLand, CENSUS, districtOf1888, KHITAT, RAMZI, TUHFA, unitTables, villageProblems, witnessOf, type UnitTables } from '../tools/ingest/lib/villages.ts';
 
 const root = resolve(import.meta.dirname, '..');
 
 // The tools need Python 3 and nothing else for their tests.
 test('the tools that read the books of the villages pass their unit tests', () => {
-  for (const file of ['test_ramzi.py', 'test_tuhfa.py', 'test_census.py', 'test_khitat.py']) {
+  for (const file of ['test_ramzi.py', 'test_tuhfa.py', 'test_census.py', 'test_khitat.py', 'test_ramzi_lost.py']) {
     const run = spawnSync('python3', [`tests/library/${file}`], { cwd: root, encoding: 'utf8' });
     assert.equal(run.error, undefined, 'python3 must be on the path');
     assert.equal(run.status, 0, `${run.stdout}\n${run.stderr}`);
@@ -106,6 +107,52 @@ test('the entry in the Khitat goes to the record with its part, its page and wha
   assert.throws(() => addVillageBook([b], {}, [{ id: 'place/b', part: 8, p: 400, u: 'السودان' }], TABLES), /not in schema\/units\.json/);
 });
 
+test('the event behind a name goes to the record with the page of the dictionary', () => {
+  const a = village('place/a', []);
+  const stats: Record<string, number> = {};
+  addVillageEvents([a], stats, [{ id: 'place/a', v: 3, p: 291, t: 'It is named after a sultan.' }, { id: 'place/gone', v: 3, p: 1, t: 'It is gone.' }]);
+  assert.deepEqual(a.x, { event: [{ t: 'It is named after a sultan.', s: 1 }] });
+  assert.deepEqual([a.src[1].id, a.src[1].loc], [RAMZI, 'v.3 p.291']);
+  assert.deepEqual(stats, { 'village event: places': 1, 'village event: the place of a line does not exist any more': 1 });
+  assert.deepEqual(villageProblems(a, TABLES, new Set(['place/a'])), []);
+});
+
+test('each sentence of the file of events has a page inside the entry of its village', () => {
+  const read = <T>(name: string): T[] => readFileSync(join(root, 'derived/gazetteer', name), 'utf8').trim().split('\n').map((l) => JSON.parse(l) as T);
+  const entries = new Map(read<{ id: string; v: number; p: number }>('ramzi.jsonl').map((l) => [l.id, l]));
+  const lines = read<{ id: string; v: number; p: number; t: string }>('ramzi-events.jsonl');
+  assert.ok(lines.length > 500);
+  assert.equal(new Set(lines.map((l) => l.id)).size, lines.length, 'one line for a village');
+  for (const l of lines) {
+    const e = entries.get(l.id);
+    assert.ok(e && e.v === l.v && l.p >= e.p && l.p <= e.p + 6, `${l.id}: page ${l.p} of part ${l.v} is not in its entry (${JSON.stringify(e && [e.v, e.p])})`);
+    for (const [, ah, ce] of l.t.matchAll(/(\d+) AH(?: \((\d+)[^)]*\))?/g)) assert.ok(Math.abs(Number(ce) - (Number(ah) * 0.970224 + 621.57)) < 1.5, `${l.id}: ${ah} AH stands without its year of the common era, or with a wrong one`);
+  }
+  // The two that the review of the content asked for.
+  const of = (id: string) => lines.find((l) => l.id === id)!;
+  assert.deepEqual([of('place/el-dhahriyah-markaz-itay-el-barud').v, of('place/el-dhahriyah-markaz-itay-el-barud').p], [3, 291]);
+  assert.deepEqual([of('place/katamet-el-ghaba').v, of('place/katamet-el-ghaba').p], [3, 149]);
+});
+
+test('a lost place goes to the village on whose land it lay, and never twice', () => {
+  const a = village('place/a', [{ t: 'كفر حجازى', lang: 'ar', s: 0 }, { t: 'أم عيسى', lang: 'ar', type: 'old', s: 0 }]);
+  const stats: Record<string, number> = {};
+  addVillageGone([a], stats, [
+    { id: 'place/a', p: 100, t: 'الربيطة', units: [{ u: 'sharqiyya', w: ['tuhfa'] }], w: ['irshad'], now: 'عزبة شاكر' },
+    { id: 'place/a', p: 101, t: 'سنجيد' },
+    { id: 'place/a', p: 102, t: 'ام عيسى' },
+    { id: 'place/gone', p: 5, t: 'x' },
+  ]);
+  assert.deepEqual((a.x as { gone: unknown }).gone, [{ t: 'الربيطة', units: [{ u: 'sharqiyya', w: ['tuhfa'] }], w: ['irshad'], now: 'عزبة شاكر', s: 1 }, { t: 'سنجيد', s: 2 }]);
+  assert.deepEqual(a.src.slice(1).map((s) => [s.id, s.loc]), [[RAMZI, 'v.1 p.100'], [RAMZI, 'v.1 p.101']]);
+  assert.equal(stats['village lost: left out: an older name of the village itself'], 1);
+  assert.equal(stats['village lost: places'], 2);
+  assert.equal(stats['village lost: villages'], 1);
+  assert.deepEqual(villageProblems(a, TABLES, new Set(['place/a'])), []);
+  const names = namesOf({ ...a, cls: 'place', url: '/place/a/' } as unknown as R);
+  assert.ok(names.includes('سنجيد'), 'the search finds the village by the lost place');
+});
+
 test('each part of the Khitat has a scan in the library, and the tables know every district of the derived file', () => {
   const library = readFileSync(join(root, 'data/source/library-00.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as Rec);
   for (const part of Object.values(KHITAT)) {
@@ -135,6 +182,16 @@ test('the check finds each kind of wrong fact', () => {
   assert.match(wrong({ origin: { of: 'x', ah: 1228, ce: 1813, s: 0 } })[0], /more than one date/);
   assert.match(wrong({ origin: { s: 0 } })[0], /neither/);
   assert.match(wrong({ origin: { ah: 1228, s: 4 } })[0], /source 4/);
+  assert.match(wrong({ event: [{ t: 'It has no full stop', s: 9 }] })[0], /full stop/);
+  assert.match(wrong({ event: [{ t: 'It names a source {cite:x}.', s: 9 }] })[0], /plain sentences/);
+  assert.match(wrong({ event: [{ t: 'It has a page of another book.', s: 0 }] })[0], /no page of parts 2 to 5/);
+  assert.match(wrong({ event: [{ t: 'It has no page.', s: 9 }] })[0], /source 9/);
+  assert.match(wrong({ gone: [{ t: '', s: 9 }] })[0], /without a name/);
+  assert.match(wrong({ gone: [{ t: 'x', w: ['no-book'], s: 9 }] })[0], /witness "no-book"/);
+  assert.match(wrong({ gone: [{ t: 'x', units: [{ u: 'nowhere', w: ['tuhfa'] }], s: 9 }] })[0], /province "nowhere"/);
+  assert.match(wrong({ gone: [{ t: 'x', units: [{ u: 'sharqiyya', w: [] }], s: 9 }] })[0], /without a witness/);
+  assert.match(wrong({ gone: [{ t: 'x', s: 0 }] })[0], /no page of the first part/);
+  assert.match(wrong({ gone: [{ t: 'x', s: 9 }] })[0], /source 9/);
   assert.match(wrong({ land: [{ w: 'no-book', feddan: 5, s: 0 }] })[0], /witness "no-book"/);
   assert.match(wrong({ land: [{ w: 'tuhfa', s: 0 }] })[0], /neither an area nor a value/);
   assert.match(wrong({ land: [{ w: 'tuhfa', feddan: 5.5, s: 0 }] })[0], /whole number/);
@@ -209,6 +266,34 @@ test('the land and the counts stand under their chapters, each with its page', (
   assert.ok(!html.includes('Ramzi'), 'the dictionary is not named where it gives nothing');
 });
 
+test('the event behind the name stands above the list, with its page and its Arabic words marked', () => {
+  const store = storeWith({ id: RAMZI, label: 'The dictionary', url: '/source/ramzi/', x: { vols: VOLS } });
+  const r = { id: 'place/a', cls: 'place', kind: 'village', label: 'A', src: [{ id: 'source/list' }, { id: RAMZI, loc: 'v.2 p.100' }], names: [],
+    x: { event: [{ t: 'It took the place of أزرى, a village of the Prophet\'s time.', s: 1 }], units: [{ m: 'قليوب', u: 'of-1945-qalyubia', y: 1945, s: 1 }] } } as unknown as R;
+  const notes = new Notes();
+  const html = (villageSection(store, r, notes) as { s: string }).s;
+  assert.match(html, /<p class="village-event">It took the place of <bdi lang="ar" dir="rtl">أزرى<\/bdi>, a village of the Prophet[^<]*.*<sup class="cite"><a href="#src-1"/);
+  assert.ok(html.indexOf('village-event') < html.indexOf('village-list') && html.indexOf('class="intro"') < html.indexOf('village-event'));
+  assert.equal(notes.list[0].url?.slice(-4), '/n99');
+  assert.ok(html.includes('volume 2, page 100 of the scan'), 'the page is in the last line too');
+});
+
+test('the lost places stand after the list, with their books, and the page has them even when it has nothing else', () => {
+  const store = storeWith({ id: RAMZI, label: 'The dictionary', url: '/source/ramzi/', x: { vols: VOLS } });
+  const gone = [{ t: 'الربيطة', units: [{ u: 'sharqiyya', w: ['tuhfa'] }], w: ['irshad'], now: 'عزبة شاكر', s: 1 }];
+  const r = (x: object): R => ({ id: 'place/a', cls: 'place', kind: 'village', label: 'A', src: [{ id: 'source/list' }, { id: RAMZI, loc: 'v.1 p.100' }, { id: RAMZI, loc: 'v.2 p.100' }], names: [], x }) as unknown as R;
+  const both = String(villageSection(store, r({ gone, units: [{ m: 'قليوب', u: 'of-1945-qalyubia', y: 1945, s: 2 }] }), new Notes()));
+  assert.ok(both.indexOf('In 1945') < both.indexOf('Older places on this land'));
+  const html = String(villageSection(store, r({ gone }), new Notes()));
+  assert.match(html, /<h3>Older places on this land<\/h3>/);
+  assert.ok(!html.includes('<ol'), 'no empty list');
+  assert.match(html, /<ul class="village-list village-gone"><li><p>[^\n]*الربيطة/);
+  assert.match(html, /Province: <b>al-Sharqiyya<\/b>[^\n]*al-Tuhfa al-Saniyya/);
+  assert.match(html, /Named in <span class="by">[^<]*Irshad/);
+  assert.match(html, /Its place in his time: <bdi lang="ar" dir="rtl">عزبة شاكر/);
+  assert.ok(html.includes('volume 1, page 100 of the scan'));
+});
+
 test('the entry in the Khitat is a line with a link to its page of the scan', () => {
   const store = storeWith({ id: KHITAT[12].src, url: '/source/khitat/', x: { vols: [{ v: '1', ia: 'khitat' }] } }, { id: 'person/ali-mubarak', url: '/person/ali-mubarak/' });
   const r = { id: 'place/a', cls: 'place', kind: 'village', label: 'Saryaqus', src: [{ id: 'source/list' }, { id: KHITAT[12].src, loc: 'v.1 p.343' }], names: [], x: { told: [{ part: 12, u: 'of-1945-qalyubia', m: 'الخانقاه', s: 1 }] } } as unknown as R;
@@ -222,4 +307,16 @@ test('the entry in the Khitat is a line with a link to its page of the scan', ()
 
 test('a place that no such book tells of has no section', () => {
   assert.equal(villageSection(storeWith(), { id: 'place/a', kind: 'village', src: [{ id: 'source/list' }], names: [] } as unknown as R, new Notes()), '');
+});
+
+test('a village of the resettled Nubians says that the old one lies under the lake', () => {
+  const store = { byId: new Map([['story/drowned-temples', { id: 'story/drowned-temples', url: '/story/drowned-temples/', label: 'Drowned temples' }]]) } as unknown as Store;
+  const place = (over: object): R => ({ id: 'place/x', cls: 'place', label: 'X', rel: [['located_in', 'place/markaz-nasr']], src: [], ...over }) as unknown as R;
+  const plain = String(movedNote(store, place({}), new Notes()));
+  assert.match(plain, /lake of the High Dam covered that valley/);
+  assert.match(plain, /href="\/story\/drowned-temples\/"/);
+  assert.doesNotMatch(plain, /that of the old village/);
+  assert.match(String(movedNote(store, place({ x: { units: [{ m: 'عنيبة', y: 1945 }] } }), new Notes())), /that of the old village/);
+  assert.match(String(movedNote(store, place({ id: 'place/markaz-nasr', rel: [] }), new Notes())), /covered that valley/);
+  assert.equal(movedNote(store, place({ rel: [['located_in', 'place/markaz-kom-ombo']] }), new Notes()), '');
 });

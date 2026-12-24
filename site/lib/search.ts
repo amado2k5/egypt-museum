@@ -106,11 +106,12 @@ export function hintOf(store: Store, r: R): string {
 }
 
 /**
- * The names of a record that a visitor may type: the label, every name, the list's own Arabic spelling, and
- * for an object the number that its museum gave to it.
+ * The names of a record that a visitor may type: the label, every name, the list's own Arabic spelling, for an
+ * object the number that its museum gave to it, and for a village the lost places on its land.
  */
 export function namesOf(r: R): string[] {
   const listed = typeof r.x?.arList === 'string' ? [r.x.arList as string] : [];
+  listed.push(...((r.x?.gone ?? []) as { t: string }[]).map((g) => g.t));
   const number = museumNumber(r);
   const seen = new Map<string, Set<string>>();
   const out: string[] = [];

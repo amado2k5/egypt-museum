@@ -47,8 +47,11 @@ const PRED: Record<string, string> = {
   sibling_of: 'sibling_of', successor_of: 'successor_of', teacher_of: 'teacher_of', founded_by: 'founded_by',
   depicts: 'depicts', spouse_of: 'spouse_of', founder_of: 'founder_of', capital_of: 'capital_of',
   commissioned: 'commissioned', built_by: 'designed_by', commissioned_by: 'commissioned_by', written_by: 'written_by',
-  influenced: 'influenced_by', site_of: 'occurred_at',
+  influenced_by: 'influenced_by', site_of: 'occurred_at',
 };
+// "The algebra of al-Khwarizmi influenced Abu Kamil" is a relation of Abu Kamil here: he was influenced by the book. The
+// relation goes to the record that the statement names, where that record is copied too.
+const TURNED: Record<string, string> = { influenced: 'influenced_by' };
 const predicates = JSON.parse(readFileSync(join(ROOT, 'schema', 'predicates.json'), 'utf8')).predicates;
 for (const p of new Set(Object.values(PRED))) if (!predicates[p]) throw new Error(`Predicate ${p} is not in the schema`);
 
@@ -81,11 +84,22 @@ const all = [...readJsonl<Im>(join(WORK, 'im', 'records.jsonl'))];
 const stats: Record<string, number> = {};
 const bump = (k: string) => { stats[k] = (stats[k] ?? 0) + 1; };
 
+// Two records of islam.museum for one person, or one that is a thing which another tool keeps (schema/record-fixes.json,
+// `imSame`): the first is not copied, and what leads to it leads to the other.
+const ONE_THING = new Map(fixesFile().imSame.map((row) => [row[0]!, row]));
+const oneThingSeen = new Set<string>();
 const chosen = all.filter((r) => {
   if (!CLASS[r.class] || r.class === 'source') return false;
   if (r.status?.review !== 'published' || !r._strong) return false;
   if (r.class === 'work' && SKIP_WORK_KINDS.has(r.kind)) { bump('skip: work kind not copied'); return false; }
   if (!r.label?.en) { bump('skip: no English label'); return false; }
+  const one = ONE_THING.get(r.id);
+  if (one) {
+    if (r.label.en !== one[1]) throw new Error(`schema/record-fixes.json (imSame) expects the label "${one[1]}" for ${r.id}; islam.museum has "${r.label.en}"`);
+    oneThingSeen.add(r.id);
+    bump('one thing with another record of islam.museum (schema/record-fixes.json, imSame): not copied twice');
+    return false;
+  }
   return true;
 });
 // The words that this museum does not say in its own voice (schema/record-fixes.json, `texts`), and the words that a
@@ -100,6 +114,13 @@ for (const r of chosen) {
   r.summary.en = TEXTS.apply(r.id, r.summary.en);
   const card = DRAFT_CARD.exec(r.summary.en.trim());
   if (card) { r.summary.en = `${card[1]!.charAt(0).toUpperCase()}${card[1]!.slice(1)}.`; draftCards.add(r.id); bump('a draft card: one line, without the words of the card about itself'); }
+}
+for (const row of fixesFile().texts) {
+  const [id, source] = [row[0]!, row[4]];
+  if (!source) continue;
+  const r = chosen.find((x) => x.id === id);
+  if (!r?.sources?.includes(source)) throw new Error(`schema/record-fixes.json (texts): ${id} does not cite ${source}`);
+  r.sources = r.sources.filter((s: string) => s !== source);
 }
 for (const [row, ids] of TEXTS.done()) bump(`words of islam.museum changed (schema/record-fixes.json, texts): "${row[1]}" in ${ids.length} record(s)`);
 // The Wikidata id of a record: the one that islam.museum gives, or the one of schema/record-fixes.json.
@@ -148,6 +169,12 @@ for (const r of chosen) {
   const was = before.get(r.id);
   idOf.set(r.id, registry.mint(CLASS[r.class], [...(was?.startsWith(`${CLASS[r.class]}/`) ? [was.split('/')[1]!] : []), slug, `${slug}-im`], keys));
 }
+for (const [from, row] of ONE_THING) {
+  const to = idOf.get(row[2]!);
+  if (!oneThingSeen.has(from)) throw new Error(`schema/record-fixes.json (imSame) names ${from}, and islam.museum publishes no such record about Egypt`);
+  if (!to) throw new Error(`schema/record-fixes.json (imSame) joins ${from} to ${row[2]}, and no record of islam.museum has that id here`);
+  idOf.set(from, to);
+}
 // The statements of rule of the stored Wikidata about the people that are copied, joined by the Wikidata id that
 // islam.museum's record gives (the rule by which the Wikidata tool leaves such an entity out).
 needQualifiers(['P1001', 'P1480']);
@@ -165,7 +192,11 @@ const ruleOf = new Map<string, OfficeStatement[]>();
 const officeChapter = new Map<string, string>();
 const joinedQ = new Map(fixesFile().wikidataOf.map((row) => [row[2]!, row]));
 const onePerson = new Map(fixesFile().onePerson.map((row) => [row[1]!, row]));
+const pleiadesOf = new Map(fixesFile().pleiadesOf.map((row) => [row[0]!, row]));
 const joinedEntity = new Map<string, WdEntity>();
+// A building, an event or a dynasty whose Wikidata id islam.museum gives gets its point, its picture and its links from the
+// entity as well: without them al-Azhar and the mosque of Ibn Tulun stood on no map.
+const thingOfQ = new Set(chosen.filter((r) => r.class !== 'person' && r.class !== 'place' && r.external_ids?.wikidata).map((r) => String(r.external_ids.wikidata)));
 const cameAfter = new Map<string, { before: string; office: string }[]>();
 // A Wikidata id on islam.museum's record that names another person: the years of life contradict (lib/rule.ts).
 // Nothing of that entity is added to the record, and the run names each one.
@@ -176,6 +207,7 @@ for (const e of wdEntities()) {
     if (e.en !== row[3]) throw new Error(`schema/record-fixes.json (wikidataOf) expects the label "${row[3]}" for ${e.q}; the stored file has "${e.en}"`);
     joinedEntity.set(e.q, e);
   }
+  if (thingOfQ.has(e.q)) joinedEntity.set(e.q, e);
   if (!ids(e, 'P31').includes('Q5')) continue;
   const one = onePerson.get(e.q);
   if (one && personOfQ.has(e.q)) {
@@ -272,6 +304,7 @@ function isLivingPolitician(r: Im, start: DateV | undefined, end: DateV | undefi
 
 const workedOut = (v: any): boolean => v?.derived === true && typeof v.edtf === 'string' && v.edtf.includes('~');
 const notesUsed = new Set<unknown>();
+const turned: { from: string; pred: string; to: string }[] = [];
 // The people who are never shown (schema/no-depiction.json): the marks of islam.museum's own record, the
 // statements of the Wikidata entity that the record names, and the hand list. The statements are read from the
 // compact work file of the Wikidata ingest when it is there.
@@ -330,7 +363,10 @@ for (const r of chosen) {
     const s = (sources ?? []).map((x) => sIndex.get(sourceId(x) ?? '')).find((x) => x !== undefined) ?? 0;
     rel.push([pred, tid, { s }]);
   };
-  for (const x of (r.relations ?? []) as any[]) edge(x.type, x.target, x.sources);
+  for (const x of (r.relations ?? []) as any[]) {
+    if (TURNED[x.type]) { turned.push({ from: r.id, pred: TURNED[x.type]!, to: String(x.target) }); continue; }
+    edge(x.type, x.target, x.sources);
+  }
   if (r.patron) edge('commissioned_by', r.patron);
   if (r.location) edge('located_in', r.location);
   for (const a of (r.authors ?? []) as any[]) edge('written_by', typeof a === 'string' ? a : a?.id);
@@ -340,7 +376,7 @@ for (const r of chosen) {
     return i;
   };
   const more: { geo?: [number, number]; ext: Record<string, string>; x: Record<string, unknown> } = { ext: {}, x: {} };
-  const entity = joined.has(r.id) ? joinedEntity.get(joined.get(r.id)![2]!) : undefined;
+  const entity = joinedEntity.get(joined.get(r.id)?.[2] ?? (r.class === 'person' ? '' : String(r.external_ids?.wikidata ?? '')));
   if (entity) {
     const has = new Set(rel.map((x) => x[0]));
     for (const [p, [pred, role]] of Object.entries(LIFE)) {
@@ -361,6 +397,12 @@ for (const r of chosen) {
       if (Array.isArray(point) && point.length === 2) more.geo = point;
       const picture = first<string>(entity, 'P18');
       if (typeof picture === 'string') more.x.p18 = picture;
+      const pleiades = pleiadesOf.get(entity.q);
+      if (pleiades) {
+        if (entity.en !== pleiades[1]) throw new Error(`schema/record-fixes.json (pleiadesOf) expects the label "${pleiades[1]}" for ${entity.q}; the stored file has "${entity.en}"`);
+        more.ext.pleiades = pleiades[2]!;
+        src.push({ id: 'source/pleiades', loc: pleiades[2]!, url: `https://pleiades.stoa.org/places/${pleiades[2]}`, at: HARVESTED });
+      }
       const cat = first<string>(entity, 'P373');
       if (typeof cat === 'string') more.x.commonscat = cat;
       if (!start) { const d = dateOf(entity, RULE.about, 'P571'); if (d) start = { ...d, s: wd(entity.q) }; }
@@ -463,6 +505,17 @@ for (const r of chosen) {
 for (const n of fixesFile().notes) if (!notesUsed.has(n)) throw new Error(`schema/record-fixes.json (notes) names ${n.im}, and islam.museum publishes no such record about Egypt`);
 // Drop edges to records that the content-safety test removed.
 const alive = new Set([...out.values()].flat().map((r) => r.id));
+{
+  const byId = new Map([...out.values()].flat().map((r) => [r.id, r]));
+  for (const t of turned) {
+    const [subject, object] = [byId.get(idOf.get(t.to) ?? ''), idOf.get(t.from)];
+    if (!subject || !object || !alive.has(object)) { bump('edge dropped: target not copied'); continue; }
+    if (subject.rel!.some((x) => x[0] === t.pred && x[1] === object)) continue;
+    const s = subject.src.push({ id: 'source/islam-museum', loc: t.from, url: `https://islam.museum/en/${t.from}/`, at: IM_COMMIT }) - 1;
+    subject.rel!.push([t.pred, object, { s }]);
+    bump(`a relation that islam.museum states on the other record: ${t.pred}`);
+  }
+}
 const ownPlaces = new Set([...notWritten].map((imId) => idOf.get(imId)!));
 // A relation that comes from Wikidata points to a record of the Wikidata tool: an office of rule has the id that
 // schema/rulers.json gives it, and a person was found in the records. The check `schema` proves that each exists.

@@ -45,8 +45,9 @@
 {"s":"source/suluk-maqrizi","loc":"v.5 p.232","hash":"690a72a2cd5a7f40","status":"verified","missing":["1321","Cairo","Fustat"],"hint":["العامة","كنيستين"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
 {"s":"source/suluk-maqrizi","loc":"v.5 p.235","hash":"6546730017d810ce","status":"verified","hint":["ستون","الكنائس"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
 {"s":"source/suluk-maqrizi","loc":"v.5 p.239","hash":"dc31bc402b6a4c7d","status":"verified","missing":["Cairo","Christian"],"hint":["النصارى","القط"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
-{"s":"source/suluk-maqrizi","loc":"v.5 p.240","hash":"b6b2bace1a1f23a9","status":"verified","hint":["حفيرة","أربعة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
-{"s":"source/suluk-maqrizi","loc":"v.5 p.241","hash":"b6b2bace1a1f23a9","status":"verified","hint":["المائتين"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.5 p.240","hash":"a66b90720a150f9e","status":"verified","missing":["Christians"],"hint":["حفيرة","أربعة","نصرانيين"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.5 p.241","hash":"814dfa27a7733105","status":"verified","hint":["الغرماء","بأيديهم"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.5 p.241","hash":"e3ed3c53f5828a30","status":"verified","hint":["المائتين"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
 {"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.209","hash":"bebe585b6799feb2","status":"verified","hint":["zigzagged","slippery"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n208"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.130","hash":"5d0831dcde477a5a","status":"verified","hint":["fruit","uncertain"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n129"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.247","hash":"a7f4e52dc1f26479","status":"verified","terms":["Armenian"],"missing":["2006"],"hint":["Armenian"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n246"}

@@ -413,7 +413,7 @@ Every picture of Commons is looked at; their list is `commons.json` (section 12)
 Sources without pictures:
 
 - The Smithsonian: all 1,328 harvested files with a picture's name are 245-byte refusal pages. No media record.
-- The Art Institute of Chicago: records only, as the task says.
+- The Art Institute of Chicago: 64 pictures since Set 20 (section 15); its picture server refused the rest.
 - Penn and the Fitzwilliam: the harvest holds text only.
 
 ## 9. The release
@@ -961,3 +961,101 @@ not show an object from Egypt whose owner and origin it cannot name. Both sets c
   (section 5). A new or changed film needs `node tools/media/pack.ts --family av`; until then the check `licences` names it.
 - `riq-rhythm` leads to no record: the museum has no record of the riq.
 - "In the public domain" for a work of the United States Government is stated for the United States, and each page says so.
+
+The number is small because the first sets are sets of photographers, not of places: the large sets (Islamic
+Cairo, the history of Cairo, the Description de l'Égypte) wait for their look (section 10), and the lead
+pictures of Wikidata's image statements are not harvested yet.
+
+## 15. The objects of later Egypt (the family `later`)
+
+The first harvests of the museums took their Egyptian departments. The things that Egypt made after the pharaohs are in other
+departments, so the chapters from the Umayyads to the Ottomans had almost no picture. Set 20 brought them in
+(decisions D250 to D256).
+
+### The harvest
+
+`scripts/later_objects.py` has one job for each step. It names itself `islam.museum research (https://islam.museum)`, keeps every answer and
+writes each file into the manifest through `scripts/common.py`. A job that is started again takes only what is missing.
+
+| Job | What it does | Where the files lie (below the harvest folder) |
+|---|---|---|
+| `met-select` | reads the open-access file `MetObjects.csv` and lists the works of every department but Egyptian Art that were made in, found in or attributed to Egypt, or photographed there | `met-open-access/openaccess-csv/`, `met-open-access/later-objectIDs.json` |
+| `met-records` | the record of each number from the collection API, 1.25 requests a second | `met-open-access/metadata-later/` |
+| `met-images` | the main picture of each record that the museum marks as public domain | `met-open-access/images-later/` |
+| `cleveland` | the CC0 works of Egypt that the first harvest left out, with their pictures | `cleveland-open-access/metadata-later/`, `images-later/` |
+| `aic-records` | the works of Egypt that the search of the Art Institute of Chicago had cut off at 1,000 | `museums/aic/metadata-later/` |
+| `aic-images` | the pictures of its public-domain works, until the server refused | `museums/aic/images/` |
+
+What each server said:
+
+- **The Met** answered 403 after about 80 requests in a short time. At 1.25 requests a second it answered to the end. 14 numbers of the open-access file
+  are no longer in the API (404); they have no record here.
+- **Cleveland** answered every request.
+- **Chicago** gave the records. Its picture server gave 65 pictures and then refused three requests in a row. The harvest ended there, and nobody should start
+  it again without asking the museum. 
+- **The Smithsonian** was not asked again; it had refused before.
+
+### How the records are read
+
+The mappers are `tools/ingest/objects/met-later.ts` and `cleveland-later.ts`; `aic.ts` reads both harvests of Chicago. They use the common part
+`lib.ts` as every other museum does, with four new fields: `span` (dates that the mapper has read itself), `rulers`, `shows` (the monument on a photograph)
+and `shard`. New parts of the library, each with tests: `later-date.ts` (dates), `later-rulers.ts` (rulers, by name and year), `photograph-places.ts` (what a
+photograph shows), `object-importance.ts` (the list by hand). The places and the culture of a work of the Met come from the open-access file, because the API
+gives only one place when the museum names two (46 works).
+
+An object keeps the id of its museum (`object/met-447000`). Its picture is `media/later-met-447000` with the base `later/met-447000`: the folder `later`
+is what makes the family of packs. The one English title of an object holds for its picture too (`titleOf` in `english-titles.ts`).
+
+### The review
+
+Every picture was looked at: `schema/media-review/later.json`. The Coptic textiles needed the most care. Their small figures often follow the scheme of the story of
+Joseph or of the childhood of Jesus, and the catalogue says "Textile fragment". Where a prophet, or Mary with the Child, cannot be ruled out, the entry says so and
+the picture is not made. The words of the record found 17 of the 40 hidden pictures; the look found the others.
+
+### The numbers of 24 December 2026
+
+| Chapter | New records | the Met | Cleveland | Chicago | New shown pictures | the Met | Cleveland | Chicago | Objects with a picture before | now |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Before writing | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 6 | 544 | 550 |
+| Early Dynastic Egypt | 2 | 0 | 0 | 2 | 3 | 0 | 0 | 3 | 273 | 276 |
+| The Old Kingdom | 6 | 0 | 0 | 6 | 4 | 0 | 0 | 4 | 296 | 305 |
+| The First Intermediate Period | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 158 | 158 |
+| The Middle Kingdom | 23 | 0 | 1 | 22 | 7 | 0 | 1 | 6 | 3,237 | 3,244 |
+| The Second Intermediate Period | 11 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 471 | 471 |
+| The New Kingdom | 75 | 0 | 9 | 66 | 26 | 0 | 9 | 17 | 5,907 | 5,933 |
+| The Third Intermediate Period | 34 | 0 | 0 | 34 | 3 | 0 | 0 | 3 | 1,335 | 1,339 |
+| The Late Period | 17 | 0 | 0 | 17 | 10 | 0 | 0 | 10 | 2,018 | 2,030 |
+| Ptolemaic Egypt | 16 | 0 | 6 | 10 | 13 | 0 | 6 | 7 | 1,281 | 1,295 |
+| Roman Egypt | 628 | 598 | 5 | 25 | 594 | 585 | 5 | 4 | 779 | 1,373 |
+| Byzantine and Coptic Egypt | 3,036 | 2,859 | 149 | 28 | 2,951 | 2,804 | 146 | 1 | 12 | 2,970 |
+| The Arab conquest and the Rashidun | 58 | 58 | 0 | 0 | 48 | 48 | 0 | 0 | 0 | 48 |
+| Umayyad Egypt | 223 | 157 | 66 | 0 | 207 | 141 | 66 | 0 | 0 | 207 |
+| Abbasid Egypt | 240 | 165 | 75 | 0 | 228 | 160 | 68 | 0 | 8 | 258 |
+| The Tulunids | 68 | 58 | 9 | 1 | 67 | 58 | 9 | 0 | 1 | 76 |
+| The Ikhshidids | 96 | 87 | 8 | 1 | 94 | 86 | 8 | 0 | 1 | 95 |
+| The Fatimids | 609 | 488 | 95 | 26 | 538 | 445 | 93 | 0 | 3 | 541 |
+| The Ayyubids | 24 | 18 | 5 | 1 | 22 | 17 | 5 | 0 | 0 | 22 |
+| The Bahri Mamluks | 423 | 380 | 35 | 8 | 374 | 337 | 35 | 2 | 0 | 374 |
+| The Burji Mamluks | 614 | 610 | 3 | 1 | 589 | 587 | 2 | 0 | 0 | 627 |
+| Ottoman Egypt | 59 | 59 | 0 | 0 | 55 | 55 | 0 | 0 | 12 | 67 |
+| The French expedition | 3 | 3 | 0 | 0 | 2 | 2 | 0 | 0 | 3 | 5 |
+| Muhammad Ali and his successors | 470 | 470 | 0 | 0 | 395 | 395 | 0 | 0 | 148 | 543 |
+| The Khedivate | 234 | 232 | 0 | 2 | 37 | 36 | 0 | 1 | 42 | 79 |
+| The British occupation | 47 | 40 | 2 | 5 | 10 | 8 | 2 | 0 | 33 | 43 |
+| The Kingdom of Egypt | 29 | 23 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| The Republic under Nasser | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| The Republic under Sadat and Mubarak | 14 | 10 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Egypt today | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| (no chapter) | 34 | 21 | 12 | 1 | 26 | 16 | 10 | 0 | 263 | 289 |
+| **All** | 7,105 | 6,346 | 480 | 279 | 6,309 | 5,780 | 465 | 64 |  |  |
+
+"Objects with a picture" counts the objects of all museums that a page may show, before and after this set. An object that belongs to two
+chapters counts in both, and "All" counts each object once. The Kingdom of Egypt and the chapters after it have 53 new records and no picture: the works are still in
+copyright, or the museum does not mark them as public domain.
+
+40 new objects are hidden under the prophet rule (31 of the Met, 9 of Cleveland). Two photographs of children without clothes, and one painted
+nude, have a record and no picture.
+
+The packs are `later-0001.tar` (1,899,723,264 bytes, 14,671 files) and `later-0002.tar` (285,274,112 bytes, 3,043 files); their hashes are in
+`derived/media/packs.json`. They were made in the work folder of this set, not on the LaCie: whoever publishes the media copies them beside the other packs
+first, and the release needs them before a site with these records goes out (section 9).
