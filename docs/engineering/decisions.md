@@ -1741,5 +1741,5 @@ Code: `site/scripts/show.js`.
 
 **D299 · Time opens with pictures and folds its lists.** Each chapter opens with one picture that was chosen by hand and looked at, with a caption that says only what a record or the holder says. The story stands before the facts. The page of the rulers is thirty folded chapters. Of the six pictures at the heads of the halls one is of the pharaohs; the others are Mamluk, Coptic and modern.
 Why: The page of the Fatimids began with a table of two rows. The rulers were a page of 78,500 pixels. Five of six halls showed a pharaonic or Roman object, in a museum that says that all ages weigh the same.
-Cost: The Ikhshidid chapter has no thing of its own to show, so it opens with the ruins of Fustat. The pictures of the Umayyads, the High Dam and the year 1919 are small files (600 to 800 px).
+Cost: The pictures of Beni Hasan, the High Dam and the year 1919 are small files (600 to 800 px). When a harvest brings a better picture for a chapter, somebody has to put it into the file.
 Code: `site/config/openings.json`, `site/lib/openings.ts`, `site/styles/time.css`; `tests/openings.test.ts`.
