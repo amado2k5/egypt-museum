@@ -39,10 +39,9 @@ for (let i = 0; i < ask.length; i += 50) {
   }
   await wait(3);
 }
-for (const [q, label] of rows) {
-  const got = have.get(q)?.labels?.en?.value;
-  if (got !== label) throw new Error(`schema/wikidata-more.json expects the label "${label}" for ${q}; Wikidata has "${got}"`);
-}
+// The answers are kept before the labels are tested, so that a wrong label does not make the tool ask for all of them again.
 mkdirSync(join(WORK, 'wd'), { recursive: true });
-writeFileSync(file, gzipSync(rows.map(([q]) => JSON.stringify(have.get(q))).join('\n') + '\n'));
+writeFileSync(file, gzipSync(rows.filter(([q]) => have.has(q)).map(([q]) => JSON.stringify(have.get(q))).join('\n') + '\n'));
+const wrong = rows.map(([q, label]) => ({ q, label, got: have.get(q)?.labels?.en?.value })).filter((x) => x.got !== x.label);
+if (wrong.length) throw new Error(`schema/wikidata-more.json has labels that Wikidata does not have:\n${wrong.map((x) => `  ${x.q} "${x.label}": Wikidata has "${x.got}"`).join('\n')}`);
 console.log(`${rows.length} entities in ${file}`);

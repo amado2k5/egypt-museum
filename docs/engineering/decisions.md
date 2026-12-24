@@ -654,6 +654,65 @@ of the date, and the mark of the source of that statement. On a record of islam.
 sees that the years come from Wikidata. A rule with a first year and no last year covers one year, as before; the
 gap after it now says that the record gives no last year (D95 stands for all other gaps). Set aside:
 reading an open rule as a rule until today. The record does not say it.
+
+### D159 · A reign can take its years from an object of a museum or from a book, in a table with the words of the source
+
+Wikidata gives no years for most kings before the New Kingdom, nor for Fuad I or Hussein Kamel. The Metropolitan
+Museum prints the reign on its objects, and the Encyclopaedia of Islam has the later rulers. `reigns` in
+`schema/rulers.json` has one row for each, with the office, the years, the place in the source and its words. The
+relation has that source and not Wikidata. A row stops the ingest when Wikidata gives years itself. `instead` is
+for the two kings (Djedefre, Khafra) whom Wikidata puts before their father, because its years come from another
+chronology. Userkaf stays without years: his years at the Metropolitan Museum put him after Sahure, whose years come
+from Wikidata. Set aside: one chronology for all kings. The sources differ, and the museum shows what each one says.
+
+### D160 · The emperors and the sultans who ruled Egypt from outside are rulers, for the years in which they held it
+
+Before, the page said "no record" for most of four centuries of Roman rule and nearly three of Ottoman rule. The offices
+"Roman emperor", "Byzantine emperor" and "sultan of the Ottoman Empire" count now for the years that `years` gives.
+Set aside: all the prefects and the beylerbeys (75 and 126 are known and not in the museum); the page has a limit of
+200,000 bytes. One change to D158: where the source gives no end of an office and no death, and the holder was
+born less than a hundred years ago, the years up to this one are no gap. The row still prints only the first year.
+
+### D161 · The page of a ruler leads to the ruler before and to the ruler after
+
+"Earlier" and "later" were the people with the nearest dates of life. For the holders of an office of rule they are
+the rulers before and after (`site/lib/succession.ts`), from the same table and the same reading as the page of the
+rulers. The person that the source names as predecessor comes first, then the same office, then a rule whose years
+touch.
+
+### D162 · The chapter of a person who held an office is the chapter of the office
+
+A person stood in the chapter of the date of death or of birth: a minister of the 1930s stood under the Republic. The
+ingest now takes the chapter with the most years in office, for every office with years; a member of a numbered dynasty
+takes the chapter of the dynasty. The rulers page puts the numbered dynasties under their chapters in the same way.
+
+### D163 · Repairs of single records stand in one table with their evidence, and a row that finds nothing stops the run
+
+`schema/record-fixes.json` holds the repairs that no rule can make: statements left out, labels, descriptions, dates
+and relations from a page of a book, joins of two records, and the ids that a join took away. A fault that many records
+share gets a rule in the ingest and no row. Each row has the label of the entity, which the tool compares. `texts`
+changes words of islam.museum in this museum only ("Ubaydid" is "Fatimid" here); the list goes to the founder, who
+decides whether islam.museum changes too.
+
+### D164 · A living person of public life has the office and the dates, and a name in dispute gets the plain one
+
+A record of a living politician shows the first sentence of its text and no summary, and a sentence that judges is left
+out. `labels` gives an event a plain name where the name in the source takes a side; the name in the source stays among
+the names, and the id does not change.
+
+### D165 · An entity that the harvest lacks is fetched by a list, and the list says why
+
+`schema/wikidata-more.json` names the entities that a record needs and that the harvest does not hold in full, with the
+reason. `tools/ingest/wikidata-more.ts` reads them from the Wikidata API into the work folder and stops when a label is
+not the one in the list. The ingest reads no network. Set aside: a wider harvest, which would bring thousands of
+entities that nobody asked for.
+
+### D166 · A text names the present id of a record
+
+A join or a rename leaves an alias, and the site sends the old address on. A story that names the old id stopped the
+build. `tools/ingest/content-ids.ts` puts the present id into `content/`, `schema/` and `site/config/`. It runs after an
+ingest or a merge that joined records.
+
 ## The Writing hall (added with Set 8)
 
 The signs and the names of rulers are described in `05-hieroglyphs.md`, sections 10 to 12.

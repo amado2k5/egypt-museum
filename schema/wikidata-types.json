@@ -471,7 +471,9 @@
     ["Q106185868", "2021 Suez Canal obstruction", "event", "accident", "Its types are \"maritime accident\" and \"grounding\""],
     ["Q1265674", "Diocletianic Persecution", "event", "persecution", "One of its types is \"massacre\", which is left out; the persecution of 303 is the event from which the church of Egypt counts its years"],
     ["Q139486762", "Nationalization of the Suez Canal", "event", "event", "One of its types is \"business\", which is left out"],
-    ["Q28028348", "The National Library of Egypt's Collection of Mamluk Qur'an Manuscripts", "holder", "collection", "objects of this museum name it as the collection that holds them"]
+    ["Q28028348", "The National Library of Egypt's Collection of Mamluk Qur'an Manuscripts", "holder", "collection", "objects of this museum name it as the collection that holds them"],
+    ["Q5348479", "Egyptian land reform", "event", "event", "Its type is a kind of public body or policy; it is what was done to the land after 1952"],
+    ["Q6932364", "Muhammad Ali's seizure of power", "event", "event", "Its type is not in the table; it is how Muhammad Ali became ruler of Egypt"]
   ],
   "out": [
     ["Q112070734", "2022–2023 mpox outbreak", "An outbreak in many countries; no statement of the entity names Egypt"],
@@ -536,7 +538,7 @@
     ["Q4147013", "Tulunid Emirate of Egypt", "state/tulunid-dynasty", "A second entity for the same rulers and the same years; the dynasty has the rulers as its members"],
     ["Q3973996", "Ikhshidid Emirate of Egypt", "state/ikhshidid-dynasty", "A second entity for the same rulers and the same years; the dynasty has the rulers as its members"],
     ["Q82073931", "Monastery of St. Simeon", "monument/monastery-of-saint-simeon", "A second entity for the monastery at Aswan"],
-    ["Q19740027", "Saqqara", "place/saqqara-markaz-badrashin", "A second entity for the necropolis"],
+    ["Q19740027", "Saqqara", "place/saqqara", "A second entity for the necropolis"],
     ["Q133606445", "Al-Tawbah Mosque", "monument/al-tawba-mosque", "A second entity for the mosque in Damanhour"],
     ["Q138137448", "Sulayman Pasha Mosque", "monument/sulayman-pasha-mosque", "A second entity for the same mosque"],
     ["Q23938278", "Sadd ar Rawāfi‘ah", "monument/ruafa-dam", "A second entity for the dam: the same Arabic name, 26 m between the points"],

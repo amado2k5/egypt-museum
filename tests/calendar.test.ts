@@ -240,6 +240,22 @@ test('the office of a state that came to the country later counts for the years 
   assert.equal(ruleYears(reign('a')), undefined);
 });
 
+test('the office of an empire counts for the years in which it held the country, and never with no year', () => {
+  const rules = { ...RULES, offices: [...RULES.offices, { id: 'topic/emperor', label: 'Emperor', years: [100, 200] }] } as RulerRules;
+  const emperor = (id: string, more: object) => item('person', { id: `person/${id}`, rel: [['held_office', 'topic/emperor', { s: 0, ...more }]] as Item['rel'] });
+  assert.equal(reignsOf(emperor('in', { from: 90, to: 120 }), rules, isHouse).length, 1);
+  assert.equal(reignsOf(emperor('before', { from: 50, to: 60 }), rules, isHouse).length, 0);
+  assert.equal(reignsOf(emperor('never', {}), rules, isHouse).length, 0);
+});
+
+test('an open rule goes on to this year only for a person who can be alive', () => {
+  const holder = (more: Partial<Item>) => reignsOf(item('person', { id: 'person/h', rel: [['held_office', 'topic/sultan', { s: 0, from: 2014 }]] as Item['rel'], ...more }), RULES, isHouse, 2026)[0]!;
+  assert.deepEqual(ruleYears(holder({ start: { y: 1954, p: 'year' } })), [2014, 2026]);
+  assert.deepEqual(ruleYears(holder({ start: { y: 1954, p: 'year' }, end: { y: 2020, p: 'year' } })), [2014, 2014]);
+  assert.deepEqual(ruleYears(holder({ start: { y: 1890, p: 'year' } })), [2014, 2014]);
+  assert.deepEqual(ruleYears(holder({})), [2014, 2014]);
+});
+
 test('the years of rule in words keep what the source says: about, an open side, a date that is no year', () => {
   assert.equal(reignWords(reign('a', 1260, 1277)), '1260 to 1277');
   assert.equal(reignWords(reign('a', -1479, -1457)), '1479 BCE to 1457 BCE');

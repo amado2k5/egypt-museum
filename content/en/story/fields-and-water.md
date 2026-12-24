@@ -80,7 +80,7 @@ Summer canals let the land carry cotton, rice and sugar cane, and then maize, th
 ## A law of 1952 set a limit on land
 
 :: period period/republic-nasser
-:: see group/egyptian-land-reform, person/gamal-abdel-nasser
+:: see event/egyptian-land-reform, person/gamal-abdel-nasser
 
 Before 1952, 0.1 percent of the owners held one-fifth of the land, and 44 percent of village people had none {cite:egypt-a-country-study-1991 p.228 "one-fifth|landless|44"}. The law of 9 September 1952 let no person own more than 200 feddans {cite:egypt-law-178-1952-agrarian-reform p.1 "الملكية|الزراعية|فدان"}. The state took the rest for a payment in bonds {cite:egypt-law-178-1952-agrarian-reform p.2 "التعويض|سندات"}. Small farmers got two to five feddans each and paid over thirty years {cite:egypt-law-178-1952-agrarian-reform p.3 "ثلاثين|أقساطا|الأرض"}. The law also limited rents, and it let farm workers form unions {cite:egypt-law-178-1952-agrarian-reform p.5 "نقابات|للعمال|الزراعيين"}. The limit fell to 100 feddans in 1961 and to 50 in 1969 {cite:egypt-a-country-study-1991 p.229}. More than 341,000 families received land {cite:egypt-a-country-study-1991 p.229}. By 1962 every farmer had to join a cooperative, which set quotas for crops such as cotton {cite:egypt-a-country-study-1991 p.230 "cooperatives|1962|quotas"}.
 

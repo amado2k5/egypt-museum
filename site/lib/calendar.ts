@@ -235,8 +235,13 @@ export type RuleOffice = {
    * office is rule over the country.
    */
   within?: string;
-  /** The first and the last year of `within`. The page fills them in from the chapters. */
+  /**
+   * The first and the last year in which the office is rule over the country: Egypt was a province of Rome from 30 BCE,
+   * and an emperor of 20 BCE to 14 CE counts in those years. The page fills them in from the chapter of `within`.
+   */
   years?: [number, number];
+  /** The holder governed the country for a ruler who sat elsewhere: a prefect, a governor, a beylerbey. */
+  under?: boolean;
   /**
    * The source gives this office also to people who did not rule (the wife or the son of a ruler, a high priest):
    * a statement of it with no date is not listed where the description of the same record has a word of `doubt`.
@@ -289,7 +294,17 @@ export type Reign = {
   tod?: DateV;
   /** The years in which the office is rule over the country, where the office is older than that rule. */
   only?: [number, number];
+  /** The number of the dynasty of the house, where it has one. Of two rules that begin in one year the earlier dynasty is first. */
+  dynasty?: number;
+  /** This year, where the record gives a first year and no last one and the person is alive: the rule goes on. */
+  now?: number;
 };
+
+/** The last year of a rule that has a first year only: this year, where the record says that the person is alive. */
+const LONG_LIFE = 100;
+function goesOn(r: Item, x: { from?: number; to?: number; tod?: DateV }, thisYear: number): boolean {
+  return x.from !== undefined && x.to === undefined && !x.tod && !r.end && r.start !== undefined && thisYear - r.start.y <= LONG_LIFE;
+}
 
 const wholeYear = (v: unknown): number | undefined => {
   const n = typeof v === 'number' ? v : typeof v === 'string' && /^-?\d+$/.test(v) ? Number(v) : NaN;
@@ -341,7 +356,7 @@ function oneRow(rows: Reign[]): Reign {
 }
 
 /** What the record of one person says about rule. `isHouse` says whether a record is a ruling house. */
-export function reignsOf(r: Item, rules: RulerRules, isHouse: (id: string) => boolean): Reign[] {
+export function reignsOf(r: Item, rules: RulerRules, isHouse: (id: string) => boolean, thisYear = new Date().getUTCFullYear()): Reign[] {
   if (r.cls !== 'person') return [];
   const out: Reign[] = [];
   // A row is sure when the record names an office of rule over the country itself.
@@ -359,10 +374,13 @@ export function reignsOf(r: Item, rules: RulerRules, isHouse: (id: string) => bo
       // An office that names no country counts only where the statement names a state of the country.
       if (office.of && !(typeof q.of === 'string' && office.of.includes(q.of))) continue;
       const row: Reign = { person: r.id, kind: 'office', via: 'held_office', office: office.label, officeId: e[1], ...officeDates(q), house };
+      if (goesOn(r, row, thisYear)) row.now = thisYear;
       if (office.years) {
         // The office of a state that came to the country later: a rule that ended before, or began after, is none.
         const y = reignYears(row);
         if (y && (y[1] < office.years[0] || y[0] > office.years[1])) { elsewhere = true; continue; }
+        // With no year at all nothing says that the rule fell into those years (a prince of a house without a throne).
+        if (!y && !row.fromd && !row.tod) continue;
         row.only = office.years;
       }
       out.push(row);
@@ -403,7 +421,7 @@ export function reignsOf(r: Item, rules: RulerRules, isHouse: (id: string) => bo
 /** The first year and the last year of a reign that has a year: an open side takes the other year. */
 export function reignYears(x: Reign): [number, number] | undefined {
   const a = x.from ?? x.to;
-  const b = x.to ?? x.from;
+  const b = x.to ?? x.now ?? x.from;
   if (a === undefined || b === undefined) return undefined;
   return a <= b ? [a, b] : [b, a];
 }
@@ -425,7 +443,7 @@ export function ruleYears(x: Reign): [number, number] | undefined {
 export function byReign(a: Reign, b: Reign): number {
   const x = ruleYears(a)!;
   const y = ruleYears(b)!;
-  return x[0] - y[0] || x[1] - y[1] || a.person.localeCompare(b.person);
+  return x[0] - y[0] || (a.dynasty ?? 99) - (b.dynasty ?? 99) || x[1] - y[1] || a.person.localeCompare(b.person);
 }
 
 /** The reigns with a year in the years from `a` to `b`. */
@@ -522,13 +540,14 @@ export type RulerChapter = {
 
 /**
  * The rulers under their chapters. A reign with years stands under every chapter in whose own years it has a
- * year: a reign that crosses from one chapter into the next is in both. A ruler with no years goes where
- * `placeOf` says. A chapter with one reign or more also shows its gaps: the years of its own that no reign
+ * year: a reign that crosses from one chapter into the next is in both. The rulers of a numbered dynasty stand under the
+ * chapter of the dynasty (`houseOf`), for the sources give the first dynasties years that differ by a century: Den
+ * belongs to the First Dynasty and to its chapter. A ruler with no years goes where `placeOf` says. A chapter with one reign or more also shows its gaps: the years of its own that no reign
  * covers. The list begins with the first reign that has years: the years before it are no gap. Reigns that
  * find no chapter are returned as `unplaced`.
  */
 export function rulersByChapter(reigns: Reign[], chapters: YearSpan[], chapterOf: (y: number) => string | undefined,
-  placeOf: (x: Reign) => string | undefined, lastYear: number): { chapters: RulerChapter[]; unplaced: Reign[] } {
+  placeOf: (x: Reign) => string | undefined, lastYear: number, houseOf: (x: Reign) => string | undefined = () => undefined): { chapters: RulerChapter[]; unplaced: Reign[] } {
   const dated = reigns.filter((x) => ruleYears(x) !== undefined).sort(byReign);
   const begin = dated.length ? ruleYears(dated[0])![0] : Infinity;
   const known = new Set(chapters.map((c) => c.id));
@@ -546,7 +565,7 @@ export function rulersByChapter(reigns: Reign[], chapters: YearSpan[], chapterOf
   const out: RulerChapter[] = [];
   for (const c of chapters) {
     const own = ownYears(chapters, c.id, chapterOf, lastYear);
-    const here = dated.filter((x) => { const [a, b] = ruleYears(x)!; return own.some(([p, q]) => a <= q && b >= p); });
+    const here = dated.filter((x) => { const h = houseOf(x); if (h) return h === c.id; const [a, b] = ruleYears(x)!; return own.some(([p, q]) => a <= q && b >= p); });
     for (const x of here) placed.add(x);
     const gaps = here.length ? gapsIn(own, dated).filter((g) => g[0] > begin) : [];
     // A rule with a first year and no last year covers one year. The gap after it is marked: the page says that

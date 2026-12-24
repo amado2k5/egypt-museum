@@ -71,7 +71,7 @@ list.
 
 No record has the kind "ruler". A record says in three ways that a person ruled:
 
-1. **An office of rule.** A relation `held_office` to one of the fourteen office records that `schema/rulers.json`
+1. **An office of rule.** A relation `held_office` to one of the office records that `schema/rulers.json`
    lists, from `topic/pharaoh` to `topic/president-of-egypt`. The years come from the qualifiers of the relation
    (below). A fact `office` with one of seven labels of the source for a pharaoh of one dynasty or one king list
    ("Pharaoh of the Nineteenth Dynasty of Egypt", "pharaohs of old Kingdown of Egypt") also counts; these
@@ -83,8 +83,8 @@ No record has the kind "ruler". A record says in three ways that a person ruled:
 
 A label that names no country ("king", "queen regnant", "caliph", "sultan", "wali") counts only for a member of a
 ruling house. A row with no years is left out when the person's own description has a word of doubt (the list is
-in the file: "consort", "nomarch", "prince", "priest", "vizier", "regent" and others). Two statements are on a list
-of exclusions with the reason. All these words and ids are in `schema/rulers.json`, not in the generator.
+in the file: "consort", "nomarch", "prince", "priest", "vizier", "regent" and others). Four people are on a list
+of exclusions with the reason (among them Zakaria Mohieddin, who was named on 9 June 1967 and did not take office). All these words and ids are in `schema/rulers.json`, not in the generator.
 
 **Where the statements of rule come from.** The stored Wikidata gives an office as a statement "position held"
 (P39) or "noble title" (P97) with the qualifiers "start time" (P580), "end time" (P582), "replaces" (P1365) and
@@ -111,6 +111,10 @@ Three rules decide whether a statement of a listed office is a rule over Egypt:
 - **An office of a state that came to Egypt later** ("Fatimid Caliph") counts for the years of its chapter of the
   museum. The row shows the years of the office as the record gives them and says which years the page counts. A
   caliph whose rule ended before the chapter began is not listed, by the office or by the word "caliph".
+- **An office of an empire that ruled Egypt from outside** ("Roman emperor", "Byzantine emperor", "sultan of the
+  Ottoman Empire") counts only for the years that `years` gives: 30 BCE to 641, 395 to 641, 1517 to 1805. A holder
+  with no year at all is not listed. The prefects, the governors and the beylerbeys carry the mark `under`: they
+  ruled the country for that empire, and both stand on the page.
 - **An office that the source gives loosely** ("pharaoh"): the source has it with no date on the records of queens
   consort, princes, architects and high priests. A statement with no date is not listed where the description of
   the same record has a word of doubt. A statement with a date stays.
@@ -123,13 +127,24 @@ Egypt by the title alone; the source names the governors of Egypt for each calip
 entity with the Wikidata id of its record and adds the statements of rule, and nothing else, as relations with
 Wikidata as their own source. No text of islam.museum changes (D152).
 
+**Years that Wikidata does not give.** The table `reigns` of `schema/rulers.json` has one row for each reign whose
+years come from a book of the library or from an object of a museum: the office, the first and the last year, the
+source, the page or the number of the object, and the words that say it. Most rows are kings whose reign the
+Metropolitan Museum prints on its objects ("reign of Den, ca. 3013–2999 B.C."). Fuad I, Hussein Kamel, Said and
+Ibrahim come from the Encyclopaedia of Islam, and so do Bonaparte and Kléber; Menou comes from the Country Study. A row
+takes the place of the same office with no date. When the source gives years later, the ingest stops and the row must
+go. A row with `instead` replaces years of Wikidata: Djedefre and Khafra, whose years there put them before their father
+Khufu, while the kings around them have the years of the Metropolitan Museum (D159).
+
 **The words of a row.** "1479 BCE to 1457 BCE"; "about 2570 BCE to about 2530 BCE" where the source marks the
 dates as approximate; "from 2014" and "until 1545 BCE" where the source gives one side; "the 32nd century BCE",
 with the rows that have no years, where the source gives no year. The page of a person shows the same words in
 the row "Offices, with the years in the record", each with the mark of its source.
 
 **Where a row stands.** A row with years stands under every chapter in whose own years it has a year. A rule
-that goes on from one chapter into the next is in both. A row with no years stands under the chapter of its
+that goes on from one chapter into the next is in both. A ruler of a numbered dynasty stands only under the chapter
+of that dynasty, because the sources differ by a century on the first dynasties: Den belongs to the First Dynasty
+whatever his years say. For the Eleventh Dynasty, which belongs to two chapters, the years decide. A row with no years stands under the chapter of its
 numbered dynasty, or else under the chapter of the person. For a person with no years of
 rule the page shows the years of life, marked as life, and the description of the record. The rows with no years
 of one house stand in the order of the dates of the people, not in the order of rule: the records do not give the
@@ -141,14 +156,24 @@ has years; the years before it are no gap. The page writes for a gap: "The museu
 of these years yet." A chapter with no row that has years shows no gap: it says that the records give no years of
 rule, or that the museum has no record of its rulers. The museum fills no gap from memory.
 
-A rule with a first year and no last year ("from 2014") covers one year, as before. The gap after it has other
+A rule with a first year and no last year covers one year. The gap after it has other
 words: "The record of the rule above gives its first year and no last year. No other record gives the ruler of
-these years." The museum does not write that the rule goes on today: the record does not say it.
+these years." One case is different (D160): when the source gives neither an end of the office nor a death, and the
+person was born less than a hundred years ago, the years from the first year to this one are no gap. The row still
+says only "from 2014".
+
+**The ruler before and the ruler after.** The page of a ruler leads to the ruler before and the ruler after
+(`site/lib/succession.ts`): first the person that the source names as predecessor, then the holder of the same
+office, then a ruler whose years touch. Before that the neighbours of Nasser were politicians born in the years beside
+his own (D161).
 
 A row with no years whose record names no dynasty and has no date of its own finds no chapter. Such rows stand at
 the end of the page under "Rulers that the records do not place in a chapter". The record of the office "pharaoh"
 has its first date in chapter 1 and its last date in chapter 11, so it gives its holder no chapter (`spansChapters`
 in `site/lib/store.ts`).
+
+The page prints the description of a person only where it says more than the row: "Pharaoh of ancient Egypt" is left
+out. The name of a dynasty is a link in its first row of a chapter. This keeps the page under its limit.
 
 A century page and a year page show the rows with years that touch them, with the words "Only a ruler whose years
 of rule a record gives is listed. The list can have gaps."
@@ -176,7 +201,7 @@ The numbers come from the output of the build and from the built files.
 | Day pages | 366 | `/day/01-01/` | 75,378 |
 | The index of the days | 1 | `/day/` | 25,470 |
 | The index of the centuries | 1 | `/time/centuries/` | 18,660 |
-| The rulers in order | 1 | `/time/rulers/` | 185,122 |
+| The rulers in order | 1 | `/time/rulers/` | 189,613 |
 | Today | 1 | `/time/today/` | 25,485 |
 | Surprise me | 1 | `/surprise/` | 64,580 |
 
@@ -202,6 +227,7 @@ The numbers come from the output of the build and from the built files.
   list pages, 699 rulers and 53 gaps, 123 pages to surprise, 2 records with a date in the future left out". The
   page of the rulers is 185,122 bytes of 200,000. It was 207,774 bytes until the rows with no years stopped
   repeating the ruling house that stands in the heading above them.
+- After the second round (D159 to D162): "rows 826; rows with years 463; rows with no years 363; places of a row with years 485; gap rows 41; rows that find no chapter 27; people 791". The page of the rulers is now 189,613 bytes of 200,000.
 - "Surprise me" has 123 pages. All are objects: no record of another class has a picture.
 - The check `search` failed with 21,547 problems on the first build of the calendar and on the build of the
   commit before it. On the build after the work on the rulers it passes, with the six other checks of the built
@@ -211,48 +237,51 @@ The numbers come from the output of the build and from the built files.
 ### The rulers and the gaps, chapter by chapter
 
 "Rows with years" counts a rule under each chapter in which it has a year. The table is the output of
-`node tools/dev/rulers.ts` after the statements of rule were carried over. Before that, chapters 2 to 7 had no
-row with years, and chapters 12, 23 and 29 had no ruler at all.
+`node tools/dev/rulers.ts` after the second round. Before the statements of rule were carried over, chapters 2 to 7
+had no row with years, and chapters 12, 23 and 29 had no ruler at all.
 
 | Chapter | Rows with years | Rows with no years | Years with no ruler on record |
 |---|---|---|---|
-| 1 Before writing | 2 | 21 | 3219 BCE to 3201 BCE; 3124 BCE to 2951 BCE |
-| 2 Early Dynastic Egypt | 3 | 29 | 2950 BCE to 2931 BCE; 2919 BCE to 2751 BCE; 2747 BCE to 2725 BCE; 2718 BCE to 2671 BCE |
-| 3 The Old Kingdom | 12 | 48 | 2670 BCE to 2581 BCE; 2529 BCE to 2491 BCE; 2459 BCE to 2455 BCE; 2349 BCE to 2296 BCE; 2179 BCE to 2169 BCE |
-| 4 The First Intermediate Period | 0 | 22 | no row has years |
-| 5 The Middle Kingdom | 7 | 125 | 2040 BCE to 2011 BCE; 2000 BCE to 1948 BCE; 1878 BCE to 1873 BCE; 1797 BCE to 1731 BCE; 1723 BCE to 1641 BCE |
-| 6 The Second Intermediate Period | 1 | 45 | 1640 BCE to 1583 BCE; 1581 BCE to 1549 BCE |
-| 7 The New Kingdom | 33 | 3 | 1548 BCE to 1546 BCE; 1519 BCE to 1500 BCE |
-| 8 The Third Intermediate Period | 3 | 45 | 1072 BCE to 719 BCE; 711 BCE to 673 BCE |
-| 9 The Late Period | 14 | 18 | 485 BCE to 405 BCE; 398 BCE to 392 BCE; 378 BCE to 362 BCE; 358 BCE to 337 BCE |
+| 1 Before writing | 2 | 19 | 3219 BCE to 3201 BCE; 3124 BCE to 3014 BCE; 2998 BCE to 2951 BCE |
+| 2 Early Dynastic Egypt | 4 | 25 | 2950 BCE to 2931 BCE; 2919 BCE to 2751 BCE; 2747 BCE to 2725 BCE; 2718 BCE to 2671 BCE |
+| 3 The Old Kingdom | 18 | 47 | 2670 BCE to 2631 BCE; 2610 BCE to 2576 BCE; 2493 BCE to 2491 BCE; 2459 BCE to 2455 BCE; 2349 BCE to 2324 BCE; 2179 BCE to 2169 BCE |
+| 4 The First Intermediate Period | 3 | 19 | 2168 BCE to 2109 BCE |
+| 5 The Middle Kingdom | 15 | 113 | 1999 BCE to 1982 BCE; 1951 BCE to 1948 BCE; 1877 BCE to 1873 BCE; 1797 BCE to 1749 BCE; 1718 BCE to 1712 BCE; 1675 BCE to 1641 BCE |
+| 6 The Second Intermediate Period | 4 | 40 | 1640 BCE to 1621 BCE |
+| 7 The New Kingdom | 33 | 10 | 1503 BCE to 1500 BCE |
+| 8 The Third Intermediate Period | 9 | 37 | 1053 BCE to 1052 BCE; 1001 BCE to 970 BCE; 944 BCE to 925 BCE; 890 BCE to 819 BCE; 778 BCE to 719 BCE; 711 BCE to 709 BCE |
+| 9 The Late Period | 17 | 15 | 465 BCE to 405 BCE; 398 BCE to 392 BCE; 342 BCE to 337 BCE |
 | 10 Ptolemaic Egypt | 25 | 8 | 331 BCE; 308 BCE to 306 BCE |
-| 11 Roman Egypt | 4 | 0 | 29 BCE to 54 CE; 60 CE to 65 CE; 70 CE to 393 CE |
-| 12 Byzantine and Coptic Egypt | 0 | 0 | no record of a ruler |
-| 13 The Arab conquest and the Rashidun | 3 | 0 | 639 CE; 647 CE to 657 CE; 659 CE to 660 CE |
-| 14 Umayyad Egypt | 7 | 0 | 683 CE to 684 CE; 706 CE to 726 CE; 736 CE to 749 CE |
-| 15 Abbasid Egypt | 82 | 0 | 818 CE to 819 CE; 858 CE to 866 CE |
+| 11 Roman Egypt | 66 | 0 | 29 BCE to 28 BCE |
+| 12 Byzantine and Coptic Egypt | 18 | 0 | none |
+| 13 The Arab conquest and the Rashidun | 9 | 0 | 647 CE to 655 CE; 659 CE to 660 CE |
+| 14 Umayyad Egypt | 23 | 0 | 716 CE |
+| 15 Abbasid Egypt | 84 | 0 | 818 CE to 819 CE; 858 CE to 866 CE |
 | 16 The Tulunids | 8 | 1 | none |
 | 17 The Ikhshidids | 5 | 0 | none |
 | 18 The Fatimids | 12 | 0 | 1131 |
 | 19 The Ayyubids | 9 | 0 | none |
 | 20 The Bahri Mamluks | 32 | 1 | none |
-| 21 The Burji Mamluks | 23 | 2 | 1439 to 1452; 1497 to 1500 |
-| 22 Ottoman Egypt | 9 | 1 | 1525 to 1565; 1568 to 1586; 1591 to 1752; 1754 to 1767; 1770 to 1783; 1786 to 1797 |
-| 23 The French expedition | 0 | 0 | no record of a ruler |
-| 24 Muhammad Ali and his successors | 3 | 3 | 1855 to 1862 |
+| 21 The Burji Mamluks | 28 | 0 | none |
+| 22 Ottoman Egypt | 30 | 1 | none |
+| 23 The French expedition | 4 | 0 | none |
+| 24 Muhammad Ali and his successors | 6 | 0 | none |
 | 25 The Khedivate | 2 | 0 | none |
-| 26 The British occupation | 2 | 1 | 1915 to 1921 |
-| 27 The Kingdom of Egypt | 2 | 1 | 1922 to 1935 |
-| 28 The Republic under Nasser | 4 | 0 | 1955 |
+| 26 The British occupation | 4 | 0 | none |
+| 27 The Kingdom of Egypt | 4 | 0 | none |
+| 28 The Republic under Nasser | 3 | 0 | 1955 |
 | 29 The Republic under Sadat and Mubarak | 4 | 0 | none |
-| 30 Egypt today | 4 | 0 | 2015 to 2026 |
+| 30 Egypt today | 4 | 0 | none |
 
 27 rows with no years find no chapter and stand at the end of the page (section 3).
 
-Chapters 12 and 23 still have no ruler: the stored Wikidata has no office of rule over Egypt for the Byzantine
-governors (the entities of the emperors are not in the stored file) nor for the French expedition. The long gaps
-of chapter 11 (the Roman prefects) and of chapter 22 (the Ottoman governors) are gaps of the source: it gives the
-office "praefectus Aegypti" with years in two statements, and "Beylerbey of Egypt" with years in nine.
+The gaps that are left are gaps of the sources: most lie before 712 BCE, where Wikidata gives no years for the
+kings of the short dynasties and no object of the Metropolitan Museum prints them. 126 Ottoman governors and 75
+Roman prefects that Wikidata knows are not in the museum: the emperors and the sultans cover those years, and the page
+would pass its limit.
+
+`tests/rulers.test.ts` holds the rulers who must stand on the page, at least one for every chapter from 2 to 30, each
+with years and a source, and the people who must not.
 
 Fifteen well-known rulers had no row before. Their rows now, from `node tools/dev/rulers.ts --find`:
 
@@ -265,8 +294,8 @@ Fifteen well-known rulers had no row before. Their rows now, from `node tools/de
 | Alexander the Great | pharaoh | 330 BCE to 323 BCE |
 | Amr ibn al-As | Governor of Egypt for the Rashidun Caliphate; Governor of Egypt for the Umayyad Caliphate | 640 to 646; 661 to 664 |
 | Ahmad ibn Tulun | Amir, of the Tulunid dynasty | 868 to 884 |
-| Hussein Kamel of Egypt | Sultan of Egypt | none: the statement of the source has no date |
-| Fuad I of Egypt | Sultan of Egypt | none: the statement of the source has no date, and the source has no statement "King of Egypt" for him |
+| Hussein Kamel of Egypt | Sultan of Egypt | 1914 to 1917 (Encyclopaedia of Islam) |
+| Fuad I of Egypt | Sultan of Egypt; King of Egypt | 1917 to 1922; 1922 to 1936 (Encyclopaedia of Islam) |
 | Farouk of Egypt | King of Egypt | 1936 to 1952 |
 | Gamal Abdel Nasser | President of Egypt | 1956 to 1970 |
 | Anwar Sadat | President of Egypt | 1970 to 1981 |
@@ -326,8 +355,7 @@ here.
 6. **1 January.** 199 of the 7,743 births to the day are on 1 January, and 47 of the 4,577 deaths. An even
    spread gives about 21 and 13. A source may give 1 January where it knows only the year. This is not checked.
 7. **Words of the sources on the rulers page.** Baibars II has two rows (1308 to 1309 and 1309 to 1310). Zakaria
-   Mohieddin is "President of Egypt" in 1967: the source gives 9 to 11 June 1967. Tusun Pasha and Ibrahim Pasha
-   have the office "Beylerbey of Egypt" with no years. Necho I is "king" from 672 to 664 BCE; his description is
+   Mohieddin and Tusun Pasha have an office of rule in the source and did not rule: both are on the list of exclusions. Necho I is "king" from 672 to 664 BCE; his description is
    "Ancient Egyptian ruler of the city of Sais". Ali Bey al-Kabir and Murad Bey are "Beylerbey of Egypt" in the
    source, and Köprülü Hafız Ahmed Pasha has the same years as Ali Bey. Bardiya is "pharaoh" in 522 BCE, and
    Persian kings are "pharaoh" with no date. Queens have the statement "pharaoh" (Khentkaus I, Nitocris,
@@ -351,16 +379,13 @@ here.
 ## 8. What is not done
 
 - "Active" for people. A person is listed by birth and by death only (D89).
-- The relation `successor_of` is written for the statements of rule (D155) and is still not read for the order of the
-  rulers page (D94).
+- The relation `successor_of` (D155) gives the ruler before and after on the page of a person (D161). The order of the
+  rulers page is still the order of the years (D94).
+
 - A co-regent ("mitregent") and a regent are not listed as rulers.
-- A ruler whose statement in the source has no date has no years: Hussein Kamel, Fuad I, Tusun Pasha, and about
-  400 pharaohs of the king lists. The museum writes no year that a record does not give.
-- A person that islam.museum keeps under a Wikidata id that the stored file does not hold gets no statement of
-  rule: Jaqmaq (the gap 1439 to 1452) and Abd Allah ibn Sa'd. The harvest has their labels and not their
-  entities.
-- The page of the rulers is one page of 185,122 bytes. With some hundred more rows it passes the limit and needs
-  a page for each group of chapters.
+- A ruler whose statement in the source has no date, and who has no row in the table `reigns`, has no years: about 360
+  pharaohs of the king lists. The museum writes no year that no source gives.
+- The rulers stand on one page near its limit. With some fifty more rows it needs a page for each group of chapters.
 - The rulers page has no pictures and no Arabic names.
 - A visitor with scripts cannot read the list at `/surprise/` or the months at `/time/today/`. The months are also
   at `/day/`.

@@ -33,15 +33,20 @@ export class Registry {
     // An id that a join took away is taken for good, and what the old record of it held belongs to its heir.
     const former = formerIdsOfFixes();
     for (const id of former.keys()) r.claim(id);
+    const heirs: [string, string[]][] = [];
     for (const rec of recs) {
       const own = skipSource?.(rec) ?? false;
       if (own && !opts.remember) continue;
       const heir = former.get(rec.id);
-      if (!own) r.claim(heir ?? rec.id, Registry.keysOf(rec));
+      // The heir can be a record of the calling tool ("monument/saqqara" of another tool leads to "place/saqqara"): then the
+      // tool gives that id again, and it must not find it taken.
+      if (heir !== undefined && !own) heirs.push([heir, Registry.keysOf(rec)]);
+      else if (!own) r.claim(rec.id, Registry.keysOf(rec));
       else if (heir === undefined) r.remember(rec);
       // A former id leads to this record: no other record may take it.
       for (const a of rec.aliases ?? []) { r.taken.add(a.toLowerCase()); r.aliasIds.add(a.toLowerCase()); }
     }
+    for (const [id, keys] of heirs) if (!r.reserved.has(id.toLowerCase())) r.claim(id, keys);
     return r;
   }
 

@@ -6,16 +6,26 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chapterForYear, dateFromWikidata, shortDate } from './chronology.ts';
 import { ROOT } from './paths.ts';
-import type { DateV } from './types.ts';
+import type { DateV, Rel, Src } from './types.ts';
 import { best, quals, val, type WdEntity, type WdTime } from './wd.ts';
 
-export type RuleOffice = { id: string; wikidata: string; label: string; of?: string[]; within?: string };
+export type RuleOffice = { id: string; wikidata: string; label: string; of?: string[]; within?: string; years?: [number, number] };
+/**
+ * The years of a rule from another source than Wikidata, which has the office of these people and no years: the reign
+ * on the label of an object of a museum, a table of a book. `office` is a record of an office, or a place or a state
+ * that was ruled. `says` are the words of the source, `loc` the number of the object or the page.
+ */
+export type ReignRow = { wikidata: string; label: string; office: string; from: number; to: number; circa?: true;
+  /** The years stand in the place of the years of Wikidata: those of the kings before and after come from this source. */
+  instead?: true;
+  src: string; loc: string; says: string };
 export type RuleFile = {
   offices: RuleOffice[];
   /** The states that a statement can name as its jurisdiction, for an office that names no country. */
   jurisdictions: { id: string; wikidata: string; label: string }[];
   /** The mark of an approximate date: a qualifier and the values of it that mean "about". */
   about_dates: { qualifier: string; values: { wikidata: string; label: string }[] };
+  reigns?: ReignRow[];
 };
 
 export function ruleFile(): RuleFile {
@@ -144,6 +154,26 @@ export function ruleReader(file: RuleFile = ruleFile()) {
   const byQ = new Map(file.offices.map((o) => [o.wikidata, o]));
   const jurisdiction = new Map(file.jurisdictions.map((j) => [j.wikidata, j.id]));
   const about = new Set(file.about_dates.values.map((v) => v.wikidata));
+  const reigns = new Map<string, ReignRow[]>();
+  for (const x of file.reigns ?? []) { const l = reigns.get(x.wikidata); if (l) l.push(x); else reigns.set(x.wikidata, [x]); }
+  /**
+   * Writes the years of a rule from the table into the relations of a record. A relation to the same office with no
+   * date goes: the row says the same and says when. A relation with years stays, and then the row is an error.
+   */
+  const addReigns = (q: string, rel: Rel[], src: Src[], at: string): number => {
+    const rows = reigns.get(q) ?? [];
+    for (const x of rows) {
+      const pred = x.office.startsWith('topic/') ? 'held_office' : 'ruler_of';
+      const same = rel.filter((r) => r[0] === pred && r[1] === x.office && !rows.some((y) => r[2]?.from === y.from && y.office === x.office));
+      if (!x.instead && same.some((r) => r[2]?.from !== undefined || r[2]?.to !== undefined)) throw new Error(`schema/rulers.json (reigns): the source gives years for ${x.office} of ${q} "${x.label}" now; take the row out`);
+      if (x.instead && !same.some((r) => r[2]?.from !== undefined)) throw new Error(`schema/rulers.json (reigns): the source gives no years for ${x.office} of ${q} "${x.label}"; "instead" is not needed`);
+      for (const r of same) rel.splice(rel.indexOf(r), 1);
+      const url = x.src === 'source/met-open-access' ? `https://www.metmuseum.org/art/collection/search/${x.loc}` : undefined;
+      const s = src.push({ id: x.src, loc: x.loc, ...(url ? { url } : {}), at }) - 1;
+      rel.push([pred, x.office, { s, from: x.from, to: x.to, ...(x.circa ? { circa: true } : {}) }]);
+    }
+    return rows.length;
+  };
   const isRule = (s: OfficeStatement): boolean => {
     const o = byQ.get(s.office);
     if (!o) return false;
@@ -151,7 +181,7 @@ export function ruleReader(file: RuleFile = ruleFile()) {
     const j = s.of ? jurisdiction.get(s.of) : undefined;
     return j !== undefined && o.of.includes(j);
   };
-  return { byQ, offices: new Set(file.offices.map((o) => o.id)), jurisdiction, about, isRule };
+  return { byQ, offices: new Set(file.offices.map((o) => o.id)), jurisdiction, about, isRule, reigns, addReigns };
 }
 
 /**

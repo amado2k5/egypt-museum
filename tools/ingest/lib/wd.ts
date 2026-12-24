@@ -114,7 +114,9 @@ const TYPE_ORDER: string[] = TYPES.map.map((r: string[]) => r[0]);
 const SKIP = new Set<string>(TYPES.skip.map((r: string[]) => r[0]));
 // Single entities with a class and a kind of their own: an entity with no type, or with a type that cannot be
 // mapped as a whole (`named` in the same file).
-const NAMED = new Map<string, { cls: string; kind: string }>((TYPES.named ?? []).map((r: string[]) => [r[0], { cls: r[2], kind: r[3] }]));
+// So does an entity that schema/label-records.json lists by hand, once it is fetched in full (schema/wikidata-more.json).
+const LISTED = JSON.parse(readFileSync(join(ROOT, 'schema', 'label-records.json'), 'utf8')).records as string[][];
+const NAMED = new Map<string, { cls: string; kind: string }>([...LISTED, ...(TYPES.named ?? []) as string[][]].map((r) => [r[0]!, { cls: r[2]!, kind: r[3]! }]));
 
 /** Settlement kinds: the places that people live in. */
 export const SETTLEMENT_KINDS = new Set(['governorate', 'district', 'city', 'town', 'village', 'quarter', 'hamlet',

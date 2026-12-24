@@ -174,7 +174,7 @@ Here the Arab army founded the town of Fustat in 641, beside the old Roman fort 
 
 ## The Nilometer of Roda
 
-:: place place/nilometer-in-rhoda-island
+:: place monument/nilometer-of-rawda
 :: see monument/nilometer-of-rawda, place/roda-island, person/al-mutawakkil
 
 On the island of Roda a pit lined with stone holds a marble column that measured the Nile flood. {cite:yeomans-islamic-cairo-2006 p.38 "Nilometer|Rawdah"} {cite:yeomans-islamic-cairo-2006 p.39 "pit|marble|column"} The caliph al-Mutawakkil ordered it, and Ahmad ibn Muhammad al-Hasib built it in 861 or 862. {cite:yeomans-islamic-cairo-2006 p.38} {cite:khitat-maqrizi v.4 p.279} Look for the marks on the column: the sixteenth mark showed the best flood. {cite:yeomans-islamic-cairo-2006 p.39 "sixteenth"}

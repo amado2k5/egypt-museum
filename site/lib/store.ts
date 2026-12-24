@@ -9,6 +9,7 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictures.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
+import { rulerRules, succession } from './succession.ts';
 import type { TextPage } from './texts.ts';
 
 /** A record with the values the build adds. */
@@ -240,7 +241,7 @@ export function timeLine(r: R): string | undefined {
 /**
  * Neighbours in time: in the line of the record, the nearest year before its own and the nearest year after it. Of
  * the records of one year the best known stands for the year. Two records of the same year are no earlier and no
- * later than each other. Rulers follow their succession, which the caller lays over this.
+ * later than each other. Rulers follow their succession, which `derive` lays over this (succession.ts).
  */
 export function timeNeighbours(store: Pick<Store, 'byClass'>): void {
   const lines = new Map<string, R[]>();
@@ -337,6 +338,14 @@ function derive(store: Store): void {
       (r.nb ??= {}).e = before;
       (byId.get(before)!.nb ??= {}).l = r.id;
     }
+  }
+  // The rulers follow each other in the order of their rule (succession.ts): no other line in time says more of them.
+  const rules = rulerRules(ROOT, store.chapters);
+  const isHouse = (id: string) => rules.houses.includes(id) || typeof byId.get(id)?.x?.dynasty === 'number';
+  for (const [id, nb] of succession(store.byClass.get('person') ?? [], rules, isHouse)) {
+    const r = byId.get(id)!;
+    const river = r.nb ?? {};
+    r.nb = { ...river, e: nb.e, l: nb.l };
   }
   // The position on the River. A place carries it; a monument in a reach of the River takes it from its point.
   const river = loadRiver();

@@ -500,6 +500,14 @@ function build(k: Kept, id: string): Rec {
       if (r[2]?.circa) bump('rule: held_office to an office of rule, marked as approximate');
     }
   }
+  // The years of a rule from a museum or a book, where Wikidata has none (schema/rulers.json, reigns).
+  if (k.cls === 'person' && RULE.reigns.has(e.q)) {
+    const row = RULE.reigns.get(e.q)![0]!;
+    if (row.label !== label) throw new Error(`schema/rulers.json (reigns) expects the label "${row.label}" for ${e.q}; the record has "${label}"`);
+    for (const x of RULE.reigns.get(e.q)!) if (!registry.has(x.office)) throw new Error(`schema/rulers.json (reigns): ${e.q} names ${x.office}, and there is no such record`);
+    for (let i = RULE.addReigns(e.q, rel, src, HARVESTED); i > 0; i--) bump('rule: the years from a museum or a book (schema/rulers.json, reigns)');
+    reignsUsed.add(e.q);
+  }
   // A relation from a page of a book (schema/record-fixes.json).
   for (const row of FIXES.rels.filter((r) => r.wikidata === e.q)) {
     useFix('rels', e.q, row.label, e);
@@ -551,7 +559,7 @@ function build(k: Kept, id: string): Rec {
   }
   if (!chapter && k.cls === 'person') {
     const held = officeStatements(e, RULE.about);
-    const inOffice = chapterInOffice(held.filter(RULE.isRule)) ?? chapterInOffice(held);
+    const inOffice = chapterInOffice([...(RULE.reigns.get(e.q) ?? []), ...held.filter(RULE.isRule)]) ?? chapterInOffice(held);
     const life = end ? chapterForDate(end, end.y - 10) : start ? chapterForDate(start, start.y + 30) : chapterForDate(floruit?.[0]);
     const n = dynastyOf(e);
     if (n) { chapter = chapterOfHouse(n, inOffice ?? life?.id); by = 'dynasty'; }
@@ -628,6 +636,7 @@ function build(k: Kept, id: string): Rec {
 }
 
 const byClass = new Map<string, Rec[]>([['holder', smallHolders]]);
+const reignsUsed = new Set<string>();
 for (const k of kept) {
   if (!mine.has(k.e.q)) continue;
   const rec = build(k, idOf.get(k.e.q)!);
@@ -638,6 +647,7 @@ for (const k of kept) {
 for (const [what, rows] of [['labels', FIXES.labels], ['descs', FIXES.descs], ['pleiadesOf', FIXES.pleiadesOf], ['dates', FIXES.dates.map((d) => [d.wikidata])], ['rels', FIXES.rels.map((d) => [d.wikidata])]] as [string, string[][]][]) {
   for (const row of rows) if (!fixed.has(`${what} ${row[0]}`)) throw new Error(`schema/record-fixes.json (${what}) names ${row[0]}, and this tool makes no record of it`);
 }
+for (const q of RULE.reigns.keys()) if (mine.has(q) && !reignsUsed.has(q)) throw new Error(`schema/rulers.json (reigns) names ${q}, and the tool did not use the row`);
 // Edges may point to a record that the last test removed. Drop those edges.
 const alive = new Set<string>();
 for (const recs of byClass.values()) for (const r of recs) alive.add(r.id);

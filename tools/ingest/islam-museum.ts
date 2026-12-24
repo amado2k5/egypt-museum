@@ -184,7 +184,7 @@ for (const e of wdEntities()) {
   const held = officeStatements(e, RULE.about);
   const rule = held.filter(RULE.isRule);
   if (personOfQ.has(e.q) && !notSame.has(e.q)) {
-    const chapter = chapterInOffice(rule) ?? chapterInOffice(held);
+    const chapter = chapterInOffice([...(RULE.reigns.get(e.q) ?? []), ...rule]) ?? chapterInOffice(held);
     if (chapter) officeChapter.set(e.q, chapter);
   }
   if (!rule.length) continue;
@@ -386,6 +386,9 @@ for (const r of chosen) {
       if (st.replaces) after(st.replaces, st.office, wikidataId);
     }
     for (const x of cameAfter.get(wikidataId) ?? []) after(x.before, x.office, x.before);
+    // The years of a rule from a museum or a book, where Wikidata has none (schema/rulers.json, reigns).
+    for (const x of RULE.reigns.get(wikidataId) ?? []) fromWikidata.add(`${x.office.startsWith('topic/') ? 'held_office' : 'ruler_of'} ${id} ${x.office}`);
+    for (let i = RULE.addReigns(wikidataId, rel, src, '2026-12'); i > 0; i--) bump('rule: the years from a museum or a book (schema/rulers.json, reigns)');
   }
   // The chapter: of a person by the years in office that the stored Wikidata gives, and else by the dates of life; of
   // a state by its name; of another record by its date. A record with no date of its own takes the chapter of
