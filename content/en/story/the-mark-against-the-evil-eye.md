@@ -42,7 +42,7 @@ In Cairo Edward Lane saw men, women and children with a *higab*, a written charm
 
 :: picture media/commons-85448819
 
-There was a polite way to admire. You did not say "How pretty!" about the child or the horse of another. You spoke of the will of God, or you asked a blessing on the Prophet. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.382 "How pretty"} Rich mothers took their dearest children out unwashed and in poor clothes, so that nobody would envy them. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.113 "un- washed|coveted"} Even in the 1920s a baby boy in a village might wear the dress of a girl for two years. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.89 "dressed as a girl"} The child who looked the poorest could be the one most loved.
+There was a polite way to admire. You did not say "How pretty!" about the child or the horse of another. You spoke of the will of God, or you asked a blessing on the Prophet. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.382 "How pretty"} Rich mothers took their dearest children out unwashed and in poor clothes, so that nobody would envy them. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.113 "purposely left them|coveted"} Even in the 1920s a baby boy in a village might wear the dress of a girl for two years. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.89 "dressed as a girl"} The child who looked the poorest could be the one most loved.
 
 ## The man with the coloured salt
 

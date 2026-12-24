@@ -3,6 +3,9 @@
  "former": {
   "group/amazigh": "group/berbers",
   "group/amazighi": "group/berbers",
+  "source/akhbar-tiwal": "source/akhbar-tiwal-amir",
+  "source/tarikh-khalifa": "source/tarikh-khalifa-umari-1985",
+  "source/tarikh-khulafa": "source/tarikh-khulafa-minhaj-1434",
   "state/chalcolithic": "period/before-writing",
   "state/mesolithic": "period/before-writing"
  },

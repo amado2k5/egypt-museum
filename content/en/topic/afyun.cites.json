@@ -3,7 +3,7 @@
 {"s":"source/islam-museum","loc":"concept/afyun","hash":"0907f2623d2890b2","status":"unverifiable-by-index"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.132","hash":"f0e88fcad2847da5","status":"verified","missing":["Afyun","Arabic"],"hint":["الأفيون عصارة الخشخاش"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n131"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.132","hash":"f36eb33a41451cc0","status":"verified","hint":["ولا يجهل منافعه إلا جاهل"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n131"},
-{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.53","hash":"68bb83b513f321cd","status":"verified","missing":["England"],"hint":["habitual drunken","opium-eater"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n52"},
-{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.53","hash":"f0e88fcad2847da5","status":"verified","terms":["Afyun","Arabic"],"hint":["afiyoo"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n52"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.53","hash":"68bb83b513f321cd","status":"verified","missing":["England"],"hint":["who indulge in","opium-eater"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n52"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.53","hash":"f0e88fcad2847da5","status":"verified","terms":["Arabic"],"missing":["Afyun"],"hint":["afiyoo"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n52"},
 {"s":"source/mujam-al-buldan-yaqut","loc":"p.255","hash":"95349b06f69d6e44","status":"verified","missing":["Yaqut","Asyut"],"hint":["أسيوط","الأفيون"],"offset":0}
 ]}
