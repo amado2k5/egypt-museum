@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.123","hash":"6d2cda9708a617e3","status":"verified","hint":["says anything whatsoever"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n122"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.123","hash":"af02e006e0f96209","status":"verified","terms":["Sneferu","Khufu","Khafra"],"hint":["great in the favor","honored under Khafre"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n122"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"v.1 p.201","hash":"8f570bb7355c01b6","status":"verified","terms":["Sneferu","Khafra"],"hint":["limits the period between"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n200"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"v.1 p.201","hash":"c6634b7926b35d05","status":"verified","terms":["Leiden"],"hint":["rather melancholy lady"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n200"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"v.1 p.201","hash":"e1ccb3156b0287ee","status":"verified","terms":["Sneferu","Khafra"],"missing":["Khufu"],"hint":["she married King Kheuf"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n200"},
+{"s":"source/wikidata","loc":"Q464954","hash":"e68d0a9270c71a2f","status":"unverifiable-by-index"}
+]}
