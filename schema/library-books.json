@@ -36,7 +36,23 @@
   ],
   "not_searched": [
     ["work/milestones", "The title of a modern book; the pages found speak of milestones of other things."],
-    ["work/the-book-of-the-law", "A book of 1909; the pages found speak of books of law."]
+    ["work/the-book-of-the-law", "A book of 1909; the pages found speak of books of law."],
+    ["deity/hauron", "Its Arabic name is that of the Hawran in Syria too."],
+    ["monument/shallalat-gardens", "The books mean the cataracts of the Nile: al-Shallalat."],
+    ["person/ahmed-mohammed-al-maqqari", "The one page has a word that is written like al-Maqqari."],
+    ["person/al-mutawakkil-iii", "The one page is about another Abbasid."],
+    ["person/al-yaqubi", "The one page is about the Jacobites."],
+    ["person/conon-of-samos", "The one page is about Conon the Athenian."],
+    ["person/djehuty", "The pages are about Thutmose III."],
+    ["person/horus-crocodile", "The Arabic name is the word for a crocodile."],
+    ["person/mentuhotep", "The pages are about the kings of this name and not about the queen."],
+    ["person/sobekemsaf-q1299449", "The page is about the king of this name and not about the queen."],
+    ["person/yaqub", "Most of the pages are about other people called Yaqub."],
+    ["person/zeno", "The Arabic name is on the page a kind of olive."],
+    ["topic/al-tughyan", "The page has the word and nothing on the subject."],
+    ["topic/duqqa", "The word means \"exactness\" on the pages."],
+    ["topic/mashq-script", "The one page has another word (mashaqqa, \"hardship\")."],
+    ["topic/naqada-culture", "The page is about the town of Naqada."]
   ],
   "years": [
     {"scan": "great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1", "stored": 1830, "year": 1930, "says": "The preface is signed \"T. E. P. Liverpool, 1930.\" (scan p. 7)"}

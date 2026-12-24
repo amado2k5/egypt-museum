@@ -3,7 +3,8 @@
 Written 23 December 2026. It describes the tools that connect the museum to its books: the source records of the
 books, the citation checker, the search helper, the check that runs in CI, and the data for the section "In the
 library" of a record page. The rules come from `04-architecture.md`, section 4f. Every number and every output
-in this document came from a command that was run on the day of writing. Section 10, of 24 December 2026, adds the
+in this document came from a command. The counts of the index, of the source records and of the readings are those of
+24 December 2026, after the last build; where an older number stands, its day is named. Section 10 describes the
 documents on modern Egypt: reports, diplomatic papers, resolutions, laws and debates.
 
 | Part | Tool | Runs | Writes |
@@ -18,21 +19,20 @@ The Python tools use only the standard library. Run them with `uv run python <to
 
 ## 1. The index
 
-The full text of the books is in one SQLite file, `/Volumes/LaCie/egypt-museum-raw/index/books.sqlite` (5.9 GB),
+The full text of the books is in one SQLite file, `/Volumes/LaCie/egypt-museum-raw/index/books.sqlite` (6.1 GB),
 built by `scripts/build_index.py`. Set `EGYPT_INDEX` to use another file, or `EGYPT_RAW` to move the whole
 harvest folder. Every tool opens the file read-only.
 
-- `books(book_id, category, title, author, ocr_engine)`: 1,096 books in 55 categories. Five categories are the
-  library of this museum: `egyptology`, `tareekh`, `geography`, `travel`, `extra-architecture` (512 books). The
-  other categories are the library of islam.museum. A sixth category of this museum, `egypt-modern`, came on
-  24 December 2026 (section 10).
-- `volumes(vol_id, book_id, folder, source_pdf, pages, stamp)`: 1,989 volumes. `folder` is the stable name of a
+- `books(book_id, category, title, author, ocr_engine)`: 1,294 books in 61 categories. Six categories are the
+  library of this museum: `egyptology`, `tareekh`, `geography`, `travel`, `extra-architecture` and `egypt-modern`
+  (section 10), together 710 books. The other categories are the library of islam.museum.
+- `volumes(vol_id, book_id, folder, source_pdf, pages, stamp)`: 2,176 volumes. `folder` is the stable name of a
   volume. `vol_id` is not stable: the builder gives a new one when it reads a volume again.
-- `pages(rowid, vol_id, page, text)`: 1,184,330 pages. `pages_fts` is the FTS5 table over `text`
+- `pages(rowid, vol_id, page, text)`: 1,211,508 pages. `pages_fts` is the FTS5 table over `text`
   (`unicode61 remove_diacritics 2`: lower case, no Latin diacritics).
 
-These counts are from 23 December 2026. On 24 December 2026 at 11:12 UTC the index had 1,280 books in 61
-categories, 2,173 volumes and 1,217,494 pages; 676 of the books are in the six categories of this museum.
+These counts are from 24 December 2026, 18:46 UTC. Before the readings of 24 December the index had 1,096 books, 1,989 volumes and
+1,184,330 pages.
 
 ### What `page` means
 
@@ -76,15 +76,16 @@ Two limits:
 
 ### The index is behind the OCR
 
-The index file is from 23 December 2026, 15:30. In the evening of that day the microSD harvest held OCR output
-for 1,200 Egyptology items, and the index held 319 of them. The tools here read the index as it is; when the
-index grows, run section 2 and section 7 again. To build the index again (this writes to the LaCie; it was not
-done for this document):
+Two groups of readings are not in the index:
 
-```
-EGYPT_RAW=/Volumes/LaCie/egypt-museum-raw uv run --with pyyaml python scripts/build_index.py \
-  /Volumes/exmicroSD/islam-museum-harvest/books /Volumes/LaCie/egypt-museum-raw/index/harvest-register-snapshot.yaml
-```
+- **The other harvest disk.** `/Volumes/exmicroSD/islam-museum-harvest/books/egyptology/` held readings of 2,107
+  Egyptology items on 24 December 2026, and 1,782 of them were not in the index. Other workers were still adding to
+  them, so they were left for a build of their own.
+- **The books of the harvest lists on the LaCie.** 381 of the 428 folders with a PDF have no text in the index
+  (section 8 says which books came first).
+
+When the index grows, run section 2 and section 7 again. Section 8 has the commands of a build. A build never reads a
+folder in which an OCR worker writes.
 
 ## 2. Source records for the books
 
@@ -124,7 +125,7 @@ uploader's e-mail address is never copied. The second step has no access to the 
   the statement.
 - **Id.** `source/<slug>` from the id registry. A book of the islam.museum harvest keeps its harvest name. Any
   other book: family name, main title (nine words at most), year. The registry keeps a minted id for ever.
-- **islam.museum already has the book.** Then no second record is made. The id of islam.museum's record is used
+- **islam.museum already has the book.** Then a new book gets no second record. The id of islam.museum's record is used
   when the match is one to one: the same Internet Archive item, or the register names the record, or the same
   title, author and year. That record is not ours to edit, so its volumes are in
   `derived/library/im-sources.jsonl`. A match that is not one to one is listed in `x.im` only.
@@ -162,34 +163,40 @@ uploader's e-mail address is never copied. The second step has no access to the 
   `source/islam-museum` when the title comes from its register. A record never names itself.
 - A label in Arabic script only carries the flag `needs-english-name`.
 
-### Numbers of the run of 23 December 2026
+### Numbers of the run of 24 December 2026
 
 | | |
 |---|---|
-| Scans read | 1,207 (764 volumes in the index; 423 list items outside the index) |
-| Books | 721 |
-| Records written | 700 |
-| Books that use a record of islam.museum | 9 |
+| Scans read | 1,216, and 152 documents on modern Egypt |
+| Books | 725 |
+| Records written | 854: 702 books and 152 documents |
+| Books that use a record of islam.museum | 11 |
 | Books with no usable title (no record) | 12 |
-| Volumes that can be cited | 1,138, and 53 other scans of the same volumes |
-| Books with text in the index | 393 of 709 |
+| Volumes that can be cited | 1,298, and 53 other scans of the same volumes |
+| Books and documents with text in the index | 586 of 864 |
 
-| Category | Books | pd | egypt-pd | official | read-only | nc | unknown |
-|---|---|---|---|---|---|---|---|
-| egyptology (index) | 296 | 292 | 1 | | | 3 | |
-| harvest lists (items outside the five categories) | 306 | 176 | 98 | 1 | 24 | 7 | |
-| tareekh | 46 | | | | | | 46 |
-| extra-architecture | 37 | | | | | | 37 |
-| geography | 20 | | | | | | 20 |
-| travel | 4 | | | | | | 4 |
-| **all** | **709** | **468** | **99** | **1** | **24** | **10** | **107** |
+| Category | All | pd | egypt-pd | official | read-only | nc | cc0, cc-by, ogl | unknown |
+|---|---|---|---|---|---|---|---|---|
+| egyptology (index) | 338 | 331 | 2 | | | 5 | | |
+| harvest lists (items outside the index) | 268 | 138 | 97 | 1 | 24 | 8 | | |
+| egypt-modern (section 10) | 152 | 84 | | 15 | 3 | | 32 | 18 |
+| tareekh | 46 | | | | | | | 46 |
+| extra-architecture | 36 | | | | | | | 36 |
+| geography | 20 | | | | | | | 20 |
+| travel | 4 | | | | | | | 4 |
+| **all** | **864** | **553** | **99** | **16** | **27** | **13** | **32** | **124** |
 
-By kind: 591 books, 66 journals, 52 maps (all 709; nine of them use the record of islam.museum). The 107 books of the islam.museum harvest
+By kind: 596 books, 143 documents, 66 journals, 52 maps, 6 theses and an article. The 106 books of the islam.museum harvest
 have no licence statement in the harvested material, so their class is `unknown`: they can be cited, and they
 are not shown in "In the library". The 12 books without a usable title are four of `geography`
 (`hadir-arslan-stoddard`, `hamdani-sifat-1884`, `masalik-al-absar-umari-1924`,
 `mujam-al-buldan-sader-shamela23735`) and eight of `tareekh` (seven `…-openiti` texts and `wafi-wafayat`): the
 index holds only their book id as a title, and the register has no entry for them.
+
+**When islam.museum gets a book that this museum has already.** A new book takes the record of islam.museum. A book that has a
+record here keeps it, because texts cite it: the other record is then named in `x.im`. On 24 December 2026 twelve books have
+both, among them al-Sakhawi, *al-Daw al-lami*; al-Suyuti, *Tarikh al-khulafa*; al-Maqqari, *Nafh al-tib*; and al-Bakri. To
+join such a pair, change the markers of the texts first.
 
 ## 3. Citation markers
 
@@ -402,25 +409,29 @@ failures.md:1  terms-missing  {cite:petrie-history-of-egypt-during-the-17th-and-
 failures.md:3  page-missing  {cite:petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899 p.2100}  the book has 438 pages in the index; there is no page 2100
 ```
 
-### 6.3 *Manners and Customs*: Wilkinson with a hint, Lane not in the index
+### 6.3 *Manners and Customs*: Wilkinson with a hint, and Lane
 
-Lane's *Manners and Customs of the Modern Egyptians* is in the harvest list (items `b29287145_0001` and
-`b29287145_0002`), but it has no OCR, so it is not in the index. Wilkinson's *Manners and Customs of the Ancient
-Egyptians* (1878, three volumes) is.
+Two books have nearly the same title: Lane's *Manners and Customs of the Modern Egyptians* (1836, two volumes) and
+Wilkinson's *Manners and Customs of the Ancient Egyptians* (1878, three volumes). Both are in the index.
 
 > Wilkinson divides the boat-builders into two classes: one a part of the carpenters, the other of the
 > basket-makers. `{cite:wilkinson-manners-and-customs-of-the-ancient-egyptians-1878 v.2 p.227 "boat-builders|carpenters|basket-makers"}`
 >
-> Lane's book on the modern Egyptians is in the harvest list, but its text is not in the index yet.
-> `{cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.75}`
+> Lane says that Cairo had above a thousand coffee-shops.
+> `{cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.50 "above a thousand|beverage sold"}`
 
 ```
-worked.md:7  verified  {cite:wilkinson-manners-and-customs-of-the-ancient-egyptians-1878 v.2 p.227 "boat-builders|carpenters|basket-makers"}  the hint is on page 227
+worked.md:2  verified  {cite:wilkinson-manners-and-customs-of-the-ancient-egyptians-1878 v.2 p.227 "boat-builders|carpenters|basket-makers"}  the hint is on page 227
     hint: boat-builders, carpenters, basket-makers
     leaf: https://archive.org/details/mannerscustomsof02wilk/page/n226
-worked.md:9  unverifiable-by-index  {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.75}  the full text of this source is not in the index
-    leaf: https://archive.org/details/b29287145_0001/page/n74
+worked.md:5  verified  {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.50 "above a thousand|beverage sold"}  the hint is on page 50; 1 of 1 terms of the sentence
+    terms: Cairo
+    hint: above a thousand, beverage sold
+    leaf: https://archive.org/details/b29287145_0002/page/n49
 ```
+
+A hint must stand on the page as the index writes it. Take words from the middle of a line: a word that is cut at the end
+of a line (`coffee-` / `shop`) or that stands beside a note mark can be written in another way when a better reading comes.
 
 The sentence about Wilkinson has no name and no number other than the author. Without the hint, and without
 the volume, the checker says:
@@ -503,7 +514,7 @@ source record: the item of volume `v` in `x.vols`, then `/page/n<p-1>`.
 - **An object needs a name of its own.** "Funerary Cone" and "String of beads" are on many pages and say nothing about
   one object. An object is searched only when Wikipedia has an article on it (`ext.enwiki` or `ext.arwiki`).
 - **Films, series and songs are not searched.** Their titles are common words ("Destiny", "The Land"), and the library
-  has no books on them. Two more records are named in `schema/library-books.json`, `not_searched`.
+  has no books on them. 18 more records are named with the reason in `schema/library-books.json`, `not_searched`.
 - **Exact phrase.** The name is one FTS5 phrase: the words of the name side by side, without regard to case and
   Latin diacritics. An Arabic name can only match Arabic text.
 - **A name must point to one record.** Fourteen places are called al-Rawda, and a page that says "al-Rawda" means none of
@@ -521,12 +532,16 @@ source record: the item of volume `v` in `x.vols`, then `/page/n<p-1>`.
   or by the name of the town it stands in ("Hurghada" for the airport).
 - **A village with a short name needs its district.** "Tatay", "Shabas", "Abu Talib" and "Salah el-Din" are also words, people and
   tribes. The name of one word of a village, quarter or district without `imp` 1 counts only near its district or governorate.
-  An Arabic name of one word is used for the best-known places only: nearly each of them is a word of the language too.
+- **An Arabic name of one word** is used only for a record with `imp` 1, and only without the article: nearly each of them is a word
+  of the language too (function `a_word`). A person's Arabic name of two words counts for a son ("Ibn Battuta"), a ruler
+  ("al-Mustansir bi-llah") or a person with `imp` 1 and no title. "Mosque of the River" in Arabic is no name of one mosque.
+- **An event is not its place.** "Kafr el-Dawwar" does not count for the battle there. An airport is looked for only by a name with
+  the word "airport".
 - **Too short.** A name of one word with fewer than 5 letters is not used.
 - **Too common.** A name on more than 3,000 pages of the open books is not used.
-- **Which books.** Only books with the licence class `pd` or `egypt-pd` and with text in the index: 288 books
-  (346 volumes, 98,575 pages) on the day of the run. The next run will also take the `pd` documents of section 10.
-  They have no Internet Archive item, so their link is the `page` address of the record, without `/page/n<p-1>`.
+- **Which books.** Only books with the licence class `pd` or `egypt-pd` and with text in the index: 395 books
+  on the day of the run, the `pd` documents of section 10 among them. A document has no Internet Archive item, so its
+  link is the `page` address of the record, without `/page/n<p-1>`.
 - **A book cannot name what is younger than itself.** A record that begins after the text was written gets no hit from
   it; a person counts from the age of 15. The age of a text is the year of its print, or the year in which the last of
   its authors died when that is earlier (`written_by`). Where the record of a book gives only the year of a later
@@ -566,28 +581,56 @@ its record. The section says that a machine made the list, and that most of the 
 
 ### Coverage and speed
 
-The run of 24 December 2026, with 385 open books in the index. "Before" is the number of lists before the rule that a name must
-point to one record:
+The run of 24 December 2026 after the index build, with 395 open books in the index. It was made with `--add` (see below):
 
-| Class | Records in scope | Lists before | Lists now | No usable name |
-|---|---|---|---|---|
-| deity | 126 | 68 | 67 | 34 |
-| event | 706 | 108 | 80 | 0 |
-| group | 130 | 60 | 58 | 2 |
-| holder | 39 | 11 | 10 | 0 |
-| monument | 2,274 | 372 | 294 | 268 |
-| object | 32 | 16 | 15 | 0 |
-| period | 30 | 19 | 19 | 0 |
-| person | 3,441 | 792 | 723 | 30 |
-| place | 5,599 | 1,501 | 477 | 32 |
-| reach | 11 | 2 | 2 | 1 |
-| state | 140 | 89 | 89 | 0 |
-| topic | 223 | 126 | 125 | 0 |
-| work | 38 | 19 | 19 | 1 |
-| **all** | **12,789** | **3,183** | **1,978** | **368** |
+| Class | Records in scope | Lists before the build | Lists now |
+|---|---|---|---|
+| deity | 125 | 70 | 69 |
+| event | 613 | 81 | 81 |
+| group | 126 | 55 | 55 |
+| holder | 64 | 20 | 20 |
+| monument | 2,255 | 298 | 297 |
+| object | 32 | 15 | 15 |
+| period | 30 | 19 | 19 |
+| person | 3,511 | 768 | 798 |
+| place | 5,598 | 477 | 656 |
+| reach | 11 | 2 | 2 |
+| state | 119 | 78 | 78 |
+| topic | 191 | 105 | 101 |
+| work | 38 | 19 | 19 |
+| **all** | **12,713** | **2,007** | **2,210** |
 
-1,205 lists went, 1,024 of them on places, and 182 others changed. "No usable name" means that every name of the record is too
-short or too common (most are tombs such as `KV17` and `TT98`).
+**Why `--add`.** The build brought the first large Arabic books that are open: Ali Mubarak and Ramzi. A run by the general rules
+made some 500 new lists, and too many were wrong. In a random sample of 60 new entries 8 were about something else; after a
+tightening of the rules 4 of 60 (one of them doubtful); with names of two words or more 5 of 60. Tusun Pasha, a son of Muhammad Ali, stood
+on a page about a son of Said, the village al-Shaykh Abd Allah on a street of Cairo, and the village Salah El-Din on a page about the sultan.
+A wrong list is worse than no list. So `--add` keeps
+every list that was there and gives a new one only to a place or a person that had none, and only from a sure name (function `sure`):
+
+- The name has two words or more, without the article.
+- An Arabic name of a village or a town has its district or its governorate within 40 words. "Al-Buhayra" does not count, because it is
+  "the lake". A name that begins like a man's name (Abu, Bani, al-Shaykh) or ends in "al-Din" is not used.
+- An Arabic name of a person has three words, or begins with "ibn".
+
+That gave 219 lists (179 places, 40 people). In a fresh random sample of 60 of their 235 entries none was wrong. The entries were read on the
+machine text around the name, not on the picture of the page. A place gets no entry from a book that its history cites already.
+
+**How many of the older lists are wrong.** Before the build, random lists were read in the same way: in the last sample 5 of 60 places and
+5 of 50 monuments had a page about something else. The causes found there were repaired, and no new sample was drawn after that. On
+24 December 2026 the 22 older lists that rested only on an Arabic name of one word were read, up to four pages of each. 16 were wrong and are gone:
+"duqqa" is also "exactness", and the Arabic name of the emperor Zeno was a kind of olive on the page. They stand with the reason in
+`schema/library-books.json`, `not_searched`. A list of a machine keeps some errors, and the section says who made it.
+
+A run on a cold disk makes about 22 searches a second. Every search is kept in `$EGYPT_WORK/library/search-cache.jsonl`, so the run
+can stop and start again, and a second run takes a few seconds. The file is thrown away only when the index or the set of open books
+changes. `derived/library/matches-report.json` holds the rules, the size of the index and the coverage of the last run.
+
+```
+uv run python tools/ingest/library-matches.py --add                # keep the lists; add the sure ones
+uv run python tools/ingest/library-matches.py --explain deity/amun # the names and the hits of one record; writes nothing
+```
+
+Without `--add` the tool makes every list again by the general rules. Read a sample before such a run is committed.
 
 **How many are still wrong.** Random lists were read on the words of the page around the name. After the first form of the rule,
 20 of 60 place lists had a page about something else (a person, a word, a place in another country). The words that caused it
@@ -608,18 +651,12 @@ uv run python tools/ingest/library-matches.py --explain deity/amun # the names a
 
 ## 8. OCR of the books on the LaCie
 
-This is an investigation of 23 December 2026. No long OCR run was started, and nothing was written to the
-LaCie or to the index.
-
 ### What is there
 
-`/Volumes/LaCie/egypt-museum-raw/books-public-domain/archive-org/` holds one folder for each Internet Archive
-item of the harvest lists. At 22:50 it had 382 folders (the lists name 424 items; 42 were not downloaded yet),
-734 PDF files, 63.3 GB, 301,799 pages (counted with `pymupdf` in 601 s). The download was still running: one
-folder (`McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699`) had no PDF yet.
-
-Three pages of each PDF were read to see if it has a text layer (40 characters or more on a page, the rule of
-the OCR script):
+`/Volumes/LaCie/egypt-museum-raw/books-public-domain/archive-org/` holds one folder for each Internet Archive item of the
+harvest lists: 429 folders on 24 December 2026, 428 of them with a PDF. The text layers were counted on 23 December, when
+734 PDF files were there. Three pages of each PDF were read to see if it has a text layer (40 characters or more on a
+page, the rule of the OCR script):
 
 | Language (from the list) | PDFs with a text layer | Pages | PDFs without | Pages |
 |---|---|---|---|---|
@@ -632,57 +669,84 @@ the OCR script):
 16 of the PDFs with a text layer are files that the Internet Archive made itself (`…_text.pdf`, 7,171 pages);
 they stand beside the scan of the same book.
 
-**Already in the index.** One folder: `McGillLibrary-hssl_egypt25000_G8304A631930T3-reproduction-19922` (a map
-sheet). 22 more folders have OCR output on the microSD (`books/egyptology/<identifier>/`) that the index does
-not hold yet: `ASAE-26-1-1926`, `MIE_8`, `descriptiondeleg00mail`, `platesarchaeolog02egypuoft` and 18 volumes
-of the *Annales du Service* (`annalesduservice02egypuoft` … `annalesduservice22egypuoft`). No other folder is in
-the index under another identifier: no source record holds a LaCie scan and an indexed scan of the same book,
-and a comparison of the list labels with the 1,096 titles of the index found no second copy. The nearest case
-is another edition of a work: the four volumes of de Slane's English translation of Ibn Khallikan
-(`india.history.resource.41157`, `…41158`, `…53344`, `…53346`); the index has the Arabic text
-(`tareekh/wafayat-ayan`).
-
 ### The books for the history of towns and villages
 
-| Book | Folder | State | PDFs | Pages | Size | Text layer |
-|---|---|---|---|---|---|---|
-| Ramzi, *al-Qamus al-Jughrafi* (5 parts, 1994 reprint) | `RMZ1994AR-5` | in the list, **not downloaded** | | | | |
-| Ali Mubarak, *al-Khitat al-Tawfiqiyya*, vol. 4 (Bulaq 1305 AH) | `AAlexandrina-133789` | on the LaCie | 1 and its `_text.pdf` | 140 | 35 MB | scan: no; `_text.pdf`: not usable |
-| Ali Mubarak, *al-Khitat al-Tawfiqiyya al-jadida* | `AAlexandrina-418878` | on the LaCie | 1 and its `_text.pdf` | 568 | 49 MB | scan: no; `_text.pdf`: not usable |
-| Ali Mubarak, *al-Khitat al-Tawfiqiyya al-jadida* | `AAskZad-1239702` | on the LaCie | 1 | 570 | 85 MB | no |
-| Ali Mubarak, seven more items (`20221109_20221109_2123`, `AAlexandrina-058690`, `-091933`, `-164344`, `-187872`, `-187873`, `-187967`) | | in the list, **not downloaded** | | | | |
-| Ibn al-Ji'an, *al-Tuhfa al-Saniyya* (1898) | `KitabAlTohfaAlSaneyyaBeAsmaaAlBeladAlMesreya` | in the list, **not downloaded** | | | | |
-| Census of 1882 | `158627-1882` | in the list, **not downloaded** | | | | |
-| Census of 1897 | `AAlexandrina-199761` | in the list, **not downloaded** | | | | |
-| Census of 1907 | `teadad-sokan-al-qotr-al-misri` | in the list, **not downloaded** | | | | |
-| Census of 1917, vol. 2 (Cairo 1920-21) | `census-of-egypt-1917-vol2` | on the LaCie | 4 (the volume and 3 inserts) and a `_text.pdf` | 459 | 540 MB | scans: no; `vol2-merged_text.pdf` (454 pages): yes |
-| Amélineau, *La géographie de l'Égypte à l'époque copte* | | **not in the harvest lists** | | | | |
-| Maspero and Wiet, *Matériaux pour servir à la géographie de l'Égypte* | | **not in the harvest lists** | | | | |
-| Wiet, *Matériaux pour un Corpus inscriptionum arabicarum*, Égypte, t. 2 (MIFAO 52, 1930) | `MIFAO52_201706` | on the LaCie | 1 | 155 | 59 MB | yes |
-| Baedeker, *Egypt and the Sudan* (1914) | `egyptsdnhand00karl` | on the LaCie | 1 | 754 | 41 MB | yes |
-| Murray, *A Handbook for Travellers in Lower and Upper Egypt* (1880) | `ahandbookfortra00murrgoog` | on the LaCie | 1 | 338 | 17 MB | no |
-| Lyons, *The Cadastral Survey of Egypt 1892-1907* (1908) | `ldpd_10923847_000` | on the LaCie | 1 | 533 | 23 MB | yes |
-| Ibn Duqmaq, *al-Intisar* | `20250720_20250720_0029` | on the LaCie (`read-only`) | 1 and its `_text.pdf` | 280 | 64 MB | scan: no |
-| Ibn Duqmaq, *al-Intisar*, part 4 (Bulaq 1893) | `AlIntisarLeWasitatAkdAlAmsar04` | in the list, **not downloaded** | | | | |
-| al-Suyuti, *Husn al-muhadara* | `BBib-Alex-04871`; `hosn_mohadara` | on the LaCie (`read-only`) | 1 and its `_text.pdf`; 3 and their `_text.pdf` | 632; 1,280 | 38 MB; 61 MB | scans: no |
-| Amin Sami, *Taqwim al-Nil* and its supplement | `AAlexandrina-139609`, `-139610`, `-139611`, `-149842`, `-149887`, `-153209`, `-155585`, `20260726_20260726_1412`, `20241005_20241005_1030` | on the LaCie | 9 | 4,610 | 385 MB | no |
-| *Description de l'Égypte*, Panckoucke edition | 29 folders (`bub_gb_…`, `descriptiondelg02pancgoog`) | on the LaCie | 29 | 16,345 | 0.66 GB | 28 of 29 |
-| Le Mascrier, *Description de l'Égypte* (1735) | `descriptiondeleg00mail` | on the LaCie; OCR on the microSD | 1 | 632 | 37 MB | yes |
-| Survey of Egypt map sheets | 52 folders (`McGillLibrary-hssl_egypt25000_…`, `WCWdb_…`) | on the LaCie | 52 | 80 | 0.35 GB | 25 of 52 |
-| *Bulletin de la Société khédiviale de géographie* | 10 items (`BSKG-…`, `BSKGC-1.5`) | in the list, **not downloaded** | | | | |
+| Book | Folder | Pages of the scan | Text in the index | What the place pages take from it |
+|---|---|---|---|---|
+| Ramzi, *al-Qamus al-Jughrafi* (5 parts, 1994 reprint) | `RMZ1994AR-5` | 1,874 | yes | older names, provinces, districts, mother villages, the event behind a name, lost villages |
+| Ibn al-Ji'an, *al-Tuhfa al-Saniyya* (1898) | `KitabAlTohfaAlSaneyyaBeAsmaaAlBeladAlMesreya` | 305 | yes | land and tax of 883 AH |
+| Ali Mubarak, *al-Khitat al-Tawfiqiyya* (Bulaq 1305–1306 AH), parts 1–5 | `AAlexandrina-187967` | 730 | yes | |
+| the same, parts 5–8 | `AAlexandrina-164344` | 462 | yes | the page on the village, its province and district |
+| the same, parts 9–12 | `AAlexandrina-058690` | 474 | yes | the same |
+| the same, parts 13–15 | `AAlexandrina-187873` | 616 | yes | the same |
+| the same, parts 16–20 | `AAlexandrina-187872` | 630 | yes | the same |
+| the same, other copies | `AAlexandrina-418878`, `-091933`, `-133789`, `AAskZad-1239702`, `20221109_20221109_2123` | | no: they would give each hit twice | |
+| Census of 1897 | `AAlexandrina-199761` | 580 | yes | inhabitants |
+| Census of 1907 | `teadad-sokan-al-qotr-al-misri` | 767 | yes | inhabitants |
+| Census of 1882 | `158627-1882` | two pictures, no book | no | |
+| Census of 1917, vol. 2 | `census-of-egypt-1917-vol2` | 459 | no | nothing: the volume has no table of villages |
+| Baedeker, *Egypt and the Sudan* (1914) | `egyptsdnhand00karl` | 754 | yes | |
+| Murray, *A Handbook for Travellers in Lower and Upper Egypt* (1880) | `ahandbookfortra00murrgoog` | 338 | yes | |
+| Lyons, *The Cadastral Survey of Egypt 1892–1907* (1908) | `ldpd_10923847_000` | 533 | no | |
+| Wiet, *Corpus inscriptionum arabicarum*, Égypte, t. 2 (1930) | `MIFAO52_201706` | 155 | no | |
+| Ibn Duqmaq, *al-Intisar* | `20250720_20250720_0029`, `AlIntisarLeWasitatAkdAlAmsar04` | | no | |
+| al-Suyuti, *Husn al-muhadara* | `BBib-Alex-04871`, `hosn_mohadara` | | no | |
+| Amin Sami, *Taqwim al-Nil* | nine folders | 4,610 | no | |
+| *Description de l'Égypte*, Panckoucke edition | 29 folders | 16,345 | no | |
 
-So the three books that matter most for villages (Ramzi, the *Tuhfa*, and most of Ali Mubarak) and three of
-the four censuses are not on the disk yet, and two titles are not in the lists. What can be read today, in the
-order of its value for towns and villages:
+How the facts come from these books to the pages of the villages is in `08-places.md`, section 15. The tools there read
+the scans several times at different sizes and compare the readings. The index holds one reading of each book, for the
+search.
 
-1. Ali Mubarak: `AAlexandrina-418878` (568 pages), `AAskZad-1239702` (570), `AAlexandrina-133789` (140). All
-   need Vision.
-2. The census of 1917, vol. 2: `vol2-merged_text.pdf` (454 pages) has a text layer that can be read (two pages
-   were looked at: a French index and an English table); no OCR is needed.
-3. Baedeker 1914 (754 pages, text layer) and Murray 1880 (338 pages, Vision with English).
-4. Lyons, *Cadastral Survey* (533 pages, text layer).
-5. The *Description de l'Égypte* (16,345 pages; 28 of 29 volumes have a text layer).
-6. Amin Sami, *Taqwim al-Nil* (4,610 pages, Vision), Ibn Duqmaq and al-Suyuti (licence class `read-only`).
+**What to know when you search them.** The five scans of Ali Mubarak are parts of one work and have a record each. The last
+pages of part 8 are missing in the scan. Letters with dots are the weak point of the machine: search a village by two
+spellings (`البتانون`, `البتابون`). In the two censuses a row of the table is one line, with ` | ` between the cells; the
+index has one reading of the numbers, and the museum prints a number only when the printed sums prove it. Take a number from
+the picture of the page.
+
+### Two readings of an English book: which one the index holds
+
+Many of the English scans have a text layer from the Internet Archive or from Google. For 20 volumes that layer was compared
+with a reading of every page by Apple Vision. Vision breaks fewer names ("Eameses" for "Rameses"), but it can lose a
+whole line, and in small print it writes wrong numbers that look right. Four questions decide:
+
+1. Has Vision 97 % of the words of the layer or more?
+2. Is the share of words that an English word list knows not more than one point lower?
+3. Do fewer names stand in it only once? (A broken name is a name that comes once.)
+4. Where the two readings have different numbers, is Vision right about as often as the layer? A random sample of 16 to 30
+   such numbers was looked at on the picture of the page.
+
+Question 4 came after the first three, when a test showed that 129 of 1,125 citations of Baedeker would fail: Vision read
+"38,630" for 38,635 Jews of Cairo and "1804" for 1854.
+
+`tools/library/two_readings.py` then joins the two: the page of Vision, with each lost line put back in its place from the
+layer. Where the place cannot be found (mostly a plate with its caption), the whole page comes from the layer.
+
+```
+python3 -I tools/library/two_readings.py <layer pages.json> <vision pages.json> --show 5    # compares, writes nothing
+python3 -I tools/library/two_readings.py <layer pages.json> <vision pages.json> --out DIR   # writes the joined reading
+```
+
+| Reading in the index | Volumes |
+|---|---|
+| Vision, joined with the lost lines of the layer (pages on which Vision lost a line) | Edwards (78 of 530); Bevan (74 of 452); Lane-Poole, *History of Egypt* (70 of 414), *Art of the Saracens* (15 of 352) and *Saladin* (4 of 532); De Leon (8 of 474); Butler, *Arab Conquest* (6 of 612) and *Coptic Churches* 1 (2 of 445); Lane 1 (5 of 468) and 2 (3 of 460); Burckhardt (3 of 656) |
+| Vision; no line was lost | Butcher; Lane-Poole, *Mohammedan Dynasties* |
+| the text layer, because of the numbers (question 4) | Baedeker; Blackman; Butler, *Babylon of Egypt* and *Coptic Churches* 2 |
+| the text layer, because of question 1 or 3 | Carter and Mace; Evelyn-White; Willcocks |
+| the text layer; Vision was not run on the whole book | Abu Salih; Mahaffy; O'Leary; Lane-Poole, *Story of Cairo* |
+| Vision; the scan has no text layer | Blunt; Cromer 1 and 2; Ibn Battuta; Lane-Poole, *Cairo: Sketches*; Milner; Muir; Murray |
+
+For the last row nobody knows how many lines are lost: there is no second reading to compare with. When a sentence seems to
+jump, look at the picture of the page.
+
+When a book gets a new reading, its citations are checked against the old and the new index before the build. In the build of
+24 December 2026 fourteen hints had to change, most of them words that were cut at the end of a line.
+
+**The Encyclopaedia of Islam** (15 volumes) was in the index twice: a reading by Vision with good letters that had lost
+columns on many pages, and the text layer, complete but with poorer letters. The builder now makes one volume of two
+such readings, under the folder name that the citations use. A page of the first reading with less than 70 % of the text of the
+second gives way to it. One other book has two such folders (`farghani-elements-astronomy`, of islam.museum); it follows
+when it is built again.
 
 ### What the OCR script does
 
@@ -778,13 +842,23 @@ $Q --sample cu31924028717324                          # runs nothing: three page
 `--sample` also prints the share of the words that the word list of macOS (`/usr/share/dict/words`) knows. It
 is a help for English only, and it does not see a broken name: read the pages.
 
-Add the result to the index. The builder adds or replaces the volumes that it finds in the books folder and
-leaves all other volumes as they are. Without a third argument it writes to `$EGYPT_RAW/index/books.sqlite`,
-the index on the LaCie; the test used a third argument.
+**Add the result to the index.** The builder adds or replaces the volumes that it finds in a books folder and leaves all
+other volumes as they are. Without a third argument it writes to `$EGYPT_RAW/index/books.sqlite`, the index on the
+LaCie, which other workers read all the time. So a build has five steps:
+
+1. Copy the finished volumes to a stage folder. A volume that is half written stops the builder.
+2. Look with `lsof` for a process that writes to the index, and for a file `books.sqlite-journal`. Stop when there is one.
+3. Build into a test index, count, and run `pragma quick_check` on it.
+4. Build into the index of the LaCie. Count books, volumes and pages before and after.
+5. Run `pragma quick_check` on the index of the LaCie (about 18 minutes).
 
 ```
-EGYPT_RAW=/Volumes/LaCie/egypt-museum-raw uv run --with pyyaml python scripts/build_index.py \
-  /Volumes/egypt-build/out/library/ocr/books /Volumes/LaCie/egypt-museum-raw/index/harvest-register-snapshot.yaml
+STAGE=/Volumes/egypt-build/out/library/ocr/stage/<name>
+REG=/Volumes/LaCie/egypt-museum-raw/index/harvest-register-snapshot.yaml
+$Q --stage $STAGE <slug or identifier> …
+B="uv run --with pyyaml python scripts/build_index.py"
+$B $STAGE $REG /Volumes/egypt-build/out/library/ocr/test-index.sqlite
+EGYPT_RAW=/Volumes/LaCie/egypt-museum-raw $B $STAGE $REG
 ```
 
 Then make the source records and the matches again:
@@ -792,7 +866,7 @@ Then make the source records and the matches again:
 ```
 uv run --with pyyaml python tools/ingest/library_export.py
 node tools/ingest/library.ts
-uv run python tools/ingest/library-matches.py
+uv run python tools/ingest/library-matches.py --add
 ```
 
 ### Four books for two exhibits (24 December 2026)
@@ -833,8 +907,8 @@ They are in a small index of their own with the same tables, `/Volumes/egypt-bui
   search, or a second pass that reads the page and wants the capital letter.
 - **The checker compares words.** It does not know that "her sixteenth year" and "year 16" are the same. A
   number written in words is not found; give a hint.
-- **Items with several files** have no leaf address. A harvest-list item with several PDF files in the index is
-  one book with a citable volume for each file (since 24 December 2026).
+- **Items with several files** need the name of the file for a leaf address (section 1). A harvest-list item with
+  several PDF files in the index is one book with a citable volume for each file.
 - **Licence of the islam.museum harvest.** 107 books have the class `unknown`. A licence statement in the
   manifest of that harvest would open the Arabic chronicles for "In the library".
 - **`tools/ingest/lib/licence.ts`** maps "Not in copyright" to `read-only`, because the words "in copyright"

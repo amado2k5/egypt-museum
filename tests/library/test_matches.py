@@ -124,6 +124,35 @@ class WhoCarriesAName(unittest.TestCase):
     def test_an_event_is_not_the_place_and_an_arabic_name_of_one_word_is_a_word(self):
         self.assertEqual(self.keys('event/battle-of-tanta'), (['battle of tanta'], {}, ['tanta', 'الديك']))
         self.assertEqual(self.keys('person/qaitbay')[0], ['qaitbay', 'قايتباي'])
+        def word(cls, key, imp=2, *names):
+            return lm.a_word(cls, {'label': 'X', 'imp': imp, 'names': [{'t': n, 'lang': 'ar'} for n in names]}, key)
+        self.assertTrue(word('place', 'الداخله', 1), 'al-Dakhla is "the one inside"')
+        self.assertTrue(word('place', 'عباسية', 1, 'العباسية', 'عباسية'))
+        self.assertTrue(word('place', 'قرية دموه'))
+        self.assertFalse(word('place', 'كفر الخضرة'))
+        self.assertFalse(word('place', 'دندرة', 1))
+
+    def test_an_arabic_name_of_two_words_belongs_to_many_people(self):
+        def word(key, imp=2):
+            return lm.a_word('person', {'label': 'X', 'imp': imp}, key)
+        self.assertTrue(word('محمد فوزي'))
+        self.assertTrue(word('مراد بك', 1), 'a title makes no name')
+        for key in ('ابن بطوطة', 'المستنصر بالله', 'مصطفى الثالث', 'عز الدين بن عبد السلام'):
+            self.assertFalse(word(key), key)
+        self.assertFalse(word('سعد زغلول', 1))
+        self.assertTrue(lm.a_word('monument', {'label': 'X', 'imp': 3}, 'جامع البحر'), 'each town has one')
+
+    def test_a_name_of_two_words(self):
+        self.assertEqual([lm.of_words(k) for k in ('al mustansir', 'الداخلة', 'kafr damallash', 'كفر دملاش')], [1, 1, 2, 2])
+
+    def test_a_new_list_comes_only_from_a_sure_name(self):
+        def sure(rid, own, shared=None):
+            cls, rec = next((c, r) for c, r in self.RECORDS if r['id'] == rid)
+            return lm.sure(self.carriers, cls, rec, own, shared or {})
+        self.assertEqual(sure('event/battle-of-tanta', ['battle of tanta']), ([], {}))
+        self.assertEqual(sure('person/qaitbay', ['qaitbay', 'الواثق بالله', 'عز الدين بن عبد السلام']), (['عز الدين بن عبد السلام'], {}))
+        self.assertEqual(sure('place/shaba', ['kafr shabas', 'كفر شباس', 'الشيخ عبد الله', 'صلاح الدين']),
+                         (['kafr shabas'], {'كفر شباس': ['tamiya', 'faiyum']}))
 
     def test_a_village_with_a_name_of_one_word_needs_its_district(self):
         self.assertEqual(self.keys('place/shaba')[1], {'shabas': ['tamiya', 'faiyum']})
