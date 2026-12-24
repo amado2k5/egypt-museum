@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.685","hash":"0361df1881bd0ae1","status":"verified","hint":["whitewash","original colouring"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n684"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.685","hash":"54e13a01474208d7","status":"verified","terms":["Amun","Seti"],"missing":["Akhenaten"],"hint":["defaced","restored by Sethos"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n684"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.686","hash":"061116c4d8f2a1da","status":"verified","terms":["Thebes","Napata"],"hint":["seven Syrian princes","Napata"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n685"},
+{"s":"source/egymonuments-amada-temple","loc":"","hash":"0361df1881bd0ae1","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-amada-temple","loc":"","hash":"4a4a86f312a7a3bb","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-amada-temple","loc":"","hash":"aeff0eba1ae75f54","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-new-amada","loc":"","hash":"ae69db6110714ea8","status":"unverifiable-by-index"}
+]}

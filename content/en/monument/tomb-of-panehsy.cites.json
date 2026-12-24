@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/amarna-project-north-tombs","loc":"","hash":"899e752c0258ff2a","status":"unverifiable-by-index"},
+{"s":"source/amarna-project-north-tombs","loc":"","hash":"9f8cdffabed65048","status":"unverifiable-by-index"},
+{"s":"source/amarna-project-north-tombs","loc":"","hash":"a2f57ad19f2491b1","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.452","hash":"7ab3d1fc284dd991","status":"verified","hint":["font","used as a church"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n451"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.452","hash":"b5408dd3a9e2c4d6","status":"verified","hint":["balcony","golden ornaments"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n451"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.452","hash":"d203f3ded76a582a","status":"verified","hint":["servants, fan-bearers"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n451"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.453","hash":"2f53e950cda55545","status":"verified","missing":["Panehsy"],"hint":["statue of the deceased","chiselled away"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n452"}
+]}

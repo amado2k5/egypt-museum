@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.661","hash":"6da4b84121a26a1b","status":"verified","missing":["1914"],"hint":["modern dwellings","oracle"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n660"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.36","hash":"b3dfcd6f0b567755","status":"verified","missing":["Croesus","Lydia"],"hint":["consulted it","6th century"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n35"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.39","hash":"56c46216b05be525","status":"verified","hint":["sacred bark","30 feet long"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n38"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.39","hash":"6188bbf733540d20","status":"verified","terms":["Aghurmi","Siwa"],"hint":["Aghurmi, two miles","olive-yards"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n38"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.40","hash":"21fd5950e874d9ac","status":"verified","terms":["Zeus","Amun"],"hint":["Callisthenes","Zeus"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n39"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.40","hash":"25ed03d7c20dfe82","status":"verified","terms":["Alexander"],"missing":["Siwa","Oasis"],"hint":["shrine of Ammon","Alexander"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n39"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.40","hash":"a313117b32a16947","status":"verified","hint":["pulled the string","fraud"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n39"}
+]}

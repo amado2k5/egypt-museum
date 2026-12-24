@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/archaeology-hatshepsut-mummy-2007","loc":"","hash":"0a30fa5cc28722ee","status":"unverifiable-by-index"},
+{"s":"source/archaeology-hatshepsut-mummy-2007","loc":"","hash":"6439128fb09006ca","status":"unverifiable-by-index"},
+{"s":"source/archaeology-hatshepsut-mummy-2007","loc":"","hash":"ebc010282f7e0df1","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.562","hash":"55226b799778cccd","status":"verified","terms":["Cairo"],"hint":["sarcophagi","Museum of Cairo"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n561"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.562","hash":"608db84c6f7114a4","status":"verified","hint":["700 ft","318 ft","neither inscriptions nor reliefs"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n561"},
+{"s":"source/baikie-history-of-egypt-from-the-earliest-times-to-the-1929","loc":"p.95","hash":"3b0ab0ad14b58ff4","status":"verified","hint":["disinterred her father","new sarcophagus"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34561/page/n94"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.391","hash":"730acda03e9feed4","status":"verified","hint":["robbed in antiquity","no remains"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n390"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.391","hash":"b2f33f3c137917f5","status":"verified","hint":["never used the sarcophagus"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n390"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.17","hash":"9c2f14b8e6108712","status":"verified","terms":["Howard","Carter","1903"],"hint":["1903","Hatshepsut","Carter"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n16"}
+]}

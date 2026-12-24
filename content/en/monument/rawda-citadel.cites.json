@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-part-from-vols","loc":"p.179","hash":"105048873f99a3bf","status":"verified","missing":["Sixty"],"hint":["الصوان من البرابى"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-187872/page/n178"},
+{"s":"source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-part-from-vols","loc":"p.179","hash":"4bed08b982749e8b","status":"verified","missing":["Thirty"],"hint":["ثلاثة وثلاثين مسجدا","ونقلت الناس من مساكنهم","كنيسة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-187872/page/n178"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1778","hash":"f94d502c6bdbb6e6","status":"verified","missing":["Baybars"],"hint":["أيبك التركمانى","أمر بهدمها","ورخامها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1777"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1779","hash":"dfd29819544315c4","status":"verified","hint":["عمد الصوان","حتى ذهبت كأن لم تكن"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1778"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.127","hash":"105048873f99a3bf","status":"verified","terms":["Sixty"],"hint":["sixty towers"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n126"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.127","hash":"d1a48a7cd7f5c9c1","status":"verified","terms":["Bahriya"],"hint":["Rawdah Island","1,000 Mamluk troops","of the river"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n126"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.128","hash":"e88f48d5279a3714","status":"verified","terms":["Mamluks"],"hint":["slave origin","bought as children"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n127"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.133","hash":"67cfa8c20f4e18b3","status":"verified","missing":["Nile"],"hint":["Bahri Mamluks","Rawdah Island"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n132"}
+]}
