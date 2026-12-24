@@ -473,7 +473,9 @@
     ["Q139486762", "Nationalization of the Suez Canal", "event", "event", "One of its types is \"business\", which is left out"],
     ["Q28028348", "The National Library of Egypt's Collection of Mamluk Qur'an Manuscripts", "holder", "collection", "objects of this museum name it as the collection that holds them"],
     ["Q5348479", "Egyptian land reform", "event", "event", "Its type is a kind of public body or policy; it is what was done to the land after 1952"],
-    ["Q6932364", "Muhammad Ali's seizure of power", "event", "event", "Its type is not in the table; it is how Muhammad Ali became ruler of Egypt"]
+    ["Q6932364", "Muhammad Ali's seizure of power", "event", "event", "Its type is not in the table; it is how Muhammad Ali became ruler of Egypt"],
+    ["Q361", "World War I", "event", "war", "A war, which the source also types as a time of history"],
+    ["Q362", "World War II", "event", "war", "A war, which the source also types as a time of history"]
   ],
   "out": [
     ["Q112070734", "2022–2023 mpox outbreak", "An outbreak in many countries; no statement of the entity names Egypt"],
@@ -542,6 +544,20 @@
     ["Q133606445", "Al-Tawbah Mosque", "monument/al-tawba-mosque", "A second entity for the mosque in Damanhour"],
     ["Q138137448", "Sulayman Pasha Mosque", "monument/sulayman-pasha-mosque", "A second entity for the same mosque"],
     ["Q23938278", "Sadd ar Rawāfi‘ah", "monument/ruafa-dam", "A second entity for the dam: the same Arabic name, 26 m between the points"],
-    ["Q68652787", "Misr Public Library, Port Said / مكتبة مصر العامة - بورسعيد", "holder/misr-public-library-port-said", "A second entity for the library"]
+    ["Q68652787", "Misr Public Library, Port Said / مكتبة مصر العامة - بورسعيد", "holder/misr-public-library-port-said", "A second entity for the library"],
+    ["Q4725297", "Administrative policies of Ali", "state/rashidun-caliphate", "The rule of the fourth of these caliphs"],
+    ["Q402121", "Ahmosiden", "state/eighteenth-dynasty-of-egypt", "The family that Ahmose founded: the kings of the Eighteenth Dynasty"],
+    ["Q14932665", "Fatimids", "state/fatimid-caliphate", "islam.museum keeps the dynasty and its state in one record"],
+    ["Q2756472", "Fatimid Egypt", "state/fatimid-caliphate", "The same state, from 969 to 1171"],
+    ["Q4437641", "Abbasids", "state/abbasid-caliphate", "The dynasty and its state"],
+    ["Q63135869", "Ayyubid Sultanate", "state/ayyubid-dynasty", "islam.museum keeps the dynasty and its state in one record"],
+    ["Q116678757", "Ayyubid Syria", "state/ayyubid-dynasty", "A part of the same state"],
+    ["Q793397", "Ayyubid Yemen", "state/ayyubid-dynasty", "A part of the same state"],
+    ["Q7403398", "Saladin in Egypt", "state/ayyubid-dynasty", "The first reign of the same state"],
+    ["Q12407079", "Mamluk Palestine", "state/mamluk-sultanate-of-egypt", "A part of the same state"],
+    ["Q137583681", "United Arab Republic (1961-1971)", "state/united-arab-republic", "The same state after Syria had left it"],
+    ["Q133842511", "Egyptian Hellenistic period", "state/ptolemaic-kingdom", "The same time and the same state, from Alexander to Cleopatra VII"],
+    ["Q1546344", "history of Ptolemaic Egypt", "state/ptolemaic-kingdom", "The same time and the same state"],
+    ["Q428995", "Hellenistic period", "state/ptolemaic-kingdom", "In Egypt this is the time of the Ptolemies"]
   ]
 }

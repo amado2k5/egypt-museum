@@ -219,7 +219,7 @@ Wikidata id) is never minted twice. An id that the run before gave and that no r
 
 | Order | Tool | Input | Output |
 |---|---|---|---|
-| 1 | `base` | `schema/periods.json`, `reaches.json`, `sources.json`, `holders.json` | the thirty chapters, the eleven reaches, the sources and the holders |
+| 1 | `base` | `schema/periods.json`, `reaches.json`, `sources.json`, `holders.json`, `book-records.json` | the thirty chapters, the eleven reaches, the sources and the holders; the few records whose source is a book (D169) |
 | 2 | `places` | administrative divisions, district polygons, the gazetteer, the place entities of Wikidata, Pleiades | every record of the class `place`: governorates, districts, cities, towns, villages, ancient places, natural features |
 | 3 | `islam-museum` | `$EGYPT_WORK/im/records.jsonl`, exported by `im_export.py` from islam.museum's `origin/main`; `$EGYPT_WORK/wd/compact.jsonl` for the statements of rule | read-only records with `own: "im"` and a link back, and the sources they cite |
 | 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities and the entities of `wikidata-more.ts`, and `wd/measures.json`, made by `wikidata-measures.ts` | people, monuments, events, works, states, deities, groups, topics, holders, objects |
@@ -258,8 +258,9 @@ when a record of the place exists.
 **What the Wikidata tool leaves out, and why** (the counts are printed at every run): an entity with no English
 label; a type that `schema/wikidata-types.json` does not map or lists under `skip`; very common kinds with nothing
 but a name and a point (decision D4); a person with no article in the English or Arabic Wikipedia and no office; an
-entity that the hard block matches or that is linked to a listed organisation; and a person or event whose short
-description matches the museum's own caution patterns (`schema/caution.json`, decision D36).
+entity that the hard block matches or that is linked to a listed organisation; a person or event whose short
+description matches the museum's own caution patterns (`schema/caution.json`, decision D36); and an event, a person, a
+topic, a group or a work that nothing ties to Egypt (section 5b).
 
 The places tool has its own document, `08-places.md`.
 
@@ -305,6 +306,30 @@ Rules that every tool keeps: only records with an English name get a page; a pla
 English name romanised from the spellings that GeoNames uses for the same Arabic words elsewhere, and is flagged as
 romanised by the museum; a record needs at least one source; the manifest `license` strings are normalised through
 `schema/licences.json`, and anything that does not map to an allowed licence is not copied.
+
+### 5b. What ties a record to Egypt
+
+`tools/ingest/lib/belong.ts` gives each entity of the classes event, person, topic, group and work the reason why it is in
+the museum, or none; one with none gets no record (D167). A row of `out` in `schema/belong.json` leaves it out against the rule. Then the reasons, in
+the order in which the tool looks:
+
+1. A word of `words` in the name, another name or the description: "Egyptian", "Cairo", "Mamluk". A word of `names`
+   is also a name of people, so it does not count in the name of a person.
+2. A statement of a listed property whose value is of Egypt: the country itself, a place or a monument that has a
+   record, an office of rule, or a value whose own label or description has such a word. Labels of `wide` (the
+   Mediterranean Sea, North Africa) say nothing. A country counts only in a list of five or fewer. A citizenship of the
+   United Arab Republic says nothing about a Syrian.
+3. For a person: an office whose holders were sovereigns of Egypt in some years (the Abbasid caliphs), held in those years.
+4. A close relative (parent, child, sibling, husband or wife, teacher; the whole of a part) with a reason of its own. This
+   goes one step and no further.
+5. For an event: three people with a reason of their own who took part.
+6. A row of `keep`, with the evidence. A row whose entity has a reason by the rule stops the run, so that the list stays short.
+
+The label in each row is compared with the stored file, and a row that finds nothing stops the run. Records of
+islam.museum and records of objects do not pass this rule.
+
+A state has a record only when `schema/states.json` names it (D168). `schema/belong.json` also decides who may have
+importance 1 (`central`, `lower`, `first`).
 
 ## 6. The generator
 

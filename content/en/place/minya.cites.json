@@ -4,6 +4,6 @@
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.446","hash":"9b7d513772d0465d","status":"verified","terms":["Minya","Nile"],"hint":["ferry","domed"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n445"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.446","hash":"9c6c9931076f5495","status":"verified","missing":["Beni","Hasan"],"hint":["Benihasan","excursion"],"offset":1,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n446"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.446","hash":"bb831943b0067a60","status":"verified","terms":["Minya","Ibrahimiya","Canal","Nile"],"missing":["800"],"hint":["Minyeh","broad"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n445"},
-{"s":"source/khitat-maqrizi","loc":"v.5 p.345","hash":"b2c4efa14742b2b7","status":"verified","terms":["Munyat","Khasib","Harun"],"missing":["Rashid"],"hint":["Khasib","finance"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.345","hash":"6c4969d27ad7c2d1","status":"verified","terms":["Munyat","Khasib","Harun"],"missing":["Rashid"],"hint":["Khasib","finance"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/khitat-maqrizi","loc":"v.5 p.345","hash":"fc802fd27ce98c2f","status":"verified","terms":["Minya","1821"],"hint":["1821","cadastre"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
 ]}

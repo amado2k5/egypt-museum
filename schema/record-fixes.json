@@ -186,6 +186,23 @@
     ["place/merimde-culture", "topic/merimde-culture"],
     ["place/nilometer-in-rhoda-island", "monument/nilometer-of-rawda"],
     ["state/ikhshidid-emirate-of-egypt", "state/ikhshidid-dynasty"],
-    ["state/tulunid-emirate-of-egypt", "state/tulunid-dynasty"]
+    ["state/tulunid-emirate-of-egypt", "state/tulunid-dynasty"],
+    ["state/administrative-policies-of-ali", "state/rashidun-caliphate"],
+    ["state/ahmosiden", "state/eighteenth-dynasty-of-egypt"],
+    ["state/fatimids", "state/fatimid-caliphate"],
+    ["state/fatimid-egypt", "state/fatimid-caliphate"],
+    ["state/abbasids", "state/abbasid-caliphate"],
+    ["state/ayyubid-sultanate", "state/ayyubid-dynasty"],
+    ["state/ayyubid-syria", "state/ayyubid-dynasty"],
+    ["state/ayyubid-yemen", "state/ayyubid-dynasty"],
+    ["state/saladin-in-egypt", "state/ayyubid-dynasty"],
+    ["state/mamluk-palestine", "state/mamluk-sultanate-of-egypt"],
+    ["state/united-arab-republic-1961-1971", "state/united-arab-republic"],
+    ["state/egyptian-hellenistic-period", "state/ptolemaic-kingdom"],
+    ["state/history-of-ptolemaic-egypt", "state/ptolemaic-kingdom"],
+    ["state/hellenistic-period", "state/ptolemaic-kingdom"],
+    ["state/roman-egypt-era", "state/roman-egypt"],
+    ["state/world-war-i", "event/world-war-i"],
+    ["state/world-war-ii", "event/world-war-ii"]
   ]
 }

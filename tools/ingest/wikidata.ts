@@ -8,9 +8,11 @@
 // `--dry` writes nothing. `--new <file>` lists the records that the last run did not have.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { loadFormer } from '../check/addresses.ts';
 import { findBlocked } from '../safety/blocked.ts';
 import { middle } from '../../site/lib/dates.ts';
 import { COARSE, addNote, chapterForDate, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, lifeCannotBe, longLife, shortDate, otherYearInDescription, yearsInName } from './lib/chronology.ts';
+import { belongFile, belonging, egyptianPlaces } from './lib/belong.ts';
 import { fixesFile, formerIdsOfFixes } from './lib/fixes.ts';
 import { holderKind, inventoryKey } from './lib/holders.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
@@ -23,6 +25,8 @@ import { Registry } from './lib/registry.ts';
 import { capital } from './lib/house-style.ts';
 import { chapterInOffice, dateOf, officeDates, officeStatements, ruleReader, samePerson } from './lib/rule.ts';
 import { slugify } from './lib/slug.ts';
+import { idsInTexts } from './lib/textids.ts';
+import { stateFile, stateReader } from './lib/states.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { best, first, HARVESTED, ids, moreEntities, needQualifiers, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
@@ -124,6 +128,13 @@ const namedBy = new Map<string, Set<string>>();
 const childOf = new Map<string, { parent: string }[]>();
 const fromLabel = new Set<string>();
 const NAMING = [...Object.keys(EDGE), 'P40', 'P1366'];
+// An event, a person, a group, a work or a subject has a record when one line can say what it has to do with Egypt
+// (lib/belong.ts), and it is of the first importance when that line is about the thing itself.
+const BELONG = belonging(belongFile(), wdEntities(), (q) => labels.get(q), egyptianPlaces(), RULE.byQ);
+const BELONGING = new Set(Object.keys(belongFile().statements));
+const foreign: string[] = [];
+// Which entities are states, dynasties or times of Egypt is a list made by hand; an entity that is not on it stops the run.
+const STATES = stateReader(stateFile(), new Set([...SAME.keys(), ...labelFile().same.map((r) => r[0]!)]));
 
 for (const e of wdEntities()) {
   storedIds.add(e.q);
@@ -154,11 +165,19 @@ for (const e of wdEntities()) {
   const v = verdict(e, KEEPING);
   if (!v.keep) { bump(v.reason); continue; }
   if (v.cls === 'place') { bump('left to the places ingest'); continue; }
-  kept.push({ e, cls: v.cls, kind: v.kind, imp: importance(e) });
+  if (v.cls === 'state' && !STATES.has(e)) { bump('skip: no state of the list (schema/states.json, out)'); continue; }
+  if (BELONGING.has(v.cls) && !BELONG.why(e, v.cls)) {
+    bump(`skip: nothing ties it to Egypt (schema/belong.json): ${v.cls}`);
+    foreign.push(`${e.q}\t${v.cls}\t${e.en}\t${e.den ?? ''}`);
+    continue;
+  }
+  const about = !BELONGING.has(v.cls) || v.cls === 'person' || BELONG.central(e, v.cls);
+  kept.push({ e, cls: v.cls, kind: v.kind, imp: importance(e) === 1 && (!about || v.kind === 'accident') ? 2 : importance(e) });
   entityOf.set(e.q, e);
   for (const p of NAMING) for (const q of ids(e, p)) (namedBy.get(q) ?? namedBy.set(q, new Set()).get(q)!).add(p);
   for (const q of ids(e, 'P40')) push(childOf, q, { parent: e.q });
 }
+{ const idle = BELONG.unused(); if (idle.length) throw new Error(`schema/belong.json names ${idle.join(', ')}, and the harvest keeps no such event, person or subject`); }
 for (const q of NAMED_LABEL.keys()) if (!namedSeen.has(q)) throw new Error(`schema/wikidata-types.json names ${q}, and the stored file has no such entity`);
 // An office of rule whose entity is not in the stored file: the harvest of labels holds its label and its
 // description, and the record says no more than these.
@@ -176,10 +195,13 @@ for (const office of RULE.byQ.values()) {
 const LABELS = labelFile();
 for (const r of labelOnly(LABELS, labels, storedIds, namedBy, KEEPING)) {
   if (r.cls === 'place' || RULE.byQ.has(r.e.q)) continue;
+  if (r.cls === 'state' && !STATES.has(r.e)) { bump('skip: no state of the list (schema/states.json, out)'); continue; }
   kept.push({ e: r.e, cls: r.cls, kind: r.kind, imp: r.how === 'row' ? 2 : 3 });
   fromLabel.add(r.e.q);
   bump(`record from the harvest of labels, by a ${r.how} of schema/label-records.json: ${r.cls}`);
 }
+
+{ const news = STATES.unknown(); if (news.length) throw new Error(`the harvest has ${news.length} states that schema/states.json does not know; read each and give it a row:\n  ${news.join('\n  ')}`); }
 
 // Mint ids: the most prominent entity gets the plain slug.
 kept.sort((a, b) => a.imp - b.imp || b.e.nsl - a.e.nsl || Number(a.e.q.slice(1)) - Number(b.e.q.slice(1)));
@@ -662,14 +684,22 @@ for (const recs of byClass.values()) {
 // of today, here or in another source, or an alias of one: the record of a museum that took an entity over carries
 // the old id (objects/lib.ts), and schema/record-fixes.json (former) names the others.
 const given = new Set([...mine].map((q) => idOf.get(q)!));
-const lost = registry.lost(alive).filter((id) => given.has(id) || !registry.has(id));
+const FORMER = loadFormer();
+const lost = registry.lost(alive).filter((id) => (given.has(id) || !registry.has(id)) && !FORMER.gone[id]?.trim() && !alive.has(FORMER.former[id] ?? '') && !registry.has(FORMER.former[id] ?? ''));
+// A record that has an account, or that a page or a guide of the search leads to, does not go by a rule: a person decides.
+const inTexts = idsInTexts();
+const called = [...new Set([...lost, ...Object.keys(FORMER.gone)])].filter((id) => inTexts.has(id));
+if (called.length) throw new Error(`these records go, and a text names them; keep them by a row of the table that takes them out, or change the text:\n  ${called.map((id) => `${id} (${inTexts.get(id)})`).join('\n  ')}`);
+const back = Object.keys(FORMER.gone).filter((id) => alive.has(id));
+if (back.length) throw new Error(`schema/former.json (gone) says that these records are gone, and they are here; take the rows out: ${back.join(', ')}`);
 if (lost.length) {
-  const say = `${lost.length} ids of the last run have no record now, and schema/record-fixes.json (former) says of none where it leads:\n  ${lost.join('\n  ')}`;
+  const say = `${lost.length} ids of the last run have no record now, and schema/record-fixes.json (former) says of none where it leads, nor schema/former.json (gone) why it is gone:\n  ${lost.join('\n  ')}`;
   if (DRY) console.log(say); else throw new Error(say);
 }
 // `--new <file>` lists the records that the last run did not have, for reading (lesson
 // `read-samples-of-ingest-output`): sitelinks, Wikidata id, record id, kind, label, dates, description, types.
 if (NEW_FILE) {
+  writeFileSync(`${NEW_FILE}.foreign`, foreign.join('\n') + '\n');
   const lines: string[] = [];
   for (const [, recs] of [...byClass].sort()) {
     for (const rec of recs) {
