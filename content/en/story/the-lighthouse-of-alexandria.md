@@ -6,7 +6,7 @@ by: Claude Opus 5.6
 written: 2026-12-24
 ---
 
-The lighthouse of Alexandria was counted among the wonders of the world. {cite:quibell-egyptian-history-and-art-1923 p.170 "wonders"} Nobody alive has seen it, and a fort now stands in its place. The artists of the engravings shown here had not seen it either: they drew what they imagined. {cite:quibell-egyptian-history-and-art-1923 p.170 "Fort of Kait Bey"} Yet writers who wrote in Arabic went inside, counted its rooms and measured its walls. {cite:khitat-maqrizi v.5 p.123 "230 cubits"} {cite:rihla-ibn-battuta v.1 p.39 "قصدت المنار"} What did they see, and how did the tower come down?
+The lighthouse of Alexandria was counted among the wonders of the world. {cite:quibell-egyptian-history-and-art-1923 p.170 "wonders"} Nobody alive has seen it, and a fort now stands in its place. {cite:quibell-egyptian-history-and-art-1923 p.170 "Fort of Kait Bey"} The artists of the engravings shown here had not seen it either: they drew what they imagined. Yet writers who wrote in Arabic went inside, counted its rooms and measured its walls. {cite:khitat-maqrizi v.5 p.123 "230 cubits"} {cite:rihla-ibn-battuta v.1 p.39 "قصدت المنار"} What did they see, and how did the tower come down?
 
 ## A tower on a flat coast
 

@@ -58,7 +58,7 @@
 {"s":"source/nujum-zahira","loc":"v.9 p.202","hash":"bbaef90c3bcc0f29","status":"verified","terms":["1848"],"missing":["Muhammad","Ali","Ras","Tin"],"hint":["١٨٤٨","راس التين"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
 {"s":"source/nujum-zahira","loc":"v.9 p.202","hash":"f70dfa52bcfeaefe","status":"verified","missing":["Qaytbay"],"hint":["طابية"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
 {"s":"source/pleiades","loc":"648980580","hash":"a16bda22e014ed07","status":"unverifiable-by-index"},
-{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.170","hash":"be200949329d0d93","status":"verified","hint":["Fort of Kait Bey"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n169"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.170","hash":"07d0362d4563152b","status":"verified","missing":["Nobody"],"hint":["Fort of Kait Bey"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n169"},
 {"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.170","hash":"cd04cac1e11848e3","status":"verified","missing":["1923"],"hint":["finely-dressed blocks"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n169"},
 {"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.170","hash":"ea0b048ba8c3e40d","status":"verified","terms":["Alexandria"],"hint":["wonders"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n169"},
 {"s":"source/rihla-ibn-battuta","loc":"v.1 p.38","hash":"849c7c94fddea82c","status":"verified","missing":["Battuta","Tripoli","726","Hijra","1326"],"hint":["طرابلس","ستة وعشرين","الإسكندرية"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n37"},
