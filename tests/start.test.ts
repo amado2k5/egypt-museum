@@ -2,7 +2,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { load, type R, type Store } from '../site/lib/store.ts';
-import { ageOf, AGES, PER_AGE, startWith, firstObjects } from '../site/templates/start.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { ageOf, AGES, PER_AGE, startWith, firstObjects, firstWritings } from '../site/templates/start.ts';
+import { crossingLine } from '../site/templates/axes.ts';
+import { exhibitOf, exhibitSection } from '../site/templates/exhibit.ts';
+import { holdings, keepersLine } from '../site/lib/holdings.ts';
+import { cards, saysNothing } from '../site/templates/parts.ts';
 import { isGone, isSight, sightsByGovernorate } from '../site/templates/visit.ts';
 import { governorateOf, isAbroad } from '../site/lib/where.ts';
 
@@ -65,4 +70,59 @@ test('the first objects: five ages, most of them after the pharaohs, no object t
   assert.ok(all.filter((r) => (r.start?.y ?? 0) >= -332 || !r.start).length >= all.length * 2 / 3);
   assert.ok(all.filter((r) => r.img).length >= all.length * 3 / 4);
   assert.throws(() => firstObjects(store, { pharaonic: ['object/none'], 'greek-roman': [], coptic: [], islamic: [], modern: [] }), /not in the museum/);
+});
+
+test('the hall of writing begins with six chosen by hand; each has an account, and its line stands on the card', () => {
+  const { list, lines } = firstWritings(store);
+  assert.equal(list.length, 6);
+  for (const r of list) assert.ok(existsSync(new URL(`../content/en/${r.id}.md`, import.meta.url)), `${r.id} has no account`);
+  const html = String(cards(store, list, { lines }));
+  for (const line of Object.values(lines)) assert.ok(html.includes(line), line);
+  assert.throws(() => firstWritings(store, { 'work/nothing': 'x' }), /work\/nothing is not in the museum/);
+});
+
+test('the exhibit stands at the head of the page of its subject: every pair is there, and a wrong one stops the build', () => {
+  const pairs = (JSON.parse(readFileSync(new URL('../site/config/exhibits.json', import.meta.url), 'utf8')) as { of: Record<string, string> }).of;
+  for (const id of Object.keys(pairs)) {
+    const r = store.byId.get(id);
+    assert.ok(r, `${id} is not in the museum`);
+    assert.match(String(exhibitSection(store, r)), /<aside class="exhibit"/, id);
+  }
+  for (const id of ['topic/islam-in-egypt', 'topic/christianity-in-egypt', 'topic/history-of-the-jews-in-egypt']) {
+    const html = String(exhibitSection(store, store.byId.get(id)!));
+    assert.match(html, /href="\/story\/the-faiths-of-egypt\/#s-\d+"/);
+    assert.match(html, /The whole exhibit: <a href="\/story\/the-faiths-of-egypt\/"/);
+    assert.match(html, /<img class="thumb"/);
+  }
+  const plain = store.byId.get('person/narmer')!;
+  assert.equal(exhibitOf('person/narmer'), undefined);
+  assert.equal(exhibitSection(store, plain), '');
+  assert.throws(() => exhibitSection(store, plain, 'story/the-faiths-of-egypt#99'), /no such exhibit or part/);
+  // Beside the name of a prophet stands no picture, also not that of the exhibit.
+  assert.doesNotMatch(String(exhibitSection(store, store.byId.get('person/musa')!)), /<img/);
+});
+
+test('a line that says only "Building in Egypt" is not shown; the home page has a better one for the house in Cairo', () => {
+  assert.ok(saysNothing('House', 'Building in Egypt'));
+  assert.ok(saysNothing('Mosque', 'Mosque in Egypt'));
+  assert.ok(!saysNothing('Mosque', 'Largest mosque in Egypt'));
+  assert.ok(!saysNothing('Mosque', 'Mosque in Cairo, Egypt'));
+  const house = store.byId.get('monument/al-suhaymi-house')!;
+  assert.doesNotMatch(String(cards(store, [house])), /class="desc"/);
+  const lines = store.site.age_lines as Record<string, string>;
+  for (const id of Object.keys(lines)) assert.ok((store.site.ages as string[]).includes(id), id);
+  assert.ok(String(cards(store, [house], { lines })).includes(lines[house.id]));
+});
+
+test('the figures of the hall of the collection add up', () => {
+  const s = holdings(store);
+  const text = String(keepersLine(store)).replace(/<[^>]*>/g, '');
+  const figures = [...text.matchAll(/\d[\d,]*/g)].map((m) => Number(m[0].replace(/,/g, '')));
+  assert.equal(figures[0] + figures[3] + figures[4], figures[1], text);
+  assert.deepEqual(figures.slice(0, 3), [s.inHolders, s.objects, s.holders]);
+});
+
+test('a crossing with no record is a name with a 0, and no link to an empty page', () => {
+  assert.match(String(crossingLine('/at/nubia/fatimid/', 'The Fatimids', 1200)), /<a href="\/at\/nubia\/fatimid\/">The Fatimids<\/a> <span class="count">1,200</);
+  assert.doesNotMatch(String(crossingLine('/at/nubia/fatimid/', 'The Fatimids', 0)), /<a/);
 });

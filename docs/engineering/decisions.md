@@ -1982,3 +1982,37 @@ document, and that document says that the Brotherhood in general is not blocked.
 "Keep the rule as it stands; no new ruling". To extend the block would be a new ruling, so the agent does not make it. Until the answer:
 no link to the movement's own media, one page and not two, no membership of a living person (D273). The question stands in
 `18-open-points.md` and is put to the founder before the first deploy.
+
+**D322 · A title before a name is dropped when nothing has the name with it.** "الملك فاروق", "الرئيس السادات" and "President Sadat"
+found nothing, because the records have the bare name. The search asks again without the first word and says so on the page.
+Why: Egyptians write a title before a name. Set aside: titles as stop words of the index. "King Mariout" is a town, and "السيدة زينب" a quarter; their title is part of the name.
+Cost: The list of titles is written by hand (`TITLES`, `KINDS`). The check of the index asks without this help, so that it cannot hide a gap.
+Code: `untitled`, `lookup` in `site/scripts/search-keys.js`; `tests/search.test.ts`.
+
+**D323 · Famous names have a short table by hand, and the guides know Arabic.** 15 rows say which records come first for "صلاح الدين",
+"mary" or "christmas"; 600 Arabic words lead to the 112 guides, and every exhibit and hall can be asked for in Arabic.
+Why: No rule of points can know that "الحسين" is the mosque in Cairo and not Umar Makram, whose full name holds the word. A table is honest: it can be read, and the build stops when a record is gone.
+Cost: 71 KB for the file of the guides, once for each visit of the search page. New exhibits need a guide with Arabic words, or a test fails.
+Code: `schema/search-guides.json` (`ar`, `lead`, `first`), `site/lib/guides.ts`, `answer` in `search-keys.js`; `tests/guides.test.ts`, `TYPED` in `tools/check/search.ts`.
+
+**D324 · A crossing with no record is a name with a 0, and no link.** 83 of the 330 pages of one reach in one chapter are empty. The
+tallies no longer lead there, a line says what the number counts, and the empty page leads to the two accounts.
+Why: The page of the Eastern Desert in the Old Kingdom said that the museum has nothing, while the account of the reach tells of a king of that time in Wadi Hammamat. The records there have no date.
+Cost: The pages stay, because the four directions pass through them.
+Code: `crossingLine` in `site/templates/axes.ts`; `along.note` and `crossing.*` in `site/strings/en.json`; `tests/start.test.ts`.
+
+**D325 · The exhibit stands at the head of the page of its subject.** 35 records are the subject of an exhibit, or of one part of it. The
+card of the exhibit, with its picture, comes before everything else on the page of the record.
+Why: "Islam in Egypt", "Christianity in Egypt" and "History of the Jews in Egypt" were a name and one line, with the exhibit behind a small link far down. Set aside: a rule from the links of the exhibits, because an exhibit names up to 99 records and has one subject.
+Cost: A new exhibit needs a row by hand. Beside the name of a prophet the card has no picture.
+Code: `site/config/exhibits.json`, `site/templates/exhibit.ts`; `tests/start.test.ts`.
+
+**D326 · The hall of writing begins with six chosen by hand.** Sinuhe, the Book of the Dead, the last hieroglyphs, al-Maqrizi, Naguib
+Mahfouz and Nawal El Saadawi, each with a line that repeats its own account.
+Why: After four boxes the hall went on with names of languages and single signs. Set aside: the first by rank, which are texts of the pharaohs and a book of French engravings.
+Cost: No Coptic writer is among the six: the accounts of Shenute and Athanasius do not speak of their writings yet.
+Code: `site/config/writing.json`, `firstWritings` in `site/templates/start.ts`.
+
+**D327 · A line that says only "Building in Egypt" is not shown in a list.** The list names the kind already. The home page has a line by
+hand for the house of al-Suhaymi (`age_lines` in `site/config/site.json`).
+Code: `saysNothing` and `lines` in `site/templates/parts.ts`.

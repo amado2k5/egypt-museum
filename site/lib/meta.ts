@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { holdingsLine } from './holdings.ts';
+import { num } from './html.ts';
 import type { Out } from './out.ts';
 import type { Store } from './store.ts';
 import { CLASS_INDEX } from '../templates/record.ts';
@@ -37,11 +38,11 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
 ## How the museum is organised
 
 - [Time](${origin}/time/): ${store.chapters.length} chapters, from the first people in the valley to today.
-- [Places](${origin}/places/): ${store.reaches.length} reaches of the River; ${n('place')} places; ${n('monument')} monuments and sites.
+- [Places](${origin}/places/): ${store.reaches.length} reaches of the River; ${num(n('place'))} places; ${num(n('monument'))} monuments and sites.
 - [Collection](${origin}/collection/): ${holdingsLine(store)}.
-- [People](${origin}/people/): ${n('person')} people and ${n('group')} groups.
-- [Writing](${origin}/writing/): ${n('work')} works and ${n('source')} sources.
-- [Life](${origin}/life/): ${n('topic')} subjects and ${n('deity')} deities.
+- [People](${origin}/people/): ${num(n('person'))} people and ${num(n('group'))} groups.
+- [Writing](${origin}/writing/): ${num(n('work'))} works and ${num(n('source'))} sources.
+- [Life](${origin}/life/): ${num(n('topic'))} subjects and ${num(n('deity'))} deities.
 - [Stories](${origin}/stories/): feature exhibits and tours.
 
 ## Addresses

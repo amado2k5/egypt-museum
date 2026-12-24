@@ -19,6 +19,8 @@
 
 .tally { list-style: none; margin: 0 0 var(--s-5); padding: 0; columns: 15rem auto; column-gap: var(--s-6); }
 .tally li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); padding: .45rem 0; border-bottom: 1px dotted var(--line-strong); break-inside: avoid; }
+.tally .none, .tally-note { color: var(--text-muted); }
+.tally-note { font: 400 var(--t--1)/1.45 var(--sans); max-width: var(--measure); }
 .tally.years { columns: 7rem auto; }
 
 .doors { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }

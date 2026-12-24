@@ -5,7 +5,7 @@ import { indexName, nameGroups, namesOf, shards, COMMON_ABOVE, GROUP_ABOVE, NAME
 import { typedForms } from '../tools/check/search.ts';
 import { museumNumber } from '../site/templates/parts.ts';
 import type { R } from '../site/lib/store.ts';
-import { cut, fileOf, idKeys, idUrl, keysOf, lookup, norm, score, scoreLoose, shardOf, skeleton, skeletonsOf, type Index, type IndexFile } from '../site/scripts/search-keys.js';
+import { cut, fileOf, idKeys, idUrl, keysOf, lookup, norm, score, scoreLoose, shardOf, skeleton, skeletonsOf, untitled, type Index, type IndexFile } from '../site/scripts/search-keys.js';
 
 test('the plain form: no accents, no vowel marks, one form of alef, ya and ta marbuta', () => {
   assert.equal(norm('Al-Qāhirah'), 'al qahirah');
@@ -285,4 +285,40 @@ test('a title of many words is found by its first words', async () => {
   assert.equal(indexName('Tomb of Nefertari'), 'Tomb of Nefertari');
   const { find } = build([rec('object/wellcome-x', title), rec('object/b', 'Water wheel')]);
   assert.equal((await find('Egypt: a man with a water wheel')).hits[0].url, '/object/wellcome-x/');
+});
+
+test('a title before a name is dropped when no record has the name with it', async () => {
+  assert.equal(untitled('الملك فاروق'), 'فاروق');
+  assert.equal(untitled('King Farouk'), 'Farouk');
+  assert.equal(untitled('the Mosque of Ibn Tulun'), 'Ibn Tulun');
+  assert.equal(untitled('جامع الحسين'), 'الحسين');
+  // A title alone, and a name that begins with no title, stay as they are.
+  assert.equal(untitled('الرئيس'), '');
+  assert.equal(untitled('Umm Kulthum'), '');
+  assert.equal(untitled('عمرو بن العاص'), '');
+  const { find } = build([
+    rec('person/farouk-of-egypt', 'Farouk of Egypt', ['فاروق الأول'], 1),
+    rec('person/anwar-sadat', 'Anwar Sadat', ['أنور السادات'], 1),
+    rec('person/hatshepsut', 'Hatshepsut', ['حتشبسوت'], 1),
+    rec('object/head', 'Head of Queen Hatshepsut', [], 3),
+    rec('person/baybars', 'Baybars', ['السلطان الظاهر بيبرس'], 1),
+    rec('person/al-shafii', "Al-Shafi'i", [], 1),
+    rec('place/king-mariout', 'King Mariout', [], 2), rec('person/mariout', 'Mariout', [], 2),
+    rec('person/muhammad-ali', 'Muhammad Ali', [], 1), rec('person/muhammad-ali-2', 'Prince Muhammad Ali of Egypt', [], 2),
+  ]);
+  const ask = async (q: string) => { const r = await find(q); return [r.as, ...r.hits.map((h) => h.url)]; };
+  assert.deepEqual(await ask('الملك فاروق'), ['فاروق', '/person/farouk-of-egypt/']);
+  assert.deepEqual(await ask('King Farouk'), ['Farouk', '/person/farouk-of-egypt/']);
+  assert.deepEqual(await ask('الرئيس السادات'), ['السادات', '/person/anwar-sadat/']);
+  // Two titles, one after the other.
+  assert.deepEqual(await ask('السيد الرئيس السادات'), ['السادات', '/person/anwar-sadat/']);
+  // A name that has the title is found with it, and nothing is said of another query.
+  assert.deepEqual(await ask('السلطان الظاهر بيبرس'), [undefined, '/person/baybars/']);
+  assert.deepEqual(await ask('King Mariout'), [undefined, '/place/king-mariout/']);
+  // The queen herself before the works that name her with her title.
+  assert.deepEqual(await ask('Queen Hatshepsut'), [undefined, '/person/hatshepsut/', '/object/head/']);
+  assert.deepEqual(await ask('Prince Muhammad Ali'), [undefined, '/person/muhammad-ali-2/']);
+  // Nothing under either form: the similar spellings of the whole query, as before.
+  const none = await find('King Nobody');
+  assert.deepEqual([none.as, none.hits.length], [undefined, 0]);
 });

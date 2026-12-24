@@ -256,11 +256,31 @@ export const skUrl = (key, split) => `/search/sk/${fileOf(shardOf(key, split, 3)
 /** Fewer results than this, and the query is also looked up by its skeleton. */
 export const LOOSE_BELOW = 8;
 
+// Words that stand before a name and are often no part of it: the titles of a person, and the kind of a building or a place.
+// "الملك فاروق" is Farouk, and his record has no name with "الملك".
+const plainSet = (text) => new Set(norm(text).split(' '));
+const TITLES = plainSet(`king queen pharaoh sultan sultana caliph khedive emir amir prince princess emperor empress president general pope patriarch
+ bishop father saint st abba anba mar imam sheikh shaikh shaykh sayyid sayyida sayyidna sayyidina sidi sitt prophet vizier lord lady sir dr doctor professor mr mrs miss
+ ملك ملكة فرعون سلطان سلطانة خليفة خديوي خديو أمير أميرة إمبراطور رئيس لواء مشير بابا أنبا بطريرك مار قديس قديسة نبي سيدنا سيدتنا ستنا سيد سيدة سيدي إمام شيخ
+ وزير زعيم دكتور دكتورة أستاذ كاتب شاعر فنان فنانة مطرب مطربة`);
+const KINDS = plainSet(`mosque church monastery cathedral synagogue shrine temple tomb pyramid citadel fortress palace museum city town village
+ جامع مسجد كنيسة كاتدرائية دير معبد مقبرة ضريح مقام هرم قلعة قصر متحف مدينة قرية`);
+
+/** A query without the title at its start: "الملك فاروق" gives "فاروق". Empty when it begins with no title or is one. */
+export function untitled(q) {
+  const m = /^\s*(?:(?:the|al|el)\s+)?(\S+)\s+(?:of\s+)?(\S.*?)\s*$/iu.exec(String(q));
+  const word = m ? cut(m[1]).k : '';
+  return (TITLES.has(word) || KINDS.has(word)) && long(cut(m[2]).sq) ? m[2] : '';
+}
+/** The same for the title of a person only. */
+const unnamed = (q) => (KINDS.has(cut(/^\s*(?:(?:the|al|el)\s+)?(\S*)/iu.exec(String(q))[1]).k) ? '' : untitled(q));
+
 /**
  * Looks a query up. `index` is /search/index.json; `load(url)` gives the JSON of an index file, or null.
  * Returns the records that have a name for the query (`hits`), records with a name that is written in a
  * similar way (`loose`; not looked for with `opts.loose` false), and `more` when a file held only its
- * best-known names.
+ * best-known names. When no record has the name, and it begins with a title ("الملك فاروق"), the rest is looked up,
+ * and `as` says what was asked in its place.
  */
 export async function lookup(q, index, load, opts = {}) {
   const query = cutOf(q);
@@ -274,6 +294,19 @@ export async function lookup(q, index, load, opts = {}) {
   const hits = new Map();
   let more = false;
   keys.forEach((k, i) => { more = collect(got[i], k, false, strictWords, query, score, hits) || more; });
+  const rest = opts.titles === false ? '' : hits.size ? unnamed(q) : untitled(q);
+  if (rest) {
+    const found = await lookup(rest, index, load, opts);
+    if (!hits.size && found.hits.length) return { ...found, as: found.as ?? rest };
+    // "Queen Hatshepsut" is in the title of nine photographs. The queen herself has the name without the title: she
+    // comes first. "Prince Muhammad Ali" is a person of that name, and stays what he is.
+    const top = found.hits[0];
+    const people = [...hits.keys()].some((url) => url.startsWith('/person/'));
+    if (!people && top?.points === 100 && top.imp === 1 && top.url.startsWith('/person/')) {
+      const others = [...hits.values()].filter((h) => h.url !== top.url).sort(order);
+      return { hits: [top, ...others], loose: [], more };
+    }
+  }
   const loose = new Map();
   if (hits.size < LOOSE_BELOW && opts.loose !== false) {
     const skCommon = new Set(index.skCommon);
@@ -308,15 +341,39 @@ export function idKeys(query) {
 export const idUrl = (key) => `/search/id/${key.replace(/\D/g, '').padStart(2, '0').slice(-2)}.json`;
 
 // Words of a query that do not name its subject: "the gods of ancient Egypt" asks for "gods".
-const SMALL = new Set('a an the of in on at and or to for from about with s'.split(' '));
-const FILLER = new Set([...SMALL, ...'is was were are be do did does how what who when where why which tell me show ancient egypt egypts egyptian history museum'.split(' ')]);
+const SMALL = plainSet('a an the of in on at and or to for from about with s في من عن إلى');
+const FILLER = new Set([...SMALL, ...plainSet('is was were are be do did does how what who when where why which tell me show ancient egypt egypts egyptian history museum ما ماذا كيف متى أين لماذا مصر مصري مصرية مصريين مصريون قديم قديمة قدماء تاريخ متحف')]);
 
 /**
  * The key of a query in the list of guides ("Where to begin", site/lib/guides.ts): its plain words without the
- * words that do not name a subject. A query of such words only ("history of Egypt") keeps them.
+ * words that do not name a subject, and an Arabic word without its article. A query of such words only ("history of Egypt") keeps them.
  */
 export function guideKey(query) {
-  const all = norm(query).split(' ').filter(Boolean);
+  const all = norm(query).split(' ').filter(Boolean).map((w) => w.replace(AR_ARTICLE, ''));
   const kept = all.filter((w) => !FILLER.has(w));
   return (kept.length ? kept : all.filter((w) => !SMALL.has(w))).join(' ');
+}
+
+/** What the file of the guides (/search/guides.json) says to a query: its guide, the pages in the order for this word, and the records of a famous name. */
+function guided(q, file) {
+  const own = (o, key) => (o && Object.hasOwn(o, key) ? o[key] : undefined);
+  const at = own(file?.k, guideKey(q));
+  const [n, lead] = Array.isArray(at) ? at : [at, 0];
+  const g = n === undefined ? undefined : file.g[n];
+  return { guide: g ? [g[0], lead ? [g[1][lead], ...g[1].filter((_, i) => i !== lead)] : g[1]] : null, first: own(file?.f, norm(q)) ?? [] };
+}
+
+/**
+ * The whole answer of the names index to a query: the results of `lookup`, with the records of a famous name before them
+ * (schema/search-first.json), and the guide. A query with a title that says nothing to the guides is asked without it.
+ */
+export async function answer(q, index, load, file) {
+  const names = await lookup(q, index, load);
+  const own = guided(q, file);
+  const rest = names.as ?? untitled(q);
+  const more = rest ? guided(rest, file) : own;
+  const first = own.first.length ? own.first : names.as ? more.first : [];
+  const have = new Set(first.map((f) => f[0]));
+  const hits = [...first.map(([url, label, hint]) => ({ url, label, name: label, hint })), ...names.hits.filter((h) => !have.has(h.url))];
+  return { ...names, hits, loose: first.length ? [] : names.loose, guide: own.guide ?? more.guide, ...(own.first.length ? { as: undefined } : {}) };
 }
