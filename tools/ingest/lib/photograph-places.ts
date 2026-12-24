@@ -67,7 +67,7 @@ const LINES: Line[] = [
   { find: /pyramid of khufu|great pyramid|pyramid of cheops/, to: ['monument/great-pyramid-of-giza'] },
   { find: /pyramid of khafre|pyramid of chephren/, to: ['monument/pyramid-of-khafre'] },
   { find: /pyramid of menkaure/, to: ['monument/pyramid-of-menkaure'] },
-  { find: /pyramids.*\bgiza\b|\bgiza\b.*pyramids|sphinx and (?:the )?pyramids|pyramids and the sphinx|pyramids from the southwest/, to: ['monument/giza-pyramid-complex'] },
+  { find: /pyramids.*\bgiza\b|\bgiza\b.*pyramids|sphinx and (?:the )?pyramids|pyramids and the sphinx|pyramids from the southwest/, to: ['monument/giza-necropolis'] },
   { find: /step pyramid/, to: ['monument/pyramid-of-djoser'] },
   { find: /\bsaqqara\b|\bsakkara\b/, to: ['place/saqqara'] },
   { find: /\bdahshur\b/, to: ['place/dahshur'] },

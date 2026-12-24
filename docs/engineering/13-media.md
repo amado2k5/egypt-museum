@@ -879,7 +879,12 @@ or an entry under `none`, or waits in `schema/pictures-waiting.json` (section 12
 The tool writes its counts, and every record that a rule left without pictures, to
 `$EGYPT_WORK/pictures/link-stats.json`.
 
-### An object, by hand only
+### An object, a god, a subject and a group: by hand only
+
+A god, a subject or a group gets a picture only from the list `add` (D334): a Commons category such as "Papyrus" holds anything at
+all, and no rule can tell the good example. The list names a thing of the museum: Osiris a bronze statuette, the page on faience the
+blue hippopotamus, the page on the vizier the statue of one. The picture may lead the page of the thing and one such page, never two
+such pages. A subject without a fitting picture has none; a picture that only comes near it (a café for the Arabic of Egypt) is no example.
 
 An object shows the pictures of its museum. Some famous objects came from Wikidata without one: the Narmer Palette, the bust of
 Nefertiti, the Merneptah Stele. The list `add` of `schema/picture-links.json` may give such an object a picture that the museum already
@@ -892,11 +897,11 @@ before. The record of the object says where it was found; the list says why the 
 ### The numbers of 24 December 2026
 
 <!-- links:start -->
-8,598 pictures of Commons and 24,495 records with an image statement, a category or a Wikidata
-entity. 801 records get 1,630 picture links: 243 monuments, 266 places, 251 people, 26 events, 4 states, 2 works, 9 objects. 1,161 links
-come from the category, 413 from the image statement and 56 are plates. 144 second copies were not linked, 3,063 pictures were
-beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 78 links are
-refused by the list.
+8,598 pictures of Commons and 24,568 records with an image statement, a category, a Wikidata entity or a picture given by hand.
+893 records get 1,909 picture links: 266 places, 251 people, 242 monuments, 46 subjects, 34 gods, 26 events, 11 objects, 10 groups,
+4 states, 3 works. 1,163 links come from the category, 413 from the image statement, 277 were given by hand and 56 are plates. 18 second
+copies were not linked, 3,184 pictures were beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 78 links
+are refused by the list.
 <!-- links:end -->
 
 Every one of the 111 links that the rules first gave for the five sets was looked at on a contact sheet, and so

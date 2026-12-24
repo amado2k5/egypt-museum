@@ -44,6 +44,8 @@
     "features": {"out": "With", "in": "Appears in"},
     "about": {"out": "About", "in": "Written about in"},
     "depicts": {"out": "Shows", "in": "Shown in"},
+    "example_of": {"out": "An example of", "in": "Examples"},
+    "made_of": {"out": "Made of", "in": "Made of this"},
     "held_by": {"out": "Held by", "in": "Holds"},
     "found_at": {"out": "Found at", "in": "Found here"},
     "made_in": {"out": "Made in", "in": "Made here"},

@@ -698,3 +698,26 @@ set closes most of their points; the rest are in work.
   it, because one of our sentences rests on that year. We looked at both readings, and the text was right.
 - **A job that would have run for hours.** The program that finds the books for each page lost its store of earlier searches after a merge and began again on
   the slow disk. It was stopped, and the finished lists of the helper were joined by hand in seconds.
+
+## 24 December 2026 · Sets 32 and 33 · What a page also says, and forty famous subjects
+
+- **Forty subjects that a visitor expects.** A reader with no part in the work asked for what every museum of Egypt has, and forty names led nowhere: the ankh, the
+  canopic jar, the Septuagint, the Book of Optics, the Thousand and One Nights, the flag, the football team, the mashrabiya. Each has a record, an account and its sources
+  now. 11,665 objects of faience and 3,797 shabtis lead to the page that explains them.
+- **Towns as Egyptians write them.** "Meet Ghamr", "Shebeen El Kom" and "Sers El Lyan" found nothing, because one word of each name is short. They find their towns
+  now, and "تلا المنوفية" gives the Tala of Monufia, not another one.
+- **130 records left.** Most were here by a mistake of letters: the Arabic name of Egypt, مصر, also stands inside "banker" (مصرفي). The founding of Baghdad was among them.
+- **Three engines.** The whole check of 87 pages at fourteen sizes had run in Chromium only. It runs in the engines of Safari and Firefox too.
+- **Osiris has a face.** 41 gods had an account, and one had a picture, while the museum holds hundreds of statuettes of them. 34 gods, 46 subjects and
+  10 groups now show a thing of the museum, chosen by hand from contact sheets: the page on faience opens with the blue hippopotamus.
+- The museum has 1,457 texts.
+
+**What went wrong, and what it taught.**
+
+- **True to the page, and still not the truth of it.** Every citation of 43 new accounts had passed the checker. A fresh reader opened the pages beside them: 11 accounts were
+  right, and 5 had to be repaired before the launch. What was missing was nearly always the hardest fact. Our account of the sack of Alexandria in 1365 named the ships and not the 4,000
+  dead. The tale of the royal mummies said that the men of one family were beaten, and the page says that one of them died of it.
+- **A tool for it.** `tools/cite/hard-facts.py` lists the texts that say nothing of killing while the passage they cite does. Its first list had 96
+  names. Most were harmless, nine were not: Selim's killing of the Mamluks, the Persian sack of Alexandria, torture under an Umayyad governor, the dead of Port Said in 1956.
+- **A number that nobody had counted.** The text of pull request 32 said that 453 people had a new line on their page. 453 was a position in a file. The count from the records is
+  181, and the text was corrected minutes later.

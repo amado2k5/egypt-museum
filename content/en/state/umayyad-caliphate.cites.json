@@ -5,6 +5,6 @@
 {"s":"source/khitat-maqrizi","loc":"v.1 p.322","hash":"61238366ad408a09","status":"verified","missing":["Umayyad","Damascus","Arabic","706","Coptic"],"hint":["القبطية الى العربية","سبع وثمانين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n321"},
 {"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.50","hash":"5835b484fcb67911","status":"verified","missing":["Christians"],"hint":["vast majority"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n49"},
 {"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.51","hash":"32076b64aa24444a","status":"verified","hint":["glass weights"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n50"},
-{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.51","hash":"c670f4c8cccd62b5","status":"verified","hint":["badges to be worn by monks"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n50"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.51","hash":"9aa4e9a3e9825254","status":"verified","terms":["Copts"],"hint":["badges to be worn by monks"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n50"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.29","hash":"b57b220ed5c82bc9","status":"verified","terms":["Mosque","673"],"missing":["Amr"],"hint":["first recorded reference","673"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n28"}
 ]}

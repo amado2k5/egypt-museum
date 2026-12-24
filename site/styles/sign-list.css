@@ -1,0 +1,28 @@
+/* The list of all signs, by category. A category that is off the screen is not laid out until the visitor
+   comes near it, so its font file is not asked for before that. */
+.sign-about { margin: 0; font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); max-width: var(--measure); }
+/* The jump list gives the name of each group where there is room, and the letter alone on a phone. */
+.signs-page .az .cn { margin-inline-start: .4em; }
+@media (max-width: 44.99em) { .signs-page .az .cn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+/* The height that a category off the screen is taken to have: its heading, and a row of 6.5rem for each --cols signs, with half
+   a row for the last one. One number for all was 2,000 pixels wrong on a phone, so a tap on a letter landed beside it.
+   The numbers of signs are those of the records; tests/signs.test.ts compares them. */
+.sign-cat { --cols: 4; --row: 6.5rem; margin-bottom: var(--s-6); content-visibility: auto; contain-intrinsic-size: auto calc(3.5rem + (var(--n) / var(--cols) + .45) * var(--row)); scroll-margin-top: var(--s-4); }
+@media (max-width: 22em) { .sign-cat { --cols: 3; } }
+@media (min-width: 34em) { .sign-cat { --cols: 6; } }
+@media (min-width: 45em) { .sign-cat { --cols: 8; } }
+@media (min-width: 75em) { .sign-cat { --cols: 11; } }
+@media (min-width: 85em) { .sign-cat { --cols: 13; } }
+@media (min-width: 100em) { .sign-cat { --cols: 14; --row: 8rem; } }
+#cat-a { --n: 80; } #cat-b { --n: 10; } #cat-c { --n: 28; } #cat-d { --n: 92; } #cat-e { --n: 44; } #cat-f { --n: 65; } #cat-g { --n: 64; } #cat-h { --n: 9; } #cat-i { --n: 19; } #cat-k { --n: 8; } #cat-l { --n: 10; } #cat-m { --n: 66; } #cat-n { --n: 49; } #cat-nl { --n: 22; } #cat-nu { --n: 26; } #cat-o { --n: 75; } #cat-p { --n: 13; } #cat-q { --n: 7; } #cat-r { --n: 34; } #cat-s { --n: 54; } #cat-t { --n: 44; } #cat-u { --n: 47; } #cat-v { --n: 78; } #cat-w { --n: 32; } #cat-x { --n: 12; } #cat-y { --n: 9; } #cat-z { --n: 41; } #cat-aa { --n: 34; }
+.sign-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); }
+.sign-grid a { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--s-2); min-height: 6rem; padding: var(--s-3) var(--s-1) var(--s-2); border: 1px solid var(--line); background: var(--bg-raised); text-decoration: none; overflow: hidden; }
+.sign-grid a:hover { background: var(--bg-sunken); border-color: var(--line-strong); }
+.sign-grid .hiero { font-size: 2.75rem; vertical-align: 0; color: var(--text); }
+.sign-grid .sc { font: 500 var(--t--1)/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+@media (min-width: 100rem) {
+  .sign-grid { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
+  .sign-grid a { min-height: 7.5rem; }
+  .sign-grid .hiero { font-size: 3.5rem; }
+}
+@media print { .sign-cat { content-visibility: visible; } }

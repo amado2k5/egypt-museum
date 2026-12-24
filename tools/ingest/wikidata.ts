@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { loadFormer } from '../check/addresses.ts';
 import { findBlocked } from '../safety/blocked.ts';
 import { COARSE, activeText, addNote, chapterForDate, chaptersOfSpan, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, fitsDates, lifeCannotBe, longLife, sharperDate, shortDate, otherYearInDescription, periodChapters, signIsMissing, twoParents, withoutLifeYears, yearFor, yearsInName } from './lib/chronology.ts';
+import { exampleEdges } from './lib/example-of.ts';
 import { belongFile, belonging, egyptianPlaces } from './lib/belong.ts';
 import { betterLine, fixesFile, formerIdsOfFixes } from './lib/fixes.ts';
 import { loadDivisions, locate, kmToGovernorate } from './lib/geo.ts';
@@ -131,6 +132,8 @@ const SILENT = /content-safety|caution|left out on purpose/;
 // An entity that was fetched because the harvest did not take it (schema/wikidata-more.json) names Egypt in none of
 // its statements: the Gulf War has articles in 115 languages, and it is no main event of the history of Egypt.
 const MORE = new Set(moreEntities().map((row) => row[0]!));
+// An account may be written before its record is made. The fourth field of a row is then the id that the account has.
+const GIVEN_ID = new Map(moreEntities().filter((row) => row[3]).map((row) => [row[0]!, row[3]!]));
 const importance = (e: WdEntity): 1 | 2 | 3 => (e.nsl >= 40 && !MORE.has(e.q) ? 1 : e.nsl >= 10 ? 2 : 3);
 const push = <K, V>(m: Map<K, V[]>, k: K, v: V): void => { const l = m.get(k); if (l) l.push(v); else m.set(k, [v]); };
 // The offices of rule that are in the stored file, and what the statements of rule of other people say about a
@@ -298,7 +301,10 @@ for (const k of kept) {
   const cands = k.cls === 'person'
     ? [base, yearTag(born) && `${base}-${yearTag(born)}`, yearTag(died) && `${base}-d-${yearTag(died)}`, `${base}-${q}`]
     : [base, `${base}-${k.kind}`, `${base}-${q}`];
-  const id = registry.mint(k.cls, cands.filter((x): x is string => Boolean(x)), [key]);
+  const given = GIVEN_ID.get(k.e.q);
+  if (given && !given.startsWith(`${k.cls}/`)) throw new Error(`schema/wikidata-more.json gives ${k.e.q} the id ${given}, and its class is ${k.cls}`);
+  const id = registry.mint(k.cls, [given?.slice(k.cls.length + 1), ...cands].filter((x): x is string => Boolean(x)), [key]);
+  if (given && id !== given) throw new Error(`schema/wikidata-more.json gives ${k.e.q} the id ${given}, and the record got ${id}`);
   idOf.set(k.e.q, id);
   mine.add(k.e.q);
 }
@@ -825,6 +831,8 @@ function build(k: Kept, id: string): Rec {
 
   if (k.cls === 'person') for (const row of addTies({ ext, label, facts, rel, src, start, end }, { wikidata: e.q, label: e.en! })) { tiesUsed.add(row); bump('people: the line that says what the person has to do with Egypt (schema/ties.json)'); }
 
+  if (k.cls === 'object') rel.push(...exampleEdges({ kind: k.kind, label, names, desc: e.den, facts, start, end }, (x) => registry.has(x)));
+
   const said = DESC.get(e.q);
   if (said) {
     useFix('descs', e.q, said[1]!, e);
@@ -843,7 +851,7 @@ function build(k: Kept, id: string): Rec {
   const desc = den && !findBlocked(den).length ? den.charAt(0).toUpperCase() + den.slice(1) : undefined;
   // A prophet, a Companion or a figure of the stories of the prophets is never shown: the statements of the
   // entity, or the hand list.
-  const never = k.cls === 'person' ? [...wdMarks(e, MARKS), ...listedMark(id, e.q, MARKS)] : [];
+  const never = [...(k.cls === 'person' ? wdMarks(e, MARKS) : []), ...listedMark(id, e.q, MARKS)];
   if (never.length) neverShownWhy.push({ id, label: e.en!, wikidata: e.q, why: never });
   return {
     id, kind: k.kind, label, names, desc, start, end,

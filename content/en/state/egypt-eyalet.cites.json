@@ -1,8 +1,9 @@
 {"v":1,"cites":[
 {"s":"source/ajaib-athar-jabarti","loc":"v.1 p.282","hash":"b0dee0bead6bce65","status":"verified","missing":["Sharaybi","Cairo"],"hint":["الشرايبي","للاعارة","الطالب معروفا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
-{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.72","hash":"5d6d808ef246c9e3","status":"verified","missing":["Selim","Mamluks"],"hint":["الجراكسة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.72","hash":"45cc397c1029b12e","status":"verified","hint":["الجراكسة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
 {"s":"source/ajaib-athar-jabarti","loc":"v.2 p.331","hash":"a86c8da87fe6dab2","status":"verified","terms":["1795"],"missing":["Azhar"],"hint":["الازهر","بغلق الاسواق"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
 {"s":"source/ajaib-athar-jabarti","loc":"v.2 p.331","hash":"d982d878ce986878","status":"verified","hint":["بالاعطا لا بالاخذ"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
 {"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.312","hash":"2eb64d26dc061b35","status":"verified","hint":["far more powerful personage than the pasha","terror"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n311"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.312","hash":"d38525543195113e","status":"verified","terms":["Selim","Mamluks"],"hint":["massacred as many"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n311"},
 {"s":"source/wikidata","loc":"Q491507","hash":"c0231a72cf45269d","status":"unverifiable-by-index"}
 ]}

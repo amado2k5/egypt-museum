@@ -87,7 +87,7 @@
   {"fr": ["Memphis et environs", "emplacement de Memphis", "Memphis. Vue", "colosse à Memphis", "Memphis"], "in": ["memphis", "maps"], "to": ["place/memphis"], "why": "The French spelling and the record are one name."},
   {"fr": ["Saqqârah"], "in": ["memphis"], "to": ["place/saqqara"], "why": "The French spelling and the record are one name."},
   {"fr": ["Torrah"], "to": ["place/tura"], "why": "The New York Public Library gives the modern name in its title."},
-  {"fr": ["Pyramides de Memphis", "Pyramides de Gîzéh"], "to": ["monument/giza-pyramid-complex"], "why": "The book calls the pyramids of Giza \"pyramids of Memphis\"; the pictures show them with the Sphinx."},
+  {"fr": ["Pyramides de Memphis", "Pyramides de Gîzéh"], "to": ["monument/giza-necropolis"], "why": "The book calls the pyramids of Giza \"pyramids of Memphis\"; the pictures show them with the Sphinx."},
   {"fr": ["Grande Pyramide"], "in": ["giza"], "to": ["monument/great-pyramid-of-giza"], "why": "The French spelling and the record are one name."},
   {"fr": ["seconde pyramide", "2-e pyramide"], "in": ["giza"], "to": ["monument/pyramid-of-khafre"], "why": "The second pyramid of Giza is that of Khafre."},
   {"fr": ["3-e pyramide"], "in": ["giza"], "to": ["monument/pyramid-of-menkaure"], "why": "The third pyramid of Giza is that of Menkaure."},
@@ -233,6 +233,6 @@
   {"fr": ["prise de la Citadelle", "prise de l'île de Roudah", "aqueduc de la Citadelle", "porte Moqattam", "aqueduc du Kaire", "canal du Kaire"], "to": [], "why": "The name says from where the view is taken, or is a part of the name of another thing."},
   {"fr": ["à l'est de la seconde pyramide", "à l'ouest de la Grande Pyramide"], "in": ["giza"], "to": [], "why": "The name says where the tombs lie."},
   {"fr": ["Deyr au nord d'Antinoé"], "to": [], "why": "The name says where the monastery lies."},
-  {"fr": ["Pyramides de Gîzéh [Giza] ou de Memphis"], "in": ["maps"], "to": ["monument/giza-pyramid-complex"], "why": "The French spelling and the record are one name."}
+  {"fr": ["Pyramides de Gîzéh [Giza] ou de Memphis"], "in": ["maps"], "to": ["monument/giza-necropolis"], "why": "The French spelling and the record are one name."}
  ]
 }
