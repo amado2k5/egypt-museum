@@ -135,4 +135,5 @@ the audio descriptions and captions of the films. The method page says so.
   page of al-Shafi'i lost its own for that reason (D301) and shows the cemetery that bears his name.
 - 21 pages still open with a map or a plan (Damanhur, Gaza, Tahta and others): the museum holds no photograph of them. The
   Narmer Palette is shown by a photograph of a copy, and the Red Monastery by none: the photographs show its painted apses.
-- The page of the battle of Ain Jalut opens with a painting of about 1307 that shows Mongol arms, not this battle; its caption says so.
+- The page of the battle of Ain Jalut opens with a painting of about 1307 that shows a siege with Mongol arms.
+  Its caption names a siege, but does not say that this is another event.
