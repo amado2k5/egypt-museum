@@ -1572,3 +1572,26 @@ of Ramesses.
 **D272 · The line under a title is left out when the account below opens with the same words.** The short lines of
 islam.museum are often the beginning of their text, cut with "…". 996 pages said the same sentence twice
 (`opensWith()` in `site/lib/prose.ts`). The line stays in the lists, in the search and in the data.
+
+### D273 · A person who may be living is told by work and office only
+- **Decision.** The line under the name of a person who may be living, when it comes from Wikidata, is printed only when every word in it stands in a list of words that were read and found plain (`schema/living.json`). Otherwise the line is made from the occupations. Occupations and genres have such a list too. Membership of a movement that can be a charge is not written. 13 records that told nothing but a charge or a private matter are left out.
+- **Why.** The last review found a football player called "Assassin", a "Terror suspect", and people whose faith or sexuality was their headline, on the word of one open wiki. Such a line can harm a person. A list of bad words misses the next bad word; a list of plain words does not.
+- **Cost.** A new plain word is not printed until somebody adds it. 5,984 records are under the rule; 64 of 1,847 lines were refused.
+- **Code.** `tools/ingest/lib/living.ts`, called by `recordLine()`; `tests/living.test.ts`.
+
+### D274 · The first rank of people, events and monuments is chosen by hand
+- **Decision.** `schema/first-rank.json` names 231 people, 42 events and 60 monuments. No other record of these three classes has the first rank.
+- **Why.** The rank was a count of Wikipedia languages. Rudolf Hess and a French singer stood before Gamal Abdel Nasser, and no person of islam.museum could reach the first rank at all.
+- **Cost.** The choice is ours, made by an AI model, and anybody may question it. The question that it answers is written in the file: would a teacher in Egypt miss this record at the head of its chapter?
+
+### D275 · The search puts a chosen person before a hamlet of the same name
+- **Decision.** A person, an event or a monument of the first rank whose name holds every word of the query as a whole word comes before a record with exactly this name. A record of the first rank with exactly this name stays before both.
+- **Why.** "nasser" gave four hamlets before the president, who was the 19th answer.
+
+### D276 · The home page: sixteen records chosen by hand, and a day that belongs to Egypt
+- **Decision.** The row "one from every age" is a list in `site/config/site.json` (`ages`). More than half of it comes after Cleopatra; a test holds that. The four entries of the day are events, and people of the first rank or whose own line names Egypt.
+- **Why.** A rule had chosen Hasan-i Sabbah for the Fatimids and Claude François for the twentieth century, and the day showed the birth of Galba.
+
+### D277 · The museum's own texts are open data, and its sentences about itself are true
+- **Decision.** `/data/texts.jsonl.gz` holds every account, chapter and exhibit with its author, day, citations and Markdown, under CC BY-SA 4.0. The pages about the museum no longer say that copied records are unchanged, that a record holds the day of its making, or that every sign has a description: they say what is so, with figures read from the data.
+- **Why.** The last review compared these sentences with the data and found them wrong.
