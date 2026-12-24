@@ -29,6 +29,9 @@
     {"wikidata": "Q28541943", "label": "Abbasid caliph", "years": [[750, 969], [1171, 1250]], "why": "Egypt was a province of the Abbasid caliphs from 750, and Saladin had the Abbasid caliph named in the Friday prayer again in 1171"}
   ],
   "keep": [
+    ["Q26825", "Herodotus", "He saw Egypt about 450 BCE and gave it the second book of his History (Moret, The Nile and Egyptian Civilization, p. 36 of the scan)"],
+    ["Q45936", "Strabo", "He travelled up the river to Philae and described the country in his Geography, book 17 (Ebers, Egypt, vol. 2, p. 415 of the scan; Milne, A History of Egypt under Roman Rule, p. 298 of the scan)"],
+    ["Q8739", "Archimedes", "Diodorus says that he invented the water screw of the Nile on his travels in Egypt (Laughton, The History of Ancient Egypt, p. 212 of the scan; Kenrick, Ancient Egypt under the Pharaohs, vol. 1, p. 212 of the scan)"],
     ["Q42005", "Black Death", "The plague reached Egypt in 1348 (chapter The Bahri Mamluks, and the story The Black Death in Cairo)"],
     ["Q6254", "Diaspora Revolt", "The Jews of Egypt rose in 115 (chapter Roman Egypt)"],
     ["Q313922", "Epiphanius of Salamis", "Theophilus of Alexandria had him call the council in Cyprus that condemned the writings of Origen (Sharpe, The History of Egypt, vol. 2, p. 331 of the scan)"],
@@ -51,7 +54,9 @@
     ["Q382312", "Nizar Qabbani", "Umm Kulthum and Abdel Halim Hafez sang his poems (Encyclopaedia of Islam, new edition, vol. XII, p. 483)"],
     ["Q180548", "neolithic revolution", "The oldest farming villages that Frankfort knew in Egypt lay in the Faiyum (Frankfort, The Birth of Civilization in the Near East; the account of the event)"]
   ],
-  "out": [],
+  "out": [
+    ["Q12191626", "Al-Kamil Muhammad", "He ruled Mayyafariqin (Silvan) in the Jazira, and was the last Ayyubid there, killed in 1260 (Encyclopaedia of Islam, new edition, vol. VI, p. 958 of the scan). The source gives him the dynasty and no tie to Egypt"]
+  ],
   "lower": [
     ["Q970573", "Allahu Akbar", "An Egyptian song of 1956; most of its articles are about the anthem of Libya"]
   ],
