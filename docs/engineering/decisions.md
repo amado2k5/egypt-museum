@@ -2076,7 +2076,16 @@ about 270 lines to read each time, and the reader must know the museum's texts.
 
 ## Pictures for the well-known records (added with Set 36)
 
-**D336 · A museum or a library shows the picture that Wikidata names, and nothing from its category.** The linker left out the class
+**D338 · A museum or a library shows the picture that Wikidata names, and nothing from its category.** The linker left out the class
 `holder`, so the page of the Egyptian Museum had no picture. Now it takes the image statement, as it does for a person. The Commons category
 of a museum holds everything that stands in the museum, so it would put a stela where the reader expects the building. Set aside: a picture
 of each museum by hand, which is needed only where Wikidata names a building of our time (D309) or a small file.
+
+**D339 · A new museum in Egypt is shown by a hall with old things, and not by its front.** The Grand Egyptian Museum, the Nubia Museum and
+the Luxor Museum are buildings of our time, and Egypt has no freedom of panorama for them (D309). Their pages show the staircase with the
+statues, a carved stone and a statue. For an airport, a stadium and a new mosque there is no such picture, and the page says nothing in its place.
+
+**D340 · A plan by a free author stands for a tomb that nobody can photograph.** Most of the small tombs of the Valley of the Kings are
+filled with sand or closed, and the pictures of the valley show no single tomb. The view, plan and section of R. F. Morgan (CC BY-SA 3.0)
+show what is known of each. A drawing that rebuilds a lost building says so in its caption: "a reconstruction drawing", "a drawing from a
+3D model". Set aside: one view of the valley on twenty pages.
