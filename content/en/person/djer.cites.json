@@ -1,6 +1,7 @@
 {"v":1,"cites":[
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.109","hash":"41037606c600b04f","status":"verified","missing":["Pilgrims"],"hint":["mountain of potsherds"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n108"},
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.109","hash":"c8e707cd9d42348b","status":"verified","terms":["Osiris"],"hint":["mistaken for the tomb of Osiris"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n108"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.88","hash":"7455dc598b3a8a60","status":"verified","missing":["People"],"hint":["purposely killed","always ready to serve him"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n87"},
 {"s":"source/met-open-access","loc":"547407","hash":"58553369a33ea7f1","status":"unverifiable-by-index"},
 {"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.140","hash":"9d79235260beae8a","status":"verified","missing":["Flinders","Petrie"],"hint":["fringe of false hair"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n139"},
 {"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.143","hash":"11b2771d3a4f49f9","status":"verified","terms":["Around","338"],"hint":["338 smaller tombs","mostly belonging to women"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n142"},

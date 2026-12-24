@@ -13,7 +13,7 @@ import { typesFile } from '../tools/ingest/lib/leftout.ts';
 const entity = (q: string, en: string, c: Record<string, unknown[]>, den?: string): WdEntity => ({ q, en, den, sl: {}, nsl: 1, c });
 const human = { P31: ['Q5'] };
 const labels = new Map(Object.entries({
-  Q79: { en: 'Egypt' }, Q170468: { en: 'United Arab Republic' }, Q858: { en: 'Syria' }, Q183: { en: 'Germany' },
+  Q79: { en: 'Egypt' }, Q170468: { en: 'United Arab Republic' }, Q858: { en: 'Syria' }, Q183: { en: 'Germany' }, Q124943: { en: 'Kingdom of Egypt' }, Q541455: { en: 'Anglo-Egyptian Sudan' },
   Q4918: { en: 'Mediterranean Sea' }, Q87: { en: 'Alexandria' }, Q732358: { en: 'nomarch', den: 'ancient Egyptian local governor' },
   Q100: { en: 'a lake' }, Q28541943: { en: 'Abbasid caliph' },
 }));
@@ -48,6 +48,16 @@ test('the citizenship of the United Arab Republic is no tie for a person of Syri
   assert.equal(b.why(syrian, 'person'), undefined);
   assert.equal(b.why(described, 'person'), undefined);
   assert.match(b.why(swiss, 'person')!, /United Arab Republic/);
+});
+
+test('a citizenship of the Kingdom of Egypt is no tie for a person of the Sudan, and Cairo is one', () => {
+  const poet = entity('Q11', 'A', { ...human, P27: ['Q541455', 'Q124943'], P19: ['Q541455'] }, 'Sudanese poet');
+  const egyptian = entity('Q12', 'B', { ...human, P27: ['Q124943', 'Q79'] }, 'Sudanese film director');
+  const farouk = entity('Q13', 'C', { ...human, P27: ['Q124943'] });
+  const b = read([poet, egyptian, farouk]);
+  assert.equal(b.why(poet, 'person'), undefined);
+  assert.match(b.why(egyptian, 'person')!, /Egypt/);
+  assert.match(b.why(farouk, 'person')!, /Kingdom of Egypt/);
 });
 
 test('Egypt as one of many countries is no tie for a language or a people', () => {

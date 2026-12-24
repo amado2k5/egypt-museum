@@ -105,9 +105,6 @@ the audio descriptions and captions of the films. The method page says so.
 
 ## 7. Not proved
 
-- **1,104 entities of Wikidata without a name here.** Their name stands only under "mul", one spelling for many languages, and the harvest
-  read English and Arabic. `tools/ingest/wikidata-compact.ts` leaves them without a label, so they have no record. Somebody has to read the
-  list first (living people, names of listed organisations); then `labelsOf` can be used for all.
 - **Lines that a scan lost.** Eight books have no second reading of their scan, so lines may be missing from the index: Blunt, Cromer (both
   volumes), Ibn Battuta, *Cairo Sketches*, Milner, Muir and Murray. A machine can also misread a number: the title page of Lane's book reads
   1925 for 1825 in the new index. Take a number from the picture of the page.

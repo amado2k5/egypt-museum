@@ -29,8 +29,12 @@ export type BelongFile = {
   through: string[];
   /** A country counts as one of a list no longer than this. */
   many: number;
-  /** A state that was Egypt and another country: its citizenship says nothing about a person of the `other` one. */
-  union: { state: string; other: string };
+  /**
+   * States of Egypt that a source gives to the people of another country too: the citizenship says nothing about a person
+   * of the `other` one. The United Arab Republic was also Syria, and the source calls a poet of Omdurman a citizen of the
+   * Kingdom of Egypt, because the two crowns ruled the Sudan together.
+   */
+  union: { states: string[]; other: string }[];
   /** The properties that make a person one of Egypt, whose family, teachers and pupils belong here too. */
   root: string[];
   /** The relations between two entities of one class that carry a reason over: family and teacher, whole and part. */
@@ -76,7 +80,7 @@ export function belonging(f: BelongFile, entities: Iterable<WdEntity>, labelOf: 
   const out = new Map(f.out.map((r) => [r[0]!, r]));
   const lower = new Map(f.lower.map((r) => [r[0]!, r]));
   const firstOnes = new Map(f.first.map((r) => [r[0]!, r]));
-  const other = new RegExp(`\\b(?:${f.union.other})\\b`, 'iu');
+  const unions = f.union.map((u) => ({ states: new Set(u.states), other: new RegExp(`\\b(?:${u.other})\\b`, 'iu') }));
   const seen = new Set<string>();
 
   const wordOf = (e: WdEntity, human: boolean): string | undefined => {
@@ -114,18 +118,23 @@ export function belonging(f: BelongFile, entities: Iterable<WdEntity>, labelOf: 
     return undefined;
   };
   const classOf = (e: WdEntity): string => (ids(e, 'P31').includes('Q5') ? 'person' : 'event');
-  /** The countries of a person without the union, when the person is of its other part. */
+  /** The countries of a person without the states of a union, when the person is of its other part. */
   const countries = (e: WdEntity, p: string): string[] => {
     const all = ids(e, p);
     if (LISTED.includes(p) && all.length > f.many) return [];
-    if (p !== 'P27' || !all.includes(f.union.state)) return all;
-    return other.test(e.den ?? '') || all.some((q) => other.test(nameOf(q)?.en ?? '')) ? all.filter((q) => q !== f.union.state) : all;
+    if (!['P27', 'P19', 'P20'].includes(p)) return all;
+    let left = all;
+    for (const u of unions) {
+      if (!all.some((q) => u.states.has(q))) continue;
+      if (u.other.test(e.den ?? '') || ids(e, 'P27').some((q) => u.other.test(nameOf(q)?.en ?? ''))) left = left.filter((q) => !u.states.has(q));
+    }
+    return left;
   };
   for (const e of list) if (COUNTRY.some((p) => countries(e, p).some((q) => egypt.has(q)))) national.add(e.q);
   const own = (e: WdEntity, cls: string): string | undefined => {
     const w = wordOf(e, cls === 'person');
     if (w) return `the word "${w}"`;
-    for (const p of f.statements[cls] ?? []) for (const q of COUNTRY.includes(p) ? countries(e, p) : ids(e, p)) { const t = target(p, q); if (t) return `${p}: ${t}`; }
+    for (const p of f.statements[cls] ?? []) for (const q of COUNTRY.includes(p) || cls === 'person' ? countries(e, p) : ids(e, p)) { const t = target(p, q); if (t) return `${p}: ${t}`; }
     return cls === 'person' ? sovereign(e) : undefined;
   };
   // One step from an entity that has its own reason, in both directions of the statement.

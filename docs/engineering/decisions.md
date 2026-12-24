@@ -721,7 +721,9 @@ The harvest held every event that names the Mediterranean Sea and every person w
 Punic Wars, 165 politicians of Syria. An event, a person, a topic, a group or a work of the Wikidata tool now keeps its
 record only when a word of its name or description, a statement, or a close link to such a record names Egypt, an
 Egyptian place, state or office (`tools/ingest/lib/belong.ts`, `schema/belong.json`; `04-architecture.md`, section 5b).
-A citizenship of the United Arab Republic alone, 1958 to 1961, is no tie for a Syrian. `keep` holds the 21 entities that
+A citizenship of the United Arab Republic alone, 1958 to 1961, is no tie for a Syrian, and a citizenship of the Kingdom or the
+Republic of Egypt alone is none for a person of the Sudan (18 poets, singers and politicians of Omdurman and Khartoum left on
+24 December 2026; who was born, died, studied or worked in Egypt stays). `keep` holds the 21 entities that
 a person kept against the rule, each with a page of a book or with the text of the museum that needs it. The whole list
 of what the rule drops was read before it was used, and each id that went stands in `schema/former.json`. The same
 rule says what may be of the first importance: a thing that is itself in Egypt or of Egypt; an accident never is.
@@ -2066,3 +2068,8 @@ chapter from the office) now holds for "part of" too. Cost: these eight records 
 the museum holds hundreds of statuettes of Osiris. The picture linker knew only the classes that a Commons category describes. Now a god,
 a subject and a group can have a picture by hand, and 90 have one, chosen from contact sheets by the AI builder. Set aside: a rule that
 takes the best object by itself (it chose a worn grain figure for Osiris). Cost: a new subject has no picture until someone chooses it.
+
+**D335 · Four kinds of hard fact are looked for in every text.** Three reviews found the same fault: a page that we cite tells of killing,
+slavery, plunder or persecution, and our text does not. `tools/cite/hard-facts.py` lists such places for all four kinds, and the list is read
+before each launch. It is a list for a reader and not a check that stops a build, because nine lines in ten are another sense of a word. Cost:
+about 270 lines to read each time, and the reader must know the museum's texts.
