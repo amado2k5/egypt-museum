@@ -1357,6 +1357,12 @@ script. The same file names the people whom the hall of the people shows first. 
 alone. It put kings of the first dynasties before Cleopatra, Umm Kulthum and Naguib Mahfouz, because it sorted by date.
 See `11-search.md`, 9.
 
+**D258 · Each governorate has a page "From here": who was born there, what was found there, and who keeps it now.** The
+page of a site lists its own finds; this one adds up all the places of a governorate (`site/templates/origins.ts`), and
+`/places/from-here/` sets the 27 side by side. An object whose record names two governorates counts in neither. The
+pages say that they count the records of this museum and not all finds, and that the collections in Egypt are hardly in
+them. Set aside: a map with lines from Egypt to the museums. It would look like the whole truth, and it is a part.
+
 ## The maps and the hall of the places (added with Set 18)
 
 These seven were decided on the founder's behalf on 24 December 2026.

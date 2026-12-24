@@ -22,6 +22,7 @@ import { mosquesSection, nearbySection } from './nearby.ts';
 import { mapLinks, placeMap } from './placemap.ts';
 import { page } from './shell.ts';
 import { recordExtras } from './signs.ts';
+import { originsLink } from './origins.ts';
 import { visitLink } from './visit.ts';
 
 /** How many related records a group shows on the record page before it links to its own list. */
@@ -380,7 +381,7 @@ ${extra.top || namePlate(r)}
 ${when ? h`<p class="when">${when}</p>` : ''}
 ${desc ? h`<p class="lede">${desc}</p>` : ''}
 ${descCredit(store, r)}
-${visitLink(store, r)}
+${visitLink(store, r)}${originsLink(r)}
 ${extra.head}
 </header>
 ${lead}

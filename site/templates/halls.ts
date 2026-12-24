@@ -10,6 +10,7 @@ import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
 import { guides, peopleToStartWith } from '../lib/guides.ts';
+import { ORIGINS_INDEX } from './origins.ts';
 import { startWith } from './start.ts';
 import { LONG_VIEW } from '../lib/story.ts';
 import { slideCount } from './story.ts';
@@ -46,6 +47,7 @@ export function placeWays(store: Store): Raw {
     ['/places/arabic/', 'By Arabic name', `${num(withArabic)} places have a name in Arabic. They are listed in the order of the Arabic alphabet.`],
     ['/places/#h-govs', 'By governorate and district', 'Each governorate lists its districts. Each district lists its cities, towns, villages and quarters.'],
     ['/places/to-see/', t('visit.index.title'), t('visit.index.lede')],
+    [ORIGINS_INDEX, t('from.index.title'), t('from.index.desc')],
     ['/places/#h-river', 'By reach of the River', 'From the border with Sudan to the sea, and the lands beside the valley.']])}</section>`;
 }
 
@@ -130,6 +132,7 @@ export function hallPages(store: Store, out: Out): number {
   hall('/places/', 'places', 'Places', `The River: ${store.reaches.length} reaches from the First Cataract to the sea, and the lands beside the valley.`,
     h`<section aria-labelledby="h-river"><h2 id="h-river" class="vh">The reaches of the River</h2>${riverList(store)}</section><section aria-labelledby="h-more"><h2 id="h-more">More ways through the land</h2>${doors([
       ['/places/to-see/', t('visit.index.title'), t('visit.index.lede')],
+      [ORIGINS_INDEX, t('from.index.title'), t('from.index.desc')],
       ['/places/atlas/', 'The atlas', 'A map of Egypt with the places and the monuments of the museum. Come closer to see the villages.'],
       classDoor(store, 'place', 'Governorates, districts, cities, towns, villages, ancient places and natural features, by name.'),
       ['/places/arabic/', 'Places by Arabic name', 'Every place that has a name in Arabic, in the order of the Arabic alphabet.'],
@@ -149,6 +152,7 @@ ${start.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">${t('start.ti
   const topObj = objects.filter((r) => r.imp === 1).sort(byImportance).slice(0, 24);
   hall('/collection/', 'collection', 'Collection', 'Objects of Egypt\'s history that are kept in museums around the world. Each one names where it was found and where it is now, where the sources say so.',
     h`<section aria-labelledby="h-more"><h2 id="h-more">Ways into the collection</h2>${doors([
+      [ORIGINS_INDEX, t('from.index.title'), t('from.index.desc')],
       classDoor(store, 'object', 'Every object, by name.'), classDoor(store, 'holder', `The keepers of the objects, and more museums and libraries of Egypt. ${num(held.holders)} of them keep an object of the collection.`),
       ...(early ? [[PICTURES, `${t('pic.title')} (${num(early)})`, t('pic.door')] as [string, string, string]] : [])])}</section>
 ${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">Where the objects are now</h2>${unnamed ? h`<p>${num(held.named)} of the ${num(held.objects)} objects name their keeper. For the other ${num(unnamed)} the sources of this museum name none.</p>` : ''}<ul class="tally">${held.keepers.slice(0, 40).map((o) => h`<li><a href="${o.x.url}">${o.x.label}</a> <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
