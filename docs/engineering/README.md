@@ -13,6 +13,7 @@ can continue without asking.
 | `06-hosting-and-deploy.md` | The site Worker, the bucket layout, the deploy tools and workflows, the guards, roll back, the founder's runbook |
 | `07-maps.md` | The basemap in two styles as PMTiles: sources, method, measured sizes and times, colours, credit lines. The geometry files of `schema/geo/` and the place functions `locate` and `riverKm` |
 | `09-graph-service.md` | The graph service: what Neo4j holds and what it leaves out, the sync and its guards, the Worker's endpoints, the first sync, the Free limits, a paused or deleted instance |
+| `10-library-and-citations.md` | The library: source records for the books, the citation markers and their checker, the search helper, the check `cites`, the data for "In the library", the OCR of the books on the LaCie |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson per file. Read the folder again after every compaction |
 | `research/` | Dated notes: the data inventory and other measurements |
