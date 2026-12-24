@@ -81,7 +81,7 @@ The fifth point is the meeting of Moses with the ruler of Egypt, and the signs t
 
 :: view What the Qur'an tells
 
-The suras tell that Moses and Aaron were sent to Pharaoh and his chiefs {cite:quran 10:75}. Moses asked Pharaoh to let the Children of Israel go with him {cite:quran 7:104-105}. Pharaoh told his people that he was their highest lord {cite:quran 79:24}. Moses showed two signs, with his staff and with his hand {cite:quran 7:106-108}. The chiefs told Pharaoh to gather magicians from the cities, and the magicians came {cite:quran 7:111-113}. After the contest the magicians believed {cite:quran 7:120-122}. Hard years came on the people of Pharaoh, then flood, locusts, vermin, frogs and blood {cite:quran 7:130-133}.
+The suras tell that Moses and Aaron were sent to Pharaoh and his chiefs {cite:quran 10:75}. Moses asked Pharaoh to send the Children of Israel out with him {cite:quran 7:104-105}. Pharaoh told his people that he was their highest lord {cite:quran 79:24}. Moses showed two signs, with his staff and with his hand {cite:quran 7:106-108}. The chiefs told Pharaoh to gather magicians from the cities, and the magicians came {cite:quran 7:111-113}. After the contest the magicians believed {cite:quran 7:120-122}. Hard years came on the people of Pharaoh, then flood, locusts, vermin, frogs and blood {cite:quran 7:130-133}.
 
 :: view What the Egyptian evidence holds
 

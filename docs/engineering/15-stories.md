@@ -161,7 +161,9 @@ The stories of Joseph, of Moses and of Pharaoh are told in an exhibit of their o
   holds. Other accounts (the Hebrew Bible, later historians) are a third label where the part needs them.
 - **No Qur'anic text is typed**, not in Arabic and not in translation, and no verse is paraphrased so closely
   that it stands for the text. The part says in the museum's own plain words what the sura tells, names the sura
-  and the verses, and links to islam.museum's reader. The marker is `{cite:quran <sura>:<verse>}`.
+  and the verses, and links to islam.museum's reader. The marker is `{cite:quran <sura>:<verse>}`. The check
+  `quran` reports seven words in a row of the translation of the frozen records (decision D118), and each
+  citation is read against its verse before the story is merged.
 - No honorific is typed after a name.
 - The Egyptian account says what the evidence holds and where it is silent. Silence of the evidence is stated
   as silence, not as a finding against the other account.

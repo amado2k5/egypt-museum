@@ -6,9 +6,10 @@ import { findHonorific } from '../ingest/lib/formulas.ts';
 import { read, trackedFiles, type Check, type Problem } from './lib.ts';
 
 // Keys of a record whose value is an identifier: a file name, a path, an address.
-const IDENTIFIER = new Set(['p18', 'f', 'file', 'url', 'page', 'img', 'loc', 'leaf', 'id', 'href', 'thumb', 'src_url', 'path']);
+const IDENTIFIER = new Set(['p18', 'f', 'file', 'url', 'page', 'img', 'loc', 'leaf', 'id', 'href', 'thumb', 'src_url', 'path', 'h', 'k', 'p', 'sha256']);
 
-function texts(value: unknown, key: string, out: string[]): void {
+/** The texts of a record that a reader sees: every string that is not an identifier. */
+export function texts(value: unknown, key: string, out: string[]): void {
   if (typeof value === 'string') { if (!IDENTIFIER.has(key) && !/^https?:\/\//.test(value)) out.push(value); return; }
   if (Array.isArray(value)) { for (const v of value) texts(v, key, out); return; }
   if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) texts(v, k, out);

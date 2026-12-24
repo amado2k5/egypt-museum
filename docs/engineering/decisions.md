@@ -701,3 +701,18 @@ has `roles` (plain words) and sometimes `occupations` (links to its job records)
 list where it was present and found no words in it, so 349 of the 907 people lost their roles, the mark of a
 Companion among them. Both lists are read now, and the gender is kept (`x.gender`) for the formula.
 
+**D118 · The check for text of the Qur'an reads a filter, not the text.** The museum shows no verse, in Arabic
+or in translation: a verse is cited by its numbers and read at islam.museum. To test that, a check must know
+the text, and this repository must not hold it. `tools/ingest/quran-grams.ts` reads islam.museum's 6,236 frozen
+verse records and writes a Bloom filter of word groups (`schema/quran-grams.json`): groups of three Arabic words
+of the Tanzil text, and groups of six English words of the translation that the records hold. The check `quran`
+reports four Arabic words in a row in prose (six in a record), seven English words in a row, and the signs that
+frame a verse. Why six in a record: a harvested name can be a short formula that the Qur'an holds too (the
+words of the profession of faith are an Arabic name of the topic "monotheism in Islam"). A record that
+islam.museum owns is not tested: it is islam.museum's text, and the title of a printed book there holds the
+words of a verse. What the check cannot see: another English translation, and a close paraphrase. The writers'
+rule and the reading of each citation against the frozen verse cover those. On its first run the check found
+one sentence of the exhibit on Joseph, Moses and Pharaoh that held seven words of the translation in a row; the
+sentence was reworded. Set aside: a list of hashes of whole verses (it finds only a whole verse), and keeping
+the text in the repository for the comparison (the rule is that the text has one frozen home).
+
