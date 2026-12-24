@@ -382,13 +382,14 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 |---|---|
 | `check:encoding` | UTF-8, NFC, no U+FFFD, no control characters, balanced bidirectional controls |
 | `check:schema` | every record matches the schema; kinds, predicates and licences come from the lists |
-| `check:ids` | slugs legal on every file system, unique without regard to case; an alias is no living id and has one record. That no published id is lost is tested by the places tool for its own records (`tools/ingest/lib/formerids.ts`); no check compares all records with the published version yet |
+| `check:ids` | slugs legal on every file system, unique without regard to case; an alias is no living id and has one record. |
+| `check:addresses` | every id and former id of the published version (`origin/main`) is a record, a former id of one, or stands in `schema/former.json`; after a merge that drops records, `node tools/ingest/former.ts` finds the heirs by their numbers in other lists |
 | `check:sources` | every record has a source; every fact points to one; every `{cite}` is verified |
 | `check:licences` | every media record has an allowed licence, a credit and a source address; no `link-only` media |
 | `check:safety` | the content-safety patterns find nothing in records, prose or built pages |
 | `check:honorifics` | no typed honorific in a record or a prose file; the builder adds them on the page |
 | `check:quran` | no Qur'anic text in this museum's own records and prose: Arabic words in a row that stand so in the Qur'an, seven English words in a row of the frozen translation, the signs that frame a verse |
-| `check:images` | no media flagged as a prophet depiction is shown; human remains are behind the notice |
+| `check:images` | on the built pages: no media flagged as a prophet depiction is shown in any form; human remains stand inside their notice, and outside it only as the blurred preview |
 | `check:html` | one `h1`, heading order, `lang` on every foreign string, alt text on every image, labelled controls |
 | `check:links` | every internal link resolves to a built page or an alias |
 | `check:weight` | HTML ≤ 200 KB per page; first-load script ≤ 35 KB; stylesheet ≤ 60 KB; list pages ≤ 100 rows |

@@ -830,3 +830,10 @@ point is not always the right village; the section says so. Set aside: a page fo
 
 **D179 · "Nearby" is measured by the build and is not an edge of the graph.** It follows from the points, so it needs no source of
 its own, and it is right again after every correction of a point. On 24 December 2026, 17,177 pages have the section; as edges it would be about 158,000 pairs in the data.
+
+**D180 · Former addresses stand in one file, `schema/former.json`, and a check compares every address with the published version.** The tools make the
+shards again from their sources, so an alias that is written into a line by hand is lost at the next run. The file is kept outside the
+shards; `tools/ingest/former.ts` fills it, the site redirects from it, and the check `addresses` fails when an address of `origin/main` leads
+nowhere. On its first run it found 189 objects of Wikidata whose place the Met's own records had taken. The places tool keeps
+its own aliases in the lines, because it writes them itself. Set aside: a comparison with the live site (it needs the network, and the site
+is behind the main branch between two deploys).

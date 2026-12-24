@@ -11,7 +11,7 @@ export const LIMITS = { page: 200_000, css: 60_000, firstScripts: 35_000 };
 /** Folders of the site that this build does not make: media and tiles are in R2, /api/ is a Worker. */
 const NOT_BUILT = ['/media/', '/tiles/', '/api/'];
 
-type Found = Record<'html' | 'links' | 'weight' | 'shell' | 'sitemaps' | 'manifest', Problem[]>;
+type Found = Record<'html' | 'links' | 'images' | 'weight' | 'shell' | 'sitemaps' | 'manifest', Problem[]>;
 let cache: Found | undefined;
 
 function walk(dir: string, base: string, out: string[]): void {
@@ -119,12 +119,50 @@ export function pageProblems(file: string, html: string, origin: string): string
   return p;
 }
 
+/** What the media records say about a picture that is not shown like the others, by the base of its files. */
+export type PictureRules = Map<string, 'hidden' | 'veiled'>;
+
+export function pictureRules(root = ROOT): PictureRules {
+  const rules: PictureRules = new Map();
+  const dir = join(root, 'data', 'media');
+  if (!existsSync(dir)) return rules;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.jsonl'))) {
+    for (const line of readFileSync(join(dir, f), 'utf8').split('\n')) {
+      if (!line.includes('"flags":[')) continue;
+      const m = JSON.parse(line) as { flags?: string[]; file?: { base?: string }; x?: { base?: string } };
+      const base = m.file?.base ?? m.x?.base;
+      if (!base) continue;
+      if (m.flags?.includes('prophet-depiction')) rules.set(base, 'hidden');
+      else if (m.flags?.includes('human-remains')) rules.set(base, 'veiled');
+    }
+  }
+  return rules;
+}
+
+/**
+ * The pictures of a page that break a rule: a picture of a prophet or a Companion stands on no page, in no form;
+ * a picture of human remains stands only inside its notice, which the visitor opens. Its blurred preview can stand anywhere.
+ */
+export function pictureProblems(html: string, rules: PictureRules): string[] {
+  if (!rules.size || !html.includes('/media/')) return [];
+  const p = new Set<string>();
+  const open = html.replace(/<figure class="[^"]*\bveil\b[^"]*">[\s\S]*?<\/figure>/g, '');
+  for (const [text, inNotice] of [[html, true], [open, false]] as const) {
+    for (const m of text.matchAll(/\/media\/([\w./-]+?)-(\d+|veil)\.[a-z0-9]+/g)) {
+      const rule = rules.get(m[1]);
+      if (rule === 'hidden') p.add(`the picture ${m[1]} is flagged prophet-depiction and stands on the page`);
+      else if (rule === 'veiled' && !inNotice && m[2] !== 'veil') p.add(`the picture ${m[1]} shows human remains and stands outside its notice`);
+    }
+  }
+  return [...p];
+}
+
 function scan(): Found {
   if (cache) return cache;
-  const found: Found = { html: [], links: [], weight: [], shell: [], sitemaps: [], manifest: [] };
+  const found: Found = { html: [], links: [], images: [], weight: [], shell: [], sitemaps: [], manifest: [] };
   if (!existsSync(join(DIST, 'index.html')) || !existsSync(join(DIST, '_meta', 'manifest.json'))) {
     const missing = [{ file: 'dist/', message: 'the site is not built; run `npm run build` first' }];
-    cache = { html: missing, links: missing, weight: missing, shell: missing, sitemaps: missing, manifest: missing };
+    cache = { html: missing, links: missing, images: missing, weight: missing, shell: missing, sitemaps: missing, manifest: missing };
     return cache;
   }
   const files: string[] = [];
@@ -142,6 +180,7 @@ function scan(): Found {
     if (path.endsWith('/')) return have.has(`${rel}index.html`) || path in redirects;
     return have.has(rel);
   };
+  const rules = pictureRules();
   const pages: string[] = [];
   let footer: string | undefined;
   let header: string | undefined;
@@ -162,6 +201,7 @@ function scan(): Found {
     const file = `dist/${f}`;
     if (f !== '404.html') pages.push('/' + f.replace(/index\.html$/, ''));
     for (const message of pageProblems(f, html, origin)) found.html.push({ file, message });
+    for (const message of pictureProblems(html, rules)) found.images.push({ file, message });
     if (buf.length > LIMITS.page) found.weight.push({ file, message: `the page is ${buf.length} bytes; the limit is ${LIMITS.page}` });
     const seen = new Set<string>();
     for (const m of html.matchAll(/\s(?:href|src)="(\/[^"#?]*)[^"]*"/g)) {
@@ -224,8 +264,9 @@ function scan(): Found {
 
 export const htmlCheck: Check = { name: 'html', about: 'every built page is well formed: one h1, headings in order, alt text, no inline code', run: () => scan().html };
 export const linksCheck: Check = { name: 'links', about: 'every link inside the site leads to a page that the build made', run: () => scan().links };
+export const imagesCheck: Check = { name: 'images', about: 'no picture of a prophet or a Companion is shown; human remains stand behind their notice', run: () => scan().images };
 export const weightCheck: Check = { name: 'weight', about: 'pages, the stylesheet and the scripts are inside their budgets', run: () => scan().weight };
 export const shellCheck: Check = { name: 'shell', about: 'the header and the footer are the same on every page', run: () => scan().shell };
 export const sitemapsCheck: Check = { name: 'sitemaps', about: 'every page is in one sitemap and open to every crawler', run: () => scan().sitemaps };
 export const manifestCheck: Check = { name: 'manifest', about: 'the manifest names every built file with its size and hash', run: () => scan().manifest };
-export const BUILT: Check[] = [htmlCheck, linksCheck, weightCheck, shellCheck, sitemapsCheck, manifestCheck];
+export const BUILT: Check[] = [htmlCheck, linksCheck, imagesCheck, weightCheck, shellCheck, sitemapsCheck, manifestCheck];
