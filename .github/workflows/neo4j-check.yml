@@ -1,36 +1,66 @@
-# Checks that the four Neo4j secrets reach the egypt-islam-museum AuraDB instance.
-# Started by hand only. It runs one read query and prints no secret.
 name: Neo4j connection check
+
+# Checks that the four Neo4j secrets reach the AuraDB instance of the museum, and says how full it is, when the
+# last sync was and when the last heartbeat was. Started by hand only, by the repository owner or an admin.
+# It reads and writes nothing, and it prints no secret.
+#
+# It uses the museum's own small client (tools/graph/neo4j.ts), so no package of another author is installed in
+# the job that holds the database secrets. See docs/engineering/09-graph-service.md, section 9.
+
 on:
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: neo4j-check
+  cancel-in-progress: false
+
 jobs:
   check:
+    name: Ask the instance how it is
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/setup-python@v5
+      # github.actor is who started the run; github.triggering_actor is who started this attempt
+      # (it differs when another person re-runs the run). Both must be allowed.
+      - name: Only the repository owner or an admin may start this workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        run: |
+          set -euo pipefail
+          allowed() {
+            if [ "$1" = "$OWNER" ]; then return 0; fi
+            perm=$(gh api "repos/$GH_REPO/collaborators/$1/permission" --jq .permission 2>/dev/null || echo unknown)
+            [ "$perm" = "admin" ]
+          }
+          for who in "$ACTOR" "$TRIGGERING_ACTOR"; do
+            if ! allowed "$who"; then
+              echo "::error::$who may not start this workflow: only the repository owner or an admin may."
+              exit 1
+            fi
+          done
+          echo "Started by $TRIGGERING_ACTOR."
+
+      - name: Check out the commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: "3.12"
-      - run: pip install --quiet neo4j
-      - name: Connect and run RETURN 1
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Connect and read
         env:
           NEO4J_URI: ${{ secrets.NEO4J_URI }}
           NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
           NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
           NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
-        run: |
-          python - <<'PY'
-          import os
-          from neo4j import GraphDatabase
-          env = {k: os.environ.get(k, "") for k in ("NEO4J_URI", "NEO4J_USERNAME", "NEO4J_PASSWORD", "NEO4J_DATABASE")}
-          missing = [k for k, v in env.items() if not v]
-          if missing:
-              raise SystemExit("Missing secrets: " + ", ".join(missing))
-          with GraphDatabase.driver(env["NEO4J_URI"], auth=(env["NEO4J_USERNAME"], env["NEO4J_PASSWORD"])) as d:
-              d.verify_connectivity()
-              rec, _, _ = d.execute_query("RETURN 1 AS ok", database_=env["NEO4J_DATABASE"])
-              n, _, _ = d.execute_query("MATCH (n) RETURN count(n) AS n", database_=env["NEO4J_DATABASE"])
-          print(f"Connected. RETURN 1 gave {rec[0]['ok']}; the database holds {n[0]['n']} nodes.")
-          PY
+        run: node tools/graph/instance.mjs check --summary "$GITHUB_STEP_SUMMARY"
