@@ -829,4 +829,4 @@ point is not always the right village; the section says so. Set aside: a page fo
 (machine translations).
 
 **D179 · "Nearby" is measured by the build and is not an edge of the graph.** It follows from the points, so it needs no source of
-its own, and it is right again after every correction of a point. An edge for each pair would add about 150,000 lines to the data.
+its own, and it is right again after every correction of a point. On 24 December 2026, 17,177 pages have the section; as edges it would be about 158,000 pairs in the data.
