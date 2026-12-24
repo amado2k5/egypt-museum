@@ -21,6 +21,13 @@ the day the prompt is sent.
    (`docs/making-of/recording-plan.md`, sections 3b and 3c).
 5. **Paste the prompt** (everything under "The prompt" below) as the first message, so the recording shows it.
 
+**Recommended before the run (so the end of the build does not wait on you):** add to the `egypt-museum`
+repository's Actions secrets the same Cloudflare values islam.museum's deploy workflows use: `CLOUDFLARE_ACCOUNT_ID`,
+`CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (and `R2_SYNC_TOKEN` if Fable reuses the R2 sync
+worker). An IndexNow key (`EGYPT_INDEXNOW_KEY`, like `SCHOOL_INDEXNOW_KEY`) can be any random 32-character string. The
+four `NEO4J_*` secrets are already set (23 December 2026). Without the Cloudflare secrets Fable still builds,
+tests and merges everything, and the deploy waits until they are added.
+
 ## Why the prompt is written this way
 
 Sources: Anthropic's "Prompting Claude Fable 5.2" guide, and the long-running agent advice in its Fable 5.1 guide
@@ -162,15 +169,31 @@ this museum only.
 Everything is on the LaCie drive at `/Volumes/LaCie/egypt-museum-raw/`. Start with `START-HERE.md` and
 `GROUNDWORK.md`.
 
-- **The manifest** (`manifests/harvest_manifest.jsonl`): one line for each harvested file (about 36,400 files and
-  82 GB on 23 December 2026) with its source, URL, licence and sha256. It covers museum objects (the Met, the
-  Walters, Wellcome, Cleveland, the Smithsonian, the Art Institute of Chicago, the Getty, Museo Egizio), Wikimedia
-  Commons sets, Wikidata extracts, Zenodo datasets, maps, laws, treaties, and UN and government documents.
+- **The manifest** (`manifests/harvest_manifest.jsonl`): one line for each harvested file (47,541 files and 156 GB
+  on the evening of 23 December 2026, with downloads still adding to it) with its source, URL, licence and sha256.
+  It covers:
+  - museum objects: the Met (about 22,700 files), the Walters, Wellcome, Cleveland, the Smithsonian, the Art
+    Institute of Chicago, the Getty and Museo Egizio;
+  - Wikimedia Commons sets (about 11,700 images, among them 3,402 *Description de l'Égypte* plates);
+  - 135,818 Wikidata entities about Egypt;
+  - Zenodo excavation datasets;
+  - terrain and land: Copernicus 30 m elevation for all of Egypt, ESA WorldCover land cover, Natural Earth and the
+    OpenStreetMap extract;
+  - the Papyri.info and Coptic SCRIPTORIUM corpora (`datasets/corpora/`, as archives: unpack them on an APFS disk,
+    not on the exFAT LaCie);
+  - CC BY 3D scans of Petrie Museum stone vessels (`3d/`; use them as models of the objects only);
+  - sound, early film, maps, laws, treaties, and UN and government documents.
 - **The books** (`scripts/countries/egypt-books.json`, 413 items): public-domain or Egypt-public-domain books and
   journal runs, many OCR'd with Apple Vision. Among them: the *Annales du Service des Antiquités* and the *Journal of
   Egyptian Archaeology* to 1930; *Patrologia Orientalis*, the *History of the Patriarchs* and Abu Salih; the
   *Bulletin de l'Institut d'Égypte*; al-Jabarti, al-Maqrizi and Ibn Iyas; the *Description de l'Égypte*; *al-Hilal*,
   *al-Muqtataf* and *al-Manar*; Ramzi, Ali Mubarak and the censuses.
+- **The full-text index** (`index/books.sqlite`, SQLite FTS5): 1,096 OCR'd books, 1,989 volumes and 1,184,330
+  pages, searchable with page numbers. It holds the 2,175-book Egyptology harvest as far as its OCR has gone (still
+  running on the microSD, `/Volumes/exmicroSD/islam-museum-harvest/books/`) and the Arabic chronicles of Egypt. The
+  books downloaded to the LaCie itself (`books-public-domain/`, about 720 PDFs) are **not OCR'd yet**: OCR what you
+  need with the Apple Vision tools in `scripts/` and add it with `scripts/build_index.py`.
+- **The gazetteer** (`index/gazetteer/`): Egypt's places, today and historical, with Arabic names and coordinates.
 - **islam.museum's records on Egypt** (`existing-museum/egypt-records.jsonl`): about 11,600, already cited and linked.
 - **The catalogue of web sources** (`catalogue/web-sources.jsonl`): each marked `harvest` (open; harvest it through
   its API) or `link-only` (read, cite and link; never copy).
