@@ -2121,7 +2121,7 @@ for (const { d, id } of recs) {
     } else if (d.govVia) {
       // The source names a town or a district that the list does not have; the statement of that entity names
       // the governorate. The relation cites that entity, and says how the museum came to it.
-      unitSrc = d.src.push({ ...SRC.wd(d.govVia), note: 'The statement of the place names this entity, and the statement of this entity names the governorate.' }) - 1;
+      unitSrc = d.src.push({ ...SRC.wd(d.govVia), note: 'The statement of the place names this entity, and Wikidata places this entity, or the district that it names for it, in the governorate.' }) - 1;
       rel.push(['located_in', parent, { s: unitSrc, by: 'parent' }]);
       bump('own record in the governorate that Wikidata states for the town or district that its statement names');
     } else rel.push(['located_in', parent, { s: unitSrc }]);
