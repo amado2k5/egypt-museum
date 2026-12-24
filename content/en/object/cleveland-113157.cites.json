@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/cleveland-open-access","loc":"113157","hash":"1c54d0003d81f943","status":"unverifiable-by-index"},
+{"s":"source/cleveland-open-access","loc":"113157","hash":"5f89da26b9027553","status":"unverifiable-by-index"},
+{"s":"source/cleveland-open-access","loc":"113157","hash":"6e4f9be1d1372304","status":"unverifiable-by-index"},
+{"s":"source/cleveland-open-access","loc":"113157","hash":"80a80c949d923e18","status":"unverifiable-by-index"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.563","hash":"973a605d7b7b8134","status":"verified","terms":["Tinnis","Delta","Baghdad"],"hint":["caliphal workshop"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.568","hash":"cdf1cd4df77b1b50","status":"verified","missing":["Caliphs"],"hint":["given as a robe"],"offset":0},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.97","hash":"baac3a420431389a","status":"verified","terms":["Syria"],"hint":["for thirty years"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n96"}
+]}
