@@ -12,6 +12,7 @@ import { namedIn, plainTitle, wholeTitle, type NameEntry } from '../site/lib/ear
 import { load, type R, type Store } from '../site/lib/store.ts';
 import { EARLY_CAP, earlyOf, earlySection, pairSection, tile } from '../site/templates/early.ts';
 import { picturePage } from '../site/templates/pictures.ts';
+import { recordPage } from '../site/templates/record.ts';
 import { readJsonl } from '../tools/ingest/lib/jsonl.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 
@@ -238,8 +239,9 @@ test('then and now: a plate that is a view, and a dated photograph of our time o
     kind: 'photograph', label: `Philae ${n}`, desc: `Philae ${n}`, lic: 'pd', file: { ...FILE, base: `commons/${n}` }, facts: [{ k: 'date', v: date, s: 0 }], ...own,
   });
   const build = (fr: string, now: R) => {
-    const philae = rec('monument/philae', { img: [now.id] });
-    const store = museum([philae, plate(1, fr, ['monument/philae']), now]);
+    // The first picture leads the page. A page does not show one picture twice, so the pair takes a later one first.
+    const philae = rec('monument/philae', { img: ['media/commons-6', now.id] });
+    const store = museum([philae, plate(1, fr, ['monument/philae']), modern(6, 'Unknown date'), now]);
     return { store, pair: thenAndNow(store, philae) };
   };
   const { store, pair } = build('Vue générale.', modern(7, '2015-03-04'));
@@ -254,6 +256,12 @@ test('then and now: a plate that is a view, and a dated photograph of our time o
   assert.equal(build('Vue générale.', modern(7, 'scan of 2010 of a photograph of 1880')).pair, undefined);
   assert.equal(build('Vue générale.', modern(7, '2015', { flags: ['human-remains'] })).pair, undefined);
   assert.equal(pairSection(store, undefined), '');
+  // When the one photograph leads the page, a sentence points to it and the picture is not there a second time.
+  const only = thenAndNow(store, { id: 'monument/philae', img: ['media/commons-7'] });
+  assert.equal(only?.now.id, 'media/commons-7');
+  const words = (pairSection(store, only, 'media/commons-7') as { s: string }).s;
+  assert.equal(words.match(/<figure/g)?.length, 1);
+  assert.match(words, /Now: a photograph of 2015<\/h3><p>It is the photograph at the top of this page/);
   // The plate of the pair does not stand a second time under "Early pictures".
   assert.deepEqual(earlyOf(store, store.byId.get('monument/philae')!).shown, []);
 });
@@ -273,10 +281,27 @@ test('every pair of "Then and now" was looked at, and the page shows the pair th
   }
 });
 
+// The "Now" photograph was the lead picture of the same page on 15 pages, and stood there a second time.
+test('no page shows one picture twice', () => {
+  const store = load();
+  const twice: string[] = [];
+  for (const cls of ['monument', 'place', 'person', 'event', 'state', 'work']) {
+    for (const r of store.byClass.get(cls) ?? []) {
+      if ((r.img?.length ?? 0) < 2 || r.own === 'im') continue;
+      const html = recordPage(store, r).html;
+      const early = /<section class="early"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+      const shown = [...html.matchAll(/<figure[^>]*>[\s\S]*?<\/figure>/g)].map((m) => m[0]).concat(early.split('<li '))
+        .flatMap((x) => /<img src="\/media\/([\w/-]+)-\d+\./.exec(x)?.[1] ?? []);
+      if (new Set(shown).size !== shown.length) twice.push(r.id);
+    }
+  }
+  assert.deepEqual(twice, []);
+});
+
 test('the look at the pairs can refuse a pair and can choose other pictures than the rule', () => {
   const now = (n: number) => rec(`media/commons-${n}`, { kind: 'photograph', label: `Philae ${n}`, lic: 'pd', file: { ...FILE, base: `commons/${n}` }, facts: [{ k: 'date', v: '2015', s: 0 }] });
-  const philae = rec('monument/philae', { img: ['media/commons-7', 'media/commons-8'] });
-  const store = museum([philae, plate(1, 'Vue générale.', ['monument/philae']), plate(2, 'Vue du temple.', ['monument/philae']), now(7), now(8)]);
+  const philae = rec('monument/philae', { img: ['media/commons-6', 'media/commons-7', 'media/commons-8'] });
+  const store = museum([philae, plate(1, 'Vue générale.', ['monument/philae']), plate(2, 'Vue du temple.', ['monument/philae']), now(6), now(7), now(8)]);
   const pair = (c?: Parameters<typeof thenAndNow>[2]) => { const p = thenAndNow(store, philae, c); return p && [p.then.r.id, p.now.id]; };
   assert.deepEqual(pair(new Map()), ['media/description-1', 'media/commons-7']);
   assert.equal(pair(new Map([['monument/philae', 'none' as const]])), undefined);

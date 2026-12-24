@@ -6,7 +6,7 @@ import { byImportance, byName, byTime, type R, type Store } from '../lib/store.t
 import { t } from '../lib/strings.ts';
 import { nightFigure } from '../lib/night.ts';
 import { openings } from '../lib/openings.ts';
-import { cards, countHead, crumbs, kindLabel, openingFigure } from './parts.ts';
+import { cards, countHead, crumbs, faces, kindLabel, openingFigure, openingThumb } from './parts.ts';
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
@@ -23,14 +23,14 @@ const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 /** A capital at the start of a line. "c." before a year stays small. */
 const cap = (s: string) => (s.startsWith('c. ') ? s : s.charAt(0).toUpperCase() + s.slice(1));
 
-/** The Ribbon as a full list: each chapter with its years, its line and its number of records. */
-export function ribbonList(store: Store): Raw {
-  return h`<ol class="chapters">${store.chapters.map((c) => h`<li data-c="${slugOf(c.id)}"><a href="/${c.id}/"><span class="n">${c.n}</span> <span class="t">${c.label}</span></a><span class="y">${cap(chapterYears(c))}</span><span class="d">${c.long}</span><span class="count">${num(store.inChapter.get(c.id)?.length ?? 0)}</span></li>`)}</ol>`;
+/** The Ribbon as a full list: each chapter with its years, its line and its number of records; with `pics`, its picture too. */
+export function ribbonList(store: Store, opts: { pics?: boolean } = {}): Raw {
+  return h`<ol class="chapters${opts.pics ? ' with-pics' : ''}">${store.chapters.map((c) => h`<li data-c="${slugOf(c.id)}">${opts.pics ? openingThumb(store, openings().chapters[slugOf(c.id)]) : ''}<a href="/${c.id}/"><span class="n">${c.n}</span> <span class="t">${c.label}</span></a><span class="y">${cap(chapterYears(c))}</span><span class="d">${c.long}</span><span class="count">${num(store.inChapter.get(c.id)?.length ?? 0)}</span></li>`)}</ol>`;
 }
 
-/** The River as a full list: each reach with its note and its number of records. */
-export function riverList(store: Store): Raw {
-  return h`<ol class="reaches">${store.reaches.map((r) => h`<li data-r="${slugOf(r.id)}"><a href="/${r.id}/"><span class="t">${r.label}</span></a><span class="d">${r.note}</span><span class="count">${num(store.inReach.get(r.id)?.length ?? 0)}</span></li>`)}</ol>`;
+/** The River as a full list: each reach with its note and its number of records; with `pics`, its picture too. */
+export function riverList(store: Store, opts: { pics?: boolean } = {}): Raw {
+  return h`<ol class="reaches${opts.pics ? ' with-pics' : ''}">${store.reaches.map((r) => h`<li data-r="${slugOf(r.id)}">${opts.pics ? openingThumb(store, openings().reaches[slugOf(r.id)]) : ''}<a href="/${r.id}/"><span class="t">${r.label}</span></a><span class="d">${r.note}</span><span class="count">${num(store.inReach.get(r.id)?.length ?? 0)}</span></li>`)}</ol>`;
 }
 
 export function doors(items: [string, string, string][]): Raw {
@@ -117,7 +117,7 @@ export function hallPages(store: Store, out: Out): number {
   // Time.
   const states = (store.byClass.get('state') ?? []).slice().sort(byTime);
   hall('/time/', 'time', 'Time', `The Ribbon: ${store.chapters.length} chapters of equal weight, from the first people in the valley to today.`,
-    h`${ribbonList(store)}<section aria-labelledby="h-more"><h2 id="h-more">More ways through time</h2>${doors([
+    h`${ribbonList(store, { pics: true })}<section aria-labelledby="h-more"><h2 id="h-more">More ways through time</h2>${doors([
       classDoor(store, 'state', 'Dynasties, kingdoms, caliphates, sultanates and republics, in order.'),
       classDoor(store, 'event', 'Battles, treaties, foundations, revolutions and elections.'),
       ['/time/rulers/', 'The rulers in order', 'Who ruled, chapter by chapter, as the records say it, with the gaps.'],
@@ -131,7 +131,7 @@ export function hallPages(store: Store, out: Out): number {
   const govs = (store.byClass.get('place') ?? []).filter((p) => p.kind === 'governorate').sort(byName);
   const start = startWith(store);
   hall('/places/', 'places', 'Places', `The River: ${store.reaches.length} reaches from the First Cataract to the sea, and the lands beside the valley.`,
-    h`<section aria-labelledby="h-river"><h2 id="h-river" class="vh">The reaches of the River</h2>${riverList(store)}</section><section aria-labelledby="h-more"><h2 id="h-more">More ways through the land</h2>${doors([
+    h`<section aria-labelledby="h-river"><h2 id="h-river" class="vh">The reaches of the River</h2>${riverList(store, { pics: true })}</section><section aria-labelledby="h-more"><h2 id="h-more">More ways through the land</h2>${doors([
       ['/places/to-see/', t('visit.index.title'), t('visit.index.lede')],
       [ORIGINS_INDEX, t('from.index.title'), t('from.index.desc')],
       ['/places/atlas/', 'The atlas', 'A map of Egypt with the places and the monuments of the museum. Come closer to see the villages.'],
@@ -176,11 +176,11 @@ ${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">Wher
   }
   const topPeople = peopleToStartWith(store);
   hall('/people/', 'people', 'People', 'Kings and queens, officials and scribes, saints and scholars, sultans and reformers, writers, singers, film-makers, scientists and athletes.',
-    h`<section aria-labelledby="h-more"><h2 id="h-more">Ways to find a person</h2>${doors([
+    h`${topPeople.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">Across five thousand years</h2><p>${t('people.wall.note', num(topPeople.length))}</p>${faces(store, topPeople)}</section>` : ''}
+<section aria-labelledby="h-more"><h2 id="h-more">Ways to find a person</h2>${doors([
       classDoor(store, 'person', 'Everyone, by name.'), classDoor(store, 'group', 'Parties, universities, clubs, communities and institutions.')])}</section>
 <section aria-labelledby="h-chap"><h2 id="h-chap">By chapter</h2><ol class="tally">${store.chapters.map((c) => { const k = (store.inChapter.get(c.id) ?? []).filter((r) => r.cls === 'person').length; return k ? h`<li><a href="/${c.id}/${k > 12 ? 'person/' : ''}">${c.label}</a> <span class="count">${num(k)}</span></li>` : ''; })}</ol></section>
-<section aria-labelledby="h-occ"><h2 id="h-occ">By occupation</h2><ul class="tally">${occPages.slice(0, 120).map(([name, l]) => h`<li><a href="/people/occupation/${occSlug(name)}/">${cap(name)}</a> <span class="count">${num(l.length)}</span></li>`)}</ul></section>
-${topPeople.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">Across five thousand years</h2>${cards(store, topPeople, { desc: false })}</section>` : ''}`);
+<section aria-labelledby="h-occ"><h2 id="h-occ">By occupation</h2><ul class="tally">${occPages.slice(0, 120).map(([name, l]) => h`<li><a href="/people/occupation/${occSlug(name)}/">${cap(name)}</a> <span class="count">${num(l.length)}</span></li>`)}</ul></section>`);
 
   // Writing.
   const langs = (store.byClass.get('topic') ?? []).filter((r) => r.kind === 'language' || r.kind === 'script' || r.kind === 'hieroglyph').sort(byImportance);

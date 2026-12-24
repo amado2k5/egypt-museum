@@ -10,7 +10,8 @@ import { ROOT } from './paths.ts';
 
 /**
  * `own` is true when the source describes the picture in English: then that description stays. An English title of the
- * source is replaced only with a reason (`why`), for example when it calls people by a word that degrades them.
+ * source is replaced only with a reason (`why`), for example when it calls people by a word that degrades them, or when
+ * it does not say what the picture shows ("Hawass.jpg", or the letters of an auction house for a coin).
  */
 export type EnglishTitle = { id: string; lang: string; en: string; own?: true; why?: string };
 export const TITLES_FILE = join('schema', 'english-titles.json');

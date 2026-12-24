@@ -7,7 +7,7 @@
 {"s":"source/egypt-constitution-1923","loc":"p.2","hash":"75dc45763a9f3d27","status":"verified","missing":["1923"],"hint":["الأصل أو اللغة أو الدين"],"offset":0,"leaf":"https://manshurat.org/node/1676"},
 {"s":"source/egyptian-streets-population-2026","loc":"","hash":"eb55b3c1c6b11666","status":"unverifiable-by-index"},
 {"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.461","hash":"909c54da6462c2bd","status":"verified","missing":["Cairo","1830"],"hint":["satire","jests"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n460"},
-{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.461","hash":"c15f1f0e972d5b39","status":"verified","terms":["Aswan"],"hint":["satire","ridicule","plague"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n460"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.461","hash":"c15f1f0e972d5b39","status":"verified","missing":["Aswan"],"hint":["satire","ridicule","plague"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n460"},
 {"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.349","hash":"eb2e472208b6472c","status":"verified","terms":["Coptic"],"missing":["1400"],"hint":["scarcely spoke"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n348"},
 {"s":"source/wikidata","loc":"Q1061510","hash":"385a476265585225","status":"unverifiable-by-index"}
 ]}

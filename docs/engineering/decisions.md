@@ -1773,6 +1773,69 @@ are not known, the name stays in Arabic letters. Why: this is what a visitor fro
 Set aside: sentences made by a rule from the words "named after", which would give thousands, with founders and saints mixed up; and the
 field name `x.told`, which the entries of Ali Mubarak have.
 
+## The pictures of the first rank (added with Set 9, second part)
+
+**D300 · Every person, event and monument of the first rank has a picture that a person chose, or a reason why it has
+none.** The list `add` of `schema/picture-links.json` gives a record its picture and says why; the list `none` names the
+records without one, each with its reason. The pictures come from Wikimedia Commons into a set of their own,
+`hand-picked`. Commons stopped the harvest of 24 December 2026 (HTTP 429), so a third list,
+`schema/pictures-waiting.json`, keeps the pictures that were chosen and not fetched, with caption and reason;
+`13-media.md`, section 12, says how to go on. The check `licences` fails when a record of `schema/first-rank.json` has no
+picture and stands in none of the three.
+Why: The rules link only what Wikidata names. Nasser, Umm Kulthum, Saladin and the Suez war had no picture, and nobody
+could see from the data whether we had looked.
+Set aside: the search of Commons by name, taken by a rule. It gives posters, statues, drawings made up in our time and
+pictures that an AI tool made.
+
+**D301 · What stands for a person of whom no portrait was made.** A coin, an inscription, a building or a book that bears
+the name; the caption says so ("Coin of Salah al-Din (Saladin), struck at Nisibin in AH 578"). For al-Sayyida Nafisa and
+the great imams it is the shrine or a book. An invented portrait is not used,
+also where Wikipedia uses one: the page of al-Shafi'i lost a miniature that was painted about 770 years after his death. A saint of the Church may have an icon, but not one with
+the hand of God in it. No prophet and no Companion has a picture (`schema/no-depiction.json`).
+
+**D302 · One picture leads one page only.** Two hundred pages shared their first picture with another page; thirteen tombs
+in the Valley of the Kings opened with one view of the valley. Now a picture chosen by hand counts first, and then the more important page.
+The other page takes its next picture. If it has none, it has no lead picture.
+Why: A picture that stands for five tombs says something false about four of them.
+
+**D303 · A view comes before a map.** A page opens with a map or a plan only when the museum has no other picture of its
+subject. Thirty-one pages did so though a view was there or could be found. The linker holds it (`isMap` in
+`tools/ingest/lib/pictures.ts`).
+
+**D304 · A page shows one picture once.** On fifteen pages the photograph of "Now" was also the lead picture, and 37 pages
+showed two copies of one plate. The pair now takes another photograph first. When it has only the one that leads the page,
+a sentence points to it in place of a second copy; and the gallery leaves the pair's photograph out. A test builds every
+page with two or more pictures and counts.
+
+**D305 · Of two copies of one plate the clean one stays.** Commons holds the plates of Prisse d'Avennes twice, once with
+the word "rawpixel" printed on the picture. That copy left the museum, and so did the weaker copy of 18 other pictures.
+The reason stands beside each in `schema/media-review/commons.json`, with the number of the copy that stays.
+
+**D306 · A picture that is free by the law of one country needs a word on the United States.** The word stands in
+`schema/commons-us-grounds.json`, one entry a file, and on the page of the picture. The United States gave back a
+copyright on 1 January 1996 only to a work that was still protected at home on that day; a photograph published in Egypt
+before 1981 was not (law 354 of 1954: 15 years). Without an entry the file is not copied, as before.
+Why: The faces of the Egyptian twentieth century are on Commons under this ground. The museum is read everywhere, so the
+ground of one country alone was not enough. Without the pictures the page of a writer or a singer of that time had no
+face.
+Cost: The rule is our reading of the page of Commons on Egypt. A person who knows the law should read the list once.
+
+**D307 · A caption may be written by hand when the name of a file says nothing.** "Hawass.jpg" or the letters of an
+auction house do not tell a visitor what the picture shows. An entry of `schema/english-titles.json` with a reason (`why`,
+D317) gives the caption, from the words of the file page, with the date and the maker where they are known. The title of
+the source stays on the record.
+
+**D308 · Two braids of human hair stand behind the notice (this narrows D135).** D135 says that worked hair is not human
+remains. The braids met-567971 and met-567972 are not worked into a wig or a hair piece: they are hair of a person, cut
+and laid in a grave. A visitor meets them now as he meets a mummy: behind the notice.
+
+**D309 · No picture chosen by hand shows a building of our time alone, or a work of art whose maker's rights still run.**
+Egypt has no freedom of panorama for the art of our time. So the choice for the Cairo Tower shows it far away across the
+Nile. The pictures of new buildings that came with the image statements of Wikidata stay for now; whether they may is a
+question for a person who knows the law.
+
+## The river, the first objects and names (added with Set 27)
+
 **D310 · The objects to start with are chosen by hand, by age.** A rule showed the first 24 objects of the first rank, and by the alphabet and the size of the collections they were almost all of the New Kingdom. `schema/start-objects.json` names 48 objects in five ages; three quarters come after the pharaohs. The page says that the AI builder chose them. The later objects of Set 20 (D250 to D256) made this possible: before them the museum had hardly a picture of a Coptic or Islamic object. A nude figure of ancient art keeps its page (D140) but does not stand in this list: it is the first row that a class sees.
 
 **D311 · Villages that had to move say so, and say whose history the page tells.** The 45 places of Markaz Nasr carry names

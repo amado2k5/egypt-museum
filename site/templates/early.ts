@@ -66,14 +66,18 @@ export function startOf(start: string[] | undefined, list: EarlyPicture[]): Earl
   });
 }
 
-/** An old plate and a photograph of our time of one monument, side by side, each with its date. */
-export function pairSection(store: Store, pair: Pair | undefined): Raw | '' {
+/**
+ * An old plate and a photograph of our time of one monument, side by side, each with its date. When the photograph
+ * leads the page (`lead`), a sentence points to it: a page does not show one picture twice.
+ */
+export function pairSection(store: Store, pair: Pair | undefined, lead?: string): Raw | '' {
   if (!pair) return '';
   return h`<section class="then-now" aria-labelledby="h-then"><h2 id="h-then">${t('pic.then')}</h2><p>${t('pic.then.note')}</p>
 <div class="pair"><div><h3>${t('pic.then.old', pair.then.when)}</h3>${figure(store, pair.then.r.id)}</div>
-<div><h3>${t('pic.then.new', pair.nowWhen)}</h3>${figure(store, pair.now.id)}</div></div></section>`;
+<div><h3>${t('pic.then.new', pair.nowWhen)}</h3>${
+    pair.now.id === lead ? h`<p>${t('pic.then.above')}</p>` : figure(store, pair.now.id)}</div></div></section>`;
 }
 
 export function thenNowSection(store: Store, r: R): Raw | '' {
-  return r.cls === 'monument' || r.cls === 'place' ? pairSection(store, thenAndNow(store, r)) : '';
+  return r.cls === 'monument' || r.cls === 'place' ? pairSection(store, thenAndNow(store, r), r.img?.[0]) : '';
 }

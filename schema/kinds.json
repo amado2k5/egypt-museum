@@ -210,6 +210,10 @@
     "international organisation",
     "international organisations"
    ],
+   "movement": [
+    "movement",
+    "movements"
+   ],
    "musical-group": [
     "musical group",
     "musical groups"
@@ -463,6 +467,10 @@
    "quarry": [
     "quarry",
     "quarries"
+   ],
+   "railway": [
+    "railway",
+    "railways"
    ],
    "railway-station": [
     "railway station",
@@ -928,6 +936,10 @@
     "quarter",
     "quarters"
    ],
+   "rapids": [
+    "rapids",
+    "rapids"
+   ],
    "reef": [
     "reef",
     "reefs"
@@ -939,6 +951,10 @@
    "river": [
     "river",
     "rivers"
+   ],
+   "road": [
+    "old road",
+    "old roads"
    ],
    "sea": [
     "sea",
@@ -1187,6 +1203,10 @@
    "food": [
     "food",
     "foods"
+   ],
+   "game": [
+    "game",
+    "games"
    ],
    "hieroglyph": [
     "hieroglyph",

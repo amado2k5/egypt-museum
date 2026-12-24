@@ -127,6 +127,19 @@ export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boo
   return h`<ul class="cards${opts.cls ? ' ' + opts.cls : ''}">${list.map((r) => card(store, r, opts))}</ul>`;
 }
 
+/**
+ * A wall of people in the order of the list: a portrait where the museum has a free one, and the name in large Arabic
+ * letters where it has none. The colour at the top is the colour of the chapter.
+ */
+export function faces(store: Store, list: R[]): Raw {
+  return h`<ul class="faces">${list.map((r) => {
+    const ar = arabicName(r);
+    const pic = thumb(store, r);
+    const chapter = r.rel?.find((e) => e[0] === 'in_period')?.[1];
+    return h`<li${chapter ? h` data-c="${chapter.slice(chapter.indexOf('/') + 1)}"` : ''}><a href="${r.url}"><span class="face">${pic || h`<span class="face-name${(ar ?? r.label).length > 16 ? ' long' : ''}" aria-hidden="true">${ar ? foreign(ar, 'ar') : r.label}</span>`}</span><span class="t">${r.label}</span></a><span class="meta">${years(r)}</span></li>`;
+  })}</ul>`;
+}
+
 export function crumbs(items: [string, string][]): Raw {
   return h`<nav class="crumbs" aria-label="${t('crumb.label')}"><ol><li><a href="/">${t('crumb.home')}</a></li>${
     items.map(([href, label]) => h`<li><a href="${href}">${label}</a></li>`)}</ol></nav>`;
@@ -256,4 +269,12 @@ export function openingFigure(store: Store, o: Opening | undefined): { html: Raw
   const pic = x && figure(store, x.media.id, true, x.of, x);
   if (!x || !pic) return undefined;
   return { html: h`${pic}<p class="hall-of">${t('hall.pic')} <a href="${x.of.url}">${x.of.label}</a></p>`, tall: x.tall };
+}
+
+/** The same picture, small, beside the name of the chapter in a list. The link beside it has the words. */
+export function openingThumb(store: Store, o: Opening | undefined): Raw | '' {
+  const file = openingOf(store, o)?.media.file;
+  if (!file) return '';
+  const w = file.w[0];
+  return h`<img class="thumb" src="/media/${file.base}-${w}.${file.fmt}" width="${w}" height="${Math.round(w * (file.ow && file.oh ? file.oh / file.ow : 1))}" alt="" loading="lazy" decoding="async">`;
 }

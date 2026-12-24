@@ -95,7 +95,9 @@ These sentences join two sources that no author of ours joined.
 - **By a rule of the museum**: pictures that show a prophet (described and linked), organisations on the block list (told as "an armed
   group"), modern nude and erotic prints, 13 living people whom Wikidata describes by a crime or by their faith (D273 has the rule for the words).
 - **By a rule of a server**: GeoNames' alternate names and the American archives' catalogue (`robots.txt`). The Art Institute of Chicago's
-  picture server refused after 65 pictures: ask the museum before anyone starts again.
+  picture server refused after 65 pictures: ask the museum before anyone starts again. Wikimedia Commons answered "too many requests"
+  after 78 pictures chosen by hand: `schema/pictures-waiting.json` keeps the 161 that are chosen and not here, and the files that nobody has
+  looked at yet for 182 more records (`13-media.md`, section 12).
 
 ## 6. Not checked by a person
 
@@ -116,3 +118,8 @@ the audio descriptions and captions of the films. The method page says so.
 - UN documents and theses are linked and cited in our own words; nothing of them is copied.
 - Stowasser's translation of al-Maqrizi is CC BY-NC (D183): cited, never copied.
 - 19 of 39 harvested 3D scans wait for data on their licence or their object.
+- `schema/commons-us-grounds.json`: Egyptian photographs that Commons holds by the law of Egypt alone. The word on the United States is our
+  reading of that law (D306). A person who knows the law should read the list once.
+- Pictures of new buildings that came with the image statements of Wikidata (D309).
+- al-Mansur, al-Muqtadir, al-Musta'sim, Harun al-Rashid and Hasan-i Sabbah still show a picture that a painter made up centuries later. The
+  page of al-Shafi'i lost its own for that reason (D301).

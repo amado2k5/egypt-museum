@@ -12,7 +12,7 @@ In 1887 a woman dug for good earth in the ruins of [Amarna](/place/amarna/). She
 
 :: place place/amarna
 
-:: picture media/commons-75306332
+:: picture media/commons-97436498
 
 Old walls of mud brick fall apart into a soil that feeds the fields. The woman was digging for it, as Egyptian farmers do. {cite:pfeiffer-tell-el-amarna-and-the-bible "nitrous soil|A peasant woman"} Our sources do not give her name. She took the pieces for useless old clay and sold more than 300 of them to a neighbour for ten piastres. {cite:budge-by-nile-and-tigris-1920 p.172 "bits of|10"} The buyer took them to the village of Hajji Qandil, where they were sold again for ten pounds. {cite:budge-by-nile-and-tigris-1920 p.172 "changed hands"}
 

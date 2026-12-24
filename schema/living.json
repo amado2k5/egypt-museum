@@ -1,7 +1,12 @@
 {
-  "about": "What the museum prints about a person who may be living, when the record comes from Wikidata (tools/ingest/lib/living.ts). `words`: the words that a line under a name may hold; Claude Opus 5.6 read the 1,847 different lines of these people on 24 December 2026 and refused 64. `occupations` and `genres`: the values that may be written, out of all that were read. `movements`: a tie of membership to them is not written, because it can be a charge. `lines`: a line written by hand. A new word, occupation or genre is not printed until somebody has read it and added it here.",
+  "about": "What the museum prints about a person who may be living, when the record comes from Wikidata (tools/ingest/lib/living.ts). `words`: the words that a line under a name may hold; Claude Opus 5.6 read the 1,847 different lines of these people on 24 December 2026 and refused 64. `occupations` and `genres`: the values that may be written, out of all that were read. `movements`: no tie to these records is written, because it can be a charge or bring harm; `movement_names` does the same for a movement that has no record and stands as the words of a fact. `lines`: a line written by hand. A new word, occupation or genre is not printed until somebody has read it and added it here.",
   "born_from": 1915,
-  "movements": ["group/muslim-brotherhood", "group/revolutionary-socialists"],
+  "movements": ["group/muslim-brotherhood", "group/freedom-and-justice-party", "topic/general-guide-of-the-muslim-brotherhood", "group/revolutionary-socialists"],
+  "movement_names": [
+    "April 6 Youth Movement", "Coalition of the Youth of the Revolution", "Egyptian Commission for Rights and Freedoms", "FEMEN",
+    "Freedom and Justice Party", "Les Horaces (National Rally)", "MeToo movement", "Muslim Brotherhood", "Muslim Brotherhood in Egypt",
+    "Revolutionary Socialists", "counter-jihad"
+  ],
   "lines": {
     "person/mohamed-elbaradei": "Egyptian law scholar and diplomat, 4th Director General of the International Atomic Energy Agency, Nobel Peace Prize recipient",
     "person/elham-ali": "Professor of oceanography at Suez University",

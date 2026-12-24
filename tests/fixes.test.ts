@@ -84,3 +84,14 @@ test('a join keeps the line that says more', () => {
   assert.equal(betterLine(undefined, 'An ancient place, cited: BAtlas 75 E1 Serapeum'), undefined);
   assert.equal(betterLine('temple', 'A temple.'), undefined);
 });
+
+test('a name of somebody else goes from the names of the entity, and a row that finds none stops the run', () => {
+  const reader = leftOutReader([['Q1', 'Mary', 'name', 'مارية القبطية', 'why']]);
+  const e = { q: 'Q1', en: 'Mary', ar: 'مارية القبطية', aar: ['مارية', 'مارية القبطية'], c: {} };
+  reader.apply(e);
+  assert.deepEqual([e.ar, e.aar], [undefined, ['مارية']]);
+  reader.done();
+  const unused = leftOutReader([['Q1', 'Mary', 'name', 'another', 'why']]);
+  unused.apply({ q: 'Q1', en: 'Mary', aar: ['مارية'], c: {} });
+  assert.throws(() => unused.done(), /has no name with the value "another"/);
+});

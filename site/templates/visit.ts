@@ -16,13 +16,13 @@ import { chapterYears, page } from './shell.ts';
  * Kinds of monument that a visitor does not go to see, or can no longer see. They keep their own pages and lists.
  * A street or a square is a way to the sights: the mosques and the houses on it have records of their own.
  */
-const NOT_A_SIGHT = new Set(['airport', 'port', 'stadium', 'railway-station', 'street', 'square', 'mine', 'well', 'lost-building']);
+const NOT_A_SIGHT = new Set(['airport', 'port', 'stadium', 'railway-station', 'railway', 'street', 'square', 'mine', 'well', 'lost-building']);
 /**
  * The kind `building` holds two sorts of record: gates, chapels and old houses, and the offices, hotels and flats
  * of today. A building begun in 1950 or later is one of the second sort, and so is one that its own record calls so.
  */
 const OF_TODAY = 1950;
-const DAILY_USE = /\b(skyscraper|hotel|shopping|retail|residential tower|consulate|ministry|bank|headquarters|health cent(?:er|re)|detoxification|megaproject|railway station|metro station|building in africa)\b/i;
+const DAILY_USE = /\b(skyscraper|hotel|shopping|retail|residential tower|consulate|ministry|bank|headquarters|health cent(?:er|re)|detoxification|megaproject|power plant|solar park|pipeline|railway station|metro station|building in africa)\b/i;
 /**
  * Places that are sights in themselves, when they are among the better known records. Most of the other ancient
  * places are names in papyri and in old geographers, and the records do not say that anything can be seen there.

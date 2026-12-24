@@ -33,9 +33,9 @@
   },
   {
    "name": "pack-0003.tar",
-   "sha256": "c7ea2b7eeb2d4b0a6fa099b90836094f3934c4f77ba01efb7a86837e14f45a5c",
-   "bytes": 281148928,
-   "files": 2468
+   "sha256": "73d2e238a108ed07bff43bc4624b1b45b6df7b6a616bdaf07c2982983fc89679",
+   "bytes": 214940160,
+   "files": 1956
   },
   {
    "name": "pack-0004.tar",
@@ -45,21 +45,27 @@
   },
   {
    "name": "pack-0005.tar",
-   "sha256": "6bfda2200666c0b978cefa17a1faf16422e3f31ff64c7fb5fee5424da13e4133",
-   "bytes": 278858240,
-   "files": 2460
+   "sha256": "b9c92a1bff28334b5645c79499a58e44416d74f969a6302e2b6c1d3730fc60d8",
+   "bytes": 278720000,
+   "files": 2457
   },
   {
    "name": "pack-0006.tar",
-   "sha256": "dcfff74d96effaa2ab6981a1f4b0860a8e4ee25e840ec6e50bb13c411ea90116",
-   "bytes": 1899938304,
-   "files": 14930
+   "sha256": "f359a4ca3d7506fcacfe10330655bb7e52849ba72220bead15c4ed29dd3bb742",
+   "bytes": 1898170368,
+   "files": 14913
   },
   {
    "name": "pack-0007.tar",
-   "sha256": "a1229bdff31393257b7bd962ff8baad49e88d58f63d04b35fa3746bb8d79a0cb",
-   "bytes": 557100544,
-   "files": 5005
+   "sha256": "08f33b446267a563ccc5a55fad9c69e10d1b1465aec9a72a4f74c12b302686ef",
+   "bytes": 556763648,
+   "files": 5000
+  },
+  {
+   "name": "pack-0008.tar",
+   "sha256": "9bade1d184795fffd4dd67fd4952a3a489a80fa15767fad99ef84dcdfbce3734",
+   "bytes": 18767872,
+   "files": 183
   },
   {
    "name": "plates-0001.tar",

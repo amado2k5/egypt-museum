@@ -137,13 +137,15 @@ export type CommonsLicence = { cls: string; copy: boolean; name: string; why?: s
  *   in Egypt; its status elsewhere is not checked. That is the class `egypt-pd`, which the museum does not copy.
  *   The same holds for the law of any one country other than the United States ("PD Israel", "PD-Syria",
  *   "PD France" alone): the museum is read everywhere, so such a file is not copied either.
+ * `elsewhere` is what a person found on the status in the United States (`schema/commons-us-grounds.json`): with it a
+ * file that Commons holds by the law of one country is copied.
  */
 /** A ground of the public domain that is the law of one country other than the United States. */
-const LOCAL_PD = /^PD[- ](?:Egypt|France|Israel|Syria|Lebanon|Palestine|Jordan|Iraq|Iran|Turkey|Ottoman|Sudan|Libya|China|India|Japan|Russia|Italy|Germany|Sweden|New Zealand|Australia|Canada)\b/i;
+const LOCAL_PD = /^PD[- ](?:Egypt|France|Israel|Syria|Lebanon|Palestine|Jordan|Iraq|Saudi Arabia|Tunisia|Algeria|Morocco|Iran|Turkey|Ottoman|Sudan|Libya|China|India|Japan|Russia|Italy|Germany|Sweden|New Zealand|Australia|Canada)\b/i;
 /** A ground that holds nearly everywhere: the author died seventy years ago or more. */
 const LONG_DEAD = /^Author died more than (?:[7-9]\d|\d{3,}) years ago\b/i;
 
-export function commonsLicence(s: Sidecar): CommonsLicence {
+export function commonsLicence(s: Sidecar, elsewhere?: string): CommonsLicence {
   const name = plain(s.license);
   if (NO_KNOWN.test(name)) return { cls: 'no-known-restrictions', copy: true, name: 'No known copyright restrictions' };
   const lic = normaliseLicence(s.license);
@@ -151,7 +153,7 @@ export function commonsLicence(s: Sidecar): CommonsLicence {
   if ((lic.cls === 'cc-by' || lic.cls === 'cc-by-sa') && !lic.version) {
     return { cls: lic.cls, copy: false, name, why: `the licence "${name}" names no version` };
   }
-  if (lic.cls === 'pd') {
+  if (lic.cls === 'pd' && !elsewhere) {
     const cats = rawCategories(s);
     const grounds = cats.filter((c) => /^PD(?:[- ]|$)/i.test(c) && !/missing SDC/i.test(c));
     if (grounds.length && grounds.every((c) => LOCAL_PD.test(c)) && !cats.some((c) => LONG_DEAD.test(c))) {
@@ -162,6 +164,28 @@ export function commonsLicence(s: Sidecar): CommonsLicence {
     }
   }
   return { cls: lic.cls, copy: true, name };
+}
+
+/**
+ * What a person found on the status in the United States of files that Commons holds as public domain by the law of one
+ * country only: `schema/commons-us-grounds.json`. Each entry names one file and says why it is free there too.
+ */
+export type UsGrounds = { about: string; by: string; written: string; grounds: { id: string; why: string }[] };
+export function usGroundProblems(v: unknown): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const g of (v as UsGrounds).grounds ?? []) {
+    if (!/^media\/commons-\d+$/.test(g.id ?? '')) out.push(`"${g.id}" is not the id of a Commons picture`);
+    if (seen.has(g.id)) out.push(`${g.id} is there twice`);
+    seen.add(g.id);
+    if (typeof g.why !== 'string' || g.why.length < 30 || g.why.length > 300) out.push(`${g.id}: "why" must say in 30 to 300 letters why the file is free in the United States`);
+  }
+  if (!Array.isArray((v as UsGrounds).grounds)) out.push('"grounds" must be a list');
+  return out;
+}
+/** True when Commons names the law of one country among the grounds of the public domain, so that a word on the United States has a sense. */
+export function localPd(s: Sidecar): boolean {
+  return normaliseLicence(s.license).cls === 'pd' && rawCategories(s).some((c) => LOCAL_PD.test(c));
 }
 
 /** Words of a title or a category that say an AI tool made or changed the picture. The museum takes no such picture. */
@@ -220,11 +244,11 @@ export function commonsFlags(s: Sidecar): string[] {
  */
 export function commonsMediaRecord(
   s: Sidecar, picture: { base: string; w: number[]; ow: number; oh: number; fmt: string }, at?: string,
-  look: (flags: string[]) => string[] = (flags) => flags,
+  look: (flags: string[]) => string[] = (flags) => flags, elsewhere?: string,
 ): { rec: Rec } | { why: string } {
   const id = String(s.pageid ?? '');
   if (!/^\d+$/.test(id)) return { why: 'no page id' };
-  const lic = commonsLicence(s);
+  const lic = commonsLicence(s, elsewhere);
   if (!lic.copy) return { why: lic.why! };
   const ai = aiMade(s);
   if (ai) return { why: `made or changed by an AI tool ("${ai}")` };
@@ -241,6 +265,7 @@ export function commonsMediaRecord(
   const fact = (k: string, v: string) => { if (v) facts.push({ k, v: clip(v, 300), s: 0 }); };
   fact('author', authorOf(s.artist));
   fact('licence', lic.name);
+  fact('public domain in the United States', elsewhere ?? '');
   fact('date', plain((s.date ?? '').split(/date QS:/)[0]));
   fact('origin', originOf(s.credit));
   const cats = categoriesOf(s);
