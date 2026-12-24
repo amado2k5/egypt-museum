@@ -146,12 +146,6 @@ function captionFiles(out: Out, m: R): void {
   if (m.kind === 'film' && seen) out.write(`assets/captions/${m.slug}.descriptions.vtt`, descriptionsVtt(seen, m.play!.dur!));
 }
 
-/** The figures of the exhibit, read from the records: films, sounds and shapes. */
-export function avCounts(store: Store): { films: number; sounds: number; shapes: number } {
-  const list = pieces(store);
-  return { films: list.filter((m) => m.kind === 'film').length, sounds: list.filter((m) => m.kind === 'sound').length, shapes: shapes(store).length };
-}
-
 export function avPages(store: Store, out: Out): number {
   const all = pieces(store), models = shapes(store);
   if (!all.length && !models.length) return 0;
