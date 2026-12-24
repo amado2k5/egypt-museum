@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/encyclopedia-com-boutros-ghali","loc":"","hash":"1158d5d1533ad1b7","status":"unverifiable-by-index"},
+{"s":"source/encyclopedia-com-boutros-ghali","loc":"","hash":"3296e0e8d165f33e","status":"unverifiable-by-index"},
+{"s":"source/encyclopedia-com-boutros-ghali","loc":"","hash":"53d83997ab5a6606","status":"unverifiable-by-index"},
+{"s":"source/encyclopedia-com-boutros-ghali","loc":"","hash":"84d7e3896db1a4c2","status":"unverifiable-by-index"},
+{"s":"source/frus-1977-80v09ed2","loc":"p.304","hash":"a24b3a645abe53c2","status":"verified","terms":["Israel","Bank","Gaza"],"missing":["Americans"],"hint":["West Bank","Gaza","correlation"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v09Ed2.xml"},
+{"s":"source/islam-museum","loc":"person/boutros-boutros-ghali","hash":"44af4eba2015d836","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/boutros-boutros-ghali","hash":"53d83997ab5a6606","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/boutros-boutros-ghali","hash":"794be456064e79f6","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/boutros-boutros-ghali","hash":"99695e0d6f20c402","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/boutros-boutros-ghali","hash":"b6af6361da56cf15","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1257","hash":"99695e0d6f20c402","status":"unverifiable-by-index"}
+]}

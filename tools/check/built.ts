@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { isFileName } from '../../site/lib/pictext.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 const DIST = join(ROOT, 'dist');
@@ -75,6 +76,13 @@ export function pageProblems(file: string, html: string, origin: string): string
   for (const m of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/\salt="/.test(m[0])) { p.push(`an image has no alt attribute: ${m[0].slice(0, 80)}`); break; }
     if (!/\swidth="\d+"/.test(m[0]) || !/\sheight="\d+"/.test(m[0])) { p.push(`an image has no width and height: ${m[0].slice(0, 80)}`); break; }
+  }
+  // A caption and an alt text say what the picture shows. The raw name of a file says nothing (decision D292).
+  const plain = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&[#\w]+;/g, ' ').trim();
+  for (const m of html.matchAll(/<span class="cap">([\s\S]*?)<\/span> <span class="credit">|<img\b[^>]*\salt="([^"]+)"/g)) {
+    const words = plain(m[1] ?? m[2] ?? '');
+    if (m[1] !== undefined && !words) { p.push('a caption with no words'); break; }
+    if (words && isFileName(words)) { p.push(`the raw name of a file as a caption or an alt text: "${words.slice(0, 80)}"`); break; }
   }
   // Text that was escaped twice shows its entity to the visitor (`&quot;` on the page). The cause is in a template.
   const twice = /&amp;(?:quot|amp|lt|gt|#\d+|#x[0-9a-f]+);/i.exec(html);
@@ -182,6 +190,8 @@ function scan(): Found {
   };
   const rules = pictureRules();
   const pages: string[] = [];
+  // Two pages with one title are two tabs, two bookmarks and two answers of a search engine that nobody can tell apart.
+  const titles = new Map<string, string>();
   let footer: string | undefined;
   let header: string | undefined;
   let footerFile = '';
@@ -201,6 +211,11 @@ function scan(): Found {
     const file = `dist/${f}`;
     if (f !== '404.html') pages.push('/' + f.replace(/index\.html$/, ''));
     for (const message of pageProblems(f, html, origin)) found.html.push({ file, message });
+    // A piece of a text keeps the whole text in memory: the copy lets the page go, and 140,000 pages with it.
+    const title = Buffer.from(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '').toString();
+    const twin = titles.get(title);
+    if (twin) found.html.push({ file, message: `the title "${title.slice(0, 120)}" is also the title of ${twin}` });
+    else titles.set(title, file);
     for (const message of pictureProblems(html, rules)) found.images.push({ file, message });
     if (buf.length > LIMITS.page) found.weight.push({ file, message: `the page is ${buf.length} bytes; the limit is ${LIMITS.page}` });
     const seen = new Set<string>();
@@ -262,7 +277,7 @@ function scan(): Found {
   return found;
 }
 
-export const htmlCheck: Check = { name: 'html', about: 'every built page is well formed: one h1, headings in order, alt text, no inline code', run: () => scan().html };
+export const htmlCheck: Check = { name: 'html', about: 'every built page is well formed: a title of its own, one h1, headings in order, alt text, no inline code', run: () => scan().html };
 export const linksCheck: Check = { name: 'links', about: 'every link inside the site leads to a page that the build made', run: () => scan().links };
 export const imagesCheck: Check = { name: 'images', about: 'no picture of a prophet or a Companion is shown; human remains stand behind their notice', run: () => scan().images };
 export const weightCheck: Check = { name: 'weight', about: 'pages, the stylesheet and the scripts are inside their budgets', run: () => scan().weight };

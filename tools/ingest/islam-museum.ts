@@ -21,12 +21,13 @@ import { readJsonl, writeShards } from './lib/jsonl.ts';
 import { imMarks, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
-import { addNote, chapterForDate, chapterOfState, dateFromHijriYear, dateFromWikidata } from './lib/chronology.ts';
+import { addNote, chapterForDate, chapterOfState, dateFromHijriYear, dateFromWikidata, yearOfHijriDeath } from './lib/chronology.ts';
 import { fixesFile, formerIdsOfFixes, textReader } from './lib/fixes.ts';
 import { chapterInOffice, dateOf, officeStatements, ruleReader, samePerson, withoutBareRepeats, type OfficeStatement } from './lib/rule.ts';
 import { firstSentence } from './lib/sentence.ts';
 import { isSlug } from './lib/slug.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
+import { valueReader, valuesFile } from './lib/values.ts';
 import { best, first, HARVESTED, ids, needQualifiers, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
 
 /** The commit of islam.museum's main branch that the export was made from. */
@@ -106,6 +107,7 @@ const chosen = all.filter((r) => {
 // card of islam.museum says about itself: "Draft card for …; its sources are not yet checked on the page". Such a card
 // gives one line, without these words, and no summary.
 const TEXTS = textReader();
+const VALUES = valueReader(valuesFile());
 const DRAFT_CARD = /^Draft card for (?:the )?([^;]+?)(?:; (?:its|the|his|her) [^;]* not yet checked on the page)?\.?$/;
 const draftCards = new Set<string>();
 for (const r of chosen) {
@@ -170,7 +172,8 @@ for (const r of chosen) {
   idOf.set(r.id, registry.mint(CLASS[r.class], [...(was?.startsWith(`${CLASS[r.class]}/`) ? [was.split('/')[1]!] : []), slug, `${slug}-im`], keys));
 }
 for (const [from, row] of ONE_THING) {
-  const to = idOf.get(row[2]!);
+  // The other record can be one that another tool keeps: "place/al-manara-iskandariyya" is monument/lighthouse-of-alexandria.
+  const to = idOf.get(row[2]!) ?? (registry.has(row[2]!) ? row[2]! : undefined);
   if (!oneThingSeen.has(from)) throw new Error(`schema/record-fixes.json (imSame) names ${from}, and islam.museum publishes no such record about Egypt`);
   if (!to) throw new Error(`schema/record-fixes.json (imSame) joins ${from} to ${row[2]}, and no record of islam.museum has that id here`);
   idOf.set(from, to);
@@ -258,7 +261,12 @@ const collect = (v: unknown) => {
     else collect(x);
   });
 };
-for (const r of chosen) if (idOf.has(r.id) && !notWritten.has(r.id)) collect(r);
+for (const r of chosen) {
+  if (!idOf.has(r.id) || notWritten.has(r.id)) continue;
+  collect(r);
+  // A source that only the text names, "{cite:shadharat-dhahab p. 122}", is cited too: without a record the page prints its code.
+  for (const [, slug] of String(r.summary?.en ?? '').matchAll(/\{cite:([a-z0-9-]+)/g)) usedSources.add(`source/${slug}`);
+}
 const sourceRecs = new Map<string, Im>(all.filter((r) => r.class === 'source').map((r) => [r.id, r]));
 const sourceId = (imId: string): string | undefined => {
   if (!sourceRecs.has(imId)) return undefined;
@@ -343,6 +351,12 @@ for (const r of chosen) {
   }
   let start = parseDate(r.born ?? r.date?.start ?? r.date ?? r.built ?? r.start ?? r.founded ?? r.composed);
   let end = parseDate(r.died ?? r.date?.end ?? r.end);
+  // A Hijri year touches two years of the common era. Where the text says the month, that decides.
+  const ah = Number(/^AH (\d+)$/.exec(end?.note ?? '')?.[1]);
+  if (end && ah && end.p === 'year') {
+    const y = yearOfHijriDeath(typeof r.summary?.en === 'string' ? r.summary.en : '', ah);
+    if (y !== undefined && y !== end.y) { bump('dates: the year of a death by the Hijri month that the text gives'); console.log(`  ${idOf.get(r.id)}: died ${end.y} -> ${y}`); end = { ...end, y }; }
+  }
   for (const n of fixesFile().notes.filter((x) => x.im === r.id)) {
     if (r.label.en !== n.label) throw new Error(`schema/record-fixes.json (notes) expects the label "${n.label}" for ${r.id}; islam.museum has "${r.label.en}"`);
     const d = n.at === 'start' ? start : end;
@@ -467,7 +481,7 @@ for (const r of chosen) {
   // among them, which the builder needs for the honorific).
   const roles = new Set<string>();
   for (const o of [...(r.roles ?? []), ...(r.occupations ?? [])] as any[]) if (typeof o === 'string') roles.add(o.replace(/[_-]/g, ' '));
-  for (const v of roles) facts.push({ k: 'occupation', v, s: 0 });
+  for (const v of roles) { const word = VALUES.read('occupation', v, id); if (word) facts.push({ k: 'occupation', v: word, s: 0 }); }
   if (typeof r.status_now === 'string') facts.push({ k: 'state today', v: r.status_now.replace(/_/g, ' '), s: 0 });
   for (const m of (r.materials ?? []) as any[]) if (typeof m === 'string') facts.push({ k: 'material', v: m, s: 0 });
 
@@ -569,6 +583,7 @@ const today = new Set([...out.values()].flat().map((r) => r.id));
 const lost = [...before.values()].filter((id) => !today.has(id) && !registry.has(id)).sort();
 if (lost.length) throw new Error(`${lost.length} ids of the last run have no record now, and schema/record-fixes.json (former) says of none where it leads:\n  ${lost.join('\n  ')}`);
 const written: Record<string, number> = {};
+VALUES.done();
 for (const [cls, recs] of [...out].sort()) written[cls] = writeShards(cls, 'im', recs);
 // The flagged people and the marks that gave the flag, for a person to review.
 const kept = new Set((out.get('person') ?? []).map((r) => r.id));

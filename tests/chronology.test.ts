@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CHAPTERS, chapterForDynasty, chapterForYear, chapterNear, chaptersInText, dateFromWikidata, dynastiesInText, endCannotBe, periodChapters }
+import { CHAPTERS, chapterForDynasty, chapterForYear, chapterNear, chaptersInText, dateFromWikidata, dynastiesInText, endCannotBe, fitsDates, periodChapters, sharperDate, yearFor, yearOfHijriDeath }
   from '../tools/ingest/lib/chronology.ts';
 
 test('there are thirty chapters, numbered in order, twenty after Cleopatra', () => {
@@ -90,4 +90,35 @@ test('a chapter is near a span of years when it comes within sixty years of it',
   assert.ok(chapterNear('period/roman', -50, 20));
   assert.ok(!chapterNear('period/new-kingdom', 1880, 1900));
   assert.ok(!chapterNear('period/none-such', 1, 2));
+});
+
+test('the year that stands for a wide date is the middle of the time that the date can mean', () => {
+  assert.equal(yearFor({ y: -1350, p: 'year' }), -1350);
+  assert.equal(yearFor({ y: 1905, p: 'decade' }), 1905);
+  // "The 3rd millennium BCE" is stored as its first year or as its last one: the same time, and so the same chapter.
+  assert.equal(yearFor({ y: -3000, p: 'millennium' }), yearFor({ y: -2001, p: 'millennium' }));
+  assert.equal(chapterForYear(yearFor({ y: -2001, p: 'millennium' }))?.id, 'period/old-kingdom');
+});
+
+test('a chapter must come near the dates of a record; the old chronologies have more room', () => {
+  assert.ok(fitsDates('period/new-kingdom', { y: -1500, p: 'year' }, { y: -1400, p: 'year' }));
+  assert.ok(!fitsDates('period/new-kingdom', { y: -1980, p: 'year' }, { y: -1700, p: 'year' }));
+  assert.ok(fitsDates('period/new-kingdom', undefined, undefined));
+  assert.ok(!fitsDates('period/ptolemaic', { y: 70, p: 'year' }, { y: 140, p: 'year' }));
+});
+
+test('"born in the 13th century, died in 1260": the exact date stays, and two dates that cannot meet say nothing', () => {
+  assert.equal(sharperDate({ y: 1300, p: 'century' }, { y: 1260, m: 10, d: 24, p: 'day' }), 'end');
+  assert.equal(sharperDate({ y: 1300, p: 'century' }, { y: 1160, p: 'year' }), undefined);
+  assert.equal(sharperDate({ y: 1300, p: 'year' }, { y: 1260, p: 'year' }), undefined);
+  assert.equal(sharperDate({ y: -40, p: 'year' }, { y: -100, p: 'century' }), 'start');
+});
+
+test('the month of the Hijri year decides the year of a death', () => {
+  assert.equal(yearOfHijriDeath("caliphs; died Dhu'l-Hijja 874 {cite:x p. 1}", 874), 1470);
+  assert.equal(yearOfHijriDeath("died in Egypt, Rabi\u2019 I 264", 264), 877);
+  assert.equal(yearOfHijriDeath('died 3 Ramadan 658', 658), 1260);
+  // The text names another year, or no month: the table of years stays.
+  assert.equal(yearOfHijriDeath("died Dhu'l-Hijja 873", 874), undefined);
+  assert.equal(yearOfHijriDeath('died in 874', 874), undefined);
 });

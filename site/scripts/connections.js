@@ -303,7 +303,8 @@ function start() {
   ask('health').then((answer) => {
     const g = answer.data?.graph;
     if (!answer.data) { if (!id) tell(problem(answer, '')); return; }
-    if (!g?.synced) return;
+    // The service answers and its database is empty: it can answer no question, so the page says that it rests.
+    if (!g?.synced) { if (!id) tell(S.away); return; }
     const day = new Date(g.synced).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     root.after(el('p', { class: 'cx-graph' }, say(S.graph, num(g.records), num(g.edges), day)));
   });

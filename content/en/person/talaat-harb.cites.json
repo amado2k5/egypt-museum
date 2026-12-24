@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.219","hash":"496f8d2c8253b5d6","status":"verified","terms":["Nasser","1963"],"hint":["Bank Misr","nationalized","1963"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-2014-amended-2019","loc":"p.1","hash":"601b5f215451435a","status":"verified","hint":["طلعت حرب","الاقتصاد"],"offset":0,"leaf":"https://manshurat.org/node/14675"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.462","hash":"de2ec791990a58fd","status":"verified","terms":["1920"],"missing":["Banque","Misr"],"hint":["1920","national capitalism"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.758","hash":"fd50701bb2e3511e","status":"verified","terms":["Qasim","Amin"],"hint":["conservatism","replied"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.471","hash":"a1b7f58b601fd316","status":"verified","terms":["Muhammad","Abduh","Islam","French","1905"],"hint":["French","translation","1905"],"offset":0},
+{"s":"source/hansard-lords-1936-11-25-anglo-egyptian-treaty","loc":"p.387","hash":"806fdeb3de227ecd","status":"verified","missing":["1936","House","Lords"],"hint":["Bank Misr","institutions"],"offset":0,"leaf":"https://api.parliament.uk/historic-hansard/lords/1936/nov/25/anglo-egyptian-treaty"},
+{"s":"source/wikidata","loc":"Q12246619","hash":"2c4127e24520bba9","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q2060638","hash":"de2ec791990a58fd","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q2571543","hash":"dbb3cb62afa83613","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q2571543","hash":"e2aa181fc075d3ba","status":"unverifiable-by-index"}
+]}

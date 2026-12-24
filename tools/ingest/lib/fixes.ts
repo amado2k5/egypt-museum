@@ -16,6 +16,8 @@ export type FixFile = {
   leftOut: string[][];
   /** Wikidata id, label of the source, label of the record, reason. */
   labels: string[][];
+  /** Wikidata id, label of the source, the words that a statement with this value prints, reason. */
+  words: string[][];
   /** Wikidata id, label, description of the source, description of the record, evidence. */
   descs: string[][];
   /** Dates that the stored Wikidata does not have, or has wrong (then `leftOut` names the wrong one), from a book. */

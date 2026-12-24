@@ -6,18 +6,23 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { partsOf } from '../lib/texts.ts';
+import { frontRow } from '../lib/front.ts';
 import { accountSection, Notes } from '../lib/prose.ts';
 import { byImportance, byName, byTime, STORY_CLASSES, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
-import { cards, countHead, crumbs, link } from './parts.ts';
+import { openings } from '../lib/openings.ts';
+import { cards, countHead, crumbs, link, openingFigure, hasThumb } from './parts.ts';
 import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
 import { governorateCards } from './visit.ts';
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** A capital at the start of a line. "c." before a year stays small. */
+const cap = (s: string) => (s.startsWith('c. ') ? s : s.charAt(0).toUpperCase() + s.slice(1));
 const SHOW = 12;
+/** The styles of the opening of a chapter and of the page of the rulers: site/styles/time.css. */
+export const TIME_CSS = raw('<link rel="stylesheet" href="/assets/time.css">');
 // The order of the classes on a chapter, a reach or a crossing page.
 const ORDER = ['state', 'person', 'event', 'place', 'monument', 'object', 'work', 'topic', 'deity', 'group'];
 
@@ -29,17 +34,19 @@ function byClassOf(list: R[]): Map<string, R[]> {
 
 /** The sections of a chapter, reach or crossing: the first records of each class and a link to the whole list. */
 function classSections(store: Store, out: Out, base: string, heading: string, list: R[],
-  ctx: { crumbs: [string, string][]; chapter?: string; reach?: string; hall: string }): { html: Raw; pages: number } {
+  ctx: { crumbs: [string, string][]; chapter?: string; reach?: string; hall: string }): { html: Raw; pages: number; here: [string, string, number][] } {
   const groups = byClassOf(list);
   let pages = 0;
   const parts: Raw[] = [];
+  const here: [string, string, number][] = [];
   for (const cls of ORDER) {
     const items = groups.get(cls);
     if (!items?.length) continue;
     const c = store.schema.classes[cls];
     const sorted = cls === 'event' || cls === 'state' ? items.slice().sort(byTime) : items;
-    parts.push(h`<section class="group">${countHead(2, cap(c.plural), items.length)}${
-      cards(store, (cls === 'event' ? items : sorted).slice(0, SHOW), { pic: cls === 'object' || cls === 'monument' })}${
+    here.push([`h-${cls}`, cap(c.plural), items.length]);
+    parts.push(h`<section class="group" aria-labelledby="h-${cls}">${countHead(2, cap(c.plural), items.length, `h-${cls}`)}${
+      cards(store, cls === 'object' ? frontRow(items, SHOW, (r) => hasThumb(store, r)) : (cls === 'event' ? items : sorted).slice(0, SHOW), { pic: cls === 'object' || cls === 'monument' })}${
       items.length > SHOW ? h`<p class="more"><a href="${base}${cls}/">See all ${num(items.length)} ${c.plural}</a></p>` : ''}</section>`);
     if (items.length > SHOW) {
       pages += listPages(store, out, {
@@ -48,7 +55,7 @@ function classSections(store: Store, out: Out, base: string, heading: string, li
       });
     }
   }
-  return { html: h`${parts}`, pages };
+  return { html: h`${parts}`, pages, here };
 }
 
 function contentFile(cls: string, slug: string, ending = '.md'): string | undefined {
@@ -79,6 +86,8 @@ export function axisPages(store: Store, out: Out): number {
     const notes = new Notes();
     const text = contentFile('period', slug);
     const cites = contentFile('period', slug, '.cites.json') ?? null;
+    // The story stands first on the page, so its sources have the first numbers.
+    const story = text ? accountSection(text, `content/en/period/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${c.id}/`, title: c.label, kind: `Chapter ${c.n}`, parts: partsOf(html, 'h-account') })) : '';
     const facts: Raw[] = [];
     facts.push(h`<div><dt>Years</dt><dd>${cap(chapterYears(c))}${rec.src[0] ? notes.mark(rec.src[0]) : ''}</dd></div>`);
     const note = rec.facts?.find((f) => f.k === 'note');
@@ -95,18 +104,21 @@ export function axisPages(store: Store, out: Out): number {
     for (const s of rec.src) notes.add(s);
     const prev = chapters[i - 1];
     const next = chapters[i + 1];
+    const pic = openingFigure(store, openings().chapters[slug]);
+    const jump: [string, string, number?][] = [...(story ? [['h-account', t('chapter.story')] as [string, string]] : []), ['h-along', t('chapter.along.short')], ...secs.here];
     const body = h`<article class="rec rec-period">${crumbs([['/time/', 'Time']])}
-<header class="rec-head"><p class="kicker">Chapter ${c.n} of ${chapters.length}</p><h1>${c.label}</h1>
-<p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p></header>
-<section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">At a glance</h2><dl class="facts">${facts}</dl></section>
-${text ? accountSection(text, `content/en/period/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${c.id}/`, title: c.label, kind: `Chapter ${c.n}`, parts: partsOf(html, 'h-account') })) : ''}
-<section class="along" aria-labelledby="h-along"><h2 id="h-along">Along the River in this chapter</h2><ul class="tally">${river}</ul></section>
+<header class="open${pic ? (pic.tall ? ' open-tall' : ' open-wide') : ''}"><div class="open-words"><p class="kicker">${t('chapter.of', c.n, chapters.length)}</p><h1>${c.label}</h1>
+<p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
+<nav class="open-jump" aria-label="${t('chapter.jump')}"><ul>${jump.map(([id, label, n]) => h`<li><a href="#${id}">${label}</a>${n === undefined ? '' : h` <span class="count">${num(n)}</span>`}</li>`)}</ul></nav></header>
+<div class="rec-cols">${story ? h`<div class="rec-story">${story}</div>` : ''}
+<div class="rec-side"><section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">${t('chapter.glance')}</h2><dl class="facts">${facts}</dl></section>
+<section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('chapter.along')}</h2><ul class="tally">${river}</ul></section></div></div>
 ${secs.html}
 ${librarySection(store, c.id)}
 <nav class="compass" aria-label="Four directions"><ul>${prev ? h`<li class="go-e"><a rel="prev" data-go="e" href="/${prev.id}/"><span class="dir">Earlier</span> <span class="to">${prev.label}</span></a></li>` : ''}${
       next ? h`<li class="go-l"><a rel="next" data-go="l" href="/${next.id}/"><span class="dir">Later</span> <span class="to">${next.label}</span></a></li>` : ''}</ul></nav>
 ${sourcesList(store, notes)}</article>`;
-    out.page(`/${c.id}/`, page(store, { url: `/${c.id}/`, title: c.label, desc: `${c.long}. ${cap(chapterYears(c))}.`, chapter: c.id, hall: 'time', layout: 'p-record' }, body));
+    out.page(`/${c.id}/`, page(store, { url: `/${c.id}/`, title: c.label, desc: `${c.long}. ${cap(chapterYears(c))}.`, chapter: c.id, hall: 'time', layout: 'p-record', head: TIME_CSS }, body));
     pages++;
   });
 
@@ -125,15 +137,25 @@ ${sourcesList(store, notes)}</article>`;
     pages += secs.pages;
     const up = !r.beside ? reaches[i - 1] : undefined;
     const down = !r.beside && reaches[i + 1] && !reaches[i + 1].beside ? reaches[i + 1] : undefined;
+    const notes = new Notes();
+    const text = contentFile('reach', slug);
+    const cites = contentFile('reach', slug, '.cites.json') ?? null;
+    const story = text ? accountSection(text, `content/en/reach/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${r.id}/`, title: r.label, kind: 'Part of the River', parts: partsOf(html, 'h-account') })) : '';
+    const pic = openingFigure(store, openings().reaches[slug]);
+    const jump: [string, string, number?][] = [...(story ? [['h-account', t('rec.account')] as [string, string]] : []), ...(govs.length ? [['h-govs', t('reach.govs.short'), govs.length] as [string, string, number]] : []),
+      ['h-along', t('reach.along.short')], ...secs.here];
+    const along = h`<section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('reach.along')}</h2><ol class="tally">${through}</ol></section>`;
     const body = h`<article class="rec rec-reach">${crumbs([['/places/', 'Places']])}
-<header class="rec-head"><p class="kicker">Reach ${r.order} of ${reaches.length} of the River</p><h1>${r.label}</h1><p class="lede">${r.note}</p></header>
-${govs.length ? h`<section class="group">${countHead(2, t('visit.govs'), govs.length)}${governorateCards(store, govs)}</section>` : ''}
-<section class="along" aria-labelledby="h-along"><h2 id="h-along">This reach through time</h2><ol class="tally">${through}</ol></section>
+<header class="open${pic ? (pic.tall ? ' open-tall' : ' open-wide') : ''}"><div class="open-words"><p class="kicker">Reach ${r.order} of ${reaches.length} of the River</p><h1>${r.label}</h1><p class="lede">${r.note}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
+<nav class="open-jump" aria-label="${t('chapter.jump')}"><ul>${jump.map(([id, label, n]) => h`<li><a href="#${id}">${label}</a>${n === undefined ? '' : h` <span class="count">${num(n)}</span>`}</li>`)}</ul></nav></header>
+${story ? h`<div class="rec-cols"><div class="rec-story">${story}</div><div class="rec-side">${along}</div></div>` : ''}
+${govs.length ? h`<section class="group">${countHead(2, t('visit.govs'), govs.length, 'h-govs')}${governorateCards(store, govs)}</section>` : ''}
+${story ? '' : along}
 ${secs.html}
 <nav class="compass" aria-label="Four directions"><ul>${up ? h`<li class="go-u"><a data-go="u" href="/${up.id}/"><span class="dir">Upstream</span> <span class="to">${up.label}</span></a></li>` : ''}${
       down ? h`<li class="go-d"><a data-go="d" href="/${down.id}/"><span class="dir">Downstream</span> <span class="to">${down.label}</span></a></li>` : ''}</ul></nav>
-</article>`;
-    out.page(`/${r.id}/`, page(store, { url: `/${r.id}/`, title: r.label, desc: r.note, reach: r.id, hall: 'places', layout: 'p-record' }, body));
+${sourcesList(store, notes)}</article>`;
+    out.page(`/${r.id}/`, page(store, { url: `/${r.id}/`, title: r.label, desc: r.note, reach: r.id, hall: 'places', layout: 'p-record', head: TIME_CSS }, body));
     pages++;
   });
 

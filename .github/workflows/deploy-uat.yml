@@ -80,6 +80,11 @@ jobs:
       - name: Install the development dependencies
         run: npm ci --no-audit --no-fund
 
+      # The check `addresses` compares the records with the published version. A checkout of another branch
+      # does not hold it, and the check then fails. (A checkout of main holds it: deploy.yml needs no fetch.)
+      - name: Fetch the published version
+        run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+
       - name: Run the checks of the records and the sources
         run: npm run check:data
 
@@ -103,6 +108,15 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: node tools/deploy/publish-media.mjs --environment uat --require-complete
 
+      # The atlas reads its land from two tile archives. Without them its places stand on an empty ground.
+      - name: Check that the land under the atlas is in the bucket
+        continue-on-error: ${{ inputs.plan_only }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node tools/deploy/publish-tiles.mjs --environment uat --require-complete
+
       - name: Publish the changed files to R2 (or print the plan)
         id: publish
         env:
@@ -121,7 +135,35 @@ jobs:
           if [ "$ALLOW_DELETES" = "true" ]; then args+=(--allow-deletes); fi
           node tools/deploy/publish.mjs "${args[@]}"
 
-      # The UAT Worker has no secret to set. The Custom Domain is in the configuration, so the
+      # The graph Worker comes before the site Worker, which binds it by name: a binding to a Worker that
+      # does not exist makes the deploy of the site Worker fail. It has no address of its own.
+      - name: Deploy the graph Worker
+        if: ${{ !inputs.plan_only }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --config workers/graph/wrangler.uat.toml
+
+      # The four values go to Wrangler as JSON on standard input: never on a command line, never in a file.
+      # The state of the database does not matter here: a deploy passes while it is empty or paused.
+      - name: Set the graph Worker's secrets (the Neo4j connection)
+        if: ${{ !inputs.plan_only }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEO4J_URI: ${{ secrets.NEO4J_URI }}
+          NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
+          NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+          NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
+        run: |
+          set -euo pipefail
+          for name in NEO4J_URI NEO4J_USERNAME NEO4J_PASSWORD NEO4J_DATABASE; do
+            if [ -z "${!name}" ]; then echo "::error::The secret $name is not set: the graph service would have no connection."; exit 1; fi
+          done
+          node -e 'process.stdout.write(JSON.stringify({ NEO4J_URI: process.env.NEO4J_URI, NEO4J_USERNAME: process.env.NEO4J_USERNAME, NEO4J_PASSWORD: process.env.NEO4J_PASSWORD, NEO4J_DATABASE: process.env.NEO4J_DATABASE }))' \
+            | npx wrangler secret bulk --config workers/graph/wrangler.uat.toml
+
+      # The UAT site Worker has no secret to set. The Custom Domain is in the configuration, so the
       # first deploy creates the DNS record and the certificate of uat-egypt.islam.museum.
       - name: Deploy the site Worker
         if: ${{ !inputs.plan_only }}
@@ -131,14 +173,15 @@ jobs:
         run: npx wrangler deploy --config workers/site/wrangler.uat.toml
 
       # It asks again for up to ten minutes: a new Custom Domain needs a few minutes for its
-      # certificate, and the edge may answer with a copy of a page for five minutes.
+      # certificate, and the edge may answer with a copy of a page for five minutes. A missing part of the
+      # museum makes the run red. An empty or paused graph database is a warning in the run summary.
       - name: Smoke test the live site
         if: ${{ !inputs.plan_only }}
         run: |
           set -euo pipefail
           args=(--origin https://uat-egypt.islam.museum --robots noindex --dist dist --wait-seconds 600)
           args+=(--changed "$RUNNER_TEMP/changed-pages.txt")
-          if [ -f derived/media/packs.json ]; then args+=(--media-index derived/media); fi
+          args+=(--media-index derived/media --parts "atlas,media,texts,graph")
           node tools/deploy/smoke.mjs "${args[@]}"
 
       - name: Write the deploy record to the run summary

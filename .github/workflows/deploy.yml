@@ -5,8 +5,9 @@ name: Deploy production
 # It uploads only the files that changed. How it works, the guards and the roll-back are in
 # docs/engineering/06-hosting-and-deploy.md.
 #
-# This workflow does not upload media. If the media index (derived/media/) names a file that the
-# bucket does not hold, the workflow stops and asks for the Media workflow first.
+# This workflow does not upload media. If the media index (derived/media/) or the list of the tile
+# archives (derived/tiles/) names a file that the bucket does not hold, the workflow stops and asks
+# for the Media workflow first. It does not load the graph database either: that is "Neo4j sync".
 
 on:
   workflow_dispatch:
@@ -107,6 +108,15 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: node tools/deploy/publish-media.mjs --environment production --require-complete
 
+      # The atlas reads its land from two tile archives. Without them its places stand on an empty ground.
+      - name: Check that the land under the atlas is in the bucket
+        continue-on-error: ${{ inputs.plan_only }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node tools/deploy/publish-tiles.mjs --environment production --require-complete
+
       - name: Publish the changed files to R2 (or print the plan)
         id: publish
         env:
@@ -125,8 +135,36 @@ jobs:
           if [ "$ALLOW_DELETES" = "true" ]; then args+=(--allow-deletes); fi
           node tools/deploy/publish.mjs "${args[@]}"
 
+      # The graph Worker comes before the site Worker, which binds it by name: a binding to a Worker that
+      # does not exist makes the deploy of the site Worker fail. It has no address of its own.
+      - name: Deploy the graph Worker
+        if: ${{ !inputs.plan_only }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --config workers/graph/wrangler.production.toml
+
+      # The four values go to Wrangler as JSON on standard input: never on a command line, never in a file.
+      # The state of the database does not matter here: a deploy passes while it is empty or paused.
+      - name: Set the graph Worker's secrets (the Neo4j connection)
+        if: ${{ !inputs.plan_only }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEO4J_URI: ${{ secrets.NEO4J_URI }}
+          NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
+          NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+          NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
+        run: |
+          set -euo pipefail
+          for name in NEO4J_URI NEO4J_USERNAME NEO4J_PASSWORD NEO4J_DATABASE; do
+            if [ -z "${!name}" ]; then echo "::error::The secret $name is not set: the graph service would have no connection."; exit 1; fi
+          done
+          node -e 'process.stdout.write(JSON.stringify({ NEO4J_URI: process.env.NEO4J_URI, NEO4J_USERNAME: process.env.NEO4J_USERNAME, NEO4J_PASSWORD: process.env.NEO4J_PASSWORD, NEO4J_DATABASE: process.env.NEO4J_DATABASE }))' \
+            | npx wrangler secret bulk --config workers/graph/wrangler.production.toml
+
       # The key goes to Wrangler as JSON on standard input: never on a command line, never in a file.
-      - name: Set the Worker's secret (the IndexNow key)
+      - name: Set the site Worker's secret (the IndexNow key)
         if: ${{ !inputs.plan_only }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -151,7 +189,8 @@ jobs:
         run: npx wrangler deploy --config workers/site/wrangler.production.toml
 
       # It asks again for up to ten minutes: a new Custom Domain needs a few minutes for its
-      # certificate, and the edge may answer with a copy of a page for five minutes.
+      # certificate, and the edge may answer with a copy of a page for five minutes. A missing part of the
+      # museum makes the run red. An empty or paused graph database is a warning in the run summary.
       - name: Smoke test the live site
         if: ${{ !inputs.plan_only }}
         env:
@@ -160,7 +199,7 @@ jobs:
           set -euo pipefail
           args=(--origin https://egypt.islam.museum --robots allow --dist dist --wait-seconds 600)
           args+=(--changed "$RUNNER_TEMP/changed-pages.txt")
-          if [ -f derived/media/packs.json ]; then args+=(--media-index derived/media); fi
+          args+=(--media-index derived/media --parts "atlas,media,texts,graph")
           node tools/deploy/smoke.mjs "${args[@]}"
 
       - name: Write the deploy record to the run summary

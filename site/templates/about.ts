@@ -8,6 +8,7 @@ import { esc, h, num, raw, type Raw } from '../lib/html.ts';
 import { holdingsLine } from '../lib/holdings.ts';
 import type { Out } from '../lib/out.ts';
 import { anchorHeadings, Notes, prose } from '../lib/prose.ts';
+import { editionDay, EDITION_FILE } from '../lib/edition.ts';
 import { partsOf } from '../lib/texts.ts';
 import { dataFiles, licenceName, licenceOf } from '../lib/licence.ts';
 import { royalCounts } from '../lib/royal.ts';
@@ -89,6 +90,8 @@ function changelog(): string {
 
 export function aboutPages(store: Store, out: Out): number {
   if (!existsSync(PAGES)) return 0;
+  // The script of a record page reads this small file for the line "How to cite".
+  out.write(EDITION_FILE, JSON.stringify(editionDay()) + '\n');
   let n = 0;
   for (const f of readdirSync(PAGES).filter((x) => x.endsWith('.md')).sort()) {
     const slug = f.slice(0, -3);
@@ -102,7 +105,7 @@ export function aboutPages(store: Store, out: Out): number {
     store.texts.push({ url, title: front.title, kind: t('foot.about'), parts: partsOf(html.replace(/<p>TABLEHOLDER\d+<\/p>/g, '')) });
     html = html.replace(/<p>TABLEHOLDER(\d+)<\/p>/g, (_m, i: string) => holders[Number(i)]);
     const body = h`<article class="doc">${crumbs(slug === 'index' ? [] : [['/about/', t('foot.about')]])}
-<header class="rec-head"><h1>${front.title}</h1>${front.desc ? h`<p class="lede">${front.desc}</p>` : ''}</header>
+<header class="rec-head"><h1>${front.title}</h1>${front.desc ? h`<p class="lede">${front.desc}</p>` : ''}${slug === 'cite' ? h`<p class="edition">${t('cite.edition', editionDay().words)}</p>` : ''}</header>
 ${raw(html)}</article>`;
     out.page(url, page(store, { url, title: front.title, desc: front.desc, layout: 'p-doc' }, body));
     n++;

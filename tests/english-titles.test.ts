@@ -51,9 +51,9 @@ test('the table is in order, and each entry names a record of the museum that ha
   assert.ok(titles.length > 250);
   assert.deepEqual(titleProblems(titles), []);
   assert.equal(titleProblems([{ id: 'place/cairo', lang: 'en', en: ' x' }, { id: 'place/cairo', lang: 'fr', en: 'y'.repeat(91) }]).length, 6);
-  // A caption by hand for a file whose English title does not say what the picture shows: "en" and "cap" go together.
-  assert.deepEqual(titleProblems([{ id: 'media/commons-1', lang: 'en', en: 'Zahi Hawass speaks in Cairo', cap: true }]), []);
-  assert.equal(titleProblems([{ id: 'media/commons-1', lang: 'en', en: 'x' }, { id: 'media/commons-2', lang: 'fr', en: 'x', cap: true }]).length, 2);
+  // An English title gives way only with a reason: the name of a camera file does not say what the picture shows.
+  assert.deepEqual(titleProblems([{ id: 'media/commons-1', lang: 'en', en: 'Zahi Hawass speaks in Cairo', why: 'the title is the name of a file' }]), []);
+  assert.equal(titleProblems([{ id: 'media/commons-1', lang: 'en', en: 'x' }]).length, 1);
   for (const t of titles) {
     const r = records.get(t.id);
     assert.ok(r, `${t.id} is no record`);

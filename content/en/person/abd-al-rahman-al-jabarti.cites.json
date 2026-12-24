@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.143","hash":"d6def59b9a49c5cc","status":"verified","missing":["Umar","Makram"],"hint":["كذب لا اصل له"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/alam-zirikli","loc":"v.4 p.92","hash":"50ddb00acc584e49","status":"verified","missing":["Napoleon"],"hint":["نابليون","الديوان"],"offset":0,"leaf":"https://archive.org/details/ZRK1937ARAR/page/n91"},
+{"s":"source/alam-zirikli","loc":"v.4 p.92","hash":"caf357d70c201c6a","status":"verified","hint":["وقتل له ولد","ذهب بصره"],"offset":0,"leaf":"https://archive.org/details/ZRK1937ARAR/page/n91"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.380","hash":"05541236db695888","status":"verified","terms":["Ajaib","Athar","1688"],"missing":["1821"],"hint":["covers the years","1688"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.380","hash":"1b03a1ee347e78ff","status":"verified","terms":["Jabarti"],"missing":["Damascus"],"hint":["Damascene historian","main cause","biographical"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.381","hash":"63538a994139f6f5","status":"verified","terms":["Bulaq"],"missing":["1880"],"hint":["1879-80","whole chronicle"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.381","hash":"ca0785a6314e1658","status":"verified","terms":["Muhammad","Ali"],"hint":["forbidden","ban on the book"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.381","hash":"e0fc7c0e854a33e1","status":"verified","terms":["Jabarti","Cairo","French","Muhammad","Ali"],"hint":["chronicle","French","best"],"offset":0}
+]}

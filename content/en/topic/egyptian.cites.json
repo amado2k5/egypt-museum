@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.1082","hash":"1434ef8bf68347a2","status":"verified","terms":["Coptic","Greek"],"hint":["hieratic","Greek alphabet"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.1082","hash":"14ac27251c7aad85","status":"verified","terms":["Coptic"],"missing":["15"],"hint":["3300 B.C.","probably spoken until"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.1082","hash":"f4dbe19f3cb9b278","status":"verified","terms":["Semitic","Arabic","Hebrew","Berber"],"hint":["Egyptian and Berber"],"offset":0},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.192","hash":"ac15414e3d6b60de","status":"verified","missing":["Arabic"],"hint":["duals in","triliteral"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n191"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.540","hash":"b5879d52214f8195","status":"verified","missing":["Spoken"],"hint":["classical literature in Egypt"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n539"}
+]}

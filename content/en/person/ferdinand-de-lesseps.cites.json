@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.104","hash":"784d734920e36cf0","status":"verified","terms":["Lesseps"],"hint":["July 26, 1956","code word"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.73","hash":"a84c699782b51923","status":"verified","terms":["Said","1854"],"missing":["Pasha"],"hint":["Said was a friend"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.73","hash":"a9ab53cf728365a1","status":"verified","terms":["Ferdinand","Lesseps","Suez","Canal"],"hint":["Lesseps","concession in 1854"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.74","hash":"8eeddbbfc7ee7acf","status":"verified","hint":["tax free","forced labor"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.354","hash":"3b4ce89ce2fd66af","status":"verified","terms":["Lesseps","1899","Port","Said"],"missing":["1894"],"hint":["colossal statue","1899"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.354","hash":"c48b6b0b389b2cd1","status":"verified","hint":["statue of de Lesseps","destroyed"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.938","hash":"3b4ce89ce2fd66af","status":"verified","terms":["Lesseps","Port","Said"],"missing":["1894","1899"],"hint":["1805-94"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.938","hash":"bba09ec432dbadda","status":"verified","terms":["Digging","22","1859"],"hint":["22 April 1859"],"offset":0},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.219","hash":"4d34cccb67af5a1f","status":"verified","terms":["French","Linant","Bellefonds"],"hint":["vice-consul, de Lesseps"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.220","hash":"7909873a2170d762","status":"verified","terms":["160","1869"],"hint":["160 km long","1869"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.220","hash":"a9ab53cf728365a1","status":"verified","terms":["Lesseps","Suez","Canal"],"missing":["Ferdinand"],"hint":["Lesseps"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.220","hash":"aaa3d5f7f372cd9c","status":"verified","terms":["Twenty"],"hint":["Twenty thousand conscripted","dredgers"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"}
+]}

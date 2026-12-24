@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1151","hash":"45ea57af5a5c22d2","status":"verified","missing":["11","Mustansir","Turkish"],"hint":["الاتراك"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1150"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1152","hash":"8f40c53c89385de9","status":"verified","missing":["220"],"hint":["بمائتين وعشرين دينارا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1151"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1153","hash":"5a184be063698527","status":"verified","missing":["Maqrizi"],"hint":["تسعون طستا وتسعون إبريقا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1152"},
+{"s":"source/met-open-access","loc":"448558","hash":"42a0246be973ca7e","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"448558","hash":"432cad4a9b121409","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"448558","hash":"4676b8801f54c6d6","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"448558","hash":"febe7c1f4b688b2b","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.98","hash":"0392f2cf9f53f241","status":"verified","terms":["Africa"],"hint":["East Africa"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n97"}
+]}

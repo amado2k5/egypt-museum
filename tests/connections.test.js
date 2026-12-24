@@ -51,6 +51,15 @@ test('the script asks the Worker only questions that the Worker answers, with id
   assert.ok(SCRIPT.includes("const API = '/api/graph/';"));
 });
 
+test('while the graph service is away, or its database is empty, the page says that the service rests', () => {
+  assert.match(scriptStrings().away, /graph service is resting.*every record page lists the connections/);
+  // Every answer that is no success and no "no such record" gives that sentence, for a record and for the first view.
+  assert.match(SCRIPT, /if \(!res\.ok\) return \{ away: true \};/);
+  assert.match(SCRIPT, /if \(!answer\.data\) \{ if \(!id\) tell\(problem\(answer, ''\)\); return; \}/);
+  // A service with an empty database answers `health` and has no time of a sync.
+  assert.match(SCRIPT, /if \(!g\?\.synced\) \{ if \(!id\) tell\(S\.away\); return; \}/);
+});
+
 test('the lines that the explorer names are the lines that the Worker follows', async () => {
   const S = await import('../workers/graph/src/statements.js');
   const named = ['child_of', 'follows', 'successor_of'].map((p) => p.toUpperCase()).sort();

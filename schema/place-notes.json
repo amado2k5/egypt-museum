@@ -228,6 +228,11 @@
       "what": "Al-Askar. The description of Wikidata calls it the first capital of Egypt under Muslim rule. That was Fustat. Stanley Lane-Poole, A History of Egypt in the Middle Ages (1901), p. 55: the governors of the Abbasids left Fustat for a new quarter, al-Askar, in 750.",
       "desc": "Seat of the Abbasid governors of Egypt, founded beside Fustat in 750"
     },
+    "gn:360970": {"what": "Al Kana'is, the place of the rock temple of Seti I in the Wadi al-Miyah (GeoNames row 360970, point 600 m away).", "skip": "the site, kept as monument/al-kanais"},
+    "gn:359050": {"what": "Barramiya, the mine in the Eastern Desert (GeoNames row 359050, point 1 km away).", "skip": "the mine, kept as monument/barramiya"},
+    "osm:node/768586411": {"what": "Qasr al-Sagha, the temple north of the Faiyum, which OpenStreetMap lists as a village; the points are 40 m apart.", "skip": "the site, kept as monument/qasr-el-sagha"},
+    "osm:node/4530991990": {"what": "The Monastery of Saint Anthony, which OpenStreetMap lists as a village; the points are 300 m apart.", "skip": "the monastery, kept as monument/monastery-of-saint-anthony"},
+    "Q22350866": {"what": "The place in Nubia where the temple of Dendur stood. Wikidata has the place and the building as two entities; the building is Q1186970, \"now in The MET collection\".", "desc": "The place in Nubia where the temple of Dendur stood; the temple is now in New York"},
     "gn:412814": {
       "what": "A quarter of Port Said that GeoNames (row 412814) lists under the name \"Syria\". A visitor who comes from a page on Syria must see at once that this is not the country.",
       "desc": "Quarter of Port Said, and not the country of Syria"

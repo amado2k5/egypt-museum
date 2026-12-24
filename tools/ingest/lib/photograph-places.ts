@@ -11,7 +11,7 @@ type Line = { find: RegExp; not?: RegExp; to: string[]; rest?: true };
 const LINES: Line[] = [
   { find: /ab(?:u|ou) simbel/, to: ['monument/abu-simbel'] },
   { find: /simbel.*(?:great temple|temple of (?:"phre"|re\b)|middle colossus|colossus of the temple of re)|(?:great temple|temple of (?:"phre"|re\b)).*simbel/, to: ['monument/great-temple-of-abu-simbel'] },
-  { find: /simbel.*(?:small temple|temple of hathor)|(?:small temple|temple of hathor|"phre" and of hathor).*simbel/, to: ['monument/temple-to-nefertari-at-abu-simbel'] },
+  { find: /simbel.*(?:small temple|temple of hathor)|(?:small temple|temple of hathor|"phre" and of hathor).*simbel/, to: ['monument/small-temple-of-abu-simbel'] },
   { find: /phil(?:ae|oe)\b/, not: /near philae|(?:north|east|south|south-east|north-east|west) of philae|between aswan and philae/, to: ['place/philae-island'] },
   { find: /temple of isis on philae|philae island, the (?:first|second) pylon|second pylon, from the first pylon/, to: ['monument/temple-of-isis-in-philae'] },
   { find: /pharaoh's bed|hypaethral temple|kiosk.*philae|uncovered temple/, to: ['monument/trajans-kiosk'] },

@@ -1,5 +1,6 @@
-// The house style of labels and descriptions that come from a source: a first capital, and one way to write the eras.
-// The names of a record (`names`) and its facts keep the text as the source wrote it.
+// The house style of labels, descriptions and facts that come from a source: a first capital, one way to write the eras, no marks of
+// a wiki, and no word that stands for "nothing". The names of a record (`names`) keep the text as the source wrote it, and so do the
+// title of a printed book and the credit of a picture.
 
 const ERA_BEFORE = String.raw`(?:\d|\b[Cc]entury|\b[Cc]enturies|\bmillennium|\bmillennia|\bcent\.)`;
 
@@ -39,11 +40,42 @@ export const linkWords = (text: string): string => text.replace(/\[\[[^\]|]*\|([
 /** A description that starts with a code of its source or with a capital "circa": "= Q12 — a village" becomes "A village". */
 export const opening = (text: string): string => text.replace(/^=?\s?Q\d+\s[—–-]\s(\p{L})/u, (_, c: string) => c.toUpperCase()).replace(/^C\.\s?(?=\d{3,4}\b)/, 'c. ');
 
-/** Changes the label, the description and the summary of a record in place. The title of a book stays as it is printed. */
+/**
+ * The marks that a source left in a text: "[[Karnak]]" and "{{الحرمين}}" give their words, a mark without its partner goes, "\"" is a
+ * quotation mark, and letters of UTF-8 that were read as Latin-1 are put right ("CimetiÃ¨re" is "Cimetière").
+ */
+export function rawMarks(text: string): string {
+  return linkWords(text)
+    .replace(/\[\[|\]\]|\{\{|\}\}|'''/g, '').replace(/\\"/g, '"').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ')
+    .replace(/[ÂÃ][\u0080-\u00bf]/g, (m) => Buffer.from(m, 'latin1').toString('utf8'))
+    .replace(/ {2,}/g, ' ').replace(/ ,(?=\p{L})/gu, ', ').replace(/ ([.,;])/g, '$1').trim();
+}
+
+/** The words with which a catalogue or a program says that it has nothing to say. */
+const NO_VALUE = /^(?:nan|n\/?a|null|none|undefined|unknown|unidentified|not (?:known|given|recorded)|to be (?:done|identified|confirmed|determined|added)|tb[acd]|\?+|[-–—]+)$/i;
+/** A value without its empty parts: "to be done; Antiquities" gives "Antiquities", "nan" gives nothing. */
+export const saidValue = (text: string): string => text.split(/\s*;\s*/).filter((part) => !NO_VALUE.test(part.trim())).join('; ');
+
+/** Facts that hold a time in words. The museum writes its eras in one way, also here. */
+const TIME_FACTS = new Set(['date', 'reign', 'period', 'dynasty', 'culture', 'maker', 'provenance', 'origin', 'born in']);
+type AFact = { k: string; v: unknown };
+/** A fact for the page: without raw marks and with the eras of the museum; undefined when the source says nothing. */
+export function plainFact(f: AFact): AFact | undefined {
+  if (typeof f.v !== 'string' || /^https?:/.test(f.v)) return f;
+  // A number of a catalogue stays as the holder writes it.
+  if (/number|licence|author|website/.test(f.k)) return f;
+  let v = saidValue(rawMarks(f.v));
+  // The last point of "1400 B.C." belongs to the abbreviation, and goes with it.
+  if (TIME_FACTS.has(f.k)) v = /\b(?:B\.\s?C|A\.\s?D)\.$/.test(v) ? eras(v).replace(/\.$/, '') : eras(v);
+  return v ? { ...f, v } : undefined;
+}
+
+/** Changes the label, the description, the summary and the facts of a record in place. The title of a book stays as it is printed. */
 export function houseStyle(rec: Record<string, unknown>): void {
   const cls = String(rec.id).split('/')[0];
-  if (typeof rec.label === 'string') rec.label = capital(cls, cls === 'source' || cls === 'work' ? rec.label : eras(rec.label));
-  if (typeof rec.desc === 'string') rec.desc = linkWords(cls === 'source' ? rec.desc : opening(eras(rec.desc)));
+  if (typeof rec.label === 'string') rec.label = cls === 'source' ? capital(cls, rec.label) : capital(cls, rawMarks(cls === 'work' ? rec.label : eras(rec.label)));
+  if (typeof rec.desc === 'string') rec.desc = rawMarks(cls === 'source' ? rec.desc : opening(eras(rec.desc)));
+  if (Array.isArray(rec.facts) && cls !== 'source') rec.facts = (rec.facts as AFact[]).map(plainFact).filter((f) => f !== undefined);
   const x = rec.x as Record<string, unknown> | undefined;
   if (x && typeof x.summary === 'string') x.summary = linkWords(x.summary);
 }

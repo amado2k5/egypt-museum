@@ -11,7 +11,7 @@ const STYLE_ORDER = ['tokens.css', 'fonts.css', 'base.css', 'shell.css', 'locato
   'signs.css', 'pages.css', 'calendar.css', 'room.css', 'print.css'];
 // Style files that are served on their own, to the pages that need them. The stylesheet of the hieroglyphs is
 // about 24 KB (forty font subsets and the layout classes); a page with no hieroglyphs does not load it.
-const OWN_FILES = ['hiero.css', 'atlas.css', 'story.css', 'connections.css', 'av.css'];
+const OWN_FILES = ['hiero.css', 'atlas.css', 'story.css', 'connections.css', 'av.css', 'time.css'];
 // Files of other makers that the atlas loads: Leaflet (BSD 2-Clause) and PMTiles (BSD 3-Clause), as their
 // packages give them, and the museum's own basemap layer, which the basemap tools keep (tools/maps/).
 const VENDOR: [string, string][] = [

@@ -9,11 +9,11 @@ import { join } from 'node:path';
 import { ROOT } from './paths.ts';
 
 /**
- * `own` is true when the source describes the picture in English: then that description stays. `cap` is true when the
- * title at the source is English but does not say what the picture shows ("Hawass.jpg", or the letters of an auction
- * house for a coin): then `en` is a caption written by hand from the words of the source.
+ * `own` is true when the source describes the picture in English: then that description stays. An English title of the
+ * source is replaced only with a reason (`why`), for example when it calls people by a word that degrades them, or when
+ * it does not say what the picture shows ("Hawass.jpg", or the letters of an auction house for a coin).
  */
-export type EnglishTitle = { id: string; lang: string; en: string; own?: true; cap?: true };
+export type EnglishTitle = { id: string; lang: string; en: string; own?: true; why?: string };
 export const TITLES_FILE = join('schema', 'english-titles.json');
 /** The longest title that a caption shows whole. */
 export const TITLE_LIMIT = 90;
@@ -37,7 +37,7 @@ export function titleProblems(titles: EnglishTitle[]): string[] {
     if (!/^(?:media|object)\/[a-z0-9-]+$/.test(t.id ?? '')) out.push(`"${t.id}" is not the id of a picture or of an object`);
     if (seen.has(t.id)) out.push(`${t.id} is there twice`);
     seen.add(t.id);
-    if (!/^[a-z]{2}$/.test(t.lang ?? '') || (t.lang === 'en') !== (t.cap === true)) out.push(`${t.id}: "lang" must be the code of the language of the source, two letters; "en" needs "cap", and "cap" needs "en"`);
+    if (!/^[a-z]{2}$/.test(t.lang ?? '') || (t.lang === 'en' && !t.why)) out.push(`${t.id}: "lang" must be the code of the language of the source, two letters, and "en" only with a reason ("why")`);
     if (typeof t.en !== 'string' || !t.en.trim() || t.en !== t.en.trim()) out.push(`${t.id}: "en" must be the English title`);
     else if (t.en.length > TITLE_LIMIT) out.push(`${t.id}: the English title is longer than ${TITLE_LIMIT} letters`);
   }

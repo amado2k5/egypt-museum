@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { esc, h, join, num, raw, markScripts } from '../site/lib/html.ts';
 import { accountSection, leavesOf, locWords, Notes, plain, prose, splitFront, stripCites, opensWith } from '../site/lib/prose.ts';
+import { FORMULA, SIGN } from '../site/lib/honorific.ts';
 import { t } from '../site/lib/strings.ts';
 import { chapterYears } from '../site/templates/shell.ts';
 import { holdings, holdingsLine } from '../site/lib/holdings.ts';
@@ -257,4 +258,11 @@ test('the line under the title is not said twice: an account that opens with it 
   // A line of a few words is a label and not a sentence: it stays.
   assert.equal(opensWith(account, 'Al-Azhar at Cairo'), false);
   assert.equal(opensWith('', 'Al-Azhar at Cairo: founded by the Fatimids as a mosque'), false);
+  // The builder adds the honorifics to the account alone.
+  const companion = `<section class="account"><p>Close companion of the Prophet ${SIGN} and of Umar ${FORMULA.m}, the first caliph (r. 632–634 CE). He was born at Mecca.</p></section>`;
+  assert.equal(opensWith(companion, 'Close companion of the Prophet and of Umar, the first caliph (r. 632–634 CE).'), true);
+  // A short line counts when it is the whole first sentence, and not when it only begins one.
+  const king = '<section class="account"><p>King of Libya (1889–1983). Born at Jaghbub, he succeeded his cousin.</p></section>';
+  assert.equal(opensWith(king, 'King of Libya (1889–1983).'), true);
+  assert.equal(opensWith(king, 'King of Libya'), false);
 });

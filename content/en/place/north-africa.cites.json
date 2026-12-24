@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.67","hash":"0e16b038a9dc2555","status":"verified","terms":["945","Libyan"],"missing":["Around","Bubastis"],"hint":["Libyan period"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n66"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"33275e46390e2040","status":"verified","terms":["1942","Alamein"],"hint":["Alamayn"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.227","hash":"ace20e7a1a8d0cd3","status":"verified","terms":["642","Amr","Alexandria","Barqa","Tripoli"],"hint":["Barka"],"offset":0},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.125","hash":"f987969580c15d12","status":"verified","missing":["Fatimids","Tunisia","Cairo"],"hint":["wells","road"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n124"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.146","hash":"0e16b038a9dc2555","status":"verified","terms":["Libyan","Bubastis"],"missing":["Around","945"],"hint":["Libyan in origin"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n145"}
+]}

@@ -5,7 +5,7 @@ All numbers come from the build of 23 December 2026 on the build Mac. The tools 
 
 | Part | Where it is | In git |
 |---|---|---|
-| The basemap in two styles | `/Volumes/egypt-build/out/tiles/black-land.pmtiles`, `papyrus.pmtiles` | No |
+| The basemap in two styles | `/Volumes/egypt-build/out/tiles/black-land.pmtiles`, `papyrus.pmtiles`; assets of the release `media-packs`; served from R2 at `/tiles/` | No; their names, sizes and SHA-256 are in `derived/tiles/tiles.json` |
 | The small geometry files | `schema/geo/*.json` | Yes |
 | The place functions | `tools/ingest/lib/geo.ts` | Yes |
 | The tools | `tools/maps/` | Yes |
@@ -378,6 +378,24 @@ pyshp 3.1.6), and `uv run` installs them.
 
 Disk use of the work folder after a build: the margin tiles are 1.6 GB; the intermediate rasters, the tile
 stores and the screenshots are about 1.9 GB.
+
+### From the build to the visitor
+
+The archives are 30 and 55 MB, so they are not in git. They travel as the packs of the media do:
+
+1. **A new name for a changed archive.** Browsers and the edge keep `/tiles/*` for a year, and the map reads an archive
+   in ranges. Other bytes under the same name would mix two files in one map. Name the new file with a number
+   (`black-land-2.pmtiles`) and write the name in `site/templates/atlas.ts`. The publisher refuses changed bytes under a
+   live name (D281).
+2. Write the list: `node tools/maps/tile-list.mjs --from /Volumes/egypt-build/out/tiles` writes
+   `derived/tiles/tiles.json`. It refuses a file that is not a PMTiles archive of version 3.
+3. Upload the files to the release: `gh release upload media-packs --repo amado2k5/egypt-museum <file> …`.
+4. Start the workflow "Media" for UAT and for production (`06-hosting-and-deploy.md`, section 10). It brings the archives
+   to `egypt/tiles/` and checks each SHA-256 on the way.
+
+Both archives of 24 December 2026 are in the release; GitHub reports the sizes and the SHA-256 of the list. The deploy
+stops when an archive of the list is not in the bucket, and its smoke test reads a range at the start and at the end of
+each.
 
 ## 6. Decisions
 

@@ -125,7 +125,8 @@ const WIDTH: Record<string, number> = { decade: 10, century: 100, millennium: 10
  */
 function widthOf(d: DateV): number {
   const w = WIDTH[d.p ?? ''] ?? 0;
-  const round = (n: number) => d.y % n === 0 || (d.y > 0 && d.y % n === 1);
+  // The first year or the last one: "the 3rd millennium BCE" is stored as 3000 BCE and as 2001 BCE.
+  const round = (n: number) => d.y % n === 0 || Math.abs(d.y % n) === 1;
   if (!w || round(w)) return w;
   return round(100) ? 100 : 0;
 }
@@ -172,6 +173,20 @@ function earliestYear(d: DateV): number {
   return d.y < 0 ? -Math.ceil(-d.y / w) * w : (Math.ceil(d.y / w) - 1) * w + 1;
 }
 
+/** The one year that stands for a date when a chapter is chosen: the middle of the time that the date can mean. */
+export function yearFor(d: DateV): number {
+  if (d.p === 'decade') return Math.floor(d.y / 10) * 10 + 5;
+  return widthOf(d) ? Math.round((earliestYear(d) + latestYear(d)) / 2) || 1 : d.y;
+}
+
+/** True when a chapter comes near the time that the dates of a record allow. A record with no dates contradicts nothing. */
+export function fitsDates(id: string, start: DateV | undefined, end: DateV | undefined): boolean {
+  if (!start && !end) return true;
+  const [lo, hi] = [earliestYear((start ?? end)!), latestYear((end ?? start)!)];
+  // From the Late Period on the years of a chapter are known to the year; before it the chronologies differ by decades.
+  return chapterNear(id, lo, hi, lo > -700 ? 5 : 60);
+}
+
 /**
  * True when the end of a record cannot belong to its start: the start is before the common era, the end is after
  * it, and the shortest span that the two dates allow is longer than a life (130 years) or than any dynasty of
@@ -192,6 +207,36 @@ const EXACT = new Set(['day', 'month', 'year']);
 export const COARSE = new Set(['decade', 'century', 'millennium']);
 /** A date that the source gives to the year or sharper, and does not mark as approximate. */
 export const isExactDate = (d: DateV | undefined): d is DateV => d !== undefined && EXACT.has(d.p ?? 'year');
+
+/**
+ * Which of two dates stays when the end stands before the start. Wikidata writes "the 13th century" as the year 1300, so a man
+ * who was born in that century and died in 1260 seems to die before his birth. The century holds the exact year, and the two do not
+ * contradict: the exact one stays. Two exact dates, or two that cannot meet, say nothing that can be trusted.
+ */
+export function sharperDate(start: DateV, end: DateV): 'start' | 'end' | undefined {
+  if (isExactDate(start) === isExactDate(end) || earliestYear(start) > latestYear(end)) return undefined;
+  return isExactDate(end) ? 'end' : 'start';
+}
+
+/** The months of the Hijri year, in the spellings of islam.museum. */
+const HIJRI_MONTHS: [RegExp, number][] = [
+  [/^muharram$/i, 1], [/^safar$/i, 2], [/^rabi' (?:i|al-awwal)$/i, 3], [/^rabi' (?:ii|al-thani|al-akhir)$/i, 4],
+  [/^jumada (?:i|al-ula)$/i, 5], [/^jumada (?:ii|al-akhira|al-thaniya)$/i, 6], [/^rajab$/i, 7], [/^sha'ban$/i, 8], [/^ramadan$/i, 9],
+  [/^shawwal$/i, 10], [/^dhu(?:'l| al)-qa'da$/i, 11], [/^dhu(?:'l| al)-hijja$/i, 12],
+];
+/**
+ * The year of the common era of a death, when the text gives the month beside the Hijri year: "died Dhu'l-Hijja 874" is June 1470,
+ * and a table of years alone says 1469. Nothing when the text names no month, or when the month lies in two years.
+ */
+export function yearOfHijriDeath(text: string, ah: number): number | undefined {
+  const plain = text.replace(/[\u2019\u02bf\u02be]/g, "'");
+  const m = new RegExp(`(?:\\bd\\.|\\bdied|\\bdeath)[^.;()0-9]{0,40}?(?:(\\d{1,2})(?:st|nd|rd|th)?\\s+)?((?:muharram|safar|rabi'|jumada|rajab|sha'ban|ramadan|shawwal|dhu(?:'l| al)-(?:qa'da|hijja))(?: (?:ii?|al-[a-z]+))?)\\s+${ah}\\b`, 'i').exec(plain);
+  const month = m && HIJRI_MONTHS.find(([re]) => re.test(m[2]!))?.[1];
+  if (!month) return undefined;
+  const first = hijriNewYear(ah) + 30 * (month - 1) - Math.floor((month - 1) / 2);
+  const [a, b] = m![1] ? [first + Number(m![1]) - 1, first + Number(m![1]) - 1] : [first, first + 28];
+  return yearOfDay(a) === yearOfDay(b) ? yearOfDay(a) : undefined;
+}
 
 /**
  * What is wrong with the two dates of a life, or nothing.

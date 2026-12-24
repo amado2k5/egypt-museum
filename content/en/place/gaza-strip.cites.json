@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.399","hash":"efbb87fc62c15b0c","status":"verified","terms":["Thutmose"],"missing":["Megiddo"],"hint":["reached Gaza"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n398"},
+{"s":"source/crs-rl33003-egypt-2006-02-08","loc":"p.17","hash":"f321f38a352e8922","status":"verified","terms":["2005","Israel"],"hint":["unilaterally dismantled"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20060208_RL33003_33c1b242001438c69634c17c886ce7c82885c45c.pdf"},
+{"s":"source/crs-rl33003-egypt-2026-02-25","loc":"p.9","hash":"78cceb984b6c06c2","status":"verified","terms":["2026"],"hint":["February 2, 2026"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2026-02-25_RL33003_9d8cc9b3cb48abcb41d4fd33163c7aabb3c7b8d7.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.137","hash":"c6f9cb75a979889a","status":"verified","terms":["Israel","1967"],"hint":["formerly administered by Egypt"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.342","hash":"67c4ef8bc024cda8","status":"verified","terms":["Palestine","1948"],"hint":["narrow coastal strip"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.1105","hash":"7472829908201821","status":"verified","terms":["Gaza"],"hint":["caravan centre"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.1105","hash":"a58b01e93c13bee2","status":"verified","terms":["767"],"missing":["Shafi"],"hint":["born there","jurisconsult"],"offset":0},
+{"s":"source/wikidata","loc":"Q39760","hash":"34f7e86b71d82308","status":"unverifiable-by-index"}
+]}

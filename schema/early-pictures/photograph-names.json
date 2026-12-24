@@ -3,7 +3,7 @@
  "names": [
   { "find": ["abou simbel", "abu simbel", "abu sunbul"], "to": ["monument/abu-simbel"], "why": "One name in three spellings." },
   { "find": ["great temple.*(abou simbel|abu simbel|abu sunbul)", "abu sunbul.*great temple"], "to": ["monument/great-temple-of-abu-simbel"], "why": "The title names the great temple." },
-  { "find": ["smaller temple,? (at |of )?abou simbel", "abou simbel.*ath?or"], "to": ["monument/temple-to-nefertari-at-abu-simbel"], "why": "The smaller temple is the one of Hathor and Nefertari, as the record says." },
+  { "find": ["smaller temple,? (at |of )?abou simbel", "abou simbel.*ath?or"], "to": ["monument/small-temple-of-abu-simbel"], "why": "The smaller temple is the one of Hathor and Nefertari, as the record says." },
   { "find": ["phil(ae|e)\\b", "phil[‘']", "phyloe", "phylae"], "not": ["view from philae", "biggeh"], "to": ["place/philae-island"], "why": "The spellings of Philae. A view from Philae shows another place." },
   { "find": ["temples? (van |d['’])?isis", "colonnade isis", "perspective isis", "philae.*temple of isis", "temple of isis,? philae", "great temple, philae"], "to": ["monument/temple-of-isis-in-philae"], "why": "The titles of these sets use the name for the temple of Isis on Philae." },
   { "find": ["pharaoh['’]s bed", "hypaethral", "hypethre", "kiosk of the emperor trajan"], "to": ["monument/trajans-kiosk"], "why": "\"Pharaoh's Bed\" and \"hypaethral temple\" are older names of the kiosk of Trajan; one title gives both." },

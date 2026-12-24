@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"450409","hash":"499342bd1d794ef1","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"450409","hash":"50393aecc06f8c16","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"450409","hash":"9b13da0848291bb4","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"450409","hash":"ae0bfb09674f3b5b","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.183","hash":"5071a5f61dbd0892","status":"verified","terms":["Mamluks"],"missing":["Mongols"],"hint":["transmitted from China","Mongol background"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n182"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.185","hash":"1827d17b6b5d3806","status":"verified","terms":["Persian"],"hint":["phoenix","frieze of mounted warriors"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n184"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.185","hash":"b179d0872c81a037","status":"verified","terms":["China"],"hint":["export to China"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n184"}
+]}

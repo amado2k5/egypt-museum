@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.3 p.64","hash":"015b8dd2d802b936","status":"verified","missing":["Cairo","Museum","University"],"hint":["امانة","الجامعة المصرية"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n63"},
+{"s":"source/alam-zirikli","loc":"v.3 p.64","hash":"65b78b8de0cadaaf","status":"verified","missing":["Arabic"],"hint":["تاريخ مصر القديم","اللغة الهيروغليفية"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n63"},
+{"s":"source/alam-zirikli","loc":"v.3 p.64","hash":"94591220a4bc7ce1","status":"verified","missing":["Besides","Arabic","French","English","German","Turkish","Coptic","Ethiopic"],"hint":["الهيروغليفية","والتركية"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n63"},
+{"s":"source/alam-zirikli","loc":"v.3 p.65","hash":"d399ae9adeb36758","status":"verified","missing":["Cairo","Alexandria"],"hint":["ترجمة دليل","متحف"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n64"},
+{"s":"source/alam-zirikli","loc":"v.3 p.65","hash":"e04d1fb722ed3275","status":"verified","missing":["Greek","Roman","Memphis"],"hint":["صفائح القبور","منف"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n64"},
+{"s":"source/rawnsley-notes-for-the-nile-1892","loc":"p.93","hash":"e7619f564ff2381d","status":"verified","terms":["1881","Nile","Émile","Brugsch","Thebes"],"hint":["Ahmad Kamal","telegram","Brugsch"],"offset":0,"leaf":"https://archive.org/details/notesforniletoge00rawniala/page/n92"},
+{"s":"source/rawnsley-notes-for-the-nile-1892","loc":"p.94","hash":"be194aace4104bde","status":"verified","hint":["Brugsch","shaft","coffins"],"offset":1,"leaf":"https://archive.org/details/notesforniletoge00rawniala/page/n94"}
+]}

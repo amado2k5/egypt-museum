@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { writeManifest } from '../../tools/deploy/manifest.mjs';
-import { CHECKPOINT_WRITES, DELETE_SHARE, MANIFEST_KEY, ORDER, PROGRESS_KEY, deployId, deployKey, formatPlan, groupOf, keyOf, loadBuild, main, makePlan, pageAddress, publish, refusals, stepOf, usableProgress } from '../../tools/deploy/publish.mjs';
+import { CHECKPOINT_WRITES, DELETE_SHARE, IN_DOUBT, MANIFEST_KEY, ORDER, PROGRESS_KEY, deployId, deployKey, formatPlan, groupOf, keyOf, loadBuild, main, makePlan, pageAddress, publish, refusals, stepOf, usableProgress } from '../../tools/deploy/publish.mjs';
 import { fakeS3, jsonOf, makeFixture, sha256, siteFiles, testStore, writeTree } from './helpers.js';
 
 const B = 'islam-museum-uat';
@@ -74,8 +74,9 @@ test('the first deploy writes every file', () => {
   assert.equal(plan.deletes.length, 0);
   assert.equal(plan.build.pages, 2);
   assert.deepEqual(plan.changedPages, ['/', '/a/']);
-  // Three files, the manifest and the deploy record.
-  assert.equal(plan.classA, 5);
+  // The marks before the first upload, three files, the manifest and the deploy record.
+  assert.equal(plan.marksFirst, true);
+  assert.equal(plan.classA, 6);
   assert.match(formatPlan(plan, { environmentName: 'uat', bucket: B }).join('\n'), /FIRST DEPLOY, and every file is uploaded/);
 });
 
@@ -89,8 +90,8 @@ test('only what differs is written, and what left the build is deleted', () => {
   assert.deepEqual(plan.changedPages, ['/a/', '/b/', '/c/']);
   assert.deepEqual(plan.byGroup.pages, { files: 2, bytes: 10 });
   assert.equal(plan.liveFiles, 5);
-  // Three files, the manifest and the deploy record. Deletes are free.
-  assert.equal(plan.classA, 5);
+  // The marks before the first upload, three files, the manifest and the deploy record. Deletes are free.
+  assert.equal(plan.classA, 6);
 });
 
 test('a build that changed nothing writes only the deploy record', () => {
@@ -99,6 +100,7 @@ test('a build that changed nothing writes only the deploy record', () => {
   assert.equal(plan.writes.length, 0);
   assert.equal(plan.deletes.length, 0);
   assert.equal(plan.writesManifest, false);
+  assert.equal(plan.marksFirst, false);
   assert.equal(plan.classA, 1);
   assert.deepEqual(plan.changedPages, []);
 });
@@ -126,8 +128,9 @@ test('the plan counts the parts of a large file and the progress saves', () => {
   for (let i = 0; i < 25; i++) files[`p${i}/index.html`] = entry(`page ${i}`);
   files['data/big.bin'] = { h: sha256('big'), n: 100 * 1024 * 1024 };
   const plan = makePlan({ build: { files }, checkpointWrites: 10 });
-  // 25 small files, one file of 100 MiB in 4 parts (4 + 2), 2 progress saves, the manifest, the deploy record.
-  assert.equal(plan.classA, 25 + 6 + 2 + 1 + 1);
+  // The marks before the first upload, 25 small files, one file of 100 MiB in 4 parts (4 + 2), 2 progress saves on
+  // the way, the manifest, the deploy record.
+  assert.equal(plan.classA, 1 + 25 + 6 + 2 + 1 + 1);
   assert.equal(CHECKPOINT_WRITES, 10000);
 });
 
@@ -143,11 +146,11 @@ test('the guard on writes', () => {
   const files = {};
   for (let i = 0; i < 50; i++) files[`p${i}/index.html`] = entry(`page ${i}`);
   const plan = makePlan({ build: { files } });
-  assert.equal(plan.classA, 52);
-  assert.deepEqual(refusals(plan, { maxWrites: 52 }), []);
-  const refused = refusals(plan, { maxWrites: 51 });
+  assert.equal(plan.classA, 53);
+  assert.deepEqual(refusals(plan, { maxWrites: 53 }), []);
+  const refused = refusals(plan, { maxWrites: 52 });
   assert.equal(refused.length, 1);
-  assert.match(refused[0], /needs 52 Class A operations, more than max_writes \(51\)/);
+  assert.match(refused[0], /needs 53 Class A operations, more than max_writes \(52\)/);
 });
 
 test('the guard on pages', () => {
@@ -203,6 +206,28 @@ test('a resumed plan does not send again what the unfinished run recorded', () =
   assert.match(formatPlan(plan, { environmentName: 'uat', bucket: B }).join('\n'), /resume: +an unfinished run \(deploy d2\)/);
 });
 
+test('a path in doubt is written again when the build has it, and deleted when the build does not', () => {
+  const live = { v: 1, deploy: 'd1', files: filesOf({ 'index.html': 'home', 'a/index.html': 'a', 'b/index.html': 'b' }) };
+  // The run of d2 was about to change /, to delete /a/ and to add /new/ and /other/. It was killed.
+  const progress = { v: 1, partial: true, deploy: 'd2', base: 'd1', files: { ...live.files, 'index.html': IN_DOUBT, 'a/index.html': IN_DOUBT, 'new/index.html': IN_DOUBT, 'other/index.html': IN_DOUBT } };
+  const plan = makePlan({ build: { files: live.files }, live, progress });
+  assert.deepEqual(plan.writes.map((w) => w.path), ['a/index.html', 'index.html']);
+  assert.deepEqual(plan.deletes.map((d) => d.path), ['new/index.html', 'other/index.html']);
+  // Every path to settle has its mark already, so the marks are not saved again: two files, the manifest, the record.
+  assert.equal(plan.marksFirst, false);
+  assert.equal(plan.classA, 4);
+  assert.deepEqual(plan.progress, { deploy: 'd2', commit: null, files: 1, inDoubt: 4 });
+  // The limit on deletes is measured against the files that a complete deploy had, not against the paths in doubt.
+  assert.equal(plan.liveFiles, 3);
+  assert.equal(plan.leftovers, 2);
+  assert.match(refusals(plan, { maxWrites: 1e9 })[0], /deletes 2 of the 3 live files/);
+  assert.match(formatPlan(plan, { environmentName: 'uat', bucket: B }).join('\n'), /4 are in doubt and are settled by this run[^]*2 of them were never part of a complete deploy/);
+  // Another build changes a file that is not in doubt: that needs a new mark before the first upload.
+  const next = makePlan({ build: { files: { ...live.files, 'b/index.html': entry('b CHANGED') } }, live, progress });
+  assert.equal(next.marksFirst, true);
+  assert.equal(next.classA, 1 + 3 + 2);
+});
+
 // ---------------------------------------------------------------------------------------------------------------
 // Whole runs against the S3 held in memory
 
@@ -227,6 +252,8 @@ test('each step of the upload ends before the next begins, however slow a file i
     const path = key === 'egypt/_meta/redirects.json' ? '_meta/redirects.json' : key.slice('egypt/site/'.length);
     return stepOf({ path, group: groupOf(path) });
   };
+  // First the marks of what is about to change; then the files.
+  assert.equal(finished.shift(), PROGRESS_KEY);
   const steps = finished.slice(0, FILES).map(stepOfKey);
   assert.deepEqual(steps, [...steps].sort((a, b) => a - b), finished.join('\n'));
   // Six steps in this build: assets, data, pages, sitemaps, the files at the top, the redirect table.
@@ -256,6 +283,7 @@ test('the first deploy uploads everything, in order, and writes the manifest las
   assert.ok(!s3.objects.has(`${B}/egypt/site/_meta/build.json`) && !s3.objects.has(`${B}/egypt/_meta/build.json`));
   // The order: assets, data, pages, feeds, redirect table; then the manifest; then the deploy record.
   const written = puts(s3);
+  assert.equal(written.shift(), PROGRESS_KEY, 'the marks of what is about to change are saved before the first upload');
   const group = (key) => (key === 'egypt/_meta/redirects.json' ? 'meta' : groupOf(key.slice('egypt/site/'.length)));
   const fileGroups = written.slice(0, FILES).map(group);
   assert.deepEqual(fileGroups, [...fileGroups].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)));
@@ -282,11 +310,11 @@ test('the first deploy uploads everything, in order, and writes the manifest las
   assert.equal(record.build.pages, 5);
   assert.equal(record.deleted, 0);
   // The count of Class A operations is the one the plan gave, and the one that was made.
-  assert.equal(result.plan.classA, FILES + 2);
+  assert.equal(result.plan.classA, FILES + 3);
   assert.equal(s3.classA, result.plan.classA);
   assert.equal(record.classA, s3.classA);
-  // Nothing was listed, and nothing outside egypt/ was touched.
-  for (const op of s3.ops) assert.ok(['get', 'put'].includes(op.op) && op.key.startsWith('egypt/') && op.bucket === B, JSON.stringify(op));
+  // Nothing was listed, nothing outside egypt/ was touched, and the only delete is that of the marks, at the end.
+  for (const op of s3.ops) assert.ok((['get', 'put'].includes(op.op) || (op.op === 'delete' && op.key === PROGRESS_KEY)) && op.key.startsWith('egypt/') && op.bucket === B, JSON.stringify(op));
 });
 
 test('each kind of file is stored with its content type', async (t) => {
@@ -330,8 +358,8 @@ test('a later deploy uploads only what changed and deletes what left the build',
   s3.ops.length = 0;
   const lines = [];
   const second = await publish({ store: testStore(s3), dir: fx.dist, time: '2026-12-24T12:00:00Z', allowDeletes: true, concurrency: 1, ...quiet, log: (line) => lines.push(line) });
-  assert.deepEqual(puts(s3), ['egypt/site/assets/site.css', 'egypt/site/place/aswan/index.html', 'egypt/site/place/edfu/index.html', MANIFEST_KEY, deployKey(second.id)]);
-  assert.deepEqual(s3.ops.filter((op) => op.op === 'delete').map((op) => op.key), ['egypt/site/story/the-river/index.html']);
+  assert.deepEqual(puts(s3), [PROGRESS_KEY, 'egypt/site/assets/site.css', 'egypt/site/place/aswan/index.html', 'egypt/site/place/edfu/index.html', MANIFEST_KEY, deployKey(second.id)]);
+  assert.deepEqual(s3.ops.filter((op) => op.op === 'delete').map((op) => op.key), ['egypt/site/story/the-river/index.html', PROGRESS_KEY]);
   assert.ok(!s3.objects.has(`${B}/egypt/site/story/the-river/index.html`));
   assert.match(s3.objects.get(`${B}/egypt/site/place/aswan/index.html`).bytes.toString(), /new text/);
   assert.deepEqual(second.plan.changedPages, ['/place/aswan/', '/place/edfu/', '/story/the-river/']);
@@ -431,14 +459,17 @@ test('a failed run saves its progress, and the next run sends only the rest', as
     publish({ store: testStore(s3), dir: fx.dist, concurrency: 1, checkpointWrites: 4, time: '2026-12-24T10:00:00Z', ...quiet }),
     /HTTP 403 AccessDenied\. The run stopped while uploading: 7 of 15 files were written\. Start the workflow again: it resumes/,
   );
-  // No manifest: the deploy is not complete. The progress manifest names exactly what is in the bucket.
+  // No manifest: the deploy is not complete. The progress manifest gives a hash to exactly what is in the bucket, and
+  // says of every other path of the run that it is in doubt.
   assert.ok(!s3.objects.has(`${B}/${MANIFEST_KEY}`));
   const progress = jsonOf(s3, PROGRESS_KEY);
   assert.equal(progress.partial, true);
   assert.equal(progress.base, null);
   const sent = [...s3.objects.keys()].filter((key) => key.startsWith(`${B}/egypt/site/`)).map((key) => key.slice(`${B}/egypt/site/`.length)).sort();
-  assert.deepEqual(Object.keys(progress.files).sort(), sent);
+  assert.deepEqual(Object.keys(progress.files).filter((path) => progress.files[path].h !== null).sort(), sent);
   assert.equal(sent.length, 7);
+  assert.equal(Object.keys(progress.files).length, FILES);
+  for (const path of sent) assert.equal(progress.files[path].h, fx.manifest.files[path].h, path);
 
   // The next run.
   s3.failWhen = null;
@@ -474,11 +505,11 @@ test('progress is saved after every N writes, never faster than the bucket allow
     },
   });
   const saves = s3.ops.filter((op) => op.op === 'put' && op.key === PROGRESS_KEY).length;
-  assert.equal(saves, 3, '15 files, a save after every 4');
+  assert.equal(saves, 4, '15 files: the marks before the first, then a save after every 4');
   // The clock did not move between the saves, so every save but the first waited the full spacing.
-  assert.deepEqual(pauses, [2000, 2000]);
+  assert.deepEqual(pauses, [2000, 2000, 2000]);
   assert.equal(s3.classA, result.plan.classA);
-  assert.equal(result.plan.classA, 15 + 3 + 2);
+  assert.equal(result.plan.classA, 1 + 15 + 3 + 2);
   // The last thing done to the progress key is its removal.
   assert.equal(s3.ops.filter((op) => op.key === PROGRESS_KEY).at(-1).op, 'delete');
 });
@@ -519,7 +550,7 @@ test('a progress manifest of an older run is ignored and removed', async (t) => 
   const result = await publish({ store: testStore(s3), dir: fx.dist, time: '2026-12-24T12:00:00Z', ...quiet, log: (line) => lines.push(line) });
   assert.equal(result.plan.resumed, false);
   assert.equal(result.plan.staleProgress, true);
-  assert.deepEqual(puts(s3), ['egypt/site/index.html', MANIFEST_KEY, deployKey(result.id)]);
+  assert.deepEqual(puts(s3), [PROGRESS_KEY, 'egypt/site/index.html', MANIFEST_KEY, deployKey(result.id)]);
   assert.ok(!s3.objects.has(`${B}/${PROGRESS_KEY}`));
   assert.match(lines.join('\n'), /progress manifest of an older run/);
 });
@@ -595,4 +626,138 @@ test('the command line refuses a mistake before it reads the bucket', async (t) 
   // Without the credentials there is no client, and the message names the variables, not their values.
   await assert.rejects(main(['--environment', 'uat', '--dist', fx.dist], { env: {}, log: () => {} }), /CLOUDFLARE_ACCOUNT_ID is not set/);
   await assert.rejects(main(['--environment', 'uat', '--dist', fx.dist], { env: { CLOUDFLARE_ACCOUNT_ID: '0123456789abcdef0123456789abcdef' }, log: () => {} }), /R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY must be set/);
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// A run that is killed: the "Cancel workflow" button, the time limit, a lost runner. The process gets no chance to
+// save anything. The tests below kill a run at every request that it sends to the bucket, and then deploy again.
+
+/** A `fetch` for the store that lets `n` requests of a kind through, and answers no request after them. */
+function killedAfter(s3, n, { landed = false } = {}) {
+  let sent = 0;
+  let dead = false;
+  let report;
+  const died = new Promise((done) => { report = done; });
+  return {
+    died,
+    async fetch(request) {
+      if (dead) return new Promise(() => {});
+      if (request.method !== 'GET' && ++sent > n) {
+        dead = true;
+        // The last request may have reached the bucket although the runner never saw its answer.
+        if (landed) await s3.fetch(request);
+        report();
+        return new Promise(() => {});
+      }
+      return s3.fetch(request);
+    },
+  };
+}
+
+/** What a visitor can be given: every object of the site and the redirect table, key -> bytes as text. */
+const servedBy = (s3) => Object.fromEntries([...s3.objects].filter(([key]) => key.startsWith(`${B}/egypt/site/`) || key === `${B}/egypt/_meta/redirects.json`)
+  .sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, value]) => [key, value.bytes.toString('latin1')]));
+
+/** The same, from the files of a build. */
+const builtAs = (files) => Object.fromEntries(Object.entries(files).filter(([path]) => path !== '_meta/build.json')
+  .map(([path, content]) => [`${B}/${keyOf(path)}`, Buffer.from(content).toString('latin1')]).sort(([a], [b]) => (a < b ? -1 : 1)));
+
+/** Three builds: GOOD; BAD, which changes, adds and removes pages and other files; and a later one, AFTER. */
+function threeBuilds() {
+  const good = siteFiles();
+  for (let i = 0; i < 6; i++) good[`person/p${i}/index.html`] = `<!doctype html><title>GOOD ${i}</title>`;
+  const bad = { ...good };
+  for (let i = 0; i < 4; i++) bad[`person/p${i}/index.html`] = `<!doctype html><title>BAD ${i}</title>`;
+  delete bad['person/p4/index.html'];
+  delete bad['person/p5/index.html'];
+  for (let i = 0; i < 3; i++) bad[`person/new${i}/index.html`] = `<!doctype html><title>NEW ${i}</title>`;
+  bad['assets/site.css'] = 'body { margin: 9px; }\n';
+  bad['assets/new.js'] = 'void 0;\n';
+  bad['_meta/redirects.json'] = '{"v":1,"map":{"/person/p4/":"/person/p0/"}}\n';
+  const after = { ...bad, 'person/p1/index.html': '<!doctype html><title>AFTER</title>', 'person/later/index.html': '<!doctype html><title>LATER</title>' };
+  delete after['person/new1/index.html'];
+  return { good, bad, after };
+}
+
+test('a run killed at any request: the earlier commit and the later commit both restore every byte', async (t) => {
+  const { good, bad, after } = threeBuilds();
+  const [G, X, A] = [await fixture(t, { files: good }), await fixture(t, { files: bad }), await fixture(t, { files: after })];
+  const run = { ...quiet, allowDeletes: true, concurrency: 3, checkpointWrites: 4 };
+  const start = async (first) => {
+    const s3 = fakeS3();
+    if (first) await publish({ ...run, store: testStore(s3), dir: G.dist, time: '2026-12-24T10:00:00Z', commit: 'aaaaaaa' });
+    return s3;
+  };
+  // How many requests that change the bucket a whole run of BAD sends.
+  const whole = await start(true);
+  const before = whole.ops.length;
+  await publish({ ...run, store: testStore(whole), dir: X.dist, time: '2026-12-24T11:00:00Z', commit: 'bbbbbbb' });
+  const requests = whole.ops.slice(before).filter((op) => op.op !== 'get').length;
+  assert.deepEqual(servedBy(whole), builtAs(bad));
+  assert.ok(requests >= 15, `${requests} requests`);
+
+  let mixed = 0;
+  for (const landed of [false, true]) {
+    for (let n = 0; n < requests; n++) {
+      for (const [name, dir, files] of [['back', G.dist, good], ['again', X.dist, bad], ['forward', A.dist, after]]) {
+        const s3 = await start(true);
+        const kill = killedAfter(s3, n, { landed });
+        publish({ ...run, store: testStore({ fetch: kill.fetch }), dir: X.dist, time: '2026-12-24T11:00:00Z', commit: 'bbbbbbb' }).catch(() => {});
+        await kill.died;
+        const left = JSON.stringify(servedBy(s3));
+        if (left !== JSON.stringify(builtAs(good)) && left !== JSON.stringify(builtAs(bad))) mixed += 1;
+        const where = `killed after ${n} requests${landed ? ' (the last one landed)' : ''}, then ${name}`;
+        await publish({ ...run, store: testStore(s3), dir, time: '2026-12-24T12:00:00Z', commit: 'ccccccc' });
+        assert.deepEqual(servedBy(s3), builtAs(files), where);
+        const manifest = jsonOf(s3, MANIFEST_KEY);
+        for (const [path, content] of Object.entries(files)) if (path !== '_meta/build.json') assert.equal(manifest.files[path]?.h, sha256(Buffer.from(content)), `${where}: ${path}`);
+        assert.ok(!s3.objects.has(`${B}/${PROGRESS_KEY}`), where);
+      }
+    }
+  }
+  // The test means something only when most of the kills left a mixture of the two builds.
+  assert.ok(mixed > requests, `${mixed} mixtures`);
+});
+
+test('two runs killed one after the other, then the first commit again: every byte is back', async (t) => {
+  const { good, bad, after } = threeBuilds();
+  const [G, X, A] = [await fixture(t, { files: good }), await fixture(t, { files: bad }), await fixture(t, { files: after })];
+  const run = { ...quiet, allowDeletes: true, concurrency: 2, checkpointWrites: 3 };
+  for (const first of [2, 6, 11]) {
+    for (const second of [1, 4, 9]) {
+      const s3 = fakeS3();
+      await publish({ ...run, store: testStore(s3), dir: G.dist, time: '2026-12-24T10:00:00Z' });
+      for (const [dir, n, time] of [[X.dist, first, '2026-12-24T11:00:00Z'], [A.dist, second, '2026-12-24T11:30:00Z']]) {
+        const kill = killedAfter(s3, n);
+        publish({ ...run, store: testStore({ fetch: kill.fetch }), dir, time }).catch(() => {});
+        await kill.died;
+      }
+      await publish({ ...run, store: testStore(s3), dir: G.dist, time: '2026-12-24T12:00:00Z' });
+      assert.deepEqual(servedBy(s3), builtAs(good), `killed after ${first}, then after ${second}`);
+    }
+  }
+});
+
+test('the first deploy of all is killed: the next run, of another commit, leaves nothing of it behind', async (t) => {
+  const { good, bad } = threeBuilds();
+  const [G, X] = [await fixture(t, { files: good }), await fixture(t, { files: bad })];
+  const run = { ...quiet, concurrency: 1 };
+  for (const n of [0, 1, 5, 12, 20]) {
+    const s3 = fakeS3();
+    const kill = killedAfter(s3, n);
+    publish({ ...run, store: testStore({ fetch: kill.fetch }), dir: X.dist, time: '2026-12-24T11:00:00Z' }).catch(() => {});
+    await kill.died;
+    const result = await publish({ ...run, store: testStore(s3), dir: G.dist, time: '2026-12-24T12:00:00Z', allowDeletes: true });
+    assert.deepEqual(servedBy(s3), builtAs(good), `killed after ${n}`);
+    // Killed before the marks: the bucket is untouched, and this is still the first deploy.
+    assert.equal(result.plan.first, n === 0);
+  }
+});
+
+test('nothing is uploaded when the marks cannot be saved', async (t) => {
+  const fx = await fixture(t);
+  const s3 = fakeS3();
+  s3.failWhen = (op) => (op.op === 'put' && op.key === PROGRESS_KEY ? 403 : null);
+  await assert.rejects(publish({ store: testStore(s3), dir: fx.dist, ...quiet }), /HTTP 403 AccessDenied\. The run stopped while uploading: 0 of 15 files were written/);
+  assert.equal(s3.objects.size, 0);
 });

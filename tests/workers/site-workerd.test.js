@@ -1,17 +1,33 @@
 // The site Worker in the real Workers runtime (workerd), started by Wrangler's own test harness from the two
 // configuration files that a deploy uses, with a local stand-in for the R2 bucket. Nothing here reaches Cloudflare.
 //
-// It proves three things that the tests in Node cannot:
+// The graph Worker of each environment runs beside it, behind the binding GRAPH, as a deploy leaves them. Its database
+// is a stand-in on this machine (tests/graph-fake.ts), reached over HTTP. Nothing here reaches Neo4j either.
+//
+// It proves four things that the tests in Node cannot:
 //   1. the runtime starts the Worker as configured (it refuses an entry file that exports anything but handlers);
 //   2. the handler gives the same answers there as it gives in Node, where the local server and the other tests
 //      run it, so those tests speak for production too;
-//   3. the edge cache keeps and gives back a page as the handler expects.
+//   3. the edge cache keeps and gives back a page as the handler expects;
+//   4. the binding of the configuration files connects the two Workers, and a visitor gets an honest answer while
+//      the graph database is empty, rests, or has no connection.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { after, before, test } from 'node:test';
 import { ENVIRONMENTS } from '../../tools/deploy/lib/environments.mjs';
+import { loadTileList, tileKey } from '../../tools/deploy/publish-tiles.mjs';
 import { memoryBucket } from '../../tools/dev/bucket.mjs';
+import { Neo4jClient, splitStatements } from '../../tools/graph/neo4j.ts';
+import { project } from '../../tools/graph/project.ts';
+import { sync } from '../../tools/graph/sync.ts';
+import graphWorker from '../../workers/graph/src/index.js';
+import { SAYS } from '../../workers/graph/src/neo4j.js';
+import * as S from '../../workers/graph/src/statements.js';
 import { forget } from '../../workers/site/src/handler.js';
 import worker from '../../workers/site/src/index.js';
+import { FakeNeo4j } from '../graph-fake.ts';
+import { fixture } from '../graph-fixture.ts';
 
 // Wrangler asks no question and reports nothing when it runs inside a test.
 process.env.WRANGLER_SEND_METRICS = 'false';
@@ -56,20 +72,36 @@ const REQUESTS = [
   ['/place/aswan/', { headers: { 'if-none-match': '"not-the-etag"' } }],
   ['/', { method: 'HEAD' }], ['/nothing/', { method: 'HEAD' }], ['/assets/fonts/a.woff2', { method: 'HEAD' }],
   ['/', { method: 'POST' }], ['/place/aswan/', { method: 'DELETE' }],
-  ['/api/graph/neighbours?id=x'],
+  ['/api/graph/neighbours?id=x'], ['/api/graph/'], ['/api/graph/nothing'], ['/api/graph/health'], ['/api/graph/health', { method: 'POST' }],
 ];
 /** The headers that must be the same in both runtimes. Content-Length is compared where the handler sets it. */
 const HEADERS = ['content-type', 'cache-control', 'etag', 'location', 'content-range', 'accept-ranges', 'allow', 'retry-after', 'x-robots-tag', 'content-security-policy', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'set-cookie'];
 
 let server;
 const handles = {};
+/** The stand-in database, as a server on this machine: the graph Workers send their statements to it over HTTP. */
+const database = new FakeNeo4j({ statements: S.STATEMENTS, lists: S });
+let databaseServer;
+let databaseRests = false;
 
 before(async () => {
+  databaseServer = createServer(async (req, res) => {
+    const parts = [];
+    for await (const part of req) parts.push(part);
+    // A paused instance: the host answers, and there is no database behind it.
+    const answer = databaseRests ? new Response('paused', { status: 503 }) : await database.fetch(`http://127.0.0.1${req.url}`, { method: req.method, headers: req.headers, body: Buffer.concat(parts).toString('utf8') });
+    res.writeHead(answer.status, { 'content-type': 'application/json' });
+    res.end(await answer.text());
+  });
+  await new Promise((done) => databaseServer.listen(0, '127.0.0.1', done));
   server = createTestHarness({
     root: new URL('../../', import.meta.url).pathname,
     workers: [
       { configPath: ENVIRONMENTS.production.config, secrets: { INDEXNOW_KEY: KEY } },
       { configPath: ENVIRONMENTS.uat.config },
+      // Production has the four secrets of its database. UAT has none: a deploy whose secrets did not arrive.
+      { configPath: ENVIRONMENTS.production.graphConfig, secrets: { NEO4J_URI: `http://127.0.0.1:${databaseServer.address().port}`, NEO4J_USERNAME: database.username, NEO4J_PASSWORD: database.password, NEO4J_DATABASE: database.database } },
+      { configPath: ENVIRONMENTS.uat.graphConfig },
     ],
   });
   await server.listen();
@@ -83,12 +115,17 @@ before(async () => {
 
 after(async () => {
   await server?.close();
+  databaseServer?.closeAllConnections();
+  await new Promise((done) => (databaseServer ? databaseServer.close(done) : done()));
 });
 
 const inRuntime = (name, path, init = {}) => handles[name].handle.fetch(`${handles[name].origin}${path}`, { redirect: 'manual', ...init });
 const inNode = (name, bucket, path, init = {}) => {
   forget();
-  const env = name === 'production' ? { SITE_BUCKET: bucket, ROBOTS: 'allow', INDEXNOW_KEY: KEY } : { SITE_BUCKET: bucket, ROBOTS: 'noindex' };
+  // The graph Worker's own code behind the binding, with the variables of its configuration file and no secret.
+  const vars = { ENVIRONMENT: name, ALLOWED_ORIGINS: 'https://egypt.islam.museum,https://uat-egypt.islam.museum,localhost', CACHE_SECONDS: '300' };
+  const GRAPH = { fetch: (request) => graphWorker.fetch(request, vars, { waitUntil() {} }) };
+  const env = name === 'production' ? { SITE_BUCKET: bucket, GRAPH, ROBOTS: 'allow', INDEXNOW_KEY: KEY } : { SITE_BUCKET: bucket, GRAPH, ROBOTS: 'noindex' };
   return worker.fetch(new Request(`${handles[name].origin}${path}`, init), env, { waitUntil() {} });
 };
 
@@ -96,10 +133,11 @@ test('the runtime starts both Workers from their configuration files', async () 
   const production = handles.production.env;
   assert.equal(production.ROBOTS, 'allow');
   assert.equal(typeof production.SITE_BUCKET.get, 'function');
-  assert.equal(production.GRAPH, undefined, 'the graph service is not connected yet');
+  assert.equal(typeof production.GRAPH.fetch, 'function', 'the graph service is connected');
   const uat = handles.uat.env;
   assert.notEqual(uat.ROBOTS, 'allow');
   assert.equal(uat.INDEXNOW_KEY, undefined, 'UAT holds no IndexNow key');
+  assert.equal(typeof uat.GRAPH.fetch, 'function', 'the graph service of UAT is connected');
   // Each environment has its own bucket.
   await uat.SITE_BUCKET.put('egypt/site/only-uat.txt', 'uat');
   assert.equal(await production.SITE_BUCKET.get('egypt/site/only-uat.txt'), null);
@@ -110,6 +148,8 @@ for (const name of ['production', 'uat']) {
   test(`${name}: the Workers runtime gives the same answers as Node`, async () => {
     const bucket = memoryBucket(OBJECTS);
     for (const [path, init] of REQUESTS) {
+      // The production graph Worker of the runtime has a database; its answers have a test of their own below.
+      if (name === 'production' && path === '/api/graph/health' && !init) continue;
       const label = `${init?.method ?? 'GET'} ${path} ${JSON.stringify(init?.headers ?? {})}`;
       const [there, here] = await Promise.all([inRuntime(name, path, init), inNode(name, bucket, path, init)]);
       assert.equal(there.status, here.status, `${label}: status`);
@@ -139,6 +179,63 @@ test('production: the answers that a deploy depends on', async () => {
   assert.equal(part.status, 206);
   assert.equal(part.headers.get('content-range'), 'bytes 0-16383/70000');
   assert.ok(Buffer.from(await part.arrayBuffer()).equals(Buffer.from(tile.subarray(0, 16384))));
+});
+
+test('the land under the atlas: every archive of the list answers in parts, with its type', async () => {
+  const { env } = handles.production;
+  for (const archive of await loadTileList(new URL('../../derived/tiles/tiles.json', import.meta.url).pathname)) {
+    await env.SITE_BUCKET.put(tileKey(archive.name), tile);
+    // A map asks for the first 16 KiB (the header and the first directory), then for parts from anywhere in the file.
+    for (const [from, to] of [[0, 16383], [40_000, 41_999], [69_000, 69_999]]) {
+      const part = await inRuntime('production', `/tiles/${archive.name}`, { headers: { range: `bytes=${from}-${to}` } });
+      assert.equal(part.status, 206, archive.name);
+      assert.equal(part.headers.get('content-type'), 'application/vnd.pmtiles');
+      assert.equal(part.headers.get('content-range'), `bytes ${from}-${to}/70000`);
+      assert.equal(part.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+      assert.ok(Buffer.from(await part.arrayBuffer()).equals(Buffer.from(tile.subarray(from, to + 1))));
+    }
+  }
+});
+
+test('the graph service through the binding: no connection, an empty database, a loaded one, a paused one', async () => {
+  const ask = async (name, path) => {
+    const response = await inRuntime(name, `/api/graph/${path}`);
+    assert.match(response.headers.get('content-type'), /^application\/json/);
+    return { status: response.status, body: await response.json() };
+  };
+  // UAT here has no secrets.
+  assert.deepEqual(await ask('uat', 'health'), { status: 503, body: { error: { status: 503, message: SAYS.notConfigured } } });
+  // Before the first sync.
+  const empty = await ask('production', 'health');
+  assert.deepEqual([empty.status, empty.body.status, empty.body.environment], [200, 'not-synced', 'production']);
+  assert.equal((await ask('production', 'neighbours?id=person/sened')).status, 503);
+  // After it. The Worker needs no new deploy: it reads the database that its secrets name.
+  const client = new Neo4jClient({ uri: 'neo4j+s://graph.test', username: database.username, password: database.password, database: database.database }, { fetch: database.fetch, sleep: async () => {} });
+  await sync(client, project(fixture()), {
+    dryRun: false, allowLargeDelete: false, minNodes: 1, batch: 500, page: 500, commit: '0'.repeat(40), at: () => new Date().toISOString(), stamp: 'site-workerd', log: () => {},
+    schema: splitStatements(readFileSync(new URL('../../tools/graph/schema.cypher', import.meta.url), 'utf8')),
+  });
+  assert.equal((await ask('production', 'health')).body.status, 'ok');
+  const answer = await ask('production', 'neighbours?id=person/sened');
+  assert.equal(answer.status, 200);
+  assert.equal(answer.body.record.label, 'Sened');
+  assert.ok(answer.body.counts.edges > 0);
+  // Paused: an honest 503, and the pages of the museum are served as before.
+  databaseRests = true;
+  try {
+    assert.deepEqual(await ask('production', 'health'), { status: 503, body: { error: { status: 503, message: SAYS.resting } } });
+    assert.equal((await inRuntime('production', '/place/aswan/')).status, 200);
+  } finally {
+    databaseRests = false;
+  }
+});
+
+test('the daily heartbeat of the graph Worker is a write to the database', async () => {
+  const before = database.writes;
+  const worker = server.getWorker(ENVIRONMENTS.production.graphWorker);
+  await worker.scheduled({ cron: '23 4 * * *' });
+  assert.equal(database.writes, before + 1);
+  assert.ok(database.meta.get('heartbeat')?.at);
 });
 
 test('uat: every answer is closed to search engines, and there is no key file', async () => {
@@ -196,7 +293,11 @@ test('a browser that asks only whether its copy changed still fills the edge', a
   assert.equal(await kept.text(), page('first'));
 });
 
-test('the Worker writes nothing to the log', () => {
-  const lines = server.getLogs().filter((entry) => !/^(GET|HEAD|POST|DELETE) /.test(entry.message ?? ''));
-  assert.deepEqual(lines.map((entry) => entry.message), []);
+test('no request writes to the log; the one line there is the heartbeat, with no visitor data in it', () => {
+  const lines = server.getLogs().filter((entry) => !/^(GET|HEAD|POST|DELETE) /.test(entry.message ?? '')).map((entry) => entry.message);
+  // The test above made one scheduled event. Nothing else of this file, and it asked hundreds of times, left a line.
+  assert.equal(lines.length, 1, lines.join('\n'));
+  const { at, ...line } = JSON.parse(lines[0]);
+  assert.deepEqual(line, { event: 'graph-heartbeat', environment: 'production', ok: true });
+  assert.equal(at, database.meta.get('heartbeat').at);
 });

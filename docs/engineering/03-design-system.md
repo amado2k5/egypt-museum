@@ -125,9 +125,9 @@ Breakpoints are in em, so they follow the visitor's text size.
 | Name | Width | Layout |
 |---|---|---|
 | Phone, portrait | below 45 em | One column. The header is the wordmark with a link "Search" and the theme switch beside it, and one row of halls that scrolls sideways (the search box is on the home page and the search page). The Ribbon and the River are two strips that scroll sideways, each under one line that names where the page is ("When: The New Kingdom", "Where: Thebes"). The four directions are a bar at the end of the page content |
-| Phone, landscape | below 60 em wide and below 30 em high | The header does not stick. A picture and its text sit side by side |
+| Low screen (a phone held sideways) | any width, up to 30 em high | The header is two low rows: the wordmark, the halls and a link "Search" in one, the Ribbon and the River side by side in the other. The search box is left out, because there is no room for a field that a person can read. The heading of the page begins in the upper half of the screen; the browser check measures it at 740 × 360 and 844 × 390. A picture and its text sit side by side |
 | Tablet | 45 to 60 em | Two columns on record pages: the story on the left, the facts on the right. The Ribbon is a full strip |
-| Laptop | 60 to 100 em | Three zones: the River rail on the left edge, the content, the facts. The header has two rows (the wordmark, search and the switches; then the halls). The Ribbon runs under the header as thirty equal segments |
+| Laptop | 60 to 100 em | Three zones: the River rail on the left edge, the content, the facts. The header has two rows (the wordmark, search and the switches; then the halls). The Ribbon runs under the header as thirty segments; the chapter of the page and its two neighbours are wider and say their names |
 | Desktop | 100 to 120 em | The same with the header in one row, a wider picture area, and the map beside the list on hall pages |
 | Wide | above 120 em | Content keeps its measure; the extra width goes to pictures, maps and margins. Text grows slowly with the width |
 | Room (TV, projector, kiosk) | by choice, see below | One thing at a time, read from across a room |
@@ -153,7 +153,9 @@ for a room from the start and need no JavaScript.
 
 In Room mode:
 
-- text is 1.6 times larger, with a shorter measure and more line space;
+- text is 1.6 times larger, with a shorter measure and more line space, and from 1920 × 1080 up it grows with the
+  screen (`max(160%, min(1.3334vw, 2.3704vh))`), so a television of 3840 × 2160 shows the same picture twice as
+  fine and not the same letters half as large (decision D297);
 - the layout shows one thing at a time: a picture with its caption, or one paragraph, or one map;
 - the header is one line with the wordmark and the two switches, then one line that says when and where the page
   is ("When: The Fatimids 969–1171 · Where: All of Egypt"). The search box and the long rows of the Ribbon and the
@@ -161,9 +163,15 @@ In Room mode:
   segments. The arrow keys do the work of the rows (decision D242);
 - content stays inside a **safe area** of 5% on every side, because many televisions cut the edges of the picture;
 - contrast is raised (`--text-muted` is replaced by `--text`), for a lit classroom;
-- the focus ring is 6 px wide, and every control can be reached with the arrow keys of a keyboard or a remote
-  control: left and right are earlier and later, up and down are upstream and downstream, Enter opens, Escape or
-  Back goes up one level;
+- a quiet line at the foot of the screen names the keys and where each one leads (`site/scripts/room.js`, decision
+  D296). Four arrows and Enter are enough for the whole museum:
+  - on the home page, right starts the walk along the river, and down goes to the doors on the picture of the night;
+  - on a record, left and right follow its compass: earlier and later, or the one before and the one after in its
+    list (decision D295). Up and down go upstream and downstream where the record stands on the River;
+    everywhere else they read on, by 70% of a screen;
+  - Enter begins to choose a link: the arrows then go to the nearest link in that direction, and Enter opens it.
+    Escape or Back leaves the links, and after that goes up one level;
+- the focus ring is 6 px wide;
 - a story can advance by itself (a slide every 20 seconds), with a visible pause control, and it stops when
   `prefers-reduced-motion` is set.
 
@@ -190,12 +198,13 @@ In Room mode:
 | Header | The wordmark (Kemet in hieroglyphs, with "Egypt" in Latin letters), the seven halls, search, the theme switch, the Room switch |
 | The Ribbon | Thirty chapters as equal segments, the current one marked; each segment is a link. A switch shows true scale |
 | The River | A drawing of the Nile from the First Cataract to the sea with the eleven reaches; the current reach is marked; each reach is a link |
-| The compass | Four links on every record: earlier, later, upstream, downstream |
+| The compass | Four links on every record: earlier, later, upstream, downstream. A record with no year and no place on the River gets the one before and the one after in its list, and the list (`site/lib/ways.ts`, decision D295) |
+| The opening | The head of a chapter: its name, its years, one large picture and a list of what is on the page, under a line in the colour of the chapter (`site/styles/time.css`, decision D299). The head of a hall is a smaller form of it. The pictures are in `site/config/openings.json` |
 | Name plate | The names of the record in each script, each with its language named. A king shows his throne name and his birth name in their cartouches; the five names with their readings follow the account. A city with many ancient names shows the names in use, and the older ones open under them |
 | The account | The story of the record. It stands before the table of facts in the page, so a phone and a screen reader meet it first (decision D244) |
 | Record header | Kind, title, dates, place, the lead picture |
 | Facts table | Key and value rows, each with a source mark |
-| Figure | A picture with its caption, credit and licence on the page, and a link to the holder's own record |
+| Figure | A picture with its caption, credit and licence on the page, and a link to the holder's own record. No caption and no alternative text is the raw name of a file (`site/lib/pictext.ts`, decision D292) |
 | Veil | A notice over human remains: a `<details>` element with a blurred preview made at build time; the visitor opens it. It works without JavaScript |
 | "Sources" | The sources of the page, numbered, with page links where a scan is open |
 | Cards and lists | At most 100 rows a page, with numbered pages and A–Z jumps |
@@ -210,10 +219,12 @@ In Room mode:
    on a dark map, so the valley, the Delta and the oases draw themselves, and the reaches of the River stand on it
    as doors (`site/lib/night.ts`, decision D240). Under them: this day in Egypt's history, by the visitor's own
    clock; "Start here", well-known records in the order of time, from every age and from more than one keeper; a
-   row for children; the halls; the Ribbon and the River as lists. A hall opens with one large thing: an object, a
-   face, a street, or the night map in the hall of the places (`hall_pictures` in `site/config/site.json`).
-2. **A chapter** (period). The chapter's place on the Ribbon, its story in a few paragraphs, its rulers in order,
-   its places on the River, its objects, its sources.
+   row for children; the halls; the Ribbon and the River as lists. A hall opens with one large picture, or with
+   the night map in the hall of the places. Together the halls show the ages of Egypt: one picture of the pharaohs,
+   and Mamluk, Coptic and modern Egypt in the others (`site/config/openings.json`, held by a test).
+2. **A chapter** (period). One large picture with its caption, the name and the years; then the story, with the facts
+   and the reaches of the River beside it (after it on a phone); then the states, the people, the events and the
+   objects, and the sources.
 3. **A place.** Name plate in English and Arabic (and ancient names), the locator, what it belonged to in each
    period, monuments, people, objects found here and where they are now, sources. A village with little recorded
    history still has its name, its district, its neighbours along the river and the layers of its governorate.
