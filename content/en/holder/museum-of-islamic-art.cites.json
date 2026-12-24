@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.266","hash":"e31609480b0e42ff","status":"verified","terms":["1903"],"missing":["Arab"],"hint":["mosque of El-Hakim","1903"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n265"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.267","hash":"3d0a3b935faa8b62","status":"verified","terms":["Wooden"],"hint":["Pulpits","doors","mosque"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n266"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.268","hash":"e31609480b0e42ff","status":"verified","terms":["Arab"],"missing":["1903"],"hint":["first floor of the Arabian Museum"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n267"},
+{"s":"source/lane-poole-the-art-of-the-saracens-in-egypt-1886","loc":"p.289","hash":"dc4f2fde97e52ef8","status":"verified","terms":["Sultan","Hasan","Barquq","Qaytbay"],"hint":["eighty glass lamps","two or three in all the mosques"],"offset":0,"leaf":"https://archive.org/details/artofsaracensine00lane/page/n288"},
+{"s":"source/wikidata","loc":"Q141342850","hash":"8ef865895b4e17a3","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.104","hash":"3da49f1a590f577f","status":"verified","terms":["Fustat"],"hint":["Fustat","eighth century"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n103"}
+]}

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/dli-bengal-10689-16371","loc":"p.207","hash":"bc7908016c0e39a5","status":"verified","terms":["Kufic","Arabic"],"hint":["Kufic","angular script"],"offset":0,"leaf":"https://archive.org/details/dli.bengal.10689.16371/page/n206"},
+{"s":"source/islam-museum","loc":"concept/floriated-kufic","hash":"c673feb78d4f5fea","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"concept/floriated-kufic","hash":"f63a3fb2d4bd6473","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.70","hash":"91a777d57c0e295f","status":"verified","terms":["Hakim"],"hint":["foliated Kufic"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n69"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.72","hash":"52387c78dcbf5ba4","status":"verified","hint":["foliated Kufic forms the cornice"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n71"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.96","hash":"115a2e795db3deae","status":"verified","terms":["Fatimid"],"hint":["white silhouetted ram","floriated"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n95"}
+]}

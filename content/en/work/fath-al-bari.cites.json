@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/daw-lami","loc":"v.3 p.38","hash":"ea20bd4d5deb8f30","status":"verified","missing":["300"],"hint":["ملوك الاطراف","ثلمائة دينار"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.5 p.239","hash":"325fe3f3e066b151","status":"verified","hint":["نسخة من فتح البارى","يتصدق عن مؤلفه"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/suluk-maqrizi","loc":"v.13 p.60","hash":"16d6fd081a7f419b","status":"verified","missing":["Baybars","Sufis"],"hint":["بخانكاة بيبرس","كتبوا هذا الشرح"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.13 p.60","hash":"4588190e6b212a0c","status":"verified","hint":["عشرين مجلدة","التاج","سوق"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}
