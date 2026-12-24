@@ -173,7 +173,7 @@ export function writeShards(cls: string, source: string, recs: Rec[], shardsWant
     seen.add(r.id);
     if (formerIdsOfFixes().has(r.id)) throw new Error(`Record ${r.id} has an id that schema/record-fixes.json (former) gives to ${formerIdsOfFixes().get(r.id)}`);
     const aliases = withFormer(r.id, r.aliases);
-    lines.push({ id: r.id, line: recordLine(aliases ? { ...r, aliases } : r) });
+    lines.push({ id: r.id, line: recordLine({ ...r, aliases }) });
   }
   lines.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const bytes = lines.reduce((n, l) => n + Buffer.byteLength(l.line) + 1, 0);
