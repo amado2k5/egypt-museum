@@ -1,0 +1,72 @@
+/* Design tokens. Two themes: Black Land (dark) and Papyrus (light). See docs/engineering/03-design-system.md.
+   Each colour is written once as light-dark(papyrus, black land). The plain values before the @supports block
+   are the Black Land theme for a browser that does not know light-dark(). */
+:root {
+  color-scheme: dark light;
+  --bg: #0c0a07;
+  --bg-raised: #16120b;
+  --bg-sunken: #070604;
+  --text: #efe6cf;
+  --text-muted: #b9ad90;
+  --heading: #d4af37;
+  --link: #e7c65f;
+  --link-hover: #f6de8f;
+  --line: #3b311f;
+  --line-strong: #8a7440;
+  --focus: #5fd4c0;
+  --accent-lapis: #8aa6f0;
+  --accent-carnelian: #f08a5d;
+  --ok: #7fd39a;
+  --warn: #f0c36a;
+  --on-chapter: #0c0a07;
+
+  --serif: "Gentium Book Plus", "Gentium Book Plus Fallback", "Gentium Plus", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Noto Sans", "Noto Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --arabic: "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Scheherazade New", serif;
+  --hiero: "NewGardiner", "Noto Sans Egyptian Hieroglyphs", "Segoe UI Historic", "Aegyptus", serif;
+  --coptic: "Noto Sans Coptic", "Antinoou", "Segoe UI Historic", serif;
+
+  --t--1: clamp(.875rem, .86rem + .08vw, .9375rem);
+  --t-0: clamp(1.0625rem, 1.03rem + .16vw, 1.1875rem);
+  --t-1: clamp(1.2rem, 1.15rem + .25vw, 1.4rem);
+  --t-2: clamp(1.45rem, 1.36rem + .44vw, 1.8rem);
+  --t-3: clamp(1.75rem, 1.59rem + .81vw, 2.4rem);
+  --t-4: clamp(2.1rem, 1.78rem + 1.63vw, 3.4rem);
+  --t-5: clamp(2.6rem, 2rem + 3vw, 5rem);
+
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4rem;
+  --s-9: 6rem; --s-10: 8rem;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --measure: 36em;
+  --d-1: 120ms; --d-2: 200ms; --d-3: 360ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --rail: 0rem;
+}
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    --bg: light-dark(#f6efe0, #0c0a07);
+    --bg-raised: light-dark(#fffaf0, #16120b);
+    --bg-sunken: light-dark(#ece2cd, #070604);
+    --text: light-dark(#1c1710, #efe6cf);
+    --text-muted: light-dark(#574c39, #b9ad90);
+    --heading: light-dark(#8f2a10, #d4af37);
+    --link: light-dark(#7a3a00, #e7c65f);
+    --link-hover: light-dark(#4d2400, #f6de8f);
+    --line: light-dark(#d6c9a8, #3b311f);
+    --line-strong: light-dark(#7d6b45, #8a7440);
+    --focus: light-dark(#0b6b5f, #5fd4c0);
+    --accent-lapis: light-dark(#24449c, #8aa6f0);
+    --accent-carnelian: light-dark(#b3401a, #f08a5d);
+    --ok: light-dark(#1f6b3a, #7fd39a);
+    --warn: light-dark(#7a5200, #f0c36a);
+    --on-chapter: light-dark(#fffaf0, #0c0a07);
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+}
+/* The colour of a chapter. It is worked out again on every element that names a chapter, because a custom
+   property that holds var() is resolved where it is declared. Without a chapter the colour is gold. */
+:root, [data-c] { --chapter: oklch(74% .12 var(--hue, 85)); }
+@supports (color: light-dark(#000, #fff)) {
+  :root, [data-c] { --chapter: light-dark(oklch(47% .13 var(--hue, 85)), oklch(74% .12 var(--hue, 85))); }
+}

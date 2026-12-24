@@ -23,6 +23,11 @@ export function* readJsonl<T = unknown>(file: string): Generator<T> {
 const ORDER = ['id', 'kind', 'label', 'names', 'desc', 'start', 'end', 'geo', 'geop', 'rel', 'facts', 'ext', 'img',
   'file', 'lic', 'credit', 'page', 'x', 'src', 'prov', 'own', 'imp', 'flags', 'aliases'];
 
+const LOOKALIKE: Record<string, string> = {
+  '\u0391': 'A', '\u0392': 'B', '\u0395': 'E', '\u0396': 'Z', '\u0397': 'H', '\u0399': 'I', '\u039a': 'K',
+  '\u039c': 'M', '\u039d': 'N', '\u039f': 'O', '\u03a1': 'P', '\u03a4': 'T', '\u03a5': 'Y', '\u03a7': 'X',
+};
+
 /**
  * Tidies a string from a source: NFC, no bidirectional control characters (the templates isolate foreign-script
  * text themselves), no control characters, single spaces, no space at either end. Line ends are kept.
@@ -36,6 +41,24 @@ export function tidy(text: string): string {
     .trim();
 }
 
+/**
+ * Tidies a label, a name or a description: tidy(), and two slips of typing that sources carry.
+ * - An Arabic vowel mark (with or without the dotted circle that shows it) that follows no Arabic letter and
+ *   stands before a Latin letter or at the end: "\u25cc\u0650Abdul" becomes "Abdul".
+ * - A Greek capital that looks like a Latin one, before Latin small letters: "\u039ffficer" becomes "Officer".
+ * File names and other identifiers never pass through here: they must stay as the source has them.
+ */
+export function tidyText(text: string): string {
+  return tidy(text
+    .replace(/(^|[^\u0600-\u06ff\u0750-\u077f])\u25cc?[\u064b-\u065f\u0670]+(?=[A-Za-z]|\s*$)/g, '$1')
+    .replace(/[\u0391\u0392\u0395\u0396\u0397\u0399\u039a\u039c\u039d\u039f\u03a1\u03a4\u03a5\u03a7](?=[a-z])/g, (c) => LOOKALIKE[c]));
+}
+
+// Keys whose value is text for a reader, and keys whose value is an identifier that must stay exactly as it is
+// (a file name on Wikimedia Commons is one: a changed character is another file).
+const TEXT_KEYS = new Set(['label', 'desc', 't']);
+const VERBATIM_KEYS = new Set(['p18']);
+
 function clean(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(clean);
   if (value && typeof value === 'object') {
@@ -43,7 +66,11 @@ function clean(value: unknown): unknown {
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
       if (v === undefined || v === null) continue;
       if (Array.isArray(v) && v.length === 0) continue;
-      if (typeof v === 'string') { const n = tidy(v); if (n !== '') out[k] = n; continue; }
+      if (typeof v === 'string') {
+        const n = VERBATIM_KEYS.has(k) ? v : TEXT_KEYS.has(k) ? tidyText(v) : tidy(v);
+        if (n !== '') out[k] = n;
+        continue;
+      }
       out[k] = clean(v);
     }
     return out;
