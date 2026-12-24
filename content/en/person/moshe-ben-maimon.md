@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Moses Maimonides, in Hebrew Moshe ben Maimon, was the head of the Jews of Egypt and their leading scholar. {cite:tarikh-islam-dhahabi v.46 p.396 "رئيس اليهود|ميمون"} He came from Andalusia to [Cairo](/place/cairo/) and became physician to [Saladin](/person/salah-al-din-yusuf-ibn-ayyub/). {cite:yeomans-islamic-cairo-2006 p.140 "Maimonides|Andalusia|physician to Salah"} After Saladin he treated his son al-Afdal. {cite:tarikh-islam-dhahabi v.46 p.396 "الأفضل|صلاح الدين"} A Muslim historian of medicine, Ibn Abi Usaybi'a, called him the first physician of his time, learned also in philosophy. {cite:tarikh-islam-dhahabi v.46 p.396 "أصيبعة|بالفلسفة"} The scholar Abd al-Latif came to Egypt first of all to hear him. {cite:butler-the-arab-conquest-of-egypt-1902 p.22 "wisdom of Maimonides"} He wrote books on medicine and a great work on Jewish law. {cite:tarikh-islam-dhahabi v.46 p.396 "تصانيف|كتاب كبير"} Two hundred years later [al-Maqrizi](/person/al-maqrizi/), no friend of the book, reported that the Jews of Egypt still lived by his opinions and by his *Guide*. {cite:khitat-maqrizi v.1 p.2517 "كتاب الدلالة|زمننا"} The work of healing stayed in the family: his son Ibrahim was a physician of Sultan [al-Kamil](/person/al-malik-al-kamil/). {cite:tarikh-islam-dhahabi v.46 p.396 "إبراهيم|الكامل"}

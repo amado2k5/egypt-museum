@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.213","hash":"0fec5c55e3f5fda9","status":"verified","terms":["Jews"],"hint":["Quarter"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n212"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.215","hash":"f03daa93255c5e98","status":"verified","terms":["Jews","Christians","Cyril"],"hint":["armed mob","expelled the Jews"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n214"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.220","hash":"7ee7195a7ace042f","status":"verified","terms":["Coptic","Mark"],"missing":["1914"],"hint":["handsome Synagogue","Church of St. Mark"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n219"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.68","hash":"1bed25bd80540a39","status":"verified","terms":["1907","38,635","Jews","Cairo","Alexandria"],"hint":["38,635"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n67"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.174","hash":"b4161d9369ee57a6","status":"verified","missing":["Eliyahu","Hanavi","Synagogue","Alexandria","Elijah"],"hint":["80,000"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.174","hash":"ca84a90ef41e6dbe","status":"verified","terms":["1990","1,000"],"hint":["1,000 Jews","80,000"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.337","hash":"f03daa93255c5e98","status":"verified","terms":["Jews","Christians","Cyril"],"hint":["attacks upon the Jewish"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n336"},
+{"s":"source/wikidata","loc":"Q1331109","hash":"8a4d67fd16dcd377","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1331109","hash":"b4161d9369ee57a6","status":"unverifiable-by-index"}
+]}

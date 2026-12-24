@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.94","hash":"53e972463e4b42a2","status":"verified","missing":["Hall"],"hint":["much more probably a prince"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n93"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.14","hash":"3bd94bab1cab11e2","status":"verified","hint":["Uenefes"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n13"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.25","hash":"ba99389a7f75f4a0","status":"verified","terms":["Around"],"hint":["line of private graves"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n24"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.25","hash":"da110b5c9c10002c","status":"verified","missing":["Abydos"],"hint":["great stele of Merneit"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n24"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.28","hash":"a2064cb76dc6aa13","status":"verified","hint":["sacrificed at the funeral"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n27"},
+{"s":"source/wikidata","loc":"Q230548","hash":"382f6e9415d35e9c","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q230548","hash":"f3c7d2958aae43d7","status":"unverifiable-by-index"}
+]}

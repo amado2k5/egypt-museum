@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.335","hash":"efa813d714698b4b","status":"verified","missing":["1874"],"hint":["coffee","three afternoons"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n334"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.690","hash":"ca52c1de0ccf9d40","status":"verified","hint":["over 65 ft","penetrate to the"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n689"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.691","hash":"ae1a4139a9a8c400","status":"verified","terms":["Greek"],"missing":["Psamtik"],"hint":["Greek mercenaries","left leg"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n690"},
+{"s":"source/frus-1977-80v09ed2","loc":"p.1304","hash":"0ebd48ade237b1d6","status":"verified","terms":["President","20,000"],"missing":["Carter"],"hint":["Abu Simbel","20,000 tons"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v09Ed2.xml"},
+{"s":"source/pleiades","loc":"115852119","hash":"01b703f254c2fa95","status":"unverifiable-by-index"},
+{"s":"source/pleiades","loc":"424487311","hash":"56bf22fa918a2ff8","status":"unverifiable-by-index"},
+{"s":"source/pleiades","loc":"424487311","hash":"9dd50ee4e7f01a2a","status":"unverifiable-by-index"}
+]}

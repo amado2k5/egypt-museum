@@ -60,15 +60,20 @@ main {
 .site-foot li a { display: inline-block; padding: .3rem 0; }
 .foot-line { grid-column: 1 / -1; margin: 0; padding-top: var(--s-4); border-top: 1px solid var(--line); color: var(--text-muted); max-width: 60em; }
 
-/* Phones: the search box gives its place to a link in the row of halls, and Room mode is not offered. */
-.halls .nav-search { margin-left: auto; }
+/* Phones: the search box gives its place to a link beside the wordmark, and Room mode is not offered. */
+.find-link { display: none; }
 @media (max-width: 44.99em) {
   .site-head .find, .sw[data-switch="room"] { display: none; }
-  .sw { min-height: 2.25rem; }
+  .site-head { gap: 0 var(--s-2); }
+  .sw, .find-link { min-height: 2.25rem; padding: 0 var(--s-2); }
+  .find-link {
+    display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--bg);
+    color: var(--text); font: 500 var(--t--1)/1 var(--sans); text-decoration: none;
+  }
+  .find-link[aria-current] { border-color: var(--heading); box-shadow: inset 0 -.2rem 0 var(--heading); }
 }
 @media (min-width: 45em) {
   .mark-s { display: inline; }
-  .halls .nav-search { display: none; }
   .find { margin-left: auto; }
   .mark { margin-right: 0; }
   .find input { width: 13rem; }

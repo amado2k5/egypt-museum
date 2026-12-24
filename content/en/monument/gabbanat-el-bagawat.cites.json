@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.663","hash":"055d567d6f1795a8","status":"verified","terms":["Hibis"],"hint":["Christian Necropolis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n662"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.663","hash":"bebdaed7fabf3e9c","status":"verified","hint":["triangular recesses","lamps"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n662"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.663","hash":"c6e33eb1c912819e","status":"verified","terms":["Daniel"],"missing":["Bible"],"hint":["Daniel","lions"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n662"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.663","hash":"c770410ccf88fce7","status":"verified","hint":["domed chamber","miniature basilicas"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n662"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.663","hash":"ef16ecbc513822f0","status":"verified","terms":["Christian","Oasis"],"missing":["Bagawat","Kharga"],"hint":["several hundred brick tombs","broad avenue"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n662"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.664","hash":"5608de1f53601eb0","status":"verified","missing":["800"],"hint":["monks' cells","square tower"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n663"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.664","hash":"c6e33eb1c912819e","status":"verified","missing":["Daniel","Bible"],"hint":["another"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n663"},
+{"s":"source/wikidata","loc":"Q12244492","hash":"ef16ecbc513822f0","status":"unverifiable-by-index"}
+]}

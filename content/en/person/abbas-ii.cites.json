@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.3 p.260","hash":"5efbbb509c314e03","status":"verified","missing":["Hussein","Kamel"],"hint":["نودي","١٩١٤"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n259"},
+{"s":"source/alam-zirikli","loc":"v.3 p.260","hash":"a9692954068dda28","status":"verified","missing":["Abbas"],"hint":["آخر","عباس","الثاني"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n259"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.131","hash":"9329789b725b14af","status":"verified","terms":["Tewfik","British"],"missing":["1892"],"hint":["1874","controlled","independence"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n130"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.259","hash":"95bf3734b4f8485f","status":"verified","terms":["Azhar"],"hint":["neo-Arab","only one the mosque"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n258"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.85","hash":"d8d9c746d355c0ab","status":"verified","terms":["1914","Istanbul","Britain"],"missing":["Germany"],"hint":["Istanbul","deposed","protectorate"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/milner-england-in-egypt-1892","loc":"p.25","hash":"363fae31e9a9b301","status":"verified","terms":["Kitchener","Britain"],"hint":["Kitchener","General Order"],"offset":0,"leaf":"https://archive.org/details/englandinegypt03milngoog/page/n24"},
+{"s":"source/milner-england-in-egypt-1892","loc":"p.25","hash":"b78c428b95668658","status":"verified","terms":["British"],"missing":["1894"],"hint":["slighting","British"],"offset":0,"leaf":"https://archive.org/details/englandinegypt03milngoog/page/n24"}
+]}

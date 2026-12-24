@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.219","hash":"c48e816b3914d6f4","status":"verified","missing":["1914"],"hint":["not accessible"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n218"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.219","hash":"d618d26245e3091a","status":"verified","terms":["Ras","Tin","Ali","Alexandria"],"missing":["Muhammad"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n218"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.407","hash":"0af3d33173a68c8c","status":"verified","terms":["Tawfiq","English"],"missing":["British"],"hint":["seventy English"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n406"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.566","hash":"c878f6552ac2c8c9","status":"verified","missing":["Ahmad","Urabi"],"hint":["council of war"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n565"},
+{"s":"source/de-leon-the-khedives-egypt-1878","loc":"p.96","hash":"78beaad569e430e3","status":"verified","hint":["white walls"],"offset":0,"leaf":"https://archive.org/details/khedivesegyptoro00dele/page/n95"},
+{"s":"source/frus-1977-80v09ed2","loc":"p.877","hash":"a4f847e6730559ac","status":"verified","terms":["1979","President","Sadat"],"missing":["American"],"hint":["Ras El Tin"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v09Ed2.xml"},
+{"s":"source/wikidata","loc":"Q1893940","hash":"7f6b93d6c90cbf1c","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1893940","hash":"d618d26245e3091a","status":"unverifiable-by-index"}
+]}

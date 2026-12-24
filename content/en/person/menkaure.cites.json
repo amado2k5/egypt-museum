@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.83","hash":"3fc33cba359ccab0","status":"verified","terms":["1838","England"],"hint":["shipped for England in 1838","never heard of again"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n82"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.205","hash":"0cb0157d09197a41","status":"verified","terms":["Giza"],"missing":["Menkaure"],"hint":["third pyramid of Gizeh"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n204"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.205","hash":"280537aca6f47a2d","status":"verified","hint":["unfinished at his death","sun-dried brick"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n204"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.205","hash":"a583a5795b509a98","status":"verified","hint":["less than half as high"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n204"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"0b9951bff5d39421","status":"verified","hint":["Mykerinos became king","juster than those of all the other kings"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/met-open-access","loc":"543935","hash":"03d79b3205070697","status":"unverifiable-by-index"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.54","hash":"6977818db4ddaeff","status":"verified","terms":["Hathor"],"hint":["between the goddess Hathor","local divinity"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n53"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.54","hash":"f72be6f529c9408f","status":"verified","terms":["Reisner"],"missing":["American","George"],"hint":["Reisner","Menkaura"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n53"}
+]}

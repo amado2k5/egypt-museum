@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.273","hash":"1572946264272dfe","status":"verified","hint":["to resemble","limestone"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n272"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.273","hash":"6bc09a61772cf3e9","status":"verified","missing":["Nuruosmaniye","Richard","Yeomans","Yeni","Cami"],"hint":["Osmaniyeh","Boshna"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n272"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.273","hash":"ec08ecd86ddd9344","status":"verified","terms":["Muhammad","Ali"],"hint":["right of the entrance"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n272"},
+{"s":"source/wikidata","loc":"Q652046","hash":"72bf21f1e94154c3","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.247","hash":"0a67cdb391b5aae2","status":"verified","terms":["Muhammad","Ali","Istanbul","Cairo"],"missing":["Citadel"],"hint":["Ottoman","Istanbul"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n246"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.247","hash":"6bc09a61772cf3e9","status":"verified","terms":["Yeni","Cami"],"missing":["Baedeker","Nuruosmaniye"],"hint":["Yeni Cami"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n246"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.248","hash":"6a4e57c4e68ab55c","status":"verified","missing":["France"],"hint":["clock never worked"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n247"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.248","hash":"b6d9e3fa280021fd","status":"verified","hint":["red granite","pulled down"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n247"}
+]}

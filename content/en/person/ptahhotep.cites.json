@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.212","hash":"90d3f360d8ca8eaf","status":"verified","hint":["five generations"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n211"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.217","hash":"6a298a51d3e634d2","status":"verified","terms":["Isesi"],"missing":["Ptahhotep","Djedkare"],"hint":["vizier and chief judge"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n216"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.262","hash":"b972b90d3a2a06b0","status":"verified","terms":["Maxims"],"missing":["Ptahhotep"],"hint":["oldest Egyptian book"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n261"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.263","hash":"cf07af848d83ecdc","status":"verified","hint":["what happened yesterday"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n262"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.264","hash":"84b5e5784476f95f","status":"verified","hint":["not too closely"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n263"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.264","hash":"d8dcc7c46402c822","status":"verified","hint":["Converse with the ignorant man"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n263"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.265","hash":"8e0e093c80f72ba2","status":"verified","hint":["Be not harsh in thy house"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n264"},
+{"s":"source/rawnsley-notes-for-the-nile-1892","loc":"p.299","hash":"73af52f9d94fc195","status":"verified","terms":["Paris"],"hint":["Prisse papyrus"],"offset":0,"leaf":"https://archive.org/details/notesforniletoge00rawniala/page/n298"}
+]}

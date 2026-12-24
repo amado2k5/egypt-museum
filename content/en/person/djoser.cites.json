@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.190","hash":"5c88a62f5186eb4e","status":"verified","terms":["Khnum"],"missing":["Ptolemies"],"hint":["grant to Khnum","Ptolemaic times as legal support"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n189"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.191","hash":"1d72d6b0e4296b15","status":"verified","terms":["Imhotep"],"hint":["architect of Zoser","god of medicine"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n190"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.192","hash":"78ee17cd42a5b43e","status":"verified","hint":["five rectangular additions"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n191"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.192","hash":"acea9fd589a8011d","status":"verified","missing":["11"],"hint":["mastaba was now built of stone","thirty eight feet high"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n191"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.192","hash":"d1babb18534cea87","status":"verified","terms":["Djoser"],"missing":["Step","Saqqara"],"hint":["first large structure of stone known in history"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n191"},
+{"s":"source/met-open-access","loc":"543904","hash":"d359a1b0e1d9e5e7","status":"unverifiable-by-index"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.42","hash":"177399eb980d8a4b","status":"verified","terms":["Abydos","Memphis"],"hint":["royal cemetery of Abydos","cemetery of Memphis"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n41"}
+]}

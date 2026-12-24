@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Khafra built the [second pyramid](/monument/pyramid-of-khafre/) at Giza, and several statues of him survive, while [Khufu](/person/khufu/) is known from one tiny figure. {cite:quibell-egyptian-history-and-art-1923 p.53 "tiny ivory statuette|numerous portraits"} His [gateway temple](/monument/valley-temple-of-khafre/) still has its plain walls and pillars of red granite. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.204 "polished red granite"} Once 23 statues of the king stood in its hall. {cite:quibell-egyptian-history-and-art-1923 p.53 "twenty-three statues of the king"} Somebody threw several of them into a shaft in the floor. {cite:quibell-egyptian-history-and-art-1923 p.54 "thrown into a shaft"} There Auguste Mariette found the [best of them](/object/khafre-enthroned/), a statue of dark stone that is now in Cairo. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.204 "found by Mariette"} {cite:quibell-egyptian-history-and-art-1923 p.53 "Khephren (Khafra)|room in Cairo"}
+
+The Great Sphinx lies beside this temple. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.204 "beside the Great Sphinx"} The museum's record says that it shows Khafra. {cite:wikidata Q130958} James Breasted thought the question still open. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.204 "not yet determined"} Khafra's name stood on a stone between its paws, but that text was carved more than a thousand years after him. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.204 "obscure reference to Khafre|fourteen hundred years later"}

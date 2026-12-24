@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.282","hash":"0a3cf961e24083e8","status":"verified","terms":["1849","Abbasiyya","Cairo"],"hint":["1849","founded"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n281"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.51","hash":"9bb31c2c88377075","status":"verified","missing":["Lord"],"hint":["impossible to say how far"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n50"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.73","hash":"ac2334a07c5a5ce8","status":"verified","terms":["Europeans","Alexandria","Cairo","British","India"],"hint":["railroad line","Alexandria and Cairo"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.73","hash":"c75da78094f15f23","status":"verified","terms":["Abbas","Muhammad","Ali","Ibrahim"],"missing":["Pasha"],"hint":["no interest in continuing"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.75","hash":"ad26f4bc522c74cf","status":"verified","terms":["Muhammad","Ali"],"hint":["land grants","rescinded","Abbas"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.142","hash":"fcc93835ab5ce0cc","status":"verified","terms":["Sinai"],"missing":["Mount"],"hint":["camel-road","zigzags"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n141"}
+]}

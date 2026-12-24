@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.149","hash":"d49533820a81c79a","status":"verified","terms":["Memphis","Ptah"],"missing":["Nefertem"],"hint":["Ptah","Memphis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n148"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.540","hash":"2db1acedbb5b1d73","status":"verified","terms":["Amenhotep","Shoshenq"],"hint":["placed his own name"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n539"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.540","hash":"f4da4adba907e97a","status":"verified","terms":["Karnak","Mut"],"hint":["lion-headed goddess","Mut"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n539"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.35","hash":"a73d39d4afab7588","status":"verified","hint":["mighty one"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n34"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.36","hash":"fca810ae2839aea9","status":"verified","terms":["Sekhmet"],"hint":["terrible goddess of war"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n35"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.63","hash":"b86d1de4b6a079fe","status":"verified","hint":["lion-headed Sekhmet","ward off"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n62"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.146","hash":"781f10142301ce02","status":"verified","terms":["Mut"],"missing":["Baedeker","Sekhmet"],"hint":["representing the goddess lioness headed"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n145"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.146","hash":"fca810ae2839aea9","status":"verified","missing":["Sekhmet"],"hint":["almost every great museum","lioness headed"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n145"}
+]}

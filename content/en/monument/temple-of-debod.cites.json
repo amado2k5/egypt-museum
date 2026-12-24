@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.673","hash":"6e2036bce99b3f79","status":"verified","terms":["Nubian","Ezekher","Amun","Nile","Ptolemy"],"missing":["Aswan"],"hint":["Ezekher","Philometor"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n672"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.674","hash":"e6341e135bd5fe4b","status":"verified","terms":["Roman"],"missing":["Augustus","Tiberius"],"hint":["various deities"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n673"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.239","hash":"4cc1fbad5c3eddc3","status":"verified","hint":["sacred animals","beetles"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n238"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"5283225accf53778","status":"verified","terms":["High","Dam","Nubia"],"hint":["inundated"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q1140249","hash":"eb77f61acf9fcd05","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1140249","hash":"fee14e1fa15cdb89","status":"unverifiable-by-index"}
+]}

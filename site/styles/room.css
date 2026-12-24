@@ -1,20 +1,23 @@
 /* Room mode: a television, a projector or a kiosk, read from across a room. It is a choice (the switch in the
    header, or ?room=1), because a television reports the same size as a desktop screen. */
 html[data-room] { font-size: 160%; --measure: 30em; --text-muted: var(--text); --gutter: 5vw; }
-html[data-room] body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; grid-template-areas: "head" "ribbon" "river" "main" "foot"; padding: 4vh 0; }
+html[data-room] body { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "head head" "ribbon river" "main main" "foot foot"; padding: 4vh 0; }
 html[data-room] :focus-visible { outline-width: 6px; outline-offset: 4px; }
-html[data-room] .site-head { flex-wrap: wrap; }
-html[data-room] .halls { order: 3; flex: 1 0 100%; }
-html[data-room] .mark-s, html[data-room] .site-foot nav { display: none; }
-html[data-room] .ribbon { display: block; }
-html[data-room] .river { position: static; background: var(--bg-raised); border-bottom: 1px solid var(--line); padding-top: 0; padding-bottom: 0; }
-html[data-room] .river .now { padding: var(--s-2) 0 var(--s-1); }
-html[data-room] .river .now a { display: inline; }
-html[data-room] .river ol { flex-direction: row; align-items: center; gap: var(--s-3); overflow-x: auto; padding-bottom: var(--s-2); }
-html[data-room] .river li { padding-left: 0; }
-html[data-room] .river li::before, html[data-room] .river li::after { display: none; }
-html[data-room] .river li a { border: 1px solid var(--line-strong); background: var(--bg); white-space: nowrap; }
-html[data-room] .river li.on-river + li.beside { margin-top: 0; }
+/* One thing at a time: the header is one line with the wordmark and the two switches, then one line that says when
+   and where the page is. The halls stand on the home page and at the foot; the arrow keys go earlier and later, up
+   and down the river. */
+html[data-room] .site-head { flex-wrap: nowrap; }
+html[data-room] .site-head .find, html[data-room] .mark-s { display: none; }
+html[data-room] .switches { margin-left: auto; }
+html[data-room] body:not(.p-home) .halls, html[data-room] .ribbon ol, html[data-room] .river ol { display: none; }
+html[data-room] .ribbon, html[data-room] .river { display: block; position: static; background: var(--bg-raised); border-bottom: 1px solid var(--line); padding-top: 0; padding-bottom: var(--s-2); }
+html[data-room] .ribbon { padding-right: 0; }
+html[data-room] .river { padding-left: var(--s-5); }
+html[data-room] .ribbon .now, html[data-room] .river .now { display: block; padding: 0; }
+html[data-room] .ribbon .now a, html[data-room] .ribbon .now .y, html[data-room] .river .now a { display: inline; }
+/* The show has a size of its own, made for a room: it does not grow a second time. */
+html[data-room]:has(body.p-show) { font-size: 100%; }
+html[data-room] body.p-show { padding: 0; }
 html[data-room] main { border-left: 0; }
 html[data-room] .rec-cols { display: block; }
 html[data-room] .rec-side { margin-bottom: var(--s-5); }

@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Merneptah was the son who outlived his father [Ramesses II](/person/ramesses-ii/), and one of his stones carries the oldest known mention of Israel. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.634 "thirteenth son, Merneptah"} {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.643 "earliest known reference to Israel"} The [stone](/object/merneptah-stele/) is a hymn about his victory over Libyans who had entered the Delta. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.643 "hymn of victory"} Near the end it lists places that he defeated in Asia, and there the name stands, for a people. {cite:ancient-records-of-egypt-1906 v.3 p.292 "Yenoam|Israel"} The stone was an old one of [Amenhotep III](/person/amenhotep-iii/), and Merneptah turned its first text to the wall and wrote on the back. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.643 "containing a record of Amenhotep III|with face to the wall"}
+
+He was old when he became king, and had little time to build. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.643 "days were numbered"} So he pulled down Amenhotep's great temple at Thebes, and used the stones for his own. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.643 "made a quarry of the noble sanctuary of Amenhotep III"} He also sent ships full of grain to the Hittites, his father's old enemies, when they had a famine. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.637 "shiploads of grain to the Hittites"}

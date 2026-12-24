@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/suluk-maqrizi","loc":"v.3 p.105","hash":"8fa54109a3505f23","status":"verified","missing":["Shajar","Durr","1250"],"hint":["اتفقوا","مملكة مصر"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/wikidata","loc":"Q108352987","hash":"64ef08464a6a6fa9","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q3361998","hash":"64ef08464a6a6fa9","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q3361998","hash":"a96404965f3c3bda","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4119397","hash":"6cd31aa579d3595f","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4119397","hash":"b3eec74a42c52ddd","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4119397","hash":"c8324eefb84f54e8","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q55386247","hash":"a96404965f3c3bda","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q64679004","hash":"4967a0a6319dae60","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q64679004","hash":"8fa54109a3505f23","status":"unverifiable-by-index"}
+]}

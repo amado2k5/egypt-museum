@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.3 p.68","hash":"0922507acd658826","status":"verified","missing":["Tahawi","Taha","Hanafi"],"hint":["الحنفية","صعيد"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n67"},
+{"s":"source/alam-zirikli","loc":"v.3 p.68","hash":"b150bdee17203d99","status":"verified","hint":["مشكل","ألف ورقة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n67"},
+{"s":"source/alam-zirikli","loc":"v.3 p.68","hash":"c9b908fd5867905c","status":"verified","missing":["Syria","Ahmad","Tulun"],"hint":["الشام","خاصته"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n67"},
+{"s":"source/alam-zirikli","loc":"v.3 p.68","hash":"d8d3b8517c17f0c6","status":"verified","hint":["يتمه","كبير"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n67"},
+{"s":"source/alam-zirikli","loc":"v.3 p.68","hash":"db7c2884b1326bf7","status":"verified","missing":["Qur"],"hint":["معانى","الاختلاف"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n67"},
+{"s":"source/alam-zirikli","loc":"v.3 p.68","hash":"ebb68e9bb64d9a15","status":"verified","missing":["Iraq"],"hint":["العراق","وتفقه"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n67"},
+{"s":"source/nujum-zahira","loc":"v.4 p.21","hash":"4be2d30f5f47e44d","status":"verified","hint":["الطحاوي","أحصى"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.4 p.242","hash":"89436a3671d3cefa","status":"verified","missing":["Muzani","Shafi"],"hint":["المزني","خال"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

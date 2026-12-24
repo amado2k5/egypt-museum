@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.52","hash":"1f5d0ca1a8d97973","status":"verified","missing":["Horemheb"],"hint":["robbing the poor"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n51"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.54","hash":"9295d334fb595277","status":"verified","hint":["his nose shall be cut off"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n53"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.56","hash":"650c8574fa6ae7d6","status":"verified","hint":["went out from house to house, beating"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n55"},
+{"s":"source/met-open-access","loc":"544692","hash":"267afdaf291bcc96","status":"unverifiable-by-index"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.391","hash":"19beb1cc89808655","status":"verified","terms":["Karnak"],"hint":["Stele in the temple of Karnak"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n390"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.391","hash":"1f5d0ca1a8d97973","status":"verified","terms":["Horemheb"],"hint":["general named Horemheb"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n390"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.391","hash":"58090e25d8401ded","status":"verified","terms":["Amenhotep"],"hint":["immediate successor of Amenophis III"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n390"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.392","hash":"83c28c4228bdf015","status":"verified","terms":["Horemheb","Tutankhamun"],"hint":["hammered out and replaced by that of Horemheb"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n391"}
+]}

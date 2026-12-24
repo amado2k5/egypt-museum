@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.242","hash":"c55cc83240cbe3df","status":"verified","terms":["Ramesses","Nubia"],"missing":["Nefertari"],"hint":["Great King'sWife, Nefretiri","hewn in the pure mountain of Nubia"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n241"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.242","hash":"f65212a1395f129e","status":"verified","terms":["Never"],"hint":["Never was done the like before"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n241"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.591","hash":"0f4583693fe8cab7","status":"verified","terms":["Queens"],"missing":["Valley"],"hint":["painted","portraits  of  the  queen"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n590"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.591","hash":"9ee4d0a6f675392c","status":"verified","hint":["playing  draughts"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n590"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.591","hash":"c25b000cb6d1604b","status":"verified","hint":["represented  as  a  bird"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n590"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.695","hash":"52c82d5a3ad6cfd7","status":"verified","terms":["Simbel"],"missing":["10"],"hint":["33  ft.  in  height","Nefret-ere"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n694"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.129","hash":"b6ae7436c6d44473","status":"verified","terms":["Italian","Ernesto","Schiaparelli"],"hint":["re-opened the splendid tomb of Nefertari"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n128"},
+{"s":"source/pleiades","loc":"115852119","hash":"87f5652ea3235845","status":"unverifiable-by-index"}
+]}

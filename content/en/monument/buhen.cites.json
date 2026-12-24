@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.698","hash":"02c67ee2a57fa2e6","status":"verified","hint":["wooden structure","1887"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n697"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.698","hash":"050a4083767c5495","status":"verified","terms":["Thutmose"],"hint":["defaced","Hatshepsut"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n697"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.698","hash":"28609ce3ffbf9819","status":"verified","terms":["Wadi"],"missing":["1914","Halfa"],"hint":["two temples","boat"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n697"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.698","hash":"caff5a031d0cacc5","status":"verified","terms":["Officials","Greek","Carian","Meroitic"],"hint":["Carian","officials"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n697"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.60","hash":"7aef5b9fc56e3e75","status":"verified","terms":["Buhen","Cataract"],"missing":["Nubia","Sudan"],"hint":["Second Cataract","Buhen"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n59"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.102","hash":"ab106631e8d19136","status":"verified","hint":["eight of these forts"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n101"},
+{"s":"source/wikidata","loc":"Q1002656","hash":"14a34e7bce075d94","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1002656","hash":"7aef5b9fc56e3e75","status":"unverifiable-by-index"}
+]}

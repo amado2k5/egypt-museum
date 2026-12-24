@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+For the Egyptians no god stood higher than the sun, and Ra is the common name of the sun god. {cite:erman-a-handbook-of-egyptian-religion-1907 p.31 "no god of higher standing"} His great city was [Heliopolis](/place/heliopolis/), whose priests were famous for their wisdom to the end. {cite:erman-a-handbook-of-egyptian-religion-1907 p.32} By day he sailed across the sky in a boat, and by night he passed through the world of the dead. {cite:erman-a-handbook-of-egyptian-religion-1907 p.33 "evening bark|under-world"} In one story he says that he is [Khepri](/deity/khepri/) in the morning, Ra at noon and [Atum](/deity/atum/) in the evening. {cite:wiedemann-religion-of-the-ancient-egyptians-1897 p.77 "Khepera in the morning|at noon|in the evening"}
+
+He was thought to have ruled on earth as a king, until he grew old. {cite:erman-a-handbook-of-egyptian-religion-1907 p.51 "ruled as king|grew old"} His bones were then silver, his limbs gold and his hair lapis lazuli. {cite:erman-a-handbook-of-egyptian-religion-1907 p.51 "silver|gold|lapis lazuli"} People spoke against him, and in the end he left them and rode up to heaven on the back of a cow. {cite:erman-a-handbook-of-egyptian-religion-1907 p.53 "ungrateful people|celestial cow"} People, the priests said, had come from the tears of his eye, because "tears" and "mankind" sound alike in Egyptian. {cite:erman-a-handbook-of-egyptian-religion-1907 p.50 "tears|mankind"} Kings of the [Fifth Dynasty](/state/fifth-dynasty-of-egypt/) built him open temples with an obelisk in place of a statue. {cite:erman-a-handbook-of-egyptian-religion-1907 p.65 "obelisk|without a special cultus statue"}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.4 p.224","hash":"586ba838539ca6c8","status":"verified","terms":["Maqrizi"],"hint":["transcript","Warding"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.305","hash":"8eae43f6a13345a7","status":"verified","terms":["Nile"],"hint":["boils","sweet"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.33 p.345","hash":"348071e7c7f73e22","status":"verified","missing":["Hakim"],"hint":["الحاكم","الأطباء"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.33 p.345","hash":"904737f370be6225","status":"verified","hint":["فقيرا","بالتنجيم"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.33 p.345","hash":"93e592c54cfe4929","status":"verified","hint":["وغلا","سفه"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.33 p.345","hash":"9c77e8a54d1346db","status":"verified","hint":["المعلمين","الصناعة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.33 p.345","hash":"d9dcce73ab15ab94","status":"verified","missing":["Ali","Ridwan"],"hint":["خبازا","رئيس الأطباء"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.33 p.346","hash":"3ee7985a299e15b7","status":"verified","missing":["Galen","Haytham","Milky","Way"],"hint":["لجالينوس","الهيثم"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

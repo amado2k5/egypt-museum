@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Cleopatra was the last queen of Egypt, and the common picture of her comes from the side that defeated her. {cite:weigall-the-life-and-times-of-cleopatra-queen-of-egypt "sided against her in regard to the quarrel"} Her family was Macedonian and Greek, yet she learned Egyptian, which the kings before her had not troubled to do. {cite:weigall-the-life-and-times-of-cleopatra-queen-of-egypt "had not even taken the pains to learn the"} The Greek writer Plutarch says that she was not unusually beautiful, but lively and amusing. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.388 "Plutarch says|exceptionally"}
+
+She kept her throne with the help of two powerful Romans, first [Julius Caesar](/person/julius-caesar/) and then [Mark Antony](/person/mark-antony/). {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.394 "established as queen by the invincible"} {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.402 "Antony|almost anything that"} Enemies watched the road when she first had to reach Caesar, so a friend brought her into the palace in a roll of carpet. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.391 "concealed in a roll of|carpet"} In Rome the politician Cicero wrote: "I hate the Queen." {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.396 "I hate the Queen"} In Egypt she also did the daily work of a ruler: her last known decree protects farmers against tax officials. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.400 "nor shall|any new tax|last decree we know of"}
+
+After Octavian took [Alexandria](/place/alexandria/), she was found dead in her royal robes. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.409 "dead in her royal robes"} The story of a snake was fixed in Rome within a few weeks. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.409 "a few weeks|asp"} But no snake was ever seen. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.410 "snake was ever seen"}

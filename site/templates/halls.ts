@@ -1,32 +1,33 @@
 // The home page, the seven halls and the search page.
 import { h, num, raw, type Raw } from '../lib/html.ts';
-import { renderHiero } from '../lib/hiero/render.ts';
 import { holdings, holdingsLine } from '../lib/holdings.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
-import { cards, countHead, crumbs, kindLabel, picturesOf } from './parts.ts';
+import { nightFigure } from '../lib/night.ts';
+import { cards, countHead, crumbs, figure, kindLabel, picturesOf } from './parts.ts';
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
 import { startWith } from './start.ts';
 import { LONG_VIEW } from '../lib/story.ts';
 import { slideCount } from './story.ts';
+import { homePage } from './home.ts';
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** The Ribbon as a full list: each chapter with its years, its line and its number of records. */
-function ribbonList(store: Store): Raw {
+export function ribbonList(store: Store): Raw {
   return h`<ol class="chapters">${store.chapters.map((c) => h`<li data-c="${slugOf(c.id)}"><a href="/${c.id}/"><span class="n">${c.n}</span> <span class="t">${c.label}</span></a><span class="y">${cap(chapterYears(c))}</span><span class="d">${c.long}</span><span class="count">${num(store.inChapter.get(c.id)?.length ?? 0)}</span></li>`)}</ol>`;
 }
 
 /** The River as a full list: each reach with its note and its number of records. */
-function riverList(store: Store): Raw {
+export function riverList(store: Store): Raw {
   return h`<ol class="reaches">${store.reaches.map((r) => h`<li data-r="${slugOf(r.id)}"><a href="/${r.id}/"><span class="t">${r.label}</span></a><span class="d">${r.note}</span><span class="count">${num(store.inReach.get(r.id)?.length ?? 0)}</span></li>`)}</ol>`;
 }
 
-function doors(items: [string, string, string][]): Raw {
+export function doors(items: [string, string, string][]): Raw {
   return h`<ul class="doors">${items.map(([href, title, text]) => h`<li><a href="${href}">${title}</a><span class="d">${text}</span></li>`)}</ul>`;
 }
 
@@ -89,55 +90,22 @@ function searchClasses(store: Store): Record<string, string> {
 export function hallPages(store: Store, out: Out): number {
   let pages = 0;
   const n = (cls: string) => store.byClass.get(cls)?.length ?? 0;
+  // Each hall opens with one large thing: an object, a face, a street, and the night map in the hall of the places.
+  const heads = (store.site.hall_pictures ?? {}) as Record<string, string>;
+  const head = (id: string): Raw | '' => {
+    if (id === 'places') return nightFigure(store).html;
+    const r = store.byId.get(heads[id] ?? '');
+    const first = r && picturesOf(r)[0];
+    if (!r || !first) return '';
+    return h`<div class="hall-pic">${figure(store, first, true, r)}<p class="hall-of">${t('hall.pic')} <a href="${r.url}">${r.label}</a></p></div>`;
+  };
   const hall = (url: string, id: string, title: string, lede: string, body: Raw, extra: { desc?: string; scripts?: string[]; top?: Raw } = {}) => {
     out.page(url, page(store, { url, title, hall: id, desc: extra.desc ?? lede, layout: 'p-hall', scripts: extra.scripts },
-      h`<div class="hall hall-${id}">${crumbs([])}<header class="hall-head"><h1>${title}</h1><p class="lede">${lede}</p>${extra.top ?? ''}</header>${body}</div>`));
+      h`<div class="hall hall-${id}">${crumbs([])}<header class="hall-head"><div><h1>${title}</h1><p class="lede">${lede}</p>${extra.top ?? ''}</div>${head(id)}</header>${body}</div>`));
     pages++;
   };
 
-  // Home.
-  // The chapters that begin when Ptolemaic rule ends or later: the part of the story that other sites leave out.
-  const ptolemaic = store.chapters.find((c) => c.id === 'period/ptolemaic');
-  if (!ptolemaic || ptolemaic.end === null) throw new Error('The home page needs the chapter period/ptolemaic with an end year.');
-  const afterCleo = store.chapters.filter((c) => c.start >= ptolemaic.end!).length;
-  const featured = [...store.byId.values()].filter((r) => r.imp === 1 && picturesOf(r).length && ['monument', 'object', 'person', 'place'].includes(r.cls)).sort(byName).slice(0, 12);
-  // The walk along the whole river has its own door.
-  const walk = [...store.stories.values()].find((s) => s.kind === 'walk');
-  // The name of the country in its oldest script, from the page of a book (docs/engineering/05-hieroglyphs.md).
-  const mark = store.site.mark as { text: string; reading: string; name: string; english: string; note: string; loc: string; url: string } | undefined;
-  const home = h`<div class="home">
-<header class="home-head">
-<h1><span class="h-egypt">Egypt</span> <span class="h-sub">the whole story</span></h1>
-${mark ? h`<p class="home-kemet">${raw(renderHiero(mark.text, { label: `${mark.reading}: ${mark.name}`, sizeClass: 'hiero-xl' }))}
-<span class="kemet-note"><i lang="egy-Latn">${mark.reading}</i>, ${mark.name}, “${mark.english}”: ${mark.note}. <a class="ext" href="${mark.url}" rel="external">${mark.loc}</a></span></p>` : ''}
-<p class="lede">${store.site.tagline}</p>
-<form class="find find-big" action="/search/" role="search"><label for="q2">Find your town, a person, a monument or an object</label><div><input id="q2" name="q" type="search" placeholder="Try: Aswan, أسوان, Hatshepsut, Ibn Tulun" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div></form></header>
-<section class="home-axes" aria-labelledby="h-two"><h2 id="h-two">Two ways through everything</h2>
-<p>Everything in Egypt's history has two addresses: a place on the river and a moment in time. Choose a reach of the River, or a chapter of the Ribbon. On every page of the museum the same two lines show where you are. Many pages also take you on: earlier, later, upstream, downstream.</p>
-<div class="axes-2"><section aria-labelledby="h-river"><h3 id="h-river">The River <span class="sub">where</span></h3>${riverList(store)}</section>
-<section aria-labelledby="h-ribbon"><h3 id="h-ribbon">The Ribbon <span class="sub">when</span></h3>${ribbonList(store)}</section></div></section>
-<section class="home-ways" aria-labelledby="h-ways"><h2 id="h-ways">Ways in</h2>${doors([
-    ['/places/all/', 'Find your town or village', 'Every governorate, district, town and village, by its English and its Arabic name.'],
-    ...(walk ? [[`/story/${walk.slug}/`, walk.title, walk.line] as [string, string, string]] : []),
-    ['/stories/#h-teach', t('story.teach'), 'Stories as slide shows for a classroom screen, each with its sources.'],
-    ['/places/to-see/', 'Plan a journey', 'What to see in each governorate, by period: lists to print.'],
-    ['/time/', 'Follow the chapters', `${store.chapters.length} chapters, from the first people in the valley to today. ${afterCleo} of them come after Cleopatra.`],
-    ['/collection/', 'See what left, and where it is now', 'Objects from Egypt in museums around the world, with the place where each was found and the museum that keeps it, where the sources name them.'],
-    ['/time/today/', 'Today in Egypt\'s history', 'Events, births and deaths for each day of the year.'],
-    ['/time/rulers/', 'The rulers in order', 'Who ruled, chapter by chapter, as the records say it, with the gaps.'],
-    ['/surprise/', 'Surprise me', 'One well-illustrated page, chosen by chance.'],
-    ['/about/data/', 'Take the data', 'Every record is open data. Download it, or ask the graph service.']])}</section>
-${featured.length ? h`<section aria-labelledby="h-feat"><h2 id="h-feat">Start with these</h2>${cards(store, featured, { pic: true })}</section>` : ''}
-<section class="home-halls" aria-labelledby="h-halls"><h2 id="h-halls">The halls</h2>${doors([
-    ['/time/', 'Time', `${store.chapters.length} chapters, ${num(n('state'))} states and dynasties, ${num(n('event'))} events.`],
-    ['/places/', 'Places', `${store.reaches.length} reaches of the River, ${num(n('place'))} places, ${num(n('monument'))} monuments and sites.`],
-    ['/collection/', 'Collection', `${holdingsLine(store)}.`],
-    ['/people/', 'People', `${num(n('person'))} people and ${num(n('group'))} groups and institutions.`],
-    ['/writing/', 'Writing', `${num(n('work'))} works, ${num(n('source'))} sources, and the scripts of Egypt.`],
-    ['/life/', 'Life', `${num(n('topic'))} subjects and ${num(n('deity'))} deities.`],
-    ['/stories/', 'Stories', 'Feature exhibits and tours.']])}</section></div>`;
-  out.page('/', page(store, { url: '/', title: store.site.title, desc: store.site.tagline, layout: 'p-home' }, home));
-  pages++;
+  pages += homePage(store, out);
 
   // Time.
   const states = (store.byClass.get('state') ?? []).slice().sort(byTime);

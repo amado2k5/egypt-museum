@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2338","hash":"a38d6a8eb104dcf9","status":"verified","hint":["أحد عشر شهرا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2337"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2339","hash":"001d9561ed138a54","status":"verified","missing":["Qalawun"],"hint":["قدحا","الذكور والإناث"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2338"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2339","hash":"883eeaccec77ce2b","status":"verified","missing":["Damascus","Cairo"],"hint":["نور الدين","ونذر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2338"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2341","hash":"a62716813fa20357","status":"verified","hint":["ثلاثمائة أسير","حجرا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2340"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2341","hash":"eae42cf9bbf361f2","status":"verified","hint":["لا تجوز فيه الصلاة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2340"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.306","hash":"7e8d7159c19cb6a0","status":"verified","terms":["Arabic"],"missing":["Qalawun","1279"],"hint":["thousand dinars","very little Arabic"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n305"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.307","hash":"9540b106d1f2bb5d","status":"verified","terms":["Mongols"],"missing":["Homs","Syria"],"hint":["1281","Mongol"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n306"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.310","hash":"ef5bc9f688a2bdfd","status":"verified","terms":["1289"],"missing":["Tripoli","Crusaders"],"hint":["Tripolis itself","enslaved"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n309"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.312","hash":"67213b389703afc1","status":"verified","hint":["Rich and poor"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n311"}
+]}

@@ -84,6 +84,21 @@ export function royalPlate(store: Store, r: R, notes: Notes): Raw | '' {
 <p class="royal-note"><a href="${ROYAL_INDEX}">${t('name.all')}</a></p></section>`;
 }
 
+/**
+ * The two names in a cartouche, small, under the title of a king: the throne name and the birth name, each in its
+ * first spelling. The whole list, with the readings and the source, follows the account.
+ */
+export function royalHead(r: R): Raw | '' {
+  if (r.cls !== 'person' || r.flags?.includes('prophet-depiction')) return '';
+  const names = royalOf(r.id)?.names ?? [];
+  const two = (['throne', 'birth'] as const).map((kind) => names.find((n) => n.kind === kind)).filter((n) => n !== undefined);
+  if (!two.length) return '';
+  return h`<ul class="royal-two">${two.map((n) => {
+    const what = t(`name.kind.${n.kind}`);
+    return h`<li>${raw(renderHieroReport(n.text, { label: t('name.aria', what, r.label), sizeClass: fitClass(n.text) }).html)}<span class="k">${what}</span></li>`;
+  })}</ul><p class="royal-more"><a href="#h-royal">${t('name.more')}</a></p>`;
+}
+
 const cpOf = (r: R): number => parseInt(String(r.x?.cp ?? r.ext?.unicode ?? ''), 16);
 const catOf = (r: R): string => String(r.x?.cat ?? '');
 const CATEGORY_NAMES = (JSON.parse(readFileSync(join(import.meta.dirname, '..', 'lib', 'hiero', 'categories.json'), 'utf8')) as { names: Record<string, string> }).names;
@@ -130,6 +145,8 @@ export type Extras = {
   top: Raw | '';
   /** Ends the head of the page, after the years and the description. */
   head: Raw | '';
+  /** Follows the account: the names of a king in hieroglyphs, with their readings. */
+  names: Raw | '';
   /** Follows the connections. */
   main: Raw | '';
   /** Groups of related records that the page shows with its other connections. */
@@ -140,9 +157,9 @@ export type Extras = {
 export function recordExtras(store: Store, r: R, notes: Notes): Extras {
   if (r.cls === 'sign') {
     const users = signUsers(store, r);
-    return { top: signHead(r), head: '', main: signBeside(store, r), groups: users.length ? [{ key: 'in-names', title: t('sign.uses'), list: users, cap: USES_CAP }] : [] };
+    return { top: signHead(r), head: '', names: '', main: signBeside(store, r), groups: users.length ? [{ key: 'in-names', title: t('sign.uses'), list: users, cap: USES_CAP }] : [] };
   }
-  return { top: '', head: royalPlate(store, r, notes), main: '', groups: [] };
+  return { top: '', head: royalHead(r), names: royalPlate(store, r, notes), main: '', groups: [] };
 }
 
 /** The list of all signs on one page, by category. Returns the number of pages written. */

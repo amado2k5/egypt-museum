@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+For the Egyptians Osiris was the king of the dead, a god who had himself been killed and lived again. {cite:erman-a-handbook-of-egyptian-religion-1907 p.38 "put to death|king of"} First, they said, he had ruled Egypt well and set up truth in the land. {cite:erman-a-handbook-of-egyptian-religion-1907 p.54 "excellent ruler|established truth"} The Greek writer Plutarch tells how his brother Seth killed him: Seth made him lie in a chest, as a joke, and closed it. {cite:erman-a-handbook-of-egyptian-religion-1907 p.55 "Plutarch|jest|chest"} [Anubis](/deity/anubis/) wrapped the body in bandages, and [Isis](/deity/isis/) gave it breath with her wings. {cite:erman-a-handbook-of-egyptian-religion-1907 p.56 "bandages|breath|wings"} Osiris could not go back to his life on earth, so he became king of the dead. {cite:erman-a-handbook-of-egyptian-religion-1907 p.56 "king of the dead"}
+
+His story taught people that after death a just person counts for more than a powerful one. {cite:erman-a-handbook-of-egyptian-religion-1907 p.57 "just and upright|authority and power"} At [Abydos](/monument/abydos/) they acted it out at his festival. {cite:erman-a-handbook-of-egyptian-religion-1907 p.72 "Abydos|scenes taken from the legends"} A treasurer of [Senusret III](/person/senusret-iii/) recorded with pride that he had twice defeated the enemies of Osiris there. {cite:erman-a-handbook-of-egyptian-religion-1907 p.72 "Sesostris III|overthrowing the enemies of Osiris"} In later times every province of Egypt had a relic of the god. {cite:erman-a-handbook-of-egyptian-religion-1907 p.211 "relic of Osiris"}

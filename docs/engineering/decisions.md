@@ -1076,3 +1076,34 @@ rules rest on statements that are already sourced, so a link needs no new judgem
 to the one tool that writes it, and islam.museum's records are read-only copies, so a second tool must not write
 into either; and a category on Commons is wide enough to hold the title page of a book beside the fortress it is
 filed under, which only a look finds.
+
+**D240 · The picture of the home page is made from the records: every place is one light.** `site/lib/night.ts`
+draws the outline, the water, the Nile and one dot for each place with a position that the museum does not doubt,
+at build time, into `/egypt-night.svg`. The doors on it are the reaches of the River; they repeat the list of the
+River, so the Tab key and a screen reader skip them. Why: the founder asks for the whole country, "every place";
+the picture shows that at a glance, it is true on the day of the build, it needs no licence but the credits of the
+positions, and no visitor's browser has to run anything. The caption gives the number, read from the data.
+
+**D241 · A show answers with a map where it has no picture, and its text always fits the screen.** Thirty stops
+along the river need a picture each; a stop with no free picture would be a wall of text. The night map comes close
+to the stop instead. A slide that is too tall for the screen gets smaller text by script, because a slide that
+runs over the edge of a projector cannot be read by the class at the back.
+
+**D242 · In Room mode the header says when and where, and nothing more.** The rows of the Ribbon and the River, the
+search box and the row of halls (but on the home page) are not shown. Why: they are targets for a mouse or a
+finger, and they took a third of a television's screen; the arrow keys go earlier, later, upstream and downstream.
+The visitor leaves Room mode with the switch, which stays.
+
+**D243 · Each hall opens with one large thing.** The seven pictures are named in `site/config/site.json`: a shadow
+clock, a blue hippopotamus, the face of a boy, a king as a scribe, a granary with its scribes, a street in Cairo,
+and the night map for the places. "Start here" on the home page is not a hand-made list: `acrossAges` takes the
+best-known record with a picture from each part of the thirty chapters, of a kind that changes from one to the
+next, with at most two of one keeper. Why: a list made by the rank alone showed the pyramid age only.
+
+**D244 · A record page tells first, and lists after.** The order is: the names, the dates, one line, the account,
+then the table of facts (beside the account on a wide screen, after it on a phone), the names of a king with their
+readings, the pictures and the connections. On the page of a place the connections begin with the monuments, the
+finds, the people and the events; what holds the place comes last, because the path at the top says it already.
+Why: the page of Ramesses II opened with five names in hieroglyphs and their codes, and the page of Luxor with
+twenty ancient names and a balloon crash; a visitor asks "who was he?" and "what is here?" first. The height of a
+person who died before 1850 is not shown: the source took it from the mummy and does not say so.
