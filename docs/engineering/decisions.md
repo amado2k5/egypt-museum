@@ -363,3 +363,46 @@ descriptions and summaries of the records that islam.museum keeps are its text, 
 says so and counts those records in each file (`im_text`). Why: the first version would have filed a record from a
 CC BY-SA dataset under "credit only", without a word.
 
+**D71 · One object record for each entry of a museum's catalogue that the museum places in Egypt.** The id is the
+museum and the museum's own id. Each tool leaves out what is not an object of Egypt's history, and counts it by
+reason: an entry whose culture or place is not Egypt, a modern replica, a cast, a forgery, and an entry with no
+name or with nothing closer than the country and no date. The findspot becomes a `found_at` or `made_in` link only
+when the words of the museum name one place record; else the words stay as a fact. Why: the museum brings the
+objects home to their places, and a wrong link puts an object in the wrong village.
+
+**D72 · A picture that the words of its record say shows a prophet or a Companion has a media record and no file.**
+The page of the object shows a notice in the place of the picture, and a link to the holder. The flag comes from the
+words of the record, so each run writes the flagged records and the words to a list for a person to read; a picture
+whose record does not name what it shows is not found this way. Why: the rule of the brief, and a described object
+is still part of the collection.
+
+**D73 · The caption gives the exact licence where a licence has versions.** A picture under CC BY or CC BY-SA
+carries the version as a fact ("CC BY 4.0") and the address of that version; the caption links to it. A picture
+whose source does not give the version is not copied. Why: the licence asks for a link to itself, and the versions
+differ.
+
+**D74 · The pictures of a record that was a depiction of a prophet are never given to the page by another road.**
+`figure()` tests the flag before it looks for a file, and a record with the flag never has `img`. The check
+`licences` reports a flagged picture that has a file in a pack or that a record shows. Why: one test in one place
+can be passed by; two cannot be passed by without a failing check.
+
+**D75 · A name that more than 50 objects share is one entry of the search, and every object is found by its museum
+number.** See `11-search.md`, section 3. Set aside: listing each of 4,162 amulets under "amulet" (the first run of
+the check `search` showed that the 201st can never be found), and leaving the objects out of the search (a scholar
+who has a number must find the object). The limit of 50 is for objects only: 77 hamlets named "Izbat al-Islah" are
+77 different places, and each is listed with its district.
+
+**D76 · A text that a model wrote says so on its page.** A prose file opens with a front part (`by:`, `written:`),
+and the page ends the account with a line that names the model and the day and links to the method page. A file
+without the front part stops the build. Why: the brief asks for the provenance of everything a model writes, and a
+reader has the right to know who is speaking.
+
+**D77 · A citation of prose links to the scanned page that the checker found.** The citation checker stores the
+address of the page of the scan with each result; the page prints "volume 2, page 64 of the scan" and links there.
+The page number is the leaf of the scan and the words say so. Why: "How do we know?" is answered best by the page
+itself, and a printed page number that the index does not hold must not be claimed.
+
+**D78 · Branches that stand on each other are joined by merges, not by rebases.** Several sets are in work at one
+time, each on its own branch and worktree, and helpers commit to them. A rebase changes the ids of commits that
+another worktree builds on. Why: one rebase of a stacked branch cost an hour of conflict work on 24 December 2026.
+

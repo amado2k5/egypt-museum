@@ -1,7 +1,8 @@
 // The keys of the names index and the lookup of the search page (site/scripts/search-keys.js, site/lib/search.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { namesOf, shards, COMMON_ABOVE, SPLIT_ABOVE } from '../site/lib/search.ts';
+import { nameGroups, namesOf, shards, COMMON_ABOVE, GROUP_ABOVE, SPLIT_ABOVE } from '../site/lib/search.ts';
+import { museumNumber } from '../site/templates/parts.ts';
 import type { R } from '../site/lib/store.ts';
 import { cut, fileOf, keysOf, lookup, norm, score, scoreLoose, shardOf, skeleton, skeletonsOf, type Index, type IndexFile } from '../site/scripts/search-keys.js';
 
@@ -162,4 +163,41 @@ test('a large file is split by one more letter, and a very common word keeps its
   assert.deepEqual((await find('izbat al burj')).hits.map((h) => h.url), ['/place/izbat-al-burj/']);
   const one = many[1234];
   assert.deepEqual((await find(one.label)).hits.map((h) => h.url), [one.url]);
+});
+
+const object = (n: number, label: string, number?: string, fact = 'accession number'): R => ({
+  id: `object/t-${n}`, kind: 'object', label, ...(number ? { facts: [{ k: fact, v: number, s: 0 }] } : {}),
+}) as unknown as R;
+
+test('an object is also named by the number that its museum gave to it', () => {
+  assert.equal(museumNumber(object(1, 'Jar', '26.7.1394')), '26.7.1394');
+  assert.equal(museumNumber(object(2, 'Stela', 'E 5350', 'inventory number')), 'E 5350');
+  assert.equal(museumNumber(object(3, 'Jar')), undefined);
+  // Only an object has a museum number: the same fact on another record is not a name.
+  assert.equal(museumNumber({ id: 'place/x', facts: [{ k: 'accession number', v: '1', s: 0 }] } as unknown as R), undefined);
+  assert.deepEqual(namesOf(object(1, 'Jar', '26.7.1394')), ['Jar', '26.7.1394']);
+});
+
+test('a name that very many objects share is one group; the museum number is never the name of a group', () => {
+  const objects: R[] = [];
+  for (let i = 0; i <= GROUP_ABOVE; i++) objects.push(object(i, i % 3 ? 'Amulet' : 'amulet', '1'));
+  for (let i = 0; i < GROUP_ABOVE; i++) objects.push(object(1000 + i, 'Scarab', '1'));
+  objects.push({ id: 'place/amulet', kind: 'village', label: 'Amulet' } as unknown as R);
+  const groups = nameGroups(objects);
+  // One more than the limit makes a group; exactly the limit does not. Every object has the number "1": no group.
+  assert.deepEqual([...groups.keys()], ['amulet']);
+  const g = groups.get('amulet')!;
+  assert.equal(g.ids.length, GROUP_ABOVE + 1);
+  // The spelling that most of the objects use is the name of the group, and the address is the plain name.
+  assert.equal(g.name, 'Amulet');
+  assert.equal(g.url, '/collection/named/amulet/');
+  assert.ok(!g.ids.includes('place/amulet'));
+});
+
+test('the address of a group whose name is not in plain Latin letters is a stable code', () => {
+  const objects: R[] = [];
+  for (let i = 0; i <= GROUP_ABOVE; i++) objects.push(object(i, 'جعران'));
+  const url = [...nameGroups(objects).values()][0].url;
+  assert.match(url, /^\/collection\/named\/x-[0-9a-f]{12}\/$/);
+  assert.equal([...nameGroups(objects).values()][0].url, url);
 });

@@ -16,7 +16,7 @@ import { governorateList, hallPages, placeWays } from './templates/halls.ts';
 import { axisPages } from './templates/axes.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
-import { emitSearch } from './lib/search.ts';
+import { emitSearch, nameGroups } from './lib/search.ts';
 import { emitAtlas } from './lib/atlas.ts';
 import { atlasPage } from './templates/atlas.ts';
 
@@ -113,8 +113,18 @@ if (!only) {
   bump('page:atlas', atlasPage(store, out, atlas, governorateList(store)));
   console.log(`atlas: ${atlas.points} points in ${atlas.files} files, the largest ${atlas.largest} bytes`);
   lap('atlas');
-  const idx = emitSearch(store, out);
-  console.log(`search index: ${idx.names} names of ${idx.records} records in ${idx.files} files, ${idx.bytes} bytes`);
+  // A name that very many objects share gets one list, and one entry in the index that leads to it.
+  const groups = nameGroups(store.byClass.get('object') ?? []);
+  for (const g of groups.values()) {
+    const items = g.ids.map((id) => store.byId.get(id)!).sort((a, b) => Number(!a.img?.length) - Number(!b.img?.length) || byImportance(a, b));
+    bump('page:named', listPages(store, out, {
+      base: g.url, title: `Objects named “${g.name}”`, items, hall: 'collection', pic: true,
+      intro: 'Every object of the collection that has this name. Objects with a picture come first. Each line names the museum that holds the object and the number that the museum gave to it.',
+      crumbs: [['/collection/', 'Collection'], [CLASS_INDEX.object, 'Objects']],
+    }));
+  }
+  const idx = emitSearch(store, out, groups);
+  console.log(`search index: ${idx.names} names of ${idx.records} records in ${idx.files} files, ${idx.bytes} bytes; ${idx.groups} shared names of objects`);
   lap('search index');
 }
 
