@@ -11,11 +11,19 @@ import { chapterForDynasty, chapterForYear, chaptersInText, dateFromWikidata, en
 import { writeShards } from './lib/jsonl.ts';
 import { ROOT } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
+import { officeDates, officeStatements, ruleReader, samePerson } from './lib/rule.ts';
 import { slugify } from './lib/slug.ts';
-import type { DateV, Fact, Name, Rec, Rel } from './lib/types.ts';
-import { best, classify, first, ids, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
+import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
+import { best, classify, first, HARVESTED, ids, needQualifiers, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
-const HARVESTED = '2026-12';
+// The statements of rule need the jurisdiction and the mark of an approximate date (see lib/rule.ts).
+needQualifiers(['P1001', 'P1480']);
+// The offices of rule over Egypt (schema/rulers.json). Each is a record of this tool, whatever its type in the
+// source and whether its entity is in the stored file or only its label: a statement of such an office is then a
+// relation `held_office` with its years, and not a fact that loses them, or nothing at all.
+const RULE = ruleReader();
+// A description that says what the entity is in Wikimedia, and nothing about the office.
+const WIKIMEDIA_DESC = /^Wikimedia (list article|disambiguation page|category|template)$/i;
 // Kinds with many entities that are a name and a coordinate only. They need one more sign of substance.
 const THIN = new Set(['mosque', 'church', 'cemetery', 'street', 'building', 'coin', 'artefact', 'house', 'park', 'square',
   'tomb', 'mausoleum', 'figurine', 'vessel', 'amulet', 'statue', 'model', 'music', 'television-series', 'periodical',
@@ -30,11 +38,14 @@ const ORDINALS: Record<string, number> = {};
 const labels = wdLabels();
 // Records that exist already, by class, name and year, to find an entity that another source already keeps.
 const existing = new Map<string, string>();
+// The years of life of the people that another source keeps with a Wikidata id, to see a wrong id.
+const lifeOf = new Map<string, { start?: DateV; end?: DateV }>();
 const nameKey = (cls: string, label: string, y: number | undefined) => `${cls}|${slugify(label)}|${y ?? ''}`;
 const registry = Registry.load((rec) => {
   if (rec.prov.by === 'ingest/wikidata') return true;
   const cls = rec.id.slice(0, rec.id.indexOf('/'));
   if (cls === 'person' && rec.end) existing.set(nameKey(cls, rec.label, rec.end.y), rec.id);
+  if (cls === 'person' && rec.ext?.wikidata) lifeOf.set(rec.id, { start: rec.start, end: rec.end });
   return false;
 });
 const stats: Record<string, number> = {};
@@ -57,6 +68,15 @@ const KEEP = new Set<string>(CAUTION.keep.map((k: { wikidata: string }) => k.wik
 type Kept = { e: WdEntity; cls: string; kind: string; imp: 1 | 2 | 3 };
 const kept: Kept[] = [];
 const labelOf = (q: string): string | undefined => labels.get(q)?.en;
+const importance = (e: WdEntity): 1 | 2 | 3 => (e.nsl >= 40 ? 1 : e.nsl >= 10 ? 2 : 3);
+const push = <K, V>(m: Map<K, V[]>, k: K, v: V): void => { const l = m.get(k); if (l) l.push(v); else m.set(k, [v]); };
+// The offices of rule that are in the stored file, and what the statements of rule of other people say about a
+// person: "replaced by" on the statement of the one before is "successor of" on the record of the one after.
+const officeInFile = new Set<string>();
+const cameAfter = new Map<string, { before: string; office: string }[]>();
+// An entity whose Wikidata id stands on the record of another person: another source keeps the id, and the years
+// of life contradict (lib/rule.ts). No relation of this tool points to that record through this entity.
+const notSame = new Set<string>();
 
 function substance(e: WdEntity): boolean {
   return Boolean(e.sl.en || e.sl.ar || e.c.P18 || e.c.P571 || e.c.P580 || e.c.P585 || e.c.P373 || e.c.P84 ||
@@ -64,6 +84,25 @@ function substance(e: WdEntity): boolean {
 }
 
 for (const e of wdEntities()) {
+  const office = RULE.byQ.get(e.q);
+  if (office) {
+    if (e.en !== office.label) throw new Error(`schema/rulers.json expects the label "${office.label}" for ${e.q}; the stored file has "${e.en}"`);
+    officeInFile.add(e.q);
+    kept.push({ e, cls: 'topic', kind: 'office', imp: importance(e) });
+    bump('office of rule (schema/rulers.json): a record from its entity');
+    continue;
+  }
+  if (ids(e, 'P31').includes('Q5')) {
+    const other = registry.lookup([`wikidata:${e.q}`]);
+    if (other && lifeOf.has(other) && !samePerson(lifeOf.get(other), { born: dateFromWikidata(first<WdTime>(e, 'P569')), died: dateFromWikidata(first<WdTime>(e, 'P570')) })) {
+      notSame.add(e.q);
+      bump('another source keeps the Wikidata id on the record of another person (the years of life contradict): no relation points to it');
+      console.log(`  ${other} carries the Wikidata id ${e.q}, "${e.en}"${e.den ? ` (${e.den})` : ''}: the years of life contradict`);
+    }
+    for (const st of officeStatements(e, RULE.about)) {
+      if (st.replacedBy && st.replacedBy !== e.q && RULE.isRule(st)) push(cameAfter, st.replacedBy, { before: e.q, office: st.office });
+    }
+  }
   const c = classify(e);
   if (c === 'skip') { bump('skip: type left out on purpose'); continue; }
   if (!c) { bump('skip: no mapped type'); continue; }
@@ -79,8 +118,18 @@ for (const e of wdEntities()) {
   }
   if (cls === 'event' && !KEEP.has(e.q) && EVENT_DESC.test(e.den ?? '')) { bump('skip: caution (the description of an event)'); continue; }
   if (SENSITIVE_PROPS.some((p) => ids(e, p).some((q) => blockedRefs.has(q)))) { bump('skip: content-safety (linked to a listed organisation)'); continue; }
-  const imp = e.nsl >= 40 ? 1 : e.nsl >= 10 ? 2 : 3;
-  kept.push({ e, cls, kind, imp });
+  kept.push({ e, cls, kind, imp: importance(e) });
+}
+// An office of rule whose entity is not in the stored file: the harvest of labels holds its label and its
+// description, and the record says no more than these.
+for (const office of RULE.byQ.values()) {
+  if (officeInFile.has(office.wikidata)) continue;
+  const l = labels.get(office.wikidata);
+  if (l?.en !== office.label) throw new Error(`schema/rulers.json expects the label "${office.label}" for ${office.wikidata}; the harvest of labels has "${l?.en}"`);
+  if (findBlocked([l.en, l.ar, l.den].filter(Boolean).join(' \n ')).length) throw new Error(`The office ${office.wikidata} names a listed organisation`);
+  const den = l.den && !WIKIMEDIA_DESC.test(l.den) ? l.den : undefined;
+  kept.push({ e: { q: office.wikidata, en: l.en, ar: l.ar, den, sl: {}, nsl: 0, c: {} }, cls: 'topic', kind: 'office', imp: 3 });
+  bump('office of rule (schema/rulers.json): a record from its label, the entity is not in the stored file');
 }
 
 // Mint ids: the most prominent entity gets the plain slug.
@@ -90,7 +139,21 @@ const mine = new Set<string>();
 function yearTag(d: DateV | undefined): string | undefined {
   return d ? (d.y < 0 ? `${-d.y}-bce` : `${d.y}`) : undefined;
 }
+// An office of rule has the id that schema/rulers.json gives it: the islam.museum tool writes relations to that
+// id, and it runs before this tool.
 for (const k of kept) {
+  const office = RULE.byQ.get(k.e.q);
+  if (!office) continue;
+  const key = `wikidata:${k.e.q}`;
+  const known = registry.lookup([key]);
+  if (known) throw new Error(`The office of rule ${k.e.q} is kept by another tool as ${known}; schema/rulers.json gives it the id ${office.id}`);
+  if (registry.has(office.id)) throw new Error(`schema/rulers.json gives ${k.e.q} the id ${office.id}, and another record has that id`);
+  registry.claim(office.id, [key]);
+  idOf.set(k.e.q, office.id);
+  mine.add(k.e.q);
+}
+for (const k of kept) {
+  if (RULE.byQ.has(k.e.q)) continue;
   const key = `wikidata:${k.e.q}`;
   const known = registry.lookup([key]);
   if (known) { idOf.set(k.e.q, known); bump('already kept by another source (same Wikidata id)'); continue; }
@@ -108,7 +171,7 @@ for (const k of kept) {
   idOf.set(k.e.q, id);
   mine.add(k.e.q);
 }
-const resolve = (q: string): string | undefined => idOf.get(q) ?? registry.lookup([`wikidata:${q}`]);
+const resolve = (q: string): string | undefined => (notSame.has(q) ? undefined : idOf.get(q) ?? registry.lookup([`wikidata:${q}`]));
 
 // Property → predicate for edges whose target must be a record.
 const EDGE: Record<string, string> = {
@@ -168,7 +231,7 @@ function build(k: Kept, id: string): Rec {
   }
   if (start && end && end.y < start.y) { end = undefined; start = undefined; bump('dates dropped: end before start'); }
 
-  const rel: Rel[] = [];
+  let rel: Rel[] = [];
   const facts: Fact[] = [];
   const seenRel = new Set<string>();
   const seenFact = new Set<string>();
@@ -182,14 +245,22 @@ function build(k: Kept, id: string): Rec {
       const target = pred ? resolve(q) : undefined;
       if (target && target !== id) {
         const qual: Record<string, unknown> = { s: 0 };
+        // The years of an office are never sharper than the source: a date to the decade or coarser gives no
+        // year, and a statement that the source marks as approximate says so (`circa`).
+        const office = pred === 'held_office';
+        if (office) Object.assign(qual, officeDates(item, RULE.about));
         for (const [qp, name] of Object.entries(EDGE_QUALS)) {
+          if (office && (qp === 'P580' || qp === 'P582' || qp === 'P585')) continue;
           const qv = quals(item)[qp];
           if (qv && typeof qv === 'object') { const d = dateFromWikidata(qv as WdTime); if (d) qual[name] = d.y; }
           else if (typeof qv === 'string') qual[name] = qv;
         }
         if (p === 'P25') qual.role = 'mother';
         if (p === 'P22') qual.role = 'father';
-        const key = `${pred}|${target}|${qual.from ?? ''}`;
+        // The jurisdiction of an office that names no country ("Amir" of the Tulunids), where it is a record.
+        const of = office && typeof quals(item).P1001 === 'string' ? resolve(quals(item).P1001 as string) : undefined;
+        if (of && of !== id) qual.of = of;
+        const key = `${pred}|${target}|${qual.from ?? ''}${of ? '|' + of : ''}`;
         if (!seenRel.has(key)) { seenRel.add(key); rel.push([pred, target, qual]); }
       } else if (factKey) {
         const label = labelOf(q);
@@ -204,6 +275,35 @@ function build(k: Kept, id: string): Rec {
         seenFact.add(key);
         facts.push({ k: factKey, v: label, ...(at ? { at } : {}), s: 0 });
       }
+    }
+  }
+  // The source often gives an office twice, as a position with years and as a title with none. The relation with
+  // no date is left out where the same office, in the same jurisdiction, has one with a date.
+  const dated = (q: Record<string, unknown> | undefined) => q !== undefined && ['from', 'to', 'fromd', 'tod', 'at', 'atd'].some((x) => q[x] !== undefined);
+  const officeKey = (r: Rel) => `${r[1]}|${r[2]?.of ?? ''}`;
+  const withDate = new Set(rel.filter((r) => r[0] === 'held_office' && dated(r[2])).map(officeKey));
+  rel = rel.filter((r) => r[0] !== 'held_office' || dated(r[2]) || !withDate.has(officeKey(r)));
+  // Who came before in an office of rule. The statement of this person says "replaces"; the statement of the one
+  // before says "replaced by", and then that entity is the source of the relation.
+  const src: Src[] = [{ id: 'source/wikidata', loc: e.q, url: `https://www.wikidata.org/wiki/${e.q}`, at: HARVESTED }];
+  if (k.cls === 'person') {
+    const after = (before: string, office: string, from: string) => {
+      const target = resolve(before);
+      const officeId = resolve(office);
+      if (!target || !officeId || target === id || !target.startsWith('person/')) return;
+      if (rel.some((r) => r[0] === 'successor_of' && r[1] === target)) return;
+      let s = src.findIndex((x) => x.loc === from);
+      if (s < 0) { s = src.length; src.push({ id: 'source/wikidata', loc: from, url: `https://www.wikidata.org/wiki/${from}`, at: HARVESTED }); }
+      rel.push(['successor_of', target, { s, office: officeId }]);
+      bump(from === e.q ? 'rule: successor_of from "replaces" on the statement of the person' : 'rule: successor_of from "replaced by" on the statement of the one before');
+    };
+    for (const st of officeStatements(e, RULE.about)) if (st.replaces && RULE.isRule(st)) after(st.replaces, st.office, e.q);
+    for (const x of cameAfter.get(e.q) ?? []) after(x.before, x.office, x.before);
+    for (const r of rel) {
+      if (r[0] !== 'held_office' || !RULE.offices.has(r[1])) continue;
+      bump('rule: held_office to an office of rule');
+      if (r[2]?.from !== undefined || r[2]?.to !== undefined) bump('rule: held_office to an office of rule, with a year');
+      if (r[2]?.circa) bump('rule: held_office to an office of rule, marked as approximate');
     }
   }
   // The newest population figure.
@@ -257,8 +357,7 @@ function build(k: Kept, id: string): Rec {
     id, kind: k.kind, label: e.en!, names, desc, start, end,
     ...(Array.isArray(geo) && geo.length === 2 ? { geo, geop: 'approx' as const } : {}),
     rel, facts, ext, ...(Object.keys(x).length ? { x } : {}),
-    src: [{ id: 'source/wikidata', loc: e.q, url: `https://www.wikidata.org/wiki/${e.q}`, at: HARVESTED }],
-    prov: { by: 'ingest/wikidata', v: 1 }, imp: k.imp,
+    src, prov: { by: 'ingest/wikidata', v: 1 }, imp: k.imp,
   };
 }
 

@@ -1,5 +1,5 @@
 // Shared reading of the compact Wikidata work file and of the harvested labels.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readJsonl } from './jsonl.ts';
 import { RAW, ROOT, WORK } from './paths.ts';
@@ -14,6 +14,24 @@ export type WdLabel = { q: string; en?: string; ar?: string; den?: string; P31?:
 
 export function* wdEntities(): Generator<WdEntity> {
   yield* readJsonl<WdEntity>(join(WORK, 'wd', 'compact.jsonl'));
+}
+
+/** The month of the harvest, for the field `at` of a source. */
+export const HARVESTED = '2026-12';
+
+/**
+ * Stops when the compact file was made before these qualifiers were kept. A tool that reads a statement of rule
+ * needs them: without the jurisdiction an "Amir" of the Tulunids is no ruler, and without the mark of an
+ * approximate date a year would be shown as exact.
+ */
+export function needQualifiers(wanted: string[]): void {
+  const file = join(WORK, 'wd', 'compact.meta.json');
+  const have: string[] = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).quals ?? [] : [];
+  const missing = wanted.filter((q) => !have.includes(q));
+  if (missing.length) {
+    throw new Error(`${join(WORK, 'wd', 'compact.jsonl')} was made without the qualifiers ${missing.join(', ')}. ` +
+      'Run `node tools/ingest/wikidata-compact.ts` first: it reads the harvested entities again, with no network.');
+  }
 }
 
 export function wdLabels(): Map<string, WdLabel> {

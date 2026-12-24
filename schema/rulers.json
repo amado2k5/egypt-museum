@@ -1,10 +1,32 @@
 {
-  "about": "How the records say that a person ruled Egypt, for the page /time/rulers/. The generator reads this file and holds no list of its own. `offices` are records of an office of rule; `label` is the label that the record must have, and a test compares it. `office_facts` are values of an `office` fact that name an office of rule over Egypt. `generic_offices` are values of an `office` or `title` fact that name no country: they count only for a member of a ruling house. `ruler_of` are the targets of a `ruler_of` relation that count. `words` are values of an `occupation` or `title` fact: a person with one of them who is a member of a ruling house is listed as named with that word, with no years of reign. `consort` are values that name the wife or the husband of a ruler: a person with one of them is not listed by a word alone. `doubt` are words of a person's own description (whole words, any case): a person with one of them is not listed by a generic office or by a word alone when the record gives no years. `houses` are the ruling houses beside the numbered dynasties (a state record with `x.dynasty` is a ruling house by rule). `exclude` are statements of a source that the museum leaves out, each with its reason. All values are copied from the records as they were on 24 December 2026.",
+  "about": "How the records say that a person ruled Egypt, for the page /time/rulers/, and which statements of the stored Wikidata the ingest carries over as statements of rule. The generator and the ingest read this file and hold no list of their own. `offices` are records of an office of rule. `label` is the label that the record must have and `wikidata` the Wikidata id that it must have: a test compares both. The Wikidata tool makes a record of each office with the id given here, and writes a statement of the office as a relation `held_office` with the years of the statement. An office with `of` names no country (\"Amir\"): a statement of it counts only where it names one of these states as its jurisdiction (`jurisdictions` gives their Wikidata ids). An office with `within` belongs to a state that came to Egypt later (\"Fatimid Caliph\"): a statement of it counts for the years of that chapter of the museum, and a rule that ended before the chapter began is not listed. An office with `loose` is one that the source also gives to people who did not rule (\"pharaoh\" on the record of a queen consort, a prince or a high priest): a statement of it with no date is not listed where the description of the same record has a word of `doubt`. `about_dates` is the mark by which a statement says that its dates are approximate: the qualifier and its values. A year with this mark is shown with the word \"about\". `office_facts` are values of an `office` fact that name an office of rule over Egypt. `generic_offices` are values of an `office` or `title` fact that name no country: they count only for a member of a ruling house. `ruler_of` are the targets of a `ruler_of` relation that count. `words` are values of an `occupation` or `title` fact: a person with one of them who is a member of a ruling house is listed as named with that word, with no years of reign. `consort` are values that name the wife or the husband of a ruler: a person with one of them is not listed by a word alone. `doubt` are words of a person's own description (whole words, any case): a person with one of them is not listed by a generic office, by a word alone, or by a loose office, when the record gives no years. `houses` are the ruling houses beside the numbered dynasties (a state record with `x.dynasty` is a ruling house by rule). `exclude` are statements of a source that the museum leaves out, each with its reason. Not on the list, on purpose, with the labels of the source: \"Abbasid caliph\" and \"Umayyad Caliph\" (a caliph in Damascus or Baghdad is not a ruler of Egypt by the title alone; the source names the governors of Egypt for each caliphate, and those are listed), \"King of Kings\" and \"Great King\" (titles of the Achaemenid kings), \"king of Macedonia\", \"regent\", \"Queen Regent\", \"viceroy\" and \"mitregent\". All values are copied from the records and from the stored Wikidata as they were on 24 December 2026.",
   "offices": [
-    {"id": "topic/sultan-of-egypt", "label": "Sultan of Egypt"},
-    {"id": "topic/king-of-egypt", "label": "King of Egypt"},
-    {"id": "topic/president-of-egypt", "label": "President of Egypt"}
+    {"id": "topic/pharaoh", "wikidata": "Q37110", "label": "pharaoh", "loose": true},
+    {"id": "topic/praefectus-aegypti", "wikidata": "Q1230264", "label": "praefectus Aegypti"},
+    {"id": "topic/governor-of-egypt-for-the-rashidun-caliphate", "wikidata": "Q6895790", "label": "Governor of Egypt for the Rashidun Caliphate"},
+    {"id": "topic/governor-of-egypt-for-the-umayyad-caliphate", "wikidata": "Q30314912", "label": "Governor of Egypt for the Umayyad Caliphate"},
+    {"id": "topic/governor-of-egypt-for-the-abbasid-caliphate", "wikidata": "Q12251207", "label": "Governor of Egypt for the Abbasid Caliphate"},
+    {"id": "topic/amir", "wikidata": "Q166382", "label": "Amir", "of": ["state/tulunid-dynasty", "state/ikhshidid-dynasty"]},
+    {"id": "topic/fatimid-caliph", "wikidata": "Q14979753", "label": "Fatimid Caliph", "within": "period/fatimid"},
+    {"id": "topic/sultan-of-egypt", "wikidata": "Q4115925", "label": "Sultan of Egypt"},
+    {"id": "topic/mamluk-sultan", "wikidata": "Q48896564", "label": "Mamluk sultan"},
+    {"id": "topic/beylerbey-of-egypt", "wikidata": "Q15124404", "label": "Beylerbey of Egypt"},
+    {"id": "topic/khedive", "wikidata": "Q127878", "label": "khedive"},
+    {"id": "topic/king-of-egypt", "wikidata": "Q6412232", "label": "King of Egypt"},
+    {"id": "topic/king-of-egypt-and-the-sudan", "wikidata": "Q6412228", "label": "King of Egypt and the Sudan"},
+    {"id": "topic/president-of-egypt", "wikidata": "Q15618993", "label": "President of Egypt"}
   ],
+  "jurisdictions": [
+    {"id": "state/tulunid-dynasty", "wikidata": "Q726798", "label": "Tulunid dynasty"},
+    {"id": "state/ikhshidid-dynasty", "wikidata": "Q828665", "label": "Ikhshidid dynasty"}
+  ],
+  "about_dates": {
+    "qualifier": "P1480",
+    "values": [
+      {"wikidata": "Q5727902", "label": "circa"}
+    ],
+    "checked": "The harvest holds no label for the property P1480 and none for Q5727902: the label here is not checked against the source. A test compares it as soon as the harvest of labels holds the id."
+  },
   "office_facts": [
     "pharaohs of old Kingdown of Egypt",
     "Pharao of the 3rd dynasty",
@@ -12,20 +34,13 @@
     "pharaohs of Fifth Dynasty of Egypt",
     "18th dynasty pharaoh",
     "Pharaoh of the Nineteenth Dynasty of Egypt",
-    "pharaoh in the New Kingdom",
-    "praefectus Aegypti",
-    "Governor of Egypt for the Rashidun Caliphate",
-    "Governor of Egypt for the Umayyad Caliphate",
-    "Governor of Egypt for the Abbasid Caliphate",
-    "Mamluk sultan",
-    "Beylerbey of Egypt",
-    "khedive"
+    "pharaoh in the New Kingdom"
   ],
   "generic_offices": ["king", "queen regnant", "caliph", "sultan", "wali"],
   "ruler_of": ["state/fatimid-caliphate", "state/ayyubid-dynasty", "place/cairo"],
   "words": ["female pharaoh", "queen regnant", "king", "sultan", "caliph", "sovereign", "monarch", "ruler"],
   "consort": ["queen consort", "queen"],
-  "doubt": ["consort", "nomarch", "prince", "princess", "priestess", "mother of", "son of", "daughter of"],
+  "doubt": ["consort", "nomarch", "prince", "princess", "priestess", "mother of", "son of", "daughter of", "wife", "priest", "priests", "vizier", "regent", "official", "architect", "treasurer", "king of nubia", "nubian king"],
   "houses": [
     "state/dynasty-00",
     "state/protodynastic-period-of-egypt",

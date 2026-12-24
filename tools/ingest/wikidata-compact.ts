@@ -5,7 +5,9 @@
 //   node tools/ingest/wikidata-compact.ts
 //
 // Output: $EGYPT_WORK/wd/compact.jsonl, $EGYPT_WORK/wd/types.json (type → count), $EGYPT_WORK/wd/refs.json
-// (every entity id that a kept claim points to and that is not in the dump, with a count).
+// (every entity id that a kept claim points to and that is not in the dump, with a count), and
+// $EGYPT_WORK/wd/compact.meta.json (the qualifiers that this run kept: the next step reads it and stops when the
+// file was made by an older form of this tool).
 import { createWriteStream, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
@@ -27,8 +29,15 @@ const WANT = new Set([
   'P1365', 'P1366', 'P155', 'P156', 'P793', 'P710', 'P1344', 'P607', 'P166', 'P69', 'P108', 'P463', 'P102', // links
   'P800', 'P737', 'P1066', 'P802', 'P184', 'P185', 'P551', 'P937', 'P159', 'P740', 'P1001', 'P641', 'P54', 'P856',
 ]);
-// Qualifiers kept on a claim.
-const QUAL = new Set(['P580', 'P582', 'P585', 'P1545', 'P1365', 'P1366', 'P642', 'P1326', 'P1319', 'P518', 'P2241']);
+// Qualifiers kept on a claim. Where a qualifier has more than one value, the first is kept; of P1480 all are
+// kept, as a list, because one statement can carry two marks and either can be the mark of an approximate date.
+// P1001 and P1480 were added for the statements of rule. Their ids were read from the harvested entities, on
+// statements of the property P39: P1001 is the qualifier that names Egypt on "Mamluk sultan" and the Tulunids on
+// "Amir"; P1480 is the qualifier beside the two years of 17 statements "pharaoh". The harvest holds no label for
+// a property, and none for the value Q5727902 of P1480 (schema/rulers.json, `about_dates`).
+const QUAL = new Set(['P580', 'P582', 'P585', 'P1545', 'P1365', 'P1366', 'P642', 'P1326', 'P1319', 'P518', 'P2241',
+  'P1001', 'P1480']);
+const QUAL_ALL = new Set(['P1480']);
 
 type Snak = { snaktype: string; datatype?: string; datavalue?: { type: string; value: any } };
 
@@ -83,6 +92,11 @@ for (const part of parts) {
         const q: Record<string, unknown> = {};
         for (const [qp, snaks] of Object.entries<Snak[]>(cl.qualifiers ?? {})) {
           if (!QUAL.has(qp)) continue;
+          if (QUAL_ALL.has(qp) && snaks.length > 1) {
+            const all = snaks.map(value).filter((x) => x !== undefined);
+            if (all.length) q[qp] = all.length === 1 ? all[0] : all;
+            continue;
+          }
           const qv = value(snaks[0]);
           if (qv !== undefined) q[qp] = qv;
         }
@@ -118,7 +132,7 @@ for (const rec of readJsonl<any>(join(WORK, 'wd', 'compact.jsonl'))) {
       const v = item && typeof item === 'object' && 'v' in item ? item.v : item;
       if (typeof v === 'string' && /^Q\d+$/.test(v) && !have.has(v)) refs.set(v, (refs.get(v) ?? 0) + 1);
       const q = item && typeof item === 'object' ? item.q : undefined;
-      if (q) for (const qv of Object.values<any>(q)) {
+      if (q) for (const qv of Object.values<any>(q).flat()) {
         if (typeof qv === 'string' && /^Q\d+$/.test(qv) && !have.has(qv)) refs.set(qv, (refs.get(qv) ?? 0) + 1);
       }
     }
@@ -127,5 +141,6 @@ for (const rec of readJsonl<any>(join(WORK, 'wd', 'compact.jsonl'))) {
 const sorted = (m: Map<string, number>) => Object.fromEntries([...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)));
 writeFileSync(join(WORK, 'wd', 'types.json'), JSON.stringify(sorted(types)));
 writeFileSync(join(WORK, 'wd', 'refs.json'), JSON.stringify(sorted(refs)));
+writeFileSync(join(WORK, 'wd', 'compact.meta.json'), JSON.stringify({ quals: [...QUAL].sort(), entities: n }) + '\n');
 console.log(`entities kept ${n}; dropped by the hard block ${blocked}; distinct types ${types.size}; ` +
   `referenced ids outside the dump ${refs.size}`);

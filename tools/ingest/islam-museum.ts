@@ -2,6 +2,13 @@
 // islam.museum stays the owner: these records are regenerated from its repository and never edited here.
 // Input: $EGYPT_WORK/im/records.jsonl, made by tools/ingest/im_export.py from islam.museum's main branch.
 //
+// One thing is added to the record of a person, and nothing of islam.museum's is changed for it: the statements
+// of rule over Egypt that the stored Wikidata holds for the same Wikidata id (schema/rulers.json lists the
+// offices). Each is a relation `held_office` or `successor_of` that names Wikidata as its own source. The reason:
+// this museum's Wikidata tool writes no record for an entity that islam.museum keeps, so the presidents, the
+// sultans and the governors that islam.museum keeps had no office of rule at all.
+// Input for that: $EGYPT_WORK/wd/compact.jsonl.
+//
 //   node tools/ingest/islam-museum.ts
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,8 +17,11 @@ import { chapterForYear } from './lib/chronology.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
+import { dateFromWikidata } from './lib/chronology.ts';
+import { officeStatements, ruleReader, samePerson, withoutBareRepeats, type OfficeStatement } from './lib/rule.ts';
 import { isSlug } from './lib/slug.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
+import { first, HARVESTED, ids, needQualifiers, wdEntities, type WdTime } from './lib/wd.ts';
 
 /** The commit of islam.museum's main branch that the export was made from. */
 const IM_COMMIT = 'd61cb85f13d';
@@ -92,6 +102,47 @@ for (const r of chosen) {
   }
   idOf.set(r.id, registry.mint(CLASS[r.class], [slug, `${slug}-im`], keys));
 }
+// The statements of rule of the stored Wikidata about the people that are copied, joined by the Wikidata id that
+// islam.museum's record gives (the rule by which the Wikidata tool leaves such an entity out).
+needQualifiers(['P1001', 'P1480']);
+const RULE = ruleReader();
+const personOfQ = new Map<string, string>();
+const lifeOfQ = new Map<string, { start?: DateV; end?: DateV }>();
+for (const r of chosen) {
+  if (r.class !== 'person' || !idOf.has(r.id) || !r.external_ids?.wikidata) continue;
+  personOfQ.set(String(r.external_ids.wikidata), idOf.get(r.id)!);
+  // The same two dates that the record gets below.
+  lifeOfQ.set(String(r.external_ids.wikidata), { start: parseDate(r.born ?? r.date?.start ?? r.date ?? r.start), end: parseDate(r.died ?? r.date?.end ?? r.end) });
+}
+const ruleOf = new Map<string, OfficeStatement[]>();
+const cameAfter = new Map<string, { before: string; office: string }[]>();
+// A Wikidata id on islam.museum's record that names another person: the years of life contradict (lib/rule.ts).
+// Nothing of that entity is added to the record, and the run names each one.
+const notSame = new Set<string>();
+for (const e of wdEntities()) {
+  if (!ids(e, 'P31').includes('Q5')) continue;
+  if (personOfQ.has(e.q) && !samePerson(lifeOfQ.get(e.q), { born: dateFromWikidata(first<WdTime>(e, 'P569')), died: dateFromWikidata(first<WdTime>(e, 'P570')) })) {
+    notSame.add(e.q);
+    bump('the Wikidata id on the record names another person (the years of life contradict): nothing is added');
+    console.log(`  the Wikidata id of ${personOfQ.get(e.q)} is ${e.q}, "${e.en}"${e.den ? ` (${e.den})` : ''}: the years of life contradict`);
+  }
+  const rule = officeStatements(e, RULE.about).filter(RULE.isRule);
+  if (!rule.length) continue;
+  if (personOfQ.has(e.q) && !notSame.has(e.q)) ruleOf.set(e.q, rule);
+  for (const st of rule) {
+    if (!st.replacedBy || st.replacedBy === e.q || !personOfQ.has(st.replacedBy)) continue;
+    const l = cameAfter.get(st.replacedBy);
+    if (l) l.push({ before: e.q, office: st.office }); else cameAfter.set(st.replacedBy, [{ before: e.q, office: st.office }]);
+  }
+}
+/** The record of a person by Wikidata id: one that is copied here, or one that another tool wrote. */
+const personByQ = (q: string): string | undefined => {
+  if (notSame.has(q)) return undefined;
+  const id = personOfQ.get(q) ?? registry.lookup([`wikidata:${q}`]);
+  return id?.startsWith('person/') ? id : undefined;
+};
+const fromWikidata = new Set<string>();
+
 // Sources that the copied records cite are copied too, so that every citation resolves.
 const usedSources = new Set<string>();
 const collect = (v: unknown) => {
@@ -173,6 +224,38 @@ for (const r of chosen) {
   if (r.patron) edge('commissioned_by', r.patron);
   if (r.location) edge('located_in', r.location);
   for (const a of (r.authors ?? []) as any[]) edge('written_by', typeof a === 'string' ? a : a?.id);
+  // The statements of rule of the stored Wikidata for this person. Each names Wikidata as its source.
+  const wikidataId = r.class === 'person' && r.external_ids?.wikidata ? String(r.external_ids.wikidata) : undefined;
+  if (wikidataId && !notSame.has(wikidataId)) {
+    const wd = (q: string): number => {
+      let i = src.findIndex((x) => x.id === 'source/wikidata' && x.loc === q);
+      if (i < 0) { i = src.length; src.push({ id: 'source/wikidata', loc: q, url: `https://www.wikidata.org/wiki/${q}`, at: HARVESTED }); }
+      return i;
+    };
+    const after = (before: string, office: string, from: string) => {
+      const tid = personByQ(before);
+      if (!tid || tid === id || rel.some((x) => x[0] === 'successor_of' && x[1] === tid)) return;
+      rel.push(['successor_of', tid, { s: wd(from), office: RULE.byQ.get(office)!.id }]);
+      fromWikidata.add(`successor_of ${id} ${tid}`);
+      bump(from === wikidataId ? 'rule from Wikidata: successor_of from "replaces"' : 'rule from Wikidata: successor_of from "replaced by" on the statement of the one before');
+    };
+    const said = new Set<string>();
+    for (const st of withoutBareRepeats(ruleOf.get(wikidataId) ?? [])) {
+      const office = RULE.byQ.get(st.office)!;
+      const of = st.of ? RULE.jurisdiction.get(st.of) : undefined;
+      const key = `${office.id}|${st.from ?? ''}|${of ?? ''}`;
+      if (!said.has(key)) {
+        said.add(key);
+        const { office: _o, of: _j, replaces: _a, replacedBy: _b, ...dates } = st;
+        rel.push(['held_office', office.id, { s: wd(wikidataId), ...dates, ...(of ? { of } : {}) }]);
+        fromWikidata.add(`held_office ${id} ${office.id}`);
+        bump('rule from Wikidata: held_office to an office of rule');
+        if (st.from !== undefined || st.to !== undefined) bump('rule from Wikidata: held_office to an office of rule, with a year');
+      }
+      if (st.replaces) after(st.replaces, st.office, wikidataId);
+    }
+    for (const x of cameAfter.get(wikidataId) ?? []) after(x.before, x.office, x.before);
+  }
   const y = r.class === 'person' ? (end?.y !== undefined ? end.y - 10 : start?.y !== undefined ? start.y + 30 : undefined)
     : start?.y ?? end?.y;
   const chapter = y !== undefined ? chapterForYear(y)?.id : undefined;
@@ -205,8 +288,10 @@ for (const r of chosen) {
 // Drop edges to records that the content-safety test removed.
 const alive = new Set([...out.values()].flat().map((r) => r.id));
 const ownPlaces = new Set([...notWritten].map((imId) => idOf.get(imId)!));
+// A relation that comes from Wikidata points to a record of the Wikidata tool: an office of rule has the id that
+// schema/rulers.json gives it, and a person was found in the records. The check `schema` proves that each exists.
 for (const recs of out.values()) {
-  for (const r of recs) r.rel = (r.rel ?? []).filter(([p, t]) => p === 'in_period' || alive.has(t) || ownPlaces.has(t));
+  for (const r of recs) r.rel = (r.rel ?? []).filter(([p, t]) => p === 'in_period' || alive.has(t) || ownPlaces.has(t) || fromWikidata.has(`${p} ${r.id} ${t}`));
 }
 
 // The cited sources.
