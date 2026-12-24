@@ -105,7 +105,8 @@ shorter label. Each record is shown once, with the name that answered when it is
 **Similar spellings.** When fewer than 8 records answer and the query is in Latin letters, the script loads one more
 file, from `/search/sk/`. It holds the names by the skeleton of each word: consonants only, one letter for g, j and
 q, for s and z, for kh, for sh; no h at the end. "Mansoura" and "Mansurah" both give `mnsr`. A skeleton of fewer than
-three letters is not used. These records are shown under their own heading, with a sentence that says why.
+three letters is not looked up, but it is compared: one longer word carries the query, so "Meet Ghamr" finds Mit Ghamr. A name of
+short words only ("Menia El Qamh", "Meet Abo El Kom") is looked up and compared as one word. These records are shown under their own heading, with a sentence that says why.
 
 **A title before the name.** Farouk has no name with "الملك", so "الملك فاروق" found nothing. When no record answers and the
 query begins with a title or with the kind of a building ("King", "President", "الملكة", "سيدنا", "Mosque of", "جامع"), the
@@ -113,6 +114,11 @@ script asks again without that word (`untitled`), and the page says so: 'These a
 first word.' A name that has its title in the museum is found with it, and nothing is dropped. There is one more case: "Queen
 Hatshepsut" stands in the title of nine works, so there are results, but the queen was not among them. When the query begins with
 the title of a person and no person answers, the best-known person of the bare name comes first.
+
+**A governorate after the name.** Many villages have one name, and people say which one they mean: "Tala, Monufia", "تلا
+المنوفية". When no place or monument answers, the script reads the last one to three words as a governorate (`inProvince`), looks up
+the rest, and keeps the records whose line names that governorate. The page says so. The names come from the records of the
+governorates through `provinces` in the index, so another country needs no change in the code.
 
 ## 5. The page
 

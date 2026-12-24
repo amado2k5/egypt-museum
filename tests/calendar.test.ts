@@ -301,7 +301,7 @@ test('a relation "held office" carries the mark of an approximate date and a dat
   assert.equal(reignsOf(item('person', { id: 'person/s', desc: 'A prince', rel: [['held_office', 'topic/sultan', {}]] }), RULES, isHouse).length, 1);
 });
 
-test('an office that lasted through more than one chapter says nothing about the chapter of its holder', () => {
+test('an office or a script that lasted through more than one chapter says nothing about the chapter of its holder or its signs', () => {
   assert.equal(spansChapters({ start: { y: -3150 }, end: { y: -30 } }), true);
   assert.equal(spansChapters({ start: { y: 1260 }, end: { y: 1277 } }), false);
   assert.equal(spansChapters({ start: { y: 1953 } }), false);

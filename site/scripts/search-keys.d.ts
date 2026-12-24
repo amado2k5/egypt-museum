@@ -13,12 +13,13 @@ export function score(name: Cut, query: Cut): number;
 export function scoreLoose(name: Cut, query: Cut): number;
 export type Hit = { url: string; label: string; hint: string; imp: number; name: string; points: number; own: number };
 export type IndexFile = { v: number; more?: boolean; r: [string, string, string, number][]; n: (number | [number, string])[] };
-export type Index = { v: number; records: number; names: number; split: string[]; common: string[]; sk: string[]; skCommon: string[] };
+export type Index = { v: number; records: number; names: number; split: string[]; common: string[]; sk: string[]; skCommon: string[]; /** The governorates: the label of each, then its keys. */ provinces?: [label: string, ...keys: string[]][] };
 export const LOOSE_BELOW: number;
 export function idxUrl(key: string, split: { has(prefix: string): boolean }): string;
 export function skUrl(key: string, split: { has(prefix: string): boolean }): string;
-export function lookup(q: string, index: Index, load: (url: string) => Promise<IndexFile | null> | IndexFile | null, opts?: { loose?: boolean; titles?: boolean }): Promise<{ hits: Hit[]; loose: Hit[]; more: boolean; short?: boolean; /** What was looked up in place of the query: the query without its title. */ as?: string }>;
+export function lookup(q: string, index: Index, load: (url: string) => Promise<IndexFile | null> | IndexFile | null, opts?: { loose?: boolean; titles?: boolean }): Promise<{ hits: Hit[]; loose: Hit[]; more: boolean; short?: boolean; /** What was looked up in place of the query: the query without its title or its governorate. */ as?: string; /** The governorate at the end of the query. */ province?: string }>;
 export function untitled(q: string): string;
+export function inProvince(q: string, provinces: Index['provinces']): { rest: string; label: string } | null;
 export const ID_LISTS: string[];
 export function idKeys(query: string): string[];
 export function idUrl(key: string): string;
@@ -31,7 +32,7 @@ export type Shown = [url: string, label: string, hint: string];
  */
 export type GuideFile = { v: number; k: Record<string, number | [guide: number, first: number]>; g: [string, Shown[]][]; f: Record<string, Shown[]> };
 export type Answer = {
-  hits: (Partial<Hit> & { url: string; label: string; name: string; hint: string })[]; loose: Hit[]; more: boolean; short?: boolean; as?: string;
+  hits: (Partial<Hit> & { url: string; label: string; name: string; hint: string })[]; loose: Hit[]; more: boolean; short?: boolean; as?: string; province?: string;
   guide: [string, Shown[]] | null;
 };
 export function answer(q: string, index: Index, load: (url: string) => Promise<IndexFile | null> | IndexFile | null, file: GuideFile | null): Promise<Answer>;
