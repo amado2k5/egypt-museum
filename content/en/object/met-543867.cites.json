@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.141","hash":"46aad66f97971134","status":"verified","missing":["Tutankhamun"],"hint":["a step cut in the rock"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n140"},
+{"s":"source/met-open-access","loc":"543867","hash":"2ac1ed3472fe94e3","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543867","hash":"6097ebd3ccdbf9a2","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543867","hash":"6ac25de1dcd5b5d4","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543867","hash":"c1bc0bbf95d8459d","status":"unverifiable-by-index"},
+{"s":"source/wilkinson-manners-and-customs-of-the-ancient-egyptians-1878","loc":"v.2 p.77","hash":"de089dd778df3aa5","status":"verified","terms":["Players"],"hint":["the players sat on the ground or on chairs"],"offset":0,"leaf":"https://archive.org/details/mannerscustomsof02wilk/page/n76"},
+{"s":"source/wilkinson-manners-and-customs-of-the-ancient-egyptians-1878","loc":"v.2 p.78","hash":"3eeb0d580340a3c0","status":"verified","hint":["Egyptian Elysium"],"offset":0,"leaf":"https://archive.org/details/mannerscustomsof02wilk/page/n77"}
+]}

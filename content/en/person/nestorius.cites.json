@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895","loc":"p.269","hash":"1ba98d51c5cc2179","status":"verified","missing":["Ages"],"hint":["rain never falls on the tomb"],"offset":0,"leaf":"https://archive.org/details/churchesmonaster00abusuoft/page/n268"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.299","hash":"94d234859e61a5c0","status":"verified","terms":["Cyril","Rome"],"hint":["joined in condemning"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n298"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.301","hash":"cd18a71c96d9e6f8","status":"verified","terms":["Nestorius"],"hint":["thus deposed by command of the Emperor"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n300"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.302","hash":"a7cff64dd4f099fe","status":"verified","terms":["Nestorius","Cyril"],"missing":["Constantinople","Alexandria"],"hint":["never again left Egypt"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n301"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.127","hash":"68c376a6213d9dac","status":"verified","terms":["Blemmyes"],"hint":["carried away the inhabitants as captives"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n126"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.340","hash":"8b34b5b7003a5231","status":"verified","terms":["Mother"],"missing":["Mary"],"hint":["for refusing to use the words"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n339"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.341","hash":"97c49a2049897f2b","status":"verified","hint":["lest he should be accused of running away"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n340"}
+]}

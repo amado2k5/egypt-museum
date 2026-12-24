@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.155","hash":"fc2ff167e0c58427","status":"verified","terms":["Alexandria","Ptolemy"],"hint":["celebrated description by Callixenus"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n154"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.88","hash":"e5620451b733c817","status":"verified","hint":["sea in a leaden coffin"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n87"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.67","hash":"de71eeeb1e12b753","status":"verified","terms":["Deipnosophist","Philosophers"],"missing":["Table"],"hint":["amusing picture of society"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n66"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.318","hash":"d23de6899f9fc67a","status":"verified","terms":["Sileni"],"missing":["Men"],"hint":["in scarlet and purple"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n317"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.212","hash":"0f88e8bfb67e66a2","status":"verified","terms":["Naucratis"],"missing":["Athenaeus"],"hint":["authors without number that have long since been lost"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n211"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.212","hash":"c6c0261c585458a2","status":"verified","hint":["table talk is too often turned towards eating"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n211"}
+]}
