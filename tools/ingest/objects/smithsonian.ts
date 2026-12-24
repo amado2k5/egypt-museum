@@ -49,7 +49,7 @@ export function commaParts(text: string): string[] {
   return out.map((s) => s.trim()).filter(Boolean);
 }
 
-export type SiPlace = { type: string; country: string; region?: string; subregion?: string; site?: string };
+export type SiPlace = { type: string; country: string; region?: string; subregion?: string; site?: string; /** The region is a governorate of today. */ governorate?: boolean };
 
 const WIDE_PART = /^(?:Upper|Lower|Middle|Northern|Southern)(?: Egypt)?$|^(?:Upper|Lower|Middle) Egypt \/ /i;
 
@@ -76,12 +76,13 @@ export function siPlace(label: string | undefined, content: string): SiPlace | u
   let region: string | undefined;
   let subregion: string | undefined;
   let site: string | undefined;
+  let governorate = false;
   const colon = /^Egypt\s*:\s*(.+)$/i.exec(content);
   if (colon) {
     const rest = commaParts(colon[1]).map(note);
     country = 'Egypt';
     site = rest[rest.length - 1];
-    if (rest.length > 1 && rest[0] !== site) region = rest[0];
+    if (rest.length > 1 && rest[0] !== site) { region = rest[0]; governorate = true; }
   } else {
     const raw = commaParts(content).filter((p) => !/^Africa\b/i.test(p));
     const at = raw.findIndex((p) => /^(?:possibly |probably )?Egypt\b(?! \/)|\/ Egypt$/i.test(p) && !WIDE_PART.test(p));
@@ -100,7 +101,7 @@ export function siPlace(label: string | undefined, content: string): SiPlace | u
   const kind = /made|origin/.test(l) ? 'made in' : /issue/.test(l) ? 'issued in' : /used/.test(l) ? 'used in'
     : /associated/.test(l) ? 'associated with' : 'from';
   const words = bought ? 'purchased in' : `${hedge ? `${hedge} ` : ''}${kind}${near ? ' near' : ''}`;
-  return { type: words[0].toUpperCase() + words.slice(1), country, region, subregion, site };
+  return { type: words[0].toUpperCase() + words.slice(1), country, region, subregion, site, ...(governorate ? { governorate } : {}) };
 }
 
 /** The statement that places the object in Egypt, if the record has one. The closest statement wins. */
@@ -131,8 +132,17 @@ export function mapSi(r: Si, unit: string, place: SiPlace): ObjIn {
     creditLine: texts(ft.creditLine)[0],
     provenance: texts(ft.notes, /^provenance$/i).join(' ') || undefined,
     maker: texts(ft.name, /^(?:artist|maker|manufacturer|issuing authority)$/i).join('; ') || undefined,
-    spot: { type: place.type, country: place.country, region: place.region, subregion: place.subregion, site: place.site, locale: siteName },
+    spot: {
+      type: place.type, country: place.country, region: place.region, subregion: place.subregion, site: place.site, locale: siteName,
+      ...(place.governorate ? { regionIs: 'governorate' as const } : {}),
+    },
     x: { unit },
+    // "Note" in the National Numismatic Collection is paper money: the name of the collection tells the kind.
+    kindText: {
+      name: types.join(', ') || undefined, title: d.title?.content,
+      classification: (r.content?.indexedStructured?.object_type ?? []).join('; ') || undefined,
+      collection: texts(ft.setName).join('; ') || undefined,
+    },
   };
 }
 

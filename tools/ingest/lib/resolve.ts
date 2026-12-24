@@ -25,19 +25,38 @@ export function normName(s: string): string {
     .replace(/\s+/g, ' ').trim();
 }
 
-export type Hit = { id: string; cls: string; kind: string; imp: number; ruler: boolean };
+/**
+ * What the index knows of a record. `tier` says how well the record is known as a site: 0 for a monument and for
+ * a place that the Pleiades gazetteer of the ancient world or its own kind marks as ancient, 1 for a place with
+ * an article in the English Wikipedia or of a kind that is not a small settlement, 2 for a village, a hamlet or a
+ * quarter that only the administrative list, GeoNames or a bare Wikidata entry knows. `gov` is true for a record
+ * that the administrative tree of Egypt holds.
+ */
+export type Hit = { id: string; cls: string; kind: string; imp: number; ruler: boolean; tier: 0 | 1 | 2; geo?: [number, number]; gov: boolean };
 type Entry = { hit: Hit; /** The name is the label of the record, not one of its other names. */ label: boolean };
 export type Answer = { id?: string; why: 'ok' | 'none' | 'ambiguous'; ids?: string[] };
 
 const LATIN = /^[\u0000-\u024f\u1e00-\u1eff\u02b0-\u02ff\u2010-\u201f]+$/;
 const RULER_WORDS = /\b(?:pharaoh|king|queen|emperor|empress|sultan|caliph|khedive|ruler|viceroy|wali|high priest of amun)\b/i;
 export const INDEXED = ['place', 'monument', 'person', 'state'];
+// Kinds of place that are small settlements of today. One of them is a known site only on other evidence.
+const SMALL_PLACE = new Set(['village', 'hamlet', 'settlement', 'quarter', 'district', 'neighbourhood', 'locality']);
+
+function tierOf(cls: string, r: Rec): 0 | 1 | 2 {
+  if (cls !== 'place') return 0;
+  const ext = r.ext ?? {};
+  if (ext.pleiades || /^ancient|^archaeolog/.test(r.kind)) return 0;
+  if (ext.enwiki || !SMALL_PLACE.has(r.kind)) return 1;
+  return 2;
+}
 
 export class NameIndex {
   private map = new Map<string, Entry[]>();
   private dynasties = new Map<number, string[]>();
   /** The records that a record is part of or lies in. */
   private parents = new Map<string, string[]>();
+  private geos = new Map<string, [number, number]>();
+  private kinds = new Map<string, string>();
 
   /** Builds the index from records. Only places, monuments, persons and states are read. */
   static fromRecords(recs: Iterable<Rec>): NameIndex {
@@ -45,19 +64,31 @@ export class NameIndex {
     for (const r of recs) {
       const cls = r.id.slice(0, r.id.indexOf('/'));
       if (!INDEXED.includes(cls)) continue;
+      const geo = Array.isArray(r.geo) && r.geo.length === 2 ? r.geo : undefined;
       const hit: Hit = {
         id: r.id, cls, kind: r.kind, imp: r.imp ?? 3,
         ruler: cls === 'person' && (RULER_WORDS.test(r.desc ?? '') ||
           (r.rel ?? []).some((e) => e[0] === 'ruler_of' || (e[0] === 'member_of' && /^state\/.*dynasty/.test(e[1])))),
+        tier: tierOf(cls, r), ...(geo ? { geo } : {}),
+        gov: typeof (r.x as { gov?: unknown } | undefined)?.gov === 'string',
       };
+      if (geo) ix.geos.set(r.id, geo);
       const names = new Set<string>([r.label]);
       for (const n of r.names ?? []) if (n.t && (n.lang.startsWith('en') || LATIN.test(n.t))) names.add(n.t);
+      const labels = new Set([r.label, r.label.replace(/\s*\([^)]*\)\s*/g, ' ').trim()]);
+      // The title of the article in the English Wikipedia is a name under which the record is well known, so it
+      // counts as a label: the village San El-Hagar El-Qebliya has the article "Tanis", and El-Ashmouneen has
+      // the article "Hermopolis".
+      const wiki = r.ext?.enwiki;
+      if (wiki && cls !== 'person') { names.add(wiki); labels.add(wiki); labels.add(wiki.replace(/\s*\([^)]*\)\s*/g, ' ').trim()); }
+      ix.kinds.set(r.id, r.kind);
       for (const n of [...names]) {
         // "Amarna (Akhetaten)": the name without the part in brackets is a name too.
         const bare = n.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
         if (bare && bare !== n) names.add(bare);
+        // "Shablul/Tene": a gazetteer writes two names of one place with a stroke between them.
+        if (cls !== 'person' && n.includes('/')) for (const part of n.split('/')) if (part.trim().length > 2) names.add(part.trim());
       }
-      const labels = new Set([r.label, r.label.replace(/\s*\([^)]*\)\s*/g, ' ').trim()]);
       for (const n of names) ix.add(n, hit, labels.has(n));
       const up = (r.rel ?? []).filter((e) => e[0] === 'part_of' || e[0] === 'located_in').map((e) => e[1]);
       if (up.length) ix.parents.set(r.id, up);
@@ -77,6 +108,31 @@ export class NameIndex {
     if (old) old.label ||= label;
     else list.push({ hit, label });
     this.map.set(k, list);
+  }
+
+  /** Every record that answers to a name among the given classes, with whether the name is its label. */
+  all(name: string, classes: string[], only?: (h: Hit) => boolean): { hit: Hit; label: boolean }[] {
+    return (this.map.get(normName(name)) ?? []).filter((e) => classes.includes(e.hit.cls) && (!only || only(e.hit)));
+  }
+
+  /** The point of a record: its own, or that of the first record it is part of that has one (four steps at most). */
+  point(id: string): [number, number] | undefined {
+    let level = [id];
+    for (let depth = 0; depth < 5 && level.length; depth++) {
+      for (const x of level) { const g = this.geos.get(x); if (g) return g; }
+      level = level.flatMap((x) => this.parents.get(x) ?? []);
+    }
+    return undefined;
+  }
+
+  /** The kind of a record of the index. */
+  kindOf(id: string): string | undefined {
+    return this.kinds.get(id);
+  }
+
+  /** The records that a record is directly part of or lies in. */
+  parentsOf(id: string): string[] {
+    return this.parents.get(id) ?? [];
   }
 
   /** True when `id` is `ancestor` or is part of it, directly or through at most four steps. */
@@ -146,8 +202,10 @@ const PLACE_TABLE: Record<string, string[]> = {
   'Upper Egypt, Thebes': ['Thebes'],
   'Thebes': ['Thebes'],
   'Memphite Region': ['Memphite Region', 'Memphite Necropolis'],
-  'Fayum': ['Faiyum', 'Fayum', 'Faiyum Oasis', 'Al Fayyum'],
-  'Fayum District': ['Faiyum', 'Fayum', 'Faiyum Oasis', 'Al Fayyum'],
+  // "Fayum" in a museum record is the region, the oasis with its many sites; the city is "Medinet el-Fayum".
+  'Fayum': ['Faiyum Oasis'],
+  'Faiyum': ['Faiyum Oasis'],
+  'Fayum District': ['Faiyum Oasis'],
   'Kharga Oasis': ['Kharga Oasis', 'Kharga', 'El Kharga'],
   'Dakhla Oasis': ['Dakhla Oasis', 'Dakhla'],
   'Eastern Delta': ['Eastern Delta', 'Nile Delta'],
@@ -241,12 +299,14 @@ const PLACE_TABLE: Record<string, string[]> = {
   'Tell el-Balamun': ['Tell el-Balamun', 'Diospolis Inferior'],
   'Napata': ['Napata'],
   'Qift': ['Qift', 'Coptos', 'Koptos'],
-  'Girga': ['Girga', 'Thinis'],
+  'Girga': ['Girga'],
   'Medinet el-Fayum': ['Faiyum', 'Crocodilopolis', 'Medinet el-Fayum'],
   'North Saqqara': ['Saqqara'],
   'South Saqqara': ['Saqqara'],
   'Abusir el-Meleq': ['Abusir el-Meleq'],
-  'Thinis': ['Thinis', 'Girga'],
+  'Thinis': ['Thinis'],
+  // The Fitzwilliam writes "El-Arabeh (Abydos)": the village at Abydos after which the early excavators named the site.
+  'El-Arabeh': ['Abydos'],
   'Ashmunein': ['Hermopolis', 'El Ashmunein'],
   'Tuna el-Gebel': ['Tuna el-Gebel'],
   'Akhmim': ['Akhmim', 'Panopolis'],
@@ -393,7 +453,8 @@ function triesFor(text: string): Try[] {
     const listed = table.get(normName(t));
     for (const n of listed ?? [t]) if (!out.some((x) => x.name === n)) out.push({ name: n, listed: !!listed });
   };
-  const clean = text.replace(/\b(?:probably|possibly|perhaps|said to be|near|vicinity of|area of|region of)\b/gi, ' ').replace(/\?/g, ' ');
+  const clean = text.replace(/\((?:uncertain|not certain|probably|possibly|near|at or near)\)/gi, ' ')
+    .replace(/\b(?:probably|possibly|presumably|perhaps|said to be|originally|from|near|vicinity of|area of|region of)\b/gi, ' ').replace(/\?/g, ' ');
   push(clean);
   // "Tell Basta (Bubastis)": the name outside the brackets, then each name inside them.
   const inner = [...clean.matchAll(/\(([^)]*)\)/g)].flatMap((m) => m[1].split(/[;,]/));
@@ -419,7 +480,8 @@ const SPOT_CLASSES = ['place', 'monument'];
 const spotOnly = (h: Hit) => !(h.cls === 'monument' && NOT_A_FINDSPOT.has(h.kind));
 
 // A locale that names a tomb, a burial or a house by its owner. Many people of ancient Egypt shared a name, so
-// "Tomb of Wah (MMA 1102)" at Asasif is not the Theban tomb TT 22 of another Wah. Such a name is never tried.
+// "Tomb of Wah (MMA 1102)" at Asasif is not the Theban tomb TT 22 of another Wah. Such a name is tried only as
+// a whole, and only inside the site that the source names (see `ownerTomb`).
 const BY_OWNER = /^(?:the )?(?:tombs?|burials?|pits?|shafts?|graves?|mastabas?|chapels?|coffins?|houses?|caches?|embalming caches?|foundation deposits?|chambers?) of\b/i;
 
 /** The excavation numbers in a locale that name one tomb: "MMA 60", "CC 37". */
@@ -430,49 +492,305 @@ export function digNumbers(locale: string | undefined): string[] {
   return [...new Set(out)];
 }
 
-export type Level = 'tomb' | 'locale' | 'subregion' | 'region' | 'site';
-export type SpotAnswer =
-  | { id: string; level: Level; via: string }
-  | { id?: undefined; why: 'none' | 'ambiguous' | 'too-wide'; tried: string };
+// Words that say that the object lay beside a tomb and not in it: "below TT 71", "near the Tomb of Dagi (TT 103)",
+// "Workmen's Huts between KV 18 and KV 21", "slope above Merneptah (KV 8)", "radim" (the excavators' word for
+// the debris thrown out of a tomb). With one of them the tomb is not the findspot; the site around it is.
+const BESIDE = /\b(?:below|beneath|above|near|outside|between|beside|behind|opposite|adjacent|in front of|(?:north|south|east|west) of|slope|vicinity|radim)\b/i;
 
 /**
- * The record for a findspot. The closest statement is tried first: a tomb number in the locale, the name of the
- * locale, the subregion, the region. The first one that names exactly one record wins.
+ * True when a locale names exactly one tomb as the place of the object: one tomb number, and no word that puts
+ * the object beside the tomb. "Tomb of Neferu or Khety (TT 319/311)" names two, and which one is not known.
+ */
+export function inOneTomb(locale: string | undefined): boolean {
+  return !!locale && !BESIDE.test(locale) && !/\bor\b/i.test(locale) && !/\b(?:TT|KV|QV|WV)\s?\d{1,3}[A-Z]?\s*\/\s*\d/.test(locale) && tombNumbers(locale).length === 1;
+}
+
+// ── The context of a findspot ────────────────────────────────────────────────────────────────────────────
+//
+// A bare name does not say which place is meant: Egypt has a Hermopolis in Middle Egypt and one in the Delta, and
+// a hamlet of the Delta is called Nuri like the royal cemetery in Sudan. The source says more than the name: the
+// country, and often the region before the name. A record is taken for a name only when it lies where the
+// source says. The boxes are wide on purpose: they do not place anything, they only refuse a record on the wrong
+// side of the country. [south, north, west, east] in degrees. The first pattern that fits a region wins, so
+// the closer regions stand first. Every tool writes the statements that a box refused to its work file
+// (`refusedByRegion`), and a person reads that list after every change of a box.
+type Box = [number, number, number, number];
+// `close` marks a region that is small enough to confirm a village of today's map: one valley, one oasis, one
+// necropolis. "Upper Egypt" or "Eastern Delta" hold too many villages of one name for that.
+const REGION_BOXES: { re: RegExp; box: Box; close?: boolean }[] = [
+  { re: /\btheb(?:es|an)\b/i, box: [25.5, 25.95, 32.3, 32.95], close: true },
+  { re: /\bmemphite\b/i, box: [29.2, 30.3, 30.8, 31.5], close: true },
+  { re: /\bfa[iy]y?um\b/i, box: [28.9, 29.75, 30.2, 31.4], close: true },
+  { re: /\beastern delta\b/i, box: [29.9, 31.7, 30.9, 32.7] },
+  { re: /\bwestern delta\b|\balexandria region\b/i, box: [29.9, 31.7, 29.3, 31.2] },
+  { re: /\bcentral delta\b/i, box: [30.0, 31.7, 30.5, 31.8] },
+  { re: /\bdelta\b/i, box: [29.9, 31.7, 29.3, 32.7] },
+  // The museums count the pyramid fields south of Cairo, down to Lisht and Meidum, with Lower Egypt.
+  { re: /\blower egypt\b/i, box: [29.2, 31.7, 29.3, 32.7] },
+  { re: /\bkharga\b/i, box: [24.3, 26.4, 30.0, 31.1], close: true },
+  { re: /\bdakhla\b/i, box: [25.0, 26.2, 28.2, 29.8], close: true },
+  { re: /\bwestern desert\b|\boas[ie]s\b/i, box: [22, 31.4, 25, 31.1] },
+  { re: /\bsinai\b/i, box: [27.5, 31.4, 32.3, 35] },
+  { re: /\b(?:1st|first) cataract\b/i, box: [23.8, 24.3, 32.6, 33.1], close: true },
+  { re: /\blower nubia\b/i, box: [21.0, 24.2, 30.5, 33.6] },
+  { re: /\bupper nubia\b/i, box: [15, 21.9, 29, 35] },
+  { re: /\bnubia\b/i, box: [15, 24.2, 29, 35] },
+  { re: /\bmiddle egypt\b/i, box: [26.5, 29.6, 30.0, 32.0] },
+  { re: /\bnorthern upper egypt\b/i, box: [25.6, 27.7, 31.0, 33.3] },
+  { re: /\bsouthern upper egypt\b/i, box: [23.5, 25.95, 32.0, 33.3] },
+  { re: /\bupper egypt\b/i, box: [23.5, 29.9, 30.0, 33.6] },
+];
+
+/**
+ * The boxes of a region statement. "Eastern Delta or Fayum" names two regions, and a record in either is taken.
+ * "Western Desert; Kharga Oasis" and "Upper Egypt, Thebes" name a region and a part of it: the part counts.
+ */
+export function regionBoxes(region: string | undefined): { box: Box; close: boolean }[] {
+  if (!region) return [];
+  const out: { box: Box; close: boolean }[] = [];
+  for (const either of region.split(/\s*(?:\/|\bor\b|\band\b)\s*/i)) {
+    const parts = either.split(/\s*[;,:]\s*/).reverse();
+    for (const part of parts) {
+      const hit = REGION_BOXES.find((b) => b.re.test(part));
+      if (hit) { out.push({ box: hit.box, close: !!hit.close }); break; }
+    }
+  }
+  return out;
+}
+const inBox = (g: [number, number], [s, n, w, e]: Box) => g[0] >= s && g[0] <= n && g[1] >= w && g[1] <= e;
+
+/** The south border of Egypt is the 22nd parallel; Faras and Buhen lie a little south and north of it, in Sudan. */
+const SUDAN_NORTH = 22.3;
+const EGYPT_WORD = /\begypt\b/i;
+const SUDAN_WORD = /\bsudan\b|\bnubia\b|\bkush\b/i;
+
+/**
+ * Which countries a country statement names. "Egypt", "Sudan", "Egypt and Sudan", "Nubia (Sudan)"; "Egypt or
+ * Italy" names Egypt among others. A statement with no word of Egypt or Sudan in it ("Greece", "Canaan") names
+ * a place outside both, and no record of this museum answers for it.
+ */
+export function countryOf(country: string | undefined): 'egypt' | 'sudan' | 'both' | 'outside' | 'none' {
+  const c = (country ?? '').trim();
+  if (!c || /^(?:not given|unknown|uncertain|africa)$/i.test(c)) return 'none';
+  const eg = EGYPT_WORD.test(c);
+  const sd = SUDAN_WORD.test(c);
+  return eg && sd ? 'both' : eg ? 'egypt' : sd ? 'sudan' : 'outside';
+}
+
+function km(a: [number, number], b: [number, number]): number {
+  const rad = Math.PI / 180;
+  const h = Math.sin(((b[0] - a[0]) * rad) / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(((b[1] - a[1]) * rad) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+
+/** How far a small place of today may lie from the site or the region record of the source and still be taken. */
+const NEAR_KM = 40;
+/** Records of one name that lie this close to each other are records of one site: the village and its ruins. */
+const SAME_SITE_KM = 12;
+
+/** A findspot with what some sources add to it. */
+export type SpotIn = Findspot & {
+  /** The town or the site itself, for a source that names it in one string. */
+  site?: string;
+  /** The sites of a source whose place field holds several names with no order. */
+  sites?: string[];
+  /** True when the source marks every one of `sites` as uncertain. */
+  eitherOr?: boolean;
+  /** The region is a governorate of today, and not a town of the same name. */
+  regionIs?: 'governorate';
+  /** The point that the source itself gives for the place: [latitude, longitude]. It never places a record; it only confirms one. */
+  at?: [number, number];
+};
+
+export type Level = 'tomb' | 'locale' | 'subregion' | 'region' | 'site';
+export type SpotAnswer =
+  | {
+    id: string; level: Level; via: string;
+    /** The statement of the source that gave the link, in its own words: "Thebes (not certain)". */
+    from: string;
+    /** Other places that the source names beside this one, each as uncertain as this one. */
+    or?: { id: string; via: string }[];
+  }
+  | { id?: undefined; why: 'none' | 'ambiguous' | 'too-wide' | 'outside' | 'unsure' | 'several'; tried: string };
+
+type Context = { boxes: { box: Box; close: boolean }[]; sudan: boolean; /** The point that the source itself gives for the place. */ at?: [number, number] };
+/** The north edge of Nubia in the boxes above: the First Cataract. */
+const NUBIA_NORTH = 24.2;
+type Picked = { id?: string; via?: string; why?: 'ambiguous' | 'unsure'; name?: string };
+
+/**
+ * The record for one statement of a findspot, among the records that lie where the source says.
+ *
+ * The names of the statement are tried in their order. For each name, every record that answers to it is
+ * weighed:
+ *  - a record outside the region of the source, or in Egypt when the source says Sudan, is not a candidate;
+ *  - a record whose label is the name comes before a record that lists the name among its other names;
+ *  - a monument or an ancient place comes before a town, and a town before a village or a hamlet of today's map:
+ *    museums name excavation sites, and the gazetteers of today hold thousands of hamlets with the same names;
+ *  - a village or a hamlet of today's map is taken only when its label is the name and the source confirms
+ *    where it lies: it is near the record of the site or the region above it, or inside the box of a small
+ *    region, or inside the box of a wide region when no other record carries the name;
+ *  - records of one name that lie within a few kilometres are one site, and there the place comes before the
+ *    monument, and then the importance decides; records far apart are told apart by the records above them, then
+ *    by importance; if more than one is left, nothing is linked.
+ */
+function pick(ix: NameIndex, names: string[], ctx: Context, anchors: string[], ok?: (id: string) => boolean): Picked {
+  let failed: Picked = {};
+  for (const name of names) {
+    let c = ix.all(name, SPOT_CLASSES, spotOnly).filter((e) => !ok || ok(e.hit.id)).map((e) => ({ ...e, at: ix.point(e.hit.id) }));
+    // A name that one record alone carries in all of the museum.
+    const alone = c.length === 1;
+    c = c.filter((e) => {
+      // "Sudan": a record south of the border, or an ancient site of Nubia (old lists write Sudan for all of Nubia).
+      if (ctx.sudan) return !!e.at && ((!e.hit.gov && e.at[0] < SUDAN_NORTH) || (e.hit.tier === 0 && e.at[0] <= NUBIA_NORTH));
+      if (ctx.boxes.length) return e.at ? ctx.boxes.some((b) => inBox(e.at!, b.box)) : e.hit.tier === 0;
+      return true;
+    });
+    if (c.length === 0) continue;
+    const byLabel = c.some((e) => e.label);
+    if (byLabel) c = c.filter((e) => e.label);
+    const nearAnchor = (e: (typeof c)[number]) => (!!ctx.at && !!e.at && km(ctx.at, e.at) <= NEAR_KM) || anchors.some((a) => {
+      if (ix.within(e.hit.id, a)) return true;
+      const p = ix.point(a);
+      return !!p && !!e.at && km(p, e.at) <= NEAR_KM;
+    });
+    if (c.some((e) => e.hit.tier < 2)) c = c.filter((e) => e.hit.tier < 2);
+    else {
+      // Only villages and hamlets of today's map answer. One is taken when the source confirms where it lies:
+      // it is near the site above it, or in a small region, or in a wide region and no other record has its name.
+      c = c.filter((e) => e.label && ((!!e.at && ctx.boxes.some((b) => (b.close || alone) && inBox(e.at!, b.box))) || nearAnchor(e)));
+      if (c.length === 0) { failed = failed.why ? failed : { why: 'unsure', name }; continue; }
+    }
+    if (c.length > 1) {
+      const oneSite = c.every((e) => e.at && c[0].at && km(e.at, c[0].at) <= SAME_SITE_KM);
+      const top = () => { const best = Math.min(...c.map((e) => e.hit.imp)); c = c.filter((e) => e.hit.imp === best); };
+      const known = () => { const best = Math.min(...c.map((e) => e.hit.tier)); c = c.filter((e) => e.hit.tier === best); };
+      if (oneSite) {
+        // The village and its ruins: the place comes before the monument, then the importance decides, and
+        // between two records that carry the name as their label, the ancient one.
+        if (c.some((e) => e.hit.cls === 'place')) c = c.filter((e) => e.hit.cls === 'place');
+        top();
+        if (c.length > 1 && byLabel) known();
+      } else {
+        // Two places of one name far apart: the one near the site above, then the one of more weight, then the ancient one.
+        if (c.some(nearAnchor)) c = c.filter(nearAnchor);
+        if (c.length > 1) top();
+        if (c.length > 1) known();
+      }
+    }
+    if (c.length === 1) return { id: c[0].hit.id, via: name };
+    if (!failed.why || failed.why === 'unsure') failed = { why: 'ambiguous', name };
+  }
+  return failed;
+}
+
+/**
+ * The record for a findspot. The closest statement that names one record wins: a tomb number in the locale, the
+ * name of the locale, the site, the subregion, the region.
+ *
+ * The statements are read from the widest to the closest, and each is read in the light of those above it:
+ * "Middle Egypt, Hermopolis" is the city in Middle Egypt, "Sudan, Nuri" is no village of the Delta. A source that
+ * names a country other than Egypt and Sudan gets no link at all.
  *
  * A locale is a part of a site ("Temple of Amun", "Western Cemetery"), and many sites have a part of the same
  * name. So the name of a locale is taken only when it stands in the table of museum spellings, or when the
- * record it names is a part of the record that the subregion or the region names.
+ * record it names is a part of the record that the site, the subregion or the region names.
  *
  * `site` is the place string of a source that names the town or the site itself (Penn, the Fitzwilliam, the
- * Smithsonian). It is the closest statement of such a source, so it is tried before the subregion.
+ * Smithsonian). `sites` is for a source whose place field holds several names with no order (Penn): they are
+ * one place when their records are one record or lie one inside the other; otherwise the source names several
+ * places, and nothing is linked, unless it marks each as uncertain: then each is given, as uncertain as it is.
  */
-export function resolveFindspot(ix: NameIndex, f: Findspot & { site?: string }): SpotAnswer | undefined {
-  let ambiguous: string | undefined;
-  const first = (level: Level, names: string[], ok?: (id: string) => boolean): SpotAnswer | undefined => {
-    for (const n of names) {
-      const a = ix.one(n, SPOT_CLASSES, spotOnly);
-      if (a.id && (!ok || ok(a.id))) return { id: a.id, level, via: n };
-      if (a.why === 'ambiguous' && !ambiguous) ambiguous = n;
-    }
+export function resolveFindspot(ix: NameIndex, f: SpotIn): SpotAnswer | undefined {
+  const any = [f.site, ...(f.sites ?? []), f.subregion, f.region, f.country].find((s) => s && s.trim());
+  const land = countryOf(f.country);
+  const named = [f.site, ...(f.sites ?? []), f.subregion, f.region].filter((s): s is string => !!s && namesFor(s).length > 0);
+  if (land === 'outside') return { why: 'outside', tried: [f.country, ...named].filter(Boolean).join(', ') };
+  // A source that says Nubia is held to Nubia, whatever country of today it names; one that says only Sudan
+  // is held to the land south of the border.
+  const boxes = regionBoxes(f.region).length ? regionBoxes(f.region) : regionBoxes(f.country);
+  const ctx: Context = { boxes, sudan: land === 'sudan' && boxes.length === 0, ...(f.at ? { at: f.at } : {}) };
+  let failed: Picked = {};
+  type Got = { id: string; level: Level; via: string; from: string };
+  const level = (lv: Level, from: string | undefined, names: string[], anchors: string[], ok?: (id: string) => boolean): Got | undefined => {
+    const p = pick(ix, names, ctx, anchors, ok);
+    if (p.id) return { id: p.id, level: lv, via: p.via!, from: from ?? '' };
+    if (p.why && (!failed.why || (failed.why === 'unsure' && p.why === 'ambiguous'))) failed = p;
     return undefined;
   };
-  const wider = first('site', f.site ? namesFor(f.site) : []) ??
-    first('subregion', f.subregion ? namesFor(f.subregion) : []) ??
-    first('region', f.region ? namesFor(f.region) : []);
+  // The region is not held to its own box: the box stands for it. A region that is a governorate of today
+  // ("Egypt: Giza, Al Manṣūrīyah") is the governorate, and not the city of the same name.
+  const whole = ctx.boxes;
+  ctx.boxes = [];
+  const region = f.regionIs === 'governorate'
+    ? level('region', f.region, f.region ? [f.region, `${f.region} Governorate`] : [], [], (id) => ix.kindOf(id) === 'governorate')
+    : level('region', f.region, f.region ? namesFor(f.region) : [], []);
+  ctx.boxes = whole;
+  const up = (...hits: ({ id: string } | undefined)[]) => hits.filter((h): h is Got => !!h).map((h) => h.id);
+  const subregion = level('subregion', f.subregion, f.subregion ? namesFor(f.subregion) : [], up(region));
+  let site = level('site', f.site, f.site ? namesFor(f.site) : [], up(subregion, region));
+  let or: { id: string; via: string }[] | undefined;
+  if (f.sites && f.sites.length) {
+    const each = f.sites.map((s) => level('site', s, namesFor(s), up(subregion, region)));
+    const got = each.filter((h): h is Got => !!h);
+    const ids = [...new Set(got.map((h) => h.id))];
+    if (got.length === each.length) {
+      // One place under several names, or a place and a part of it: the innermost record is the findspot.
+      const inner = ids.filter((id) => ids.every((o) => o === id || ix.within(id, o) || sameSpot(ix, id, o)));
+      const inmost = inner.find((id) => ids.every((o) => o === id || ix.within(id, o))) ?? inner[0];
+      if (inmost && inner.length) site = got.find((h) => h.id === inmost);
+      else if (f.eitherOr) { site = got[0]; or = ids.filter((id) => id !== got[0].id).map((id) => ({ id, via: got.find((h) => h.id === id)!.via })); }
+      // Several places and no word on which: the region is still true, when the source names one.
+      else return region ?? { why: 'several', tried: f.sites.join(' | ') };
+    } else if (f.sites.length > 1) {
+      return region ?? { why: got.length ? 'several' : failed.why ?? 'none', tried: f.sites.join(' | ') };
+    }
+  }
+  const wider = site ?? subregion ?? region;
   const locale = f.locale ?? '';
-  const tries = triesFor(locale).filter((t) => !BY_OWNER.test(t.name));
-  const closer = first('tomb', tombNumbers(locale)) ??
-    first('locale', digNumbers(locale)) ??
-    first('locale', tries.filter((t) => t.listed).map((t) => t.name)) ??
-    (wider?.id ? first('locale', tries.filter((t) => !t.listed).map((t) => t.name), (id) => ix.within(id, wider.id!)) : undefined);
+  const tries = triesFor(locale);
+  const plain = tries.filter((t) => !BY_OWNER.test(t.name));
+  const anchors = up(site, subregion, region);
+  // "below the Tomb of Senenmut (TT 71)", "Tomb of Senenmut (TT 71), below": the object lay beside what the locale
+  // names, so nothing that the locale names is its findspot. "Tomb of Hatnefer and Ramose (below TT 71)" names
+  // its own tomb outside the brackets and the neighbour inside them.
+  const beside = BESIDE.test(locale.replace(/\([^)]*\)/g, ' '));
+  const oneTomb = inOneTomb(locale);
+  const either = BESIDE.test(locale) || /\bor\b/i.test(locale);
+  const notATomb = (t: Try) => oneTomb || !/^(?:TT|KV|QV|WV)\s?\d/i.test(t.name);
+  const closer = beside ? undefined : (oneTomb ? level('tomb', locale, tombNumbers(locale), anchors) : undefined) ??
+    (either ? undefined : level('locale', locale, digNumbers(locale), anchors)) ??
+    level('locale', locale, plain.filter((t) => t.listed).map((t) => t.name), anchors) ??
+    (wider ? level('locale', locale, plain.filter((t) => !t.listed && notATomb(t)).map((t) => t.name), anchors, (id) => ix.within(id, wider.id)) : undefined) ??
+    ownerTomb(ix, locale, site ?? subregion);
   const hit = closer ?? wider;
-  if (hit) return hit;
+  if (hit) return or && hit === site ? { ...hit, or } : hit;
+  if (!any) return undefined;
   // What the report shows for an unlinked findspot: the closest statement that is a real place.
-  const closest = [f.site, f.subregion, f.region].find((s) => s && namesFor(s).length > 0);
-  if (ambiguous) return { why: 'ambiguous', tried: closest ?? ambiguous };
+  const closest = named[0];
+  if (failed.why) return { why: failed.why, tried: closest ?? failed.name! };
   if (closest) return { why: 'none', tried: closest };
-  const any = [f.site, f.subregion, f.region, f.country].find((s) => s && s.trim());
-  return any ? { why: 'too-wide', tried: any } : undefined;
+  return { why: 'too-wide', tried: any };
+}
+
+/** Two records of one spot: the village Mit Rahina and the ruins of Memphis under it. Gurob, 4 km from Lahun, is another site. */
+function sameSpot(ix: NameIndex, a: string, b: string): boolean {
+  const pa = ix.point(a);
+  const pb = ix.point(b);
+  return !!pa && !!pb && km(pa, pb) <= 2;
+}
+
+/**
+ * A tomb that the source names by its owners: "Tomb of Hatnefer and Ramose (below TT 71)". It is taken only when
+ * one tomb record carries the whole name, and that record lies in the very site that the source names. A name
+ * that two tombs of the site share names neither.
+ */
+function ownerTomb(ix: NameIndex, locale: string, site: { id: string } | undefined): { id: string; level: Level; via: string; from: string } | undefined {
+  if (!site) return undefined;
+  const name = locale.replace(/\([^)]*\)/g, ' ').split(/[,;]/)[0].replace(/\s+/g, ' ').trim();
+  if (!BY_OWNER.test(name) || !/^(?:the )?tombs? of\b/i.test(name)) return undefined;
+  const c = ix.all(name, ['monument']).filter((e) => ix.parentsOf(e.hit.id).includes(site.id));
+  return c.length === 1 ? { id: c[0].hit.id, level: 'tomb', via: name, from: locale } : undefined;
 }
 
 // ── Reigns ───────────────────────────────────────────────────────────────────────────────────────────────

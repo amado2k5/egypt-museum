@@ -175,7 +175,7 @@ function sourcesSection(store: Store, r: R, notes: Notes): Raw {
   const site = store.site;
   return h`<section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2>
 <p>${t('rec.sources.intro')}</p><ol class="src-list">${items}</ol>
-<h3>${t('rec.cite')}</h3><p class="cite-line">“${r.label}.” <cite>${t('site.title')}</cite>. ${site.origin}${r.url}</p></section>`;
+<h3>${t('rec.cite')}</h3><p class="cite-line">“${r.label}${/[.!?]$/.test(r.label) ? '' : '.'}” <cite>${t('site.title')}</cite>. ${site.origin}${r.url}</p></section>`;
 }
 
 function identifiers(r: R): Raw | '' {

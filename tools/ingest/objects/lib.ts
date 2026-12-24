@@ -3,15 +3,15 @@
 // and the work files.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chapterForDynasty, chapterForYear, chaptersInText, dynastiesInText } from '../lib/chronology.ts';
+import { CHAPTERS, chapterForDynasty, chapterForYear, chapterNear, dynastiesInText, periodChapters } from '../lib/chronology.ts';
 import { flagsFor, isProphetDepiction } from '../lib/flags.ts';
 import { allRecords, tidy, writeShards } from '../lib/jsonl.ts';
 import { normaliseLicence } from '../lib/licence.ts';
-import { midYear, spanFromSource } from '../lib/object-date.ts';
-import { objectKind } from '../lib/object-kind.ts';
+import { midYear, readSpan } from '../lib/object-date.ts';
+import { objectKind, type KindText } from '../lib/object-kind.ts';
 import { DATA, ROOT, WORK } from '../lib/paths.ts';
 import { Registry } from '../lib/registry.ts';
-import { NameIndex, reignNames, resolveFindspot, resolveRuler, type Findspot } from '../lib/resolve.ts';
+import { NameIndex, reignNames, resolveFindspot, resolveRuler, type Findspot, type SpotIn } from '../lib/resolve.ts';
 import { isSlug, slugify } from '../lib/slug.ts';
 import type { Fact, Rec, Rel } from '../lib/types.ts';
 import { FORMAT } from '../../media/lib/format.ts';
@@ -42,7 +42,7 @@ export type ObjIn = {
   title?: string;
   classification?: string;
   /** Texts for the kind classifier, when they differ from name, title and classification. */
-  kindText?: { name?: string; title?: string; classification?: string };
+  kindText?: KindText;
   medium?: string;
   /** Longer text of the source. It is read by the flag classifiers and is not copied. */
   about?: string;
@@ -55,6 +55,11 @@ export type ObjIn = {
   end?: unknown;
   /** Which leads when the date text and the numbers differ. Default: the text. */
   trustDates?: 'text' | 'numbers';
+  /**
+   * Whether the source itself says that the end of the date is in the common era. When it is not given, the
+   * date text is read for "CE" or "AD". A tool that writes the date text from numbers must give it.
+   */
+  endEraStated?: boolean;
   period?: string;
   dynasty?: string;
   reign?: string;
@@ -64,7 +69,7 @@ export type ObjIn = {
   creditLine?: string;
   provenance?: string;
   maker?: string;
-  spot?: Findspot & { site?: string };
+  spot?: SpotIn;
   highlight?: boolean;
   images?: ImageIn[];
   moreFacts?: Fact[];
@@ -90,6 +95,24 @@ const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const PROPER = /^(?:Egyptian|Nile|Marl|Roman|Greek|Nubian|Lebanese|Aswan|Indian|Chinese|Syrian|Cypriot|Mycenaean|Persian|Coptic|Arabic|Islamic|Byzantine|Mediterranean|African)\b/;
 const lowerFirst = (s: string) => (PROPER.test(s) || /^[A-Z]{2}/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
 
+/**
+ * A text of a source without its marks of type: "Wood (<em>Ficus sycomorus</em>?)" gives "Wood (Ficus sycomorus?)".
+ * A mark inside a line (italic, bold, raised) leaves no space; a break or a paragraph leaves one.
+ */
+export function plain(text: string | undefined): string {
+  return tidy((text ?? '').replace(/<\/?(?:em|i|b|strong|sup|sub|span|u|cite)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s*\n\s*/g, ' '));
+}
+
+/**
+ * The date text of a source as it stands in a label or a sentence of the museum. The house style writes "BCE"
+ * and "CE"; a full stop that the source doubled and a cataloguer's note "check" at the end are left out. The
+ * fact "date" keeps the text as the source wrote it.
+ */
+export function labelDate(text: string | undefined): string {
+  return tidy((text ?? '').replace(/\s+check\s*$/i, '').replace(/\bB\.\s?C\.(?:\s?E\.)?/g, 'BCE').replace(/\bA\.\s?D\.\s?(\d{1,4}(?:\s?[–-]\s?\d{1,4})?)(?!\d)/g, '$1 CE')
+    .replace(/\bA\.\s?D\./g, 'CE').replace(/(BCE|CE)\.+$/, '$1'));
+}
+
 /** Cuts a text at a word, with a mark that it was cut. */
 export function clip(s: string, max: number): string {
   if (s.length <= max) return s;
@@ -100,14 +123,20 @@ export function clip(s: string, max: number): string {
 
 /** A title as a label: one line, no full stop at the end, no wrapping quotes or square brackets. */
 export function tidyTitle(title: string | undefined): string {
-  let t = tidy((title ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+  let t = plain(title);
   t = t.replace(/\s+([,;.])/g, '$1').replace(/\.$/, '').replace(/^\[(.*)\]$/, '$1').replace(/^"(.*)"$/, '$1').trim();
   return clip(t, 180);
 }
 
-/** The first term of an object name: "Shabti, worker, Nauny" gives "Shabti". */
+/**
+ * The first term of an object name: "Shabti, worker, Nauny" gives "Shabti". A doubt that the museum sets on that
+ * term is part of what it says and stays: "Weight (uncertain)", "razor, perhaps", "Flesh (?)".
+ */
 export function nameHead(name: string | undefined): string {
-  return tidy((name ?? '').split(/[,;(]/)[0]);
+  const text = plain(name);
+  const head = text.split(/[,;(]/)[0];
+  const doubt = /^\s*(\((?:uncertain|\?|probably|possibly|perhaps)\)|,\s*(?:perhaps|possibly|probably)\b(?=\s*(?:[,;]|$)))/i.exec(text.slice(head.length));
+  return tidy(head + (doubt ? (doubt[1].startsWith(',') ? doubt[1] : ` ${doubt[1]}`) : ''));
 }
 
 /** True for a title that says only what kind of thing the object is: "Scarab", "Relief fragment". */
@@ -124,15 +153,17 @@ export function labelFor(o: Pick<ObjIn, 'title' | 'name' | 'dateText'>, kindLabe
   const title = tidyTitle(o.title);
   if (title && !isGenericTitle(title)) return title;
   const base = title || cap(nameHead(o.name)) || cap(kindLabel);
-  const date = tidy(o.dateText ?? '');
+  const date = labelDate(o.dateText);
   return date && date.length <= 60 ? `${base}, ${date}` : base;
 }
 
 /** The parts of a findspot joined as a reader would say them: "From Egypt, Upper Egypt, Thebes, Deir el-Bahri". */
-export function spotText(f: Findspot & { site?: string }): string {
+export function spotText(f: Findspot & { site?: string; sites?: string[] }): string {
   const parts: string[] = [];
-  for (const p of [f.country, f.region, f.subregion, f.site, f.locale, f.locus, f.excavation]) {
+  for (const p of [f.country, f.region, f.subregion, f.site, ...(f.sites ?? []), f.locale, f.locus, f.excavation]) {
     const t = tidy(p ?? '');
+    // "Uncertain" and "Not Given" in a place field say that the museum does not know the place: they are no place.
+    if (/^(?:uncertain|unknown|not given|not recorded|none)$/i.test(t)) continue;
     if (t && !parts.some((x) => x.toLowerCase() === t.toLowerCase())) parts.push(t);
   }
   if (parts.length === 0) return '';
@@ -154,22 +185,36 @@ export function spotPredicate(type: string | undefined): 'found_at' | 'made_in' 
 /** How sure the source is of the place: "probably", "possibly", "said to be", "near"; undefined when it does not hedge. */
 export function spotCertainty(type: string | undefined): string | undefined {
   const t = (type ?? '').toLowerCase();
-  const m = /probably|possibly|said to be|perhaps|attributed|near/.exec(t);
-  if (m) return m[0];
+  const m = /\b(?:presumably|probably|possibly|said to be|perhaps|attributed|likely|not certain|uncertain|near)\b/.exec(t);
+  if (m) return m[0] === 'not certain' ? 'uncertain' : m[0];
   return t.includes('?') ? 'possibly' : undefined;
+}
+
+/**
+ * The doubt that the source writes inside the name of the place that was linked: "Thebes (not certain)",
+ * "Saqqara ?", "Tomb TT 150 probably", "Tell el Amarna (or Malkata)", "Thebes (Near)". In the words of a spot
+ * inside a site, "near" and "or" say where in the site the object lay, so there only a word of doubt counts.
+ */
+export function placeHedge(text: string | undefined, level: string): string | undefined {
+  const t = (text ?? '').toLowerCase();
+  const inner = level === 'tomb' || level === 'locale';
+  const m = (inner ? /\b(?:presumably|probably|possibly|perhaps|likely|not certain|uncertain)\b/ : /\b(?:presumably|probably|possibly|said to be|perhaps|likely|not certain|uncertain|near)\b/).exec(t);
+  if (m) return m[0] === 'not certain' ? 'uncertain' : m[0];
+  if (t.includes('?')) return 'possibly';
+  return !inner && /\bor\b/.test(t) ? 'possibly' : undefined;
 }
 
 /** One plain sentence from the fields of the source. Nothing is added that the source does not say. */
 export function descFor(o: ObjIn, kindLabel: string): string {
-  const own = tidy(o.descText ?? '');
+  const own = plain(o.descText);
   if (own) return `${cap(clip(own, 300)).replace(/[.\s]+$/, '')}.`;
   const what = cap(nameHead(o.name) || kindLabel);
-  const medium = tidy(o.medium ?? '');
+  const medium = plain(o.medium);
   // A long medium is a technical note ("Warp: S-spun linen. Wefts: …"); it stays in the facts and out of the sentence.
   const head = medium && medium.length <= 90 && !/[.:;]\s/.test(medium) ? `${what} (${lowerFirst(medium)})` : what;
   const when: string[] = [];
-  for (const p of [o.period, o.dynasty, o.reign, o.dateText]) {
-    const t = tidy(p ?? '');
+  for (const p of [o.period, o.dynasty, o.reign, labelDate(o.dateText)]) {
+    const t = plain(p);
     if (!t || when.some((x) => x.toLowerCase().includes(t.toLowerCase()))) continue;
     // "Mamluk period" and then "Mamluk period (1250–1517), 14th century": the longer statement holds the shorter.
     for (let i = when.length - 1; i >= 0; i--) if (t.toLowerCase().includes(when[i].toLowerCase())) when.splice(i, 1);
@@ -188,9 +233,12 @@ const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seven
   'twenty-first', 'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth', 'twenty-sixth', 'twenty-seventh',
   'twenty-eighth', 'twenty-ninth', 'thirtieth', 'thirty-first'];
 
+const ORDINAL_WORD = '(?:(?:twenty-|thirty-)?(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth|thirtieth)';
+
 /**
  * Dynasty numbers in the forms that museums write: "Dynasty 12–13" (the Met), "18th-19th Dynasty" (the Walters),
- * "Eighteenth Dynasty" (Penn). Numbers from 1 to 31 only.
+ * "Eighteenth Dynasty" (Penn). Numbers from 1 to 31 only: Penn's "Thirty-Third Dynasty" is its name for the
+ * line of the Ptolemies, and it is no dynasty of the numbered list (it is not the Third Dynasty either).
  */
 export function dynastyNumbers(text: string | undefined): number[] {
   if (!text) return [];
@@ -199,25 +247,56 @@ export function dynastyNumbers(text: string | undefined): number[] {
   const range = (a: number, b: number) => (a >= 1 && b >= a && b <= 31 ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : []);
   const m = /(\d{1,2})(?:st|nd|rd|th)(?:\s*(?:[-–]|to)\s*(\d{1,2})(?:st|nd|rd|th))?\s+dynast/i.exec(text);
   if (m) return range(Number(m[1]), Number(m[2] ?? m[1]));
-  const words = [...text.toLowerCase().matchAll(/\b((?:twenty-|thirty-)?[a-z]+)(?=(?:\s*(?:[-–]|to|or)\s*(?:twenty-|thirty-)?[a-z]+)?\s+dynast)/g)]
-    .map((w) => ORDINALS.indexOf(w[1]) + 1).filter((n) => n > 0);
-  const second = /\b(?:[-–]|to|or)\s*((?:twenty-|thirty-)?[a-z]+)\s+dynast/i.exec(text.toLowerCase());
-  const last = second ? ORDINALS.indexOf(second[1]) + 1 : 0;
-  if (words.length && last > words[0]) return range(words[0], last);
-  if (words.length) return [words[0]];
-  return last > 0 ? [last] : [];
+  // A word is read whole: "Thirty-Third" is not "Third". Every dynasty that the text names is given.
+  const out: number[] = [];
+  const words = new RegExp(`(?<![a-z-])(${ORDINAL_WORD})(?![a-z-])(?:\\s*(?:[-–]|to|or)\\s*(${ORDINAL_WORD})(?![a-z-]))?\\s+dynast`, 'gi');
+  for (const w of text.matchAll(words)) {
+    const a = ORDINALS.indexOf(w[1].toLowerCase()) + 1;
+    const b = w[2] ? ORDINALS.indexOf(w[2].toLowerCase()) + 1 : a;
+    if (a < 1 || b < 1) continue;
+    for (const n of b > a ? range(a, b) : [a]) if (!out.includes(n)) out.push(n);
+  }
+  return out;
 }
+
+/**
+ * The terms of a list of period words that name a dynasty: "Eighteenth Dynasty", "Dynasty 12", "Thirty-Third
+ * Dynasty". "Egyptian Predynastic Period", "Early Dynastic" and "Pre-1st Dynasty" are periods, and not dynasties.
+ */
+export function dynastyTerms(terms: string[]): string | undefined {
+  const named = terms.filter((t) => /\bdynast(?:y|ies)\b/i.test(t) && !/^pre-|\bpredynastic\b|\bprotodynastic\b/i.test(t));
+  return named.length ? [...new Set(named)].join(', ') : undefined;
+}
+
+// Words with which a museum says that an object is not of the time that its style shows.
+const NOT_ANCIENT = /\b(?:modern|forger(?:y|ies)|fake|pastiche|imitation)\b/i;
 
 type Stats = {
   read: number; written: number; skipped: Record<string, number>; kinds: Record<string, number>;
   flags: Record<string, number>; imp: Record<string, number>; labelsBuilt: number;
   pictures: { objectsWithPicture: number; mediaRecords: number; notUsable: number; licenceNoCopy: number; flaggedNotShown: number };
   wikidata: { given: number; duplicatesOfWikidataTool: number; heldByOtherRecord: number };
-  findspot: { stated: number; linked: number; noEdge: number; byLevel: Record<string, number>; none: number; ambiguous: number; tooWide: number };
+  /**
+   * `none`: no record answers to the name. `ambiguous`: several do, and nothing tells them apart. `unsure`: only a
+   * village or a hamlet of today's map answers, and the source does not confirm where it lies. `outside`: the
+   * source names a country other than Egypt and Sudan. `several`: the source names several places.
+   */
+  findspot: { stated: number; linked: number; noEdge: number; byLevel: Record<string, number>; none: number; ambiguous: number; tooWide: number; unsure: number; outside: number; several: number; hedged: number; eitherOr: number };
   reign: { stated: number; linked: number; edges: number };
   dynasty: { stated: number; linked: number };
-  period: { byText: number; byDynasty: number; byDate: number; none: number };
-  dates: { withStart: number; withEnd: number; none: number };
+  /**
+   * `textAgainstDate`: the period words name no chapter near the dates of the record, so the dates chose.
+   * `dynastyAgainstDate`: the same for the chapter of the dynasty. `doubted`: the museum says "modern" or
+   * "forgery" beside ancient dates, and no chapter was given.
+   */
+  period: { byText: number; byDynasty: number; byDate: number; none: number; textAgainstDate: number; dynastyAgainstDate: number; doubted: number };
+  /**
+   * `unread`: the date text holds a number, and no date was read from it with certainty. `order`: the end was
+   * before the start. `future`: a year after the year of the run. `numbersAgainstText`: the numbers of the museum
+   * had another era than its text, and the text was taken. `endAgainstPeriod`: the end was in the common era
+   * although every period that the museum names ended before it; the end was left out.
+   */
+  dates: { withStart: number; withEnd: number; none: number; unread: number; order: number; future: number; numbersAgainstText: number; endAgainstPeriod: number };
 };
 
 export class ObjectRun {
@@ -234,6 +313,11 @@ export class ObjectRun {
   private unlinkedSpots = new Map<string, number>();
   private ambiguousSpots = new Map<string, number>();
   private wideSpots = new Map<string, number>();
+  private refusedDates = new Map<string, number>();
+  private periodConflicts = new Map<string, number>();
+  private unsureSpots = new Map<string, number>();
+  private outsideSpots = new Map<string, number>();
+  private severalSpots = new Map<string, number>();
   private linkedSpots = new Map<string, number>();
   private unlinkedReigns = new Map<string, number>();
   private duplicates: { mine: string; wikidata: string; duplicate: string }[] = [];
@@ -242,11 +326,11 @@ export class ObjectRun {
     read: 0, written: 0, skipped: {}, kinds: {}, flags: {}, imp: {}, labelsBuilt: 0,
     pictures: { objectsWithPicture: 0, mediaRecords: 0, notUsable: 0, licenceNoCopy: 0, flaggedNotShown: 0 },
     wikidata: { given: 0, duplicatesOfWikidataTool: 0, heldByOtherRecord: 0 },
-    findspot: { stated: 0, linked: 0, noEdge: 0, byLevel: {}, none: 0, ambiguous: 0, tooWide: 0 },
+    findspot: { stated: 0, linked: 0, noEdge: 0, byLevel: {}, none: 0, ambiguous: 0, tooWide: 0, unsure: 0, outside: 0, several: 0, hedged: 0, eitherOr: 0 },
     reign: { stated: 0, linked: 0, edges: 0 },
     dynasty: { stated: 0, linked: 0 },
-    period: { byText: 0, byDynasty: 0, byDate: 0, none: 0 },
-    dates: { withStart: 0, withEnd: 0, none: 0 },
+    period: { byText: 0, byDynasty: 0, byDate: 0, none: 0, textAgainstDate: 0, dynastyAgainstDate: 0, doubted: 0 },
+    dates: { withStart: 0, withEnd: 0, none: 0, unread: 0, order: 0, future: 0, numbersAgainstText: 0, endAgainstPeriod: 0 },
   };
 
   constructor(def: SourceDef) {
@@ -319,8 +403,31 @@ export class ObjectRun {
     }
     const hidden = flags.includes('prophet-depiction');
 
+    // What the museum says of the time of the object.
+    const periodText = [o.period, o.culture, o.dynasty].filter(Boolean).join('; ');
+    // "Modern forgery", "Style of late Dynasty 18 but essentially modern": the period words describe a style.
+    const doubted = NOT_ANCIENT.test(`${o.period ?? ''} ${o.dynasty ?? ''} ${o.dateText ?? ''}`);
+    const words = doubted ? [] : periodChapters(periodText);
+
     // Dates.
-    const span = spanFromSource(o.dateText, o.begin, o.end, o.trustDates ?? 'text');
+    const read = readSpan(o.dateText, o.begin, o.end, o.trustDates ?? 'text');
+    const span = read.span;
+    if (read.refused === 'numbers-against-text') stats.dates.numbersAgainstText++;
+    else if (read.refused) {
+      stats.dates[read.refused]++;
+      this.bump(this.refusedDates, `${read.refused}: ${tidy(o.dateText ?? '') || `${String(o.begin)} to ${String(o.end)}`}`);
+    }
+    // A start before the common era and an end that the source does not say is in the common era, although every
+    // period and dynasty that the museum names ended before 30 BCE: the sign of the end is a slip of the source
+    // ("-664" and "332" for the Late Period). The tool does not guess the right year; it leaves the end out.
+    const stated = [...words, ...dynastyNumbers(doubted ? undefined : o.dynasty ?? periodText).map((n) => chapterForDynasty(n)?.id).filter((id): id is string => !!id)];
+    const ceStated = o.endEraStated ?? /(?<![a-z])(?:c\.?e\.?|a\.?d\.?)(?![a-z])/i.test(o.dateText ?? '');
+    if (span.start && span.end && span.start.y < 0 && span.end.y > 0 && stated.length && !ceStated &&
+      stated.every((id) => (CHAPTERS.find((c) => c.id === id)?.end ?? 9999) <= -30)) {
+      delete span.end;
+      stats.dates.endAgainstPeriod++;
+      this.bump(this.refusedDates, `end against the period: ${tidy(o.dateText ?? '')} | ${tidy(o.period ?? '')}`);
+    }
     if (span.start) stats.dates.withStart++;
     if (span.end) stats.dates.withEnd++;
     if (!span.start && !span.end) stats.dates.none++;
@@ -328,16 +435,29 @@ export class ObjectRun {
     // Edges.
     const holder = typeof def.holder === 'string' ? def.holder : def.holder(o);
     const rel: Rel[] = [['held_by', holder, { s: 0 }]];
-    const periodText = [o.period, o.culture, o.dynasty].filter(Boolean).join('; ');
-    const dynasties = dynastyNumbers(o.dynasty).length ? dynastyNumbers(o.dynasty) : dynastyNumbers(periodText);
-    const named = chaptersInText(periodText).slice(0, 3);
+    const dynasties = doubted ? [] : dynastyNumbers(o.dynasty).length ? dynastyNumbers(o.dynasty) : dynastyNumbers(periodText);
+    // The years by which a chapter is tested: both ends, or the one year of a record that has one. A bound
+    // ("after 600 CE") is no such year.
+    const one = span.start ?? span.end;
+    const years: [number, number] | undefined = span.start && span.end ? [span.start.y, span.end.y] : one && !one.note ? [one.y, one.y] : undefined;
+    // A chapter that the period words name is taken when it comes near the dates of the record. Where the words
+    // and the dates are far apart, the dates decide: they are what the page of the object states.
+    let named = words;
+    if (years && named.length) {
+      named = named.filter((id) => chapterNear(id, years[0], years[1]));
+      if (named.length === 0) { stats.period.textAgainstDate++; this.bump(this.periodConflicts, `${tidy(periodText)} | ${tidy(o.dateText ?? '')}`); }
+    }
+    named = named.slice(0, 3);
     if (named.length) {
       stats.period.byText++;
       for (const c of named) rel.push(['in_period', c, { s: 0, by: 'text' }]);
     } else {
-      const byDyn = dynasties.length ? chapterForDynasty(dynasties[0]) : undefined;
-      const y = midYear(span);
-      const byYear = y !== undefined ? chapterForYear(y) : undefined;
+      let byDyn = dynasties.length ? chapterForDynasty(dynasties[0]) : undefined;
+      if (byDyn && years && !chapterNear(byDyn.id, years[0], years[1])) { stats.period.dynastyAgainstDate++; byDyn = undefined; }
+      const y = years ? midYear(span) : undefined;
+      let byYear = y !== undefined ? chapterForYear(y) : undefined;
+      // "New Kingdom or modern": the museum itself doubts the ancient date, so no ancient chapter is given.
+      if (doubted && byYear && y !== undefined && y < 1500) { byYear = undefined; stats.period.doubted++; }
       if (byDyn) { stats.period.byDynasty++; rel.push(['in_period', byDyn.id, { s: 0, by: 'dynasty' }]); }
       else if (byYear) { stats.period.byDate++; rel.push(['in_period', byYear.id, { s: 0, by: 'date' }]); }
       else stats.period.none++;
@@ -375,15 +495,26 @@ export class ObjectRun {
           stats.findspot.byLevel[a.level] = (stats.findspot.byLevel[a.level] ?? 0) + 1;
           this.bump(this.linkedSpots, `${a.via} → ${a.id} (${a.level})`);
           const pred = spotPredicate(type);
-          const cert = spotCertainty(type);
-          if (pred) rel.push([pred, a.id, { s: 0, by: a.level, ...(cert ? { cert } : {}) }]);
-          else stats.findspot.noEdge++;
+          // The doubt of the source: in the words before the place ("Probably from"), or inside the name that was linked.
+          const cert = spotCertainty(type) ?? placeHedge(a.from, a.level) ?? (a.or?.length ? 'possibly' : undefined);
+          if (pred) {
+            rel.push([pred, a.id, { s: 0, by: a.level, ...(cert ? { cert } : {}) }]);
+            if (cert) stats.findspot.hedged++;
+            // "Ballas (uncertain), Naqada (uncertain)": the source names two places and is sure of neither.
+            for (const o of a.or ?? []) if (!rel.some((e) => e[0] === pred && e[1] === o.id)) rel.push([pred, o.id, { s: 0, by: a.level, cert: cert ?? 'possibly' }]);
+            if (a.or?.length) stats.findspot.eitherOr++;
+          } else stats.findspot.noEdge++;
         } else if (a.why === 'too-wide') {
           stats.findspot.tooWide++;
           this.bump(this.wideSpots, a.tried);
+        } else if (a.why === 'outside') {
+          stats.findspot.outside++;
+          this.bump(this.outsideSpots, a.tried);
         } else {
           hasSpot = true;
           if (a.why === 'ambiguous') { stats.findspot.ambiguous++; this.bump(this.ambiguousSpots, a.tried); }
+          else if (a.why === 'unsure') { stats.findspot.unsure++; this.bump(this.unsureSpots, a.tried); }
+          else if (a.why === 'several') { stats.findspot.several++; this.bump(this.severalSpots, a.tried); }
           else { stats.findspot.none++; this.bump(this.unlinkedSpots, a.tried); }
         }
       }
@@ -392,7 +523,7 @@ export class ObjectRun {
     // Facts, each with the source.
     const facts: Fact[] = [];
     const fact = (k: string, v: string | undefined, max = 1200) => {
-      const t = tidy((v ?? '').replace(/<[^>]+>/g, ' ').replace(/\s*\n\s*/g, ' '));
+      const t = plain(v);
       if (t) facts.push({ k, v: clip(t, max), s: 0 });
     };
     fact('object name', o.name);
@@ -408,6 +539,8 @@ export class ObjectRun {
     fact('accession number', o.accession);
     fact('credit line', o.creditLine);
     fact('provenance', o.provenance, 2000);
+    // The place in the words of the source, whole: the link above may be wider than these words, or left out.
+    if (o.spot) fact('place', spotText(o.spot), 600);
     for (const f of o.moreFacts ?? []) if (tidy(String(f.v))) facts.push({ ...f, s: 0 });
 
     // Pictures.
@@ -450,7 +583,9 @@ export class ObjectRun {
     const imp: 1 | 2 | 3 = o.highlight ? 1 : img.length && hasSpot ? 2 : 3;
     stats.imp[imp] = (stats.imp[imp] ?? 0) + 1;
     stats.kinds[kind] = (stats.kinds[kind] ?? 0) + 1;
-    const spot = o.spot ? { ...o.spot, text: spotText(o.spot) } : undefined;
+    // The words of the source are kept; the fields that only steer the resolver are not.
+    const { regionIs: _r, at: _a, eitherOr: _e, ...said } = o.spot ?? {};
+    const spot = o.spot ? { ...said, text: spotText(o.spot) } : undefined;
     const x = { ...(o.x ?? {}), ...(spot && spot.text ? { findspot: spot } : {}) };
     this.objects.push({
       id, kind, label, ...(descFor(o, kindLabel) ? { desc: descFor(o, kindLabel) } : {}),
@@ -482,6 +617,8 @@ export class ObjectRun {
       ...stats,
       unlinkedFindspots: top(this.unlinkedSpots), ambiguousFindspots: top(this.ambiguousSpots),
       tooWideFindspots: top(this.wideSpots), linkedFindspots: top(this.linkedSpots),
+      unsureFindspots: top(this.unsureSpots), outsideFindspots: top(this.outsideSpots), severalFindspots: top(this.severalSpots),
+      refusedDates: top(this.refusedDates), periodAgainstDate: top(this.periodConflicts),
       unlinkedReigns: top(this.unlinkedReigns), wikidataDuplicates: this.duplicates,
       flagSamples: this.flagSamples,
     }, null, 1));

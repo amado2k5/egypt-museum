@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CHAPTERS, chapterForDynasty, chapterForYear, chaptersInText, dateFromWikidata, dynastiesInText, endCannotBe }
+import { CHAPTERS, chapterForDynasty, chapterForYear, chapterNear, chaptersInText, dateFromWikidata, dynastiesInText, endCannotBe, periodChapters }
   from '../tools/ingest/lib/chronology.ts';
 
 test('there are thirty chapters, numbered in order, twenty after Cleopatra', () => {
@@ -71,4 +71,23 @@ test('an end that cannot belong to its start is found, and a real long span is n
   assert.equal(endCannotBe('person', 'person', { y: -100, p: 'century' }, y(36)), false);
   assert.equal(endCannotBe('person', 'person', { y: -100, p: 'century' }, { y: 100, p: 'century' }), false);
   assert.equal(endCannotBe('person', 'person', { y: -1300, p: 'millennium' }, y(1213)), true);
+});
+
+test('a period word of a museum object that spans two chapters gives both, and "Greco-Roman" is not "Roman"', () => {
+  assert.deepEqual(periodChapters('Greco-Roman Period'), ['period/ptolemaic', 'period/roman']);
+  assert.deepEqual(periodChapters('Graeco-Roman'), ['period/ptolemaic', 'period/roman']);
+  assert.deepEqual(periodChapters('Late Period–Greco-Roman'), ['period/late-period', 'period/ptolemaic', 'period/roman']);
+  assert.deepEqual(periodChapters('Roman Period'), ['period/roman']);
+  assert.deepEqual(periodChapters('Mamluk'), ['period/bahri-mamluk', 'period/burji-mamluk']);
+  assert.deepEqual(periodChapters('New Kingdom'), ['period/new-kingdom']);
+  assert.deepEqual(periodChapters(undefined), []);
+});
+
+test('a chapter is near a span of years when it comes within sixty years of it', () => {
+  // An object of 305–246 BCE is of the Ptolemies, and not of Rome.
+  assert.ok(chapterNear('period/ptolemaic', -305, -246));
+  assert.ok(!chapterNear('period/roman', -305, -246));
+  assert.ok(chapterNear('period/roman', -50, 20));
+  assert.ok(!chapterNear('period/new-kingdom', 1880, 1900));
+  assert.ok(!chapterNear('period/none-such', 1, 2));
 });
