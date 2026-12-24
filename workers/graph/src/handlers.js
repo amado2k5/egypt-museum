@@ -92,10 +92,12 @@ export const ENDPOINTS = Object.freeze({
       for (const r of found) if (!r.record) throw new P.NotFound(`There is no record "${r.id}" in the graph.`);
       const cards = Object.fromEntries(found.map((r) => [r.id, tidy(r.record)]));
       // First along the edges that tie two records together. Only when there is no such path does the search
-      // also go through chapters and reaches, and the answer says which kind of path it found.
+      // also go through chapters, reaches and the museums that keep objects, and the answer says which kind of
+      // path it found. When the question itself names a museum, the edge to the museum is one of the first kind.
       const params = { from: query.from, to: query.to, limit: PATH_FETCH };
+      const aboutHolder = cards[query.from].cls === 'holder' || cards[query.to].cls === 'holder';
       let via = 'direct';
-      let rows = await ctx.db.run(S.PATH_DIRECT, params);
+      let rows = await ctx.db.run(aboutHolder ? S.PATH_HOLDER : S.PATH_DIRECT, params);
       if (!rows.length) {
         via = 'shared';
         rows = await ctx.db.run(S.PATH_ANY, params);

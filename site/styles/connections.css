@@ -1,0 +1,76 @@
+/* The Connections explorer (/connections/). Served alone, to that page only. Design: docs/engineering/16-connections.md. */
+.cx-form { display: grid; gap: var(--s-4); max-width: 46rem; margin: var(--s-5) 0; padding: var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); border-top: .2rem solid var(--line-strong); }
+.cx-form[hidden] { display: none; }
+.cx-pick { position: relative; }
+.cx-pick label { display: block; margin-bottom: var(--s-2); font: 600 var(--t--1)/1.3 var(--sans); }
+.cx-pick .opt { font-weight: 400; color: var(--text-muted); }
+.cx-pick input[type=search] { width: 100%; min-height: 3rem; padding: 0 var(--s-3); background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); border-radius: 2px; font-size: var(--t-0); }
+.cx-pick input::placeholder { color: var(--text-muted); opacity: 1; }
+.cx-form button { justify-self: start; min-height: 3rem; padding: 0 var(--s-5); background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); border-radius: 2px; font: 600 var(--t-0)/1 var(--sans); }
+.cx-form button:hover { background: var(--bg-sunken); color: var(--link-hover); }
+.cx-options { position: absolute; z-index: 5; inset-inline: 0; top: 100%; max-height: 22rem; overflow: auto; list-style: none; margin: 0; padding: 0; background: var(--bg); border: 1px solid var(--line-strong); border-top: 0; }
+.cx-options[hidden] { display: none; }
+.cx-options li { padding: var(--s-2) var(--s-3); min-height: 2.75rem; cursor: pointer; border-top: 1px solid var(--line); }
+.cx-options li[aria-selected=true], .cx-options li:hover { background: var(--bg-raised); outline: 2px solid var(--focus); outline-offset: -2px; }
+.cx-options .l { display: block; }
+.cx-options .meta, .cx-items .meta, .cx-chain .meta, .cx-head .meta { font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.cx-status:empty { display: none; }
+.cx-status, .cx-note { max-width: 46rem; padding: var(--s-3) var(--s-4); border-inline-start: .25rem solid var(--line-strong); background: var(--bg-raised); font: 400 var(--t--1)/1.5 var(--sans); }
+.cx-graph { margin-top: var(--s-5); font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); }
+#cx:empty { display: none; }
+#cx { margin: var(--s-6) 0; }
+.cx-head h2 { font-size: var(--t-4); margin-bottom: var(--s-2); }
+.cx-head p { margin: var(--s-2) 0; }
+
+/* The drawing: the record in the middle and some of its neighbours around it. The lists say the same in words. */
+.cx-map { margin: var(--s-5) 0; border: 1px solid var(--line); background: var(--bg-sunken); }
+.cx-map svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+.cx-map text { font: 500 16px var(--sans); fill: var(--text); paint-order: stroke; stroke: var(--bg-sunken); stroke-width: 5px; stroke-linejoin: round; }
+.cx-map a { text-decoration: none; }
+.cx-map a text { fill: var(--link); }
+.cx-map a:hover text { fill: var(--link-hover); text-decoration: underline; }
+.cx-map line { stroke: var(--line-strong); stroke-width: 1.5; }
+.cx-map circle { fill: var(--line-strong); stroke: var(--bg-sunken); stroke-width: 2; }
+.cx-map .g0 { stroke: var(--heading); } .cx-map circle.g0 { fill: var(--heading); stroke: var(--bg-sunken); }
+.cx-map .g1 { stroke: var(--accent-lapis); } .cx-map circle.g1 { fill: var(--accent-lapis); stroke: var(--bg-sunken); }
+.cx-map .g2 { stroke: var(--accent-carnelian); } .cx-map circle.g2 { fill: var(--accent-carnelian); stroke: var(--bg-sunken); }
+.cx-map .g3 { stroke: var(--ok); } .cx-map circle.g3 { fill: var(--ok); stroke: var(--bg-sunken); }
+.cx-map .g4 { stroke: var(--text-muted); } .cx-map circle.g4 { fill: var(--text-muted); stroke: var(--bg-sunken); }
+.cx-map .g5 { stroke: var(--focus); } .cx-map circle.g5 { fill: var(--focus); stroke: var(--bg-sunken); }
+.cx-middle circle { fill: var(--heading); stroke: var(--text); stroke-width: 2; }
+.cx-middle text { font: 700 18px var(--sans); fill: var(--heading); }
+
+.cx-groups, .cx-lines, .cx-prov { margin-top: var(--s-6); }
+.cx-groups > section, .cx-lines > section { margin-top: var(--s-4); }
+.cx-groups h4, .cx-lines h4 { font: 600 var(--t-0)/1.3 var(--sans); margin-bottom: var(--s-1); }
+.cx-items { list-style: none; margin: 0; padding: 0; }
+.cx-items li, .cx-chain li { padding: var(--s-2) 0; border-top: 1px solid var(--line); }
+.cx-items .rel { font: 600 var(--t--1)/1.4 var(--sans); }
+.cx-page { margin-inline-start: var(--s-2); font: 400 var(--t--1)/1 var(--sans); white-space: nowrap; }
+.cx-page::before { content: "→ "; }
+.cx-more { max-width: 46rem; font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); }
+.cx-steps { list-style: none; margin: 0; padding: 0; }
+.cx-steps > li { display: grid; grid-template-columns: 6rem 1fr; gap: var(--s-3); }
+.cx-steps .depth { padding-top: var(--s-2); font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+
+/* A way between two records: a record, the words of the link, the next record. */
+.cx-way > section { margin-top: var(--s-5); max-width: 46rem; }
+.cx-chain { list-style: none; margin: 0; padding: 0; }
+.cx-chain li:first-child { border-top: 0; }
+.cx-chain .cx-step { margin-inline-start: var(--s-4); padding: var(--s-2) var(--s-4); border-top: 0; border-inline-start: .2rem solid var(--heading); font: 600 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.cx-chain .cx-step::after { content: " ↓"; }
+.cx-chain li:not(.cx-step) { border-top: 0; font-size: var(--t-1); }
+.cx-all { margin-top: var(--s-5); }
+.cx-try { list-style: none; margin: 0 0 var(--s-5); padding: 0; columns: 16rem auto; column-gap: var(--s-6); }
+.cx-try li { padding: .45rem 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+
+@media (min-width: 62em) {
+  .cx-form { grid-template-columns: 1fr 1fr; }
+  .cx-form button { grid-column: 1 / -1; }
+  .cx-groups { columns: 2; column-gap: var(--s-7); }
+  .cx-groups > h3 { column-span: all; }
+  .cx-groups > section { break-inside: avoid; }
+}
+/* On a narrow screen the names around the drawing cannot be read; the lists carry everything. */
+@media (max-width: 40em) { .cx-map { display: none; } .cx-steps > li { grid-template-columns: 1fr; gap: 0; } }
+@media print { .cx-form, .cx-map, .cx-status { display: none; } }

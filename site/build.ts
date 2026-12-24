@@ -22,6 +22,7 @@ import { emitAtlas } from './lib/atlas.ts';
 import { atlasPage } from './templates/atlas.ts';
 import { signsIndex } from './templates/signs.ts';
 import { storyPages } from './templates/story.ts';
+import { connectionsPage } from './templates/connections.ts';
 
 const args = process.argv.slice(2);
 const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -118,6 +119,7 @@ if (!only) {
   lap('halls and home');
   bump('page:story', storyPages(store, out));
   lap('stories');
+  bump('page:connections', connectionsPage(store, out));
   bump('page:about', aboutPages(store, out));
   notFoundPage(store, out);
   lap('about pages');
