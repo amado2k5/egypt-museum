@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.83","hash":"46d71364e7cd9a02","status":"verified","terms":["13,000"],"hint":["at least 13000"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n82"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.83","hash":"9aea1086e999c9d8","status":"verified","terms":["Brunton","Caton","Thompson"],"missing":["Guy","1922","1925","Gertrude"],"hint":["Miss Caton-Thompson continued to excavate"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n82"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.83","hash":"d22c441e0192c54a","status":"verified","hint":["beadwork on leather belts"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n82"},
+{"s":"source/ucl-badari","loc":"","hash":"7ed723930f83264d","status":"unverifiable-by-index"},
+{"s":"source/ucl-badari-excavations","loc":"","hash":"9aea1086e999c9d8","status":"unverifiable-by-index"},
+{"s":"source/ucl-badarian-culture","loc":"","hash":"184dcc1e291002f1","status":"unverifiable-by-index"},
+{"s":"source/ucl-badarian-culture","loc":"","hash":"cb4dce53ee178dd3","status":"unverifiable-by-index"},
+{"s":"source/ucl-badarian-food","loc":"","hash":"10be4987bed93c8a","status":"unverifiable-by-index"},
+{"s":"source/ucl-badarian-food","loc":"","hash":"81a9ff958b3127b0","status":"unverifiable-by-index"},
+{"s":"source/ucl-badarian-food","loc":"","hash":"93433daab40e176e","status":"unverifiable-by-index"},
+{"s":"source/ucl-badarian-food","loc":"","hash":"a60afcb7f58a8632","status":"unverifiable-by-index"}
+]}

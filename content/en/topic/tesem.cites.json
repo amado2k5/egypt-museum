@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/british-museum-a-guide-to-the-egyptian-collections-in-the-british","loc":"","hash":"1ee556d7622aa29d","status":"verified","hint":["attack panthers and lions"],"leaf":"https://www.gutenberg.org/ebooks/76000"},
+{"s":"source/british-museum-a-guide-to-the-egyptian-collections-in-the-british","loc":"","hash":"7ffa42b640870341","status":"verified","missing":["Arabs"],"hint":["used in Mesopotamia and Persia"],"leaf":"https://www.gutenberg.org/ebooks/76000"},
+{"s":"source/british-museum-a-guide-to-the-egyptian-collections-in-the-british","loc":"","hash":"9984e19eda789aae","status":"verified","terms":["Book","Dead"],"hint":["flash of light in the Book of the Dead"],"leaf":"https://www.gutenberg.org/ebooks/76000"},
+{"s":"source/british-museum-a-guide-to-the-egyptian-collections-in-the-british","loc":"","hash":"d424f383542558a1","status":"verified","hint":["prick ears and a long curling tail"],"leaf":"https://www.gutenberg.org/ebooks/76000"},
+{"s":"source/rawlinson-ancient-egypt-1890","loc":"p.124","hash":"52fafef2dd4ad863","status":"verified","terms":["Antelope","Blacky"],"hint":["Antelope","Blacky"],"offset":0,"leaf":"https://archive.org/details/ancientegypt00baikuoft/page/n123"},
+{"s":"source/ucl-dogs","loc":"","hash":"1ee556d7622aa29d","status":"unverifiable-by-index"},
+{"s":"source/ucl-dogs","loc":"","hash":"4124e9944b249cb3","status":"unverifiable-by-index"},
+{"s":"source/ucl-dogs","loc":"","hash":"cbc5ed35fbd91bac","status":"unverifiable-by-index"},
+{"s":"source/ucl-dogs","loc":"","hash":"d424f383542558a1","status":"unverifiable-by-index"},
+{"s":"source/ucl-dogs","loc":"","hash":"e735625828afa843","status":"unverifiable-by-index"}
+]}

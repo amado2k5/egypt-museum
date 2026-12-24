@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.65","hash":"39f81b6e4bc629b2","status":"verified","hint":["a quarter of a day longer"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n64"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.65","hash":"e1947ad2cc184032","status":"verified","terms":["Sirius"],"missing":["Sopdet"],"hint":["reappearance of Sirius"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n64"},
+{"s":"source/kenrick-ancient-egypt-under-the-pharaohs-1885","loc":"p.301","hash":"bb91fa1a330cd258","status":"verified","terms":["1322"],"hint":["1322"],"offset":0,"leaf":"https://archive.org/details/ancientegyptunde00kenr/page/n300"},
+{"s":"source/lockyer-the-dawn-of-astronomy-1894","loc":"p.292","hash":"365ab7d3e14d28cc","status":"verified","terms":["139"],"missing":["Roman"],"hint":["completed in 139"],"offset":0,"leaf":"https://archive.org/details/dawnofastronomys00lockuoft/page/n291"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.54","hash":"1bff0651b74e6120","status":"verified","terms":["Astronomers"],"hint":["double date"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n53"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.54","hash":"39f81b6e4bc629b2","status":"verified","hint":["double date"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n53"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.54","hash":"bb4799eae133e2c3","status":"verified","terms":["1,460","Sothic"],"hint":["after a revolution of 1,460"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n53"}
+]}

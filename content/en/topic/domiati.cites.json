@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.149","hash":"c4948d01dfcf4aad","status":"verified","missing":["1870"],"hint":["cheese"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n148"},
+{"s":"source/fao-food-composition-near-east-domiati","loc":"","hash":"ced2832b8fea63e1","status":"unverifiable-by-index"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.539","hash":"5583d66dc9d3b5a4","status":"verified","missing":["Maqrizi","700"],"hint":["الجبن"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n538"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.302","hash":"cb48f077368538fe","status":"verified","missing":["1830"],"hint":["cheese"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n301"},
+{"s":"source/wikidata","loc":"Q5290273","hash":"883cf5783f053979","status":"unverifiable-by-index"}
+]}
