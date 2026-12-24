@@ -153,12 +153,12 @@ ${sourcesList(store, notes)}</article>`;
     const jump: [string, string, number?][] = [...(story ? [['h-account', t('rec.account')] as [string, string]] : []), ...(govs.length ? [['h-govs', t('reach.govs.short'), govs.length] as [string, string, number]] : []),
       ['h-along', t('reach.along.short')], ...secs.here];
     const along = h`<section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('reach.along')}</h2><p class="tally-note">${t('along.note')}</p><ol class="tally">${through}</ol></section>`;
+    // The thirty chapters stand beside the account, and the account is short: the governorates fill the column below it.
+    const units = govs.length ? h`<section class="group">${countHead(2, t('visit.govs'), govs.length, 'h-govs')}${governorateCards(store, govs)}</section>` : '';
     const body = h`<article class="rec rec-reach">${crumbs([['/places/', 'Places']])}
 <header class="open${pic ? (pic.tall ? ' open-tall' : ' open-wide') : ''}"><div class="open-words"><p class="kicker">Reach ${r.order} of ${reaches.length} of the River</p><h1>${r.label}</h1><p class="lede">${r.note}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
 <nav class="open-jump" aria-label="${t('chapter.jump')}"><ul>${jump.map(([id, label, n]) => h`<li><a href="#${id}">${label}</a>${n === undefined ? '' : h` <span class="count">${num(n)}</span>`}</li>`)}</ul></nav></header>
-${story ? h`<div class="rec-cols"><div class="rec-story">${story}</div><div class="rec-side">${along}</div></div>` : ''}
-${govs.length ? h`<section class="group">${countHead(2, t('visit.govs'), govs.length, 'h-govs')}${governorateCards(store, govs)}</section>` : ''}
-${story ? '' : along}
+${story ? h`<div class="rec-cols"><div class="rec-story">${story}</div><div class="rec-side">${along}</div><div class="rec-main">${units}</div></div>` : h`${units}${along}`}
 ${secs.html}
 <nav class="compass" aria-label="Four directions"><ul>${up ? h`<li class="go-u"><a data-go="u" href="/${up.id}/"><span class="dir">Upstream</span> <span class="to">${up.label}</span></a></li>` : ''}${
       down ? h`<li class="go-d"><a data-go="d" href="/${down.id}/"><span class="dir">Downstream</span> <span class="to">${down.label}</span></a></li>` : ''}</ul></nav>

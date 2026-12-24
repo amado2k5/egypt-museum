@@ -205,6 +205,11 @@ node tools/check/run.ts cites safety encoding hygiene                        all
 node site/build.ts --sample 60                                               the story file parses; the two pages are made
 ```
 
+Two files outside `content/` need a line for a new story, and `tests/guides.test.ts` fails without the first:
+
+- `schema/search-guides.json`: a guide that names the story, with its words in English **and in Arabic** (11-search.md, section 9).
+- `site/config/exhibits.json`: when the story is about one record, its card stands at the head of the page of that record (D325).
+
 Then open `/story/<slug>/` and `/story/<slug>/show/` from the built folder and read both once, on a phone-wide
 and on a wide window.
 
