@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.271","hash":"30226f5f39887dc7","status":"verified","hint":["شنك ومدافع كثيرة","وانتظر الجواب"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/budge-the-rosetta-stone","loc":"","hash":"0b6d0bc1b1ecc362","status":"verified","terms":["Portsmouth","1802"],"missing":["Égyptienne"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
+{"s":"source/budge-the-rosetta-stone","loc":"","hash":"647b2a2e2c789071","status":"verified","missing":["Ottomans"],"hint":["private property"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
+{"s":"source/budge-the-rosetta-stone","loc":"","hash":"d25ab1dfe38a7e25","status":"verified","hint":["double matting"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
+{"s":"source/budge-the-rosetta-stone","loc":"","hash":"d862b0b6caf98110","status":"verified","terms":["French","1801","Rosetta","Stone"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
+{"s":"source/nam-egyptian-campaign","loc":"","hash":"9cc0b026a10d4895","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q5035987","hash":"d862b0b6caf98110","status":"unverifiable-by-index"}
+]}
