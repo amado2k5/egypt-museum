@@ -137,6 +137,11 @@ npm run build && node tools/check/run.ts links html                            e
 
 Then read the built page (`dist/period/<slug>/index.html`) once as a visitor would.
 
+When several writers work at one time, a full build for each is too much for the machine. Then the writer runs
+`node tools/dev/prose-links.mjs content/en/period/<slug>.md` in place of the third line: it checks every link
+of the file against the records in `data/` and names a record that is linked twice. The full build and the
+checks `links` and `html` are then run once, when the chapters are merged.
+
 ## 8. The report of a writer
 
 For each chapter: the number of words, the number of markers and their statuses (from the checker's output,
