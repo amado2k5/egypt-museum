@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2337","hash":"937d46c7dcc383be","status":"verified","hint":["ثيابه","فروجا","ورغيفا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2336"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2337","hash":"d3ad7d7a142e015a","status":"verified","hint":["المارستان","جندى","مملوك"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2336"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.84","hash":"bb2188a176569a58","status":"verified","terms":["Turkish"],"hint":["Tulun","Turkish","Mamun"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n83"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.85","hash":"ccc5c4f0a73b5c49","status":"verified","terms":["Ahmad","Tulun","868"],"hint":["868","Fustat","Ahmad"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n84"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.85","hash":"f2515600ffc86a7b","status":"verified","missing":["100"],"hint":["guard","slaves","10,000"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n84"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.85","hash":"f3c45806b63c14b5","status":"verified","terms":["10,000"],"hint":["10,000","friend"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n84"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.87","hash":"f6f322b2e9235c74","status":"verified","terms":["870"],"missing":["Qata"],"hint":["Katai","870","mile"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n86"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.89","hash":"ca76e8d9d99a223b","status":"verified","missing":["Christian","100,000"],"hint":["architect","Copt","mosque"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n88"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.91","hash":"c611d38c93fcd55f","status":"verified","terms":["879","Barqa"],"missing":["Euphrates","Libya"],"hint":["Barka","coins"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n90"}
+]}

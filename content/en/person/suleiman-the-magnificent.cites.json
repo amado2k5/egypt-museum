@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/a-history-of-ottoman-architecture-j-freely-wit-2011-bbs","loc":"p.29","hash":"8635c8ee34b50319","status":"verified","terms":["Turks","Kanuni"],"hint":["Kanuni","Law","Maker"],"offset":0,"leaf":"https://archive.org/details/A_History_of_Ottoman_Architecture_J._Freely_WIT_2011_BBS/page/n28"},
+{"s":"source/a-history-of-ottoman-architecture-j-freely-wit-2011-bbs","loc":"p.29","hash":"bec5560ccd002478","status":"verified","terms":["Suleiman","Magnificent","Ottoman","Empire","1520","Selim"],"missing":["1566"],"hint":["1520","Selim","Magnificent"],"offset":0,"leaf":"https://archive.org/details/A_History_of_Ottoman_Architecture_J._Freely_WIT_2011_BBS/page/n28"},
+{"s":"source/dawlat-uthmaniyya-salabi","loc":"v.1 p.200","hash":"5439c822da238c4b","status":"verified","missing":["1524","Cairo","Ahmed","Pasha","Suleiman"],"hint":["مصر","الخائن","١٥٢٤م"],"offset":0,"leaf":"https://archive.org/details/0879p.d.f810/page/n199"},
+{"s":"source/dawlat-uthmaniyya-salabi","loc":"v.1 p.200","hash":"bd69fd8316678fe6","status":"verified","missing":["Turks"],"hint":["الخائن","مصر"],"offset":0,"leaf":"https://archive.org/details/0879p.d.f810/page/n199"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.383","hash":"a8cce24bde3fe6fb","status":"verified","terms":["Suleiman","Cairo"],"missing":["Abbasid","Istanbul"],"hint":["caliph","Cairo","Suleyman"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n382"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.244","hash":"f613911adafc38fb","status":"verified","terms":["Suleyman","Pasha","Citadel","Istanbul"],"hint":["Pasha","Citadel","Istanbul"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n243"}
+]}

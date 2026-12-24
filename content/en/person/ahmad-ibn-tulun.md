@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Ahmad ibn Tulun came to Egypt in 868 as another man's deputy and made himself its independent ruler.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.85 "868|Fustat|Ahmad"} His father was a Turkish slave who had been sent as a gift to the caliph al-Ma'mun.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.84 "Tulun|Turkish|Mamun"} He arrived at the age of thirty-three with 10,000 dinars borrowed from a friend.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.85 "10,000|friend"} The treasurer offered him a present of the same sum; he sent it back and asked for the man's guard of 100 slaves instead.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.85 "guard|slaves|10,000"}
+
+In 870 he began a new royal quarter, [al-Qata'i](/place/al-qatai/), a square mile in size.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.87 "Katai|870|mile"} Only [his great mosque](/monument/masjid-ibn-tulun/) remains, the work of a Christian architect, for which he paid 100,000 dinars.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.89 "architect|Copt|mosque"} He also founded a hospital, where no soldier might be treated.{cite:khitat-maqrizi v.1 p.2337 "المارستان|جندى|مملوك"} The patient gave up his clothes and money at the door, and went home when he could eat a chicken and a loaf.{cite:khitat-maqrizi v.1 p.2337 "ثيابه|فروجا|ورغيفا"} By 879 his power reached from the Euphrates to Barqa in Libya, and his name stood on the coins.{cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.91 "Barka|coins"}

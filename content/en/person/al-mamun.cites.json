@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the","loc":"","hash":"cd086439167fb3d9","status":"verified","terms":["Mamun","Hole"],"missing":["1920"],"hint":["Hole","Pyramid"],"leaf":"https://www.gutenberg.org/ebooks/75684"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1974","hash":"36f5b14cb0027703","status":"verified","missing":["Abbasid","832"],"hint":["المأمون","مصر","سبع"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1973"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1974","hash":"93113fb0bfe4d1d6","status":"verified","missing":["Copts","Arabs","Delta"],"hint":["القبط","العرب","العمال"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1973"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1974","hash":"cb741d204bfe2e80","status":"verified","missing":["Fustat","Sakha","Helwan"],"hint":["سخا","حلوان","وأربعين"],"offset":1,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1974"},
+{"s":"source/khitat-maqrizi","loc":"v.2 p.286","hash":"fd0a1febdd160215","status":"verified","missing":["Bashmur"],"hint":["القبط","النساء","الرجال"],"offset":0,"leaf":"https://archive.org/details/2_20201209_202012/page/n285"},
+{"s":"source/subh-asha","loc":"v.4 p.325","hash":"34e3d322b8c6effb","status":"verified","hint":["ناووس","حجر","قاعة"],"offset":0,"leaf":"https://archive.org/details/Subhu_Alasha"},
+{"s":"source/subh-asha","loc":"v.4 p.325","hash":"502e3995b8ef085e","status":"verified","missing":["Arabic"],"hint":["المأمون","طاقة","يقدر"],"offset":0,"leaf":"https://archive.org/details/Subhu_Alasha"}
+]}
