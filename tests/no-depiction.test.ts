@@ -85,17 +85,17 @@ test('a statement whose label is another one in the harvest is reported', () => 
   assert.match(labelProblems(MARKS, () => undefined)[0], /\(no label\)/);
 });
 
-test('the schema file: every hand entry names a person record, a label and a reason; every statement has a label', () => {
+test('the schema file: every hand entry names a person or a subject, a label and a reason; every statement has a label', () => {
   for (const r of MARKS.records) {
-    assert.match(r.id, /^person\/[a-z0-9-]+$/);
+    assert.match(r.id, /^(?:person|topic)\/[a-z0-9-]+$/);
     assert.ok(r.label.trim() && r.why.trim(), r.id);
     if (r.wikidata !== undefined) assert.match(r.wikidata, /^Q\d+$/);
   }
   assert.equal(new Set(MARKS.records.map((r) => r.id)).size, MARKS.records.length);
   for (const s of MARKS.wikidata) { assert.match(s.p, /^P\d+$/); assert.match(s.v, /^Q\d+$/); assert.ok(s.label.trim()); }
-  // The flag is in the list of flags, for the class person only.
+  // The flag is in the list of flags, for persons, and for the subjects whose pictures show one.
   const flags = JSON.parse(readFileSync(join(ROOT, 'schema', 'flags.json'), 'utf8')).flags as Record<string, { classes: string[] }>;
-  assert.deepEqual(flags['no-depiction'].classes, ['person']);
+  assert.deepEqual(flags['no-depiction'].classes, ['person', 'topic']);
 });
 
 test('neverShown reads the flag', () => {
@@ -117,7 +117,7 @@ test('the check schema: a hand-listed person exists, has the listed label and Wi
   type Person = { label: string; ext?: Record<string, string>; flags?: string[] };
   const good = new Map<string, Person>([['person/a', { label: 'A', ext: { wikidata: 'Q1' }, flags: ['no-depiction'] }], ['person/b', { label: 'B', flags: ['contested', 'no-depiction'] }]]);
   assert.deepEqual(listedProblems(listed, good), []);
-  assert.deepEqual(listedProblems(listed, new Map([['person/a', good.get('person/a')!]])), ['person/b is in the hand list and is not a person record']);
+  assert.deepEqual(listedProblems(listed, new Map([['person/a', good.get('person/a')!]])), ['person/b is in the hand list and no record has this id']);
   const wrong = new Map<string, Person>([['person/a', { label: 'Another A', ext: { wikidata: 'Q2' } }], ['person/b', good.get('person/b')!]]);
   const got = listedProblems(listed, wrong);
   assert.equal(got.length, 3);

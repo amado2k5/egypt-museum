@@ -50,7 +50,7 @@
   { "find": ["tempel van chefren", "temple de cheffren"], "to": ["monument/valley-temple-of-khafre"], "why": "The temple beside the Sphinx." },
   { "find": ["\\b(sphinx|sphynx|sfinx)\\b"], "not": ["karna", "sabou?a", "saboea", "guizeh", "types of", "androsphinx"], "to": ["monument/the-great-sphinx"], "why": "Without another place in the title, the Sphinx is the one of Giza." },
   { "find": ["greatsphinx"], "to": ["monument/the-great-sphinx"], "why": "The name of the file." },
-  { "find": ["(pyramid|piramide|necopolis).*(giz(a|eh)|geezeh|ghizeh|guizeh|giseh|mena)", "(giz(a|eh)|geezeh|ghizeh|giseh).*(pyramid|piramide|necopolis)", "mena-house et pyramides", "pyramiden von giseh"], "to": ["monument/giza-pyramid-complex"], "why": "The spellings of Giza." },
+  { "find": ["(pyramid|piramide|necopolis).*(giz(a|eh)|geezeh|ghizeh|guizeh|giseh|mena)", "(giz(a|eh)|geezeh|ghizeh|giseh).*(pyramid|piramide|necopolis)", "mena-house et pyramides", "pyramiden von giseh"], "to": ["monument/giza-necropolis"], "why": "The spellings of Giza." },
   { "find": ["memphite necropolis"], "to": ["place/memphite-necropolis"], "why": "The plate shows the tombs themselves." },
   { "find": ["bas-relief.*trouve a sakkara", "bas-reli.*afkomstig uit saqqara"], "to": ["place/saqqara"], "as": "about", "why": "The relief was found at Saqqara, as the title says." },
   { "find": ["sakkara", "saqqara"], "not": ["trouve a", "afkomstig uit"], "to": ["place/saqqara"], "why": "The spellings of Saqqara." },

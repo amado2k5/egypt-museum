@@ -45,6 +45,7 @@
   "search.many": "{0} results for “{1}”",
   "search.none": "Nothing found for “{0}”",
   "search.noneHelp": "Try another spelling or fewer letters, or type the name in Arabic. The lists from A to Z below hold every record of the museum.",
+  "search.inProvince": "No record is named “{0}”. These are the results for “{1}” in {2}.",
   "search.untitled": "No record is named “{0}”. These are the results for “{1}”, without the first word.",
   "search.short": "Type two letters or more.",
   "search.failed": "The search index did not load. The lists from A to Z below hold every record of the museum.",

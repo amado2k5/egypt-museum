@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/bunsen-egypts-place-in-universal-history-1854","loc":"v.1 p.125","hash":"cd7c899d576b0987","status":"verified","terms":["Champollion","1824"],"hint":["illegible fragments","discovered by Champollion"],"offset":0,"leaf":"https://archive.org/details/egyptsplaceinuni01buns/page/n124"},
+{"s":"source/bunsen-egypts-place-in-universal-history-1854","loc":"v.1 p.126","hash":"b526ce457b2210f5","status":"verified","terms":["250"],"hint":["at least 250"],"offset":0,"leaf":"https://archive.org/details/egyptsplaceinuni01buns/page/n125"},
+{"s":"source/museo-egizio-egyptologists-corner","loc":"","hash":"44d1ff8601769497","status":"unverifiable-by-index"},
+{"s":"source/museo-egizio-egyptologists-corner","loc":"","hash":"7e1425705b44ee51","status":"unverifiable-by-index"},
+{"s":"source/museo-egizio-egyptologists-corner","loc":"","hash":"97776b8836e4cf90","status":"unverifiable-by-index"},
+{"s":"source/osburn-monumental-history-of-egypt-1854","loc":"v.1 p.273","hash":"8d83450aacc9e35d","status":"verified","terms":["Seyffarth"],"hint":["Seyffarth"],"offset":0,"leaf":"https://archive.org/details/monumentalhistor01osbu/page/n272"},
+{"s":"source/osburn-monumental-history-of-egypt-1854","loc":"v.1 p.273","hash":"ba4cbeee4f071a71","status":"verified","missing":["1854"],"hint":["altogether in the dark"],"offset":0,"leaf":"https://archive.org/details/monumentalhistor01osbu/page/n272"}
+]}

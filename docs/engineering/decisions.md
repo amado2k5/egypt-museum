@@ -731,6 +731,17 @@ architecture and the Dom people have a tie that a reader could argue for, and th
 Colin Grazier, who died taking the code books out of the submarine U-559 off Port Said on 30 October 1942: they come
 back when the museum has a record of that event.
 
+Added on 24 December 2026, after a reader found bankers of Jakarta and 74 people without a word on Egypt:
+
+- The records of islam.museum came by a search for the letters "مصر", which also stand in "مصرفي" (banker). Now the word must stand
+  alone, or a record that names Egypt must be one close step away (`tools/ingest/lib/names-egypt.ts`, `out_im` in
+  `schema/belong.json`). 82 records went, and 32 sources that only they cited.
+- Family and teachers carry the tie over only from a person who is of Egypt by birth, death, home, state or office.
+- A person who came from another country, or ruled Egypt from one, gets one line with its source, "In Egypt"
+  (`schema/ties.json`, `tools/ingest/lib/ties.ts`): "He heard hadith in Alexandria from al-Silafi."
+
+Code and tests: `tests/egypt-tie.test.ts`.
+
 ### D168 · The states are a list that a person wrote, and a new one stops the ingest
 
 Wikidata types as a state what a book calls a period, a dynasty, a chapter or a policy; "Roman Egypt" had two records and
@@ -772,7 +783,8 @@ an event. One of the statements of the source is wrong in each case that it find
 "Killed in 650" is a year of the Hijra in many texts of islam.museum. On a page of this museum a reader takes it for a year of the
 common era. The ingest writes "AH" after a year in two cases: a Hijri month stands before it, or it fits the dates of the record
 only as a Hijri year. A count, a page number, a citation and a year that fits both ways stay as they are. The words of
-islam.museum do not change otherwise. About 190 bare years stay, because the record has no date that could decide.
+islam.museum do not change otherwise. A year that the rule cannot decide gets its sign by a row in `texts` of
+`schema/record-fixes.json`, after somebody has read the sentence (46 rows on 24 December 2026).
 Code: `tools/ingest/lib/hijri-text.ts`; `tests/hijri-text.test.ts`.
 
 ### D263 · The owner of a numbered tomb can come from the category of its pictures, or from a book
@@ -800,6 +812,10 @@ rule, and some scholars count her as a ruler.
 The rules of the harvest leave out a person with no article and no office, and a building that is only a point on a map. They are
 for the thousands that nobody chose. `schema/wikidata-more.json` holds subjects that somebody chose, with a reason, so these two
 rules do not touch them. The hard block, the caution list and the question what the subject has to do with Egypt stay.
+
+The fourth field of a row of `schema/wikidata-more.json` is the id that the record gets. An account is often written before its record is
+made, and its file name is that id. The tool stops when another record has the id already. 33 of the 40 subjects of 24 December
+2026 came in this way; `named` in `schema/wikidata-types.json` gives the class where the type of the source does not say it.
 
 ### D267 · The name of a prophet belongs to the prophet
 
@@ -2030,3 +2046,23 @@ one from the list `add`. For the palette it is a photograph of a copy in Toronto
 **D330 · A thing that a person left stands for a person without a portrait.** Shoshenq I has a ring with his name, Senusret II a jewel,
 Tawfiq his tomb, Tuman Bay the gate where he was hanged, al-Shafi'i the cemetery that bears his name. The caption says what the picture
 shows, so nobody takes it for a face. When the chosen picture of `schema/pictures-waiting.json` comes, it goes first.
+
+## Names as people write them (added with Set 32)
+
+**D331 · A short word may differ, when a longer word carries the query.** "Meet Ghamr", "Shebeen El Kom" and "Sers El Lyan" are the
+spellings on road signs and in letters, and all three found nothing: one word of the query had a skeleton of two letters, and the whole
+query was given up. Now a short word is compared too, and a name of short words only is compared as one word. Set aside: a table of
+spellings ("meet" for "mit"), which would grow for ever. Cost: "Menia El Qamh" also shows two women whose names sound like it; they
+stand under the heading "written in a similar way".
+
+**D332 · A governorate after a name says which place is meant.** "Tala, Monufia" keeps the Tala of Monufia. The page says what it did.
+Set aside: the districts, because a list of 350 names with their Arabic forms would be loaded by every visitor.
+
+**D333 · A part takes no chapter from a whole that lasted through many.** Seven hieroglyphic signs and the art of Amarna stood in
+the chapter "Before writing", because the script and the art of Egypt began there. The rule for offices (a holder of "pharaoh" takes no
+chapter from the office) now holds for "part of" too. Cost: these eight records have no chapter.
+
+**D334 · Gods, subjects and groups show a thing of the museum, chosen by hand.** The page of Osiris had an account and no picture, while
+the museum holds hundreds of statuettes of Osiris. The picture linker knew only the classes that a Commons category describes. Now a god,
+a subject and a group can have a picture by hand, and 90 have one, chosen from contact sheets by the AI builder. Set aside: a rule that
+takes the best object by itself (it chose a worn grain figure for Osiris). Cost: a new subject has no picture until someone chooses it.

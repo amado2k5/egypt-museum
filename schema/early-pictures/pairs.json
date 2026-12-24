@@ -4,7 +4,7 @@
  "pairs": [
   {"id": "monument/bab-al-futuh", "then": "media/description-1268758", "now": "media/commons-57755578", "why": "the gate with its two round towers, from outside"},
   {"id": "monument/colossi-of-memnon", "then": "media/description-1267950", "now": "media/commons-41258037", "why": "the two colossi from the front"},
-  {"id": "monument/giza-pyramid-complex", "then": "media/description-1268175", "now": "media/commons-2258048", "why": "the three pyramids from the south"},
+  {"id": "monument/giza-necropolis", "then": "media/description-1268175", "now": "media/commons-2258048", "why": "the three pyramids from the south"},
   {"id": "monument/great-pyramid-of-giza", "then": "media/description-1268179", "now": "media/commons-138278511", "why": "the Great Pyramid from the side of the desert"},
   {"id": "monument/karnak-temple-complex", "then": "media/description-1268042", "now": "media/commons-107811844", "why": "the way from the first court into the hypostyle hall"},
   {"id": "monument/luxor-temple", "then": "media/description-1268026", "now": "media/commons-17436756", "why": "the entrance; one of the two obelisks of the plate now stands in Paris"},

@@ -367,10 +367,61 @@ export function otherYearInDescription(desc: string | undefined, start: DateV | 
   const m = /\((?:born |b\. |c\. )?(\d{3,4})\s*[-–—\/]\s*(?:c\. )?(\d{3,4})\)/.exec(desc ?? '');
   if (!m || !start || !end || COARSE.has(start.p ?? '') || COARSE.has(end.p ?? '')) return undefined;
   const [a, b] = [Number(m[1]), Number(m[2])];
-  if (b - a < 20) return undefined;
+  if (b - a < 20 || !isLife(desc!.slice(0, m.index), a, b, start, end)) return undefined;
   if (b === end.y && a !== start.y) return { at: 'start', year: a };
   if (a === start.y && b !== end.y) return { at: 'end', year: b };
   return undefined;
+}
+
+/** A person who rules, or who holds an office: two years behind such a word are as a rule the years of the office. */
+const RULES = /\b(?:king|queen|emperor|empress|pharaoh|sultan|caliph|shah|emir|amir|khedive|vizier|wazir|w[aā]li|viceroy|governor|satrap|minister|president|chairman|chairperson|head|leader|founder|consort|patriarch|archbishop|bishop|pope|priest|imam|judge|commander|activist)s?\b/i;
+/** The largest distance between two sources for the year of one birth or one death. */
+const NEAR = 15;
+
+/** True when two years in a description are a life, and no reign: both are near the dates of the record, or a person of no office lived so long. */
+function isLife(before: string, from: number, to: number, start: DateV | undefined, end: DateV | undefined): boolean {
+  if (start && end && Math.abs(from - start.y) <= NEAR && Math.abs(to - end.y) <= NEAR) return true;
+  return to - from >= 40 && !RULES.test(before);
+}
+
+const YEARS_OF_LIFE = /\s*\(\s*(?<sign>born|died|b\.|d\.|\*|†)?\s*(?:(?:in|on|c\.?|ca\.?|circa|about|after|before)\s*)*(?:(?:\d{1,2}(?:st|nd|rd|th)?\s+)?[A-Z][a-z]+\.?\s+(?:\d{1,2},\s*)?)?(?<a>\d{3,5})\s*(?<e1>BCE|B\.C\.(?:E\.)?|CE|AD|BC)?(?:\s*(?:[-–—/]+|to)\s*(?:(?:c\.?|ca\.?|circa|about|d\.|died)\s*)*(?:(?:\d{1,2}\s+)?[A-Z][a-z]+\s+)?(?<b>\d{2,5})?\s*(?<e2>BCE|B\.C\.(?:E\.)?|CE|AD|BC)?)?\s*\)/gu;
+
+/** Other ways to write a life: "1868-1919, Egyptian politician", "Palestinian historian, 1944-2004", "Footballer, born 2003", "(b. 1927, d. 2013)", "(6/4/1939-19/11/2015)". */
+const LIFE_FORMS: RegExp[] = [
+  /^(?:c\. ?)?(\d{3,4})\s*[-–—]\s*(?:c\. ?)?(?:[A-Z][a-z]+ )?(\d{3,4})\s*,?\s+(?=\p{L})/u,
+  /,?\s+(\d{3,4})\s*[-–—]\s*(\d{3,4})$/u,
+  /\s*\(b\. (\d{3,4}), d\. (\d{3,4})\)/u,
+  /\s*\((?:\d{1,2}\/){2}(\d{4})\s*[-–—]\s*(?:\d{1,2}\/){2}(\d{4})\)/u,
+  /\s*\([-–—](\d{3,4})\)/u,
+  /,?\s+(?:who was )?born (?:in |on )?(?:\d{1,2} )?(?:[A-Z][a-z]+ )?(\d{4})$/u,
+];
+
+/**
+ * The line of a person without the years of the life, when the record has a date of its own: the page prints that date
+ * with its source, and in 129 lines the source gives another year there than in its statement. "Egyptian actress
+ * (1901–1983)" becomes "Egyptian actress". The years of a reign stay: "Roman emperor (69–79)". Two numbers without an era
+ * behind a person of before our era are always a machine's ("Egyptian pharaoh (1000–0874)") and go.
+ */
+export function withoutLifeYears(desc: string, start: DateV | undefined, end: DateV | undefined): string {
+  if (!start && !end) return desc;
+  let out = desc.replace(YEARS_OF_LIFE, (all: string, ...rest: unknown[]) => {
+    const g = rest.at(-1) as { sign?: string; a: string; b?: string; e1?: string; e2?: string };
+    const at = rest.at(-3) as number;
+    if (g.sign) return '';
+    const bce = /^B/.test(g.e2 ?? g.e1 ?? '');
+    const [a, b] = [Number(g.a) * (bce ? -1 : 1), g.b === undefined ? undefined : Number(g.b) * (bce ? -1 : 1)];
+    if (b === undefined) return /[-–—]\s*\)$/.test(all) && start && Math.abs(a - start.y) <= NEAR ? '' : all;
+    if (!bce && ((end ?? start)!.y < 0 || b < a || b > 2100)) return '';
+    return isLife(desc.slice(0, at), a, b, start, end) ? '' : all;
+  }).replace(/\s{2,}/g, ' ').replace(/\s+([,;.])/g, '$1').trim();
+  for (const form of LIFE_FORMS) {
+    const m = form.exec(out);
+    if (!m) continue;
+    const [a, b] = [Number(m[1]), m[2] === undefined ? undefined : Number(m[2])];
+    const near = b === undefined ? [start, end].some((d) => d && Math.abs(d.y - a) <= NEAR) : isLife(out.slice(0, m.index) + out.slice(m.index + m[0].length), a, b, start, end);
+    if (near) out = (out.slice(0, m.index) + out.slice(m.index + m[0].length)).trim();
+  }
+  return out && out.charAt(0).toUpperCase() + out.slice(1);
 }
 
 export function yearText(y: number): string {

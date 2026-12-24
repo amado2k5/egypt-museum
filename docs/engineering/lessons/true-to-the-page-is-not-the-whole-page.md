@@ -22,3 +22,14 @@ book of the ninth century.
 - Use the same words for every side. Compare how the chapter tells of a killing by one party and by the other.
 - Where a book of 1900 says what "the Arab writers" say, open the Arab writer.
 - After a repair, check the sensitive sentences once more beside their pages, by someone who did not write them.
+
+**Again, on 24 December 2026.** A fresh reader compared 43 new accounts with their pages. Every citation had passed the checker, 11 accounts
+were right, and 5 had to be repaired before the launch. What was missing was nearly always the worst part of the page: the 4,000 dead of
+Alexandria in 1365, the man who died under torture at Qena, the marchers killed in November 1968, the other side's version of a
+shooting. A writer who wants to be calm and short leaves out the hard thing first. So ask of every account of a conflict: does the page
+name dead, and do we? Does it give two versions, and do we?
+
+`tools/cite/hard-facts.py` lists the texts that say nothing of killing or torture while the passage they cite does. It reads
+all texts in two seconds. Its first list had 96 names. Most were harmless; nine were not, and were repaired the same day: Selim's
+killing of the Mamluks, the Persian sack of Alexandria, torture under an Umayyad governor, a bishop tortured at Qasr Ibrim, the prisoners put to death at Mecca in 1183, the
+dead of Port Said in 1956, of the summer of 1919, of June 1882 and of 14 August 2013. Run it after each large set of texts.

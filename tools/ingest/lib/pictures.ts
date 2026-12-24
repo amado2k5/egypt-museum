@@ -14,12 +14,15 @@ import { prophetWords } from './flags.ts';
 import { ROOT } from './paths.ts';
 
 /** The classes whose records get pictures from the linker. */
-export const LINK_CLASSES = ['event', 'monument', 'object', 'person', 'place', 'state', 'work'];
+export const LINK_CLASSES = ['deity', 'event', 'group', 'monument', 'object', 'person', 'place', 'state', 'topic', 'work'];
 /**
- * An object gets a picture here only by hand (`add`), when its museum gave none: the Narmer Palette, the bust of Nefertiti. The picture
- * of a thing may lead the page of the thing and one other page, for example the page of the king that it shows.
+ * The classes that get a picture only by hand (`add`): an object, when its museum gave none (the Narmer Palette, the bust of
+ * Nefertiti); and a god, a subject and a group, for which a category of Commons holds anything at all. They show a thing of the museum
+ * that a person chose: Osiris a statue of the god, the page on faience the blue hippopotamus.
  */
-export const HAND_ONLY = 'object';
+export const HAND_ONLY: readonly string[] = ['deity', 'group', 'object', 'topic'];
+/** The picture of a thing may lead the page of the thing and one other page, for example the page of the king that it shows. */
+export const THING = 'object';
 /** At most this many pictures for one record: the lead picture and eleven more. */
 export const MAX_PICTURES = 12;
 /** The folder of the link files, from the root of the repository. */
@@ -358,8 +361,8 @@ type Found = { t: Target; rows: Row[]; byHand: boolean; most: number; says?: boo
  * remains never lead. The result stands in the order of the ids and does not depend on the order of the input.
  */
 function oneLeadEach(all: Found[], bump: (k: string) => void, left: { id: string; why: string }[]): Found[] {
-  const things = all.filter((f) => f.t.cls === HAND_ONLY);
-  const found = all.filter((f) => f.t.cls !== HAND_ONLY);
+  const things = all.filter((f) => f.t.cls === THING);
+  const found = all.filter((f) => f.t.cls !== THING);
   const order = (f: Found) => [f.byHand ? 0 : 1, f.t.imp ?? 3, f.rows.length, RULES.indexOf(f.rows[0].by)];
   const queue = found.map((f) => ({ f, o: order(f) })).sort((a, b) => {
     for (let i = 0; i < a.o.length; i++) if (a.o[i] !== b.o[i]) return a.o[i] - b.o[i];
@@ -482,8 +485,12 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
   const given = new Map<string, string[]>();
   for (const a of added) given.set(a.id, [...(given.get(a.id) ?? []), a.img]);
   const found: Found[] = [];
-  for (const t of [...targets].sort((a, b) => (a.id < b.id ? -1 : 1))) {
-    if (!LINK_CLASSES.includes(t.cls)) continue;
+  for (const x of [...targets].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    if (!LINK_CLASSES.includes(x.cls)) continue;
+    // A record of a class that gets pictures only by hand counts with what a person gave it, and with nothing else.
+    const handOnly = HAND_ONLY.includes(x.cls);
+    if (handOnly && !given.has(x.id)) continue;
+    const t: Target = handOnly ? { ...x, p18: [], commonscat: undefined } : x;
     // A link that a person looked at and refused is not made again.
     const allowed = (p: Picture): boolean => {
       if (!not.has(`${t.id} ${p.id}`)) return true;
@@ -626,9 +633,9 @@ export function linkProblems(
     if (l.img.length > MAX_PICTURES) bad(`has ${l.img.length} pictures; the limit is ${MAX_PICTURES}`);
     if (new Set(l.img).size !== l.img.length) bad('names a picture twice');
     if (l.by.length !== l.img.length || l.by.some((b) => !RULES.includes(b))) bad('the rules in "by" do not fit the pictures');
-    if (cls === HAND_ONLY && l.by.some((b) => b !== 'hand')) bad('an object gets a picture from the linker only by hand');
-    if (cls !== HAND_ONLY && leads.has(l.img[0])) bad(`the lead picture ${l.img[0]} also leads the page of ${leads.get(l.img[0])}`);
-    if (cls !== HAND_ONLY) leads.set(l.img[0], l.id);
+    if (HAND_ONLY.includes(cls) && l.by.some((b) => b !== 'hand')) bad(`a record of the class ${cls} gets a picture from the linker only by hand`);
+    if (cls !== THING && leads.has(l.img[0])) bad(`the lead picture ${l.img[0]} also leads the page of ${leads.get(l.img[0])}`);
+    if (cls !== THING) leads.set(l.img[0], l.id);
     l.img.forEach((m, i) => { if (l.by[i] === 'hand' && !hand.has(`${l.id} ${m}`)) bad(`${m} is given by hand and does not stand under "add" (${REFUSED_FILE})`); });
     const away = notCat.get(l.id);
     if (away && l.img.some((m, i) => l.by[i] === 'category' && !away.but.includes(m))) bad(`the category "${away.cat}" was refused after a look (${REFUSED_FILE})`);

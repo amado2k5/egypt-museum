@@ -76,7 +76,7 @@ export function listedProblems(listed: Listed[], people: Map<string, Pick<Rec, '
   const out: string[] = [];
   for (const l of listed) {
     const rec = people.get(l.id);
-    if (!rec) { out.push(`${l.id} is in the hand list and is not a person record`); continue; }
+    if (!rec) { out.push(`${l.id} is in the hand list and no record has this id`); continue; }
     if (rec.label !== l.label) out.push(`${l.id}: the hand list says "${l.label}", the record is "${rec.label}"`);
     if (l.wikidata !== undefined && rec.ext?.wikidata !== l.wikidata) out.push(`${l.id}: the hand list says ${l.wikidata}, the record has ${rec.ext?.wikidata ?? 'no Wikidata id'}`);
     if (!rec.flags?.includes('no-depiction')) out.push(`${l.id} is in the hand list and its record does not carry the flag no-depiction; run the ingest tool of the record again`);

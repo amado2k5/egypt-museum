@@ -60,6 +60,8 @@ test('the marks of a wiki, broken letters and a space before a comma do not reac
   assert.equal(rawMarks('Church of the Virgin]]'), 'Church of the Virgin');
   assert.equal(rawMarks('CimetiÃ¨re copte'), 'Cimetière copte');
   assert.equal(rawMarks('Bequest of A &amp; B'), 'Bequest of A & B');
+  // The Walters export doubled its quotation marks.
+  assert.equal(rawMarks('King with ""Blue Crown""'), 'King with "Blue Crown"');
   assert.equal(rawMarks('A Citizen ,a Detective and a Thief'), 'A Citizen, a Detective and a Thief');
   assert.equal(rawMarks('In a Day , In a Month'), 'In a Day, In a Month');
   assert.equal(rawMarks('A text that is clean, and stays so.'), 'A text that is clean, and stays so.');

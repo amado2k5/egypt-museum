@@ -1,11 +1,11 @@
 // The keys of the names index and the lookup of the search page (site/scripts/search-keys.js, site/lib/search.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { indexName, nameGroups, namesOf, shards, COMMON_ABOVE, GROUP_ABOVE, NAME_MAX, SPLIT_ABOVE } from '../site/lib/search.ts';
+import { indexName, nameGroups, namesOf, provincesOf, shards, COMMON_ABOVE, GROUP_ABOVE, NAME_MAX, SPLIT_ABOVE } from '../site/lib/search.ts';
 import { typedForms } from '../tools/check/search.ts';
 import { museumNumber } from '../site/templates/parts.ts';
 import type { R } from '../site/lib/store.ts';
-import { cut, fileOf, idKeys, idUrl, keysOf, lookup, norm, score, scoreLoose, shardOf, skeleton, skeletonsOf, untitled, type Index, type IndexFile } from '../site/scripts/search-keys.js';
+import { cut, fileOf, idKeys, idUrl, keysOf, lookup, norm, score, scoreLoose, shardOf, inProvince, skeleton, skeletonsOf, untitled, type Index, type IndexFile } from '../site/scripts/search-keys.js';
 
 test('the plain form: no accents, no vowel marks, one form of alef, ya and ta marbuta', () => {
   assert.equal(norm('Al-Qāhirah'), 'al qahirah');
@@ -83,8 +83,8 @@ test('the file of a key follows the split prefixes; a file name is plain ASCII',
   assert.match(fileOf('ḫw'), /^[a-z0-9]+$/);
 });
 
-const rec = (id: string, label: string, names: string[] = [], imp = 3, x: Record<string, unknown> = {}): R =>
-  ({ id, cls: id.split('/')[0], kind: 'village', label, names: names.map((t) => ({ t, lang: 'ar', s: 0 })), url: `/${id}/`, imp, x }) as unknown as R;
+const rec = (id: string, label: string, names: string[] = [], imp = 3, x: Record<string, unknown> = {}, kind = 'village'): R =>
+  ({ id, cls: id.split('/')[0], kind, label, names: names.map((t) => ({ t, lang: 'ar', s: 0 })), url: `/${id}/`, imp, x }) as unknown as R;
 
 test('the names of a record: the label, each name once, and the spelling of the list', () => {
   const r = rec('place/kafr-abu-saad', 'Kafr Abu Saad', ['كفر أبو سعد', 'Kafr Abū Sa‘d', 'Kafr Abu Sa\'d'], 3, { arList: 'كفرأبوسعد' });
@@ -110,12 +110,12 @@ function build(records: R[]) {
         if (!recs.includes(e.rec)) recs.push(e.rec);
         n.push(e.name === e.rec.label ? recs.indexOf(e.rec) : [recs.indexOf(e.rec), e.name]);
       }
-      files.set(`/search/${folder}/${fileOf(prefix)}.json`, { v: 1, ...(f.more ? { more: true } : {}), r: recs.map((r) => [r.url, r.label, '', r.imp ?? 3]), n });
+      files.set(`/search/${folder}/${fileOf(prefix)}.json`, { v: 1, ...(f.more ? { more: true } : {}), r: recs.map((r) => [r.url, r.label, String(r.x?.hint ?? ''), r.imp ?? 3]), n });
     }
   };
   put('idx', a);
   put('sk', b);
-  const index: Index = { v: 1, records: records.length, names: 0, split: a.split, common: a.common, sk: b.split, skCommon: b.common };
+  const index: Index = { v: 1, records: records.length, names: 0, split: a.split, common: a.common, sk: b.split, skCommon: b.common, provinces: provincesOf(records) };
   return { index, a, find: (q: string) => lookup(q, index, (url) => files.get(url) ?? null) };
 }
 
@@ -321,4 +321,41 @@ test('a title before a name is dropped when no record has the name with it', asy
   // Nothing under either form: the similar spellings of the whole query, as before.
   const none = await find('King Nobody');
   assert.deepEqual([none.as, none.hits.length], [undefined, 0]);
+});
+
+test('a town is found as Egyptians write it in Latin letters, short words included', async () => {
+  const { find } = build([rec('place/mit-ghamr', 'Mit Ghamr', ['ميت غمر']), rec('place/shibin-el-kom', 'Shibin El Kom', ['شبين الكوم']), rec('place/sers', 'Sirs al Layyānah'), rec('place/ghamra', 'Ghamra'),
+    rec('place/minya-al-qamh', 'Minya al-Qamh'), rec('place/mit-abu-el-kom', 'Mit Abu El Kom')]);
+  for (const [q, url] of [['Meet Ghamr', '/place/mit-ghamr/'], ['Shebeen El Kom', '/place/shibin-el-kom/'], ['Sers El Lyan', '/place/sers/'],
+    ['Menia El Kamh', '/place/minya-al-qamh/'], ['Meet Abo El Kom', '/place/mit-abu-el-kom/']]) {
+    const r = await find(q);
+    assert.deepEqual([...r.hits, ...r.loose].map((h) => h.url), [url], q);
+  }
+  const short = await find('Meet');
+  assert.deepEqual([...short.hits, ...short.loose], []);
+});
+
+test('a village is found with its governorate behind it, in English and in Arabic', async () => {
+  const gov = (slug: string, label: string, names: string[]) => rec(`place/${slug}`, label, names, 1, {}, 'governorate');
+  const { find, index } = build([
+    gov('monufia-governorate', 'Monufia Governorate', ['محافظة المنوفية', 'Menoufia Governorate', 'Debrky - Monuf']),
+    gov('beni-suef-governorate', 'Beni Suef Governorate', ['محافظة بني سويف', 'بني سويف']),
+    gov('qena-governorate', 'Qena Governorate', ['محافظة قنا', 'صعيد مصر']),
+    gov('aswan-governorate', 'Aswan Governorate', []),
+    rec('place/kom-ombo', 'Kom Ombo', [], 3, { hint: 'City · Aswan Governorate' }), rec('object/photo', 'Kom Ombo, near Aswan', [], 3, { hint: 'Photograph' }),
+    rec('place/tala', 'Tala', ['تلا'], 3, { hint: 'City · Markaz Tala, Monufia Governorate' }),
+    rec('place/tala-2', 'Tala', ['تلا'], 3, { hint: 'Village · Markaz Al-Fashn, Beni Suef Governorate' }),
+    rec('place/mit-abu-el-kom', 'Mit Abu El Kom', [], 3, { hint: 'Village · Markaz Tala, Monufia Governorate' }),
+  ]);
+  assert.deepEqual(index.provinces?.map((p) => p.length), [4, 3, 3, 2]);
+  for (const [q, url] of [['Tala, Monufia', '/place/tala/'], ['tala menofeya', '/place/tala/'], ['Tala in Beni Suef Governorate', '/place/tala-2/'], ['تلا المنوفية', '/place/tala/'],
+    ['قرية تلا محافظة بني سويف', '/place/tala-2/'], ['Meet Abo El Kom Monufia', '/place/mit-abu-el-kom/']]) {
+    const r = await find(q);
+    assert.deepEqual([...r.hits, ...r.loose].map((h) => h.url), [url], q);
+    assert.match(r.province ?? '', /Governorate$/, q);
+  }
+  assert.deepEqual((await find('Kom Ombo Aswan')).hits.map((h) => h.url), ['/place/kom-ombo/', '/object/photo/']);
+  assert.equal(inProvince('Monufia', index.provinces), null);
+  assert.equal((await find('Tala')).province, undefined);
+  assert.deepEqual((await find('Tala, Qena')).hits, []);
 });

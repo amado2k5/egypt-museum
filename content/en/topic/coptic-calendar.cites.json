@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.45","hash":"2d6a8e1500a3b445","status":"verified","hint":["ancient Egyptian"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n44"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.158","hash":"09cc59a2defe90e9","status":"verified","terms":["Christians","Era","Martyrs"],"hint":["first year of Diocletian"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n157"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.2 p.112","hash":"09cc59a2defe90e9","status":"verified","terms":["Era","Martyrs"],"missing":["Christians"],"hint":["era of the Martyrs"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu02butl/page/n111"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.339","hash":"6bf498c2ccd24d74","status":"verified","missing":["Tut"],"hint":["thirty days each","intercalary days"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n338"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.339","hash":"d5763652a79f24b6","status":"verified","terms":["Coptic"],"missing":["1830","Muslims"],"hint":["still in general use"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n338"}
+]}

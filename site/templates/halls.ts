@@ -79,7 +79,7 @@ export function governorateList(store: Store): Raw {
 
 /** The words of the search script. They are in the page, so the script holds no text of the interface. */
 function searchStrings(): Record<string, string> {
-  const keys = ['title', 'one', 'many', 'none', 'noneHelp', 'untitled', 'short', 'failed', 'filter', 'all', 'more', 'moreLetters', 'similar', 'similarOnly', 'similarHelp', 'year', 'texts', 'textsHelp', 'textsSome', 'textsOnly'];
+  const keys = ['title', 'one', 'many', 'none', 'noneHelp', 'untitled', 'inProvince', 'short', 'failed', 'filter', 'all', 'more', 'moreLetters', 'similar', 'similarOnly', 'similarHelp', 'year', 'texts', 'textsHelp', 'textsSome', 'textsOnly'];
   return Object.fromEntries(keys.map((k) => [k, t(`search.${k}`)]));
 }
 

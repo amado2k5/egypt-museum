@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.218","hash":"4d4ab36315839e86","status":"verified","terms":["Jerusalem"],"hint":["Josephus","great Library"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n217"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.219","hash":"4d4ab36315839e86","status":"verified","terms":["Jerusalem"],"hint":["seventy-two elders"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n218"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.219","hash":"75277145f4973134","status":"verified","terms":["Greek","Alexandria"],"missing":["Bible"],"hint":["Septuagint was made in Alexandria"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n218"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.219","hash":"7bc434add279efef","status":"verified","terms":["Law"],"hint":["middle of the third century","first translated"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n218"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.349","hash":"27a71953bf2db06e","status":"verified","missing":["Judea"],"hint":["day of mourning"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n348"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.349","hash":"596f72da7934af3f","status":"verified","hint":["may not have been true"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n348"}
+]}

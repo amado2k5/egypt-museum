@@ -85,11 +85,9 @@ These sentences join two sources that no author of ours joined.
 
 ## 5. Left out on purpose
 
-- **For want of a source**: Studio Misr, al-Tahtawi, Latifa al-Zayyat, Yusuf Idris, the national anthem, the music congress of 1932, Salama
-  Higazi, the operettas of Sayyid Darwish, the Reda troupe, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae, the
-  Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the South Saqqara
-  Stone, the Nag Hammadi library, the Blue Qur'an, the stele of Ankh-ef-en-Khonsu, the Wilbour plaque, Mary of Egypt, Yuhanna al-Armani,
-  Nabawiyya Musa, Malak Hifni Nasif.
+- **For want of a source**: the operettas of Sayyid Darwish, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae,
+  the Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the Blue Qur'an (only its date ties the record to Egypt), the
+  stele of Ankh-ef-en-Khonsu, Yuhanna al-Armani. Fourteen others of this line have an account now.
 - **For the reader's sake or a person's**: the circumstances of the deaths of Asmahan and Soad Hosny, the killing of Princess Fathia, the
   faith of Laila Mourad, the rumour on Maimonides, cannibalism in the famine, scornful words of old books.
 - **By a rule of the museum**: pictures that show a prophet (described and linked), organisations on the block list (told as "an armed
@@ -107,6 +105,9 @@ the audio descriptions and captions of the films. The method page says so.
 
 ## 7. Not proved
 
+- **1,104 entities of Wikidata without a name here.** Their name stands only under "mul", one spelling for many languages, and the harvest
+  read English and Arabic. `tools/ingest/wikidata-compact.ts` leaves them without a label, so they have no record. Somebody has to read the
+  list first (living people, names of listed organisations); then `labelsOf` can be used for all.
 - **Lines that a scan lost.** Eight books have no second reading of their scan, so lines may be missing from the index: Blunt, Cromer (both
   volumes), Ibn Battuta, *Cairo Sketches*, Milner, Muir and Murray. A machine can also misread a number: the title page of Lane's book reads
   1925 for 1825 in the new index. Take a number from the picture of the page.
@@ -115,7 +116,8 @@ the audio descriptions and captions of the films. The method page says so.
 - Left out of the library: the census of 1882 (two pictures only), volume 2 of the census of 1917 (no table of villages), and the end of part 8 of the
   Khitat, which the scan does not have.
 - Everything that only a real deploy can prove (`06`, section 11).
-- Safari, Firefox, a real phone, a screen reader, a printer. The checks use Chromium at fourteen sizes, with and without JavaScript.
+- The real Safari, a real phone, a screen reader, a paper printer. The checks use Playwright's builds of Chromium, WebKit (the engine of
+  Safari) and Firefox, at fourteen sizes, with and without JavaScript. Four pages were printed to PDF and looked at.
 - Audio description of films with sound (WCAG 1.2.5) is not there. The accessibility page says so.
 - What visitors search for. The words of the search guides are the builder's guess.
 

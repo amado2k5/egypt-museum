@@ -43,11 +43,11 @@ export const opening = (text: string): string => text.replace(/\s*\bWHS#\d+\b\.?
 
 /**
  * The marks that a source left in a text: "[[Karnak]]" and "{{الحرمين}}" give their words, a mark without its partner goes, "\"" is a
- * quotation mark, and letters of UTF-8 that were read as Latin-1 are put right ("CimetiÃ¨re" is "Cimetière").
+ * quotation mark, two in a row are one (an export that doubled them: ""Blue Crown""), and letters of UTF-8 that were read as Latin-1 are put right ("CimetiÃ¨re" is "Cimetière").
  */
 export function rawMarks(text: string): string {
   return linkWords(text)
-    .replace(/\[\[|\]\]|\{\{|\}\}|'''/g, '').replace(/\\"/g, '"').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ')
+    .replace(/\[\[|\]\]|\{\{|\}\}|'''/g, '').replace(/\\"/g, '"').replace(/""+/g, '"').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ')
     .replace(/[ÂÃ][\u0080-\u00bf]/g, (m) => Buffer.from(m, 'latin1').toString('utf8'))
     .replace(/ {2,}/g, ' ').replace(/ ,(?=\p{L})/gu, ', ').replace(/ ([.,;])/g, '$1').trim();
 }

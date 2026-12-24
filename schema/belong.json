@@ -1,6 +1,8 @@
 {
   "about": "Why a record of the Wikidata tool is in a museum of Egypt (tools/ingest/lib/belong.ts). The harvest holds every event that names the Mediterranean Sea and every person who died on it. An event, a person or a subject keeps its record only when one line can say what it has to do with Egypt. 'words' are parts of regular expressions: one of them in the label, in another English name or in the description is a reason. 'names' are those of them that are also names of people: in the name of a person they say nothing. 'egypt' is the country of today and what Wikidata calls Egypt in other times. 'statements' are the properties whose value is a reason when it is one of these, a place or a monument of Egypt with a record, an office of rule, or has one of the words in its label. For the properties of 'through' a value also counts when its own country is Egypt (a club, a university). 'wide' are values that say nothing, because they are larger than Egypt. 'union': the United Arab Republic was Egypt and Syria from 1958 to 1961. Its citizenship says nothing about a person who also has a citizenship of the 'other' part, or whose description has that word. 'many': a country counts as one of a list no longer than this; a language or a people of twenty countries is not of Egypt because Egypt is one of the twenty. 'kin' are the properties that carry a reason one step further: to the family, the teacher and the pupil of a person, and from a part to the whole. 'took_part' gives an event a reason when so many people who have a reason themselves took part in it. 'offices' are offices whose holders were sovereigns of Egypt in some years. 'keep' are entities that stay although the rule finds no reason, and 'out' those that go although it finds one: the Wikidata id, the label, the reason. 'lower' are records that stay and that are not of the first importance, although many languages have an article. By rule a record is of the first importance only when its own name or description has one of the words, or a statement of its own country or place names Egypt; an accident never is. 'first' are records that are of the first importance against this rule. The label is read back from the stored file, and a row that finds nothing stops the run. The published addresses of the records that go stand in schema/former.json (gone).",
   "words": ["egypt\\w*", "cairo", "cairene", "alexandri\\w*", "nile", "suez", "sinai", "copt\\w*", "mamlu[kc]\\w*", "mameluke\\w*", "fatimid\\w*", "ayyubid\\w*", "tulunid\\w*", "ikhshidid\\w*", "ptolem\\w*", "pharao\\w*", "nubia\\w*", "memphis", "theban", "giza", "luxor", "karnak", "aswan", "damietta", "rosetta", "fustat", "port said", "khediv\\w*", "(?:el|al) alamein", "al-?azhar", "hieroglyph\\w*", "hyksos", "dynasty (?:\\d+|[ivx]+)", "\\d+(?:st|nd|rd|th) dynasty", "muhammad ali", "mehmed ali", "saladin", "nasser", "amarna", "deir el", "saqqara", "faiyum", "fayum", "oxyrhynch\\w*", "gaza"],
+  "words_ar": ["مصر", "مصري", "مصرية", "مصريون", "مصريين", "المصريون", "المصريين", "القاهرة", "قاهرة", "الفسطاط", "فسطاط", "إسكندرية", "اسكندرية", "أزهر", "صعيد", "دمياط", "أسوان", "أسيوط", "أسنا", "قوص", "فاطمي", "فاطمية", "فاطميين", "فاطميون", "مقطم", "قرافة", "نيل", "سيناء", "سويس", "فرعون", "قبط", "أقباط", "قبطي", "طولون", "طولوني", "إخشيد", "إخشيدي", "أيوبي", "أيوبية", "أيوبيين", "عبيدي", "نوبة"],
+  "places_im": ["place/misr", "place/egypt", "place/cairo", "place/al-qahira", "place/alexandria", "place/fustat", "place/al-fustat", "place/damietta", "place/aswan", "place/qus", "place/bulaq", "egypt-nile"],
   "names": ["nasser", "muhammad ali", "mehmed ali", "saladin", "gaza"],
   "wide": ["Mediterranean Sea", "Eastern Mediterranean", "Southern Mediterranean", "Red Sea", "Middle East", "Near East", "Ancient Near East", "North Africa", "Northern Africa", "Africa", "Asia", "West Asia", "Sahara", "Sahel", "Libyan Desert", "Maghreb", "Mashriq", "Levant", "Fertile Crescent", "Arab world", "Muslim world", "Islamic world", "Roman Empire", "Byzantine Empire", "Ottoman Empire", "World War I", "World War II", "Berbers", "Arab–Byzantine wars"],
   "egypt": [
@@ -18,6 +20,7 @@
   "through": ["P19", "P20", "P39", "P54", "P69", "P102", "P108", "P119", "P361", "P463", "P551", "P607", "P937", "P1344", "P50", "P57", "P58", "P86", "P98", "P112", "P161", "P162", "P170", "P175", "P272", "P291", "P123", "P118"],
   "many": 5,
   "union": {"state": "Q170468", "other": "Syria\\w*"},
+  "root": ["P27", "P19", "P20", "P119", "P551", "P937", "P39", "P97", "P53"],
   "kin": {
     "person": ["P22", "P25", "P26", "P40", "P3373", "P1066", "P802"],
     "event": ["P361"],
@@ -29,6 +32,12 @@
     {"wikidata": "Q28541943", "label": "Abbasid caliph", "years": [[750, 969], [1171, 1250]], "why": "Egypt was a province of the Abbasid caliphs from 750, and Saladin had the Abbasid caliph named in the Friday prayer again in 1171"}
   ],
   "keep": [
+    ["Q29334", "Septuagint", "The translation was made in Alexandria (Budge, A History of Egypt, vol. 7, p. 219 of the scan)"],
+    ["Q264562", "Book of Optics", "Ibn al-Haytham came to Egypt under al-Hakim and earned his living in Cairo by copying manuscripts (Encyclopaedia of Islam, 2nd ed., vol. III, p. 820 of the scan)"],
+    ["Q2638255", "Taghribat Bani Hilal", "The epic is still sung in Egypt only (UNESCO, Al-Sirah Al-Hilaliyyah epic, on the list of the living heritage for Egypt since 2008)"],
+    ["Q533587", "Mashrabiya", "The lattice windows of the houses of Cairo (Encyclopaedia of Islam, 2nd ed., vol. VI, p. 745 of the scan)"],
+    ["Q837176", "shadoof", "Drawn in the tombs of Thebes and in use on the Nile (Erman, Life in Ancient Egypt, p. 466 of the scan)"],
+    ["Q21551050", "tiraz", "The workshops of Alexandria, Tinnis, Damietta, Dabiq and the Fayoum (Encyclopaedia of Islam, 2nd ed., vol. X, p. 568 of the scan)"],
     ["Q859", "Plato", "He studied with the priests of Heliopolis, and the house was shown to travellers (Wilkinson, Manners and Customs of the Ancient Egyptians, vol. 3, p. 77 of the scan; Wilkinson, Topography of Thebes, p. 371 of the scan)"],
     ["Q8016", "Winston Churchill", "He came to the conferences of Cairo in 1921 and 1943 (Foreign Relations of the United States, The Conferences at Cairo and Tehran, 1943, p. 655 of the scan; the records of both conferences name him)"],
     ["Q26825", "Herodotus", "He saw Egypt about 450 BCE and gave it the second book of his History (Moret, The Nile and Egyptian Civilization, p. 36 of the scan)"],
@@ -57,8 +66,29 @@
     ["Q180548", "neolithic revolution", "The oldest farming villages that Frankfort knew in Egypt lay in the Faiyum (Frankfort, The Birth of Civilization in the Near East; the account of the event)"]
   ],
   "out": [
+    ["Q61398", "Rudolf von Sebottendorf", "The source gives two places of death, Turkey and Egypt, and no evidence for the second"],
     ["Q20669616", "Kelly Steele", "A Canadian actress. The one tie to Egypt is a place of death, Alexandria, that the source gives with no evidence; towns in Canada and in the United States have the same name"],
     ["Q12191626", "Al-Kamil Muhammad", "He ruled Mayyafariqin (Silvan) in the Jazira, and was the last Ayyubid there, killed in 1260 (Encyclopaedia of Islam, new edition, vol. VI, p. 958 of the scan). The source gives him the dynasty and no tie to Egypt"]
+  ],
+  "out_im": [
+    ["building/sokollu-mustafa-pasha-mosque-buda", "Sokollu Mustafa Pasha Mosque, Tabán, Buda", "A mosque in Hungary; Alexandria stands only in the name of the saint of the church that it became"],
+    ["person/al-hasan-al-rakji", "Mu'ayyad al-Mulk al-Hasan al-Rakji", "The Arabic text calls Wasit \"a misr of the great amsar\": the word for a garrison town"],
+    ["person/jayrun-ibn-sad", "Jayrun ibn Sa'd ibn 'Ad", "The Arabic text says that he founded (massara) Damascus: a verb with the same letters"],
+    ["person/abdullah-ibn-jafar", "Abdullah ibn Ja'far", "Egypt stands only in a list of the countries that a plague reached"],
+    ["person/abu-al-atahiyya", "Abu'l-'Atahiyya", "Egypt stands only in the sentence that no poet of Syria or Egypt was his equal"],
+    ["person/al-khuyi-ahmad", "al-Khuyi, qadi al-qudat of al-Sham", "He studied in Khurasan with a man who is called al-Misri; he was no man of Egypt"],
+    ["person/ibn-al-kiyal", "Shams al-Din Ibn al-Qiyal", "One of his teachers in Damascus is called al-Misri; he was no man of Egypt"],
+    ["person/youssou-ndour", "Youssou N'Dour", "A singer of Senegal; the word is the title of one of his albums"],
+    ["person/hasan-ibn-isa-ibn-al-muqtadir", "al-Hasan ibn Isa ibn al-Muqtadir", "One of his teachers is called Abu al-Azhar: a name, and not the mosque"],
+    ["person/mahmoud-karimi", "Mahmoud Karimi", "The Arabic text names the days of mourning for Fatima (al-Fatimiyya), and not the Fatimids"],
+    ["person/iltutmish", "Iltutmish", "A sultan of Delhi: another Mamluk state"],
+    ["person/ghiyas-ud-din-balban", "Ghiyas ud din Balban", "A sultan of Delhi: another Mamluk state"],
+    ["person/abu-sad-al-ala-ibn-sahl", "Abu Sa'd al-'Ala' ibn Sahl", "A mathematician of Baghdad; Egypt stands only in the name of Ptolemy, whose Optics he read"],
+    ["person/jabir-ibn-aflah", "Jabir ibn Aflah", "An astronomer of Seville; Egypt stands only in the name of Ptolemy, whom he corrected"],
+    ["person/sukman-al-qutbi", "Sukman al-Qutbi", "A ruler of Akhlat in Armenia; the Ayyubids stand only at the end of the story of his house"],
+    ["event/battle-of-al-buwayb", "The Day of Mihran, Being the Day of al-Buwayb", "A battle in Iraq"],
+    ["concept/makki-and-madani-scripts", "Meccan and Medinan scripts", "Scripts of Mecca and Medina"],
+    ["concept/mashq-script", "Mashq (the extended hand)", "A manner of writing of the first Hijri century; no word on Egypt"]
   ],
   "lower": [
     ["Q970573", "Allahu Akbar", "An Egyptian song of 1956; most of its articles are about the anthem of Libya"]
