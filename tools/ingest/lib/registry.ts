@@ -15,6 +15,8 @@ export class Registry {
     for (const rec of allRecords()) {
       if (skipSource?.(rec)) continue;
       r.claim(rec.id, Registry.keysOf(rec));
+      // A former id leads to this record: no other record may take it.
+      for (const a of rec.aliases ?? []) r.claim(a);
     }
     return r;
   }

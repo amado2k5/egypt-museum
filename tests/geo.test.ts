@@ -16,6 +16,7 @@ import {
   locate,
   nearestOnLine,
   parseDivisions,
+  pointOf,
   riverKm,
 } from '../tools/ingest/lib/geo.ts';
 
@@ -229,4 +230,18 @@ test('kmToDistrict is 0 inside the district, else the distance to its nearest ed
   assert.equal(kmToDistrict(29.9792, 31.1342, here.district, divisions), 0);
   const other = divisions.districts.find((d) => d.governorate === 'EG28')!;
   assert.ok(kmToDistrict(29.9792, 31.1342, other.id, divisions) >= kmToGovernorate(29.9792, 31.1342, 'EG28', divisions));
+});
+
+test('pointOf: the point of the whole before the point of a part, and a point inside Egypt first', () => {
+  const inside = (lat: number) => lat < 31.6;
+  // Wadi Watir: the source, the mouth, and a point with no qualifier.
+  assert.deepEqual(pointOf([{ v: [29.48333, 34.46667], q: { P518: 'Q7376362' } }, { v: [29.02139, 34.67278], q: { P518: 'Q1233637' } }, [29.01169, 34.64251]], inside), [29.01169, 34.64251]);
+  // Points of parts only: the first one inside.
+  assert.deepEqual(pointOf([{ v: [40.5, 30.5], q: { P518: 'Q7376362' } }, { v: [31.4653, 30.3667], q: { P518: 'Q1233637' } }], inside), [31.4653, 30.3667]);
+  assert.deepEqual(pointOf([[40.5, 30.5], [30.1, 31.2]], inside), [30.1, 31.2]);
+  assert.deepEqual(pointOf([[40.5, 30.5]], inside), [40.5, 30.5]);
+  // Whole degrees are a placeholder; a qualifier of another kind does not make a part.
+  assert.equal(pointOf([[30, 30]], inside), undefined);
+  assert.deepEqual(pointOf([{ v: [30.1, 31.2], q: { P585: 'x' } }], inside), [30.1, 31.2]);
+  assert.equal(pointOf([], inside), undefined);
 });

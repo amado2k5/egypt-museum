@@ -307,6 +307,25 @@ export function locate(lat: number, lon: number, divisions: Divisions = loadDivi
 }
 
 /**
+ * The point of a place among the coordinates that Wikidata states for it (P625). A pair of whole degrees
+ * ([30, 30]) is a placeholder, not a position. A point that holds for one part only (the qualifier "applies to
+ * part", P518: the source or the mouth of a river) comes after a point of the whole; then a point inside Egypt
+ * comes before one outside.
+ */
+export function pointOf(values: unknown[], inside: (lat: number, lon: number) => boolean): [number, number] | undefined {
+  const all: { p: [number, number]; part: boolean }[] = [];
+  for (const x of values) {
+    const with_ = !Array.isArray(x) && typeof x === 'object' && x !== null ? x as { v?: unknown; q?: Record<string, unknown> } : undefined;
+    const p = with_ ? with_.v : x;
+    if (!Array.isArray(p) || p.length !== 2 || typeof p[0] !== 'number' || typeof p[1] !== 'number') continue;
+    if (Number.isInteger(p[0]) && Number.isInteger(p[1])) continue;
+    all.push({ p: [p[0], p[1]], part: Boolean(with_?.q?.P518) });
+  }
+  const first = (list: typeof all) => (list.find(({ p }) => inside(p[0], p[1])) ?? list[0])?.p;
+  return first(all.filter((x) => !x.part)) ?? first(all);
+}
+
+/**
  * The distance in km from a place to a governorate: 0 when the place is inside a district of that governorate,
  * else the distance to the nearest edge of a district of it. Infinity when the governorate has no district.
  * It measures how far a point is from the governorate that a source states for the place (decision D75).

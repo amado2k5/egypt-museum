@@ -162,7 +162,9 @@ function namePlate(r: R): Raw | '' {
     latin.length ? h`<p class="variants">${t('rec.name.latin')}: ${joinParts(latin.map((n) => foreign(n.t, n.lang)), ', ')}</p>` : ''}${
     variantsOther.length ? h`<p class="variants">${joinParts(variantsOther.map((n) => foreign(n.t, n.lang)), ', ')}</p>` : ''}${
     r.flags?.includes('romanised') ? h`<p class="variants note-own">${t('rec.flag.romanised')}</p>` : ''}${
-    r.flags?.includes('ar-spaced') && typeof r.x?.arList === 'string' ? h`<p class="variants note-own">${t('rec.flag.arSpaced.a')} ${foreign(r.x.arList as string, 'ar')}. ${t('rec.flag.arSpaced.b')}</p>` : ''}</div>`;
+    r.x?.listNote === true && typeof r.x?.arList === 'string'
+      ? h`<p class="variants note-own">${t('rec.listNote.a')} ${foreign(r.x.arList as string, 'ar')}. ${t('rec.listNote.b')}${r.flags?.includes('ar-spaced') ? ` ${t('rec.flag.arSpaced.b')}` : ''}</p>`
+      : r.flags?.includes('ar-spaced') && typeof r.x?.arList === 'string' ? h`<p class="variants note-own">${t('rec.flag.arSpaced.a')} ${foreign(r.x.arList as string, 'ar')}. ${t('rec.flag.arSpaced.b')}</p>` : ''}</div>`;
 }
 
 function sourcesSection(store: Store, r: R, notes: Notes): Raw {

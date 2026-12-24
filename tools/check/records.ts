@@ -125,8 +125,13 @@ export const idsCheck: Check = {
       else seen.set(key, file);
       for (const a of rec.aliases ?? []) aliases.push([a, rec.id, file, line]);
     });
+    const holder = new Map<string, string>();
     for (const [a, id, file, line] of aliases) {
-      if (seen.has(a.toLowerCase())) problems.push({ file, line, message: `${id}: the alias ${a} is the id of another record` });
+      const key = a.toLowerCase();
+      if (seen.has(key)) problems.push({ file, line, message: `${id}: the alias ${a} is the id of another record` });
+      const other = holder.get(key);
+      if (other) problems.push({ file, line, message: `${id}: the alias ${a} is also an alias of ${other}; an old address leads to one page` });
+      else holder.set(key, id);
     }
     return problems;
   },

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { arAgree, arCore, arDistance, arKey, arLoose, arPlain, arSlip, arSpellsLatin, latFrame, latPlain, likeLabels, dropUnitWord, latinMayDecide, westernDigits, countWords, countriesNote, countryOfToday, districtBase, districtType, isTerritory, latKey, latinWords, latSkeleton, listAnd, namesAHamlet, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, unitNameParts } from '../tools/ingest/lib/placenames.ts';
+import { arAgree, arCore, arDistance, arKey, arLoose, arPlain, arSlip, arSpellsLatin, latFrame, latPlain, likeLabels, dropUnitWord, latinMayDecide, westernDigits, countWords, countriesNote, countryOfToday, districtBase, districtType, isTerritory, latKey, latinWords, latSkeleton, isCodeName, listAnd, listName, namesAHamlet, namesAUnit, pleiadesText, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, translatesNew, unitNameParts } from '../tools/ingest/lib/placenames.ts';
 
 test('arPlain removes the words that only tell two places apart', () => {
   assert.equal(arPlain('السالمية (دمياط)'), 'السالمية');
@@ -362,4 +362,62 @@ test('likeLabels: the names of two neighbours are alike', () => {
 test('unitNameParts reads the note "and it includes" also when the list writes it with no spaces', () => {
   assert.ok(unitNameParts('الزعفرانةوتشملالأديرة').some((p) => arKey(p) === arKey('الزعفرانة')));
   assert.ok(unitNameParts('النزلة وتشمل الربع').some((p) => arKey(p) === arKey('النزلة')));
+});
+
+test('isCodeName: a number, a letter with a number, or "Unknown" is not a name', () => {
+  for (const code of ['1', '73', 'B1', 'c2', '12a', 'Unknown', ' unknown ']) assert.equal(isCodeName(code), true, code);
+  for (const name of ['Izbat Raqm 56', 'Abis 7', 'Bir Unknown', 'Tanta', '6th of October']) assert.equal(isCodeName(name), false, name);
+});
+
+test('listName takes the notes of the administrative list out of a name, in both languages', () => {
+  // "it includes …", with the mark, with "and", and with no spaces
+  assert.deepEqual(listName('Nesha_Tashmal Kafr El-Bashabsha', 'نشا_تشمل كفر البشابشة'), { en: 'Nesha', ar: 'نشا' });
+  assert.deepEqual(listName("Al-Za'farana wa Tashmal Al-Adira", 'الزعفرانةوتشملالأديرة'), { en: "Al-Za'farana", ar: 'الزعفرانة' });
+  // "formerly …"
+  assert.deepEqual(listName('El-Basatin - El-Awamer Sabeqan', 'البساتين - العوامر سابقا'), { en: 'El-Basatin', ar: 'البساتين' });
+  // "… and its suburbs", "…, the seat of the markaz"
+  assert.deepEqual(listName('Madinet El Hammam wa Dawahiha', 'مدينة الحمام وضواحيها'), { en: 'Madinet El Hammam', ar: 'مدينة الحمام' });
+  assert.deepEqual(listName('Mahallat Damana - Maqar El Markaz', 'محله دمنه - مقر المركز'), { en: 'Mahallat Damana', ar: 'محله دمنه' });
+  // "_" between numbers, and between two names that both stay
+  assert.deepEqual(listName('Abis 7_8_9_10', 'ابيس 7_8_9_10'), { en: 'Abis 7-8-9-10', ar: 'ابيس 7-8-9-10' });
+  assert.deepEqual(listName("Al-Rob'_Souq al-Talat", 'الربع_سوق التلات'), { en: "Al-Rob' - Souq al-Talat", ar: 'الربع - سوق التلات' });
+  // A name with no note stays as it is.
+  assert.deepEqual(listName('Kafr El-Sheikh', 'كفر الشيخ'), { en: 'Kafr El-Sheikh', ar: 'كفر الشيخ' });
+});
+
+test('namesAUnit: a name that calls the place a markaz, a qism or a governorate', () => {
+  for (const name of ['مركز بيلا', 'قسم المنشية', 'محافظة الفيوم', 'Markaz Dikirnis', 'Qism al Laban']) assert.equal(namesAUnit(name), true, name);
+  // The word inside a name, a longer word, and the word alone are not such a name.
+  for (const name of ['منشأة المركز', 'المركز', 'مركز', 'قسمة', 'Marka', 'Tanta']) assert.equal(namesAUnit(name), false, name);
+});
+
+test('translatesNew: the English name "New X" and the name of the list', () => {
+  assert.equal(translatesNew('New Aswan', 'Aswan El Gedida'), true);
+  assert.equal(translatesNew('New Beni Suef', 'Bani Suef al-Gadida'), true);
+  assert.equal(translatesNew('Newtown', 'Aswan El Gedida'), false);
+  assert.equal(translatesNew('Aswan', 'Aswan El Gedida'), false);
+  assert.equal(translatesNew('New Aswan', 'Aswan'), false);
+  assert.equal(translatesNew('New Valley', 'El Gedida'), false);
+});
+
+test('pleiadesText: marks of doubt, letters in brackets and abbreviations of the atlas', () => {
+  // Letters in brackets inside a word: the longer of the two readings.
+  assert.equal(pleiadesText('Ch(e)imo', ['station']), 'Cheimo');
+  assert.equal(pleiadesText('(P)Teme', ['settlement']), 'Pteme');
+  assert.equal(pleiadesText('Talei(this)', ['settlement']), 'Taleithis');
+  assert.equal(pleiadesText('Esou/Is(s)ou', ['settlement']), 'Esou/Issou');
+  // A reading whose end is lost is left out; a mark of doubt is no part of a name.
+  assert.equal(pleiadesText('*Thenete/Ten(...)', ['settlement']), 'Thenete');
+  assert.equal(pleiadesText('Mareia?/Philoxenite', ['settlement']), 'Mareia/Philoxenite');
+  assert.equal(pleiadesText('Didymai? (islands)', ['island']), 'Didymai (islands)');
+  // A bracket that the source closes stays closed; one that it does not close is cut.
+  assert.equal(pleiadesText('Zygris (Zawiet el-Chammas?)', ['station']), 'Zygris (Zawiet el-Chammas)');
+  assert.equal(pleiadesText('Zygris (Zawiet', ['station']), 'Zygris');
+  // An abbreviation is written out only where the type of the place says the same thing.
+  assert.equal(pleiadesText('Syna M.', ['mountain']), 'Syna Mons');
+  assert.equal(pleiadesText('Syna M.', ['settlement']), 'Syna M.');
+  assert.equal(pleiadesText('Zephyrion Pr.', ['cape']), 'Zephyrion Promontorium');
+  assert.equal(pleiadesText('Apa Abraham, Mon.', ['church']), 'Apa Abraham (monastery)');
+  // A plain title is not touched.
+  assert.equal(pleiadesText('Moeris (lake)', ['lake']), 'Moeris (lake)');
 });

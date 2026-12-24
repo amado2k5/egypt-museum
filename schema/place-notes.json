@@ -1,5 +1,5 @@
 {
-  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join ('wikidata:Q…' or 'geonames:…'; 'pleiades:…' gives the identifier only). 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. 'districts' can move a district to another governorate ('gov') with a note. 'entities' are rules for one Wikidata entity, or for one row of the gazetteer that has no Wikidata entity (its key, for example 'osm:node/…'): 'skip' leaves it out, 'noDesc' does not use its description, 'dropNames' does not use the names listed, 'noPoint' does not use its point, 'kind' and 'desc' replace the values that the rules give, 'label' replaces the label and 'labelSource' is the source that spells it so. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide, or for one case that a rule cannot tell from its neighbours; each rule names its evidence.",
+  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join ('wikidata:Q…' or 'geonames:…'; 'pleiades:…' gives the identifier only). 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. 'districts' can move a district to another governorate ('gov') with a note. 'entities' are rules for one Wikidata entity, or for one row of the gazetteer that has no Wikidata entity (its key, for example 'osm:node/…'): 'skip' leaves it out, 'noDesc' does not use its description, 'dropNames' does not use the names listed, 'noPoint' does not use its point, 'kind' and 'desc' replace the values that the rules give, 'label' replaces the label and 'labelSource' is the source that spells it so, 'heir' is the entry whose record a former id leads to when this one has no record any more. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide, or for one case that a rule cannot tell from its neighbours; each rule names its evidence.",
   "units": {
     "EG350508": {
       "what": "Tiran Island (Geziret Tiran in the administrative list)",
@@ -117,15 +117,57 @@
     },
     "osm:node/295462147": {
       "what": "\"Heliopolis\" (مصر الجديدة): a node that OpenStreetMap has, tagged as a quarter, 3.6 km from the point that Wikidata gives for Heliopolis (Q2739389), which bears the same English and the same Arabic name and has the articles. The node is the same quarter; the rule for a place of OpenStreetMap that another source has reaches 2 km only.",
-      "skip": "the quarter Heliopolis, which the record of Q2739389 has"
+      "skip": "the quarter Heliopolis, which the record of Q2739389 has",
+      "heir": "wikidata:Q2739389"
     },
     "gn:349685": {
       "what": "\"Sammūḩah\" (سموحة): a second row of GeoNames for the quarter Smouha of Alexandria, 1.0 km from the point of Q2177676 (Smouha, سموحة) in the same section (qism Sidi Gabir). Wikidata states another row of GeoNames for the quarter (6544317), and the rule for a second row of GeoNames reaches 300 m only.",
-      "skip": "the quarter Smouha, which the record of Q2177676 has"
+      "skip": "the quarter Smouha, which the record of Q2177676 has",
+      "heir": "wikidata:Q2177676"
+    },
+    "osm:node/7239555714": {
+      "what": "\"Soma Bay\": a node that OpenStreetMap has, tagged as a quarter, 5.0 km from the point that Wikidata gives for the resort Soma Bay (Q125996), in the same district (qism Safaga). It bears the same name and has no Arabic name. The rule for a quarter of OpenStreetMap that another source has reaches 2 km only.",
+      "skip": "the resort Soma Bay, which the record of Q125996 has",
+      "heir": "wikidata:Q125996"
+    },
+    "osm:node/10600170494": {
+      "what": "\"Ibsheway\": a node that OpenStreetMap has, tagged as a town, with no Arabic name, 10.9 km north of the city of Ibsheway (Q2612130, GeoNames row 355648) and in the same district. No other source of the museum has a second town of this name. The rule for a town of OpenStreetMap that another source has reaches 10 km only.",
+      "skip": "the city of Ibsheway, which the record of the unit EG230301 has",
+      "heir": "wikidata:Q2612130"
     },
     "osm:node/10606685444": {
       "what": "\"entercoil\" (إنتركويل): a node that OpenStreetMap alone has, tagged as a town in the district of Dekernes. The second independent review of the records (24 Dec 2026) read it as the name of a company; no other source of the museum has a place of this name.",
       "skip": "a company name, not a settlement"
+    },
+    "Q7218119": {
+      "what": "\"Lavan stream\", a wadi for which Wikidata names two countries, Israel and Egypt. Its point (30.93083 N, 34.48111 E) is beyond the border, so the museum has no record of it (decision D71). Its former address leads to the record of the Sinai Peninsula, not to a district of Egypt in which its point does not lie.",
+      "heir": "wikidata:Q36755"
+    },
+    "Q7217972": {
+      "what": "\"Nahal Gishron\" (وادي جسرية), a wadi for which Wikidata names two countries, Israel and Egypt. Its point (29.53278 N, 34.89028 E) is beyond the border, so the museum has no record of it (decision D71). Its former address leads to the record of the Sinai Peninsula, not to a district of Egypt in which its point does not lie.",
+      "heir": "wikidata:Q36755"
+    },
+    "Q2037144": {
+      "what": "The settlement برنيس on the Red Sea coast. The English label of Wikidata and the title of its English article are \"Brnes\", the Arabic letters without their vowels. GeoNames row 359073, at 0.3 km from the point of Wikidata, spells the name \"Barnīs\". That spelling is the label; \"Brnes\" stays as another name.",
+      "label": "Barnīs",
+      "labelSource": {"id": "source/geonames", "loc": "359073", "url": "https://www.geonames.org/359073", "at": "2026-12-24", "note": "The spelling \"Barnīs\" is the name of this row"}
+    },
+    "Q10647238": {
+      "what": "The quarter الهرم of Giza (the pyramid). The English label of Wikidata is \"Al Ahram\", which is the Arabic for the pyramids (الأهرام), another word; the Arabic label, the Arabic article (الهرم (حي)) and the other English names of the same entity all have the singular. The label is \"Al Haram\", the first of its other English names.",
+      "label": "Al Haram",
+      "labelSource": {"id": "source/wikidata", "loc": "Q10647238", "url": "https://www.wikidata.org/wiki/Q10647238", "at": "2026-12-24", "note": "\"Al Haram\" is one of the other English names of this entity"},
+      "dropNames": ["Al Ahram"]
+    },
+    "Q3134253": {
+      "what": "Hermopolis Parva, the ancient city in the 15th nome of Lower Egypt. The title of its English article, without the words in brackets, is \"Hermopolis\", the name of the greater city in Upper Egypt; the English label of Wikidata is \"Hermopolis Parva\". The Arabic label of Wikidata, الأشمونين, is the name of the village at the greater city in Minya (GeoNames row 361538, which the entity names by the same mistake).",
+      "label": "Hermopolis Parva",
+      "labelSource": {"id": "source/wikidata", "loc": "Q3134253", "url": "https://www.wikidata.org/wiki/Q3134253", "at": "2026-12-24", "note": "The English label of this entity"},
+      "dropNames": ["الأشمونين"]
+    },
+    "Q22931585": {
+      "what": "The quarter السويس of the city of Suez. Wikidata types it as a quarter; its Arabic article is \"السويس (حي)\" and its other Arabic name is \"حي السويس\" (the quarter of Suez). Its English label is \"Suez\", the same as the label of the city (Q134514). No source has a Latin spelling of the longer name, so the label is the English label with the kind of the place in brackets, as in the title of the Arabic article.",
+      "label": "Suez (quarter)",
+      "labelSource": {"id": "source/wikidata", "loc": "Q22931585", "url": "https://www.wikidata.org/wiki/Q22931585", "at": "2026-12-24", "note": "The English label is \"Suez\"; the word in brackets is the museum's, for the type \"quarter\" that the entity has"}
     },
     "Q4497166": {
       "what": "Helwan (the district of Cairo). The description of Wikidata is of another thing, an observatory.",

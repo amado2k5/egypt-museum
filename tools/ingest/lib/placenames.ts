@@ -59,6 +59,11 @@ export function arAgree(a: string[], b: string[]): boolean {
   return b.some((n) => keys.has(arCore(n)) || keys.has(arLoose(n)));
 }
 
+/** A name that is a number, a code of a letter and a number, or the word "Unknown": "1", "73", "B1", "C2". */
+export function isCodeName(name: string): boolean {
+  return /^(?:[A-Za-z]?\d+[A-Za-z]?|unknown)$/i.test(name.trim());
+}
+
 /**
  * Are the names of two records alike, for the link between two places beside each other (decision D79)? When
  * one of them has no Arabic name, the labels have the same consonants: two or more, or one with the letter y
@@ -329,6 +334,113 @@ export class Romaniser {
 /** True for a name that calls the place a hamlet itself: an ezba or a nag. */
 export function namesAHamlet(ar: string | undefined): boolean {
   return ar !== undefined && /^(?:عزبه|نجع)(?:\s|$)/.test(fold(ar));
+}
+
+/**
+ * The name of a unit of the administrative list without the notes that the list writes into the name, in
+ * English and in Arabic. The list marks a note with "_", with "?" (where a bracket stood), or with a word:
+ * "X_تشمل Y" and "X وتشمل Y" (X, it includes Y), "X_Y سابقا" and "X - Y سابقا" (X, formerly Y), "X وضواحيها"
+ * (X and its suburbs), "X - مقر المركز" (X, the seat of the markaz). A "_" that is left stands between two
+ * names ("الربع_سوق التلات") or between numbers ("ابيس 7_8_9_10"). Where the English name has lost the mark,
+ * the place of the note is found by the spelling of the Arabic words; where that fails, the English stays.
+ */
+export function listName(en: string, ar: string): { en: string; ar: string } {
+  let a = ar.replace(/\s+/g, ' ').trim();
+  let e = en.replace(/\s+/g, ' ').trim();
+  const words = () => e.split(' ');
+  /**
+   * The English words that spell the Arabic text `head`, from the start of the name. The list writes many names
+   * without spaces ("منشأةعصام"): the head is also read with a space after a feminine ending and before an article.
+   */
+  const headWords = (head: string): number => {
+    const w = words();
+    const forms = [...new Set([head, head.replace(/ة(?=\S)/g, 'ة '), head.replace(/(?<=\S{2})ال(?=\S{3})/g, ' ال'), head.replace(/ة(?=\S)/g, 'ة ').replace(/(?<=\S{2})ال(?=\S{3})/g, ' ال')])];
+    const spells = (k: number) => forms.some((f) => arSpellsLatin(f, w.slice(0, k).join(' ')));
+    for (let k = 1; k < w.length; k++) if (spells(k) && !spells(k + 1)) return k;
+    return 0;
+  };
+  // "?" stands where a bracket stood. With the mark in both names the bracket is a note; else its words stay.
+  if (a.includes('?')) {
+    if (e.includes('?')) { a = a.replace(/\?.*$/, '').trim(); e = e.replace(/\?.*$/, '').trim(); } else a = a.replace(/\?/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  // "it includes …", "… follow it"
+  const before = a;
+  a = a.replace(/_\s*(?:تشمل|ينبعه|يتبعه).*$/, '').replace(/\s+و\s*تشمل\s.*$/, '').replace(/(?<=[\u0621-\u064a]{3})وتشمل.*$/, '').trim();
+  if (a !== before) e = e.replace(/(?:_|\s+wa?\s+|\s+)(?:Tashmal|Ya[nt]ba'?u)\b.*$/i, '').trim();
+  // "formerly …"
+  const former = /^(.+?)\s*(?:_|\s-\s|-)\s*([^_]*سابقا)$/.exec(a);
+  if (former && /Sab[ei]qan$/i.test(e)) {
+    const head = former[1]!.trim();
+    if (/\s-\s/.test(e)) { e = e.replace(/\s-\s.*$/, '').trim(); a = head; } else { const k = headWords(head); if (k) { e = words().slice(0, k).join(' '); a = head; } }
+  }
+  // "… and its suburbs", "…, the seat of the markaz"
+  if (/\s*وضواحيها$/.test(a)) { a = a.replace(/\s*وضواحيها$/, ''); e = e.replace(/\s+wa\s+Dawahiha$/i, ''); }
+  if (/\s-\s*مقر المركز$/.test(a)) { a = a.replace(/\s-\s*مقر المركز$/, ''); e = e.replace(/\s-\s+Maqar El Markaz$/i, ''); }
+  // "_" between numbers, and a list of numbers with commas.
+  a = a.replace(/(?<=\d)_(?=\d)/g, '-').replace(/(?<=\d),\s*(?=\d)/g, '-');
+  e = e.replace(/(?<=\d)_(?=\d)/g, '-');
+  // "_" between two names.
+  if (a.includes('_')) {
+    const head = a.slice(0, a.indexOf('_')).trim();
+    if (e.includes('_')) e = e.replace(/\s*_\s*/g, ' - ');
+    else if (!/\s-\s/.test(e)) { const k = headWords(head); if (k) e = `${words().slice(0, k).join(' ')} - ${words().slice(k).join(' ')}`; }
+    a = a.replace(/\s*_\s*/g, ' - ');
+  }
+  return { en: e, ar: a };
+}
+
+/**
+ * True for an Arabic name, or a name in Latin letters, that calls the place a district or a governorate itself:
+ * "مركز بيلا", "قسم المنشية", "محافظة الفيوم", "Markaz Dikirnis". On the record of a village, a city or a quarter
+ * such a name is the name of another place: the unit that it lies in, or that bears its name.
+ */
+export function namesAUnit(name: string): boolean {
+  return /^(?:مركز|قسم|محافظه)\s/.test(fold(name)) || /^(?:Markaz|Qism|Kism)\s/i.test(name.trim());
+}
+
+/**
+ * Is the English title a translation of the name of the list? "New Aswan" is "Aswan El Gedida", and "New Thebes"
+ * is "Tiba al-Gadida": the title begins with "New" and the name of the list ends with the Arabic word for it.
+ * The caller has compared the Arabic names already.
+ */
+export function translatesNew(title: string, listed: string): boolean {
+  return /^New\s+\S/.test(title) && /\S\s+[ae]l[-\s]g[ae]d[ie]da$/i.test(listed.trim());
+}
+
+// What Pleiades types a place with, for the abbreviations of the Barrington Atlas at the end of its names. The
+// meaning was read from the rows of Pleiades themselves (24 December 2026): "Mons Claudianus" (766348, a mountain)
+// has the name "Claudianus M."; "Drepanum (promontory)" (766356, a cape) has "Drepanum Pr."; "Moeris (lake)"
+// (736967) has "Moeris L." and is described as "Moeris Lacus"; the one "Inss." (716505) is typed as an island.
+const ATLAS_WORD: Record<string, { type: string; word: string }> = {
+  M: { type: 'mountain', word: 'Mons' }, Pr: { type: 'cape', word: 'Promontorium' }, L: { type: 'lake', word: 'Lacus' },
+  Ins: { type: 'island', word: 'Insula' }, Inss: { type: 'island', word: 'Insulae' }, fl: { type: 'river', word: 'flumen' },
+};
+
+/**
+ * A title or a name of Pleiades as a reader expects it. Three marks of the source are not a part of a name:
+ * - a question mark or an asterisk (a doubt, or a form that no text has): left out; the record says so in a note;
+ * - letters in brackets inside a word ("Ch(e)imo", "(P)Teme"): the source has the name with and without them, and
+ *   the longer form, which Pleiades lists among the names of the place, is used ("Cheimo", "Pteme"); a reading
+ *   whose end is lost ("Ten(...)") is not a name, and is left out when the title has another one;
+ * - an abbreviation of the Barrington Atlas at the end ("Syna M."): written out, only where the type that Pleiades
+ *   gives the place says the same thing. "Mon." after a comma is "(monastery)", as Pleiades writes the titles of
+ *   four places that bear the name "…, Mon." ("Apa Senouthou (monastery)").
+ * A bracket that is open at the end is cut.
+ */
+export function pleiadesText(text: string, types: string[]): string {
+  const parts = text.replace(/[?*]/g, '').split('/').map((raw) => {
+    let t = raw.trim();
+    if (/\(\s*\.{2,}\s*\)|\.{3}/.test(t)) return '';
+    t = t.replace(/^\((\p{Lu}[^()\s]*)\)(\p{Lu})/u, (_m, a: string, b: string) => a + b.toLowerCase());
+    t = t.replace(/(?<=\p{L})\(([^()\s]+)\)|\(([^()\s]+)\)(?=\p{L})/gu, (_m, a?: string, b?: string) => a ?? b ?? '');
+    t = t.replace(/,\s*Mon\.$/, ' (monastery)');
+    const m = /^(.*\S)\s+(M|Pr|L|Inss|Ins|fl)\.$/.exec(t);
+    const word = m ? ATLAS_WORD[m[2]!] : undefined;
+    if (m && word && types.includes(word.type)) t = `${m[1]} ${word.word}`;
+    if ((t.match(/\(/g) ?? []).length > (t.match(/\)/g) ?? []).length) t = t.replace(/\s*\([^()]*$/, '');
+    return t.replace(/\s+/g, ' ').trim();
+  });
+  return parts.filter(Boolean).join('/');
 }
 
 /** The names of the administrative list have slips: a word written twice, a capital inside a word. */
