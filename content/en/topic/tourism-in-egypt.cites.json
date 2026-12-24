@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"v.1 p.19","hash":"474704b14ac90599","status":"verified","terms":["Aswan"],"missing":["1914"],"hint":["20 days"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n18"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"v.1 p.437","hash":"180f06182d02a49e","status":"verified","terms":["Thomas","Cook","Son"],"missing":["English"],"hint":["best boats"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n436"},
+{"s":"source/egypt-a-country-study-1991","loc":"v.1 p.260","hash":"c3887ce5cbe07610","status":"verified","terms":["1966","578,734","1985","1.5"],"hint":["578,734"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egyptian-streets-tourists-2026","loc":"","hash":"6d205273b0818abf","status":"unverifiable-by-index"},
+{"s":"source/egyptian-streets-tourists-2026","loc":"","hash":"9b0fb9205ca2165b","status":"unverifiable-by-index"},
+{"s":"source/the-national-egypt-tourism-2026","loc":"","hash":"6d205273b0818abf","status":"unverifiable-by-index"},
+{"s":"source/voa-egypt-tourism-2015","loc":"","hash":"df2c0f5f29529113","status":"unverifiable-by-index"}
+]}
