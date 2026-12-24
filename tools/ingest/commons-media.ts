@@ -1,6 +1,6 @@
 // Media records for the harvested pictures of Wikimedia Commons: `data/media/commons-<nn>.jsonl`.
 //   node tools/ingest/commons-media.ts                 the sets named in SETS below
-//   node tools/ingest/commons-media.ts bonfils …       these sets (use this to try a set; SETS decides what is kept)
+//   node tools/ingest/commons-media.ts bonfils …       these sets and no others (to try a set before it is added)
 // Each record has the licence class, the author credit and the address of the Commons file page. The two flag
 // classifiers read the title, the categories and the description. The records carry no edges: the Commons ingest
 // tool links pictures to monuments and events.
@@ -18,12 +18,15 @@ import { DATA, RAW, WORK } from './lib/paths.ts';
 import { loadJsonFolder } from './lib/rawcache.ts';
 import type { Rec } from './lib/types.ts';
 
-// The sets whose pictures are in the museum: the folders of `images/commons/` in the harvest. A new set is added
-// here; then its pictures are derived and packed, and the records and the pack index are committed together.
-export const SETS: string[] = [
-  'bonfils', 'david-roberts-egypt', 'description-de-l-egypte', 'egyptian-revolution-1919', 'egyptian-revolution-1952',
-  'egyptian-revolution-2011', 'elephantine-papyri', 'frith-egypt', 'history-of-cairo', 'islamic-architecture-cairo',
-  'lepsius-denkmaeler', 'october-war-1973', 'prisse-d-avesnes', 'suez-crisis',
+// The sets whose pictures are in the museum: folders of `images/commons/` in the harvest. To add a set, move its
+// name from WAITING to SETS, run this tool, then `node tools/media/derive.ts --sets <name>` and
+// `node tools/media/pack.ts`, and commit the records and the pack index together (the check `licences` asks for
+// every file of every record).
+export const SETS: string[] = ['bonfils', 'david-roberts-egypt', 'frith-egypt', 'lepsius-denkmaeler', 'prisse-d-avesnes'];
+/** Sets of the harvest whose pictures are not derived yet. `docs/engineering/08-media.md`, section 10, says why. */
+export const WAITING: string[] = [
+  'description-de-l-egypte', 'egyptian-revolution-1919', 'egyptian-revolution-1952', 'egyptian-revolution-2011',
+  'elephantine-papyri', 'history-of-cairo', 'islamic-architecture-cairo', 'october-war-1973', 'suez-crisis',
 ];
 
 function main(): void {

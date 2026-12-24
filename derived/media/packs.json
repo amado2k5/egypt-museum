@@ -12,6 +12,12 @@
    "sha256": "a2760bfa5b4de56e9f14bd64c82d7e4d1cd85368a5c680a65431d3b08446cc9c",
    "bytes": 1181279744,
    "files": 12974
+  },
+  {
+   "name": "pack-0003.tar",
+   "sha256": "592fce351993a1bb172b8bd1e0828cd0bce2b5dbc05ebd5ab6ad639f57fce851",
+   "bytes": 517752320,
+   "files": 4917
   }
  ]
 }

@@ -60,6 +60,31 @@ Two flags change what happens to a picture. Both come from the tested text class
 The rule for the second flag is islam.museum's: no figurative depiction of a prophet or of a Companion of the
 Prophet Muhammad is ever shown, historical art included. When the classifier is in doubt, it flags.
 
+### Pictures of Wikimedia Commons
+
+`tools/ingest/commons-media.ts` writes one media record for each harvested picture of the sets named in its `SETS`
+list, from the sidecar file that the harvest wrote beside the picture:
+
+- `id` is `media/commons-<page id>`, `file.base` is `commons/<page id>`;
+- `label` is the title of the file without `File:` and the ending; `desc` is the description of the file when it
+  is in Latin letters, otherwise the title;
+- `lic` is the licence class; the fact `licence` keeps the licence as Commons names it (`CC BY-SA 4.0`) and
+  `x.licence_url` its address;
+- `credit` is the author, the licence and the words "via Wikimedia Commons"; `page` is the Commons file page;
+- the facts `author`, `date` and `origin` (where the uploader says the picture comes from) are the sidecar's own;
+- `x.set` is the harvest set and `x.categories` the categories of the file without the housekeeping ones.
+
+The record has no edge. Linking a picture to a monument or an event is the work of the Commons ingest tool.
+
+The two flags read the title, the categories and the description. A title and a category are captions: they
+name what the picture shows. So a mummy counts wherever a caption names it ("Pharaoh's mummy in Cairo Museum",
+the category "Seti I (mummy)", "Momie de femme"). A category is often the name of a person or of a place
+("David Elazar", "Joseph-Philibert Girault de Prangey", "Yusuf's Well"), so there a prophet's name counts only in a
+scene ("Moses in art", "Departure of the Israelites") or when it is the whole category ("Moses").
+
+A file that is in two sets belongs to the first set in the alphabet. A record that the content-safety rule
+refuses is left out and counted.
+
 A media record is not written for: a file that is not a picture (the Smithsonian harvest holds 245-byte refusal
 pages with a picture's name), a picture smaller than 200 pixels on its longer side, a picture with more than
 500 million pixels, a placeholder card of the museum (the Met's "consult primary record" and "images restricted"
@@ -143,6 +168,8 @@ The result file is `$EGYPT_WORK/media-work/benchmark.json`.
 
 `node tools/media/derive.ts --all met cleveland` makes the files of every usable original of the named sources
 before the records exist. It is a head start for a long run; the packs still take only what the records publish.
+`--workers 3` takes fewer pictures at a time (1 to 4), so that a build or a check can run beside a long run inside
+the limit of four workers. `--sets bonfils,frith-egypt` makes only the media records of those Commons sets.
 
 ## 5. The packs and the index
 
@@ -207,39 +234,47 @@ node tools/check/media.ts && npm run check
 
 Then commit `data/` and `derived/media/` together, and upload the new packs to the release (section 9).
 
-## 8. The numbers of the first run (23 December 2026)
+## 8. The numbers of the first two runs (23 and 24 December 2026)
 
-The museum pictures, made with `derive.ts --all` in 6,021 seconds (16,208 originals, 45,360 files, no failure);
-the 3,105 files that no media record publishes were then removed with `pack.ts --prune`.
+**The museum pictures.** `derive.ts --all` made the files of 16,208 originals in 6,021 seconds: 45,360 files, no
+failure. `pack.ts --prune` then removed the 3,105 files that no media record publishes and wrote two packs with
+42,274 files.
 
-| Source | Media records | Pictures with files | Files | Bytes |
-|---|--:|--:|--:|--:|
-| The Met (`met/`) | 13,588 | 13,588 | 38,327 | 2,543,688,938 |
-| Cleveland (`cleveland/`) | 892 | 892 | 2,005 | 50,818,076 |
-| The Walters (`walters/`) | 19 | 19 | 47 | 1,555,239 |
-| Wellcome (`wellcome/`) | 693 | 632 | 1,895 | 452,638,121 |
-| **All** | **15,192** | **15,131** | **42,274** | **3,048,700,374** |
+**Five sets of Commons** (Bonfils, David Roberts, Frith, Lepsius, Prisse d'Avennes) came in a second run, to
+prove the rule of the packs. 1,697 pictures took 806 seconds with four workers when 464 of them were made already.
+The pack tool kept `pack-0001.tar` and `pack-0002.tar` as they were (same bytes, same SHA-256, same time on the
+disk) and wrote `pack-0003.tar` with the 4,917 new files. Three of those are of one Wellcome picture that lost its
+`prophet-depiction` flag when the classifier was corrected (a plate of the plant "Jacobæa").
 
-The 61 Wellcome records without files are flagged `prophet-depiction`. 19 pictures are flagged `human-remains`
-(17 of the Met, 2 of Wellcome) and have a veil.
+| Source | Media records | Without files (`prophet-depiction`) | Pictures with files | Files | Bytes |
+|---|--:|--:|--:|--:|--:|
+| The Met (`met/`) | 13,588 | 0 | 13,588 | 38,327 | 2,543,688,938 |
+| Cleveland (`cleveland/`) | 892 | 0 | 892 | 2,005 | 50,818,076 |
+| The Walters (`walters/`) | 19 | 0 | 19 | 47 | 1,555,239 |
+| Wellcome (`wellcome/`) | 693 | 60 | 633 | 1,898 | 454,357,133 |
+| Commons, five sets (`commons/`) | 1,708 | 12 | 1,696 | 4,914 | 512,262,814 |
+| **All** | **16,900** | **72** | **16,828** | **47,191** | **3,562,682,200** |
+
+21 pictures are flagged `human-remains` and have a veil: 17 of the Met, 2 of Wellcome, 2 of Commons.
 
 | Width | Files | Bytes |
 |---|--:|--:|
-| 400 | 14,435 | 152,397,864 |
-| 960 | 12,695 | 646,833,622 |
-| 1920 | 9,802 | 1,743,699,775 |
-| the width of the original, below 1920 | 5,323 | 505,761,067 |
-| veil | 19 | 8,046 |
+| 400 | 16,126 | 178,775,031 |
+| 960 | 14,226 | 761,928,786 |
+| 1920 | 10,906 | 1,999,740,685 |
+| the width of the original, below 1920 | 5,912 | 622,228,799 |
+| veil | 21 | 8,899 |
 
 | Pack | Files | Bytes | SHA-256 |
 |---|--:|--:|---|
 | `pack-0001.tar` | 29,300 | 1,899,869,696 | `1c426eea640592e62f5a5424f5eae0c35a4f79027cd1a624745465f1c52ab877` |
 | `pack-0002.tar` | 12,974 | 1,181,279,744 | `a2760bfa5b4de56e9f14bd64c82d7e4d1cd85368a5c680a65431d3b08446cc9c` |
+| `pack-0003.tar` | 4,917 | 517,752,320 | `592fce351993a1bb172b8bd1e0828cd0bce2b5dbc05ebd5ab6ad639f57fce851` |
 
-Checked after the run: the system `tar` lists the 12,974 members of `pack-0002.tar`; `shasum -a 256` of the pack
-gives the hash of the index; a member taken out with `tar -x` has the hash of its line in the index.
+Checked after the runs: the system `tar` lists the 12,974 members of `pack-0002.tar`; `shasum -a 256` of each
+pack gives the hash of the index; a member taken out with `tar -x` has the hash of its line in the index.
 
-Sources without pictures in this run:
+Sources without pictures:
 
 - The Smithsonian: all 1,328 harvested files with a picture's name are 245-byte refusal pages. No media record.
 - The Art Institute of Chicago: records only, as the task says.
@@ -257,7 +292,8 @@ gh release create media-packs --repo amado2k5/egypt-museum --target main \
   --notes "Image derivatives of egypt.islam.museum. derived/media/ in the repository lists every file with its SHA-256. Every picture carries an open licence that its media record in data/media/ names."
 gh release upload media-packs --repo amado2k5/egypt-museum \
   /Volumes/egypt-build/out/media-packs/pack-0001.tar \
-  /Volumes/egypt-build/out/media-packs/pack-0002.tar
+  /Volumes/egypt-build/out/media-packs/pack-0002.tar \
+  /Volumes/egypt-build/out/media-packs/pack-0003.tar
 ```
 
 After a later run that adds packs, upload only the new ones with `gh release upload`. When the pack tool says
@@ -266,6 +302,22 @@ release before the commit with its index is deployed, or the workflow `media.yml
 
 ## 10. Not done, and known limits
 
+- **Nine sets of Commons wait.** Their pictures are not derived, so they have no media records yet (the check
+  `licences` asks for every file of every record). In `tools/ingest/commons-media.ts` they are in the list
+  `WAITING`: `description-de-l-egypte` (3,336 pictures, 30 megapixels each on average), `islamic-architecture-cairo`
+  (4,514), `history-of-cairo` (2,902), `october-war-1973` (1,692), `elephantine-papyri` (743),
+  `egyptian-revolution-2011` (588), `suez-crisis` (588), `egyptian-revolution-1919` (168),
+  `egyptian-revolution-1952` (134): 14,665 records in a trial run. With four workers, while other jobs ran, the
+  Mac made 1,233 Commons pictures in 806 seconds (1.5 in a second; 0.9 in the slowest part). So the nine sets
+  need about three to five hours; this is an estimate. About 1,380 of their pictures are made already and wait
+  in `$EGYPT_WORK/media/commons/`; so do not use `--prune` before the sets are added. For each set: move its name to `SETS`, run `node tools/ingest/commons-media.ts`, then
+  `node tools/media/derive.ts --sets <name>`, then `node tools/ingest/commons-media.ts` again if a picture failed,
+  then `node tools/media/pack.ts` and `node tools/check/media.ts`.
+- The trial run over all fourteen sets flagged 30 Commons pictures `human-remains` and 24 `prophet-depiction`,
+  left out 64 records by the content-safety rule, and found 99 files that are not usable pictures. 1,540 of the
+  16,373 titles are in Hebrew, Arabic, Cyrillic or Chinese letters: the label of such a record is not English.
+- The sets of the wars and the revolutions can hold pictures of the wounded and the dead that no caption names.
+  The flag `human-remains` does not find those. Whoever links these pictures to records must look at them.
 - The flags come from words. A picture whose record does not name what it shows is not flagged. Every run of an
   ingest tool writes the flagged records, with the words that gave the flag, to its statistics file in
   `$EGYPT_WORK/objects/` for a person to review.

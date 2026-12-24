@@ -248,8 +248,9 @@ const BARE: RegExp[] = [
   // "depicting Moses", "showing Jonah", "represents Abraham".
   new RegExp(`\\b(?:depict(?:s|ing|ed)?|show(?:s|ing|n)?|represent(?:s|ing|ed)?|portray(?:s|ing|ed)?|illustrat(?:es|ing|ed)) (?:the |a |an )?(?:[a-z]+ ){0,3}?${P}\\b`),
   // In a title, the name anywhere, once the names of ordinary people and of places are taken out: "The mother
-  // of Moses abandons her child", "Sarah demands that Abraham evict Hagar".
-  new RegExp(`\\b${P}\\b`),
+  // of Moses abandons her child", "Sarah demands that Abraham evict Hagar". A letter of any alphabet ends a word:
+  // the plant "Jacobæa" is not Jacob.
+  new RegExp(`(?<!\\p{L})${P}(?!\\p{L})`, 'u'),
   // The Arabic forms are everyday names too, so in a title they count only in a scene: "Yusuf gives a banquet",
   // "Yusuf's beauty".
   new RegExp(`\\b(?:${ARABIC.filter((n) => !['adam', 'lot', 'job'].includes(n)).join('|')}) ${SCENE_AFTER}\\b`),

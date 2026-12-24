@@ -144,6 +144,8 @@ test('more names of people and places that are not depictions', () => {
   assert.equal(isProphetDepiction({ title: 'Poort van David te Jeruzalem' }), false);
   assert.equal(isProphetDepiction({ title: "The Virgin's Tree at Matariya" }), false);
   assert.equal(isProphetDepiction({ title: 'Ascension de la grande pyramide par un touriste' }), false);
+  // A longer word that begins with a name.
+  assert.equal(isProphetDepiction({ title: 'A flowering Lunaria fruticosa and a flowering Jacobæa ægyptiaca' }), false);
   // The scenes still count.
   assert.equal(isProphetDepiction({ title: 'The Ascension' }), true);
   assert.equal(isProphetDepiction({ title: 'Joseph vendu par ses frères' }), true);
