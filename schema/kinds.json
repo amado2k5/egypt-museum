@@ -852,6 +852,10 @@
     "city",
     "cities"
    ],
+   "delta": [
+    "delta",
+    "deltas"
+   ],
    "depression": [
     "depression",
     "depressions"
@@ -871,6 +875,10 @@
    "governorate": [
     "governorate",
     "governorates"
+   ],
+   "gulf": [
+    "gulf",
+    "gulfs"
    ],
    "hamlet": [
     "hamlet",
@@ -932,6 +940,10 @@
     "river",
     "rivers"
    ],
+   "sea": [
+    "sea",
+    "seas"
+   ],
    "settlement": [
     "settlement",
     "settlements"
@@ -947,6 +959,10 @@
    "spring": [
     "spring",
     "springs"
+   ],
+   "strait": [
+    "strait",
+    "straits"
    ],
    "town": [
     "town",

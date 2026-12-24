@@ -71,6 +71,9 @@ const TYPES = JSON.parse(readFileSync(join(ROOT, 'schema', 'wikidata-types.json'
 const TYPE_MAP = new Map<string, [string, string]>(TYPES.map.map((r: string[]) => [r[0], [r[2], r[3]]]));
 const TYPE_ORDER: string[] = TYPES.map.map((r: string[]) => r[0]);
 const SKIP = new Set<string>(TYPES.skip.map((r: string[]) => r[0]));
+// Single entities with a class and a kind of their own: an entity with no type, or with a type that cannot be
+// mapped as a whole (`named` in the same file).
+const NAMED = new Map<string, { cls: string; kind: string }>((TYPES.named ?? []).map((r: string[]) => [r[0], { cls: r[2], kind: r[3] }]));
 
 /** Settlement kinds: the places that people live in. */
 export const SETTLEMENT_KINDS = new Set(['governorate', 'district', 'city', 'town', 'village', 'quarter', 'hamlet',
@@ -78,6 +81,8 @@ export const SETTLEMENT_KINDS = new Set(['governorate', 'district', 'city', 'tow
 
 /** The class and kind of an entity, `'skip'` when one of its types is left out on purpose, or null. */
 export function classify(e: WdEntity): { cls: string; kind: string } | 'skip' | null {
+  const named = NAMED.get(e.q);
+  if (named) return { ...named };
   const types = ids(e, 'P31');
   if (types.some((t) => SKIP.has(t))) return 'skip';
   const t = TYPE_ORDER.find((x) => types.includes(x));

@@ -3,19 +3,22 @@
 // which reads the same work file. Run this tool after `islam-museum.ts`: an entity that islam.museum already
 // keeps (the same Wikidata id, or the same name and year of death) is not made twice.
 //
-//   node tools/ingest/wikidata.ts
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+//   node tools/ingest/wikidata.ts [--dry] [--new <file>]
+//
+// `--dry` writes nothing. `--new <file>` lists the records that the last run did not have.
+import { writeFileSync } from 'node:fs';
 import { findBlocked } from '../safety/blocked.ts';
 import { chapterForDynasty, chapterForYear, chaptersInText, dateFromWikidata, endCannotBe } from './lib/chronology.ts';
 import { writeShards } from './lib/jsonl.ts';
-import { ROOT } from './lib/paths.ts';
+import { keepRules, typesFile, verdict } from './lib/leftout.ts';
 import { Registry } from './lib/registry.ts';
 import { officeDates, officeStatements, ruleReader, samePerson } from './lib/rule.ts';
 import { slugify } from './lib/slug.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
-import { best, classify, first, HARVESTED, ids, needQualifiers, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
+import { best, first, HARVESTED, ids, needQualifiers, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
+const DRY = process.argv.includes('--dry');
+const NEW_FILE = process.argv.includes('--new') ? process.argv[process.argv.indexOf('--new') + 1] : undefined;
 // The statements of rule need the jurisdiction and the mark of an approximate date (see lib/rule.ts).
 needQualifiers(['P1001', 'P1480']);
 // The offices of rule over Egypt (schema/rulers.json). Each is a record of this tool, whatever its type in the
@@ -24,11 +27,6 @@ needQualifiers(['P1001', 'P1480']);
 const RULE = ruleReader();
 // A description that says what the entity is in Wikimedia, and nothing about the office.
 const WIKIMEDIA_DESC = /^Wikimedia (list article|disambiguation page|category|template)$/i;
-// Kinds with many entities that are a name and a coordinate only. They need one more sign of substance.
-const THIN = new Set(['mosque', 'church', 'cemetery', 'street', 'building', 'coin', 'artefact', 'house', 'park', 'square',
-  'tomb', 'mausoleum', 'figurine', 'vessel', 'amulet', 'statue', 'model', 'music', 'television-series', 'periodical',
-  'government-body', 'institute', 'football-club', 'sports-club', 'bridge', 'cabinet']);
-
 const ORDINALS: Record<string, number> = {};
 ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth',
   'Thirteenth', 'Fourteenth', 'Fifteenth', 'Sixteenth', 'Seventeenth', 'Eighteenth', 'Nineteenth', 'Twentieth',
@@ -41,8 +39,15 @@ const existing = new Map<string, string>();
 // The years of life of the people that another source keeps with a Wikidata id, to see a wrong id.
 const lifeOf = new Map<string, { start?: DateV; end?: DateV }>();
 const nameKey = (cls: string, label: string, y: number | undefined) => `${cls}|${slugify(label)}|${y ?? ''}`;
+// The ids of the last run of this tool: an entity keeps its id when the table of types grows, and a new record
+// takes a slug that is free (lesson `ingest-run-order`). Without this the more prominent of two entities with one
+// name would take the plain slug from a record that has it.
+const prev = new Map<string, string>();
 const registry = Registry.load((rec) => {
-  if (rec.prov.by === 'ingest/wikidata') return true;
+  if (rec.prov.by === 'ingest/wikidata') {
+    if (rec.ext?.wikidata) prev.set(rec.ext.wikidata, rec.id);
+    return true;
+  }
   const cls = rec.id.slice(0, rec.id.indexOf('/'));
   if (cls === 'person' && rec.end) existing.set(nameKey(cls, rec.label, rec.end.y), rec.id);
   if (cls === 'person' && rec.ext?.wikidata) lifeOf.set(rec.id, { start: rec.start, end: rec.end });
@@ -51,19 +56,17 @@ const registry = Registry.load((rec) => {
 const stats: Record<string, number> = {};
 const bump = (k: string) => { stats[k] = (stats[k] ?? 0) + 1; };
 
-// Referenced entities whose label names a listed organisation. An entity that points to one is left out.
-const blockedRefs = new Set<string>();
-for (const [q, l] of labels) {
-  if (findBlocked([l.en, l.ar, l.den].filter(Boolean).join(' \n ')).length) blockedRefs.add(q);
-}
-const SENSITIVE_PROPS = ['P463', 'P102', 'P108', 'P106', 'P1344', 'P607', 'P793', 'P710', 'P39', 'P361', 'P138',
-  'P921', 'P180', 'P54', 'P737', 'P1066', 'P112', 'P127'];
-// The museum's own caution for short Wikidata descriptions (schema/caution.json).
-const CAUTION = JSON.parse(readFileSync(join(ROOT, 'schema', 'caution.json'), 'utf8'));
-const PERSON_DESC = new RegExp(CAUTION.person_desc, 'i');
-const PERSON_OCCUPATION = new RegExp(CAUTION.person_occupation, 'i');
-const EVENT_DESC = new RegExp(CAUTION.event_desc, 'i');
-const KEEP = new Set<string>(CAUTION.keep.map((k: { wikidata: string }) => k.wikidata));
+// What is kept and what is left out: the tables of `schema/`, the museum's own caution and the hard block
+// (lib/leftout.ts). The report tools/dev/left-out.ts asks the same rules.
+const KEEPING = keepRules(labels);
+// An entity that is the same thing as a record of another source that has no Wikidata id, or another id:
+// `same` in schema/wikidata-types.json names the record. No second record is made, and a relation to the entity
+// leads to that record.
+const SAME = new Map<string, { id: string; label: string }>((typesFile().same ?? []).map((row) => [row[0]!, { label: row[1]!, id: row[2]! }]));
+// Every entity that the table names (`named`, `out`, `same`) is read back: the stored file must hold it under the
+// label that the table gives (lesson `identifiers-from-tools`).
+const NAMED_LABEL = new Map<string, string>([...(typesFile().named ?? []), ...(typesFile().out ?? []), ...(typesFile().same ?? [])].map((row) => [row[0]!, row[1]!]));
+const namedSeen = new Set<string>();
 
 type Kept = { e: WdEntity; cls: string; kind: string; imp: 1 | 2 | 3 };
 const kept: Kept[] = [];
@@ -77,13 +80,14 @@ const cameAfter = new Map<string, { before: string; office: string }[]>();
 // An entity whose Wikidata id stands on the record of another person: another source keeps the id, and the years
 // of life contradict (lib/rule.ts). No relation of this tool points to that record through this entity.
 const notSame = new Set<string>();
-
-function substance(e: WdEntity): boolean {
-  return Boolean(e.sl.en || e.sl.ar || e.c.P18 || e.c.P571 || e.c.P580 || e.c.P585 || e.c.P373 || e.c.P84 ||
-    e.c.P112 || e.c.P88 || e.c.P1435 || e.c.P189 || e.c.P195);
-}
+const entityOf = new Map<string, WdEntity>();
 
 for (const e of wdEntities()) {
+  const expected = NAMED_LABEL.get(e.q);
+  if (expected !== undefined) {
+    if (e.en !== expected) throw new Error(`schema/wikidata-types.json expects the label "${expected}" for ${e.q}; the stored file has "${e.en}"`);
+    namedSeen.add(e.q);
+  }
   const office = RULE.byQ.get(e.q);
   if (office) {
     if (e.en !== office.label) throw new Error(`schema/rulers.json expects the label "${office.label}" for ${e.q}; the stored file has "${e.en}"`);
@@ -103,23 +107,13 @@ for (const e of wdEntities()) {
       if (st.replacedBy && st.replacedBy !== e.q && RULE.isRule(st)) push(cameAfter, st.replacedBy, { before: e.q, office: st.office });
     }
   }
-  const c = classify(e);
-  if (c === 'skip') { bump('skip: type left out on purpose'); continue; }
-  if (!c) { bump('skip: no mapped type'); continue; }
-  const { cls, kind } = c;
-  if (cls === 'place') { bump('left to the places ingest'); continue; }
-  if (!e.en) { bump('skip: no English label'); continue; }
-  if (/^Q\d+$/.test(e.en)) { bump('skip: no English label'); continue; }
-  if (THIN.has(kind) && !substance(e)) { bump(`skip: thin ${kind}`); continue; }
-  if (cls === 'person') {
-    if (!(e.sl.en || e.sl.ar || e.sl.arz || e.c.P39 || e.c.P97)) { bump('skip: person with no article and no office'); continue; }
-    const occ = ids(e, 'P106').map((q) => labelOf(q) ?? '').join(' | ');
-    if (!KEEP.has(e.q) && (PERSON_OCCUPATION.test(occ) || PERSON_DESC.test(e.den ?? ''))) { bump('skip: caution (the description of a person)'); continue; }
-  }
-  if (cls === 'event' && !KEEP.has(e.q) && EVENT_DESC.test(e.den ?? '')) { bump('skip: caution (the description of an event)'); continue; }
-  if (SENSITIVE_PROPS.some((p) => ids(e, p).some((q) => blockedRefs.has(q)))) { bump('skip: content-safety (linked to a listed organisation)'); continue; }
-  kept.push({ e, cls, kind, imp: importance(e) });
+  const v = verdict(e, KEEPING);
+  if (!v.keep) { bump(v.reason); continue; }
+  if (v.cls === 'place') { bump('left to the places ingest'); continue; }
+  kept.push({ e, cls: v.cls, kind: v.kind, imp: importance(e) });
+  entityOf.set(e.q, e);
 }
+for (const q of NAMED_LABEL.keys()) if (!namedSeen.has(q)) throw new Error(`schema/wikidata-types.json names ${q}, and the stored file has no such entity`);
 // An office of rule whose entity is not in the stored file: the harvest of labels holds its label and its
 // description, and the record says no more than these.
 for (const office of RULE.byQ.values()) {
@@ -136,6 +130,7 @@ for (const office of RULE.byQ.values()) {
 kept.sort((a, b) => a.imp - b.imp || b.e.nsl - a.e.nsl || Number(a.e.q.slice(1)) - Number(b.e.q.slice(1)));
 const idOf = new Map<string, string>();
 const mine = new Set<string>();
+const keptBefore = new Set<string>();
 function yearTag(d: DateV | undefined): string | undefined {
   return d ? (d.y < 0 ? `${-d.y}-bce` : `${d.y}`) : undefined;
 }
@@ -152,9 +147,26 @@ for (const k of kept) {
   idOf.set(k.e.q, office.id);
   mine.add(k.e.q);
 }
+// A record of the last run keeps its id, before any new record asks for a slug.
+for (const k of kept) {
+  const was = prev.get(k.e.q);
+  if (!was || RULE.byQ.has(k.e.q) || SAME.has(k.e.q) || !was.startsWith(k.cls + '/')) continue;
+  if (registry.lookup([`wikidata:${k.e.q}`]) || registry.has(was)) continue;
+  registry.claim(was, [`wikidata:${k.e.q}`]);
+  keptBefore.add(k.e.q);
+}
 for (const k of kept) {
   if (RULE.byQ.has(k.e.q)) continue;
   const key = `wikidata:${k.e.q}`;
+  const same = SAME.get(k.e.q);
+  if (same) {
+    if (k.e.en !== same.label) throw new Error(`schema/wikidata-types.json (same) expects the label "${same.label}" for ${k.e.q}; the stored file has "${k.e.en}"`);
+    if (!registry.has(same.id)) throw new Error(`schema/wikidata-types.json (same) joins ${k.e.q} to ${same.id}, and no record of another source has that id`);
+    idOf.set(k.e.q, same.id);
+    bump('already kept by another source (a join by name, schema/wikidata-types.json)');
+    continue;
+  }
+  if (keptBefore.has(k.e.q)) { idOf.set(k.e.q, prev.get(k.e.q)!); mine.add(k.e.q); bump('id of the last run kept'); continue; }
   const known = registry.lookup([key]);
   if (known) { idOf.set(k.e.q, known); bump('already kept by another source (same Wikidata id)'); continue; }
   const base = slugify(k.e.en!);
@@ -377,7 +389,24 @@ for (const recs of byClass.values()) {
     r.rel = (r.rel ?? []).filter(([, target]) => alive.has(target) || registry.has(target));
   }
 }
+// `--new <file>` lists the records that the last run did not have, for reading (lesson
+// `read-samples-of-ingest-output`): sitelinks, Wikidata id, record id, kind, label, dates, description, types.
+if (NEW_FILE) {
+  const lines: string[] = [];
+  for (const [, recs] of [...byClass].sort()) {
+    for (const rec of recs) {
+      const q = rec.ext?.wikidata;
+      if (!q || prev.has(q)) continue;
+      const e = entityOf.get(q);
+      const year = (d: DateV | undefined) => (d ? String(d.y) : '');
+      lines.push([e?.nsl ?? 0, q, rec.id, rec.kind, rec.label, year(rec.start), year(rec.end), (rec.desc ?? '').replace(/\s+/g, ' '),
+        rec.rel?.length ?? 0, e ? ids(e, 'P31').map((t) => `${t} ${labelOf(t) ?? ''}`.trim()).join('; ') : ''].join('\t'));
+    }
+  }
+  writeFileSync(NEW_FILE, lines.join('\n') + '\n');
+  console.log(`${lines.length} records that the last run did not have: ${NEW_FILE}`);
+}
 const written: Record<string, number> = {};
-for (const [cls, recs] of [...byClass].sort()) written[cls] = writeShards(cls, 'wikidata', recs);
-console.log('written', written);
+for (const [cls, recs] of [...byClass].sort()) written[cls] = DRY ? recs.length : writeShards(cls, 'wikidata', recs);
+console.log(DRY ? 'dry run, nothing written; records' : 'written', written);
 console.log(Object.entries(stats).sort((a, b) => b[1] - a[1]).map(([k, v]) => `  ${v}  ${k}`).join('\n'));

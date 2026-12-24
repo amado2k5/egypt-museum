@@ -38,7 +38,7 @@ const traced = (g: { key: string; q?: string; gn?: { id: string }; ar: string[];
   Boolean(TRACE) && [g.key, g.q ?? '', g.gn?.id ?? '', ...g.ar, ...g.en].some((t) => t.includes(TRACE));
 const trace = (g: Parameters<typeof traced>[0], what: string) => { if (traced(g)) console.log(`trace ${g.key} ${g.q ?? ''} gn:${g.gn?.id ?? ''} [${g.ar.join(' | ')}] [${g.en.join(' | ')}]: ${what}`); };
 const JOINS: string[] | undefined = process.env.EGYPT_JOINS ? [] : undefined;
-const leave = (reason: string, what: string) => { bump(reason); if (WHY && (examples[reason] ??= []).length < 12) examples[reason]!.push(what); };
+const leave = (reason: string, what: string) => { bump(reason); if (TRACE && what.includes(TRACE)) console.log(`trace ${what}: ${reason}`); if (WHY && (examples[reason] ??= []).length < 12) examples[reason]!.push(what); };
 
 // ---------------------------------------------------------------------------------------------------------
 // Inputs
