@@ -9,7 +9,7 @@ import { inventoryKey } from '../lib/holders.ts';
 import { allRecords, tidy, writeShards } from '../lib/jsonl.ts';
 import { normaliseLicence } from '../lib/licence.ts';
 import { MediaReview } from '../lib/media-review.ts';
-import { midYear, readSpan, type DateRefusal, type Span } from '../lib/object-date.ts';
+import { midYear, readSpan, titleAgainstDate, type DateRefusal, type Span } from '../lib/object-date.ts';
 import { Importance, importanceByRule, IMPORTANCE_FILE } from '../lib/object-importance.ts';
 import { objectKind, type KindText } from '../lib/object-kind.ts';
 import { DATA, ROOT, WORK } from '../lib/paths.ts';
@@ -135,9 +135,21 @@ export function plain(text: string | undefined): string {
 /**
  * The date text of a source as it stands in a label or a sentence of the museum. The house style writes "BCE"
  * and "CE"; a full stop that the source doubled and a cataloguer's note "check" at the end are left out. The
- * fact "date" keeps the text as the source wrote it.
+ * fact "date" keeps the text as the source wrote it. The era stands once, after the years: "BCE 1500" and "-1000 (BCE)"
+ * become "1500 BCE" and "1000 BCE". `before` is true when the dates of the object are all before the common era: then a
+ * bare "1479–1425" gets its "BCE".
  */
-export function labelDate(text: string | undefined): string {
+export function labelDate(text: string | undefined, before = false): string {
+  const t = eraWords(text);
+  const minus = /^-?\d{3,4} ?(?:[-–]|to) ?-?\d{3,4} ?(?:-? ?BCE|\(BCE\)|CB)?$|^-\d{3,4} ?(?:\(?BCE\)?)?$/.exec(t);
+  // "1539-1292 BCE" is in order as the source writes it.
+  if (before && minus && !/^\d+ ?[-–] ?\d+ BCE$/.test(t)) return `${(t.match(/\d{3,4}/g) ?? []).join('–')} BCE`;
+  const first = /^BCE (\d{1,4})(?: ?[-–] ?(?:BCE? ?)?((?:\d{1,2}(?:st|nd|rd|th) [Cc]entury)|\d{1,4}))?(, .*)?$/.exec(t);
+  if (before && first) return `${first[1]}${first[2] ? `–${first[2].replace('C', 'c')}` : ''} BCE${first[3] ?? ''}`;
+  return t;
+}
+
+function eraWords(text: string | undefined): string {
   return tidy((text ?? '').replace(/\s+check\s*$/i, '').replace(/\bB\.\s?C\.(?:\s?E\.)?/g, 'BCE').replace(/\bA\.\s?D\.\s?(\d+(?:st|nd|rd|th)(?:\s?[–-]\s?\d+(?:st|nd|rd|th))?\s(?:century|centuries))/g, '$1 CE')
     .replace(/\bA\.\s?D\.\s?(\d{1,4}(?:\s?[–-]\s?\d{1,4})?)(?!\d|st|nd|rd|th)/g, '$1 CE')
     .replace(/\bA\.\s?D\./g, 'CE').replace(/(BCE|CE)\.+$/, '$1'));
@@ -179,11 +191,11 @@ export function isGenericTitle(title: string): boolean {
 }
 
 /** The label: the title, or, where it is empty or generic, the object name with the date text. */
-export function labelFor(o: Pick<ObjIn, 'title' | 'name' | 'dateText'>, kindLabel: string): string {
+export function labelFor(o: Pick<ObjIn, 'title' | 'name' | 'dateText'>, kindLabel: string, before?: boolean): string {
   const title = tidyTitle(o.title);
   if (title && !isGenericTitle(title)) return title;
   const base = title || cap(nameHead(o.name)) || cap(kindLabel);
-  const date = labelDate(o.dateText);
+  const date = labelDate(o.dateText, before);
   return date && date.length <= 60 ? `${base}, ${date}` : base;
 }
 
@@ -320,7 +332,10 @@ export function datesOf(o: ObjIn): { span: Span; refused?: Refused; words: strin
   // "Modern forgery", "Style of late Dynasty 18 but essentially modern": the period words describe a style.
   const doubted = NOT_ANCIENT.test(`${o.period ?? ''} ${o.dynasty ?? ''} ${o.dateText ?? ''}`);
   const words = doubted ? [] : periodChapters(periodText);
-  const { span, refused } = o.span ? { span: o.span, refused: undefined } : readSpan(o.dateText, o.begin, o.end, o.trustDates ?? 'text');
+  const read = o.span ? { span: o.span, refused: undefined } : readSpan(o.dateText, o.begin, o.end, o.trustDates ?? 'text');
+  const said = titleAgainstDate(o.title, read.span, /photograph|print|drawing|painting|postcard|negative|poster|book|model|replica|copy/i.test(`${o.name ?? ''} ${o.classification ?? ''} ${o.medium ?? ''}`));
+  if (said) return { ...datesOf({ ...o, title: undefined, span: undefined, begin: undefined, end: undefined, dateText: `${labelDate(said)}, by the title of the source; its field for the date says ${o.dateText}`, trustDates: 'text' }), shown: labelDate(said) };
+  const { span, refused } = read;
   const base = { span, words, doubted, periodText, fact: o.dateText };
   // A start before the common era and an end that the source does not say is in the common era, although every
   // period and dynasty that the museum names ended before 30 BCE: the sign of the end is a slip of the source
@@ -513,7 +528,7 @@ export class ObjectRun {
     const when = datesOf(o);
     // The label and the sentence speak for the museum, so they state no date that was refused.
     const told: ObjIn = { ...o, dateText: when.shown };
-    const label = labelFor(told, kindLabel);
+    const label = labelFor(told, kindLabel, (when.span.end ?? when.span.start)?.y !== undefined && (when.span.end ?? when.span.start)!.y < 0);
     if (!label || !/[A-Za-z]/.test(label)) return this.skip('no English label');
     if (tidyTitle(o.title) !== label) stats.labelsBuilt++;
 

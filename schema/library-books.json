@@ -1,5 +1,5 @@
 {
-  "about": "What the section In the library must know about a book and cannot read from its record. Read by tools/ingest/library-matches.py. leave_out: books that are not offered as reading on a subject, with the reason; they stay in the library and can still be cited where the text is about them. written: the last year that the text of a book can know of, where the record gives the year of a later print. common_words: words that are the whole name of a place and that a book uses for other things (al-Qasr, \"the palace\"), written without the article; no place is looked for by them. not_searched: records whose name is a common word, so that a search for it finds other things.",
+  "about": "What the section In the library must know about a book and cannot read from its record. Read by tools/ingest/library-matches.py. leave_out: books that are not offered as reading on a subject, with the reason; they stay in the library and can still be cited where the text is about them. written: the last year that the text of a book can know of, where the record gives the year of a later print. common_words: words that are the whole name of a place and that a book uses for other things (al-Qasr, \"the palace\"), written without the article; no place is looked for by them. years: the year of a book that the catalogue of the scan has wrong, read in the book itself (tools/ingest/library.ts). not_searched: records whose name is a common word, so that a search for it finds other things.",
   "leave_out": [
     ["source/laurence-austine-egyptian-civilization-its-sumerian-origin-1930", "It argues that the first kings of Egypt were Sumerians and Aryans, and it reads royal names in a way of its own."],
     ["source/massey-a-book-of-the-beginnings-1881", "It derives the languages and the peoples of Britain from Egypt by the sound of words."],
@@ -30,5 +30,8 @@
   "not_searched": [
     ["work/milestones", "The title of a modern book; the pages found speak of milestones of other things."],
     ["work/the-book-of-the-law", "A book of 1909; the pages found speak of books of law."]
+  ],
+  "years": [
+    {"scan": "great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1", "stored": 1830, "year": 1930, "says": "The preface is signed \"T. E. P. Liverpool, 1930.\" (scan p. 7)"}
   ]
 }

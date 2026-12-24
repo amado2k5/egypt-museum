@@ -7,5 +7,5 @@
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.442","hash":"d7e33d5bc31a45e2","status":"verified","terms":["Muhammad","Abduh","Grand","Mufti","Zaghloul"],"missing":["Saad"],"hint":["Muhammad Abduh","mufti","independence"],"offset":0},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.442","hash":"dc64dfa4b2d9531b","status":"verified","terms":["Kabul","Afghanistan","Hamadan","Persia"],"missing":["Shiite"],"hint":["Afghan nationality","Persia"],"offset":0},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.443","hash":"6f6c6e2a97247f7f","status":"verified","missing":["Istanbul"],"hint":["cage","closing years"],"offset":0},
-{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.443","hash":"9f47056135d83e1e","status":"verified","terms":["Paris","1884","Abduh","Britain","India"],"hint":["weekly","eighteenth","barred"],"offset":0}
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.443","hash":"9f47056135d83e1e","status":"verified","terms":["Paris","1884","Britain","India"],"missing":["Abduh"],"hint":["weekly","eighteenth","barred"],"offset":0}
 ]}

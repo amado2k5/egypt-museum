@@ -153,4 +153,4 @@ Foreign Minister Eban called this false. {cite:frus-1969-76v25 p.306 "Eban|false
 
 :: end
 
-The American study tells the first day as an Egyptian and Syrian attack. {cite:egypt-a-country-study-1991 p.120 "surprise attack|The Syrians"} Sinai came back by a [peace treaty](/event/egypt-israel-peace-treaty/), signed in March 1979. {cite:egypt-a-country-study-1991 p.125 "March 26, 1979"} The last Israeli soldiers left in April 1982. {cite:egypt-a-country-study-1991 p.129 "April 1982"}
+The American study tells the first day as an Egyptian and Syrian attack. {cite:egypt-a-country-study-1991 p.120 "surprise attack|The Syrians"} Sinai came back by a [peace treaty](/event/egypt-israel-peace-treaty/), signed in March 1979. {cite:egypt-a-country-study-1991 p.125 "March 26, 1979"} The Israeli soldiers left in April 1982, but [Taba](/place/taba/) came back only later. {cite:egypt-a-country-study-1991 p.129 "April 1982"} {cite:egypt-a-country-study-1991 p.333 "enclave of Taba"} {cite:lutmar-rubinovitz-the-suez-canal-2023 p.22 "Taba arbitration"}

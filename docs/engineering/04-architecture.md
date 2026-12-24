@@ -479,6 +479,9 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:ids` | slugs legal on every file system, unique without regard to case; an alias is no living id and has one record. |
 | `check:addresses` | every id and former id of the published version (`origin/main`) is a record, a former id of one, or stands in `schema/former.json`; after a merge that drops records, `node tools/ingest/former.ts` finds the heirs by their numbers in other lists |
 | `check:sources` | every record has a source; every fact points to one; every `{cite}` is verified |
+| `check:values` | every occupation, office and title of a person is one that a reader has read (`schema/values.json`), and an office that is a link leads to an office |
+| `check:rawtext` | no mark of a wiki, no word that a program writes for "nothing" and no "BC" in a label, a description or a fact |
+| `check:lives` | people who are tied to each other, or to an event, lived at one time |
 | `check:licences` | every media record has an allowed licence, a credit and a source address; no `link-only` media |
 | `check:safety` | the content-safety patterns find nothing in records, prose or built pages |
 | `check:honorifics` | no typed honorific in a record or a prose file; the builder adds them on the page |
@@ -497,9 +500,9 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:sitemaps` | every indexable page is in exactly one sitemap; no file above 45,000 addresses |
 | `npm test` | unit tests of the Workers, the publisher, the date and name code, the layout engine |
 
-**State on 24 December 2026.** `npm run check` runs 25 checks: `hygiene`, `encoding`, `safety`, `honorifics`, `quran`, `ids`,
-`addresses`, `schema`, `sources`, `licences`, `reviewed`, `cites`, `accounts`, `hiero`, `doclinks` and `contrast` on the repository
-(`npm run check:data`), then `html`, `links`, `images`, `weight`, `shell`, `sitemaps`, `manifest`, `search` and `texts` on the built
+**State on 24 December 2026.** `npm run check` runs 28 checks: `hygiene`, `encoding`, `safety`, `honorifics`, `quran`, `ids`,
+`addresses`, `schema`, `sources`, `values`, `rawtext`, `lives`, `licences`, `reviewed`, `cites`, `accounts`, `hiero`, `doclinks` and
+`contrast` on the repository (`npm run check:data`), then `html`, `links`, `images`, `weight`, `shell`, `sitemaps`, `manifest`, `search` and `texts` on the built
 site (`npm run check:built`; one scan of `dist/` feeds the first six).
 `check:a11y` and `check:screens` are one tool, `npm run check:browser` (`tools/check/browser.ts`): Playwright and
 axe on one page of every family, 13 sizes from 320×568 to 3840×2160, both themes, Room mode, with and without

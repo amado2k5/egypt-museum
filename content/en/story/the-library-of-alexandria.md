@@ -50,7 +50,7 @@ Caesar is silent about it. Cicero, who loved books, never speaks of such a loss,
 
 :: picture media/description-1268202
 
-The scholars had hard times under Rome. In 216 the emperor Caracalla had many people of the city killed, and he ended their common meals. By the 4th century the first library was gone, and the books were read in the temple of Serapis. {cite:butler-the-arab-conquest-of-egypt-1902 p.455 "216|Common Hall"} {cite:butler-the-arab-conquest-of-egypt-1902 p.456 "fourth century"}
+The scholars had hard times under Rome. In 215 or 216 the emperor Caracalla had many people of the city killed, and he ended their common meals. {cite:milne-a-history-of-egypt-under-roman-rule-1924 p.91 "Caracalla|215"} By the 4th century the first library was gone, and the books were read in the temple of Serapis. {cite:butler-the-arab-conquest-of-egypt-1902 p.455 "216|Common Hall"} {cite:butler-the-arab-conquest-of-egypt-1902 p.456 "fourth century"}
 
 Then a struggle over faith divided the city. Followers of the old gods held the temple as a fortress, and they killed Christians in the streets. In 391 the emperor Theodosius decided for the Christians. Under their bishop Theophilus they pulled the temple down. {cite:butler-the-arab-conquest-of-egypt-1902 p.457 "Theophilus|391"}
 

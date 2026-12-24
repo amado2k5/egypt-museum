@@ -28,6 +28,10 @@ import type { Fact, Name, Rec, Src } from './lib/types.ts';
 const BY = 'ingest/library';
 const DERIVED = join(ROOT, 'derived', 'library');
 const licences = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, unknown>;
+// Years that the catalogue of a scan has wrong, read on the page of the book itself, and lines about a source that
+// its reader must know (schema/library-books.json, schema/source-parts.json).
+const books = JSON.parse(readFileSync(join(ROOT, 'schema', 'library-books.json'), 'utf8')) as { years: { scan: string; stored: number; year: number; says: string }[] };
+const sourceNotes = new Map((JSON.parse(readFileSync(join(ROOT, 'schema', 'source-parts.json'), 'utf8')) as { notes: [string, string][] }).notes);
 const lines = [...readJsonl<Scan | DocScan>(join(WORK, 'library', 'scans.jsonl'))];
 const scans = lines.filter((s): s is Scan => !isDocScan(s));
 const docScans = lines.filter(isDocScan);
@@ -37,6 +41,8 @@ type XVol = { v: string; ia?: string; pg?: string; f?: string; n?: number; file?
 type X = { ia?: string[]; vols?: XVol[]; indexed?: boolean; pages?: number; alt?: { ia?: string; f?: string }[]; im?: string[]; basis?: string };
 const prevLabel = new Map<string, string>();
 const prevId = new Map<string, string>();
+// The records of this museum that an earlier run wrote. Texts cite them, so they stay when islam.museum gets the same book later.
+const ownBefore = new Set<string>();
 // The id that an earlier run gave to a document (ext.doc).
 const prevDoc = new Map<string, string>();
 // The same key as scanKey: the folder for a book of the islam.museum harvest and for one of several files of an
@@ -58,7 +64,7 @@ for (const f of existsSync(sourceDir) ? readdirSync(sourceDir).sort() : []) {
   if (!/^library-\d\d\.jsonl$/.test(f)) continue;
   for (const rec of readJsonl<Rec>(join(sourceDir, f))) {
     if (rec.ext?.doc) prevDoc.set(rec.ext.doc, rec.id);
-    else remember(rec.id, rec.x as X | undefined, rec.ext?.book);
+    else { remember(rec.id, rec.x as X | undefined, rec.ext?.book); ownBefore.add(rec.id); }
   }
 }
 const imFile = join(DERIVED, 'im-sources.jsonl');
@@ -107,9 +113,13 @@ const firstAuthor = (g: Group): string | undefined => {
   const keys = new Set(stated.map((c) => creatorKey(c)));
   return keys.size === 1 && !keys.has('') ? stated[0].split(';')[0].trim() : undefined;
 };
-const yearOf = (s: Scan): number | undefined =>
-  (s.list ? splitListLabel(s.list.label).year : undefined) ?? parseYear(s.ia_meta?.date) ?? parseYear(s.eg?.date) ??
-  parseYear(s.meta?.date) ?? parseYear(s.reg?.year);
+const yearOf = (s: Scan): number | undefined => {
+  const said = (s.list ? splitListLabel(s.list.label).year : undefined) ?? parseYear(s.ia_meta?.date) ?? parseYear(s.eg?.date) ??
+    parseYear(s.meta?.date) ?? parseYear(s.reg?.year);
+  const row = books.years.find((y) => y.scan === (s.ia ?? s.book));
+  if (row && said !== row.stored) throw new Error(`schema/library-books.json (years) expects the year ${row.stored} for ${row.scan}; the catalogue has ${said}`);
+  return row ? row.year : said;
+};
 
 // Which islam.museum sources belong to each book.
 const imOfGroup = new Map<Group, Match[]>();
@@ -193,8 +203,15 @@ for (const g of [...groups].sort((a, b) => (scanKey(a.vols[0].scan) < scanKey(b.
   if (!g.title || ids.has(g.title.toLowerCase())) { bump(`no usable title: ${cat}`); continue; }
   const lic = licenceOfGroup(g);
   const x = buildX(g);
+  // One of several files of an item is known by its folder; the id of the record was given to the item.
+  const keys = g.vols.flatMap((v) => (isPart(v.scan) && v.scan.ia ? [scanKey(v.scan), `ia:${v.scan.ia}`] : [scanKey(v.scan)]));
+  const own = keys.some((k) => ownBefore.has(prevId.get(k) ?? ''));
   const reuse = (imOfGroup.get(g) ?? []).find((m) => m.reuse);
-  if (reuse) {
+  if (reuse && own) {
+    reuse.reuse = false;
+    bump('islam.museum has the book too: the record of this museum stays, because texts cite it');
+  }
+  if (reuse?.reuse) {
     imEntries.push({ id: reuse.im, how: reuse.how, ...(g.from === 'harvest' ? { book: `${first.cat}/${first.book}` } : {}), lic: lic.cls, x });
     bump('islam.museum already has the book: its id is reused');
     report.push({ id: reuse.im, from: 'islam.museum', cat, lic: lic.cls, kind: imSources.get(reuse.im)!.kind, indexed: x.indexed === true, vols: g.vols.length, label: g.title });
@@ -205,8 +222,6 @@ for (const g of [...groups].sort((a, b) => (scanKey(a.vols[0].scan) < scanKey(b.
   x.basis = lic.basis;
 
   // The id: the one an earlier run gave to one of these volumes, else a new one from the title.
-  // One of several files of an item is known by its folder; the id of the record was given to the item.
-  const keys = g.vols.flatMap((v) => (isPart(v.scan) && v.scan.ia ? [scanKey(v.scan), `ia:${v.scan.ia}`] : [scanKey(v.scan)]));
   const years = g.vols.map((v) => yearOf(v.scan)).filter((y): y is number => y !== undefined);
   const y0 = years.length ? Math.min(...years) : undefined;
   const y1 = years.length ? Math.max(...years) : undefined;
@@ -261,7 +276,7 @@ for (const g of [...groups].sort((a, b) => (scanKey(a.vols[0].scan) < scanKey(b.
   const names: Name[] = [];
   if (g.titleAr) names.push({ t: g.titleAr, lang: 'ar', s: sMeta });
   const label = g.title;
-  const desc = g.from === 'list' && g.vols.length === 1 && tidy(first.list!.label) !== label ? first.list!.label : undefined;
+  const desc = g.from === 'list' && g.vols.length === 1 && tidy(first.list!.label) !== label ? first.list!.label : sourceNotes.get(id);
   const rec: Rec = {
     id, kind: g.kind, label, names, desc,
     ...(y0 !== undefined ? { start: { y: y0, p: 'year' as const } } : {}),
