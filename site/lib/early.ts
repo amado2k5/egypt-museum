@@ -26,7 +26,11 @@ export type EarlySet = {
   /** The last part of the ids of the pictures that the page of the set shows first. */
   start?: string[];
 };
-export type Chapter = { id: string; label: string; group: string; intro: string; links?: 'things' | 'people' };
+export type Chapter = {
+  id: string; label: string; group: string; intro: string; links?: 'things' | 'people';
+  /** The stories that tell more about the subject of the chapter (record ids). */
+  read?: string[];
+};
 export type ChapterGroup = { id: string; label: string };
 
 export type EarlyPicture = {
@@ -284,6 +288,15 @@ export function thenAndNow(store: Store, r: Pick<R, 'id' | 'img' | 'flags'>): Pa
     if (y && !/(?<!\d)1[5-9]\d\d(?!\d)/.test(date!.replace(/19[6-9]\d/g, ''))) return { then, now: m, nowWhen: y[1] };
   }
   return undefined;
+}
+
+/** The stories that tell more about the subject of a chapter. An id without a story stops the build. */
+export function storiesOf(store: Store, c: Chapter | undefined): R[] {
+  return (c?.read ?? []).map((id) => {
+    const r = store.byId.get(id);
+    if (!r) throw new Error(`schema/early-pictures/chapters.json names ${id}, which is no record`);
+    return r;
+  });
 }
 
 /** The first and the last year of the pictures of a list. */

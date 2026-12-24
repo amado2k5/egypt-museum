@@ -1,12 +1,12 @@
 // The gallery of early pictures: which picture is early, its title, what it shows, the order, the pages of the book,
 // the pair "then and now", the notice before human remains, and the names that the search gets.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import {
-  bookParts, cutPages, earlyDate, gallery, isView, lastYearOf, pictureHint, pictureNames, pictureSlug, pieces, riverSteps, shortTitle, thenAndNow, yearsOf,
-  type EarlySet,
+  bookParts, cutPages, earlyDate, gallery, isView, lastYearOf, pictureHint, pictureNames, pictureSlug, pieces, riverSteps, shortTitle, storiesOf, thenAndNow, yearsOf,
+  type Chapter, type EarlySet,
 } from '../site/lib/early.ts';
 import { namedIn, plainTitle, wholeTitle, type NameEntry } from '../site/lib/early-names.ts';
 import type { R, Store } from '../site/lib/store.ts';
@@ -181,6 +181,14 @@ test('upstream and downstream lead to the first plate of the next place; a plate
 test('the parts of the book stand by plate number, not by the river', () => {
   const g = gallery(museum([plate(20, 'Vue.', []), plate(3, 'Vue.', []), plate(100, 'Vue.', [])]));
   assert.deepEqual(bookParts(g.sets[0].list)[0].list.map((p) => p.r.x!.plate), ['3', '20', '100']);
+});
+
+test('every story that a chapter names exists', () => {
+  const { chapters } = JSON.parse(readFileSync(join(TABLES, 'chapters.json'), 'utf8')) as { chapters: Chapter[] };
+  const named = chapters.flatMap((c) => c.read ?? []);
+  assert.ok(named.length > 0);
+  for (const id of named) assert.ok(existsSync(join(ROOT, 'content', 'en', 'story', `${id.slice('story/'.length)}.md`)), id);
+  assert.throws(() => storiesOf(museum([]), { id: 'x', label: 'X', group: 'life', intro: '', read: ['story/none'] }), /story\/none/);
 });
 
 // ---- the page of a record ---------------------------------------------------------------------------------------

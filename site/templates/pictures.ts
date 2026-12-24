@@ -6,7 +6,7 @@ import { join as joinPath } from 'node:path';
 import { chapterForYear } from '../../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { date } from '../lib/dates.ts';
-import { bookParts, cutPages, gallery, PICTURES, placeInBook, riverSteps, yearsOf, type Chapter, type EarlyPicture, type Gallery, type SetPictures } from '../lib/early.ts';
+import { bookParts, cutPages, gallery, PICTURES, placeInBook, riverSteps, storiesOf, yearsOf, type Chapter, type EarlyPicture, type Gallery, type SetPictures } from '../lib/early.ts';
 import { plainTitle, wholeTitle } from '../lib/early-names.ts';
 import { h, join, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
@@ -163,7 +163,11 @@ ${sources(store, notes, s.set.title, url)}</div>`;
     pages += listOf(store, out, {
       base: chapterUrl(s, c.id), title: c.label, lede: c.intro, list, count: howMany(list.length, s.set), crumbs: [TOP, HOME, [url, s.set.label]],
       chapter: BOOK_CHAPTER, reach: onRiver ? reachOf(list) : undefined,
-      foot: () => (before || after ? h`<nav class="compass" aria-label="${t('compass.label')}"><ul>${before}${after}</ul></nav>` : ''),
+      foot: () => {
+        const stories = storiesOf(store, c);
+        return h`${stories.length ? h`<section aria-labelledby="h-read"><h2 id="h-read">${t('pic.read')}</h2>${cards(store, stories)}</section>` : ''}${
+          before || after ? h`<nav class="compass" aria-label="${t('compass.label')}"><ul>${before}${after}</ul></nav>` : ''}`;
+      },
     });
   });
   for (const b of parts) pages += listOf(store, out, {
@@ -227,6 +231,8 @@ function picturePage(store: Store, g: Gallery, s: SetPictures, p: EarlyPicture):
   const same = set.book ? undefined : p.shows.find((x) => (g.of.get(x.id)?.length ?? 0) > 1);
   const others = same ? g.of.get(same.id)!.filter((x) => x !== p) : [];
   const { up, down } = riverSteps(g, p);
+  // In the valley a plate leads to its place. A plate of a craft, an instrument or a plant leads to the story of its subject.
+  const stories = chapter && chapter.group !== 'river' ? storiesOf(store, chapter) : [];
   const step = (x: EarlyPicture | undefined, key: string, word: string, rel = '') => (x ? h`<li class="go-${key}"><a href="${x.url}" data-go="${key}"${rel ? raw(` rel="${rel}"`) : ''}><span class="dir">${word}</span> <span class="to">${x.title}</span></a></li>` : '');
   const steps = [step(p.prev, 'e', t('pic.prev', set.one), 'prev'), step(p.next, 'l', t('pic.next', set.one), 'next'), step(up, 'u', t('compass.upstream')), step(down, 'd', t('compass.downstream'))];
   const kicker = join([h`<a href="${setUrl(s)}">${set.label}</a>`, chapter ? h`<a href="${chapterUrl(s, chapter.id)}">${chapter.label}</a>` : ''], ' · ');
@@ -238,7 +244,8 @@ ${figure(store, r.id, true)}
 <div class="rec-main">
 ${p.shows.length ? h`<section aria-labelledby="h-shows"><h2 id="h-shows">${t('pic.shows')}</h2>${cards(store, p.shows)}</section>` : ''}
 ${p.about.length ? h`<section aria-labelledby="h-about"><h2 id="h-about">${t('pic.about')}</h2>${cards(store, p.about)}</section>` : ''}
-${!p.shows.length && !p.about.length ? h`<p class="library-note">${t('pic.nolink')}</p>` : ''}
+${stories.length ? h`<section aria-labelledby="h-read"><h2 id="h-read">${t('pic.read')}</h2>${cards(store, stories)}</section>` : ''}
+${!p.shows.length && !p.about.length && !stories.length ? h`<p class="library-note">${t('pic.nolink')}</p>` : ''}
 ${more.length && chapter ? h`<section aria-labelledby="h-more"><h2 id="h-more">${t('pic.more', chapter.label)}</h2>${tiles(more)}<p class="more"><a href="${chapterUrl(s, chapter.id)}">${t('pic.more.all', howMany(mates.length, set))}</a></p></section>` : ''}
 ${same ? h`<section aria-labelledby="h-same"><h2 id="h-same">${t('pic.of', same.label)}</h2>${tiles(others.slice(0, EARLY_CAP))}${others.length > EARLY_CAP ? h`<p class="more"><a href="${same.url}${EARLY_LIST}">${t('pic.sect.all', num(others.length + 1))}</a></p>` : ''}</section>` : ''}
 </div></div>
