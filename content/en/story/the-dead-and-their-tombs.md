@@ -11,7 +11,7 @@ Long before the first king, villagers of the [Nile](/place/nile/) valley buried 
 ## A house for the dead
 
 :: period period/old-kingdom
-:: place monument/saqqara
+:: place place/saqqara
 :: picture media/met-543937
 :: see object/met-543937, monument/pyramid-of-djoser, object/cleveland-141479
 
@@ -36,7 +36,7 @@ From the time of Thutmose I, the kings cut their own tombs into the rock of the 
 
 :: period period/late-period
 :: picture media/description-1267988
-:: see place/memphis, monument/saqqara, deity/anubis
+:: see place/memphis, place/saqqara, deity/anubis
 
 The Greek writer Herodotus says that embalming was a craft which certain men inherited. {cite:herodotus-an-account-of-egypt "inherit this as a craft"} They showed the family painted models of wood and offered three kinds of work, each with its price. {cite:herodotus-an-account-of-egypt "wooden models of corpses|third is the least expensive"} The best work took seventy days, with a salt called natron and bands of fine linen. {cite:herodotus-an-account-of-egypt "natron for seventy days|fine linen cut into bands"} The family then ordered a wooden case in the shape of a person. {cite:herodotus-an-account-of-egypt "wooden figure made in the shape of a man"}
 
@@ -57,7 +57,7 @@ Many people were sent home by ship, with a wooden label. {cite:erman-a-handbook-
 
 :: period period/byzantine-coptic
 :: place monument/abu-mena
-:: see monument/saqqara, monument/gabbanat-el-bagawat
+:: see place/saqqara, monument/gabbanat-el-bagawat
 
 Some early Christians were embalmed and lay in the same burial grounds as their neighbours of the old religion. {cite:erman-a-handbook-of-egyptian-religion-1907 p.273 "mummified according to pagan rites|buried among pagans"} Words on their labels, such as "gone to rest", tell them apart. {cite:erman-a-handbook-of-egyptian-religion-1907 p.272 "gone to rest"} Later gravestones carry the cross, doves and the front of a shrine. {cite:british-museum-a-guide-to-the-egyptian-collections-in-the-british "pediments of shrines|figures of doves|prominent the cross"}
 

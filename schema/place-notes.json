@@ -1,5 +1,5 @@
 {
-  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join ('wikidata:Q…' or 'geonames:…'; 'pleiades:…' gives the identifier only). 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. 'districts' can move a district to another governorate ('gov') with a note. 'entities' are rules for one Wikidata entity, or for one row of the gazetteer that has no Wikidata entity (its key, for example 'osm:node/…'): 'skip' leaves it out, 'noDesc' does not use its description, 'dropNames' does not use the names listed, 'noPoint' does not use its point, 'kind' and 'desc' replace the values that the rules give, 'label' replaces the label and 'labelSource' is the source that spells it so, 'heir' is the entry whose record a former id leads to when this one has no record any more. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide, or for one case that a rule cannot tell from its neighbours; each rule names its evidence.",
+  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join ('wikidata:Q…' or 'geonames:…'; 'pleiades:…' gives the identifier only). 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. 'districts' can move a district to another governorate ('gov') with a note. 'entities' are rules for one Wikidata entity, or for one row of the gazetteer that has no Wikidata entity (its key, for example 'osm:node/…'): 'skip' leaves it out, 'keep' keeps a place abroad that no entity of another class names, 'noDesc' does not use its description, 'dropNames' does not use the names listed, 'noPoint' does not use its point, 'kind' and 'desc' replace the values that the rules give, 'label' replaces the label and 'labelSource' is the source that spells it so, 'heir' is the entry whose record a former id leads to when this one has no record any more. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide, or for one case that a rule cannot tell from its neighbours; each rule names its evidence.",
   "units": {
     "EG350508": {
       "what": "Tiran Island (Geziret Tiran in the administrative list)",
@@ -162,7 +162,7 @@
       "what": "Hermopolis Parva, the ancient city in the 15th nome of Lower Egypt. The title of its English article, without the words in brackets, is \"Hermopolis\", the name of the greater city in Upper Egypt; the English label of Wikidata is \"Hermopolis Parva\". The Arabic label of Wikidata, الأشمونين, is the name of the village at the greater city in Minya (GeoNames row 361538, which the entity names by the same mistake).",
       "label": "Hermopolis Parva",
       "labelSource": {"id": "source/wikidata", "loc": "Q3134253", "url": "https://www.wikidata.org/wiki/Q3134253", "at": "2026-12-24", "note": "The English label of this entity"},
-      "dropNames": ["الأشمونين"]
+      "dropNames": ["الأشمونين", "El-Ashmunein", "Mansura"]
     },
     "Q22931585": {
       "what": "The quarter السويس of the city of Suez. Wikidata types it as a quarter; its Arabic article is \"السويس (حي)\" and its other Arabic name is \"حي السويس\" (the quarter of Suez). Its English label is \"Suez\", the same as the label of the city (Q134514). No source has a Latin spelling of the longer name, so the label is the English label with the kind of the place in brackets, as in the title of the Arabic article.",
@@ -186,6 +186,38 @@
     "Q12191100": {
       "what": "Al Qarah, Qena. The English label of Wikidata is a translation of the word (\"continent\"); the title of its article is right.",
       "dropNames": ["Continent (qena)"]
+    },
+    "Q499019": {
+      "what": "Jebel Barkal, the mountain in Sudan with the temples of Napata. Wikidata (the stored copy) types it as a mountain and an archaeological site and makes it a part of \"Gebel Barkal and the Sites of the Napatan Region\" (Q15278408). It is south of the frame of the museum's map, and no stored entity names it as its place.",
+      "keep": "the temples of Napata belong to the chapters of the New Kingdom and of the Twenty-fifth Dynasty"
+    },
+    "Q1992209": {
+      "what": "The Nilometer of Rawda. Wikidata types it as a site and as a tourist attraction. It is the building that islam.museum keeps (building/nilometer-of-rawda): schema/record-fixes.json joins the two, and the address of the old record leads there.",
+      "skip": "a building, kept as monument/nilometer-of-rawda"
+    },
+    "Q245062": {
+      "what": "Philae, the island that lies under the water. The Arabic names \"أجيليكا\" and \"جزيرة أجيليكا\" that Wikidata lists are those of Agilkia, the island to which the temples were moved: another record (monument/agilkia-island).",
+      "dropNames": ["أجيليكا", "جزيرة أجيليكا"]
+    },
+    "Q381038": {
+      "what": "Sais, today Sa El-Hagar. GeoNames lists \"San el-Hagar\" among its other names, and Pleiades does so too. That is the name of Tanis (place/san-el-hagar-el-qebliya).",
+      "dropNames": ["San el-Hagar", "Ṣân el-Ḥagar", "Ṣan el-Ḥagar"]
+    },
+    "Q12199527": {
+      "what": "Bani Youssef, a village of Giza. The Arabic label of Wikidata and one other name write \"Beni Suef\", the name of a city and of a governorate further south. The titles of both articles have \"بني يوسف\", and so has the list of the units.",
+      "dropNames": ["بني سويف", "بنى سويف", "بني سويف، الجيزة", "بنى سويف، الجيزة"]
+    },
+    "Q803982": {
+      "what": "Beit Khallaf. GeoNames (row 351441) lists \"Naj‘ as Sarāwirah\" among its other names: the name of a hamlet, and not a form of the name of the village.",
+      "dropNames": ["Naj‘ as Sarāwirah", "Naj` as Sarawirah"]
+    },
+    "Q4118669": {
+      "what": "Al-Askar. The description of Wikidata calls it the first capital of Egypt under Muslim rule. That was Fustat. Stanley Lane-Poole, A History of Egypt in the Middle Ages (1901), p. 55: the governors of the Abbasids left Fustat for a new quarter, al-Askar, in 750.",
+      "desc": "Seat of the Abbasid governors of Egypt, founded beside Fustat in 750"
+    },
+    "gn:412814": {
+      "what": "A quarter of Port Said that GeoNames (row 412814) lists under the name \"Syria\". A visitor who comes from a page on Syria must see at once that this is not the country.",
+      "desc": "Quarter of Port Said, and not the country of Syria"
     }
   }
 }

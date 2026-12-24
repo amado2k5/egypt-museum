@@ -175,8 +175,9 @@ islam.museum's names where the meaning is the same (`located_in`, `part_of`, `ru
   12 and 13). This table is written from `schema/periods.json`, which is the truth.
 - **Dates are stored as given by the source** with their precision. Conversions are computed and labelled as derived:
   a Hijri year is shown beside dates from 622 CE in chapters 13 to 22, by the tabular Islamic calendar.
-- **States and dynasties** are `state` records linked to chapters by `in_period`; rulers link to states by
-  `ruler_of` with regnal years as qualifiers, and to each other by `successor_of`.
+- **States and dynasties** are `state` records linked to chapters by `in_period`. A ruler links to the record of
+  the office by `held_office` with the years of rule as qualifiers, and to the one before by `successor_of`
+  (`14-calendar.md`, section 3). islam.museum's own records use `ruler_of` to a state.
 
 ### 4e. Place
 
@@ -220,8 +221,8 @@ Wikidata id) is never minted twice. An id that the run before gave and that no r
 |---|---|---|---|
 | 1 | `base` | `schema/periods.json`, `reaches.json`, `sources.json`, `holders.json` | the thirty chapters, the eleven reaches, the sources and the holders |
 | 2 | `places` | administrative divisions, district polygons, the gazetteer, the place entities of Wikidata, Pleiades | every record of the class `place`: governorates, districts, cities, towns, villages, ancient places, natural features |
-| 3 | `islam-museum` | `$EGYPT_WORK/im/records.jsonl`, exported by `im_export.py` from islam.museum's `origin/main` | read-only records with `own: "im"` and a link back, and the sources they cite |
-| 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities, and `wd/measures.json`, made by `wikidata-measures.ts` | people, monuments, events, works, states, deities, groups, topics, holders, objects |
+| 3 | `islam-museum` | `$EGYPT_WORK/im/records.jsonl`, exported by `im_export.py` from islam.museum's `origin/main`; `$EGYPT_WORK/wd/compact.jsonl` for the statements of rule | read-only records with `own: "im"` and a link back, and the sources they cite |
+| 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities and the entities of `wikidata-more.ts`, and `wd/measures.json`, made by `wikidata-measures.ts` | people, monuments, events, works, states, deities, groups, topics, holders, objects |
 | 5 | `objects-*` | the Met, Cleveland, the Walters, AIC, the Smithsonian, Wellcome, Penn, the Fitzwilliam | objects and their media records |
 | 6 | `commons` | the Commons sets | plates, photographs and media, linked to monuments and events through Commons categories |
 | 7 | `signs` | Unikemet; the names of the groups from the names list of Unicode | hieroglyphic signs |
@@ -233,6 +234,21 @@ islam.museum so that Cairo is this museum's own place and islam.museum's records
 before Wikidata so that its records keep islam.museum's ids, and the Wikidata tool leaves out any entity that
 islam.museum already keeps (the same Wikidata id, or the same name and year of death). After the first run a re-run
 in any order gives the same ids.
+
+**Statements of rule.** `schema/rulers.json` lists the offices of rule over Egypt with their Wikidata ids. The
+Wikidata tool makes a record of each office (class `topic`, kind `office`) with the id that the file gives,
+whatever the type of the entity, and from the harvest of labels where the entity is not in the stored file. A
+statement "position held" or "noble title" of such an office becomes a relation `held_office` with the years of
+the statement, never sharper than the source, and "replaces" and "replaced by" on it become `successor_of`
+(`tools/ingest/lib/rule.ts`; `14-calendar.md`, section 3; decisions D151 to D157). For this the
+compact step keeps the qualifiers P1001 and P1480 and writes `compact.meta.json`; a tool that reads statements of
+rule stops when the compact file was made without them. A statement of any other office whose target is not a
+record is still a fact with the label of the harvest, or nothing where the harvest has no label: 25,118
+statements of all properties are lost in this way (measured on 24 December 2026), and that is not repaired.
+
+**A wrong id on a record of another source.** Where another source keeps a person under a Wikidata id and the
+years of life of that record and of the entity contradict, the tool writes no relation to that record through
+that id and prints the case. Three records of islam.museum are such (D152).
 
 **The Wikidata tool and the tool of the objects read each other's records**, so after a change of a rule both run
 twice: `objects/run.ts`, `wikidata.ts`, `objects/run.ts`, `wikidata.ts`. The second round must change no byte. A
@@ -391,7 +407,9 @@ Records that islam.museum owns are copied by `tools/ingest/islam-museum.ts` from
 commit. They keep islam.museum's id, carry `own: "im"`, link back with `same_as`, and show a "Kept by islam.museum"
 notice. They are regenerated, never edited. Where both museums could describe the same entity, the Wikidata id
 decides: islam.museum's record wins and this museum adds only its own edges (for example an object found at that
-place). The option of building both sites from one repository was set aside: it would add this museum's records to
+place). One kind of edge is added by the islam.museum tool itself: the statements of rule of the stored Wikidata
+for a person that islam.museum keeps, as `held_office` and `successor_of` with Wikidata as their own source. The
+tool joins by the Wikidata id on islam.museum's record and changes nothing else of the record (D152). The option of building both sites from one repository was set aside: it would add this museum's records to
 a build that is already heavy.
 
 ## 8. Search
@@ -435,6 +453,7 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:quran` | no Qur'anic text in this museum's own records and prose: Arabic words in a row that stand so in the Qur'an, seven English words in a row of the frozen translation, the signs that frame a verse |
 | `check:images` | on the built pages: no media flagged as a prophet depiction is shown in any form; human remains stand inside their notice, and outside it only as the blurred preview |
 | `check:html` | one `h1`, heading order, `lang` on every foreign string, alt text on every image, labelled controls |
+| `check:accounts` | every account `content/en/<class>/<slug>.md` has its record; a former id says which record has it now |
 | `check:links` | every internal link resolves to a built page or an alias |
 | `check:weight` | HTML ≤ 200 KB per page; first-load script ≤ 35 KB; stylesheet ≤ 60 KB; list pages ≤ 100 rows |
 | `check:shell` | nothing volatile in the shared parts of a page |
@@ -446,9 +465,9 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:sitemaps` | every indexable page is in exactly one sitemap; no file above 45,000 addresses |
 | `npm test` | unit tests of the Workers, the publisher, the date and name code, the layout engine |
 
-**State on 24 December 2026.** `npm run check` runs 20 checks: `hygiene`, `encoding`, `safety`, `honorifics`, `quran`, `ids`,
-`schema`, `sources`, `licences`, `cites`, `hiero`, `doclinks` and `contrast` on the repository
-(`npm run check:data`), then `html`, `links`, `weight`, `shell`, `sitemaps`, `manifest` and `search` on the built
+**State on 24 December 2026.** `npm run check` runs 25 checks: `hygiene`, `encoding`, `safety`, `honorifics`, `quran`, `ids`,
+`addresses`, `schema`, `sources`, `licences`, `reviewed`, `cites`, `accounts`, `hiero`, `doclinks` and `contrast` on the repository
+(`npm run check:data`), then `html`, `links`, `images`, `weight`, `shell`, `sitemaps`, `manifest`, `search` and `texts` on the built
 site (`npm run check:built`; one scan of `dist/` feeds the first six).
 `check:a11y` and `check:screens` are one tool, `npm run check:browser` (`tools/check/browser.ts`): Playwright and
 axe on one page of every family, 13 sizes from 320×568 to 3840×2160, both themes, Room mode, with and without

@@ -9,6 +9,7 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictures.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
+import { rulerRules, succession } from './succession.ts';
 import type { TextPage } from './texts.ts';
 
 /** A record with the values the build adds. */
@@ -89,6 +90,11 @@ export function byTime(a: R, b: R): number {
 
 // Classes that are part of the story (they appear in chapters, reaches and crossings).
 export const STORY_CLASSES = ['state', 'person', 'place', 'monument', 'object', 'event', 'work', 'topic', 'deity', 'group'];
+/** Whether the first and the last date of a record lie in two chapters. */
+export function spansChapters(r: { start?: { y: number }; end?: { y: number } }): boolean {
+  if (!r.start || !r.end) return false;
+  return chapterForYear(r.start.y)?.id !== chapterForYear(r.end.y)?.id;
+}
 // Edges that pass a chapter or a reach from one record to another when it has none of its own.
 const KIN_TIME = ['under_state', 'in_reign_of', 'member_of', 'commissioned_by', 'founded_by', 'designed_by',
   'written_by', 'directed_by', 'composed_by', 'child_of', 'spouse_of', 'successor_of', 'part_of', 'held_office'];
@@ -96,7 +102,7 @@ const KIN_PLACE = ['located_in', 'found_at', 'occurred_at', 'made_in', 'born_in'
   'worked_in', 'part_of', 'founded_in', 'capital_of'];
 
 /** The matches of the library: a line for each record that an open book names. */
-function loadLibrary(): Map<string, LibraryHit[]> {
+function loadLibrary(byId: Map<string, R>): Map<string, LibraryHit[]> {
   const out = new Map<string, LibraryHit[]>();
   const dir = join(ROOT, 'derived', 'library');
   if (!existsSync(dir)) return out;
@@ -107,7 +113,24 @@ function loadLibrary(): Map<string, LibraryHit[]> {
       out.set(id, hits);
     }
   }
-  return out;
+  return withFormerHits(out, byId.values());
+}
+
+/** A record names eight books at most (tools/ingest/library-matches.py). */
+const MAX_HITS = 8;
+/** The matches of a former id belong to the record that carries it as an alias: the matches were made before the join. */
+export function withFormerHits(hits: Map<string, LibraryHit[]>, recs: Iterable<Pick<R, 'id' | 'aliases'>>): Map<string, LibraryHit[]> {
+  for (const r of recs) {
+    for (const old of r.aliases ?? []) {
+      const more = hits.get(old);
+      if (!more) continue;
+      const own = hits.get(r.id) ?? [];
+      const books = new Set(own.map((h) => h.s));
+      hits.set(r.id, [...own, ...more.filter((h) => !books.has(h.s))].slice(0, MAX_HITS));
+      hits.delete(old);
+    }
+  }
+  return hits;
 }
 
 function loadMosques(): Store['mosques'] {
@@ -190,7 +213,7 @@ export function load(): Store {
   const reaches: Reach[] = readJson('schema', 'reaches.json').reaches;
   const store: Store = {
     byId, byClass, chapters: CHAPTERS, reaches,
-    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(), stories, texts: [], library: loadLibrary(), mosques: loadMosques(),
+    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(), stories, texts: [], library: loadLibrary(byId), mosques: loadMosques(),
     schema: {
       classes: readJson('schema', 'classes.json').classes,
       kinds: readJson('schema', 'kinds.json').kinds,
@@ -235,7 +258,7 @@ export function timeLine(r: R): string | undefined {
 /**
  * Neighbours in time: in the line of the record, the nearest year before its own and the nearest year after it. Of
  * the records of one year the best known stands for the year. Two records of the same year are no earlier and no
- * later than each other. Rulers follow their succession, which the caller lays over this.
+ * later than each other. Rulers follow their succession, which `derive` lays over this (succession.ts).
  */
 export function timeNeighbours(store: Pick<Store, 'byClass'>): void {
   const lines = new Map<string, R[]>();
@@ -298,7 +321,11 @@ function derive(store: Store): void {
       if (!r.chapter) {
         for (const e of r.rel ?? []) {
           if (!KIN_TIME.includes(e[0])) continue;
-          const c = byId.get(e[1])?.chapter;
+          const kin = byId.get(e[1]);
+          // An office that lasted through more than one chapter ("pharaoh", from before writing to the Ptolemies)
+          // says nothing about the chapter of one who held it.
+          if (e[0] === 'held_office' && kin && spansChapters(kin)) continue;
+          const c = kin?.chapter;
           if (c) { r.chapter = c; break; }
         }
       }
@@ -328,6 +355,14 @@ function derive(store: Store): void {
       (r.nb ??= {}).e = before;
       (byId.get(before)!.nb ??= {}).l = r.id;
     }
+  }
+  // The rulers follow each other in the order of their rule (succession.ts): no other line in time says more of them.
+  const rules = rulerRules(ROOT, store.chapters);
+  const isHouse = (id: string) => rules.houses.includes(id) || typeof byId.get(id)?.x?.dynasty === 'number';
+  for (const [id, nb] of succession(store.byClass.get('person') ?? [], rules, isHouse)) {
+    const r = byId.get(id)!;
+    const river = r.nb ?? {};
+    r.nb = { ...river, e: nb.e, l: nb.l };
   }
   // The position on the River. A place carries it; a monument in a reach of the River takes it from its point.
   const river = loadRiver();

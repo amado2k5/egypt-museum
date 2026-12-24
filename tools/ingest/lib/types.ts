@@ -2,8 +2,8 @@
 
 export type Precision = 'day' | 'month' | 'year' | 'circa' | 'decade' | 'century' | 'millennium';
 
-/** A date. `y` is the year: negative is BCE as historians count it (-30 is 30 BCE). There is no year 0. */
-export type DateV = { y: number; m?: number; d?: number; p?: Precision; cal?: string; note?: string };
+/** A date. `y` is the year: negative is BCE as historians count it (-30 is 30 BCE). There is no year 0. `s` is an index into the record's `src`, where the date has another source than the record. */
+export type DateV = { y: number; m?: number; d?: number; p?: Precision; cal?: string; note?: string; s?: number };
 
 /** One form of a name. `lang` is a BCP 47 tag; `s` is an index into the record's `src`. */
 export type Name = { t: string; lang: string; type?: string; mdc?: string; s?: number };

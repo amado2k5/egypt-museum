@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
+import { officeWords } from '../lib/calendar.ts';
 import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
 import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
@@ -122,7 +123,7 @@ function factRows(store: Store, r: R, notes: Notes, mapped: boolean): Raw[] {
     return hy ? h` <span class="derived">${t('rec.hijri', hy)}</span>` : '';
   };
   const dated = (key: string, d: NonNullable<R['start']>) =>
-    row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark());
+    row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark(d.s));
   if (r.cls === 'person') {
     if (r.start) dated('rec.born', r.start);
     if (r.end) dated('rec.died', r.end);
@@ -147,6 +148,12 @@ function factRows(store: Store, r: R, notes: Notes, mapped: boolean): Raw[] {
       return `${v}${f.u ? ' ' + f.u : ''}${at}`;
     });
     row(sentence(k), values.join('; '), mark(list[0].s));
+  }
+  // The offices that the record gives with a date, each with the source of the statement. The connections below
+  // name the same offices without their years.
+  const offices = (r.rel ?? []).filter((e) => e[0] === 'held_office' && store.byId.has(e[1]) && officeWords(e[2]));
+  if (offices.length) {
+    row(t('rec.offices'), joinParts(offices.map((e) => h`${link(store.byId.get(e[1])!)}, ${officeWords(e[2])}${mark(typeof e[2]?.s === 'number' ? e[2].s : undefined)}`), '; '));
   }
   const note = r.facts?.find((f) => f.k === 'note');
   if (note) row('Note', String(note.v), mark(note.s));

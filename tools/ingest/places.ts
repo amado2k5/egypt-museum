@@ -12,9 +12,12 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { dateFromWikidata, yearText } from './lib/chronology.ts';
+import { fixesFile, formerIdsOfFixes } from './lib/fixes.ts';
 import { formerIds, type OldRecord } from './lib/formerids.ts';
 import { beyondLandBorder, kmToDistrict, kmToGovernorate, loadDivisions, loadRiver, locate, pointOf, riverKm, type Location } from './lib/geo.ts';
 import { allRecords, readJsonl, writeShards } from './lib/jsonl.ts';
+import { labelFile as labelRecords, labelOnly } from './lib/labelonly.ts';
+import { keepRules, typesFile } from './lib/leftout.ts';
 import { measureFacts, readMeasures } from './lib/measures.ts';
 import { RAW, ROOT, WORK } from './lib/paths.ts';
 import { arAgree, arCore, arDistance, arKey, arLoose, arPlain, arSlip, arSpellsLatin, countriesNote, countryOfToday, districtBase, districtType, dropUnitWord, isCodeName, isTerritory, listName, latinMayDecide, latFrame, latKey, latPlain, latSkeleton, likeLabels, namesAHamlet, namesAUnit, pleiadesText, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, translatesNew, unitNameParts } from './lib/placenames.ts';
@@ -40,7 +43,7 @@ const traced = (g: { key: string; q?: string; gn?: { id: string }; ar: string[];
   Boolean(TRACE) && [g.key, g.q ?? '', g.gn?.id ?? '', ...g.ar, ...g.en].some((t) => t.includes(TRACE));
 const trace = (g: Parameters<typeof traced>[0], what: string) => { if (traced(g)) console.log(`trace ${g.key} ${g.q ?? ''} gn:${g.gn?.id ?? ''} [${g.ar.join(' | ')}] [${g.en.join(' | ')}]: ${what}`); };
 const JOINS: string[] | undefined = process.env.EGYPT_JOINS ? [] : undefined;
-const leave = (reason: string, what: string) => { bump(reason); if (WHY && (examples[reason] ??= []).length < (Number(process.env.EGYPT_WHY_MAX) || 12)) examples[reason]!.push(what); };
+const leave = (reason: string, what: string) => { bump(reason); if (TRACE && what.includes(TRACE)) console.log(`trace ${what}: ${reason}`); if (WHY && (examples[reason] ??= []).length < (Number(process.env.EGYPT_WHY_MAX) || 12)) examples[reason]!.push(what); };
 const km = (aLat: number, aLon: number, bLat: number, bLon: number): number => {
   const r = Math.PI / 180;
   const h = Math.sin(((bLat - aLat) * r) / 2) ** 2 + Math.cos(aLat * r) * Math.cos(bLat * r) * Math.sin(((bLon - aLon) * r) / 2) ** 2;
@@ -60,7 +63,7 @@ type Pl = { id: string; title: string; desc: string; types: string[]; lat: numbe
 // The hand-written rules (schema/place-notes.json). Each rule names the source that it was read from.
 type PlaceNote = { same?: string; wikidata?: string; kind?: string; desc?: string; note?: string; noteSource?: Src };
 type DistrictNote = { gov?: string; note?: string; noteSource?: Src };
-type EntityNote = { skip?: string; heir?: string; noDesc?: boolean; dropNames?: string[]; kind?: string; desc?: string; noPoint?: boolean; inEgypt?: boolean; label?: string; labelSource?: Src };
+type EntityNote = { skip?: string; keep?: string; heir?: string; noDesc?: boolean; dropNames?: string[]; kind?: string; desc?: string; noPoint?: boolean; inEgypt?: boolean; label?: string; labelSource?: Src };
 const NOTES = readJson(join(ROOT, 'schema', 'place-notes.json')) as { units: Record<string, PlaceNote>; districts?: Record<string, DistrictNote>; entities?: Record<string, EntityNote> };
 const placeNotes = NOTES.units;
 const districtNotes = NOTES.districts ?? {};
@@ -88,7 +91,9 @@ const units = divisionsRaw['shiyakha']!.map(unitOf).sort((a, b) => (a.id < b.id 
 const unitById = new Map<string, Unit>([...govs, ...dists, ...units].map((u) => [u.id, u]));
 
 const settle = new Map<string, Settle>();
-for (const it of readJson(join(RAW, 'wikidata', 'queries', 'egypt-settlements.json')).items as Settle[]) settle.set(it.wikidata, it);
+// An entity that the table names as something else than a place (the Merimde culture) is no village, though the list of settlements has it.
+const notPlaces = new Set((typesFile().named ?? []).filter((row) => row[2] !== 'place').map((row) => row[0]!));
+for (const it of readJson(join(RAW, 'wikidata', 'queries', 'egypt-settlements.json')).items as Settle[]) if (!notPlaces.has(it.wikidata)) settle.set(it.wikidata, it);
 const gnRows = new Map<string, Gn>();
 for (const r of readJsonl<Gn>(join(WORK, 'places', 'geonames.jsonl'))) gnRows.set(r.id, r);
 const gazRows = [...readJsonl<GazRow>(join(gaz, 'egypt-places.jsonl'))];
@@ -117,7 +122,9 @@ const typesOfQ = new Map<string, string[]>();
 // An item of the settlement list whose type is not a kind of place of the museum (a refugee camp): the entity is
 // read only for the countries that it names.
 const settleOther = new Map<string, WdEntity>();
+const storedIds = new Set<string>();
 for (const e of wdEntities()) {
+  storedIds.add(e.q);
   if (e.en) labelOfQ.set(e.q, e.en);
   if (e.c.P31) typesOfQ.set(e.q, ids(e, 'P31'));
   if (ids(e, 'P31').some((t) => t === 'Q582706' || t === 'Q1962175') || ids(e, 'P131').some((t) => t === 'Q7211966' || t === 'Q575187')
@@ -183,6 +190,12 @@ const prevRecs = new Map<string, OldRecord>();
 const heirOf = new Map<string, string>();
 const registry = Registry.load((rec) => {
   if (rec.prov.by !== BY) return false;
+  // A record that a join took away (schema/record-fixes.json): its id is an alias of another record now, and so must
+  // be every former id that it held.
+  if (formerIdsOfFixes().has(rec.id)) {
+    for (const a of rec.aliases ?? []) if (formerIdsOfFixes().get(a) !== formerIdsOfFixes().get(rec.id)) throw new Error(`schema/record-fixes.json (former) takes ${rec.id} away, and its former id ${a} has no row`);
+    return true;
+  }
   if (!FRESH) {
     const keys = Registry.keysOf(rec);
     for (const k of keys) if (!prev.has(k)) prev.set(k, rec.id);
@@ -1072,14 +1085,17 @@ class Names {
   list: Name[] = [];
   seen = new Set<string>();
   private label: string;
-  constructor(label: string, list?: Name[]) {
+  /** Names that a note of schema/place-notes.json takes away (`dropNames`). */
+  private drop: Set<string>;
+  constructor(label: string, list?: Name[], drop?: string[]) {
     this.label = label;
+    this.drop = new Set(drop ?? []);
     this.seen.add(`en|${label}`);
     if (list) { this.list = list; for (const n of list) this.seen.add(`${n.lang}|${n.t}`); }
   }
   add(t: string | undefined, lang: string, s: number, type?: string): void {
     const text = (t ?? '').replace(/\s+/g, ' ').trim();
-    if (!text || text.length > 90) return;
+    if (!text || text.length > 90 || this.drop.has(text)) return;
     // Not names: a reading with a gap or a doubt ("Diospoli Q[ - ? - ]tibe"), a subject ("آثار الأقصر": the
     // antiquities of Luxor), a name with a number between words ("8 عزبة 7").
     if (/[\[\]?*{}<>|]/.test(text) || /^(?:آثار|اثار|تاريخ|خريطة|محافظة\s+\S+\s+\S+\s)/.test(text) || /^\d+\s.*\s\d+$/.test(text)) return;
@@ -1420,7 +1436,8 @@ const SINAI = new Set(['EG34', 'EG35']);
 // A wide land lies in no one unit (decision D124): a desert, a region, a river or a canal; and a lake, a
 // depression, a plain or a peninsula for which the source gives an area of 100 km² or more (Lake Manzala, the
 // Qattara Depression). A cape ("Ra's …") and a pond are not wide.
-const WIDE_LAND_KINDS = new Set(['river', 'canal', 'region', 'desert']);
+// A sea, a gulf, a strait and a delta are wide in the same way.
+const WIDE_LAND_KINDS = new Set(['river', 'canal', 'region', 'desert', 'sea', 'gulf', 'strait', 'delta']);
 const WIDE_BY_AREA = new Set(['lake', 'depression', 'plain', 'peninsula']);
 const WIDE_AREA_KM2 = 100;
 const what = (g: G): string => `${g.key} ${g.en[0] ?? ''} | ${g.ar[0] ?? ''} | ${g.kinds.join(',')} ${g.gn?.fc ?? ''} ${g.osm?.place ?? ''}`;
@@ -1585,14 +1602,18 @@ for (const g of entries) {
     if (nearest.d <= (wdEgypt ? 400 : 150)) { gov = nearest.u.gov; parentUnit = gov; nearestDistrict = nearest.u.id; trace(g, `own place: outside every district; the governorate of the nearest district centre, ${nearest.u.id}, ${nearest.d.toFixed(0)} km`); }
     else if (wdEgypt && !(g.e && ids(g.e, 'P17').length > 1)) { leave('left out: its source names Egypt, but its point is far from Egypt', what(g)); continue; }
   }
-  const abroad = g.lat !== undefined && !loc && !gov && !(wide && wdEgypt && !beyond && !several);
+  // A wide land abroad (the Levant) for which Wikidata gives no usable point, a pair of whole degrees: it is a record
+  // without a point, on the same condition as every place abroad. (The Red Sea, which has Egypt among its countries,
+  // is a record already by the rule of the wide lands.)
+  const wideAbroad = wide && g.lat === undefined && !gov && Boolean(g.e) && !wdEgypt && !g.note?.inEgypt;
+  const abroad = wideAbroad || (g.lat !== undefined && !loc && !gov && !(wide && wdEgypt && !beyond && !several));
   if (abroad && !(g.e?.en && (g.e.sl.en || g.e.sl.ar))) { leave('left out: outside Egypt, with no article', what(g)); continue; }
   if (abroad) {
     // A place abroad is a record only when Egypt's story needs it: an entity of another class names it as its
     // place, or it is a well-known place inside the frame of the museum's map.
     const linked = Boolean(g.q && referenced.has(g.q));
-    const nearby = g.lat! >= 20.3 && g.lat! <= 33.2 && g.lon! >= 22.65 && g.lon! <= 38.85 && (g.e?.nsl ?? 0) >= 10;
-    if (!linked && !nearby) { leave('left out: outside Egypt, and no entity of another class names it as its place', what(g)); continue; }
+    const nearby = g.lat !== undefined && g.lat >= 20.3 && g.lat <= 33.2 && g.lon! >= 22.65 && g.lon! <= 38.85 && (g.e?.nsl ?? 0) >= 10;
+    if (!linked && !nearby && !g.note?.keep) { leave('left out: outside Egypt, and no entity of another class names it as its place', what(g)); continue; }
   }
   // A nome with no point stays: it is a land of ancient Egypt, and the record says which.
   if (!abroad && !gov && !g.note?.inEgypt && kind !== 'nome' && !(wide && (loc || wdEgypt))) { leave('left out: no point and no unit that the administrative list has', what(g)); continue; }
@@ -1681,6 +1702,20 @@ for (const g of entries) {
     partOfQ: partOfQ.length && !abroad ? partOfQ : undefined, sWd: g.sWd, statedUnits, govVia: govVia && parentUnit === gov ? govVia : undefined,
   }, [g]);
   g.role = 'own';
+}
+
+// Places abroad that the story of Egypt needs and of which the harvest kept the label only (Damascus, Jerusalem,
+// Mecca, Constantinople): the rows of schema/label-records.json. They have no point.
+const everyLabel = (labelFile ??= wdLabels());
+for (const { e, cls, kind } of labelOnly(labelRecords(), everyLabel, storedIds, new Map(), keepRules(everyLabel))) {
+  if (cls !== 'place') continue;
+  const names = new Names(e.en!);
+  names.add(e.ar, 'ar', 0);
+  pushDraft({
+    cls: 'place', shard: 'world', keys: [`wikidata:${e.q}`], label: e.en!, kind, names: names.list, desc: descOf(e),
+    facts: [], ext: { wikidata: e.q }, x: {}, src: [SRC.wd(e.q)], imp: 2, flags: [], rank: 6, rel: [],
+  }, []);
+  bump('place abroad from the harvest of labels (schema/label-records.json)');
 }
 
 // Districts. A district bears the name of its city, so its label is the kind of district and the English name of
@@ -1808,10 +1843,13 @@ function pleiadesNames(p: Pl, names: Names, s: number): void {
  */
 function attested(p: Pl): string | undefined {
   if (p.min === null || p.max === null) return undefined;
+  // A place that Pleiades puts in modern times only ("1918 to 2000", "New Kalabsha" from 1700): the years are those
+  // of the period "modern" or of a map, and say nothing of the age of the place.
+  if (p.min >= 1500) return undefined;
   const from = p.min <= -10000 ? 'prehistoric times' : yearText(p.min);
   return p.max >= 1900 ? `from ${from} to modern times` : `${from} to ${yearText(p.max)}`;
 }
-const WIDE_LAND = new Set(['governorate', 'district', 'nome', 'river', 'canal', 'region', 'desert', 'lake', 'wadi', 'valley', 'depression', 'oasis', 'peninsula', 'plain', 'protected-area', 'bay']);
+const WIDE_LAND = new Set(['governorate', 'district', 'nome', 'river', 'canal', 'region', 'desert', 'lake', 'wadi', 'valley', 'depression', 'oasis', 'peninsula', 'plain', 'protected-area', 'bay', 'sea', 'gulf', 'strait', 'delta']);
 const OLD_KINDS = new Set(['ancient-city', 'ancient-place', 'former-settlement', 'site', 'scripture-place']);
 /** A name of the place of Pleiades is a name of the record: the same consonants in a Latin spelling. */
 function plLike(p: Pl, d: Draft): boolean {
@@ -1849,7 +1887,15 @@ function sameNameNear(lat: number, lon: number, slug: string, title: string): Sp
   return best?.sp;
 }
 
+// The places of Pleiades that are a monument of the Wikidata tool (schema/record-fixes.json, `pleiadesOf`).
+const pleiadesJoined = new Map(fixesFile().pleiadesOf.map((row) => [row[2]!, row[3]!]));
 for (const p of pleiades) {
+  const joined = pleiadesJoined.get(p.id);
+  if (joined !== undefined) {
+    if (joined !== p.title) throw new Error(`schema/record-fixes.json (pleiadesOf) expects the title "${joined}" for ${p.id}; the stored file has "${p.title}"`);
+    bump('Pleiades: a monument of the Wikidata tool, by schema/record-fixes.json');
+    continue;
+  }
   const loc = locate(p.lat, p.lon, divisions);
   if (!loc) { bump('Pleiades: outside Egypt'); continue; }
   let known = byPleiades.get(p.id);
@@ -1872,7 +1918,7 @@ for (const p of pleiades) {
   }
   if (known) {
     const s = known.src.push(SRC.pl(p.id)) - 1;
-    const names = new Names(known.label, known.names);
+    const names = new Names(known.label, known.names, entityNotes[known.ext.wikidata ?? '']?.dropNames);
     names.add(plTitle(p), 'en', s);
     pleiadesNames(p, names, s);
     const a = attested(p);

@@ -2,17 +2,32 @@
 // islam.museum stays the owner: these records are regenerated from its repository and never edited here.
 // Input: $EGYPT_WORK/im/records.jsonl, made by tools/ingest/im_export.py from islam.museum's main branch.
 //
+// One thing is added to the record of a person, and nothing of islam.museum's is changed for it: the statements
+// of rule over Egypt that the stored Wikidata holds for the same Wikidata id (schema/rulers.json lists the
+// offices). Each is a relation `held_office` or `successor_of` that names Wikidata as its own source. The reason:
+// this museum's Wikidata tool writes no record for an entity that islam.museum keeps, so the presidents, the
+// sultans and the governors that islam.museum keeps had no office of rule at all.
+//
+// Some records of islam.museum give no Wikidata id, and the Wikidata tool made a second record of the same person or
+// mosque. schema/record-fixes.json (`wikidataOf`) gives the id with its evidence. Such a record gets what the second
+// one had and it lacks: the family, the places of life, the point, the first year. Each names Wikidata as its source.
+// Input for that: $EGYPT_WORK/wd/compact.jsonl.
+//
 //   node tools/ingest/islam-museum.ts
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
-import { chapterForYear } from './lib/chronology.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
 import { imMarks, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
+import { addNote, chapterForDate, chapterOfState, dateFromHijriYear, dateFromWikidata } from './lib/chronology.ts';
+import { fixesFile, formerIdsOfFixes, textReader } from './lib/fixes.ts';
+import { chapterInOffice, dateOf, officeStatements, ruleReader, samePerson, withoutBareRepeats, type OfficeStatement } from './lib/rule.ts';
+import { firstSentence } from './lib/sentence.ts';
 import { isSlug } from './lib/slug.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
+import { best, first, HARVESTED, ids, needQualifiers, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
 
 /** The commit of islam.museum's main branch that the export was made from. */
 const IM_COMMIT = 'd61cb85f13d';
@@ -73,7 +88,46 @@ const chosen = all.filter((r) => {
   if (!r.label?.en) { bump('skip: no English label'); return false; }
   return true;
 });
-const registry = Registry.load((rec) => rec.own === 'im' || rec.prov.by === 'ingest/islam-museum');
+// The words that this museum does not say in its own voice (schema/record-fixes.json, `texts`), and the words that a
+// card of islam.museum says about itself: "Draft card for …; its sources are not yet checked on the page". Such a card
+// gives one line, without these words, and no summary.
+const TEXTS = textReader();
+const DRAFT_CARD = /^Draft card for (?:the )?([^;]+?)(?:; (?:its|the|his|her) [^;]* not yet checked on the page)?\.?$/;
+const draftCards = new Set<string>();
+for (const r of chosen) {
+  r.label.en = TEXTS.apply(r.id, r.label.en);
+  if (typeof r.summary?.en !== 'string') continue;
+  r.summary.en = TEXTS.apply(r.id, r.summary.en);
+  const card = DRAFT_CARD.exec(r.summary.en.trim());
+  if (card) { r.summary.en = `${card[1]!.charAt(0).toUpperCase()}${card[1]!.slice(1)}.`; draftCards.add(r.id); bump('a draft card: one line, without the words of the card about itself'); }
+}
+for (const [row, ids] of TEXTS.done()) bump(`words of islam.museum changed (schema/record-fixes.json, texts): "${row[1]}" in ${ids.length} record(s)`);
+// The Wikidata id of a record: the one that islam.museum gives, or the one of schema/record-fixes.json.
+const joined = new Map(fixesFile().wikidataOf.map((row) => [row[0]!, row]));
+const joinsUsed = new Set<string>();
+for (const r of chosen) {
+  const row = joined.get(r.id);
+  if (!row) continue;
+  if (r.label.en !== row[1]) throw new Error(`schema/record-fixes.json (wikidataOf) expects the label "${row[1]}" for ${r.id}; islam.museum has "${r.label.en}"`);
+  if (r.external_ids?.wikidata) throw new Error(`schema/record-fixes.json (wikidataOf): ${r.id} has the Wikidata id ${r.external_ids.wikidata} at islam.museum now`);
+  joinsUsed.add(r.id);
+}
+for (const id of joined.keys()) if (!joinsUsed.has(id)) throw new Error(`schema/record-fixes.json (wikidataOf) names ${id}, and islam.museum publishes no such record about Egypt`);
+const wikidataIdOf = (r: Im): string | undefined => (r.external_ids?.wikidata ? String(r.external_ids.wikidata) : joined.get(r.id)?.[2]);
+const mineByQ = new Set(chosen.map(wikidataIdOf).filter((q): q is string => q !== undefined));
+// A record of the Wikidata tool for an entity that islam.museum keeps goes at the next run of that tool. It gives no
+// id here, or the id of a record would depend on which of the two tools ran last.
+// The ids of the last run: a record keeps the id that it has.
+const before = new Map<string, string>();
+const registry = Registry.load((rec) => {
+  if (rec.own === 'im' || rec.prov.by === 'ingest/islam-museum') {
+    if (rec.ext?.im && !formerIdsOfFixes().has(rec.id)) before.set(rec.ext.im, rec.id);
+    return true;
+  }
+  // A record that a join took away gives no key: its heir may be a record that this tool is about to write.
+  if (formerIdsOfFixes().has(rec.id)) return true;
+  return rec.prov.by === 'ingest/wikidata' && rec.ext?.wikidata !== undefined && mineByQ.has(rec.ext.wikidata);
+});
 
 // Places belong to this museum's own places ingest, which must run first. A place of islam.museum that is the
 // same as one of this museum's places (the same Wikidata id) is not copied: edges point to this museum's place,
@@ -85,14 +139,84 @@ const notWritten = new Set<string>();
 for (const r of chosen) {
   const slug = String(r.id).split('/')[1];
   if (!isSlug(slug)) { bump('skip: slug not legal here'); continue; }
-  const keys = [`im:${r.id}`, ...(r.external_ids?.wikidata ? [`wikidata:${r.external_ids.wikidata}`] : [])];
+  const keys = [`im:${r.id}`, ...(wikidataIdOf(r) ? [`wikidata:${wikidataIdOf(r)}`] : [])];
   if (r.class === 'place') {
     if (!havePlaces) { bump('place left out: run the places ingest first'); continue; }
     const mine = registry.lookup(keys);
     if (mine) { idOf.set(r.id, mine); notWritten.add(r.id); bump('place is one of this museum\'s own'); continue; }
   }
-  idOf.set(r.id, registry.mint(CLASS[r.class], [slug, `${slug}-im`], keys));
+  const was = before.get(r.id);
+  idOf.set(r.id, registry.mint(CLASS[r.class], [...(was?.startsWith(`${CLASS[r.class]}/`) ? [was.split('/')[1]!] : []), slug, `${slug}-im`], keys));
 }
+// The statements of rule of the stored Wikidata about the people that are copied, joined by the Wikidata id that
+// islam.museum's record gives (the rule by which the Wikidata tool leaves such an entity out).
+needQualifiers(['P1001', 'P1480']);
+const RULE = ruleReader();
+const personOfQ = new Map<string, string>();
+const lifeOfQ = new Map<string, { start?: DateV; end?: DateV }>();
+for (const r of chosen) {
+  const q = wikidataIdOf(r);
+  if (r.class !== 'person' || !idOf.has(r.id) || !q) continue;
+  personOfQ.set(q, idOf.get(r.id)!);
+  // The same two dates that the record gets below.
+  lifeOfQ.set(q, { start: parseDate(r.born ?? r.date?.start ?? r.date ?? r.start), end: parseDate(r.died ?? r.date?.end ?? r.end) });
+}
+const ruleOf = new Map<string, OfficeStatement[]>();
+const officeChapter = new Map<string, string>();
+const joinedQ = new Map(fixesFile().wikidataOf.map((row) => [row[2]!, row]));
+const onePerson = new Map(fixesFile().onePerson.map((row) => [row[1]!, row]));
+const joinedEntity = new Map<string, WdEntity>();
+const cameAfter = new Map<string, { before: string; office: string }[]>();
+// A Wikidata id on islam.museum's record that names another person: the years of life contradict (lib/rule.ts).
+// Nothing of that entity is added to the record, and the run names each one.
+const notSame = new Set<string>();
+for (const e of wdEntities()) {
+  const row = joinedQ.get(e.q);
+  if (row) {
+    if (e.en !== row[3]) throw new Error(`schema/record-fixes.json (wikidataOf) expects the label "${row[3]}" for ${e.q}; the stored file has "${e.en}"`);
+    joinedEntity.set(e.q, e);
+  }
+  if (!ids(e, 'P31').includes('Q5')) continue;
+  const one = onePerson.get(e.q);
+  if (one && personOfQ.has(e.q)) {
+    if (e.en !== one[2]) throw new Error(`schema/record-fixes.json (onePerson) expects the label "${one[2]}" for ${e.q}; the stored file has "${e.en}"`);
+    onePerson.delete(e.q);
+  } else if (personOfQ.has(e.q) && !samePerson(lifeOfQ.get(e.q), { born: dateFromWikidata(first<WdTime>(e, 'P569')), died: dateFromWikidata(first<WdTime>(e, 'P570')) })) {
+    notSame.add(e.q);
+    bump('the Wikidata id on the record names another person (the years of life contradict): nothing is added');
+    console.log(`  the Wikidata id of ${personOfQ.get(e.q)} is ${e.q}, "${e.en}"${e.den ? ` (${e.den})` : ''}: the years of life contradict`);
+  }
+  const held = officeStatements(e, RULE.about);
+  const rule = held.filter(RULE.isRule);
+  if (personOfQ.has(e.q) && !notSame.has(e.q)) {
+    const chapter = chapterInOffice([...(RULE.reigns.get(e.q) ?? []), ...rule]) ?? chapterInOffice(held);
+    if (chapter) officeChapter.set(e.q, chapter);
+  }
+  if (!rule.length) continue;
+  if (personOfQ.has(e.q) && !notSame.has(e.q)) ruleOf.set(e.q, rule);
+  for (const st of rule) {
+    if (!st.replacedBy || st.replacedBy === e.q || !personOfQ.has(st.replacedBy)) continue;
+    const l = cameAfter.get(st.replacedBy);
+    if (l) l.push({ before: e.q, office: st.office }); else cameAfter.set(st.replacedBy, [{ before: e.q, office: st.office }]);
+  }
+}
+/** The record of a person by Wikidata id: one that is copied here, or one that another tool wrote. */
+const personByQ = (q: string): string | undefined => {
+  if (notSame.has(q)) return undefined;
+  const id = personOfQ.get(q) ?? registry.lookup([`wikidata:${q}`]);
+  return id?.startsWith('person/') ? id : undefined;
+};
+const fromWikidata = new Set<string>();
+for (const [q, row] of onePerson) throw new Error(`schema/record-fixes.json (onePerson) names ${row[0]} with ${q}, and no record has that id`);
+for (const q of joinedQ.keys()) if (!joinedEntity.has(q)) throw new Error(`schema/record-fixes.json (wikidataOf) names ${q}, and the stored file has no such entity`);
+/** What a joined record gets from its entity, where islam.museum's record has no such relation. */
+const LIFE: Record<string, [string, string?]> = {
+  P22: ['child_of', 'father'], P25: ['child_of', 'mother'], P26: ['spouse_of'], P3373: ['sibling_of'], P19: ['born_in'],
+  P20: ['died_in'], P119: ['buried_in'], P53: ['member_of'], P84: ['designed_by'], P88: ['commissioned_by'],
+};
+/** The record of an entity: one that is copied here, or one that another tool wrote. */
+const recordByQ = (q: string): string | undefined => (notSame.has(q) ? undefined : personOfQ.get(q) ?? registry.lookup([`wikidata:${q}`]));
+
 // Sources that the copied records cite are copied too, so that every citation resolves.
 const usedSources = new Set<string>();
 const collect = (v: unknown) => {
@@ -111,7 +235,13 @@ const sourceId = (imId: string): string | undefined => {
 
 function parseDate(v: any): DateV | undefined {
   const e = typeof v?.edtf === 'string' ? v.edtf : undefined;
-  if (!e) return undefined;
+  // A date that islam.museum gives as a year of the Hijra only. "0014~" is about the year 14.
+  if (!e) {
+    const h = typeof v?.hijri === 'string' ? /^(\d{1,4})(?:-\d\d){0,2}(~)?$/.exec(v.hijri) : null;
+    const d = h ? dateFromHijriYear(Number(h[1])) : undefined;
+    if (d) bump('dates: a year of the Hijra only, read as a year of the common era');
+    return d && h![2] ? { ...d, p: 'circa', note: d.note!.replace(/^AH (\d+)/, 'about AH $1') } : d;
+  }
   const first = e.split('/')[0];
   const m = /^(-?\d{1,4})(?:-(\d\d))?(?:-(\d\d))?(~)?$/.exec(first.trim());
   if (!m) return undefined;
@@ -128,13 +258,20 @@ function parseDate(v: any): DateV | undefined {
   return out;
 }
 
-/** The first sentence of a summary, without citation markers, for the one-line description. */
-function firstSentence(text: string): string {
-  const plain = text.replace(/\s*\{cite:[^}]*\}/g, '').replace(/[\u2066-\u2069]/g, '').trim();
-  const m = /^(.{40,260}?[.!?])(\s|$)/.exec(plain);
-  return (m ? m[1] : plain.slice(0, 240)).trim();
+// islam.museum's periods that are the same time as a chapter of this museum.
+const PERIOD: Record<string, string> = { 'period/rashidun': 'period/arab-conquest-rashidun', 'period/umayyad': 'period/umayyad' };
+
+// The words of a judgement about a person. A record of a living person of public life says the office and the dates.
+const JUDGES = /\b(?:dictator\w*|authoritarian\w*|autocrat\w*|despot\w*|tyran\w*|controversial|notorious|infamous|strongman|regime|extremis\w*|corrupt\w*|disgraced)\b/i;
+const PUBLIC_LIFE = /politic|statesman|ruler|diplomat|minister|president|parliament|senat|officer|general\b|military|governor|head of state/i;
+/** A person who may be alive and who holds or held a public office: no date of death, and born in 1925 or later. */
+function isLivingPolitician(r: Im, start: DateV | undefined, end: DateV | undefined, opening: string): boolean {
+  if (end || !start || start.y < 1925) return false;
+  return PUBLIC_LIFE.test([...((r.occupations ?? r.roles ?? []) as unknown[]), opening].join(' '));
 }
 
+const workedOut = (v: any): boolean => v?.derived === true && typeof v.edtf === 'string' && v.edtf.includes('~');
+const notesUsed = new Set<unknown>();
 // The people who are never shown (schema/no-depiction.json): the marks of islam.museum's own record, the
 // statements of the Wikidata entity that the record names, and the hand list. The statements are read from the
 // compact work file of the Wikidata ingest when it is there.
@@ -171,8 +308,16 @@ for (const r of chosen) {
   for (const a of (r.names?.variants ?? r.aliases_text ?? []) as any[]) {
     if (typeof a === 'string') names.push({ t: a, lang: 'en', type: 'variant', s: 0 });
   }
-  const start = parseDate(r.born ?? r.date?.start ?? r.date ?? r.built ?? r.start ?? r.founded ?? r.composed);
-  const end = parseDate(r.died ?? r.date?.end ?? r.end);
+  let start = parseDate(r.born ?? r.date?.start ?? r.date ?? r.built ?? r.start ?? r.founded ?? r.composed);
+  let end = parseDate(r.died ?? r.date?.end ?? r.end);
+  for (const n of fixesFile().notes.filter((x) => x.im === r.id)) {
+    if (r.label.en !== n.label) throw new Error(`schema/record-fixes.json (notes) expects the label "${n.label}" for ${r.id}; islam.museum has "${r.label.en}"`);
+    const d = n.at === 'start' ? start : end;
+    if (!d || d.y === n.year) throw new Error(`schema/record-fixes.json (notes): ${r.id} has ${d ? 'this year already' : 'no such date'}`);
+    if (n.at === 'start') start = addNote(d, n.note); else end = addNote(d, n.note);
+    src.push(n.src);
+    notesUsed.add(n);
+  }
   const rel: Rel[] = [];
   const seen = new Set<string>();
   const edge = (type: string, target: unknown, sources?: string[]) => {
@@ -189,12 +334,91 @@ for (const r of chosen) {
   if (r.patron) edge('commissioned_by', r.patron);
   if (r.location) edge('located_in', r.location);
   for (const a of (r.authors ?? []) as any[]) edge('written_by', typeof a === 'string' ? a : a?.id);
-  const y = r.class === 'person' ? (end?.y !== undefined ? end.y - 10 : start?.y !== undefined ? start.y + 30 : undefined)
-    : start?.y ?? end?.y;
-  const chapter = y !== undefined ? chapterForYear(y)?.id : undefined;
-  if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]);
+  const wd = (q: string): number => {
+    let i = src.findIndex((x) => x.id === 'source/wikidata' && x.loc === q);
+    if (i < 0) { i = src.length; src.push({ id: 'source/wikidata', loc: q, url: `https://www.wikidata.org/wiki/${q}`, at: HARVESTED }); }
+    return i;
+  };
+  const more: { geo?: [number, number]; ext: Record<string, string>; x: Record<string, unknown> } = { ext: {}, x: {} };
+  const entity = joined.has(r.id) ? joinedEntity.get(joined.get(r.id)![2]!) : undefined;
+  if (entity) {
+    const has = new Set(rel.map((x) => x[0]));
+    for (const [p, [pred, role]] of Object.entries(LIFE)) {
+      if (has.has(pred)) continue;
+      for (const item of best(entity, p)) {
+        const q = val<unknown>(item);
+        const tid = typeof q === 'string' ? recordByQ(q) : undefined;
+        if (!tid || tid === id || rel.some((x) => x[0] === pred && x[1] === tid)) continue;
+        rel.push([pred, tid, { s: wd(entity.q), ...(role ? { role } : {}) }]);
+        fromWikidata.add(`${pred} ${id} ${tid}`);
+        bump('a joined record (schema/record-fixes.json): a relation from its entity');
+      }
+    }
+    if (entity.sl.en) more.ext.enwiki = entity.sl.en;
+    if (entity.sl.ar) more.ext.arwiki = entity.sl.ar;
+    if (r.class !== 'person') {
+      const point = first<[number, number]>(entity, 'P625');
+      if (Array.isArray(point) && point.length === 2) more.geo = point;
+      const picture = first<string>(entity, 'P18');
+      if (typeof picture === 'string') more.x.p18 = picture;
+      const cat = first<string>(entity, 'P373');
+      if (typeof cat === 'string') more.x.commonscat = cat;
+      if (!start) { const d = dateOf(entity, RULE.about, 'P571'); if (d) start = { ...d, s: wd(entity.q) }; }
+    }
+  }
+  // The statements of rule of the stored Wikidata for this person. Each names Wikidata as its source.
+  const wikidataId = r.class === 'person' ? wikidataIdOf(r) : undefined;
+  if (wikidataId && !notSame.has(wikidataId)) {
+    const after = (before: string, office: string, from: string) => {
+      const tid = personByQ(before);
+      if (!tid || tid === id || rel.some((x) => x[0] === 'successor_of' && x[1] === tid)) return;
+      rel.push(['successor_of', tid, { s: wd(from), office: RULE.byQ.get(office)!.id }]);
+      fromWikidata.add(`successor_of ${id} ${tid}`);
+      bump(from === wikidataId ? 'rule from Wikidata: successor_of from "replaces"' : 'rule from Wikidata: successor_of from "replaced by" on the statement of the one before');
+    };
+    const said = new Set<string>();
+    for (const st of withoutBareRepeats(ruleOf.get(wikidataId) ?? [])) {
+      const office = RULE.byQ.get(st.office)!;
+      const of = st.of ? RULE.jurisdiction.get(st.of) : undefined;
+      const key = `${office.id}|${st.from ?? ''}|${of ?? ''}`;
+      if (!said.has(key)) {
+        said.add(key);
+        const { office: _o, of: _j, replaces: _a, replacedBy: _b, ...dates } = st;
+        rel.push(['held_office', office.id, { s: wd(wikidataId), ...dates, ...(of ? { of } : {}) }]);
+        fromWikidata.add(`held_office ${id} ${office.id}`);
+        bump('rule from Wikidata: held_office to an office of rule');
+        if (st.from !== undefined || st.to !== undefined) bump('rule from Wikidata: held_office to an office of rule, with a year');
+      }
+      if (st.replaces) after(st.replaces, st.office, wikidataId);
+    }
+    for (const x of cameAfter.get(wikidataId) ?? []) after(x.before, x.office, x.before);
+    // The years of a rule from a museum or a book, where Wikidata has none (schema/rulers.json, reigns).
+    for (const x of RULE.reigns.get(wikidataId) ?? []) fromWikidata.add(`${x.office.startsWith('topic/') ? 'held_office' : 'ruler_of'} ${id} ${x.office}`);
+    for (let i = RULE.addReigns(wikidataId, rel, src, '2026-12'); i > 0; i--) bump('rule: the years from a museum or a book (schema/rulers.json, reigns)');
+  }
+  // The chapter: of a person by the years in office that the stored Wikidata gives, and else by the dates of life; of
+  // a state by its name; of another record by its date. A record with no date of its own takes the chapter of
+  // islam.museum's own period where the two are the same time.
+  const inOffice = wikidataId ? officeChapter.get(wikidataId) : undefined;
+  if (inOffice) rel.push(['in_period', inOffice, { s: wd(wikidataId!), by: 'office' }]);
+  else {
+    const said = r.class === 'polity' ? chapterOfState(r.label.en, start, end) : undefined;
+    const dated = r.class === 'person' ? (end ? chapterForDate(end, end.y - 10) : start ? chapterForDate(start, start.y + 30) : undefined)
+      : start ? chapterForDate(start) : chapterForDate(end, end && end.y !== 1 ? end.y - 1 : end?.y);
+    const own = said || dated ? undefined : PERIOD[(r.periods ?? [])[0]];
+    if (own) bump('chapter from the period of islam.museum, for a record with no date');
+    const chapter = said ?? dated?.id ?? ((r.periods ?? []).length === 1 ? own : undefined);
+    if (chapter) rel.push(['in_period', chapter, { s: 0, by: said ? 'name' : dated ? 'date' : 'period' }]);
+  }
 
   const facts: Fact[] = [];
+  // Two dates that a later pass of islam.museum worked out ("derived") from the books that name a person, and that are
+  // fewer than 15 years apart, are no birth and death: they are the years in which the person was active.
+  if (r.class === 'person' && start && end && workedOut(r.born) && workedOut(r.died) && end.y - start.y < 15) {
+    facts.push({ k: 'active', v: `${start.y}/${end.y}`, s: 0 });
+    start = undefined; end = undefined;
+    bump('dates: two worked-out years less than 15 years apart, kept as years of activity');
+  }
   // islam.museum keeps two lists: `roles` (plain words: companion, scholar, ruler) and `occupations` (links to its
   // job records). The words are the facts here. Both lists are read: a record with an `occupations` list has a
   // `roles` list too, and reading only the first one lost the roles of a thousand people (the mark of a Companion
@@ -205,7 +429,13 @@ for (const r of chosen) {
   if (typeof r.status_now === 'string') facts.push({ k: 'state today', v: r.status_now.replace(/_/g, ' '), s: 0 });
   for (const m of (r.materials ?? []) as any[]) if (typeof m === 'string') facts.push({ k: 'material', v: m, s: 0 });
 
-  const summary = typeof r.summary?.en === 'string' ? r.summary.en.replace(/[\u2066-\u2069]/g, '').trim() : '';
+  const text = typeof r.summary?.en === 'string' ? r.summary.en.replace(/[\u2066-\u2069]/g, '').trim() : '';
+  // A person of public life who is alive: the museum gives the first sentence only, and none that judges.
+  const living = r.class === 'person' && isLivingPolitician(r, start, end, firstSentence(text));
+  const summary = living || draftCards.has(r.id) ? '' : text;
+  if (living) bump('a living person of public life: the first sentence only, no summary');
+  const opening = text ? firstSentence(text) : undefined;
+  if (living && opening && JUDGES.test(opening)) bump('a living person of public life: a sentence that judges, left out');
   const geo = Array.isArray(r.coordinates) && r.coordinates.length === 2 ? r.coordinates
     : r.coordinates && typeof r.coordinates.lat === 'number' ? [r.coordinates.lat, r.coordinates.lon ?? r.coordinates.lng] : undefined;
   const flags: string[] = r.sensitivity || r.perspectives ? ['contested'] : [];
@@ -217,11 +447,12 @@ for (const r of chosen) {
   }
   const rec: Rec = {
     id, kind: r.class === 'person' ? 'person' : kindOf(CLASS[r.class], r.kind), label: r.label.en, names,
-    desc: summary ? firstSentence(summary) : undefined, start, end,
-    ...(geo && typeof geo[0] === 'number' && typeof geo[1] === 'number' ? { geo: [geo[0], geo[1]] as [number, number], geop: 'approx' as const } : {}),
+    desc: living && opening && JUDGES.test(opening) ? undefined : opening, start, end,
+    ...(geo && typeof geo[0] === 'number' && typeof geo[1] === 'number' ? { geo: [geo[0], geo[1]] as [number, number], geop: 'approx' as const }
+      : more.geo ? { geo: more.geo, geop: 'approx' as const } : {}),
     rel, facts,
-    ext: { im: r.id, ...(r.external_ids?.wikidata ? { wikidata: String(r.external_ids.wikidata) } : {}) },
-    x: { ...(summary ? { summary } : {}), ...(r.class === 'person' && (r.gender === 'female' || r.gender === 'male') ? { gender: r.gender } : {}) },
+    ext: { im: r.id, ...(wikidataIdOf(r) ? { wikidata: wikidataIdOf(r)! } : {}), ...more.ext },
+    x: { ...(summary ? { summary } : {}), ...more.x, ...(r.class === 'person' && (r.gender === 'female' || r.gender === 'male') ? { gender: r.gender } : {}) },
     src, prov: { by: 'ingest/islam-museum', v: 1 }, own: 'im',
     imp: r.importance === 1 ? 1 : r.importance === 2 || r.class !== 'work' ? 2 : 3,
     ...(flags.length ? { flags } : {}),
@@ -229,11 +460,14 @@ for (const r of chosen) {
   if (findBlocked(JSON.stringify(rec)).length) { bump('skip: content-safety'); idOf.delete(r.id); continue; }
   push(rec);
 }
+for (const n of fixesFile().notes) if (!notesUsed.has(n)) throw new Error(`schema/record-fixes.json (notes) names ${n.im}, and islam.museum publishes no such record about Egypt`);
 // Drop edges to records that the content-safety test removed.
 const alive = new Set([...out.values()].flat().map((r) => r.id));
 const ownPlaces = new Set([...notWritten].map((imId) => idOf.get(imId)!));
+// A relation that comes from Wikidata points to a record of the Wikidata tool: an office of rule has the id that
+// schema/rulers.json gives it, and a person was found in the records. The check `schema` proves that each exists.
 for (const recs of out.values()) {
-  for (const r of recs) r.rel = (r.rel ?? []).filter(([p, t]) => p === 'in_period' || alive.has(t) || ownPlaces.has(t));
+  for (const r of recs) r.rel = (r.rel ?? []).filter(([p, t]) => p === 'in_period' || alive.has(t) || ownPlaces.has(t) || fromWikidata.has(`${p} ${r.id} ${t}`));
 }
 
 // The cited sources.
@@ -277,6 +511,10 @@ for (const [cls, recs] of out) {
     for (const e of r.rel ?? []) if (e[2] && typeof e[2].s === 'number') e[2].s = remap.get(e[2].s as number) ?? 0;
   }
 }
+// An id is permanent: an id of the last run must still have its record, or lead to another one (schema/record-fixes.json).
+const today = new Set([...out.values()].flat().map((r) => r.id));
+const lost = [...before.values()].filter((id) => !today.has(id) && !registry.has(id)).sort();
+if (lost.length) throw new Error(`${lost.length} ids of the last run have no record now, and schema/record-fixes.json (former) says of none where it leads:\n  ${lost.join('\n  ')}`);
 const written: Record<string, number> = {};
 for (const [cls, recs] of [...out].sort()) written[cls] = writeShards(cls, 'im', recs);
 // The flagged people and the marks that gave the flag, for a person to review.

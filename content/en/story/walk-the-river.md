@@ -176,7 +176,7 @@ Here the Arab army founded the town of Fustat in 641, beside the old Roman fort 
 
 ## The Nilometer of Roda
 
-:: place place/nilometer-in-rhoda-island
+:: place monument/nilometer-of-rawda
 :: picture media/description-1268734
 :: see monument/nilometer-of-rawda, place/roda-island, person/al-mutawakkil
 

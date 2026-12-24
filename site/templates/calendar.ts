@@ -1,14 +1,12 @@
 // The calendar of the Time hall: the pages of the centuries, the years and the 366 days, "Today", the rulers in
 // order, and "Surprise me". The rules that put a record on a page are pure functions in site/lib/calendar.ts.
 // Every line of these pages comes from a record. See docs/engineering/14-calendar.md.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { chapterForDynasty, chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
+import { chapterForDynasty, chapterForYear, chaptersOfDynasty, type Chapter } from '../../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { DateV } from '../../tools/ingest/lib/types.ts';
 import {
   allDays, calendarOf, centuriesOf, centuryUrl, centuryYears, chaptersIn, dayKey, dayName, dayNeighbours, dayUrl, DAYS_IN,
-  isExact, knowsCentury, MONTHS, reignsIn, reignsOf, reignYears, rulersByChapter, surpriseList, whenWords,
+  isExact, knowsCentury, MONTHS, reignsIn, reignsOf, reignWords, reignYears, ruleYears, rulersByChapter, surpriseList, whenWords,
   yearsWords, yearUrl, CALENDAR_CLASSES, SPAN_CLASSES, type Calendar, type DayEntry, type Reign, type RulerRules,
 } from '../lib/calendar.ts';
 import { centuryName, centuryOf, hijriYears, year } from '../lib/dates.ts';
@@ -16,6 +14,7 @@ import { h, num, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
+import { rulerRules } from '../lib/succession.ts';
 import { cards, countHead, crumbs, kindLabel, pager, PER_PAGE, thumb } from './parts.ts';
 import { chapterYears, page } from './shell.ts';
 
@@ -35,7 +34,7 @@ let cache: { store: Store; index: Index } | undefined;
 function indexOf(store: Store): Index {
   if (cache?.store === store) return cache.index;
   const cal = calendarOf(store.byId.values(), new Date().getUTCFullYear());
-  const rules = JSON.parse(readFileSync(join(ROOT, 'schema', 'rulers.json'), 'utf8')) as RulerRules;
+  const rules = rulerRules(ROOT, store.chapters);
   for (const o of rules.offices) {
     const r = store.byId.get(o.id);
     // A sample build holds a part of the records, so a missing record is no error; another label is one.
@@ -47,6 +46,7 @@ function indexOf(store: Store): Index {
   };
   const reigns: Reign[] = [];
   for (const r of store.byClass.get('person') ?? []) reigns.push(...reignsOf(r, rules, isHouse));
+  for (const x of reigns) { const n = x.house ? store.byId.get(x.house)?.x?.dynasty : undefined; if (typeof n === 'number') x.dynasty = n; }
   const index: Index = {
     cal, rules, isHouse, reigns,
     years: [...cal.years.keys()].sort((a, b) => a - b),
@@ -85,21 +85,28 @@ function chapterList(store: Store, list: Chapter[]): Raw {
   return h`<ul class="chapters">${list.map((c) => h`<li data-c="${slugOf(c.id)}"><a href="/${c.id}/"><span class="n">${c.n}</span> ${c.label}</a><span class="y">${cap(chapterYears(c))}</span></li>`)}</ul>`;
 }
 
-/** The words of a record about the rule of a person: the office, and the ruling house. */
-function officeWords(store: Store, x: Reign): Raw {
+/**
+ * The words of a record about the rule of a person: the office, and the ruling house. The house is left out where
+ * the row stands under a heading that names it.
+ */
+function officeWords(store: Store, x: Reign, withHouse = true, linkHouse = true): Raw {
   const office = x.officeId ? store.byId.get(x.officeId) : undefined;
-  const house = x.house ? store.byId.get(x.house) : undefined;
+  const house = withHouse && x.house ? store.byId.get(x.house) : undefined;
   const label = x.via === 'ruler_of' ? h`${store.schema.predicates.ruler_of.out}: ${office ? h`<a href="${office.url}">${office.label}</a>` : ''}`
     : x.kind === 'word' ? h`${t('cal.rulers.word', x.office)}` : h`${x.office}`;
-  return h`${label}${house ? h` · <a href="${house.url}">${house.label}</a>` : ''}`;
+  return h`${label}${house ? h` · ${linkHouse ? h`<a href="${house.url}">${house.label}</a>` : house.label}` : ''}`;
 }
+
+/** Words that a row of the page of rulers says already: the office, the country, the dynasty and its number. */
+const SAID = /^(an?|the|of|in|and|from|during|who|ruled|reigned|egypt|egyptian|ancient|pharaoh|pharaohs|king|kings|queen|monarch|ruler|statesman|politician|sultan|governor|dynasty|dynasties|bce?|ce|c|ca|circa|\d+(st|nd|rd|th)?|first|second|third|(four|fif|six|seven|eigh|nin|ten|eleven|twelf|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)th|twent(ieth|y)|thirt(ieth|y))$/i;
+/** Whether a description says something that the row does not say already ("Pharaoh of ancient Egypt" does not). */
+export const saysMore = (desc: string): boolean => (desc.match(/[\p{L}\p{N}]+/gu) ?? []).some((w) => !SAID.test(w));
 
 /** The reigns of a span of years as a list: the years, the person, the words of the record. */
 function reignList(store: Store, list: Reign[]): Raw {
   return h`<ol class="reigns brief">${list.map((x) => {
     const p = store.byId.get(x.person)!;
-    const [a, b] = reignYears(x)!;
-    return h`<li><span class="when">${yearsWords(a, b)}</span> <span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x)}</span></span></li>`;
+    return h`<li><span class="when">${reignWords(x)}</span> <span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x)}</span></span></li>`;
   })}</ol>`;
 }
 
@@ -277,28 +284,44 @@ ${monthLists()}</div>`;
   return 366 + 2;
 }
 
-function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps: number } {
+/**
+ * The rulers under their chapters, as the page shows them. The report tool `tools/dev/rulers.ts` reads the same
+ * list, so a number in a document is the number of the page.
+ */
+export function rulersOf(store: Store): { got: ReturnType<typeof rulersByChapter>; reigns: Reign[]; rules: RulerRules } {
   const { reigns, rules } = indexOf(store);
-  const country = String(store.site.country?.name ?? '');
   const person = (x: Reign) => store.byId.get(x.person)!;
   // A ruler with no years stands under the chapter of the numbered dynasty, or under the chapter of the person.
-  const placeOf = (x: Reign) => {
-    const house = x.house ? store.byId.get(x.house) : undefined;
-    const n = house?.x?.dynasty;
-    return (typeof n === 'number' ? chapterForDynasty(n)?.id : undefined) ?? person(x).chapter ?? house?.chapter;
-  };
+  // The Eleventh Dynasty belongs to two chapters: there the years decide, and with no years the earlier chapter.
+  const houseOf = (x: Reign) => { const c = x.dynasty === undefined ? [] : chaptersOfDynasty(x.dynasty); return c.length === 1 ? c[0]!.id : undefined; };
+  const placeOf = (x: Reign) => (x.dynasty === undefined ? undefined : chapterForDynasty(x.dynasty)?.id) ?? person(x).chapter ?? (x.house ? store.byId.get(x.house)?.chapter : undefined);
   const houseOrder = (id?: string) => { const s = id ? store.byId.get(id) : undefined; return s ? (typeof s.x?.dynasty === 'number' ? s.x.dynasty * 10 - 100000 : s.ty ?? 99999) : 100000; };
   const inOrder = reigns.slice().sort((p, q) => houseOrder(p.house) - houseOrder(q.house) || (person(p).ty ?? 99999) - (person(q).ty ?? 99999) || person(p).sort.localeCompare(person(q).sort));
-  const got = rulersByChapter(inOrder, store.chapters, (y) => chapterForYear(y)?.id, placeOf, new Date().getUTCFullYear());
-  const undatedRow = (x: Reign) => {
+  const got = rulersByChapter(inOrder, store.chapters, (y) => chapterForYear(y)?.id, placeOf, new Date().getUTCFullYear(), houseOf);
+  return { got, reigns, rules };
+}
+
+function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps: number } {
+  const { got, rules } = rulersOf(store);
+  const country = String(store.site.country?.name ?? '');
+  const person = (x: Reign) => store.byId.get(x.person)!;
+  // A row with no years stands in a list under the name of its ruling house: the row does not repeat the house.
+  const undatedRow = (x: Reign, inList = false) => {
     const p = person(x);
     const life = whenWords(p);
-    return h`<li><span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x)}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc ? h`<span class="desc">${p.desc}</span>` : ''}</span></li>`;
+    // A date of rule that the source gives to the decade, the century or the millennium is no year: it is said in words.
+    const coarse = reignWords(x);
+    return h`<li><span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x, !inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc && (saysMore(p.desc) || (!x.house && /dynasty/i.test(p.desc))) ? h`<span class="desc">${p.desc}</span>` : ''}</span></li>`;
   };
-  const datedRow = (x: Reign) => {
+  // The name of a house is a link in its first row of a chapter: the page is long, and the rows after it say the same.
+  const datedRow = (x: Reign, linkHouse = true) => {
     const p = person(x);
-    const [a, b] = reignYears(x)!;
-    return h`<li><span class="when">${yearsWords(a, b)}</span> <span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x)}</span></span></li>`;
+    // The office of a state that came to the country later: the row gives the years of the office as the record
+    // has them, and says which of them the page counts.
+    const all = reignYears(x);
+    const counts = ruleYears(x);
+    const cut = all && counts && (all[0] !== counts[0] || all[1] !== counts[1]) ? h` · ${t('cal.rulers.cut', yearsWords(counts[0], counts[1]))}` : '';
+    return h`<li><span class="when">${reignWords(x)}</span> <span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x, true, linkHouse)}${cut}</span></span></li>`;
   };
   // A reign that stands under two chapters is one row of the count.
   const counted = new Set<Reign>(got.unplaced);
@@ -309,18 +332,20 @@ function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps
     for (const r of c.rows) if (r.reign) counted.add(r.reign);
     for (const [, l] of c.undated) for (const x of l) counted.add(x);
     gaps += c.gaps.length;
+    const linked = new Set<string>();
+    const firstOf = (x: Reign) => { const first = !linked.has(x.house ?? ''); linked.add(x.house ?? ''); return first; };
     const dated = c.rows.length ? h`<ol class="reigns">${c.rows.map((r) => {
-      if (r.gap) return h`<li class="gap"><span class="when">${yearsWords(r.gap[0], r.gap[1])}</span> <span class="what">${t('cal.rulers.gap')}</span></li>`;
-      return datedRow(r.reign);
+      if (r.gap) return h`<li class="gap"><span class="when">${yearsWords(r.gap[0], r.gap[1])}</span> <span class="what">${t(r.open ? 'cal.rulers.gap.open' : 'cal.rulers.gap')}</span></li>`;
+      return datedRow(r.reign, firstOf(r.reign));
     })}</ol>` : '';
     const undated = c.undated.length ? h`<h3 id="u-${slug}">${t('cal.rulers.undated')}</h3>${!c.rows.length ? h`<p>${t('cal.rulers.noyears')}</p>` : ''}${c.undated.map(([house, list]) => {
       const s = house ? store.byId.get(house) : undefined;
-      return h`<h4>${s ? h`<a href="${s.url}">${s.label}</a>` : t('cal.rulers.nohouse')}</h4><ul class="reigns undated">${list.map(undatedRow)}</ul>`;
+      return h`<h4>${s ? h`<a href="${s.url}">${s.label}</a>` : t('cal.rulers.nohouse')}</h4><ul class="reigns undated">${list.map((x) => undatedRow(x, true))}</ul>`;
     })}` : '';
     return h`<section data-c="${slug}" aria-labelledby="c-${slug}"><h2 id="c-${slug}"><span class="n">${ch.n}</span> <a href="/${ch.id}/">${ch.label}</a> <span class="y">${cap(chapterYears(ch))}</span></h2>${
       !c.rows.length && !c.undated.length ? h`<p class="none">${t('cal.rulers.none')}</p>` : h`${dated}${undated}`}</section>`;
   });
-  const lost = got.unplaced.length ? h`<section aria-labelledby="c-none"><h2 id="c-none">${t('cal.rulers.unplaced')}</h2><ul class="reigns">${got.unplaced.map((x) => (reignYears(x) ? datedRow(x) : undatedRow(x)))}</ul></section>` : '';
+  const lost = got.unplaced.length ? h`<section aria-labelledby="c-none"><h2 id="c-none">${t('cal.rulers.unplaced')}</h2><ul class="reigns">${got.unplaced.map((x) => (ruleYears(x) ? datedRow(x) : undatedRow(x)))}</ul></section>` : '';
   const rows = counted.size;
   const url = '/time/rulers/';
   const body = h`<div class="list-page cal rulers">${crumbs([['/time/', 'Time']])}

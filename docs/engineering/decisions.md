@@ -554,6 +554,165 @@ limit is 200 KB, and the 20th century has thousands of people.
 An exact date links to the year page, a coarser date to the century page, each only where the page exists. An
 object or a work with a span of years gets the link of a century only where that century lists it. The change in
 `site/templates/record.ts` is one import and one call.
+
+### D151 · A statement of an office of rule is a relation to a record of the office, with the years of the statement
+
+The stored Wikidata gives rule as "position held" (P39) or "noble title" (P97) with a first and a last date. The
+Wikidata tool wrote such a statement as a relation only where the office was a record, and as a fact only where the
+label of the office was in the harvest of labels. "pharaoh" (Q37110) was neither: its entity is in the stored file
+with a type that the table does not map. 833 statements of P39 (347 with a date) and 928 of P97 (363 with a date)
+were lost on records of this tool. Now `schema/rulers.json` lists fourteen offices of rule with their Wikidata ids,
+the tool makes a record of each (class `topic`, kind `office`) with the id that the file gives, and a statement of
+one of them is a relation `held_office` with the qualifiers of `14-calendar.md`, section 3. Nine of the fourteen
+entities are not in the stored file: their records hold the label and the description of the harvest of labels
+and no more. Why a record and a relation: the calendar already reads `held_office`; the office gets a page that
+lists its holders; the graph reads `from` and `to`. Set aside: a fact with the years in `at` (it has no place for
+"about", for a date to the century, or for the jurisdiction); a general repair of the lost label (the same gap
+loses 25,118 statements of all properties, 11,206 of them "languages spoken": that is a change of every person
+record and needs its own review). Reverse: take an office off the list and run the two tools; the record of the
+office goes, and the statements are facts or nothing again.
+
+### D152 · A person that islam.museum keeps gets the statements of rule of Wikidata as relations with their own source
+
+The Wikidata tool writes no record for an entity that islam.museum keeps, so ten of the fifteen well-known rulers
+(Amr ibn al-As to Abdel Fattah el-Sisi) had no office at all: 197 statements of P39 on such people were unread. The
+islam.museum tool now reads the stored entity that has the Wikidata id of its record, and appends the statements
+of rule, and only those, as `held_office` and `successor_of`. Each points to a new entry of `src`
+(`source/wikidata`, the id of the entity, the month of the harvest). The label, the description, the names, the
+dates, the facts and the relations of islam.museum are the same bytes as before (compared for all 907 records).
+The join is the Wikidata id on islam.museum's record, the rule by which the Wikidata tool leaves the entity out.
+A join by name is not made. Where the years of life of the record and of the entity contradict (both give a
+year of death or of birth, and no pair agrees within ten years), nothing is added and no relation points to that
+record through that id; the run prints each case. Three records are such: `person/al-qaid-fadl-ibn-salih` (died
+1009; the id is that of an Abbasid governor who died in 789), `person/al-qayati` (died 1446; the entity died in
+1927) and `person/muhammad-subay-al-dhahabi` (1920 against 1942). Set aside: a relation from the office record
+to the person (it needs a new predicate and a second reading in the calendar); a second record for the same
+person. Cost: the islam.museum tool reads the stored Wikidata, and it finds a person of the Wikidata tool by the
+records of the last run, so on an empty `data/` it must run once more after the Wikidata tool.
+
+### D153 · The dates of a rule are never sharper than the source
+
+A date to the year, the month or the day gives the year (`from`, `to`). A date to the decade, the century or the
+millennium is kept as a date with its precision (`fromd`, `tod`) and gives no year: Merneith has "the 2960s BCE",
+Iry-Hor "the 32nd century BCE", and both stand with the rows that have no years. A statement with the qualifier
+P1480 is marked `circa`, and the page writes "about" before each year. A statement with one side gives one side
+("from 2014", "until 1545 BCE"). A statement with no date gives a row with no years: Hussein Kamel and Fuad I are
+"Sultan of Egypt" with no years, though the description of each record names the years. No year is taken from a
+description, from a neighbour or from memory. Two statements that disagree are both kept (Saladin is Sultan of
+Egypt from 1169 and from 1174). Before this change the tool wrote the year of a date of any precision, so three
+relations of other offices had a year that the source does not give; they have `fromd` or `tod` now. Not
+verified: the label of the value Q5727902 of P1480. Neither the property nor the value has a label in the
+harvest. The file says "circa" and says that it is not checked; a test compares the label on the day the
+harvest holds it. The qualifier marks 17 statements "pharaoh" with a date, 14 of them on records of this tool.
+
+### D154 · Which offices are rule over Egypt, and three rules for the ones that are not always so
+
+The list of `schema/rulers.json` holds the offices whose label or description names Egypt or its ruler, and
+"Amir" and "Fatimid Caliph" with a rule each. "Amir" counts only where the statement names the Tulunid dynasty
+or the Ikhshidid dynasty as its jurisdiction (9 of 39 statements; the others name Baalbek, Homs, Yemen and
+other places). "Fatimid Caliph" counts for the years of the chapter of the Fatimids: al-Mu'izz has the office from
+953 to 975 and the page counts 969 to 975; the three caliphs before him are not listed, by the office or by the
+word "caliph" that listed them before. "pharaoh" with no date is not listed where the description of the record
+has a word of doubt: the source gives it so to 41 people whose descriptions name a queen consort, a prince, a
+nomarch, a high priest, an architect, a vizier, a treasurer, a regent or a king of Nubia. Ten words were added to
+`doubt` for this. A caliph of the Abbasid or the Umayyad caliphate is not listed by the title: the brief asks for
+it, and the source has 98 statements of a governor of Egypt for one of the three caliphates, which are listed. Set aside: "King of
+Kings" and "king of Macedonia" (the Persian kings and Alexander have the statement "pharaoh" as well); "regent",
+"viceroy" and "mitregent". Reverse: edit the file.
+
+### D155 · "Replaces" and "replaced by" become `successor_of` only on a statement of rule
+
+The qualifiers P1365 and P1366 stand on statements of every office. Only those of a statement of rule are carried
+over, with the qualifier `office`. "Replaced by" on the record of the earlier person is written on the record of
+the later one, which then names the earlier entity as a source of its own. The rulers page still does not read
+`successor_of` (D94): the order of the page is the order of the years. The relation gives the links
+"earlier" and "later" of a record page, and it gives a chapter to 13 people who had none.
+
+### D156 · An office that lasted through more than one chapter gives its holder no chapter
+
+The store passes a chapter along `held_office` to a record that has none. The record `topic/pharaoh` has the
+dates 3150 BCE to 30 BCE and the chapter "Before writing"; with the new relations it moved 92 people there, 64 of
+them out of the chapter of their dynasty. The store now skips an office whose first and last date lie in two
+chapters. A comparison of the chapter of all 115,331 records before and after shows 13 changes, all from no
+chapter to the chapter of a predecessor. A pharaoh with no date and no dynasty has no chapter and stands at the
+end of the rulers page (27 rows).
+
+### D157 · The compact file keeps the jurisdiction and the mark of an approximate date, and a tool refuses an older file
+
+`wikidata-compact.ts` keeps two more qualifiers: P1001 (on 190 statements of P39) and P1480 (all its values, as a
+list where there are two). It writes `compact.meta.json` with the qualifiers that it kept, and the two tools that
+read statements of rule stop with a message when a qualifier is missing. Why: without the check a run on the
+old file would write every "Amir" as no ruler and every approximate year as exact, with no error. The new file
+differs from the old one in 1,305 of 135,762 lines, and in nothing when the two qualifiers are taken out. The
+harvested entities were read again from the disk; nothing was fetched.
+
+### D158 · The page of a person shows the offices with their years, and a gap after an open rule says so
+
+A relation showed on a record page as a card with no years, so the years of an office were visible only on the
+rulers page. The fact rows now hold "Offices, with the years in the record": each office with a date, the words
+of the date, and the mark of the source of that statement. On a record of islam.museum this is where the reader
+sees that the years come from Wikidata. A rule with a first year and no last year covers one year, as before; the
+gap after it now says that the record gives no last year (D95 stands for all other gaps). Set aside:
+reading an open rule as a rule until today. The record does not say it.
+
+### D159 · A reign can take its years from an object of a museum or from a book, in a table with the words of the source
+
+Wikidata gives no years for most kings before the New Kingdom, nor for Fuad I or Hussein Kamel. The Metropolitan
+Museum prints the reign on its objects, and the Encyclopaedia of Islam has the later rulers. `reigns` in
+`schema/rulers.json` has one row for each, with the office, the years, the place in the source and its words. The
+relation has that source and not Wikidata. A row stops the ingest when Wikidata gives years itself. `instead` is
+for the two kings (Djedefre, Khafra) whom Wikidata puts before their father, because its years come from another
+chronology. Userkaf stays without years: his years at the Metropolitan Museum put him after Sahure, whose years come
+from Wikidata. Set aside: one chronology for all kings. The sources differ, and the museum shows what each one says.
+
+### D160 · The emperors and the sultans who ruled Egypt from outside are rulers, for the years in which they held it
+
+Before, the page said "no record" for most of four centuries of Roman rule and nearly three of Ottoman rule. The offices
+"Roman emperor", "Byzantine emperor" and "sultan of the Ottoman Empire" count now for the years that `years` gives.
+Set aside: all the prefects and the beylerbeys (75 and 126 are known and not in the museum); the page has a limit of
+200,000 bytes. One change to D158: where the source gives no end of an office and no death, and the holder was
+born less than a hundred years ago, the years up to this one are no gap. The row still prints only the first year.
+
+### D161 · The page of a ruler leads to the ruler before and to the ruler after
+
+"Earlier" and "later" were the people with the nearest dates of life. For the holders of an office of rule they are
+the rulers before and after (`site/lib/succession.ts`), from the same table and the same reading as the page of the
+rulers. The person that the source names as predecessor comes first, then the same office, then a rule whose years
+touch.
+
+### D162 · The chapter of a person who held an office is the chapter of the office
+
+A person stood in the chapter of the date of death or of birth: a minister of the 1930s stood under the Republic. The
+ingest now takes the chapter with the most years in office, for every office with years; a member of a numbered dynasty
+takes the chapter of the dynasty. The rulers page puts the numbered dynasties under their chapters in the same way.
+
+### D163 · Repairs of single records stand in one table with their evidence, and a row that finds nothing stops the run
+
+`schema/record-fixes.json` holds the repairs that no rule can make: statements left out, labels, descriptions, dates
+and relations from a page of a book, joins of two records, and the ids that a join took away. A fault that many records
+share gets a rule in the ingest and no row. Each row has the label of the entity, which the tool compares. `texts`
+changes words of islam.museum in this museum only ("Ubaydid" is "Fatimid" here); the list goes to the founder, who
+decides whether islam.museum changes too.
+
+### D164 · A living person of public life has the office and the dates, and a name in dispute gets the plain one
+
+A record of a living politician shows the first sentence of its text and no summary, and a sentence that judges is left
+out. `labels` gives an event a plain name where the name in the source takes a side; the name in the source stays among
+the names, and the id does not change.
+
+### D165 · An entity that the harvest lacks is fetched by a list, and the list says why
+
+`schema/wikidata-more.json` names the entities that a record needs and that the harvest does not hold in full, with the
+reason. `tools/ingest/wikidata-more.ts` reads them from the Wikidata API into the work folder and stops when a label is
+not the one in the list. The ingest reads no network. Set aside: a wider harvest, which would bring thousands of
+entities that nobody asked for.
+
+### D166 · A text names the present id of a record
+
+A join or a rename leaves an alias, and the site sends the old address on. A story that names the old id stopped the
+build. `tools/ingest/content-ids.ts` puts the present id into `content/`, `schema/` and `site/config/`. It runs after an
+ingest or a merge that joined records.
+
 ## The Writing hall (added with Set 8)
 
 The signs and the names of rulers are described in `05-hieroglyphs.md`, sections 10 to 12.
@@ -776,6 +935,18 @@ the border), a hand rule names a neutral record (`heir` in `schema/place-notes.j
 be lost. Why: the architecture promises that an id is permanent, and 169 published addresses had been about to lead
 nowhere. Cost: the address of a node named "73" leads to a district page that does not speak of it.
 
+## Chapters from 639 CE (Set 6, second part)
+
+**D186 · From the Arab conquest on, a chapter starts from the Arabic histories, and it tells the dead of every side.**
+Why: the founder's frame starts from Sunni sources, and the library holds them; the first text of chapters 13 to 26
+rested mostly on English authors of 1890 to 1910. The review also found pages that told of a killing while the
+chapter spoke of "unrest". Now each account names who did what, who suffered and who reports it, and "How we know"
+says which books were read and from which side they were written. Cost: the Arabic text is scanned text and is read
+more slowly; an Arabic chronicler has a side too, and the chapter must say so.
+
+**D187 · What no source in the library tells stays open, and the chapter says so.** Why: the affair of Denshawai (1906)
+and the revolution of 1919 are well known, but no page in the index told of them when chapter 26 was written. A
+sentence from memory could not be checked. Cost: a visible gap until the documents of the twentieth century are read.
 (Numbers D131 to D170 belong to sets that were made at the same time on other branches.)
 
 **D171 · A list of what to see for each governorate, by rule and not by taste.** The concept promises a traveller
