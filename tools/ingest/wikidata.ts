@@ -849,7 +849,7 @@ for (const k of kept) {
 }
 // The islam.museum tool uses the Pleiades id of an entity that it keeps.
 const atIslamMuseum = new Set(FIXES.wikidataOf.map((row) => row[2]!));
-for (const [what, rows] of [['labels', FIXES.labels], ['descs', FIXES.descs], ['pleiadesOf', FIXES.pleiadesOf], ['dates', FIXES.dates.map((d) => [d.wikidata])], ['rels', FIXES.rels.map((d) => [d.wikidata])]] as [string, string[][]][]) {
+for (const [what, rows] of [['labels', FIXES.labels], ['descs', FIXES.descs], ['pleiadesOf', FIXES.pleiadesOf], ['dates', FIXES.dates.filter((d) => d.wikidata).map((d) => [d.wikidata])], ['rels', FIXES.rels.map((d) => [d.wikidata])]] as [string, string[][]][]) {
   for (const row of rows) if (!fixed.has(`${what} ${row[0]}`) && !(what === 'pleiadesOf' && atIslamMuseum.has(row[0]!))) throw new Error(`schema/record-fixes.json (${what}) names ${row[0]}, and this tool makes no record of it`);
 }
 for (const q of RULE.reigns.keys()) if (mine.has(q) && !reignsUsed.has(q)) throw new Error(`schema/rulers.json (reigns) names ${q}, and the tool did not use the row`);

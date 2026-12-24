@@ -10,6 +10,7 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { Out } from './lib/out.ts';
 import { byImportance, byName, load, type R } from './lib/store.ts';
 import { buildAssets } from './lib/assets.ts';
+import { h } from './lib/html.ts';
 import { t } from './lib/strings.ts';
 import { fullName } from './lib/titles.ts';
 import { arabicIndex } from './templates/arabic.ts';
@@ -35,6 +36,8 @@ import { connectionsPage } from './templates/connections.ts';
 import { gallery } from './lib/early.ts';
 import { picturePages } from './templates/pictures.ts';
 import { setHonPages } from './lib/honorific.ts';
+
+const NEIGHBOURS = JSON.parse(readFileSync(join(ROOT, 'schema', 'state-neighbours.json'), 'utf8')) as { neighbours: [string, string][] };
 
 const args = process.argv.slice(2);
 const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -103,7 +106,10 @@ if (!only) {
     if (cls === 'period' || cls === 'reach' || cls === 'story') continue;
     // The signs have their own list, by category, and the list of the rulers with names in hieroglyphs.
     if (cls === 'sign') { bump('page:index', signsIndex(store, out)); continue; }
-    const list = store.byClass.get(cls) ?? [];
+    const all = store.byClass.get(cls) ?? [];
+    // The page of the states is about the states that ruled Egypt; the others have a list of their own (D264).
+    const beside = cls === 'state' ? new Set(NEIGHBOURS.neighbours.map((x) => x[0])) : undefined;
+    const list = beside ? all.filter((r) => !beside.has(r.id)) : all;
     const c = store.schema.classes[cls];
     const title = c.plural.charAt(0).toUpperCase() + c.plural.slice(1);
     const hallCrumb: [string, string][] = [[`/${c.hall}/`, c.hall.charAt(0).toUpperCase() + c.hall.slice(1)]];
@@ -111,7 +117,14 @@ if (!only) {
       base, title, full: t('list.az', title), items: list, crumbs: hallCrumb, hall: c.hall,
       featured: list.filter((r) => r.imp === 1).sort(byImportance).slice(0, 100),
       ...(cls === 'place' ? { top: placeWays(store) } : {}),
+      ...(beside ? { intro: t('list.states.intro'), top: h`<p><a href="${base}neighbours/">${t('list.states.neighbours')}</a></p>` } : {}),
     }));
+    if (beside) {
+      bump('page:index', listPages(store, out, {
+        base: `${base}neighbours/`, title: t('list.states.neighbours'), intro: t('list.states.neighbours.intro'), items: all.filter((r) => beside.has(r.id)).sort(byName), hall: c.hall,
+        crumbs: [...hallCrumb, [base, title]],
+      }));
+    }
     if (cls === 'place') {
       bump('page:index', arabicIndex(store, out, {
         base: '/places/arabic/', title: 'Places by Arabic name', items: list, crumbs: hallCrumb, hall: c.hall,
@@ -120,7 +133,7 @@ if (!only) {
     }
     // One list for each kind of the class that has records.
     const byKind = new Map<string, R[]>();
-    for (const r of list) { const l = byKind.get(r.kind); if (l) l.push(r); else byKind.set(r.kind, [r]); }
+    for (const r of all) { const l = byKind.get(r.kind); if (l) l.push(r); else byKind.set(r.kind, [r]); }
     if (byKind.size > 1) {
       for (const [kind, items] of [...byKind].sort()) {
         const k = store.schema.kinds[cls]?.[kind];
