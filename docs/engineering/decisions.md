@@ -1764,3 +1764,49 @@ with seven ways to give. This museum has "For the press" (one sentence, figures 
 "Help the museum" (corrections, sources, photographs, use, code). It takes no money of its own: opening an account for gifts is
 the founder's to decide, and a second set of buttons would split what goes to one budget. The page links to islam.museum's
 support page and says so. Reversible: two files in `content/en/pages/` and two links in the footer.
+
+**D290 · No two pages share a title.** Where a label stands on more than one page, the title of the page, its line for search engines and "How to cite" add what tells the records apart: the short name of the museum and the number there for an object, the years for a person, the district or the governorate for a place. The large heading stays short, and the number stands under it. The check `built` fails when two pages have one title.
+Why: 68,739 pages shared a title with another page; 4,138 were called "Amulet". A list of search results, a row of browser tabs and a citation were useless.
+Cost: A title is longer, and a new source of objects needs a short name of its keeper.
+Code: `site/lib/titles.ts`; `tests/titles.test.ts`.
+
+**D291 · The day of the edition is in one small file, not in the pages.** The line "How to cite" ends with the day of the state of the museum that was read. A script reads the day from `/about/cite/edition.json`. Without JavaScript the line says where the day stands.
+Why: A citation needs an edition. A day in the HTML would change 132,000 pages with every build (decision D18).
+Code: `site/lib/edition.ts`, `citeLine()` in `site/templates/parts.ts`.
+
+**D292 · A caption is never the name of a file.** A label or a description that is a raw file name is replaced by the plain words in it, or by the label of the thing that the picture shows. The check `built` fails on a file name in a caption or in an alternative text.
+Why: 180 captions read like "IMG_4312.JPG". A blind visitor heard them letter by letter.
+Code: `site/lib/pictext.ts`; `tests/pictext.test.ts`.
+
+**D293 · The owner stands beside the number of a tomb.** "KV11" is shown as "KV11, tomb of Ramesses III", where a record names the owner: the names and the line of the tomb, the findspot that a museum gives for an object out of it, or a person who was buried in it. Where the records name nobody, the number stays alone. The name of a file is no source: "KV39 Amenhotep I" is a theory.
+Why: Only a specialist knows who lay in KV11.
+Cost: 147 of 491 numbered tombs have an owner in the records. KV10 is not among them.
+Code: `site/lib/tombs.ts`; `tests/tombs.test.ts`.
+
+**D294 · "Later" and then "earlier" leads back.** The compass of a ruler follows the list of the rulers. Each ruler stands in it once, at the first rule, and a governor under a caliph, a sultan or an emperor stands in a line beside it.
+Why: Later from Hatshepsut led to a person who was not the next ruler, and earlier from there led somewhere else. A visitor with a remote control has no other way.
+Cost: People who did not rule still go to the nearest year, and that way is not always the same in both directions.
+Code: `site/lib/succession.ts`; `tests/rulers.test.ts` walks the whole line both ways.
+
+**D295 · Every record has a way on.** A record with no year and no place on the River gets the one before and the one after in its own list, and the list itself.
+Why: 74,630 of 119,158 records had no direction at all. In Room mode they were the end of the road.
+Code: `site/lib/ways.ts`, `compass()` in `site/templates/record.ts`.
+
+**D296 · A remote control with four arrows and Enter is enough.** Room mode loads a small script that gives every key a meaning and names it in a quiet line at the foot of the screen. The browser check walks from the home page into a show, through a door of the night picture, and from Hatshepsut to Thutmose III and back, with these keys only.
+Why: On the home page no arrow did anything, and nothing on the screen said so.
+Cost: In Room mode the arrows move by 70% of a screen and not by a few lines.
+Code: `site/scripts/room.js`.
+
+**D297 · A low screen gives its height to the page, and a large one makes the letters grow.** Below 30 em of height the header has two low rows and no search field. In Room mode the type grows with the screen from 1920 × 1080 up.
+Why: On a phone held sideways the search field was 25 px wide and the heading of the page stood under the fold; on a television of 3840 × 2160 the text was 19 px high.
+Code: `site/styles/shell.css`, `site/styles/locator.css`, `site/styles/room.css`.
+
+**D298 · The show divides a slide that does not fit.** After three steps of smaller type the end of a slide goes on to a slide of its own. The count in the bar counts these slides, and no slide carries a second count.
+Why: One slide of the Rosetta Stone had 507 words and was 398 px taller than a full HD screen: the end of it could not be read in a class. "8 / 12" and "7 of 10" stood on one screen.
+Cost: The number of slides depends on the screen. The writer still keeps a part to 120 words and a view to 90.
+Code: `site/scripts/show.js`.
+
+**D299 · Time opens with pictures and folds its lists.** Each chapter opens with one picture that was chosen by hand and looked at, with a caption that says only what a record or the holder says. The story stands before the facts. The page of the rulers is thirty folded chapters. Of the six pictures at the heads of the halls one is of the pharaohs; the others are Mamluk, Coptic and modern.
+Why: The page of the Fatimids began with a table of two rows. The rulers were a page of 78,500 pixels. Five of six halls showed a pharaonic or Roman object, in a museum that says that all ages weigh the same.
+Cost: The pictures of Beni Hasan, the High Dam and the year 1919 are small files (600 to 800 px). When a harvest brings a better picture for a chapter, somebody has to put it into the file.
+Code: `site/config/openings.json`, `site/lib/openings.ts`, `site/styles/time.css`; `tests/openings.test.ts`.

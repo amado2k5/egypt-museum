@@ -26,7 +26,8 @@ museum says who wrote each text. A prose file without this front part stops the 
 (`splitFront` in `site/lib/prose.ts`).
 
 After the front part comes Markdown. The title of the page is the label of the record, so the file has no `#`
-heading. Its headings are `##`. No pictures, no tables of dates, no raw HTML.
+heading. Its headings are `##`. The picture that opens the chapter is not in the file but in
+`site/config/openings.json`, with its caption. No other pictures, no tables of dates, no raw HTML.
 
 ## 2. The shape of a chapter
 

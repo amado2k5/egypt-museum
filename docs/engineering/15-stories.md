@@ -117,10 +117,16 @@ you saw" (when the story has three stops or more), and a last slide with the sou
 - A stop with no picture of its own shows the night map of the home page, close to the stop, with the stops before
   and after it: from slide to slide the map moves along the river (`routeMap` in `site/lib/night.ts`). "What you
   saw" shows the whole way on the same map; a story whose stops have no position keeps the gauge of the river.
-- A slide that is taller than the screen gets smaller text, in at most four steps (`data-fit`). The last slide is
-  a list of sources and may be longer than the screen; the visitor scrolls it.
+- A slide that is taller than the screen gets smaller text (`data-fit`), and no letter is under 12 px. On a screen
+  that people sit in front of (from 960 × 544 up, wider than high) three steps are enough: what still does not fit
+  goes on to a slide of its own with the line "… (continued)", and nothing is cut off (decision D298). On a phone
+  there are four steps, and the visitor scrolls. When the window changes its size, the slides are put together again
+  and divided anew. The last slide is a list of sources and may be longer than the screen; the visitor scrolls it.
+- The count stands once, in the bar, and counts slides ("8 / 14"). Without JavaScript the bar says how many slides
+  there are. The browser check opens every show at 1920 × 1080, 1280 × 720, 1366 × 768 and 1024 × 768 and fails when a
+  slide is taller than the screen.
 - `site/scripts/show.js` adds the keys (right, down, space, Page Down for the next slide; left, up, Page Up for
-  the one before; Home, End; Escape leaves the show), the count "3 / 12", the progress line, and the theme
+  the one before; Home, End; Escape leaves the show), the count "3 / 12" (of the slides as they are divided on this screen), the progress line, and the theme
   switch. The button "Run by itself" moves
   to the next slide every 20 seconds, `?auto=<5 to 600>` does the same for a kiosk from the start, and any key or
   touch stops it. Room mode has no effect on a show: its type is made for a room already.
