@@ -205,10 +205,12 @@ function wordsOf(p: EarlyPicture): string {
 }
 
 /** The page of one picture. */
-function picturePage(store: Store, g: Gallery, s: SetPictures, p: EarlyPicture): string {
+export function picturePage(store: Store, g: Gallery, s: SetPictures, p: EarlyPicture): string {
   const { r, set } = p;
   const notes = new Notes();
-  for (const x of r.src) notes.add(x);
+  // No address on the page passes by the notice of human remains: the source leads to the page of the holder, not to the file.
+  const veiled = r.flags?.includes('human-remains');
+  for (const x of r.src) notes.add(veiled && r.page ? { ...x, url: r.page } : x);
   const chapter = p.chapter ? g.chapters.find((c) => c.id === p.chapter) : undefined;
   const mates = chapter ? s.list.filter((x) => x.chapter === chapter.id) : [];
   const lic = captionLicence(r, store.schema.licences);
@@ -255,7 +257,7 @@ ${sources(store, notes, p.title, p.url)}
   const f = r.file!;
   const ld = {
     '@context': 'https://schema.org', '@type': 'ImageObject', name: p.title, url: `${store.site.origin}${p.url}`,
-    contentUrl: `${store.site.origin}/media/${f.base}-${f.w[f.w.length - 1]}.${f.fmt}`, creditText: r.credit, ...(lic?.url ? { license: lic.url } : {}),
+    ...(veiled ? {} : { contentUrl: `${store.site.origin}/media/${f.base}-${f.w[f.w.length - 1]}.${f.fmt}` }), creditText: r.credit, ...(lic?.url ? { license: lic.url } : {}),
     ...(r.page ? { acquireLicensePage: r.page } : {}), ...(r.names?.length ? { alternateName: r.names.map((n) => n.t) } : {}),
     ...(p.shows.length ? { about: p.shows.map((x) => ({ '@type': 'Thing', name: x.label, url: `${store.site.origin}${x.url}` })) } : {}),
   };
@@ -285,7 +287,7 @@ export function picturePages(store: Store, out: Out): number {
     if (list.length <= EARLY_CAP) continue;
     const r = store.byId.get(id)!;
     pages += listOf(store, out, {
-      base: `${r.url}${EARLY_LIST}`, title: t('pic.of', r.label), lede: t('pic.of.lede', r.label), list,
+      base: `${r.url}${EARLY_LIST}`, title: t('pic.of', r.label), lede: t('pic.of.lede', r.label), list, count: howMany(list.length, { one: t('pic.one'), many: t('pic.many') }),
       crumbs: [[r.url, r.label]], hall: store.schema.classes[r.cls].hall, chapter: r.chapter, reach: r.reach,
     });
   }

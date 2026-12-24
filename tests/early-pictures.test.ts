@@ -9,8 +9,9 @@ import {
   type Chapter, type EarlySet,
 } from '../site/lib/early.ts';
 import { namedIn, plainTitle, wholeTitle, type NameEntry } from '../site/lib/early-names.ts';
-import type { R, Store } from '../site/lib/store.ts';
+import { load, type R, type Store } from '../site/lib/store.ts';
 import { EARLY_CAP, earlyOf, earlySection, pairSection, tile } from '../site/templates/early.ts';
+import { picturePage } from '../site/templates/pictures.ts';
 import { readJsonl } from '../tools/ingest/lib/jsonl.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 
@@ -213,6 +214,21 @@ test('a picture of human remains is named in a list and not shown', () => {
   const veiled = tile(g.byId.get('media/description-2')!).s;
   assert.ok(!veiled.includes('<img'));
   assert.match(veiled, /behind a notice/);
+});
+
+// The first version of the page gave the address of the sharp picture twice outside the notice: in the data for
+// search engines and in the list of the sources.
+test('the page of a picture of human remains gives no address that passes by the notice', () => {
+  const real = load();
+  const holder = 'https://commons.wikimedia.org/wiki/File:Bras.jpg';
+  const file = 'https://upload.wikimedia.org/wikipedia/commons/e/ef/Bras.jpg';
+  const own = (flags: string[]) => ({ flags, page: holder, src: [{ id: 'source/wikimedia-commons', loc: 'File:Bras.jpg', url: file }] });
+  const store = { ...real, ...museum([real.byId.get('source/wikimedia-commons')!, plate(1, 'Bras.', [], {}, own(['human-remains'])), plate(2, 'Bras.', [], {}, own([]))]), schema: real.schema } as Store;
+  const g = gallery(store);
+  const html = (n: number) => String(picturePage(store, g, g.sets[0], g.byId.get(`media/description-${n}`)!)).replace(/<figure class="[^"]*\bveil\b[^"]*">[\s\S]*?<\/figure>/g, '');
+  assert.ok(html(2).includes(file) && html(2).includes('/media/description/2-1920.avif'));
+  assert.ok(html(1).includes(holder));
+  assert.ok(!html(1).includes(file) && !html(1).includes('/media/description/1-'));
 });
 
 // ---- then and now -----------------------------------------------------------------------------------------------
