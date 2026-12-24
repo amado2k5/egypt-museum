@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.122","hash":"1d52b62c8e4e80fd","status":"verified","hint":["arbitrary arrest","dominant authority"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.122","hash":"4504aa1f1ea1435b","status":"verified","terms":["11","1971","Sadat"],"missing":["Anwar"],"hint":["September 11, 1971"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-1971","loc":"p.1","hash":"156225a908d64abf","status":"verified","terms":["1971"],"missing":["2012","2014"],"hint":["دستور جمهورية مصر العربية"],"offset":0,"leaf":"https://manshurat.org/node/1688"},
+{"s":"source/egypt-constitution-1971","loc":"p.2","hash":"4504aa1f1ea1435b","status":"verified","terms":["1971"],"missing":["11","Anwar","Sadat"],"hint":["جمهورية مصر العربية"],"offset":0,"leaf":"https://manshurat.org/node/1688"},
+{"s":"source/egypt-constitution-2012","loc":"p.3","hash":"156225a908d64abf","status":"verified","terms":["2012"],"missing":["1971","2014"],"hint":["جمهورية مصر العربية"],"offset":1,"leaf":"https://www.constituteproject.org/constitution/Egypt_2012.pdf?lang=ar"},
+{"s":"source/egypt-constitution-2014","loc":"p.10","hash":"fbab54dfbe466e1a","status":"verified","hint":["إلزامى حتى نهاية المرحلة الثانوية"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/egypt-constitution-2014","loc":"p.6","hash":"156225a908d64abf","status":"verified","terms":["2014"],"missing":["1971","2012"],"hint":["جمهورية مصر العربية"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/wikidata","loc":"Q170468","hash":"6ea92300bc612748","status":"unverifiable-by-index"}
+]}
