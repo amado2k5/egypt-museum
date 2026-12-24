@@ -65,6 +65,10 @@
 .results h2 { margin-top: var(--s-5); }
 .results .find-note { max-width: 40rem; color: var(--text-muted); font: 400 var(--t--1)/1.5 var(--sans); }
 .results .find-year a { font-weight: 600; }
+.results .guide { padding: var(--s-4) var(--s-4) var(--s-3); border: 1px solid var(--line-strong); background: var(--bg-raised); }
+.results .guide h2 { margin-top: 0; }
+.guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--s-5) var(--s-6); }
+.guides h2 { font-size: var(--t-1); margin: 0 0 var(--s-2); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s-1); margin: 0 0 var(--s-4); }
 .chips button, .results .more {
   display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--s-3);

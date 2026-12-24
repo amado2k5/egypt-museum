@@ -299,3 +299,17 @@ export function idKeys(query) {
 
 /** The file of an identifier: one for each pair of last digits. */
 export const idUrl = (key) => `/search/id/${key.replace(/\D/g, '').padStart(2, '0').slice(-2)}.json`;
+
+// Words of a query that do not name its subject: "the gods of ancient Egypt" asks for "gods".
+const SMALL = new Set('a an the of in on at and or to for from about with s'.split(' '));
+const FILLER = new Set([...SMALL, ...'is was were are be do did does how what who when where why which tell me show ancient egypt egypts egyptian history museum'.split(' ')]);
+
+/**
+ * The key of a query in the list of guides ("Where to begin", site/lib/guides.ts): its plain words without the
+ * words that do not name a subject. A query of such words only ("history of Egypt") keeps them.
+ */
+export function guideKey(query) {
+  const all = norm(query).split(' ').filter(Boolean);
+  const kept = all.filter((w) => !FILLER.has(w));
+  return (kept.length ? kept : all.filter((w) => !SMALL.has(w))).join(' ');
+}

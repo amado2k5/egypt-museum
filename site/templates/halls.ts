@@ -9,6 +9,7 @@ import { cards, countHead, crumbs, figure, kindLabel, picturesOf } from './parts
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
+import { guides, peopleToStartWith } from '../lib/guides.ts';
 import { startWith } from './start.ts';
 import { LONG_VIEW } from '../lib/story.ts';
 import { slideCount } from './story.ts';
@@ -167,7 +168,7 @@ ${topObj.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">Objects to s
     pages += listPages(store, out, { base: `/people/occupation/${occSlug(name)}/`, title: `People: ${name}`, items: list.slice().sort(byImportance),
       crumbs: [['/people/', 'People']], hall: 'people', intro: `People whose record gives the occupation "${name}".` });
   }
-  const topPeople = people.filter((r) => r.imp === 1).sort(byTime).slice(0, 48);
+  const topPeople = peopleToStartWith(store);
   hall('/people/', 'people', 'People', 'Kings and queens, officials and scribes, saints and scholars, sultans and reformers, writers, singers, film-makers, scientists and athletes.',
     h`<section aria-labelledby="h-more"><h2 id="h-more">Ways to find a person</h2>${doors([
       classDoor(store, 'person', 'Everyone, by name.'), classDoor(store, 'group', 'Parties, universities, clubs, communities and institutions.')])}</section>
@@ -210,10 +211,17 @@ ${deities.length ? h`<section aria-labelledby="h-dei">${countHead(2, 'Deities of
       return h`<li class="card"><a href="${s.url}show/">${s.label}</a><span class="meta">${kindLabel(store, s)} · ${t('story.teach.meta', num(slideCount(store, store.stories.get(s.slug)!)))}</span></li>`;
     })}</ul></section>`);
 
+  // Where to begin: the guides of the search page, all on one page that needs no script.
+  const guideList = guides(store);
+  out.page('/search/subjects/', page(store, { url: '/search/subjects/', title: t('guide.title'), hall: 'search', desc: t('guide.lede'), layout: 'p-list' },
+    h`<div class="list-page">${crumbs([['/search/', t('search.title')]])}<header class="list-head"><h1>${t('guide.title')}</h1><p class="lede">${t('guide.lede')}</p></header>
+<div class="guides">${guideList.map((g) => h`<section aria-labelledby="g-${g.slug}"><h2 id="g-${g.slug}">${g.title}</h2><ul class="plain">${g.links.map((l) => h`<li><a href="${l.url}">${l.label}</a>${l.hint ? h` <span class="meta">${l.hint}</span>` : ''}</li>`)}</ul></section>`)}</div></div>`));
+  pages++;
   // Search. The script fills the results; without it the page points to the A–Z indexes.
   hall('/search/', 'search', 'Search', 'Type a name in English or in Arabic (a town, a person, a monument, an object, a museum number), or a subject such as cotton or medicine.',
     h`<form class="find find-big" action="/search/" role="search"><label for="q2">Search the museum</label><div><input id="q2" name="q" type="search" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div></form>
 <div id="results" class="results" aria-live="polite" data-strings="${JSON.stringify(searchStrings())}" data-classes="${JSON.stringify(searchClasses(store))}"></div>
+<section aria-labelledby="h-begin"><h2 id="h-begin">${t('guide.title')}</h2>${doors([['/search/subjects/', t('guide.title'), t('guide.door', num(guideList.length))]])}</section>
 <section class="nojs-search" aria-labelledby="h-az"><h2 id="h-az">Find by name, from A to Z</h2><p>These lists hold every record of the museum and need no script.</p>${doors([
       classDoor(store, 'place', 'Towns, villages and other places.'), classDoor(store, 'person', 'People.'), classDoor(store, 'monument', 'Monuments and sites.'),
       classDoor(store, 'object', 'Objects.'), classDoor(store, 'event', 'Events.'), classDoor(store, 'work', 'Works.'), classDoor(store, 'state', 'States and dynasties.'),

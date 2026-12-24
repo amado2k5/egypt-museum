@@ -1,7 +1,7 @@
 // The search page. It looks a name up in the names index: small files that the build wrote, one for each
 // beginning of a key. Nothing is sent to a server but the requests for those files.
 // Design: docs/engineering/11-search.md. The page works without this script: it then shows the A–Z lists.
-import { idKeys, idUrl, lookup } from './search-keys.js';
+import { guideKey, idKeys, idUrl, lookup } from './search-keys.js';
 import { passageUrl, snippet, textLookup } from './search-text.js';
 
 const box = document.getElementById('results');
@@ -43,6 +43,15 @@ function start() {
     if (!byId.length) return { q, ...names };
     const have = new Set(byId.map((h) => h.url));
     return { q, ...names, short: false, hits: [...byId, ...names.hits.filter((h) => !have.has(h.url))], loose: names.loose ?? [] };
+  }
+
+  /** The guide for a query: a few pages to read first, for the words that visitors search most. */
+  async function findGuide(q) {
+    const key = guideKey(q);
+    if (key.length < 3) return null;
+    const file = await getJson('/search/guides.json');
+    const at = file && Object.hasOwn(file.k, key) ? file.k[key] : -1;
+    return file?.g[at] ?? null;
   }
 
   /** The records that carry an identifier of another list: a Wikidata, Pleiades, GeoNames or VIAF number. */
@@ -118,10 +127,19 @@ function start() {
     }
   }
 
+  function paintGuide() {
+    if (!last.guide) return;
+    const [title, links] = last.guide;
+    const ul = el('ul', { class: 'cards' });
+    for (const [url, label, hint] of links) ul.append(el('li', { class: 'card' }, el('a', { href: url }, label), ...(hint ? [el('span', { class: 'meta' }, hint)] : [])));
+    box.append(el('section', { class: 'guide', 'aria-labelledby': 'h-guide' }, el('h2', { id: 'h-guide' }, title), ul));
+  }
+
   function paint() {
     const { q, hits, loose, more } = last;
     box.replaceChildren();
     if (!q.trim()) return;
+    paintGuide();
     if (last.failed) { box.append(el('p', { class: 'find-note' }, S.failed)); return; }
     if (last.short) { box.append(el('p', { class: 'find-note' }, S.short)); return; }
     const year = /^(\d{1,4})\s*(bce|bc|ce|ad)?$/i.exec(q.trim());
@@ -129,7 +147,7 @@ function start() {
     if (!hits.length && !loose.length) {
       if (last.texts?.hits.length) box.append(el('p', { class: 'find-note' }, say(S.textsOnly, q)));
       // The texts are looked up after the names: until they are here, nothing is said about the query.
-      else if (last.done) box.append(el('h2', {}, say(S.none, q)), el('p', { class: 'find-note' }, S.noneHelp));
+      else if (last.done && !last.guide) box.append(el('h2', {}, say(S.none, q)), el('p', { class: 'find-note' }, S.noneHelp));
       paintTexts();
       return;
     }
@@ -185,10 +203,10 @@ function start() {
 
   async function search(q, push) {
     const mine = ++run;
-    const [found, year] = await Promise.all([q.trim() ? find(q) : { q, hits: [], loose: [], more: false }, yearLink(q)]);
+    const [found, year, guide] = await Promise.all([q.trim() ? find(q) : { q, hits: [], loose: [], more: false }, yearLink(q), findGuide(q)]);
     // A slower answer to an older query is dropped.
     if (mine !== run) return;
-    last = { ...found, ...year, texts: null, done: false };
+    last = { ...found, ...year, guide, texts: null, done: false };
     shown = PAGE;
     shownTexts = TEXTS;
     paint();
