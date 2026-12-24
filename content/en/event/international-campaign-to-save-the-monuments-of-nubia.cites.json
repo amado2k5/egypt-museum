@@ -1,5 +1,6 @@
 {"v":1,"cites":[
 {"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"a61fed7ad9e349c6","status":"verified","terms":["1963","1964","50,000","Nubians","Ombo"],"missing":["Kom"],"hint":["50,000 Nubians","cement"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.103","hash":"ffeb0dc0f8176362","status":"verified","terms":["Islam","70,000","120,000","Nubians"],"missing":["Encyclopaedia"],"hint":["120,000 Egyptian Nubians"],"offset":0},
 {"s":"source/frus-1961-63v17","loc":"p.113","hash":"60411e17df00cd56","status":"verified","missing":["10","1980"],"hint":["threatened with inundation"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1961-63v17.xml"},
 {"s":"source/met-open-access","loc":"547802","hash":"9ac2d368d18cb255","status":"unverifiable-by-index"},
 {"s":"source/pleiades","loc":"424487311","hash":"f35046dacff34042","status":"unverifiable-by-index"},

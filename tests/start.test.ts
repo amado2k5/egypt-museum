@@ -72,9 +72,9 @@ test('the first objects: five ages, most of them after the pharaohs, no object t
   assert.throws(() => firstObjects(store, { pharaonic: ['object/none'], 'greek-roman': [], coptic: [], islamic: [], modern: [] }), /not in the museum/);
 });
 
-test('the hall of writing begins with six chosen by hand; each has an account, and its line stands on the card', () => {
+test('the hall of writing begins with nine chosen by hand; each has an account, and its line stands on the card', () => {
   const { list, lines } = firstWritings(store);
-  assert.equal(list.length, 6);
+  assert.equal(list.length, 9);
   for (const r of list) assert.ok(existsSync(new URL(`../content/en/${r.id}.md`, import.meta.url)), `${r.id} has no account`);
   const html = String(cards(store, list, { lines }));
   for (const line of Object.values(lines)) assert.ok(html.includes(line), line);

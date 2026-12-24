@@ -34,6 +34,9 @@ test('a former id leads to a record of today, once', () => {
   assert.throws(() => formerTable([['a/x', 'a/y'], ['a/x', 'a/z']]), /twice/);
   assert.throws(() => formerTable([['a/x', 'a/y'], ['a/y', 'a/z']]), /former id too/);
   assert.deepEqual(withFormer('a/y', ['a/w'], new Map([['a/x', 'a/y']])), ['a/w', 'a/x']);
+  // A row that sends the address to another record takes it from the record that had it.
+  assert.equal(withFormer('a/v', ['a/x'], new Map([['a/x', 'a/y']])), undefined);
+  assert.deepEqual(withFormer('a/v', ['a/u', 'a/x'], new Map([['a/x', 'a/y']])), ['a/u']);
 });
 
 test('every row of the table has its evidence', () => {

@@ -149,7 +149,7 @@ function start() {
     if (hits.length) {
       // The name has no such title in the museum: the page says what it looked for in place of the query.
       box.append(el('h2', {}, say(hits.length === 1 ? S.one : S.many, hits.length, last.as ?? q)));
-      if (last.as) box.append(el('p', { class: 'find-note' }, say(S.untitled, q, last.as)));
+      if (last.as) box.append(el('p', { class: 'find-note' }, last.province ? say(S.inProvince, q, last.as, last.province) : say(S.untitled, q, last.as)));
       if (counts.size > 1) {
         const chips = el('div', { class: 'chips', role: 'group', 'aria-label': S.filter });
         const chip = (cls, label, n) => {

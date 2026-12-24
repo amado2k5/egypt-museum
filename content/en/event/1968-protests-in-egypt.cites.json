@@ -1,6 +1,7 @@
 {"v":1,"cites":[
 {"s":"source/egypt-a-country-study-1991","loc":"p.112","hash":"40343726011451a6","status":"verified","terms":["Students","Cairo","University"],"hint":["sit-in","retry the officers"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
-{"s":"source/egypt-a-country-study-1991","loc":"p.112","hash":"7864a19ed21aea36","status":"verified","hint":["underlying cause","sixteen"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.112","hash":"8e840e19c8acff20","status":"verified","missing":["American"],"hint":["underlying cause","sixteen"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.112","hash":"d84936ff5471f1df","status":"verified","missing":["Voters"],"hint":["referendum in May","press freedom"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
-{"s":"source/egypt-a-country-study-1991","loc":"p.112","hash":"f2d8b9f5fcc6bb32","status":"verified","hint":["March 1968","two air force commanders"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+{"s":"source/egypt-a-country-study-1991","loc":"p.112","hash":"f2d8b9f5fcc6bb32","status":"verified","hint":["March 1968","two air force commanders"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.113","hash":"94b0976fa2ab1f42","status":"verified","hint":["killed or wounded","failure of the government"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
 ]}

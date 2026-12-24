@@ -153,6 +153,8 @@ export const formerIdsOfFixes = (): Map<string, string> => former ??= formerTabl
 export function withFormer(id: string, aliases: string[] | undefined, table: Map<string, string> = formerIdsOfFixes()): string[] | undefined {
   const more: string[] = [];
   for (const [was, now] of table) if (now === id) more.push(was);
-  if (!more.length) return aliases;
-  return [...new Set([...(aliases ?? []), ...more])].sort();
+  // An address leads to one page: a row that sends it to another record takes it from this one.
+  const kept = aliases?.filter((x) => (table.get(x) ?? id) === id);
+  if (!more.length) return kept?.length === aliases?.length ? aliases : kept?.length ? kept : undefined;
+  return [...new Set([...(kept ?? []), ...more])].sort();
 }
