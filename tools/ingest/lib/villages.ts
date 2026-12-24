@@ -54,8 +54,8 @@ export type Land = {
   s: number;
 };
 
-/** The inhabitants of a place in a census: all, men and women. */
-export type Count = { y: number; n: number; m: number; f: number; s: number };
+/** The inhabitants of a place in a census: all, men and women. `t`: the words of the line, where it counts more than this place, or has another extent. */
+export type Count = { y: number; n: number; m: number; f: number; t?: string; s: number };
 
 type LandLine = Omit<Land, 'w' | 's'> & { id: string; p: number; u: string };
 type CountLine = Omit<Count, 's'> & { id: string; p: number };
@@ -212,11 +212,11 @@ export function addVillageCounts(recs: Iterable<Rec>, stats: Record<string, numb
   const byId = new Map<string, Rec>();
   for (const r of recs) byId.set(r.id, r);
   const bump = (k: string) => { stats[`village census: ${k}`] = (stats[`village census: ${k}`] ?? 0) + 1; };
-  for (const { id, p, y, n, m, f } of lines) {
+  for (const { id, p, y, n, m, f, t } of lines) {
     const rec = byId.get(id);
     if (!rec) { bump('the place of a line does not exist any more'); continue; }
     const x = (rec.x ??= {}) as { pop?: Count[] };
-    x.pop = [...(x.pop ?? []), { y, n, m, f, s: sourcePage(rec, CENSUS[y], p) }].sort((a, b) => a.y - b.y);
+    x.pop = [...(x.pop ?? []), { y, n, m, f, ...(t ? { t } : {}), s: sourcePage(rec, CENSUS[y], p) }].sort((a, b) => a.y - b.y);
     bump(`places in ${y}`);
   }
 }

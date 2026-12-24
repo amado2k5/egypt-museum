@@ -474,3 +474,11 @@ the area of today.
 **D195 · An entry that joins two villages keeps its own words.** The page shows the entry as the register writes it and
 says that the numbers are for all of it. Why: the register gives no share for each. Cost: the same numbers stand on two
 pages.
+
+**D196 · A number of a census stands only when the printed sums prove it.** Men and women must make the sum of the row, and
+the rows of a markaz its printed totals. Why: the scan of 1907 is poor, and single readings confuse 1 with 6 and 2 with 3;
+two sums leave almost no room for a wrong figure. Cost: a row whose sum is wrong in the book itself is left out.
+
+**D197 · The page gives the number of the line of the census, and says so where the line is not the village of today.** The
+museum does not divide a number between two villages and does not estimate. Why: the census gives no share. Cost: the same
+number can stand on two pages, and the numbers of 1897 and 1907 can be of different land.

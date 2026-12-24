@@ -16,7 +16,7 @@ const root = resolve(import.meta.dirname, '..');
 
 // The tools need Python 3 and nothing else for their tests.
 test('the tools that read the books of the villages pass their unit tests', () => {
-  for (const file of ['test_ramzi.py', 'test_tuhfa.py']) {
+  for (const file of ['test_ramzi.py', 'test_tuhfa.py', 'test_census.py']) {
     const run = spawnSync('python3', [`tests/library/${file}`], { cwd: root, encoding: 'utf8' });
     assert.equal(run.error, undefined, 'python3 must be on the path');
     assert.equal(run.status, 0, `${run.stdout}\n${run.stderr}`);
@@ -86,8 +86,8 @@ test('the land of the register and the counts of the censuses go to the record w
   const a = village('place/a', []);
   const stats: Record<string, number> = {};
   addVillageLand([a], stats, [{ id: 'place/a', p: 22, u: 'qalyubiyya', feddan: 7134, dinar: 41000, t: 'ناى وطنان' }, { id: 'place/gone', p: 3, u: 'x', feddan: 1 }, { id: 'place/a', p: 9, u: 'x' }]);
-  addVillageCounts([a], stats, [{ id: 'place/a', p: 481, y: 1907, n: 2888, m: 1480, f: 1408 }, { id: 'place/a', p: 30, y: 1897, n: 2000, m: 1000, f: 1000 }]);
-  assert.deepEqual(a.x, { land: [{ w: 'tuhfa', t: 'ناى وطنان', feddan: 7134, dinar: 41000, s: 1 }], pop: [{ y: 1897, n: 2000, m: 1000, f: 1000, s: 3 }, { y: 1907, n: 2888, m: 1480, f: 1408, s: 2 }] });
+  addVillageCounts([a], stats, [{ id: 'place/a', p: 481, y: 1907, n: 2888, m: 1480, f: 1408 }, { id: 'place/a', p: 30, y: 1897, n: 2000, m: 1000, f: 1000, t: 'ناى وكفرها' }]);
+  assert.deepEqual(a.x, { land: [{ w: 'tuhfa', t: 'ناى وطنان', feddan: 7134, dinar: 41000, s: 1 }], pop: [{ y: 1897, n: 2000, m: 1000, f: 1000, t: 'ناى وكفرها', s: 3 }, { y: 1907, n: 2888, m: 1480, f: 1408, s: 2 }] });
   assert.deepEqual(a.src.slice(1).map((s) => [s.id, s.loc]), [[TUHFA, 'v.1 p.22'], [CENSUS[1907], 'v.1 p.481'], [CENSUS[1897], 'v.1 p.30']]);
   assert.equal(stats['village land: no number'], 1);
   assert.deepEqual(villageProblems(a, TABLES, new Set(['place/a'])), []);
@@ -168,10 +168,10 @@ test('the section of a village: in the order of time, with links to the chapter,
 test('the land and the counts stand under their chapters, each with its page', () => {
   const store = storeWith({ id: TUHFA, url: '/source/tuhfa/', x: { vols: [{ v: '1', ia: 'tuhfa' }] } }, { id: CENSUS[1907], url: '/source/census/', x: { vols: [{ v: '1', ia: 'census' }] } });
   const r = { id: 'place/a', cls: 'place', kind: 'village', label: 'Nay', src: [{ id: 'source/list' }, { id: TUHFA, loc: 'v.1 p.22' }, { id: CENSUS[1907], loc: 'v.1 p.481' }], names: [],
-    x: { land: [{ w: 'tuhfa', t: 'ناى وطنان', feddan: 7134, dinar: 41000, was: 50000, s: 1 }], pop: [{ y: 1907, n: 2888, m: 1480, f: 1408, s: 2 }] } } as unknown as R;
+    x: { land: [{ w: 'tuhfa', t: 'ناى وطنان', feddan: 7134, dinar: 41000, was: 50000, s: 1 }], pop: [{ y: 1907, n: 2888, m: 1480, f: 1408, t: 'ناى وطنان', s: 2 }] } } as unknown as R;
   const html = (villageSection(store, r, new Notes()) as { s: string }).s;
   assert.match(html, /The Burji Mamluks<\/h3><p>Land in the register: 7,134 feddans; assessed for the tax \(ʿibra\) at 41,000 army dinars \(before that, 50,000\)\. The numbers are for all the land of the entry: /);
-  assert.match(html, /The British occupation<\/h3><p>Census of 1907: 2,888 inhabitants \(1,480 men and 1,408 women\)\./);
+  assert.match(html, /The British occupation<\/h3><p>Census of 1907: 2,888 inhabitants, hamlets included \(1,480 male, 1,408 female\)\. The number is for all that the census lists as <bdi lang="ar" dir="rtl">ناى وطنان/);
   assert.ok(html.includes('al-Tuhfa al-Saniyya: <a href="https://archive.org/details/tuhfa/page/n21" rel="external">page 22 of the scan</a>; Census of 1907: <a href="https://archive.org/details/census/page/n480"'), html);
   assert.ok(!html.includes('Ramzi'), 'the dictionary is not named where it gives nothing');
 });

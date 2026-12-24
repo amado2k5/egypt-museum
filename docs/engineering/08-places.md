@@ -417,7 +417,7 @@ comes from a machine reading, so the rules below are strict and prefer a gap to 
 | `x.units[]` | What it belonged to. With `w`: `u`, a province of an older book. Without `w`: `m`, a district (markaz), with its province `u`, and one of `y` (the state of that year), `from`, `until`. |
 | `x.origin` | How it became a village of its own: `of`, the name of the village it was separated from, `id`, its record when the museum has it, and one date: `ah`, `ce` or `era`. `by: "administration"` when the book speaks of the administration only. |
 | `x.land[]` | The land in the register of 883 AH: `w`, the register; `feddan`, the area; `dinar`, the tax value (ʿibra) in dinars of the army; `was`, the value before it was changed; `t`, the entry as the register writes it, where it joins the place with other land (12h). |
-| `x.pop[]` | The inhabitants in a census: `y`, the year, `n`, all, `m`, men, `f`, women (12i). |
+| `x.pop[]` | The inhabitants in a census: `y`, the year, `n`, all, `m`, men, `f`, women; `t`, the words of the line, where it counts more or other land than the place of today (12i). |
 
 Each of them has `s`, the index of the source with the page: "v.2 p.100" is page 100 of the PDF of part 2. The
 provinces and the districts are in `schema/units.json`, the witnesses with their dates in `schema/witnesses.json`,
@@ -539,3 +539,47 @@ taken only between the fixed words. The rules:
 Two random samples were read beside the pictures. The first (90 entries): match 0 wrong, area 0 of 73, value 1 of 60,
 earlier value 1 of 16. The second, after the repairs (84 entries): match 0 wrong, area 1 of 70, value 0 of 51, earlier
 value 0 of 9. The wrong ones are repaired, and the comparison of all numbers with a 2 or a 3 came after the second sample.
+
+### 12i. The people in the censuses of 1897 and 1907
+
+The printed tables give each village with the hamlets that belong to it: men, women and all. The scan of 1907 has all of
+Egypt; of the census of 1897 only the volume of Upper Egypt has been found (from Giza to Nubia). The volume of the
+census of 1917 that the museum has holds no table of villages, and of the census of 1882 there are two pictures only.
+
+`tools/library/census.py` works in three steps.
+
+1. `read`: Vision reads each page in bands, at ten sizes. On a whole page it misses half of the numbers of a thin column.
+2. `rows`: a row stands when its men and women make its printed sum. The last line of a markaz is the second proof: the
+   men of all rows, and the women, must make the two printed totals. A row that no reading proves gets the only numbers
+   that fit both totals, or was read by eye.
+3. `places`: the place of a row, by its name and its markaz.
+
+| Census | Rows | With proven numbers | In a markaz whose printed totals prove all its rows |
+|---|---|---|---|
+| 1907 | 3,611 | 3,611 | 3,611 |
+| 1897, Upper Egypt | 1,453 | 1,453 | 1,446 (the other two tables print no total) |
+
+Four of these rows are left out because the book itself prints a sum that its men and women do not make.
+
+**The place of a row.** The candidates are the villages of Ramzi's dictionary in the districts that the markaz of the
+census became, also those that have no place in the museum, so that a row does not go to a neighbour. The name must be
+the same letter for letter and fit no other village; or be like one name only and stand in the right place of the
+alphabet, because the lists are sorted by it. A row that is still open is compared with the names of the places of the
+museum in the same districts, the older names of 12d included. For 75 rows the text of Ramzi was read, which says that
+a village had this name at the time, or that none can be told. The names of 1,087 rows were read by eye. Two rows for one place, two places for one
+row, and a row of soldiers are left out.
+
+**A line of two names** ("Mit Kinana and Kafr Shuman") gives its number to both places, and the page says what the line
+counts. The same words stand where the village of the census was divided later or had a second name in its line: 177 lines.
+
+| Result | Number |
+|---|---|
+| Places with a count | 3,240 |
+| In 1907 | 3,174 |
+| In 1897 | 1,271 |
+| In both | 1,205 |
+
+How good it is: a random sample of 100 lines and a second one of 84 lines of the weaker kinds of match were read beside the
+pictures: no wrong number and no wrong place. The 941 names in which no reading has all letters of the place were compared
+one by one with the picture: 5 were wrong places and are repaired. Where a village has both censuses, the change between them was
+the last test; it led to one wrong number, and the totals of the markaz to two others, all repaired before the counts above.

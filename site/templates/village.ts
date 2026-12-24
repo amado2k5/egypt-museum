@@ -102,7 +102,7 @@ export function villageSection(store: Store, r: R, notes: Notes): Raw | '' {
       l.dinar !== undefined ? t('village.dinar', num(l.dinar)) + (l.was !== undefined ? ` ${t('village.dinar.was', num(l.was))}` : '') : ''].filter(Boolean).join('; ');
     said(h`${t('village.land')} ${facts}`, [l.w], l.s, l.t ? h`. ${t('village.joint')} ${foreign(l.t, 'ar')}` : '');
   }
-  for (const c of counts) items.push({ when: { y: c.y }, html: h`<p>${t('village.count', c.y, num(c.n), num(c.m), num(c.f))}${mark(c.s)}</p>` });
+  for (const c of counts) items.push({ when: { y: c.y }, html: h`<p>${t('village.count', c.y, num(c.n), num(c.m), num(c.f))}${c.t ? h` ${t('village.count.line')} ${foreign(c.t, 'ar')}.` : ''}${mark(c.s)}</p>` });
   // Under the chapters, in the order of time. What has a chapter and no year comes at the end of its chapter.
   const under = new Map<string, Item[]>();
   for (const i of items) {
