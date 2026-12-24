@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/egymonuments-amenhotep-iii-and-tiye","loc":"","hash":"884c3958069c972f","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-amenhotep-iii-and-tiye","loc":"","hash":"b02ba2dbac5c28fd","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-amenhotep-iii-and-tiye","loc":"","hash":"bcc865bce1239f91","status":"unverifiable-by-index"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.196","hash":"04504cccf21610d0","status":"verified","missing":["1924"],"hint":["semidivine character","traditional type"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n195"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.196","hash":"a4fd6816ad0536e3","status":"verified","terms":["Medinet","Habu"],"missing":["Luxor"],"hint":["found in pieces","Medinet Habu"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n195"},
+{"s":"source/wikidata","loc":"Q50299500","hash":"bcc865bce1239f91","status":"unverifiable-by-index"}
+]}
