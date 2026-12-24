@@ -1,0 +1,10 @@
+{
+  "about": "The museum's own caution for records that come from Wikidata, beside the hard block of tools/safety/blocked.ts. Wikidata describes people in a few words and gives no account of them, so version 1 leaves out a person or an event whose short description matches one of these patterns. This is the museum's own rule, not the hard block: it can be relaxed entry by entry in `keep`, where each entry is a Wikidata id with the label that was read back from Wikidata and the reason.",
+  "person_desc": "\\b(islamist|jihad\\w*|mujahid\\w*|militant|terroris\\w*|extremis\\w*|insurgent|hijack\\w*|guantanamo|detainee|extrajudicial|bin laden|accused|convicted|criminal|murder\\w*|serial killer|fraud\\w*|trafficker|conspiracy theorist)\\b",
+  "person_occupation": "\\b(terroris\\w*|militant|jihad\\w*|hijacker|assassin|serial killer|murderer|criminal|counter-jihad)\\b",
+  "event_desc": "\\b(terroris\\w*|suicide bomb\\w*|car bomb\\w*|massacre|mass shooting)\\b",
+  "keep": [
+    {"wikidata": "Q230291", "label": "Hassan al-Banna", "reason": "A historical figure (1906–1949) of the first rank in the history of modern Egypt. The organisation he founded in 1928 is not on the list of the hard block."},
+    {"wikidata": "Q2614690", "label": "Muhammad Qutb", "reason": "A writer (1919–2014); the description names his thought, not an act."}
+  ]
+}

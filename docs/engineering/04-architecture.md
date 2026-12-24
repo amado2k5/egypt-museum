@@ -20,7 +20,7 @@ scripts/  catalogue/  manifests/  sources-raw/     the groundwork (harvesters, s
 docs/kickoff/                                      the research and the kickoff prompt
 docs/engineering/                                  design, architecture, decisions, lessons, research notes
 docs/making-of/                                    the build journal and the live board
-schema/                                            classes, kinds, predicates, licences, periods, reaches (JSON)
+schema/                                            classes, kinds, predicates, licences, periods, reaches, sources (JSON)
 data/<class>/<source>-<nn>.jsonl                   the graph: one record per line (CC0)
 content/en/<class>/<slug>.md                       prose with citations (CC BY-SA 4.0)
 content/en/pages/*.md                              the legal and method pages
@@ -134,44 +134,44 @@ islam.museum's names where the meaning is the same (`located_in`, `part_of`, `ru
 
 - **Thirty chapters** (`schema/periods.json`), each a `period` record with start and end years and an accent colour:
 
-| # | Chapter | Years |
-|---|---|---|
-| 1 | Before writing (prehistory and the Predynastic) | to about 3100 BCE |
-| 2 | Early Dynastic Egypt | about 3100–2686 BCE |
-| 3 | Old Kingdom | 2686–2181 BCE |
-| 4 | First Intermediate Period | 2181–2055 BCE |
-| 5 | Middle Kingdom | 2055–1650 BCE |
-| 6 | Second Intermediate Period | 1650–1550 BCE |
-| 7 | New Kingdom | 1550–1069 BCE |
-| 8 | Third Intermediate Period | 1069–664 BCE |
-| 9 | Late Period and the Persian dominations | 664–332 BCE |
-| 10 | Ptolemaic Egypt | 332–30 BCE |
-| 11 | Roman Egypt | 30 BCE–284 CE |
-| 12 | Coptic and Byzantine Egypt | 284–641 |
-| 13 | The Arab conquest and the Rashidun | 639–661 |
-| 14 | Umayyad Egypt | 661–750 |
-| 15 | Abbasid Egypt | 750–868 and 905–935 |
-| 16 | The Tulunids | 868–905 |
-| 17 | The Ikhshidids | 935–969 |
-| 18 | The Fatimids | 969–1171 |
-| 19 | The Ayyubids | 1171–1250 |
-| 20 | The Bahri Mamluks | 1250–1382 |
-| 21 | The Burji Mamluks | 1382–1517 |
-| 22 | Ottoman Egypt | 1517–1798 |
-| 23 | The French expedition | 1798–1801 |
-| 24 | Muhammad Ali and his successors | 1805–1867 |
-| 25 | The Khedivate | 1867–1882 |
-| 26 | The British occupation | 1882–1922 |
-| 27 | The Kingdom of Egypt | 1922–1953 |
-| 28 | The Republic under Nasser | 1953–1970 |
-| 29 | The Republic under Sadat and Mubarak | 1970–2011 |
-| 30 | Egypt today | 2011 to the present |
+| # | Chapter | Years | Source of the dates |
+|---|---|---|---|
+| 1 | Before writing | to about 2950 BCE | UEE chronology (PeriodO) |
+| 2 | Early Dynastic Egypt | 2950–2670 BCE | UEE chronology (PeriodO) |
+| 3 | The Old Kingdom | 2670–2168 BCE | UEE chronology (PeriodO) |
+| 4 | The First Intermediate Period | 2168–2040 BCE | UEE chronology (PeriodO) |
+| 5 | The Middle Kingdom | 2040–1640 BCE | UEE chronology (PeriodO) |
+| 6 | The Second Intermediate Period | 1640–1548 BCE | UEE chronology (PeriodO) |
+| 7 | The New Kingdom | 1548–1086 BCE | UEE chronology (PeriodO) |
+| 8 | The Third Intermediate Period | 1086–664 BCE | UEE chronology (PeriodO) |
+| 9 | The Late Period | 664–332 BCE | UEE chronology (PeriodO) |
+| 10 | Ptolemaic Egypt | 332–30 BCE | UEE chronology (PeriodO) |
+| 11 | Roman Egypt | 30 BCE–394 CE | UEE chronology (PeriodO) |
+| 12 | Byzantine and Coptic Egypt | 394–641 | Wikidata Q202311 |
+| 13 | The Arab conquest and the Rashidun | 639–661 | Wikidata Q12490507 |
+| 14 | Umayyad Egypt | 661–750 | Wikidata Q8575586 |
+| 15 | Abbasid Egypt | 750–935 | Wikidata Q12536 |
+| 16 | The Tulunids | 868–905 | Wikidata Q4147013 |
+| 17 | The Ikhshidids | 935–969 | Wikidata Q3973996 |
+| 18 | The Fatimids | 969–1171 | Wikidata Q160307 |
+| 19 | The Ayyubids | 1171–1250 | Wikidata Q63135869 |
+| 20 | The Bahri Mamluks | 1250–1382 | Wikidata Q248786 |
+| 21 | The Burji Mamluks | 1382–1517 | Wikidata Q249934 |
+| 22 | Ottoman Egypt | 1517–1798 | Wikidata Q491507 |
+| 23 | The French expedition | 1798–1801 | Wikidata Q253684 |
+| 24 | Muhammad Ali and his successors | 1805–1867 | Wikidata Q142913 |
+| 25 | The Khedivate | 1867–1882 | Wikidata Q127861 |
+| 26 | The British occupation | 1882–1922 | Wikidata Q2474428 |
+| 27 | The Kingdom of Egypt | 1922–1953 | Wikidata Q124943 |
+| 28 | The Republic under Nasser | 1953–1970 | Wikidata Q3087763 |
+| 29 | The Republic under Sadat and Mubarak | 1970–2011 | Wikidata Q79 |
+| 30 | Egypt today | 2011 to the present | Wikidata Q29198 |
 
-  The pharaonic dates follow the chronology that the Met, the UCL *Digital Egypt* pages and most general works use
-  (Shaw, *The Oxford History of Ancient Egypt*); each period page states that other chronologies differ by decades
-  and cites PeriodO for the alternatives. Chapter boundaries overlap where history did (the conquest of 639–641
-  belongs to chapters 12 and 13). The source for every boundary is recorded on the period record, and the dates in
-  this table are checked against those sources before the period pages are published.
+  The dates of chapters 1 to 11 are those of the chronology of the *UCLA Encyclopedia of Egyptology*, read from
+  its PeriodO record (CC0); each period record carries the PeriodO identifier. Chapters 12 to 30 take their dates
+  from the Wikidata entity named in the table. Other chronologies of ancient Egypt differ by decades, and each
+  period page says so. Chapter boundaries overlap where history did (the conquest of 639–641 belongs to chapters
+  12 and 13). This table is written from `schema/periods.json`, which is the truth.
 - **Dates are stored as given by the source** with their precision. Conversions are computed and labelled as derived:
   a Hijri year is shown beside dates from 622 CE in chapters 13 to 22, by the tabular Islamic calendar.
 - **States and dynasties** are `state` records linked to chapters by `in_period`; rulers link to states by
@@ -214,16 +214,29 @@ It is deterministic: the same input gives the same bytes. It asks the id registr
 for ids, so a re-run never changes an existing slug, and an entity that islam.museum already owns (matched by
 Wikidata id) is never minted twice.
 
-| Tool | Input | Output |
-|---|---|---|
-| `islam-museum` | islam.museum's repository (`origin/main`), the records flagged `strong` in `existing-museum/egypt-records.jsonl` | read-only records with `own: "im"` and a link back |
-| `places` | gazetteer, administrative divisions, district polygons, GeoNames, Pleiades | governorates, districts, cities, towns, villages, ancient places |
-| `wikidata` | the 135,818 entities | people, monuments, events, works, states, deities, groups, holders |
-| `objects-*` | the Met, Cleveland, the Walters, AIC, the Smithsonian, Wellcome, Penn, Getty, Museo Egizio | objects and their media records |
-| `commons` | the Commons sets | plates, photographs and media, linked to monuments and events through Commons categories |
-| `signs` | Unikemet, JSesh descriptions | hieroglyphic signs |
-| `library` | the book index and the harvest lists | source records; "In the library" matches |
-| `periods` | `schema/periods.json`, PeriodO | periods and states |
+| Order | Tool | Input | Output |
+|---|---|---|---|
+| 1 | `base` | `schema/periods.json`, `reaches.json`, `sources.json`, `holders.json` | the thirty chapters, the eleven reaches, the sources and the holders |
+| 2 | `places` | administrative divisions, district polygons, the gazetteer, the place entities of Wikidata, Pleiades | every record of the class `place`: governorates, districts, cities, towns, villages, ancient places, natural features |
+| 3 | `islam-museum` | `$EGYPT_WORK/im/records.jsonl`, exported by `im_export.py` from islam.museum's `origin/main` | read-only records with `own: "im"` and a link back, and the sources they cite |
+| 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities | people, monuments, events, works, states, deities, groups, topics, holders, objects |
+| 5 | `objects-*` | the Met, Cleveland, the Walters, AIC, the Smithsonian, Wellcome, Penn, the Fitzwilliam | objects and their media records |
+| 6 | `commons` | the Commons sets | plates, photographs and media, linked to monuments and events through Commons categories |
+| 7 | `signs` | Unikemet, JSesh descriptions | hieroglyphic signs |
+| 8 | `library` | the book index and the harvest lists | source records; "In the library" matches |
+
+**The order matters once, at the first run.** The id registry is rebuilt from `data/`, and each tool leaves out its
+own shards when it loads the registry. So the tool that runs first gets the plain slug. Places run before
+islam.museum so that Cairo is this museum's own place and islam.museum's records point to it. islam.museum runs
+before Wikidata so that its records keep islam.museum's ids, and the Wikidata tool leaves out any entity that
+islam.museum already keeps (the same Wikidata id, or the same name and year of death). After the first run a re-run
+in any order gives the same ids.
+
+**What the Wikidata tool leaves out, and why** (the counts are printed at every run): an entity with no English
+label; a type that `schema/wikidata-types.json` does not map or lists under `skip`; very common kinds with nothing
+but a name and a point (decision D4); a person with no article in the English or Arabic Wikipedia and no office; an
+entity that the hard block matches or that is linked to a listed organisation; and a person or event whose short
+description matches the museum's own caution patterns (`schema/caution.json`, decision D36).
 
 Rules that every tool keeps: only records with an English name get a page; a place with only an Arabic name gets an
 English name romanised from the spellings that GeoNames uses for the same Arabic words elsewhere, and is flagged as

@@ -1,0 +1,16 @@
+{
+  "about": "The museums and collections that hold the objects shown here. Each becomes a `holder/…` record.",
+  "holders": [
+    {"id": "holder/met", "label": "The Metropolitan Museum of Art", "city": "New York", "country": "United States", "url": "https://www.metmuseum.org/", "source": "source/met-open-access", "geo": [40.7794, -73.9632], "wikidata": "Q160236"},
+    {"id": "holder/cleveland", "label": "The Cleveland Museum of Art", "city": "Cleveland", "country": "United States", "url": "https://www.clevelandart.org/", "source": "source/cleveland-open-access", "wikidata": "Q657415"},
+    {"id": "holder/walters", "label": "The Walters Art Museum", "city": "Baltimore", "country": "United States", "url": "https://thewalters.org/", "source": "source/walters-open-data", "wikidata": "Q210081"},
+    {"id": "holder/aic", "label": "The Art Institute of Chicago", "city": "Chicago", "country": "United States", "url": "https://www.artic.edu/", "source": "source/aic-open-access", "wikidata": "Q239303"},
+    {"id": "holder/wellcome", "label": "Wellcome Collection", "city": "London", "country": "United Kingdom", "url": "https://wellcomecollection.org/", "source": "source/wellcome-collection", "wikidata": "Q7981191"},
+    {"id": "holder/penn", "label": "Penn Museum", "city": "Philadelphia", "country": "United States", "url": "https://www.penn.museum/", "source": "source/penn-museum", "wikidata": "Q1285902"},
+    {"id": "holder/fitzwilliam", "label": "The Fitzwilliam Museum", "city": "Cambridge", "country": "United Kingdom", "url": "https://fitzmuseum.cam.ac.uk/", "source": "source/fitzwilliam-museum", "wikidata": "Q1421440"},
+    {"id": "holder/freer-sackler", "label": "National Museum of Asian Art (Freer Gallery of Art and Arthur M. Sackler Gallery)", "city": "Washington", "country": "United States", "url": "https://asia.si.edu/", "source": "source/smithsonian-open-access", "wikidata": "Q105749808"},
+    {"id": "holder/cooper-hewitt", "label": "Cooper Hewitt, Smithsonian Design Museum", "city": "New York", "country": "United States", "url": "https://www.cooperhewitt.org/", "source": "source/smithsonian-open-access", "wikidata": "Q1129820"},
+    {"id": "holder/nmah", "label": "National Museum of American History", "city": "Washington", "country": "United States", "url": "https://americanhistory.si.edu/", "source": "source/smithsonian-open-access", "wikidata": "Q148584"},
+    {"id": "holder/nmnh", "label": "National Museum of Natural History", "city": "Washington", "country": "United States", "url": "https://naturalhistory.si.edu/", "source": "source/smithsonian-open-access", "wikidata": "Q148554"}
+  ]
+}

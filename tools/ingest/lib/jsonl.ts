@@ -1,0 +1,114 @@
+// Reading and writing JSON Lines, plain and gzipped, and the canonical form of a record line.
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { DATA } from './paths.ts';
+import type { Rec } from './types.ts';
+
+export function* readJsonl<T = unknown>(file: string): Generator<T> {
+  let text: string;
+  const buf = readFileSync(file);
+  text = file.endsWith('.gz') ? gunzipSync(buf).toString('utf8') : buf.toString('utf8');
+  let start = 0;
+  while (start < text.length) {
+    let end = text.indexOf('\n', start);
+    if (end === -1) end = text.length;
+    const line = text.slice(start, end).trim();
+    start = end + 1;
+    if (line) yield JSON.parse(line) as T;
+  }
+}
+
+// Keys of a record in the order they are written. Any other key follows in alphabetical order.
+const ORDER = ['id', 'kind', 'label', 'names', 'desc', 'start', 'end', 'geo', 'geop', 'rel', 'facts', 'ext', 'img',
+  'file', 'lic', 'credit', 'page', 'x', 'src', 'prov', 'own', 'imp', 'flags', 'aliases'];
+
+/**
+ * Tidies a string from a source: NFC, no bidirectional control characters (the templates isolate foreign-script
+ * text themselves), no control characters, single spaces, no space at either end. Line ends are kept.
+ */
+export function tidy(text: string): string {
+  return text.normalize('NFC')
+    .replace(/[\u202a-\u202e\u2066-\u2069\u200e\u200f\ufeff\ufffd]/g, '')
+    .replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, ' ')
+    .replace(/[^\S\n]+/g, ' ')
+    .replace(/ ?\n ?/g, '\n')
+    .trim();
+}
+
+function clean(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(clean);
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (v === undefined || v === null) continue;
+      if (Array.isArray(v) && v.length === 0) continue;
+      if (typeof v === 'string') { const n = tidy(v); if (n !== '') out[k] = n; continue; }
+      out[k] = clean(v);
+    }
+    return out;
+  }
+  if (typeof value === 'string') return tidy(value);
+  return value;
+}
+
+/** One record as one line: fixed key order, no empty values, NFC. The same record always gives the same bytes. */
+export function recordLine(rec: Rec): string {
+  const c = clean(rec) as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const k of ORDER) if (k in c) out[k] = c[k];
+  for (const k of Object.keys(c).sort()) if (!(k in out)) out[k] = c[k];
+  return JSON.stringify(out);
+}
+
+function fnv1a(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return h >>> 0;
+}
+
+const SHARD_BYTES = 6 * 1024 * 1024;
+
+/**
+ * Writes all records of one class from one source as shards `data/<class>/<source>-<nn>.jsonl`, sorted by id.
+ * Shards of that source that are no longer needed are removed. Returns the number of records written.
+ */
+export function writeShards(cls: string, source: string, recs: Rec[], shardsWanted?: number): number {
+  const dir = join(DATA, cls);
+  mkdirSync(dir, { recursive: true });
+  const seen = new Set<string>();
+  const lines: { id: string; line: string }[] = [];
+  for (const r of recs) {
+    if (!r.id.startsWith(cls + '/')) throw new Error(`Record ${r.id} is not of class ${cls}`);
+    if (seen.has(r.id)) throw new Error(`Record ${r.id} appears twice in ${cls}/${source}`);
+    seen.add(r.id);
+    lines.push({ id: r.id, line: recordLine(r) });
+  }
+  lines.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const bytes = lines.reduce((n, l) => n + Buffer.byteLength(l.line) + 1, 0);
+  const count = shardsWanted ?? Math.max(1, Math.ceil(bytes / SHARD_BYTES));
+  const buckets: string[][] = Array.from({ length: count }, () => []);
+  for (const l of lines) buckets[count === 1 ? 0 : fnv1a(l.id) % count].push(l.line);
+  const keep = new Set<string>();
+  buckets.forEach((b, i) => {
+    const name = `${source}-${String(i).padStart(2, '0')}.jsonl`;
+    keep.add(name);
+    writeFileSync(join(dir, name), b.length ? b.join('\n') + '\n' : '');
+  });
+  for (const f of readdirSync(dir)) {
+    if (f.startsWith(source + '-') && /^-\d\d\.jsonl$/.test(f.slice(source.length)) && !keep.has(f)) rmSync(join(dir, f));
+  }
+  return lines.length;
+}
+
+/** Every record in `data/`, optionally of some classes only. */
+export function* allRecords(classes?: string[]): Generator<Rec> {
+  if (!existsSync(DATA)) return;
+  for (const cls of readdirSync(DATA).sort()) {
+    if (classes && !classes.includes(cls)) continue;
+    const dir = join(DATA, cls);
+    for (const f of readdirSync(dir).sort()) {
+      if (f.endsWith('.jsonl')) yield* readJsonl<Rec>(join(dir, f));
+    }
+  }
+}

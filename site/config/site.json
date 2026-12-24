@@ -1,0 +1,63 @@
+{
+  "about": "Everything about this museum that is specific to its country. A museum of another country changes this file, the files of schema/ and the harvest lists; the generator, the checks and the Workers stay as they are.",
+  "country": {
+    "name": "Egypt",
+    "wikidata": "Q79",
+    "iso": "EG"
+  },
+  "host": "egypt.islam.museum",
+  "origin": "https://egypt.islam.museum",
+  "uat_origin": "https://uat-egypt.islam.museum",
+  "lang": "en",
+  "title": "Egypt: the whole story",
+  "short_title": "Egypt",
+  "tagline": "A free and open museum of the whole history of Egypt, along one river and through thirty chapters.",
+  "parent": {
+    "name": "islam.museum",
+    "url": "https://islam.museum/"
+  },
+  "repository": "https://github.com/amado2k5/egypt-museum",
+  "themes": {
+    "dark": "Black Land",
+    "light": "Papyrus"
+  },
+  "halls": [
+    {
+      "id": "time",
+      "path": "/time/",
+      "label": "Time"
+    },
+    {
+      "id": "places",
+      "path": "/places/",
+      "label": "Places"
+    },
+    {
+      "id": "collection",
+      "path": "/collection/",
+      "label": "Collection"
+    },
+    {
+      "id": "people",
+      "path": "/people/",
+      "label": "People"
+    },
+    {
+      "id": "writing",
+      "path": "/writing/",
+      "label": "Writing"
+    },
+    {
+      "id": "life",
+      "path": "/life/",
+      "label": "Life"
+    },
+    {
+      "id": "stories",
+      "path": "/stories/",
+      "label": "Stories"
+    }
+  ],
+  "data_licence": "CC0 1.0",
+  "text_licence": "CC BY-SA 4.0"
+}

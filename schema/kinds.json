@@ -1,0 +1,1307 @@
+{
+ "about": "The kinds of each class: kind → [singular, plural], in English, lower case. A record's `kind` must be one of its class's kinds. Add a kind here before an ingest tool uses it.",
+ "kinds": {
+  "deity": {
+   "deity": [
+    "deity",
+    "deities"
+   ]
+  },
+  "event": {
+   "accident": [
+    "accident",
+    "accidents"
+   ],
+   "battle": [
+    "battle",
+    "battles"
+   ],
+   "birth": [
+    "birth",
+    "births"
+   ],
+   "census": [
+    "census",
+    "censuses"
+   ],
+   "conquest": [
+    "conquest",
+    "conquests"
+   ],
+   "construction": [
+    "construction",
+    "constructions"
+   ],
+   "coronation": [
+    "coronation",
+    "coronations"
+   ],
+   "council": [
+    "council",
+    "councils"
+   ],
+   "court-ruling": [
+    "court ruling",
+    "court rulings"
+   ],
+   "death": [
+    "death",
+    "deaths"
+   ],
+   "declaration": [
+    "declaration",
+    "declarations"
+   ],
+   "discovery": [
+    "discovery",
+    "discoveries"
+   ],
+   "earthquake": [
+    "earthquake",
+    "earthquakes"
+   ],
+   "eclipse": [
+    "eclipse",
+    "eclipses"
+   ],
+   "election": [
+    "election",
+    "elections"
+   ],
+   "epidemic": [
+    "epidemic",
+    "epidemics"
+   ],
+   "event": [
+    "event",
+    "events"
+   ],
+   "excavation": [
+    "excavation",
+    "excavations"
+   ],
+   "expedition": [
+    "expedition",
+    "expeditions"
+   ],
+   "expulsion": [
+    "expulsion",
+    "expulsions"
+   ],
+   "famine": [
+    "famine",
+    "famines"
+   ],
+   "festival": [
+    "festival",
+    "festivals"
+   ],
+   "flood": [
+    "flood",
+    "floods"
+   ],
+   "founding": [
+    "founding",
+    "foundings"
+   ],
+   "gathering": [
+    "gathering",
+    "gatherings"
+   ],
+   "law": [
+    "law",
+    "laws"
+   ],
+   "massacre": [
+    "massacre",
+    "massacres"
+   ],
+   "migration": [
+    "migration",
+    "migrations"
+   ],
+   "military-operation": [
+    "military operation",
+    "military operations"
+   ],
+   "persecution": [
+    "persecution",
+    "persecutions"
+   ],
+   "pilgrimage": [
+    "pilgrimage",
+    "pilgrimages"
+   ],
+   "protest": [
+    "protest",
+    "protests"
+   ],
+   "publication": [
+    "publication",
+    "publications"
+   ],
+   "raid": [
+    "raid",
+    "raids"
+   ],
+   "reform": [
+    "reform",
+    "reforms"
+   ],
+   "revolt": [
+    "revolt",
+    "revolts"
+   ],
+   "revolution": [
+    "revolution",
+    "revolutions"
+   ],
+   "siege": [
+    "siege",
+    "sieges"
+   ],
+   "summit": [
+    "summit",
+    "summits"
+   ],
+   "treaty": [
+    "treaty",
+    "treaties"
+   ],
+   "war": [
+    "war",
+    "wars"
+   ]
+  },
+  "group": {
+   "army": [
+    "army",
+    "armies"
+   ],
+   "cabinet": [
+    "cabinet",
+    "cabinets"
+   ],
+   "company": [
+    "company",
+    "companies"
+   ],
+   "family": [
+    "family",
+    "families"
+   ],
+   "football-club": [
+    "football club",
+    "football clubs"
+   ],
+   "government-body": [
+    "government body",
+    "government bodies"
+   ],
+   "institute": [
+    "institute",
+    "institutes"
+   ],
+   "institution": [
+    "institution",
+    "institutions"
+   ],
+   "international-organisation": [
+    "international organisation",
+    "international organisations"
+   ],
+   "musical-group": [
+    "musical group",
+    "musical groups"
+   ],
+   "newspaper": [
+    "newspaper",
+    "newspapers"
+   ],
+   "order": [
+    "order",
+    "orders"
+   ],
+   "people": [
+    "people",
+    "peoples"
+   ],
+   "political-party": [
+    "political party",
+    "political parties"
+   ],
+   "religious-community": [
+    "religious community",
+    "religious communities"
+   ],
+   "school": [
+    "school",
+    "schools"
+   ],
+   "society": [
+    "society",
+    "societies"
+   ],
+   "sports-club": [
+    "sports club",
+    "sports clubs"
+   ],
+   "tribe": [
+    "tribe",
+    "tribes"
+   ],
+   "university": [
+    "university",
+    "universities"
+   ]
+  },
+  "holder": {
+   "archive": [
+    "archive",
+    "archives"
+   ],
+   "collection": [
+    "collection",
+    "collections"
+   ],
+   "library": [
+    "library",
+    "libraries"
+   ],
+   "museum": [
+    "museum",
+    "museums"
+   ]
+  },
+  "media": {
+   "audio": [
+    "audio",
+    "audios"
+   ],
+   "drawing": [
+    "drawing",
+    "drawings"
+   ],
+   "image": [
+    "image",
+    "images"
+   ],
+   "map": [
+    "map",
+    "maps"
+   ],
+   "model-3d": [
+    "3D model",
+    "3D models"
+   ],
+   "photograph": [
+    "photograph",
+    "photographs"
+   ],
+   "plate": [
+    "plate",
+    "plates"
+   ],
+   "video": [
+    "video",
+    "videos"
+   ]
+  },
+  "monument": {
+   "airport": [
+    "airport",
+    "airports"
+   ],
+   "aqueduct": [
+    "aqueduct",
+    "aqueducts"
+   ],
+   "archaeological-site": [
+    "archaeological site",
+    "archaeological sites"
+   ],
+   "barrage": [
+    "barrage",
+    "barrages"
+   ],
+   "bath": [
+    "bath",
+    "baths"
+   ],
+   "bridge": [
+    "bridge",
+    "bridges"
+   ],
+   "building": [
+    "building",
+    "buildings"
+   ],
+   "canal-work": [
+    "canal work",
+    "canal works"
+   ],
+   "caravanserai": [
+    "caravanserai",
+    "caravanserais"
+   ],
+   "cemetery": [
+    "cemetery",
+    "cemeteries"
+   ],
+   "church": [
+    "church",
+    "churches"
+   ],
+   "cistern": [
+    "cistern",
+    "cisterns"
+   ],
+   "citadel": [
+    "citadel",
+    "citadels"
+   ],
+   "colossus": [
+    "colossus",
+    "colossi"
+   ],
+   "dam": [
+    "dam",
+    "dams"
+   ],
+   "fortress": [
+    "fortress",
+    "fortresses"
+   ],
+   "fountain": [
+    "fountain",
+    "fountains"
+   ],
+   "gate": [
+    "gate",
+    "gates"
+   ],
+   "hospital": [
+    "hospital",
+    "hospitals"
+   ],
+   "house": [
+    "house",
+    "houses"
+   ],
+   "library": [
+    "library",
+    "libraries"
+   ],
+   "lighthouse": [
+    "lighthouse",
+    "lighthouses"
+   ],
+   "lost-building": [
+    "lost building",
+    "lost buildings"
+   ],
+   "madrasa": [
+    "madrasa",
+    "madrasas"
+   ],
+   "market": [
+    "market",
+    "markets"
+   ],
+   "mausoleum": [
+    "mausoleum",
+    "mausoleums"
+   ],
+   "mine": [
+    "mine",
+    "mines"
+   ],
+   "monastery": [
+    "monastery",
+    "monasteries"
+   ],
+   "monument": [
+    "monument",
+    "monuments"
+   ],
+   "mosque": [
+    "mosque",
+    "mosques"
+   ],
+   "museum-building": [
+    "museum",
+    "museums"
+   ],
+   "necropolis": [
+    "necropolis",
+    "necropolises"
+   ],
+   "nilometer": [
+    "nilometer",
+    "nilometers"
+   ],
+   "obelisk": [
+    "obelisk",
+    "obelisks"
+   ],
+   "palace": [
+    "palace",
+    "palaces"
+   ],
+   "park": [
+    "park",
+    "parks"
+   ],
+   "port": [
+    "port",
+    "ports"
+   ],
+   "pyramid": [
+    "pyramid",
+    "pyramids"
+   ],
+   "quarry": [
+    "quarry",
+    "quarries"
+   ],
+   "railway-station": [
+    "railway station",
+    "railway stations"
+   ],
+   "rock-art": [
+    "rock art",
+    "rock arts"
+   ],
+   "rock-inscription": [
+    "rock inscription",
+    "rock inscriptions"
+   ],
+   "school": [
+    "school",
+    "schools"
+   ],
+   "settlement-site": [
+    "settlement site",
+    "settlement sites"
+   ],
+   "shipwreck": [
+    "shipwreck",
+    "shipwrecks"
+   ],
+   "shrine": [
+    "shrine",
+    "shrines"
+   ],
+   "sphinx": [
+    "sphinx",
+    "sphinxes"
+   ],
+   "square": [
+    "square",
+    "squares"
+   ],
+   "stadium": [
+    "stadium",
+    "stadiums"
+   ],
+   "street": [
+    "street",
+    "streets"
+   ],
+   "sufi-lodge": [
+    "Sufi lodge",
+    "Sufi lodges"
+   ],
+   "synagogue": [
+    "synagogue",
+    "synagogues"
+   ],
+   "temple": [
+    "temple",
+    "temples"
+   ],
+   "theatre": [
+    "theatre",
+    "theatres"
+   ],
+   "tomb": [
+    "tomb",
+    "tombs"
+   ],
+   "tower": [
+    "tower",
+    "towers"
+   ],
+   "villa": [
+    "villa",
+    "villas"
+   ],
+   "wall": [
+    "wall",
+    "walls"
+   ],
+   "well": [
+    "well",
+    "wells"
+   ]
+  },
+  "object": {
+   "amulet": [
+    "amulet",
+    "amulets"
+   ],
+   "architectural-element": [
+    "architectural element",
+    "architectural elements"
+   ],
+   "artefact": [
+    "artefact",
+    "artefacts"
+   ],
+   "banknote": [
+    "banknote",
+    "banknotes"
+   ],
+   "bead": [
+    "bead",
+    "beads"
+   ],
+   "book": [
+    "book",
+    "books"
+   ],
+   "box": [
+    "box",
+    "boxes"
+   ],
+   "canopic-jar": [
+    "canopic jar",
+    "canopic jars"
+   ],
+   "carpet": [
+    "carpet",
+    "carpets"
+   ],
+   "ceramic": [
+    "ceramic",
+    "ceramics"
+   ],
+   "clothing": [
+    "clothing",
+    "clothing"
+   ],
+   "codex": [
+    "codex",
+    "codices"
+   ],
+   "coffin": [
+    "coffin",
+    "coffins"
+   ],
+   "coin": [
+    "coin",
+    "coins"
+   ],
+   "cone": [
+    "cone",
+    "cones"
+   ],
+   "cosmetic-vessel": [
+    "cosmetic vessel",
+    "cosmetic vessels"
+   ],
+   "document": [
+    "document",
+    "documents"
+   ],
+   "drawing": [
+    "drawing",
+    "drawings"
+   ],
+   "false-door": [
+    "false door",
+    "false doors"
+   ],
+   "figurine": [
+    "figurine",
+    "figurines"
+   ],
+   "furniture": [
+    "furniture",
+    "furniture"
+   ],
+   "game": [
+    "game",
+    "games"
+   ],
+   "glass": [
+    "glass",
+    "glass"
+   ],
+   "icon": [
+    "icon",
+    "icons"
+   ],
+   "inscription": [
+    "inscription",
+    "inscriptions"
+   ],
+   "instrument": [
+    "instrument",
+    "instruments"
+   ],
+   "jewellery": [
+    "jewellery",
+    "jewellery"
+   ],
+   "lamp": [
+    "lamp",
+    "lamps"
+   ],
+   "manuscript": [
+    "manuscript",
+    "manuscripts"
+   ],
+   "map": [
+    "map",
+    "maps"
+   ],
+   "mask": [
+    "mask",
+    "masks"
+   ],
+   "medal": [
+    "medal",
+    "medals"
+   ],
+   "metalwork": [
+    "metalwork",
+    "metalwork"
+   ],
+   "mirror": [
+    "mirror",
+    "mirrors"
+   ],
+   "model": [
+    "model",
+    "models"
+   ],
+   "model-3d": [
+    "3D model",
+    "3D models"
+   ],
+   "mummy": [
+    "mummy",
+    "mummies"
+   ],
+   "musical-instrument": [
+    "musical instrument",
+    "musical instruments"
+   ],
+   "offering-table": [
+    "offering table",
+    "offering tables"
+   ],
+   "ornament": [
+    "ornament",
+    "ornaments"
+   ],
+   "ostracon": [
+    "ostracon",
+    "ostraca"
+   ],
+   "painting": [
+    "painting",
+    "paintings"
+   ],
+   "palette": [
+    "palette",
+    "palettes"
+   ],
+   "papyrus": [
+    "papyrus",
+    "papyri"
+   ],
+   "photograph": [
+    "photograph",
+    "photographs"
+   ],
+   "plate": [
+    "plate",
+    "plates"
+   ],
+   "print": [
+    "print",
+    "prints"
+   ],
+   "relief": [
+    "relief",
+    "reliefs"
+   ],
+   "sample": [
+    "sample",
+    "samples"
+   ],
+   "scarab": [
+    "scarab",
+    "scarabs"
+   ],
+   "sculptors-model": [
+    "sculptor's model",
+    "sculptors' models"
+   ],
+   "seal": [
+    "seal",
+    "seals"
+   ],
+   "shabti": [
+    "shabti",
+    "shabtis"
+   ],
+   "stamp": [
+    "stamp",
+    "stamps"
+   ],
+   "statue": [
+    "statue",
+    "statues"
+   ],
+   "stela": [
+    "stela",
+    "stelae"
+   ],
+   "textile": [
+    "textile",
+    "textiles"
+   ],
+   "tile": [
+    "tile",
+    "tiles"
+   ],
+   "tool": [
+    "tool",
+    "tools"
+   ],
+   "vessel": [
+    "vessel",
+    "vessels"
+   ],
+   "weapon": [
+    "weapon",
+    "weapons"
+   ],
+   "weight": [
+    "weight",
+    "weights"
+   ],
+   "woodwork": [
+    "woodwork",
+    "woodwork"
+   ]
+  },
+  "period": {
+   "chapter": [
+    "chapter",
+    "chapters"
+   ]
+  },
+  "person": {
+   "person": [
+    "person",
+    "people"
+   ]
+  },
+  "place": {
+   "ancient-city": [
+    "ancient city",
+    "ancient cities"
+   ],
+   "bay": [
+    "bay",
+    "bays"
+   ],
+   "canal": [
+    "canal",
+    "canals"
+   ],
+   "cave": [
+    "cave",
+    "caves"
+   ],
+   "city": [
+    "city",
+    "cities"
+   ],
+   "depression": [
+    "depression",
+    "depressions"
+   ],
+   "desert": [
+    "desert",
+    "deserts"
+   ],
+   "district": [
+    "district",
+    "districts"
+   ],
+   "former-settlement": [
+    "former settlement",
+    "former settlements"
+   ],
+   "governorate": [
+    "governorate",
+    "governorates"
+   ],
+   "hamlet": [
+    "hamlet",
+    "hamlets"
+   ],
+   "hill": [
+    "hill",
+    "hills"
+   ],
+   "island": [
+    "island",
+    "islands"
+   ],
+   "lake": [
+    "lake",
+    "lakes"
+   ],
+   "mountain": [
+    "mountain",
+    "mountains"
+   ],
+   "nome": [
+    "nome",
+    "nomes"
+   ],
+   "oasis": [
+    "oasis",
+    "oasises"
+   ],
+   "pass": [
+    "pass",
+    "passes"
+   ],
+   "peninsula": [
+    "peninsula",
+    "peninsulas"
+   ],
+   "plain": [
+    "plain",
+    "plains"
+   ],
+   "protected-area": [
+    "protected area",
+    "protected areas"
+   ],
+   "quarter": [
+    "quarter",
+    "quarters"
+   ],
+   "reef": [
+    "reef",
+    "reefs"
+   ],
+   "region": [
+    "region",
+    "regions"
+   ],
+   "river": [
+    "river",
+    "rivers"
+   ],
+   "settlement": [
+    "settlement",
+    "settlements"
+   ],
+   "site": [
+    "site",
+    "sites"
+   ],
+   "spring": [
+    "spring",
+    "springs"
+   ],
+   "town": [
+    "town",
+    "towns"
+   ],
+   "valley": [
+    "valley",
+    "valleys"
+   ],
+   "village": [
+    "village",
+    "villages"
+   ],
+   "wadi": [
+    "wadi",
+    "wadis"
+   ]
+  },
+  "reach": {
+   "reach": [
+    "reach",
+    "reaches"
+   ]
+  },
+  "sign": {
+   "hieroglyph": [
+    "hieroglyph",
+    "hieroglyphs"
+   ]
+  },
+  "source": {
+   "archive": [
+    "archive",
+    "archives"
+   ],
+   "article": [
+    "article",
+    "articles"
+   ],
+   "audio": [
+    "audio",
+    "audios"
+   ],
+   "book": [
+    "book",
+    "books"
+   ],
+   "database": [
+    "database",
+    "databases"
+   ],
+   "dataset": [
+    "dataset",
+    "datasets"
+   ],
+   "document": [
+    "document",
+    "documents"
+   ],
+   "encyclopedia": [
+    "encyclopedia",
+    "encyclopedias"
+   ],
+   "film": [
+    "film",
+    "films"
+   ],
+   "journal": [
+    "journal",
+    "journals"
+   ],
+   "manuscript": [
+    "manuscript",
+    "manuscripts"
+   ],
+   "map": [
+    "map",
+    "maps"
+   ],
+   "media-collection": [
+    "media collection",
+    "media collections"
+   ],
+   "museum": [
+    "museum",
+    "museums"
+   ],
+   "museum-collection": [
+    "museum collection",
+    "museum collections"
+   ],
+   "newspaper": [
+    "newspaper",
+    "newspapers"
+   ],
+   "reference": [
+    "reference",
+    "references"
+   ],
+   "thesis": [
+    "thesis",
+    "thesises"
+   ],
+   "web-page": [
+    "web page",
+    "web pages"
+   ]
+  },
+  "state": {
+   "caliphate": [
+    "caliphate",
+    "caliphates"
+   ],
+   "dynasty": [
+    "dynasty",
+    "dynasties"
+   ],
+   "empire": [
+    "empire",
+    "empires"
+   ],
+   "era": [
+    "era",
+    "eras"
+   ],
+   "kingdom": [
+    "kingdom",
+    "kingdoms"
+   ],
+   "province": [
+    "province",
+    "provinces"
+   ],
+   "republic": [
+    "republic",
+    "republics"
+   ],
+   "state": [
+    "state",
+    "states"
+   ],
+   "sultanate": [
+    "sultanate",
+    "sultanates"
+   ]
+  },
+  "story": {
+   "exhibit": [
+    "exhibit",
+    "exhibits"
+   ],
+   "tour": [
+    "tour",
+    "tours"
+   ],
+   "walk": [
+    "walk",
+    "walks"
+   ]
+  },
+  "topic": {
+   "animal": [
+    "animal",
+    "animals"
+   ],
+   "archaeological-culture": [
+    "archaeological culture",
+    "archaeological cultures"
+   ],
+   "architectural-element": [
+    "architectural element",
+    "architectural elements"
+   ],
+   "art-form": [
+    "art form",
+    "art forms"
+   ],
+   "belief": [
+    "belief",
+    "beliefs"
+   ],
+   "calendar": [
+    "calendar",
+    "calendars"
+   ],
+   "concept": [
+    "concept",
+    "concepts"
+   ],
+   "craft": [
+    "craft",
+    "crafts"
+   ],
+   "custom": [
+    "custom",
+    "customs"
+   ],
+   "discipline": [
+    "discipline",
+    "disciplines"
+   ],
+   "doctrine": [
+    "doctrine",
+    "doctrines"
+   ],
+   "ethical": [
+    "ethical idea",
+    "ethical ideas"
+   ],
+   "festival": [
+    "festival",
+    "festivals"
+   ],
+   "food": [
+    "food",
+    "foods"
+   ],
+   "hieroglyph": [
+    "hieroglyph",
+    "hieroglyphs"
+   ],
+   "history": [
+    "history",
+    "histories"
+   ],
+   "language": [
+    "language",
+    "languages"
+   ],
+   "law": [
+    "law",
+    "laws"
+   ],
+   "material": [
+    "material",
+    "materials"
+   ],
+   "music": [
+    "music",
+    "music"
+   ],
+   "office": [
+    "office",
+    "offices"
+   ],
+   "plant": [
+    "plant",
+    "plants"
+   ],
+   "political": [
+    "political idea",
+    "political ideas"
+   ],
+   "religion": [
+    "religion",
+    "religions"
+   ],
+   "science": [
+    "science",
+    "sciences"
+   ],
+   "script": [
+    "script",
+    "scripts"
+   ],
+   "social": [
+    "social idea",
+    "social ideas"
+   ],
+   "sport": [
+    "sport",
+    "sports"
+   ],
+   "subject": [
+    "subject",
+    "subjects"
+   ],
+   "technology": [
+    "technology",
+    "technologies"
+   ],
+   "term": [
+    "term",
+    "terms"
+   ],
+   "title": [
+    "title",
+    "titles"
+   ]
+  },
+  "work": {
+   "album": [
+    "album",
+    "albums"
+   ],
+   "book": [
+    "book",
+    "books"
+   ],
+   "declaration": [
+    "declaration",
+    "declarations"
+   ],
+   "film": [
+    "film",
+    "films"
+   ],
+   "inscription-text": [
+    "inscription",
+    "inscriptions"
+   ],
+   "journal": [
+    "journal",
+    "journals"
+   ],
+   "law-text": [
+    "law",
+    "laws"
+   ],
+   "literary-work": [
+    "literary work",
+    "literary works"
+   ],
+   "map": [
+    "map",
+    "maps"
+   ],
+   "music": [
+    "music",
+    "music"
+   ],
+   "novel": [
+    "novel",
+    "novels"
+   ],
+   "papyrus-text": [
+    "papyrus text",
+    "papyrus texts"
+   ],
+   "periodical": [
+    "periodical",
+    "periodicals"
+   ],
+   "play": [
+    "play",
+    "plays"
+   ],
+   "poem": [
+    "poem",
+    "poems"
+   ],
+   "speech": [
+    "speech",
+    "speeches"
+   ],
+   "tafsir": [
+    "tafsir",
+    "works of tafsir"
+   ],
+   "television-series": [
+    "television series",
+    "television series"
+   ],
+   "text": [
+    "text",
+    "texts"
+   ],
+   "treatise": [
+    "treatise",
+    "treatises"
+   ],
+   "work": [
+    "work",
+    "works"
+   ],
+   "written-work": [
+    "written work",
+    "written works"
+   ]
+  }
+ }
+}

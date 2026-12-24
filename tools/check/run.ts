@@ -4,8 +4,10 @@ import { doclinks } from './doclinks.ts';
 import { encoding } from './encoding.ts';
 import { hygiene } from './hygiene.ts';
 import type { Check } from './lib.ts';
+import { idsCheck, safetyCheck, schemaCheck, sourcesCheck } from './records.ts';
 
-export const CHECKS: Check[] = [hygiene, encoding, doclinks];
+// Fast checks first, so a defect is reported in seconds.
+export const CHECKS: Check[] = [hygiene, encoding, safetyCheck, idsCheck, schemaCheck, sourcesCheck, doclinks];
 
 const wanted = process.argv.slice(2);
 const unknown = wanted.filter((w) => !CHECKS.some((c) => c.name === w));
