@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
-import { esc, h, num, raw, type Raw } from '../lib/html.ts';
+import { esc, h, markScripts, num, raw, type Raw } from '../lib/html.ts';
 import { holdingsLine } from '../lib/holdings.ts';
 import type { Out } from '../lib/out.ts';
 import { anchorHeadings, Notes, prose } from '../lib/prose.ts';
@@ -64,7 +64,7 @@ function sourcesTable(store: Store): string {
   const rows = (store.byClass.get('source') ?? []).filter((s) => s.prov.by === 'ingest/base').sort(byName).map((s) => {
     const lic = licenceOf(store, s);
     const pub = s.facts?.find((f) => f.k === 'publisher')?.v ?? '';
-    return `<tr><th scope="row"><a href="${s.url}">${esc(s.label)}</a></th><td>${esc(String(pub))}</td><td>${lic ? (lic.url ? `<a href="${lic.url}" rel="license external">${esc(lic.label)}</a>` : esc(lic.label)) : ''}</td><td class="num">${num(uses.get(s.id) ?? 0)}</td></tr>`;
+    return `<tr><th scope="row"><a href="${s.url}">${markScripts(esc(s.label))}</a></th><td>${markScripts(esc(String(pub)))}</td><td>${lic ? (lic.url ? `<a href="${lic.url}" rel="license external">${esc(lic.label)}</a>` : esc(lic.label)) : ''}</td><td class="num">${num(uses.get(s.id) ?? 0)}</td></tr>`;
   });
   return `\n\n<div class="table-wrap"><table><caption>Collections and datasets that the records come from</caption><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th><th scope="col">Licence</th><th scope="col">Records that cite it</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>\n\n`;
 }
@@ -73,7 +73,7 @@ function dataTable(store: Store): string {
   const rows = dataFiles(store).map((f) => {
     const c = store.schema.classes[f.cls];
     const what = `${esc(c?.plural ?? f.cls)}${f.terms === 'odbl' ? ' from OpenStreetMap' : ''}`;
-    const credit = f.credit.map((x) => `<a href="${x.source.url}">${esc(x.source.label)}</a> (${esc(licenceName(store, x.source))}, ${num(x.records)})`).join('; ');
+    const credit = f.credit.map((x) => `<a href="${x.source.url}">${markScripts(esc(x.source.label))}</a> (${esc(licenceName(store, x.source))}, ${num(x.records)})`).join('; ');
     return `<tr><th scope="row"><a href="/data/${f.name}">${f.name}</a></th><td>${what}</td><td class="num">${num(f.ids.size)}</td><td>${esc(f.licence)}</td><td>${credit}</td></tr>`;
   });
   rows.push(`<tr><th scope="row"><a href="/data/${TEXTS_FILE}">${TEXTS_FILE}</a></th><td>Texts written for the museum: accounts, chapters and exhibits</td><td class="num">${num(writings(store).length)}</td><td>${TEXTS_LICENCE}</td><td>islam.museum, egypt.islam.museum; each line names the sources that the text cites</td></tr>`);
