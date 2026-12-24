@@ -1,0 +1,26 @@
+/* The locator map of a record (site/templates/placemap.ts). The drawing is one file for the whole site; its colours
+   are the custom properties below, which pass into it through <use>. They are registered as colours, so that they
+   pass as finished colours: WebKit works out light-dark() inside the other file with the colour scheme of that
+   file, not of the page (docs/engineering/lessons/svg-use-and-the-theme.md). */
+@property --pm-land { syntax: "<color>"; inherits: true; initial-value: #e4d8bd; }
+@property --pm-egypt { syntax: "<color>"; inherits: true; initial-value: #fffaf0; }
+@property --pm-line { syntax: "<color>"; inherits: true; initial-value: #7d6b45; }
+@property --pm-water { syntax: "<color>"; inherits: true; initial-value: #ece2cd; }
+@property --pm-nile { syntax: "<color>"; inherits: true; initial-value: #24449c; }
+.pm { --pm-land: #1d180f; --pm-egypt: #3b311f; --pm-line: var(--line-strong); --pm-water: var(--bg-sunken); --pm-nile: var(--accent-lapis); margin: 0 0 var(--s-5); max-width: 19rem; }
+@supports (color: light-dark(#000, #fff)) {
+  .pm { --pm-land: light-dark(#ddd0b0, #1d180f); --pm-egypt: light-dark(#fffaf0, #3b311f); }
+}
+.pm svg { display: block; width: 100%; height: auto; background: var(--bg-sunken); border: 1px solid var(--line-strong); }
+.pm-gov { fill: var(--heading); fill-opacity: .28; stroke: var(--heading); stroke-width: 2.5; }
+.pm-dot { fill: var(--accent-carnelian); stroke: var(--bg-raised); stroke-width: 4; }
+.pm-ring { fill: none; stroke: var(--accent-carnelian); stroke-width: 6; }
+.pm figcaption { padding-top: var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); }
+.pm figcaption p { margin: 0 0 var(--s-1); }
+.pm .credit a { color: var(--text-muted); }
+@media (forced-colors: active) {
+  .pm { --pm-land: Canvas; --pm-egypt: Canvas; --pm-line: CanvasText; --pm-water: Canvas; --pm-nile: GrayText; }
+  .pm-gov { fill: none; stroke: Highlight; }
+  .pm-dot { fill: Highlight; stroke: Canvas; }
+  .pm-ring { stroke: Highlight; }
+}
