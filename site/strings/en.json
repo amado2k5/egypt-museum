@@ -366,6 +366,7 @@
   "start.modern": "Modern Egypt",
   "start.undated": "Also well known",
   "start.objects": "Objects to start with",
+  "people.wall.note": "{0} people in the order of time, chosen by the AI that built the museum. A picture shows the person, or something from their time. Where the museum has no free picture, the name stands in Arabic.",
   "start.objects.note": "A few objects of each age, chosen by the AI that built the museum.",
   "start.undated.note": "The records of these sites do not give a date yet, so they stand in a group of their own.",
   "from.link": "Who came from here, what was found here, and where it is now",
