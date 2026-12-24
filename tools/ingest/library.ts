@@ -167,7 +167,9 @@ function licenceOfGroup(g: Group): { cls: string; basis: string } {
 for (const g of [...groups].sort((a, b) => (scanKey(a.vols[0].scan) < scanKey(b.vols[0].scan) ? -1 : 1))) {
   const first = g.vols[0].scan;
   const cat = first.cat ?? 'harvest-list';
-  if (!g.title) { bump(`no usable title: ${cat}`); continue; }
+  // A title that is only the identifier of the scan ("158361engo") is not a title: the book gets no record.
+  const ids = new Set(g.vols.flatMap((v) => [v.scan.ia, v.scan.book]).filter(Boolean).map((s) => String(s).toLowerCase()));
+  if (!g.title || ids.has(g.title.toLowerCase())) { bump(`no usable title: ${cat}`); continue; }
   const lic = licenceOfGroup(g);
   const x = buildX(g);
   const reuse = (imOfGroup.get(g) ?? []).find((m) => m.reuse);
