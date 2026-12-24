@@ -95,7 +95,9 @@ not written into the records of `commons-media.ts`, because a shard belongs to t
   turn, and never a picture that the page shows elsewhere.
 - **"Then and now"** (`thenAndNow`) needs a plate whose title says that it is a view, and a photograph of the same record
   whose source gives a date of 1960 or later. It takes no guess: an undated photograph makes no pair.
-- **Human remains.** A flagged picture is named in a list and not shown there. Its own page has the notice.
+- **Human remains.** A flagged picture is named in a list and not shown there. Its own page has the
+  notice, and no address on that page passes by it: the data for search engines names no picture file, and the source
+  leads to the page of the holder.
 - **Search.** A picture is found by its English title, its French title and the names of what it shows. It stands
   below a record of the same name.
 
