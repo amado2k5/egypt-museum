@@ -32,6 +32,11 @@ A point that is settled is deleted here, with the commit that settled it.
 - **Al-Sallabi's history of the Ottomans** is used for single facts only. Its standing is not settled.
 - **Thin for want of sources**: Cyril VI, Musharrafa, Mahmoud Mokhtar, Abd al-Basit Abd al-Samad, El Alamein,
   the Manial Palace, Cairo Tower.
+- **Clubs and churches**: Al Ahly and Zamalek rest on one web page each; the Coptic Catholic Church and the Greek Orthodox Patriarchate on the
+  page of a Catholic aid agency, which its source record says. A magazine gives 1909 as the founding year of Al Ahly, the African
+  football association 1907.
+- **Web sources were first read by an agent that answers questions about a page**, not as a whole text. On 24 December 2026 every
+  sentence on a web source was put against its page a second time; the sentences that said more than the page were corrected.
 - **The news in "What nobody knows yet"** (2014 to 2026) was read by an agent on news pages. The grave of Alexander may
   change first.
 
@@ -67,6 +72,10 @@ These sentences join two sources that no author of ours joined.
   Menkaure's. El-Mahmoudiyah is the 'Atf of Baedeker.
 - Resettlement by district: all 45 places of Markaz Nasr have the note on the move of the Nubians (D311).
 - "The Germans came no further" (El Alamein); "Egypt was the one that held" (the Sea Peoples).
+- The stela of Userhat (met-544776) is taken for the "part of a fine stela" of Naville's report, because name, temple and season agree.
+  The dolphin jug (met-544822) is not called the pot of Petrie's journal, which was "in dark red". "Two purchases, 77 years apart"
+  (met-547777) reads a double credit line. Amenhotep I (met-544453): the whole statue is guessed from another one, and the text says so.
+- The Kushite official (met-587760) "made to pass for a king" rests on a title that only Wikidata keeps; the text names it.
 - The golden Amun of New York is probably the one that Petrie saw in 1922. The hand on Tutankhamun's crown was probably a god's.
 
 ## 5. Left out on purpose
