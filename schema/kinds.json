@@ -638,9 +638,17 @@
     "glass",
     "glass"
    ],
+   "human-remains": [
+    "human remains",
+    "human remains"
+   ],
    "icon": [
     "icon",
     "icons"
+   ],
+   "inlay": [
+    "inlay",
+    "inlays"
    ],
    "inscription": [
     "inscription",
@@ -689,6 +697,10 @@
    "model-3d": [
     "3D model",
     "3D models"
+   ],
+   "mould": [
+    "mould",
+    "moulds"
    ],
    "mummy": [
     "mummy",
@@ -753,6 +765,10 @@
    "seal": [
     "seal",
     "seals"
+   ],
+   "sealing": [
+    "seal impression",
+    "seal impressions"
    ],
    "shabti": [
     "shabti",

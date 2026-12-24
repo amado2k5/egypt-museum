@@ -10,6 +10,7 @@ can continue without asking.
 | `03-design-system.md` | Colour, type, space, layouts by screen, Room mode, motion, components, key screens |
 | `04-architecture.md` | Repository layout, data model, ingest, generator, hosting, media, graph, search, maps, checks, workflows |
 | `05-hieroglyphs.md` | Hieroglyphs and the other scripts as text: what fonts and browsers do, the plan, the test |
+| `08-media.md` | Pictures: the media record, the AVIF benchmark, derivatives, packs and their index, the check `licences` |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson per file. Read the folder again after every compaction |
 | `research/` | Dated notes: the data inventory and other measurements |

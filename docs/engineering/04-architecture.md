@@ -315,7 +315,7 @@ source and the source's own id, for example `/media/met/546454-960.avif`, and ne
 
 Originals never enter git, and this Mac holds no R2 credentials. So derivatives travel as **packs**: tar files of at
 most 1.9 GB attached to a GitHub release of this repository (`media-packs`), with an index in git
-(`data/media/packs.json`: file → pack, SHA-256, bytes). The deploy workflow downloads only the packs that hold files
+(`derived/media/`: file → pack, SHA-256, bytes; see `08-media.md`). The deploy workflow downloads only the packs that hold files
 missing from `egypt/_meta/media-manifest.json`, one pack at a time, and uploads them. Every file in a pack carries an
 open licence recorded in its media record, so the release is lawful to publish. Option set aside: asking the founder
 for R2 keys on the Mac; it would put a production secret on a development machine.

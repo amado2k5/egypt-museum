@@ -1,0 +1,156 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { authorOf, categoriesOf, commonsFlags, commonsMediaRecord, creditLine, fileTitle, originOf, plain } from '../tools/ingest/lib/commons-media.ts';
+
+const picture = { base: 'commons/123', w: [400, 960], ow: 1500, oh: 1000, fmt: 'avif' };
+const side = {
+  title: 'File:Karnak. Ruines du 3me pylône (Bonfils).jpg', pageid: '123',
+  file_url: 'https://upload.wikimedia.org/wikipedia/commons/d/de/Karnak.jpg?utm_source=commons.wikimedia.org',
+  description_url: 'https://commons.wikimedia.org/wiki/File:Karnak.jpg', license: 'Public domain', license_url: '',
+  artist: 'Félix Bonfils', credit: 'Library of Congress', date: '1867', description: 'Karnak, the third pylon.',
+  categories: 'PD-old-100-expired|Karnak|Images from the Library of Congress|1867 in Egypt', set: 'bonfils',
+};
+
+test('the title of a Commons file loses "File:" and the ending', () => {
+  assert.equal(fileTitle('File:Karnak (Bonfils).jpg'), 'Karnak (Bonfils)');
+  assert.equal(fileTitle('File:Zoologie. Ophiures (NYPL b14212718).tiff'), 'Zoologie. Ophiures (NYPL b14212718)');
+  assert.equal(fileTitle('File:Al_Azhar_08.JPG'), 'Al Azhar 08');
+  assert.equal(fileTitle(undefined), '');
+});
+
+test('markup and line breaks leave a field as plain text', () => {
+  assert.equal(plain('<a href="x">Maison Bonfils</a>\n photographer'), 'Maison Bonfils photographer');
+});
+
+test('the author: a doubled template text is halved, an empty author is "Unknown author"', () => {
+  assert.equal(authorOf('Unknown authorUnknown author'), 'Unknown author');
+  assert.equal(authorOf(''), 'Unknown author');
+  assert.equal(authorOf('Félix Bonfils'), 'Félix Bonfils');
+  assert.equal(authorOf('CumaliOnal\nmore lines'), 'CumaliOnal');
+  // A name that only looks doubled in part stays.
+  assert.equal(authorOf('Abab'), 'Abab');
+});
+
+test('where the picture comes from: the first line, and nothing for "Own work"', () => {
+  assert.equal(originOf('Library of Congress\n\nCatalog: https://lccn.loc.gov/2004667896'), 'Library of Congress');
+  assert.equal(originOf('Own work'), '');
+  assert.equal(originOf('Unknown sourceUnknown source'), '');
+  assert.equal(originOf(undefined), '');
+});
+
+test('the credit names the author, the licence and Wikimedia Commons', () => {
+  assert.equal(creditLine(side), 'Félix Bonfils, public domain, via Wikimedia Commons');
+  assert.equal(creditLine({ artist: 'CumaliOnal', license: 'CC BY-SA 4.0' }), 'CumaliOnal, CC BY-SA 4.0, via Wikimedia Commons');
+});
+
+test('housekeeping categories of Commons are dropped', () => {
+  assert.deepEqual(categoriesOf(side), ['Karnak', '1867 in Egypt']);
+  assert.deepEqual(categoriesOf({ categories: 'Self-published work|Islamic Cairo|CC-PD-Mark|Taken with Sony DSC-S90' }), ['Islamic Cairo']);
+});
+
+test('a Commons record has the licence class, the credit, the file page and the source address', () => {
+  const made = commonsMediaRecord(side, picture, '2026-12');
+  assert.ok('rec' in made);
+  const r = made.rec;
+  assert.equal(r.id, 'media/commons-123');
+  assert.equal(r.kind, 'image');
+  assert.equal(r.label, 'Karnak. Ruines du 3me pylône (Bonfils)');
+  assert.equal(r.desc, 'Karnak, the third pylon.');
+  assert.equal(r.lic, 'pd');
+  assert.equal(r.credit, 'Félix Bonfils, public domain, via Wikimedia Commons');
+  assert.equal(r.page, 'https://commons.wikimedia.org/wiki/File:Karnak.jpg');
+  assert.deepEqual(r.file, { base: 'commons/123', w: [400, 960], ow: 1500, oh: 1000, fmt: 'avif' });
+  assert.deepEqual(r.src, [{ id: 'source/wikimedia-commons', loc: 'File:Karnak. Ruines du 3me pylône (Bonfils).jpg', url: 'https://upload.wikimedia.org/wikipedia/commons/d/de/Karnak.jpg', at: '2026-12' }]);
+  assert.deepEqual(r.prov, { by: 'ingest/commons-media', v: 1 });
+  assert.deepEqual(r.facts, [
+    { k: 'author', v: 'Félix Bonfils', s: 0 }, { k: 'licence', v: 'Public domain', s: 0 },
+    { k: 'date', v: '1867', s: 0 }, { k: 'origin', v: 'Library of Congress', s: 0 },
+  ]);
+  assert.equal(r.flags, undefined);
+  assert.equal(r.rel, undefined);
+  assert.deepEqual((r.x as { categories: string[] }).categories, ['Karnak', '1867 in Egypt']);
+});
+
+test('a description that is not in Latin letters is not the alternative text; the title is', () => {
+  const made = commonsMediaRecord({ ...side, description: 'גשר על התעלה' }, picture);
+  assert.ok('rec' in made);
+  assert.equal(made.rec.desc, 'Karnak. Ruines du 3me pylône (Bonfils)');
+});
+
+test('no record without a licence that allows copying, a page id, a file page or a title', () => {
+  assert.match((commonsMediaRecord({ ...side, license: 'All rights reserved' }, picture) as { why: string }).why, /does not allow copying/);
+  assert.match((commonsMediaRecord({ ...side, license: '' }, picture) as { why: string }).why, /does not allow copying/);
+  assert.deepEqual(commonsMediaRecord({ ...side, pageid: 'x1' }, picture), { why: 'no page id' });
+  assert.deepEqual(commonsMediaRecord({ ...side, description_url: 'https://example.org/File:x' }, picture), { why: 'no file page' });
+  assert.deepEqual(commonsMediaRecord({ ...side, title: 'File:.jpg' }, picture), { why: 'no title' });
+});
+
+test('the licences of Commons map to licence classes', () => {
+  const cls = (license: string) => {
+    const made = commonsMediaRecord({ ...side, license }, picture);
+    return 'rec' in made ? made.rec.lic : made.why;
+  };
+  assert.equal(cls('CC BY-SA 4.0'), 'cc-by-sa');
+  assert.equal(cls('CC BY 2.0'), 'cc-by');
+  assert.equal(cls('CC0'), 'cc0');
+  assert.equal(cls('CC BY-SA 3.0 igo'), 'cc-by-sa');
+});
+
+test('the flags of a Commons picture come from its title, its categories and its description', () => {
+  assert.deepEqual(commonsFlags(side), []);
+  assert.deepEqual(commonsFlags({ ...side, title: 'File:Mummy of Ramesses II.jpg' }), ['human-remains']);
+  assert.deepEqual(commonsFlags({ ...side, categories: 'Karnak|Mummies in the Egyptian Museum' }), ['human-remains']);
+  assert.deepEqual(commonsFlags({ ...side, title: 'File:Flight into Egypt - David Roberts.jpg' }), ['prophet-depiction']);
+  assert.deepEqual(commonsFlags({ ...side, description: 'Coptic icon of the Virgin and Child.' }), ['prophet-depiction']);
+  assert.deepEqual(commonsFlags({ ...side, title: 'File:Mummy mask.jpg', categories: 'Mummy masks' }), []);
+});
+
+test('a caption names what the picture shows: a mummy counts wherever it is named', () => {
+  const flags = (title: string, categories = '') => commonsFlags({ title: `File:${title}.jpg`, categories });
+  assert.deepEqual(flags("Egyptian views. Cairo (Masr). Pharoah's mummy in Cairo Museum LOC matpc.00097"), ['human-remains']);
+  assert.deepEqual(flags('Musée égyptien - Intérieur d\'une salle - momie de d\'Aménophis Ier - Le Caire'), ['human-remains']);
+  assert.deepEqual(flags('Cairo Museum 12', 'Merenre Nemtyemsaf I (mummy)|Egyptian Museum (Cairo)'), ['human-remains']);
+  assert.deepEqual(flags('Félix Bonfils - Mumienhändler'), ['human-remains']);
+  assert.deepEqual(flags('Le Caïre - Exécution capitale'), ['human-remains']);
+  // Things made for a mummy, and animals.
+  assert.deepEqual(flags('Egypt, mummy coffins in Cairo Museum LOC matpc.09547'), []);
+  assert.deepEqual(flags("Thèbes. Hypogées. Momies d'oiseaux", 'Mummified animals'), []);
+  assert.deepEqual(flags("Thèbes. Hypogées. Peintures d'enveloppes de momies, et divers fragmens en bois peint"), []);
+  assert.deepEqual(flags('Zoologie. Mammifères. Chauve-souris', 'Bat skulls|Taphozous skeletons'), []);
+  assert.deepEqual(flags('150682 amirim-mitzpe menachem', 'Monuments based on the skeleton of a Mirage aircraft'), []);
+  assert.deepEqual(flags('City of the Dead (north)', 'City of the dead (Cairo)'), []);
+});
+
+test('the name of a person or of a place in a caption is not a depiction of a prophet', () => {
+  const flags = (title: string, categories = '') => commonsFlags({ title: `File:${title}.jpg`, categories });
+  // The photographer, an officer, a diplomat, an activist.
+  assert.deepEqual(flags('141. Kaire. Gâma Amr. Arc ext. - btv1b69030105', 'Joseph-Philibert Girault de Prangey|Cairo in the 1840s'), []);
+  assert.deepEqual(flags('Yom Kippur War. XXXVII', 'David Elazar|Yekutiel Adam|Mordechai Hod'), []);
+  assert.deepEqual(flags('Secretary Kerry Is Greeted', 'David M. Satterfield|Events in Cairo'), []);
+  assert.deepEqual(flags('François Joseph Édouard De Campigneulles - Mosquée d\'Ibrahim Agha, le Caire'), []);
+  // Places.
+  assert.deepEqual(flags('Le Kaire (Citadelle). 1-4. Puits de Joseph; 5-10. Plan et détails de la Mosquée'), []);
+  assert.deepEqual(flags('Le Caire, vue extérieure du Divan de Joseph'), []);
+  assert.deepEqual(flags("Virgin Mary's Tree in Cairo", 'Virgin Mary tree'), []);
+  assert.deepEqual(flags("Abraham's Oak) - Bonfils LCCN92500736", 'Oak of Mamre'), []);
+  assert.deepEqual(flags('Graftombe van koning David op de Berg Sion bij Jeruzalem Tombeau de David sur le Mont Sion'), []);
+  assert.deepEqual(flags('Ascension de la grande pyramide par un touriste - Bonfils'), []);
+  assert.deepEqual(flags('Gezicht weg op de Ecce Homo-boog Palestine - 167.- Arc de l\'Ecce Homo'), []);
+  assert.deepEqual(flags('Matara22', 'Grotto of Jeremiah|Buildings in Jerusalem'), []);
+  // A scene stays a scene.
+  assert.deepEqual(flags('David Roberts-IsraelitesLeavingEgypt 1828', 'Departure of the Israelites|1830 paintings'), ['prophet-depiction']);
+  assert.deepEqual(flags('Joseph vendu par ses frères'), ['prophet-depiction']);
+  assert.deepEqual(flags('Plate 12', 'Moses in art'), ['prophet-depiction']);
+  assert.deepEqual(flags('Plate 12', 'Moses'), ['prophet-depiction']);
+  assert.deepEqual(flags('Plate 12', 'Joseph (Genesis)'), ['prophet-depiction']);
+  assert.deepEqual(flags('Brooklyn Museum - Garden of the Citadel', 'The Life of Jesus Christ by James Tissot'), ['prophet-depiction']);
+  assert.deepEqual(flags('Rest on the Flight into Egypt'), ['prophet-depiction']);
+});
+
+test('a hidden picture has a record with the flag and no file', () => {
+  const made = commonsMediaRecord({ ...side, title: 'File:Icon of the Virgin and Child.jpg' }, picture);
+  assert.ok('rec' in made);
+  assert.deepEqual(made.rec.flags, ['prophet-depiction']);
+  assert.equal(made.rec.file, undefined);
+  assert.equal((made.rec.x as { base: string }).base, 'commons/123');
+});

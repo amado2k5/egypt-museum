@@ -1,0 +1,33 @@
+// Which files a media record publishes. Pure functions: no file access.
+import type { Rec } from '../../ingest/lib/types.ts';
+import { keysOf } from './widths.ts';
+
+/** True for a picture that must never be made, packed or shown. */
+export function isHidden(rec: Pick<Rec, 'flags'>): boolean {
+  return Boolean(rec.flags?.includes('prophet-depiction'));
+}
+
+/** The base of a media record's picture: from its file, or, for a hidden picture, from `x.base`. */
+export function baseOf(rec: Pick<Rec, 'file' | 'x'>): string | undefined {
+  const x = (rec.x as { base?: unknown } | undefined)?.base;
+  return rec.file?.base ?? (typeof x === 'string' ? x : undefined);
+}
+
+/**
+ * The keys of the files that a media record publishes: one for each width, and the veil for human remains.
+ * A hidden picture publishes nothing.
+ */
+export function publishedKeys(rec: Pick<Rec, 'file' | 'flags'>): string[] {
+  if (!rec.file || isHidden(rec)) return [];
+  return keysOf({ base: rec.file.base, w: rec.file.w ?? [], fmt: rec.file.fmt }, Boolean(rec.flags?.includes('human-remains')));
+}
+
+/** True when a key of the index belongs to the picture with this base: `met/5-960.avif` belongs to `met/5`. */
+export function keyOfBase(key: string, base: string): boolean {
+  return key.startsWith(base + '-') && /^(?:\d+|veil)\.[a-z0-9]+$/.test(key.slice(base.length + 1));
+}
+
+/** The base of a key: `met/546454-960.avif` gives `met/546454`. */
+export function baseOfKey(key: string): string {
+  return key.replace(/-(?:\d+|veil)\.[a-z0-9]+$/, '');
+}

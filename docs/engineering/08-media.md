@@ -1,0 +1,275 @@
+# 08 · Media: pictures, derivatives and packs
+
+Written 23 December 2026, with the first run of the pipeline. The plan this document carries out is in
+`04-architecture.md`, section 7d. The other end of the packs (the upload to R2) is in `06-hosting-and-deploy.md`.
+Every number here comes from a run on this Mac; section 8 gives the numbers of the first run.
+
+## 1. The short version
+
+A picture of the museum is a **media record** in git and up to four **files** outside git.
+
+```
+harvested originals (read-only drive)
+  tools/media/probe.ts          reads the pixel size of every original        → work file probe.jsonl
+  tools/ingest/objects/run.ts   writes the object records and the media records → data/object/, data/media/
+  tools/ingest/commons-media.ts writes the media records of Commons pictures    → data/media/commons-NN.jsonl
+  tools/media/derive.ts         makes the files of every media record           → $EGYPT_WORK/media/
+  tools/media/pack.ts           puts the files into tar packs, writes the index → $EGYPT_WORK/media-packs/,
+                                                                                  derived/media/ (in git)
+  tools/check/media.ts          the check `licences`
+```
+
+`$EGYPT_WORK` is `/Volumes/egypt-build/out` unless the environment says otherwise. Nothing in this chain uploads
+anything. The packs become assets of the GitHub release `media-packs`, and the workflow `media.yml` sends their
+files to R2 (see `06-hosting-and-deploy.md`).
+
+## 2. The media record
+
+One record for each picture, in `data/media/<source>-<nn>.jsonl`:
+
+```json
+{"id":"media/met-546454","kind":"image","label":"<short title>","desc":"<alternative text>",
+ "rel":[["depicts","object/met-546454",{"s":0}]],
+ "file":{"base":"met/546454","w":[400,960,1920],"ow":4000,"oh":3000,"fmt":"avif"},
+ "lic":"cc0","credit":"The Metropolitan Museum of Art","page":"<address of the object at the museum>",
+ "src":[{"id":"source/met-open-access","loc":"546454","url":"<address of the original picture>","at":"2026-12"}],
+ "prov":{"by":"ingest/objects-met","v":1}}
+```
+
+- `file.base` is the source and the source's own id. It never changes. A file is served at
+  `/media/<base>-<width>.<fmt>`.
+- `file.w` lists only the widths that exist. A picture is never enlarged: the standard widths 400, 960 and 1920
+  that are below the width of the original, then the width of the original when it is at most 1920. An original
+  900 pixels wide gives `[400, 900]` (`widthsFor` in `tools/media/lib/widths.ts`).
+- `file.ow` and `file.oh` are the size of the original in pixels, as it is shown (after the rotation that its EXIF
+  data asks for).
+- `lic` is a licence class of `schema/licences.json`, from `normaliseLicence` in `tools/ingest/lib/licence.ts`.
+  A picture whose licence class does not allow copying gets no media record.
+- `desc` is the alternative text. It is built from the object's own name and title, never from what a person
+  might see in the picture.
+- The first picture of an object is the object's `img`.
+
+Two flags change what happens to a picture. Both come from the tested text classifiers in
+`tools/ingest/lib/flags.ts`.
+
+| Flag | The record | The files |
+|---|---|---|
+| `human-remains` | as above | the widths, and `/media/<base>-veil.avif`: 64 pixels wide, blurred (sigma 5). The page shows the veil behind a notice until the visitor chooses to look |
+| `prophet-depiction` | the record is kept with the flag, **without `file`**; the base is in `x.base`. The object keeps its record and its text and has no `img` | none. The picture is not derived, not packed and not shown |
+
+The rule for the second flag is islam.museum's: no figurative depiction of a prophet or of a Companion of the
+Prophet Muhammad is ever shown, historical art included. When the classifier is in doubt, it flags.
+
+A media record is not written for: a file that is not a picture (the Smithsonian harvest holds 245-byte refusal
+pages with a picture's name), a picture smaller than 200 pixels on its longer side, a picture with more than
+500 million pixels, a placeholder card of the museum (the Met's "consult primary record" and "images restricted"
+cards), and a picture that the derive tool could not make.
+
+## 3. The benchmark: AVIF or WebP
+
+`node tools/media/benchmark.ts` encodes 40 Met pictures, spread evenly over the harvest, at the three widths, with
+`sharp` 0.35.6, four pictures at a time, one thread each. It measures the bytes, the time to make one file
+(decode, resize and encode), and the structural similarity (SSIM, on luma, in 8 by 8 windows with a step of 4)
+between the resized original and the decoded file. A width that would enlarge the picture is not tested: 39
+pictures count at 400, 36 at 960 and 26 at 1920. No encode failed. Other jobs ran on the Mac at the same time
+(load average 27 to 54), so the times are high; they compare the settings with each other.
+
+Mean bytes, mean milliseconds for one file, and mean SSIM, by width (`q` quality, `e` effort, then the chroma
+sampling):
+
+| Setting | 400: bytes | ms | SSIM | 960: bytes | ms | SSIM | 1920: bytes | ms | SSIM |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| `avif q50 e4 4:4:4` | 6,237 | 315 | 0.9704 | 26,834 | 1,631 | 0.9688 | 89,174 | 5,386 | 0.9681 |
+| `avif q60 e4 4:4:4` | 9,226 | 431 | 0.9816 | 41,823 | 1,952 | 0.9802 | 142,180 | 6,560 | 0.9789 |
+| `avif q60 e4 4:2:0` | 8,793 | 346 | 0.9816 | 40,124 | 1,553 | 0.9801 | 137,193 | 4,828 | 0.9789 |
+| **`avif q60 e2 4:4:4`** | 9,513 | 87 | 0.9802 | 43,778 | 331 | 0.9790 | 148,810 | 977 | 0.9782 |
+| `avif q60 e3 4:2:0` | 8,899 | 118 | 0.9808 | 40,726 | 422 | 0.9794 | 139,218 | 1,287 | 0.9785 |
+| `avif q60 e2 4:2:0` | 9,145 | 80 | 0.9801 | 42,217 | 277 | 0.9790 | 143,766 | 925 | 0.9782 |
+| `avif q70 e4 4:4:4` | 12,825 | 469 | 0.9889 | 59,078 | 2,246 | 0.9871 | 202,797 | 7,397 | 0.9852 |
+| `webp q75 e4` | 9,438 | 58 | 0.9780 | 42,275 | 185 | 0.9754 | 142,687 | 502 | 0.9726 |
+| `webp q82 e4` | 12,641 | 56 | 0.9858 | 58,223 | 184 | 0.9834 | 199,364 | 515 | 0.9805 |
+| `webp q90 e4` | 18,767 | 59 | 0.9926 | 90,005 | 174 | 0.9908 | 316,181 | 557 | 0.9885 |
+
+For one picture with all its widths:
+
+| Setting | Bytes | Seconds | Mean SSIM | Lowest SSIM (400 / 960 / 1920) |
+|---|--:|--:|--:|--:|
+| `avif q50 e4 4:4:4` | 108,270 | 6.08 | 0.9692 | 0.8613 / 0.8697 / 0.9070 |
+| `avif q60 e4 4:4:4` | 169,302 | 7.51 | 0.9804 | 0.9166 / 0.9357 / 0.9313 |
+| `avif q60 e4 4:2:0` | 163,295 | 5.79 | 0.9804 | 0.9157 / 0.9352 / 0.9309 |
+| **`avif q60 e2 4:4:4`** | 178,633 | 1.17 | 0.9792 | 0.9105 / 0.9285 / 0.9287 |
+| `avif q60 e3 4:2:0` | 166,201 | 1.54 | 0.9797 | 0.9123 / 0.9284 / 0.9288 |
+| `avif q60 e2 4:2:0` | 172,768 | 1.08 | 0.9792 | 0.9102 / 0.9285 / 0.9287 |
+| `avif q70 e4 4:4:4` | 240,851 | 8.60 | 0.9875 | 0.9547 / 0.9655 / 0.9533 |
+| `webp q75 e4` | 173,182 | 0.60 | 0.9757 | 0.8995 / 0.9459 / 0.9113 |
+| `webp q82 e4` | 239,304 | 0.61 | 0.9836 | 0.9443 / 0.9589 / 0.9349 |
+| `webp q90 e4` | 373,845 | 0.64 | 0.9910 | 0.9770 / 0.9748 / 0.9667 |
+
+**The choice: AVIF, quality 60, effort 2, chroma 4:4:4** (`tools/media/lib/format.ts`).
+
+- AVIF at quality 60 against WebP at quality 75, which has about the same bytes (178,633 against 173,182 for one
+  picture): AVIF has the higher SSIM at every width (0.9802, 0.9790, 0.9782 against 0.9780, 0.9754, 0.9726), and
+  the difference grows with the width. To reach the SSIM of AVIF at quality 60, WebP needs quality 82 and 34% more
+  bytes (239,304).
+- Effort 4 against effort 2 at the same quality: 5% fewer bytes (169,302 against 178,633) for 6.4 times the time
+  (7.51 s against 1.17 s). With tens of thousands of pictures to make on a shared Mac, effort 2 is the choice.
+  Files that exist are never made again, so a later change of the effort changes new files only.
+- At effort 4, quality 50 is 36% smaller than quality 60 but its lowest SSIM falls to 0.86; quality 70 costs 42%
+  more bytes for 0.007 SSIM.
+- Chroma 4:4:4 against 4:2:0 at effort 2: 3% more bytes. The SSIM here is measured on luma only, so it cannot
+  show what 4:2:0 loses. Painted and inked objects have fine coloured edges (red and black ink on papyrus, glaze
+  lines). 4:4:4 keeps them for 3%.
+- One format, not two: a second format would double the files, the packs and the R2 writes. The benchmark does not
+  measure which browsers read AVIF; `04-architecture.md` names AVIF as the one format.
+
+The result file is `$EGYPT_WORK/media-work/benchmark.json`.
+
+## 4. The derivatives
+
+`node tools/media/derive.ts` reads the media records and makes the missing files of each one:
+
+- the EXIF rotation is applied, the picture is converted to sRGB through its embedded colour profile, and no
+  metadata is written;
+- a transparent picture is put on white, because a plate must stay readable on the dark theme;
+- each width is resized from the original (never from another derivative) and never enlarged;
+- a picture flagged `human-remains` also gets its veil; a picture flagged `prophet-depiction` is skipped, and it
+  has no `file` to make in any case;
+- four pictures are in work at a time, one thread each (the rule of this Mac: at most four workers);
+- a file is written as `<name>.part` and renamed when it is complete, so a stopped run leaves no half file. A
+  file that exists is not made again: the run can be stopped and started at any time;
+- a picture that fails is appended to `$EGYPT_WORK/media-work/derive-failed.jsonl` and the run goes on. The ingest
+  tools write no media record for a picture in that file, so run the ingest again after a run with failures.
+  To try the failed pictures again, delete the file.
+
+`node tools/media/derive.ts --all met cleveland` makes the files of every usable original of the named sources
+before the records exist. It is a head start for a long run; the packs still take only what the records publish.
+
+## 5. The packs and the index
+
+The files are not in git and this Mac holds no R2 credentials. They travel as packs.
+
+`node tools/media/pack.ts` computes, from the media records, the list of the files that must be published (the
+list never comes from the folder), reads the SHA-256 of each file, plans the packs and writes them.
+
+A pack is a plain tar file of at most 1.9 GB, `pack-0001.tar`, `pack-0002.tar`, …, in
+`$EGYPT_WORK/media-packs/`. The member that holds a file has the file's key as its path (`met/546454-960.avif`).
+The tar is written by the tool itself (`tools/media/lib/tar-write.ts`) so that the same files always give the same
+bytes: plain `ustar` headers, mode 0644, no owner, no time, the files in the order of their keys.
+
+The rules of the plan (`planPacks` in `tools/media/lib/pack-plan.ts`, with tests):
+
+1. A file that is in the index, with the same hash, stays in its pack.
+2. New files go into new packs, in the order of their keys. An old pack is never filled up. So when pictures are
+   only added, every old pack stays the same, byte for byte, and only the new packs are uploaded to the release.
+3. A file that left (its picture lost its record, or was flagged) or changed leaves its pack, and that pack is
+   written again without it. A changed file counts as a new file. So every pack holds exactly the files that the
+   index gives to it, and a picture that must not be shown does not stay in a release asset.
+4. A pack number is never used again.
+
+The index is in git, under `derived/media/`:
+
+- `packs.json`: `{"v":1,"packs":[{"name":"pack-0001.tar","sha256":"…","bytes":…,"files":…}]}`
+- `files-<nn>.jsonl`: one line for each file, `{"k":"met/546454-960.avif","h":"<SHA-256>","n":<bytes>,"p":"pack-0001.tar"}`,
+  sorted by `k`, cut into files of at most 5 MiB.
+
+`tools/deploy/publish-media.mjs` reads this index. `tests/media-pack-reader.test.js` writes a pack with the
+writer and reads it with the publisher's reader, and reads the index in git with the publisher's loader.
+
+Options of the pack tool: `--dry` prints the plan and changes nothing; `--verify` reads every old pack on the
+disk again and compares its SHA-256 with the index; `--prune` removes the files below `$EGYPT_WORK/media/` that no
+media record publishes (do not use it while the derive tool runs).
+
+## 6. The check `licences`
+
+`tools/check/media.ts` exports the check (run it alone with `node tools/check/media.ts`). It fails when:
+
+- a media record has a licence class that does not allow copying, no credit, no `page` address or no source;
+- an `img` points to a record that is not a media record, or to a hidden picture; or an object flagged
+  `prophet-depiction` has an `img`;
+- a media record flagged `prophet-depiction` has a `file`, or any file of its base is in the pack index;
+- a file of a media record that is not hidden is missing from the pack index;
+- the index has a file that no media record publishes, a key twice, keys out of order, a pack that
+  `packs.json` does not list, a wrong count of files for a pack, a pack above the limit, or a bad hash.
+
+So the order of work is fixed: a media record is committed together with the index that holds its files.
+
+## 7. How to add pictures
+
+```
+node tools/media/probe.ts                  # the sizes of new originals
+node tools/ingest/objects/run.ts           # or one source: node tools/ingest/objects/met.ts
+node tools/ingest/commons-media.ts         # the Commons sets named in its SETS list
+node tools/media/derive.ts                 # make the missing files; read the count of failures
+node tools/media/pack.ts --dry             # read the plan
+node tools/media/pack.ts                   # new packs and the index
+node tools/check/media.ts && npm run check
+```
+
+Then commit `data/` and `derived/media/` together, and upload the new packs to the release (section 9).
+
+## 8. The numbers of the first run (23 December 2026)
+
+The museum pictures, made with `derive.ts --all` in 6,021 seconds (16,208 originals, 45,360 files, no failure);
+the 3,105 files that no media record publishes were then removed with `pack.ts --prune`.
+
+| Source | Media records | Pictures with files | Files | Bytes |
+|---|--:|--:|--:|--:|
+| The Met (`met/`) | 13,588 | 13,588 | 38,327 | 2,543,688,938 |
+| Cleveland (`cleveland/`) | 892 | 892 | 2,005 | 50,818,076 |
+| The Walters (`walters/`) | 19 | 19 | 47 | 1,555,239 |
+| Wellcome (`wellcome/`) | 693 | 632 | 1,895 | 452,638,121 |
+| **All** | **15,192** | **15,131** | **42,274** | **3,048,700,374** |
+
+The 61 Wellcome records without files are flagged `prophet-depiction`. 19 pictures are flagged `human-remains`
+(17 of the Met, 2 of Wellcome) and have a veil.
+
+| Width | Files | Bytes |
+|---|--:|--:|
+| 400 | 14,435 | 152,397,864 |
+| 960 | 12,695 | 646,833,622 |
+| 1920 | 9,802 | 1,743,699,775 |
+| the width of the original, below 1920 | 5,323 | 505,761,067 |
+| veil | 19 | 8,046 |
+
+| Pack | Files | Bytes | SHA-256 |
+|---|--:|--:|---|
+| `pack-0001.tar` | 29,300 | 1,899,869,696 | `1c426eea640592e62f5a5424f5eae0c35a4f79027cd1a624745465f1c52ab877` |
+| `pack-0002.tar` | 12,974 | 1,181,279,744 | `a2760bfa5b4de56e9f14bd64c82d7e4d1cd85368a5c680a65431d3b08446cc9c` |
+
+Checked after the run: the system `tar` lists the 12,974 members of `pack-0002.tar`; `shasum -a 256` of the pack
+gives the hash of the index; a member taken out with `tar -x` has the hash of its line in the index.
+
+Sources without pictures in this run:
+
+- The Smithsonian: all 1,328 harvested files with a picture's name are 245-byte refusal pages. No media record.
+- The Art Institute of Chicago: records only, as the task says.
+- Penn and the Fitzwilliam: the harvest holds text only.
+
+## 9. The release (not done here)
+
+The pack tool uploads nothing. The packs are on this Mac in `/Volumes/egypt-build/out/media-packs/`. The
+publisher downloads `https://github.com/amado2k5/egypt-museum/releases/download/media-packs/<pack name>`, so the
+packs must be assets of the release with the tag `media-packs`, under their own names:
+
+```
+gh release create media-packs --repo amado2k5/egypt-museum --target main \
+  --title "Media packs" \
+  --notes "Image derivatives of egypt.islam.museum. derived/media/ in the repository lists every file with its SHA-256. Every picture carries an open licence that its media record in data/media/ names."
+gh release upload media-packs --repo amado2k5/egypt-museum \
+  /Volumes/egypt-build/out/media-packs/pack-0001.tar \
+  /Volumes/egypt-build/out/media-packs/pack-0002.tar
+```
+
+After a later run that adds packs, upload only the new ones with `gh release upload`. When the pack tool says
+that an old pack was written again (a picture left it), upload that pack with `--clobber`. A pack must be in the
+release before the commit with its index is deployed, or the workflow `media.yml` cannot find it.
+
+## 10. Not done, and known limits
+
+- The flags come from words. A picture whose record does not name what it shows is not flagged. Every run of an
+  ingest tool writes the flagged records, with the words that gave the flag, to its statistics file in
+  `$EGYPT_WORK/objects/` for a person to review.
+- The benchmark measures luma SSIM on 40 pictures of one museum. It does not measure plates with fine line work
+  or how browsers decode AVIF.
+- The pack tool reads every file once to hash it (about two minutes for 42,274 files) and keeps the hashes in a
+  work file. A file is trusted while its size and time are the same.
