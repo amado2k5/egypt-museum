@@ -8,7 +8,7 @@ import type { Store } from './store.ts';
 const SITE = join(ROOT, 'site');
 // The order of the style files in the one stylesheet.
 const STYLE_ORDER = ['tokens.css', 'fonts.css', 'base.css', 'shell.css', 'locator.css', 'parts.css', 'record.css',
-  'pages.css', 'room.css', 'print.css'];
+  'signs.css', 'pages.css', 'room.css', 'print.css'];
 // Style files that are served on their own, to the pages that need them. The stylesheet of the hieroglyphs is
 // about 24 KB (forty font subsets and the layout classes); a page with no hieroglyphs does not load it.
 const OWN_FILES = ['hiero.css', 'atlas.css'];

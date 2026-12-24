@@ -131,3 +131,49 @@ test('a sign record has one canonical line, the same each time', () => {
   assert.equal(one, two);
   assert.equal(JSON.parse(one).label, 'Aa1');
 });
+
+// ---- The generator: the page of one sign and the list of signs -----------------------------------------------
+import { Notes } from '../site/lib/prose.ts';
+import { usersOf } from '../site/lib/royal.ts';
+import type { R, Store } from '../site/lib/store.ts';
+import { recordExtras, signBeside, signHead, signUsers, USES_CAP } from '../site/templates/signs.ts';
+
+const asR = (cp: number, id: string): R => {
+  const file = parseUnikemet(SAMPLE);
+  const rec = signRecord(cp, file.signs.get(cp)!, id, SOURCE);
+  return { ...rec, cls: 'sign', slug: id.slice(5), url: `/${id}/`, sort: rec.label.toLowerCase(), inb: [] } as unknown as R;
+};
+
+test('the head of a sign page draws the sign large and names its category and its code point', () => {
+  const html = String(signHead(asR(0x1340d, 'sign/aa1')));
+  assert.ok(html.includes('<span class="hiero hiero-xl" lang="egy" role="img" aria-label="The hieroglyph Aa1">'));
+  assert.ok(html.includes(String.fromCodePoint(0x1340d)));
+  assert.ok(html.includes('<a href="/writing/signs/#cat-aa">Category Aa</a>'));
+  assert.ok(html.includes('U+1340D'));
+  assert.ok(!/\sstyle=/.test(html));
+});
+
+test('a sign page lists the rulers whose names use the sign, and the signs beside it', () => {
+  const signs = [asR(0x13000, 'sign/a1'), asR(0x13005, 'sign/a5a'), asR(0x1318e, 'sign/i6')];
+  // The rulers of the sign I6, as the names file gives them; three of them are records of this small store.
+  const ids = usersOf(0x1318e);
+  assert.ok(ids.length >= 1);
+  const rulers = ids.slice(0, 3).map((id, i) => ({ id, cls: 'person', label: id, url: `/${id}/`, sort: id, inb: [], src: [], ty: -i }) as unknown as R);
+  const store = { byId: new Map<string, R>([...signs, ...rulers].map((r) => [r.id, r])), byClass: new Map([['sign', signs]]) } as unknown as Store;
+  const users = signUsers(store, signs[2]);
+  assert.deepEqual(users.map((r) => r.id).sort(), rulers.map((r) => r.id).sort());
+  // In the order of time: the earliest first.
+  assert.deepEqual(users.map((r) => r.ty), users.map((r) => r.ty).slice().sort((a, b) => a! - b!));
+  const extra = recordExtras(store, signs[2], new Notes());
+  assert.equal(extra.head, '');
+  assert.ok(String(extra.top).includes('aria-label="The hieroglyph I6"'));
+  assert.deepEqual(extra.groups.map((g) => [g.key, g.cap, g.list.length]), [['in-names', USES_CAP, rulers.length]]);
+  // A sign that no name uses has no group.
+  assert.deepEqual(recordExtras(store, signs[1], new Notes()).groups, []);
+  // The signs beside it, by code point: the first sign has only a sign after it.
+  const first = String(signBeside(store, signs[0]));
+  assert.ok(first.includes('href="/sign/a5a/" rel="next"') && !first.includes('rel="prev"'));
+  const last = String(signBeside(store, signs[2]));
+  assert.ok(last.includes('href="/sign/a5a/" rel="prev"') && !last.includes('rel="next"'));
+  assert.ok(last.includes(`<span class="hiero" lang="egy" aria-hidden="true">${String.fromCodePoint(0x13005)}</span>`));
+});

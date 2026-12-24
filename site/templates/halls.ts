@@ -186,7 +186,8 @@ ${topPeople.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">Across fi
     h`<section aria-labelledby="h-more"><h2 id="h-more">In this hall</h2>${doors([
       classDoor(store, 'work', 'Texts, books, films, songs and journals.'),
       classDoor(store, 'source', 'Every book, dataset and collection that the museum cites.'),
-      ...(n('sign') ? [classDoor(store, 'sign', 'The hieroglyphic signs, each as text, with its code and its meaning.')] : [])])}</section>
+      ...(n('sign') ? [classDoor(store, 'sign', 'The hieroglyphic signs, each as text, with its code and its meaning.'),
+        ['/writing/royal-names/', t('name.index.title'), t('name.index.door')] as [string, string, string]] : [])])}</section>
 ${langs.length ? h`<section aria-labelledby="h-lang">${countHead(2, 'Languages and scripts', langs.length, 'h-lang')}${cards(store, langs.slice(0, 60))}</section>` : ''}`);
 
   // Life.

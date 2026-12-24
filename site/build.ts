@@ -19,6 +19,7 @@ import { emitMeta } from './lib/meta.ts';
 import { emitSearch } from './lib/search.ts';
 import { emitAtlas } from './lib/atlas.ts';
 import { atlasPage } from './templates/atlas.ts';
+import { signsIndex } from './templates/signs.ts';
 
 const args = process.argv.slice(2);
 const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -27,6 +28,9 @@ const only = arg('--only')?.split(',');
 const limit = arg('--limit') ? Number(arg('--limit')) : Infinity;
 // --sample <n>: every page family, but only the n most important records of each class (links to the others break).
 const sample = arg('--sample') ? Number(arg('--sample')) : Infinity;
+// --with <id>[,<id>]: records that a sample build makes in any case (a king, a sign).
+const also = new Set(arg('--with')?.split(',') ?? []);
+const sampled = (list: R[]) => { const s = list.slice().sort(byImportance); return [...s.slice(0, sample), ...s.slice(sample).filter((r) => also.has(r.id))]; };
 
 const timings: [string, number][] = [];
 let mark = performance.now();
@@ -52,7 +56,7 @@ for (const [cls, list] of store.byClass) {
   if (!store.schema.classes[cls]?.page || cls === 'period' || cls === 'reach') continue;
   if (only && !only.includes(cls)) continue;
   let n = 0;
-  for (const r of sample < Infinity ? list.slice().sort(byImportance).slice(0, sample) : list) {
+  for (const r of sample < Infinity ? sampled(list) : list) {
     if (n++ >= limit) break;
     const { html, groups } = recordPage(store, r);
     out.page(r.url, html);
@@ -72,6 +76,8 @@ if (!only) {
   // The A–Z index of each class.
   for (const [cls, base] of Object.entries(CLASS_INDEX)) {
     if (cls === 'period' || cls === 'reach' || cls === 'story') continue;
+    // The signs have their own list, by category, and the list of the rulers with names in hieroglyphs.
+    if (cls === 'sign') { bump('page:index', signsIndex(store, out)); continue; }
     const list = store.byClass.get(cls) ?? [];
     const c = store.schema.classes[cls];
     const title = c.plural.charAt(0).toUpperCase() + c.plural.slice(1);
