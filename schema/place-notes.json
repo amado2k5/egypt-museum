@@ -1,5 +1,5 @@
 {
-  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join ('wikidata:Q…' or 'geonames:…'; 'pleiades:…' gives the identifier only). 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. 'districts' can move a district to another governorate ('gov') with a note. 'entities' are rules for one Wikidata entity, or for one row of the gazetteer that has no Wikidata entity (its key, for example 'osm:node/…'): 'skip' leaves it out, 'noDesc' does not use its description, 'dropNames' does not use the names listed, 'noPoint' does not use its point, 'kind' and 'desc' replace the values that the rules give, 'label' replaces the label and 'labelSource' is the source that spells it so, 'heir' is the entry whose record a former id leads to when this one has no record any more. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide, or for one case that a rule cannot tell from its neighbours; each rule names its evidence.",
+  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join ('wikidata:Q…' or 'geonames:…'; 'pleiades:…' gives the identifier only). 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. 'districts' can move a district to another governorate ('gov') with a note. 'entities' are rules for one Wikidata entity, or for one row of the gazetteer that has no Wikidata entity (its key, for example 'osm:node/…'): 'skip' leaves it out, 'keep' keeps a place abroad that no entity of another class names, 'noDesc' does not use its description, 'dropNames' does not use the names listed, 'noPoint' does not use its point, 'kind' and 'desc' replace the values that the rules give, 'label' replaces the label and 'labelSource' is the source that spells it so, 'heir' is the entry whose record a former id leads to when this one has no record any more. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide, or for one case that a rule cannot tell from its neighbours; each rule names its evidence.",
   "units": {
     "EG350508": {
       "what": "Tiran Island (Geziret Tiran in the administrative list)",
@@ -186,6 +186,10 @@
     "Q12191100": {
       "what": "Al Qarah, Qena. The English label of Wikidata is a translation of the word (\"continent\"); the title of its article is right.",
       "dropNames": ["Continent (qena)"]
+    },
+    "Q499019": {
+      "what": "Jebel Barkal, the mountain in Sudan with the temples of Napata. Wikidata (the stored copy) types it as a mountain and an archaeological site and makes it a part of \"Gebel Barkal and the Sites of the Napatan Region\" (Q15278408). It is south of the frame of the museum's map, and no stored entity names it as its place.",
+      "keep": "the temples of Napata belong to the chapters of the New Kingdom and of the Twenty-fifth Dynasty"
     }
   }
 }

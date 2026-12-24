@@ -59,7 +59,7 @@ type Pl = { id: string; title: string; desc: string; types: string[]; lat: numbe
 // The hand-written rules (schema/place-notes.json). Each rule names the source that it was read from.
 type PlaceNote = { same?: string; wikidata?: string; kind?: string; desc?: string; note?: string; noteSource?: Src };
 type DistrictNote = { gov?: string; note?: string; noteSource?: Src };
-type EntityNote = { skip?: string; heir?: string; noDesc?: boolean; dropNames?: string[]; kind?: string; desc?: string; noPoint?: boolean; inEgypt?: boolean; label?: string; labelSource?: Src };
+type EntityNote = { skip?: string; keep?: string; heir?: string; noDesc?: boolean; dropNames?: string[]; kind?: string; desc?: string; noPoint?: boolean; inEgypt?: boolean; label?: string; labelSource?: Src };
 const NOTES = readJson(join(ROOT, 'schema', 'place-notes.json')) as { units: Record<string, PlaceNote>; districts?: Record<string, DistrictNote>; entities?: Record<string, EntityNote> };
 const placeNotes = NOTES.units;
 const districtNotes = NOTES.districts ?? {};
@@ -1421,7 +1421,8 @@ const SINAI = new Set(['EG34', 'EG35']);
 // A wide land lies in no one unit (decision D124): a desert, a region, a river or a canal; and a lake, a
 // depression, a plain or a peninsula for which the source gives an area of 100 km² or more (Lake Manzala, the
 // Qattara Depression). A cape ("Ra's …") and a pond are not wide.
-const WIDE_LAND_KINDS = new Set(['river', 'canal', 'region', 'desert']);
+// A sea, a gulf, a strait and a delta are wide in the same way.
+const WIDE_LAND_KINDS = new Set(['river', 'canal', 'region', 'desert', 'sea', 'gulf', 'strait', 'delta']);
 const WIDE_BY_AREA = new Set(['lake', 'depression', 'plain', 'peninsula']);
 const WIDE_AREA_KM2 = 100;
 const what = (g: G): string => `${g.key} ${g.en[0] ?? ''} | ${g.ar[0] ?? ''} | ${g.kinds.join(',')} ${g.gn?.fc ?? ''} ${g.osm?.place ?? ''}`;
@@ -1585,14 +1586,18 @@ for (const g of entries) {
     if (nearest.d <= (wdEgypt ? 400 : 150)) { gov = nearest.u.gov; parentUnit = gov; nearestDistrict = nearest.u.id; trace(g, `own place: outside every district; the governorate of the nearest district centre, ${nearest.u.id}, ${nearest.d.toFixed(0)} km`); }
     else if (wdEgypt && !(g.e && ids(g.e, 'P17').length > 1)) { leave('left out: its source names Egypt, but its point is far from Egypt', what(g)); continue; }
   }
-  const abroad = g.lat !== undefined && !loc && !gov && !(wide && wdEgypt && !beyond && !several);
+  // A wide land abroad (the Levant) for which Wikidata gives no usable point, a pair of whole degrees: it is a record
+  // without a point, on the same condition as every place abroad. (The Red Sea, which has Egypt among its countries,
+  // is a record already by the rule of the wide lands.)
+  const wideAbroad = wide && g.lat === undefined && !gov && Boolean(g.e) && !wdEgypt && !g.note?.inEgypt;
+  const abroad = wideAbroad || (g.lat !== undefined && !loc && !gov && !(wide && wdEgypt && !beyond && !several));
   if (abroad && !(g.e?.en && (g.e.sl.en || g.e.sl.ar))) { leave('left out: outside Egypt, with no article', what(g)); continue; }
   if (abroad) {
     // A place abroad is a record only when Egypt's story needs it: an entity of another class names it as its
     // place, or it is a well-known place inside the frame of the museum's map.
     const linked = Boolean(g.q && referenced.has(g.q));
-    const nearby = g.lat! >= 20.3 && g.lat! <= 33.2 && g.lon! >= 22.65 && g.lon! <= 38.85 && (g.e?.nsl ?? 0) >= 10;
-    if (!linked && !nearby) { leave('left out: outside Egypt, and no entity of another class names it as its place', what(g)); continue; }
+    const nearby = g.lat !== undefined && g.lat >= 20.3 && g.lat <= 33.2 && g.lon! >= 22.65 && g.lon! <= 38.85 && (g.e?.nsl ?? 0) >= 10;
+    if (!linked && !nearby && !g.note?.keep) { leave('left out: outside Egypt, and no entity of another class names it as its place', what(g)); continue; }
   }
   // A nome with no point stays: it is a land of ancient Egypt, and the record says which.
   if (!abroad && !gov && !g.note?.inEgypt && kind !== 'nome' && !(wide && (loc || wdEgypt))) { leave('left out: no point and no unit that the administrative list has', what(g)); continue; }
@@ -1808,10 +1813,13 @@ function pleiadesNames(p: Pl, names: Names, s: number): void {
  */
 function attested(p: Pl): string | undefined {
   if (p.min === null || p.max === null) return undefined;
+  // A place that Pleiades puts in modern times only ("1918 to 2000", "New Kalabsha" from 1700): the years are those
+  // of the period "modern" or of a map, and say nothing of the age of the place.
+  if (p.min >= 1500) return undefined;
   const from = p.min <= -10000 ? 'prehistoric times' : yearText(p.min);
   return p.max >= 1900 ? `from ${from} to modern times` : `${from} to ${yearText(p.max)}`;
 }
-const WIDE_LAND = new Set(['governorate', 'district', 'nome', 'river', 'canal', 'region', 'desert', 'lake', 'wadi', 'valley', 'depression', 'oasis', 'peninsula', 'plain', 'protected-area', 'bay']);
+const WIDE_LAND = new Set(['governorate', 'district', 'nome', 'river', 'canal', 'region', 'desert', 'lake', 'wadi', 'valley', 'depression', 'oasis', 'peninsula', 'plain', 'protected-area', 'bay', 'sea', 'gulf', 'strait', 'delta']);
 const OLD_KINDS = new Set(['ancient-city', 'ancient-place', 'former-settlement', 'site', 'scripture-place']);
 /** A name of the place of Pleiades is a name of the record: the same consonants in a Latin spelling. */
 function plLike(p: Pl, d: Draft): boolean {

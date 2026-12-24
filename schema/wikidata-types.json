@@ -403,6 +403,7 @@
     ["Q39367", "dog breed", "A breed of animal, not a subject of history"]
   ],
   "named": [
+    ["Q13141716", "Notre Dame de Sion", "group", "school", "The school in Alexandria (ndsalex.org), which the source types as a school and as a Christian denomination"],
     ["Q175582", "Egyptian pyramids", "topic", "subject", "The entity has no type; it is the subject of the pyramids of Egypt as a whole"],
     ["Q855747", "Egyptian temple", "topic", "subject", "The entity has no type; it is the subject of the temples of Egypt as a whole"],
     ["Q1952604", "Egyptian mummification", "topic", "custom", "The entity has no type"],
@@ -492,7 +493,13 @@
     ["Q21272312", "Latin Church in the Middle East", "An overview of a region wider than Egypt"],
     ["Q770213", "Christianity in the Middle East", "An overview of a region wider than Egypt"],
     ["Q61737253", "prehistory of West Asia", "The prehistory of West Asia, by its label"],
-    ["Q34610803", "Egyptian", "The language family that holds one language; the record of the language (topic/egyptian) is kept, and both have the label \"Egyptian\""]
+    ["Q34610803", "Egyptian", "The language family that holds one language; the record of the language (topic/egyptian) is kept, and both have the label \"Egyptian\""],
+    ["Q81068910", "COVID-19 pandemic", "The pandemic in the whole world; the record of the pandemic in Egypt is kept"],
+    ["Q3973995", "Ayyubid Egypt", "A period of the source with the years of the Ayyubid sultanate (1171-1250); the records of the sultanate and of the chapter are kept"],
+    ["Q3973997", "Mamluk Egypt", "A period of the source that is a part of the Mamluk sultanate, with no year and no description; the record of the sultanate is kept"],
+    ["Q125912967", "History of the Mamluk Sultanate of Egypt", "The same subject as the entity \"History of Egypt's Mamluk Sultanate\", which has a year and is kept"],
+    ["Q54344028", "conquest of Damiate", "The taking of Damietta in 1219, an entity with a year and a place only; the record of the siege of 1218-1219 is kept"],
+    ["Q2993214", "Congregation of the Mother of God", "A congregation of nuns founded in France; the entity says no more of Egypt than its name among three countries"]
   ],
   "same": [
     ["Q4164858", "Bab al-Futuh", "monument/bab-al-futuh", "islam.museum keeps the gate, with the same year of building (1087)"],
@@ -500,6 +507,8 @@
     ["Q2041270", "Bab Zuweila", "monument/bab-zuwayla", "islam.museum keeps the gate; the source gives \"Bab al-Zuwayla\" as another name"],
     ["Q1988240", "Cairo Citadel", "monument/citadel-of-cairo", "islam.museum keeps the citadel, with the same year of building (1176); the source gives \"Citadel of Cairo\" as another name"],
     ["Q23976361", "Sabil-kuttab of Qaytbay", "monument/sabil-kuttab-of-qaytbay-cairo", "islam.museum keeps the sabil-kuttab of Qaytbay on Saliba Street. The source has two entities of this name: the other has a wikala in its label (Q12251191) and has its own record"],
-    ["Q492487", "Pompey's Pillar", "monument/pompeys-pillar", "The places tool keeps the column from Pleiades, 30 metres from the point of the source"]
+    ["Q492487", "Pompey's Pillar", "monument/pompeys-pillar", "The places tool keeps the column from Pleiades, 30 metres from the point of the source"],
+    ["Q413993", "Academy of the Arabic Language in Cairo", "group/majma-al-lugha-al-arabiyya-bi-al-qahira", "islam.museum keeps the academy, with the same year (1932)"],
+    ["Q3458323", "Revolt of Cairo", "event/first-cairo-revolt-1213", "islam.museum keeps the revolt, with the same first day (21 October 1798)"]
   ]
 }
