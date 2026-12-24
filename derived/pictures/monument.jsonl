@@ -79,8 +79,7 @@
 {"id":"monument/gamal-eddin-youssef-istadar-mosque","img":["media/commons-63466701","media/commons-4302363","media/commons-63523565","media/commons-63523566","media/commons-38318059","media/commons-4302357","media/commons-63523567","media/commons-63523571","media/commons-63523572","media/commons-63523573","media/commons-63523577","media/commons-63523581"],"by":["category","p18","category","category","category","category","category","category","category","category","category","category"]}
 {"id":"monument/gebel-el-silsila","img":["media/commons-85527391"],"by":["category"]}
 {"id":"monument/gezirah-palace","img":["media/commons-20162792","media/commons-150266429","media/commons-99679235","media/commons-191134494","media/commons-191134788"],"by":["p18","category","category","category","category"]}
-{"id":"monument/giza-necropolis","img":["media/commons-2258048"],"by":["hand"]}
-{"id":"monument/giza-pyramid-complex","img":["media/commons-132559802","media/commons-2258048","media/commons-163329065","media/commons-163544514"],"by":["hand","category","category","category"]}
+{"id":"monument/giza-necropolis","img":["media/commons-2258048","media/commons-132559802","media/commons-163329065","media/commons-163544514"],"by":["hand","hand","category","category"]}
 {"id":"monument/great-hypostyle-hall","img":["media/description-1268041"],"by":["plate"]}
 {"id":"monument/great-pyramid-of-giza","img":["media/commons-138278511"],"by":["p18"]}
 {"id":"monument/hanging-church","img":["media/commons-11510800"],"by":["hand"]}

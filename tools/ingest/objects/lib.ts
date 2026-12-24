@@ -4,6 +4,7 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHAPTERS, chapterForDynasty, chapterForYear, chapterNear, dynastiesInText, periodChapters } from '../lib/chronology.ts';
+import { exampleEdges } from '../lib/example-of.ts';
 import { flagsFor, isHumanRemainsCaption, isProphetDepiction, saysNotHumanMummy } from '../lib/flags.ts';
 import { inventoryKey } from '../lib/holders.ts';
 import { allRecords, tidy, writeShards } from '../lib/jsonl.ts';
@@ -756,6 +757,8 @@ export class ObjectRun {
     // The place in the words of the source, whole: the link above may be wider than these words, or left out.
     if (o.spot) fact('place', spotText(o.spot), 600);
     for (const f of o.moreFacts ?? []) if (tidy(String(f.v))) facts.push({ ...f, s: 0 });
+
+    rel.push(...exampleEdges({ kind, label, names, desc: descFor(told, kindLabel), facts, ...span }, (x) => this.registry.has(x)));
 
     // Pictures. Each has its own flags: the list may flag or clear one picture of an object.
     const img: string[] = [];

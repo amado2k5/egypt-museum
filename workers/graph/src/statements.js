@@ -13,7 +13,8 @@ export const REL_TYPES = Object.freeze([
   'HELD_OFFICE', 'CAPITAL_OF', 'MEMBER_OF', 'CHILD_OF', 'SPOUSE_OF', 'SIBLING_OF', 'RELATIVE_OF', 'BORN_IN', 'DIED_IN',
   'BURIED_IN', 'LIVED_IN', 'WORKED_IN', 'TRAVELLED_TO', 'EDUCATED_AT', 'STUDENT_OF', 'TEACHER_OF', 'INFLUENCED_BY',
   'BUILT', 'DESIGNED_BY', 'COMMISSIONED_BY', 'COMMISSIONED', 'PATRON_OF', 'FOUNDED_BY', 'FOUNDER_OF', 'FOUNDED_IN',
-  'NAMED_AFTER', 'AUTHOR_OF', 'NOTABLE_WORK', 'WRITTEN_BY', 'DIRECTED_BY', 'COMPOSED_BY', 'FEATURES', 'ABOUT', 'DEPICTS', 'HELD_BY',
+  'NAMED_AFTER', 'AUTHOR_OF', 'NOTABLE_WORK', 'WRITTEN_BY', 'DIRECTED_BY', 'COMPOSED_BY', 'FEATURES', 'ABOUT', 'DEPICTS',
+  'EXAMPLE_OF', 'MADE_OF', 'HELD_BY',
   'FOUND_AT', 'MADE_IN', 'EXCAVATED_BY', 'DEDICATED_TO', 'OCCURRED_AT', 'HAD_PARTICIPANT', 'PARTICIPATED_IN',
   'RELATED_TO', 'SAME_AS', 'NEAR', 'NAMESAKE_NEAR', 'PLATE_OF', 'INSCRIBED_WITH',
 ]);
@@ -21,9 +22,10 @@ export const REL_TYPES = Object.freeze([
 /**
  * The types that lead a path astray: the two that give a record its chapter and its reach, and the like names.
  * Thousands of records share one chapter, so a path through a chapter says little; and that two villages have a
- * like name says nothing about their history. A path search tries every other type first.
+ * like name says nothing about their history. The same is true of two amulets that are both of faience. A path search
+ * tries every other type first.
  */
-export const HUB_TYPES = Object.freeze(['IN_PERIOD', 'ON_REACH', 'NAMESAKE_NEAR']);
+export const HUB_TYPES = Object.freeze(['IN_PERIOD', 'ON_REACH', 'NAMESAKE_NEAR', 'EXAMPLE_OF', 'MADE_OF']);
 /**
  * The type that says which museum or library keeps an object. Thousands of objects share one museum, so a path
  * through a museum says only that two objects are kept in one place today. A path search leaves this type out as
