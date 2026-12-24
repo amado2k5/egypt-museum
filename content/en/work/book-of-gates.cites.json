@@ -1,7 +1,8 @@
 {"v":1,"cites":[
-{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.285","hash":"7f5a7bc7fa9b0e64","status":"verified","terms":["Osiris"],"hint":["Great Judgment"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n284"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.284","hash":"e3ee62645a7690c0","status":"verified","hint":["strongly fortified Gate","thrown open"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n283"},
 {"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.285","hash":"a4f703f26df437cd","status":"verified","terms":["Seti","John","Soane","Museum"],"missing":["London"],"hint":["alabaster sarcophagus of Seti","Soane"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n284"},
-{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.285","hash":"fc7f736e6331ca1f","status":"verified","hint":["who are the beings represented"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n284"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.285","hash":"a9014cadf97fb911","status":"verified","hint":["Great Judgment","wicked were destroyed"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n284"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.285","hash":"b50828c1fb790905","status":"verified","hint":["who are the beings represented"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n284"},
 {"s":"source/murray-ancient-egyptian-legends","loc":"","hash":"b1f21b3a3f529854","status":"verified","missing":["Amduat"],"hint":["is rarer than the Book of Am Duat"],"leaf":"https://www.gutenberg.org/ebooks/74354"},
 {"s":"source/murray-ancient-egyptian-legends","loc":"","hash":"dddf8f115f0ecff7","status":"verified","hint":["the gates are more important than the countries"],"leaf":"https://www.gutenberg.org/ebooks/74354"}
 ]}

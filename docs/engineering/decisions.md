@@ -2074,3 +2074,8 @@ chapter from the office) now holds for "part of" too. Cost: these eight records 
 the museum holds hundreds of statuettes of Osiris. The picture linker knew only the classes that a Commons category describes. Now a god,
 a subject and a group can have a picture by hand, and 90 have one, chosen from contact sheets by the AI builder. Set aside: a rule that
 takes the best object by itself (it chose a worn grain figure for Osiris). Cost: a new subject has no picture until someone chooses it.
+
+**D335 · Four kinds of hard fact are looked for in every text.** Three reviews found the same fault: a page that we cite tells of killing,
+slavery, plunder or persecution, and our text does not. `tools/cite/hard-facts.py` lists such places for all four kinds, and the list is read
+before each launch. It is a list for a reader and not a check that stops a build, because nine lines in ten are another sense of a word. Cost:
+about 270 lines to read each time, and the reader must know the museum's texts.

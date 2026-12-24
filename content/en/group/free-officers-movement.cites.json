@@ -1,7 +1,8 @@
 {"v":1,"cites":[
 {"s":"source/egypt-a-country-study-1991","loc":"p.97","hash":"0a30a77c585c98b7","status":"verified","terms":["1949","Nasser","1950"],"hint":["elected chairman"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.97","hash":"87300d621e9a8571","status":"verified","terms":["Nasser"],"missing":["Gamal","Abdel"],"hint":["clandestine group"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
-{"s":"source/egypt-a-country-study-1991","loc":"p.98","hash":"49c02f32aecac8d9","status":"verified","terms":["22","1952","26"],"hint":["abdicate"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.98","hash":"89ec787f1d3e03a3","status":"verified","terms":["26"],"hint":["infant son"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.98","hash":"98647e6ca87aa178","status":"verified","terms":["Mohamed","Naguib"],"missing":["General"],"hint":["Naguib"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.15","hash":"e834733fa034acc9","status":"verified","terms":["Hardly"],"hint":["two lives lost"],"offset":0},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.15","hash":"fed6494d1e14ce19","status":"verified","hint":["ideology"],"offset":0}
 ]}

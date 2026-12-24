@@ -33,3 +33,12 @@ name dead, and do we? Does it give two versions, and do we?
 all texts in two seconds. Its first list had 96 names. Most were harmless; nine were not, and were repaired the same day: Selim's
 killing of the Mamluks, the Persian sack of Alexandria, torture under an Umayyad governor, a bishop tortured at Qasr Ibrim, the prisoners put to death at Mecca in 1183, the
 dead of Port Said in 1956, of the summer of 1919, of June 1882 and of 14 August 2013. Run it after each large set of texts.
+
+**A third time, the same evening.** A fresh reader found the fault in 11 of 40 accounts. The tool had looked only for killing and torture. It
+now also looks for slavery and forced labour, for plunder, and for persecution (flogging, prison, expulsion, plague, famine). The wide search gave 325
+places in 280 texts. All were read in one sitting; most were another sense of a word ("the slave of God", "executed repairs"). Twenty-eight
+texts were truly silent and were repaired. The worst gap was in a chapter: it said that the first kings had their servants buried around them, and
+not that these people were most likely killed for it, while a page that our account of the First Dynasty cites says so.
+
+So the order is: write, check the citations, run the tool with all four kinds, read every line of its list, open the page where the line is not
+plainly harmless. One sitting for the whole museum is cheaper than a third reviewer.
