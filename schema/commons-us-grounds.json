@@ -1,0 +1,15 @@
+{
+  "about": "Files that Wikimedia Commons holds as public domain by the law of one country only, and why each is free in the United States too. A person read every file page. The rule (Commons: Template:PD-Egypt and the pages on the copyright rules of each country): the United States gave back a copyright on 1 January 1996 only to a work that was still protected at home on that day. In Egypt a photograph was protected for 15 years after it was first published (law 354 of 1954), so a photograph published before 1981 was free there on that day; in Tunisia the term of a photograph was 25 years from the day it was made. A work printed more than 95 years ago is free in the United States in any case. The ground stands on the page of the picture. Without an entry here such a file is not copied.",
+  "by": "Claude Opus 5.6",
+  "written": "2026-12-24",
+  "grounds": [
+    {"id": "media/commons-120680508", "why": "A photograph made in Egypt before his death in 1923; by the law of 1954 its term ended long before 1 January 1996, so the United States did not restore it."},
+    {"id": "media/commons-203418232", "why": "Printed in Egypt in 1955 in a magazine of the radio; a photograph printed in Egypt before 1981 was free there on 1 January 1996, so the United States did not restore it."},
+    {"id": "media/commons-2839310", "why": "First published in Egypt about 1950 (the file page says so); a photograph printed in Egypt before 1981 was free there on 1 January 1996, so the United States did not restore it."},
+    {"id": "media/commons-4390142", "why": "A photograph made in Egypt between 1928 and 1935; by the law of 1954 its term ended long before 1 January 1996, so the United States did not restore it."},
+    {"id": "media/commons-4409818", "why": "A photograph of 1945 from Egypt; a photograph printed in Egypt before 1981 was free there on 1 January 1996, so the United States did not restore it."},
+    {"id": "media/commons-57362121", "why": "Printed in January 1952; a photograph printed in Egypt before 1981 was free there on 1 January 1996, so the United States did not restore it."},
+    {"id": "media/commons-6989024", "why": "A photograph made in Egypt before his death in 1950; a photograph printed in Egypt before 1981 was free there on 1 January 1996, so the United States did not restore it."},
+    {"id": "media/commons-9527739", "why": "Printed in Egypt in 1926 in the book Safwat al-Asr: older than 95 years, and its term in Egypt ended long before 1 January 1996."}
+  ]
+}

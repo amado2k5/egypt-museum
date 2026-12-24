@@ -1,5 +1,6 @@
 // Checks of the records in `data/`: their shape, their ids, their sources and the content-safety rule.
 // Each check reads the shards line by line; none holds more than the ids and the small tables in memory.
+import { forbiddenTies } from '../ingest/lib/living.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { recordLine } from '../ingest/lib/jsonl.ts';
@@ -156,6 +157,7 @@ export const schemaCheck: Check = {
       if (rec.own !== undefined && rec.own !== 'im') bad(`${rec.id}: own may only be "im"`);
       for (const message of flagProblems(rec, cls, flags)) bad(message);
       if (cls === 'person') { const holy = unflaggedProphet(rec); if (holy) bad(holy); }
+      for (const tie of forbiddenTies(rec)) bad(`${rec.id} may be living and has the tie "${tie}" to a movement of schema/living.json`);
       if (listedIds.has(rec.id)) listedPeople.set(rec.id, { label: rec.label, ext: rec.ext, flags: rec.flags });
     });
     for (const message of listedProblems(listed, listedPeople)) problems.push({ file: 'schema/no-depiction.json', message });

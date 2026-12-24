@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/aramco-world-suez-the-reopening-1975","loc":"","hash":"06bde3ed8e66f279","status":"unverifiable-by-index"},
+{"s":"source/aramco-world-suez-the-reopening-1975","loc":"","hash":"a7646958971614e7","status":"unverifiable-by-index"},
+{"s":"source/aramco-world-suez-the-reopening-1975","loc":"","hash":"d567df22dfe29199","status":"unverifiable-by-index"},
+{"s":"source/aramco-world-suez-the-reopening-1975","loc":"","hash":"db1d63a1fe80f91b","status":"unverifiable-by-index"},
+{"s":"source/aramco-world-suez-the-reopening-1975","loc":"","hash":"e602f5fa556a216d","status":"unverifiable-by-index"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.122","hash":"06bde3ed8e66f279","status":"verified","terms":["1975","Sadat"],"hint":["June 5, 1975"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.10","hash":"62a783aaa4755b4b","status":"verified","terms":["Ships","Asia","Europe","Africa"],"hint":["closed for eight years","around Africa"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"}
+]}

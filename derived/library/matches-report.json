@@ -51,10 +51,10 @@
     },
     "monument": {
       "records": 2256,
-      "with_hits": 298,
-      "hits": 1158,
+      "with_hits": 299,
+      "hits": 1166,
       "no_usable_name": 207,
-      "name_not_its_own": 18
+      "name_not_its_own": 17
     },
     "object": {
       "records": 32,
@@ -71,9 +71,9 @@
       "name_not_its_own": 0
     },
     "person": {
-      "records": 3521,
+      "records": 3520,
       "with_hits": 768,
-      "hits": 3531,
+      "hits": 3543,
       "no_usable_name": 36,
       "name_not_its_own": 61
     },

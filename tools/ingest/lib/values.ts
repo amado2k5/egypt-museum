@@ -48,3 +48,9 @@ export function valueReader(values: Values) {
 export function valueProblems(facts: { k: string; v: unknown }[], known: Map<ValueKind, Set<string>>): string[] {
   return facts.filter((f) => isValueKind(f.k) && !known.get(f.k)!.has(String(f.v))).map((f) => `the ${f.k} "${f.v}" is not on the list of values that were read (schema/values.json)`);
 }
+
+/**
+ * True for a record whose website is the medium of a political party or of a political or religious movement. The museum tells about
+ * them in its own words and from books; it sends nobody to what they write about themselves.
+ */
+export const ownMedium = (cls: string, kind: string): boolean => cls === 'group' && (kind === 'political-party' || kind === 'movement');

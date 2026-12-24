@@ -5,5 +5,5 @@
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"0decdfd74e420f2c","status":"verified","terms":["Nile"],"hint":["relays of camels"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
 {"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.373","hash":"62970d8fd556e52d","status":"verified","missing":["People"],"hint":["no doorway","pulleys"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n372"},
 {"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.374","hash":"1062722fcb9d3765","status":"verified","hint":["frescoes","blackened"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n373"},
-{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.375","hash":"c537965faa060905","status":"verified","terms":["Paul"],"missing":["Saint"],"hint":["Two days' journey south"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n374"}
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.375","hash":"c537965faa060905","status":"verified","missing":["Saint","Paul"],"hint":["Two days' journey south"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n374"}
 ]}

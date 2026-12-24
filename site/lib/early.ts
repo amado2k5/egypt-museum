@@ -296,7 +296,8 @@ export function pairChoices(): Map<string, PairChoice> {
 
 /**
  * A plate and a photograph of our time of one monument, or undefined. The plate must be a view, for a plan beside
- * a photograph shows no change; the photograph must be a picture of the record itself that carries its date.
+ * a photograph shows no change; the photograph must be a picture of the record itself that carries its date. The
+ * picture that leads the page is taken last: it stands above already, and a page does not show one picture twice.
  * A rule cannot see whether the two show the same thing: the look at the pairs chooses two pictures or refuses the
  * pair, and a test asks for that look.
  */
@@ -306,7 +307,7 @@ export function thenAndNow(store: Store, r: Pick<R, 'id' | 'img' | 'flags'>, cho
   const g = gallery(store);
   const then = (g.of.get(r.id) ?? []).find((p) => p.set.book && isView(p) && !veiled(p.r) && p.when && (!choice || p.r.id === choice.then));
   if (!then) return undefined;
-  for (const id of r.img ?? []) {
+  for (const id of [...(r.img ?? []).slice(1), ...(r.img ?? []).slice(0, 1)]) {
     if (choice && id !== choice.now) continue;
     const m = store.byId.get(id);
     if (!m || m.cls !== 'media' || !showable(m) || veiled(m) || !['image', 'photograph'].includes(m.kind) || g.byId.has(id)) continue;

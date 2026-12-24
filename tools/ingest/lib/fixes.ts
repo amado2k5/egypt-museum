@@ -47,7 +47,7 @@ export function fixesFile(): FixFile {
   return file ??= JSON.parse(readFileSync(join(ROOT, 'schema', 'record-fixes.json'), 'utf8')) as FixFile;
 }
 
-type Entity = { q: string; en?: string; den?: string; dar?: string; c: Record<string, unknown[]> };
+type Entity = { ar?: string; aar?: string[]; aen?: string[]; q: string; en?: string; den?: string; dar?: string; c: Record<string, unknown[]> };
 
 const plain = (item: unknown): unknown => {
   const v = item && typeof item === 'object' && !Array.isArray(item) && 'v' in item ? (item as { v: unknown }).v : item;
@@ -88,6 +88,14 @@ export function leftOutReader(rows: string[][] = fixesFile().leftOut) {
         if (prop === 'desc') {
           if (e.den !== value) continue;
           delete e.den;
+        } else if (prop === 'name') {
+          // A name of somebody else among the names of the entity.
+          const all = () => [e.ar, ...(e.aar ?? []), ...(e.aen ?? [])].filter((x) => x !== undefined).length;
+          const before = all();
+          if (e.ar === value) delete e.ar;
+          if (e.aar) e.aar = e.aar.filter((x) => x !== value);
+          if (e.aen) e.aen = e.aen.filter((x) => x !== value);
+          if (all() === before) continue;
         } else {
           const all = e.c[prop] ?? [];
           const rest = all.filter((x) => plain(x) !== value);

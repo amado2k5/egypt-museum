@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { aiMade, authorOf, authorUnknown, captionOf, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle, lookedProblems, originOf, plain } from '../tools/ingest/lib/commons-media.ts';
+import { aiMade, authorOf, authorUnknown, captionOf, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle, localPd, lookedProblems, originOf, plain, usGroundProblems } from '../tools/ingest/lib/commons-media.ts';
+import { ROOT } from '../tools/ingest/lib/paths.ts';
 
 const picture = { base: 'commons/123', w: [400, 960], ow: 1500, oh: 1000, fmt: 'avif' };
 const side = {
@@ -262,7 +265,7 @@ test('a file that is public domain on the ground of Egyptian law alone is not co
 
 test('a file that is public domain by the law of one other country alone is not copied either', () => {
   const why = (categories: string) => commonsLicence({ license: 'Public domain', categories });
-  for (const c of ['PD Israel|Jaffa', 'PD-Syria', 'PD France|Postcards of Alexandria', 'PD China|PD Egypt', 'PD-New Zealand', 'PD China 1996', 'PD-Ottoman']) {
+  for (const c of ['PD Israel|Jaffa', 'PD-Syria', 'PD France|Postcards of Alexandria', 'PD China|PD Egypt', 'PD-New Zealand', 'PD China 1996', 'PD-Ottoman', 'PD-Tunisia']) {
     assert.deepEqual({ cls: why(c).cls, copy: why(c).copy }, { cls: 'read-only', copy: false }, c);
     assert.match(why(c).why!, /law of one country only/);
   }
@@ -274,6 +277,30 @@ test('a file that is public domain by the law of one other country alone is not 
   assert.equal(why('PD Egypt|Author died more than 100 years ago public domain images|CC-PD-Mark').cls, 'pd');
   assert.equal(why('PD-Ottoman|Author died more than 70 years ago public domain images').cls, 'pd');
   assert.equal(why('PD Egypt|Author died more than 50 years ago public domain images').cls, 'egypt-pd');
+});
+
+// Commons keeps many photographs from Egypt on the ground of Egyptian law alone. Such a file is copied only when a person
+// read the file page and wrote down why it is free in the United States too.
+test('a word on the United States lets in a file that is public domain by the law of one country', () => {
+  const egypt = { ...side, categories: 'PD Egypt|1955 in Egypt' };
+  const why = 'Printed in Egypt in 1955; free there before 1 January 1996, so the United States did not restore it.';
+  assert.equal(commonsLicence(egypt).copy, false);
+  assert.deepEqual([commonsLicence(egypt, why).copy, commonsLicence(egypt, why).cls], [true, 'pd']);
+  assert.deepEqual([localPd(egypt), localPd(side), localPd({ ...side, license: 'CC BY-SA 4.0', categories: '' })], [true, false, false]);
+  // "PD-self" is the word of the person who sent the file, who is not always the photographer: a ground may stand beside it.
+  assert.equal(localPd({ ...side, categories: 'PD Egypt|PD-self' }), true);
+  const made = commonsMediaRecord(egypt, picture, undefined, (f) => f, why) as { rec: { facts: { k: string; v: string }[] } };
+  assert.equal(made.rec.facts.find((f) => f.k === 'public domain in the United States')?.v, why, 'the page shows the ground');
+  // The word opens no other door: a licence that forbids copies and a picture of an AI tool stay out.
+  assert.equal(commonsLicence({ ...side, license: 'CC BY-NC 4.0' }, why).copy, false);
+  assert.ok('why' in commonsMediaRecord({ ...egypt, categories: 'PD Egypt|AI-generated images' }, picture, undefined, (f) => f, why));
+});
+
+test('each ground for the United States names one file and gives a reason that can be read', () => {
+  assert.deepEqual(usGroundProblems(JSON.parse(readFileSync(join(ROOT, 'schema', 'commons-us-grounds.json'), 'utf8'))), []);
+  const why = 'Printed in Egypt in 1955; free there before 1 January 1996.';
+  assert.equal(usGroundProblems({ grounds: [{ id: 'media/commons-1', why }, { id: 'media/commons-1', why }, { id: 'met-1', why }, { id: 'media/commons-2', why: 'old' }] }).length, 3);
+  assert.equal(usGroundProblems({}).length, 1);
 });
 
 test('a Creative Commons licence without the number of its version is not copied (D73)', () => {

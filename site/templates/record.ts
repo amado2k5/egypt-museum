@@ -20,6 +20,7 @@ import { citedName, fullName } from '../lib/titles.ts';
 import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, keptBy, picturesOf, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
 import { earlySection, thenNowSection } from './early.ts';
+import { thenAndNow } from '../lib/early.ts';
 import { filmSection } from './av.ts';
 import { librarySection } from './library.ts';
 import { modelSection } from './model.ts';
@@ -369,7 +370,9 @@ export function recordPage(store: Store, r: R): RecordPage {
   // The pictures: the lead picture under the head, the others in the gallery. A person who is never shown has none.
   const pictures = picturesOf(r);
   const lead = pictures[0] ? figure(store, pictures[0], true, r) : '';
-  const more = pictures.slice(1, GALLERY_CAP + 1).map((m) => figure(store, m, false, r));
+  // The photograph of "Then and now" stands beside its plate, so the gallery does not show it a second time.
+  const now = r.cls === 'monument' || r.cls === 'place' ? thenAndNow(store, r)?.now.id : undefined;
+  const more = pictures.slice(1).filter((m) => m !== now).slice(0, GALLERY_CAP).map((m) => figure(store, m, false, r));
   const desc = r.desc ? stripCites(r.desc) : '';
   // The line under the title is left out when the account opens with the same words.
   const repeated = desc !== '' && body !== '' && opensWith(String(body), desc);

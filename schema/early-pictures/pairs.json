@@ -2,6 +2,7 @@
  "about": "The pairs of \"Then and now\" (docs/engineering/17-plates.md, section 5). The rule in site/lib/early.ts finds a plate that is a view and a dated photograph of our time for a record; a rule cannot see whether the two show the same thing. A model (Claude) looked at every pair on contact sheets. `pairs` names the plate and the photograph that a page shows. `none` names the records whose pictures make no fair pair, with the reason. A test asks for an entry for every record for which the rule finds a pair.",
  "looked": "2026-12-24",
  "pairs": [
+  {"id": "monument/bab-al-futuh", "then": "media/description-1268758", "now": "media/commons-57755578", "why": "the gate with its two round towers, from outside"},
   {"id": "monument/colossi-of-memnon", "then": "media/description-1267950", "now": "media/commons-41258037", "why": "the two colossi from the front"},
   {"id": "monument/giza-pyramid-complex", "then": "media/description-1268175", "now": "media/commons-2258048", "why": "the three pyramids from the south"},
   {"id": "monument/great-pyramid-of-giza", "then": "media/description-1268179", "now": "media/commons-138278511", "why": "the Great Pyramid from the side of the desert"},
@@ -19,7 +20,7 @@
   {"id": "place/qasr-qarun", "then": "media/description-1268164", "now": "media/commons-22694058", "why": "the front of the temple"}
  ],
  "none": [
-  {"ids": ["monument/masjid-ibn-tulun", "monument/nilometer-of-rawda", "monument/temple-of-hathor", "place/deir-el-medina", "place/saqqara", "place/mount-sinai", "place/tohna-el-gabal", "place/el-tod", "place/thebes"], "why": "the plate and the photograph show different parts, or different buildings"},
+  {"ids": ["monument/masjid-ibn-tulun", "monument/nilometer-of-rawda", "monument/temple-of-hathor", "place/deir-el-medina", "place/saqqara", "place/mount-sinai", "place/tohna-el-gabal", "place/el-tod", "place/thebes", "monument/babylon-fortress", "monument/citadel-of-cairo", "place/faiyum-governorate", "place/red-sea-governorate"], "why": "the plate and the photograph show different parts, or different buildings"},
   {"ids": ["place/abu-qir", "place/alexandria", "place/armant", "place/asyut", "place/beni-suef", "place/bilbeis", "place/cairo", "place/damietta", "place/faiyum-oasis", "place/giza", "place/luxor", "place/mallawi", "place/qena", "place/roda-island", "place/rosetta"], "why": "the photograph shows another spot of the town or the country than the plate"},
   {"ids": ["place/lake-manzala", "place/suez"], "why": "the photograph was taken from space"},
   {"ids": ["place/boulaq", "place/memphis"], "why": "the picture is an old photograph or an old map; its date is the day of the scan"}

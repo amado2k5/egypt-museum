@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { allRecords, recordLine } from '../tools/ingest/lib/jsonl.ts';
-import { guardLiving, lineOfWork, mayBeLiving, plainLine } from '../tools/ingest/lib/living.ts';
+import { forbiddenTies, guardLiving, lineOfWork, mayBeLiving, plainLine } from '../tools/ingest/lib/living.ts';
 
 const wd = { prov: { by: 'ingest/wikidata' } };
 const guarded = (r: Record<string, unknown>): Record<string, unknown> => { const c = structuredClone({ ...wd, ...r }); guardLiving(c); return c; };
@@ -33,6 +33,19 @@ test('an occupation that nobody has read is not written, nor a tie to a movement
     rel: [['member_of', 'group/muslim-brotherhood', { s: 0 }], ['member_of', 'group/al-ahly-sc', { s: 0 }]] });
   assert.deepEqual((r.facts as { v: string }[]).map((f) => f.v), ['actor', 'chess']);
   assert.deepEqual((r.rel as string[][]).map((x) => x[1]), ['group/al-ahly-sc']);
+});
+
+test('neither the words of a fact nor a party nor the head of a movement carries the tie, and an office of the state stays', () => {
+  const r = { id: 'person/a', start: { y: 1984 }, facts: [{ k: 'member of', v: 'April 6 Youth Movement' }, { k: 'member of', v: 'Writers Union of Egypt' }],
+    rel: [['member_of', 'group/freedom-and-justice-party', { s: 0 }], ['held_office', 'topic/general-guide-of-the-muslim-brotherhood', { s: 0 }],
+      ['held_office', 'topic/minister-of-information', { s: 0, from: 2012 }]] };
+  assert.equal(forbiddenTies({ ...r, prov: { by: 'ingest/wikidata' } } as never).length, 3);
+  const g = guarded(r);
+  assert.deepEqual((g.facts as { v: string }[]).map((f) => f.v), ['Writers Union of Egypt']);
+  assert.deepEqual((g.rel as string[][]).map((x) => x[1]), ['topic/minister-of-information']);
+  assert.deepEqual(forbiddenTies(g as never), []);
+  // History keeps its facts: a person who died has the tie.
+  assert.equal(forbiddenTies({ ...r, end: { y: 2009 }, prov: { by: 'ingest/wikidata' } } as never).length, 0);
 });
 
 test('the parts of the rule', () => {
