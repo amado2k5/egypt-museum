@@ -85,11 +85,10 @@ These sentences join two sources that no author of ours joined.
 
 ## 5. Left out on purpose
 
-- **For want of a source**: Studio Misr, al-Tahtawi, Latifa al-Zayyat, Yusuf Idris, the national anthem, the music congress of 1932, Salama
-  Higazi, the operettas of Sayyid Darwish, the Reda troupe, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae, the
-  Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the South Saqqara
-  Stone, the Nag Hammadi library, the Blue Qur'an, the stele of Ankh-ef-en-Khonsu, the Wilbour plaque, Mary of Egypt, Yuhanna al-Armani,
-  Nabawiyya Musa, Malak Hifni Nasif.
+- **For want of a source**: the operettas of Sayyid Darwish, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae,
+  the Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the Blue Qur'an (only its date ties the record to Egypt), the
+  stele of Ankh-ef-en-Khonsu, Yuhanna al-Armani. Twelve others of this line have an account now. The accounts of Studio Misr
+  and the national anthem wait for their records, with 38 other subjects that had no record.
 - **For the reader's sake or a person's**: the circumstances of the deaths of Asmahan and Soad Hosny, the killing of Princess Fathia, the
   faith of Laila Mourad, the rumour on Maimonides, cannibalism in the famine, scornful words of old books.
 - **By a rule of the museum**: pictures that show a prophet (described and linked), organisations on the block list (told as "an armed
