@@ -1,0 +1,24 @@
+Summary: a citation checker proves that a sentence stands on its page; it does not see what the same page says and the text leaves out, so a reviewer must read whole pages on every sensitive topic.
+
+# True to the page is not the whole page
+
+**What happened (24 December 2026).** In chapters 13 to 26 a reviewer read 182 sentences drawn at random beside their
+pages: 180 agreed. The chapters were still not ready. A sentence said that a town "was taken"; the page went on that
+its people were killed. A sentence spoke of "a test of doctrine"; the page said which doctrine, and who was whipped.
+The story of the patriarch Benjamin said that he had been in hiding and not why. The citation checker had passed all of it.
+
+**Why.** The checker looks for the words of the sentence on the page. It cannot see an omission. The writers had kept
+the chapters short and had cut the hard half of the page first.
+
+**A second fault of the same kind.** The Arabic histories stood in the index, and the chapters rested on English books
+that had read them. Two facts changed when the Arabic page was opened: a judge was whipped because he had forced a test
+on others, not because he had refused it; and a report that an English author had found "in no early writer" stands in a
+book of the ninth century.
+
+**What to do.**
+
+- For war, conquest, revolt, faith and slavery, read the whole cited page and the next one, then ask: who did it, who
+  suffered it, who reports it. If the text does not answer, it is not finished.
+- Use the same words for every side. Compare how the chapter tells of a killing by one party and by the other.
+- Where a book of 1900 says what "the Arab writers" say, open the Arab writer.
+- After a repair, check the sensitive sentences once more beside their pages, by someone who did not write them.
