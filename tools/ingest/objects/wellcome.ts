@@ -43,7 +43,7 @@ const ELSEWHERE = /\bsudan\b|\bsoudan\b|\bkhartoum\b|\bomdurman\b|\babyssinia\b|
 
 /**
  * True when the words of a work name Egypt or an Egyptian place or thing.
- * The rule was tightened and widened after every title of the first run was read (decision D-objsafe-7).
+ * The rule was tightened and widened after every title of the first run was read (decision D137).
  */
 export function aboutEgypt(title: string | undefined, subjects: string[]): boolean {
   const t = title ?? '';
@@ -94,7 +94,7 @@ const GENRE_KIND: [RegExp, string][] = [
 ];
 
 /**
- * The words from which the kind of a work is decided (decision D-objsafe-8).
+ * The words from which the kind of a work is decided (decision D138).
  *
  * The harvest of Wellcome Collection is a harvest of pictures: a work is a print, a photograph, a painting, a
  * drawing or a page of a book, and its title says what the picture shows. So the words of the title decide the

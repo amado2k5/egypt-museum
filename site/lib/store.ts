@@ -6,6 +6,7 @@ import { middle } from './dates.ts';
 import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
 import { loadRiver, riverKm } from '../../tools/ingest/lib/geo.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictures.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
 import type { TextPage } from './texts.ts';
@@ -115,6 +116,23 @@ function loadMosques(): Store['mosques'] {
   return new Map(readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as { id: string; m: [string, number, number, string][] }).map((x) => [x.id, x.m]));
 }
 
+/**
+ * Gives the records the pictures of the link files (`derived/pictures/`, written by tools/ingest/pictures.ts).
+ * The pictures that a record already names stay in front; a link to a record or a picture that does not exist,
+ * or to a class that gets no pictures this way, does nothing (the check `licences` reports it).
+ */
+export function applyPictureLinks(byId: Map<string, Pick<R, 'id' | 'img'> & { cls: string }>, links: Link[]): number {
+  let n = 0;
+  for (const l of links) {
+    const r = byId.get(l.id);
+    if (!r || !LINK_CLASSES.includes(r.cls)) continue;
+    const img = [...(r.img ?? [])];
+    for (const m of l.img) if (byId.get(m)?.cls === 'media' && !img.includes(m)) img.push(m);
+    if (img.length) { r.img = img; n++; }
+  }
+  return n;
+}
+
 export function load(): Store {
   const byId = new Map<string, R>();
   const byClass = new Map<string, R[]>();
@@ -164,6 +182,7 @@ export function load(): Store {
     byClass.set('story', [...(byClass.get('story') ?? []), r].sort(byName));
     stories.set(s.slug, s);
   }
+  applyPictureLinks(byId, readLinks());
   // Inbound edges, in the order of the ids of the records that hold them.
   for (const r of [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     for (const e of r.rel ?? []) byId.get(e[1])?.inb.push([e[0], r.id, e[2]]);

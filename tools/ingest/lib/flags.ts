@@ -62,7 +62,7 @@ const REMAINS: RegExp[] = [
 // of a bowl ("Canopic jar with human head", "Bowl with human feet").
 const EXPLICIT = /\bhuman (?:remains?|bones?|skulls?|skeletons?|hair|teeth|tooth|tissue|skin|mandibles?|jaws?|crani(?:um|a)|mumm(?:y|ies))\b|\bmummified human\b|\((?:probably|possibly) human\)/;
 // A wig, a bundle of hair extensions and a braid are things made of cut hair and worn in life. The hair in them
-// does not make the object the remains of a person (decision D-objsafe-5); a plain "human remains" still does.
+// does not make the object the remains of a person (decision D135); a plain "human remains" still does.
 const HAIR_WORK = /\bwigs?\b|\bhair ?pieces?\b|\bhair extensions?\b|\bextensions? of hair\b|\bbraids?\b|\bplaits?\b|\bfalse (?:hair|beards?)\b|\bhair ?nets?\b/;
 const HAIR_WORDS = /\b(?:human )?hair\b(?: \((?:probably|possibly) human\))?/g;
 const ANIMAL_REMAINS = new RegExp(`\\banimal remains\\b|\\bsacred animal\\b|\\banimal mumm|\\b${ANIMAL}s? bones?\\b`);

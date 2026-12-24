@@ -42,7 +42,7 @@ export function ofEgypt(c: Pick<Cma, 'culture' | 'collection'>): boolean {
 /**
  * True for a thing of the 19th or 20th century that was made to pass for an ancient one, where the museum says
  * so without an "or": "Egypt, Modern forgery", "Modern pastiche", "Style of late Dynasty 18 but essentially
- * modern". It is not an object of the history of Egypt (decision D-objsafe-9). "Roman Empire or modern forgery"
+ * modern". It is not an object of the history of Egypt (decision D139). "Roman Empire or modern forgery"
  * is a doubt of the museum about an object that may be ancient; such a record stays and carries the doubt in its
  * period.
  */

@@ -18,7 +18,7 @@ const remains: [boolean, FlagText][] = [
   [true, { name: 'Skeleton' }],
   [true, { name: 'Hair' }],
   [true, { name: 'Hair, Human Remains' }],
-  // A wig, a bundle of hair extensions and a braid are made things of cut hair, worn in life (D-objsafe-5).
+  // A wig, a bundle of hair extensions and a braid are made things of cut hair, worn in life (D135).
   [false, { name: 'Wig', medium: 'Human hair' }],
   [false, { name: 'Wig, Nauny', title: 'Wig', medium: 'Hair (probably human), beeswax' }],
   [false, { name: 'Bundle of Hair Extensions', title: 'Bundle of Hair Extensions', medium: 'Hair (probably human)' }],

@@ -4,7 +4,7 @@ import { holdings, holdingsLine } from '../lib/holdings.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
-import { cards, countHead, crumbs, kindLabel } from './parts.ts';
+import { cards, countHead, crumbs, kindLabel, picturesOf } from './parts.ts';
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
@@ -98,7 +98,7 @@ export function hallPages(store: Store, out: Out): number {
   const ptolemaic = store.chapters.find((c) => c.id === 'period/ptolemaic');
   if (!ptolemaic || ptolemaic.end === null) throw new Error('The home page needs the chapter period/ptolemaic with an end year.');
   const afterCleo = store.chapters.filter((c) => c.start >= ptolemaic.end!).length;
-  const featured = [...store.byId.values()].filter((r) => r.imp === 1 && r.img?.length && ['monument', 'object', 'person', 'place'].includes(r.cls)).sort(byName).slice(0, 12);
+  const featured = [...store.byId.values()].filter((r) => r.imp === 1 && picturesOf(r).length && ['monument', 'object', 'person', 'place'].includes(r.cls)).sort(byName).slice(0, 12);
   // The walk along the whole river has its own door.
   const walk = [...store.stories.values()].find((s) => s.kind === 'walk');
   const home = h`<div class="home">

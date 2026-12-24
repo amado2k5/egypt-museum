@@ -703,7 +703,7 @@ export class ObjectRun {
           : { file: { base: im.base, w: widthsFor(p.ow), ow: p.ow, oh: p.oh, fmt: FORMAT }, ...(exact ? { x: { licence_url: exact.url } } : {}) }),
         lic: cls, credit, page: o.url,
         // The record of a hidden picture gives the page of the holder and not the address of the picture file:
-        // the museum does not hand out what it does not show (decision D-objsafe-4).
+        // the museum does not hand out what it does not show (decision D134).
         src: [{ id: def.source, loc: o.sid, url: hidden ? o.url : im.url ?? o.url, ...(def.at ? { at: def.at } : {}) }],
         prov, ...(mflags.length ? { flags: mflags } : {}),
       });

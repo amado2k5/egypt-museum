@@ -101,7 +101,7 @@ One JSON object per line. Short keys, because there are well over 100,000 record
 | `prov` | Provenance: which tool or model wrote the record, and its version. Records written or enriched by a model name the model |
 | `own` | `"im"` when islam.museum owns the record; such records are never edited here |
 | `imp` | Importance: 1 cornerstone, 2 major, 3 the rest. Drives search rank, indexes and the Neo4j projection |
-| `flags[]` | `human-remains`, `prophet-depiction`, `contested`, `needs-english-name` and other handling flags |
+| `flags[]` | Handling flags. The list is `schema/flags.json`, with the classes that may carry each flag: `human-remains`, `prophet-depiction`, `no-depiction` (a person who is never shown), `contested`, `needs-english-name`, `rough-position`, `snapped`, `romanised`, `ar-spaced`. The check `schema` refuses any other flag |
 
 **Why JSON Lines in shards, not one YAML file per record as at islam.museum.** One file per record means more than
 100,000 small files: slow checkouts, slow builds, an exFAT working tree that cannot hold them, and slugs that become

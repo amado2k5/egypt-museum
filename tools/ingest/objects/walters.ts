@@ -31,7 +31,7 @@ const slim = (d: any): Walters => {
 /**
  * True for a work that the museum gives to another land: a French ivory, a Russian icon, a Persian painting of
  * the Safavid court. Such a work names Egypt only in its story ("Yusuf and Zulaykha", a saint of Alexandria) and
- * is not an object of Egypt (decision D-objsafe-9).
+ * is not an object of Egypt (decision D139).
  */
 export function ofAnotherLand(w: Pick<Walters, 'Culture' | 'DateText'>): boolean {
   return /\b(?:Persian|Iranian|French|Russian|Chinese|Japanese|Korean|Indian|Mughal|Flemish|Sicilian|Georgian|Armenian)\b/i.test(w.Culture ?? '') ||

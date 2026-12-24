@@ -50,12 +50,48 @@ function dateProblem(d: unknown, name: string): string | null {
   return null;
 }
 
+/**
+ * The problems of the flags of one record: a flag that `schema/flags.json` does not list, or a flag on a class
+ * that may not carry it. Pure, for the test.
+ */
+export function flagProblems(rec: Pick<Rec, 'id' | 'flags'>, cls: string, flags: Record<string, { classes: string[] }>): string[] {
+  const out: string[] = [];
+  for (const f of rec.flags ?? []) {
+    if (!flags[f]) out.push(`${rec.id}: the flag "${f}" is not in schema/flags.json`);
+    else if (!flags[f].classes.includes(cls)) out.push(`${rec.id}: the flag "${f}" is not a flag of the class ${cls}`);
+  }
+  return out;
+}
+
+/** A hand-listed person of `schema/no-depiction.json`, and what the records say of it. */
+export type Listed = { id: string; wikidata?: string; label: string };
+
+/**
+ * The problems of the hand list of people who are never shown: an entry whose record does not exist, has another
+ * label or another Wikidata id (a wrong identifier looks like a right one), or does not carry the flag. Pure.
+ */
+export function listedProblems(listed: Listed[], people: Map<string, Pick<Rec, 'label' | 'ext' | 'flags'>>): string[] {
+  const out: string[] = [];
+  for (const l of listed) {
+    const rec = people.get(l.id);
+    if (!rec) { out.push(`${l.id} is in the hand list and is not a person record`); continue; }
+    if (rec.label !== l.label) out.push(`${l.id}: the hand list says "${l.label}", the record is "${rec.label}"`);
+    if (l.wikidata !== undefined && rec.ext?.wikidata !== l.wikidata) out.push(`${l.id}: the hand list says ${l.wikidata}, the record has ${rec.ext?.wikidata ?? 'no Wikidata id'}`);
+    if (!rec.flags?.includes('no-depiction')) out.push(`${l.id} is in the hand list and its record does not carry the flag no-depiction; run the ingest tool of the record again`);
+  }
+  return out;
+}
+
 export const schemaCheck: Check = {
   name: 'schema',
-  about: 'every record has the shape of the schema; kinds, predicates and licences come from the lists; edges resolve',
+  about: 'every record has the shape of the schema; kinds, predicates, licences and flags come from the lists; edges resolve',
   run() {
     const problems: Problem[] = [];
     const kinds = schema('kinds.json').kinds as Record<string, Record<string, string[]>>;
+    const flags = schema('flags.json').flags as Record<string, { classes: string[] }>;
+    const listed = schema('no-depiction.json').records as Listed[];
+    const listedIds = new Set(listed.map((l) => l.id));
+    const listedPeople = new Map<string, Pick<Rec, 'label' | 'ext' | 'flags'>>();
     const predicates = schema('predicates.json').predicates as Record<string, unknown>;
     const licences = schema('licences.json').classes as Record<string, { copy: boolean }>;
     const ids = new Set<string>();
@@ -103,7 +139,10 @@ export const schemaCheck: Check = {
         if (!rec.page || !/^https?:\/\//.test(rec.page)) bad(`${rec.id}: a media record needs the address of its original`);
       }
       if (rec.own !== undefined && rec.own !== 'im') bad(`${rec.id}: own may only be "im"`);
+      for (const message of flagProblems(rec, cls, flags)) bad(message);
+      if (listedIds.has(rec.id)) listedPeople.set(rec.id, { label: rec.label, ext: rec.ext, flags: rec.flags });
     });
+    for (const message of listedProblems(listed, listedPeople)) problems.push({ file: 'schema/no-depiction.json', message });
     return problems;
   },
 };
