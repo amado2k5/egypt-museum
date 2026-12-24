@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.133","hash":"7a947b1d814a8651","status":"verified","hint":["redeemed at great cost by the priests"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n132"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.251","hash":"1cc25410971fffdc","status":"verified","hint":["emptied the city moat"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n250"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.251","hash":"4dede96a6444ee3b","status":"verified","terms":["Artaxerxes","Greek"],"missing":["Persia"],"hint":["Greek mercenaries in the front"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n250"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.251","hash":"58dacde1420484f0","status":"verified","terms":["Nectanebo","Nile","Greeks","Libyans"],"missing":["100,000"],"hint":["fortified all the mouths","twenty thousand Greek"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n250"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.251","hash":"647904bc893f819f","status":"verified","terms":["Nectanebo","Memphis"],"hint":["trifling loss","cover Memphis"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n250"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.251","hash":"69f87085a7ab90da","status":"verified","hint":["349"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n250"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.252","hash":"1cc25410971fffdc","status":"verified","hint":["wooden beams","flight of Nectanebo"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n251"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.252","hash":"7a947b1d814a8651","status":"verified","hint":["conduct changed"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n251"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.252","hash":"e46f785a0e5d18f6","status":"verified","terms":["Delta"],"missing":["Artaxerxes","Pelusium"],"hint":["treated kindly","opened their gates"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n251"}
+]}
