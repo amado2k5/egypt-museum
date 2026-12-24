@@ -190,7 +190,7 @@ islam.museum's names where the meaning is the same (`located_in`, `part_of`, `ru
   administrative divisions data (CC BY 4.0). Gazetteer places are attached to districts by a point-in-polygon join
   against the district polygons (geoBoundaries ADM2), which the gazetteer did not have.
 - **River order.** Places in the valley are ordered by their distance along the Nile's centre line, measured from
-  the First Cataract. That gives every valley place an upstream and a downstream neighbour. Places off the river are
+  Egypt's southern border at 22° N (`riverKm` in `tools/ingest/lib/geo.ts`; the Low Dam at Aswan is at km 344.6). That gives every valley place an upstream and a downstream neighbour. Places off the river are
   ordered within their reach from south to north.
 - **Ancient and medieval layers** come from Pleiades (CC BY), al-Thurayya (CC BY) and the AWMC data (ODbL). A modern
   place and an ancient place are linked by `same_as` only where Wikidata or Pleiades records the identity;
@@ -363,9 +363,11 @@ a build that is already heavy.
 - **Locator** on every record with coordinates: an inline SVG of Egypt (outline, the Nile, the reach) with one
   point. No script and no network request beyond one shared outline file.
 - **The atlas**: Leaflet with a raster basemap drawn for this museum in both themes and stored as PMTiles: hill
-  shading from the Copernicus 30 m elevation model, the cultivated land from ESA WorldCover (the Black Land against
-  the Red Land), water from Natural Earth and OpenStreetMap. Zoom levels 4 to 10. Points are drawn from per-reach
-  files so a phone never loads all 20,000 places at once. Street-level detail is a link to OpenStreetMap.
+  shading from the Copernicus 30 m elevation model, the cultivated land and the lakes from ESA WorldCover (the
+  Black Land against the Red Land), rivers, canals and the border from OpenStreetMap. Zoom levels 4 to 10
+  everywhere, and 11 and 12 where the land is cultivated or built. Points are drawn from per-reach files so a
+  phone never loads all 20,000 places at once. Street-level detail is a link to OpenStreetMap. How the basemap
+  is made, its measured size and how to show it: `07-maps.md`.
 - Options set aside: MapLibre with vector tiles (heavier script, needs WebGL, and islam.museum planned it and did
   not ship it); third-party tile servers (a runtime dependency and a privacy leak).
 - Without JavaScript the atlas page is a list of reaches and governorates with their static maps.
