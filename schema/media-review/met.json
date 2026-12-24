@@ -1,0 +1,14 @@
+{
+  "about": "The pictures of the Metropolitan Museum of Art (Egyptian Art). Every record is read by the word rules: title, object name, medium, period and the museum's subject tags. The pictures looked at are named under looked; the rest is covered by the words alone. The words of religion: copt, coptic, christ, saint, St., icon, cross, crucif-, virgin, madonna, mary, bibl-, church, monast-, monk, nun, bishop, apostle, angel, gospel, evangel-, psalm, testament, martyr, holy, pilgrim, menas, jew, jewish, hebrew, judai-, synagog-, torah, rabbi, israel, islam, muslim, qur'an, koran, mosque, manuscript, miniature painting, folio, leaf from, prophet, moses, joseph, abraham, isaac, jacob, david, solomon, daniel, jonah, noah, adam, eve, elijah, john the, jesus, muhammad, mohammed, caliph, fatimid, mamluk, ayyubid, ottoman, abbasid, umayyad, tulunid, byzantin-, orant, orans, nimb-, halo, baptis-, euchar-, liturg-, censer, paten, reliquar-, good shepherd, ark of, eden, paradise, persian, safavid, mughal, turkish, armenian, syriac, ethiopi-, arabic, kufic, calligraph-. The words of remains: mumm-, skull, skelet-, bone, crani-, corpse, cadaver, body, bodies, burial, human remains, hair, embalm-, teeth, tooth, dissect-, execut-, hanging, hanged, dead, death, decapit-, behead-, severed, relic, catacomb, tomb group, in situ, grave, interment, deceased. Kept by hand; read by tools/ingest/lib/media-review.ts and checked by tools/check/media-review.ts.",
+  "looked": [
+    {"set": "met", "pictures": 459, "how": "looked at, on contact sheets of 35 with each picture 224 px wide: the picture of every object whose text has a word of remains, whose kind is mummy, that the museum tags Mummies or Skulls, or that the word rules flagged", "at": "2026-12-24"},
+    {"set": "met", "pictures": 826, "how": "looked at, on contact sheets of 35 with each picture 224 px wide, one of them again at 1200 px: the picture of every other object that ends after 30 BCE, has no date, or has a word of religion in its text", "at": "2026-12-24"},
+    {"set": "met", "pictures": 12303, "how": "not looked at; covered by the word rules alone: objects that end before 30 BCE and have no word of religion and no word of remains in their text", "at": "2026-12-24"}
+  ],
+  "flag": [],
+  "clear": [
+    {"id": "media/met-543952", "flag": "human-remains", "why": "a closed stone canopic jar; the remains that it may hold are not in the picture"},
+    {"id": "media/met-555729", "flag": "human-remains", "why": "a closed wooden canopic jar; the remains that it may hold are not in the picture"}
+  ],
+  "drop": []
+}
