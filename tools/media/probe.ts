@@ -1,7 +1,7 @@
 // Reads the pixel size of every harvested picture into the probe index. Run it before the object ingest tools.
 // A picture that is in the index already is not read again (the harvest writes a file once).
 //
-//   node tools/media/probe.ts [source …]        (sources: met cleveland walters wellcome si commons)
+//   node tools/media/probe.ts [source …]        (sources: met cleveland walters wellcome si commons later)
 import { appendFileSync, mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';

@@ -15,7 +15,11 @@ export type Family = {
 
 /** The family of every key that no other family names. */
 export const MAIN: Family = { name: 'main', prefix: 'pack', tag: '', folders: [] };
-export const FAMILIES: Family[] = [MAIN, { name: 'plates', prefix: 'plates', tag: 'plates', folders: ['description'] }];
+export const FAMILIES: Family[] = [
+  MAIN,
+  { name: 'plates', prefix: 'plates', tag: 'plates', folders: ['description'] },
+  { name: 'later', prefix: 'later', tag: 'later', folders: ['later'] },
+];
 
 export function familyOfKey(key: string): Family {
   const folder = key.slice(0, key.indexOf('/'));

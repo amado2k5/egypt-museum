@@ -132,7 +132,10 @@ test('the index is cut into files below the limit and the order of the lines is 
 test('a family of packs has its own names and numbers', () => {
   assert.equal(familyOfKey('met/5-400.avif').name, 'main');
   assert.equal(familyOfKey('description/1267830-400.avif').name, 'plates');
+  assert.equal(familyOfKey('later/met-447000-400.avif').name, 'later');
   assert.equal(familyOfPack('pack-0003.tar')?.name, 'main');
+  assert.equal(familyOfPack('later-0001.tar')?.name, 'later');
+  assert.equal(familyOfIndexFile('files-later00.jsonl')?.name, 'later');
   assert.equal(familyOfPack('plates-0001.tar')?.name, 'plates');
   assert.equal(familyOfPack('other-0001.tar'), undefined);
   assert.equal(familyOfIndexFile('files-00.jsonl')?.name, 'main');
