@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The great harbours of Phoenicia were Tyre, Sidon, Byblos, Arvad and Simyra, on the coast below Mount Lebanon. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.370 "Tyre, Sidon, Byblos, Arvad and Simyra"} Egypt needed their cedar, and Byblos had an Egyptian temple. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.691 "cedar for the sacred barge"} {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.443 "temple found by Renan at Byblos"}
+
+Rib-Addi, prince of Byblos, wrote more than sixty letters to [Akhenaten](/person/akhenaten/)'s court and begged for soldiers against his enemies. Hardly any help came. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.541 "more than sixty dispatches"} {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.527 "no help comes"} Later the tables turned. Under one of the last Ramesses kings, Egyptian envoys were held in Byblos for seventeen years, until they died. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.690 "seventeen years"} In the [Story of Wenamun](/work/story-of-wenamun/) the prince of the city will not cut a single log for the glory of Amun. He wants silver, gold, linen, papyrus and rope. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.695 "silver and gold|papyrus rolls|cordage"}
+
+Phoenician galleys filled the mouths of the Nile under [Psamtik I](/person/psamtik-i/). {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.761 "galleys filled the Nile"} For [Necho II](/person/necho-ii/) Phoenician sailors went around Africa in three years. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.769 "sail around Africa|three years"} From their alphabet of 22 letters came the Greek and the Aramaic scripts, and through Aramaic the Arabic one. {cite:encyclopaedia-of-islam-2 v.8 p.1081 "22-letter Phoenician|thence for Arabic"} Its forerunners include scratched signs at Egyptian copper mines in Sinai. {cite:encyclopaedia-of-islam-2 v.8 p.1081 "graffiti in Egyptian copper mines"}

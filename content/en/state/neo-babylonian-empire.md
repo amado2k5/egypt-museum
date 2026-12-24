@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+For a few years [Necho II](/person/necho-ii/) of Egypt ruled Syria and Palestine. He put King Jehoahaz of Judah in chains, and the king died in Egypt. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.767 "threw him into chains|died there"} Then Babylon wanted the same lands. In 605 BCE Prince Nebuchadnezzar routed the Egyptian army at [Carchemish](/event/battle-of-carchemish/) on the Euphrates and followed it south. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.767 "605|Carchemish"} {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.768 "completely routed"} News of his father's death called him home, and he made an agreement with Necho. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.768 "death of his father|understanding with Necho"} The Hebrew Bible says that the king of Egypt "came not again any more out of his land". {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.768 "came not again any more"}
+
+Babylon took [Jerusalem](/place/jerusalem/) in 596 BCE and carried its chief families away. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.768 "deported the chief families"} In 568 BCE the army of Nebuchadnezzar stood at the border of the Delta, but nobody knows what happened next. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.778 "568|subsequent operations is unknown"} After this war [Amasis](/person/amasis-ii/) moved his Greek soldiers to Memphis. {cite:budge-history-of-egypt-1902 v.7 p.141 "Greek mercenaries were settled"} The [Late Period](/period/late-period/) chapter has the whole story.

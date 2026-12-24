@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.30","hash":"1cc07233408d59f4","status":"verified","missing":["Lists","Thirty"],"hint":["Only ten years before"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n29"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.30","hash":"70887f7fff58f62b","status":"verified","hint":["without fighting"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n29"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.132","hash":"4bcb99064c6d47d0","status":"verified","terms":["Persian"],"hint":["whose wives and children he had seized"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n131"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.132","hash":"716511bcfab52386","status":"verified","terms":["20,000","Greeks","Libyans","60,000"],"missing":["Nectanebo"],"hint":["20,000 Greeks","20,000 Libyans"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n131"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.132","hash":"7c8e275078256cb0","status":"verified","terms":["5,000"],"hint":["5000 of his men were killed"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n131"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.133","hash":"a8472f4c82209231","status":"verified","missing":["Nectanebo"],"hint":["fled into Ethiopia"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n132"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.133","hash":"d0160ee9dfcc45b8","status":"verified","hint":["threw down the walls","redeemed at great cost by the priests"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n132"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.153","hash":"0a7a8450db9664c3","status":"verified","terms":["Issus","Alexander"],"hint":["governor of Egypt"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n152"},
+{"s":"source/wikidata","loc":"Q978071","hash":"1cc07233408d59f4","status":"unverifiable-by-index"}
+]}

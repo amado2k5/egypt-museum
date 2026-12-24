@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.108","hash":"4fdca5168c9617c3","status":"verified","terms":["Syria","1961","Nasser","Yemen"],"hint":["December 1961, Nasser formally ended it"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.330","hash":"4f6c7254690c832a","status":"verified","terms":["Nasser"],"hint":["particularly costly"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.343","hash":"4f6c7254690c832a","status":"verified","terms":["Nasser"],"hint":["large numbers of Egyptian troops"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.701","hash":"3bfb11d5d58e21ae","status":"verified","terms":["United","Arab","States"],"hint":["8 March","crown prince of the Yemen"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.701","hash":"4fdca5168c9617c3","status":"verified","terms":["Syria","Yemen"],"missing":["1961","Nasser"],"hint":["28 September"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.701","hash":"cca46569ceebe933","status":"verified","hint":["each State was to"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-3 p.127","hash":"336e16a54de0abce","status":"verified","terms":["Yemen","Cairo"],"hint":["did not send any representatives"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-3 p.127","hash":"932bbd96791b4c8e","status":"verified","missing":["Gamal","Abdel","Nasser"],"hint":["absolute ruler"],"offset":0}
+]}
