@@ -263,7 +263,8 @@ periods. Lesson: `a-reviewer-with-no-stake-before-the-merge`.
 
 **What was built.** The search page now finds a record by its name. A visitor can type the name of a village in
 English or in Arabic, with or without spaces, with or without accents, with or without the article, or some words of
-it. The index holds 103,544 names of 41,416 records in about 5,600 small files; the page loads two of them for a
+it. The index holds 103,259 names of 40,622 records in about 5,600 small files
+(counted again after the review of the places, which removed the double pages); the page loads two of them for a
 query, and a third when it looks for a similar spelling. The two script files are 17 KB together.
 
 **How it works.** The build and the page run one file of code, so a name is cut into keys in one way only. "Kafr El
@@ -287,3 +288,35 @@ seconds to start on the loaded Mac and its test timed out; run again it passed.
 
 **Not done in this set.** Full-text search of the prose; museum numbers of objects as keys.
 
+## Set 6 · The atlas (24 December 2026)
+
+**What was built.** The page `/places/atlas/` is the map of every place and monument that has a point: 18,248
+points on the museum's own basemap, in four groups that the visitor can switch (towns and villages; ancient
+places; monuments and sites; natural places). The best-known places show first. Nearer, the towns come; close,
+every village. A point opens a small card with the name, the Arabic name and a link to the record. Each place
+page and each monument page now links to the atlas at its own point.
+
+**How it works.** The points are in 577 small files in three steps of detail, so that no view needs a large
+file: one file for the first view, one for each reach, and 563 for cells of a quarter of a degree. The largest
+file (the Delta) has 186 KB before compression. The map software (Leaflet and PMTiles) is served from the
+museum's own address; no visitor is sent to another company's server.
+
+**For a keyboard and a screen reader.** The points are drawn on a canvas, which cannot take the focus. So a
+list "In view" after the map names the same places as links. Without JavaScript the page shows the governorates
+by reach with their districts.
+
+**What went wrong and how it was fixed.**
+
+- The first point file for the Delta was 860 KB, because the Delta alone has about 9,000 places. The cell files
+  were added for that reason (decision D62).
+- The browser check read a page before its script had filled it. The check now waits for a page that a script
+  fills, and it reports a script that does not finish.
+- The atlas was built before the review of the places. After the review fixes it was put on top of them again;
+  two files had changes from both sides (the position row of a record page, and the decisions log) and were
+  joined by hand. The figures on this page are from the build after that.
+
+**Checks.** All 17 checks pass. 448 tests: 447 pass, 1 is skipped (it needs a local Neo4j). The browser check
+passes on 52 pages at 13 screen sizes, two of them atlas views (the first view, and a close view of the Delta).
+
+**Not done in this set.** Names on the basemap itself; the borders of governorates and districts as lines;
+layers by period (the nomes, the provinces of other times).

@@ -313,7 +313,7 @@ heading, after the records with a name that the visitor typed. Why: a skeleton a
 
 **D62 · The atlas loads its points in three steps of detail.** The best-known points come at the start; a reach
 file comes when the map is near; a cell file of 0.25 degrees comes when the map is close. Why: the Delta alone has
-about 9,000 points, and one file of them was 860 KB. Cost: 566 small cell files. Reverse: write one file for each
+about 9,000 points, and one file of them was 860 KB. Cost: 563 small cell files (24 December 2026). Reverse: write one file for each
 reach again in `site/lib/atlas.ts`.
 
 **D63 · The map software is served from the museum's own address.** Leaflet and PMTiles are copied from their

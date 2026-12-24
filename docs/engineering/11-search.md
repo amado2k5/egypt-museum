@@ -10,8 +10,8 @@ Files: `site/scripts/search-keys.js` (the keys and the lookup; the build and the
 
 ## 1. What the visitor can type
 
-- A name in English, in Arabic, or in any spelling that a record has. On 24 December 2026 the index holds 103,544
-  names of 41,416 records. A spelling that adds no key to a name already kept is not counted twice.
+- A name in English, in Arabic, or in any spelling that a record has. On 24 December 2026 the index holds 103,259
+  names of 40,622 records. A spelling that adds no key to a name already kept is not counted twice.
 - With or without accents and vowel marks: "Al-Qāhirah" and "al qahirah"; "أَبُو سِمْبِل" and "ابو سمبل".
 - With or without spaces: "Kafr El Sheikh" and "Kafrelsheikh"; "كفر أبو سعد" and "كفرأبوسعد". The administrative
   list of Egypt writes many Arabic names without spaces (`08-places.md`, 5b), and people type them both ways.
@@ -52,8 +52,8 @@ Two limits keep every file small:
   common words. The script then looks the query up by another word and by `sq`. A hamlet "Izbat X" is found by
   "izbat x" or by "x"; "izbat" alone shows the best-known.
 
-On 24 December 2026: 3,040 files of names and 2,587 files of skeletons, 31.8 MB together before compression; the
-largest file has 170 KB.
+On 24 December 2026: 3,039 files of names and 2,584 files of skeletons, 31.5 MB together before compression; the
+largest file has 167 KB.
 
 ## 4. The lookup
 
@@ -89,7 +89,7 @@ files, and nothing is stored.
 
 `node tools/check/run.ts search` (in `npm run check:built`) looks up every name of every record with the code of the
 page and reports a record that is not among the first 200 results for its own name. It also reports an index that
-was built from other data than the repository holds. On 24 December 2026 it passes for all 103,544 names in 9
+was built from other data than the repository holds. On 24 December 2026 it passes for all 103,259 names in 13
 seconds.
 
 ## 7. Not built yet
