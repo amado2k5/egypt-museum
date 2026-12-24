@@ -21,7 +21,8 @@ const MINUTES = /^\d+(?:\.\d+)?$/;
 /**
  * The faults of the played file of one media record. A model, a film and a sound have one; a picture has none. A
  * film and a model have a still. A film and a sound have words for the visitor who does not see or hear them: a
- * list of what is seen or heard (`x.seen`, `x.heard`), and captions when there is speech (`x.speech`).
+ * list of what is seen or heard (`x.seen`, `x.heard`), and captions when there is speech (`x.speech`) or when a film
+ * has sound.
  */
 export function playFaults(rec: Rec): string[] {
   const out: string[] = [];
@@ -38,7 +39,8 @@ export function playFaults(rec: Rec): string[] {
   if (rec.kind === 'film' && !(p.w && p.h)) out.push('the size of the film in pixels is missing');
   const words = rec.x?.[rec.kind === 'film' ? 'seen' : 'heard'];
   if (!Array.isArray(words) || !words.length) out.push(`no description of what is ${rec.kind === 'film' ? 'seen' : 'heard'}`);
-  if (rec.x?.speech && !p.captions?.length) out.push('speech without captions');
+  // The captions of a film also name the sounds that are not speech, so every film that has sound needs them.
+  if ((rec.x?.speech || (rec.kind === 'film' && !rec.x?.silent)) && !p.captions?.length) out.push('sound without captions');
   if (typeof rec.x?.ground !== 'string' || !rec.x.ground) out.push('no ground for the right to show it');
   return out;
 }

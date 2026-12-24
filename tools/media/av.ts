@@ -53,7 +53,7 @@ export function encodeArgs(p: Piece, input: string, output: string): string[] {
   const size = "scale='trunc(min(960,iw*sar)/2)*2':'trunc(min(960,iw*sar)*ih/(iw*sar)/2)*2',setsar=1";
   return ['-v', 'error', '-y', ...part, '-i', input, '-map', '0:v:0', ...(p.silent ? ['-an'] : ['-map', '0:a:0?']),
     '-vf', [p.filter, size, 'format=yuv420p'].filter(Boolean).join(','),
-    '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '23', '-maxrate', '1500k', '-bufsize', '3000k', '-g', '120',
+    '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '26', '-maxrate', '1500k', '-bufsize', '3000k', '-g', '120',
     ...(p.silent ? [] : sound), ...about, '-movflags', '+faststart', output];
 }
 
