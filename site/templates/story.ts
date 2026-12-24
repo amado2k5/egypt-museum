@@ -84,7 +84,7 @@ function sawSection(store: Store, story: Story, level: 2 | 3, hrefOf: (n: number
 }
 
 function writtenLine(story: Story): Raw {
-  return h`<p class="written">${t('story.written', story.front.by, date(story.front.written))} <a href="/about/method/">${t('rec.written.how')}</a>.</p>`;
+  return h`<p class="written">${[t('story.written', story.front.by, date(story.front.written)), ...(story.front.revised ?? []).map((r) => t('rec.revised', r.by, date(r.on)))].join(' ')} <a href="/about/method/">${t('rec.written.how')}</a>.</p>`;
 }
 
 function citeLine(store: Store, r: R): Raw {

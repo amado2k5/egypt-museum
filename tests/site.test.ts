@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { esc, h, join, num, raw, markScripts } from '../site/lib/html.ts';
 import { accountSection, leavesOf, locWords, Notes, plain, prose, splitFront, stripCites } from '../site/lib/prose.ts';
 import { t } from '../site/lib/strings.ts';
+import { chapterYears } from '../site/templates/shell.ts';
 import { squeezeCss } from '../site/lib/assets.ts';
 import { pageProblems, withoutLangElements } from '../tools/check/built.ts';
 import { hex, oklch, ratio, readTokens } from '../tools/check/contrast.ts';
@@ -172,4 +173,35 @@ test('a checked book citation links to its scanned page and names the page of th
   assert.equal(locWords('v.3'), 'volume 3');
   assert.equal(locWords('Q129234'), 'Q129234');
   assert.equal(locWords('546454'), '546454');
+});
+
+test('the note of an e-book says that it has no page numbers', () => {
+  const stored = '{"v":1,"cites":[\n{"s":"source/f","loc":"","hash":"x","status":"verified","leaf":"https://www.gutenberg.org/ebooks/1"}\n]}';
+  const notes = new Notes();
+  accountSection('---\nby: M\nwritten: 2026-12-24\n---\nText. {cite:f}\n', 'x.md', notes, stored);
+  assert.equal(notes.list[0].loc, 'an e-book without page numbers');
+  assert.equal(notes.list[0].url, 'https://www.gutenberg.org/ebooks/1');
+});
+
+test('a model that changes a text later is named with its day', () => {
+  const file = '---\nby: Claude Fable 5.2\nwritten: 2026-12-24\nrevised: Claude Opus 5.6, 2026-12-24\n---\n\nText.\n';
+  assert.deepEqual(splitFront(file, 'x.md').front.revised, [{ by: 'Claude Opus 5.6', on: { y: 2026, m: 12, d: 24, p: 'day' } }]);
+  assert.match(accountSection(file, 'x.md', new Notes()).s, /\(Claude Fable 5\.2\) on 24 December 2026.*\(Claude Opus 5\.6\) changed parts of it on 24 December 2026/);
+  assert.throws(() => splitFront('---\nby: A\nwritten: 2026-12-24\nrevised: B\n---\nText.', 'x.md'), /revised/);
+});
+
+test('a note of a Wikidata item leads to the item, and a note takes an address that comes later', () => {
+  const notes = new Notes();
+  prose('A. {cite:wikidata Q146055} B. {cite:book-b}', notes);
+  assert.equal(notes.list[0].url, 'https://www.wikidata.org/wiki/Q146055');
+  assert.equal(notes.add({ id: 'source/book-b', url: 'https://example.org/b' }), 2);
+  assert.equal(notes.list[1].url, 'https://example.org/b');
+});
+
+test('the years of a chapter say where they are approximate', () => {
+  assert.equal(chapterYears({ start: -1548, end: -1086 }), 'c. 1548–c. 1086 BCE');
+  assert.equal(chapterYears({ start: -1086, end: -664 }), 'c. 1086–664 BCE');
+  assert.equal(chapterYears({ start: -30, end: 394 }), '30 BCE–394 CE');
+  assert.equal(chapterYears({ start: -700000, end: -2950 }), 'to c. 2950 BCE');
+  assert.equal(chapterYears({ start: 2011, end: null }), '2011 to the present');
 });

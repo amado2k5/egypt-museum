@@ -4,7 +4,7 @@
 //   node tools/ingest/base.ts
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CHAPTERS, yearText } from './lib/chronology.ts';
+import { CHAPTERS, chapterPrecision, yearText } from './lib/chronology.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { ROOT } from './lib/paths.ts';
 import type { Rec, Src } from './lib/types.ts';
@@ -22,8 +22,8 @@ const periods: Rec[] = CHAPTERS.map((c, i) => {
   if (c.src.wikidata) src.push({ id: 'source/wikidata', loc: c.src.wikidata, url: `https://www.wikidata.org/wiki/${c.src.wikidata}` });
   const rec: Rec = {
     id: c.id, kind: 'chapter', label: c.label, desc: c.long,
-    start: { y: c.start, p: c.start < -3000 ? 'millennium' : c.start < -664 ? 'circa' : 'year' },
-    ...(c.end !== null ? { end: { y: c.end, p: c.end < -664 ? 'circa' : 'year' } } : {}),
+    start: { y: c.start, p: c.start < -3000 ? 'millennium' : chapterPrecision(c.start) },
+    ...(c.end !== null ? { end: { y: c.end, p: chapterPrecision(c.end) } } : {}),
     rel: i > 0 ? [['follows', CHAPTERS[i - 1].id]] : [],
     facts: [
       { k: 'years', v: `${c.start < -100000 ? 'about 700,000 years ago' : yearText(c.start)} to ${c.end === null ? 'the present' : yearText(c.end)}`, s: 0 },

@@ -383,5 +383,21 @@ of the twentieth century.
 **Checks.** All 17 checks pass on the full build (45,896 pages). 455 tests: 454 pass, 1 is skipped (it needs a
 local Neo4j). The browser check passes on 52 pages at 13 screen sizes.
 
+**An independent review, before the merge.** A second agent, which had not written the text, read 193 sentences of
+the twelve chapters beside their cited pages. No sentence said something else than its page, and no citation led to
+a wrong page. The reviewer still found 27 points. One is a wrong year in the data and waits for the repair of the records; the
+others were worked through: words of an old author that
+stood as plain fact now name that author; three objects that a book of 1902 "sees" in a museum are now said to have
+been there when Budge wrote; hard words are explained where they first stand; two chapters that differ by a year on
+one king now say so. After the repairs the twelve chapters hold 13,292 words (985 to 1,200 a chapter) and 900
+citation markers; the checker finds 820 on the cited page, and 80 are of a kind that it cannot check.
+
+The review also found that a page did not show who had changed a text after its first writer. The line under an
+account now names the model that wrote it, the day, and any model that changed it later. Claude Fable 5.2 wrote
+these chapters; Claude Opus 5.6, which took over the work on 24 December, made the repairs.
+
+After the repairs everything was run again: the 17 checks pass on the full build (45,896 pages), 458 of 459 tests pass
+(1 is skipped, because it needs a local Neo4j), and the browser check finds no problem on 52 pages at 13 sizes.
+
 **Not done in this set.** Chapters 13 to 30. The accounts have no pictures of their own yet. A chapter page
 does not yet list the stories that belong to it.
