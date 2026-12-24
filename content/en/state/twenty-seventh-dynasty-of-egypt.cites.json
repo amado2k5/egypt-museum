@@ -7,6 +7,7 @@
 {"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.85","hash":"ba146120b8ab882e","status":"verified","terms":["Memphis"],"hint":["garrison"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n84"},
 {"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.162","hash":"0473847b3f00e23f","status":"verified","terms":["Herodotus"],"missing":["Greek"],"hint":["more wonders"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n161"},
 {"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.162","hash":"cf8d04713c5fd48b","status":"verified","terms":["Jewish"],"missing":["Elephantine"],"hint":["military","temple"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n161"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.163","hash":"a87762e7acb3e294","status":"verified","hint":["sacked by a band of Egyptians"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n162"},
 {"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.163","hash":"cf8d04713c5fd48b","status":"verified","terms":["Elephantine","Jewish"],"hint":["Aramaic"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n162"},
 {"s":"source/wikidata","loc":"Q926624","hash":"eaf96c6264aa5880","status":"unverifiable-by-index"}
 ]}
