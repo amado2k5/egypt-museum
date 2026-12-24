@@ -34,7 +34,7 @@ def stream(url, rel):
 def archive(item, name):
     """(address of the file, metadata, licence as the item states it) of one item of the Internet Archive."""
     d = json.loads(fetch(f"https://archive.org/metadata/{item}", L)[0]); m = d["metadata"]
-    if not any(f["name"] == name for f in d["files"]): raise SystemExit(f"{item} has no file {name}")
+    if not any(f["name"] == name for f in d["files"]): raise ValueError(f"the item has no file {name}")
     lic = plain(m.get("licenseurl")) or plain(m.get("rights")) or "no licence stated on the item"
     return f"https://archive.org/download/{item}/{urllib.parse.quote(name)}", {"metadata": m, "file": name}, lic
 

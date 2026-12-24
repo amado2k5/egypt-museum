@@ -19,7 +19,8 @@ import { allRecords } from '../ingest/lib/jsonl.ts';
 import { ROOT, WORK } from '../ingest/lib/paths.ts';
 import { readIndex, writeIndex, type PackInfo } from './lib/pack-index.ts';
 import { packNumber, planPacks, type FileEntry, type IndexLine } from './lib/pack-plan.ts';
-import { publishedKeys } from './lib/published.ts';
+import { FORMAT } from './lib/format.ts';
+import { baseOfKey, publishedKeys } from './lib/published.ts';
 import { TAR_END, tarHeader, tarPadding } from './lib/tar-write.ts';
 
 const MEDIA_OUT = join(WORK, 'media');
@@ -110,8 +111,11 @@ function writePack(name: string, files: IndexLine[]): PackInfo {
   return { name, sha256: hash.digest('hex'), bytes, files: files.length };
 }
 
-function widthOf(key: string): string {
-  return /-(\d+|veil)\.[a-z0-9]+$/.exec(key)?.[1] ?? '?';
+/** The group of a key in the summary: the width of a picture, or the type of a model, a film or a sound. */
+function groupOf(key: string): string {
+  const w = /-(\d+|veil)\.[a-z0-9]+$/.exec(key)?.[1];
+  if (w) return ['400', '960', '1920', 'veil'].includes(w) ? w : 'full width below 1920';
+  return key.slice(key.lastIndexOf('.') + 1);
 }
 
 function main(): void {
@@ -171,15 +175,14 @@ function main(): void {
 
   const perWidth: Record<string, { files: number; bytes: number }> = {};
   for (const l of plan.lines) {
-    const w = widthOf(l.k);
-    const key = ['400', '960', '1920', 'veil'].includes(w) ? w : 'full width below 1920';
+    const key = groupOf(l.k);
     perWidth[key] ??= { files: 0, bytes: 0 };
     perWidth[key].files++;
     perWidth[key].bytes += l.n;
   }
   const summary = {
     files: plan.lines.length, bytes: plan.lines.reduce((s, l) => s + l.n, 0),
-    pictures: new Set(plan.lines.map((l) => l.k.replace(/-(\d+|veil)\.[a-z0-9]+$/, ''))).size,
+    pictures: new Set(plan.lines.filter((l) => l.k.endsWith(`.${FORMAT}`)).map((l) => baseOfKey(l.k))).size,
     perWidth, packs: packs.map((p) => ({ name: p.name, bytes: p.bytes, files: p.files })), index: written,
   };
   writeFileSync(join(MEDIA_WORK, 'pack-summary.json'), JSON.stringify(summary, null, 1) + '\n');
