@@ -243,7 +243,9 @@ The numbers come from the output of the build and from the built files.
   list pages, 699 rulers and 53 gaps, 123 pages to surprise, 2 records with a date in the future left out". The
   page of the rulers is 185,122 bytes of 200,000. It was 207,774 bytes until the rows with no years stopped
   repeating the ruling house that stands in the heading above them.
-- After the second round (D159 to D162): "rows 827; rows with years 464; rows with no years 363; places of a row with years 486; gap rows 40; rows that find no chapter 27; people 792". The page of the rulers is now 189,690 bytes of 200,000.
+- After the second round (D159 to D162): "rows 827; rows with years 464; rows with no years 363; places of a row with years 486; gap rows 40; rows that find no chapter 27; people 792".
+- On the evening of 24 December, after the names that stood only under "mul" came in: "rows 832; rows with years 465; rows with
+  no years 367; places of a row with years 488; gap rows 40; rows that find no chapter 25; people 797". The page of the rulers is 192,620 bytes of 200,000.
 - "Surprise me" has 123 pages. All are objects: no record of another class has a picture.
 - The check `search` failed with 21,547 problems on the first build of the calendar and on the build of the
   commit before it. On the build after the work on the rulers it passes, with the six other checks of the built
