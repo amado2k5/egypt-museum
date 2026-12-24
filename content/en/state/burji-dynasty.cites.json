@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.125","hash":"0e941132dbf88511","status":"verified","missing":["Ottoman","1517"],"hint":["taken by storm"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n124"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.353","hash":"347786fa8b4b876b","status":"verified","missing":["Burji"],"hint":["elected by his fellow"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n352"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.353","hash":"8be8969e796ddb92","status":"verified","hint":["The son kept the"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n352"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.207","hash":"8ecde678548679e8","status":"verified","terms":["Burji","Caucasus","Citadel"],"hint":["from the tower","Circassians"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n206"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.216","hash":"795f202b9e4d7ef8","status":"verified","terms":["Cairo"],"hint":["stone","zagging patterns"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n215"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.217","hash":"525ef5fd2df042e9","status":"verified","terms":["1401","Khaldun","Damascus","Africa"],"missing":["Timur"],"hint":["Ibn Khaldun","history of North Africa"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n216"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.217","hash":"845bba19fba59f27","status":"verified","terms":["Shaykh","Bab","Zuwayla"],"hint":["prison"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n216"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.217","hash":"9afda7a3020930d6","status":"verified","hint":["twin minarets"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n216"}
+]}

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.2 p.282","hash":"15aeaab477f1226a","status":"verified","missing":["Hasan","Shadhili","Alexandria"],"hint":["وسكن الاسكندرية","ضريراً"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n281"},
+{"s":"source/alam-zirikli","loc":"v.2 p.282","hash":"be030fb536908514","status":"verified","missing":["Taymiyya"],"hint":["رد على حزبه"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n281"},
+{"s":"source/rihla-ibn-battuta","loc":"v.1 p.43","hash":"4c637df52a38dba5","status":"verified","hint":["فأساً وقفة","في حميثرا سوف ترى"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n42"},
+{"s":"source/rihla-ibn-battuta","loc":"v.1 p.43","hash":"5c8a9c14a1ecc673","status":"verified","missing":["Battuta","Shadhili","Mursi"],"hint":["ياقوت الحبشي","تلميذ أبي العباس"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n42"},
+{"s":"source/rihla-ibn-battuta","loc":"v.1 p.43","hash":"8e9e4764b93648c1","status":"verified","hint":["حزب البحر","في كل يوم"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n42"},
+{"s":"source/wikidata","loc":"Q136886","hash":"98bdfb41159d990a","status":"unverifiable-by-index"}
+]}

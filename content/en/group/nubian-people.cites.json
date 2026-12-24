@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.66","hash":"431f280c11c737d1","status":"verified","missing":["Fields","Cairo","Alexandria"],"hint":["doorkeepers"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n65"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.66","hash":"50beaa21a00b9002","status":"verified","terms":["Nubians","Nile","Aswan","Arabic"],"missing":["Sudan"],"hint":["special group"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n65"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.258","hash":"96ed28c98bd31926","status":"verified","hint":["looms","leaves"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n257"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.259","hash":"5e87abc66c425aaf","status":"verified","terms":["Derr"],"hint":["singing","chess"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n258"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.409","hash":"431f280c11c737d1","status":"verified","terms":["Cairo","Alexandria"],"missing":["Fields"],"hint":["cooks","native land"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n408"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"12578f99eaf61552","status":"verified","terms":["1990","160,000","Nubians"],"hint":["160,000 Nubians"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"50beaa21a00b9002","status":"verified","terms":["Nubians","Nile","Aswan","Sudan","Arabic"],"hint":["Nubians"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"a736b8fa7eed0609","status":"verified","terms":["1963","1964","50,000"],"hint":["50,000 Nubians","family ties"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q15140604","hash":"50beaa21a00b9002","status":"unverifiable-by-index"}
+]}

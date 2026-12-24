@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.119","hash":"8b2bf6f1b804512b","status":"verified","terms":["Edfu"],"hint":["granite shrine"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n118"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.122","hash":"ca149f5bd477b28c","status":"verified","terms":["Nile"],"missing":["Nectanebo"],"hint":["seven mouths"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n121"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.123","hash":"44f66375eafd4707","status":"verified","terms":["Persians"],"hint":["inundation","jealous"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n122"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.124","hash":"78eff3b850b5534a","status":"verified","terms":["Syria","Agesilaus","1,000"],"missing":["Teos","Sparta"],"hint":["Agesilaus","1000 men"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n123"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.125","hash":"2f75c072094a10b9","status":"verified","terms":["Agesilaus"],"missing":["Sparta"],"hint":["honey"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n124"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.125","hash":"41633cabb4bde335","status":"verified","terms":["Persia"],"missing":["Teos"],"hint":["fled"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n124"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.126","hash":"2f75c072094a10b9","status":"verified","terms":["Agesilaus","Sparta"],"hint":["Sparta"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n125"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.132","hash":"464ed56f7c5b35cd","status":"verified","terms":["Persians"],"missing":["Nectanebo"],"hint":["Pelusium"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n131"},
+{"s":"source/wikidata","loc":"Q386303","hash":"cf663e8a7037b2a6","status":"unverifiable-by-index"}
+]}

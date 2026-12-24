@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.75","hash":"09cbb1cfc61cc6a6","status":"verified","hint":["totally"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n74"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.76","hash":"165b1b379ccac1fe","status":"verified","hint":["local nobles","little kings"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n75"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.76","hash":"9c9dc74ea8d897ee","status":"verified","terms":["Thebes","Lisht"],"hint":["Theban in origin","Lisht"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n75"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.77","hash":"0d53d4ac2ff3523d","status":"verified","terms":["Dahshur","Cairo"],"hint":["ancient thieves","boxes of jewellery"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n76"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.78","hash":"059160b4d3e5167f","status":"verified","hint":["Everyone carried a scarab seal"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n77"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.78","hash":"e5762eecdd3e95e0","status":"verified","terms":["Happy"],"missing":["Friends"],"hint":["Happy"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n77"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.79","hash":"d5ba5d378f865d35","status":"verified","terms":["Faiyum"],"hint":["dam across part of the lake","reclaimed from the marshes"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n78"},
+{"s":"source/wikidata","loc":"Q228951","hash":"8bda479caed48e5a","status":"unverifiable-by-index"}
+]}
