@@ -294,7 +294,22 @@ only. With a system font the signs of some groups overlap and the signs of a rig
 a moment with no signs is better than a moment with wrong ones (`05-hieroglyphs.md`, section 7.6). This records what
 the hieroglyph set (pull request 16) built.
 
-The numbers D59 to D64 belong to the set of search and the atlas (`11-search.md`, `07-maps.md` section 8).
+## Search (added with Set 6)
+
+**D59 · The names index is the museum's own: small JSON files by the beginning of a key, read by two script files of
+17 KB together.** No search service and no library. Why: the first question of a visitor is a name, in English or in Arabic,
+and a ready-made index (Pagefind) does not know that "كفرأبوسعد" and "كفر أبو سعد" are one name, or that "Mansoura"
+and "Mansurah" are. The build and the page run the same file (`site/scripts/search-keys.js`), so a name is cut into
+keys in one way only, and the check looks every name up with the code of the page. Cost: 5,600 small files. Reverse:
+delete `site/lib/search.ts` and the script; the A–Z lists stay.
+
+**D60 · A word that more than 500 names have keeps only its 500 best-known names in the index.** "Izbat" alone
+cannot list 5,000 hamlets on a phone. Each of them is still found by its whole name or by its other word. The page
+says that there are more.
+
+**D61 · A similar spelling is offered, never mixed in.** Records found by the skeleton of a word are under their own
+heading, after the records with a name that the visitor typed. Why: a skeleton also joins names that are not the same
+("Tantah" and "Tantawi"), and the visitor must see which is which.
 
 **D65 · Three kinds of place are told neutrally by a rule, not by hand.** A settlement in Sinai that Wikidata
 records as Israeli is a former settlement, with one fixed sentence. A place that is known from the Bible is a "place

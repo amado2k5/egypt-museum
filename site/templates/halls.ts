@@ -2,6 +2,7 @@
 import { h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
+import { t } from '../lib/strings.ts';
 import { cards, countHead, crumbs } from './parts.ts';
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
@@ -60,6 +61,23 @@ function governorateList(store: Store): Raw {
       return h`<li class="card"><a href="${g.url}">${g.label}</a>${ar ? h` <bdi lang="ar" dir="rtl">${ar}</bdi>` : ''}<span class="meta">${num(c.districts)} districts · ${num(c.places)} places</span></li>`;
     })}</ul></li>`;
   })}</ol>`;
+}
+
+/** The words of the search script. They are in the page, so the script holds no text of the interface. */
+function searchStrings(): Record<string, string> {
+  const keys = ['title', 'one', 'many', 'none', 'noneHelp', 'short', 'failed', 'filter', 'all', 'more', 'moreLetters', 'similar', 'similarOnly', 'similarHelp', 'year'];
+  return Object.fromEntries(keys.map((k) => [k, t(`search.${k}`)]));
+}
+
+/** The classes that the search page can filter by, in the order of the halls, with their names. */
+function searchClasses(store: Store): Record<string, string> {
+  const order = ['place', 'monument', 'person', 'group', 'state', 'event', 'object', 'holder', 'work', 'source', 'topic', 'deity', 'period', 'reach', 'sign', 'story'];
+  const out: Record<string, string> = {};
+  for (const cls of order) {
+    const c = store.schema.classes[cls];
+    if (c && c.page !== false && store.byClass.get(cls)?.length) out[cls] = c.plural.charAt(0).toUpperCase() + c.plural.slice(1);
+  }
+  return out;
 }
 
 export function hallPages(store: Store, out: Out): number {
@@ -189,10 +207,10 @@ ${deities.length ? h`<section aria-labelledby="h-dei">${countHead(2, 'Deities of
   // Search. The script fills the results; without it the page points to the A–Z indexes.
   hall('/search/', 'search', 'Search', 'Type a name in English or in Arabic: a town, a person, a monument, an object, a museum number.',
     h`<form class="find find-big" action="/search/" role="search"><label for="q2">Search the museum</label><div><input id="q2" name="q" type="search" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div></form>
-<div id="results" aria-live="polite"></div>
+<div id="results" class="results" aria-live="polite" data-strings="${JSON.stringify(searchStrings())}" data-classes="${JSON.stringify(searchClasses(store))}"></div>
 <section class="nojs-search" aria-labelledby="h-az"><h2 id="h-az">Find by name, from A to Z</h2><p>These lists hold every record of the museum and need no script.</p>${doors([
       classDoor(store, 'place', 'Towns, villages and other places.'), classDoor(store, 'person', 'People.'), classDoor(store, 'monument', 'Monuments and sites.'),
       classDoor(store, 'object', 'Objects.'), classDoor(store, 'event', 'Events.'), classDoor(store, 'work', 'Works.'), classDoor(store, 'state', 'States and dynasties.'),
-      classDoor(store, 'topic', 'Subjects.'), classDoor(store, 'source', 'Sources.')])}</section>`);
+      classDoor(store, 'topic', 'Subjects.'), classDoor(store, 'source', 'Sources.')])}</section>`, { scripts: ['/assets/search.js'] });
   return pages;
 }

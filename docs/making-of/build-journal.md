@@ -259,3 +259,31 @@ two or more records, because GeoNames gives several hamlets one rounded point. T
 quarter stay two pages. "What it belonged to in each period" is still recorded only for the nomes and the Pleiades
 periods. Lesson: `a-reviewer-with-no-stake-before-the-merge`.
 
+## Set 6 · Search by name (24 December 2026)
+
+**What was built.** The search page now finds a record by its name. A visitor can type the name of a village in
+English or in Arabic, with or without spaces, with or without accents, with or without the article, or some words of
+it. The index holds 103,544 names of 41,416 records in about 5,600 small files; the page loads two of them for a
+query, and a third when it looks for a similar spelling. The two script files are 17 KB together.
+
+**How it works.** The build and the page run one file of code, so a name is cut into keys in one way only. "Kafr El
+Sheikh", "Kafr el-Sheikh" and "Kafrelsheikh" give one key; so do "كفر الشيخ" and "كفرالشيخ". When no name is
+written the way the visitor typed it, the page offers names that sound the same ("Mansoorah" finds Mansoura) under
+their own heading. Without JavaScript the page shows the lists from A to Z, as before.
+
+**What went wrong and how it was fixed.**
+
+- The first index had files of 750 KB: 5,000 hamlets all have the word "izbat". A very common word now keeps its 500
+  best-known names, and a hamlet is found by its whole name or by its other word.
+- "ibn tulun" put the chapter "The Tulunids" before Ahmad ibn Tulun. Whole words now count more than the beginning
+  of a word, and of equal answers the better-known record comes first.
+- The check that looks up every name took 133 seconds. The lookup now rates only the names that hold the typed word,
+  found by a binary search; the check takes 9 seconds, and the page is faster on a phone for the same reason.
+
+**Checks.** A new check looks up every one of the 103,544 names with the code of the page and passes. 435 tests: 434
+pass, 1 is skipped (it needs a local Neo4j). The browser check passes on 50 pages at 13 screen sizes, three of them
+search pages with results in Latin and in Arabic letters. In one run of the tests the local Workers runtime took 175
+seconds to start on the loaded Mac and its test timed out; run again it passed.
+
+**Not done in this set.** Full-text search of the prose; museum numbers of objects as keys.
+

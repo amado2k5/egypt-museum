@@ -1,0 +1,246 @@
+// The keys of the names index. The build and the search page both use this file, so a name is cut into keys in
+// one way only. Design: docs/engineering/11-search.md.
+
+/** A query or a key shorter than this finds nothing. */
+export const MIN = 2;
+
+/** Words that are not keys: a visitor does not look for a place by "the" or by the Arabic article. */
+export const STOP = new Set(['the', 'of', 'and', 'al', 'el', 'de', 'la', 'le', 'von', 'van', 'ibn', 'bin', 'bint', 'بن', 'ابن', 'بنت']);
+
+// Letters that Unicode does not take apart, and marks of transliteration that are not letters.
+const FOLD = {
+  'ı': 'i', 'ø': 'o', 'ł': 'l', 'đ': 'd', 'ð': 'd', 'þ': 'th', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ħ': 'h',
+  // Arabic: one form for letters that writers exchange.
+  'ة': 'ه', 'ى': 'ي', 'ٱ': 'ا', 'ک': 'ك', 'ی': 'ي', 'ە': 'ه', 'ء': '', 'ـ': '',
+  // Signs for ayn and hamza in Latin letters, and apostrophes: no gap in the word.
+  'ʿ': '', 'ʾ': '', 'ʻ': '', 'ʼ': '', '\u2018': '', '\u2019': '', "'": '', '`': '', 'ˁ': '', 'ˀ': '', 'ꜥ': 'a', 'ꜣ': 'a', 'ꞽ': 'i',
+};
+
+/**
+ * The plain form of a name or of a query: lower case, no accents, no vowel marks, one form of alef, ya and ta
+ * marbuta, and one space between words. "Al-Qāhirah" gives "al qahirah"; "أَبُو سِمْبِل" gives "ابو سمبل".
+ */
+export function norm(text) {
+  let out = '';
+  for (const ch of String(text).normalize('NFKD').toLowerCase()) {
+    if (/\p{M}/u.test(ch)) continue;
+    const f = FOLD[ch];
+    if (f !== undefined) out += f;
+    else if (/[\p{L}\p{N}]/u.test(ch)) out += ch;
+    else out += ' ';
+  }
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+const AR_ARTICLE = /^ال(?=..)/u;
+
+/**
+ * A name or a query, cut for matching.
+ * `kept`: the words that count, without stop words and without the Arabic article; `k`: those words as one.
+ * `sq`: the whole text as one word, without a stop word or an article at its start. "Kafr El Sheikh",
+ * "Kafr el-Sheikh" and "Kafrelsheikh" give one `sq`; so do "كفر الشيخ" and "كفرالشيخ".
+ */
+export function cut(text) {
+  const raw = norm(text).split(' ').filter(Boolean);
+  const all = raw.map((w) => w.replace(AR_ARTICLE, ''));
+  let kept = all.filter((w) => !STOP.has(w));
+  // A name that is only stop words ("The") keeps them.
+  if (!kept.length) kept = all;
+  let lead = 0;
+  while (lead < raw.length - 1 && STOP.has(raw[lead])) lead++;
+  const sq = raw.slice(lead).join('').replace(AR_ARTICLE, '');
+  return { kept, sq, k: kept.join('') };
+}
+
+const long = (k) => [...k].length >= MIN;
+
+/** The keys that a name is filed under: each word that counts, and the whole name as one word. */
+export function keysOf(name) {
+  const c = cut(name);
+  return [...new Set([...c.kept, c.sq])].filter(long);
+}
+
+const LATIN = /^[a-z0-9]+$/;
+
+/**
+ * The skeleton of a word in Latin letters: what stays the same across the ways of writing one Arabic name.
+ * "mansoura" and "mansurah" give "mnsr"; "sohag" and "suhaj" give "shk"; "qena" and "kina" give "kn".
+ * A word in another script has no skeleton.
+ */
+export function skeleton(word) {
+  if (!LATIN.test(word)) return '';
+  let s = word
+    .replace(/kh/g, 'x').replace(/sh|ch/g, 'c').replace(/gh/g, 'G').replace(/dh/g, 'd').replace(/th/g, 't').replace(/ph/g, 'f')
+    // One letter for jim and qaf: "Giza" and "Jizah", "Zagazig" and "Zaqaziq", "Qena" and "Kena".
+    .replace(/[gjq]/g, 'k').replace(/G/g, 'g').replace(/z/g, 's').replace(/v/g, 'f');
+  const first = s[0];
+  s = s.slice(1).replace(/[aeiouyw]/g, '').replace(/h$/, '');
+  s = (/[aeiouyw]/.test(first) ? 'a' : first) + s;
+  return s.replace(/(.)\1+/g, '$1');
+}
+
+/** The skeleton keys of a name: one for each word with a skeleton of three letters or more. */
+export function skeletonsOf(name) {
+  const out = new Set();
+  for (const w of cut(name).kept) {
+    const s = skeleton(w);
+    if (s.length >= 3) out.add(s);
+  }
+  return [...out];
+}
+
+/**
+ * The file that holds a key. Files are named by the first letters of the key. A file that grew too large is
+ * split by one more letter; `split` names the prefixes that are split. A key that ends at a split prefix is in
+ * the file of that prefix, with the best-known names of the files below it.
+ */
+export function shardOf(key, split, start = 2) {
+  const cp = [...key];
+  let n = Math.min(start, cp.length);
+  while (n < cp.length && split.has(cp.slice(0, n).join(''))) n++;
+  return cp.slice(0, n).join('');
+}
+
+/** The file name of a prefix: Latin letters and digits as they are, any other letter as "u" and its code point. */
+export function fileOf(prefix) {
+  let out = '';
+  for (const ch of prefix) out += /[a-z0-9]/.test(ch) ? ch : `u${ch.codePointAt(0).toString(16)}`;
+  return out;
+}
+
+/**
+ * How well a name answers a query; both are results of `cut`. 0: not at all. Each word of the query must begin a
+ * word of the name.
+ * 100: the same name. 90: every word of the query is a whole word of the name, in the same order ("ibn tulun"
+ * in "Ahmad ibn Tulun"). 80: the name begins with the query. 70: whole words in another order. 60: the words
+ * begin words of the name, in the same order. 50: in another order.
+ */
+export function score(name, query) {
+  if (!query.kept.length) return 0;
+  if (name.sq === query.sq || name.k === query.k) return 100;
+  // A name with fewer letters than the query cannot hold all its words.
+  if (name.k.length < query.k.length) return name.sq.startsWith(query.sq) ? 80 : 0;
+  const inOrder = (same) => {
+    let at = 0;
+    let ordered = true;
+    for (const q of query.kept) {
+      const i = name.kept.findIndex((w, j) => j >= at && same(w, q));
+      if (i >= 0) { at = i + 1; continue; }
+      ordered = false;
+      if (!name.kept.some((w) => same(w, q))) return 0;
+    }
+    return ordered ? 2 : 1;
+  };
+  const whole = inOrder((w, q) => w === q);
+  if (whole === 2) return 90;
+  if (name.sq.startsWith(query.sq) || name.k.startsWith(query.k)) return 80;
+  if (whole === 1) return 70;
+  const begins = inOrder((w, q) => w.startsWith(q));
+  return begins === 2 ? 60 : begins === 1 ? 50 : 0;
+}
+
+/** The same for skeletons: every word of the query has the skeleton of a word of the name. 30 or 0. */
+export function scoreLoose(name, query) {
+  const have = name.kept.map(skeleton).filter(Boolean);
+  const want = query.kept.map(skeleton);
+  if (!want.length || want.some((s) => s.length < 3)) return 0;
+  return want.every((s) => have.includes(s)) ? 30 : 0;
+}
+
+const cuts = new Map();
+const cutOf = (name) => {
+  let c = cuts.get(name);
+  if (!c) { c = cut(name); cuts.set(name, c); }
+  return c;
+};
+
+const nameAt = (file, n) => (typeof n === 'number' ? file.r[n][1] : n[1]);
+const preps = new WeakMap();
+
+/** The words of the names of a file, in order, each with the place of its name: made once for each file. */
+function prep(file, wordsOf) {
+  let p = preps.get(file);
+  if (!p) {
+    p = [];
+    file.n.forEach((n, at) => { for (const w of wordsOf(cutOf(nameAt(file, n)))) p.push([w, at]); });
+    p.sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
+    preps.set(file, p);
+  }
+  return p;
+}
+
+const strictWords = (c) => new Set([...c.kept, c.sq]);
+const looseWords = (c) => new Set(c.kept.map(skeleton).filter(Boolean));
+
+/**
+ * The names of one index file that answer the query: the best name for each record. Only names with a word
+ * that begins with `key` are rated (with `whole`, a word that is `key`). True when the file is cut short.
+ */
+function collect(file, key, whole, wordsOf, query, rate, into) {
+  if (!file) return false;
+  const p = prep(file, wordsOf);
+  let lo = 0;
+  let hi = p.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (p[mid][0] < key) lo = mid + 1; else hi = mid;
+  }
+  const done = new Set();
+  for (let i = lo; i < p.length && (whole ? p[i][0] === key : p[i][0].startsWith(key)); i++) {
+    const n = file.n[p[i][1]];
+    if (done.has(n)) continue;
+    done.add(n);
+    const rec = file.r[typeof n === 'number' ? n : n[0]];
+    const name = nameAt(file, n);
+    const s = rate(cutOf(name), query);
+    if (!s) continue;
+    // Of two names of one record that answer equally well, the label is shown.
+    const own = name === rec[1] ? 1 : 0;
+    const have = into.get(rec[0]);
+    if (!have || s > have.points || (s === have.points && own > have.own)) {
+      into.set(rec[0], { url: rec[0], label: rec[1], hint: rec[2], imp: rec[3], name, points: s, own });
+    }
+  }
+  return Boolean(file.more);
+}
+
+// The better answer first; of equal answers the better-known record, then the label before another name.
+const order = (a, b) => b.points - a.points || a.imp - b.imp || b.own - a.own || a.label.length - b.label.length
+  || (a.label < b.label ? -1 : a.label > b.label ? 1 : 0) || (a.url < b.url ? -1 : 1);
+
+/** The address of the index file of a key. */
+export const idxUrl = (key, split) => `/search/idx/${fileOf(shardOf(key, split, 2))}.json`;
+export const skUrl = (key, split) => `/search/sk/${fileOf(shardOf(key, split, 3))}.json`;
+
+/** Fewer results than this, and the query is also looked up by its skeleton. */
+export const LOOSE_BELOW = 8;
+
+/**
+ * Looks a query up. `index` is /search/index.json; `load(url)` gives the JSON of an index file, or null.
+ * Returns the records that have a name for the query (`hits`), records with a name that is written in a
+ * similar way (`loose`; not looked for with `opts.loose` false), and `more` when a file held only its
+ * best-known names.
+ */
+export async function lookup(q, index, load, opts = {}) {
+  const query = cutOf(q);
+  if (!long(query.sq)) return { hits: [], loose: [], more: false, short: true };
+  const split = new Set(index.split);
+  const common = new Set(index.common);
+  // Two files at most: the whole name as one word, and the word of the query that fewest names have.
+  const ws = query.kept.filter(long).sort((a, b) => Number(common.has(a)) - Number(common.has(b)) || b.length - a.length);
+  const keys = [...new Set([query.sq, ...ws.slice(0, 1)])];
+  const got = await Promise.all(keys.map((k) => load(idxUrl(k, split))));
+  const hits = new Map();
+  let more = false;
+  keys.forEach((k, i) => { more = collect(got[i], k, false, strictWords, query, score, hits) || more; });
+  const loose = new Map();
+  if (hits.size < LOOSE_BELOW && opts.loose !== false) {
+    const skCommon = new Set(index.skCommon);
+    const sks = query.kept.map(skeleton).filter((x) => x.length >= 3).sort((a, b) => Number(skCommon.has(a)) - Number(skCommon.has(b)) || b.length - a.length);
+    if (sks.length) {
+      collect(await load(skUrl(sks[0], new Set(index.sk))), sks[0], true, looseWords, query, scoreLoose, loose);
+      for (const url of hits.keys()) loose.delete(url);
+    }
+  }
+  return { hits: [...hits.values()].sort(order), loose: [...loose.values()].sort(order), more };
+}

@@ -12,7 +12,7 @@
     "build": "node site/build.ts && node tools/deploy/manifest.mjs dist",
     "check": "node tools/check/run.ts",
     "check:data": "node tools/check/run.ts hygiene encoding safety ids schema sources cites hiero doclinks contrast",
-    "check:built": "node tools/check/run.ts html links weight shell sitemaps manifest",
+    "check:built": "node tools/check/run.ts html links weight shell sitemaps manifest search",
     "check:browser": "node tools/check/browser.ts",
     "serve": "node tools/dev/serve.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",

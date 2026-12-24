@@ -16,6 +16,7 @@ import { hallPages, placeWays } from './templates/halls.ts';
 import { axisPages } from './templates/axes.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
+import { emitSearch } from './lib/search.ts';
 
 const args = process.argv.slice(2);
 const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -106,6 +107,9 @@ if (!only) {
   bump('page:about', aboutPages(store, out));
   notFoundPage(store, out);
   lap('about pages');
+  const idx = emitSearch(store, out);
+  console.log(`search index: ${idx.names} names of ${idx.records} records in ${idx.files} files, ${idx.bytes} bytes`);
+  lap('search index');
 }
 
 const pages = [...out.files.keys()].filter((f) => f.endsWith('/index.html') || f === 'index.html').length;

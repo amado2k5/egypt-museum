@@ -1,0 +1,165 @@
+// The keys of the names index and the lookup of the search page (site/scripts/search-keys.js, site/lib/search.ts).
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { namesOf, shards, COMMON_ABOVE, SPLIT_ABOVE } from '../site/lib/search.ts';
+import type { R } from '../site/lib/store.ts';
+import { cut, fileOf, keysOf, lookup, norm, score, scoreLoose, shardOf, skeleton, skeletonsOf, type Index, type IndexFile } from '../site/scripts/search-keys.js';
+
+test('the plain form: no accents, no vowel marks, one form of alef, ya and ta marbuta', () => {
+  assert.equal(norm('Al-Qāhirah'), 'al qahirah');
+  assert.equal(norm('  Kafr   el-Sheikh '), 'kafr el sheikh');
+  assert.equal(norm('أَبُو سِمْبِل'), 'ابو سمبل');
+  assert.equal(norm('إسنا'), norm('اسنا'));
+  assert.equal(norm('القاهرة'), norm('القاهره'));
+  assert.equal(norm('مصطفى'), norm('مصطفي'));
+  // Signs of transliteration and apostrophes leave no gap in the word.
+  assert.equal(norm('ʿIzbat al-Burj'), 'izbat al burj');
+  assert.equal(norm("Sa'd Zaghlul"), 'sad zaghlul');
+  assert.equal(norm('Saint Catherine’s'), 'saint catherines');
+});
+
+test('a name and its way of writing without spaces give one key', () => {
+  assert.equal(cut('Kafr El Sheikh').sq, 'kafrelsheikh');
+  assert.equal(cut('Kafr el-Sheikh').sq, cut('Kafrelsheikh').sq);
+  assert.equal(cut('كفر الشيخ').sq, cut('كفرالشيخ').sq);
+  assert.equal(cut('كفر أبو سعد').sq, cut('كفرأبوسعد').sq);
+  // The article at the start is not part of the key, in either script.
+  assert.equal(cut('Al-Qāhirah').sq, 'qahirah');
+  assert.equal(cut('القاهرة').sq, cut('قاهرة').sq);
+  assert.deepEqual(cut('Ahmad ibn Tulun').kept, ['ahmad', 'tulun']);
+  // A name of stop words only keeps them.
+  assert.deepEqual(cut('The').kept, ['the']);
+  assert.deepEqual(keysOf('Kafr El Sheikh').sort(), ['kafr', 'kafrelsheikh', 'sheikh']);
+  // A key of one letter is not kept.
+  assert.deepEqual(keysOf('Tomb A 5').sort(), ['tomb', 'tomba5']);
+});
+
+test('how well a name answers a query', () => {
+  const s = (name: string, q: string) => score(cut(name), cut(q));
+  assert.equal(s('Zagazig', 'zagazig'), 100);
+  assert.equal(s('Kafr El Sheikh', 'kafrelsheikh'), 100);
+  assert.equal(s('Kafr El Sheikh', 'kafr sheikh'), 100);
+  assert.equal(s('كفر أبو سعد', 'كفرابوسعد'), 100);
+  assert.equal(s('كفرأبوسعد', 'كفر ابو سعد'), 100);
+  // Whole words of a longer name come before a name that only begins the same way.
+  assert.equal(s('Ahmad ibn Tulun', 'ibn tulun'), 90);
+  assert.equal(s('Mosque of Ibn Tulun', 'ibn tulun'), 90);
+  assert.equal(s('The Tulunids', 'ibn tulun'), 80);
+  assert.equal(s('Tutankhamun', 'tut'), 80);
+  assert.equal(s('Sheikh Kafr', 'kafr sheikh'), 70);
+  assert.equal(s('Head of Tutankhamun', 'tut'), 60);
+  assert.equal(s('Tutankhamun Head', 'head tut'), 50);
+  assert.equal(s('Kafr Saqr', 'kafr sheikh'), 0);
+  assert.equal(s('Giza', 'gizah'), 0);
+});
+
+test('the skeleton is the same for the ways of writing one Arabic name in Latin letters', () => {
+  for (const [a, b] of [['mansoura', 'mansurah'], ['sohag', 'suhaj'], ['tanta', 'tantah'], ['asyut', 'assiut'], ['aswan', 'assuan'],
+    ['faiyum', 'fayoum'], ['damietta', 'dumyat'], ['zagazig', 'zaqaziq'], ['sharqia', 'sharkia'], ['dakahlia', 'daqahliyah']]) {
+    assert.equal(skeleton(a), skeleton(b), `${a} and ${b}`);
+  }
+  assert.notEqual(skeleton('mansoura'), skeleton('minya'));
+  // A word in another script has none.
+  assert.equal(skeleton('طنطا'), '');
+  assert.deepEqual(skeletonsOf('Al Mansurah'), ['mnsr']);
+  assert.equal(scoreLoose(cut('Mansoura'), cut('mansurah')), 30);
+  assert.equal(scoreLoose(cut('Minya'), cut('mansurah')), 0);
+  // A skeleton of two letters says too little.
+  assert.equal(scoreLoose(cut('Qena'), cut('kina')), 0);
+});
+
+test('the file of a key follows the split prefixes; a file name is plain ASCII', () => {
+  const split = new Set(['ka', 'kaf', 'kafr']);
+  assert.equal(shardOf('zagazig', split), 'za');
+  assert.equal(shardOf('kom', split), 'ko');
+  assert.equal(shardOf('karnak', split), 'kar');
+  assert.equal(shardOf('kafr', split), 'kafr');
+  assert.equal(shardOf('kafrelsheikh', split), 'kafre');
+  assert.equal(shardOf('ka', split), 'ka');
+  assert.equal(fileOf('kaf'), 'kaf');
+  assert.equal(fileOf('كف'), 'u643u641');
+  assert.match(fileOf('ḫw'), /^[a-z0-9]+$/);
+});
+
+const rec = (id: string, label: string, names: string[] = [], imp = 3, x: Record<string, unknown> = {}): R =>
+  ({ id, cls: id.split('/')[0], kind: 'village', label, names: names.map((t) => ({ t, lang: 'ar', s: 0 })), url: `/${id}/`, imp, x }) as unknown as R;
+
+test('the names of a record: the label, each name once, and the spelling of the list', () => {
+  const r = rec('place/kafr-abu-saad', 'Kafr Abu Saad', ['كفر أبو سعد', 'Kafr Abū Sa‘d', 'Kafr Abu Sa\'d'], 3, { arList: 'كفرأبوسعد' });
+  // "Kafr Abu Sa'd" adds no key to "Kafr Abū Sa‘d", and the list's spelling adds none to the Arabic name.
+  assert.deepEqual(namesOf(r), ['Kafr Abu Saad', 'كفر أبو سعد', 'Kafr Abū Sa‘d']);
+  // The spelling without spaces first: the spaced one still adds its words.
+  assert.deepEqual(namesOf(rec('place/b', 'Kafrelsheikh', ['Kafr El Sheikh'])), ['Kafrelsheikh', 'Kafr El Sheikh']);
+  assert.deepEqual(namesOf(rec('place/a', 'Tanta', ['طنطا', 'Tantah'])), ['Tanta', 'طنطا', 'Tantah']);
+});
+
+/** A small index in memory, made with the code of the build, and the lookup of the page on it. */
+function build(records: R[]) {
+  const entries = records.flatMap((r) => namesOf(r).flatMap((name) => keysOf(name).map((key) => ({ key, rec: r, name }))));
+  const loose = records.flatMap((r) => namesOf(r).flatMap((name) => skeletonsOf(name).map((key) => ({ key, rec: r, name }))));
+  const a = shards(entries, 2, 60);
+  const b = shards(loose, 3, 0);
+  const files = new Map<string, IndexFile>();
+  const put = (folder: string, set: typeof a) => {
+    for (const [prefix, f] of set.files) {
+      const recs: R[] = [];
+      const n: (number | [number, string])[] = [];
+      for (const e of f.entries) {
+        if (!recs.includes(e.rec)) recs.push(e.rec);
+        n.push(e.name === e.rec.label ? recs.indexOf(e.rec) : [recs.indexOf(e.rec), e.name]);
+      }
+      files.set(`/search/${folder}/${fileOf(prefix)}.json`, { v: 1, ...(f.more ? { more: true } : {}), r: recs.map((r) => [r.url, r.label, '', r.imp ?? 3]), n });
+    }
+  };
+  put('idx', a);
+  put('sk', b);
+  const index: Index = { v: 1, records: records.length, names: 0, split: a.split, common: a.common, sk: b.split, skCommon: b.common };
+  return { index, a, find: (q: string) => lookup(q, index, (url) => files.get(url) ?? null) };
+}
+
+test('a place is found by its English name, its Arabic name, with or without spaces, and by a similar spelling', async () => {
+  const { find } = build([
+    rec('place/mansoura', 'Mansoura', ['المنصورة', 'Al Mansurah'], 1),
+    rec('place/kafr-abu-saad', 'Kafr Abu Saad', ['كفر أبو سعد'], 3, { arList: 'كفرأبوسعد' }),
+    rec('place/kafr-saqr', 'Kafr Saqr', ['كفر صقر'], 2),
+    rec('person/ahmad-ibn-tulun', 'Ahmad ibn Tulun', ['أحمد بن طولون'], 2),
+    rec('state/tulunids', 'The Tulunids', [], 1),
+  ]);
+  const urls = async (q: string) => (await find(q)).hits.map((h) => h.url);
+  assert.deepEqual(await urls('mansoura'), ['/place/mansoura/']);
+  assert.deepEqual(await urls('المنصورة'), ['/place/mansoura/']);
+  assert.deepEqual(await urls('منصوره'), ['/place/mansoura/']);
+  assert.deepEqual(await urls('كفرابوسعد'), ['/place/kafr-abu-saad/']);
+  assert.deepEqual(await urls('كفر ابو سعد'), ['/place/kafr-abu-saad/']);
+  assert.deepEqual(await urls('kafr'), ['/place/kafr-saqr/', '/place/kafr-abu-saad/']);
+  assert.deepEqual(await urls('saad kafr'), ['/place/kafr-abu-saad/']);
+  // Whole words first, though the state is better known.
+  assert.deepEqual(await urls('ibn tulun'), ['/person/ahmad-ibn-tulun/', '/state/tulunids/']);
+  assert.deepEqual(await urls('ابن طولون'), ['/person/ahmad-ibn-tulun/']);
+  // No name is written this way; the skeleton finds the city.
+  const other = await find('mansoorah');
+  assert.deepEqual(other.hits, []);
+  assert.deepEqual(other.loose.map((h) => h.url), ['/place/mansoura/']);
+  assert.equal((await find('m')).short, true);
+});
+
+test('a large file is split by one more letter, and a very common word keeps its best-known names', async () => {
+  const many: R[] = [];
+  for (let i = 0; i < SPLIT_ABOVE + 200; i++) many.push(rec(`place/izbat-${i}`, `Izbat ${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + ((i >> 3) % 26))}n${i}`, [], 3));
+  many.push(rec('place/izbat-al-burj', 'Izbat al-Burj', [], 1));
+  many.push(rec('place/izbat', 'Izbat', [], 3));
+  const { index, a, find } = build(many);
+  assert.ok(index.split.includes('iz'), 'the file of "iz" is split');
+  assert.ok(index.common.includes('izbat'), '"izbat" is a common word');
+  for (const f of a.files.values()) assert.ok(f.entries.length <= SPLIT_ABOVE + 60, 'no file is far above the limit');
+  // The common word alone: the best-known names, the place that has this name and nothing more among them.
+  const all = await find('izbat');
+  assert.equal(all.more, true);
+  assert.ok(all.hits.length <= COMMON_ABOVE + 60);
+  assert.equal(all.hits[0].url, '/place/izbat/');
+  assert.equal(all.hits[1].url, '/place/izbat-al-burj/');
+  // With one more word, every place is found by the whole name.
+  assert.deepEqual((await find('izbat al burj')).hits.map((h) => h.url), ['/place/izbat-al-burj/']);
+  const one = many[1234];
+  assert.deepEqual((await find(one.label)).hits.map((h) => h.url), [one.url]);
+});
