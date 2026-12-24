@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"544776","hash":"159ea86b4d50fc42","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544776","hash":"79d337e59ee13da4","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544776","hash":"d9738731cdf09f66","status":"unverifiable-by-index"},
+{"s":"source/naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907","loc":"p.36","hash":"1785468899ad9bd7","status":"verified","terms":["Amun"],"missing":["Nefertari"],"hint":["singer of Amen"],"offset":0,"leaf":"https://archive.org/details/the-xith-dynasty-temple-at-deir-el-bahari-28/page/n35"},
+{"s":"source/naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907","loc":"p.36","hash":"d1c275e8c2017225","status":"verified","terms":["Userhat"],"hint":["priest of the deceased kings"],"offset":0,"leaf":"https://archive.org/details/the-xith-dynasty-temple-at-deir-el-bahari-28/page/n35"}
+]}

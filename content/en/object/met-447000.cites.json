@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.471","hash":"2df8d511232e9e4f","status":"verified","hint":["symbols of their positions at court"],"offset":0},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2375","hash":"12b569986f6f86cd","status":"verified","missing":["Aydakin","Baybars","Bunduqdari"],"hint":["كان أولاً مملوكه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2374"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2375","hash":"3399abe5e9934bf2","status":"verified","missing":["1285"],"hint":["ودفن"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2374"},
+{"s":"source/met-open-access","loc":"447000","hash":"3f87468749be9950","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"447000","hash":"ac4207a4297a8a89","status":"unverifiable-by-index"},
+{"s":"source/nujum-zahira","loc":"v.8 p.365","hash":"2655ff7c2e30bd79","status":"verified","missing":["Sultan","Baybars"],"hint":["أستاذى"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.94","hash":"1126526db52d4455","status":"verified","hint":["حامل جراوة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

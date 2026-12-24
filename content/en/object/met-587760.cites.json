@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"587760","hash":"19ff148e3398cbe1","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"587760","hash":"279de95acd278568","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"587760","hash":"2dd0c9f60de11d3a","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"587760","hash":"38718eb38a0f96a1","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"587760","hash":"5087850c78de7caf","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"587760","hash":"ee0c231d35ed2c49","status":"unverifiable-by-index"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.147","hash":"a55e1b5651603800","status":"verified","missing":["25"],"hint":["guardians of Egyptian civilisation"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n146"},
+{"s":"source/wikidata","loc":"Q29385972","hash":"aa32173a859dc71a","status":"unverifiable-by-index"}
+]}

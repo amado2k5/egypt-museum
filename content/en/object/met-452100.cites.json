@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.147","hash":"ffd0c713a84f2470","status":"verified","terms":["Sources","1474"],"hint":["from 1474"],"offset":0},
+{"s":"source/met-open-access","loc":"452100","hash":"1afdca8e0f30333f","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"452100","hash":"3013c2b80dd74c29","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"452100","hash":"3e1f57982622ed29","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"452100","hash":"b0d1728e07d82132","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.203","hash":"7dde36607432ba18","status":"verified","terms":["Medici","Florence"],"hint":["Cairino"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n202"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.203","hash":"a2f7284d46bf792b","status":"verified","terms":["Simonetti","Carpet"],"missing":["People"],"hint":["Simonetti Carpet"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n202"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.203","hash":"b37a6acff33f152f","status":"verified","hint":["burgundy red","light green"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n202"}
+]}
