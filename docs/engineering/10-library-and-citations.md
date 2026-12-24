@@ -740,7 +740,9 @@ For the last row nobody knows how many lines are lost: there is no second readin
 jump, look at the picture of the page.
 
 When a book gets a new reading, its citations are checked against the old and the new index before the build. In the build of
-24 December 2026 fourteen hints had to change, most of them words that were cut at the end of a line.
+24 December 2026 sixteen hints had to change, most of them words that were cut at the end of a line. After the merge of all texts
+every citation was checked against the new index: 15,218 markers, 12,768 verified, 2,450 whose source is not in the index
+(`unverifiable-by-index`).
 
 **The Encyclopaedia of Islam** (15 volumes) was in the index twice: a reading by Vision with good letters that had lost
 columns on many pages, and the text layer, complete but with poorer letters. The builder now makes one volume of two
