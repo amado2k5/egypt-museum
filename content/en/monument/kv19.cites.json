@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/arizona-creasman-2013","loc":"","hash":"3759235b06ac5e1b","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.562","hash":"e3e4d828aa06e1c8","status":"verified","missing":["Mentuherkhepeshef"],"hint":["a prince of the close of the 20th Dynasty"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n561"},
+{"s":"source/belzoni-narrative-of-the-operations-and-recent-discoveries-within-the","loc":"","hash":"4932a62cc552189e","status":"verified","hint":["seventy-five feet from the entrance","best adapted of any I ever saw"],"leaf":"https://www.gutenberg.org/ebooks/77277"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.110","hash":"baed23e210b46bdb","status":"verified","terms":["Belzoni"],"hint":["cleared a number of tombs"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n109"}
+]}

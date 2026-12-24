@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/arizona-creasman-2013","loc":"","hash":"7957e46c300e21e8","status":"unverifiable-by-index"},
+{"s":"source/arizona-creasman-2013","loc":"","hash":"c5fc5727d25f4eb4","status":"unverifiable-by-index"},
+{"s":"source/arizona-sun-kings","loc":"","hash":"6d698cb16d1435e8","status":"unverifiable-by-index"},
+{"s":"source/arizona-sun-kings","loc":"","hash":"9fe10419bbee0320","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.552","hash":"3464789ec0aa1c38","status":"verified","terms":["Ramesses"],"missing":["1914"],"hint":["originally intended for Ramses III"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n551"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.557","hash":"135dc9c833767203","status":"verified","terms":["11"],"hint":["contained the sarcophagus of the king"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n556"}
+]}
