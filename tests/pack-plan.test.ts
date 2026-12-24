@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -158,6 +159,19 @@ test('the index keeps the lines of each family in files of their own and reads t
     assert.deepEqual(writeIndex({ packs: [packs[0]], lines: [line('met/1-400.avif', 'pack-0001.tar')] }, dir), ['packs.json', 'files-00.jsonl']);
     assert.deepEqual(readdirSync(dir).sort(), ['files-00.jsonl', 'packs.json']);
   } finally { rmSync(dir, { recursive: true }); }
+});
+
+// "--help" was once a real run on the shared folder. The work folder of this test is empty and stays empty.
+test('the pack tool stops on an option that it does not know, before it reads or writes anything', () => {
+  const work = mkdtempSync(join(tmpdir(), 'pack-options-'));
+  try {
+    for (const args of [['--help'], ['--dry', 'plates'], ['--family', 'plates', '--dyr']]) {
+      const run = spawnSync(process.execPath, [join(import.meta.dirname, '..', 'tools', 'media', 'pack.ts'), ...args], { env: { ...process.env, EGYPT_WORK: work }, encoding: 'utf8' });
+      assert.equal(run.status, 2, args.join(' '));
+      assert.match(run.stderr, /does not know "(--help|plates|--dyr)"/);
+    }
+    assert.deepEqual(readdirSync(work), []);
+  } finally { rmSync(work, { recursive: true }); }
 });
 
 test('the original of a plate is the harvested file that its record names', () => {

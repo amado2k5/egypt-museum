@@ -31,6 +31,13 @@ const MEDIA_OUT = join(WORK, 'media');
 const PACKS = join(WORK, 'media-packs');
 const MEDIA_WORK = join(WORK, 'media-work');
 const argv = process.argv.slice(2);
+// A word that the tool does not know stops it before it reads or writes anything: "--help" was once a real run.
+const OPTIONS = ['--dry', '--verify', '--prune', '--family'];
+const strange = argv.find((a, i) => !OPTIONS.includes(a) && argv[i - 1] !== '--family');
+if (strange !== undefined) {
+  console.error(`tools/media/pack.ts does not know "${strange}". Its options are ${OPTIONS.join(', ')}; the first lines of the file say what each one does.`);
+  process.exit(2);
+}
 const FAMILY = familyNamed(argv.includes('--family') ? argv[argv.indexOf('--family') + 1] ?? '' : 'main');
 const HASHES = join(MEDIA_WORK, `hashes${FAMILY.tag ? `-${FAMILY.tag}` : ''}.jsonl`);
 const args = new Set(argv);
