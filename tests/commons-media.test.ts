@@ -265,7 +265,7 @@ test('a file that is public domain on the ground of Egyptian law alone is not co
 
 test('a file that is public domain by the law of one other country alone is not copied either', () => {
   const why = (categories: string) => commonsLicence({ license: 'Public domain', categories });
-  for (const c of ['PD Israel|Jaffa', 'PD-Syria', 'PD France|Postcards of Alexandria', 'PD China|PD Egypt', 'PD-New Zealand', 'PD China 1996', 'PD-Ottoman']) {
+  for (const c of ['PD Israel|Jaffa', 'PD-Syria', 'PD France|Postcards of Alexandria', 'PD China|PD Egypt', 'PD-New Zealand', 'PD China 1996', 'PD-Ottoman', 'PD-Tunisia']) {
     assert.deepEqual({ cls: why(c).cls, copy: why(c).copy }, { cls: 'read-only', copy: false }, c);
     assert.match(why(c).why!, /law of one country only/);
   }
@@ -287,6 +287,8 @@ test('a word on the United States lets in a file that is public domain by the la
   assert.equal(commonsLicence(egypt).copy, false);
   assert.deepEqual([commonsLicence(egypt, why).copy, commonsLicence(egypt, why).cls], [true, 'pd']);
   assert.deepEqual([localPd(egypt), localPd(side), localPd({ ...side, license: 'CC BY-SA 4.0', categories: '' })], [true, false, false]);
+  // "PD-self" is the word of the person who sent the file, who is not always the photographer: a ground may stand beside it.
+  assert.equal(localPd({ ...side, categories: 'PD Egypt|PD-self' }), true);
   const made = commonsMediaRecord(egypt, picture, undefined, (f) => f, why) as { rec: { facts: { k: string; v: string }[] } };
   assert.equal(made.rec.facts.find((f) => f.k === 'public domain in the United States')?.v, why, 'the page shows the ground');
   // The word opens no other door: a licence that forbids copies and a picture of an AI tool stay out.

@@ -141,7 +141,7 @@ export type CommonsLicence = { cls: string; copy: boolean; name: string; why?: s
  * file that Commons holds by the law of one country is copied.
  */
 /** A ground of the public domain that is the law of one country other than the United States. */
-const LOCAL_PD = /^PD[- ](?:Egypt|France|Israel|Syria|Lebanon|Palestine|Jordan|Iraq|Iran|Turkey|Ottoman|Sudan|Libya|China|India|Japan|Russia|Italy|Germany|Sweden|New Zealand|Australia|Canada)\b/i;
+const LOCAL_PD = /^PD[- ](?:Egypt|France|Israel|Syria|Lebanon|Palestine|Jordan|Iraq|Saudi Arabia|Tunisia|Algeria|Morocco|Iran|Turkey|Ottoman|Sudan|Libya|China|India|Japan|Russia|Italy|Germany|Sweden|New Zealand|Australia|Canada)\b/i;
 /** A ground that holds nearly everywhere: the author died seventy years ago or more. */
 const LONG_DEAD = /^Author died more than (?:[7-9]\d|\d{3,}) years ago\b/i;
 
@@ -183,10 +183,9 @@ export function usGroundProblems(v: unknown): string[] {
   if (!Array.isArray((v as UsGrounds).grounds)) out.push('"grounds" must be a list');
   return out;
 }
-/** True when Commons holds the file as public domain by the law of one country only, so that it needs a word on the United States. */
+/** True when Commons names the law of one country among the grounds of the public domain, so that a word on the United States has a sense. */
 export function localPd(s: Sidecar): boolean {
-  const lic = commonsLicence(s);
-  return !lic.copy && normaliseLicence(s.license).cls === 'pd';
+  return normaliseLicence(s.license).cls === 'pd' && rawCategories(s).some((c) => LOCAL_PD.test(c));
 }
 
 /** Words of a title or a category that say an AI tool made or changed the picture. The museum takes no such picture. */

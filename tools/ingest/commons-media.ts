@@ -109,7 +109,7 @@ function main(): void {
       if (us.has(id)) {
         usMet.add(id);
         // An entry that the file does not need would hide a change of its ground on Commons.
-        if (!localPd(side)) throw new Error(`schema/commons-us-grounds.json: ${id} is free without this entry; take it out`);
+        if (!localPd(side)) throw new Error(`schema/commons-us-grounds.json: Commons names no ground of one country for ${id}; take the entry out`);
       }
       if ('why' in made) { bump(made.why.replace(/"[^"]*"/, '…')); continue; }
       if (findBlocked(JSON.stringify(made.rec)).length) { bump('left out by the content-safety rule'); continue; }

@@ -2,7 +2,7 @@
 
   python3 scripts/commons.py egypt                # every set in scripts/countries/<country>-commons.json
   python3 scripts/commons.py egypt <set-name>
-  python3 scripts/commons.py --titles <list.json> [--set <set-name>] [--offset N] [--limit N]
+  python3 scripts/commons.py --titles <list.json> [--set <set-name>] [--offset N] [--limit N] [--pause SECONDS]
                                                   # the files of a list of titles, into the set "wikidata-leads"
                                                   # or, with --set, into another set ("hand-picked")
 
@@ -14,7 +14,8 @@ The list of --titles is a JSON list of file titles, or of objects with a "title"
 it: the image statements of Wikidata for records that have no picture). This mode asks the API only, one request
 a second, and it never retries: an error of the API, a refusal or a failed download other than "404 not found"
 stops the run, and the next run goes on where this one stopped. The sidecar also keeps the titles that were asked
-for ("asked"), because Commons answers for a renamed file under its new title.
+for ("asked"), because Commons answers for a renamed file under its new title. After a refusal (HTTP 429) wait an hour
+and go on with --pause 5: one request in five seconds.
 """
 import json, os, re, sys, urllib.error, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
@@ -158,6 +159,7 @@ if __name__ == "__main__":
         opt = lambda k: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else 0
         name = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv else LEADS
         if not re.fullmatch(r"[a-z0-9-]+", name): sys.exit("--set: a name of small letters, digits and hyphens")
+        if opt("--pause"): L.interval = float(opt("--pause"))
         run_titles(sys.argv[2], opt("--offset"), opt("--limit"), name)
         sys.exit(0)
     sets = json.load(open(os.path.join(os.path.dirname(__file__), "countries", f"{sys.argv[1]}-commons.json")))
