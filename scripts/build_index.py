@@ -6,6 +6,9 @@ event can be looked up and cited by book, volume and page.
 
 Tables: books(book_id, category, title, author, ocr_engine), volumes(vol_id, book_id, folder, source_pdf, pages),
 pages(vol_id, page, text) and the FTS5 table pages_fts(text) over pages. Rebuilds a volume only when its files change.
+Some harvests read one PDF twice: <book>/ holds the first reading and <book>/<book>/ a second one. That is one volume, under
+the folder name <book>. It has the text of the first reading; a page of which the first reading has less than 70 % of the text
+(a column was lost) comes from the second. Each volume is one transaction, so a reader never waits long.
 Search:  sqlite3 index/books.sqlite "SELECT v.book_id, p.page, snippet(pages_fts,0,'[',']','…',12)
           FROM pages_fts JOIN pages p ON p.rowid=pages_fts.rowid JOIN volumes v USING(vol_id)
           WHERE pages_fts MATCH 'Hatshepsut' LIMIT 20"
@@ -52,6 +55,18 @@ def page_texts(folder):
             if t.strip(): yield i, t
 
 
+def joined(first, second):
+    """The pages of two readings of one PDF: the first, but the second where the first lost a part of the page."""
+    a, b = dict(first), dict(second)
+    for n in sorted(a.keys() | b.keys()):
+        t, u = a.get(n, ""), b.get(n, "")
+        yield n, u if len(t) < 0.7 * len(u) else t
+
+
+def files_of(folder):
+    return [os.path.join(folder, x) for x in ("pages.json", "book.txt") if os.path.exists(os.path.join(folder, x))]
+
+
 n_vol = n_new = 0
 for category in sorted(os.listdir(books_dir)):
     cdir = os.path.join(books_dir, category)
@@ -64,8 +79,16 @@ for category in sorted(os.listdir(books_dir)):
         db.execute("INSERT OR REPLACE INTO books VALUES (?,?,?,?,?)",
                    (book, category, str(r.get("title") or ""), str(r.get("author") or ""), str(ocr.get("engine") or "")))
         folders = [bdir] + [os.path.join(bdir, s) for s in sorted(os.listdir(bdir)) if os.path.isdir(os.path.join(bdir, s)) and not s.startswith(".")]
+        second = os.path.join(bdir, book)  # a second reading of the same PDF, when the book folder has a reading of its own
+        twice = second in folders and files_of(bdir) and files_of(second)
+        if twice:
+            folders.remove(second)
+            old = db.execute("SELECT vol_id FROM volumes WHERE folder=?", (os.path.relpath(second, books_dir),)).fetchone()
+            if old:
+                db.execute("DELETE FROM pages WHERE vol_id=?", old); db.execute("DELETE FROM volumes WHERE vol_id=?", old)
+                db.commit()
         for f in folders:
-            files = [os.path.join(f, x) for x in ("pages.json", "book.txt") if os.path.exists(os.path.join(f, x))]
+            files = files_of(f) + (files_of(second) if twice and f == bdir else [])
             if not files: continue
             stamp = ";".join(f"{os.path.getsize(x)}:{int(os.path.getmtime(x))}" for x in files)
             rel = os.path.relpath(f, books_dir)
@@ -81,10 +104,11 @@ for category in sorted(os.listdir(books_dir)):
             cur = db.execute("INSERT INTO volumes(book_id, folder, source_pdf, pages, stamp) VALUES (?,?,?,?,?)",
                              (book, rel, os.path.basename(str(meta.get("pdf") or "")), meta.get("pages"), stamp))
             vid = cur.lastrowid
-            db.executemany("INSERT INTO pages(vol_id, page, text) VALUES (?,?,?)", ((vid, p, t) for p, t in page_texts(f)))
+            texts = joined(page_texts(f), page_texts(second)) if twice and f == bdir else page_texts(f)
+            db.executemany("INSERT INTO pages(vol_id, page, text) VALUES (?,?,?)", ((vid, p, t) for p, t in texts))
+            db.commit()
             n_new += 1
-            if n_new % 50 == 0:
-                db.commit(); print(f"indexed {n_new} volumes ({n_vol} seen)", flush=True)
+            if n_new % 50 == 0: print(f"indexed {n_new} volumes ({n_vol} seen)", flush=True)
 db.commit()
 print(json.dumps({"volumes_seen": n_vol, "volumes_indexed_now": n_new,
                   "pages": db.execute("SELECT count(*) FROM pages").fetchone()[0],

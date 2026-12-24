@@ -78,7 +78,7 @@ Nasr al-Hurini went to France with a study group. Later he led the correctors at
 :: picture media/wellcome-mdm9hdnh
 :: see person/hasan-al-attar, person/rifaa-at-tahtawi
 
-The state also printed a newspaper, *al-Waqa'i' al-Misriyya*, "Egyptian Events". Lane says that it came from another press, in the Citadel. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.380 "paper is printed at another press|Citadel"} It was in Turkish and Arabic, and mostly about the government. Some weeks had three numbers, and some months had one. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.381 "Turkish|three numbers"} Who began it? One dictionary of lives gives two answers.
+The state also printed a newspaper, *al-Waqa'i' al-Misriyya*, "Egyptian Events". Lane says that it came from another press, in the Citadel. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.380 "printed at another press|Citadel"} It was in Turkish and Arabic, and mostly about the government. Some weeks had three numbers, and some months had one. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.381 "Turkish|three numbers"} Who began it? One dictionary of lives gives two answers.
 
 :: view Al-Zirikli, in his life of al-Tahtawi
 
