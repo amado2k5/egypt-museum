@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/atlas-egypt-2023-kharga","loc":"","hash":"15056bcac3b8f462","status":"unverifiable-by-index"},
+{"s":"source/atlas-egypt-2023-kharga","loc":"","hash":"75df58353839f332","status":"unverifiable-by-index"},
+{"s":"source/atlas-egypt-2023-siwa","loc":"","hash":"5c0853f2a8481ed9","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.663","hash":"71d8d924f49d5e49","status":"verified","terms":["Darius","Hibis"],"missing":["Kharga","Persian","Christians"],"hint":["Darius I","several hundred brick tombs"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n662"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"39a238ecf64ba008","status":"verified","terms":["Siwa","Amun","Alexander"],"hint":["more than 1,000 years"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"f8d8a709a5f95708","status":"verified","terms":["Nile"],"hint":["no rivers or streams","groundwater"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.151","hash":"b47326d8079a4cbf","status":"verified","terms":["Forty","Days","Darfur","Asyut"],"missing":["19","Road","Kharga"],"hint":["58 days","slaves, camels"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.912","hash":"4660917bf8f21980","status":"verified","hint":["Egyptian Sahara","Rock art"],"offset":0},
+{"s":"source/fao-giahs-siwa","loc":"","hash":"5c0853f2a8481ed9","status":"unverifiable-by-index"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.58","hash":"d218547f41e7dee9","status":"verified","missing":["1880","Bahariya"],"hint":["four inhabited spots","apricots"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n57"},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.147","hash":"103d555b44fccf93","status":"verified","missing":["10","Berber","Dakhla"],"hint":["آل عبدون","الداخلة"],"offset":0},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.148","hash":"1d2893f615d2e892","status":"verified","missing":["Farafra","Copts"],"hint":["القبط النصارى"],"offset":0}
+]}

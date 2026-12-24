@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/atlas-egypt-2023-countryside","loc":"","hash":"4eff31c7db18abe9","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"8e57660a89d61a2c","status":"verified","terms":["Beni","Suef"],"hint":["linen-manufacture","middle ages"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.446","hash":"99162e4fb1a786e0","status":"verified","terms":["Minya","27,221"],"missing":["1914"],"hint":["27,221"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n445"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.450","hash":"43836e39e774e277","status":"verified","terms":["Amarna","50"],"missing":["Akhenaten"],"hint":["more than 50 years"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n449"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.465","hash":"00ab1ddceb7a59e6","status":"verified","missing":["Beni","Hasan"],"hint":["domestic life","39 in all"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n464"},
+{"s":"source/barton-archaeology-and-the-bible","loc":"","hash":"05a3f844ab5f152a","status":"verified","terms":["Oxyrhynchus","Roman","Jesus"],"hint":["rubbish heaps of the old town","Roman census"],"leaf":"https://www.gutenberg.org/ebooks/43070"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.481","hash":"9f8677e58214fcb7","status":"verified","missing":["20","400,000"],"hint":["404,470 acres","perennial irrigation"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n480"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.141","hash":"30286b57afc86c93","status":"verified","terms":["Asyut","22"],"hint":["twenty-two kilometers"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.986","hash":"1751466882979d58","status":"verified","hint":["ancient Oxyrhynchus","flourishing and numerous city"],"offset":0},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.700","hash":"d75f36b4954625bf","status":"verified","missing":["Ages","Bahnasa","30"],"hint":["ثلاثين ذراعاً","الستور البهنسية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n699"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.337","hash":"325e01b1737321b6","status":"verified","terms":["Mallawi","1,500","1338"],"hint":["1,500","1338"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/worldbank-upper-egypt-2025","loc":"","hash":"6f26f4cc8b7f4314","status":"unverifiable-by-index"}
+]}

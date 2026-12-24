@@ -1,0 +1,17 @@
+{"v":1,"cites":[
+{"s":"source/atlas-egypt-2023-luxor","loc":"","hash":"50ff620d6b58449d","status":"unverifiable-by-index"},
+{"s":"source/atlas-egypt-2023-luxor","loc":"","hash":"b8a41325c75b1510","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.461","hash":"eebb988f3d8580d0","status":"verified","hint":["caravan-routes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n460"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.490","hash":"155982dc9f3b70af","status":"verified","terms":["Dendera","Roman","Hathor"],"hint":["Augustus, Tiberius","votive offerings"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n489"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.504","hash":"258cf57c68a731bc","status":"verified","terms":["Thebes"],"hint":["favourite seat of the Pharaohs"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n503"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.504","hash":"772976bbed4fdca4","status":"verified","missing":["Karnak","Valley"],"hint":["Tombs of the Kings","modern Kamak"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n503"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.141","hash":"da451b2127bcc2b0","status":"verified","terms":["Nile","Sea"],"missing":["Esna","Dendera","Red"],"hint":["limestone cliffs","change course"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.234","hash":"4e97fc8001ac7445","status":"verified","terms":["Farmers"],"hint":["sugarcane, onions, and lentils"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.552","hash":"c3d2d3ea3b74b252","status":"verified","terms":["Ephesus","431"],"missing":["Qus"],"hint":["Council of Ephesus in 431"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.552","hash":"c5ae8823e0763580","status":"verified","terms":["Mecca"],"missing":["Ages","Qus"],"hint":["new capital of the south"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.552","hash":"da451b2127bcc2b0","status":"verified","terms":["Nile","Red","Sea"],"missing":["Esna","Dendera"],"hint":["closest point to the Red Sea"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.557","hash":"2faef5b6e0eb8848","status":"verified","missing":["Ottomans","Qena"],"hint":["which replaced"],"offset":0},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.328","hash":"c5ae8823e0763580","status":"verified","terms":["Qus","Mecca"],"missing":["Ages"],"hint":["all the way to Qus"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.328","hash":"d0512ca9e9affea5","status":"verified","missing":["Loads"],"hint":["pepper"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.14","hash":"bb33ce125651ad3e","status":"verified","terms":["Naqada","1895"],"hint":["prehistoric periods at Naqada","tomb-groups"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n13"}
+]}

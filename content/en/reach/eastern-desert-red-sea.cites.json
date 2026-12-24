@@ -1,0 +1,15 @@
+{"v":1,"cites":[
+{"s":"source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895","loc":"p.190","hash":"9dfa82514904d6db","status":"verified","terms":["Monastery","Saint","Anthony"],"hint":["three springs"],"offset":0,"leaf":"https://archive.org/details/churchesmonaster00abusuoft/page/n189"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.251","hash":"d2395cba4d1531de","status":"verified","terms":["Ramesses","900"],"hint":["900 who died"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n250"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.653","hash":"c95425c238b4b290","status":"verified","terms":["Mons","Trajan","Hadrian"],"missing":["Claudianus"],"hint":["convicts","Trajan and Hadrian"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n652"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.657","hash":"f06c9e2ff28a97e3","status":"verified","terms":["Berenice","Ptolemy","India"],"hint":["Arabia and India","400 or 500 years"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n656"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.214","hash":"10607c2e70ccc677","status":"verified","terms":["Isesi","Wadi","Hammamat"],"hint":["Isesi","Hammamat"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n213"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"de846a3ae812b4ff","status":"verified","terms":["Nile","Red","Sea","1,900"],"hint":["1,900 meters","no oasis cultivation"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.244","hash":"1ee752a946724ec3","status":"verified","terms":["1980","Gulf","Suez"],"hint":["Gulf of Suez fields"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.831","hash":"3de37b36dab2f0f8","status":"verified","terms":["Pilgrims","Mecca","Aydhab","15"],"hint":["Barsbay","pilgrims to Mecca"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.557","hash":"c4cb7b5686fb1c94","status":"verified","terms":["Qoseir"],"missing":["Arabia"],"hint":["main outlet for Upper Egypt"],"offset":0},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.211","hash":"150247ba0133d188","status":"verified","terms":["Hurghada"],"hint":["Hurghada"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"9046248d889bc5da","status":"verified","hint":["Ahmed ben Teilun"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"e8d38dd47fb5d009","status":"verified","terms":["People","Arabia","India"],"hint":["threefold reason"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/wikidata","loc":"Q123222","hash":"e1198f62a6441ffd","status":"unverifiable-by-index"}
+]}
