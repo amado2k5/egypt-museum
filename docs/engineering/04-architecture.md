@@ -327,12 +327,20 @@ the order in which the tool looks:
    United Arab Republic says nothing about a Syrian.
 3. For a person: an office whose holders were sovereigns of Egypt in some years (the Abbasid caliphs), held in those years.
 4. A close relative (parent, child, sibling, husband or wife, teacher; the whole of a part) with a reason of its own. This
-   goes one step and no further.
+   goes one step and no further. A person gives the reason on only when one of the statements of `root` (birth, death, home,
+   state, office) or a word is of Egypt: a Syrian who studied in Cairo does not bring in his own pupils.
 5. For an event: three people with a reason of their own who took part.
 6. A row of `keep`, with the evidence. A row whose entity has a reason by the rule stops the run, so that the list stays short.
 
-The label in each row is compared with the stored file, and a row that finds nothing stops the run. Records of
-islam.museum and records of objects do not pass this rule.
+The label in each row is compared with the stored file, and a row that finds nothing stops the run. Records of objects do not
+pass this rule.
+
+A record of islam.museum has a rule of its own (`tools/ingest/lib/names-egypt.ts`). It stays when its text or a relation names
+Egypt as a word that stands alone, when `schema/im-more.json` or `schema/ties.json` names it, or when it is one close step from
+a record that names Egypt. `out_im` in `schema/belong.json` leaves out what the word finds by chance.
+
+`schema/ties.json` gives a person one line, printed as "In Egypt", that says what the person has to do with Egypt: a row for
+each person, and a row for each office of a foreign sovereign with the years in which its holders ruled Egypt.
 
 A state has a record only when `schema/states.json` names it (D168). `schema/belong.json` also decides who may have
 importance 1 (`central`, `lower`, `first`).

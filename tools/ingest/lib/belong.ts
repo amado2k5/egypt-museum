@@ -14,6 +14,9 @@ export type BelongFile = {
   about: string;
   /** Parts of regular expressions; each stands for a whole word. */
   words: string[];
+  /** The words in Arabic, without the article, for the records of islam.museum; and its ids for the places of Egypt (lib/names-egypt.ts). */
+  words_ar: string[];
+  places_im: string[];
   /** Words that are also names of people: in the name of a person they say nothing. */
   names: string[];
   /** Labels of places and states that are wider than Egypt: a statement that names one says nothing. */
@@ -28,6 +31,8 @@ export type BelongFile = {
   many: number;
   /** A state that was Egypt and another country: its citizenship says nothing about a person of the `other` one. */
   union: { state: string; other: string };
+  /** The properties that make a person one of Egypt, whose family, teachers and pupils belong here too. */
+  root: string[];
   /** The relations between two entities of one class that carry a reason over: family and teacher, whole and part. */
   kin: Record<string, string[]>;
   /** The properties by which a person names an event, and how many people of Egypt an event needs. */
@@ -38,6 +43,8 @@ export type BelongFile = {
   keep: string[][];
   /** Wikidata id, label, reason: left out against the rule. */
   out: string[][];
+  /** Id and label at islam.museum, reason: a record that names Egypt by the letter only, and is left out. */
+  out_im: string[][];
   /** Wikidata id, label, reason: a record that is not of the first importance. */
   lower: string[][];
   /** Wikidata id, label, reason: a record that is of the first importance against the rule. */
@@ -125,13 +132,22 @@ export function belonging(f: BelongFile, entities: Iterable<WdEntity>, labelOf: 
   const relations = [...new Set(Object.entries(f.kin).filter(([cls]) => cls !== 'person').flatMap(([, ps]) => ps))];
   const strong = new Map<string, string>();
   for (const e of list) if (own(e, classOf(e))) strong.set(e.q, e.en ?? e.q);
+  // Family and teachers carry a reason over only from a person who is of Egypt by name, birth, death, home, state or office.
+  // A Syrian linguist who once studied in Cairo does not bring his own pupils of Aleppo into the museum.
+  const rooted = new Set<string>();
+  for (const e of list) {
+    if (classOf(e) !== 'person' || !strong.has(e.q)) continue;
+    if (wordOf(e, true) || f.root.some((p) => (COUNTRY.includes(p) ? countries(e, p) : ids(e, p)).some((q) => target(p, q)))) rooted.add(e.q);
+  }
+  const gives = (q: string, person: boolean): boolean => strong.has(q) && (!person || rooted.has(q));
   const near = new Map<string, string>();
   for (const e of list) {
-    for (const p of (classOf(e) === 'person' ? f.kin.person ?? [] : relations)) {
+    const person = classOf(e) === 'person';
+    for (const p of (person ? f.kin.person ?? [] : relations)) {
       for (const q of ids(e, p)) {
-        if (strong.has(e.q) && !near.has(q)) near.set(q, `${p} of ${strong.get(e.q)}`);
+        if (gives(e.q, person) && !near.has(q)) near.set(q, `${p} of ${strong.get(e.q)}`);
         const l = nameOf(q)?.en;
-        if (strong.has(q) && !near.has(e.q) && !(l && wide.has(l.toLowerCase()))) near.set(e.q, `${p}: ${strong.get(q)}`);
+        if (gives(q, person) && !near.has(e.q) && !(l && wide.has(l.toLowerCase()))) near.set(e.q, `${p}: ${strong.get(q)}`);
       }
     }
   }

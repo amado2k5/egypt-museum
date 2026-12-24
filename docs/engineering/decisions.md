@@ -731,6 +731,17 @@ architecture and the Dom people have a tie that a reader could argue for, and th
 Colin Grazier, who died taking the code books out of the submarine U-559 off Port Said on 30 October 1942: they come
 back when the museum has a record of that event.
 
+Added on 24 December 2026, after a reader found bankers of Jakarta and 74 people without a word on Egypt:
+
+- The records of islam.museum came by a search for the letters "مصر", which also stand in "مصرفي" (banker). Now the word must stand
+  alone, or a record that names Egypt must be one close step away (`tools/ingest/lib/names-egypt.ts`, `out_im` in
+  `schema/belong.json`). 82 records went, and 32 sources that only they cited.
+- Family and teachers carry the tie over only from a person who is of Egypt by birth, death, home, state or office.
+- A person who came from another country, or ruled Egypt from one, gets one line with its source, "In Egypt"
+  (`schema/ties.json`, `tools/ingest/lib/ties.ts`): "He heard hadith in Alexandria from al-Silafi."
+
+Code and tests: `tests/egypt-tie.test.ts`.
+
 ### D168 · The states are a list that a person wrote, and a new one stops the ingest
 
 Wikidata types as a state what a book calls a period, a dynasty, a chapter or a policy; "Roman Egypt" had two records and
@@ -772,7 +783,8 @@ an event. One of the statements of the source is wrong in each case that it find
 "Killed in 650" is a year of the Hijra in many texts of islam.museum. On a page of this museum a reader takes it for a year of the
 common era. The ingest writes "AH" after a year in two cases: a Hijri month stands before it, or it fits the dates of the record
 only as a Hijri year. A count, a page number, a citation and a year that fits both ways stay as they are. The words of
-islam.museum do not change otherwise. About 190 bare years stay, because the record has no date that could decide.
+islam.museum do not change otherwise. A year that the rule cannot decide gets its sign by a row in `texts` of
+`schema/record-fixes.json`, after somebody has read the sentence (46 rows on 24 December 2026).
 Code: `tools/ingest/lib/hijri-text.ts`; `tests/hijri-text.test.ts`.
 
 ### D263 · The owner of a numbered tomb can come from the category of its pictures, or from a book

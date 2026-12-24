@@ -6,11 +6,12 @@
 //   node tools/ingest/wikidata.ts [--dry] [--new <file>]
 //
 // `--dry` writes nothing. `--new <file>` lists the records that the last run did not have.
+import { addTies, tiesFile } from './lib/ties.ts';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadFormer } from '../check/addresses.ts';
 import { findBlocked } from '../safety/blocked.ts';
-import { COARSE, activeText, addNote, chapterForDate, chaptersOfSpan, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, fitsDates, lifeCannotBe, longLife, sharperDate, shortDate, otherYearInDescription, periodChapters, signIsMissing, twoParents, yearFor, yearsInName } from './lib/chronology.ts';
+import { COARSE, activeText, addNote, chapterForDate, chaptersOfSpan, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, fitsDates, lifeCannotBe, longLife, sharperDate, shortDate, otherYearInDescription, periodChapters, signIsMissing, twoParents, withoutLifeYears, yearFor, yearsInName } from './lib/chronology.ts';
 import { belongFile, belonging, egyptianPlaces } from './lib/belong.ts';
 import { betterLine, fixesFile, formerIdsOfFixes } from './lib/fixes.ts';
 import { loadDivisions, locate, kmToGovernorate } from './lib/geo.ts';
@@ -33,7 +34,7 @@ import { stateFile, stateReader } from './lib/states.ts';
 import { TOLD_APART, portLabel, tellApart } from './lib/tellapart.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { dynastyNumbers } from './objects/lib.ts';
-import { isNoGenre, isValueKind, ownMedium, valueReader, valuesFile } from './lib/values.ts';
+import { isNoGenre, isValueKind, nativeName, ownMedium, titleOfALife, valueReader, valuesFile } from './lib/values.ts';
 import { best, first, HARVESTED, ids, moreEntities, needQualifiers, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
 const DRY = process.argv.includes('--dry');
@@ -441,20 +442,26 @@ function rightPlaces(id: string, geo: [number, number], rel: Rel[], src: Src[]):
 const measures = readMeasures();
 const VALUES = valueReader(valuesFile());
 function build(k: Kept, id: string): Rec {
-  const e = k.e;
+  let e = k.e;
   const names: Name[] = [];
   const relabel = LABEL.get(e.q);
   if (relabel) useFix('labels', e.q, relabel[1]!, e);
   const label = k.kind === 'port' && /^port in /i.test(e.den ?? '') ? portLabel(relabel?.[2] ?? e.en!) : relabel?.[2] ?? e.en!;
+  // The Arabic label of a person can be the title of an article about the life or the death: it is no name.
+  if (k.cls === 'person') {
+    for (const n of [e.ar, ...(e.aar ?? [])]) if (n && titleOfALife(n)) bump('names: an Arabic name of a person that is a title ("the killing of …"), left out');
+    const [first, ...more] = [e.ar, ...(e.aar ?? [])].filter((n): n is string => n !== undefined && !titleOfALife(n));
+    e = { ...e, ar: first, aar: more };
+  }
   // A name stands as Arabic only when it is written in Arabic letters. The Arabic field of Wikidata also holds
   // Latin text ("Hizb Misr El-Fatah", "TT1") and, for the gold dinar, Japanese.
   const arabic = (t: string) => /\p{Script=Arabic}/u.test(t);
   // The first Arabic name is the title of the Arabic page: a label row can give that one too.
   if (relabel?.[4]) names.push({ t: relabel[4], lang: 'ar' });
-  if (e.ar && arabic(e.ar)) names.push({ t: e.ar, lang: 'ar', ...(relabel?.[4] ? { type: 'variant' as const } : {}), s: 0 });
+  if (e.ar && arabic(e.ar) && e.ar !== relabel?.[4]) names.push({ t: e.ar, lang: 'ar', ...(relabel?.[4] ? { type: 'variant' as const } : {}), s: 0 });
   // The label of the source stays among the names of a record that has another label (schema/record-fixes.json), when the
   // new label does not hold it: "Moses" says nothing beside "Moses, bishop of Awsim", and stands for a prophet.
-  for (const a of [...(relabel && !label.includes(e.en!) ? [e.en!] : []), ...(e.aen ?? []).slice(0, 8)]) if (a !== label && !names.some((n) => n.t === a)) names.push({ t: a, lang: 'en', type: 'variant', s: 0 });
+  for (const a of [...(relabel && !label.includes(e.en!) && !(k.cls === 'person' && titleOfALife(e.en!)) ? [e.en!] : []), ...(e.aen ?? []).slice(0, 8)]) if (a !== label && !names.some((n) => n.t === a)) names.push({ t: a, lang: 'en', type: 'variant', s: 0 });
   for (const a of [e.ar, ...(e.aar ?? []).slice(0, 4)]) {
     if (!a || names.some((n) => n.t === a)) continue;
     if (arabic(a)) names.push({ t: a, lang: 'ar', type: 'variant', s: 0 });
@@ -464,7 +471,7 @@ function build(k: Kept, id: string): Rec {
   for (const p of ['P1705', 'P1559', 'P1448']) {
     for (const item of e.c[p] ?? []) {
       const v = val<{ mt?: string; l?: string }>(item);
-      if (v?.mt && v.l && !names.some((n) => n.t === v.mt) && v.mt !== e.en) names.push({ t: v.mt, lang: v.l, type: 'native', s: 0 });
+      if (v?.mt && v.l && !names.some((n) => n.t === v.mt) && v.mt !== e.en) names.push({ t: v.mt, ...nativeName(k.cls, v.mt, v.l), s: 0 });
     }
   }
   // "TT263" says nothing, and the category of its pictures is "Tomb of Piay TT263": the source names the owner there only.
@@ -816,6 +823,8 @@ function build(k: Kept, id: string): Rec {
   if (typeof cat === 'string') x.commonscat = cat;
   if (hiero.length) x.hiero_markup = hiero;
 
+  if (k.cls === 'person') for (const row of addTies({ ext, label, facts, rel, src, start, end }, { wikidata: e.q, label: e.en! })) { tiesUsed.add(row); bump('people: the line that says what the person has to do with Egypt (schema/ties.json)'); }
+
   const said = DESC.get(e.q);
   if (said) {
     useFix('descs', e.q, said[1]!, e);
@@ -825,7 +834,12 @@ function build(k: Kept, id: string): Rec {
   // Two records became one: the join keeps the better line. "Temple" of Wikidata gives way to "The smaller of the two temples at Abu Simbel …".
   const other = pl && ext.pleiades && !said ? betterLine(e.den, pleiadesDesc.get(ext.pleiades)) : undefined;
   if (other) bump('a join with Pleiades: the line of Pleiades, which says more');
-  const den = said?.[3] ?? other ?? e.den;
+  let den = said?.[3] ?? other ?? e.den;
+  // The page prints the dates of the record; the line of the source does not say them again, or say others.
+  if (den && k.cls === 'person') {
+    const plain = withoutLifeYears(den, start, end);
+    if (plain !== den) { den = plain; bump('descriptions: the years of a life, which the record has as dates, taken out'); }
+  }
   const desc = den && !findBlocked(den).length ? den.charAt(0).toUpperCase() + den.slice(1) : undefined;
   // A prophet, a Companion or a figure of the stories of the prophets is never shown: the statements of the
   // entity, or the hand list.
@@ -840,6 +854,7 @@ function build(k: Kept, id: string): Rec {
   };
 }
 
+const tiesUsed = new Set<unknown>();
 const byClass = new Map<string, Rec[]>([['holder', smallHolders]]);
 const reignsUsed = new Set<string>();
 for (const k of kept) {
@@ -854,6 +869,7 @@ const atIslamMuseum = new Set(FIXES.wikidataOf.map((row) => row[2]!));
 for (const [what, rows] of [['labels', FIXES.labels], ['descs', FIXES.descs], ['pleiadesOf', FIXES.pleiadesOf], ['dates', FIXES.dates.filter((d) => d.wikidata).map((d) => [d.wikidata])], ['rels', FIXES.rels.map((d) => [d.wikidata])]] as [string, string[][]][]) {
   for (const row of rows) if (!fixed.has(`${what} ${row[0]}`) && !(what === 'pleiadesOf' && atIslamMuseum.has(row[0]!))) throw new Error(`schema/record-fixes.json (${what}) names ${row[0]}, and this tool makes no record of it`);
 }
+for (const row of tiesFile().books) if (row.wikidata && !tiesUsed.has(row)) throw new Error(`schema/ties.json names ${row.wikidata} (${row.label}), and the tool did not use the row`);
 for (const q of RULE.reigns.keys()) if (mine.has(q) && !reignsUsed.has(q)) throw new Error(`schema/rulers.json (reigns) names ${q}, and the tool did not use the row`);
 // Edges may point to a record that the last test removed. Drop those edges.
 const alive = new Set<string>();
