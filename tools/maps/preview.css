@@ -1,0 +1,24 @@
+/* Styles of the basemap test page. The colours are the design tokens of docs/engineering/03-design-system.md. */
+html, body { height: 100%; margin: 0; }
+body { font: 15px/1.4 "Noto Sans", system-ui, sans-serif; }
+body[data-theme="black-land"] { background: #0c0a07; color: #efe6cf; }
+body[data-theme="papyrus"] { background: #f6efe0; color: #1c1710; }
+#map { position: absolute; inset: 0; background: transparent; }
+#readout {
+  position: absolute; left: 12px; bottom: 6px; margin: 0; z-index: 1000; padding: 2px 8px;
+  font-size: 13px; background: var(--panel); color: inherit; border: 1px solid var(--line);
+}
+body[data-theme="black-land"] { --panel: #16120bcc; --line: #8a7440; --marker: #d4af37; --label: #efe6cf; --halo: #0c0a07; }
+body[data-theme="papyrus"] { --panel: #fffaf0cc; --line: #7d6b45; --marker: #9c2f12; --label: #1c1710; --halo: #f6efe0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.leaflet-container { font: inherit; }
+.leaflet-control-attribution { background: var(--panel) !important; color: inherit !important; max-width: 70vw; }
+.leaflet-control-attribution a { color: inherit !important; text-decoration: underline; }
+.leaflet-control-layers, .leaflet-bar a {
+  background: var(--panel) !important; color: inherit !important; border-color: var(--line) !important;
+}
+.demo-label {
+  background: none; border: 0; box-shadow: none; padding: 0; color: var(--label); font-size: 14px;
+  text-shadow: 0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 2px var(--halo);
+}
+.demo-label::before { display: none; }

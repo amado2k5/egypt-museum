@@ -1,0 +1,153 @@
+// The parts that every page shares: the head, the header, the locator (the Ribbon and the River) and the footer.
+// Nothing here may change between builds of the same schema: no date, no count, no version (decision D18).
+import { HIERO_CSS } from '../lib/assets.ts';
+import { h, raw, type Raw } from '../lib/html.ts';
+import { span, year } from '../lib/dates.ts';
+import { t } from '../lib/strings.ts';
+import type { Store } from '../lib/store.ts';
+
+export type PageOpts = {
+  /** The address of the page, starting and ending with a slash. */
+  url: string;
+  title: string;
+  desc?: string;
+  /** Ids of the chapter and the reach that the page belongs to. */
+  chapter?: string;
+  reach?: string;
+  /** The hall that is marked in the header. */
+  hall?: string;
+  /** Extra elements for the head (JSON-LD, extra styles or scripts for one page family). */
+  head?: Raw;
+  /** A picture for link previews (an absolute path). */
+  image?: string;
+  /** Layout class on <body>. */
+  layout?: string;
+  /** False for pages that search engines should not list (the 404 page). */
+  index?: boolean;
+  /** Extra scripts at the end of the body. */
+  scripts?: string[];
+};
+
+const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
+
+/** The label of a chapter with its years: "The New Kingdom, 1548–1086 BCE". */
+export function chapterYears(c: { start: number; end: number | null; shown_start?: string }): string {
+  if (c.start < -100000) return `to ${year(c.end!)}`;
+  if (c.end === null) return `${c.start} to the present`;
+  return span({ y: c.start }, { y: c.end });
+}
+
+const locatorCache = new Map<string, Raw>();
+
+/**
+ * The locator. A page that has a reach keeps it when the visitor moves in time, and a page that has a chapter
+ * keeps it when the visitor moves along the River: the links then go to the crossing of the two.
+ */
+function locator(store: Store, chapter?: string, reach?: string): Raw {
+  const key = `${chapter ?? ''}|${reach ?? ''}`;
+  const hit = locatorCache.get(key);
+  if (hit) return hit;
+  const cNow = store.chapters.find((c) => c.id === chapter);
+  const rNow = store.reaches.find((r) => r.id === reach);
+  const ribbon = store.chapters.map((c) => {
+    const href = rNow ? `/at/${slugOf(rNow.id)}/${slugOf(c.id)}/` : `/${c.id}/`;
+    return h`<li><a href="${href}" data-c="${slugOf(c.id)}"${c.id === chapter ? raw(' aria-current="true"') : ''}><span class="n">${c.n}</span><span class="l">${c.label}<span class="y">, ${chapterYears(c)}</span></span></a></li>`;
+  });
+  const river = store.reaches.map((r) => {
+    const href = cNow ? `/at/${slugOf(r.id)}/${slugOf(cNow.id)}/` : `/${r.id}/`;
+    return h`<li class="${r.beside ? 'beside' : 'on-river'}"><a href="${href}" data-r="${slugOf(r.id)}"${r.id === reach ? raw(' aria-current="true"') : ''}><span class="l">${r.short}</span></a></li>`;
+  });
+  const out = h`<nav class="ribbon" aria-label="${t('loc.ribbon')}"><p class="now"><span class="k">${t('loc.when')}</span> ${cNow
+    ? h`<a href="/${cNow.id}/">${cNow.label}</a> <span class="y">${chapterYears(cNow)}</span>`
+    : h`<a href="/time/">${t('loc.allTime')}</a>`}</p>
+<ol>${ribbon}</ol></nav>
+<nav class="river" aria-label="${t('loc.river')}"><p class="now"><span class="k">${t('loc.where')}</span> ${rNow
+    ? h`<a href="/${rNow.id}/">${rNow.label}</a>`
+    : h`<a href="/places/">${t('loc.allPlaces')}</a>`}</p>
+<ol>${river}</ol></nav>`;
+  locatorCache.set(key, out);
+  return out;
+}
+
+let headerCache: Map<string, Raw> | undefined;
+function header(store: Store, hall?: string): Raw {
+  headerCache ??= new Map();
+  const hit = headerCache.get(hall ?? '');
+  if (hit) return hit;
+  const halls = (store.site.halls as { id: string; path: string }[]).map((x) =>
+    h`<li><a href="${x.path}"${x.id === hall ? raw(' aria-current="page"') : ''}>${t(`nav.${x.id}`)}</a></li>`);
+  const out = h`<header class="site-head">
+<a class="mark" href="/" aria-label="${t('site.home')}"><span class="mark-g" lang="egy" aria-hidden="true">${raw(store.site.mark_html ?? '')}</span><span class="mark-n">${t('mark.name')}</span> <span class="mark-s">${t('mark.sub')}</span></a>
+<nav class="halls" aria-label="${t('nav.halls')}"><ul>${halls}<li class="nav-search"><a href="/search/"${hall === 'search' ? raw(' aria-current="page"') : ''}>${t('nav.search')}</a></li></ul></nav>
+<form class="find" action="/search/" role="search"><label class="vh" for="q">${t('find.label')}</label><input id="q" name="q" type="search" placeholder="${t('find.placeholder')}" autocomplete="off" spellcheck="false"><button type="submit">${t('find.button')}</button></form>
+<div class="switches" hidden><button type="button" class="sw" data-switch="theme" aria-pressed="false">${t('switch.theme')}</button><button type="button" class="sw" data-switch="room" aria-pressed="false" title="${t('switch.room.hint')}">${t('switch.room')}</button></div>
+</header>`;
+  headerCache.set(hall ?? '', out);
+  return out;
+}
+
+let footerCache: Raw | undefined;
+function footer(store: Store): Raw {
+  if (footerCache) return footerCache;
+  const link = (href: string, key: string) => h`<li><a href="${href}">${t(key)}</a></li>`;
+  footerCache = h`<footer class="site-foot">
+<nav aria-label="${t('foot.museum')}"><h2>${t('foot.museum')}</h2><ul>${[
+    link('/about/', 'foot.about'), link('/about/method/', 'foot.method'), link('/about/sources/', 'foot.sources'),
+    link('/about/cite/', 'foot.cite'), link('/about/changelog/', 'foot.changelog')]}</ul></nav>
+<nav aria-label="${t('foot.legal')}"><h2>${t('foot.legal')}</h2><ul>${[
+    link('/about/privacy/', 'foot.privacy'), link('/about/disclaimer/', 'foot.disclaimer'),
+    link('/about/licences/', 'foot.licences'), link('/about/accessibility/', 'foot.accessibility'),
+    link('/about/report/', 'foot.report')]}</ul></nav>
+<nav aria-label="${t('foot.open')}"><h2>${t('foot.open')}</h2><ul>${[
+    link('/about/data/', 'foot.data'),
+    h`<li><a href="${store.site.repository}" rel="external">${t('foot.code')}</a></li>`,
+    h`<li><a href="${store.site.parent.url}" rel="external">${t('foot.parent')}</a></li>`]}</ul></nav>
+<p class="foot-line">${t('foot.line')}</p>
+</footer>`;
+  return footerCache;
+}
+
+/** A whole page. `body` is the content of <main>. */
+export function page(store: Store, o: PageOpts, body: Raw): string {
+  const site = store.site;
+  const title = o.url === '/' ? t('site.title') : `${o.title} · ${t('site.title')}`;
+  const canonical = `${site.origin}${o.url}`;
+  const desc = (o.desc ?? site.tagline).replace(/\s+/g, ' ').trim().slice(0, 300);
+  const cSlug = o.chapter ? slugOf(o.chapter) : undefined;
+  const rSlug = o.reach ? slugOf(o.reach) : undefined;
+  const scripts = ['/assets/site.js', ...(o.scripts ?? [])];
+  // A page that shows hieroglyphs loads their stylesheet (the font subsets and the layout classes).
+  const hiero = body.s.includes('class="hiero');
+  return h`<!doctype html>
+<html lang="${site.lang}"${cSlug ? raw(` data-chapter="${cSlug}"`) : ''}${rSlug ? raw(` data-reach="${rSlug}"`) : ''}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+${o.index === false ? raw('<meta name="robots" content="noindex">') : h`<link rel="canonical" href="${canonical}">`}
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="/assets/site.css">${hiero ? raw(`\n<link rel="stylesheet" href="${HIERO_CSS}">`) : ''}
+<script src="/assets/theme.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="${t('site.title')}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${o.title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${canonical}">
+${o.image ? h`<meta property="og:image" content="${site.origin}${o.image}">` : ''}
+${o.head ?? ''}
+</head>
+<body${o.layout ? raw(` class="${o.layout}"`) : ''}>
+<a class="skip" href="#main">${t('site.skip')}</a>
+${header(store, o.hall)}
+${locator(store, o.chapter, o.reach)}
+<main id="main" tabindex="-1">
+${body}
+</main>
+${footer(store)}
+${scripts.map((s) => h`<script type="module" src="${s}"></script>`)}
+</body>
+</html>
+`.s;
+}

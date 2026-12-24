@@ -1,0 +1,121 @@
+// Small parts used by many pages: links, cards, lists with pages, the name plate, figures, breadcrumbs.
+import { h, join, num, raw, type Raw } from '../lib/html.ts';
+import { span } from '../lib/dates.ts';
+import { hasString, t } from '../lib/strings.ts';
+import type { R, Store } from '../lib/store.ts';
+
+const RTL = new Set(['ar', 'arz', 'he', 'fa', 'ota', 'ur', 'syr']);
+const langBase = (tag: string) => tag.split('-')[0];
+
+/** A string in another script or language, tagged and isolated so that brackets beside it stay in place. */
+export function foreign(text: string, lang: string): Raw {
+  const base = langBase(lang);
+  const latin = /-Latn$/i.test(lang);
+  if (RTL.has(base) && !latin) return h`<bdi lang="${lang}" dir="rtl">${text}</bdi>`;
+  if (latin) return h`<i lang="${lang}">${text}</i>`;
+  return h`<span lang="${lang}">${text}</span>`;
+}
+
+export function langName(lang: string): string {
+  const base = langBase(lang);
+  const key = `rec.lang.${base}`;
+  return hasString(key) ? t(key) : lang;
+}
+
+/** The kind of a record in words: "pyramid", "city", "person". */
+export function kindLabel(store: Store, r: R, plural = false): string {
+  const k = store.schema.kinds[r.cls]?.[r.kind];
+  return k ? k[plural ? 1 : 0] : r.kind.replace(/-/g, ' ');
+}
+
+/** The years of a record, short. People: "1507–1458 BCE" or "born 1957". */
+export function years(r: R): string {
+  if (r.cls === 'person') return span(r.start, r.end, { from: 'born', until: 'died' });
+  if (r.cls === 'period') return '';
+  return span(r.start, r.end, { from: r.cls === 'event' || r.cls === 'work' || r.cls === 'object' ? '' : 'from', until: 'until' }).trim();
+}
+
+export function link(r: R): Raw {
+  return h`<a href="${r.url}">${r.label}</a>`;
+}
+
+/** The first Arabic name of a record, if it has one. */
+export function arabicName(r: R): string | undefined {
+  return r.names?.find((n) => n.lang === 'ar' && n.type !== 'variant')?.t ?? r.names?.find((n) => n.lang === 'ar')?.t;
+}
+
+export function thumb(store: Store, r: R, width = 400): Raw | '' {
+  const m = r.img?.[0] ? store.byId.get(r.img[0]) : undefined;
+  if (!m?.file || m.flags?.includes('prophet-depiction') || m.flags?.includes('human-remains')) return '';
+  const w = m.file.w.find((x) => x >= width) ?? m.file.w[m.file.w.length - 1];
+  const ratio = m.file.ow && m.file.oh ? m.file.oh / m.file.ow : 1;
+  return h`<img class="thumb" src="/media/${m.file.base}-${w}.${m.file.fmt}" width="${w}" height="${Math.round(w * ratio)}" alt="" loading="lazy" decoding="async">`;
+}
+
+/** One record as an item of a list: name, Arabic name, kind and years, one line. */
+export function card(store: Store, r: R, opts: { pic?: boolean; desc?: boolean } = {}): Raw {
+  const ar = arabicName(r);
+  // A kind that only repeats the class ("person") says nothing in a list.
+  const meta = join([r.kind === r.cls ? '' : kindLabel(store, r), years(r)], ' · ');
+  return h`<li class="card">${opts.pic ? thumb(store, r) : ''}<a href="${r.url}">${r.label}</a>${ar ? h` ${foreign(ar, 'ar')}` : ''}<span class="meta">${meta}</span>${opts.desc !== false && r.desc ? h`<span class="desc">${r.desc}</span>` : ''}</li>`;
+}
+
+export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boolean; cls?: string } = {}): Raw {
+  return h`<ul class="cards${opts.cls ? ' ' + opts.cls : ''}">${list.map((r) => card(store, r, opts))}</ul>`;
+}
+
+export function crumbs(items: [string, string][]): Raw {
+  return h`<nav class="crumbs" aria-label="${t('crumb.label')}"><ol><li><a href="/">${t('crumb.home')}</a></li>${
+    items.map(([href, label]) => h`<li><a href="${href}">${label}</a></li>`)}</ol></nav>`;
+}
+
+/** The links to the pages of a long list. */
+export function pager(base: string, pageNo: number, pages: number): Raw | '' {
+  if (pages <= 1) return '';
+  const url = (n: number) => (n === 1 ? base : `${base}${n}/`);
+  const shown = new Set<number>([1, 2, pages - 1, pages, pageNo - 2, pageNo - 1, pageNo, pageNo + 1, pageNo + 2]);
+  const items: Raw[] = [];
+  let last = 0;
+  for (let n = 1; n <= pages; n++) {
+    if (!shown.has(n)) continue;
+    if (n - last > 1) items.push(h`<li class="gap" aria-hidden="true">…</li>`);
+    items.push(n === pageNo ? h`<li><a href="${url(n)}" aria-current="page">${n}</a></li>` : h`<li><a href="${url(n)}">${n}</a></li>`);
+    last = n;
+  }
+  return h`<nav class="pager" aria-label="${t('list.pages')}"><p>${t('list.page', pageNo, pages)}</p><ol>${
+    pageNo > 1 ? h`<li><a rel="prev" href="${url(pageNo - 1)}">${t('list.prev')}</a></li>` : ''}${items}${
+    pageNo < pages ? h`<li><a rel="next" href="${url(pageNo + 1)}">${t('list.next')}</a></li>` : ''}</ol></nav>`;
+}
+
+export const PER_PAGE = 100;
+
+/** A heading with a count beside it. */
+export function countHead(level: 2 | 3, text: string, n: number, id?: string): Raw {
+  const tag = `h${level}`;
+  return raw(`<${tag}${id ? ` id="${id}"` : ''}>${h`${text}`.s} <span class="count">${num(n)}</span></${tag}>`);
+}
+
+/** The picture of a record with its caption, credit and licence. Human remains are behind a notice. */
+export function figure(store: Store, mediaId: string, lead = false): Raw | '' {
+  const m = store.byId.get(mediaId);
+  if (!m?.file) return '';
+  if (m.flags?.includes('prophet-depiction')) {
+    return h`<aside class="notice"><p>${t('notHere.prophet')}</p>${m.page ? h`<p><a href="${m.page}" rel="external">${t('fig.original')}</a></p>` : ''}</aside>`;
+  }
+  const f = m.file;
+  const ratio = f.ow && f.oh ? f.oh / f.ow : 0.75;
+  const largest = f.w[f.w.length - 1];
+  const src = (w: number) => `/media/${f.base}-${w}.${f.fmt}`;
+  const srcset = f.w.map((w) => `${src(w)} ${w}w`).join(', ');
+  const mid = f.w.find((w) => w >= 960) ?? largest;
+  const lic = m.lic ? store.schema.licences[m.lic] : undefined;
+  const img = h`<img src="${src(mid)}" srcset="${srcset}" sizes="(min-width: 60em) 46rem, 100vw" width="${mid}" height="${Math.round(mid * ratio)}" alt="${m.desc ?? m.label}"${lead ? raw(' fetchpriority="high"') : raw(' loading="lazy"')} decoding="async">`;
+  const caption = h`<figcaption><span class="cap">${m.label}</span> <span class="credit">${t('fig.credit')}: ${m.credit ?? ''}. ${t('fig.licence')}: ${
+    lic?.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : lic?.label ?? ''}.${
+    m.page ? h` <a href="${m.page}" rel="external">${t('fig.original')}</a>.` : ''}</span></figcaption>`;
+  if (m.flags?.includes('human-remains')) {
+    return h`<figure class="fig veil"><details><summary><img class="veil-img" src="/media/${f.base}-veil.${f.fmt}" width="64" height="${Math.round(64 * ratio)}" alt=""> <span>${t('veil.summary')}</span></summary>${
+      h`<img src="${src(mid)}" width="${mid}" height="${Math.round(mid * ratio)}" alt="${m.desc ?? m.label}" loading="lazy" decoding="async">`}</details><p class="veil-note">${t('veil.note')}</p>${caption}</figure>`;
+  }
+  return h`<figure class="fig${lead ? ' lead' : ''}"><a href="${src(largest)}">${img}</a>${caption}</figure>`;
+}

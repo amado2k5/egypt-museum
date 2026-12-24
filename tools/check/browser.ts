@@ -1,0 +1,132 @@
+// Checks that need a real browser: accessibility (axe-core, WCAG 2.2 AA), and every layout at thirteen screen
+// sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode.
+//
+//   npm run build && npm run check:browser [-- --quick]
+//
+// It serves dist/ on a free local port, opens one page of each template, and reports each problem with the page,
+// the size and the element. It exits with 1 when it finds a problem.
+import { createServer } from 'node:http';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { extname, join, normalize } from 'node:path';
+import { AxeBuilder } from '@axe-core/playwright';
+import { chromium, type Page } from 'playwright';
+import { ROOT } from './lib.ts';
+
+const DIST = join(ROOT, 'dist');
+const quick = process.argv.includes('--quick');
+if (!existsSync(join(DIST, 'index.html'))) { console.error('The site is not built; run `npm run build` first.'); process.exit(2); }
+
+export const SIZES: [string, number, number][] = [
+  ['small phone', 320, 568], ['phone', 360, 740], ['phone', 390, 844], ['large phone', 430, 932],
+  ['phone on its side', 844, 390], ['tablet', 768, 1024], ['tablet on its side', 1024, 768],
+  ['small laptop', 1280, 720], ['laptop', 1366, 768], ['laptop', 1440, 900], ['desktop or TV', 1920, 1080],
+  ['large desktop', 2560, 1440], ['4K projector', 3840, 2160],
+];
+
+const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
+const server = createServer((req, res) => {
+  let path = decodeURIComponent((req.url ?? '/').split('?')[0]);
+  if (path.endsWith('/')) path += 'index.html';
+  const file = join(DIST, normalize(path));
+  if (!file.startsWith(DIST) || !existsSync(file) || !statSync(file).isFile()) {
+    res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
+    res.end(readFileSync(join(DIST, '404.html')));
+    return;
+  }
+  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+  res.end(readFileSync(file));
+});
+await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+const address = server.address();
+const base = `http://127.0.0.1:${typeof address === 'object' && address ? address.port : 0}`;
+
+/** One page of each template. Record pages: the first record of each class in the sitemap order. */
+function samplePages(): string[] {
+  const pages = ['/', '/time/', '/places/', '/collection/', '/people/', '/writing/', '/life/', '/stories/', '/search/',
+    '/people/all/', '/people/all/a/', '/time/centuries/', '/day/', '/day/07-23/', '/about/', '/about/licences/',
+    '/about/data/', '/404.html'];
+  const urls: string[] = [];
+  for (let i = 1; existsSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`)); i++) {
+    for (const m of readFileSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) urls.push(m[1]);
+  }
+  const first = (re: RegExp) => { const u = urls.find((x) => re.test(x)); if (u) pages.push(u); };
+  for (const cls of ['person', 'place', 'monument', 'object', 'event', 'state', 'work', 'source', 'topic', 'deity', 'group', 'holder', 'sign', 'story', 'period', 'reach']) {
+    first(new RegExp(`^/${cls}/[^/]+/$`));
+  }
+  first(/^\/at\/[^/]+\/[^/]+\/$/);
+  first(/^\/year\/[^/]+\/$/);
+  first(/^\/century\/[^/]+\/$/);
+  first(/^\/[a-z]+\/[^/]+\/[a-z-]+\/2\/$/);
+  // Records chosen because they are long or hold much mixed-script text.
+  for (const u of ['/person/hatshepsut/', '/monument/great-pyramid-of-giza/', '/period/new-kingdom/', '/at/thebes/new-kingdom/', '/person/saladin/']) {
+    if (urls.includes(u) && !pages.includes(u)) pages.push(u);
+  }
+  return quick ? pages.slice(0, 6) : pages;
+}
+
+type Finding = { page: string; where: string; message: string };
+const findings: Finding[] = [];
+
+/** Layout problems of the page as it is now. The code that runs in the page is in in-page.js. */
+const IN_PAGE = readFileSync(join(import.meta.dirname, 'in-page.js'), 'utf8');
+async function layoutProblems(page: Page): Promise<string[]> {
+  return page.evaluate(IN_PAGE) as Promise<string[]>;
+}
+
+const browser = await chromium.launch();
+const pages = samplePages();
+console.log(`${pages.length} pages × ${SIZES.length} sizes, at ${base}`);
+try {
+  for (const js of [true, false]) {
+    const context = await browser.newContext({ javaScriptEnabled: js, colorScheme: 'dark' });
+    const page = await context.newPage();
+    for (const url of pages) {
+      const res = await page.goto(base + url, { waitUntil: 'load' });
+      if (!res || (res.status() !== 200 && url !== '/404.html')) { findings.push({ page: url, where: 'load', message: `the page answered ${res?.status()}` }); continue; }
+      // Without JavaScript three sizes are enough: the layout is the same, less the two switches.
+      const sizes = js ? SIZES : [SIZES[0], SIZES[5], SIZES[10]];
+      for (const [label, w, hgt] of sizes) {
+        await page.setViewportSize({ width: w, height: hgt });
+        for (const message of await layoutProblems(page)) findings.push({ page: url, where: `${w}×${hgt} (${label})${js ? '' : ', no JavaScript'}`, message });
+      }
+      if (!js) continue;
+      // Room mode, on a television and on a projector.
+      for (const [w, hgt] of [[1920, 1080], [3840, 2160], [1280, 720]]) {
+        await page.setViewportSize({ width: w, height: hgt });
+        await page.evaluate("document.documentElement.setAttribute('data-room', '')");
+        for (const message of await layoutProblems(page)) findings.push({ page: url, where: `${w}×${hgt}, Room mode`, message });
+        await page.evaluate("document.documentElement.removeAttribute('data-room')");
+      }
+      // Accessibility, on a phone and on a laptop, in both themes.
+      for (const scheme of ['dark', 'light'] as const) {
+        // With reduced motion the colours change at once; without it axe can read a colour in the middle of the
+        // 120 ms change from one theme to the other.
+        await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+        await page.waitForTimeout(150);
+        for (const [w, hgt] of [[390, 844], [1440, 900]]) {
+          await page.setViewportSize({ width: w, height: hgt });
+          const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+          for (const v of result.violations) {
+            findings.push({ page: url, where: `axe, ${scheme}, ${w}×${hgt}`, message: `${v.id}: ${v.help} (${v.nodes.length} element${v.nodes.length > 1 ? 's' : ''}; first: ${v.nodes[0]?.target.join(' ')})` });
+          }
+        }
+      }
+      await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' });
+    }
+    await context.close();
+  }
+} finally {
+  await browser.close();
+  server.close();
+}
+// The same problem on many sizes is reported once, with the number of places.
+const grouped = new Map<string, { n: number; first: Finding }>();
+for (const f of findings) {
+  const key = `${f.page}|${f.message.replace(/\d+px/g, 'px').replace(/\d+×\d+/g, '')}`;
+  const g = grouped.get(key);
+  if (g) g.n++; else grouped.set(key, { n: 1, first: f });
+}
+for (const { n, first } of grouped.values()) console.log(`FAIL  ${first.page}  [${first.where}${n > 1 ? ` and ${n - 1} more` : ''}]  ${first.message}`);
+console.log(findings.length ? `\n${grouped.size} problems (${findings.length} findings).` : '\nNo problem found.');
+process.exit(findings.length ? 1 : 0);

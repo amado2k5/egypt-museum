@@ -106,9 +106,10 @@ optional and is also started by the founder.
 **D23 · Two search tiers: a names index for every record, Pagefind for prose.** See `04`, 8. Set aside: Pagefind
 over everything (index size and build time at 150,000 pages), a search service (runtime server code).
 
-**D24 · The museum draws its own basemap and serves it as PMTiles from R2, shown with Leaflet.** See `04`, 9. To
-be confirmed by a test of tile size and drawing time; if the test fails, the fallback is a static shaded-relief
-image per reach with points drawn in SVG.
+**D24 · The museum draws its own basemap and serves it as PMTiles from R2, shown with Leaflet.** See `04`, 9.
+Confirmed by the test of 23 December 2026 (`07-maps.md`): 30.4 MB and 55.2 MB for zooms 4 to 12, no tile error in
+Chromium, WebKit and Firefox, and a median of 0.24 to 0.30 s to draw a view from a local server. The fallback (a
+static shaded-relief image per reach) was not needed.
 
 **D25 · The graph service uses the Neo4j HTTP Query API with fixed statements.** As islam.museum's does. The load
 order for the Free tier is in `04`, 7e.
@@ -180,3 +181,56 @@ foreign-script text themselves (`<bdi>`), so the marks are not needed.
 read back from Wikidata, and was verified by a tool against the harvested labels (lesson
 `identifiers-from-tools`). The first matching type in the table's order decides the class and the kind.
 
+
+**D40 · Reports go to GitHub issues of this repository and to islam.museum's public address.** The report page
+names `https://github.com/amado2k5/egypt-museum/issues/new` and `discover@islam.museum`. Why: islam.museum's own
+footer uses GitHub for reports and publishes that address for contact; the founder named no other channel for
+this museum. No private address is published. Reverse: edit `content/en/pages/report.md` and `cite.md`.
+
+**D41 · The River is drawn with the south at the top.** The reaches are listed from the First Cataract to the sea,
+so the list, the drawing and the direction of the water agree, and "upstream" is up on the screen and on a
+remote control. Option set aside: north at the top, as on a map; then the first item of the list would be the
+last reach of the river, or the keyboard order would run against the drawing. The atlas keeps north at the top.
+
+**D42 · The header and the Ribbon do not stick; only the River rail does.** Why: a bar that sticks can cover the
+focused element (WCAG 2.2, 2.4.11) and takes a third of a phone's screen. Reverse: one `position: sticky` rule.
+
+**D43 · The manifest of a build is made by the deploy tool** (`tools/deploy/manifest.mjs`), as the last step of
+`npm run build`, and not by the generator. Why: one writer and one format; the publisher and the check `manifest`
+read the same file. The manifest lists every file except the build's own notes under `_meta/`.
+
+**D44 · Font files have hashed names and are not preloaded.** See `03`, section 3. Why: a year of caching without a
+stale font, and no hashed name inside a page.
+
+**D45 · Build output goes to a RAM disk on this Mac** (`tools/dev/ramdisk.sh`; `dist/` is a link to it). Why:
+measured on 24 December 2026, a full build took 94 to 375 seconds on the external drive while other jobs used it,
+and 19 seconds on the RAM disk. The RAM disk holds only output that a build makes again. CI builds in its own
+workspace and does not use it. Reverse: `sh tools/dev/ramdisk.sh off`.
+
+**D46 · Prose files use `##` as their first level of heading.** The title of the page is the only `h1`; the
+generator moves the headings of a record's account one level down, and a `#` in a prose file stops the build.
+
+**D47 · A list of a record's connections shows twelve and links to the rest.** Each group of connections has its
+own list pages at `/<class>/<slug>/<group>/`, at most 100 rows a page. Why: the page of Cairo or of the Met would
+otherwise pass the page-weight limit.
+
+**D48 · The licence file names the new folders.** `LICENSE.md` now says: code MIT (`scripts/`, `tools/`, `site/`
+code, `workers/`, `tests/`); data CC0 (`data/`, `derived/`, `schema/`, catalogue, manifests); text CC BY-SA 4.0
+(`content/`, documents); fonts under the SIL Open Font License; third-party media under their own licences. The
+summaries copied from islam.museum are text under CC BY-SA 4.0 and are named as the one exception in the data.
+
+**D49 · The template helper marks every word in another script with its language.** Wherever `h` puts a string
+into the text of an element, a run of Arabic, Hebrew, Coptic, Greek or hieroglyphic characters gets
+`<bdi lang="ar" dir="rtl">` or `<span lang="…">` (`site/lib/html.ts`, `markScripts`). A value inside a tag, inside
+`<title>` and the like, or inside an element that already names a language is only escaped. Prose and the
+summaries copied from islam.museum pass through the same function. Why: sources put Arabic into English labels
+and descriptions; the first run of the check found 1,151 pages with such text and no language (WCAG 3.1.2). A rule
+in the helper cannot be forgotten by a template. Limits: Arabic script is marked `ar` and Greek script `el`,
+whatever the language is; a template that knows better uses `foreign(text, lang)`. Option set aside: marking at
+each place a label is printed; there are too many, and the next template would forget.
+
+**D50 · Two slips of typing are removed from labels, names and descriptions when records are written**
+(`tidyText`): an Arabic vowel mark that follows no Arabic letter ("◌ِAbdul"), and a Greek capital in a Latin word
+("Οfficer"). File names (`x.p18`) are kept exactly as the source has them, because a changed character names
+another file. `tools/ingest/retidy.ts` applies a new rule to the records in git without a new ingest run; on
+24 December 2026 it changed 9 records.

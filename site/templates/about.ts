@@ -1,0 +1,101 @@
+// The pages about the museum: the legal family, the method, the sources and the open data. Their prose is in
+// content/en/pages/<slug>.md. A figure in the prose is never typed: `{{n:person}}` is replaced by the number of
+// records of the class at the time of the build.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { esc, h, num, raw, type Raw } from '../lib/html.ts';
+import type { Out } from '../lib/out.ts';
+import { Notes, prose } from '../lib/prose.ts';
+import { byName, type Store } from '../lib/store.ts';
+import { t } from '../lib/strings.ts';
+import { crumbs } from './parts.ts';
+import { page } from './shell.ts';
+
+const PAGES = join(ROOT, 'content', 'en', 'pages');
+
+type Front = { title: string; desc?: string; order?: number; body: string };
+
+function parse(text: string, file: string): Front {
+  const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
+  if (!m) throw new Error(`${file}: the page needs a front part between two lines of ---`);
+  const meta: Record<string, string> = {};
+  for (const line of m[1].split('\n')) {
+    const i = line.indexOf(':');
+    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  if (!meta.title) throw new Error(`${file}: no title`);
+  return { title: meta.title, desc: meta.desc, order: meta.order ? Number(meta.order) : undefined, body: m[2] };
+}
+
+/** Replaces the tokens of a page with values read from the data. An unknown token stops the build. */
+function fill(store: Store, text: string, file: string): string {
+  return text.replace(/\{\{([a-z-]+)(?::([a-z0-9-]+))?\}\}/g, (_m, name: string, arg?: string) => {
+    if (name === 'n' && arg === 'records') return num(store.byId.size);
+    if (name === 'n' && arg === 'chapters') return String(store.chapters.length);
+    if (name === 'n' && arg === 'reaches') return String(store.reaches.length);
+    if (name === 'n' && arg === 'im') return num([...store.byId.values()].filter((r) => r.own === 'im').length);
+    if (name === 'n' && arg && store.schema.classes[arg]) return num(store.byClass.get(arg)?.length ?? 0);
+    if (name === 'repo') return String(store.site.repository);
+    if (name === 'sources-table') return sourcesTable(store);
+    if (name === 'data-table') return dataTable(store);
+    if (name === 'changelog') return changelog();
+    throw new Error(`${file}: unknown token {{${name}${arg ? ':' + arg : ''}}}`);
+  });
+}
+
+/** The collections and datasets that records come from, with the licence of each and the number of records. */
+function sourcesTable(store: Store): string {
+  const uses = new Map<string, number>();
+  for (const r of store.byId.values()) for (const s of r.src) uses.set(s.id, (uses.get(s.id) ?? 0) + 1);
+  const rows = (store.byClass.get('source') ?? []).filter((s) => s.prov.by === 'ingest/base').sort(byName).map((s) => {
+    const lic = s.lic ? store.schema.licences[s.lic] : undefined;
+    const pub = s.facts?.find((f) => f.k === 'publisher')?.v ?? '';
+    return `<tr><th scope="row"><a href="${s.url}">${esc(s.label)}</a></th><td>${esc(String(pub))}</td><td>${lic ? (lic.url ? `<a href="${lic.url}" rel="license external">${esc(lic.label)}</a>` : esc(lic.label)) : ''}</td><td class="num">${num(uses.get(s.id) ?? 0)}</td></tr>`;
+  });
+  return `\n\n<div class="table-wrap"><table><caption>Collections and datasets that the records come from</caption><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th><th scope="col">Licence</th><th scope="col">Records that cite it</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>\n\n`;
+}
+
+function dataTable(store: Store): string {
+  const rows = [...store.byClass.keys()].sort().map((cls) => {
+    const c = store.schema.classes[cls];
+    return `<tr><th scope="row"><a href="/data/${cls}.jsonl.gz">${cls}.jsonl.gz</a></th><td>${esc(c?.plural ?? cls)}</td><td class="num">${num(store.byClass.get(cls)!.length)}</td></tr>`;
+  });
+  return `\n\n<div class="table-wrap"><table><caption>The records, one file for each class</caption><thead><tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col">Records</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>\n\n`;
+}
+
+/** The changelog is built from the files of changelog.d/, newest first by file name. */
+function changelog(): string {
+  const dir = join(ROOT, 'changelog.d');
+  if (!existsSync(dir)) return '';
+  return readdirSync(dir).filter((f) => f.endsWith('.md')).sort().reverse()
+    .map((f) => readFileSync(join(dir, f), 'utf8').trim()).join('\n\n');
+}
+
+export function aboutPages(store: Store, out: Out): number {
+  if (!existsSync(PAGES)) return 0;
+  let n = 0;
+  for (const f of readdirSync(PAGES).filter((x) => x.endsWith('.md')).sort()) {
+    const slug = f.slice(0, -3);
+    const front = parse(readFileSync(join(PAGES, f), 'utf8'), f);
+    const url = slug === 'index' ? '/about/' : `/about/${slug}/`;
+    const notes = new Notes();
+    // Raw HTML from the tokens is put in after the Markdown is rendered, so that Markdown never sees it.
+    const holders: string[] = [];
+    const filled = fill(store, front.body, f).replace(/\n\n<div class="table-wrap">[\s\S]*?<\/div>\n\n/g, (m) => { holders.push(m.trim()); return `\n\nTABLEHOLDER${holders.length - 1}\n\n`; });
+    let html = prose(filled, notes).s;
+    html = html.replace(/<p>TABLEHOLDER(\d+)<\/p>/g, (_m, i: string) => holders[Number(i)]);
+    const body = h`<article class="doc">${crumbs(slug === 'index' ? [] : [['/about/', t('foot.about')]])}
+<header class="rec-head"><h1>${front.title}</h1>${front.desc ? h`<p class="lede">${front.desc}</p>` : ''}</header>
+${raw(html)}</article>`;
+    out.page(url, page(store, { url, title: front.title, desc: front.desc, layout: 'p-doc' }, body));
+    n++;
+  }
+  return n;
+}
+
+export function notFoundPage(store: Store, out: Out): void {
+  const body: Raw = h`<article class="doc"><header class="rec-head"><h1>${t('notFound.title')}</h1><p class="lede">${t('notFound.text')}</p></header>
+<p><a href="/">Home</a> · <a href="/search/">Search</a> · <a href="/places/all/">Places from A to Z</a> · <a href="/people/all/">People from A to Z</a></p></article>`;
+  out.write('404.html', page(store, { url: '/404/', title: t('notFound.title'), index: false, layout: 'p-doc' }, body));
+}

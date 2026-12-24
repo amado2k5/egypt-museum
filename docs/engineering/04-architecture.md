@@ -190,7 +190,7 @@ islam.museum's names where the meaning is the same (`located_in`, `part_of`, `ru
   administrative divisions data (CC BY 4.0). Gazetteer places are attached to districts by a point-in-polygon join
   against the district polygons (geoBoundaries ADM2), which the gazetteer did not have.
 - **River order.** Places in the valley are ordered by their distance along the Nile's centre line, measured from
-  the First Cataract. That gives every valley place an upstream and a downstream neighbour. Places off the river are
+  Egypt's southern border at 22° N (`riverKm` in `tools/ingest/lib/geo.ts`; the Low Dam at Aswan is at km 344.6). That gives every valley place an upstream and a downstream neighbour. Places off the river are
   ordered within their reach from south to north.
 - **Ancient and medieval layers** come from Pleiades (CC BY), al-Thurayya (CC BY) and the AWMC data (ODbL). A modern
   place and an ancient place are linked by `same_as` only where Wikidata or Pleiades records the identity;
@@ -258,7 +258,8 @@ romanised by the museum; a record needs at least one source; the manifest `licen
 4. **Emit data**: the names index for search, the atlas point files, the redirect table, sitemaps, `robots.txt`,
    `llms.txt`, bulk downloads of the records, and `dist/_meta/build.json` (counts and timings).
 5. **Index prose** with Pagefind over pages marked as having prose.
-6. **Manifest**: `dist/_meta/manifest.json`, the SHA-256 and size of every file.
+6. **Manifest**: `dist/_meta/manifest.json`, the SHA-256 and size of every file, written by
+   `tools/deploy/manifest.mjs` after the generator ends (D43).
 
 A build is a function of the commit: no clock, no random numbers, sorted output. Target time: under 10 minutes on a
 GitHub runner for the whole museum.
@@ -300,7 +301,7 @@ and A15). The publisher (`tools/deploy/publish.mjs`):
 1. reads `egypt/_meta/manifest.json` (one read);
 2. compares it with `dist/_meta/manifest.json`;
 3. prints the plan: files to write, bytes, files to delete, and the number of Class A operations;
-4. stops if the plan breaks a guard (`max_writes`, `min_pages`, the 2% delete limit) or if `dry_run` is set;
+4. stops if the plan breaks a guard (`max_writes`, `min_pages`, the 2% delete limit) or if `plan_only` is set;
 5. uploads in the order assets → data → pages, in a pool with time limits and retries, saving a progress manifest
    every 10,000 writes so a failed run resumes;
 6. deletes removed keys, then writes the manifest and the deploy record.
@@ -315,7 +316,7 @@ source and the source's own id, for example `/media/met/546454-960.avif`, and ne
 
 Originals never enter git, and this Mac holds no R2 credentials. So derivatives travel as **packs**: tar files of at
 most 1.9 GB attached to a GitHub release of this repository (`media-packs`), with an index in git
-(`derived/media/`: file → pack, SHA-256, bytes; see `08-media.md`). The deploy workflow downloads only the packs that hold files
+(`derived/media/packs.json` and `derived/media/files-<nn>.jsonl`: file → pack, SHA-256, bytes). The deploy workflow downloads only the packs that hold files
 missing from `egypt/_meta/media-manifest.json`, one pack at a time, and uploads them. Every file in a pack carries an
 open licence recorded in its media record, so the release is lawful to publish. Option set aside: asking the founder
 for R2 keys on the Mac; it would put a production secret on a development machine.
@@ -335,6 +336,9 @@ for R2 keys on the Mac; it would put a production secret on a development machin
   visitor input is passed as parameters after validation. Answers are cached with the synced revision in the key. A
   daily cron trigger writes a heartbeat so the instance stays active.
 - Every page is complete without the service. Only the "Connections" explorer calls it.
+- [09-graph-service.md](09-graph-service.md) has the details as built: the properties of a node, the exact order of
+  the cut, the guards of the sync, each endpoint with an example, the deploy steps, and what to do when the
+  instance was paused or deleted.
 
 ### 7f. Sharing the graph with islam.museum
 
@@ -359,9 +363,11 @@ a build that is already heavy.
 - **Locator** on every record with coordinates: an inline SVG of Egypt (outline, the Nile, the reach) with one
   point. No script and no network request beyond one shared outline file.
 - **The atlas**: Leaflet with a raster basemap drawn for this museum in both themes and stored as PMTiles: hill
-  shading from the Copernicus 30 m elevation model, the cultivated land from ESA WorldCover (the Black Land against
-  the Red Land), water from Natural Earth and OpenStreetMap. Zoom levels 4 to 10. Points are drawn from per-reach
-  files so a phone never loads all 20,000 places at once. Street-level detail is a link to OpenStreetMap.
+  shading from the Copernicus 30 m elevation model, the cultivated land and the lakes from ESA WorldCover (the
+  Black Land against the Red Land), rivers, canals and the border from OpenStreetMap. Zoom levels 4 to 10
+  everywhere, and 11 and 12 where the land is cultivated or built. Points are drawn from per-reach files so a
+  phone never loads all 20,000 places at once. Street-level detail is a link to OpenStreetMap. How the basemap
+  is made, its measured size and how to show it: `07-maps.md`.
 - Options set aside: MapLibre with vector tiles (heavier script, needs WebGL, and islam.museum planned it and did
   not ship it); third-party tile servers (a runtime dependency and a privacy leak).
 - Without JavaScript the atlas page is a list of reaches and governorates with their static maps.
@@ -392,11 +398,24 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:sitemaps` | every indexable page is in exactly one sitemap; no file above 45,000 addresses |
 | `npm test` | unit tests of the Workers, the publisher, the date and name code, the layout engine |
 
+**State on 24 December 2026.** `npm run check` runs 14 checks: `hygiene`, `encoding`, `safety`, `ids`, `schema`,
+`sources`, `doclinks` and `contrast` on the repository (`npm run check:data`), then `html`, `links`, `weight`,
+`shell`, `sitemaps` and `manifest` on the built site (`npm run check:built`; one scan of `dist/` feeds all six).
+`check:a11y` and `check:screens` are one tool, `npm run check:browser` (`tools/check/browser.ts`): Playwright and
+axe on one page of every family, 13 sizes from 320×568 to 3840×2160, both themes, Room mode, with and without
+JavaScript. `check:deterministic` is a step of the validate workflow: it builds a sample twice and compares the
+two folders. `licences`, `images`, `quran`, `hiero` and the verification of `{cite}` markers arrive with the sets
+that bring media, prose and hieroglyphs.
+
+The generator has four flags for work on this Mac: `--out <folder>`, `--only <class,…>`, `--sample <n>` (every page
+family with the n most important records of each class) and `--assets` (only styles, scripts and static files, on
+top of the last build). `npm run build` is the generator followed by `tools/deploy/manifest.mjs`.
+
 ## 11. Workflows
 
 | Workflow | Starts | Does |
 |---|---|---|
-| `validate.yml` | every pull request and push to main | checks, tests, the full build, the churn report |
+| `validate.yml` | every pull request and push to main | type check, checks of the records, tests, the full build, checks of the built site, two builds compared; a second job runs the browser check |
 | `deploy.yml` | by hand, owner or admin only, from main | build, publish the difference to R2, deploy the Workers, smoke test, deploy record, IndexNow |
 | `deploy-uat.yml` | by hand, owner or admin only | the same against the UAT bucket and host, never indexed, never announced |
 | `media.yml` | by hand, owner or admin only | upload missing media packs to R2 |

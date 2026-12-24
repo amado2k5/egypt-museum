@@ -1,13 +1,19 @@
 // Runs the checks. `node tools/check/run.ts` runs all; `node tools/check/run.ts encoding hygiene` runs those named.
 // A check passes when it reports no problem. Checks are never weakened to pass: fix the cause.
+import { BUILT } from './built.ts';
+import { cites } from './cites.ts';
+import { contrastCheck } from './contrast.ts';
 import { doclinks } from './doclinks.ts';
 import { encoding } from './encoding.ts';
+import { hiero } from './hiero.ts';
 import { hygiene } from './hygiene.ts';
 import type { Check } from './lib.ts';
 import { idsCheck, safetyCheck, schemaCheck, sourcesCheck } from './records.ts';
 
-// Fast checks first, so a defect is reported in seconds.
-export const CHECKS: Check[] = [hygiene, encoding, safetyCheck, idsCheck, schemaCheck, sourcesCheck, doclinks];
+// Fast checks first, so a defect is reported in seconds. The checks of the built site come last; they need
+// `npm run build` first.
+export const CHECKS: Check[] = [hygiene, encoding, safetyCheck, idsCheck, schemaCheck, sourcesCheck, cites, hiero, doclinks,
+  contrastCheck, ...BUILT];
 
 const wanted = process.argv.slice(2);
 const unknown = wanted.filter((w) => !CHECKS.some((c) => c.name === w));

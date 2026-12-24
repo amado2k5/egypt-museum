@@ -527,10 +527,20 @@ test('a progress manifest of an older run is ignored and removed', async (t) => 
 test('a failure that passes does not stop a run', async (t) => {
   const fx = await fixture(t);
   const s3 = fakeS3();
-  let failures = 6;
-  s3.failWhen = (op) => (op.op === 'put' && failures > 0 && failures-- % 2 === 0 ? 503 : null);
+  // The first three files fail twice each and pass at the third and last attempt: six failures in all.
+  // The failures are counted for each file. A count over all requests would depend on the order in which the
+  // uploads of the pool happen to arrive, and one file could then meet three failures and stop the run.
+  const attempts = new Map();
+  s3.failWhen = (op) => {
+    if (op.op !== 'put') return null;
+    const n = (attempts.get(op.key) ?? 0) + 1;
+    attempts.set(op.key, n);
+    const amongFirstThree = [...attempts.keys()].indexOf(op.key) < 3;
+    return amongFirstThree && n <= 2 ? 503 : null;
+  };
   const result = await publish({ store: testStore(s3), dir: fx.dist, ...quiet });
   assert.equal(result.published, true);
+  assert.equal([...attempts.values()].filter((n) => n === 3).length, 3);
   assert.equal(Object.keys(jsonOf(s3, MANIFEST_KEY).files).length, 15);
 });
 
