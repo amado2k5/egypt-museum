@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.459","hash":"245946557b79ceee","status":"verified","terms":["10,810"],"missing":["1914"],"hint":["10,810"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n458"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.459","hash":"56b4509f8f871291","status":"verified","terms":["Ptolemy","Menshiyeh"],"hint":["Ptolemy Soter","occupies the site"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n458"},
+{"s":"source/maspero-manual-of-egyptian-archaeology-and-guide-to-the-study","loc":"","hash":"e61d194b1dd7e2b9","status":"verified","terms":["1884"],"hint":["Menshîyeh in 1884"],"leaf":"https://www.gutenberg.org/ebooks/14400"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.60","hash":"16e40a61d660bdc4","status":"verified","terms":["Titus","80","Berenike"],"hint":["gods Soteres","Berenike"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n59"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.113","hash":"5101f486ce35f13c","status":"verified","terms":["Greek","Memphis"],"hint":["encampment of Greek soldiers","scarcely less than Memphis"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n112"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.113","hash":"94a25de9bd6aa576","status":"verified","terms":["Alexandria","Greek"],"hint":["under Greek laws"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n112"},
+{"s":"source/wilkinson-topography-of-thebes-and-general-view-of-egypt-1835","loc":"p.450","hash":"d9f528cf797050f3","status":"verified","missing":["1835"],"hint":["extensive mounds","stone quay"],"offset":0,"leaf":"https://archive.org/details/topographythebe02wilkgoog/page/n449"}
+]}

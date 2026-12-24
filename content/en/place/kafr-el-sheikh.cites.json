@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"112119d4196ccb6b","status":"verified","terms":["Sakha"],"hint":["Sakha","Kafr"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"7dc499aa88945c7a","status":"verified","terms":["Tanta"],"hint":["light railway also with Tanta"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"d37154db1d6e6dd3","status":"verified","terms":["Kafr","Sheikh","6,702"],"missing":["1914","Delta"],"hint":["6702"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.341","hash":"959fc21ee3bae491","status":"verified","terms":["Yaqut","Sakha"],"hint":["Sakha is the fortress"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n340"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.28","hash":"b8dbc319cc5daeba","status":"verified","terms":["20","Kafr","Sheikh"],"hint":["Kafr ash Shaykh"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q328176","hash":"e8e73994d4ad206b","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.451","hash":"45261b04cad98487","status":"verified","terms":["Karoy"],"missing":["Hierakonpolis","Nile"],"hint":["from Nekhen to Karoy"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n450"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.451","hash":"c078c4103b2e7e47","status":"verified","terms":["Huy"],"hint":["seal of office","issues from the palace"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n450"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.588","hash":"2b51b91b0fc7e66d","status":"verified","hint":["umbrella","chariot drawn by oxen"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n587"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.588","hash":"5195e04474ed06d0","status":"verified","terms":["Thebes","Deir","Medina"],"missing":["Qurnet","Murai"],"hint":["separates the valley of Deir el-Medineh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n587"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.588","hash":"a056cb4b1d98974a","status":"verified","terms":["Nubia"],"missing":["Huy","Tutankhamun"],"hint":["governor of Ethiopia"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n587"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.588","hash":"bd30ee44c5d63aea","status":"verified","terms":["Nubia"],"hint":["rings of gold","benches of ebony"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n587"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.588","hash":"da2bad2acae63083","status":"verified","missing":["1914","18"],"hint":["fellah huts"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n587"}
+]}

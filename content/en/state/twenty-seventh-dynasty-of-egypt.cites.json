@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.101","hash":"94bbe7a89af4c24c","status":"verified","terms":["Xerxes","Libyan","Inaros","Athens","Nile"],"hint":["revenue","Athenians"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n100"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.101","hash":"ba146120b8ab882e","status":"verified","terms":["Memphis"],"hint":["governor"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n100"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.102","hash":"63e3722bcbef8451","status":"verified","terms":["Persians","Inaros"],"hint":["life should be spared","impaled"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n101"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.62","hash":"eaf96c6264aa5880","status":"verified","terms":["Persia","Twenty"],"missing":["525","404"],"hint":["TWENTY-SEVENTH"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n61"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.85","hash":"b78a0998e63f26a2","status":"verified","terms":["Darius","700"],"hint":["700 talents","corn"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n84"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.85","hash":"ba146120b8ab882e","status":"verified","terms":["Memphis"],"hint":["garrison"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n84"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.162","hash":"0473847b3f00e23f","status":"verified","terms":["Herodotus"],"missing":["Greek"],"hint":["more wonders"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n161"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.162","hash":"cf8d04713c5fd48b","status":"verified","terms":["Jewish"],"missing":["Elephantine"],"hint":["military","temple"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n161"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.163","hash":"cf8d04713c5fd48b","status":"verified","terms":["Elephantine","Jewish"],"hint":["Aramaic"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n162"},
+{"s":"source/wikidata","loc":"Q926624","hash":"eaf96c6264aa5880","status":"unverifiable-by-index"}
+]}

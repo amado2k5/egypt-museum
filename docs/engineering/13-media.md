@@ -813,7 +813,9 @@ templates need no change: the first picture is the lead picture of the page, the
 **The check `licences`** reads the link files too. It fails when a line names a record that does not exist, a
 class that gets no pictures, a person flagged `no-depiction`, a picture that is not a media record, a picture
 flagged `prophet-depiction`, a lead picture flagged `human-remains`, more than 12 pictures, a picture twice, a
-link or a category that `schema/picture-links.json` refuses, or when a file is not sorted.
+link or a category that `schema/picture-links.json` refuses, or when a file is not sorted. It also fails when an entry of
+`schema/picture-links.json` names a record that is gone: two records of one mosque were joined, the refusals of the one that went
+refused nothing any more, and two refused pictures came back.
 
 The tool writes its counts, and every record that a rule left without pictures, to
 `$EGYPT_WORK/pictures/link-stats.json`.
@@ -821,10 +823,10 @@ The tool writes its counts, and every record that a rule left without pictures, 
 ### The numbers of 24 December 2026
 
 <!-- links:start -->
-8,709 pictures of Commons and 24,103 records with an image statement, a category or a Wikidata
-entity. 750 records get 1,711 picture links: 277 monuments, 298 places, 168 people, 3 events, 3 states, 1 works. 1,198 links
-come from the category, 440 from the image statement and 73 are plates. 181 second copies were not linked, 2,995 pictures were
-beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 72 links are
+8,709 pictures of Commons and 24,929 records with an image statement, a category or a Wikidata
+entity. 769 records get 1,766 picture links: 284 monuments, 302 places, 168 people, 9 events, 4 states, 2 works. 1,251 links
+come from the category, 442 from the image statement and 73 are plates. 181 second copies were not linked, 3,065 pictures were
+beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 76 links are
 refused by the list.
 <!-- links:end -->
 
@@ -837,8 +839,9 @@ above each picture: first the lead picture of every record, then a random sample
 all the others, and then what came in the place of the refused ones. In the sample 8 of 140 links were wrong, and of 3 it
 was hard to say; so the look did not end with the sample. Of the 277 lead pictures that no image statement of the lead
 harvest had brought, 15 were wrong or a bad choice. The 75 plates that the third rule first gave were looked at too; 2 were
-refused (a plate that names a town and shows only its map or its neighbour). `schema/picture-links.json` refuses 75 links and, for
-6 records, a whole category. The causes, the most frequent first:
+refused (a plate that names a town and shows only its map or its neighbour). When the records of the
+rulers and the repaired joins came in, 56 more links were read: 4 were refused and 3 lead pictures were chosen by hand.
+`schema/picture-links.json` refuses 79 links and, for 6 records, a whole category. The causes, the most frequent first:
 
 - the photographer filed the picture under the place of the walk, not under the thing in it: the category "Fustat" holds
   about 200 pictures of the mosques of al-Hakim, al-Azhar and al-Muayyad;
@@ -846,5 +849,5 @@ refused (a plate that names a town and shows only its map or its neighbour). `sc
 - the name is older or wider than the record: the obelisk of ancient Heliopolis in the category of the modern quarter;
 - Wikidata gives the record the category of its neighbour, or of the city around it.
 
-For 12 records the largest picture was true but a poor first picture (a street sign, a window grille, people at prayer);
+For 15 records the largest picture was true but a poor first picture (a street sign, a window grille, people at prayer);
 their lead picture was chosen by hand.

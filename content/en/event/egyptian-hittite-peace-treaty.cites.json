@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.199","hash":"0b79148c791b798c","status":"verified","hint":["a thousand gods"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n198"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.201","hash":"6dc19cfaff918d39","status":"verified","hint":["his ears","his wives"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n200"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.597","hash":"b536a06b849c0a35","status":"verified","hint":["earliest surviving"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n596"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.597","hash":"f6fb24fe46a83964","status":"verified","terms":["Hittite","Ramesses"],"missing":["1259","Kadesh"],"hint":["silver tablet","messengers"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n596"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.598","hash":"5c415c839004ffdb","status":"verified","terms":["Ramesses","Thebes","Hittite"],"missing":["Boğazköy","Turkey"],"hint":["two","clay tablet","Winckler"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n597"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.598","hash":"b1618e7b29a032cd","status":"verified","hint":["defensive alliance","renunciation"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n597"},
+{"s":"source/wikidata","loc":"Q253155","hash":"f6fb24fe46a83964","status":"unverifiable-by-index"}
+]}

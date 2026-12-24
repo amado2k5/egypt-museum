@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.447","hash":"adb06dee93193607","status":"verified","terms":["Greeks"],"missing":["Hermopolis","1914"],"hint":["granite columns","Greek Agora"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n446"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.447","hash":"b0104423521e1f02","status":"verified","terms":["Khmunu","Thoth"],"missing":["Ashmunein"],"hint":["god of writing and science"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n446"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.447","hash":"d7f3e664d92dddea","status":"verified","terms":["Roman","Byzantine"],"hint":["Numerous papyri"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n446"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.682","hash":"3824f4417792cac3","status":"verified","hint":["خمسة جمال محملة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n681"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.682","hash":"42aa23f54cb5e90f","status":"verified","missing":["Mary","Jesus"],"hint":["فرس من نحاس","سقط الفرس"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n681"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.341","hash":"f9ba30d6e529eca6","status":"verified","terms":["133"],"missing":["Ages"],"hint":["with 133 villages"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

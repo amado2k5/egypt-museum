@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/budge-a-short-history-of-the-egyptian-people-with-chapters-1914","loc":"p.85","hash":"740bb45afb89a720","status":"verified","terms":["Sakha","Xois","Greeks","76","Manetho"],"hint":["FOURTEENTH","Sakha"],"offset":0,"leaf":"https://archive.org/details/shorthistoryofeg00budgrich/page/n84"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.394","hash":"3df2395c58018b03","status":"verified","terms":["John","Arab"],"missing":["640","Burullus"],"hint":["Baralus","John"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n393"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.394","hash":"b21d7b094fb88737","status":"verified","hint":["retain the name"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n393"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"9a71afcd083f2029","status":"verified","terms":["Buto"],"hint":["Buto","Oracle"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/wikidata","loc":"Q30946","hash":"51e19cd65ce09057","status":"unverifiable-by-index"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.195","hash":"1792dc25f2797e29","status":"verified","terms":["Nile","Desouk"],"missing":["19"],"hint":["Bahr Saidi","Desouk"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n194"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.195","hash":"3dd9b8b95ee203cd","status":"verified","terms":["1886"],"missing":["Engineers"],"hint":["May 1886"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n194"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.195","hash":"a8be0270367b8ba3","status":"verified","hint":["half salt"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n194"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.195","hash":"bdc479d6667e0145","status":"verified","terms":["Lake"],"missing":["Kafr","Sheikh","Delta","Burullus"],"hint":["Lake Borillos"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n194"}
+]}

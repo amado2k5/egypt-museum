@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.385","hash":"3bb08ff2d3586ae5","status":"verified","terms":["Nesubast"],"missing":["Mut"],"hint":["Nesubast","my mother"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n384"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.386","hash":"524d54f3f3096de0","status":"verified","terms":["Nesubast","Sutekh"],"missing":["Mut"],"hint":["fourteen years"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n385"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.664","hash":"f68dcbe291ee581e","status":"verified","terms":["Qalamun","Qasr"],"missing":["1914"],"hint":["Kalamun","18,368"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n663"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.60","hash":"a6a15ad74ee1ceec","status":"verified","terms":["Nero","Titus"],"hint":["Nero and Titus","astronomical"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n59"},
+{"s":"source/nujum-zahira","loc":"v.9 p.151","hash":"da77dd8a806e1156","status":"verified","terms":["180","380"],"missing":["Dakhla","Desert","Kharga","Nile"],"hint":["بالداخلة لأنها متوغلة","١٨٠"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.147","hash":"f68dcbe291ee581e","status":"verified","missing":["Qalamun","Qasr","1914"],"hint":["بالقلمون","بالقصر"],"offset":0},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.147","hash":"f6c21d936996f44c","status":"verified","missing":["Berber","Abdun"],"hint":["آل عبدون","الداخلة"],"offset":0},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.148","hash":"ea18165fd50d6c4f","status":"verified","hint":["ولا فندق","مياه عيونهم حارة"],"offset":0}
+]}

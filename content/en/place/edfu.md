@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Edfu is a town on the west bank of the Nile, between [Esna](/place/esna/) and Kom Ombo, beside the best preserved temple in Egypt. {cite:baedeker-egypt-and-the-sudan-1914 p.616 "preservation|Horus"} Its name has come down in a straight line from the pharaohs: Tbot, then Atbo in Coptic, then Edfu. {cite:baedeker-egypt-and-the-sudan-1914 p.615 "Coptic|Edfu"} The Egyptians believed that here Horus fought one of his great battles with Seth. {cite:baedeker-egypt-and-the-sudan-1914 p.615 "Horus|Seth"} When the traveller Belzoni came this way one evening, an island village near the town had put up fences to keep the river out. {cite:belzoni-narrative-of-the-operations-and-recent-ia-narrativeofopera00belz p.332 "fences|water"} His boat alarmed the farmers so much that they all came running to the spot. {cite:belzoni-narrative-of-the-operations-and-recent-ia-narrativeofopera00belz p.332 "alarmed|Fellahs"} In 1914 Edfu had 14,900 people, and tourist steamers tied up for the night. {cite:baedeker-egypt-and-the-sudan-1914 p.615 "steamers|night"} Visitors walked through its streets and over a canal bridge to the [temple of Horus](/monument/temple-of-edfu/). {cite:baedeker-egypt-and-the-sudan-1914 p.616 "streets|bridge"}

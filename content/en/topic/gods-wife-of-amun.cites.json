@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.497","hash":"7d788083e387efe5","status":"verified","hint":["adoption","sacerdotal princesses"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n496"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.500","hash":"e640c163c9201d7b","status":"verified","hint":["expel an heir from his place"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n499"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.501","hash":"79e386209dc50f17","status":"verified","terms":["Thebes"],"hint":["sixteen days","rejoicing at her approach"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n500"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.503","hash":"5a45d9621e2b9373","status":"verified","hint":["Bread and beer given","Geese"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n502"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.726","hash":"8fd18b352dc4bf4d","status":"verified","missing":["Piye","Kush","Amenirdis"],"hint":["Piankhi","Amenardis","Shepnupet"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n725"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.416","hash":"c3c1cc2fff62258f","status":"verified","hint":["Two Feathers","sistra"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n415"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.416","hash":"e944603f48eeb868","status":"verified","terms":["525"],"missing":["Persians"],"hint":["525"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n415"}
+]}

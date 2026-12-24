@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.240","hash":"b47b64d5267d66aa","status":"verified","terms":["Isis"],"missing":["Philae"],"hint":["latest hieroglyphs","last priests"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n239"},
+{"s":"source/griffith-a-collection-of-hieroglyphs-1898","loc":"p.23","hash":"ff7d1b4e18ff1c31","status":"verified","hint":["only heads and arms","cut in two","magic motion"],"offset":0,"leaf":"https://archive.org/details/collectionofhier06grif/page/n22"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.43","hash":"515c473ccdb894fe","status":"verified","missing":["Greek"],"hint":["sacred letters"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n42"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.46","hash":"accbd989f05aaf8b","status":"verified","hint":["Five letters are common"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n45"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.46","hash":"f686a644390cd2b4","status":"verified","terms":["1822","Champollion","Ptolemy","Cleopatra"],"missing":["Jean","François"],"hint":["1822","Cleopatra"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n45"},
+{"s":"source/spence-myths-and-legends-1910","loc":"p.261","hash":"098ccbc2bee9d983","status":"verified","missing":["Others"],"hint":["represent ideas","determinatives"],"offset":0,"leaf":"https://archive.org/details/mythslegendsanci00spen/page/n260"},
+{"s":"source/spence-myths-and-legends-1910","loc":"p.261","hash":"873aaf50f0322a09","status":"verified","hint":["all knowledge of the meaning of the characters had died out"],"offset":0,"leaf":"https://archive.org/details/mythslegendsanci00spen/page/n260"},
+{"s":"source/spence-myths-and-legends-1910","loc":"p.261","hash":"a78e7217a50d9802","status":"verified","hint":["right to left","bird and animal characters face"],"offset":0,"leaf":"https://archive.org/details/mythslegendsanci00spen/page/n260"},
+{"s":"source/spence-myths-and-legends-1910","loc":"p.261","hash":"d730f42fabe488d6","status":"verified","terms":["Hieroglyphs"],"hint":["represent sounds"],"offset":0,"leaf":"https://archive.org/details/mythslegendsanci00spen/page/n260"}
+]}

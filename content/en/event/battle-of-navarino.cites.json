@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.127","hash":"af3eeefce8e69175","status":"verified","terms":["Ibrahim","Pasha","1824"],"missing":["Ottoman","Greeks"],"hint":["Greek war","Navarino"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n126"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.489","hash":"0ffa2e2639e69918","status":"verified","hint":["four battalions","Morea"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n488"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.72","hash":"0f7b3f48d62f96f6","status":"verified","terms":["British","Muhammad","Ali","Greece"],"missing":["20","1827"],"hint":["Navarino","destruction"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.72","hash":"3d1e19ccf8950620","status":"verified","terms":["1831"],"hint":["refusal","1831"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.324","hash":"f0492b8819421450","status":"verified","hint":["allied","Navarino"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n323"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.311","hash":"65b2aa081b8b8b19","status":"verified","missing":["Europeans"],"hint":["Navarino","perfect security"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n310"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.517","hash":"b1bd4ca5e5a19775","status":"verified","terms":["Acre","Damascus"],"hint":["losses","Damascus"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n516"},
+{"s":"source/wikidata","loc":"Q238440","hash":"0f7b3f48d62f96f6","status":"unverifiable-by-index"}
+]}

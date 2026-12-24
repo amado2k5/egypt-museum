@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"a335f5c0e34635a0","status":"verified","terms":["8,500"],"missing":["1914","Sherbin"],"hint":["district-capital with 8500"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"a809daabee7ca4e2","status":"verified","terms":["Damietta","Nile","Mansoura"],"missing":["Sherbin","Delta"],"hint":["right bank of the Damietta arm"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"c47c176ffccdf3a9","status":"verified","terms":["Belqas","Kafr","Sheikh"],"missing":["80","Delta"],"hint":["branch-railway"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.399","hash":"f3ff3281c8d65cc2","status":"verified","terms":["Mansoura"],"hint":["steam-engines"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n398"},
+{"s":"source/wikidata","loc":"Q1524502","hash":"ea533756f5f074c1","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q22933452","hash":"4e4f016853944fc7","status":"unverifiable-by-index"}
+]}

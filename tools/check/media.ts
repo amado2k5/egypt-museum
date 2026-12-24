@@ -5,7 +5,7 @@
 // The list of the pictures that a person looked at (schema/media-review/) is held by the check `reviewed`.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { LINK_CLASSES, linkProblems, readLinks, readRefused, REFUSED_FILE, type Refused } from '../ingest/lib/pictures.ts';
+import { LINK_CLASSES, linkProblems, readLeads, readLinks, readRefused, staleEntries, REFUSED_FILE, type Refused } from '../ingest/lib/pictures.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { familyOfKey, familyOfPack, type Family } from '../media/lib/pack-family.ts';
 import { readIndex } from '../media/lib/pack-index.ts';
@@ -148,7 +148,10 @@ export const licences: Check = {
     const flagsOfMedia = new Map(media.map((m) => [m.rec.id, m.rec.flags ?? []]));
     let refused: Refused[] = [];
     const ofRefused: Problem[] = [];
-    try { refused = readRefused(); } catch (e) { ofRefused.push({ file: REFUSED_FILE, message: (e as Error).message }); }
+    try {
+      refused = readRefused();
+      ofRefused.push(...staleEntries([...readLeads(), ...refused], (id) => linkable.has(id)));
+    } catch (e) { ofRefused.push({ file: REFUSED_FILE, message: (e as Error).message }); }
     const ofLinks: Problem[] = [...ofRefused, ...linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id), refused)];
     for (const l of links) pictures.push({ file: l.file, line: l.line, id: l.id, img: l.img, flags: linkable.get(l.id) ?? [] });
     const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy?: boolean }>;

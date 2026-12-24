@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.35","hash":"8b412886064dbeda","status":"verified","missing":["Arabic","Mamluks","Qur"],"hint":["حقكم","واحترم","والقران"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.60","hash":"f64641ad7edc3643","status":"verified","hint":["بالمدافع","البيوت"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.70","hash":"8a4bac2e35f96c81","status":"verified","hint":["مرارا","وسكوت","العساكر"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.71","hash":"af38fd2bc68e7e74","status":"verified","hint":["دخان","زجاجة","اصفر"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.71","hash":"eff46e73cf5a2884","status":"verified","missing":["French"],"hint":["غبار","بالمطرقة","فضحكوا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.126","hash":"c6a3f74576d48d55","status":"verified","terms":["British","India"],"missing":["Mediterranean","Britain"],"hint":["trade","India"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n125"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.384","hash":"e6e74c69bac8f6b4","status":"verified","terms":["1798","General","Mamluks"],"missing":["French","Bonaparte"],"hint":["1798","three years"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n383"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.385","hash":"b9035de38dca31a4","status":"verified","terms":["Alexandria","1801","French"],"missing":["Ottoman"],"hint":["March 21, 1801","Porte"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n384"}
+]}

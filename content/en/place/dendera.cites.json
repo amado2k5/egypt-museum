@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.489","hash":"2e0aa9944036b2ca","status":"verified","terms":["Enet","Greek","Tentyra"],"hint":["Enet of the Goddess","corruptions"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n488"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.489","hash":"d150c79d6ebf2bcb","status":"verified","terms":["Dendera","Hathor"],"hint":["chief seat of the worship of Hathor","remains here to this day"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n488"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.690","hash":"0982c9632b64a58d","status":"verified","missing":["Maqrizi","15","180"],"hint":["مائة وثمانون كوة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n689"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.690","hash":"2e57ccabe0dce70f","status":"verified","hint":["شجرة العباس","تجتمع أوراقها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n689"},
+{"s":"source/met-open-access","loc":"555831","hash":"1c88b75c390f0ea4","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"571335","hash":"e3bd1ad145683064","status":"unverifiable-by-index"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.61","hash":"204c1f69d059dd41","status":"verified","terms":["Ombos"],"hint":["persecuted the crocodile","worshipped it"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n60"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.61","hash":"4cc071d25383779d","status":"verified","terms":["Roman","Juvenal"],"hint":["Juvenal","opportunity of a festival"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n60"},
+{"s":"source/penn-museum","loc":"29-65-101","hash":"7f69ce29e5f802fd","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.103","hash":"2b4b9469cae6523e","status":"verified","terms":["1822","Saulnier","Paris"],"missing":["Frenchman"],"hint":["removed from the temple of Denderah in 1822"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n102"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.103","hash":"da655aa52bc53b92","status":"verified","missing":["France"],"hint":["supplied a cast","a century ago"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n102"}
+]}

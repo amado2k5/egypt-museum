@@ -6,7 +6,9 @@ html[data-room] :focus-visible { outline-width: 6px; outline-offset: 4px; }
 /* One thing at a time: the header is one line with the wordmark and the two switches, then one line that says when
    and where the page is. The halls stand on the home page and at the foot; the arrow keys go earlier and later, up
    and down the river. */
-html[data-room] .site-head { flex-wrap: nowrap; }
+html[data-room] body:not(.p-home) .site-head { flex-wrap: nowrap; }
+html[data-room] .p-home .halls { order: 3; flex: 1 0 100%; }
+html[data-room] .p-home .halls ul { flex-wrap: wrap; }
 html[data-room] .site-head .find, html[data-room] .mark-s { display: none; }
 html[data-room] .switches { margin-left: auto; }
 html[data-room] body:not(.p-home) .halls, html[data-room] .ribbon ol, html[data-room] .river ol { display: none; }

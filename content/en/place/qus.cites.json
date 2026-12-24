@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.461","hash":"075480319e7514c7","status":"verified","terms":["Qus","Nile"],"hint":["second","Fustat"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n460"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.461","hash":"1c25859340af496b","status":"verified","terms":["Qus","14,355"],"missing":["1914"],"hint":["14,355","capital"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n460"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.461","hash":"8715067dfe57e790","status":"verified","terms":["Ptolemy"],"hint":["basin","mosque"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n460"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.328","hash":"7e518f4d47cef7ba","status":"verified","terms":["India","Yemen"],"missing":["Merchants"],"hint":["India","traders"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.328","hash":"e58f363975156c0d","status":"verified","missing":["Maqrizi"],"hint":["pepper","cinnamon"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.328","hash":"f666768bf4e5130f","status":"verified","terms":["Mecca","Nile","Qus","Aydhab"],"missing":["Red","Sea"],"hint":["Aydhab","pilgrims"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.329","hash":"2d0678c372faa541","status":"verified","terms":["1359"],"hint":["1359","declined"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.329","hash":"ac6907603637e489","status":"verified","hint":["seventeen","water"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

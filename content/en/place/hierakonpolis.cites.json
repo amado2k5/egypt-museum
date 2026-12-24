@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.304","hash":"44db55bfaf35a7b3","status":"verified","terms":["Cairo"],"missing":["Pepi"],"hint":["Head of a falcon, with inlaid eyes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n303"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.609","hash":"44db55bfaf35a7b3","status":"verified","missing":["Pepi","Cairo"],"hint":["copper statue"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n608"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.609","hash":"7a57279076c25a22","status":"verified","hint":["Red Hill","rock-tombs"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n608"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.609","hash":"a4cf23b21deb7571","status":"verified","terms":["1897","Quibell"],"missing":["1898","James"],"hint":["Quibell discovered in 1897-98"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n608"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.609","hash":"be27b637572d0a6a","status":"verified","terms":["Hierakonpolis","Edfu"],"missing":["Esna"],"hint":["in prehistoric times the capital"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n608"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.609","hash":"cd830480cef6572c","status":"verified","terms":["Nekhen","Greek","Horus"],"hint":["city of falcons"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n608"},
+{"s":"source/fitzwilliam-museum","loc":"49551","hash":"66f595404bb7b22f","status":"unverifiable-by-index"},
+{"s":"source/fitzwilliam-museum","loc":"49559","hash":"66f595404bb7b22f","status":"unverifiable-by-index"},
+{"s":"source/fitzwilliam-museum","loc":"49566","hash":"66f595404bb7b22f","status":"unverifiable-by-index"},
+{"s":"source/king-history-of-egypt-chaldea-syria-babylonia-and-assyria-in","loc":"","hash":"c0289c3c86c7d934","status":"verified","hint":["found by Mr. Quibell","sandal-bearer","decapitated"],"leaf":"https://www.gutenberg.org/ebooks/17321"}
+]}

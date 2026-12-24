@@ -1,0 +1,16 @@
+{
+  "about": "Published records of islam.museum that the first list of its records about Egypt left out, because their words do not name Egypt: the caliphs who ruled Egypt from Medina and Damascus, and a few others that the chapters name. tools/ingest/im_export.py copies them with the records of the first list, and with them the sources that they cite. Only a published record is copied; a draft of islam.museum is never copied (al-Zubayr ibn al-Awwam, Heraclius, Amalric I and Ubada ibn al-Samit are drafts there on 24 December 2026). The text stays islam.museum's own. A prophet, a Companion and a member of the Prophet's family never gets a picture.",
+  "records": [
+    ["person/ali-ibn-abi-talib", "Ali ibn Abi Talib", "caliph while Egypt was a province of the caliphate (656 to 658)"],
+    ["person/uthman-ibn-affan", "Uthman ibn Affan", "caliph while Egypt was a province of the caliphate; men of Egypt besieged his house"],
+    ["person/abu-bakr", "Abu Bakr al-Siddiq", "the first caliph; the father of Muhammad ibn Abi Bakr, governor of Egypt"],
+    ["person/yazid-ibn-muawiya", "Yazid ibn Mu'awiya", "caliph while Egypt was a province of the caliphate"],
+    ["person/abdullah-ibn-al-zubayr", "'Abd Allah ibn al-Zubayr", "his governor held Egypt until Marwan I took it"],
+    ["person/abd-al-malik-ibn-marwan", "Abd al-Malik ibn Marwan", "caliph while Egypt was a province of the caliphate; the brother of its governor Abd al-Aziz"],
+    ["person/al-walid-ibn-abd-al-malik", "al-Walid ibn Abd al-Malik", "caliph while Egypt was a province of the caliphate"],
+    ["person/hisham-ibn-abd-al-malik", "Hisham ibn Abd al-Malik", "caliph while Egypt was a province of the caliphate"],
+    ["person/jafar-al-sadiq", "Ja'far ibn Muhammad al-Sadiq", "the imam from whom the Fatimid caliphs traced their line"],
+    ["person/sayf-al-dawla", "Sayf al-Dawla", "the Hamdanid lord of Aleppo, who fought the Ikhshidids of Egypt over Syria"],
+    ["place/askalan", "Ascalon", "the last town that the Fatimids held in Syria"]
+  ]
+}

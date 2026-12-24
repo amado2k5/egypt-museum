@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.215","hash":"509912035bb87b4b","status":"verified","terms":["Osiris"],"hint":["grave of Osiris","round lake"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n214"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.233","hash":"4f7c6a8a4c119a01","status":"verified","terms":["Psamtik"],"missing":["26"],"hint":["Psametik"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.233","hash":"9353cd7f5466ca4f","status":"verified","missing":["Hawqal"],"hint":["numerous churches","bathhouse"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.233","hash":"e19846cadcc87cc2","status":"verified","terms":["Sais"],"missing":["Hagar","Delta"],"hint":["Saïs was the capital of Egypt","insignificant ruins"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.234","hash":"7d32cc41c48a7fd6","status":"verified","hint":["ear of grain","just been reaped"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/penn-museum","loc":"42-9-1","hash":"10969d4ef6f85fd2","status":"unverifiable-by-index"}
+]}

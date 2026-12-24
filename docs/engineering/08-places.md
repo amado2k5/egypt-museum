@@ -430,3 +430,57 @@ district, up to 3 km away, and writes `derived/local/mosques-00.jsonl`. Run of 2
 - Wikidata has no such list of the churches of Egypt: 79 in the harvest. A church, a monastery or a synagogue that the museum knows
   is a record of its own, and stands in "Nearby".
 - The mosques are not on the atlas. Its map ends at a scale where a village is one point.
+
+## 13. What to see, and where to start
+
+**The to-see lists** (`site/templates/visit.ts`) hold what a visitor can go to: monuments, museums, and the ancient places
+of importance 1 and 2. `isSight` decides by the kind of the record, and `governorateOf` by the country.
+
+- Left out by kind: airports, ports, stadiums, railway stations, streets, squares, mines, wells and lost buildings.
+- The kind `building` holds both a Fatimid gate and an office tower. A building is left out if it was begun in 1950 or
+  later, or if its record calls it a hotel, a shopping centre, a bank, a ministry and so on.
+- Left out because they are gone: a record that says "demolished", "destroyed", "now submerged" and the like, and a bridge or a
+  museum with an end date. The end date of a temple or of a town is the end of its use, so it does not count.
+- Left out because they stand abroad: a point outside the borders, or a holder in another country. The Dome of the Rock, the
+  Luxor Obelisk in Paris and the temple of Dendur in New York have pages and are in no list.
+- A monument that names no district is placed by its point. This put 374 monuments on the lists.
+
+On 24 December 2026 the lists hold 2,015 sights in 27 governorates: Luxor 560, Cairo 340, Giza 186, Qena 130, and 4 in Monufia.
+
+The lists have three doors: a link under the first lines of `/places/`, the first card of "More ways through the land", and
+the cards of the governorates on the page of each reach.
+
+**Monuments and sites to start with** (`site/templates/start.ts`) shows six sights for each of five ages: pharaonic, Greek and
+Roman, Coptic, Islamic, modern. There is no list by hand.
+
+- The age comes from the chapter of the record. A church or a monastery from before the modern age stands with the Coptic
+  sights. An undated record gets an age only from a stated style or culture, or from a kind that belongs to one age (a
+  mosque, a pyramid). The museum does not guess the age of a temple.
+- The order: importance, then the number of records that point to it and of pages about it, then the name.
+- "Also well known" holds sights of importance 1 that have no one age, such as Abydos.
+- Two records with one kind, where all words of the shorter name are in the longer one, are taken for one building here.
+  The mosque of Muhammad Ali in Cairo has two records (`monument/mosque-of-muhammad-ali-cairo` and
+  `monument/muhammad-ali-mosque`), and so has the mosque of al-Hakim. The repair belongs in the data: one record and an alias.
+
+## 14. The list by Arabic name
+
+`/places/arabic/` holds the 14,221 places that have a name in Arabic (`site/templates/arabic.ts`). It works without a script.
+
+- Order: the Arabic alphabet of 28 letters. The article "ال" does not count, all forms of alif are one letter, and Arabic and
+  Latin digits are the same numbers.
+- **Common first words.** 4,941 names begin with "عزبة" (hamlet). Under the letter ع they hid the other 468 names. A word of
+  the list `FIRST_WORDS` gets a list of its own if more than 100 names begin with it (one page). Today these are 11 words:
+  "عزبة", "كفر", "نجع", "منشأة", "قرية", "جبل", "قسم", "مركز", "ميت", "نزلة", "جزيرة".
+- Such a list is in the order of the next word. If it has more than 300 names, it is cut by the letter of that word.
+- The page of a letter leads to the common words that begin with it, and to the names with a common word whose **next** word
+  begins with it. A reader who looks for "عزبة البحر" finds it under ع and under ب.
+- "أبو", "بني" and "كوم" are not in the list of words. The first two belong to the name of a person or of a tribe, and "كوم أمبو"
+  is the name of a town.
+- No name is lost and none is there twice: a test counts them (`tests/arabic.test.ts`).
+
+| Address | Holds |
+|---|---|
+| `/places/arabic/18/` | the letter ع (1 to 28) |
+| `/places/arabic/izba/` | the word "عزبة" |
+| `/places/arabic/izba/2/` | "عزبة" and then a word with ب |
+| `/places/arabic/izba/other/` | "عزبة" and then a number, or nothing |

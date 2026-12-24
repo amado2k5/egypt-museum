@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.276","hash":"e0f7a2b0bd50337c","status":"verified","hint":["coppersmith","torture"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n275"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.278","hash":"7b4145e4d2bd8ef5","status":"verified","terms":["Thebes"],"hint":["convicted of robbing the tombs"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n277"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.647","hash":"6fbc9372497ba437","status":"verified","terms":["Ramesses"],"missing":["Setnakhte","Medinet","Habu"],"hint":["Setnakht"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n646"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.698","hash":"d4519df9d40fb2c0","status":"verified","terms":["Ramesses"],"missing":["Herihor","Nubia"],"hint":["commander of all the","viceroy of Kush"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n697"},
+{"s":"source/peet-great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1-1830","loc":"p.60","hash":"054e82f55268bd4c","status":"verified","hint":["noble mummy of this king","quarryman"],"offset":0,"leaf":"https://archive.org/details/great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1/page/n59"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.140","hash":"6fbc9372497ba437","status":"verified","terms":["Ramesses","Medinet","Habu"],"missing":["Setnakhte"],"hint":["Medinet"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n139"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.145","hash":"dfd5622feed1db16","status":"verified","terms":["Ramesses"],"hint":["little is known","tombs"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n144"}
+]}

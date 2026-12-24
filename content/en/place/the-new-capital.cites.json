@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/crs-rl33003-egypt-2022-07-13","loc":"p.5","hash":"28bfae504ed35156","status":"verified","terms":["2022","58"],"hint":["58","Administrative"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2022-07-13_RL33003_016c911408b02d038c1097f0f59ba12259d2cefc.pdf"},
+{"s":"source/crs-rl33003-egypt-2025-06-12","loc":"p.10","hash":"7dad61becd739065","status":"verified","terms":["2019","President","Sisi","Coptic","Cathedral","Nativity"],"missing":["Abdel","Fattah"],"hint":["Nativity","Cathedral"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2025-06-12_RL33003_edab0e9017cf9010d37cd9d0f30f74538ada72b1.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.56","hash":"96880ad9179d074d","status":"verified","hint":["institutional","residential"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.56","hash":"fddc72d2953b437b","status":"verified","terms":["Capital","Cairo","Suez","Canal"],"hint":["scratch","Cairo"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/wikidata","loc":"Q19588497","hash":"5d4834f336153e7b","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.613","hash":"20ef3c93aea1c0c7","status":"verified","terms":["23,000","Kom","Ombo"],"missing":["1914"],"hint":["desert","sugar"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n612"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.632","hash":"0746c2e68e1fb9be","status":"verified","terms":["Aswan","Nile","Sudan"],"missing":["Governorate"],"hint":["southernmost","Sudan"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n631"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.632","hash":"dc10f3edcf9d4903","status":"verified","terms":["232,813"],"missing":["1914","435"],"hint":["232,813","area"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n631"},
+{"s":"source/crs-rl33003-egypt-2022-07-13","loc":"p.24","hash":"40dfac5cf2bff678","status":"verified","terms":["Benban"],"hint":["Benban","solar"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2022-07-13_RL33003_016c911408b02d038c1097f0f59ba12259d2cefc.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"885e1fcf714c0928","status":"verified","terms":["Aswan","High","Dam"],"hint":["resettlement","villages"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"bfcab56863706148","status":"verified","terms":["Aswan","Nubians"],"hint":["Nubians","language"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

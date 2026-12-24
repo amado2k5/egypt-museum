@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.661","hash":"bd5bdf8f4e5aa994","status":"verified","terms":["Bahariya","Desert"],"missing":["18"],"hint":["the northern","11 M. long"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n660"},
+{"s":"source/fitzwilliam-museum","loc":"64351","hash":"e6e07a3d3e9354c7","status":"unverifiable-by-index"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.58","hash":"65428defb2d90fb2","status":"verified","terms":["Nile"],"hint":["sherbet"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n57"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.58","hash":"7a70b372bf883b52","status":"verified","hint":["palm-wine","spoils the tree"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n57"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.58","hash":"af7b84432e16ce6b","status":"verified","missing":["1880"],"hint":["four inhabited spots","apricots"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n57"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.58","hash":"d625716b37e8034a","status":"verified","terms":["Nile","Bahnasa"],"missing":["Oxyrhynchus"],"hint":["colonised from the place of that name"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n57"},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.148","hash":"d625716b37e8034a","status":"verified","missing":["Nile","Bahnasa","Oxyrhynchus"],"hint":["بهنسة الواح","اربع مراحل"],"offset":0},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.148","hash":"e8c92e980a6f20b9","status":"verified","missing":["Berber"],"hint":["قصران لآل عبدون","نزَهِهم"],"offset":0}
+]}

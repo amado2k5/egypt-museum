@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.162","hash":"944bf4086b5e1901","status":"verified","terms":["Faiyum"],"hint":["Merimde","flints"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n161"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.136","hash":"0e320bdfca134f3f","status":"verified","terms":["Delta"],"missing":["Beni","Salama"],"hint":["western edge of the Delta"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n135"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.136","hash":"5dcf2ed67a554a88","status":"verified","hint":["pottery spoons","pear mace heads","granary pit"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n135"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.136","hash":"665c38e08f8897a0","status":"verified","terms":["Faiyum","Palestine"],"hint":["Fara","Fayum"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n135"},
+{"s":"source/pleiades","loc":"414082997","hash":"3769824742c30398","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1262502","hash":"3769824742c30398","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2010","hash":"d98bd505cb424763","status":"verified","hint":["لتسبيل الماء","أيتام"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2009"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.115","hash":"525e429430bdcd37","status":"verified","missing":["1835","Cairo"],"hint":["public fountain","trifling expense"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n114"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.135","hash":"65bde418d08c48d3","status":"verified","terms":["1744","Rahman","Katkhuda"],"missing":["Abd"],"hint":["1744"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n134"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.214","hash":"1a394d0c75aee8e7","status":"verified","hint":["fifteenth-century","later"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n213"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.214","hash":"a7d512c96a4dbb59","status":"verified","missing":["Qur"],"hint":["two-storeyed","public fountains"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n213"}
+]}

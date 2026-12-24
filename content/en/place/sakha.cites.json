@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.213","hash":"3c82a27fff3a3e6e","status":"verified","missing":["Sakha","Maqrizi"],"hint":["1303"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n212"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.329","hash":"668069f2a6636ed2","status":"verified","terms":["Yaqut"],"hint":["miraculous black stone"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.329","hash":"6c6f936e9ac9e3d3","status":"verified","missing":["Greeks","Xois"],"hint":["ancient community","Kafr al-Shaykh"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.194","hash":"7798dc7e3d549410","status":"verified","terms":["819","Copts","Sakha","Alexandria"],"missing":["Arab"],"hint":["Copts of Sakha","Mudlij"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.286","hash":"754e54292d82e535","status":"verified","terms":["Manetho","Avaris"],"hint":["Manetho","kinglets"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n285"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.131","hash":"a47e0ad45411a41b","status":"verified","hint":["بناحية سخا","وقتلوا الرجال"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.4 p.283","hash":"3c82a27fff3a3e6e","status":"verified","missing":["Sakha"],"hint":["دور مدينة سخا","جدار قائم"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

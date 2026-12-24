@@ -5,6 +5,7 @@
   "event_desc": "\\b(terroris\\w*|suicide bomb\\w*|car bomb\\w*|massacre|mass shooting)\\b",
   "keep": [
     {"wikidata": "Q230291", "label": "Hassan al-Banna", "reason": "A historical figure (1906–1949) of the first rank in the history of modern Egypt. The organisation he founded in 1928 is not on the list of the hard block."},
-    {"wikidata": "Q2614690", "label": "Muhammad Qutb", "reason": "A writer (1919–2014); the description names his thought, not an act."}
+    {"wikidata": "Q2614690", "label": "Muhammad Qutb", "reason": "A writer (1919–2014); the description names his thought, not an act."},
+    { "wikidata": "Q517", "label": "Napoleon", "reason": "The commander of the French expedition to Egypt (1798-1799). The word that the caution met is a judgement that Wikidata lists among his occupations." }
   ]
 }

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.464","hash":"9d6b02ad9ba1f7a8","status":"verified","missing":["18"],"hint":["end of the 18th cent","wider space for cultivation"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n463"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.464","hash":"ffd1fdd7ce372d43","status":"verified","terms":["Nile"],"missing":["Beni","Hasan","39"],"hint":["Benihasan, on the E. bank"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n463"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.465","hash":"462b33d0f1ccf1f1","status":"verified","terms":["Nurse","Khufu"],"hint":["Nurse of Khufu","domestic life"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n464"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.465","hash":"7afa862c1cd7121a","status":"verified","terms":["Arabs","Antar"],"hint":["stable"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n464"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.465","hash":"91a91233d525b5d1","status":"verified","terms":["Pakhet","Artemidos","Hatshepsut"],"missing":["Speos"],"hint":["Hatshepsut","Artemidos"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n464"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.465","hash":"c920bb748a0cf3a2","status":"verified","terms":["Cats"],"hint":["cats sacred"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n464"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.465","hash":"ffd1fdd7ce372d43","status":"verified","terms":["39"],"missing":["Beni","Hasan","Nile"],"hint":["39 in all"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n464"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.216","hash":"35d258f01ade2ca8","status":"verified","hint":["Khnumhotep","children on an ass","minstrel"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n215"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.215","hash":"ca0fe3d03868267b","status":"verified","missing":["19"],"hint":["excellent manure"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n214"}
+]}

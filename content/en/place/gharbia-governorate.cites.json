@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"1ebf2d161a725e22","status":"verified","terms":["Mahalla","Tanta"],"missing":["19"],"hint":["thriving capital"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"50d0ba6e32797d9a","status":"verified","terms":["Sais"],"missing":["26"],"hint":["Sais"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.235","hash":"5b3d55fe93aa9389","status":"verified","missing":["1914"],"hint":["inconsiderable ruins"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n234"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"762818df0b11c65e","status":"verified","terms":["1903","Delta"],"missing":["Zefta"],"hint":["50 sluices","1903"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.341","hash":"940f521c8a5a02c7","status":"verified","terms":["Yaqut","Sakha","Arab"],"hint":["Sakha is the fortress"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n340"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.12","hash":"ee30ebd87dc07411","status":"verified","terms":["Nile"],"missing":["Maqrizi"],"hint":["single island"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.181","hash":"1ebf2d161a725e22","status":"verified","terms":["Mahalla"],"missing":["19","Tanta"],"hint":["Gharbiya","Mahalla"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n180"},
+{"s":"source/oleary-a-short-history-of-the-fatimid-khalifate-1923","loc":"p.250","hash":"c8b47e1ae79d5802","status":"verified","terms":["Gharbia"],"missing":["Delta"],"hint":["Gharbiya or the western province"],"offset":0,"leaf":"https://archive.org/details/shorthistoryoffa00olea/page/n249"},
+{"s":"source/wikidata","loc":"Q30835","hash":"305b841c37694cf4","status":"unverifiable-by-index"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.167","hash":"6be0266e25db7c49","status":"verified","missing":["1889","Monufia"],"hint":["two richest provinces"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n166"}
+]}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.100","hash":"7dc9c915ae283783","status":"verified","hint":["200 feddans"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"5b9e66000901ed1f","status":"verified","terms":["18","1953","Mohamed","Naguib"],"missing":["General"],"hint":["Egypt was declared a republic","Naguib became the"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"9271345df8afef4c","status":"verified","terms":["1953"],"hint":["political parties were dissolved"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.102","hash":"2c36f39157e9e6de","status":"verified","terms":["1954","Britain"],"hint":["within twenty months"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.102","hash":"fbe614a3a7ac4b91","status":"verified","terms":["1954","Nasser"],"missing":["Gamal","Abdel"],"hint":["Naguib from the presidency"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.117","hash":"023cdda934ca0680","status":"verified","hint":["right to vote"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-1956","loc":"p.1","hash":"258536d58141932f","status":"verified","terms":["1956"],"hint":["متحرر من الخوف"],"offset":0,"leaf":"https://manshurat.org/node/1684"},
+{"s":"source/uar-provisional-constitution-1958","loc":"p.1","hash":"53aa1ae347048398","status":"verified","missing":["1958","Syria","United","Arab","Republic"],"hint":["العربية المتحدة"],"offset":0,"leaf":"https://manshurat.org/node/1685"},
+{"s":"source/wikidata","loc":"Q3087763","hash":"53aa1ae347048398","status":"unverifiable-by-index"}
+]}

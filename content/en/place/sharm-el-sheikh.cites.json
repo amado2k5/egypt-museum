@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/crs-ib93087-egypt-united-states-relations-2005","loc":"p.7","hash":"ed58e99979ef293b","status":"verified","terms":["States","1999","Israelis","Palestinians"],"hint":["1999","signing"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20050413_IB93087_20081312d9e5b967de5fcadb7c0966bb4b6e5c22.pdf"},
+{"s":"source/crs-rl33003-egypt-2022-07-13","loc":"p.5","hash":"3641a207d11806a3","status":"verified","terms":["United","Nations","2022"],"hint":["COP27","Sharm"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2022-07-13_RL33003_016c911408b02d038c1097f0f59ba12259d2cefc.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"7d45c74a8e2c37a2","status":"verified","terms":["Israel","Sinai","1967","1982"],"hint":["1967","1982"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.343","hash":"32937be2a8520dda","status":"verified","terms":["Sharm","Sheikh","Sinai"],"missing":["Governorate"],"hint":["Sharm","south"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.343","hash":"44d3ed212fbd7c5a","status":"verified","terms":["Israel","Sinai"],"missing":["1956"],"hint":["Sharm","columns"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.211","hash":"de1e857b93310b8a","status":"verified","hint":["Sharm","tourists"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/wikidata","loc":"Q14220276","hash":"9f07155eb1fc0c33","status":"unverifiable-by-index"}
+]}

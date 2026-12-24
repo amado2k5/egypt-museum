@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.144","hash":"064818f8d8cdd6f4","status":"verified","terms":["Nile","Delta","Damietta","Rosetta"],"hint":["seven branches","Damietta","Rosetta"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.144","hash":"08062f5a77d50bfc","status":"verified","terms":["High","Dam"],"hint":["silt"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.144","hash":"62307685ef5c94d6","status":"verified","hint":["salt marshes and lakes"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.339","hash":"2e6d729fc3fda3cd","status":"verified","terms":["Delta"],"missing":["Nile"],"hint":["Lower Egypt","Delta"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.339","hash":"db17e618cc9c14b5","status":"verified","terms":["Misr"],"missing":["Maqrizi"],"hint":["Lower Egypt","north of the city of Misr"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.344","hash":"1ce7fd760eab2d52","status":"verified","terms":["Delta","1,439","2,395"],"hint":["1,439","2,395"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.344","hash":"2fddee7864c329fe","status":"verified","hint":["direction of the north wind","direction of the south wind"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

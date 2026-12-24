@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.127","hash":"db80e6d03f6dddd2","status":"verified","terms":["1811","Muhammad","Ali","Citadel","480"],"hint":["480"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n126"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1061","hash":"f88102ca556f4e28","status":"verified","missing":["Cairo"],"hint":["المماليك","للبيع","برقوق"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1060"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.270","hash":"aa21a29cf3ddac71","status":"verified","terms":["1250"],"hint":["belonging t","captured in war"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n269"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.271","hash":"924a2a7ae7854a33","status":"verified","hint":["freed","masters and owners"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n270"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.271","hash":"992ea07088ed766f","status":"verified","terms":["Qawsun"],"missing":["People"],"hint":["looked askance"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n270"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.271","hash":"ff750635c7751241","status":"verified","terms":["Bahri"],"hint":["Roda","river barracks"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n270"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.312","hash":"0334093606886973","status":"verified","terms":["Cairo"],"missing":["Ottoman"],"hint":["slavery","beys"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n311"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.50 p.357","hash":"391a25a67c65c492","status":"verified","missing":["Salih","Ayyub","Turkish"],"hint":["المماليك","الأكراد"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

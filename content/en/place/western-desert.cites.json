@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.661","hash":"b50ec7e210854050","status":"verified","terms":["1909","Kharga"],"hint":["purchased by government in 1909"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n660"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"30d28268d06bb6d1","status":"verified","terms":["Sand","Sea","Siwa","Jilf","Kabir"],"hint":["Great Sand Sea","no rivers or streams"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"339b74a15f5700ee","status":"verified","terms":["Desert","Nile","Mediterranean"],"missing":["Libya","Sudan"],"hint":["immense desert to the west of the Nile","Sudanese border"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"5869506d491647a7","status":"verified","terms":["People"],"missing":["Bahariya","Farafra","Dakhla","Kharga"],"hint":["groundwater","largest oasis"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.696","hash":"6523aa377ba0f3ed","status":"verified","hint":["التمر والزبيب"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n695"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.696","hash":"b8bfe183f22e7f27","status":"verified","missing":["943","Berber","Lawata"],"hint":["عبد الملك بن مروان","لواته","غير متصل بغيره"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n695"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.696","hash":"c1f4db2a6cca0cfc","status":"verified","missing":["14,000"],"hint":["أربعة عشر ألف حبة","جرائد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n695"}
+]}

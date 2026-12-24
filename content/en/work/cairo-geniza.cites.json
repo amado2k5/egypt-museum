@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/islamic-architecture","loc":"p.228","hash":"ea9dad329e7c41c0","status":"verified","missing":["Silver","Africa","India"],"hint":["الأواني الفضية","والهند"],"offset":0,"leaf":"https://archive.org/details/islamic-architecture/page/n227"},
+{"s":"source/islamic-architecture","loc":"p.309","hash":"541ce2638a2d9d7c","status":"verified","missing":["Cairo","Geniza"],"hint":["الجنيزة","كنيس"],"offset":0,"leaf":"https://archive.org/details/islamic-architecture/page/n308"},
+{"s":"source/islamic-architecture","loc":"p.327","hash":"057890a7b156ad2f","status":"verified","terms":["Fatimid"],"hint":["Petitions","Geniza"],"offset":0,"leaf":"https://archive.org/details/islamic-architecture/page/n326"},
+{"s":"source/islamic-architecture","loc":"p.330","hash":"7b72467c6d349618","status":"verified","terms":["Goitein","Arab"],"missing":["Jews"],"hint":["Goitein","Geniza"],"offset":0,"leaf":"https://archive.org/details/islamic-architecture/page/n329"},
+{"s":"source/islamic-architecture","loc":"p.90","hash":"c86d58cb34d9e0f5","status":"verified","missing":["Curtains"],"hint":["الجنيزة","العرائس"],"offset":0,"leaf":"https://archive.org/details/islamic-architecture/page/n89"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2507","hash":"4df9e633c0af4dca","status":"verified","missing":["Torah","Ezra"],"hint":["كنيسة الشاميين","عزرا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2506"},
+{"s":"source/wikidata","loc":"Q2474653","hash":"4df9e633c0af4dca","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q742963","hash":"23d8078bdbfea38b","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q742963","hash":"994987c8fffd7355","status":"unverifiable-by-index"}
+]}

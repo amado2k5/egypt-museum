@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.325","hash":"2d678ecbb8bf1662","status":"verified","missing":["Battuta","21,000"],"hint":["one thousand a day"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n324"},
+{"s":"source/nujum-zahira","loc":"v.11 p.209","hash":"a9a218f02842a4d4","status":"verified","missing":["Aswan"],"hint":["أسوان","أحد عشر"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/suluk-maqrizi","loc":"v.7 p.240","hash":"6d7bc0e68e0b6712","status":"verified","missing":["1347"],"hint":["ثمان وأربمين","الإقليم بأسره"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.7 p.240","hash":"e3ea1c97ae69e6bc","status":"verified","missing":["Cairo","10,000","20,000"],"hint":["عشرة","عشرين"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.7 p.244","hash":"49e22de5678999f2","status":"verified","missing":["45"],"hint":["الإسكندرية","وثلاثون تاجراً"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.7 p.249","hash":"cd41dffb1800a821","status":"verified","missing":["Nobody"],"hint":["الناس عن حصر"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.7 p.251","hash":"815ab3d933a14328","status":"verified","missing":["Shaykhu","Mughultay"],"hint":["شيخو","مغلطاى"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.7 p.254","hash":"184ee38e67208f82","status":"verified","missing":["Asyut","6,000","116"],"hint":["ستة آلاف","مائة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.7 p.254","hash":"f6b607fbc8d23da7","status":"verified","missing":["Learned"],"hint":["كتب العلم","سقاء"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

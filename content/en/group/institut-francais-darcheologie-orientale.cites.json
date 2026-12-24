@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.257","hash":"a3cde904466e296d","status":"verified","missing":["1914"],"hint":["Munira"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n256"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"4b63b77715773a4d","status":"verified","missing":["1890"],"hint":["imprimerie très modeste"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"8bcb8f0384fe13c0","status":"verified","terms":["Chassinat"],"hint":["premier atelier","hiéroglyphique"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"ad47dd54f6b4ac9b","status":"verified","missing":["Others","Coptic"],"hint":["monastères","copte"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"ba9a50f7ea95d364","status":"verified","terms":["Mounira"],"missing":["French"],"hint":["Mounira"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"fcb8a1e0b028e145","status":"verified","terms":["1881"],"hint":["5 janvier 1881","ruelles"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/wikidata","loc":"Q1472454","hash":"cdf8f06878d9234d","status":"unverifiable-by-index"}
+]}

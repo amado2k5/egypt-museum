@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.65","hash":"e51ea1d25e0a77a9","status":"verified","terms":["Ramesses"],"hint":["Not one stood"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n64"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.598","hash":"e7f5f915e92f4fcf","status":"verified","terms":["1906"],"missing":["Boğazköy"],"hint":["1906"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n597"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.599","hash":"4ef27749b6fd466d","status":"verified","terms":["Sees","Beauty","Tanis"],"missing":["Maatneferure"],"hint":["Sees the Beauty","Tanis"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n598"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.599","hash":"7117610f1b6e929c","status":"verified","missing":["Syria"],"hint":["peace was kept"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n598"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.599","hash":"8cc9b6dabcebdb21","status":"verified","terms":["Hittites","Ramesses"],"missing":["Hatti","Turkey"],"hint":["equality"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n598"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.599","hash":"8cdde09c3d295910","status":"verified","hint":["Thirteen years later","mingled"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n598"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.600","hash":"7117610f1b6e929c","status":"verified","missing":["Syria"],"hint":["fifteen or sixteen years"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n599"},
+{"s":"source/wikidata","loc":"Q4496560","hash":"8cc9b6dabcebdb21","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4496560","hash":"e51ea1d25e0a77a9","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"112a5474c2658525","status":"verified","terms":["Boulaq","1909"],"missing":["1912"],"hint":["lifting","1909"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"308f93d73abd524b","status":"verified","terms":["Nile","Cairo","Gezira"],"missing":["Zamalek"],"hint":["island","Gezireh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"9086aa18f105e3e0","status":"verified","terms":["Aquarium","Grotto","Nile"],"hint":["Aquarium","Grotto"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"97efa4c90c4003a4","status":"verified","terms":["Qasr","Nil"],"hint":["peasants","market"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"a92ca58f548c4635","status":"verified","terms":["Ghezireh","Palace","Hotel","Khedivial","Sporting","Club"],"missing":["1914"],"hint":["racecourse","villa"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.114","hash":"308f93d73abd524b","status":"verified","terms":["Zamalek","Nile","Cairo"],"missing":["Gezira"],"hint":["Zamalek","Island"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n113"}
+]}

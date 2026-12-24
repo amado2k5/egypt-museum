@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.107","hash":"1e0c4807d1683642","status":"verified","terms":["1958","Syrian","Nasser"],"missing":["Gamal","Abdel"],"hint":["January 1958","plebiscite"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.107","hash":"47564cceb7076e91","status":"verified","terms":["Cairo","Nasser","Damascus"],"hint":["Cairo was designated","Damascus"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.108","hash":"3d3a36068a06b0b2","status":"verified","terms":["28","Syrian","Nasser"],"hint":["September 28","ordered his troops to surrender"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.108","hash":"443ae64060dc68f7","status":"verified","terms":["1961"],"hint":["nationalizations"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.108","hash":"9ae24c23083a52b7","status":"verified","terms":["Syrian"],"missing":["American"],"hint":["agents of imperialism","resented"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.108","hash":"a2b2845173feb719","status":"verified","terms":["United","Arab","Syria"],"missing":["Republic"],"hint":["not contiguous"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/uar-provisional-constitution-1958","loc":"p.1","hash":"49c825a47b09db00","status":"verified","missing":["Syrian","Arab"],"hint":["الأمة العربية","السورية أو المصرية"],"offset":0,"leaf":"https://manshurat.org/node/1685"},
+{"s":"source/wikidata","loc":"Q170468","hash":"64ae8ae562812d4f","status":"unverifiable-by-index"}
+]}

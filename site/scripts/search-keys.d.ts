@@ -21,3 +21,6 @@ export function lookup(q: string, index: Index, load: (url: string) => Promise<I
 export const ID_LISTS: string[];
 export function idKeys(query: string): string[];
 export function idUrl(key: string): string;
+export function guideKey(query: string): string;
+/** /search/guides.json: the key of a query, and the number of its guide; each guide is its heading and its pages (address, name, what it is). */
+export type GuideFile = { v: number; k: Record<string, number>; g: [string, [string, string, string][]][] };

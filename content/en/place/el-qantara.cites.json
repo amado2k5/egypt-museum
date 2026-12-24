@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.415","hash":"5662f7c044994429","status":"verified","terms":["Port","Said"],"missing":["1914","Asian","African"],"hint":["Asiatic bank","station"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n414"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.415","hash":"60ec91b96e6e61cb","status":"verified","terms":["Tell","Ramesses"],"missing":["Sefa"],"hint":["temple of Ramses II"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n414"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.415","hash":"e80ec125b7edfe52","status":"verified","terms":["Suez","Canal"],"hint":["Asiatic bank"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n414"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.415","hash":"f1c07aea4f452620","status":"verified","terms":["Qantara","Syria"],"hint":["the bridge","isthmus"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n414"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.53","hash":"6b8a823d08f40a3f","status":"verified","hint":["brackish, reedy pools"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n52"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.207","hash":"2435a3a47a3f9e5c","status":"verified","missing":["1990"],"hint":["June 1967 War","restored"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.207","hash":"c5a5f2e00ba1abba","status":"verified","terms":["Sinai","1967"],"hint":["June 1967 War"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q65271602","hash":"bb6178a001217e49","status":"unverifiable-by-index"}
+]}

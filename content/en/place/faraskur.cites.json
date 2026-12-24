@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.66","hash":"29cf582bb7b016b6","status":"verified","missing":["Faraskur","Damietta","Nile"],"hint":["بفارسكور"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.66","hash":"ea067860848f771d","status":"verified","missing":["Faraskur","Shajar","Durr"],"hint":["بفارسكور","شجر الدر"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.62","hash":"e6f150d6607e4ead","status":"verified","terms":["Battuta","Damietta"],"hint":["horseman","coins"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n61"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.659","hash":"fbdf990dfc21e1e5","status":"verified","missing":["Turanshah"],"hint":["فارسكور","توران شاه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n658"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.266","hash":"29cf582bb7b016b6","status":"verified","terms":["Faraskur","Damietta","Nile"],"hint":["Fareskur"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n265"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.266","hash":"eb5bd65f6717f78f","status":"verified","terms":["Louis","Damietta","Faraskur"],"missing":["1250","France","Mansoura"],"hint":["Fareskur","two-thirds of the way"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n265"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.267","hash":"9f92ef6906bdf432","status":"verified","hint":["gentle birth were massacred"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n266"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.267","hash":"ea067860848f771d","status":"verified","missing":["Faraskur","Shajar","Durr"],"hint":["stepmother"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n266"},
+{"s":"source/wikidata","loc":"Q2384166","hash":"5f080fe9116a6bb5","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.104","hash":"a090b033ccaae248","status":"verified","terms":["Sneferu"],"hint":["40 ships","cedar wood"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n103"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.89","hash":"6558d9e2a1ab0ef5","status":"verified","terms":["Palermo","1877"],"missing":["43","Sicily"],"hint":["Diorite","1877"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n88"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.90","hash":"49a3f82acbc50ab2","status":"verified","hint":["seven feet long","both sides"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n89"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.90","hash":"d0e3990f5b06bddc","status":"verified","hint":["predynastic kings","Fifth Dynasty"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n89"},
+{"s":"source/petrie-ancient-egypt","loc":"v.3 p.130","hash":"648eb0907b1a94d6","status":"verified","terms":["Memphis"],"hint":["Three, now at Cairo","sebakh digger"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34008/page/n129"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.27","hash":"45d46d5141b489e4","status":"verified","terms":["Nile"],"hint":["representing one year","flood-level"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n26"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.27","hash":"fd48b07c0da8951d","status":"verified","terms":["Palermo"],"hint":["where it came from has been forgotten"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n26"}
+]}

@@ -9,6 +9,8 @@ import { cards, countHead, crumbs, figure, kindLabel, picturesOf } from './parts
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
+import { guides, peopleToStartWith } from '../lib/guides.ts';
+import { startWith } from './start.ts';
 import { LONG_VIEW } from '../lib/story.ts';
 import { slideCount } from './story.ts';
 import { homePage } from './home.ts';
@@ -101,9 +103,9 @@ export function hallPages(store: Store, out: Out): number {
     if (!r || !first) return '';
     return h`<div class="hall-pic">${figure(store, first, true, r)}<p class="hall-of">${t('hall.pic')} <a href="${r.url}">${r.label}</a></p></div>`;
   };
-  const hall = (url: string, id: string, title: string, lede: string, body: Raw, extra: { desc?: string; scripts?: string[] } = {}) => {
+  const hall = (url: string, id: string, title: string, lede: string, body: Raw, extra: { desc?: string; scripts?: string[]; top?: Raw } = {}) => {
     out.page(url, page(store, { url, title, hall: id, desc: extra.desc ?? lede, layout: 'p-hall', scripts: extra.scripts },
-      h`<div class="hall hall-${id}">${crumbs([])}<header class="hall-head"><div><h1>${title}</h1><p class="lede">${lede}</p></div>${head(id)}</header>${body}</div>`));
+      h`<div class="hall hall-${id}">${crumbs([])}<header class="hall-head"><div><h1>${title}</h1><p class="lede">${lede}</p>${extra.top ?? ''}</div>${head(id)}</header>${body}</div>`));
     pages++;
   };
 
@@ -124,15 +126,18 @@ export function hallPages(store: Store, out: Out): number {
 
   // Places.
   const govs = (store.byClass.get('place') ?? []).filter((p) => p.kind === 'governorate').sort(byName);
-  const topMon = (store.byClass.get('monument') ?? []).filter((r) => r.imp === 1).sort(byImportance).slice(0, 24);
+  const start = startWith(store);
   hall('/places/', 'places', 'Places', `The River: ${store.reaches.length} reaches from the First Cataract to the sea, and the lands beside the valley.`,
     h`<section aria-labelledby="h-river"><h2 id="h-river" class="vh">The reaches of the River</h2>${riverList(store)}</section><section aria-labelledby="h-more"><h2 id="h-more">More ways through the land</h2>${doors([
+      ['/places/to-see/', t('visit.index.title'), t('visit.index.lede')],
       ['/places/atlas/', 'The atlas', 'A map of Egypt with the places and the monuments of the museum. Come closer to see the villages.'],
       classDoor(store, 'place', 'Governorates, districts, cities, towns, villages, ancient places and natural features, by name.'),
       ['/places/arabic/', 'Places by Arabic name', 'Every place that has a name in Arabic, in the order of the Arabic alphabet.'],
       classDoor(store, 'monument', 'Pyramids, temples, tombs, mosques, churches, monasteries, forts, dams and archaeological sites.')])}</section>
 ${govs.length ? h`<section aria-labelledby="h-govs">${countHead(2, 'The governorates, by reach', govs.length, 'h-govs')}<p>Egypt has ${num(govs.length)} governorates. Each governorate is divided into districts: a <i lang="ar-Latn">markaz</i> is a town with the villages around it, and a <i lang="ar-Latn">qism</i> is a district of a city.</p>${governorateList(store)}</section>` : ''}
-${topMon.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">Monuments and sites to start with</h2>${cards(store, topMon, { pic: true })}</section>` : ''}`);
+${start.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">${t('start.title')}</h2><p>${t('start.note')}</p>${start.map(({ age, list }) =>
+      h`<h3>${t(`start.${age}`)}</h3>${age === 'undated' ? h`<p>${t('start.undated.note')}</p>` : ''}${cards(store, list, { pic: true })}`)}</section>` : ''}`,
+    { top: h`<p class="visit-link"><a href="/places/to-see/">${t('visit.index.title')}</a></p>` });
 
   // Collection.
   const objects = store.byClass.get('object') ?? [];
@@ -163,7 +168,7 @@ ${topObj.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">Objects to s
     pages += listPages(store, out, { base: `/people/occupation/${occSlug(name)}/`, title: `People: ${name}`, items: list.slice().sort(byImportance),
       crumbs: [['/people/', 'People']], hall: 'people', intro: `People whose record gives the occupation "${name}".` });
   }
-  const topPeople = people.filter((r) => r.imp === 1).sort(byTime).slice(0, 48);
+  const topPeople = peopleToStartWith(store);
   hall('/people/', 'people', 'People', 'Kings and queens, officials and scribes, saints and scholars, sultans and reformers, writers, singers, film-makers, scientists and athletes.',
     h`<section aria-labelledby="h-more"><h2 id="h-more">Ways to find a person</h2>${doors([
       classDoor(store, 'person', 'Everyone, by name.'), classDoor(store, 'group', 'Parties, universities, clubs, communities and institutions.')])}</section>
@@ -206,10 +211,17 @@ ${deities.length ? h`<section aria-labelledby="h-dei">${countHead(2, 'Deities of
       return h`<li class="card"><a href="${s.url}show/">${s.label}</a><span class="meta">${kindLabel(store, s)} · ${t('story.teach.meta', num(slideCount(store, store.stories.get(s.slug)!)))}</span></li>`;
     })}</ul></section>`);
 
+  // Where to begin: the guides of the search page, all on one page that needs no script.
+  const guideList = guides(store);
+  out.page('/search/subjects/', page(store, { url: '/search/subjects/', title: t('guide.title'), hall: 'search', desc: t('guide.lede'), layout: 'p-list' },
+    h`<div class="list-page">${crumbs([['/search/', t('search.title')]])}<header class="list-head"><h1>${t('guide.title')}</h1><p class="lede">${t('guide.lede')}</p></header>
+<div class="guides">${guideList.map((g) => h`<section aria-labelledby="g-${g.slug}"><h2 id="g-${g.slug}">${g.title}</h2><ul class="plain">${g.links.map((l) => h`<li><a href="${l.url}">${l.label}</a>${l.hint ? h` <span class="meta">${l.hint}</span>` : ''}</li>`)}</ul></section>`)}</div></div>`));
+  pages++;
   // Search. The script fills the results; without it the page points to the A–Z indexes.
   hall('/search/', 'search', 'Search', 'Type a name in English or in Arabic (a town, a person, a monument, an object, a museum number), or a subject such as cotton or medicine.',
     h`<form class="find find-big" action="/search/" role="search"><label for="q2">Search the museum</label><div><input id="q2" name="q" type="search" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div></form>
 <div id="results" class="results" aria-live="polite" data-strings="${JSON.stringify(searchStrings())}" data-classes="${JSON.stringify(searchClasses(store))}"></div>
+<section aria-labelledby="h-begin"><h2 id="h-begin">${t('guide.title')}</h2>${doors([['/search/subjects/', t('guide.title'), t('guide.door', num(guideList.length))]])}</section>
 <section class="nojs-search" aria-labelledby="h-az"><h2 id="h-az">Find by name, from A to Z</h2><p>These lists hold every record of the museum and need no script.</p>${doors([
       classDoor(store, 'place', 'Towns, villages and other places.'), classDoor(store, 'person', 'People.'), classDoor(store, 'monument', 'Monuments and sites.'),
       classDoor(store, 'object', 'Objects.'), classDoor(store, 'event', 'Events.'), classDoor(store, 'work', 'Works.'), classDoor(store, 'state', 'States and dynasties.'),

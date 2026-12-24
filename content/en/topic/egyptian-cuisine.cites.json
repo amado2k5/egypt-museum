@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/crs-rl33003-egypt-2022-07-13","loc":"p.9","hash":"700370a7ab5616e0","status":"verified","terms":["2022"],"hint":["bread"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2022-07-13_RL33003_016c911408b02d038c1097f0f59ba12259d2cefc.pdf"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.218","hash":"3c7f655905d0fb93","status":"verified","hint":["sixteen kinds"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n217"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.218","hash":"f5fe13fcef995505","status":"verified","hint":["bread and beer","goose","beef"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n217"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1015","hash":"6e467785df25452e","status":"verified","hint":["الملوخيا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1014"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1568","hash":"c2a6560b4a9ff50c","status":"verified","missing":["Mamluk","Cairo"],"hint":["الخيار","الموز","السكر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1567"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2176","hash":"885d811ae9ec160c","status":"verified","missing":["Hakim","1005"],"hint":["الملوخيا","لمعاوية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2175"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.218","hash":"221ab0ae0cd7d213","status":"verified","hint":["whole night","hot ashes","sold in the morning"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n217"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.302","hash":"d4afea0a0bbd04c9","status":"verified","missing":["Meat"],"hint":["onions","lentils"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n301"},
+{"s":"source/wikidata","loc":"Q2905196","hash":"6e467785df25452e","status":"unverifiable-by-index"}
+]}

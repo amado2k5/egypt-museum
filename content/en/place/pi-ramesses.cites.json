@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/a-history-of-egypt-from-the-earliest-times-to-1912","loc":"p.535","hash":"275b9785c08a004d","status":"verified","missing":["Syrian"],"hint":["accessible to seafaring traffic"],"offset":0,"leaf":"https://archive.org/details/a-history-of-egypt-from-the-earliest-times-to-the-persian-conquest_202012/page/n534"},
+{"s":"source/a-history-of-egypt-from-the-earliest-times-to-1912","loc":"p.535","hash":"91f87ad191153ad4","status":"verified","terms":["Ramesses","Delta"],"missing":["House"],"hint":["seat of government"],"offset":0,"leaf":"https://archive.org/details/a-history-of-egypt-from-the-earliest-times-to-the-persian-conquest_202012/page/n534"},
+{"s":"source/a-history-of-egypt-from-the-earliest-times-to-1912","loc":"p.535","hash":"94c58af6dfa78306","status":"verified","terms":["Tanis"],"missing":["1912","James","Henry","Breasted"],"hint":["identical with Tanis"],"offset":0,"leaf":"https://archive.org/details/a-history-of-egypt-from-the-earliest-times-to-the-persian-conquest_202012/page/n534"},
+{"s":"source/a-history-of-egypt-from-the-earliest-times-to-1912","loc":"p.535","hash":"f0e75499f6cfa91a","status":"verified","hint":["one of the gods of the city"],"offset":0,"leaf":"https://archive.org/details/a-history-of-egypt-from-the-earliest-times-to-the-persian-conquest_202012/page/n534"},
+{"s":"source/breasted-a-history-of-the-ancient-egyptians-1908","loc":"p.349","hash":"e145d3de026cfa57","status":"verified","terms":["Raamses","Hebrews"],"missing":["Bible"],"hint":["familiar to the Hebrews"],"offset":0,"leaf":"https://archive.org/details/ahistoryancient00breagoog/page/n348"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.74","hash":"275b9785c08a004d","status":"verified","terms":["Syrian"],"hint":["close to the Syrian frontier"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n73"},
+{"s":"source/met-open-access","loc":"544760","hash":"23b315dbfd67d1c8","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"548434","hash":"b716fa6fda2a3652","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"548434","hash":"ea453dff5bf9042d","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"549231","hash":"23b315dbfd67d1c8","status":"unverifiable-by-index"}
+]}

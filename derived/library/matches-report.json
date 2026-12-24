@@ -19,37 +19,37 @@
   "open_books_in_index": 385,
   "classes": {
     "deity": {
-      "records": 85,
-      "with_hits": 47,
-      "hits": 281,
-      "no_usable_name": 18
+      "records": 126,
+      "with_hits": 68,
+      "hits": 389,
+      "no_usable_name": 33
     },
     "event": {
-      "records": 534,
-      "with_hits": 53,
-      "hits": 220,
+      "records": 706,
+      "with_hits": 108,
+      "hits": 450,
       "no_usable_name": 0
     },
     "group": {
-      "records": 86,
-      "with_hits": 29,
-      "hits": 136,
-      "no_usable_name": 0
+      "records": 130,
+      "with_hits": 60,
+      "hits": 310,
+      "no_usable_name": 1
     },
     "holder": {
-      "records": 34,
-      "with_hits": 9,
-      "hits": 45,
+      "records": 38,
+      "with_hits": 11,
+      "hits": 48,
       "no_usable_name": 0
     },
     "monument": {
-      "records": 2238,
-      "with_hits": 365,
-      "hits": 1582,
+      "records": 2274,
+      "with_hits": 372,
+      "hits": 1584,
       "no_usable_name": 261
     },
     "object": {
-      "records": 29,
+      "records": 32,
       "with_hits": 16,
       "hits": 79,
       "no_usable_name": 0
@@ -61,15 +61,15 @@
       "no_usable_name": 0
     },
     "person": {
-      "records": 3272,
-      "with_hits": 680,
-      "hits": 3080,
+      "records": 3442,
+      "with_hits": 792,
+      "hits": 3707,
       "no_usable_name": 28
     },
     "place": {
-      "records": 5546,
-      "with_hits": 1454,
-      "hits": 5789,
+      "records": 5599,
+      "with_hits": 1501,
+      "hits": 6126,
       "no_usable_name": 33
     },
     "reach": {
@@ -79,21 +79,21 @@
       "no_usable_name": 1
     },
     "state": {
-      "records": 82,
-      "with_hits": 44,
-      "hits": 243,
+      "records": 140,
+      "with_hits": 89,
+      "hits": 496,
       "no_usable_name": 0
     },
     "topic": {
-      "records": 130,
-      "with_hits": 60,
-      "hits": 323,
+      "records": 223,
+      "with_hits": 126,
+      "hits": 732,
       "no_usable_name": 0
     },
     "work": {
-      "records": 23,
-      "with_hits": 11,
-      "hits": 57,
+      "records": 38,
+      "with_hits": 19,
+      "hits": 97,
       "no_usable_name": 1
     }
   },

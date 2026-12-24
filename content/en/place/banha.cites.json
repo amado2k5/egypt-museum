@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.236","hash":"205044e28ed7492a","status":"verified","missing":["Athribis"],"hint":["Alhribis","Atrib"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n235"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.236","hash":"98aeef4e35fd2ad8","status":"verified","terms":["Banha"],"missing":["1914"],"hint":["oranges, mandarins"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n235"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.236","hash":"dcf98ae731769ac7","status":"verified","terms":["1854","Abbas"],"hint":["1854","Abbas I"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n235"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.171","hash":"7a2d3a4ead8165f6","status":"verified","terms":["Banha","Asal"],"hint":["Banha al-'Asal"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.172","hash":"5cb994cd3e780298","status":"verified","terms":["1850","Qalyubia"],"hint":["1850"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.172","hash":"60f263bc63d738ef","status":"verified","terms":["Banha","Nile","Cairo"],"missing":["Damietta","Muslims"],"hint":["eastern arm of the Nile"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.172","hash":"9c06986df967567f","status":"verified","hint":["Sycamore place"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.172","hash":"ad52be92b059a2d7","status":"verified","terms":["Prophet","Banha"],"missing":["Arab","Muqawqis"],"hint":["honey from Banha"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.205","hash":"39f1cd5d1562c945","status":"verified","hint":["laugh","weep"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.205","hash":"fd53693c3b4c24fa","status":"verified","hint":["twelve gates","bronze effigies"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

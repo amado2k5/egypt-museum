@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.225","hash":"822f0547125e2a06","status":"verified","hint":["mud huts"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n224"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.225","hash":"887ec2125e9cb4e5","status":"verified","terms":["Cataract"],"missing":["Sixth","Merenre"],"hint":["chiefs of Mazoi"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n224"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.225","hash":"e8d250a704637da1","status":"verified","terms":["Coptic"],"missing":["Medjay","Nubia"],"hint":["Mazoi","soldier"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n224"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.204","hash":"bf8719a13886895e","status":"verified","hint":["recruited","wages"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n203"},
+{"s":"source/peet-great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1-1830","loc":"p.28","hash":"e10c40fc7189672d","status":"verified","missing":["Paweraa"],"hint":["Mazoi","police"],"offset":0,"leaf":"https://archive.org/details/great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1/page/n27"},
+{"s":"source/peet-great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1-1830","loc":"p.44","hash":"a01ca28d797fe7cb","status":"verified","missing":["Paweraa"],"hint":["feud","biased"],"offset":0,"leaf":"https://archive.org/details/great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1/page/n43"},
+{"s":"source/wikidata","loc":"Q1423613","hash":"e8d250a704637da1","status":"unverifiable-by-index"}
+]}

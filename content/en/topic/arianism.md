@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Arianism, the teaching of Arius, a priest of [Alexandria](/place/alexandria/), divided the Christians of Egypt over the question who Christ is. {cite:sharpe-the-history-of-egypt-1859 v.2 p.280 "divided into two parties|Arius the"} As al-Maqrizi reports his words, Arius said that the Father was when the Son was not yet. The Father then brought the Son into being, and through him made heaven and earth. {cite:khitat-maqrizi v.1 p.2541 "أريوس|إذ لم يكن الابن|السموات"} His bishop, Alexander, answered that the Son is of the same substance as the Father. {cite:sharpe-the-history-of-egypt-1859 v.2 p.280 "same substance|Alexander"}
+
+The emperor [Constantine](/person/constantine-the-great/) first wrote to both that such questions should be kept "by each man in his own breast". {cite:sharpe-the-history-of-egypt-1859 v.2 p.280 "own breast"} Then he called the bishops to [Nicaea](/event/first-council-of-nicaea/) in 325. They wrote a creed against Arius, and the emperor banished him. {cite:sharpe-the-history-of-egypt-1859 v.2 p.281 "325|banished"} Ten years later another council took him back, and his opponent [Athanasius](/person/athanasius-of-alexandria/) went into exile. {cite:sharpe-the-history-of-egypt-1859 v.2 p.282 "335|re-admitted into communion"} The emperor Valens, who ruled Egypt from 364, was himself an Arian. {cite:milne-a-history-of-egypt-under-roman-rule-1924 p.119 "he was an Arian"} The creed of Nicaea, in a longer form, is still said in the churches. {cite:butcher-the-story-of-the-church-of-egypt-1897 p.228 "expansion of the Nicene Creed"}

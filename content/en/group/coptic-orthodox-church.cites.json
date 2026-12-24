@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.317","hash":"330ec3b94f22facf","status":"verified","terms":["Word","Cyril"],"missing":["Copts"],"hint":["one incarnate nature"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n316"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"8aebb038d020cef6","status":"verified","terms":["Chalcedon","Christ"],"missing":["451"],"hint":["Chalcedon"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"dcbd4b0c2f533cea","status":"verified","terms":["Coptic","Church","Saint","Mark"],"missing":["Orthodox"],"hint":["unbroken line"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"dd3de58bc50bc370","status":"verified","terms":["1990"],"hint":["million Copts lived outside"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.343","hash":"c9d9b27c3dbe0976","status":"verified","hint":["little balls","without looking"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n342"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.344","hash":"708015156cb05fff","status":"verified","hint":["young child"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n343"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.348","hash":"04d1ecc28b124bb3","status":"verified","terms":["Coptic"],"hint":["Coptic"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n347"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.351","hash":"04d1ecc28b124bb3","status":"verified","terms":["Coptic"],"hint":["Coptic language"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n350"},
+{"s":"source/wikidata","loc":"Q198998","hash":"dcbd4b0c2f533cea","status":"unverifiable-by-index"}
+]}

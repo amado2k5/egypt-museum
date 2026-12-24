@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"4a9983dc01bd2546","status":"verified","terms":["German"],"missing":["1914"],"hint":["two German firms","eels"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"55315ce24b5d3e77","status":"verified","terms":["Lake","Manzala"],"missing":["Matareya"],"hint":["Matariyeh","peninsula in Lake Menzaleh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.146","hash":"0af3a5054b3753fc","status":"verified","hint":["pelicans","herons"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n145"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.146","hash":"1381dce4c9d1bcda","status":"verified","missing":["19"],"hint":["Matareeyeh"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n145"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.146","hash":"74c0a9552031cd22","status":"verified","hint":["certain percentage"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n145"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.147","hash":"0af3a5054b3753fc","status":"verified","hint":["primeval nature"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n146"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.148","hash":"0c5aeac2b4695677","status":"verified","missing":["Matareya"],"hint":["brazier","kindliness"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n147"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.67","hash":"e66b7786dafdb8b2","status":"verified","terms":["Port","Said"],"missing":["1906","Matareya"],"hint":["Matarieh","ferry-boats"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/wikidata","loc":"Q2562082","hash":"cad9890e7d8c1b19","status":"unverifiable-by-index"}
+]}

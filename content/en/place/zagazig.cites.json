@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.395","hash":"0b72885144025611","status":"verified","missing":["1914"],"hint":["chief centre"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n394"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.395","hash":"65bbf7fd8abb3fb7","status":"verified","terms":["Bastet"],"hint":["Bastet"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n394"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.395","hash":"b18b69dd2dbe5b31","status":"verified","terms":["Muways","Nile"],"missing":["Bahr"],"hint":["Tanitic arm"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n394"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.395","hash":"d40324fccc4b178b","status":"verified","terms":["Bubastis"],"missing":["19"],"hint":["Bubastis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n394"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.396","hash":"c1bde25306eee5e7","status":"verified","hint":["more wine"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n395"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.396","hash":"eef0e5322c98ebf9","status":"verified","missing":["Herodotus"],"hint":["sing and clap"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n395"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.152","hash":"7d82f56f6c080b80","status":"verified","terms":["1989","260,000"],"missing":["Sharqia"],"hint":["260,000"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.28","hash":"7d82f56f6c080b80","status":"verified","terms":["Sharqia"],"missing":["1989","260,000"],"hint":["Zaqaziq"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.76","hash":"d40324fccc4b178b","status":"verified","missing":["19","Bubastis"],"hint":["New towns"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.91","hash":"aa40296788db64ce","status":"verified","terms":["British"],"missing":["1919","Zagazig"],"hint":["Zaqaziq"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1902","loc":"p.58","hash":"5399b1a1d29bcdbf","status":"verified","terms":["1901"],"hint":["eleven quarters"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.106729/106729.pdf"}
+]}

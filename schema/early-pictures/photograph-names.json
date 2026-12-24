@@ -84,7 +84,7 @@
   { "find": ["abydos"], "to": ["monument/abydos"], "why": "The title names Abydos." },
   { "find": ["seti i te abydos"], "to": ["monument/temple-of-seti-i"], "why": "The temple of Seti I at Abydos, as in the picture review of set 09." },
   { "find": ["tell el-amarna"], "to": ["place/amarna"], "why": "The plan of the ruins of Amarna." },
-  { "find": ["zawyet el-maiyitin"], "to": ["monument/zawyet-el-maiyitin"], "why": "The rock tombs of Zawyet el-Maiyitin." },
+  { "find": ["zawyet el-maiyitin"], "to": ["monument/pyramid-of-zawyet-el-maiyitin"], "why": "The rock tombs of Zawyet el-Maiyitin." },
   { "find": ["ruins of thebes"], "to": ["place/thebes"], "why": "The map of the ruins of Thebes." },
   { "find": ["soleb", "meroe", "sedeinga"], "to": [], "why": "These places are in Sudan, and the museum has no record of them." },
   { "find": ["ramses iii\\b", "rameses iii"], "sets": ["prisse-d-avesnes"], "not": ["temple", "armchairs", "gynaeceum", "vases", "bards"], "to": ["person/ramesses-iii"], "why": "The title says that the plate is a portrait of the king." },

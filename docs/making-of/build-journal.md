@@ -481,3 +481,33 @@ moved.
   tests passed and the build stopped. The tests now read every real story.
 
 **Checks.** 591 tests, all pass, and the 14 checks of the data pass.
+
+## 2026-12-24 · Set 6, second part · Chapters 13 to 26: from the Arab conquest to 1922
+
+**What was built.** Fourteen more accounts for the period pages: the Arab conquest, the Umayyads, the Abbasids, the
+Tulunids, the Ikhshidids, the Fatimids, the Ayyubids, the Bahri and the Burji Mamluks, the Ottoman centuries, the French
+expedition, Muhammad Ali, the Khedivate and the British occupation. They hold 17,905 words (1,139 to 1,387 a chapter) and
+1,165 citation markers. Twenty-six of the thirty chapters now have their account.
+
+**An independent review said: not yet.** An agent that had not written the text drew 182 sentences at random and read each
+one beside its page. 180 agreed with the page. It still called the set not ready, for another reason: what the same page
+also said and the chapter had left out. Four findings had to be repaired before a merge, and about twenty more were
+worth a repair:
+
+- One name would have received the honorific of a Companion of the Prophet, although the man was a tax official with the same
+  first names.
+- One link to Medina led to a quarter in South Sinai.
+- The killings of 1321 were told by half: the attacks on the churches, but not all who died after the fires.
+- The killing at Nikiou in 641, and the one at Alexandria a few years later, were missing.
+- The Islamic chapters rested on English books of about 1900, although the library holds the Arabic histories.
+
+**The repair.** Three helpers rewrote the chapters from the Arabic histories: Ibn Abd al-Hakam, al-Maqrizi, Ibn Taghribirdi,
+al-Dhahabi, Ibn al-Athir, al-Jabarti. 523 of the 1,165 markers now lead to a page of an Arabic history. The Arabic page
+changed some facts. An English history says that a chief judge was whipped because he refused a test of belief. The
+Arabic histories say that he had forced the test on others. The chapter follows them and tells the difference.
+
+Then the main agent read all fourteen chapters again, and compared 41 of the most sensitive sentences with their
+pages. All of them agree. One phrase was taken out, because it joined two records and neither of them said it.
+
+**What stays open.** The library has no account yet of the Denshawai affair of 1906 or of the revolution of 1919 from inside.
+The chapter on the British occupation says so. Chapters 27 to 30 wait for the documents of the twentieth century.

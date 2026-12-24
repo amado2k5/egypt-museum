@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.280","hash":"934eaf56bcb396f9","status":"verified","terms":["Cairo"],"hint":["church of Acre"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n279"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.188","hash":"dd7bf9bcfb26f980","status":"verified","hint":["alliance","1099"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n187"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.232","hash":"5c67bfbaf6a84f20","status":"verified","terms":["Saladin","Jerusalem","1187"],"hint":["1187"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n231"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.250","hash":"a9b192fab5318581","status":"verified","terms":["Damietta"],"missing":["Nile"],"hint":["Damietta fell"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n249"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.260","hash":"a9b192fab5318581","status":"verified","terms":["Nile","Damietta"],"hint":["Louis occupied Damietta"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n259"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.269","hash":"3d20368c29efad45","status":"verified","terms":["Damietta","115"],"missing":["1249"],"hint":["115 churches"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n268"},
+{"s":"source/wikidata","loc":"Q12546","hash":"058c7ab64971d255","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.147","hash":"cbe2222469ff6273","status":"verified","terms":["1291","Ashraf","Khalil","Acre"],"hint":["Acre in 1291"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n146"}
+]}

@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"1b96c1e0cd5a2fe6","status":"verified","terms":["Herodotus","Greek"],"hint":["Herodotus","customs"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"5ae89e7b2b4c2c01","status":"verified","missing":["1914"],"hint":["blue","shawls"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"5dc8c9784bf01b53","status":"verified","terms":["Min","Arabic"],"hint":["Coptic","Arabic"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"7c46eda1b5677dcb","status":"verified","hint":["sandal","cubits"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"8aecf9b70f4043a6","status":"verified","terms":["Akhmim"],"missing":["Nile","Sohag","1914"],"hint":["weavers","Strabo"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"9aa5c9770ba7aa3a","status":"verified","terms":["Chemmis","Panopolis"],"missing":["Greeks"],"hint":["Chemmis","Strabo"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"a2bb34f8e05e6536","status":"verified","terms":["Greek","Perseus"],"hint":["Perseus","games"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"ae048a6171414b7c","status":"verified","terms":["Constantinople","440"],"missing":["Nestorius"],"hint":["Bishop","Constantinople"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.459","hash":"c64b392dfb307bc0","status":"verified","missing":["Arab"],"hint":["Arabs","scanty"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n458"},
+{"s":"source/british-museum-a-guide-to-the-egyptian-collections-in-the-british","loc":"","hash":"bc5cf6c4018a086b","status":"verified","terms":["Akhmim"],"hint":["curtains","linen"],"leaf":"https://www.gutenberg.org/ebooks/76000"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.178","hash":"d99ea6e0892c0451","status":"verified","terms":["Dhu","Nun"],"missing":["Muslim","Misri"],"hint":["temple","script"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

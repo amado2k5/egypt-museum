@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"63d5bec498cc6a4f","status":"verified","terms":["1942","German","Alamein"],"hint":["Afrika Korps","threatened"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"453a783480605cb8","status":"verified","terms":["Britain"],"missing":["Nazis"],"hint":["Germany would win the war","friend"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"d89f3c767355da9a","status":"verified","terms":["Mustafa","Nahhas"],"hint":["Lampson","Uncertain"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1955-57v16","loc":"p.166","hash":"64287582d9fcf775","status":"verified","terms":["President","1956","Germany","Suez","Canal","Allies","Crete","Alamein"],"missing":["Eisenhower"],"hint":["in effect closed","Crete"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml"},
+{"s":"source/wikidata","loc":"Q153376","hash":"7b820071d432e9b6","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q162250","hash":"63d5bec498cc6a4f","status":"unverifiable-by-index"}
+]}

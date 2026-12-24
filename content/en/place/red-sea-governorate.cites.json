@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.657","hash":"2a0f6d3a4ac51554","status":"verified","terms":["1370"],"missing":["Emeralds"],"hint":["emerald","1370"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n656"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.657","hash":"33fb03b070b722e4","status":"verified","terms":["Arabia","India"],"hint":["India","Arabia"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n656"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.657","hash":"ed1ee63246c4767a","status":"verified","terms":["275","Ptolemy","Berenike"],"hint":["Philadelphus","mother"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n656"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.260","hash":"7b396e45386ab519","status":"verified","terms":["Ababda","Qoseir"],"hint":["Ababde","Kosseir"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n259"},
+{"s":"source/crs-rl33003-egypt-2022-07-13","loc":"p.24","hash":"60514d8d11e96e01","status":"verified","terms":["Ras","Ghareb"],"hint":["Ras Ghareb","wind"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2022-07-13_RL33003_016c911408b02d038c1097f0f59ba12259d2cefc.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"06a0aa68e283e044","status":"verified","missing":["1991"],"hint":["oasis","villages"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"60514d8d11e96e01","status":"verified","missing":["Ras","Ghareb"],"hint":["oil","resources"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"94651e23e9343bee","status":"verified","terms":["Red","Sea","Governorate","Nile"],"missing":["Hurghada"],"hint":["Ghardaqah","coast"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

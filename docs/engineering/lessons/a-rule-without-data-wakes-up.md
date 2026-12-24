@@ -14,3 +14,6 @@ How to apply:
   whether two pictures show one thing.
 - Keep the result of the look in a file, and write a test that fails for a pair that is not in the file. So the next data asks for the
   next look by itself.
+- A list that names records by their id can also go to sleep. The next merge joined two records of the mosque of al-Hakim, and the
+  refusals written for the one that went refused nothing: two refused pictures came back, and no test failed. A list of ids needs
+  a check that every id in it is still a record.

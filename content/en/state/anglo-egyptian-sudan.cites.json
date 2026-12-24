@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.125","hash":"7949375df560e500","status":"verified","terms":["Omdurman","11,000"],"missing":["Sudanese"],"hint":["11,000"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n124"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.127","hash":"4184c83daee5eb46","status":"verified","hint":["Egyptian Treasury"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n126"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.137","hash":"fc3225fbec0446a4","status":"verified","terms":["British","Cairo","Lord","England"],"hint":["predominant"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n136"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.138","hash":"e14111d1b0a699d2","status":"verified","missing":["Khedive","London"],"hint":["recommendation"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n137"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.138","hash":"f52cf56bf89ac375","status":"verified","terms":["1899","Sudan","British"],"hint":["flags"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n137"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"41fc28d95e531a1d","status":"verified","missing":["1956"],"hint":["self-determination","independence"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1900","hash":"3aa695d34ac8ae41","status":"verified","terms":["1924","Lee","Stack","Cairo","Sudan"],"missing":["Britain"],"hint":["Stack","withdrawn"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1900","hash":"587bc1f0b5060c07","status":"verified","terms":["Nile","1952","General","Naguib"],"hint":["unity of Nile Valley"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/wikidata","loc":"Q541455","hash":"41fc28d95e531a1d","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q541455","hash":"f52cf56bf89ac375","status":"unverifiable-by-index"}
+]}

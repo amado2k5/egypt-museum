@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.292","hash":"385e4081430e98f7","status":"verified","terms":["Cairo"],"missing":["1914"],"hint":["Colossal seated lion"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n291"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"a13fa22466e62bf7","status":"verified","missing":["Leontopolis"],"hint":["Leontonpolis","Osorkon"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"d68b1c30e95960ea","status":"verified","terms":["Osorkon"],"missing":["1914"],"hint":["ruined temple"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.474","hash":"6d0b705d1661fff8","status":"verified","terms":["Aelian"],"missing":["Roman"],"hint":["Leontopolis","sang songs"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n473"},
+{"s":"source/penn-museum","loc":"E16134","hash":"446866122d5ac807","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.213","hash":"3e7299b6d108d9f4","status":"verified","terms":["Mau"],"hint":["lion-god"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n212"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.47","hash":"264a062e322c544e","status":"verified","terms":["Coptic","Benna","1375"],"hint":["bishoprics","1375"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n46"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.100","hash":"48bbb96e4a812af3","status":"verified","missing":["Karomama"],"hint":["Tell Moqdam","gold work"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n99"}
+]}

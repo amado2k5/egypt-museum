@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.187","hash":"6fb916cefa24bd56","status":"verified","terms":["Demotic"],"hint":["demotic","professional priestly scribes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n186"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.154","hash":"2e5bc9d56a7fb0df","status":"verified","terms":["Demotic"],"hint":["Demotic","tales"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n153"},
+{"s":"source/budge-the-rosetta-stone","loc":"","hash":"367afd2fde5a1cb4","status":"verified","terms":["Rosetta","Stone","Demotic","32"],"hint":["32 lines"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
+{"s":"source/mason-a-history-of-the-art-of-writing-1920","loc":"p.231","hash":"2e5bc9d56a7fb0df","status":"verified","terms":["Demotic"],"hint":["legal and business documents, letters"],"offset":0,"leaf":"https://archive.org/details/historyofartofwr00masouoft/page/n230"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.283","hash":"1584b0524d595a1a","status":"verified","missing":["People"],"hint":["demotic was still written two hundred years later"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n282"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.411","hash":"619e344dcd9dcbc8","status":"verified","terms":["Demotic"],"hint":["marriage-contracts, and wills","hieratic"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n410"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.411","hash":"9afbad37adbb3a43","status":"verified","terms":["Greek"],"hint":["writing of the country","of the people"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n410"},
+{"s":"source/wikidata","loc":"Q188519","hash":"2e5bc9d56a7fb0df","status":"unverifiable-by-index"}
+]}

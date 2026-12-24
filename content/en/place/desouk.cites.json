@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.234","hash":"7ce23ee6c2eb2545","status":"verified","terms":["Ibrahim"],"missing":["Desouki","Sufi"],"hint":["local saint","order of dervishes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n233"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.234","hash":"afdf7efad3cb34e2","status":"verified","terms":["Teh","Barud"],"hint":["Naucratis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n233"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.234","hash":"ce760c89af04185e","status":"verified","terms":["Desouk","Rosetta","Nile"],"hint":["right bank of the Rosetta arm"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n233"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.112","hash":"26d70f0b60f226f6","status":"verified","terms":["Badawi","Tanta"],"missing":["1870","Ahmad"],"hint":["second only"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n111"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.112","hash":"6aef199fb7759f03","status":"verified","terms":["Desouk","Tanta"],"missing":["Qur"],"hint":["eight days after"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n111"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.112","hash":"72f0afdbc6fd1e84","status":"verified","missing":["Bedouin"],"hint":["camel-fair of Desook"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n111"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.112","hash":"f8cc9922cc195617","status":"verified","terms":["Naucratis"],"missing":["Greek"],"hint":["Naucratis"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n111"},
+{"s":"source/wikidata","loc":"Q395863","hash":"b9b9fe176dfb9603","status":"unverifiable-by-index"}
+]}

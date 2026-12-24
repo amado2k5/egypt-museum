@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.152","hash":"d2856e86cab53ecb","status":"verified","terms":["1986","500,000"],"hint":["Shubra","500,000"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.152","hash":"d42c9e78e1a6019f","status":"verified","terms":["Shubra","Kheima","Nile","Cairo"],"hint":["Shubra","textile"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.323","hash":"5b0768c35931da6d","status":"verified","terms":["Feast","Martyr"],"missing":["Ages","Shubra"],"hint":["Martyr","Bashans"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.323","hash":"b5e9ba376021f311","status":"verified","terms":["Copts","Nile"],"missing":["Maqrizi"],"hint":["chest","finger"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.324","hash":"5b0768c35931da6d","status":"verified","terms":["Shubra","Feast","Martyr"],"missing":["Ages"],"hint":["Shubra","suburbs"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.324","hash":"75502fd9d288e0f4","status":"verified","terms":["1303","Sultan","Nasir","Muhammad"],"missing":["1338"],"hint":["1303","Baybars"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.324","hash":"d62d0456464603be","status":"verified","terms":["Shubra"],"hint":["peasants","taxes"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.325","hash":"75502fd9d288e0f4","status":"verified","terms":["Sultan","Nasir","Muhammad"],"missing":["1303","1338"],"hint":["738","Qalawun"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.327","hash":"ac516cfc4dbd6c3f","status":"verified","missing":["1354"],"hint":["finger","burned"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.327","hash":"e350d235cf449336","status":"verified","missing":["Maqrizi"],"hint":["finger","burned"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

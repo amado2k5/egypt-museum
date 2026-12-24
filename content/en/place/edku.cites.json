@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"89c2cb7918a0e863","status":"verified","terms":["Edku","Lake","Rosetta"],"missing":["Alexandria"],"hint":["Edku","on a hill"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.11","hash":"ffc89f6594b858df","status":"verified","terms":["Bujum"],"missing":["Maqrizi"],"hint":["al-Bujum","Idku"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/nujum-zahira","loc":"v.17 p.193","hash":"ddd34e0cc0c15544","status":"verified","missing":["1456","Alexandria"],"hint":["إدكو","كثير المال قليل العلم"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.46","hash":"4830ea01804e566e","status":"verified","terms":["Lake"],"missing":["British","1906","Burullus"],"hint":["Lake Edkou"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
+{"s":"source/wikidata","loc":"Q2988951","hash":"724892175f9051de","status":"unverifiable-by-index"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.195","hash":"a591e127ee7089f4","status":"verified","terms":["30","Nile"],"missing":["1880"],"hint":["Edkou","30 centimetres"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n194"}
+]}

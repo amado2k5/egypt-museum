@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"6e12873384f4a493","status":"verified","terms":["Dekernes","Mansoura"],"hint":["Dekernes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.398","hash":"9b7b5d29e0c189f7","status":"verified","terms":["Dekernes","5,000","Mansoura","Lake","Manzala"],"missing":["1914"],"hint":["Dekernes (5000","Menzaleh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n397"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.62","hash":"04b6a4c1a3cf29b8","status":"verified","hint":["wooden bridge","afternoon"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n61"},
+{"s":"source/ibn-battuta-travels-in-asia-and-africa-tr-gibb-1929","loc":"p.62","hash":"5bdda8d0965263da","status":"verified","terms":["Battuta"],"missing":["14"],"hint":["large and ancient town"],"offset":0,"leaf":"https://archive.org/details/dli.ernet.16353/page/n61"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.12","hash":"f22f5a9ff79ffbc7","status":"verified","terms":["1315","Rumman"],"missing":["Ashmun","Dekernes"],"hint":["1315","joint capital"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/nujum-zahira","loc":"v.13 p.148","hash":"0a0271c32da16f3a","status":"verified","missing":["Ottoman","Mansoura","Ashmun","Rumman"],"hint":["العثمانى","المنصورة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.13 p.148","hash":"f22f5a9ff79ffbc7","status":"verified","missing":["1315","Ashmun","Rumman","Dekernes"],"hint":["أشموم الرمان","دكرنس"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

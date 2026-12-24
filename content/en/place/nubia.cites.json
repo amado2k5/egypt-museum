@@ -1,0 +1,15 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"356713fcaf71fb16","status":"verified","terms":["Nubia","Nile","Aswan","500","Sudan"],"hint":["Aswan southward to about 500 kilometers inside Sudan"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"b0de77524a80aba0","status":"verified","terms":["1963","1964","50,000","Nubians","Ombo"],"missing":["33","Kom"],"hint":["thirty-three villages","50,000 Nubians"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"efb5e710023e259a","status":"verified","hint":["cement-block houses"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"fd841dfda42543f3","status":"verified","terms":["High","Dam","Aswan"],"hint":["water inundated the Nubian Valley"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.156","hash":"6cd1e0242c878000","status":"verified","terms":["Lake","Nasser"],"missing":["1980"],"hint":["at least four villages","Lake Nasser"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.275","hash":"1ae55abb67d2aa9e","status":"verified","terms":["Uswani","Fatimid"],"missing":["10"],"hint":["Fatimid caliph"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.276","hash":"1ae55abb67d2aa9e","status":"verified","missing":["10","Uswani","Fatimid"],"hint":["vineyards","waterwheels"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.317","hash":"feced546a1394264","status":"verified","terms":["Abd","Allah","Dongola"],"missing":["Arab"],"hint":["Dongola","sued for peace"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.318","hash":"3a0e9cfa0afd93f7","status":"verified","missing":["Maqrizi"],"hint":["only in transit and as non-residents"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.318","hash":"613e26a73af383ca","status":"verified","missing":["Nubians","360"],"hint":["three hundred and sixty middle-age slaves"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/penn-museum","loc":"66-11-16","hash":"adfc5e6ede6a7299","status":"unverifiable-by-index"},
+{"s":"source/penn-museum","loc":"E11241","hash":"9465fa5d2a8bceaa","status":"unverifiable-by-index"},
+{"s":"source/penn-museum","loc":"E17913.1","hash":"9465fa5d2a8bceaa","status":"unverifiable-by-index"}
+]}

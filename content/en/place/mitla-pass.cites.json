@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.345","hash":"8637efa4ab38b73e","status":"verified","terms":["Israeli","Giddi","Pass"],"hint":["Mitla Pass","caught in the bottleneck"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.345","hash":"b739325fe4bc07e5","status":"verified","terms":["Sinai"],"hint":["thirst or exhaustion"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1969-76v26","loc":"p.735","hash":"11ee66034abeb91b","status":"verified","terms":["21","Israel"],"hint":["21 kilometers"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v26.xml"},
+{"s":"source/peace-treaty-between-israel-and-egypt-1979","loc":"p.1","hash":"9a671317889e75a7","status":"verified","terms":["1979","Israel"],"hint":["Giddi and Mitla","Within nine months"],"offset":0,"leaf":"https://avalon.law.yale.edu/20th_century/isregypt.asp"},
+{"s":"source/wikidata","loc":"Q1939722","hash":"ce8277331760b1ce","status":"unverifiable-by-index"}
+]}

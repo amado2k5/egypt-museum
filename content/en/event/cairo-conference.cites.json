@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/frus-1943cairotehran","loc":"p.294","hash":"7410e4e397de992e","status":"verified","missing":["1943","Japan"],"hint":["Mena House","Pyramids"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1943cairotehran","loc":"p.297","hash":"e54c60de1eb4b58c","status":"verified","terms":["Farouk"],"hint":["Nahas","automobile accident"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1943cairotehran","loc":"p.298","hash":"27ae61b9f91f334d","status":"verified","terms":["Washington","Thanksgiving"],"missing":["Roosevelt","American"],"hint":["turkeys from Washington"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1943cairotehran","loc":"p.448","hash":"177f1a93e3ff6f2d","status":"verified","terms":["Africa"],"hint":["conference in North Africa","December 1"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1943cairotehran","loc":"p.448","hash":"8db754ca762df9a5","status":"verified","terms":["Manchuria","Formosa","China"],"hint":["Manchuria","Formosa"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1943cairotehran","loc":"p.449","hash":"0c3011d1c7eedf3c","status":"verified","terms":["Korea"],"hint":["Korea"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"}
+]}

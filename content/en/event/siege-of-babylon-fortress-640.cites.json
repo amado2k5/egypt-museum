@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/futuh-misr-amir-1999","loc":"p.125","hash":"0aa4a5d91be7af3d","status":"verified","missing":["Amr"],"hint":["نهاهم","ينكسر"],"offset":0,"leaf":"https://archive.org/details/ar118hist131/page/n124"},
+{"s":"source/futuh-misr-amir-1999","loc":"p.125","hash":"8135c7f1b98ee271","status":"verified","missing":["Zubayr","Awwam"],"hint":["الزبير","جانب الحصن"],"offset":0,"leaf":"https://archive.org/details/ar118hist131/page/n124"},
+{"s":"source/futuh-misr-amir-1999","loc":"p.126","hash":"5b6e5eb7bf843bbb","status":"verified","missing":["Amr","Babylon","Nile"],"hint":["باب القصر","أشهر"],"offset":0,"leaf":"https://archive.org/details/ar118hist131/page/n125"},
+{"s":"source/futuh-misr-amir-1999","loc":"p.126","hash":"dacbca6497e24747","status":"verified","hint":["المقوقس","الصلح","دينارين"],"offset":0,"leaf":"https://archive.org/details/ar118hist131/page/n125"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.32","hash":"46776b612b3f6a28","status":"verified","terms":["John","Nikiu","Easter"],"hint":["John of Nikiu","second day after"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n31"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.38","hash":"5b6e5eb7bf843bbb","status":"verified","terms":["Amr","Babylon","Nile"],"hint":["seven months"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n37"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.39","hash":"aa52552b1440a22e","status":"verified","terms":["Amr"],"missing":["Fustat"],"hint":["fortress of Babylon"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n38"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.43","hash":"aa52552b1440a22e","status":"verified","terms":["Amr","Fustat"],"hint":["new capital of Fustat"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n42"}
+]}

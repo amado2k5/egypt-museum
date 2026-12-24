@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.313","hash":"2540eeeb554bb0ce","status":"verified","terms":["Roda","Nile","Cairo","Giza"],"hint":["NILOMETER","measures"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n312"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.313","hash":"4467151c31cc5735","status":"verified","hint":["taxation","inundation"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n312"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.313","hash":"4e10ae6e2fc7c1ce","status":"verified","terms":["Nilometer"],"hint":["716","octagonal"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n312"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.313","hash":"979813bb9b2a0761","status":"verified","terms":["15","16","Nile"],"hint":["sheikh","proclaims"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n312"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.313","hash":"9b2928c2bf5b3d1e","status":"verified","terms":["716"],"hint":["716","octagonal"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n312"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.313","hash":"f5563b09e54b443d","status":"verified","hint":["August","irrigating"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n312"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.278","hash":"407ad0fdd6509d55","status":"verified","terms":["Island"],"missing":["Shipyard","1100"],"hint":["Rawdah","Sind"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.156","hash":"407ad0fdd6509d55","status":"verified","missing":["Island","Shipyard","1100"],"hint":["dockyards","Roda"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n155"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.231","hash":"635275849e16423e","status":"verified","missing":["Builders","Ptolemies"],"hint":["rebuilt into a Ptolemaic temple wall"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n230"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.231","hash":"7f5b4e5462b87e5f","status":"verified","hint":["represents an Egyptian","Nubians, Asiatics"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n230"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.605","hash":"3f943a14d28269ee","status":"verified","terms":["Musa"],"missing":["1914","Sheikh"],"hint":["Musa"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n604"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.605","hash":"635f89345f43ebad","status":"verified","hint":["crocodiles have been found"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n604"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.605","hash":"91c1f77b59785db1","status":"verified","terms":["Gebelein","Esna"],"missing":["Gharira","Luxor"],"hint":["Gebelein","the two mountains"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n604"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.605","hash":"9e4f936ed1cb7167","status":"verified","terms":["Hathor"],"hint":["House of Hathor"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n604"},
+{"s":"source/met-open-access","loc":"557645","hash":"2ab816e9871aaf08","status":"unverifiable-by-index"}
+]}

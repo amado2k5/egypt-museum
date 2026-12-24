@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.107","hash":"3c58c1c58fe38ca8","status":"verified","terms":["1958","Syria"],"hint":["January 1958","plebiscite"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.107","hash":"5adc8da5fdaf5b8e","status":"verified","terms":["Jordan","Saudi","Arabia"],"hint":["conservative monarchies"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.108","hash":"5adc8da5fdaf5b8e","status":"verified","terms":["Saudi","Arabia"],"missing":["Jordan"],"hint":["threat to their own power"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.108","hash":"fb1b6b7f6ace324b","status":"verified","terms":["Syria","Nasser"],"missing":["Library","Congress"],"hint":["deeply resented","agents of imperialism"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.306","hash":"836d835bb7827cf5","status":"verified","terms":["Nasser","Radio","Cairo"],"missing":["Gamal","Abdel"],"hint":["Radio Cairo"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-1956","loc":"p.2","hash":"b04b90caf1237ae0","status":"verified","terms":["1956"],"missing":["Arab"],"hint":["جزء من الأمة"],"offset":0,"leaf":"https://manshurat.org/node/1684"},
+{"s":"source/egypt-constitution-2014","loc":"p.6","hash":"1407407d103a8925","status":"verified","terms":["2014"],"missing":["Arab"],"hint":["الأمة العربية","ووحدتها"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/steindorff-steindorff-translated-by-selim-hassan-1923","loc":"p.7","hash":"48aa2c0e5a210e4e","status":"verified","missing":["1923"],"hint":["أبناء النيل","مصريون"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-140905/page/n6"},
+{"s":"source/wikidata","loc":"Q193476","hash":"70d0d15af0ced4e6","status":"unverifiable-by-index"}
+]}

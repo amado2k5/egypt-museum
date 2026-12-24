@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.357","hash":"d110d70c8ac600b9","status":"verified","hint":["papyrus","Book of the Dead"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n356"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.65","hash":"7b7b5bc99d2f998e","status":"verified","terms":["Thoth"],"hint":["god Thoth","divine origin"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n64"},
+{"s":"source/cleveland-open-access","loc":"102388","hash":"4b7791f0690491b1","status":"unverifiable-by-index"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.139","hash":"47b00bcc79757e94","status":"verified","terms":["Book","Coming","Out","Day"],"hint":["coming out by Day"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n138"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.140","hash":"082ddb739411d230","status":"verified","terms":["Thoth"],"hint":["forty-two judges","balance"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n139"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.141","hash":"3b4ee9a05b0549e7","status":"verified","hint":["stolen the milk from the mouth of the child"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n140"},
+{"s":"source/naville-the-old-egyptian-faith-1909","loc":"p.200","hash":"19ed5025968afda3","status":"verified","terms":["Lepsius","Turin","1842"],"missing":["German","Richard"],"hint":["Todtenbuch","1842"],"offset":0,"leaf":"https://archive.org/details/oldegyptianfaith00navi/page/n199"}
+]}

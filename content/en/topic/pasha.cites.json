@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.435","hash":"f013a268c49e5732","status":"verified","missing":["Ahmad","Pasha"],"hint":["فلا اعزل بامر الفلاحين"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.435","hash":"f7c94bd8f80da843","status":"verified","missing":["Muhammad","Ali"],"hint":["محمد على","نريدك واليا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.126","hash":"ef9c1be174127d55","status":"verified","terms":["Pasha","Cairo"],"missing":["Ottoman","Empire"],"hint":["Pasha"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n125"},
+{"s":"source/egypt-constitution-1923","loc":"p.6","hash":"328e0ab95ab5a0be","status":"verified","missing":["1923"],"hint":["الرتب المدنية"],"offset":0,"leaf":"https://manshurat.org/node/1676"},
+{"s":"source/egypt-constitution-1956","loc":"p.3","hash":"324da1f056ca8f1d","status":"verified","terms":["1956"],"missing":["2014"],"hint":["إنشاء الرتب المدنية"],"offset":0,"leaf":"https://manshurat.org/node/1684"},
+{"s":"source/egypt-constitution-2014","loc":"p.11","hash":"324da1f056ca8f1d","status":"verified","terms":["2014"],"missing":["1956"],"hint":["إنشاء الرتب المدنية محظور"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/in-gov-ignca-11661","loc":"p.181","hash":"f6803166ca00652f","status":"verified","hint":["sole duty","news of his dismissal"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.11661/page/n180"},
+{"s":"source/milner-england-in-egypt-1892","loc":"p.430","hash":"648f1495f3e6ed22","status":"verified","terms":["Pasha"],"missing":["1892"],"hint":["Pasha class","landed wealth"],"offset":0,"leaf":"https://archive.org/details/englandinegypt03milngoog/page/n429"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.265","hash":"31453bab7175688b","status":"verified","missing":["Sultans"],"hint":["year by year"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n264"},
+{"s":"source/wikidata","loc":"Q184951","hash":"ef9c1be174127d55","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"061282d0673afb40","status":"verified","terms":["French","Bonaparte","Battle","Pyramids"],"missing":["21","1798","Mamluks"],"hint":["Pyramids","Bonaparte"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"7f0322a12a181d29","status":"verified","missing":["1914"],"hint":["Railway","carriages"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"910dccdab142b374","status":"verified","terms":["Giza","Nile","Boulaq"],"missing":["Imbaba"],"hint":["station","Nile"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/belzoni-narrative-of-the-operations-and-recent-ia-narrativeofopera00belz","loc":"p.288","hash":"0fe38b82284f8007","status":"verified","hint":["Embabe","Cacheff"],"offset":0,"leaf":"https://archive.org/details/narrativeofopera00belz/page/n287"},
+{"s":"source/wikidata","loc":"Q17063565","hash":"beb7d09c529c7c7b","status":"unverifiable-by-index"}
+]}

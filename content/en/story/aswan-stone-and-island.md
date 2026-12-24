@@ -83,7 +83,7 @@ Kalabsha is the ancient Talmis, and its temple was built for the god [Mandulis](
 ## The drowned valley and the High Dam
 :: place place/buhayrat-nasser
 :: period period/republic-nasser
-:: see group/nubian-people, place/kom-ombo, monument/abu-simbel
+:: see group/nubian-people, place/kom-ombo, monument/abu-simbel, monument/aswan-dam
 
 South of Aswan the valley lies under a lake. Until the 1960s Nubians lived there in villages along the river, in three groups with different languages {cite:egypt-a-country-study-1991 p.155 "linguistically separate"}. For the High Dam the government moved about 50,000 of them, in 1963 and 1964, to thirty-three villages near Kom Ombo {cite:egypt-a-country-study-1991 p.155 "50,000|thirty-three"}. It gave them land and houses, but many were unhappy: the cement houses were nothing like their old homes, and families were parted {cite:egypt-a-country-study-1991 p.155 "cement-block|family ties"}. After 1971 a few went back and built villages on the shore of the lake {cite:egypt-a-country-study-1991 p.156 "handful of Nubians"}. The temples were in danger too, and UNESCO called on all countries to save them {cite:frus-1961-63v17 p.113 "UNESCO|inundation"}.
 

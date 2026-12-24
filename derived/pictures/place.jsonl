@@ -87,6 +87,7 @@
 {"id":"place/el-nabatat-island","img":["media/commons-63407727"],"by":["p18"]}
 {"id":"place/el-qantara","img":["media/commons-22110033","media/commons-57551391"],"by":["p18","category"]}
 {"id":"place/el-qoseir","img":["media/description-1268713"],"by":["plate"]}
+{"id":"place/el-qurn","img":["media/commons-60416608","media/commons-60498910"],"by":["category","category"]}
 {"id":"place/el-quseyya","img":["media/commons-34648459"],"by":["p18"]}
 {"id":"place/el-shorouk","img":["media/commons-134481707"],"by":["category"]}
 {"id":"place/el-tarif","img":["media/commons-469829"],"by":["p18"]}
@@ -113,7 +114,9 @@
 {"id":"place/giza","img":["media/commons-181836474"],"by":["p18"]}
 {"id":"place/giza-governorate","img":["media/commons-121352032"],"by":["p18"]}
 {"id":"place/great-bitter-lake","img":["media/commons-444066"],"by":["p18"]}
+{"id":"place/great-sand-sea","img":["media/commons-22696793"],"by":["p18"]}
 {"id":"place/green-river-park","img":["media/commons-165012832"],"by":["category"]}
+{"id":"place/gulf-of-suez","img":["media/commons-39916960"],"by":["category"]}
 {"id":"place/hadayek-helwan","img":["media/commons-22692167"],"by":["category"]}
 {"id":"place/hawara","img":["media/commons-7871411"],"by":["p18"]}
 {"id":"place/heliopolis","img":["media/commons-49877965","media/commons-151632042","media/commons-85001645","media/commons-49823272","media/commons-107943633","media/commons-115059478","media/commons-49831660","media/commons-148223702","media/commons-63936145","media/commons-120049700","media/commons-822907","media/commons-2325507"],"by":["category","category","category","category","category","category","category","category","category","category","category","category"]}
@@ -133,6 +136,7 @@
 {"id":"place/inebu-hedj","img":["media/commons-511353"],"by":["category"]}
 {"id":"place/islamic-cairo","img":["media/commons-62786522","media/commons-131652916","media/commons-67470715","media/commons-67470790","media/commons-67471155","media/commons-76532152","media/commons-33181989","media/commons-43869716","media/commons-43871593","media/commons-43871596","media/commons-86380001","media/commons-86380119"],"by":["p18","category","category","category","category","category","category","category","category","category","category","category"]}
 {"id":"place/ismailia","img":["media/commons-54160512"],"by":["p18"]}
+{"id":"place/ismailia-canal","img":["media/commons-6448555"],"by":["category"]}
 {"id":"place/ismailia-governorate","img":["media/commons-57551391"],"by":["p18"]}
 {"id":"place/kafr-al-meqdam","img":["media/commons-31581844"],"by":["p18"]}
 {"id":"place/kafr-az-zayyat","img":["media/commons-62903140"],"by":["p18"]}
@@ -174,7 +178,6 @@
 {"id":"place/memphite-necropolis","img":["media/commons-2258048"],"by":["p18"]}
 {"id":"place/menouf","img":["media/description-1534494"],"by":["plate"]}
 {"id":"place/menouthis","img":["media/commons-29340730"],"by":["category"]}
-{"id":"place/merimde-culture","img":["media/commons-93081768"],"by":["p18"]}
 {"id":"place/middle-egypt","img":["media/description-1268160"],"by":["plate"]}
 {"id":"place/minya","img":["media/description-1268715"],"by":["plate"]}
 {"id":"place/mit-ghamr","img":["media/commons-177567550","media/commons-176741222"],"by":["category","category"]}
@@ -192,7 +195,6 @@
 {"id":"place/new-kalabsha","img":["media/commons-1178079"],"by":["p18"]}
 {"id":"place/new-suez-canal","img":["media/commons-54873576"],"by":["p18"]}
 {"id":"place/nile","img":["media/commons-145042333","media/commons-145042334","media/commons-145042340","media/commons-92557744","media/commons-92576661","media/commons-164448750","media/commons-145042342","media/commons-145042343"],"by":["category","category","category","category","category","category","category","category"]}
-{"id":"place/nilometer-in-rhoda-island","img":["media/commons-4302688","media/commons-139669343","media/commons-85765938","media/commons-88929329","media/commons-88929330","media/commons-88929335","media/commons-62785017","media/commons-95647897","media/commons-190757541","media/commons-190759121","media/commons-190759122","media/commons-190759123"],"by":["p18","category","category","category","category","category","category","category","category","category","category","category"]}
 {"id":"place/nome-12-of-lower-egypt","img":["media/commons-511353"],"by":["category"]}
 {"id":"place/nome-14-of-lower-egypt","img":["media/commons-511353"],"by":["category"]}
 {"id":"place/nome-du-dauphin","img":["media/commons-511353"],"by":["category"]}
@@ -263,7 +265,9 @@
 {"id":"place/siwa-oasis","img":["media/commons-48051369","media/commons-22696793"],"by":["p18","category"]}
 {"id":"place/sohag","img":["media/commons-12802968"],"by":["p18"]}
 {"id":"place/south-sinai-governorate","img":["media/commons-17513834","media/commons-57065812"],"by":["p18","category"]}
+{"id":"place/straits-of-tiran","img":["media/commons-8739404"],"by":["category"]}
 {"id":"place/suez","img":["media/commons-3832302"],"by":["category"]}
+{"id":"place/suez-canal","img":["media/commons-54160512"],"by":["category"]}
 {"id":"place/suez-governorate","img":["media/commons-3832302"],"by":["p18"]}
 {"id":"place/taba","img":["media/commons-1894055"],"by":["p18"]}
 {"id":"place/tahta","img":["media/description-1534476"],"by":["plate"]}

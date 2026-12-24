@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.310","hash":"86ec1b3072c412ba","status":"verified","terms":["Helwan"],"missing":["1914","Maadi"],"hint":["Helwan","Nile"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n309"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.310","hash":"e06973a58e8f29a2","status":"verified","terms":["Cairo","Nile"],"hint":["Old Cairo","Nile"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n309"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.310","hash":"e36a1905de3ec192","status":"verified","terms":["Nile"],"missing":["Citadel"],"hint":["Aqueduct","hexagonal"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n309"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.315","hash":"5a117eefbbacc752","status":"verified","terms":["Roman","Babylon"],"hint":["Babylon","church"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n314"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.1 p.243","hash":"1e37156fb2de7e40","status":"verified","terms":["Cairo","Fustat"],"missing":["People"],"hint":["Old Cairo","suburb"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533749/page/n242"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.337","hash":"9ac32abfff6a4c4c","status":"verified","terms":["14"],"hint":["warehouse","Old Cairo"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.231","hash":"a9579d2b3d0607f5","status":"verified","terms":["Sidi","Barrani","Matrouh"],"missing":["Marsa","Libyan"],"hint":["Sidi berani"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n230"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.231","hash":"fcd1da75768598dd","status":"verified","terms":["Matrouh","Sidi","Barrani"],"missing":["1914","Marsa","Sallum"],"hint":["railway via Sidi berani"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n230"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"06e6ec4ca1d0f58f","status":"verified","terms":["1940","World","War"],"missing":["Italian"],"hint":["Italians first brought the war to Egypt in 1940"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"3b4c42e276872642","status":"verified","terms":["British","1940"],"missing":["Operation","Compass"],"hint":["repelled by the British"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q1018010","hash":"a9579d2b3d0607f5","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q368596","hash":"ad81b5eb59ffae21","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q696018","hash":"3b4c42e276872642","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q7508662","hash":"4c1ad668367ddd94","status":"unverifiable-by-index"}
+]}

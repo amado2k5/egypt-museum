@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.245","hash":"0e0be46c93743bb9","status":"verified","terms":["Philo"],"hint":["described by Philo"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n244"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.245","hash":"9fb3cd3c2b36960b","status":"verified","hint":["six days"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n244"},
+{"s":"source/petrie-personal-religion-in-egypt-before-christianity-1912","loc":"p.83","hash":"5daf8b7267c01af2","status":"verified","hint":["two bands"],"offset":0,"leaf":"https://archive.org/details/personalreligion0000petr/page/n82"},
+{"s":"source/petrie-personal-religion-in-egypt-before-christianity-1912","loc":"p.86","hash":"3a05b558fa153dba","status":"verified","missing":["Nobody"],"hint":["before sundown","once in three"],"offset":0,"leaf":"https://archive.org/details/personalreligion0000petr/page/n85"},
+{"s":"source/petrie-personal-religion-in-egypt-before-christianity-1912","loc":"p.88","hash":"b3646f71848ccf78","status":"verified","hint":["compose songs and hymns"],"offset":0,"leaf":"https://archive.org/details/personalreligion0000petr/page/n87"},
+{"s":"source/petrie-religious-life-in-ancient-egypt-1924","loc":"p.213","hash":"5daf8b7267c01af2","status":"verified","hint":["seven weeks","all-night"],"offset":0,"leaf":"https://archive.org/details/religiouslifeina00petr/page/n212"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.126","hash":"26d6b7c981bdd504","status":"verified","terms":["Therapeutae","Lake","Alexandria"],"missing":["Jewish","Mariout"],"hint":["Mareotis","colony"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n125"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.126","hash":"45ab2a9772b9b89d","status":"verified","hint":["earliest known examples"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n125"},
+{"s":"source/wikidata","loc":"Q383820","hash":"26d6b7c981bdd504","status":"unverifiable-by-index"}
+]}

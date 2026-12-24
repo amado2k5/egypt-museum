@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.457","hash":"5f30783e5987ec7c","status":"verified","terms":["Sohag"],"missing":["Governorate","Nile","Asyut","Qena"],"hint":["Girgeh","province"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n456"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.457","hash":"97eeb6c20f684418","status":"verified","terms":["792,971"],"missing":["1914","1,490"],"hint":["792,971","province"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n456"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.457","hash":"e55d0c0d727e36a1","status":"verified","terms":["Girga","Sohag"],"hint":["capital","province"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n456"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"05bd68584aa520c5","status":"verified","terms":["Monday","Akhmim"],"missing":["Sohag","Tuesday","Girga","Wednesday"],"hint":["Monday","market"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.459","hash":"05bd68584aa520c5","status":"verified","terms":["Tuesday","Girga","Akhmim"],"missing":["Monday","Sohag","Wednesday"],"hint":["Tuesday","Girgeh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n458"}
+]}

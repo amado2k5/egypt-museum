@@ -129,6 +129,15 @@ export function readRefused(file = join(ROOT, REFUSED_FILE)): Refused[] {
 }
 
 /**
+ * The entries of the two lists (chosen lead pictures, refused links) whose record is not there. When two records are
+ * joined, the entry of the one that went refuses nothing any more, and the refused picture comes back on the page of the other.
+ */
+export function staleEntries(entries: { id: string }[], isRecord: (id: string) => boolean): { file: string; message: string }[] {
+  return [...new Set(entries.map((e) => e.id))].filter((id) => !isRecord(id))
+    .map((id) => ({ file: REFUSED_FILE, message: `${id} is no record; give its entries the id of the record that took its place (node tools/ingest/content-ids.ts), or remove them` }));
+}
+
+/**
  * A file name or a category of Commons in one form: no "File:" or "Category:" in front, spaces for underscores,
  * single spaces, NFC, and a capital first letter (Commons treats the first letter of a title without regard to
  * case; every other letter counts).

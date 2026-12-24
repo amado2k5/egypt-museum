@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { commonsName, linkLine, leadProblems, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readLeads, readLinks, readRefused, refusedProblems, type Lead, type LinkLine, type Picture, type Plate, type Refused, type Target } from '../tools/ingest/lib/pictures.ts';
+import { commonsName, linkLine, leadProblems, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readLeads, readLinks, readRefused, refusedProblems, staleEntries, type Lead, type LinkLine, type Picture, type Plate, type Refused, type Target } from '../tools/ingest/lib/pictures.ts';
 import { applyPictureLinks } from '../site/lib/store.ts';
 
 const pic = (n: number, x: Partial<Picture> = {}): Picture => ({ id: `media/commons-${n}`, titles: [`File:Picture ${n}.jpg`], categories: [], flags: [], pixels: 1000, ...x });
@@ -315,6 +315,12 @@ test('the list of refused links: its shape, the file of the repository, and the 
     linkProblems([line], () => [], () => [], [{ id: 'monument/karnak', img: 'media/commons-1', why: 'x' }]).map((p) => p.message),
     ['monument/karnak: the link to media/commons-1 was refused after a look (schema/picture-links.json)'],
   );
+});
+
+// Two records of the mosque of al-Hakim were joined; the refusals of the one that went were silent, and two refused pictures came back.
+test('an entry of the list whose record is gone is a problem', () => {
+  const got = staleEntries([{ id: 'monument/a' }, { id: 'monument/gone' }, { id: 'monument/gone' }], (id) => id === 'monument/a');
+  assert.deepEqual(got.map((p) => p.message.split(';')[0]), ['monument/gone is no record']);
 });
 
 test('a person can choose the picture that leads a page, among the pictures that the rules give', () => {

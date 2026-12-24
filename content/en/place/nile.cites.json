@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.138","hash":"11d4cd23cf9ad67d","status":"verified","terms":["Blue","Nile","Lake","Tana","Ethiopia"],"hint":["Lake Tana","58 percent"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.138","hash":"6a5dee1138cc9504","status":"verified","terms":["Nile"],"hint":["entirely desert"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.138","hash":"d29ccba081b9edcf","status":"verified","terms":["1,600","Sudan","Mediterranean"],"hint":["1,600 kilometers through Egypt"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.141","hash":"e4bf778ae1286c5b","status":"verified","terms":["High","Dam","Aswan","1971"],"hint":["completed in 1971"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.250","hash":"63072c00974fd4b4","status":"verified","terms":["Gihon","Torah","Eden"],"missing":["Maqrizi"],"hint":["Lote-Tree of the Boundary","Gihon"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.323","hash":"7f9e4e3915a9e1d5","status":"verified","terms":["Cairo"],"hint":["wooden chest containing a finger"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.326","hash":"d39997a702205b90","status":"verified","terms":["1354","Christians","Shubra"],"hint":["anti-Christian sentiment"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.327","hash":"d39997a702205b90","status":"verified","terms":["Christians"],"missing":["1354","Shubra"],"hint":["church of the Christians was destroyed"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

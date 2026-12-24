@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.295","hash":"d627a451be047e33","status":"verified","terms":["Baybars","Crusader"],"hint":["Caesarea","demolition"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n294"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.296","hash":"20fa5bdc37133820","status":"verified","terms":["Antioch","1268"],"hint":["Antioch","slaughtered on the altar"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n295"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.327","hash":"bc4a4c99461f26d1","status":"verified","terms":["Mongols"],"missing":["Bahri"],"hint":["fourth time"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n326"},
+{"s":"source/wikidata","loc":"Q248786","hash":"e3bf13ad82e1f11c","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.127","hash":"2e940307c13d807b","status":"verified","terms":["Bahri","Island","Nile"],"missing":["Roda"],"hint":["of the river","Rawdah Island"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n126"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.128","hash":"bc4a4c99461f26d1","status":"verified","terms":["Bahri"],"missing":["Mongols"],"hint":["bought as children"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n127"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.129","hash":"e3bf13ad82e1f11c","status":"verified","terms":["Ayyubid"],"missing":["1250","1382"],"hint":["Turan Shah"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n128"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.149","hash":"1a92fdb2b5e6498a","status":"verified","terms":["Cairo","Nasir","Muhammad","Gothic","Acre"],"hint":["Gothic doorway","Acre"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n148"}
+]}

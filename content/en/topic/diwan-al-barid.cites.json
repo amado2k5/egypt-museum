@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.274","hash":"22d3d7937e7ccc43","status":"verified","terms":["Twice"],"missing":["Cairo"],"hint":["twice a week"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n273"},
+{"s":"source/subh-asha","loc":"v.15 p.369","hash":"182ec429eea08cb7","status":"verified","missing":["Buyid","Baghdad"],"hint":["البريد","ليخفى"],"offset":0,"leaf":"https://archive.org/details/Subhu_Alasha"},
+{"s":"source/subh-asha","loc":"v.15 p.369","hash":"4472eacc44b5d459","status":"verified","missing":["Harun","Rashid"],"hint":["صاحب"],"offset":0,"leaf":"https://archive.org/details/Subhu_Alasha"},
+{"s":"source/subh-asha","loc":"v.15 p.370","hash":"41001c677fdf1a10","status":"verified","missing":["Mongols","Franks"],"hint":["بيبرس","التتار"],"offset":0,"leaf":"https://archive.org/details/Subhu_Alasha"},
+{"s":"source/subh-asha","loc":"v.15 p.370","hash":"edac6aecc5cb0696","status":"verified","hint":["دمشق","المسافر"],"offset":0,"leaf":"https://archive.org/details/Subhu_Alasha"},
+{"s":"source/subh-asha","loc":"v.15 p.371","hash":"1748dc0cc57c62d8","status":"verified","missing":["Whoever"],"hint":["ألواح من فضة","حرير أصفر"],"offset":0,"leaf":"https://archive.org/details/Subhu_Alasha"},
+{"s":"source/subh-asha","loc":"v.15 p.372","hash":"1748dc0cc57c62d8","status":"verified","missing":["Whoever"],"hint":["خيل البريد"],"offset":0,"leaf":"https://archive.org/details/Subhu_Alasha"}
+]}

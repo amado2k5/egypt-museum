@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.228","hash":"40c33a27a72f0de9","status":"verified","missing":["Nicaea"],"hint":["expansion of the Nicene Creed"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n227"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2541","hash":"cdbd3fa0767efb2d","status":"verified","missing":["Father","Son"],"hint":["أريوس","إذ لم يكن الابن","السموات"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2540"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.119","hash":"95aa929d90c643ee","status":"verified","terms":["Valens","364","Arian"],"hint":["he was an Arian"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n118"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.280","hash":"1f3a1df4dacba04d","status":"verified","terms":["Arius","Alexandria","Christians"],"missing":["Arianism","Christ"],"hint":["divided into two parties","Arius the"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n279"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.280","hash":"9b0f208111c41700","status":"verified","terms":["Constantine"],"hint":["own breast"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n279"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.280","hash":"f5c912968a6225cd","status":"verified","terms":["Alexander","Son","Father"],"hint":["same substance","Alexander"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n279"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.281","hash":"be684ef8a14025e4","status":"verified","terms":["Arius"],"hint":["325","banished"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n280"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.282","hash":"504020302c5b6be8","status":"verified","terms":["Athanasius"],"hint":["335","re-admitted into communion"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n281"}
+]}

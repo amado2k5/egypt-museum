@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"3be0ca6ab34e2b35","status":"verified","terms":["133"],"hint":["133 meters below"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"9c071d716375aacd","status":"verified","hint":["salt marshes","Badlands"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"f6fba3f1038fe564","status":"verified","terms":["15,000"],"hint":["15,000 square","salty"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1958-60v13","loc":"p.560","hash":"625ee843aafec99a","status":"verified","terms":["Mediterranean"],"missing":["Around","1960"],"hint":["Qattara","electricity"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1958-60v13.xml"},
+{"s":"source/status-report-of-united-states-economic-assistance-to-egypt-1984","loc":"p.52","hash":"c7dddfca7772910a","status":"verified","hint":["Qattara Hydro","wind energy"],"offset":0,"leaf":"https://archive.org/download/status-report-of-united-states-economic-assistance-to-egypt-1975-1983/STATUS%20REPORT%20OF%20ACTIVITIES%20FINANCED%20BY%20U%20.%20S%20.%20ECONOMIC%20ASSISTANCE%20TO%20EGYPT%201975-1983.pdf"}
+]}

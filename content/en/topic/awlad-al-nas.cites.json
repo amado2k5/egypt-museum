@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/islam-museum","loc":"concept/awlad-al-nas","hash":"6230eaf47bd7d795","status":"unverifiable-by-index"},
+{"s":"source/nujum-zahira","loc":"v.11 p.317","hash":"5194ec521539437b","status":"verified","hint":["ثمانية","عشرة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.17 p.509","hash":"aa8c6de173047647","status":"verified","missing":["Awlad","Mamluk"],"hint":["الأجناد والأمراء الذين من غير"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.2 p.26","hash":"d9c528a9a54fb9f3","status":"verified","missing":["Damascus"],"hint":["نائب الشام"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/suluk-maqrizi","loc":"v.2 p.259","hash":"7d45dca9bd760a6f","status":"verified","hint":["أمراء","المتوفين"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.5 p.244","hash":"58a454503114ebb5","status":"verified","hint":["جناح","أولاد الناس"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

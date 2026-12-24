@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/futuh-misr-amir-1999","loc":"p.286","hash":"69506948b96c7ef1","status":"verified","missing":["34","654","200","1,000","Alexandria"],"hint":["أربع وثلاثين","ألف مركب"],"offset":0,"leaf":"https://archive.org/details/ar118hist131/page/n285"},
+{"s":"source/futuh-misr-amir-1999","loc":"p.287","hash":"cbbbd919262fe583","status":"verified","hint":["نفدت الحجارة","بالسيوف"],"offset":0,"leaf":"https://archive.org/details/ar118hist131/page/n286"},
+{"s":"source/futuh-misr-amir-1999","loc":"p.288","hash":"678e28f003e56ea3","status":"verified","hint":["بنسائهم فى المراكب"],"offset":0,"leaf":"https://archive.org/details/ar118hist131/page/n287"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.639","hash":"75f04ecffbf59ff2","status":"verified","missing":["Damietta"],"hint":["وقتلوا","حصن دمياط","الأسطول"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n638"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.47","hash":"69506948b96c7ef1","status":"verified","terms":["200","1,000","Alexandria"],"missing":["34","654"],"hint":["700 to 1000","200 ships"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n46"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.47","hash":"f0486374cf90b975","status":"verified","terms":["Long"],"missing":["Byzantine"],"hint":["occasional raids by the emperors"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n46"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.47","hash":"f7c7d0de3493a594","status":"verified","terms":["Battle","Masts"],"missing":["Arabs"],"hint":["Battle of the Masts"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n46"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.65","hash":"551bf8d44792c99e","status":"verified","missing":["Byzantine","600"],"hint":["grand review","burned it"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n64"}
+]}

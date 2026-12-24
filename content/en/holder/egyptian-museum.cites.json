@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.507","hash":"42c744155f842a2a","status":"verified","terms":["Ismail"],"hint":["illegal to export antiquities"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n506"},
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.510","hash":"24f9c6ddc802c889","status":"verified","hint":["barber his razors","child his toys"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n509"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.284","hash":"55759b3d902970ee","status":"verified","terms":["Ahmed"],"missing":["Kamal"],"hint":["Conservators","Ahmed"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n283"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.284","hash":"603282fe8c24d2e9","status":"verified","missing":["1914"],"hint":["half of which have to be surrendered to the Museum"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n283"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.284","hash":"64e8c1632fd3ff8f","status":"verified","terms":["Mariette","1857","Bulaq"],"missing":["Auguste"],"hint":["Mariette","1857","originally housed at Bulak"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n283"},
+{"s":"source/moret-in-the-time-of-the-pharaohs-1911","loc":"p.35","hash":"857f76a1aa48c488","status":"verified","terms":["Giza","Saqqara","Abydos","Tanis"],"hint":["more and more relics"],"offset":0,"leaf":"https://archive.org/details/intimeofpharaohs00more/page/n34"},
+{"s":"source/wikidata","loc":"Q201219","hash":"ee43d88758fad196","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q368138","hash":"23b61251e4d2f17d","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q971646","hash":"23b61251e4d2f17d","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.407","hash":"c8abffe9819e6b5f","status":"verified","missing":["Blunt"],"hint":["cemetery"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n406"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.439","hash":"47070ec127766915","status":"verified","terms":["Cairo"],"missing":["British","Ahmad","Urabi","13"],"hint":["13th of September","dawn"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n438"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.439","hash":"6088934607fa8c24","status":"verified","missing":["Urabi"],"hint":["bribes"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n438"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.440","hash":"8682112a8e85a55b","status":"verified","terms":["Muhammad","Ubayd"],"hint":["Obeyd fell"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n439"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.441","hash":"f4d6273082641010","status":"verified","hint":["Ahmed","profound slumber","fugitives"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n440"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.444","hash":"c8abffe9819e6b5f","status":"verified","hint":["immense","mounds of the buried dead"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n443"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.354","hash":"47070ec127766915","status":"verified","terms":["Cairo"],"missing":["British","Ahmad","Urabi","13"],"hint":["totally","September 14"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n353"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.494","hash":"1085cc18b4965a6f","status":"verified","terms":["2,000","459","British"],"hint":["British gold","2000 killed","459"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n493"}
+]}

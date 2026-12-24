@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.392","hash":"5c97c29d56f99a96","status":"verified","terms":["1871"],"missing":["Ismail","Pasha"],"hint":["1871","springs"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n391"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.392","hash":"89d3abac586c6a76","status":"verified","terms":["8,000"],"missing":["1914"],"hint":["8000","oasis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n391"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.392","hash":"99cfd784aedaf699","status":"verified","terms":["Warm","Nile"],"hint":["sulphur","springs"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n391"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.393","hash":"516efb56530da0a8","status":"verified","hint":["Observatory","plateau"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n392"},
+{"s":"source/de-leon-the-khedives-egypt-1878","loc":"p.158","hash":"5c97c29d56f99a96","status":"verified","terms":["Ismail"],"missing":["1871","Pasha"],"hint":["Ismail","rheumatic"],"offset":0,"leaf":"https://archive.org/details/khedivesegyptoro00dele/page/n157"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.149","hash":"4a6afd4ba7b3efd3","status":"verified","terms":["Greater","Cairo"],"missing":["Helwan"],"hint":["Hulwan","Greater"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.207","hash":"1ed0adc3687fde0b","status":"verified","terms":["Cairo","Metro","1987"],"hint":["Hulwan","subway"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.21","hash":"45b4f5b6cee3c0d2","status":"verified","missing":["20"],"hint":["industrial","Hulwan"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}

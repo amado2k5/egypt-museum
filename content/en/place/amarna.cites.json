@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.449","hash":"0496b717cb56bf91","status":"verified","terms":["Thebes"],"missing":["Akhenaten","Akhetaten"],"hint":["the horizon of the sun","quitted Thebes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n448"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.449","hash":"d6935f7cb0a3ad6b","status":"verified","terms":["Amarna"],"hint":["extensive ruins"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n448"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.449","hash":"d855c4f691c189f7","status":"verified","missing":["Fourteen"],"hint":["14 inscriptions chiselled on the rocks"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n448"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.450","hash":"0406294132fa1db7","status":"verified","terms":["Petrie"],"hint":["stucco pavements","Flinders Petrie"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n449"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.450","hash":"461a7dc3bbeedc61","status":"verified","missing":["Babylonia","Syria","Phoenicia"],"hint":["Babylonian","vassals"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n449"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.450","hash":"7b6400bda12af6bf","status":"verified","terms":["1912","Cairo"],"hint":["destroyed in 1912","fragments in the museum"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n449"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.450","hash":"94ec37fbe6417f59","status":"verified","terms":["Thutmose"],"hint":["Farm-Bailiff","Sculptor Thutmose"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n449"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.450","hash":"fc63c2ea1900f825","status":"verified","missing":["Nobody"],"hint":["more than 50 years","never again occupied"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n449"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.226","hash":"32c0cac55ed9d9d5","status":"verified","terms":["1887"],"hint":["fellah woman","two shillings"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n225"},
+{"s":"source/baikie-history-of-egypt-from-the-earliest-times-to-the-1929","loc":"p.321","hash":"cf109d07f7824df7","status":"verified","hint":["glass factories","waste-heaps"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34561/page/n320"},
+{"s":"source/met-open-access","loc":"569905","hash":"8cdda086fdbed2d0","status":"unverifiable-by-index"}
+]}

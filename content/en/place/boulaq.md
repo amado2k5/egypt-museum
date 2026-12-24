@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Boulaq is an old port quarter of Cairo that stands where the Nile used to flow. {cite:lane-poole-the-story-of-cairo-1902 p.281 "Bulak|Nile"} The river moved west, a sandbank rose, and by the 14th century there was a harbour on it, with warehouses and mosques. {cite:lane-poole-the-story-of-cairo-1902 p.282 "Bulak|century"} One of these mosques was built in 1337, on ground that had been under water thirty years before. {cite:lane-poole-the-story-of-cairo-1902 p.283 "thirty|water"} The galleys that took Cyprus in 1426 were built here. {cite:lane-poole-the-story-of-cairo-1902 p.261 "galleys|Cyprus"} In the 19th century [Muhammad Ali](/person/muhammad-ali/) gave Boulaq workshops and the government printing press. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.77 "Boolak|printing"} Egypt's great collection of antiquities was first shown here, too, in the [Boulaq Museum](/holder/boulaq-museum/). {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.77 "antiquities|harbour"} In 1914 a guidebook found more of old Cairo in its lanes than in Cairo itself. {cite:baedeker-egypt-and-the-sudan-1914 p.283 "characteristic|proper"}

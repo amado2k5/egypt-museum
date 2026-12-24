@@ -10,7 +10,8 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { Out } from './lib/out.ts';
 import { byImportance, byName, load, type R } from './lib/store.ts';
 import { buildAssets } from './lib/assets.ts';
-import { arabicIndex, azIndex, listPages } from './templates/lists.ts';
+import { arabicIndex } from './templates/arabic.ts';
+import { azIndex, listPages } from './templates/lists.ts';
 import { hasThumb } from './templates/parts.ts';
 import { CLASS_INDEX, GROUP_CAP, groupSlug, recordPage } from './templates/record.ts';
 import { governorateList, hallPages, placeWays } from './templates/halls.ts';
@@ -18,6 +19,7 @@ import { axisPages } from './templates/axes.ts';
 import { calendarPages } from './templates/calendar.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
+import { guideFile, guides } from './lib/guides.ts';
 import { emitIds, emitSearch, nameGroups } from './lib/search.ts';
 import { emitTexts } from './lib/texts.ts';
 import { emitAtlas } from './lib/atlas.ts';
@@ -108,7 +110,7 @@ if (!only) {
     if (cls === 'place') {
       bump('page:index', arabicIndex(store, out, {
         base: '/places/arabic/', title: 'Places by Arabic name', items: list, crumbs: hallCrumb, hall: c.hall,
-        intro: 'Every place that has a name in Arabic, in the order of the Arabic alphabet. The article "ال" at the start of a name does not count.',
+        intro: 'Every place that has a name in Arabic, in the order of the Arabic alphabet. The article "ال" at the start of a name does not count. Names that begin with a common word, such as "عزبة" or "كفر", have lists of their own, in the order of the next word.',
       }));
     }
     // One list for each kind of the class that has records.
@@ -156,6 +158,7 @@ if (!only) {
       crumbs: [['/collection/', 'Collection'], [CLASS_INDEX.object, 'Objects']],
     }));
   }
+  out.write('search/guides.json', guideFile(guides(store)));
   const idx = emitSearch(store, out, groups);
   console.log(`search index: ${idx.names} names of ${idx.records} records in ${idx.files} files, ${idx.bytes} bytes; ${idx.groups} shared names of objects`);
   console.log(`search by number: ${emitIds(store, out)} identifiers of Wikidata, Pleiades, GeoNames and VIAF`);

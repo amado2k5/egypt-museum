@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.120","hash":"59ac6e4fc00889b7","status":"verified","terms":["1973","Suez","Canal"],"missing":["Sinai"],"hint":["October","Canal"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.346","hash":"59ac6e4fc00889b7","status":"verified","terms":["1973","Suez","Canal","Sinai"],"hint":["Sinai","Badr"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q335708","hash":"b15fb052a3503039","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q335708","hash":"f124d00f72503177","status":"unverifiable-by-index"}
+]}
