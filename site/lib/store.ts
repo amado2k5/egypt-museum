@@ -338,8 +338,8 @@ function derive(store: Store): void {
           if (!KIN_TIME.includes(e[0])) continue;
           const kin = byId.get(e[1]);
           // An office that lasted through more than one chapter ("pharaoh", from before writing to the Ptolemies)
-          // says nothing about the chapter of one who held it.
-          if (e[0] === 'held_office' && kin && spansChapters(kin)) continue;
+          // says nothing about the chapter of one who held it, and a script of 3,600 years nothing about one of its signs.
+          if (['held_office', 'part_of'].includes(e[0]) && kin && spansChapters(kin)) continue;
           const c = kin?.chapter;
           if (c) { r.chapter = c; break; }
         }
