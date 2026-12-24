@@ -382,10 +382,15 @@ ${sections}${lost}</div>`;
   return { pages: 1, rows, gaps };
 }
 
-function surprisePage(store: Store, out: Out): { pages: number; count: number } {
+/** The records that "Surprise me" can lead to. A sample build makes their pages too, so that no visitor of it meets a 404. */
+export function surprises(store: Store): R[] {
   const usable = (r: R) => thumb(store, r) !== '' && store.schema.classes[r.cls]?.page === true;
   const hasText = (r: R) => existsSync(join(ROOT, 'content', 'en', `${r.id}.md`));
-  const list = surpriseList(store.byId.values(), usable, hasText);
+  return surpriseList(store.byId.values(), usable, hasText);
+}
+
+function surprisePage(store: Store, out: Out): { pages: number; count: number } {
+  const list = surprises(store);
   const url = '/surprise/';
   const body = h`<div class="list-page cal">${crumbs([])}
 <header class="list-head"><h1>${t('cal.surprise.title')}</h1><p class="list-count">${t('cal.surprise.count', num(list.length))}</p>

@@ -125,7 +125,8 @@ const WIDTH: Record<string, number> = { decade: 10, century: 100, millennium: 10
  */
 function widthOf(d: DateV): number {
   const w = WIDTH[d.p ?? ''] ?? 0;
-  const round = (n: number) => d.y % n === 0 || (d.y > 0 && d.y % n === 1);
+  // The first year or the last one: "the 3rd millennium BCE" is stored as 3000 BCE and as 2001 BCE.
+  const round = (n: number) => d.y % n === 0 || Math.abs(d.y % n) === 1;
   if (!w || round(w)) return w;
   return round(100) ? 100 : 0;
 }
@@ -170,6 +171,20 @@ function earliestYear(d: DateV): number {
   const w = widthOf(d);
   if (!w) return d.y;
   return d.y < 0 ? -Math.ceil(-d.y / w) * w : (Math.ceil(d.y / w) - 1) * w + 1;
+}
+
+/** The one year that stands for a date when a chapter is chosen: the middle of the time that the date can mean. */
+export function yearFor(d: DateV): number {
+  if (d.p === 'decade') return Math.floor(d.y / 10) * 10 + 5;
+  return widthOf(d) ? Math.round((earliestYear(d) + latestYear(d)) / 2) || 1 : d.y;
+}
+
+/** True when a chapter comes near the time that the dates of a record allow. A record with no dates contradicts nothing. */
+export function fitsDates(id: string, start: DateV | undefined, end: DateV | undefined): boolean {
+  if (!start && !end) return true;
+  const [lo, hi] = [earliestYear((start ?? end)!), latestYear((end ?? start)!)];
+  // From the Late Period on the years of a chapter are known to the year; before it the chronologies differ by decades.
+  return chapterNear(id, lo, hi, lo > -700 ? 5 : 60);
 }
 
 /**

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { reasonOut, substance, typesFile, verdict, type KeepRules } from '../tools/ingest/lib/leftout.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
-import { wdLabels, type WdEntity } from '../tools/ingest/lib/wd.ts';
+import { classify, wdLabels, type WdEntity } from '../tools/ingest/lib/wd.ts';
 
 // The ids of these tests are invented: they have the shape of an id and name nothing.
 const TYPES: Record<string, { cls: string; kind: string } | 'skip'> = {
@@ -110,4 +110,14 @@ test('schema/wikidata-types.json: one row for a type, known classes and kinds, a
   try { labels = wdLabels(); } catch { return; }
   const wrong = [...file.map, ...file.skip].filter((row) => labels.get(row[0]!)?.en !== undefined && labels.get(row[0]!)!.en !== row[1]);
   assert.deepEqual(wrong.map((row) => `${row[0]} "${row[1]}" is "${labels.get(row[0]!)!.en}" in the harvest`), []);
+});
+
+test('"archaeological site" gives way to the type that says what stands there', () => {
+  const e = (...types: string[]) => ({ q: 'Q90000100', en: 'A name', sl: {}, nsl: 1, c: { P31: types } }) as WdEntity;
+  assert.deepEqual(classify(e('Q839954', 'Q381885')), { cls: 'monument', kind: 'tomb' });
+  assert.deepEqual(classify(e('Q839954')), { cls: 'monument', kind: 'archaeological-site' });
+  // A numbered tomb with no article stays: the source calls it an archaeological site.
+  const r = rules({ classify, thin: new Set(['tomb']) });
+  assert.equal(verdict(e('Q839954', 'Q381885'), r).keep, true);
+  assert.equal(verdict(e('Q381885'), r).keep, false);
 });

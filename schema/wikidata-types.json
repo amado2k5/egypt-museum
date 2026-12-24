@@ -403,6 +403,8 @@
     ["Q39367", "dog breed", "A breed of animal, not a subject of history"]
   ],
   "named": [
+    ["Q1318945", "Medinet Maadi", "monument", "archaeological-site", "A town with several temples; the source types it as a temple too"],
+    ["Q1462523", "Serabit el-Khadim", "monument", "archaeological-site", "The mines and the temple of Hathor; the source types it as a temple too"],
     ["Q13141716", "Notre Dame de Sion", "group", "school", "The school in Alexandria (ndsalex.org), which the source types as a school and as a Christian denomination"],
     ["Q175582", "Egyptian pyramids", "topic", "subject", "The entity has no type; it is the subject of the pyramids of Egypt as a whole"],
     ["Q855747", "Egyptian temple", "topic", "subject", "The entity has no type; it is the subject of the temples of Egypt as a whole"],
@@ -581,6 +583,17 @@
     ["Q116690645", "'Aydah Fahmi", "person/aida-fahmy", "The trade union leader; the source has her twice"],
     ["Q130216451", "Tell Basta Museum", "holder/tell-basta-museum", "The one museum of the site; the source has it twice"],
     ["Q2402237", "Tell el-Farkha", "monument/tell-el-farkha", "The one site of this name; the source has it twice, here with a point 6 km too far north"],
-    ["Q130362883", "Battle of Salahieh", "event/battle-of-salahieh", "The battle of 11 August 1798; the source has it twice"]
+    ["Q130362883", "Battle of Salahieh", "event/battle-of-salahieh", "The battle of 11 August 1798; the source has it twice"],
+    ["Q16002126", "Ahmed Shafik", "person/ahmed-shafiq", "The surgeon born in Shibin el-Kom on 10 May 1933; the source has him twice, with deaths on 31 October and 1 November 2007"],
+    ["Q10981299", "Ali Bahget", "person/ali-bahgat", "The archaeologist of Fustat, 1858-1924; the source has him twice"],
+    ["Q137324677", "Ibrahim Youssri Hussein", "person/ibrahim-yusri-1930", "The diplomat and lawyer, born in 1930, died in Cairo on 10 June 2019; the source has him twice"],
+    ["Q6932743", "Muhammad Sidqi Mahmud", "person/mohamed-sedky-mahmoud", "The commander of the Egyptian air force in 1956 and 1967, 1914-1984; the source has him twice"],
+    ["Q109529939", "Ihsan Al Jabri", "person/ihsan-al-jabiri", "The Syrian politician of Aleppo, 1879-1980, died in Cairo; the source has him twice"],
+    ["Q16220886", "Mohammad Tawfiq Nasim Pacha", "person/muhammad-tawfiq-nasim-pasha", "The prime minister, 1874-1938; the source has him twice"],
+    ["Q28042337", "Ibn Abī Sharīf", "person/burhan-ibn-abi-sharif", "Burhan al-Din Ibrahim Ibn Abi Sharif of Jerusalem, died in Cairo on 19 February 1517 in both"],
+    ["Q23944839", "Pyramid of Niuserre", "monument/pyramid-of-nyuserre-ini", "The one pyramid of this king at Abusir; the source has it twice"],
+    ["Q5839573", "Sphinxes of Hatshepsut", "object/met-544442", "The entity has the inventory number of this sphinx, MET 31.3.166"],
+    ["Q138868815", "Funerary Papyrus of Tayuhenutmut", "object/aic-805", "The papyrus 1894.180 of the Art Institute of Chicago; the museum's own record is this one"],
+    ["Q111386609", "Alexandria", "monument/alexandria-port", "The port of Alexandria; the source has it twice, here from a list of ports"]
   ]
 }

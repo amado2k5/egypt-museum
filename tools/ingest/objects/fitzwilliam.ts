@@ -7,6 +7,7 @@
 import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { yearText } from '../lib/chronology.ts';
+import { saidValue } from '../lib/house-style.ts';
 import { readJsonl } from '../lib/jsonl.ts';
 import { harvestMonth, manifestFor } from '../lib/manifest.ts';
 import { RAW, WORK } from '../lib/paths.ts';
@@ -144,10 +145,12 @@ export function mapFitz(f: Fitz): ObjIn {
   const from = year(f.from);
   const to = year(f.to);
   const uniq = (list: string[]) => [...new Set(list)];
+  // 306 objects have the name "unknown": then the kind names the object ("Vessel"), and not the word "Unknown".
+  const name = saidValue(f.names[0] ?? '') || undefined;
   return {
     sid: f.priref, url: `https://data.fitzmuseum.cam.ac.uk/id/object/${f.priref}`,
-    name: f.names[0], title: f.title, classification: uniq([...f.categories, f.department ?? '']).filter(Boolean).join('; '),
-    kindText: { name: f.names[0], title: f.title, classification: f.categories.join('; ') },
+    name, title: f.title, classification: uniq([...f.categories, f.department ?? '']).filter(Boolean).join('; '),
+    kindText: { name, title: f.title, classification: f.categories.join('; ') },
     medium: uniq([...f.materials, ...f.techniques]).join(', ') || undefined, about: f.description,
     dateText: dateWords(from, to, approximate, ceStated), begin: from, end: to, trustDates: 'numbers', endEraStated: ceStated,
     period: uniq(f.periods).join(', ') || undefined, dynasty: dynastyTerms(uniq(f.periods)),

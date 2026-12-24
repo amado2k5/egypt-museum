@@ -31,13 +31,13 @@
     "checked": "The harvest holds no label for the property P1480 and none for Q5727902: the label here is not checked against the source. A test compares it as soon as the harvest of labels holds the id."
   },
   "office_facts": [
-    "pharaohs of old Kingdown of Egypt",
-    "Pharao of the 3rd dynasty",
-    "pharaohs of Fourth Dynasty of Egypt",
-    "pharaohs of Fifth Dynasty of Egypt",
-    "18th dynasty pharaoh",
-    "Pharaoh of the Nineteenth Dynasty of Egypt",
-    "pharaoh in the New Kingdom"
+    "pharaoh of the Old Kingdom",
+    "pharaoh of the Third Dynasty",
+    "pharaoh of the Fourth Dynasty",
+    "pharaoh of the Fifth Dynasty",
+    "pharaoh of the Eighteenth Dynasty",
+    "pharaoh of the Nineteenth Dynasty",
+    "pharaoh of the New Kingdom"
   ],
   "generic_offices": ["king", "queen regnant", "caliph", "sultan", "wali"],
   "ruler_of": ["state/fatimid-caliphate", "state/ayyubid-dynasty", "place/cairo"],

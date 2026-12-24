@@ -16,10 +16,12 @@ import { reviewed } from './media-review.ts';
 import { quranCheck } from './quran.ts';
 import { idsCheck, safetyCheck, schemaCheck, sourcesCheck } from './records.ts';
 import { searchCheck, textCheck } from './search.ts';
+import { livesCheck } from './lives.ts';
+import { rawCheck, valuesCheck } from './words.ts';
 
 // Fast checks first, so a defect is reported in seconds. The checks of the built site come last; they need
 // `npm run build` first.
-export const CHECKS: Check[] = [hygiene, encoding, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, schemaCheck, sourcesCheck, licences, reviewed, cites, accounts, hiero, doclinks,
+export const CHECKS: Check[] = [hygiene, encoding, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, schemaCheck, sourcesCheck, valuesCheck, rawCheck, livesCheck, licences, reviewed, cites, accounts, hiero, doclinks,
   contrastCheck, ...BUILT, searchCheck, textCheck];
 
 const wanted = process.argv.slice(2);

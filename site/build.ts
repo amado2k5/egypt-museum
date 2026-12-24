@@ -18,7 +18,7 @@ import { hasThumb } from './templates/parts.ts';
 import { CLASS_INDEX, GROUP_CAP, groupSlug, recordPage } from './templates/record.ts';
 import { governorateList, hallPages, placeWays } from './templates/halls.ts';
 import { axisPages } from './templates/axes.ts';
-import { calendarPages } from './templates/calendar.ts';
+import { calendarPages, surprises } from './templates/calendar.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
 import { guideFile, guides } from './lib/guides.ts';
@@ -56,6 +56,7 @@ const store = load();
 setHonPages((store.byClass.get('person') ?? []).filter((r) => typeof r.ext?.im === 'string').map((r) => [`/${r.id}/`, r.ext!.im as string]));
 // The early pictures get their addresses before the first page is made: record pages link to them.
 gallery(store);
+if (sample < Infinity) for (const r of surprises(store)) also.add(r.id);
 lap('load and derive');
 const assetsOnly = args.includes('--assets');
 const out = new Out(outDir, assetsOnly);
