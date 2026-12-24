@@ -384,7 +384,7 @@ function isLife(before: string, from: number, to: number, start: DateV | undefin
   return to - from >= 40 && !RULES.test(before);
 }
 
-const YEARS_OF_LIFE = /\s*\(\s*(?<sign>born|died|b\.|d\.|\*|†)?\s*(?:(?:in|on|c\.?|ca\.?|circa|about|after|before)\s*)*(?:(?:\d{1,2}(?:st|nd|rd|th)?\s+)?[A-Z][a-z]+\.?\s+(?:\d{1,2},\s*)?)?(?<a>\d{3,5})\s*(?<e1>BCE|CE|AD|BC)?(?:\s*(?:[-–—/]+|to)\s*(?:(?:c\.?|ca\.?|circa|about|d\.|died)\s*)*(?:(?:\d{1,2}\s+)?[A-Z][a-z]+\s+)?(?<b>\d{2,5})?\s*(?<e2>BCE|CE|AD|BC)?)?\s*\)/gu;
+const YEARS_OF_LIFE = /\s*\(\s*(?<sign>born|died|b\.|d\.|\*|†)?\s*(?:(?:in|on|c\.?|ca\.?|circa|about|after|before)\s*)*(?:(?:\d{1,2}(?:st|nd|rd|th)?\s+)?[A-Z][a-z]+\.?\s+(?:\d{1,2},\s*)?)?(?<a>\d{3,5})\s*(?<e1>BCE|B\.C\.(?:E\.)?|CE|AD|BC)?(?:\s*(?:[-–—/]+|to)\s*(?:(?:c\.?|ca\.?|circa|about|d\.|died)\s*)*(?:(?:\d{1,2}\s+)?[A-Z][a-z]+\s+)?(?<b>\d{2,5})?\s*(?<e2>BCE|B\.C\.(?:E\.)?|CE|AD|BC)?)?\s*\)/gu;
 
 /** Other ways to write a life: "1868-1919, Egyptian politician", "Palestinian historian, 1944-2004", "Footballer, born 2003", "(b. 1927, d. 2013)", "(6/4/1939-19/11/2015)". */
 const LIFE_FORMS: RegExp[] = [

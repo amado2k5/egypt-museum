@@ -612,10 +612,11 @@ for (const [cls, recs] of out) {
     for (const e of r.rel ?? []) if (e[2] && typeof e[2].s === 'number') e[2].s = remap.get(e[2].s as number) ?? 0;
   }
 }
-// An id is permanent: an id of the last run must still have its record, or lead to another one (schema/record-fixes.json).
+// An id is permanent: an id of the last run must still have its record, lead to another one (schema/record-fixes.json), or be gone with a reason (schema/former.json).
 const today = new Set([...out.values()].flat().map((r) => r.id));
-const lost = [...before.values()].filter((id) => !today.has(id) && !registry.has(id)).sort();
-if (lost.length) throw new Error(`${lost.length} ids of the last run have no record now, and schema/record-fixes.json (former) says of none where it leads:\n  ${lost.join('\n  ')}`);
+const gone = (JSON.parse(readFileSync(join(ROOT, 'schema', 'former.json'), 'utf8')) as { gone: Record<string, string> }).gone;
+const lost = [...before.values()].filter((id) => !today.has(id) && !registry.has(id) && !gone[id]?.trim()).sort();
+if (lost.length) throw new Error(`${lost.length} ids of the last run have no record now, and schema/record-fixes.json (former) says of none where it leads, nor schema/former.json (gone) why it is gone:\n  ${lost.join('\n  ')}`);
 const written: Record<string, number> = {};
 VALUES.done();
 for (const [cls, recs] of [...out].sort()) written[cls] = writeShards(cls, 'im', recs);
