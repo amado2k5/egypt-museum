@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.676","hash":"f905099155a8e11b","status":"verified","terms":["Amenhotep"],"missing":["Kalabsha"],"hint":["libation of wine to Min and Mandulis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n675"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.398","hash":"50c4278a14524616","status":"verified","hint":["third member of the triad","composed of a pair of horns"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n397"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.398","hash":"5789e2ca0ab00207","status":"verified","missing":["Emperor","Augustus","Philae"],"hint":["A Nubian god of interest and of some local importance"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n397"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.399","hash":"5789e2ca0ab00207","status":"verified","terms":["Augustus","Philae"],"missing":["Emperor"],"hint":["was rebuilt by Augustus"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n398"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.239","hash":"3d1552ccd41aeda9","status":"verified","hint":["the Greek songs of his local worshippers"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n238"}
+]}
