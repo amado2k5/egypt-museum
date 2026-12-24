@@ -10,9 +10,14 @@
     ["dw.com", "Forbids automated reading without written permission; names Claude's agents", "2026-12-24"],
     ["earthsky.org", "Names anthropic-ai and Claude-Web", "2026-12-24"],
     ["eprints.gla.ac.uk", "Names anthropic-ai, ClaudeBot and Claude-Web", "2026-12-24"],
+    ["foxnews.com", "Names ClaudeBot, anthropic-ai and Claude-Web", "2026-12-24"],
     ["france24.com", "Names Claude's agents, Claude-User included", "2026-12-24"],
+    ["gracesguide.co.uk", "Names ClaudeBot", "2026-12-24"],
+    ["hal.archives-ouvertes.fr", "Names anthropic-ai and ClaudeBot", "2026-12-24"],
+    ["hls-dhs-dss.ch", "Names ClaudeBot", "2026-12-24"],
     ["ifao.egnet.net", "Closed to the robots of AI companies; names ClaudeBot and anthropic-ai", "2026-12-24"],
     ["londonmuseum.org.uk", "Names the agents of AI companies", "2026-12-24"],
+    ["mespi.org", "Closed to all robots", "2026-12-24"],
     ["mosqpedia.org", "Names ClaudeBot in its list of robots of AI companies", "2026-12-24"],
     ["newsweek.com", "Names anthropic-ai, ClaudeBot and Claude-Web", "2026-12-24"],
     ["ourladyofzeitoun.com", "Names anthropic-ai and ClaudeBot", "2026-12-24"],
@@ -23,6 +28,7 @@
     ["sbl-site.org", "Forbids the training of AI; names ClaudeBot", "2026-12-24"],
     ["theguardian.com", "Names Claude's agents, Claude-User included; forbids use by AI", "2026-12-24"],
     ["webarchive.library.unt.edu", "Names ClaudeBot", "2026-12-24"],
-    ["yadda.icm.edu.pl", "Names ClaudeBot", "2026-12-24"]
+    ["yadda.icm.edu.pl", "Names ClaudeBot", "2026-12-24"],
+    ["zawya.com", "Blocks reading of a page for a user by AI; names Claude's agents, Claude-User included", "2026-12-24"]
   ]
 }
