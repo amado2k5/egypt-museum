@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"544232","hash":"5d1dd9124bc32e5a","status":"unverifiable-by-index"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"330e8a48b4e10e95","status":"verified","terms":["1889","Senusret"],"hint":["ILLAHUN","1889-90"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"359afeef992681e2","status":"verified","missing":["Lahun","Faiyum","12"],"hint":["unaltered town of the twelfth dynasty"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"3e7f3c7997eebe10","status":"verified","hint":["whip-tops","brick-mould"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"4b526621da7613c8","status":"verified","hint":["town of the pyramid builders","almost every room in the town"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"4c0a00a5173e367b","status":"verified","missing":["Christians"],"hint":["sixth and seventh century"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"839b043c43899853","status":"verified","hint":["burials of babies in wooden boxes","necklaces"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"87300073a35c566d","status":"verified","hint":["veterinary papyrus","wills of Uah"],"leaf":"https://www.gutenberg.org/ebooks/52570"}
+]}

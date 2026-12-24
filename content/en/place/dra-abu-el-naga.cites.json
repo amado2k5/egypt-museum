@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.226","hash":"640689f45276f66b","status":"verified","terms":["1860","Mariette","Intef"],"hint":["brick pyramid of Intef II"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n225"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.226","hash":"d0a54dc61743c6e2","status":"verified","terms":["Twenty"],"hint":["broken up for use in a sakieh"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n225"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.549","hash":"19556349fcd5305d","status":"verified","terms":["Naga","Thebes"],"missing":["Dra","Luxor"],"hint":["one of the oldest cemeteries of Thebes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n548"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.39","hash":"216e132be4a6dacb","status":"verified","terms":["Mariette"],"hint":["Boarding","Samanoud"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n38"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.39","hash":"4c340b63112f0863","status":"verified","terms":["Qena"],"hint":["Mudir of Keneh","hurried off by boat"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n38"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.39","hash":"add1306cb680c2ca","status":"verified","terms":["Mariette"],"hint":["laughed heartily","erection of a suitable building"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n38"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.176","hash":"641540975bcbbcd5","status":"verified","terms":["1859","Mariette"],"missing":["Auguste","Ahhotep"],"hint":["Mariette in 1859","jewellery"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n175"},
+{"s":"source/penn-museum","loc":"29-86-445","hash":"e64ad0247f727883","status":"unverifiable-by-index"},
+{"s":"source/penn-museum","loc":"29-86-512","hash":"e64ad0247f727883","status":"unverifiable-by-index"},
+{"s":"source/penn-museum","loc":"29-87-561.1","hash":"265f20a8658a6f9b","status":"unverifiable-by-index"},
+{"s":"source/penn-museum","loc":"29-87-561.17","hash":"e64ad0247f727883","status":"unverifiable-by-index"}
+]}

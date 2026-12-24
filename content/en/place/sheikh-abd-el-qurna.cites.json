@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.579","hash":"19959b8f33da2874","status":"verified","missing":["Richard","Lepsius","1840","1914"],"hint":["inhabited by the poorer"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n578"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.355","hash":"5ecde205c428eace","status":"verified","terms":["Abd","Qurna","Ramesseum","Luxor"],"missing":["Sheikh"],"hint":["Ramesseum","countless tombs"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n354"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.355","hash":"a0d1a61bd92cf26f","status":"verified","terms":["Newberry"],"missing":["Percy"],"hint":["Newberry"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n354"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.356","hash":"f445872afe06f609","status":"verified","missing":["18"],"hint":["great nobles"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n355"},
+{"s":"source/lepsius-letters-from-egypt-ethiopia-and-the-peninsula-of-sinai","loc":"","hash":"2ccb3bdf63758b11","status":"verified","missing":["Karl","1840"],"hint":["Christian cells","white stucco"],"leaf":"https://www.gutenberg.org/ebooks/78968"},
+{"s":"source/met-open-access","loc":"545147","hash":"166fac6af3013acc","status":"unverifiable-by-index"}
+]}

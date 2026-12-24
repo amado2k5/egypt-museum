@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Abu Simbel lies on the west bank of the Nile in [Nubia](/place/nubia/), where [Ramesses II](/person/ramesses-ii/) had two temples cut into the mountain. {cite:burckhardt-travels-in-nubia-1819 p.200 "Ebsambal|rocky side of the mountain"} Johann Ludwig Burckhardt came here by camel, through country where Arab families lived on the islands and left them when the flood rose. {cite:burckhardt-travels-in-nubia-1819 p.200 "islands are deserted during the period of the inundation"} The people of a nearby village hid in the temple when raiders came, every year. {cite:burckhardt-travels-in-nubia-1819 p.204 "place of refuge"} He climbed down a cleft full of sand, admired the small temple, and thought that he had seen everything. {cite:burckhardt-travels-in-nubia-1819 p.202 "seen all the antiquities"} By luck he turned a little to the south on his way back. There stood four giants, buried so deep that only one head and part of its chest looked out of the sand. {cite:burckhardt-travels-in-nubia-1819 p.202 "four immense colossal statues"} Both [temples](/monument/abu-simbel/) had to move in the 1960s, when the new dam at Aswan raised the water. {cite:pleiades 424487311}

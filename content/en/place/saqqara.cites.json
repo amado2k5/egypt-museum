@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.369","hash":"ec114413a0e9f070","status":"verified","terms":["Saqqara","Memphis"],"hint":["houses of Sakkara","Necropolis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n368"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.370","hash":"5d5358a950eb4978","status":"verified","terms":["Jeremiah"],"missing":["Saint"],"hint":["bake-house","oil-press"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n369"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.370","hash":"da71cc3c312a1b59","status":"verified","terms":["Quibell","1907","Cairo"],"missing":["James","1909"],"hint":["Quibell","1907-9"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n369"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.31","hash":"4c17712d44a066fa","status":"verified","terms":["Strabo","Serapis"],"missing":["Greek"],"hint":["many sphinxes","Strabo"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n30"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.32","hash":"361d32b4b846010a","status":"verified","missing":["Saqqara"],"hint":["head of a similar sphinx","Coptic manuscripts"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n31"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.34","hash":"a58883d5169191b1","status":"verified","terms":["Serapeum","Apis","65"],"hint":["Apis","65 tons"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n33"},
+{"s":"source/fitzwilliam-museum","loc":"62984","hash":"1d26a0cc009b9045","status":"unverifiable-by-index"},
+{"s":"source/fitzwilliam-museum","loc":"62998","hash":"1d26a0cc009b9045","status":"unverifiable-by-index"}
+]}

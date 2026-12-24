@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.268","hash":"611f955ff978d987","status":"verified","hint":["covered by an ocean","basin-shaped hollows"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n267"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.268","hash":"d0fe43fdcb787739","status":"verified","terms":["Rohlfs"],"hint":["stalactites","Rohlfs"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n267"},
+{"s":"source/nuzhat-mushtaq-idrisi","loc":"v.1 p.121","hash":"22199d7dc2b1eaba","status":"verified","missing":["Idrisi"],"hint":["تنقلها الرياح من مكان إلى مكان"],"offset":0,"leaf":"https://archive.org/details/1-2_20240914/page/n120"},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.147","hash":"2fa70d2167a33572","status":"verified","missing":["Sahara"],"hint":["المغرب وبلد السودان"],"offset":0},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.147","hash":"3f265628a9738511","status":"verified","missing":["Ahmad","Tulun"],"hint":["بن طولون","حتى هلكت غير رفقة"],"offset":0},
+{"s":"source/wikidata","loc":"Q14314106","hash":"175a1ab421bfbf1e","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q181528","hash":"a631bf529b121a40","status":"unverifiable-by-index"},
+{"s":"source/wilkinson-topography-of-thebes-and-general-view-of-egypt-1835","loc":"p.412","hash":"bf53ff5db064da00","status":"verified","terms":["Farafra"],"hint":["Wadee Zerzoora","ruins of uncertain date"],"offset":0,"leaf":"https://archive.org/details/topographythebe02wilkgoog/page/n411"},
+{"s":"source/wilkinson-topography-of-thebes-and-general-view-of-egypt-1835","loc":"p.413","hash":"bf53ff5db064da00","status":"verified","terms":["Farafra"],"hint":["stray camel"],"offset":0,"leaf":"https://archive.org/details/topographythebe02wilkgoog/page/n412"}
+]}

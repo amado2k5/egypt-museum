@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.249","hash":"1a4ff01095ecd9bb","status":"verified","terms":["Isis"],"missing":["Pilgrims"],"hint":["tourists of to-day"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n248"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.645","hash":"615bc88099b4e9e2","status":"verified","missing":["Aswan"],"hint":["annual submergence"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n644"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.645","hash":"c0d46803ee39f12a","status":"verified","terms":["Philae","Nile"],"missing":["Cataract"],"hint":["most beautiful points"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n644"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.645","hash":"f50e268975d0f9b8","status":"verified","terms":["Christian"],"missing":["Muslims"],"hint":["Coptic town","embraced Islam"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n644"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.313","hash":"ec8613999abfad7a","status":"verified","terms":["Nubian","Muslim"],"missing":["Aswan"],"hint":["boats of the Nubians"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.313","hash":"fef9d6e9c204ec24","status":"verified","terms":["Bilaq","Muslim","Nubia"],"missing":["Maqrizi"],"hint":["last Muslim fortification","date palms","mosque"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/met-open-access","loc":"547283","hash":"d2ccff71d51349ba","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.318","hash":"c8958f044eb757e5","status":"verified","terms":["Senusret"],"missing":["80","10"],"hint":["150 cubits"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n317"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.60","hash":"d70b6483da43065d","status":"verified","terms":["Thutmose"],"hint":["with stones"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n59"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.641","hash":"4c83a4203c40628f","status":"verified","terms":["Djoser"],"missing":["Ptolemies"],"hint":["Ptolemaic period","Zoser"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n640"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.641","hash":"4e08db88e3cf3696","status":"verified","terms":["Cataract","Aswan","200"],"missing":["Sehel"],"hint":["200 rock inscriptions"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n640"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.641","hash":"e878533147f5f8be","status":"verified","missing":["Anuket"],"hint":["dedicated to Anukis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n640"},
+{"s":"source/steindorff-the-religion-of-the-ancient-egyptians-1905","loc":"p.119","hash":"6632ebc7e6c954ae","status":"verified","terms":["Khnum"],"hint":["seven years","Imhotep","sacred books"],"offset":0,"leaf":"https://archive.org/details/religionofancien00stei/page/n118"}
+]}

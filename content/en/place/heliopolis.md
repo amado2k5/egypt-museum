@@ -1,0 +1,7 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+Heliopolis, the Egyptian On, was the city of the sun god, and one [obelisk](/monument/al-masala-obelisk/) still stands there on the edge of Cairo. {cite:butler-the-arab-conquest-of-egypt-1902 p.270 "solitary obelisk|Heliopolis"} Guides showed the Greek traveller Strabo the halls in which Plato had studied. {cite:butler-the-arab-conquest-of-egypt-1902 p.270 "halls in which Plato had studied"} When the Muslim army came, [Amr ibn al-As](/person/amr-ibn-al-as/) made his camp among broken walls and half-buried sphinxes. {cite:butler-the-arab-conquest-of-egypt-1902 p.270 "half-buried sphinxes"} The Arabs kept the old meaning in their name for it, Ain Shams, "spring of the sun". {cite:butler-the-arab-conquest-of-egypt-1902 p.270 "Well of the Sun"}
+
+In the village of Matariya, beside the ruins, Christians honour a sycamore under which Mary is said to have rested with her child. The tree seen in 1914 was planted after 1672. {cite:baedeker-egypt-and-the-sudan-1914 p.334 "Virgin's Tree|planted after 1672"} Two battles on this plain decided who held Cairo: in 1517 for the Ottomans, and in 1800, for a short time, for the French. {cite:baedeker-egypt-and-the-sudan-1914 p.334 "1517|1800"} In 1906 a Belgian company founded a [new Heliopolis](/place/heliopolis-cairo/) in the desert nearby. {cite:baedeker-egypt-and-the-sudan-1914 p.333 "Belgian company|Luna Park"}

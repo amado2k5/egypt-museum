@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.206","hash":"e0ede13130e52643","status":"verified","missing":["1720","Cairo"],"hint":["نفى الى ابو قير","بركة الفيل"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.209","hash":"95b569fcf66105d4","status":"verified","missing":["Cairo","French","120"],"hint":["مائة وعشرون مركبا","قد رجعوا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"1077f248e30d83ed","status":"verified","terms":["1799","Bonaparte","Turkish"],"hint":["Turkish army"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"1d6021bd207dedc4","status":"verified","terms":["Qir","Bay","French","1798"],"missing":["Alexandria","English"],"hint":["semicircular","Battle of the Nile"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"b6571ed8f1773bdd","status":"verified","terms":["Alexandrians"],"missing":["1914"],"hint":["summer-resort","villas"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"f2c1191839b47367","status":"verified","terms":["1801","British","French"],"hint":["remnants of the French army"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.209","hash":"1c766b3f7db92870","status":"verified","terms":["1888"],"hint":["trial of these pumps","1888"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n208"},
+{"s":"source/wilson-cleopatras-needle-1877","loc":"p.210","hash":"f2c1191839b47367","status":"verified","terms":["1801","British","French"],"hint":["Abercromby","landed at Aboukir"],"offset":0,"leaf":"https://archive.org/details/cleopatrasneedle00wils/page/n209"}
+]}

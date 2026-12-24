@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.662","hash":"79773b927f32e2e7","status":"verified","terms":["Kharga","Desert"],"missing":["300"],"hint":["185 M. long","extremely fertile"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n661"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.663","hash":"0fa9c86623be9def","status":"verified","terms":["Darius","Hibis","Amun"],"missing":["Persian"],"hint":["built by Darius I"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n662"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.696","hash":"5159dea4bda8d5e5","status":"verified","missing":["14,000"],"hint":["شجرة نارنج","أربعة عشر ألف حبة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n695"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.697","hash":"645102c249aaa133","status":"verified","missing":["Maqrizi","10","Nubia"],"hint":["ملك النوبة","الواحات"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n696"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.61","hash":"6cc7ebcfaa20a08f","status":"verified","terms":["Nestorius","435"],"hint":["place of exile","Nestorius"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n60"},
+{"s":"source/uk-command-paper-egypt-no-1-1910","loc":"p.23","hash":"5a57f585e1434c42","status":"verified","terms":["1909"],"missing":["Nile"],"hint":["Khargeh Oasis Railway","half the amount"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf"}
+]}

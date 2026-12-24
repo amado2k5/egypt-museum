@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/abbott-cleopatra","loc":"","hash":"b36bdab5935d375b","status":"verified","terms":["Caesar"],"missing":["Julius"],"hint":["a certain fort upon the island of Pharos"],"leaf":"https://www.gutenberg.org/ebooks/10992"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.213","hash":"26bf42a32ddfedb4","status":"verified","terms":["Pharos","Alexandria"],"hint":["island of Pharos","afterwards erected"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n212"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.213","hash":"500d4b1ea267ba9e","status":"verified","terms":["15"],"hint":["15th century"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n212"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.213","hash":"992bdad525636c99","status":"verified","terms":["Ptolemies"],"hint":["Heptastadium","embankment"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n212"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.219","hash":"5d3a0f5618461080","status":"verified","terms":["Greek","200"],"hint":["Rock Tombs"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n218"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.219","hash":"b6a4ef49120f3c1a","status":"verified","missing":["1914","Turkish"],"hint":["less narrow streets"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n218"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.67","hash":"7117cac8967b7dd9","status":"verified","terms":["Jondet","1916"],"hint":["Jondet","1916"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n66"},
+{"s":"source/trevor-ancient-egypt-its-antiquities-religion-and-history-to-the-close","loc":"p.330","hash":"43ed6526e7f878e4","status":"verified","terms":["Odyssey","Menelaus","Proteus"],"hint":["midst of his seals"],"offset":0,"leaf":"https://archive.org/details/ancientegyptitsa00trev/page/n329"}
+]}

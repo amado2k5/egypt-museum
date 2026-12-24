@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"a8bc5ff0b0ba8eb2","status":"verified","terms":["High","Dam","Nubia"],"hint":["water inundated the Nubian Valley"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/met-open-access","loc":"573599","hash":"7fb807909735fad5","status":"unverifiable-by-index"},
+{"s":"source/penn-museum","loc":"E15217","hash":"e7bbc248f507fd03","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.121","hash":"7b40e871216163cd","status":"verified","terms":["Roman","Arab"],"hint":["Roman fort","Arab stronghold"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n120"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.121","hash":"debcf8f85e15e068","status":"verified","terms":["Faras","Wadi","Halfa"],"missing":["Nile","Simbel","1929"],"hint":["little village of Faras"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n120"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.121","hash":"e7bbc248f507fd03","status":"verified","terms":["Griffith","Oxford","1912"],"missing":["American","1907","Francis"],"hint":["1908-1912"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n120"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.122","hash":"4eb5fdb8af662119","status":"verified","hint":["long-tailed steeds","scratched drawings of boats"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n121"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.122","hash":"7aa6988d7dc93b7d","status":"verified","missing":["10"],"hint":["seventh to the tenth"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n121"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.75","hash":"e89fa26dba4a9fb3","status":"verified","hint":["wicker booths","palettes"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n74"}
+]}
