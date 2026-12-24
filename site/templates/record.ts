@@ -11,11 +11,13 @@ import { licenceOf } from '../lib/licence.ts';
 import { accountSection, Notes, plain, stripCites } from '../lib/prose.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
-import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, years } from './parts.ts';
+import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, picturesOf, years } from './parts.ts';
 import { page } from './shell.ts';
 
 /** How many related records a group shows on the record page before it links to its own list. */
 export const GROUP_CAP = 12;
+/** How many pictures the gallery of a record page shows after the lead picture. */
+export const GALLERY_CAP = 11;
 /** How many districts a governorate page shows, and how many places a district page shows. */
 export const UNIT_CAP = 150;
 
@@ -279,8 +281,10 @@ export function recordPage(store: Store, r: R): RecordPage {
   const body = account(r, notes);
   const facts = factRows(store, r, notes);
   const groups = connections(store, r);
-  const lead = r.img?.[0] ? figure(store, r.img[0], true) : '';
-  const more = (r.img ?? []).slice(1, 9).map((m) => figure(store, m));
+  // The pictures: the lead picture under the head, the others in the gallery. A person who is never shown has none.
+  const pictures = picturesOf(r);
+  const lead = pictures[0] ? figure(store, pictures[0], true, r) : '';
+  const more = pictures.slice(1, GALLERY_CAP + 1).map((m) => figure(store, m, false, r));
   const desc = r.desc ? stripCites(r.desc) : '';
   const ids = identifiers(r);
 
@@ -322,7 +326,7 @@ ${compass(store, r)}
 ${sourcesSection(store, r, notes)}
 </article>`;
 
-  const leadMedia = r.img?.[0] ? store.byId.get(r.img[0]) : undefined;
+  const leadMedia = pictures[0] ? store.byId.get(pictures[0]) : undefined;
   const image = leadMedia?.file && !leadMedia.flags?.length
     ? `/media/${leadMedia.file.base}-${leadMedia.file.w.find((w) => w >= 960) ?? leadMedia.file.w[leadMedia.file.w.length - 1]}.${leadMedia.file.fmt}` : undefined;
   const html = page(store, {

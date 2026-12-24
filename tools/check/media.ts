@@ -1,6 +1,7 @@
 // check:licences. Every picture of the museum may be copied, says whose it is and where it came from; every
 // `img` points to a picture; and the pack index holds exactly the files that the media records publish. A
-// picture flagged `prophet-depiction` has no file in a pack, and no record shows it.
+// picture flagged `prophet-depiction` has no file in a pack, and no record shows it. A person flagged
+// `no-depiction` has no picture.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Rec } from '../ingest/lib/types.ts';
@@ -44,6 +45,10 @@ export function licenceProblems(
   for (const p of pictures) {
     if (p.flags.includes('prophet-depiction') && p.img.length) {
       add('shown', { file: p.file, line: p.line, message: `${p.id}: is flagged prophet-depiction and has a picture in img` });
+    }
+    // A prophet, a Companion or a figure of the stories of the prophets is never shown (schema/no-depiction.json).
+    if (p.flags.includes('no-depiction') && p.img.length) {
+      add('never-shown', { file: p.file, line: p.line, message: `${p.id}: is flagged no-depiction (a person who is never shown) and has a picture in img` });
     }
     for (const id of p.img) {
       const m = byId.get(id);
@@ -106,7 +111,7 @@ export const licences: Check = {
           const lines = readFileSync(join(DATA, cls, f), 'utf8').split('\n');
           lines.forEach((text, i) => {
             // Only a media record, a record with pictures or a flagged record matters here.
-            if (!text || (cls !== 'media' && !text.includes('"img"') && !text.includes('"prophet-depiction"'))) return;
+            if (!text || (cls !== 'media' && !text.includes('"img"') && !text.includes('"prophet-depiction"') && !text.includes('"no-depiction"'))) return;
             let rec: Rec;
             try { rec = JSON.parse(text) as Rec; } catch { return; }
             if (cls === 'media') media.push({ file, line: i + 1, rec });

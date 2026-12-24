@@ -3,11 +3,12 @@
 // Input: $EGYPT_WORK/im/records.jsonl, made by tools/ingest/im_export.py from islam.museum's main branch.
 //
 //   node tools/ingest/islam-museum.ts
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { chapterForYear } from './lib/chronology.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
+import { imMarks, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
 import { isSlug } from './lib/slug.ts';
@@ -134,6 +135,21 @@ function firstSentence(text: string): string {
   return (m ? m[1] : plain.slice(0, 240)).trim();
 }
 
+// The people who are never shown (schema/no-depiction.json): the marks of islam.museum's own record, the
+// statements of the Wikidata entity that the record names, and the hand list. The statements are read from the
+// compact work file of the Wikidata ingest when it is there.
+const MARKS = loadMarks();
+const wdOfPeople = new Map<string, { c: Record<string, unknown[]> }>();
+{
+  const wanted = new Set<string>();
+  for (const r of chosen) if (r.class === 'person' && r.external_ids?.wikidata) wanted.add(String(r.external_ids.wikidata));
+  const compact = join(WORK, 'wd', 'compact.jsonl');
+  if (existsSync(compact)) {
+    for (const e of readJsonl<{ q: string; c: Record<string, unknown[]> }>(compact)) if (wanted.has(e.q)) wdOfPeople.set(e.q, e);
+  } else bump('no-depiction: the Wikidata work file is not there, so no statement was read');
+}
+const neverShownWhy: { id: string; label: string; why: string[] }[] = [];
+
 const out = new Map<string, Rec[]>();
 const push = (rec: Rec) => {
   const cls = rec.id.slice(0, rec.id.indexOf('/'));
@@ -188,6 +204,13 @@ for (const r of chosen) {
   const summary = typeof r.summary?.en === 'string' ? r.summary.en.replace(/[\u2066-\u2069]/g, '').trim() : '';
   const geo = Array.isArray(r.coordinates) && r.coordinates.length === 2 ? r.coordinates
     : r.coordinates && typeof r.coordinates.lat === 'number' ? [r.coordinates.lat, r.coordinates.lon ?? r.coordinates.lng] : undefined;
+  const flags: string[] = r.sensitivity || r.perspectives ? ['contested'] : [];
+  if (r.class === 'person') {
+    const q = r.external_ids?.wikidata ? String(r.external_ids.wikidata) : undefined;
+    const wd = q ? wdOfPeople.get(q) : undefined;
+    const why = [...imMarks(r, MARKS), ...(wd ? wdMarks(wd, MARKS) : []), ...listedMark(id, q, MARKS)];
+    if (why.length) { flags.push(NO_DEPICTION); neverShownWhy.push({ id, label: r.label.en, why }); }
+  }
   const rec: Rec = {
     id, kind: r.class === 'person' ? 'person' : kindOf(CLASS[r.class], r.kind), label: r.label.en, names,
     desc: summary ? firstSentence(summary) : undefined, start, end,
@@ -197,7 +220,7 @@ for (const r of chosen) {
     x: { ...(summary ? { summary } : {}) },
     src, prov: { by: 'ingest/islam-museum', v: 1 }, own: 'im',
     imp: r.importance === 1 ? 1 : r.importance === 2 || r.class !== 'work' ? 2 : 3,
-    ...(r.sensitivity || r.perspectives ? { flags: ['contested'] } : {}),
+    ...(flags.length ? { flags } : {}),
   };
   if (findBlocked(JSON.stringify(rec)).length) { bump('skip: content-safety'); idOf.delete(r.id); continue; }
   push(rec);
@@ -252,5 +275,11 @@ for (const [cls, recs] of out) {
 }
 const written: Record<string, number> = {};
 for (const [cls, recs] of [...out].sort()) written[cls] = writeShards(cls, 'im', recs);
+// The flagged people and the marks that gave the flag, for a person to review.
+const kept = new Set((out.get('person') ?? []).map((r) => r.id));
+mkdirSync(join(WORK, 'no-depiction'), { recursive: true });
+const neverShown = neverShownWhy.filter((x) => kept.has(x.id)).sort((a, b) => (a.id < b.id ? -1 : 1));
+writeFileSync(join(WORK, 'no-depiction', 'im.json'), JSON.stringify({ flagged: neverShown }, null, 1) + '\n');
+stats['flag no-depiction (people who are never shown)'] = neverShown.length;
 console.log('written', written, 'sources copied', nSources);
 console.log(Object.entries(stats).sort((a, b) => b[1] - a[1]).map(([k, v]) => `  ${v}  ${k}`).join('\n'));

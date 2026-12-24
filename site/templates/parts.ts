@@ -44,8 +44,22 @@ export function arabicName(r: R): string | undefined {
   return r.names?.find((n) => n.lang === 'ar' && n.type !== 'variant')?.t ?? r.names?.find((n) => n.lang === 'ar')?.t;
 }
 
+/** True for a person of whom the museum never shows a picture (the flag `no-depiction`, schema/no-depiction.json). */
+export function neverShown(r: Pick<R, 'flags'>): boolean {
+  return Boolean(r.flags?.includes('no-depiction'));
+}
+
+/**
+ * The pictures of a record that a page may show, the lead picture first. A person who is never shown has none,
+ * whatever the record or the picture links say: every template takes the pictures of a record from here.
+ */
+export function picturesOf(r: Pick<R, 'flags' | 'img'>): string[] {
+  return neverShown(r) ? [] : r.img ?? [];
+}
+
 export function thumb(store: Store, r: R, width = 400): Raw | '' {
-  const m = r.img?.[0] ? store.byId.get(r.img[0]) : undefined;
+  const first = picturesOf(r)[0];
+  const m = first ? store.byId.get(first) : undefined;
   if (!m?.file || m.flags?.includes('prophet-depiction') || m.flags?.includes('human-remains')) return '';
   const w = m.file.w.find((x) => x >= width) ?? m.file.w[m.file.w.length - 1];
   const ratio = m.file.ow && m.file.oh ? m.file.oh / m.file.ow : 1;
@@ -158,7 +172,13 @@ export function captionLicence(m: { lic?: string; facts?: { k: string; v: unknow
   return { label: exact ? String(exact) : cls!.label, ...(url ? { url } : {}) };
 }
 
-export function figure(store: Store, mediaId: string, lead = false): Raw | '' {
+/**
+ * `of` is the record on whose page the picture stands. A picture is never shown as the picture of a person who
+ * is never shown: this is the second test beside `picturesOf` (decision D74 is the model: two tests, so that one
+ * forgotten call does not show a picture).
+ */
+export function figure(store: Store, mediaId: string, lead = false, of?: Pick<R, 'flags'>): Raw | '' {
+  if (of && neverShown(of)) return '';
   const m = store.byId.get(mediaId);
   if (!m) return '';
   // A picture of a prophet or of a Companion has no file here: the notice stands in its place, with the link to

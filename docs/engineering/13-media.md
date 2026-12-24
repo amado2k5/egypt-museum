@@ -213,6 +213,7 @@ media record publishes (do not use it while the derive tool runs).
 - a media record has a licence class that does not allow copying, no credit, no `page` address or no source;
 - an `img` points to a record that is not a media record, or to a hidden picture; or an object flagged
   `prophet-depiction` has an `img`;
+- a person flagged `no-depiction` has an `img` (section 11);
 - a media record flagged `prophet-depiction` has a `file`, or any file of its base is in the pack index;
 - a file of a media record that is not hidden is missing from the pack index;
 - the index has a file that no media record publishes, a key twice, keys out of order, a pack that
@@ -325,3 +326,46 @@ release before the commit with its index is deployed, or the workflow `media.yml
   or how browsers decode AVIF.
 - The pack tool reads every file once to hash it (about two minutes for 42,274 files) and keeps the hashes in a
   work file. A file is trusted while its size and time are the same.
+
+## 11. People who are never shown
+
+The rule is islam.museum's: no figurative depiction of a prophet or of a Companion of the Prophet Muhammad,
+historical art included. Section 2 keeps it for a picture (`prophet-depiction`: the record stays, the file does
+not). This section keeps it for a person: a person record with the flag `no-depiction` never gets a picture, and
+no page shows a picture as the picture of that person. A portrait of any other person may be shown.
+
+**Who gets the flag** is data, in `schema/no-depiction.json`, and `tools/ingest/lib/no-depiction.ts` reads it.
+Three roads lead to the flag:
+
+| Road | What is read | Set by |
+|---|---|---|
+| islam.museum's own marks | the role `companion`, `prophet`, `prophet-household` or `prophetic-family`; the story role `prophet-figure`, `companion` or `family-of-the-prophet`; the tag `bayt-ahl`; membership of `group/sahaba`, `group/muhajirun`, `group/ansar`, `group/ahl-al-bayt` or `group/mothers-of-the-believers`; a relation `spouse_of`, `child_of`, `sibling_of` or `converted_under` to `person/muhammad`; the theme `prophets` on a record that has no role of a later person | `tools/ingest/islam-museum.ts` |
+| statements of Wikidata | occupation (P106) "prophet" (Q42857), "prophet of Islam" (Q168827) or "companions of the Prophet" (Q188711); part of (P361) "companions of the Prophet"; instance of (P31) "human biblical figure" (Q20643955) or "biblical character" (Q12405827) | `tools/ingest/wikidata.ts`, and `islam-museum.ts` for a record of islam.museum that names a Wikidata entity |
+| the hand list | records named one by one, each with its id, its Wikidata id, its label and the reason | both tools |
+
+The identifiers of the statements were read from the stored entities, not written from memory. Each one stands in
+the file with the English label that the harvest gives it, and the Wikidata tool stops when a label is another
+one. The check `schema` compares every entry of the hand list with the records: the record exists, has the listed
+label and Wikidata id, and carries the flag.
+
+**The theme `prophets` alone is not enough.** islam.museum puts it on two kinds of record: a figure of the stories
+of the prophets, who has no role (Maryam, the wife of Pharaoh, Pharaoh, Haman), and a later scholar who wrote
+about the prophets (Ibn Sayyid al-Nas, died 1334; Muhammad al-Khudari, died 1927; both have roles such as
+`scholar` and `historian`). The first kind is flagged, the second is not.
+
+**The hand list is short, and it is a judgement.** It holds a person whom no statement and no mark names, and
+whom the tradition counts, or may count, among the Companions or the figures of the stories: the rule of the
+brief is "when in doubt, flag". A person reviews the list in `schema/no-depiction.json`; the two tools write the
+flagged people with the marks that gave the flag to `$EGYPT_WORK/no-depiction/im.json` and `wikidata.json`.
+
+**Two tests keep a picture away, as for `prophet-depiction`** (decision D74 is the model):
+
+1. No tool gives a flagged person a picture. The picture linker of section 12 leaves the person out, and it
+   links no picture that stands in the Commons category of a flagged person to any record. The check `licences`
+   reports a flagged person with an `img`, in the records and in the link file.
+2. Every template takes the pictures of a record from `picturesOf` (`site/templates/parts.ts`), which gives none
+   for a flagged person, and `figure` is told on whose page it stands and gives nothing there. So the page, the
+   lists, the home page and the share picture of a link preview show nothing, whatever the data says.
+
+The numbers of 24 December 2026: 39 people carry the flag, 22 of islam.museum's records and 17 records from
+Wikidata. 31 have the flag from a mark or a statement and 8 from the hand list alone.

@@ -406,3 +406,17 @@ itself, and a printed page number that the index does not hold must not be claim
 time, each on its own branch and worktree, and helpers commit to them. A rebase changes the ids of commits that
 another worktree builds on. Why: one rebase of a stacked branch cost an hour of conflict work on 24 December 2026.
 
+## Pictures on the pages of places, monuments and people (added with Set 9)
+
+The numbers of these decisions are provisional; they get their final numbers when the branch is merged.
+
+**D-pictures-1 · A person who is never shown carries the flag `no-depiction`, and the marks that give the flag are
+data.** A prophet, a Companion or a member of the household of the Prophet Muhammad, and a figure of the stories of
+the prophets, never gets a picture: no tool links one, and no template shows one as the picture of that person.
+The flag comes from islam.museum's own marks, from statements of Wikidata and from a short hand list, all in
+`schema/no-depiction.json`; a doubt is decided for the flag. The flags of all records now have a list,
+`schema/flags.json`, and the check `schema` refuses a flag that is not in it. Why: islam.museum's rule covers
+historical art, so a portrait that Wikidata offers for such a person (a miniature, a calligraphic roundel beside
+a figure, the mosque that bears the name) must never become "the picture of" the person; and a list that a
+person can read and correct is better than a rule hidden in code.
+

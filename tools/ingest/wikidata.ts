@@ -4,12 +4,13 @@
 // keeps (the same Wikidata id, or the same name and year of death) is not made twice.
 //
 //   node tools/ingest/wikidata.ts
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { chapterForDynasty, chapterForYear, chaptersInText, dateFromWikidata, endCannotBe } from './lib/chronology.ts';
 import { writeShards } from './lib/jsonl.ts';
-import { ROOT } from './lib/paths.ts';
+import { labelProblems, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
+import { ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
 import type { DateV, Fact, Name, Rec, Rel } from './lib/types.ts';
@@ -39,6 +40,16 @@ const registry = Registry.load((rec) => {
 });
 const stats: Record<string, number> = {};
 const bump = (k: string) => { stats[k] = (stats[k] ?? 0) + 1; };
+
+// The people who are never shown (schema/no-depiction.json). Each statement of that list carries the label of
+// its value; a label that the harvest gives otherwise stops the run, because a wrong identifier looks like a
+// right one.
+const MARKS = loadMarks();
+{
+  const wrong = labelProblems(MARKS, (q) => labels.get(q)?.en);
+  if (wrong.length) throw new Error(`schema/no-depiction.json: ${wrong.join('; ')}`);
+}
+const neverShownWhy: { id: string; label: string; wikidata: string; why: string[] }[] = [];
 
 // Referenced entities whose label names a listed organisation. An entity that points to one is left out.
 const blockedRefs = new Set<string>();
@@ -253,12 +264,17 @@ function build(k: Kept, id: string): Rec {
   if (hiero.length) x.hiero_markup = hiero;
 
   const desc = e.den && !findBlocked(e.den).length ? e.den.charAt(0).toUpperCase() + e.den.slice(1) : undefined;
+  // A prophet, a Companion or a figure of the stories of the prophets is never shown: the statements of the
+  // entity, or the hand list.
+  const never = k.cls === 'person' ? [...wdMarks(e, MARKS), ...listedMark(id, e.q, MARKS)] : [];
+  if (never.length) neverShownWhy.push({ id, label: e.en!, wikidata: e.q, why: never });
   return {
     id, kind: k.kind, label: e.en!, names, desc, start, end,
     ...(Array.isArray(geo) && geo.length === 2 ? { geo, geop: 'approx' as const } : {}),
     rel, facts, ext, ...(Object.keys(x).length ? { x } : {}),
     src: [{ id: 'source/wikidata', loc: e.q, url: `https://www.wikidata.org/wiki/${e.q}`, at: HARVESTED }],
     prov: { by: 'ingest/wikidata', v: 1 }, imp: k.imp,
+    ...(never.length ? { flags: [NO_DEPICTION] } : {}),
   };
 }
 
@@ -280,5 +296,10 @@ for (const recs of byClass.values()) {
 }
 const written: Record<string, number> = {};
 for (const [cls, recs] of [...byClass].sort()) written[cls] = writeShards(cls, 'wikidata', recs);
+// The flagged people and the statements that gave the flag, for a person to review.
+const neverShown = neverShownWhy.filter((x) => alive.has(x.id)).sort((a, b) => (a.id < b.id ? -1 : 1));
+mkdirSync(join(WORK, 'no-depiction'), { recursive: true });
+writeFileSync(join(WORK, 'no-depiction', 'wikidata.json'), JSON.stringify({ flagged: neverShown }, null, 1) + '\n');
+stats['flag no-depiction (people who are never shown)'] = neverShown.length;
 console.log('written', written);
 console.log(Object.entries(stats).sort((a, b) => b[1] - a[1]).map(([k, v]) => `  ${v}  ${k}`).join('\n'));

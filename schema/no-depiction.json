@@ -1,0 +1,29 @@
+{
+  "about": "Who gets the flag `no-depiction`: a person of whom the museum never shows a picture. The rule is islam.museum's: no figurative depiction of a prophet or of a Companion of the Prophet Muhammad, historical art included; the household of the Prophet and the figures of the stories of the prophets are treated the same way, and a doubt is decided for the flag. Three roads give the flag. `im`: the marks that islam.museum itself puts on its person records. `wikidata`: statements of the stored Wikidata entities; each value carries the English label that the harvest gives it, and tools/ingest/lib/no-depiction.ts refuses to run when a label is another one. `records`: person records named by hand, each with the id, the Wikidata id and the label that were read back from the records, and the reason. tools/ingest/islam-museum.ts and tools/ingest/wikidata.ts set the flag; the check `licences` reports a flagged person with a picture and a listed record that is missing or is not flagged.",
+  "im": {
+    "roles": ["prophet", "companion", "prophet-household", "prophetic-family"],
+    "story_roles": ["prophet-figure", "companion", "family-of-the-prophet"],
+    "tags": ["bayt-ahl"],
+    "member_of": ["group/sahaba", "group/muhajirun", "group/ansar", "group/ahl-al-bayt", "group/mothers-of-the-believers"],
+    "relations_to_the_prophet": {"target": "person/muhammad", "types": ["spouse_of", "child_of", "sibling_of", "converted_under"]},
+    "themes_without_a_role": ["prophets"]
+  },
+  "wikidata": [
+    {"p": "P106", "v": "Q42857", "label": "prophet"},
+    {"p": "P106", "v": "Q168827", "label": "prophet of Islam"},
+    {"p": "P106", "v": "Q188711", "label": "companions of the Prophet"},
+    {"p": "P361", "v": "Q188711", "label": "companions of the Prophet"},
+    {"p": "P31", "v": "Q20643955", "label": "human biblical figure"},
+    {"p": "P31", "v": "Q12405827", "label": "biblical character"}
+  ],
+  "records": [
+    {"id": "person/asiya-bint-muzahim", "wikidata": "Q3240241", "label": "Asiya bint Muzahim", "why": "The same person as islam.museum's person/asiya, a figure of the story of Musa (theme: prophets)."},
+    {"id": "person/hagar", "wikidata": "Q1711668", "label": "Hagar", "why": "Wikidata: 'Islamic figure, cognate to the Biblical Hagar'; of the household of the prophet Ibrahim and mother of the prophet Ismail. The entity carries no statement that names this."},
+    {"id": "person/kab-ibn-adi-al-abbadi", "wikidata": "Q133457560", "label": "Ka'b ibn Adi al-Abbadi", "why": "Wikidata describes him as 'Champion of Muhammad from Iraq'; the entity carries no statement of companionship. In doubt, flagged."},
+    {"id": "person/al-akdar-ibn-hammam", "wikidata": "Q42332171", "label": "Al-Akdar ibn Hammam", "why": "A chief of Lakhm at the conquest of Egypt (died 685) whom biographical dictionaries count among the Companions; entered by hand, not from a statement. In doubt, flagged."},
+    {"id": "person/abu-umama-ibn-sahl-ibn-hunayf", "wikidata": "Q12179671", "label": "Abu Umama ibn Sahl ibn Hunayf", "why": "Wikidata gives his birth as 630, in the lifetime of the Prophet; biographical dictionaries count a child born then among the Companions. The entity carries no statement of companionship. Entered by hand. In doubt, flagged."},
+    {"id": "person/kharija-ibn-hudhafa-al-adawi", "wikidata": "Q12209838", "label": "Kharija ibn Hudhafa al-Adawi", "why": "A commander of the conquest of Egypt (died 661) whom biographical dictionaries count among the Companions; islam.museum's record does not mark him. Entered by hand. In doubt, flagged."},
+    {"id": "person/uqba-ibn-nafi", "wikidata": "Q423772", "label": "Uqba ibn Nafi' al-Fihri", "why": "Born in the lifetime of the Prophet (about 622) and counted among the Companions by some biographical dictionaries; islam.museum's record does not mark him. Entered by hand. In doubt, flagged."},
+    {"id": "person/sharik-ibn-sumayy", "label": "Sharik ibn Sumayy", "why": "A commander of the conquest of Egypt (died about 660) whom biographical dictionaries count among the Companions; islam.museum's record does not mark him. Entered by hand. In doubt, flagged."}
+  ]
+}
