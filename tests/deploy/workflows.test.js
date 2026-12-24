@@ -199,6 +199,7 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
     'Check out the commit',
     'Set up Node',
     'Install the development dependencies',
+    'Fetch the published version',
     'Run the checks of the records and the sources',
     'Run the tests',
     'Build the site',
@@ -213,6 +214,8 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
     'Write the deploy record to the run summary',
   ]);
   assert.doesNotMatch(text, /indexnow\.mjs|INDEXNOW_KEY|wrangler\.production\.toml|--environment production|https:\/\/egypt\.islam\.museum/);
+  // Any branch may be deployed to UAT, and only main holds the published version: the check "addresses" needs it.
+  assert.equal(steps.find((s) => s.name === 'Fetch the published version').run.trim(), 'git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main');
   // The only secrets that UAT sets are the four of its own graph Worker.
   assert.deepEqual([...text.matchAll(/wrangler secret (.*)$/gm)].map((m) => m[1]), [`bulk --config ${ENVIRONMENTS.uat.graphConfig}`]);
   assert.deepEqual([...text.matchAll(/npx wrangler deploy (.*)$/gm)].map((m) => m[1]), [`--config ${ENVIRONMENTS.uat.graphConfig}`, `--config ${ENVIRONMENTS.uat.config}`]);

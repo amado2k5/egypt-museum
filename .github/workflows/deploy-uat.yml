@@ -80,6 +80,11 @@ jobs:
       - name: Install the development dependencies
         run: npm ci --no-audit --no-fund
 
+      # The check `addresses` compares the records with the published version. A checkout of another branch
+      # does not hold it, and the check then fails. (A checkout of main holds it: deploy.yml needs no fetch.)
+      - name: Fetch the published version
+        run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+
       - name: Run the checks of the records and the sources
         run: npm run check:data
 
