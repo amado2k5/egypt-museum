@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/bnf-cairo-congress-1932","loc":"","hash":"1e06b89f47570b45","status":"unverifiable-by-index"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.159","hash":"d613d8cef265cd2e","status":"verified","terms":["Record"],"missing":["20"],"hint":["colloquial Arabic","record industry"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.910","hash":"4e1babf1bfedccc7","status":"verified","terms":["Kulthum","Arabic"],"hint":["monthly concerts","Arabic-speaking world"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.11 p.603","hash":"a86294b51b596cdc","status":"verified","missing":["Older"],"hint":["mizmar"],"offset":0},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.79","hash":"060489cc136700fe","status":"verified","missing":["1830"],"hint":["excessively fond","unworthy"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n78"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.82","hash":"72a39ab39f713c3a","status":"verified","hint":["lattice","court"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n81"},
+{"s":"source/middle-east-eye-mahraganat-2020","loc":"","hash":"f5ca587a307d8dff","status":"unverifiable-by-index"},
+{"s":"source/the-national-suez-canal-arts-2026","loc":"","hash":"a86294b51b596cdc","status":"unverifiable-by-index"}
+]}

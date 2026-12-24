@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/calenda-mixed-courts-2025","loc":"","hash":"0e08db71e075e5cd","status":"unverifiable-by-index"},
+{"s":"source/calenda-mixed-courts-2025","loc":"","hash":"38f604eee6b97714","status":"unverifiable-by-index"},
+{"s":"source/calenda-mixed-courts-2025","loc":"","hash":"8ab01e002c651858","status":"unverifiable-by-index"},
+{"s":"source/calenda-mixed-courts-2025","loc":"","hash":"f3bb8f9265f9105b","status":"unverifiable-by-index"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.337","hash":"9a92e7504aa1d9de","status":"verified","hint":["Nubar Pasha","despotism"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n336"},
+{"s":"source/egypt-a-country-study-1991","loc":"v.1 p.77","hash":"b545ffb154b1935f","status":"verified","terms":["Europeans"],"hint":["capitulations","beyond the reach"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.1228","hash":"8ab01e002c651858","status":"verified","terms":["1949","Mixed","Courts"],"missing":["14"],"hint":["Montreux","1949"],"offset":0},
+{"s":"source/encyclopedia-com-mixed-courts","loc":"","hash":"589c6150098e3a77","status":"unverifiable-by-index"},
+{"s":"source/encyclopedia-com-mixed-courts","loc":"","hash":"6e88343970c6a5a1","status":"unverifiable-by-index"},
+{"s":"source/encyclopedia-com-mixed-courts","loc":"","hash":"9958c8959cc96a1e","status":"unverifiable-by-index"},
+{"s":"source/milner-england-in-egypt-1892","loc":"p.89","hash":"9a92e7504aa1d9de","status":"verified","hint":["consular courts"],"offset":0,"leaf":"https://archive.org/details/englandinegypt03milngoog/page/n88"}
+]}
