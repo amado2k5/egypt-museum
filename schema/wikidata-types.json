@@ -403,6 +403,7 @@
     ["Q39367", "dog breed", "A breed of animal, not a subject of history"]
   ],
   "named": [
+    ["Q1739282", "Kerma kingdom", "state", "kingdom", "The source types the kingdom as an archaeological culture; the site Kerma has a record of its own"],
     ["Q3362985", "The so-called “Turin Satirical-Erotic Papyrus”", "object", "papyrus", "A papyrus; its type in the table is a find of any kind"],
     ["Q1889662", "The so-called “Goldmine Papyrus” with a map of the Wadi Hammamat on the recto and several texts (letters, administrative, and literary) on the verso", "object", "papyrus", "A papyrus; its type in the table is a find of any kind"],
     ["Q3362981", "Judicial Papyrus of Turin", "object", "papyrus", "A papyrus; its type in the table is a find of any kind"],

@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { linkBooks } from './book-authors.ts';
 import { guardEarlyYears } from './early-years.ts';
 import { englishTitle } from './english-titles.ts';
 import { formerIdsOfFixes, withFormer } from './fixes.ts';
@@ -164,6 +165,7 @@ export function recordLine(rec: Rec): string {
   guardNames(c);
   guardLiving(c);
   rankByHand(c);
+  linkBooks(c);
   englishTitle(c);
   houseStyle(c);
   // "Tiraz, also written: Tiraz" says nothing. An ancient name that is spelled like the label stays: it says who used it.
