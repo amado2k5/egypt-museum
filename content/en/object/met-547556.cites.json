@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.133","hash":"96b6125ba989d9ab","status":"verified","terms":["Persians"],"missing":["Nectanebo"],"hint":["fled into Ethiopia"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n132"},
+{"s":"source/met-open-access","loc":"547556","hash":"299b0bc7267db63b","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"547556","hash":"6519c853663fb736","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"547556","hash":"931c0c8937b62355","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"547556","hash":"96b6125ba989d9ab","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"547556","hash":"c5eb6877fa0ea2e7","status":"unverifiable-by-index"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.190","hash":"58f2c872d59d5e4c","status":"verified","terms":["Golden","Horus"],"hint":["Golden Horus"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n189"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.190","hash":"7b687f3e925b919e","status":"verified","terms":["Gold"],"hint":["liquid of Ra"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n189"}
+]}
