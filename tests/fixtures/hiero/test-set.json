@@ -1,0 +1,523 @@
+{
+ "about": "The test set of the hieroglyph engine (docs/engineering/05-hieroglyphs.md, section 6). tools/check/hiero-set.ts reads it.",
+ "sources": {
+  "wikipedia": "A <hiero> tag in the pharaoh infobox of an English Wikipedia article (CC BY-SA 4.0). The entry must be a line of wikipedia-royal-names.jsonl, which holds the revision. \"ring\" says that the engine puts the frame around the name, as the infobox templates do for the *_hiero parameters (Template:Infobox pharaoh/Prenomen, revision 1391895699; Template:Infobox pharaoh/Serekh, revision 1326358942).",
+  "unicode": "A character sequence of the Unicode Standard 17.0, chapter 11, section 11.4 (https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-11/), by figure.",
+  "specification": "The wordmark as docs/engineering/05-hieroglyphs.md gives it, by Gardiner code.",
+  "frame-test": "The signs of a Wikipedia entry inside another frame, or with a mark. These test the engine only. They are not spellings of a name and must not be shown as such."
+ },
+ "strings": [
+  {
+   "id": "khufu",
+   "what": "Khufu, the name in a cartouche",
+   "source": "wikipedia",
+   "article": "Khufu",
+   "parameter": "prenomen",
+   "mdc": "<-Aa1-G43-I9-G43->"
+  },
+  {
+   "id": "khufu-khnum",
+   "what": "Khufu, the long form of the name",
+   "source": "wikipedia",
+   "article": "Khufu",
+   "parameter": "prenomen",
+   "mdc": "<-W9-E10-Aa1-G43-I9->"
+  },
+  {
+   "id": "menkaure",
+   "what": "Menkaure, the name in a cartouche",
+   "source": "wikipedia",
+   "article": "Menkaure",
+   "parameter": "prenomen",
+   "mdc": "<-N5:Y5-D28*D28:D28->"
+  },
+  {
+   "id": "menkaure-lost",
+   "what": "Menkaure in a king list with two lost signs",
+   "source": "wikipedia",
+   "article": "Menkaure",
+   "parameter": "prenomen",
+   "mdc": "<-N5-HASH-HASH-D28:D28->",
+   "fallbacks": 2
+  },
+  {
+   "id": "hatshepsut-throne",
+   "what": "Hatshepsut, the throne name",
+   "source": "wikipedia",
+   "article": "Hatshepsut",
+   "parameter": "prenomen_hiero",
+   "mdc": "ra-mAat-kA",
+   "ring": "cartouche"
+  },
+  {
+   "id": "hatshepsut-birth",
+   "what": "Hatshepsut, the birth name",
+   "source": "wikipedia",
+   "article": "Hatshepsut",
+   "parameter": "nomen_hiero",
+   "mdc": "i-mn:n-W9*t:F4-:t-A51",
+   "ring": "cartouche"
+  },
+  {
+   "id": "thutmose-3-throne",
+   "what": "Thutmose III, the throne name",
+   "source": "wikipedia",
+   "article": "Thutmose III",
+   "parameter": "prenomen_hiero",
+   "mdc": "ra-mn-xpr",
+   "ring": "cartouche"
+  },
+  {
+   "id": "thutmose-3-birth",
+   "what": "Thutmose III, the birth name",
+   "source": "wikipedia",
+   "article": "Thutmose III",
+   "parameter": "nomen_hiero",
+   "mdc": "G26-ms-nfr-xpr",
+   "ring": "cartouche"
+  },
+  {
+   "id": "amenhotep-3-throne",
+   "what": "Amenhotep III, the throne name",
+   "source": "wikipedia",
+   "article": "Amenhotep III",
+   "parameter": "prenomen_hiero",
+   "mdc": "ra-mAat-nb",
+   "ring": "cartouche"
+  },
+  {
+   "id": "amenhotep-3-birth",
+   "what": "Amenhotep III, the birth name",
+   "source": "wikipedia",
+   "article": "Amenhotep III",
+   "parameter": "nomen_hiero",
+   "mdc": "i-mn:n-R4-HqA-R19",
+   "ring": "cartouche"
+  },
+  {
+   "id": "akhenaten-throne",
+   "what": "Akhenaten, the throne name",
+   "source": "wikipedia",
+   "article": "Akhenaten",
+   "parameter": "prenomen_hiero",
+   "mdc": "ra-nfr-xpr-Z3-ra-wa:n",
+   "ring": "cartouche"
+  },
+  {
+   "id": "akhenaten-birth",
+   "what": "Akhenaten, the birth name",
+   "source": "wikipedia",
+   "article": "Akhenaten",
+   "parameter": "nomen",
+   "mdc": "i-t:n:ra-G25-x:n",
+   "ring": "cartouche"
+  },
+  {
+   "id": "tutankhamun-throne",
+   "what": "Tutankhamun, the throne name",
+   "source": "wikipedia",
+   "article": "Tutankhamun",
+   "parameter": "prenomen_hiero",
+   "mdc": "ra-xpr-Z2:nb",
+   "ring": "cartouche"
+  },
+  {
+   "id": "tutankhamun-birth",
+   "what": "Tutankhamun, the birth name",
+   "source": "wikipedia",
+   "article": "Tutankhamun",
+   "parameter": "nomen_hiero",
+   "mdc": "i-mn:n-t-w-t-anx-S38-O28-M26",
+   "ring": "cartouche"
+  },
+  {
+   "id": "ramesses-2-throne",
+   "what": "Ramesses II, the throne name",
+   "source": "wikipedia",
+   "article": "Ramesses II",
+   "parameter": "prenomen_hiero",
+   "mdc": "ra-wsr-mAat-ra*stp:n",
+   "ring": "cartouche"
+  },
+  {
+   "id": "ramesses-2-birth",
+   "what": "Ramesses II, the birth name",
+   "source": "wikipedia",
+   "article": "Ramesses II",
+   "parameter": "nomen_hiero",
+   "mdc": "i-mn:n:N36-ra:Z1-ms-s-sw",
+   "ring": "cartouche"
+  },
+  {
+   "id": "cleopatra",
+   "what": "Cleopatra, the name",
+   "source": "wikipedia",
+   "article": "Cleopatra",
+   "parameter": "nomen",
+   "mdc": "q:rw-i-wA-p-A-d:r-t-A-H8",
+   "ring": "cartouche"
+  },
+  {
+   "id": "cleopatra-long",
+   "what": "Cleopatra, the name with epithets",
+   "source": "wikipedia",
+   "article": "Cleopatra",
+   "parameter": "nomen",
+   "mdc": "q:rw-W:p-d:r:t*H8-nTr-t:H8-R7:t-z:N36",
+   "ring": "cartouche"
+  },
+  {
+   "id": "ptolemy",
+   "what": "Ptolemy I, the name",
+   "source": "wikipedia",
+   "article": "Ptolemy I Soter",
+   "parameter": "nomen",
+   "mdc": "p:t-wA-l:M-i-i-s",
+   "ring": "cartouche"
+  },
+  {
+   "id": "ptolemy-5",
+   "what": "Ptolemy V, the name with epithets",
+   "source": "wikipedia",
+   "article": "Ptolemy V Epiphanes",
+   "parameter": "nomen",
+   "mdc": "p:t-wA-l:M-i-i-s-anx-D:t:N17-mr-p:t-H",
+   "ring": "cartouche"
+  },
+  {
+   "id": "sneferu",
+   "what": "Sneferu, the name in a cartouche",
+   "source": "wikipedia",
+   "article": "Sneferu",
+   "parameter": "prenomen",
+   "mdc": "<-S29-F35-I9:D21-G43->"
+  },
+  {
+   "id": "khafre",
+   "what": "Khafre, the name in a cartouche",
+   "source": "wikipedia",
+   "article": "Khafre",
+   "parameter": "prenomen",
+   "mdc": "<-N5:N28-D36:f->"
+  },
+  {
+   "id": "unas-titled",
+   "what": "Unas, a title and a cartouche",
+   "source": "wikipedia",
+   "article": "Unas",
+   "parameter": "prenomen",
+   "mdc": "M23:t-L2:t-<-G39-N5-E34:N35-M17-S29->"
+  },
+  {
+   "id": "mentuhotep-2",
+   "what": "Mentuhotep II, signs before a cartouche",
+   "source": "wikipedia",
+   "article": "Mentuhotep II",
+   "parameter": "nomen",
+   "mdc": "G39-N5-<-mn:n-T-w-Htp:t*p->"
+  },
+  {
+   "id": "ramesses-3",
+   "what": "Ramesses III, a title and a cartouche",
+   "source": "wikipedia",
+   "article": "Ramesses III",
+   "parameter": "prenomen",
+   "mdc": "M23:t-L2:t-<-ra-wsr-mAat-N36-i-mn:n->"
+  },
+  {
+   "id": "djoser",
+   "what": "Djoser, a cartouche and a sign after it",
+   "source": "wikipedia",
+   "article": "Djoser",
+   "parameter": "prenomen",
+   "mdc": "<-D45:r-M17-X1-G7->-G7"
+  },
+  {
+   "id": "khufu-horus",
+   "what": "Khufu, the Horus name in a serekh",
+   "source": "wikipedia",
+   "article": "Khufu",
+   "parameter": "horus",
+   "mdc": "Aa24-G43",
+   "ring": "serekh"
+  },
+  {
+   "id": "djet-horus",
+   "what": "Djet, the Horus name in a serekh",
+   "source": "wikipedia",
+   "article": "Djet",
+   "parameter": "horus",
+   "mdc": "I10",
+   "ring": "serekh"
+  },
+  {
+   "id": "thutmose-3-horus",
+   "what": "Thutmose III, the Horus name in a serekh",
+   "source": "wikipedia",
+   "article": "Thutmose III",
+   "parameter": "horus_hiero",
+   "mdc": "E1:D40-N28-m-S40-t:O49",
+   "ring": "serekh"
+  },
+  {
+   "id": "thutmose-3-nebty",
+   "what": "Thutmose III, the Two Ladies name",
+   "source": "wikipedia",
+   "article": "Thutmose III",
+   "parameter": "nebty_hiero",
+   "mdc": "-V29-sw-t-i-i-ra:Z1-mi-m-Q3*X1:N1-"
+  },
+  {
+   "id": "thutmose-3-golden",
+   "what": "Thutmose III, the Golden Horus name",
+   "source": "wikipedia",
+   "article": "Thutmose III",
+   "parameter": "golden_hiero",
+   "mdc": "-sxm-F9:F9-D45:N28-Z3-"
+  },
+  {
+   "id": "amenhotep-3-golden",
+   "what": "Amenhotep III, the Golden Horus name: a group of three rows",
+   "source": "wikipedia",
+   "article": "Amenhotep III",
+   "parameter": "golden_hiero",
+   "mdc": "O29:a:F23-V28-A24-S22:t*G4-T14-Z3"
+  },
+  {
+   "id": "tutankhamun-golden",
+   "what": "Tutankhamun, the Golden Horus name",
+   "source": "wikipedia",
+   "article": "Tutankhamun",
+   "parameter": "golden_hiero",
+   "mdc": "U39-xa:Y1:Z2-S29-Htp:t*p-nTrw"
+  },
+  {
+   "id": "akhenaten-aten",
+   "what": "Akhenaten, the Horus name: a group of four rows",
+   "source": "wikipedia",
+   "article": "Akhenaten",
+   "parameter": "horus",
+   "mdc": "i-t:n:ra:N36"
+  },
+  {
+   "id": "khufu-golden",
+   "what": "Khufu, the Golden Horus name: two signs side by side over one",
+   "source": "wikipedia",
+   "article": "Khufu",
+   "parameter": "golden",
+   "mdc": "G5*G5:S12"
+  },
+  {
+   "id": "ptolemy-5-nebty",
+   "what": "Ptolemy V, the Two Ladies name: long, with a mirrored sign",
+   "source": "wikipedia",
+   "article": "Ptolemy V Epiphanes",
+   "parameter": "nebty_hiero",
+   "mdc": "wr:r-F9*F9:Z9:D40-s-U32-wAD-M24-s-nfr-N16:N21\\*N21:O5*t:O49-mnx-ib:Z1-x:r-nTr*Z1-nTr*Z1-nTr*Z1"
+  },
+  {
+   "id": "ptolemy-1-throne",
+   "what": "Ptolemy I, the throne name: the first sign is mirrored",
+   "source": "wikipedia",
+   "article": "Ptolemy I Soter",
+   "parameter": "prenomen",
+   "mdc": "C2\\-C12-s-t:p-stp:N36",
+   "ring": "cartouche"
+  },
+  {
+   "id": "khasekhemwy-horus",
+   "what": "Khasekhemwy, two signs that face each other",
+   "source": "wikipedia",
+   "article": "Khasekhemwy",
+   "parameter": "horus",
+   "mdc": "G5\\-E20"
+  },
+  {
+   "id": "ptolemy-1-nebty",
+   "what": "Ptolemy I, the Two Ladies name: Wikipedia turns two signs, the engine drops the turn",
+   "source": "wikipedia",
+   "article": "Ptolemy I Soter",
+   "parameter": "nebty_hiero",
+   "mdc": "V15:D40-U31\\R90-sxm-U31\\R90-q-HqA-d:l:D40"
+  },
+  {
+   "id": "ligature",
+   "what": "A name with a ligature sign \"&\"",
+   "source": "wikipedia",
+   "article": "Ptolemy IX Soter",
+   "parameter": "nomen_hiero",
+   "mdc": "p:t-wA-l:M-i-i-s-anx-D&t:N17:-p:t-H-N36",
+   "ring": "cartouche"
+  },
+  {
+   "id": "rtl-ramesses-2",
+   "what": "Ramesses II, the birth name, written from right to left",
+   "source": "wikipedia",
+   "article": "Ramesses II",
+   "parameter": "nomen_hiero",
+   "mdc": "i-mn:n:N36-ra:Z1-ms-s-sw",
+   "ring": "cartouche",
+   "rtl": true
+  },
+  {
+   "id": "rtl-thutmose-3-nebty",
+   "what": "Thutmose III, the Two Ladies name, written from right to left",
+   "source": "wikipedia",
+   "article": "Thutmose III",
+   "parameter": "nebty_hiero",
+   "mdc": "-V29-sw-t-i-i-ra:Z1-mi-m-Q3*X1:N1-",
+   "rtl": true
+  },
+  {
+   "id": "kemet",
+   "what": "Kemet, the wordmark of the site",
+   "source": "specification",
+   "codes": "I6 G17 X1 O49"
+  },
+  {
+   "id": "vertical",
+   "what": "One sign above another",
+   "source": "unicode",
+   "figure": "11-1",
+   "codePoints": "13000 13430 13250"
+  },
+  {
+   "id": "horizontal",
+   "what": "Two signs side by side in one group",
+   "source": "unicode",
+   "figure": "11-1",
+   "codePoints": "133CC 13431 133F2"
+  },
+  {
+   "id": "insert-top-start",
+   "what": "Insertion at the top start corner",
+   "source": "unicode",
+   "figure": "11-2",
+   "codePoints": "13102 13432 133CF"
+  },
+  {
+   "id": "insert-bottom-start",
+   "what": "Insertion at the bottom start corner",
+   "source": "unicode",
+   "figure": "11-2",
+   "codePoints": "13193 13433 13000"
+  },
+  {
+   "id": "insert-top-end",
+   "what": "Insertion at the top end corner",
+   "source": "unicode",
+   "figure": "11-2",
+   "codePoints": "13087 13434 133CF"
+  },
+  {
+   "id": "insert-bottom-end",
+   "what": "Insertion at the bottom end corner",
+   "source": "unicode",
+   "figure": "11-2",
+   "codePoints": "1315C 13435 133CF"
+  },
+  {
+   "id": "overlay",
+   "what": "One sign over another",
+   "source": "unicode",
+   "figure": "11-2",
+   "codePoints": "1309D 13436 1339B"
+  },
+  {
+   "id": "insert-middle",
+   "what": "Insertion in the middle",
+   "source": "unicode",
+   "figure": "11-2",
+   "codePoints": "13219 13439 13283"
+  },
+  {
+   "id": "insert-top",
+   "what": "Insertion at the top",
+   "source": "unicode",
+   "figure": "11-2",
+   "codePoints": "13093 1343A 1340D"
+  },
+  {
+   "id": "insert-bottom",
+   "what": "Insertion at the bottom",
+   "source": "unicode",
+   "figure": "11-2",
+   "codePoints": "13098 1343B 1339B"
+  },
+  {
+   "id": "cluster-1",
+   "what": "Three rows, the last with an insertion",
+   "source": "unicode",
+   "figure": "11-5",
+   "codePoints": "13191 13430 13216 13430 13113 13433 13000"
+  },
+  {
+   "id": "cluster-2",
+   "what": "An insertion of a group of two rows",
+   "source": "unicode",
+   "figure": "11-5",
+   "codePoints": "1314A 13434 13437 1320C 13430 1320C 13438"
+  },
+  {
+   "id": "cluster-3",
+   "what": "Groups nested two levels deep",
+   "source": "unicode",
+   "figure": "11-5",
+   "codePoints": "1341D 13430 133F6 13431 13437 13077 13431 13437 1308B 13430 133CF 13438 13430 13209 13438"
+  },
+  {
+   "id": "rotated",
+   "what": "A sign turned by 90 degrees (drawn as SVG)",
+   "source": "unicode",
+   "figure": "11.4.3, Rotation",
+   "codePoints": "13399 FE00",
+   "fallbacks": 1
+  },
+  {
+   "id": "frame-hwt",
+   "what": "Frame test: the Hwt enclosure around the signs of Khufu. Not a historical spelling.",
+   "source": "frame-test",
+   "article": "Khufu",
+   "parameter": "prenomen",
+   "mdc": "<-Aa1-G43-I9-G43->",
+   "frame": "<h1- -h2>"
+  },
+  {
+   "id": "frame-walled",
+   "what": "Frame test: the walled enclosure around the signs of Khufu. Not a historical spelling.",
+   "source": "frame-test",
+   "article": "Khufu",
+   "parameter": "prenomen",
+   "mdc": "<-Aa1-G43-I9-G43->",
+   "frame": "<F- ->"
+  },
+  {
+   "id": "frame-bar-at-start",
+   "what": "Frame test: a cartouche with its bar at the start. Not a historical spelling.",
+   "source": "frame-test",
+   "article": "Khufu",
+   "parameter": "prenomen",
+   "mdc": "<-Aa1-G43-I9-G43->",
+   "frame": "<2- -1>"
+  },
+  {
+   "id": "frame-open-end",
+   "what": "Frame test: a cartouche whose end is lost. Not a historical spelling.",
+   "source": "frame-test",
+   "article": "Khufu",
+   "parameter": "prenomen",
+   "mdc": "<-Aa1-G43-I9-G43->",
+   "frame": "<- -0>"
+  },
+  {
+   "id": "damage",
+   "what": "Engine test: a damage mark (U+13455) on the first sign of Khufu (drawn as SVG). Not a record of a monument.",
+   "source": "frame-test",
+   "article": "Khufu",
+   "parameter": "prenomen",
+   "mdc": "<-Aa1-G43-I9-G43->",
+   "damageFirst": true,
+   "fallbacks": 1
+  }
+ ]
+}

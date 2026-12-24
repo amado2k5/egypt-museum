@@ -1,0 +1,374 @@
+/* Hieroglyphic text. Made by tools/fonts/subset-hiero.py; do not edit by hand.
+   The font files are subsets of NewGardiner 3.10 by Mark-Jan Nederhof, SIL Open Font License 1.1
+   (site/fonts/hiero/OFL-NewGardiner.txt). */
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-common.98d79350cf.woff2) format("woff2");font-display:block;unicode-range:U+13000-13001,U+1300E,U+13014,U+13019,U+1301B-1301E,U+13020,U+1302D,U+13032,U+1303B-1303C,U+1303E,U+1305A-1305B,U+13063,U+13065-13066,U+13069,U+1306F,U+13076-13077,U+13079,U+1307B,U+13080,U+13087,U+1308B,U+13093,U+13098,U+1309D-1309E,U+130A1,U+130A3-130A7,U+130B8,U+130BB,U+130C0,U+130D2-130D3,U+130DB,U+130DD-130DE,U+130E9,U+130ED,U+130F9,U+13102,U+13107,U+1310A-1310B,U+13111,U+13113,U+13117,U+13119,U+1311E-1311F,U+13121,U+13123-13125,U+1312B,U+1312F,U+1313F,U+13142-13143,U+13146,U+13149,U+13150,U+13152-13153,U+13156,U+1315C-1315D,U+13161-13162,U+13168,U+1316C-1316F,U+13171,U+13174,U+1317E,U+13182,U+13184,U+13187,U+1318A-1318B,U+1318D-1318E,U+13191,U+13193,U+1319B,U+131A3-131A4,U+131B1,U+131B3,U+131B7,U+131BC,U+131C5-131C6,U+131CB,U+131D1,U+131D3,U+131EF,U+131F3-131F4,U+131F6,U+131FE-13200,U+13203,U+13205,U+13207,U+13209,U+1320D-1320E,U+13216-13219,U+13250,U+13254-13255,U+13273,U+1327A-1327C,U+13283,U+13296,U+132A4,U+132A8,U+132AA,U+132B5,U+132B9,U+132BD,U+132C6,U+132D1,U+132D4,U+132DE,U+132F4,U+132F9,U+132FE,U+13302,U+13309,U+13314,U+13319,U+1331B,U+13333,U+13336-13338,U+1333B,U+13343,U+13345,U+13349-1334A,U+13351,U+13356,U+13358,U+13362,U+1336F,U+13379-1337A,U+1337F,U+13381-13382,U+1339B,U+1339D,U+1339F,U+133A1,U+133AF,U+133B8,U+133BC,U+133C7,U+133CC,U+133CE-133CF,U+133D9,U+133DB,U+133E0,U+133E3-133E5,U+133EA,U+133ED,U+133EF,U+133F2,U+133F4,U+1340D,U+13419,U+1341B,U+1341D,U+13420,U+13429,U+140FC}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13002.7fe233288b.woff2) format("woff2");font-display:block;unicode-range:U+13002-1300D,U+1300F-13013,U+13015-13018,U+1301A,U+1301F,U+13021-1302C,U+1302E-13031,U+13033-1303A,U+1303D,U+1303F-13056}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13057.84ed493033.woff2) format("woff2");font-display:block;unicode-range:U+13057-13059,U+1305C-13062,U+13064,U+13067-13068,U+1306A-1306E,U+13070-13075,U+13078,U+1307A,U+1307C-1307F,U+13081-13086,U+13088-1308A,U+1308C-13092,U+13094-13097,U+13099-1309C,U+1309F-130A0,U+130A2,U+130A8-130B7,U+130B9-130BA,U+130BC-130BF,U+130C1-130D1,U+130D4-130D5}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-130d6.b5acf88d0a.woff2) format("woff2");font-display:block;unicode-range:U+130D6-130DA,U+130DC,U+130DF-130E8,U+130EA-130EC,U+130EE-130F8,U+130FA-13101,U+13103-13106,U+13108-13109,U+1310C-13110,U+13112,U+13114-13116,U+13118,U+1311A-1311D,U+13120,U+13122,U+13126-1312A,U+1312C-1312E,U+13130-13138}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13139.d70158c1d0.woff2) format("woff2");font-display:block;unicode-range:U+13139-1313E,U+13140-13141,U+13144-13145,U+13147-13148,U+1314A-1314F,U+13151,U+13154-13155,U+13157-1315B,U+1315E-13160,U+13163-13167,U+13169-1316B,U+13170,U+13172-13173,U+13175-1317D,U+1317F-13181,U+13183,U+13185-13186,U+13188-13189,U+1318C,U+1318F-13190,U+13192,U+13194-1319A,U+1319C-131A2}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-131a5.9196569ce9.woff2) format("woff2");font-display:block;unicode-range:U+131A5-131B0,U+131B2,U+131B4-131B6,U+131B8-131BB,U+131BD-131C4,U+131C7-131CA,U+131CC-131D0,U+131D2,U+131D4-131EE,U+131F0-131F2,U+131F5,U+131F7-131FD,U+13201-13202,U+13204,U+13206,U+13208,U+1320A-1320C,U+1320F-13215,U+1321A-13228}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13229.1e4d94792c.woff2) format("woff2");font-display:block;unicode-range:U+13229-1324F,U+13251-13253,U+13256-1326C}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-1326d.8a108d14c5.woff2) format("woff2");font-display:block;unicode-range:U+1326D-13272,U+13274-13279,U+1327D-13282,U+13284-13295,U+13297-132A3,U+132A5-132A7,U+132A9,U+132AB-132B4,U+132B6-132B8,U+132BA-132BC,U+132BE-132C5,U+132C7-132D0,U+132D2-132D3,U+132D5-132DD,U+132DF-132F3,U+132F5-132F8,U+132FA-132FD,U+132FF-13301,U+13303-13308,U+1330A-13313,U+13315-13318,U+1331A,U+1331C}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-1331d.c5fb008eda.woff2) format("woff2");font-display:block;unicode-range:U+1331D-13332,U+13334-13335,U+13339-1333A,U+1333C-13342,U+13344,U+13346-13348,U+1334B-13350,U+13352-13355,U+13357,U+13359-13361,U+13363-1336E,U+13370-13378,U+1337B-1337E,U+13380,U+13383-1339A,U+1339C,U+1339E,U+133A0,U+133A2-133AE,U+133B0-133B7,U+133B9-133BB,U+133BD-133C6,U+133C8-133CB,U+133CD,U+133D0-133D8,U+133DA,U+133DC-133DF,U+133E1-133E2,U+133E6-133E9,U+133EB}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-133ec.98c4949428.woff2) format("woff2");font-display:block;unicode-range:U+133EC,U+133EE,U+133F0-133F1,U+133F3,U+133F5-1340C,U+1340E-13418,U+1341A,U+1341C,U+1341E-1341F,U+13421-13428,U+1342A-1342F}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13461.9bc8b5cf37.woff2) format("woff2");font-display:block;unicode-range:U+13461-1346D,U+1346F-13474,U+13476-13487,U+13489-13494,U+13496,U+13498-1349E,U+134A0-134A5,U+134A7-134A8,U+134AA-134AD,U+134AF-134B6,U+134B8-134BD,U+134BF-134C1,U+134C3-134CB,U+134CD-134CF}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-134d0.e14fa7717d.woff2) format("woff2");font-display:block;unicode-range:U+134D0-134F4,U+134F6-13502,U+13504-13505,U+13507-13514,U+13516-1351A,U+1351C-13520,U+13522-1352A}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-1352b.f270727f1f.woff2) format("woff2");font-display:block;unicode-range:U+1352B-1352C,U+1352E-13531,U+13533-13543,U+13546-13549,U+1354B-1355E,U+13560-13569,U+1356B-1356C,U+1356E-1357C,U+1357E-13580,U+13582-13593}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13594.4acc14e27a.woff2) format("woff2");font-display:block;unicode-range:U+13594-1359F,U+135A1-135A2,U+135A4-135BC,U+135BE-135BF,U+135C1-135CD,U+135CF-135D0,U+135D3-135D5,U+135D7-135DA,U+135DC-135E9,U+135EB,U+135ED-135F2}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-135f3.29a1466f21.woff2) format("woff2");font-display:block;unicode-range:U+135F3-1360D,U+1360F-1361B,U+1361D-13623,U+13625-1362A,U+1362C-13630,U+13632-13634,U+13636-13639,U+1363B-1363F}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13640.02c18d0410.woff2) format("woff2");font-display:block;unicode-range:U+13640-13648,U+1364A-1364E,U+13650-13657,U+13659,U+1365B-13669,U+1366C-136A2,U+136A4-136A6}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-136a7.b649618f6c.woff2) format("woff2");font-display:block;unicode-range:U+136A7,U+136A9-136AA,U+136AC-136AD,U+136AF,U+136B1-136B2,U+136B5-136B9,U+136BB,U+136BD-136D7,U+136D9-136DC,U+136DE-136EB,U+136ED-136F0,U+136F2-136F4,U+136F6-136FC,U+136FE-13706,U+13708-1370A,U+1370C-13711,U+13713-1371A}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-1371b.de201a1b9c.woff2) format("woff2");font-display:block;unicode-range:U+1371B-13729,U+1372B-1372C,U+1372F-1373D,U+1373F-13740,U+13742-13745,U+13747-1374B,U+1374D-1374F,U+13751-13754,U+13758-1375D,U+1375F-13769,U+1376C-1376E,U+13770-13774,U+13776-13780,U+13784-13786,U+13788-13789}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-1378a.7fedcc0c41.woff2) format("woff2");font-display:block;unicode-range:U+1378A-1378D,U+1378F-13791,U+13793-137BA,U+137BC-137BD,U+137BF,U+137C1-137C9,U+137CB-137CE,U+137D0-137D8,U+137DA-137DC,U+137DE-137E0,U+137E2-137E3}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-137e4.fa524f110e.woff2) format("woff2");font-display:block;unicode-range:U+137E4-137F0,U+137F2-137F3,U+137F5-137FA,U+137FC-13803,U+13805,U+13807-13813,U+13815-1381E,U+13820,U+13824-13827,U+13829-1382B,U+1382D-13831,U+13833,U+13835-13838}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13839.5e67645ff0.woff2) format("woff2");font-display:block;unicode-range:U+13839-13847,U+13849-1384B,U+1384E-13853,U+13855-13868,U+1386A-1386D,U+1386F,U+13871-13878,U+1387A-13886,U+13888-13897,U+13899,U+1389B}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-1389c.59afaeff5c.woff2) format("woff2");font-display:block;unicode-range:U+1389C-138A1,U+138A4-138B0,U+138B2,U+138B4,U+138B6-138BB,U+138BE-138DA,U+138DC-138FC}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-138fd.d1c5d94a28.woff2) format("woff2");font-display:block;unicode-range:U+138FD-13900,U+13902-13905,U+13907-13923,U+13925-1393A,U+1393D-13946,U+13948-1394B,U+1394D,U+1394F-13952,U+13954-1395B,U+1395D-13960,U+13962-13965}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13966.0eece70885.woff2) format("woff2");font-display:block;unicode-range:U+13966-13967,U+13969-1396B,U+1396D-13980,U+13982,U+13984-13992,U+13994-139A7,U+139A9-139BA,U+139BC,U+139BE-139D1,U+139D3,U+139D5-139D7,U+139D9-139E2,U+139E6-13A24,U+13A26-13A2B,U+13A2D,U+13A2F,U+13A32-13A34}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13a35.5a9610d16c.woff2) format("woff2");font-display:block;unicode-range:U+13A35-13A39,U+13A3B-13A45,U+13A47,U+13A49,U+13A4C,U+13A4E-13A50,U+13A54-13A60,U+13A62-13A6E,U+13A70-13A78,U+13A7A-13A8F,U+13A91-13A92}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13a93.c7cab468f1.woff2) format("woff2");font-display:block;unicode-range:U+13A93-13A95,U+13A97-13AA8,U+13AAA-13AAB,U+13AAE-13AB1,U+13AB3-13ABB,U+13ABD-13ABF,U+13AC1-13AC5,U+13AC7-13AC8,U+13ACA-13ADB,U+13ADD-13AEF}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13af0.51110870fd.woff2) format("woff2");font-display:block;unicode-range:U+13AF0-13AF1,U+13AF4-13AF5,U+13AF7-13AFB,U+13AFE-13B03,U+13B05,U+13B07-13B08,U+13B0A,U+13B0C-13B0F,U+13B11-13B1E,U+13B20-13B23,U+13B25-13B28,U+13B2B-13B39,U+13B3B-13B3C,U+13B3E-13B4A,U+13B4C-13B4E}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13b4f.05745d2102.woff2) format("woff2");font-display:block;unicode-range:U+13B4F-13B51,U+13B53-13B54,U+13B56-13B5D,U+13B5F-13B79,U+13B7B-13B7D,U+13B7F,U+13B81-13B83,U+13B85-13B8C,U+13B8E-13B95,U+13B97-13B98,U+13B9A-13B9D,U+13B9F-13BA6,U+13BA9-13BAB,U+13BAE,U+13BB2-13BB9,U+13BBC-13BC0,U+13BC2-13BD8,U+13BDA-13BE5,U+13BE7-13BEA,U+13BEC,U+13BEE-13BFF}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13c00.1d52740ab7.woff2) format("woff2");font-display:block;unicode-range:U+13C00-13C05,U+13C07-13C0B,U+13C0D-13C11,U+13C13-13C1D,U+13C1F-13C23,U+13C25,U+13C27-13C2B,U+13C2D-13C31,U+13C33-13C34,U+13C36-13C38,U+13C3A,U+13C3C,U+13C3F-13C40,U+13C43,U+13C45-13C52,U+13C54-13C60,U+13C62-13C6A,U+13C6C-13C73}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13c74.4e17f4aa8c.woff2) format("woff2");font-display:block;unicode-range:U+13C74-13C7D,U+13C7F-13C88,U+13C8A-13C99,U+13C9B-13CA7,U+13CAA-13CAD,U+13CAF-13CB0,U+13CB2-13CB8,U+13CBA,U+13CBC,U+13CBE-13CCA,U+13CCC,U+13CCF-13CD1,U+13CD3-13CD6,U+13CD9-13CDA,U+13CDC-13CDE,U+13CE0-13CE1}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13ce2.e4767cd471.woff2) format("woff2");font-display:block;unicode-range:U+13CE2-13CE3,U+13CE5-13CE7,U+13CE9-13CFC,U+13CFE,U+13D00,U+13D02-13D0B,U+13D0E-13D1F,U+13D23-13D26,U+13D28-13D4E,U+13D51-13D5B}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13d5c.0d95051d99.woff2) format("woff2");font-display:block;unicode-range:U+13D5C-13D5F,U+13D61-13D65,U+13D67-13D7F,U+13D82-13D84,U+13D87-13D9B,U+13D9D,U+13DA0-13DA5,U+13DA7-13DAB,U+13DAD-13DAF,U+13DB1-13DB4,U+13DB6-13DB9,U+13DBB-13DC1,U+13DC3-13DC4,U+13DCA-13DDA,U+13DDC-13DDD,U+13DDF,U+13DE1-13DE2}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13de3.950017b6f3.woff2) format("woff2");font-display:block;unicode-range:U+13DE3-13DE7,U+13DE9-13DF2,U+13DF4-13DFB,U+13DFD-13E03,U+13E05-13E0B,U+13E0D,U+13E0F-13E11,U+13E13-13E17,U+13E19-13E23,U+13E26-13E27,U+13E2A,U+13E2D-13E36,U+13E38-13E3A,U+13E3C,U+13E3F-13E41,U+13E43-13E45,U+13E47-13E48,U+13E4A-13E4C,U+13E4E-13E4F,U+13E51-13E55,U+13E58-13E67,U+13E6A-13E70,U+13E73-13E7E,U+13E80-13E8C,U+13E8E-13E9B,U+13E9D-13EA3,U+13EA5}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13ea6.2be3a69384.woff2) format("woff2");font-display:block;unicode-range:U+13EA6,U+13EA8-13EAC,U+13EAF-13EB5,U+13EB7-13EBC,U+13EBE,U+13EC0,U+13EC2-13ED1,U+13ED3-13EDB,U+13EDD-13EF3,U+13EF5-13EF6,U+13EF8-13F06,U+13F08,U+13F0A,U+13F0C-13F21,U+13F23-13F26,U+13F28-13F2A,U+13F2C-13F34,U+13F36-13F3C,U+13F3E-13F48,U+13F4A,U+13F4C-13F4D,U+13F4F-13F54,U+13F56-13F57,U+13F59-13F67,U+13F69-13F6C}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-13f6d.bfb3367fe1.woff2) format("woff2");font-display:block;unicode-range:U+13F6D-13F76,U+13F78-13F7C,U+13F7F-13F96,U+13F98-13F9A,U+13F9C-13F9F,U+13FA1-13FA3,U+13FA5-13FA9,U+13FAB-13FAE,U+13FB1,U+13FB3-13FC1,U+13FC3-13FC6,U+13FC9-13FCB,U+13FCD-13FD0,U+13FD2-13FE2,U+13FE4-13FE5,U+13FE7,U+13FEA-13FEC,U+13FEE-13FF7,U+13FFA-13FFB,U+13FFD-14000,U+14002-14003,U+14005-14012,U+14014,U+14017-14029,U+1402B,U+1402D,U+1402F-1403A,U+1403F-14046,U+14048-14049,U+1404B-1404C}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-1404d.39a481d656.woff2) format("woff2");font-display:block;unicode-range:U+1404D-14052,U+14054,U+14056-1405A,U+1405C-1405F,U+14061-14063,U+14065-14071,U+14073-1407A,U+1407C-1407E,U+14080-14082,U+14084-14086,U+14088-1408D,U+14090,U+14093-14095,U+14097,U+14099-1409C,U+1409E-140A1,U+140A3-140A6,U+140A8-140AD,U+140AF-140BD,U+140BF,U+140C1-140C8,U+140CA-140D0,U+140D6,U+140D8,U+140DA-140DE,U+140E1-140E7,U+140EA,U+140EC-140F1,U+140F3-140F4,U+140F6,U+140F9,U+140FD-14102,U+14104-14107,U+14109-1410E,U+14110-14119}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-1411b.e0e15776e2.woff2) format("woff2");font-display:block;unicode-range:U+1411B-14122,U+14124,U+14126,U+14128-1412D,U+1412F,U+14131-14132,U+14136-14138,U+1413A-1413C,U+1413E-14142,U+14144-14145,U+14147-14148,U+1414C-14162,U+14164-14166,U+14168-14169,U+1416B-14170,U+14173-14187,U+14189-1418E,U+14190-14192,U+14194-14197,U+14199-1419A,U+1419C-1419F,U+141A1-141A2,U+141A4-141AD,U+141AF-141BA,U+141BD-141C3,U+141C5-141C9,U+141CB-141D0,U+141D2,U+141D4-141D8,U+141DA-141EC}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-141ed.884d23b91e.woff2) format("woff2");font-display:block;unicode-range:U+141ED-141EE,U+141F0-141F7,U+141FB-14211,U+14213-14219,U+1421B-1421D,U+1421F-1422B,U+1422D-14238,U+1423A-14243,U+14245-1424D,U+14250-14251,U+14253,U+14256,U+14259-14263,U+14265,U+14268-14278,U+1427A-14280,U+14282-14283,U+14285,U+14287,U+14289-1428D,U+1428F-14294,U+14296-1429A,U+1429C-1429D,U+1429F,U+142A1-142A4,U+142A6-142AC,U+142AE-142B5,U+142B7-142BF,U+142C1-142C2,U+142C4-142CB,U+142CD-142CE,U+142D0-142D1,U+142D3-142E0,U+142E2-142E5,U+142E8-142EC,U+142EE-142F4}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-142f6.06875d133c.woff2) format("woff2");font-display:block;unicode-range:U+142F6-14300,U+14303-14304,U+14306-14308,U+1430B,U+1430D,U+1430F-14310,U+14312-14315,U+14317-1431D,U+1431F-14325,U+14327,U+14329-1432F,U+14331-14334,U+14336-14339,U+1433B-14346,U+14348-14350,U+14352-14364,U+14366-14367,U+14369-1437D,U+1437F-14381,U+14384-14389,U+1438B-1438C,U+1438F-14393,U+14395-14397,U+14399-143A5,U+143A7-143A9,U+143AB,U+143AE-143B0,U+143B3-143B5,U+143B7-143BE,U+143C0-143C2,U+143C4-143C9,U+143CB-143CC,U+143CE-143D5,U+143D7-143DD,U+143DF-143E3}
+@font-face{font-family:"Museum Hieroglyphs";src:url(../fonts/hiero/hiero-143e4.010e1dcbb1.woff2) format("woff2");font-display:block;unicode-range:U+143E4-143EA,U+143EE-143F0,U+143F3-143F8,U+143FA}
+/* Hieroglyphic text: quadrats of positioned signs. Made by site/lib/hiero/css.ts. */
+.hiero{font-family:"Museum Hieroglyphs","NewGardiner","Noto Sans Egyptian Hieroglyphs","Segoe UI Historic",serif;font-size:1.6em;line-height:1;font-style:normal;font-weight:400;letter-spacing:0;word-spacing:0;text-transform:none;font-kerning:none;font-variant-ligatures:none;direction:ltr;unicode-bidi:isolate;vertical-align:-.1em}
+.hiero[dir=rtl]{direction:rtl;unicode-bidi:isolate-override}
+.hiero[dir=rtl] .e{unicode-bidi:bidi-override}
+.hiero-s{font-size:1.25em}
+.hiero-l{font-size:2.5em}
+.hiero-xl{font-size:4em}
+.hiero .q{display:inline-block;width:var(--w);height:1em;margin:0 .05em;text-align:left;direction:ltr;white-space:nowrap;vertical-align:baseline}
+.hiero .s{display:inline-block;width:0;transform-origin:0 100%;transform:translate(var(--x),var(--y)) scale(var(--z))}
+.hiero .s.m{font-feature-settings:"ss01"}
+.hiero .k{display:inline!important;font-size:0}
+.hiero svg{display:inline-block;margin:0 .05em;vertical-align:baseline;fill:currentColor;overflow:visible}
+.hiero .e{display:inline-block;position:relative;font-size:.8em;vertical-align:.125em;margin:0 .12em;padding:.075em .14em;border:.056em solid;white-space:nowrap}
+.hiero .e::before,.hiero .e::after{content:"";position:absolute;box-sizing:border-box}
+.hiero .ec{border-radius:.6em/50%;padding-inline:.22em}
+.hiero .ec.b1{margin-inline-start:.24em}
+.hiero .ec.b2{margin-inline-end:.24em}
+.hiero .ec.b1::before{inset-block:-.056em;inset-inline-start:-.09em;border-inline-start:.056em solid}
+.hiero .ec.b2::after{inset-block:-.056em;inset-inline-end:-.09em;border-inline-end:.056em solid}
+.hiero .ec:not(.b1)::before,.hiero .ec:not(.b2)::after{content:none}
+.hiero .e.o1{border-inline-start-color:transparent;border-start-start-radius:0;border-end-start-radius:0}
+.hiero .e.o2{border-inline-end-color:transparent;border-start-end-radius:0;border-end-end-radius:0}
+.hiero .eh::before,.hiero .eh::after{width:.36em;height:.36em;border:0 solid}
+.hiero .eh::before{inset-inline-start:0;border-inline-end-width:.056em}
+.hiero .eh::after{inset-inline-end:0;border-inline-start-width:.056em}
+.hiero .eh.b1::before,.hiero .eh.b2::after{bottom:0;border-top-width:.056em}
+.hiero .eh.t1::before,.hiero .eh.t2::after{top:0;border-bottom-width:.056em}
+.hiero .eh:not(.b1):not(.t1)::before,.hiero .eh:not(.b2):not(.t2)::after{content:none}
+.hiero .eh.b1,.hiero .eh.t1{padding-inline-start:.46em}
+.hiero .eh.b2,.hiero .eh.t2{padding-inline-end:.46em}
+.hiero .es{border-inline-end:0;padding-inline-end:0}
+.hiero .es .cap{display:inline-block;font-size:1.262em;margin:-.104em 0 -.104em .1em;vertical-align:-.104em}
+.hiero .ew{border-radius:.6em/50%;padding-inline:.22em;margin-inline:.2em;outline:.07em dashed;outline-offset:0}
+.x0{--x:0}
+.x2{--x:.02em}
+.x4{--x:.04em}
+.x6{--x:.06em}
+.x8{--x:.08em}
+.x10{--x:.1em}
+.x12{--x:.12em}
+.x14{--x:.14em}
+.x16{--x:.16em}
+.x18{--x:.18em}
+.x20{--x:.2em}
+.x22{--x:.22em}
+.x24{--x:.24em}
+.x26{--x:.26em}
+.x28{--x:.28em}
+.x30{--x:.3em}
+.x32{--x:.32em}
+.x34{--x:.34em}
+.x36{--x:.36em}
+.x38{--x:.38em}
+.x40{--x:.4em}
+.x42{--x:.42em}
+.x44{--x:.44em}
+.x46{--x:.46em}
+.x48{--x:.48em}
+.x50{--x:.5em}
+.x52{--x:.52em}
+.x54{--x:.54em}
+.x56{--x:.56em}
+.x58{--x:.58em}
+.x60{--x:.6em}
+.x62{--x:.62em}
+.x64{--x:.64em}
+.x66{--x:.66em}
+.x68{--x:.68em}
+.x70{--x:.7em}
+.x72{--x:.72em}
+.x74{--x:.74em}
+.x76{--x:.76em}
+.x78{--x:.78em}
+.x80{--x:.8em}
+.x82{--x:.82em}
+.x84{--x:.84em}
+.x86{--x:.86em}
+.x88{--x:.88em}
+.x90{--x:.9em}
+.x92{--x:.92em}
+.x94{--x:.94em}
+.x96{--x:.96em}
+.x98{--x:.98em}
+.x100{--x:1em}
+.x102{--x:1.02em}
+.x104{--x:1.04em}
+.x106{--x:1.06em}
+.x108{--x:1.08em}
+.x110{--x:1.1em}
+.x112{--x:1.12em}
+.x114{--x:1.14em}
+.x116{--x:1.16em}
+.x118{--x:1.18em}
+.x120{--x:1.2em}
+.x122{--x:1.22em}
+.x124{--x:1.24em}
+.x126{--x:1.26em}
+.x128{--x:1.28em}
+.x130{--x:1.3em}
+.x132{--x:1.32em}
+.x134{--x:1.34em}
+.x136{--x:1.36em}
+.x138{--x:1.38em}
+.x140{--x:1.4em}
+.x142{--x:1.42em}
+.x144{--x:1.44em}
+.x146{--x:1.46em}
+.x148{--x:1.48em}
+.x150{--x:1.5em}
+.x152{--x:1.52em}
+.x154{--x:1.54em}
+.x156{--x:1.56em}
+.x158{--x:1.58em}
+.x160{--x:1.6em}
+.x162{--x:1.62em}
+.x164{--x:1.64em}
+.x166{--x:1.66em}
+.x168{--x:1.68em}
+.x170{--x:1.7em}
+.x172{--x:1.72em}
+.x174{--x:1.74em}
+.x176{--x:1.76em}
+.x178{--x:1.78em}
+.x180{--x:1.8em}
+.x182{--x:1.82em}
+.x184{--x:1.84em}
+.x186{--x:1.86em}
+.x188{--x:1.88em}
+.x190{--x:1.9em}
+.x192{--x:1.92em}
+.x194{--x:1.94em}
+.x196{--x:1.96em}
+.x198{--x:1.98em}
+.x200{--x:2em}
+.y0{--y:0}
+.y2{--y:-.02em}
+.y4{--y:-.04em}
+.y6{--y:-.06em}
+.y8{--y:-.08em}
+.y10{--y:-.1em}
+.y12{--y:-.12em}
+.y14{--y:-.14em}
+.y16{--y:-.16em}
+.y18{--y:-.18em}
+.y20{--y:-.2em}
+.y22{--y:-.22em}
+.y24{--y:-.24em}
+.y26{--y:-.26em}
+.y28{--y:-.28em}
+.y30{--y:-.3em}
+.y32{--y:-.32em}
+.y34{--y:-.34em}
+.y36{--y:-.36em}
+.y38{--y:-.38em}
+.y40{--y:-.4em}
+.y42{--y:-.42em}
+.y44{--y:-.44em}
+.y46{--y:-.46em}
+.y48{--y:-.48em}
+.y50{--y:-.5em}
+.y52{--y:-.52em}
+.y54{--y:-.54em}
+.y56{--y:-.56em}
+.y58{--y:-.58em}
+.y60{--y:-.6em}
+.y62{--y:-.62em}
+.y64{--y:-.64em}
+.y66{--y:-.66em}
+.y68{--y:-.68em}
+.y70{--y:-.7em}
+.y72{--y:-.72em}
+.y74{--y:-.74em}
+.y76{--y:-.76em}
+.y78{--y:-.78em}
+.y80{--y:-.8em}
+.y82{--y:-.82em}
+.y84{--y:-.84em}
+.y86{--y:-.86em}
+.y88{--y:-.88em}
+.y90{--y:-.9em}
+.y92{--y:-.92em}
+.y94{--y:-.94em}
+.y96{--y:-.96em}
+.y98{--y:-.98em}
+.y100{--y:-1em}
+.z10{--z:.1}
+.z12{--z:.12}
+.z14{--z:.14}
+.z16{--z:.16}
+.z18{--z:.18}
+.z20{--z:.2}
+.z22{--z:.22}
+.z24{--z:.24}
+.z26{--z:.26}
+.z28{--z:.28}
+.z30{--z:.3}
+.z32{--z:.32}
+.z34{--z:.34}
+.z36{--z:.36}
+.z38{--z:.38}
+.z40{--z:.4}
+.z42{--z:.42}
+.z44{--z:.44}
+.z46{--z:.46}
+.z48{--z:.48}
+.z50{--z:.5}
+.z52{--z:.52}
+.z54{--z:.54}
+.z56{--z:.56}
+.z58{--z:.58}
+.z60{--z:.6}
+.z62{--z:.62}
+.z64{--z:.64}
+.z66{--z:.66}
+.z68{--z:.68}
+.z70{--z:.7}
+.z72{--z:.72}
+.z74{--z:.74}
+.z76{--z:.76}
+.z78{--z:.78}
+.z80{--z:.8}
+.z82{--z:.82}
+.z84{--z:.84}
+.z86{--z:.86}
+.z88{--z:.88}
+.z90{--z:.9}
+.z92{--z:.92}
+.z94{--z:.94}
+.z96{--z:.96}
+.z98{--z:.98}
+.z100{--z:1}
+.w2{--w:.02em}
+.w4{--w:.04em}
+.w6{--w:.06em}
+.w8{--w:.08em}
+.w10{--w:.1em}
+.w12{--w:.12em}
+.w14{--w:.14em}
+.w16{--w:.16em}
+.w18{--w:.18em}
+.w20{--w:.2em}
+.w22{--w:.22em}
+.w24{--w:.24em}
+.w26{--w:.26em}
+.w28{--w:.28em}
+.w30{--w:.3em}
+.w32{--w:.32em}
+.w34{--w:.34em}
+.w36{--w:.36em}
+.w38{--w:.38em}
+.w40{--w:.4em}
+.w42{--w:.42em}
+.w44{--w:.44em}
+.w46{--w:.46em}
+.w48{--w:.48em}
+.w50{--w:.5em}
+.w52{--w:.52em}
+.w54{--w:.54em}
+.w56{--w:.56em}
+.w58{--w:.58em}
+.w60{--w:.6em}
+.w62{--w:.62em}
+.w64{--w:.64em}
+.w66{--w:.66em}
+.w68{--w:.68em}
+.w70{--w:.7em}
+.w72{--w:.72em}
+.w74{--w:.74em}
+.w76{--w:.76em}
+.w78{--w:.78em}
+.w80{--w:.8em}
+.w82{--w:.82em}
+.w84{--w:.84em}
+.w86{--w:.86em}
+.w88{--w:.88em}
+.w90{--w:.9em}
+.w92{--w:.92em}
+.w94{--w:.94em}
+.w96{--w:.96em}
+.w98{--w:.98em}
+.w100{--w:1em}
+.w102{--w:1.02em}
+.w104{--w:1.04em}
+.w106{--w:1.06em}
+.w108{--w:1.08em}
+.w110{--w:1.1em}
+.w112{--w:1.12em}
+.w114{--w:1.14em}
+.w116{--w:1.16em}
+.w118{--w:1.18em}
+.w120{--w:1.2em}
+.w122{--w:1.22em}
+.w124{--w:1.24em}
+.w126{--w:1.26em}
+.w128{--w:1.28em}
+.w130{--w:1.3em}
+.w132{--w:1.32em}
+.w134{--w:1.34em}
+.w136{--w:1.36em}
+.w138{--w:1.38em}
+.w140{--w:1.4em}
+.w142{--w:1.42em}
+.w144{--w:1.44em}
+.w146{--w:1.46em}
+.w148{--w:1.48em}
+.w150{--w:1.5em}
+.w152{--w:1.52em}
+.w154{--w:1.54em}
+.w156{--w:1.56em}
+.w158{--w:1.58em}
+.w160{--w:1.6em}
+.w162{--w:1.62em}
+.w164{--w:1.64em}
+.w166{--w:1.66em}
+.w168{--w:1.68em}
+.w170{--w:1.7em}
+.w172{--w:1.72em}
+.w174{--w:1.74em}
+.w176{--w:1.76em}
+.w178{--w:1.78em}
+.w180{--w:1.8em}
+.w182{--w:1.82em}
+.w184{--w:1.84em}
+.w186{--w:1.86em}
+.w188{--w:1.88em}
+.w190{--w:1.9em}
+.w192{--w:1.92em}
+.w194{--w:1.94em}
+.w196{--w:1.96em}
+.w198{--w:1.98em}
+.w200{--w:2em}
