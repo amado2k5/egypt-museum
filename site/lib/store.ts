@@ -5,6 +5,7 @@ import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/c
 import { loadRiver, riverKm } from '../../tools/ingest/lib/geo.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
+import { loadStories, storyRecord, type Story } from './story.ts';
 
 /** A record with the values the build adds. */
 export type R = Rec & {
@@ -43,6 +44,8 @@ export type Store = {
   inChapter: Map<string, R[]>;
   inReach: Map<string, R[]>;
   inCrossing: Map<string, R[]>;
+  /** The stories, by slug. Their records are in `byClass` under "story". */
+  stories: Map<string, Story>;
   schema: {
     classes: Record<string, { label: string; plural: string; hall: string; page: boolean }>;
     kinds: Record<string, Record<string, [string, string]>>;
@@ -109,6 +112,21 @@ export function load(): Store {
       byClass.set(cls, list);
     }
   }
+  // A story is a file of content/, and not a line of data/: it gets its record here, so that the lists, the
+  // search and the pages of the records that it names know it.
+  const stories = new Map<string, Story>();
+  for (const s of loadStories()) {
+    const r = storyRecord(s, (id) => byId.has(id)) as R;
+    r.cls = 'story';
+    r.slug = s.slug;
+    r.url = `/${r.id}/`;
+    r.sort = sortKey(r.label);
+    r.inb = [];
+    if (byId.has(r.id)) throw new Error(`${s.file}: a record ${r.id} exists already`);
+    byId.set(r.id, r);
+    byClass.set('story', [...(byClass.get('story') ?? []), r].sort(byName));
+    stories.set(s.slug, s);
+  }
   // Inbound edges, in the order of the ids of the records that hold them.
   for (const r of [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     for (const e of r.rel ?? []) byId.get(e[1])?.inb.push([e[0], r.id, e[2]]);
@@ -116,7 +134,7 @@ export function load(): Store {
   const reaches: Reach[] = readJson('schema', 'reaches.json').reaches;
   const store: Store = {
     byId, byClass, chapters: CHAPTERS, reaches,
-    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(),
+    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(), stories,
     schema: {
       classes: readJson('schema', 'classes.json').classes,
       kinds: readJson('schema', 'kinds.json').kinds,

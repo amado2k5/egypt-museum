@@ -66,7 +66,7 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
   // ODbL. The terms of each file come from the data sources of its records (site/lib/licence.ts).
   const files = dataFiles(store);
   const lineOf = new Map<string, string>();
-  for (const cls of [...store.byClass.keys()].sort()) {
+  for (const cls of new Set(files.map((f) => f.cls))) {
     const dir = join(ROOT, 'data', cls);
     for (const f of readdirSync(dir).filter((x) => x.endsWith('.jsonl')).sort()) {
       for (const line of readFileSync(join(dir, f), 'utf8').split('\n')) if (line) lineOf.set((JSON.parse(line) as { id: string }).id, line);

@@ -14,6 +14,7 @@ can continue without asking.
 | `07-maps.md` | The basemap in two styles as PMTiles: sources, method, measured sizes and times, colours, credit lines. The geometry files of `schema/geo/` and the place functions `locate` and `riverKm` |
 | `08-places.md` | The place records: sources, how entries are matched to the administrative list, names (the romaniser, the spacer, language tags), what is left out, ids and the River, places where sources disagree |
 | `09-graph-service.md` | The graph service: what Neo4j holds and what it leaves out, the sync and its guards, the Worker's endpoints, the first sync, the Free limits, a paused or deleted instance |
+| `15-stories.md` | Stories: the format of a story file, the reading page and the slide show, the shape of a walk, a tour and an exhibit, the rules where the Qur'anic accounts and Egyptology meet, the checks before a commit |
 | `13-media.md` | Pictures: the media record, the AVIF benchmark, derivatives, packs and their index, the check `licences` |
 | `12-chapters.md` | The guide for the writer of an account: the file, the shape of a chapter, sources and the page reader, old books, the frame and the hard rules, the language, the checks before a commit |
 | `11-search.md` | The names index: the keys of a name, the files, the lookup and its ranking, similar spellings, the check |

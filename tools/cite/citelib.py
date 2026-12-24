@@ -372,6 +372,22 @@ def load_variants(path: Path = VARIANTS_FILE) -> dict[str, list[str]]:
     return out
 
 
+def quran_ref(loc: str) -> dict:
+    """A citation of the Qur'an, `12:21` or `12:21-29`, tested against the table of the suras (schema/quran-suras.json)."""
+    table = json.loads((ROOT / 'schema' / 'quran-suras.json').read_text(encoding='utf-8'))
+    m = re.match(r'^(\d{1,3}):(\d{1,3})(?:-(\d{1,3}))?$', loc.strip())
+    if not m:
+        return {'error': f'a citation of the Qur\'an is "quran <sura>:<verse>" or "quran <sura>:<verse>-<verse>", not "{loc}"'}
+    n, first = int(m.group(1)), int(m.group(2))
+    last = int(m.group(3)) if m.group(3) else first
+    if n < 1 or n > len(table['suras']):
+        return {'error': f'the Qur\'an has no sura {n}'}
+    sura = table['suras'][n - 1]
+    if first < 1 or last < first or last > sura['verses']:
+        return {'error': f'sura {n} of the Qur\'an has {sura["verses"]} verses'}
+    return {'sura': n, 'first': first, 'last': last, 'url': table['reader'].replace('{sura}', str(n)).replace('{verse}', str(first))}
+
+
 def needed(count: int) -> int:
     """How many of `count` terms a page must show: half of them, and at least two when there are two."""
     return 0 if count == 0 else max(min(2, count), (count + 1) // 2)

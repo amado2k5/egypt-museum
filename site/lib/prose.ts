@@ -1,5 +1,7 @@
 // Prose: Markdown with citation markers. A marker `{cite:<source-slug> <locator>}` becomes a numbered note that
 // points to the list of sources at the end of the page.
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { date } from './dates.ts';
 import { esc, raw, type Raw, markScripts } from './html.ts';
@@ -79,9 +81,34 @@ export function locWords(loc: string): string {
   return [m[1] ? `volume ${m[1]}` : '', m[2] ? `page ${m[2]} of the scan` : ''].filter(Boolean).join(', ');
 }
 
+const ROOT = resolve(import.meta.dirname, '..', '..');
+type Suras = { reader: string; suras: { n: number; name: string; verses: number }[] };
+let suras: Suras | undefined;
+
+/**
+ * A citation of the Qur'an: `{cite:quran 12:21}` or `{cite:quran 12:21-29}`. The museum prints no verse; the
+ * note names the sura and the verses and links to the verse in the reader of islam.museum. The numbers are
+ * tested against the table of the suras (schema/quran-suras.json), so a verse that does not exist stops the build.
+ */
+export function quranRef(locator: string): { loc: string; url: string } {
+  suras ??= JSON.parse(readFileSync(join(ROOT, 'schema', 'quran-suras.json'), 'utf8')) as Suras;
+  const m = /^(\d{1,3}):(\d{1,3})(?:-(\d{1,3}))?$/.exec(locator.trim());
+  if (!m) throw new Error(`A citation of the Qur'an is "{cite:quran <sura>:<verse>}" or "{cite:quran <sura>:<verse>-<verse>}", not "${locator}"`);
+  const sura = suras.suras[Number(m[1]) - 1];
+  const from = Number(m[2]);
+  const to = m[3] ? Number(m[3]) : from;
+  if (!sura) throw new Error(`The Qur'an has no sura ${m[1]} (in "{cite:quran ${locator}}")`);
+  if (from < 1 || to < from || to > sura.verses) throw new Error(`Sura ${sura.n} of the Qur'an has ${sura.verses} verses (in "{cite:quran ${locator}}")`);
+  return {
+    loc: `sura ${sura.n} (${sura.name}), ${to === from ? `verse ${from}` : `verses ${from} to ${to}`}`,
+    url: suras.reader.replace('{sura}', String(sura.n)).replace('{verse}', String(from)),
+  };
+}
+
 function withCites(html: string, notes: Notes, leaves?: Leaves): string {
   return html.replace(CITE, (_m, slug: string, loc?: string) => {
     const locator = loc?.replace(/"[^"]*"/g, '').trim();
+    if (slug === 'quran') return notes.mark({ id: 'source/quran', ...quranRef(locator ?? '') }).s;
     const leaf = leaves?.get(`source/${slug}|${locator ?? ''}`);
     // Only a marker of prose is reworded: the locator of a record can be a printed page, and stays as it is.
     return notes.mark({ id: `source/${slug}`, ...(locator ? { loc: locWords(locator) } : {}), ...(leaf ? { url: leaf } : {}) }).s;
@@ -108,8 +135,10 @@ export type Written = { by: string; written: { y: number; m: number; d: number; 
  * Splits a prose file into its front part and its text. The front part stands between two lines of `---` and
  * holds `by:` (the writer; for a model, the name of the model) and `written:` (the day, as 2026-12-24). A prose
  * file of a record must have both: the museum says on the page who wrote each text (kickoff prompt, section 4).
+ * `more` names the other lines that this kind of file may have (a story has a title, a kind and a line); their
+ * values come back in `fields`.
  */
-export function splitFront(text: string, file: string): { front: Written; body: string } {
+export function splitFront(text: string, file: string, more: readonly string[] = []): { front: Written; body: string; fields: Map<string, string> } {
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!m) throw new Error(`${file}: the prose needs a front part between two lines of --- with "by:" and "written:"`);
   const fields = new Map<string, string>();
@@ -122,8 +151,8 @@ export function splitFront(text: string, file: string): { front: Written; body: 
   const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fields.get('written') ?? '');
   if (!by) throw new Error(`${file}: the front part does not say who wrote the text ("by:")`);
   if (!day) throw new Error(`${file}: the front part needs "written:" with a day such as 2026-12-24`);
-  for (const k of fields.keys()) if (k !== 'by' && k !== 'written') throw new Error(`${file}: the front part has an unknown line "${k}:"`);
-  return { front: { by, written: { y: Number(day[1]), m: Number(day[2]), d: Number(day[3]), p: 'day' } }, body: text.slice(m[0].length) };
+  for (const k of fields.keys()) if (k !== 'by' && k !== 'written' && !more.includes(k)) throw new Error(`${file}: the front part has an unknown line "${k}:"`);
+  return { front: { by, written: { y: Number(day[1]), m: Number(day[2]), d: Number(day[3]), p: 'day' } }, body: text.slice(m[0].length), fields };
 }
 
 /**

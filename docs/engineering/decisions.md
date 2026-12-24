@@ -607,4 +607,44 @@ sample of the first records of each class had no ruler with a cartouche to look 
 185 warnings in the royal names, none true. It now warns only when the code is in the WikiHiero table as a small
 form of a sign. Why: the names file records the warnings, and a false warning in a data file is a fault. The
 text that the converter writes did not change.
+**D79 · An end date that cannot belong to its start is left out, and not repaired.** Wikidata gave "+0715" for
+the end of the Twenty-second Dynasty, which began in 945 BCE, and "+1213" for the death of a vizier of the second
+millennium BCE. The Wikidata tool tests each pair (`endCannotBe` in `tools/ingest/lib/chronology.ts`): a life
+longer than 130 years or a dynasty longer than 1,000 years across the year 1 loses its end, and the run counts
+it. The span is counted from the edges of a date that is not exact. Set aside: turning the sign (a guess, and a
+museum that guesses a date invents it). A chapter writer found the first case while reading the record.
+
+**D80 · A story is one text file, and the build makes its record.** `content/en/story/<slug>.md` holds the
+title, the kind, the parts, the pictures and the places (`15-stories.md`). The record `story/<slug>` and its
+`features` edges are made in memory at each build. Why: a story is prose with a few addresses in it; a writer
+changes one file, and a second copy in `data/` could only fall out of step. The data files of the open data do
+not hold stories. To reverse: write the records to a shard and take the hook out of `site/lib/store.ts`.
+
+**D81 · The show is a page, not a mode of a script.** `/story/<slug>/show/` is plain HTML: one section for each
+slide, as tall as the screen, and the page snaps from one to the next. A small script adds the keys, the count,
+the timed advance and the theme switch. Why: every page is readable without JavaScript, a classroom computer
+may block scripts, and a page has an address that a teacher can keep. Set aside: a slide library (weight, and
+nothing without JavaScript), and a `?show=1` switch on the reading page (two layouts in one page, both worse).
+The show is in the sitemap with an address of its own.
+
+**D82 · A part has at most 120 words and a view at most 90; a longer one stops the build.** A slide is one
+screen on a television across a room. A limit that is only in a guide is broken by the third story.
+
+**D83 · Accounts that differ stand side by side under labels, and one account alone is refused.** `:: view
+<label>` starts an account; the page prints the note that the museum gives no verdict. A part with a single
+view stops the build. Why: the brief asks for labelled perspectives with their sources and no verdict, and a
+form that makes the second account as easy to write as the first is the surest way to get both.
+
+**D84 · A story never shows a picture that has a flag.** A picture of human remains has a veil on a record
+page, where the visitor chooses to open it. A slide on a classroom screen gives no such choice, so the build
+refuses the picture. A record flagged as a depiction of a prophet or of a Companion has no file at all (D72).
+
+**D85 · The Qur'an is cited by the numbers of the sura and the verse, tested against a table, and linked to
+islam.museum's reader.** `{cite:quran 12:21}` becomes the note "sura 12 (Yusuf), verse 21" with a link to
+`https://islam.museum/en/words/quran/12/#v21`. The table of the 114 suras (`schema/quran-suras.json`) is read
+from islam.museum's sura records by `tools/ingest/quran-suras.py`; the build and the citation checker refuse a
+verse that does not exist. No text of a verse is in this repository. Why: the brief allows Qur'an text only from
+a frozen source, never typed; islam.museum has that source and a reader, so this museum links and prints
+nothing. Set aside: copying the frozen text here (a second copy to keep true), and a free locator without a
+test (a wrong number would go live unseen).
 

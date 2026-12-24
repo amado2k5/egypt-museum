@@ -21,6 +21,7 @@ import { emitSearch, nameGroups } from './lib/search.ts';
 import { emitAtlas } from './lib/atlas.ts';
 import { atlasPage } from './templates/atlas.ts';
 import { signsIndex } from './templates/signs.ts';
+import { storyPages } from './templates/story.ts';
 
 const args = process.argv.slice(2);
 const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -54,7 +55,7 @@ lap('assets');
 
 // Record pages, and the full list of every group of connections that is longer than the page shows.
 for (const [cls, list] of store.byClass) {
-  if (!store.schema.classes[cls]?.page || cls === 'period' || cls === 'reach') continue;
+  if (!store.schema.classes[cls]?.page || cls === 'period' || cls === 'reach' || cls === 'story') continue;
   if (only && !only.includes(cls)) continue;
   let n = 0;
   for (const r of sample < Infinity ? sampled(list) : list) {
@@ -115,6 +116,8 @@ if (!only) {
   lap('calendar');
   bump('page:hall', hallPages(store, out));
   lap('halls and home');
+  bump('page:story', storyPages(store, out));
+  lap('stories');
   bump('page:about', aboutPages(store, out));
   notFoundPage(store, out);
   lap('about pages');
