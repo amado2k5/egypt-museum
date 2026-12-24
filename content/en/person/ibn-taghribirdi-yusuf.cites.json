@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/nujum-zahira","loc":"v.2 p.18","hash":"421ee130db752c2d","status":"verified","missing":["Cairo"],"hint":["أخته","حجر","صغير"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.2 p.18","hash":"59228c956ea49ef4","status":"verified","missing":["Mamluk","Damascus"],"hint":["الأتابكى","الشام","أبوه","بدمشق"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.2 p.19","hash":"82d3c7c525c60f29","status":"verified","missing":["Maqrizi","Ayni"],"hint":["بالمقريزى","والعينى","الفن"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.2 p.20","hash":"128ca6651e1aad62","status":"verified","missing":["Sakhawi","Turks"],"hint":["الترك","ومناصبهم","أحوال"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.2 p.23","hash":"f945c4b22741717a","status":"verified","missing":["1470"],"hint":["تربة","كتبه","وسبعين"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.2 p.30","hash":"c9bdbd8f28a96a5e","status":"verified","hint":["ألّفته","الوحدة","جليسا"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.2 p.31","hash":"0a592a301c449de7","status":"verified","missing":["Nujum","Zahira","Amr"],"hint":["عمرو","الزاهرة","والقاهرة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.2 p.31","hash":"41a53aa7ee6f9c8e","status":"verified","missing":["Nile"],"hint":["المبانى","النيل","الأعيان"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

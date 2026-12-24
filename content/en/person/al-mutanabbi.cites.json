@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.4 p.529","hash":"52de1a61332000d2","status":"verified","missing":["Maqrizi"],"hint":["Pyramids","folk","outlive"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/oleary-a-short-history-of-the-fatimid-khalifate-1923","loc":"p.108","hash":"04aa48a6d692ed1f","status":"verified","terms":["Kafur"],"hint":["smiles","repaid","Kafur"],"offset":0,"leaf":"https://archive.org/details/shorthistoryoffa00olea/page/n107"},
+{"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.3 p.374","hash":"ee595ca4a39a8036","status":"verified","missing":["Kufa","Iraq"],"hint":["الكوفي","بالمتنبي","سقاء"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05592/page/n373"},
+{"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.3 p.375","hash":"6a6ff5bdafb50acb","status":"verified","missing":["Aleppo"],"hint":["سيف","مغاضباً","الدولة"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05592/page/n374"},
+{"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.3 p.375","hash":"764751e45e2edfe2","status":"verified","missing":["Mutanabbi","Arabic","957","962"],"hint":["المتنبي","مصر","كافور"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05592/page/n374"},
+{"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.3 p.375","hash":"ca340497a36c2b91","status":"verified","missing":["Kafur"],"hint":["داره","المال","عملًا"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05592/page/n374"},
+{"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.3 p.376","hash":"095df3eb38b4ff6e","status":"verified","missing":["Fustat"],"hint":["كافور","مصر","عرفة"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05592/page/n375"},
+{"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.3 p.376","hash":"ce9d7f814f87a23f","status":"verified","missing":["Persia"],"hint":["فارس","عصابة","قتل"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05592/page/n375"}
+]}

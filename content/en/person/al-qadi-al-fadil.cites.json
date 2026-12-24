@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/kamil-tarikh","loc":"v.4 p.268","hash":"1c1ce703c6d66fd9","status":"verified","terms":["596"],"missing":["1200"],"hint":["الفاضل","توفي","الآخر"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n267"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.268","hash":"2f93b961f56de029","status":"verified","missing":["Qadi","Fadil","Salah","Din"],"hint":["الفاضل","الدين"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n267"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.268","hash":"aa121204f86957d0","status":"verified","hint":["الأسارى","الصدقة"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n267"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2235","hash":"6fbcd1335bc1ab22","status":"verified","missing":["580","1184","1185","Cairo","Shafi","Maliki"],"hint":["الفاضلية","المالكية","وخمسمائة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2234"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2235","hash":"88a4e1d581cfdfaa","status":"verified","missing":["694","1294","1295"],"hint":["برغيف","الغلاء","الطلبة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2234"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2235","hash":"f2807e046aa8d502","status":"verified","missing":["100,000"],"hint":["الكتب","مجلد","مائة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2234"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2236","hash":"508e8d5d52c61dfa","status":"verified","missing":["Fatimids","Cairo"],"hint":["عسقلان","بيسان","الإنشاء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2235"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.217","hash":"d8ece05f0bc6c109","status":"verified","terms":["Fatimids","120,000"],"missing":["Salah","Din"],"hint":["library","manuscripts","Fadil"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n216"},
+{"s":"source/nujum-zahira","loc":"v.8 p.338","hash":"fa3d1daf50f00128","status":"verified","missing":["Cairo","Adil"],"hint":["جنازة","النصر","خارجة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

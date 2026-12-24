@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/in-gov-ignca-11661","loc":"p.127","hash":"1ac3c45dfbfea5b1","status":"verified","hint":["fifty-five","grey","throne"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.11661/page/n126"},
+{"s":"source/in-gov-ignca-11661","loc":"p.131","hash":"bbe2a73349ff40e7","status":"verified","terms":["Cairo","Syria"],"hint":["Syrian","walls","Aleppo"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.11661/page/n130"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.370","hash":"f710471cc06ea94d","status":"verified","terms":["Qaitbay","1468"],"hint":["50","Kait-Bey","longest"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n369"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.371","hash":"4bba796d9c4b642f","status":"verified","terms":["1474"],"hint":["1474","mosque","tomb"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n370"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.372","hash":"2f1cf852b4687b2f","status":"verified","hint":["flogging","taxation","officials"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n371"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.375","hash":"5ffdc40a1137fd40","status":"verified","missing":["Ottoman","Jem","Ottomans","1491"],"hint":["Gem","Bayezid"],"offset":1,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n375"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.376","hash":"cd944b61ab54973e","status":"verified","terms":["1492","12,000","Cairo"],"hint":["12,000","plague","daughter"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n375"},
+{"s":"source/lane-poole-the-art-of-the-saracens-in-egypt-1886","loc":"p.72","hash":"ac8b263dd719e1fc","status":"verified","terms":["1496"],"hint":["Kait","1496"],"offset":0,"leaf":"https://archive.org/details/artofsaracensine00lane/page/n71"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.234","hash":"cca5953f65779f68","status":"verified","terms":["Alexandria"],"hint":["fortress","Pharos","Alexandria"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n233"}
+]}

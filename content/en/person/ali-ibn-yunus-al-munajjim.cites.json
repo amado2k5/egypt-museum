@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.4 p.275","hash":"148da41fe72b1298","status":"verified","missing":["Yunus","Fatimid","Cairo","China"],"hint":["الزيج","الصين","الحاكمي"],"offset":0,"leaf":"https://archive.org/details/ZRK1937ARAR/page/n274"},
+{"s":"source/alam-zirikli","loc":"v.4 p.275","hash":"39f0907369d4e37a","status":"verified","missing":["Zij","Hakimi","Hakim"],"hint":["الزيج","مجلدات","الحاكمي"],"offset":0,"leaf":"https://archive.org/details/ZRK1937ARAR/page/n274"},
+{"s":"source/alam-zirikli","loc":"v.4 p.275","hash":"85a25dd67bfc1e30","status":"verified","hint":["الزيج","أغلاط","سبقه"],"offset":0,"leaf":"https://archive.org/details/ZRK1937ARAR/page/n274"},
+{"s":"source/alam-zirikli","loc":"v.4 p.275","hash":"dfb75b9c64742ffb","status":"verified","hint":["ورثاثة","ثيابه"],"offset":0,"leaf":"https://archive.org/details/ZRK1937ARAR/page/n274"},
+{"s":"source/alam-zirikli","loc":"v.4 p.275","hash":"fc3429617bddd695","status":"verified","missing":["Chinese","1280"],"hint":["الصين","لوبون","فلكيو"],"offset":0,"leaf":"https://archive.org/details/ZRK1937ARAR/page/n274"},
+{"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.3 p.406","hash":"46759c6373e2ed57","status":"verified","terms":["399"],"missing":["Cairo","1009"],"hint":["المتوفى","يونس","٣٩٩"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05592/page/n405"},
+{"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.3 p.406","hash":"fd01e17ed665ca28","status":"verified","missing":["Hakim","Muqattam","Yunus"],"hint":["يونس","المقطم"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05592/page/n405"}
+]}
