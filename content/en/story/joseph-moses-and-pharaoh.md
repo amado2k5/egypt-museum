@@ -6,7 +6,7 @@ by: Claude Fable 5.2
 written: 2026-12-24
 ---
 
-This exhibit sets two accounts side by side. The first is what the Qur'an tells of Joseph (Yusuf), of Moses (Musa) and of Pharaoh (Fir'awn) in Egypt. The second is what the Egyptian evidence holds: inscriptions, papyri and the finds of excavators. Each account has its own sources, and the museum gives no verdict between them. The order of the two accounts in a part is not a rank.
+This exhibit sets two accounts side by side. The first is what the Qur'an tells of Joseph (Yusuf), of Moses (Musa) and of Pharaoh (Fir'awn) in Egypt. The second is what the Egyptian evidence holds: inscriptions, papyri and the finds of excavators. The parts on the Qur'an are short summaries in the museum's own words. They are not the text of the Qur'an. Each one cites its sura and verses, and its note at the end of the page leads to the text at islam.museum. Each account has its own sources, and the museum gives no verdict between them. The order of the two accounts in a part is not a rank.
 
 ## Joseph is brought to Egypt
 
@@ -14,7 +14,7 @@ The first point is the coming of a foreign boy into an Egyptian house as a bough
 
 :: view What the Qur'an tells
 
-Sura 12 tells that the brothers of Joseph took him away and agreed to put him into a well {cite:quran 12:15}. Travellers found the boy when they drew water, and they hid him as goods to sell {cite:quran 12:19}. They sold him for a low price {cite:quran 12:20}. The man in Egypt who bought him told his wife to give the boy a good home {cite:quran 12:21}.
+Sura 12 tells that the brothers of Joseph took him away and agreed to put him into a well {cite:quran 12:15}. Travellers found the boy when they drew water, and they hid him as goods to sell {cite:quran 12:19}. The price that they took for him was small {cite:quran 12:20}. The man in Egypt who bought him told his wife to give the boy a good home {cite:quran 12:21}.
 
 :: view What the Egyptian evidence holds
 
@@ -33,7 +33,7 @@ The second point is a famine of many years, and grain that was stored before it 
 
 :: view What the Qur'an tells
 
-Sura 12 tells that the king of Egypt saw seven fat cows and seven lean cows in a dream {cite:quran 12:43}. Joseph was then in prison {cite:quran 12:42}. He explained the dream as seven years of harvest and then seven hard years {cite:quran 12:47-48}. He told the people to leave the grain in the ear {cite:quran 12:47}. The king sent for him and gave him his trust {cite:quran 12:54}. Joseph asked to be set over the storehouses of the land {cite:quran 12:55}.
+Sura 12 tells that the king of Egypt saw seven fat cows and seven lean cows in a dream {cite:quran 12:43}. Joseph was then in prison {cite:quran 12:42}. He explained the dream as seven years of harvest and then seven hard years {cite:quran 12:47-48}. He told the people to leave the grain in the ear {cite:quran 12:47}. The king sent for him and gave him his trust {cite:quran 12:54}. Joseph asked for the charge of the country's storehouses {cite:quran 12:55}.
 
 :: view What the Egyptian evidence holds
 
@@ -65,7 +65,7 @@ The fourth point is the birth of Moses and the first years of his life.
 
 :: view What the Qur'an tells
 
-Sura 28 tells that Pharaoh held one group of the people down and killed their sons {cite:quran 28:4}. God guided the mother of Moses to nurse him and, when she feared for him, to put him into the water {cite:quran 28:7}. The house of Pharaoh took the child up, and the wife of Pharaoh asked that he live {cite:quran 28:8-9}. His sister watched him from far off {cite:quran 28:11}. The child would take no nurse, and so he came back to his mother {cite:quran 28:12-13}.
+Sura 28 tells that Pharaoh held one group of the people down and killed their sons {cite:quran 28:4}. God inspired the mother of Moses to nurse him and, when she feared for him, to put him into the water {cite:quran 28:7}. The house of Pharaoh took the child up, and the wife of Pharaoh asked that he live {cite:quran 28:8-9}. His sister watched him from far off {cite:quran 28:11}. The child would take no nurse, and so he came back to his mother {cite:quran 28:12-13}.
 
 :: view What the Egyptian evidence holds
 
@@ -81,7 +81,7 @@ The fifth point is the meeting of Moses with the ruler of Egypt, and the signs t
 
 :: view What the Qur'an tells
 
-The suras tell that Moses and Aaron were sent to Pharaoh and his chiefs {cite:quran 10:75}. Moses asked Pharaoh to let the Children of Israel go with him {cite:quran 7:104-105}. Pharaoh told his people that he was their highest lord {cite:quran 79:24}. Moses showed two signs, with his staff and with his hand {cite:quran 7:106-108}. The chiefs told Pharaoh to gather magicians from the cities, and the magicians came {cite:quran 7:111-113}. After the contest the magicians believed {cite:quran 7:120-122}. Hard years came on the people of Pharaoh, then flood, locusts, lice, frogs and blood {cite:quran 7:130-133}.
+The suras tell that Moses and Aaron were sent to Pharaoh and his chiefs {cite:quran 10:75}. Moses asked Pharaoh to let the Children of Israel go with him {cite:quran 7:104-105}. Pharaoh told his people that he was their highest lord {cite:quran 79:24}. Moses showed two signs, with his staff and with his hand {cite:quran 7:106-108}. The chiefs told Pharaoh to gather magicians from the cities, and the magicians came {cite:quran 7:111-113}. After the contest the magicians believed {cite:quran 7:120-122}. Hard years came on the people of Pharaoh, then flood, locusts, vermin, frogs and blood {cite:quran 7:130-133}.
 
 :: view What the Egyptian evidence holds
 
@@ -97,7 +97,7 @@ The sixth point is the leaving of Egypt by night and the crossing of a sea.
 
 :: view What the Qur'an tells
 
-The suras tell that God told Moses to leave by night with his people {cite:quran 26:52}. Pharaoh sent men to gather a force from the cities {cite:quran 26:53}. The men of Pharaoh followed them at sunrise {cite:quran 26:60}. When the two groups saw each other, Moses struck the sea with his staff and it parted {cite:quran 26:61-63}. Moses and all who were with him were saved {cite:quran 26:65}. The water covered Pharaoh and his soldiers {cite:quran 20:78}. These verses give no name for the sea or for the place.
+The suras tell that God told Moses to leave by night with his people {cite:quran 26:52}. Pharaoh sent callers into the cities {cite:quran 26:53}. The men of Pharaoh followed them at sunrise {cite:quran 26:60}. When the two groups saw each other, Moses struck the sea with his staff and it parted {cite:quran 26:61-63}. Moses and all who were with him were saved {cite:quran 26:65}. The water covered Pharaoh and his soldiers {cite:quran 20:78}. These verses give no name for the sea or for the place.
 
 :: view What the Egyptian evidence holds
 
