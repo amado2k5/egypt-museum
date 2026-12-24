@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/egymonuments-al-nasir-madrasa","loc":"","hash":"d64e396d2f591c9b","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.147","hash":"3699c46d32318614","status":"verified","terms":["Mamluks","Acre","1291"],"missing":["George"],"hint":["capture of Acre in 1291"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n146"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.149","hash":"1111998b261761d3","status":"verified","terms":["Qalawun","Barquq","Muizz","Street"],"hint":["briefly usurped the throne"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n148"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.149","hash":"3699c46d32318614","status":"verified","terms":["Mamluks","George","Acre"],"missing":["1291"],"hint":["Crusader trophy"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n148"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.149","hash":"780d829873359305","status":"verified","missing":["Andalusia","Africa"],"hint":["lace-like decoration"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n148"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.149","hash":"b94e5c7689352da0","status":"verified","terms":["Islamic"],"hint":["All four madhahib were taught here"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n148"}
+]}

@@ -1,6 +1,7 @@
 {"v":1,"cites":[
-{"s":"source/egypt-a-country-study-1991","loc":"p.345","hash":"baaa549c9eee6c86","status":"verified","terms":["1969","Israeli"],"hint":["constructed the Bar-Lev Line","intensive eighty-day bombardment"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
-{"s":"source/historynet-suez-1973","loc":"","hash":"fa322b1e2850d1b6","status":"unverifiable-by-index"},
-{"s":"source/the-national-baki-zaki-youssef","loc":"","hash":"02617acf2127dd50","status":"unverifiable-by-index"},
-{"s":"source/the-national-baki-zaki-youssef","loc":"","hash":"bcfd2917970bd5d8","status":"unverifiable-by-index"}
+{"s":"source/egypt-a-country-study-1991","loc":"p.345","hash":"c2169274053a7228","status":"verified","terms":["Israel"],"hint":["thirty-three small, heavily fortified observation posts","eighty-day bombardment"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.346","hash":"e53fe74d00f8da0d","status":"verified","terms":["80,000"],"hint":["Water cannons mounted on pontoons","80,000 Egyptian troops"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.347","hash":"8b27ef2b1b7bbe1b","status":"verified","terms":["8,000","Armies"],"hint":["approximately 8,000 men were killed in combat"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.347","hash":"c7d6cd7367860c5c","status":"verified","terms":["1974","Israel"],"hint":["January 17, 1974"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1969-76v25","loc":"p.39","hash":"48d0911f5e2ea788","status":"verified","terms":["Haim","Bar","Lev"],"hint":["named for Israeli Chief of Staff Haim Bar-Lev"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v25.xml"}
 ]}

@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/egymonuments-barsbay-madrasa","loc":"","hash":"247c48f776e8aa92","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-barsbay-madrasa","loc":"","hash":"888035795e91d4ae","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.219","hash":"6bbce23b1c87bef5","status":"verified","terms":["Muizz","Street"],"hint":["chapter and verse to the conditions"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n218"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.219","hash":"91d8b15dcf2d4739","status":"verified","terms":["Alexandria","Europeans","India"],"hint":["established a number of government monopolies","Cyprus"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n218"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.219","hash":"dbdce4230df5afcd","status":"verified","terms":["Sixty"],"missing":["Sufi"],"hint":["cruciform interior similar"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n218"}
+]}
