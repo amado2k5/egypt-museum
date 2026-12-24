@@ -7,6 +7,7 @@ import { chapterForYear } from '../../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { date } from '../lib/dates.ts';
 import { bookParts, cutPages, gallery, PICTURES, placeInBook, riverSteps, yearsOf, type Chapter, type EarlyPicture, type Gallery, type SetPictures } from '../lib/early.ts';
+import { plainTitle, wholeTitle } from '../lib/early-names.ts';
 import { h, join, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { anchorHeadings, leavesOf, Notes, prose, splitFront } from '../lib/prose.ts';
@@ -32,7 +33,7 @@ const HOME: Crumb = [PICTURES, t('pic.short')];
 const setUrl = (s: SetPictures) => `${PICTURES}${s.set.id}/`;
 const chapterUrl = (s: SetPictures, id: string) => `${setUrl(s)}${id}/`;
 
-/** "898 plates, dated 1809 to 1817 by their sources". */
+/** "898 plates, dated 1809 to 1817 by the sources". */
 function countLine(s: SetPictures): string {
   const [from, to] = yearsOf(s.list);
   const n = howMany(s.list.length, s.set);
@@ -183,6 +184,18 @@ function chapterOf(p: EarlyPicture): string | undefined {
 
 const factOf = (r: R, k: string): string => { const v = r.facts?.find((f) => f.k === k)?.v; return v === undefined ? '' : String(v); };
 
+/** The longest text of a source that the page of a picture shows. */
+const WORDS_MAX = 300;
+
+/** What the source says about a picture, when it says more than the title. */
+function wordsOf(p: EarlyPicture): string {
+  const bare = (s: string) => plainTitle(s).replace(/[^\p{L}\p{N}]/gu, '');
+  const text = (p.r.desc ?? '').replace(/\s+/g, ' ').trim();
+  const has = bare(text);
+  if (!has || bare(wholeTitle(p.r.label, p.r.desc)).includes(has) || bare(p.title).includes(has) || has.replace(/bonfils$/, '') === bare(p.title)) return '';
+  return text.length > WORDS_MAX ? `${text.slice(0, WORDS_MAX).replace(/\s+\S*$/, '')} …` : text;
+}
+
 /** The page of one picture. */
 function picturePage(store: Store, g: Gallery, s: SetPictures, p: EarlyPicture): string {
   const { r, set } = p;
@@ -195,16 +208,20 @@ function picturePage(store: Store, g: Gallery, s: SetPictures, p: EarlyPicture):
     [t('pic.set'), h`<a href="${setUrl(s)}">${set.label}</a>`],
     ...(chapter ? [[t('pic.chapter'), h`<a href="${chapterUrl(s, chapter.id)}">${chapter.label}</a>`] as [string, Raw]] : []),
     ...(placeInBook(p) ? [[t('pic.place'), placeInBook(p)] as [string, string]] : []),
-    ...(p.when ? [[set.book ? t('pic.date.library') : t('pic.date.source'), p.when] as [string, string]] : []),
+    ...(p.when ? [[set.book ? t('pic.date.library') : p.fromWords ? t('pic.date.words') : t('pic.date.source'), p.when] as [string, string]] : []),
     ...(factOf(r, 'author') ? [[t('pic.author'), factOf(r, 'author')] as [string, string]] : []),
-    ...(p.title !== r.label ? [[t('pic.title.source'), r.label] as [string, string]] : []),
+    ...(p.title !== r.label ? [[t('pic.title.source'), wholeTitle(r.label, r.desc)] as [string, string]] : []),
+    ...(!set.book && wordsOf(p) ? [[t('pic.words'), wordsOf(p)] as [string, string]] : []),
     ...(r.file?.ow && r.file.oh ? [[t('pic.size'), t('pic.size.px', num(r.file.ow), num(r.file.oh))] as [string, string]] : []),
     ...(lic ? [[t('pic.licence'), lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : lic.label] as [string, Raw | string]] : []),
     ...(set.book ? [[t('pic.english'), t('pic.english.by')] as [string, string]] : []),
   ];
   const old = (r.names ?? []).map((n) => h`<p class="old-title"><span class="k">${r.x?.read === 'plate' ? t('pic.fr.plate') : t('pic.fr.library')}</span> ${foreign(n.t, n.lang)}</p>`);
   const at = mates.indexOf(p);
-  const more = mates.length > 1 ? [1, 2, 3, 4].map((n) => mates[(at + n) % mates.length]).filter((x, i, l) => x !== p && l.indexOf(x) === i) : [];
+  const more = mates.length > 1 ? [1, 2, 3, 4, 5, 6].map((n) => mates[(at + n) % mates.length]).filter((x, i, l) => x !== p && l.indexOf(x) === i) : [];
+  // A photograph has no chapter: it leads to the other early pictures of the thing that it shows.
+  const same = set.book ? undefined : p.shows.find((x) => (g.of.get(x.id)?.length ?? 0) > 1);
+  const others = same ? g.of.get(same.id)!.filter((x) => x !== p) : [];
   const { up, down } = riverSteps(g, p);
   const step = (x: EarlyPicture | undefined, key: string, word: string, rel = '') => (x ? h`<li class="go-${key}"><a href="${x.url}" data-go="${key}"${rel ? raw(` rel="${rel}"`) : ''}><span class="dir">${word}</span> <span class="to">${x.title}</span></a></li>` : '');
   const steps = [step(p.prev, 'e', t('pic.prev', set.one), 'prev'), step(p.next, 'l', t('pic.next', set.one), 'next'), step(up, 'u', t('compass.upstream')), step(down, 'd', t('compass.downstream'))];
@@ -219,6 +236,7 @@ ${p.shows.length ? h`<section aria-labelledby="h-shows"><h2 id="h-shows">${t('pi
 ${p.about.length ? h`<section aria-labelledby="h-about"><h2 id="h-about">${t('pic.about')}</h2>${cards(store, p.about)}</section>` : ''}
 ${!p.shows.length && !p.about.length ? h`<p class="library-note">${t('pic.nolink')}</p>` : ''}
 ${more.length && chapter ? h`<section aria-labelledby="h-more"><h2 id="h-more">${t('pic.more', chapter.label)}</h2>${tiles(more)}<p class="more"><a href="${chapterUrl(s, chapter.id)}">${t('pic.more.all', howMany(mates.length, set))}</a></p></section>` : ''}
+${same ? h`<section aria-labelledby="h-same"><h2 id="h-same">${t('pic.of', same.label)}</h2>${tiles(others.slice(0, EARLY_CAP))}${others.length > EARLY_CAP ? h`<p class="more"><a href="${same.url}${EARLY_LIST}">${t('pic.sect.all', num(others.length + 1))}</a></p>` : ''}</section>` : ''}
 </div></div>
 ${steps.some(Boolean) ? h`<nav class="compass" aria-label="${t('compass.label')}"><ul>${steps}</ul></nav>` : ''}
 ${sources(store, notes, p.title, p.url)}

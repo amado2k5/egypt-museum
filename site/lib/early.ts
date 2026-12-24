@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { cut } from '../scripts/search-keys.js';
-import { namedIn } from './early-names.ts';
+import { namedIn, wholeTitle } from './early-names.ts';
 import type { R, Store } from './store.ts';
 
 export const PICTURES = '/collection/pictures/';
@@ -38,6 +38,8 @@ export type EarlyPicture = {
   /** The date as the source gives it, or as the words of the source tell it. */
   when: string;
   year: number;
+  /** True when the date is read from words of the source, and not from its date field. */
+  fromWords?: boolean;
   /** The records that the picture shows, and those that it only belongs to. */
   shows: R[];
   about: R[];
@@ -98,22 +100,22 @@ function dateWords(date: string): string {
  * gives, when it is not later than the set allows. A scan often carries only the day of the scan; then words of
  * the source count: those that the set names (`says`), or "c. 1858" in the text of a picture that has no date.
  */
-export function earlyDate(r: Media, set: Pick<EarlySet, 'last' | 'says'>): { when: string; year: number } | undefined {
+export function earlyDate(r: Media, set: Pick<EarlySet, 'last' | 'says'>): { when: string; year: number; fromWords?: boolean } | undefined {
   const date = factOf(r, 'date') ?? factOf(r, 'date that the library gives');
   const year = date ? lastYearOf(date) : undefined;
   if (year !== undefined && year <= set.last) return { when: dateWords(date!), year };
   const words = [r.label, r.desc, factOf(r, 'author')].filter(Boolean).join('\n');
-  for (const s of set.says ?? []) if (words.includes(s.has)) return { when: s.when, year: s.year };
+  for (const s of set.says ?? []) if (words.includes(s.has)) return { when: s.when, year: s.year, fromWords: true };
   if (!date) {
     const m = /\b(?:c\.|ca\.|circa) ?(1[5-9]\d\d)\b/.exec(words);
-    if (m && Number(m[1]) <= set.last) return { when: `about ${m[1]}`, year: Number(m[1]) };
+    if (m && Number(m[1]) <= set.last) return { when: `about ${m[1]}`, year: Number(m[1]), fromWords: true };
   }
   return undefined;
 }
 
 /** The title of a picture without the parts of a file name ("LCCN2004666823", "RP-F-F25401-AG"). */
 export function shortTitle(label: string, strip: string[]): string {
-  let s = label.replace(/_/g, ' ').trim();
+  let s = label.replace(/_/g, ' ').replace(/(?<=[\p{L}\d])&(?=\p{L})/gu, ' & ').trim();
   for (let again = true; again;) {
     again = false;
     for (const x of strip) {
@@ -175,7 +177,7 @@ export function gallery(store: Store): Gallery {
     const list: EarlyPicture[] = [];
     for (const r of all) {
       if (!showable(r)) continue;
-      const d = set.book ? { when: factOf(r, 'date that the library gives') ?? '', year: lastYearOf(factOf(r, 'date that the library gives') ?? '') ?? 1809 } : earlyDate(r, set);
+      const d: ReturnType<typeof earlyDate> = set.book ? { when: factOf(r, 'date that the library gives') ?? '', year: lastYearOf(factOf(r, 'date that the library gives') ?? '') ?? 1809 } : earlyDate(r, set);
       if (!d) continue;
       const linked = (p: string) => (r.rel ?? []).filter((e) => e[0] === p).map((e) => store.byId.get(e[1])).filter((x): x is R => Boolean(x) && !neverShown(x!));
       const shows = linked('depicts');
@@ -194,8 +196,8 @@ export function gallery(store: Store): Gallery {
       const chapter = set.book ? String(r.x?.chapter) : undefined;
       if (chapter !== undefined && !chapterAt.has(chapter)) throw new Error(`${r.id} names the chapter "${chapter}", which schema/early-pictures/chapters.json does not have`);
       list.push({
-        r, set, url: `${PICTURES}${set.id}/${pictureSlug(r.id)}/`, title: set.book ? r.label : shortTitle(r.label, [...(set.strip ?? []), ...strip]),
-        when: d.when, year: d.year, shows, about: about.filter((x) => !shows.includes(x)), ...(chapter ? { chapter } : {}),
+        r, set, url: `${PICTURES}${set.id}/${pictureSlug(r.id)}/`, title: set.book ? r.label : shortTitle(wholeTitle(r.label, r.desc), [...(set.strip ?? []), ...strip]),
+        when: d.when, year: d.year, ...(d.fromWords ? { fromWords: true } : {}), shows, about: about.filter((x) => !shows.includes(x)), ...(chapter ? { chapter } : {}),
       });
     }
     if (!list.length) continue;

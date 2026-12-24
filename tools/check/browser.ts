@@ -62,7 +62,12 @@ function samplePages(): string[] {
     '/writing/signs/', '/writing/royal-names/',
     // The Connections explorer: the first view, and a question. The server of this check has no graph service, so
     // the second page is measured as a visitor sees it when the service is away.
-    '/connections/', '/connections/?id=person/hatshepsut'];
+    '/connections/', '/connections/?id=person/hatshepsut',
+    // The gallery of early pictures: its first page, the plates of the book, a chapter, a list of a part, a plate,
+    // a plate behind the notice, a photograph, and a search that finds a plate by its French title.
+    '/collection/pictures/', '/collection/pictures/description-de-l-egypte/', '/collection/pictures/description-de-l-egypte/philae/',
+    '/collection/pictures/description-de-l-egypte/part/antiquities-1/', '/collection/pictures/description-de-l-egypte/1268116/',
+    '/collection/pictures/description-de-l-egypte/1267978/', '/collection/pictures/frith-egypt/1768041/', '/search/?q=mosqu%C3%A9e+de+Touloun'];
   const urls: string[] = [];
   for (let i = 1; existsSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`)); i++) {
     for (const m of readFileSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) urls.push(m[1]);

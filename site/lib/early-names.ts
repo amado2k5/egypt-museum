@@ -20,15 +20,20 @@ export function plainTitle(s: string): string {
   return s.normalize('NFD').replace(/(?<=[a-z])\p{M}/giu, '').normalize('NFC').toLowerCase();
 }
 
-/** The whole title: a long title is cut with "…" in the label, and the text of the picture then has all of it. */
+/** The longest title that a page shows for a picture whose label is cut. */
+const TITLE_MAX = 170;
+
+/** The whole title: a label that is cut with "…" gives way to the text of the picture, when that text begins with the same words. */
 export function wholeTitle(label: string, desc?: string): string {
-  const start = plainTitle(label.replace(/…$/, '')).replace(/[^\p{L}\p{N}]/gu, '').slice(0, 24);
-  return desc && label.endsWith('…') && plainTitle(desc).replace(/[^\p{L}\p{N}]/gu, '').startsWith(start) ? `${label} ${desc}` : label;
+  const bare = (s: string) => plainTitle(s).replace(/[^\p{L}\p{N}]/gu, '');
+  if (!desc || !label.endsWith('…') || !bare(desc).startsWith(bare(label.slice(0, -1)).slice(0, 24))) return label;
+  const text = desc.replace(/\s+/g, ' ').trim();
+  return text.length <= TITLE_MAX ? text : label;
 }
 
 /** The ids of the records that a picture shows, and of those that it only belongs to, by the words of its title. */
 export function namedIn(label: string, desc: string | undefined, set: string, names?: NameEntry[]): { shows: string[]; about: string[] } {
-  const title = plainTitle(wholeTitle(label, desc));
+  const title = plainTitle(`${label} ${wholeTitle(label, desc)}`);
   const text = plainTitle(`${label} ${desc ?? ''}`);
   const shows: string[] = [];
   const about: string[] = [];

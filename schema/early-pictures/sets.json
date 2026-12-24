@@ -1,8 +1,11 @@
 {
  "about": "The sets of the gallery \"Early pictures of Egypt\" (docs/engineering/17-plates.md). A set is every media record with this name in `x.set`. A picture of a set enters the gallery only when its own record says that it is early: `last` is the last year that the date of the source may give; `says` names words in the title, the text or the author of the source that date a picture whose date is only the day of the scan. `strip` holds the parts of the file names of the libraries that are not a part of a title (regular expressions). `one` and `many` are the words for the pictures of the set. `start` names the pictures that the page of the set shows first.",
  "strip": [
-  " LCCN\\d+( \\(cropped\\))?$", "( -|,)? (Clevelan.*|btv1b\\w+.*)$", ",? RP-F-[\\w-]+(\\(?[\\w-]*\\)?)?$", " \\((titel|ti|tit|tite) op object\\)", " \\(titel op obj.*$", " - Google Art Project.*$",
-  " Wellcome [VL]\\d+$", " - WGA\\d+$", " LCCN\\d*…?$", " - Bonfils\\.?…?$", ", Bestanddeelnr [\\d-]+$", "\\.$"
+  " LCCN\\d+( \\(cropped\\))?$", "( -|,)? (Clevelan.*|btv1b\\w+.*)$", ",? RP-F-[\\w-]+(\\(?[\\w-]*\\)?)?$", " \\((titel|ti|tit|tite) op object\\)", " \\(t(i(t(el?)?)?)?( op( obj\\w*)?)?…$", " - Google Art Project.*$", " - Google Art…$",
+  " Wellcome [VL]\\d+$", " - WGA\\d+$", " LCCN\\d*…?$", " - Bonfils\\.?…?$", ", Bestanddeelnr [\\d-]+$", "\\.$",
+  "-? MET D[PT]\\d+$", " LACMA M\\.[\\d.]+$", " - \\d{4}\\.\\d+$", " - B\\d{4}\\.\\d+\\.\\d+.*$", " \\(\\d{7,}\\)$", " \\(Zeno Fotografie\\)$", " \\(Getty \\w+\\)$", ", 1855–98, Albumen silver print, MoMA.*$", "^-(?=\\p{Lu})", " -\\d\\d$",
+  "\\) by David Roberts, RA$", "^David Roberts ?- ?", "^Frith, Francis \\(1822-1898\\) - (Views in Egypt and Nubia - )?(n\\. \\d+ - )?", "^Frith, Francis - ", "^Francis Frith( \\(English\\)?)?( -|,) ", "^Francis Frith (?=Dendera|Karnak)", "^F\\. Frith - ", " - Frith\\.?( \\(cropped\\)| 1857)?$", "-Francis Frith$", " \\(Francis Frith\\)$", ",? by Francis Frith(, \\d{4})?$",
+  "^Félix Bonfils( \\(French, 1831-1885\\))?( -|,) ", " - Bonfils; F\\. Bonfils$", " / Bonfils\\.?$", "(?<=^[^\\[]*)\\]$", " by Félix Bonfils.*$", "(?<=^[^(]*)\\)$"
  ],
  "sets": [
   {
@@ -33,13 +36,17 @@
    "one": "photograph", "many": "photographs", "last": 1914,
    "says": [
     { "has": "Frith, Francis (1822-1898)", "when": "not later than 1898", "year": 1898 },
-    { "has": "Francis Frith (1822 – 1898)", "when": "not later than 1898", "year": 1898 }
+    { "has": "Francis Frith (1822 – 1898)", "when": "not later than 1898", "year": 1898 },
+    { "has": "Francis Frith 1857 Accession", "when": "1857", "year": 1857 },
+    { "has": "by Francis Frith (Getty", "when": "not later than 1898", "year": 1898 },
+    { "has": "Village on the Nile, 1891", "when": "1891", "year": 1891 }
    ],
    "lede": "Early photographs of Egypt, Nubia and Sinai. Many are by Francis Frith; the author that the source names stands on the page of each picture."
   },
   {
    "id": "bonfils", "label": "Maison Bonfils", "title": "Photographs of the Maison Bonfils",
    "one": "photograph", "many": "photographs", "last": 1920,
+   "says": [{ "has": "The Great Sphinx of Giza in 1867", "when": "1867", "year": 1867 }],
    "lede": "Photographs of Egypt by the Maison Bonfils, a photographic studio in Beirut."
   },
   {
