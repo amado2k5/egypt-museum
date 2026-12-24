@@ -183,7 +183,7 @@ export function signsIndex(store: Store, out: Out): number {
 <p class="sign-about">${t('sign.about.code')} ${data ? h`${t('sign.about.data')} <a href="${data.url}">${data.label}</a>. ` : ''}${names ? h`${t('sign.about.groups')} <a href="${names.url}">${names.label}</a>. ` : ''}${chart ? h`${t('sign.about.names')} <a href="${chart.url}">${chart.label}</a>. ` : ''}${used ? h`${t('sign.about.kings', num(used))} <a href="${ROYAL_INDEX}">${t('name.all')}</a>` : ''}</p></header>
 ${nav}
 ${sections}</div>`;
-  out.page(SIGNS_INDEX, page(store, { url: SIGNS_INDEX, title, desc: intro, hall: 'writing', layout: 'p-list' }, body));
+  out.page(SIGNS_INDEX, page(store, { url: SIGNS_INDEX, title, desc: intro, hall: 'writing', layout: 'p-list', head: raw('<link rel="stylesheet" href="/assets/sign-list.css">') }, body));
   return 1 + royalIndex(store, out);
 }
 

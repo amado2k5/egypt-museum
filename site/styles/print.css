@@ -6,6 +6,8 @@
   a { text-decoration: none; }
   .sources a[rel~="external"]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; }
   .fig, .card, .facts > div { break-inside: avoid; }
+  /* A tall picture leaves room for the title above it: without the limit it moved to a page of its own. */
+  .fig img { width: auto; max-width: 100%; height: auto; max-height: 120mm; }
   /* The list of a governorate: two columns, and a small box to tick for each place. */
   .print-hint { display: none; }
   h2, h3 { break-after: avoid; }
