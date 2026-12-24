@@ -93,6 +93,32 @@ test('the dump of a catalogue card gives its title, or nothing', () => {
   assert.equal(made.rec.desc, 'Karnak. Ruines du 3me pylône (Bonfils)');
 });
 
+test('a file that was asked for under another name keeps that name for the linker', () => {
+  const made = commonsMediaRecord({ ...side, asked: ['File:Karnak_old_name.jpg', 'File:Karnak.jpg', side.title!] }, picture);
+  assert.ok('rec' in made);
+  const also = (made.rec.x as { also?: string[] }).also;
+  assert.ok(also?.includes('File:Karnak_old_name.jpg'));
+  assert.ok(!also?.includes(side.title!));
+  const plainOne = commonsMediaRecord(side, picture);
+  assert.ok('rec' in plainOne);
+  assert.equal((plainOne.rec.x as { also?: string[] }).also, undefined);
+});
+
+test('a title that says nothing of the picture gives way to the description', () => {
+  const made = commonsMediaRecord({
+    ...side, title: 'File:Egyptian illustration from the public domain, digitally enhanced by rawpixel-com 92.jpg',
+    description: "Types &amp; Portraits (Ladies of various eras) from Histoire de l'art égyptien (1878) by Émile Prisse d'Avennes (1807-1879). Digitally enhanced by rawpixel.",
+  }, picture);
+  assert.ok('rec' in made);
+  assert.equal(made.rec.label, "Types & Portraits (Ladies of various eras) from Histoire de l'art égyptien (1878) by…");
+  // The source still names the file.
+  assert.equal(made.rec.src![0].loc, 'File:Egyptian illustration from the public domain, digitally enhanced by rawpixel-com 92.jpg');
+  // Without a description the title stays.
+  const bare = commonsMediaRecord({ ...side, title: 'File:Illustration by David Roberts, digitally enhanced by rawpixel-com 91.jpg', description: '' }, picture);
+  assert.ok('rec' in bare);
+  assert.equal(bare.rec.label, 'Illustration by David Roberts, digitally enhanced by rawpixel-com 91');
+});
+
 test('a description that is not in Latin letters is not the alternative text; the title is', () => {
   const made = commonsMediaRecord({ ...side, description: 'גשר על התעלה' }, picture);
   assert.ok('rec' in made);

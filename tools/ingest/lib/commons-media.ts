@@ -10,6 +10,8 @@ export type Sidecar = {
   title?: string; pageid?: string | number; file_url?: string; description_url?: string; license?: string;
   license_url?: string; artist?: string; credit?: string; date?: string; description?: string; categories?: string;
   set?: string;
+  /** The titles under which the file was asked for, when it was harvested by name (a renamed file has two). */
+  asked?: string[];
 };
 
 const clip = (s: string, max: number): string => {
@@ -131,6 +133,9 @@ export function captionOf(description: string): string | undefined {
   return desc || undefined;
 }
 
+/** A file title that says nothing of the picture: the uploads of rawpixel are numbered copies of one phrase. */
+const EMPTY_TITLE = /digitally enhanced by rawpixel/i;
+
 export type CommonsLicence = { cls: string; copy: boolean; name: string; why?: string };
 
 /**
@@ -231,9 +236,12 @@ export function commonsMediaRecord(
   const ai = aiMade(s);
   if (ai) return { why: `made or changed by an AI tool ("${ai}")` };
   if (!s.description_url || !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(s.description_url)) return { why: 'no file page' };
-  const label = fileTitle(s.title);
-  if (!label) return { why: 'no title' };
+  const title = fileTitle(s.title);
+  if (!title) return { why: 'no title' };
   const desc = captionOf(s.description ?? '');
+  // A title that says nothing of the picture gives way to what the description says before its closing phrase.
+  const said = (desc ?? '').replace(/[.,;]?\s*Digitally enhanced\b.*$/i, '').trim();
+  const label = EMPTY_TITLE.test(title) && said && LATIN.test(said) ? said : title;
   const flags = flagsAfterLook(commonsFlags(s), look);
   const hidden = flags.includes('prophet-depiction');
   const facts: Fact[] = [];
@@ -243,6 +251,8 @@ export function commonsMediaRecord(
   fact('date', plain((s.date ?? '').split(/date QS:/)[0]));
   fact('origin', originOf(s.credit));
   const cats = categoriesOf(s);
+  // The other names of the file: the linker knows a picture by each of them.
+  const also = [...new Set((s.asked ?? []).map((t) => plain(t)).filter((t) => /^File:/.test(t) && t.replace(/_/g, ' ') !== plain(s.title).replace(/_/g, ' ')))];
   return {
     rec: {
       id: `media/commons-${id}`, kind: 'image', label: clip(label, 90),
@@ -255,7 +265,10 @@ export function commonsMediaRecord(
       src: [{ id: 'source/wikimedia-commons', loc: plain(s.title), url: (s.file_url ?? s.description_url).split('?')[0], ...(at ? { at } : {}) }],
       prov: { by: 'ingest/commons-media', v: 1 },
       ...(flags.length ? { flags } : {}),
-      x: { ...(hidden ? { base: picture.base } : {}), ...(s.set ? { set: s.set } : {}), ...(s.license_url ? { licence_url: s.license_url } : {}), ...(cats.length ? { categories: cats } : {}) },
+      x: {
+        ...(hidden ? { base: picture.base } : {}), ...(s.set ? { set: s.set } : {}), ...(s.license_url ? { licence_url: s.license_url } : {}),
+        ...(cats.length ? { categories: cats } : {}), ...(also.length ? { also } : {}),
+      },
     },
   };
 }

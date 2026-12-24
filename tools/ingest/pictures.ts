@@ -10,26 +10,12 @@
 // that entity in the compact work file of the Wikidata ingest.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { readJsonl } from './lib/jsonl.ts';
-import { DATA, ROOT, WORK } from './lib/paths.ts';
+import { ROOT, WORK } from './lib/paths.ts';
+import { loadTargets, records } from './lib/picture-targets.ts';
 import sharp from 'sharp';
 import { classOf, LINK_CLASSES, LINK_DIR, linkLine, linkPictures, printOf, readRefused, type Picture, type Target } from './lib/pictures.ts';
-import type { Rec } from './lib/types.ts';
-import { best, val, type WdEntity } from './lib/wd.ts';
 
 const DRY = process.argv.includes('--dry');
-
-/** The records of one class, read line by line. `only` leaves out lines that do not hold the given text. */
-function* records(cls: string, prefix = '', only?: string[]): Generator<Rec> {
-  const dir = join(DATA, cls);
-  if (!existsSync(dir)) return;
-  for (const f of readdirSync(dir).filter((x) => x.endsWith('.jsonl') && x.startsWith(prefix)).sort()) {
-    for (const text of readFileSync(join(dir, f), 'utf8').split('\n')) {
-      if (!text || (only && !only.some((o) => text.includes(o)))) continue;
-      yield JSON.parse(text) as Rec;
-    }
-  }
-}
 
 // 1. The pictures of Commons.
 const pictures: Picture[] = [];
@@ -69,36 +55,7 @@ if (read && !DRY) {
 }
 
 // 2. The records, and the Wikidata entities of the records that carry no statement of their own.
-const recs: Rec[] = [];
-const ask = new Set<string>();
-for (const cls of LINK_CLASSES) {
-  for (const r of records(cls, '', ['"p18"', '"commonscat"', '"wikidata"'])) {
-    const q = r.ext?.wikidata;
-    const own = typeof r.x?.p18 === 'string' || typeof r.x?.commonscat === 'string';
-    if (!own && !q) continue;
-    recs.push(r);
-    // A person who is never shown is asked for too: every image statement of the entity is kept away.
-    if (q && (!own || r.flags?.includes('no-depiction'))) ask.add(q);
-  }
-}
-const entities = new Map<string, WdEntity>();
-const compact = join(WORK, 'wd', 'compact.jsonl');
-if (ask.size) {
-  if (!existsSync(compact)) throw new Error(`${compact} is not there; run tools/ingest/wikidata-compact.ts first`);
-  for (const e of readJsonl<WdEntity>(compact)) if (ask.has(e.q)) entities.set(e.q, e);
-}
-const strings = (xs: unknown[]): string[] => xs.map((x) => val<unknown>(x)).filter((v): v is string => typeof v === 'string' && v !== '');
-const targets: Target[] = recs.map((r) => {
-  const e = r.ext?.wikidata ? entities.get(r.ext.wikidata) : undefined;
-  const never = Boolean(r.flags?.includes('no-depiction'));
-  const p18 = [
-    ...(typeof r.x?.p18 === 'string' ? [r.x.p18] : []),
-    // For a person who is never shown every statement counts, whatever its rank.
-    ...(e ? strings(never ? e.c.P18 ?? [] : typeof r.x?.p18 === 'string' ? [] : best(e, 'P18')) : []),
-  ];
-  const cat = typeof r.x?.commonscat === 'string' ? r.x.commonscat : e ? strings(best(e, 'P373'))[0] : undefined;
-  return { id: r.id, cls: classOf(r.id), label: r.label, flags: r.flags ?? [], p18: [...new Set(p18)], ...(cat ? { commonscat: cat } : {}) };
-});
+const targets: Target[] = loadTargets();
 
 // 3. The links.
 const { links, stats, left } = linkPictures(pictures, targets, readRefused());

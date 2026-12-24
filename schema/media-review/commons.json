@@ -5,11 +5,13 @@
     {"set": "david-roberts-egypt", "pictures": 9, "how": "every picture on a contact sheet, 200 px a picture", "at": "2026-12-24"},
     {"set": "egyptian-revolution-1919", "pictures": 95, "how": "every picture on contact sheets of 48, 200 px a picture; 6 doubtful ones at 530 px", "at": "2026-12-24"},
     {"set": "egyptian-revolution-1952", "pictures": 19, "how": "every picture on a contact sheet, 200 px a picture; 3 doubtful ones at 530 px", "at": "2026-12-24"},
+    {"set": "elephantine-papyri", "pictures": 743, "how": "every picture on contact sheets of 80, 160 px a picture (fragments of papyrus with writing); 6 doubtful ones at 530 px", "at": "2026-12-24"},
     {"set": "frith-egypt", "pictures": 233, "how": "every picture on contact sheets of 48, 200 px a picture; 6 doubtful ones at 530 px", "at": "2026-12-24"},
     {"set": "lepsius-denkmaeler", "pictures": 1, "how": "the one picture at 790 px", "at": "2026-12-24"},
     {"set": "prisse-d-avesnes", "pictures": 382, "how": "every picture on contact sheets of 48, 200 px a picture", "at": "2026-12-24"}
   ],
   "flag": [
+    {"id": "media/commons-47525642", "flag": "prophet-depiction", "why": "a book illustration of 1913 with the sage Ahiqar; some identify Ahiqar with Luqman, whom a few count among the prophets (in doubt: flagged)"},
     {"id": "media/commons-85409455", "flag": "prophet-depiction", "why": "a church interior hung with icons; in doubt, flagged"},
     {"id": "media/commons-85409472", "flag": "prophet-depiction", "why": "the Greek altar of Calvary: a crucifix and figures beside it"},
     {"id": "media/commons-85409947", "flag": "prophet-depiction", "why": "a church interior hung with icons; in doubt, flagged"},
@@ -54,6 +56,7 @@
     {"id": "media/commons-20121835", "why": "not of Egypt: Palestine"},
     {"id": "media/commons-20235602", "why": "not of Egypt: Tunis"},
     {"id": "media/commons-33421585", "why": "not of Egypt: Palestine"},
+    {"id": "media/commons-34946895", "why": "not needed: a user's drawing of 2014 of the sage Ahiqar; not a papyrus and not historical art"},
     {"id": "media/commons-36872360", "why": "not of Egypt: Palestine"},
     {"id": "media/commons-38870944", "why": "not usable: an undated portrait of the 1930s or 1940s without an author; the ground 'old' on Commons is not supported, and Egyptian law alone is not enough (in doubt: left out)"},
     {"id": "media/commons-42045278", "why": "not of Egypt: Jordan"},

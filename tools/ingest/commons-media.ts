@@ -31,17 +31,19 @@ import type { Rec } from './lib/types.ts';
 // schema/media-review/commons.json, move the name from WAITING to SETS, run this tool, then
 // `node tools/media/derive.ts --sets <name>` and `node tools/media/pack.ts`, and commit the records and the pack
 // index together (the check `licences` asks for every file of every record).
+/** The set of the lead pictures: files that were harvested by name, each the image statement of a record. */
+export const LEADS = 'wikidata-leads';
 export const SETS: string[] = [
-  'bonfils', 'david-roberts-egypt', 'egyptian-revolution-1919', 'egyptian-revolution-1952', 'frith-egypt', 'lepsius-denkmaeler',
-  'prisse-d-avesnes',
+  'bonfils', 'david-roberts-egypt', 'egyptian-revolution-1919', 'egyptian-revolution-1952', 'elephantine-papyri', 'frith-egypt',
+  'lepsius-denkmaeler', 'prisse-d-avesnes',
 ];
 /**
  * Sets of the harvest that are not in the museum: nobody has looked at every one of their pictures yet.
  * `docs/engineering/13-media.md`, section 10, says why, and why the sets of the two wars and of 2011 wait longest.
  */
 export const WAITING: string[] = [
-  'description-de-l-egypte', 'egyptian-revolution-2011', 'elephantine-papyri', 'history-of-cairo', 'islamic-architecture-cairo',
-  'october-war-1973', 'suez-crisis',
+  'description-de-l-egypte', 'egyptian-revolution-2011', 'history-of-cairo', 'islamic-architecture-cairo', 'october-war-1973',
+  'suez-crisis',
 ];
 
 /** A JSON file of the repository whose problems stop the tool. */
@@ -98,7 +100,9 @@ function main(): void {
       if (findBlocked(JSON.stringify(made.rec)).length) { bump('left out by the content-safety rule'); continue; }
       candidates[set]++;
       const words = commonsFlagWords(side);
-      const place = where([fileTitle(s.title), ...categoriesOf(side)]);
+      // A lead picture was asked for by name, as the image statement of a record of the museum: the place words
+      // of its title do not decide whether it belongs here.
+      const place = set === LEADS ? { cls: 'egypt' as const } : where([fileTitle(s.title), ...categoriesOf(side)]);
       const line = `${made.rec.id} | ${set} | ${made.rec.label}`;
       if (listOnly) {
         listed.push({
