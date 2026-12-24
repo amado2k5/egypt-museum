@@ -6,6 +6,7 @@ import { englishTitle } from './english-titles.ts';
 import { formerIdsOfFixes, withFormer } from './fixes.ts';
 import { stripHonorifics } from './formulas.ts';
 import { houseStyle } from './house-style.ts';
+import { guardLiving } from './living.ts';
 import { guardNames } from './names-guard.ts';
 import { DATA } from './paths.ts';
 import type { Rec } from './types.ts';
@@ -120,6 +121,7 @@ export function unfitDescription(id: string, desc: string): boolean {
 export function recordLine(rec: Rec): string {
   const c = clean(rec) as Record<string, unknown>;
   guardNames(c);
+  guardLiving(c);
   englishTitle(c);
   houseStyle(c);
   if (typeof c.desc === 'string' && unfitDescription(String(c.id), c.desc)) delete c.desc;

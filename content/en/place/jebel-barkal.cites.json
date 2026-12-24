@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baikie-history-of-egypt-from-the-earliest-times-to-the-1929","loc":"p.239","hash":"4db9205f88906f15","status":"verified","terms":["British","Museum"],"hint":["British Museum"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34561/page/n238"},
+{"s":"source/baikie-history-of-egypt-from-the-earliest-times-to-the-1929","loc":"p.239","hash":"d2d6bf9539921ec6","status":"verified","terms":["Amenhotep"],"missing":["Kush"],"hint":["removed from Soleb"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34561/page/n238"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.141","hash":"354c82d952c8d8cf","status":"verified","terms":["Mariette","Cairo"],"missing":["Auguste"],"hint":["huge stele","Mariette"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n140"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.141","hash":"931dfaa89e95cdcd","status":"verified","missing":["Piye"],"hint":["conquered Egypt","capital at Gebel Barkal"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n140"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.185","hash":"3be35fe8803cb25d","status":"verified","terms":["Barkal"],"missing":["Jebel","Sudan"],"hint":["Holy Mountain"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n184"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.185","hash":"9b893024b89ad350","status":"verified","terms":["Bes"],"missing":["Taharqa"],"hint":["solid rock","statues of the god Bes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n184"}
+]}

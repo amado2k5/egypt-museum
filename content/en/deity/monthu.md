@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+For the Egyptians Monthu was a god of war. He has the head of a hawk, with the disk of the sun and two high feathers, and a curved sword in his hand. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.52 "head of a hawk|two high plumes"} The chief place of his cult was Hermonthis, now [Armant](/place/armant/), south of Thebes. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.48 "chief seat of his worship was at Hermonthis"} In another town he had the head of a bull. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.53 "head of a bull"} He is old: a pyramid text of the 6th Dynasty already names him. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.51 "Pyramid Texts|VIth Dynasty"} Kings of the 11th Dynasty called themselves Mentuhotep, a name made from his. {cite:weigall-a-history-of-the-pharaohs-1925 p.349 "compounded of that of the war-god"} In the story of the battle of Kadesh [Ramesses II](/person/ramesses-ii/) takes up the weapons of his father Monthu and rages like him. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.53 "raged at them like Menthu"} By then [Amun](/deity/amun/) had become the great god of Thebes, and his priests made room for the older lord beside him. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.48 "priests of Amen to incorporate him"}

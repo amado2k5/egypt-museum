@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"1c1d27250e492500","status":"verified","terms":["Nile"],"hint":["Sporting Club","Aquarium"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"3d80a210b109f5a1","status":"verified","terms":["Bulaq"],"missing":["1912"],"hint":["1909-12","lifting span"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"5f86243dc302bae1","status":"verified","missing":["19"],"hint":["Ghezireh Palace Hotel"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"9be804437482bd74","status":"verified","terms":["Gezira","Nile","Cairo"],"hint":["an island in the Nile"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"e4b5d017d277a9d1","status":"verified","missing":["1914"],"hint":["fashionable resort"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/lane-poole-cairo-sketches-of-its-history-monuments-and-social-1898","loc":"p.307","hash":"5f86243dc302bae1","status":"verified","missing":["19"],"hint":["islands of","Gezira"],"offset":0,"leaf":"https://archive.org/details/cairosketchesit01lanegoog/page/n306"},
+{"s":"source/lane-poole-cairo-sketches-of-its-history-monuments-and-social-1898","loc":"p.307","hash":"7fd11c34acbe9c64","status":"verified","hint":["eyesore"],"offset":0,"leaf":"https://archive.org/details/cairosketchesit01lanegoog/page/n306"},
+{"s":"source/wikidata","loc":"Q512874","hash":"b643c85d4eb44588","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Itjtawy was the capital of Egypt under the [12th Dynasty](/state/twelfth-dynasty-of-egypt/), and nobody has found it yet for certain. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.247 "exact spot cannot now be identified"} King [Amenemhat I](/person/amenemhat-i/) built it on the west bank, some miles south of [Memphis](/place/memphis/). {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.247 "west side of the river|Amenemhet"} The name means "captor of the two lands", and the scribes always drew it inside a square fortress with battlements. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.247 "Captor of the Two Lands|battlemented walls"} James Henry Breasted looked for it near [Lisht](/place/lisht/), because the king's pyramid stands there. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.247 "Lisht|ruined pyramid"} The kings had a reason for so strong a house: the lords of the provinces were powerful, and not all were loyal. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.247 "small states or petty princedoms"} The place on our map is therefore a good guess, not a dig. {cite:wikidata Q389285}

@@ -1,6 +1,7 @@
 // "History of the village": the older names of a place, the provinces and the district that it belonged to, and the
 // village that it was separated from, as the books of the record say them (`x.units`, `x.origin`, names of the type
-// "old"), with its land and tax value in the register of 883 AH (`x.land`) and its people in the censuses (`x.pop`). The order is the order of time, under the chapter of the museum that holds the date of each witness.
+// "old"), with its land and tax value in the register of 883 AH (`x.land`), its people in the censuses (`x.pop`) and the page
+// of al-Khitat al-Tawfiqiyya that tells of it (`x.told`). The order is the order of time, under the chapter of the museum that holds the date of each witness.
 // Design: docs/engineering/08-places.md, "The history of the villages".
 import { commonEraYears, year } from '../lib/dates.ts';
 import { h, join, num, type Raw } from '../lib/html.ts';
@@ -8,7 +9,7 @@ import { locWords, type Notes } from '../lib/prose.ts';
 import { scanAddress, type ScanVolume } from '../lib/scan.ts';
 import type { R, Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
-import { CENSUS, RAMZI, TUHFA, unitTables, witnessOf, type Count, type Land, type Origin, type Unit, type UnitTables, type Witness } from '../../tools/ingest/lib/villages.ts';
+import { CENSUS, districtOf1888, KHITAT, RAMZI, TUHFA, unitTables, witnessOf, type Count, type District, type Land, type Origin, type Told, type Unit, type UnitTables, type Witness } from '../../tools/ingest/lib/villages.ts';
 import type { Src } from '../../tools/ingest/lib/types.ts';
 import { foreign } from './parts.ts';
 
@@ -39,19 +40,24 @@ export function villageSection(store: Store, r: R, notes: Notes): Raw | '' {
   const old = (r.names ?? []).filter((n) => n.type === 'old');
   const land = (r.x?.land ?? []) as Land[];
   const counts = (r.x?.pop ?? []) as Count[];
-  if (!units.length && !origin && !old.length && !land.length && !counts.length) return '';
+  const told = (r.x?.told ?? []) as Told[];
+  if (![units, old, land, counts, told].some((l) => l.length) && !origin) return '';
   const table = (tables ??= unitTables());
   const pages = new Map<string, Src>();
+  const scan = (src: Src): string | undefined => src.url ?? scanAddress(store.byId.get(src.id)?.x?.vols as ScanVolume[] | undefined, src.loc);
   const mark = (s: number): Raw | '' => {
     const src = r.src[s];
     if (!src) return '';
-    const vols = store.byId.get(src.id)?.x?.vols as ScanVolume[] | undefined;
-    const url = src.url ?? scanAddress(vols, src.loc);
+    const url = scan(src);
     const full = url ? { ...src, url } : src;
     pages.set(`${src.id}|${src.loc}`, full);
     return notes.mark(full);
   };
   const province = (id: string): Raw => { const p = table.provinces[id]; return h`<b>${p.en}</b> ${foreign(p.ar, 'ar')}`; };
+  const district = (d: District, ar: string): Raw => {
+    const today = d.id ? store.byId.get(d.id) : undefined;
+    return h`${today ? h`<a href="${today.url}"><b>${d.en}</b></a>` : h`<b>${d.en}</b>`} ${foreign(ar, 'ar')}`;
+  };
   const witness = (ids: string[]): { when: When; text: Raw }[] => ids.map((id) => {
     const w = witnessOf(id, table.witnesses)!;
     const when = whenOf(w);
@@ -81,12 +87,11 @@ export function villageSection(store: Store, r: R, notes: Notes): Raw | '' {
   for (const u of units) {
     if (u.w) { said(h`${t('village.province')} ${province(u.u)}`, u.w, u.s); continue; }
     const d = table.districts[u.m!];
-    const today = d.id ? store.byId.get(d.id) : undefined;
     const y = u.y ?? u.from ?? u.until!;
     const words = u.until ? t('village.until', u.until) : u.from ? t('village.from', u.from) : t('village.in', u.y!);
     items.push({
       when: { y: u.until ? y - 0.5 : y },
-      html: h`<p>${words}: ${t('village.district')} ${today ? h`<a href="${today.url}"><b>${d.en}</b></a>` : h`<b>${d.en}</b>`} ${foreign(u.m!, 'ar')}, ${t('village.ofProvince')} ${province(u.u)}.${mark(u.s)}</p>`,
+      html: h`<p>${words}: ${t('village.district')} ${district(d, u.m!)}, ${t('village.ofProvince')} ${province(u.u)}.${mark(u.s)}</p>`,
     });
   }
   if (origin) {
@@ -103,6 +108,15 @@ export function villageSection(store: Store, r: R, notes: Notes): Raw | '' {
     said(h`${t('village.land')} ${facts}`, [l.w], l.s, l.t ? h`. ${t('village.joint')} ${foreign(l.t, 'ar')}` : '');
   }
   for (const c of counts) items.push({ when: { y: c.y }, html: h`<p>${t('village.count', c.y, num(c.n), num(c.m), num(c.f))}${c.t ? h` ${t('village.count.line')} ${foreign(c.t, 'ar')}.` : ''}${mark(c.s)}</p>` });
+  const mubarak = store.byId.get(table.witnesses.khitat.rec!);
+  const author = mubarak ? h`<a href="${mubarak.url}">${t('village.told.author')}</a>` : h`${t('village.told.author')}`;
+  for (const b of told) {
+    const c = commonEraYears(KHITAT[b.part].ah);
+    const url = r.src[b.s] ? scan(r.src[b.s]) : undefined;
+    const tells = t('village.told');
+    const unit = [b.m ? h`${t('village.district')} ${district(districtOf1888(b.m, table)!, b.m)}` : '', b.u ? h`${t('village.ofProvince')} ${province(b.u)}` : ''].filter(Boolean) as Raw[];
+    items.push({ when: { y: c.y }, html: h`<p>${author} ${url ? h`<a href="${url}" rel="external">${tells}</a>` : tells} ${t('village.told.part', b.part, KHITAT[b.part].ah, c.text)}${unit.length ? h`: ${join(unit, ', ')}` : ''}.${mark(b.s)}</p>` });
+  }
   // Under the chapters, in the order of time. What has a chapter and no year comes at the end of its chapter.
   const under = new Map<string, Item[]>();
   for (const i of items) {
@@ -119,17 +133,18 @@ export function villageSection(store: Store, r: R, notes: Notes): Raw | '' {
   });
   const book = store.byId.get(RAMZI);
   // Each book that the section uses, with its pages. A book of one volume needs no number of the volume.
-  const read = [RAMZI, TUHFA, ...Object.values(CENSUS)].flatMap((id) => {
+  const khitat = [...new Set(Object.values(KHITAT).map((p) => p.src))];
+  const read = [RAMZI, TUHFA, ...khitat, ...Object.values(CENSUS)].flatMap((id) => {
     const of = [...pages.values()].filter((p) => p.id === id).sort((a, b) => (a.loc ?? '').localeCompare(b.loc ?? '', 'en', { numeric: true }));
     if (!of.length) return [];
     const one = (store.byId.get(id)?.x?.vols as ScanVolume[] | undefined)?.length === 1;
     const words = of.map((p) => { const w = locWords(one ? (p.loc ?? '').replace(/^v\.\S+ /, '') : p.loc ?? ''); return p.url ? h`<a href="${p.url}" rel="external">${w}</a>` : h`${w}`; });
     const census = Object.keys(CENSUS).find((y) => CENSUS[Number(y)] === id);
-    return [h`${census ? t('village.book.census', census) : t(id === RAMZI ? 'village.book.ramzi' : 'village.book.tuhfa')}: ${join(words, ', ')}`];
+    return [h`${census ? t('village.book.census', census) : t(id === RAMZI ? 'village.book.ramzi' : id === TUHFA ? 'village.book.tuhfa' : 'village.book.khitat')}: ${join(words, ', ')}`];
   });
   const title = hasString(`village.h.${r.kind}`) ? t(`village.h.${r.kind}`) : t('village.h.place');
   return h`<section class="village" aria-labelledby="h-village"><h2 id="h-village">${title}</h2>
-<p class="intro">${units.length || origin || old.length ? h`${t('village.intro.a')} ${book ? h`<a href="${book.url}">${t('village.intro.book')}</a>` : t('village.intro.book')} ${t('village.intro.b')}` : t('village.intro.count')}</p>
+<p class="intro">${units.length || origin || old.length ? h`${t('village.intro.a')} ${book ? h`<a href="${book.url}">${t('village.intro.book')}</a>` : t('village.intro.book')} ${t('village.intro.b')}` : t(land.length || told.length ? 'village.intro.books' : 'village.intro.count')}</p>
 <ol class="village-list">${list}</ol>
 <p class="derived">${t('village.machine')} ${join(read, '; ')}.</p></section>`;
 }

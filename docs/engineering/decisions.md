@@ -1509,6 +1509,11 @@ two sums leave almost no room for a wrong figure. Cost: a row whose sum is wrong
 museum does not divide a number between two villages and does not estimate. Why: the census gives no share. Cost: the same
 number can stand on two pages, and the numbers of 1897 and 1907 can be of different land.
 
+**D198 · From Ali Mubarak's Khitat the museum takes the page, the province and the district, and no more.** The line of
+the place leads to the page of the scan where the book tells of it. Why: an entry is a text of a few lines to twenty
+pages about mosques, markets, families and crops, which a machine reading cannot give without mistakes; the page itself
+is one click away. Cost: what the book tells stands in no record, so the search does not find it.
+
 **D200 · "Film, sound and shapes" is one page in the Collection hall, and each film and sound has a page of its own.** A visitor who
 wants to hear or see Egypt finds everything in one place, by kind and by year. A film needs room for its words, its ground and its
 sources, so it has its own page (`/collection/film-sound-shapes/<name>/`). A vessel is an object, so its page is its object page.
@@ -1585,3 +1590,18 @@ every pair decided.
 `reviewed` reads the title and the file name of every picture that is published ("Mummy of Katebet, British Museum.jpg",
 "Yaqub embraces Yusuf square.jpg") and fails when neither the flag nor an entry under `clear` stands beside it. Why: a
 later harvest brings new files, and the name is the one thing that is known before anybody has looked.
+
+**D270 · The films, the sounds and the 3D scans have their own family of packs.** The packs of the pictures were ready and
+uploaded when the 131 files of the gallery came in. A new file in the family `main` would change its last pack; a family
+`av` leaves all others as they are (`tools/media/lib/pack-family.ts`). The same holds for a take-down: one small pack is made
+again and not one of 780 MB.
+
+**D271 · "Surprise me" takes a fair share from each chapter and each part of Egypt.** The first list held every page with a
+picture. With the pictures of places it weighed 234,044 bytes, and most surprises were tombs of the New Kingdom, because that is
+where most pictures are. `surpriseList()` in `site/lib/calendar.ts` takes all exhibits, then at most eight pages of each
+chapter and eight places of each reach. A surprise from the time of the Tulunids is now as likely as one from the time
+of Ramesses.
+
+**D272 · The line under a title is left out when the account below opens with the same words.** The short lines of
+islam.museum are often the beginning of their text, cut with "…". 996 pages said the same sentence twice
+(`opensWith()` in `site/lib/prose.ts`). The line stays in the lists, in the search and in the data.

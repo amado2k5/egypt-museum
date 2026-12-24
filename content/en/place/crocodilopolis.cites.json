@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.428","hash":"209fcc299bdd71eb","status":"verified","terms":["Greeks"],"missing":["Shedet"],"hint":["Egyptian name of this town","crocodile-town"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n427"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.428","hash":"b3107268d30377ed","status":"verified","terms":["Greek","Arsinoe"],"missing":["Ptolemy"],"hint":["Hellenic city","Arsinoe"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n427"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.428","hash":"d10cd9e191e374f4","status":"verified","terms":["Crocodilopolis","Faiyum","Sobek"],"hint":["Crocodilopolis","Sobek"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n427"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.428","hash":"dc8ab179b180472c","status":"verified","terms":["Greek"],"missing":["Thousands"],"hint":["papyri","Rainer"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n427"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.428","hash":"fe75c86eafa0e110","status":"verified","missing":["1914"],"hint":["most extensive remains","brick-burners"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n427"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.467","hash":"2f93e9e3efc4e6fe","status":"verified","terms":["Strabo"],"hint":["Strabo","tame"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n466"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.467","hash":"dd8968f74c1127b8","status":"verified","hint":["another stranger arrived"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n466"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.467","hash":"fa7165cbced118cc","status":"verified","hint":["opened its mouth","honey and milk"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n466"}
+]}

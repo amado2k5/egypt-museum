@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Bigeh is a rocky island beside [Philae](/place/philae-island/), and it was holy long before its famous neighbour. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.434 "rocky island of Bigeh|place of pilgrimage"} The oldest buildings on Philae that Richard Lepsius could find were of the last Egyptian kings; on Bigeh he saw much older inscriptions. {cite:lepsius-letters-from-egypt-ethiopia-and-the-peninsula-of-sinai "Many older inscriptions|Nectanebus"} Pilgrims came here under the 18th Dynasty. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.434 "place of pilgrimage"} The island had a famous holy place, the Abaton, and in it a tomb of the god [Osiris](/deity/osiris/). {cite:baedeker-egypt-and-the-sudan-1914 p.651 "Biggeh was the site|tomb of Osiris"} The gate on Philae that led towards it has pictures of his cult. {cite:baedeker-egypt-and-the-sudan-1914 p.649 "door led to Abaton"} In 1878 a Nubian family lived in the ruined temple. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.434 "family of Nubians"} By 1914 the first dam at Aswan flooded the island every winter. {cite:baedeker-egypt-and-the-sudan-1914 p.650 "flooded in winter"}

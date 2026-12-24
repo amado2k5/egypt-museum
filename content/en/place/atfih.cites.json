@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895","loc":"p.195","hash":"8a6e88a7fcb919ad","status":"verified","missing":["Ages"],"hint":["more than twenty churches","only ten"],"offset":0,"leaf":"https://archive.org/details/churchesmonaster00abusuoft/page/n194"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.443","hash":"01c5644304310393","status":"verified","terms":["Aphrodite","Aphroditopolis"],"missing":["Greeks"],"hint":["Hathor-Aphrodite"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n442"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.443","hash":"350e48371c1f6852","status":"verified","terms":["Atfih"],"missing":["1914"],"hint":["hamlet of Atfih","mounds"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n442"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.443","hash":"5c67647667055bfe","status":"verified","terms":["Strabo"],"hint":["white cow"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n442"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.443","hash":"ac340973a86f5396","status":"verified","terms":["Atfih","Nile","Cairo","Hathor"],"hint":["House of Hathor"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n442"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.12","hash":"25c55ea515a4edf1","status":"verified","missing":["Mamluks"],"hint":["Itfih"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.344","hash":"7fdfd1817864a2fe","status":"verified","missing":["Maqrizi"],"hint":["stone image of a camel","forty sacks"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { esc, h, join, num, raw, markScripts } from '../site/lib/html.ts';
-import { accountSection, leavesOf, locWords, Notes, plain, prose, splitFront, stripCites } from '../site/lib/prose.ts';
+import { accountSection, leavesOf, locWords, Notes, plain, prose, splitFront, stripCites, opensWith } from '../site/lib/prose.ts';
 import { t } from '../site/lib/strings.ts';
 import { chapterYears } from '../site/templates/shell.ts';
 import { holdings, holdingsLine } from '../site/lib/holdings.ts';
@@ -247,4 +247,14 @@ test('a connection that its source doubts says so on both pages; a second statem
   const [here] = connections(store, place);
   assert.deepEqual([...here.cert], [['object/jar', 'said to be']]);
   assert.equal(cards(store, here.list, { cert: here.cert, from: place.id }).s.match(/in the source/g)?.length, 1);
+});
+
+test('the line under the title is not said twice: an account that opens with it is found, a cut line too', () => {
+  const account = '<section class="account" aria-labelledby="h-account"><h2 id="h-account">The account</h2><p>Al-Azhar at Cairo: founded by the Fatimids<sup class="cite">1</sup> as a mosque, then a school &amp; more.</p></section>';
+  assert.equal(opensWith(account, 'Al-Azhar at Cairo: founded by the Fatimids as a mosq…'), true);
+  assert.equal(opensWith(account, 'Al-Azhar at Cairo: founded by the Fatimids as a mosque, then a school & more.'), true);
+  assert.equal(opensWith(account, 'Al-Azhar at Cairo: founded by the Tulunids as a mosque'), false);
+  // A line of a few words is a label and not a sentence: it stays.
+  assert.equal(opensWith(account, 'Al-Azhar at Cairo'), false);
+  assert.equal(opensWith('', 'Al-Azhar at Cairo: founded by the Fatimids as a mosque'), false);
 });

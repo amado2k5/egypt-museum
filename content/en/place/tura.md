@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Tura, now a southern quarter of [Cairo](/place/cairo/), gave the pyramids their white outer stone. {cite:baedeker-egypt-and-the-sudan-1914 p.394 "fine white limestone|pyramids"} Its quarries lie nearly opposite [Memphis](/place/memphis/). {cite:erman-life-in-ancient-egypt-1894 p.514 "nearly opposite Memphis"} The pharaohs' workers followed the good stone deep into the hill and left halls whose roofs rest on pillars of rock. {cite:baedeker-egypt-and-the-sudan-1914 p.394 "excavated large chambers|supported by pillars"} It was such everyday work that hardly anyone wrote about it. {cite:erman-life-in-ancient-egypt-1894 p.514 "everyday matter"} Only the opening of a new hall was worth an inscription, for "houses that should last for millions of years". {cite:erman-life-in-ancient-egypt-1894 p.514 "millions of years"} The Greeks heard "Troy" in the Egyptian name, and told that Trojan prisoners of King Menelaus had settled here. {cite:baedeker-egypt-and-the-sudan-1914 p.394 "Troja|captive Trojans"} In 1914 men still cut stone here, but only on the outside of the hill. {cite:baedeker-egypt-and-the-sudan-1914 p.394 "still worked|outside"} The quarter also had a large prison, which got modern drains in 1919. {cite:uk-command-paper-egypt-no-1-1920 p.65 "Tura Convict Prison|sewage installation"}

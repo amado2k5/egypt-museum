@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.207","hash":"0b03711ef1da303c","status":"verified","missing":["Soffer","2023"],"hint":["no water for this plan"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.207","hash":"434838ed06410dd5","status":"verified","terms":["Farafra"],"hint":["Farafra Depression","groundwater"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.207","hash":"8f3db1b8feabae4a","status":"verified","missing":["3,300"],"hint":["3.3 million dunams"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.207","hash":"e1758f226fb70a42","status":"verified","terms":["Nile"],"hint":["depressions located in the desert west of the Nile Valley","irrigation using the Nile water"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/wikidata","loc":"Q2601819","hash":"2bffa53ab4d86dc5","status":"unverifiable-by-index"}
+]}

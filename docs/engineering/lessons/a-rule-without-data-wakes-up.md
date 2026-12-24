@@ -17,3 +17,5 @@ How to apply:
 - A list that names records by their id can also go to sleep. The next merge joined two records of the mosque of al-Hakim, and the
   refusals written for the one that went refused nothing: two refused pictures came back, and no test failed. A list of ids needs
   a check that every id in it is still a record.
+- A list that takes "every record with a picture" grows with the pictures. The page "Surprise me" went from 123 to 586 cards and over
+  the limit of a page, and only the check `weight` of a full build saw it. Give such a list a limit when you write it.

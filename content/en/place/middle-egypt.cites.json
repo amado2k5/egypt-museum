@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.77","hash":"7123f55e400c541f","status":"verified","hint":["smaller amount of mud","extensive manuring"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n76"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.481","hash":"a5b854f159b0719f","status":"verified","missing":["400,000"],"hint":["404,470 acres","perennial irrigation"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n480"},
+{"s":"source/kenrick-ancient-egypt-under-the-pharaohs-1885","loc":"p.49","hash":"769cbf3ae9e70039","status":"verified","terms":["Hermopolis"],"hint":["Hermopolis Magna","Middle Egypt"],"offset":0,"leaf":"https://archive.org/details/ancientegyptunde00kenr/page/n48"},
+{"s":"source/osburn-monumental-history-of-egypt-1857","loc":"v.1 p.26","hash":"0f9f854e6d9cc53a","status":"verified","terms":["Heptanomis"],"missing":["Greeks"],"hint":["Heptanomis","seven nomes"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34593/page/n25"},
+{"s":"source/osburn-monumental-history-of-egypt-1857","loc":"v.1 p.26","hash":"27680f591d69c541","status":"verified","terms":["Abydos"],"hint":["MIDDLE EGYPT","Abydos"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34593/page/n25"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.51","hash":"0b16ff5b28576ab8","status":"verified","terms":["Said"],"missing":["Arabic","Wustani"],"hint":["Heptanomis into Vostani"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n50"}
+]}

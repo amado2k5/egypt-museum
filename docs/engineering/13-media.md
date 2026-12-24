@@ -416,44 +416,38 @@ Sources without pictures:
 - The Art Institute of Chicago: records only, as the task says.
 - Penn and the Fitzwilliam: the harvest holds text only.
 
-## 9. The release (not done here)
+## 9. The release
 
-The pack tool uploads nothing. The packs of an index are on this Mac in the folder `media-packs/` of the work folder
-that the pack tool ran with. The fourth run had a work folder of its own, `/Volumes/egypt-build/out/scratch-pictures/work/`,
-because other branches read the packs in `/Volumes/egypt-build/out/media-packs/`; there lie the packs of the second
-run. **The old `pack-0001.tar`, `pack-0002.tar` and `pack-0003.tar` there hold pictures that must not be shown: never upload
-them.** After the merge, copy the packs of the family "main" over (6,008,794,624 bytes); the pack of the plates lies in the
-work folder of their run, `/Volumes/egypt-build/out/plates/work/media-packs/`:
+The pack tool uploads nothing. The packs of an index lie in the folder `media-packs/` of the work folder that the pack tool
+ran with. On 24 December 2026 the nine packs of the index lay in three places on the build disk:
+
+| Packs | Folder |
+|---|---|
+| `pack-0001.tar` to `pack-0007.tar` | `/Volumes/egypt-build/out/scratch-pictures/work/media-packs/` |
+| `plates-0001.tar` | `/Volumes/egypt-build/out/plates/work/media-packs/` |
+| `av-0001.tar` | `/Volumes/egypt-build/out/media-packs/` (the packs `pack-0001` to `pack-0003` in this folder are old: never upload them) |
+
+Before an upload, compare each pack with `derived/media/packs.json`: its size and its SHA-256. The packs of an older run can hold
+pictures that must not be shown.
+
+The publisher downloads `https://github.com/amado2k5/egypt-museum/releases/download/media-packs/<pack name>`, so the packs must be
+assets of the release with the tag `media-packs`, under their own names. A draft of this release was made on
+24 December 2026 and the packs were uploaded to it:
 
 ```
-cp /Volumes/egypt-build/out/scratch-pictures/work/media-packs/pack-*.tar /Volumes/egypt-build/out/media-packs/
-cp /Volumes/egypt-build/out/plates/work/media-packs/plates-0001.tar /Volumes/egypt-build/out/media-packs/
+gh release create media-packs --repo amado2k5/egypt-museum --draft --target main --title "Media packs" --notes "…"
+gh release upload media-packs --repo amado2k5/egypt-museum <pack> …
 ```
 
-The publisher downloads `https://github.com/amado2k5/egypt-museum/releases/download/media-packs/<pack name>`, so the
-packs must be assets of the release with the tag `media-packs`, under their own names:
+**A draft is not public, and the publisher cannot read it.** Before the first media run, publish the draft:
 
 ```
-gh release create media-packs --repo amado2k5/egypt-museum --target main \
-  --title "Media packs" \
-  --notes "Image derivatives of egypt.islam.museum. derived/media/ in the repository lists every file with its SHA-256. Every picture carries an open licence that its media record in data/media/ names."
-gh release upload media-packs --repo amado2k5/egypt-museum \
-  /Volumes/egypt-build/out/media-packs/pack-0001.tar \
-  /Volumes/egypt-build/out/media-packs/pack-0002.tar \
-  /Volumes/egypt-build/out/media-packs/pack-0003.tar \
-  /Volumes/egypt-build/out/media-packs/pack-0004.tar \
-  /Volumes/egypt-build/out/media-packs/pack-0005.tar \
-  /Volumes/egypt-build/out/media-packs/pack-0006.tar \
-  /Volumes/egypt-build/out/media-packs/pack-0007.tar \
-  /Volumes/egypt-build/out/media-packs/plates-0001.tar
+gh release edit media-packs --repo amado2k5/egypt-museum --draft=false
 ```
 
-If the release already holds the packs 0001, 0002 or 0003 of the second run, upload these three with `--clobber`: the
-old ones hold pictures that must not be shown.
-
-After a later run that adds packs, upload only the new ones with `gh release upload`. When the pack tool says
-that an old pack was written again (a picture left it), upload that pack with `--clobber`. A pack must be in the
-release before the commit with its index is deployed, or the workflow `media.yml` cannot find it.
+After a later run that adds packs, upload only the new ones. When the pack tool says that an old pack was written again (a picture left
+it), upload that pack with `--clobber`. A pack must be in the release before the commit with its index is deployed, or the
+workflow `media.yml` cannot find it. A picture that is taken down leaves the release with its pack in the same way.
 
 ## 10. Not done, and known limits
 
@@ -843,7 +837,7 @@ all the others, and then what came in the place of the refused ones. In the samp
 was hard to say; so the look did not end with the sample. Of the 277 lead pictures that no image statement of the lead
 harvest had brought, 15 were wrong or a bad choice. The 75 plates that the third rule first gave were looked at too; 2 were
 refused (a plate that names a town and shows only its map or its neighbour). When the records of the
-rulers and the repaired joins came in, 56 more links were read: 4 were refused and 3 lead pictures were chosen by hand.
+rulers and the repaired joins came in, 60 more links were read: 4 were refused and 3 lead pictures were chosen by hand.
 `schema/picture-links.json` refuses 79 links and, for 6 records, a whole category. The causes, the most frequent first:
 
 - the photographer filed the picture under the place of the walk, not under the thing in it: the category "Fustat" holds

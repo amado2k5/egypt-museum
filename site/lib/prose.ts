@@ -203,6 +203,21 @@ export function splitFront(text: string, file: string, more: readonly string[] =
   return { front: { by, written: day, ...(revised.length ? { revised } : {}) }, body: text.slice(m[0].length), fields };
 }
 
+/** The words of a piece of HTML alone, in lower case: no tags, no numbers of notes, no punctuation. */
+const words = (html: string): string => html.replace(/<sup[\s\S]*?<\/sup>|<[^>]+>/g, '').replace(/&#?\w+;/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
+
+/**
+ * True when an account opens with the same words as the line under the title. The short line of a record of
+ * islam.museum is often the beginning of its text, cut with "…": a page that shows both says one thing twice.
+ */
+export function opensWith(account: string, line: string): boolean {
+  const first = /<section class="account"[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/.exec(account);
+  const said = words(line.replace(/[&<>]/g, ' '));
+  if (!first || said.length < 25) return false;
+  // The cut can fall inside a word, so the last four letters do not count.
+  return words(first[1]!).startsWith(/…\s*$/.test(line) ? said.slice(0, -4) : said);
+}
+
 /**
  * The section "The account" of a page, from the text of a prose file of a record: the heading, the prose, and
  * the line that says who wrote it and when. Every page that shows an account uses this function, so no page can
