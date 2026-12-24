@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.88","hash":"cce973e9ed661e23","status":"verified","terms":["Plotinus","Asyut"],"missing":["Plato"],"hint":["native of Lycopolis"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n87"},
+{"s":"source/muller-theosophy-or-psychological-religion-1895","loc":"p.461","hash":"36a4826a2d816b8d","status":"verified","terms":["Plotinus"],"missing":["Porphyry"],"hint":["felt ashamed"],"offset":0,"leaf":"https://archive.org/details/theosophyorpsych00mluoft/page/n460"},
+{"s":"source/muller-theosophy-or-psychological-religion-1895","loc":"p.461","hash":"a5562e254e8765ab","status":"verified","hint":["three times"],"offset":0,"leaf":"https://archive.org/details/theosophyorpsych00mluoft/page/n460"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.240","hash":"337ecf2d09e1e531","status":"verified","terms":["Ammonius"],"missing":["Saccas","Alexandria"],"hint":["school","eleven years"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n239"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.240","hash":"cce973e9ed661e23","status":"verified","terms":["Plotinus","Plato"],"missing":["Asyut"],"hint":["born at Lycopolis","philosophical religion"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n239"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.241","hash":"16c4bce413171191","status":"verified","hint":["take God for his model"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n240"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.245","hash":"ae9ef96f2132b4a4","status":"verified","terms":["Antioch","Rome"],"hint":["escaped to Antioch","scholars of all"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n244"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.245","hash":"f5d88fec74679673","status":"verified","missing":["Roman"],"hint":["join the army","eastern philosophy"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n244"}
+]}

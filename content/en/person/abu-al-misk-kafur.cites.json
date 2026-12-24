@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.111","hash":"12cceda92d5898cb","status":"verified","terms":["965"],"hint":["965","caliph's"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n110"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.111","hash":"e222a2a5f03114e7","status":"verified","terms":["Kafur"],"missing":["Abyssinia"],"hint":["Abyssinian","oilman"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n110"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.112","hash":"2ef9232a6db8cb1d","status":"verified","terms":["Mutanabbi"],"hint":["satirist","celebrated"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n111"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.112","hash":"cf035db40d9daa3e","status":"verified","terms":["1,700","Fustat"],"hint":["earthquakes","1700"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n111"},
+{"s":"source/nujum-zahira","loc":"v.5 p.12","hash":"8f1f40b508f595ec","status":"verified","missing":["Jerusalem"],"hint":["تابوته","القدس"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.5 p.3","hash":"3d9c0c4d3b2a85d2","status":"verified","missing":["Muhammad","Ikhshid"],"hint":["بثمانية","وأعتقه"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.5 p.3","hash":"872a64aa4c84fac4","status":"verified","missing":["Kafur"],"hint":["أنوجور","أبناءه"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.5 p.8","hash":"8c49703a67218ca1","status":"verified","missing":["Fatimid","Abbasids"],"hint":["يهادى","المغرب"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.5 p.8","hash":"f83abae3e08b65c2","status":"verified","hint":["الجلوس","غدوة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

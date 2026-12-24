@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895","loc":"p.371","hash":"6f09d38b6f450679","status":"verified","missing":["Arabic"],"hint":["roasted"],"offset":0,"leaf":"https://archive.org/details/churchesmonaster00abusuoft/page/n370"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.173","hash":"6d4097ff4a2370d0","status":"verified","terms":["Athanasius"],"hint":["in procession to meet the"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n172"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.173","hash":"7e7db80c1b6573c0","status":"verified","terms":["Christian"],"missing":["Pachomius"],"hint":["Rule of Monastic Life","army"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n172"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.251","hash":"765edc363fddceb2","status":"verified","missing":["Tabenna","Nile"],"hint":["Pachomius","communities"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n250"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.313","hash":"765edc363fddceb2","status":"verified","terms":["Tabenna","Nile"],"hint":["Tabenna"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n312"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.313","hash":"884772b98c8270cd","status":"verified","terms":["Thirteen"],"hint":["thirteen","six thousand more"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n312"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.313","hash":"fc0d5b703c1bbb89","status":"verified","hint":["twelve times a day"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n312"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.341","hash":"4c68373216d1bcc6","status":"verified","terms":["Italy","Coptic","Greek","Latin"],"missing":["Jerome"],"hint":["Pachomius","translated"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n340"}
+]}

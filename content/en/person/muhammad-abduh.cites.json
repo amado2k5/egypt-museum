@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.1 p.133","hash":"ba74c432a3bb8539","status":"verified","missing":["Banished","British","Syria","Paris","Urwa","Wuthqa","Afghani"],"hint":["فنفوه","سورية ست سنين","باريس"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-120369/page/n132"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.12","hash":"b2eb0ab67d443215","status":"verified","terms":["Alexandria","1905"],"hint":["died at Alexandria","1905"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n11"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.122","hash":"430ab4e9f7bf6e65","status":"verified","terms":["Muhammad","Abduh","Azhar","Grand","Mufti"],"missing":["Islamic"],"hint":["Azhar","party of reform","Grand Mufti"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n121"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.16","hash":"acd192fd8d166024","status":"verified","terms":["1884","House","Commons"],"missing":["London"],"hint":["Terrace","Exile","1884"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n15"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.200","hash":"9d25fdcc1c8a3534","status":"verified","terms":["1899"],"hint":["judge","1899","Grand Mufti"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n199"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.201","hash":"3edb1dc4d88f0f82","status":"verified","missing":["Lord"],"hint":["school of thought in Egypt","askance"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n200"}
+]}

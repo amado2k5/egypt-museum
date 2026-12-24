@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.104","hash":"56e338bda30d8605","status":"verified","terms":["40"],"hint":["40 ships"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n103"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.104","hash":"cbc033dd90fa484b","status":"verified","missing":["7,000","Nubia"],"hint":["7,00o living prisoners","land of the Negro"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n103"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.195","hash":"a324065e20733b7b","status":"verified","missing":["Meidum"],"hint":["enlarged it seven times to a terraced structure"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n194"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.195","hash":"ede0e6ce370fb6b2","status":"verified","hint":["one smooth slope from top to bottom"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n194"},
+{"s":"source/petrie-egyptian-tales-translated-from-the-papyri-first-series-ivth","loc":"","hash":"3dc0fd8dd32d85d0","status":"verified","hint":["twenty maidens","fallen in the water"],"leaf":"https://www.gutenberg.org/ebooks/7386"},
+{"s":"source/petrie-egyptian-tales-translated-from-the-papyri-first-series-ivth","loc":"","hash":"63e9eb89fa5e7557","status":"verified","hint":["jewel of new malachite","I want my own piece back"],"leaf":"https://www.gutenberg.org/ebooks/7386"},
+{"s":"source/petrie-egyptian-tales-translated-from-the-papyri-first-series-ivth","loc":"","hash":"685db19b12c16d74","status":"verified","hint":["one part of the waters of the lake upon the other"],"leaf":"https://www.gutenberg.org/ebooks/7386"},
+{"s":"source/wikidata","loc":"Q135332","hash":"522cb57511896109","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q161904","hash":"17ff40049ddd9803","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q459608","hash":"522cb57511896109","status":"unverifiable-by-index"}
+]}

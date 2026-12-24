@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Sa'id, a son of [Muhammad Ali](/person/muhammad-ali/), let the Suez Canal be dug, and [Port Said](/place/port-said/) has its name from him. {cite:alam-zirikli v.3 p.376 "بور سعيد|باسمه|السويس"} In 1854 he gave the right to his friend Ferdinand de Lesseps. {cite:egypt-a-country-study-1991 p.73 "friend of the French|concession in 1854"} He also promised the workers, in what amounted to forced labour. {cite:egypt-a-country-study-1991 p.74 "forced labor|undertook"} At home he ended the monopolies of his father: landowners could choose their own crops and sell them. {cite:egypt-a-country-study-1991 p.73 "monopolies|crops to cultivate"} The Syrian biographer al-Zirikli writes that he forbade the slave trade in 1273 AH (1856–57) and freed the slaves then in Egypt. {cite:alam-zirikli v.3 p.376 "الاتجار بالرقيق|وحرر"} In 1858 he put [Auguste Mariette](/person/auguste-mariette/) in charge of the ancient monuments; any farmer who set foot in a temple was to go to prison. {cite:moret-in-the-time-of-the-pharaohs-1911 p.34 "Mariette|prison|inside a temple"} When he died in 1863, Egypt had a public debt of more than eight million pounds. {cite:cromer-modern-egypt-1908 v.1 p.42 "8,298,000|1863"}

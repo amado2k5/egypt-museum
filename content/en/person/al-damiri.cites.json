@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.1 p.189","hash":"6d5bb5441eed2047","status":"verified","missing":["Hayat","Hayawan","Life","Animals"],"hint":["الحيوان","مجلدان"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-120369/page/n188"},
+{"s":"source/alam-zirikli","loc":"v.1 p.189","hash":"efe7f789779ba414","status":"verified","missing":["Azhar","Mecca","Medina"],"hint":["الازهر","بمكة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-120369/page/n188"},
+{"s":"source/daw-lami","loc":"v.11 p.59","hash":"0c80be6a2d150f01","status":"verified","missing":["Damiri","Arabic","Cairo"],"hint":["بالخياطة","الدميرى"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.11 p.60","hash":"15b7e09f939bafde","status":"verified","hint":["استطراده","الحيوان"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.11 p.60","hash":"5ca4018833c42501","status":"verified","hint":["النسخ","زيادات"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.11 p.60","hash":"7a3c74a9827f713a","status":"verified","missing":["Baha","Subki","Isnawi"],"hint":["السبكى","الأسنوى"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.11 p.60","hash":"efdebcc9f569e028","status":"verified","missing":["Damiri"],"hint":["المنهاج","أرجوزة"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"}
+]}

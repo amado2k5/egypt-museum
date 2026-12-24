@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Ptolemy V was a child of about six when he became king, and his name is on the [Rosetta Stone](/object/rosetta-stone/). {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.281 "six-year-old child"} {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.291 "Rosetta Stone|PTOLEMY"} Two ministers had his mother, [Arsinoe III](/person/arsinoe-iii-of-egypt/), murdered before they announced that his father was dead. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.280 "Agathocles and Sosibius resolved|have her murdered"} The people of [Alexandria](/place/alexandria/) rose, brought the frightened boy to the stadium, and took a sign from him as leave to kill the murderers. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.283 "bewildered child|sign of assent"}
+
+Many Egyptians were in revolt, so the court looked for friends among the priests. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.290 "conciliating the Egyptian priesthood"} In [Memphis](/place/memphis/) the priests thanked the boy king for lower taxes, forgiven debts and freed prisoners. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.290 "taxes were abolished|Prisoners"} Their thanks were cut in three scripts on one stone. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.290 "in Greek, and in demotic"} With that stone Champollion learned, 2,000 years later, to read hieroglyphs. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.290 "key of|Champollion"}

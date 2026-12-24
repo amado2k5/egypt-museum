@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.199","hash":"cea44f757ab66032","status":"verified","missing":["2,300,000"],"hint":["two million three hundred thousand blocks"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n198"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.203","hash":"9c998a717da5b1a9","status":"verified","terms":["Khufu"],"missing":["Giza"],"hint":["almost nothing of his other achievements"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n202"},
+{"s":"source/frankfort-the-birth-of-civilization-in-the-near-east","loc":"","hash":"b951760ff8c20c02","status":"verified","hint":["during the inundation special levies were drafted","all agricultural labour came"],"leaf":"https://www.gutenberg.org/ebooks/56571"},
+{"s":"source/frankfort-the-birth-of-civilization-in-the-near-east","loc":"","hash":"bab2c370ee606d17","status":"verified","hint":["stone-cutters and their crews","worked continuously"],"leaf":"https://www.gutenberg.org/ebooks/56571"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"6232cfe90677fb70","status":"verified","hint":["they told me there was in Egypt"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"9559c025952d807e","status":"verified","hint":["radishes and onions and leeks"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"c03690c5d4072946","status":"verified","terms":["Khufu"],"missing":["Greek","100,000"],"hint":["shut up all the temples","hundred thousand men at a time"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.119","hash":"3e8df7d3d7a56117","status":"verified","terms":["Petrie","Abydos"],"missing":["Flinders"],"hint":["small ivory statuette of Khufu","Abydos"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n118"},
+{"s":"source/pleiades","loc":"420811320","hash":"612e33bb92416548","status":"unverifiable-by-index"},
+{"s":"source/pleiades","loc":"420811320","hash":"6309b8ab167c8700","status":"unverifiable-by-index"}
+]}

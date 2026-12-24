@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1812","hash":"5df5a1604e6b9627","status":"verified","missing":["996","Greek","Christians","107"],"hint":["الأسطول","الروم النصارى","مائة رجل وسبعة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1811"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1812","hash":"edefc47f8bc9e963","status":"verified","hint":["عشرون رجلا","نهب"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1811"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.143","hash":"355a9759c3f7657c","status":"verified","terms":["Sayfayn"],"missing":["Copts"],"hint":["ruined church","sugar warehouse"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n142"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.143","hash":"f0c73d66784429e8","status":"verified","hint":["reddish hair","blue eyes","hunter"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n142"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.144","hash":"71f954dcbd335a5c","status":"verified","terms":["Aziz","996"],"missing":["Fatimid","Cairo","975"],"hint":["tran","treasury overflowed"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n143"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.144","hash":"e7f90f0faba79610","status":"verified","terms":["Killis","Jew","Muslim","Christian","Isa"],"missing":["Nasturus"],"hint":["converted Jew","Killis","Nestorius"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n143"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.146","hash":"2a603b28f073459e","status":"verified","terms":["Cairo"],"hint":["Fish","rhinoceros"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n145"}
+]}

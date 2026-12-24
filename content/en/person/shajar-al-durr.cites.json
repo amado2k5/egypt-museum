@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/nujum-zahira","loc":"v.7 p.378","hash":"9e0fabe29ce4d28c","status":"verified","hint":["بالبرج الأحمر","مقتولة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.7 p.378","hash":"caec2f84152290cd","status":"verified","hint":["الجواهر النفيسة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.105","hash":"8a3d3ea925db727f","status":"verified","hint":["الماليك البحرية","لما قتل"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.105","hash":"c3e147257fe81ca9","status":"verified","missing":["Shajar","Durr","1250"],"hint":["اتفقوا","مملكة مصر"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.106","hash":"7c82ecef71b3db25","status":"verified","missing":["Preachers","Muslims"],"hint":["ملكة المسلمين","السكة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.107","hash":"6fba233d22806083","status":"verified","missing":["Damietta","Louis","400,000"],"hint":["بأر بعمائة ألف دينار","دمياط"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.112","hash":"05957c74dd891fc2","status":"verified","missing":["Baghdad"],"hint":["بغداد","رجلا"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.112","hash":"bb3b11ede2824ff0","status":"verified","missing":["Aybak"],"hint":["بغداد","رجلا","ثمانين يوما"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.50 p.43","hash":"49fe879b1c625af5","status":"verified","missing":["Sultan","Salih","Ayyub","Louis","France"],"hint":["السماط","السلطان مريض"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.50 p.43","hash":"9f8a1e5f5bd29b59","status":"verified","hint":["السماط","السلطان مريض"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.51 p.195","hash":"baa060bbd36b5cf2","status":"verified","missing":["1257","Aybak","Mosul"],"hint":["الموصل","فغارت","وخنقوه"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.130","hash":"45b43807d1bc25d3","status":"verified","terms":["Tree","Pearls"],"hint":["Tree of Pearls","mosaic"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n129"}
+]}

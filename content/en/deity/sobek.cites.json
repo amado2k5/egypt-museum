@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.39","hash":"a946a5168edf5022","status":"verified","terms":["Faiyum"],"missing":["Sobek"],"hint":["Sobk","water god","Faiyum"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n38"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"a0798d2e055387d6","status":"verified","hint":["hanging ornaments","eat them"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.167","hash":"3c3d656f977ffcb2","status":"verified","missing":["Artists"],"hint":["crocodile"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n166"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.168","hash":"9f2594a9d61583b3","status":"verified","missing":["Kom","Ombo","Horus"],"hint":["Ombos"],"offset":-1,"leaf":"https://archive.org/details/religionofancien00wied/page/n166"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.218","hash":"12a37ffd99a06454","status":"verified","terms":["Strabo","Augustus"],"missing":["Greek"],"hint":["Augustus","crocodile god"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n217"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.218","hash":"f13f71bf8cc789dd","status":"verified","hint":["honey wine","opened its jaws"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n217"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.218","hash":"f3cf0c568ec3b980","status":"verified","hint":["opposite bank","another visitor"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n217"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.154","hash":"6038c01b6637c114","status":"verified","terms":["Ptolemy","Euergetes"],"hint":["Eratosthenes of Cyrene became Librarian","crown-prince"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n153"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.264","hash":"81535ddad2ea770b","status":"verified","terms":["Arsinoe"],"hint":["published a book called Arsinoe","gloriously drunk"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n263"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.369","hash":"44f0b71718ec042a","status":"verified","terms":["Alexandria"],"hint":["fiftieth part of that circle"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n368"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.369","hash":"77fe49b8b2a8485d","status":"verified","terms":["Syene"],"missing":["Aswan"],"hint":["no","shadow at Syene"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n368"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.369","hash":"c6bd8719e8684f21","status":"verified","terms":["Eratosthenes","Alexandria"],"hint":["measured the sun's shadow"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n368"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.370","hash":"8a022db90b4a02f6","status":"verified","missing":["5,000"],"hint":["fifty times five thousand stadia"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n369"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.370","hash":"b0cb24831937af1a","status":"verified","terms":["Beta"],"hint":["jokingly called"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n369"}
+]}

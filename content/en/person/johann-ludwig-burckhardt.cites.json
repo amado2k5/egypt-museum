@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.104","hash":"679a0a55ae485b7b","status":"verified","terms":["Cairo","1817","Fezzan"],"hint":["1817","Fezzan"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n103"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.106","hash":"8680478ea84d571f","status":"verified","terms":["Osman"],"hint":["female slaves","Osman"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n105"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.106","hash":"c23b7c3d912f3800","status":"verified","terms":["Salt","Zurich","Cambridge"],"missing":["Henry"],"hint":["poor","Zurich","Cambridge"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n105"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.107","hash":"c2c982d376d6d7cc","status":"verified","missing":["Muslim"],"hint":["ral, as","desired","respectable rank"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n106"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.116","hash":"4b7d69602dec278b","status":"verified","terms":["Aswan","1813"],"missing":["Cairo","1812","Nubia"],"hint":["1813","Assouan"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n115"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.202","hash":"5816352148fef2fa","status":"verified","missing":["Johann","Ludwig","Swiss","Simbel"],"hint":["luckily","colossal","buried beneath"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n201"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.23","hash":"2db28dd003a6e455","status":"verified","terms":["Arabic"],"missing":["English","Ibrahim","Abdallah"],"hint":["beard","Arabic"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n22"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.43","hash":"2db28dd003a6e455","status":"verified","terms":["Arabic","Ibrahim","Abdallah"],"missing":["English"],"hint":["Ibrahim"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n42"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.62","hash":"4b7d69602dec278b","status":"verified","terms":["Cairo"],"missing":["1812","Aswan","Nubia","1813"],"hint":["arrival"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n61"},
+{"s":"source/wikidata","loc":"Q39691","hash":"679a0a55ae485b7b","status":"unverifiable-by-index"}
+]}
