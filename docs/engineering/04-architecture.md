@@ -291,6 +291,12 @@ into one shape; the common part makes the record. The rules:
 - **The number.** "accession number" and "inventory number" name one object. The Smithsonian gives some objects the
   number of the lot they came in; that is the fact "accession lot", and the number of the object is "USNM number" or
   "ID number".
+- **The objects of later Egypt** (`met-later.ts`, `cleveland-later.ts`; decisions D250 to D256, `13-media.md` section 14). Their dates have
+  a reader of their own (`later-date.ts`), and a mapper hands the common part the years that it read (`span`). "Attributed to
+  Egypt, Akhmim" is read as a place of making, and the words of the source stay. A ruler comes from a table with the years of
+  the rule (`later-rulers.ts`), and the monument on a photograph from its title (`photograph-places.ts`).
+- **The importance.** 1 for a highlight of the museum, 2 for a picture with a findspot, 3 for the rest and for fragments.
+  `schema/object-importance.json` names the objects whose importance was chosen by hand, with the reason; it wins.
 - **Twins.** An object that Wikidata describes too is one record: the one made from the museum's own data. They are
   joined by the Wikidata id that the museum gives, or by the same holder and the same inventory number. The id of
   the other record becomes an alias, and its names stay with Wikidata as their source. A monument that a museum
