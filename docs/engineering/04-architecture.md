@@ -530,7 +530,7 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `npm test` | unit tests of the Workers, the publisher, the date and name code, the layout engine |
 
 **State on 24 December 2026.** `npm run check` runs 29 checks: `hygiene`, `encoding`, `safety`, `honorifics`, `quran`, `ids`,
-`addresses`, `gaps`, `schema`, `sources`, `values`, `rawtext`, `lives`, `licences`, `reviewed`, `cites`, `accounts`, `hiero`, `doclinks` and
+`addresses`, `gaps`, `schema`, `sources`, `closed`, `values`, `rawtext`, `lives`, `licences`, `reviewed`, `cites`, `accounts`, `hiero`, `doclinks` and
 `contrast` on the repository (`npm run check:data`), then `html`, `links`, `images`, `weight`, `shell`, `sitemaps`, `manifest`, `search` and `texts` on the built
 site (`npm run check:built`; one scan of `dist/` feeds the first six).
 `check:a11y` and `check:screens` are one tool, `npm run check:browser` (`tools/check/browser.ts`): Playwright and

@@ -2079,3 +2079,13 @@ takes the best object by itself (it chose a worn grain figure for Osiris). Cost:
 slavery, plunder or persecution, and our text does not. `tools/cite/hard-facts.py` lists such places for all four kinds, and the list is read
 before each launch. It is a list for a reader and not a check that stops a build, because nine lines in ten are another sense of a word. Cost:
 about 270 lines to read each time, and the reader must know the museum's texts.
+
+## Which web pages are read (added with Set 36)
+
+**D336 · A web page is a source only when the site's `robots.txt` lets a program read it to cite it.** The brief says to respect
+`robots.txt` and to stop when a site says no. Harvests did; single news pages were not looked at. The files of all 81 sites were read on
+24 December 2026: five sources, four of Al Jazeera and one of Religion Unplugged, went out, and other sources took their place. What counts
+is what the file says about a page that is read to be cited: UNESCO forbids training and allows reference, so its pages stay. The list
+is `schema/closed-sites.json`, and the check `closed` keeps it. Sources inside islam.museum's own records are copied read-only and are not
+judged here. Set aside: a check that asks every site on each run, which would make CI depend on 81 servers. Cost: a site can change its
+file later, and nobody is told.
