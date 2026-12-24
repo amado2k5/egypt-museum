@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.342","hash":"d297f41f17a8de1f","status":"verified","terms":["Napata"],"hint":["seven princes","Then the other fallen one"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n341"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.718","hash":"2227182086b955d6","status":"verified","hint":["Nubian kingdom"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n717"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.718","hash":"2c7f542fb1e5406e","status":"verified","terms":["Napata"],"missing":["Jebel","Barkal"],"hint":["Napata"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n717"},
+{"s":"source/brugsch-history-of-egypt-under-the-pharaohs-1879","loc":"v.1 p.337","hash":"2c7f542fb1e5406e","status":"verified","terms":["Napata","Barkal"],"missing":["Jebel"],"hint":["holy mountain"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun01brug/page/n336"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.188","hash":"7eb505327e777786","status":"verified","terms":["Roman","Petronius","Napata"],"hint":["enslaved the inhabitants","which he destroyed"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n187"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.161","hash":"8d6246d0d72be80f","status":"verified","missing":["1862"],"hint":["conquest of Egypt"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n160"}
+]}

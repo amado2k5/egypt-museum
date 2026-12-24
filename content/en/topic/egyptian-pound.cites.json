@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.21","hash":"b4540febf9482d80","status":"verified","terms":["National","Bank","Birmingham"],"missing":["England"],"hint":["Birmingham"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n20"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.22","hash":"ac8d42a5a9ae9dff","status":"verified","missing":["Ottoman"],"hint":["name of the sultan"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n21"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.18","hash":"48a64b46ad30cb97","status":"verified","missing":["1914","Britain"],"hint":["Egyptian pound"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n17"},
+{"s":"source/crs-rl33003-egypt-2017-03-24","loc":"p.16","hash":"2a1036dc2aba95ec","status":"verified","terms":["40"],"hint":["nearly 40%"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20170324_RL33003_011a3a6e2964c5af734303647290cf16b6efbfc1.pdf"},
+{"s":"source/crs-rl33003-egypt-2017-03-24","loc":"p.16","hash":"5820e5fae0017fb3","status":"verified","terms":["2016","International","Monetary","Fund","12"],"hint":["November 3, 2016"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20170324_RL33003_011a3a6e2964c5af734303647290cf16b6efbfc1.pdf"},
+{"s":"source/crs-rl33003-egypt-2022-07-13","loc":"p.10","hash":"276575437baae02c","status":"verified","terms":["Russia","Ukraine","2022","20","Central","Bank","15"],"hint":["15% in March 2022"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2022-07-13_RL33003_016c911408b02d038c1097f0f59ba12259d2cefc.pdf"},
+{"s":"source/crs-rl33003-egypt-2023-05-02","loc":"p.8","hash":"47e07ba058b9df8c","status":"verified","terms":["Prices","32.7"],"hint":["32.7%"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2023-05-02_RL33003_9241865f42286b8359b03512653675efd1d6ac65.pdf"}
+]}
