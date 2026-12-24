@@ -1758,3 +1758,9 @@ holds it, so the production workflow needs no fetch.
 
 **D287 · The limit of 30 minutes in "Validate" stays.** In the ten last successful runs of 24 December 2026 the
 longest job took 8 min 37 s.
+
+**D313 · A page for the press and a page on how to help; money only by a link.** islam.museum has a press page and a support page
+with seven ways to give. This museum has "For the press" (one sentence, figures read from the data, what may be reused) and
+"Help the museum" (corrections, sources, photographs, use, code). It takes no money of its own: opening an account for gifts is
+the founder's to decide, and a second set of buttons would split what goes to one budget. The page links to islam.museum's
+support page and says so. Reversible: two files in `content/en/pages/` and two links in the footer.

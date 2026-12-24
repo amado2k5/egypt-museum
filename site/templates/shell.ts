@@ -100,7 +100,8 @@ function footer(store: Store): Raw {
   footerCache = h`<footer class="site-foot">
 <nav aria-label="${t('foot.museum')}"><h2>${t('foot.museum')}</h2><ul>${[
     link('/about/', 'foot.about'), link('/about/method/', 'foot.method'), link('/about/sources/', 'foot.sources'),
-    link('/about/cite/', 'foot.cite'), link('/about/changelog/', 'foot.changelog')]}</ul></nav>
+    link('/about/cite/', 'foot.cite'), link('/about/changelog/', 'foot.changelog'),
+    link('/about/press/', 'foot.press'), link('/about/help/', 'foot.help')]}</ul></nav>
 <nav aria-label="${t('foot.legal')}"><h2>${t('foot.legal')}</h2><ul>${[
     link('/about/privacy/', 'foot.privacy'), link('/about/disclaimer/', 'foot.disclaimer'),
     link('/about/licences/', 'foot.licences'), link('/about/accessibility/', 'foot.accessibility'),
