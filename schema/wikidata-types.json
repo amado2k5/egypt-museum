@@ -480,6 +480,9 @@
     ["Q362", "World War II", "event", "war", "A war, which the source also types as a time of history"]
   ],
   "out": [
+    ["Q1480575", "Ajlun Castle", "A castle in Jordan; the source ties it to Egypt only by the Ayyubid dynasty, which ruled both lands"],
+    ["Q997715", "Monastery of St Saviour", "A monastery in Jerusalem; no statement of the entity names Egypt"],
+    ["Q5352442", "El homaydat", "The source calls it a university and says nothing more: no description, no article, no statement but the type; the villages of the name el-Homaydat have their own records"],
     ["Q112070734", "2022–2023 mpox outbreak", "An outbreak in many countries; no statement of the entity names Egypt"],
     ["Q86694873", "COVID-19 pandemic in Africa", "The pandemic in the whole of Africa; the record of the pandemic in Egypt is kept"],
     ["Q109392671", "Abaza rebellions", "Its places in the source are Anatolia and Rumelia"],
@@ -586,7 +589,8 @@
     ["Q116690645", "'Aydah Fahmi", "person/aida-fahmy", "The trade union leader; the source has her twice"],
     ["Q130216451", "Tell Basta Museum", "holder/tell-basta-museum", "The one museum of the site; the source has it twice"],
     ["Q2402237", "Tell el-Farkha", "monument/tell-el-farkha", "The one site of this name; the source has it twice, here with a point 6 km too far north"],
-    ["Q130362883", "Battle of Salahieh", "event/battle-of-salahieh", "The battle of 11 August 1798; the source has it twice"],
+    ["Q130362883", "Battle of Salahieh", "event/battle-of-el-salheya", "The battle of 11 August 1798; the source has it three times"],
+    ["Q141717831", "Battle of Salahieh", "event/battle-of-el-salheya", "The battle of 11 August 1798; the source has it three times"],
     ["Q16002126", "Ahmed Shafik", "person/ahmed-shafiq", "The surgeon born in Shibin el-Kom on 10 May 1933; the source has him twice, with deaths on 31 October and 1 November 2007"],
     ["Q10981299", "Ali Bahget", "person/ali-bahgat", "The archaeologist of Fustat, 1858-1924; the source has him twice"],
     ["Q137324677", "Ibrahim Youssri Hussein", "person/ibrahim-yusri-1930", "The diplomat and lawyer, born in 1930, died in Cairo on 10 June 2019; the source has him twice"],

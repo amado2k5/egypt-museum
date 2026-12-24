@@ -54,3 +54,21 @@ export function valueProblems(facts: { k: string; v: unknown }[], known: Map<Val
  * them in its own words and from books; it sends nobody to what they write about themselves.
  */
 export const ownMedium = (cls: string, kind: string): boolean => cls === 'group' && (kind === 'political-party' || kind === 'movement');
+
+/**
+ * The language and the type of a name that the source calls native. Nobody wrote Egyptian in Latin letters: for a king or
+ * a god such a name is a spelling of another language ("Neb-Jeperu-Ra" is the Spanish one, "Sacmis" the Latin one), and
+ * the page must not show it as his Egyptian name. For a subject it is the transliteration ("r n km.t", the word for the
+ * Egyptian language).
+ */
+export function nativeName(cls: string, text: string, lang: string): { lang: string; type: 'native' | 'variant' } {
+  if (lang !== 'egy' || !/\p{Script=Latin}/u.test(text)) return { lang, type: 'native' };
+  return cls === 'person' || cls === 'deity' ? { lang: 'und-Latn', type: 'variant' } : { lang: 'egy-Latn', type: 'native' };
+}
+
+/**
+ * True for a name of a person that is the title of an article about a part of the life: "سيرة ويني الذاتية" (the
+ * autobiography of Weni), "مقتل مروة الشربيني" (the killing of Marwa El-Sherbini). The first Arabic name stands large on the
+ * page. "حياة" (life) is no such word: it is a name of women.
+ */
+export const titleOfALife = (name: string): boolean => /^(?:سيرة|اغتيال|إغتيال|مقتل|وفاة|أعمال|مؤلفات|مذكرات|جنازة|محاكمة|واقعة|حادثة|قضية|حرب)\s|^(?:death|killing|murder|assassination|autobiography|trial) of /iu.test(name.trim());

@@ -22,6 +22,9 @@ import { imMarks, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
 import { addNote, chapterForDate, chapterOfState, dateFromHijriYear, dateFromWikidata, yearOfHijriDeath } from './lib/chronology.ts';
+import { belongFile } from './lib/belong.ts';
+import { aboutEgypt, egyptReader } from './lib/names-egypt.ts';
+import { addTies, tiesFile } from './lib/ties.ts';
 import { fixesFile, formerIdsOfFixes, textReader } from './lib/fixes.ts';
 import { sayHijri } from './lib/hijri-text.ts';
 import { chapterInOffice, dateOf, officeStatements, ruleReader, samePerson, withoutBareRepeats, type OfficeStatement } from './lib/rule.ts';
@@ -90,11 +93,19 @@ const bump = (k: string) => { stats[k] = (stats[k] ?? 0) + 1; };
 // `imSame`): the first is not copied, and what leads to it leads to the other.
 const ONE_THING = new Map(fixesFile().imSame.map((row) => [row[0]!, row]));
 const oneThingSeen = new Set<string>();
+// The first list of records about Egypt was a search for letters: a record that names Egypt only inside another word goes.
+const byHand = new Set((JSON.parse(readFileSync(join(ROOT, 'schema', 'im-more.json'), 'utf8')) as { records: string[][] }).records.map((x) => x[0]!));
+// A line on what the person has to do with Egypt (schema/ties.json) is a reason too.
+for (const x of [...tiesFile().books, ...tiesFile().im]) if (x.im) byHand.add(x.im);
+const outOfEgypt = new Map(belongFile().out_im.map((x) => [x[0]!, x[1]!]));
+for (const [id, label] of outOfEgypt) if (all.find((r) => r.id === id)?.label?.en !== label) throw new Error(`schema/belong.json (out_im) expects the label "${label}" for ${id}; islam.museum has "${all.find((r) => r.id === id)?.label?.en}"`);
+const ofEgypt = aboutEgypt(all.filter((r) => r._strong && r.class !== 'source'), egyptReader(belongFile()), byHand, new Set(outOfEgypt.keys()));
 const chosen = all.filter((r) => {
   if (!CLASS[r.class] || r.class === 'source') return false;
   if (r.status?.review !== 'published' || !r._strong) return false;
   if (r.class === 'work' && SKIP_WORK_KINDS.has(r.kind)) { bump('skip: work kind not copied'); return false; }
   if (!r.label?.en) { bump('skip: no English label'); return false; }
+  if (!ofEgypt.has(r.id)) { bump(`skip: names Egypt only inside another word (${r.class})`); if (process.env.EGYPT_SHOW) console.log(`  not of Egypt: ${r.id} | ${r.label.en}`); return false; }
   const one = ONE_THING.get(r.id);
   if (one) {
     if (r.label.en !== one[1]) throw new Error(`schema/record-fixes.json (imSame) expects the label "${one[1]}" for ${r.id}; islam.museum has "${r.label.en}"`);
@@ -111,7 +122,10 @@ const TEXTS = textReader();
 const VALUES = valueReader(valuesFile());
 const DRAFT_CARD = /^Draft card for (?:the )?([^;]+?)(?:; (?:its|the|his|her) [^;]* not yet checked on the page)?\.?$/;
 const draftCards = new Set<string>();
+/** The label at islam.museum, before a word of it is changed here. */
+const labelThere = new Map<string, string>();
 for (const r of chosen) {
+  labelThere.set(r.id, r.label.en);
   r.label.en = TEXTS.apply(r.id, r.label.en);
   if (typeof r.summary?.en !== 'string') continue;
   r.summary.en = TEXTS.apply(r.id, r.summary.en);
@@ -316,6 +330,7 @@ const workedOut = (v: any): boolean => v?.derived === true && typeof v.edtf === 
 const onePass = (b: any, d: any): boolean => b?.derived === true && d?.derived === true && /^Date-enrichment pass; source: /.test(b.note ?? '') && b.note === d.note;
 const notesUsed = new Set<unknown>();
 const datesUsed = new Set<unknown>();
+const tiesUsed = new Set<unknown>();
 const turned: { from: string; pred: string; to: string }[] = [];
 // The people who are never shown (schema/no-depiction.json): the marks of islam.museum's own record, the
 // statements of the Wikidata entity that the record names, and the hand list. The statements are read from the
@@ -525,12 +540,15 @@ for (const r of chosen) {
     ext: { im: r.id, ...(wikidataIdOf(r) ? { wikidata: wikidataIdOf(r)! } : {}), ...more.ext },
     x: { ...(summary ? { summary } : {}), ...more.x, ...(r.class === 'person' && (r.gender === 'female' || r.gender === 'male') ? { gender: r.gender } : {}) },
     src, prov: { by: 'ingest/islam-museum', v: 1 }, own: 'im',
-    imp: r.importance === 1 ? 1 : r.importance === 2 || r.class !== 'work' ? 2 : 3,
+    // A building in another country does not stand among the first of its age (the Dome of the Rock, a mosque in Washington).
+    imp: r.class === 'building' && !(r.regions ?? []).includes('egypt-nile') ? 3 : r.importance === 1 ? 1 : r.importance === 2 || r.class !== 'work' ? 2 : 3,
     ...(flags.length ? { flags } : {}),
   };
+  for (const row of addTies(rec as Required<Rec>, { im: r.id, label: labelThere.get(r.id)! }, r)) { tiesUsed.add(row); bump('people: the line that says what the person has to do with Egypt (schema/ties.json)'); }
   if (findBlocked(JSON.stringify(rec)).length) { bump('skip: content-safety'); idOf.delete(r.id); continue; }
   push(rec);
 }
+for (const row of [...tiesFile().books, ...tiesFile().im]) if (row.im && !tiesUsed.has(row)) throw new Error(`schema/ties.json names ${row.im}, and islam.museum publishes no such record about Egypt`);
 for (const d of fixesFile().dates) if (d.im && !datesUsed.has(d)) throw new Error(`schema/record-fixes.json (dates) names ${d.im}, and islam.museum publishes no such record about Egypt`);
 for (const n of fixesFile().notes) if (n.im && !notesUsed.has(n)) throw new Error(`schema/record-fixes.json (notes) names ${n.im}, and islam.museum publishes no such record about Egypt`);
 // Drop edges to records that the content-safety test removed.

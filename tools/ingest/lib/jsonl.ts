@@ -119,15 +119,19 @@ function clean(value: unknown): unknown {
 }
 
 /**
- * True for a description that the museum does not show: one that is written in Arabic letters (the museum is in English, and nobody checks these lines at
+ * True for a description that the museum does not show: one that is only a year or a number (the page prints the dates of the
+ * record), one that is written in Arabic letters (the museum is in English, and nobody checks these lines at
  * the source: one of them insulted a whole quarter of Greater Cairo), and one that calls the home of people a slum.
  */
 export function unfitDescription(id: string, desc: string): boolean {
   if (/^(?:media|source)\//.test(id)) return false;
   const arabic = desc.match(/[\u0600-\u06ff]/g)?.length ?? 0;
   const latin = desc.match(/[A-Za-z]/g)?.length ?? 0;
-  return arabic > latin || (id.startsWith('place/') && /\bslums?\b/i.test(desc));
+  return arabic > latin || onlyNumbers(desc) || (id.startsWith('place/') && /\bslums?\b/i.test(desc));
 }
+
+/** True for a line that is only a year, a span of years or a bare number: "1967–1975", "(1936-1995)", "29201251802071". */
+const onlyNumbers = (desc: string): boolean => /\d/.test(desc) && !/\p{L}/u.test(desc.replace(/\b(?:BCE?|CE|AD|AH|c|ca|circa|b|d|r|or|born|died)\b/gi, ''));
 
 /** One record as one line: fixed key order, no empty values, NFC. The same record always gives the same bytes. */
 export function recordLine(rec: Rec): string {
