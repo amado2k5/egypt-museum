@@ -777,6 +777,36 @@ node tools/ingest/library.ts
 uv run python tools/ingest/library-matches.py
 ```
 
+### Four books for two exhibits (24 December 2026)
+
+The harvest list `scripts/countries/egypt-r7-books.json` holds four books for the exhibits on the fossil whales of
+the Faiyum and on the Cairo Geniza. All are open items of the Internet Archive. The title page of each volume was
+read in the picture of the scan.
+
+| Slug | Scan | Pages with text | How it was read |
+|---|---|---|---|
+| `beadnell-the-topography-and-geology-of-the-fayum-province-1905` | `topographygeolo00egyp` | 131 of 158 | Vision, every page |
+| `andrews-a-descriptive-catalogue-of-the-tertiary-vertebrata-of-1906` | `descriptivecatal00andr` | 426 of 476 | Vision, every page |
+| `schechter-studies-in-judaism-second-series-1908` | `studiesinjud00scheuoft` | 370 of 384 | the text layer; Vision for the 19 pages without one |
+| `mann-the-jews-in-egypt-and-in-palestine-under`, v.1 (1920) | `jewsinegyptinpal01mannuoft` | 284 of 292 | the text layer; Vision for 9 pages |
+| the same, v.2 (1922) | `cu31924082467980` | 432 of 440 | Vision, every page |
+
+What a reader of the text must know:
+
+- **Hebrew words** are letters without sense in Mann and in Schechter. A quotation in Hebrew letters must be read
+  in the picture of the page. In volume 2 of Mann about a third of the pages (137 of 440) are Hebrew or mixed: less
+  than 70 % of their Latin words are English.
+- **Names with æ, œ or a sign on a letter** have many spellings in Andrews and in volume 2 of Mann. Search for
+  `Moritherium`, `Mæritherium` and `Meritherium`, for `Palæomastodon` and `Palœomastodon`; Vision writes the `ṭ` of
+  "Fusṭāṭ" in ten ways. Compare a scientific name with the picture before a text prints it.
+- **Tables**: the text of the tables of measurements in Andrews is one column after the other, and the decimal point
+  is often a hyphen ("68-5"). Take a measurement from the picture of the page.
+- The catalogue of the Internet Archive names the Survey Department as the author of Beadnell's book, and gives
+  1920 for volume 2 of Mann. The title pages say Beadnell, and 1922; the labels follow the title pages.
+
+They are in a small index of their own with the same tables, `/Volumes/egypt-build/out/library/four/books-four.sqlite`
+(5 volumes, 1,643 pages with text). `find.py`, `page.py` and `verify.py` read it through `EGYPT_INDEX`.
+
 ## 9. Limits, and what comes next
 
 - **The printed page number is not known.** A marker and a hit carry the scan leaf. A note on the site should

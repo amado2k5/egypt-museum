@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.221","hash":"36a8f67ccaab98e5","status":"verified","terms":["Suez","Canal"],"hint":["transit in both directions"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.221","hash":"5fd50f44fe7a7ef4","status":"verified","terms":["77"],"hint":["77 kms"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.221","hash":"775496b44193c8e1","status":"verified","terms":["Red","Sea","Mediterranean"],"hint":["non-indigenous species","Mediterranean"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.221","hash":"f742a691ba123af4","status":"verified","terms":["2015","Suez","Canal","113"],"hint":["In 2015","113.3"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/wikidata","loc":"Q12241422","hash":"36a8f67ccaab98e5","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q12241422","hash":"db4760f32b0e0d58","status":"unverifiable-by-index"}
+]}

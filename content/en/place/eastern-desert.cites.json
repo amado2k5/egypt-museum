@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.653","hash":"4c08979852827803","status":"verified","terms":["Mons","Porphyrites"],"missing":["Rome","Claudianus"],"hint":["Porphyrites"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n652"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"6221f5cc838249a2","status":"verified","terms":["Desert","Nile","Red","Sea","1,900"],"hint":["1,900 meters","Red Sea Hills"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"b03b2f36c716d205","status":"verified","missing":["1991"],"hint":["no oasis cultivation","no permanent settlements"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"cae95ee3f7b61c9a","status":"verified","missing":["1991"],"hint":["natural resources, especially oil"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"4c08979852827803","status":"verified","terms":["Rome","Mons","Claudianus"],"missing":["Porphyrites"],"hint":["Imperial porphyry"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"6f411065c207fa29","status":"verified","hint":["prisoners"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"76c5d9a21f8bccfc","status":"verified","missing":["Greek"],"hint":["carried to the surface by children","old men and women"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"9d1c62d057766a2b","status":"verified","terms":["Ahmad"],"missing":["Tulun"],"hint":["Ahmed ben Teilun"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"da0087fdec112ef5","status":"verified","missing":["1907"],"hint":["streets untrodden"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"e68b5bc29ac7d3f7","status":"verified","terms":["Arabia","India"],"hint":["threefold reason"],"leaf":"https://www.gutenberg.org/ebooks/70394"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"f0cc4c64a0a997ac","status":"verified","terms":["Blocks"],"hint":["actually addressed to the Cæsars"],"leaf":"https://www.gutenberg.org/ebooks/70394"}
+]}

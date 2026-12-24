@@ -559,3 +559,35 @@ the day of the merge.
 **What the writers could not tell.** The library has no fair source for some subjects, and the accounts say so or were not
 written: Studio Misr, the first football clubs, the arbitration on Taba, the canal workers' deaths in numbers. The list
 is kept for the next round, beside the errors that the writers found in the records.
+
+## 24 December 2026 · Set 17 · Villages with their past, films, sounds, shapes, and pictures of places
+
+- **Villages.** 3,753 villages and towns now say what Muhammad Ramzi's dictionary of Egyptian places tells of them: the
+  district that they lay in, and older names. For 798 there is the land and the tax of 1478, and for 3,240 the number of
+  people in the censuses of 1897 and 1907. A machine read these pages of print, and the site says so beside each number.
+- **Films, sounds and shapes.** A new gallery holds 16 films, 6 sound recordings and 20 vessels in three dimensions. The
+  films play from the museum's own files, with captions. The page says what is missing: no film has a spoken description
+  for blind visitors.
+- **Pictures.** The museum now has 8,709 pictures from Wikimedia Commons, 7,019 more than before this set. 354 pages of
+  places, 333 of monuments and 184 of people show a picture.
+- **Accounts.** 937 record pages open with an account, against 841 before. The new ones tell of the canals, lakes, deserts
+  and gulfs, of old towns such as Canopus and Pithom, and of seven gods. The main agent read every one and set the
+  sentences on war, faith and slavery beside their pages.
+- **One tie less.** On 996 pages the line under the title was the beginning of the text below it, so the page said one
+  thing twice. The line is left out there now.
+- **The door to the public.** The plans of the deploy, of the pictures and of the graph ran in GitHub without writing
+  anything: 142,227 files of the site, 49,569 picture files, and a graph of 116,275 nodes, 58.1 percent of what the free
+  database holds. The founder starts the real runs.
+
+**What went wrong, and what it taught.**
+
+- **Every village twice.** One branch had cut the file of the villages in two, because it had grown past its limit. The
+  merge kept the old whole file beside the two halves, and 3,087 places stood in the museum twice. The check on doubled ids
+  found it within a minute.
+- **Camp David was taken for a prophet.** The rule that hides pictures of prophets read the name of the American house in a
+  film title and hid the film of Sadat's visit. A person's name in a place name is not a person; the review list now says so.
+- **A page of a quarter of a megabyte.** "Surprise me" carried the address of every page with a picture, and the new
+  pictures doubled it. It now takes a fair share from each chapter and each part of the country, and weighs half.
+- **The check was slow and not the site.** The browser check stopped at a film page after 30 seconds. The page was sound:
+  the test browser lay on a disk that was busy with the upload of the picture packs. From a disk in memory, the same page
+  passed in under four seconds.

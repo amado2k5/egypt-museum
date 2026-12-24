@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.444","hash":"e388fb4e50aa3b38","status":"verified","terms":["Bush"],"missing":["1914","Copts"],"hint":["Bush"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n443"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.373","hash":"281b671997192207","status":"verified","terms":["Monastery","Anthony"],"missing":["Saint"],"hint":["no doorway","pulleys"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n372"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.373","hash":"d6a5481565231eb1","status":"verified","terms":["Red","Sea"],"missing":["Travellers","1884"],"hint":["journey from Bush","three days"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n372"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.373","hash":"ec5ea46ec3ed28f8","status":"verified","terms":["Vansleb"],"missing":["Johann","Michael","17","Bedouin"],"hint":["deep well","Beduins"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n372"},
+{"s":"source/wikidata","loc":"Q63233","hash":"8bdbb25cb80e59b8","status":"unverifiable-by-index"}
+]}

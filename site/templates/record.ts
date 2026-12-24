@@ -10,7 +10,7 @@ import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { licenceOf } from '../lib/licence.ts';
 import { placeMapOf } from '../lib/placemap.ts';
-import { accountSection, locWords, Notes, plain, stripCites } from '../lib/prose.ts';
+import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
 import { volumeAndPage } from '../lib/scan.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
@@ -322,10 +322,10 @@ export type RecordPage = { html: string; groups: Group[] };
  * index of that source) is credited under the licence of the source. A record made from OpenStreetMap carries
  * the credit that the ODbL asks for.
  */
-function descCredit(store: Store, r: R): Raw | '' {
+function descCredit(store: Store, r: R, hidden: boolean): Raw | '' {
   const lines: Raw[] = [];
   const at = typeof r.x?.ds === 'number' ? r.x.ds : undefined;
-  const source = at !== undefined && r.desc && r.src[at] ? store.byId.get(r.src[at]!.id) : undefined;
+  const source = at !== undefined && r.desc && !hidden && r.src[at] ? store.byId.get(r.src[at]!.id) : undefined;
   if (source) {
     const lic = licenceOf(store, source);
     const name = h`<a href="${source.url}">${source.label}</a>`;
@@ -360,6 +360,8 @@ export function recordPage(store: Store, r: R): RecordPage {
   const lead = pictures[0] ? figure(store, pictures[0], true, r) : '';
   const more = pictures.slice(1, GALLERY_CAP + 1).map((m) => figure(store, m, false, r));
   const desc = r.desc ? stripCites(r.desc) : '';
+  // The line under the title is left out when the account opens with the same words.
+  const repeated = desc !== '' && body !== '' && opensWith(String(body), desc);
   const ids = identifiers(r);
 
   const village = r.cls === 'place' ? villageSection(store, r, notes) : '';
@@ -384,8 +386,8 @@ ${crumbs(trail)}
 <h1>${r.label}</h1>
 ${extra.top || namePlate(r)}
 ${when ? h`<p class="when">${when}</p>` : ''}
-${desc ? h`<p class="lede">${desc}</p>` : ''}
-${descCredit(store, r)}
+${desc && !repeated ? h`<p class="lede">${desc}</p>` : ''}
+${descCredit(store, r, repeated)}
 ${visitLink(store, r)}${originsLink(r)}
 ${extra.head}
 </header>

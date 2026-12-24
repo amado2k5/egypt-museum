@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.649","hash":"9bb9ae31d40298cc","status":"verified","missing":["Philae"],"hint":["door led to Abaton"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n648"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.650","hash":"bcdab4b113b308e5","status":"verified","missing":["1914","Aswan"],"hint":["flooded in winter"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n649"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.651","hash":"265266cb54f8bad0","status":"verified","terms":["Osiris"],"missing":["Abaton"],"hint":["Biggeh was the site","tomb of Osiris"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n650"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.434","hash":"309e37eb485d5411","status":"verified","missing":["1878","Nubian"],"hint":["family of Nubians"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n433"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.434","hash":"721be29bd9771b55","status":"verified","terms":["Bigeh","Philae"],"hint":["rocky island of Bigeh","place of pilgrimage"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n433"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.434","hash":"f89fa2e015e0b058","status":"verified","missing":["Pilgrims","18"],"hint":["place of pilgrimage"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n433"},
+{"s":"source/lepsius-letters-from-egypt-ethiopia-and-the-peninsula-of-sinai","loc":"","hash":"ea3d34335217009e","status":"verified","terms":["Bigeh"],"missing":["Philae"],"hint":["Many older inscriptions","Nectanebus"],"leaf":"https://www.gutenberg.org/ebooks/78968"}
+]}

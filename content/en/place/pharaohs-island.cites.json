@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/kamil-tarikh","loc":"v.4 p.117","hash":"36276c77bfc2ff54","status":"verified","missing":["Kerak","Reynald"],"hint":["صاحب الكرك","أسطولا"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n116"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.117","hash":"57ab7b96fa672793","status":"verified","hint":["حصن أيلة","شدة شديدة"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n116"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.31","hash":"58aa5d3e4ff12247","status":"verified","missing":["Saladin","1170","Cairo"],"hint":["مراكب مفصلة","الجمال"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n30"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.31","hash":"99ad46077a840bf9","status":"verified","missing":["Ayla","Athir"],"hint":["أيلة"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n30"},
+{"s":"source/lane-poole-saladin-and-the-fall-of-the-kingdom-of-1898","loc":"p.250","hash":"49ed94a05cab9368","status":"verified","hint":["blockade of Eyla","Lulu"],"offset":0,"leaf":"https://archive.org/details/saladinfallofkin00lane/page/n249"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.175","hash":"dde333b73c53c6c4","status":"verified","missing":["Edward","19"],"hint":["Pharaoh's island near"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n174"},
+{"s":"source/wikidata","loc":"Q933219","hash":"92f7e0ded34cae32","status":"unverifiable-by-index"}
+]}

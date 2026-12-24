@@ -1,0 +1,5 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.709","hash":"69c09bcddf6263a0","status":"verified","terms":["Suez"],"missing":["1914"],"hint":["another lighthouse"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n708"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.709","hash":"c4736f2dabcc4f08","status":"verified","terms":["Gulf","Suez"],"missing":["Ras","Ghareb"],"hint":["on the cape of the same name"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n708"},
+{"s":"source/crs-rl33003-egypt-2022-07-13","loc":"p.24","hash":"4c706cbf453ed42e","status":"verified","terms":["2022","Ras","Ghareb"],"hint":["Ras Ghareb","wind farms"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2022-07-13_RL33003_016c911408b02d038c1097f0f59ba12259d2cefc.pdf"}
+]}

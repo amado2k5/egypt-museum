@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+For the Egyptians Serket was the goddess who wears a scorpion on her head. {cite:baedeker-egypt-and-the-sudan-1914 p.590 "scorpion on her head"} At times she was on the side of evil, and at times close to the goddess [Isis](/deity/isis/). {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.495 "associated with the powers of evil"} In the Book of the Dead she is a friend of the dead person, who even hopes to have her teeth. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.495 "friend of the deceased|his teeth"} A story on the Metternich Stela tells how a scorpion stung the child [Horus](/deity/horus/). {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.495 "stung by a scorpion"} Serket came to the weeping mother and told her to cry to heaven, so that the boat of the sun would stop. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.300 "cease rowing"} The sun stood still, and [Thoth](/deity/thoth/) came down with his healing words. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.300 "Disk stood still"} In the tomb of Queen Nefertari she stands at the door of a chapel, with [Neith](/deity/neith/) beside her. {cite:baedeker-egypt-and-the-sudan-1914 p.590 "goddess Selket"}

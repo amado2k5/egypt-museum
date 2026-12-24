@@ -151,6 +151,9 @@ def run(name, cat, depth, cap, done):
 
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--titles":
+        # Without EGYPT_RAW common.py writes to its default drive, which is not the harvest that the museum reads.
+        if not os.environ.get("EGYPT_RAW"):
+            sys.exit("--titles: set EGYPT_RAW to the folder of the harvest first")
         opt = lambda k: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else 0
         run_titles(sys.argv[2], opt("--offset"), opt("--limit"))
         sys.exit(0)

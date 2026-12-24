@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/in-gov-ignca-11661","loc":"p.160","hash":"95cbd1ffe6ae5f1b","status":"verified","terms":["Jerusalem","Cairo"],"hint":["charming little cupola","Mameluke architecture"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.11661/page/n159"},
+{"s":"source/khitat-sham-kurd-ali-1925","loc":"v.1 p.97","hash":"0fe8b66e84c727f4","status":"verified","terms":["1229"],"missing":["Kamil","Frederick"],"hint":["فريدريك","الكامل","عشر سنين"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-033429"},
+{"s":"source/khitat-sham-kurd-ali-1925","loc":"v.4 p.275","hash":"a5fb3e8dc59f4968","status":"verified","missing":["Nasir","Muhammad","1316","Aqsa","Mosque"],"hint":["محمد بن قلاوون"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-033429"},
+{"s":"source/khitat-sham-kurd-ali-1925","loc":"v.4 p.276","hash":"1ed56f3b897b31ef","status":"verified","missing":["1482","Qaitbay","Dome","Rock"],"hint":["سبيل قايتباي"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-033429"},
+{"s":"source/lane-poole-saladin-and-the-fall-of-the-kingdom-of-1898","loc":"p.319","hash":"3baa0bc1bd156383","status":"verified","terms":["Saladin"],"missing":["1187"],"hint":["recapture of Jerusalem"],"offset":0,"leaf":"https://archive.org/details/saladinfallofkin00lane/page/n318"},
+{"s":"source/oleary-a-short-history-of-the-fatimid-khalifate-1923","loc":"p.261","hash":"f547d708033d8370","status":"verified","terms":["Fatimid","Hakim","Church","Holy","Sepulchre","1009"],"hint":["Holy Sepulchre","1009"],"offset":0,"leaf":"https://archive.org/details/shorthistoryoffa00olea/page/n260"},
+{"s":"source/subh-asha","loc":"v.5 p.101","hash":"a5fb3e8dc59f4968","status":"verified","missing":["Nasir","Muhammad","1316","Aqsa","Mosque"],"hint":["الناصر","قلعة قديمة"],"offset":0,"leaf":"https://archive.org/details/Subhu_Alasha"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.189","hash":"5c42228484e8e665","status":"verified","missing":["Baybars","Dome","Rock"],"hint":["لعمارة قبة الصخرة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

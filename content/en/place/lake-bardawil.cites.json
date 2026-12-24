@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.189","hash":"07e469f18608a32e","status":"verified","terms":["1117","Farama","Tinnis"],"hint":["Farama","fatal illness"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n188"},
+{"s":"source/nujum-zahira","loc":"v.6 p.211","hash":"2a92354ab4dbbb58","status":"verified","missing":["Baldwin","Jerusalem","Muslim"],"hint":["قافلة عظيمة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.6 p.211","hash":"c8b8ba2b0078d677","status":"verified","missing":["Lake","Bardawil","Sinai"],"hint":["بسبخة بردويل","القدس"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/oleary-a-short-history-of-the-fatimid-khalifate-1923","loc":"p.228","hash":"dc7f6c09f494faec","status":"verified","terms":["Bardawil","Arabic","Baldwin"],"hint":["Bardawil as he appears"],"offset":0,"leaf":"https://archive.org/details/shorthistoryoffa00olea/page/n227"},
+{"s":"source/petrie-ancient-egypt","loc":"v.4 p.140","hash":"4276645b49fb873a","status":"verified","terms":["Ostracine","1302"],"hint":["Ostracine","1302"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34009/page/n139"},
+{"s":"source/petrie-ancient-egypt","loc":"v.4 p.140","hash":"ef030c3d9441bcd0","status":"verified","missing":["Greeks","Romans","Sirbonis"],"hint":["Serbonian lake"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34009/page/n139"},
+{"s":"source/suluk-maqrizi","loc":"v.11 p.410","hash":"f11d2139c197864a","status":"verified","missing":["Cairo","Syria","1417"],"hint":["سبخة بردويل","الشام"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.6 p.127","hash":"c8347e17ba159e68","status":"verified","missing":["738","Hijra","1337"],"hint":["ثمان وثلاثين وسبعمائة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.6 p.147","hash":"c8347e17ba159e68","status":"verified","missing":["738","Hijra","1337"],"hint":["وسقط الثلج"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/wikidata","loc":"Q2918989","hash":"c8b8ba2b0078d677","status":"unverifiable-by-index"}
+]}

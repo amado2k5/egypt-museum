@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895","loc":"p.210","hash":"8bee3f82dd424059","status":"verified","terms":["Wasim","366"],"missing":["Christian"],"hint":["366 churches"],"offset":0,"leaf":"https://archive.org/details/churchesmonaster00abusuoft/page/n209"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.234","hash":"c94479d769d27431","status":"verified","terms":["Awsim","Cairo"],"missing":["Letopolis"],"hint":["Ausim"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n233"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.724","hash":"efdf8e5bed772db9","status":"verified","terms":["Horus"],"hint":["priest of Horus","Letopolis"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n723"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.622","hash":"8922ce50a9c23fc8","status":"verified","missing":["Qurra","Sharik","Abdallah"],"hint":["قرة بن شريك","رد المال"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n621"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.622","hash":"a404cd728486b449","status":"verified","hint":["وتأكل طعامي"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n621"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.622","hash":"ca43b51adbe4252d","status":"verified","missing":["Arab","Wasim"],"hint":["وسيم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n621"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.622","hash":"cf782c20f6e09691","status":"verified","missing":["Copt","Abdallah","Abd","Malik","100,000"],"hint":["مائة ألف دينار"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n621"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.103","hash":"7d6935022b7d4b50","status":"verified","terms":["Horus","Isis"],"hint":["presides over the Two Eyes","Horus the Elder"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n102"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.103","hash":"c94479d769d27431","status":"verified","terms":["Letopolis"],"missing":["Awsim","Cairo"],"hint":["Letopolis"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n102"}
+]}

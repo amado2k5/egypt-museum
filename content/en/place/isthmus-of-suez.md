@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The Isthmus of Suez is the neck of land that joins Africa to Asia, the old land road between Egypt and the east. {cite:baedeker-egypt-and-the-sudan-1914 p.408 "neck of land"} The pharaohs guarded it with watch-towers. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.55 "watch-towers"} In the great days of the empire long caravans crossed it with cloth from Syria, spices, scented wood and Phoenician weapons. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.459 "caravans|Isthmus of Suez"} [Cleopatra](/person/cleopatra/) had ships dragged over it, to escape by the Red Sea; the Arabs of Petra burnt them. {cite:budge-history-of-egypt-1902 v.8 p.124 "dragged across the Isthmus of Suez|Arabs of Petra"} The caliph [Harun al-Rashid](/person/harun-al-rashid/) thought of cutting a canal through it, but was warned that the Greeks would use it. {cite:abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895 p.202 "contemplated making a canal|Greeks would take advantage"} Since 1869 the [Suez Canal](/place/suez-canal/) has cut the land bridge in two. {cite:egypt-a-country-study-1991 p.210 "canal finally opened in 1869"}

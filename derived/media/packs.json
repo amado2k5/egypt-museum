@@ -38,6 +38,18 @@
    "files": 2460
   },
   {
+   "name": "pack-0006.tar",
+   "sha256": "dcfff74d96effaa2ab6981a1f4b0860a8e4ee25e840ec6e50bb13c411ea90116",
+   "bytes": 1899938304,
+   "files": 14930
+  },
+  {
+   "name": "pack-0007.tar",
+   "sha256": "a1229bdff31393257b7bd962ff8baad49e88d58f63d04b35fa3746bb8d79a0cb",
+   "bytes": 557100544,
+   "files": 5005
+  },
+  {
    "name": "plates-0001.tar",
    "sha256": "c88a4f6249e2d4f2b460563ddde0c9440530c6e15cdeebcd918dcb5c4e20daf1",
    "bytes": 295416320,

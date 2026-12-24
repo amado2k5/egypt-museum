@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.69","hash":"85798abdc9739b28","status":"verified","missing":["Herodotus"],"hint":["may or may not have been the case"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n68"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.69","hash":"a9c1804789455bbd","status":"verified","terms":["Cambyses","Amun","Siwa"],"missing":["Persia"],"hint":["Oasis of Jupiter Ammon","burn down the temple"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n68"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.69","hash":"afc67575ac69ee3c","status":"verified","hint":["seven days","never more heard of"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n68"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.69","hash":"e871a461b28c8187","status":"verified","terms":["People"],"hint":["overwhelmed by sand","eating their dinner"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n68"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.145","hash":"07a483c79e93b708","status":"verified","terms":["Sand","Sea","Siwa","Kebir"],"missing":["Libya","Gilf"],"hint":["Great Sand Sea","Jilf al Kabir"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q3089476","hash":"c5f1c9e30bee4fe6","status":"unverifiable-by-index"}
+]}

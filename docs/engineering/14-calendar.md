@@ -21,7 +21,7 @@ D86 to D98.
 | `/day/<mm-dd>/` | Events, births, deaths and other records that a source dates to this day, in the order of the years |
 | `/time/today/` | With scripts: goes to the page of today's date. Without scripts: the twelve months |
 | `/time/rulers/` | The rulers in the order of time, under the thirty chapters, with the gaps of the records |
-| `/surprise/` | With scripts: goes to one well-illustrated page, chosen by chance. Without scripts: the list as cards |
+| `/surprise/` | With scripts: goes to one well-illustrated page, chosen by chance. Without scripts: the list as cards. The list has all exhibits, and at most 8 pages of each chapter and 8 places of each reach (`surpriseList`), so that every age has the same chance |
 
 The Time hall and the "Ways in" of the home page link to the rulers, to Today and to Surprise me. A date on a record
 page links to the page of its year, or of its century where the date is less exact.

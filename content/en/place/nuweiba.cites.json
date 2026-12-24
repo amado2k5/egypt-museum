@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.146","hash":"29c57be1b81b4478","status":"verified","terms":["Israel","Sinai","1967","1982"],"hint":["Israeli military occupied Sinai","By 1982"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.211","hash":"38bc8bfc45f8fe5a","status":"verified","terms":["Sharm","Sheikh","Hurghada"],"missing":["2023"],"hint":["attract tourists to the desert","Nuweiba"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.49","hash":"3a60a6e6474bed83","status":"verified","missing":["1870","Dahab"],"hint":["En Nuweibeh"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n48"},
+{"s":"source/pleiades","loc":"746788","hash":"3092bb61b9d9711c","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1011488","hash":"5f527580f11c61d4","status":"unverifiable-by-index"}
+]}

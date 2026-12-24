@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.86","hash":"0bf5a70e0b5dfbda","status":"verified","terms":["Hebrew"],"missing":["Book","Deuteronomy"],"hint":["Hebrew habitations","Deuter"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n85"},
+{"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.86","hash":"c1f6642fd5ad0350","status":"verified","terms":["Sinai"],"missing":["Johann","Ludwig"],"hint":["Dahab","anchoring place","mounds of rubbish"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n85"},
+{"s":"source/crs-rl33003-egypt-2006-07-26","loc":"p.21","hash":"667fcd6636e54624","status":"verified","terms":["24","2006","21"],"hint":["killing 21 people"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20060726_RL33003_cb244951b18682758d9fcc82504a714d9b21451c.pdf"},
+{"s":"source/crs-rl33003-egypt-2006-07-26","loc":"p.21","hash":"f762c8ebd9cb167f","status":"verified","terms":["Dahab"],"hint":["resort town of Dahab"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20060726_RL33003_cb244951b18682758d9fcc82504a714d9b21451c.pdf"},
+{"s":"source/palmer-ancient-history-from-the-monuments-1878","loc":"p.49","hash":"5df1c3645e117e11","status":"verified","missing":["1870"],"hint":["extensive palm-groves at Dhahab"],"offset":0,"leaf":"https://archive.org/details/ancienthistoryfr00palm_0/page/n48"},
+{"s":"source/wikidata","loc":"Q370495","hash":"339ab8e64650e9be","status":"unverifiable-by-index"}
+]}

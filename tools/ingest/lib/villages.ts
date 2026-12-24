@@ -20,6 +20,26 @@ export const CENSUS: Record<number, string> = {
   1907: 'source/census-of-egypt-1907-al-matbaa-al-amiriyya-1909',
 };
 
+/** The parts of Ali Mubarak's al-Khitat al-Tawfiqiyya that tell of the towns and villages (`khitat.jsonl`): the scan of each, its pages in it, and the year of the Hijra on its title page. */
+const KHITAT_SCAN = {
+  a: 'source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-ba-copy-164344',
+  b: 'source/ali-mubarak-al-khitat-al-tawfiqiyya-al-jadida-bulaq-1305-1306-1887-1888',
+  c: 'source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-ba-copy-187873',
+  d: 'source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-part-from-vols',
+};
+export const KHITAT: Record<number, { src: string; from: number; to: number; ah: number }> = {
+  8: { src: KHITAT_SCAN.a, from: 366, to: 462, ah: 1305 },
+  9: { src: KHITAT_SCAN.b, from: 8, to: 111, ah: 1305 },
+  10: { src: KHITAT_SCAN.b, from: 112, to: 213, ah: 1305 },
+  11: { src: KHITAT_SCAN.b, from: 218, to: 315, ah: 1305 },
+  12: { src: KHITAT_SCAN.b, from: 324, to: 472, ah: 1305 },
+  13: { src: KHITAT_SCAN.c, from: 269, to: 358, ah: 1305 },
+  14: { src: KHITAT_SCAN.c, from: 363, to: 507, ah: 1305 },
+  15: { src: KHITAT_SCAN.c, from: 511, to: 613, ah: 1305 },
+  16: { src: KHITAT_SCAN.d, from: 11, to: 100, ah: 1306 },
+  17: { src: KHITAT_SCAN.d, from: 103, to: 169, ah: 1306 },
+};
+
 /** What a place belonged to: a province that older books name (`u`, `w`), or a district (`m`) of a province in a year. */
 export type Unit = {
   /** The province: a key of `provinces` in schema/units.json. */
@@ -57,8 +77,19 @@ export type Land = {
 /** The inhabitants of a place in a census: all, men and women. `t`: the words of the line, where it counts more than this place, or has another extent. */
 export type Count = { y: number; n: number; m: number; f: number; t?: string; s: number };
 
+/** An entry on the place in al-Khitat al-Tawfiqiyya: the part, and the province and the district that the entry names. `s` is the page where it begins. */
+export type Told = {
+  part: number;
+  /** A key of `provinces` in schema/units.json. */
+  u?: string;
+  /** A key of `districts` or `districts1888` in schema/units.json. */
+  m?: string;
+  s: number;
+};
+
 type LandLine = Omit<Land, 'w' | 's'> & { id: string; p: number; u: string };
 type CountLine = Omit<Count, 's'> & { id: string; p: number };
+type ToldLine = Omit<Told, 's'> & { id: string; p: number };
 
 type Line = {
   id: string; v: number; p: number;
@@ -69,15 +100,17 @@ type Line = {
 
 export type UnitTables = {
   provinces: Record<string, { ar: string; en: string }>;
-  districts: Record<string, { en: string; of: string; id?: string }>;
+  districts: Record<string, District>;
+  districts1888: Record<string, District>;
   witnesses: Record<string, Witness>;
 };
+export type District = { en: string; of: string; id?: string };
 export type Witness = { ar: string; en: string; ah?: number; ce?: number; died?: number; year?: 'ah' | 'ce'; in?: string; p?: number; rec?: string };
 
 export function unitTables(): UnitTables {
   const read = (name: string) => JSON.parse(readFileSync(join(ROOT, 'schema', name), 'utf8'));
   const units = read('units.json');
-  return { provinces: units.provinces, districts: units.districts, witnesses: read('witnesses.json').witnesses };
+  return { provinces: units.provinces, districts: units.districts, districts1888: units.districts1888, witnesses: read('witnesses.json').witnesses };
 }
 
 /** The witness of an id. The id of one of many registers ends with its year: "tari-1228" is the survey of 1228 AH. */
@@ -88,10 +121,13 @@ export function witnessOf(id: string, table: Record<string, Witness>): Witness |
   return w?.year ? { ...w, [w.year]: Number(m![2]) } : undefined;
 }
 
-/** What is wrong with the history of a place: `x.units`, `x.origin` and its older names. `ids` are all ids of the museum. */
+/** A district that al-Khitat al-Tawfiqiyya names. */
+export const districtOf1888 = (m: string, tables: UnitTables): District | undefined => tables.districts1888[m] ?? tables.districts[m];
+
+/** What is wrong with the history of a place: `x.units`, `x.origin`, `x.land`, `x.pop`, `x.told` and its older names. `ids` are all ids of the museum. */
 export function villageProblems(rec: Rec, tables: UnitTables, ids: ReadonlySet<string>): string[] {
   const out: string[] = [];
-  const x = (rec.x ?? {}) as { units?: Unit[]; origin?: Origin; land?: Land[]; pop?: Count[] };
+  const x = (rec.x ?? {}) as { units?: Unit[]; origin?: Origin; land?: Land[]; pop?: Count[]; told?: Told[] };
   const witnesses = (w: string[] | undefined, what: string) => {
     for (const id of w ?? []) if (!witnessOf(id, tables.witnesses)) out.push(`${what} names the witness "${id}", which is not in schema/witnesses.json`);
   };
@@ -125,7 +161,15 @@ export function villageProblems(rec: Rec, tables: UnitTables, ids: ReadonlySet<s
     if (!CENSUS[c.y]) out.push(`x.pop has the year ${c.y}, and the museum has read no census of it`);
     if (![c.n, c.m, c.f].every(whole) || c.m + c.f !== c.n) out.push(`x.pop: the men and the women of ${c.y} do not make the sum`);
   }
-  for (const { s } of [...(x.units ?? []), ...(o ? [o] : []), ...(x.land ?? []), ...(x.pop ?? [])]) if (!rec.src[s]) out.push(`the history of the village names the source ${s}, which the record does not have`);
+  for (const b of x.told ?? []) {
+    const part = KHITAT[b.part];
+    const page = Number(/^v\.1 p\.(\d+)$/.exec(rec.src[b.s]?.loc ?? '')?.[1]);
+    if (!part) out.push(`x.told names part ${b.part}, which tells of no villages`);
+    else if (rec.src[b.s] && !(rec.src[b.s].id === part.src && page >= part.from && page <= part.to)) out.push(`x.told: the source ${b.s} is no page of part ${b.part}`);
+    if (b.u !== undefined && !tables.provinces[b.u]) out.push(`x.told names the province "${b.u}", which is not in schema/units.json`);
+    if (b.m !== undefined && !(b.u && districtOf1888(b.m, tables))) out.push(`x.told names the district "${b.m}", which ${b.u ? 'is not in schema/units.json' : 'has no province'}`);
+  }
+  for (const { s } of [...(x.units ?? []), ...(o ? [o] : []), ...(x.land ?? []), ...(x.pop ?? []), ...(x.told ?? [])]) if (!rec.src[s]) out.push(`the history of the village names the source ${s}, which the record does not have`);
   return out;
 }
 
@@ -221,9 +265,28 @@ export function addVillageCounts(recs: Iterable<Rec>, stats: Record<string, numb
   }
 }
 
+/** Adds the entry in Ali Mubarak's al-Khitat al-Tawfiqiyya. The line names the province in the spelling of the book. */
+export function addVillageBook(recs: Iterable<Rec>, stats: Record<string, number>, lines: Iterable<ToldLine> = derived<ToldLine>('khitat.jsonl'), tables: UnitTables = unitTables()): void {
+  const byId = new Map<string, Rec>();
+  for (const r of recs) byId.set(r.id, r);
+  const provinceOf = new Map(Object.entries(tables.provinces).filter(([k]) => /^of-(1888|1945)-/.test(k)).map(([k, v]) => [v.ar, k]));
+  provinceOf.set('المنية', 'of-1945-minya');
+  const bump = (k: string) => { stats[`village book: ${k}`] = (stats[`village book: ${k}`] ?? 0) + 1; };
+  for (const { id, part, p, u, m } of lines) {
+    const rec = byId.get(id);
+    if (!rec) { bump('the place of a line does not exist any more'); continue; }
+    const province = u ? provinceOf.get(u) : undefined;
+    if (u && !province) throw new Error(`${id}: the province "${u}" is not in schema/units.json`);
+    const x = (rec.x ??= {}) as { told?: Told[] };
+    x.told = [...(x.told ?? []), { part, ...(province ? { u: province } : {}), ...(m ? { m } : {}), s: sourcePage(rec, KHITAT[part].src, p) }];
+    bump('places'); if (province) bump('places with a province'); if (m) bump('places with a district');
+  }
+}
+
 /** All that the books of `derived/gazetteer/` say of the villages. */
 export function addVillages(recs: Rec[], stats: Record<string, number>): void {
   addVillageHistory(recs, stats);
   addVillageLand(recs, stats);
   addVillageCounts(recs, stats);
+  addVillageBook(recs, stats);
 }

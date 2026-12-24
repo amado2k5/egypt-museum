@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.239","hash":"3717c2162a7e36de","status":"verified","hint":["gazelle","dropped her young"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n238"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.239","hash":"9bda0aa847884bca","status":"verified","terms":["Mentuhotep"],"hint":["lid of this sarcophagus"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n238"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.239","hash":"e2e282ba374f0d35","status":"verified","hint":["cut off her neck","descended in safety"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n238"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.251","hash":"da8eda06509695b0","status":"verified","terms":["Ramesses","8,362","900"],"hint":["8,362","900 who died"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n250"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.654","hash":"05dabe9ab2caa326","status":"verified","terms":["Wadi","Hammamat","Red"],"missing":["Coptos","Nile","Sea"],"hint":["Alpine","dark"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n653"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.654","hash":"1cd0ed8a1d79ca43","status":"verified","hint":["statues and coffins"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n653"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.214","hash":"05dabe9ab2caa326","status":"verified","terms":["Wadi","Hammamat","Coptos","Nile","Red","Sea"],"hint":["Coptos","Hammamat"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n213"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.242","hash":"a5f1b90cfc4ba007","status":"verified","hint":["not a man perished","not an ass died"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n241"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"1cd0ed8a1d79ca43","status":"verified","hint":["historical inscriptions which are cut on the rocks"],"leaf":"https://www.gutenberg.org/ebooks/70394"}
+]}
