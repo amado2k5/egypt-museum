@@ -228,8 +228,16 @@ test('the number of an object is found in the short ways in which visitors write
 // The check found it on 24 December 2026: "12" did not find X12 of Chicago among hundreds of numbers with a 12.
 test('a bare number finds the object that has it after its letters, before the numbers that only hold it', async () => {
   const many = Array.from({ length: COMMON_ABOVE + 100 }, (_, i) => object(i, `Bowl ${String.fromCharCode(97 + (i % 26))}${i}`, `12.${i + 1}.7`));
-  const { find } = build([...many, object(9001, 'Bracelet with a very long name of its own', 'X12')].map((r) => ({ ...r, url: `/${r.id}/` }) as R));
+  const { find } = build([...many, object(9001, 'Bracelet with a very long name of its own', 'X12'),
+    object(9002, 'Figure of a man, the upper part', 'E12A'), object(9003, 'Figure of a man, the lower part', 'E12B')].map((r) => ({ ...r, url: `/${r.id}/` }) as R));
   assert.equal((await find('12')).hits[0]?.url, '/object/t-9001/');
+  // The parts of an object follow, before the numbers that only hold a 12.
+  assert.deepEqual((await find('12')).hits.slice(1, 3).map((h) => h.url).sort(), ['/object/t-9002/', '/object/t-9003/']);
+  assert.deepEqual((await find('E12')).hits.slice(0, 2).map((h) => h.url).sort(), ['/object/t-9002/', '/object/t-9003/']);
+  assert.deepEqual(cut('E77A').stems, ['e77', '77']);
+  assert.deepEqual(cut('09.182.7a–c').stems, ['91827']);
+  assert.deepEqual(cut('E6043').stems, []);
+  assert.deepEqual(cut('Tomb of Ti').stems, []);
   assert.equal(score(cut('X12'), cut('12')), 95);
   assert.equal(score(cut('12'), cut('12')), 100);
   assert.equal(score(cut('12.4.7'), cut('12')), 90);

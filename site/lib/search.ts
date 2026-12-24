@@ -143,8 +143,8 @@ export function shards(entries: Entry[], start: number, top: number): { files: M
     if (ended.length <= COMMON_ABOVE) return ended;
     common.push(prefix);
     // A name that is this word and nothing more comes first: it must stay findable by its own name. Then a museum
-    // number that is this word after its letters ("X12" under "12").
-    const whole = (e: Entry) => { const c = cut(e.name); return c.sq === prefix ? 0 : c.tail === prefix ? 1 : 2; };
+    // number that is this word after its letters ("X12" under "12"), then the parts of such an object ("E77A" under "77").
+    const whole = (e: Entry) => { const c = cut(e.name); return c.sq === prefix ? 0 : c.tail === prefix ? 1 : c.stems.includes(prefix) ? 2 : 3; };
     return [...ended].sort((a, b) => whole(a) - whole(b) || byRank(a, b)).slice(0, COMMON_ABOVE);
   };
   const place = (list: Entry[], depth: number) => {

@@ -1,7 +1,7 @@
 // Types of search-keys.js for the build and the tests. The browser does not load this file.
 export const MIN: number;
 export const STOP: Set<string>;
-export type Cut = { kept: string[]; sq: string; k: string; /** A number without the letters before it; empty for other texts. */ tail: string };
+export type Cut = { kept: string[]; sq: string; k: string; /** A number without the letters before it; empty for other texts. */ tail: string; /** A number without the letters of its parts. */ stems: string[] };
 export function norm(text: string): string;
 export function cut(text: string): Cut;
 export function keysOf(name: string): string[];

@@ -58,6 +58,8 @@ function words(text) {
  * `sq`: the whole text as one word, without a stop word or an article at its start. "Kafr El Sheikh",
  * "Kafr el-Sheikh" and "Kafrelsheikh" give one `sq`; so do "كفر الشيخ" and "كفرالشيخ".
  * `tail`: a number without the letters before it, as one word: "E.433.1982" gives "4331982". Empty for other texts.
+ * `stems`: a number without the letters of its parts at the end, with and without the letters before it: "E77A" gives
+ * "e77" and "77", "09.182.7a–c" gives "91827".
  */
 export function cut(text) {
   const raw = words(text);
@@ -69,7 +71,14 @@ export function cut(text) {
   while (lead < raw.length - 1 && STOP.has(raw[lead])) lead++;
   const sq = raw.slice(lead).join('').replace(AR_ARTICLE, '');
   const tail = /^[a-z]{1,3}$/.test(raw[lead] ?? '') && /^[0-9]/.test(raw[lead + 1] ?? '') ? raw.slice(lead + 1).join('') : '';
-  return { kept, sq, k: kept.join(''), tail };
+  let end = raw.length;
+  while (end > lead + 1 && /^[a-z]$/.test(raw[end - 1])) end--;
+  const stems = [];
+  if (end < raw.length && /^[0-9]/.test(raw[end - 1]) && (tail || /^[0-9]/.test(raw[lead]))) {
+    stems.push(raw.slice(lead, end).join(''));
+    if (tail) stems.push(raw.slice(lead + 1, end).join(''));
+  }
+  return { kept, sq, k: kept.join(''), tail, stems };
 }
 
 const long = (k) => [...k].length >= MIN;
@@ -131,7 +140,8 @@ export function fileOf(prefix) {
 /**
  * How well a name answers a query; both are results of `cut`. 0: not at all. Each word of the query must begin a
  * word of the name.
- * 100: the same name. 95: the same number without the letters before it ("12" for "X12"). 90: every word of the query is a whole word of the name, in the same order ("ibn tulun"
+ * 100: the same name. 95: the same number without the letters before it ("12" for "X12"). 94: the same number without the letters
+ * of its parts ("E77" for "E77A"). 90: every word of the query is a whole word of the name, in the same order ("ibn tulun"
  * in "Ahmad ibn Tulun"). 80: the name begins with the query. 70: whole words in another order. 60: the words
  * begin words of the name, in the same order. 50: in another order.
  */
@@ -139,6 +149,7 @@ export function score(name, query) {
   if (!query.kept.length) return 0;
   if (name.sq === query.sq || name.k === query.k) return 100;
   if (name.tail && name.tail === query.sq) return 95;
+  if (name.stems.includes(query.sq)) return 94;
   // A name with fewer letters than the query cannot hold all its words.
   if (name.k.length < query.k.length) return name.sq.startsWith(query.sq) ? 80 : 0;
   const inOrder = (same) => {
