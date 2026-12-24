@@ -36,7 +36,7 @@ heading. Its headings are `##`. No pictures, no tables of dates, no raw HTML.
 - **Four to six sections.** Give each a heading in plain words that fits the chapter. Together they answer, in
   this order: what happened; how the country was ruled; how people lived and worked (the land, the Nile,
   trade); what people believed and learned; what was built and made, and what of it a visitor can still see.
-- **A last section "How we know":** one short paragraph on the kinds of evidence for this chapter (king
+- **A last section "How we know":** one to three short paragraphs on the kinds of evidence for this chapter (king
   lists, papyri, chronicles, travellers, state papers, excavation) and on what is not certain.
 - **Links.** The first time a ruler, a place, a monument or a state is named, link it to its record when the
   museum has one: `[Saladin](/person/salah-al-din-yusuf-ibn-ayyub/)`. The address is the id of the record
@@ -111,6 +111,8 @@ not state either view. Leave the point out, and say in your report what you left
 - **Living people and recent politics** (from 1952): state what happened, with dates and offices, from
   official and documentary sources. No forecast, no judgement of a government, a party or a movement.
 - **Human remains:** a chapter may say that a mummy was found and where it is. It does not describe the body.
+  How the people of an age laid out their dead ("with the knees drawn up, often under a mat") is a custom, not one
+  body, and may be told in a sentence.
 
 ## 6. The language
 

@@ -82,7 +82,7 @@ export function axisPages(store: Store, out: Out): number {
     const note = rec.facts?.find((f) => f.k === 'note');
     if (note) facts.push(h`<div><dt>Note</dt><dd>${String(note.v)}${notes.mark(rec.src[note.s ?? 0])}</dd></div>`);
     const dyn = (c.dynasties ?? []).map((n) => (store.byClass.get('state') ?? []).find((s) => s.x?.dynasty === n)).filter((x): x is R => Boolean(x));
-    if (dyn.length) facts.push(h`<div><dt>Dynasties</dt><dd>${dyn.map((d, k) => h`${k ? ', ' : ''}${link(d)}`)}</dd></div>`);
+    if (dyn.length) facts.push(h`<div><dt>Dynasties</dt><dd>${dyn.map((d, k) => h`${k ? ', ' : ''}${link(d)}`)} <span class="derived">${t('chapter.dynasties.years')}</span></dd></div>`);
     const river = reaches.map((r) => {
       const n = store.inCrossing.get(`${r.id}|${c.id}`)?.length ?? 0;
       return h`<li><a href="/at/${slugOf(r.id)}/${slug}/">${r.label}</a> <span class="count">${num(n)}</span></li>`;

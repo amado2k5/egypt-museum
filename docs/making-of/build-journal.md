@@ -385,7 +385,8 @@ local Neo4j). The browser check passes on 52 pages at 13 screen sizes.
 
 **An independent review, before the merge.** A second agent, which had not written the text, read 193 sentences of
 the twelve chapters beside their cited pages. No sentence said something else than its page, and no citation led to
-a wrong page. The reviewer still found 27 points to repair, and all were worked through: words of an old author that
+a wrong page. The reviewer still found 27 points. One is a wrong year in the data and waits for the repair of the records; the
+others were worked through: words of an old author that
 stood as plain fact now name that author; three objects that a book of 1902 "sees" in a museum are now said to have
 been there when Budge wrote; hard words are explained where they first stand; two chapters that differ by a year on
 one king now say so. After the repairs the twelve chapters hold 13,292 words (985 to 1,200 a chapter) and 900

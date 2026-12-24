@@ -96,6 +96,8 @@
   "rec.written": "This account was written by an AI model ({0}) on {1}, from the sources that the numbers name.",
   "rec.revised": "An AI model ({0}) changed parts of it on {1}.",
   "rec.written.check": "Where a number leads to a page of a scanned book, a program looked on that page for the names, years or key words of the sentence. The program cannot judge the meaning.",
+  "rec.note.ebook": "an e-book without page numbers",
+  "chapter.dynasties.years": "The pages of the dynasties and of the kings take their years from other sources, so their years can differ from the years of this chapter.",
   "rec.written.how": "How the museum was made",
   "rec.names": "Names",
   "rec.connections": "Connections",

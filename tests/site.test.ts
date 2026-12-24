@@ -155,6 +155,14 @@ test('a checked book citation links to its scanned page and names the page of th
   assert.equal(locWords('546454'), '546454');
 });
 
+test('the note of an e-book says that it has no page numbers', () => {
+  const stored = '{"v":1,"cites":[\n{"s":"source/f","loc":"","hash":"x","status":"verified","leaf":"https://www.gutenberg.org/ebooks/1"}\n]}';
+  const notes = new Notes();
+  accountSection('---\nby: M\nwritten: 2026-12-24\n---\nText. {cite:f}\n', 'x.md', notes, stored);
+  assert.equal(notes.list[0].loc, 'an e-book without page numbers');
+  assert.equal(notes.list[0].url, 'https://www.gutenberg.org/ebooks/1');
+});
+
 test('a model that changes a text later is named with its day', () => {
   const file = '---\nby: Claude Fable 5.2\nwritten: 2026-12-24\nrevised: Claude Opus 5.6, 2026-12-24\n---\n\nText.\n';
   assert.deepEqual(splitFront(file, 'x.md').front.revised, [{ by: 'Claude Opus 5.6', on: { y: 2026, m: 12, d: 24, p: 'day' } }]);
