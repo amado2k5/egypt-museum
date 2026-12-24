@@ -6,7 +6,7 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { centuryName, centuryOf, year } from '../lib/dates.ts';
 import { h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
-import { Notes, prose } from '../lib/prose.ts';
+import { accountSection, Notes } from '../lib/prose.ts';
 import { byImportance, byName, byTime, STORY_CLASSES, type R, type Store } from '../lib/store.ts';
 import { cards, countHead, crumbs, link } from './parts.ts';
 import { listPages } from './lists.ts';
@@ -48,8 +48,8 @@ function classSections(store: Store, out: Out, base: string, heading: string, li
   return { html: h`${parts}`, pages };
 }
 
-function contentFile(cls: string, slug: string): string | undefined {
-  const f = join(ROOT, 'content', 'en', cls, `${slug}.md`);
+function contentFile(cls: string, slug: string, ending = '.md'): string | undefined {
+  const f = join(ROOT, 'content', 'en', cls, `${slug}${ending}`);
   return existsSync(f) ? readFileSync(f, 'utf8') : undefined;
 }
 
@@ -75,6 +75,7 @@ export function axisPages(store: Store, out: Out): number {
     const slug = slugOf(c.id);
     const notes = new Notes();
     const text = contentFile('period', slug);
+    const cites = contentFile('period', slug, '.cites.json') ?? null;
     const facts: Raw[] = [];
     facts.push(h`<div><dt>Years</dt><dd>${cap(chapterYears(c))}${rec.src[0] ? notes.mark(rec.src[0]) : ''}</dd></div>`);
     const note = rec.facts?.find((f) => f.k === 'note');
@@ -95,7 +96,7 @@ export function axisPages(store: Store, out: Out): number {
 <header class="rec-head"><p class="kicker">Chapter ${c.n} of ${chapters.length}</p><h1>${c.label}</h1>
 <p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p></header>
 <section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">At a glance</h2><dl class="facts">${facts}</dl></section>
-${text ? h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">The account</h2>${prose(text, notes, 1)}</section>` : ''}
+${text ? accountSection(text, `content/en/period/${slug}.md`, notes, cites) : ''}
 <section class="along" aria-labelledby="h-along"><h2 id="h-along">Along the River in this chapter</h2><ul class="tally">${river}</ul></section>
 ${secs.html}
 <nav class="compass" aria-label="Four directions"><ul>${prev ? h`<li class="go-e"><a rel="prev" data-go="e" href="/${prev.id}/"><span class="dir">Earlier</span> <span class="to">${prev.label}</span></a></li>` : ''}${

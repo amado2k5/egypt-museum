@@ -22,7 +22,7 @@ The museum is a guide to its sources. For a fact that matters to your work, read
 ## What you may reuse
 
 - **Text:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). You may copy and change it if you name the museum, link to the page, and share your version under the same licence.
-- **Data:** [CC0](https://creativecommons.org/publicdomain/zero/1.0/). You may use it without asking. A credit is welcome.
+- **Data:** the museum's own work on the records is [CC0](https://creativecommons.org/publicdomain/zero/1.0/): you may use it without asking, and a credit is welcome. Some records are made from a source that asks for credit, and they keep that duty. [Download the data](/about/data/) names the terms of each file and the sources to credit.
 - **Pictures:** each picture keeps its own licence and credit, named beside it. Follow that licence.
 
 Details are in [Licences and credits](/about/licences/).

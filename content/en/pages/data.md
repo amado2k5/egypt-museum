@@ -3,7 +3,7 @@ title: Download the data
 desc: Every record of the museum as open data, one file for each class of record.
 ---
 
-All {{n:records}} records of the museum are open data. They are in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), with one exception: the summaries of the {{n:im}} records kept by islam.museum (the field `x.summary`) are text of islam.museum, under CC BY-SA 4.0.
+All {{n:records}} records of the museum are open data. The museum's own work on them is in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). A record that is made from a source which asks for credit keeps that duty: the table names the terms of each file and the sources to credit. Records from OpenStreetMap are in files of their own, under the ODbL. The summaries of the {{n:im}} records kept by islam.museum (the field `x.summary`) are text of islam.museum, under CC BY-SA 4.0.
 
 ## The files
 

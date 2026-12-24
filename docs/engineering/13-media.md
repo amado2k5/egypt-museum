@@ -1,4 +1,4 @@
-# 08 · Media: pictures, derivatives and packs
+# 13 · Media: pictures, derivatives and packs
 
 Written 23 December 2026, with the first run of the pipeline. The plan this document carries out is in
 `04-architecture.md`, section 7d. The other end of the packs (the upload to R2) is in `06-hosting-and-deploy.md`.

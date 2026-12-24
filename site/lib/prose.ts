@@ -1,7 +1,9 @@
 // Prose: Markdown with citation markers. A marker `{cite:<source-slug> <locator>}` becomes a numbered note that
 // points to the list of sources at the end of the page.
 import MarkdownIt from 'markdown-it';
+import { date } from './dates.ts';
 import { esc, raw, type Raw, markScripts } from './html.ts';
+import { t } from './strings.ts';
 import type { Src } from '../../tools/ingest/lib/types.ts';
 
 const md = new MarkdownIt({ html: false, linkify: false, typographer: false });
@@ -46,10 +48,43 @@ function markText(escaped: string): string {
   return out + markScripts(escaped.slice(last));
 }
 
-function withCites(html: string, notes: Notes): string {
+/** The address of the scanned page of each checked citation: "source id|locator" to the address. */
+export type Leaves = Map<string, string>;
+
+/**
+ * Reads the result file of the citation checker (`<slug>.cites.json`, the text of it) and gives the address of
+ * the scanned page for each marker that the checker found on a page. A result with the offset 0 comes first: its
+ * address is the page that the marker names.
+ */
+export function leavesOf(stored: string | null): Leaves {
+  const out: Leaves = new Map();
+  if (!stored) return out;
+  const entries = (JSON.parse(stored) as { cites?: { s?: string; loc?: string; leaf?: string; offset?: number; status?: string }[] }).cites ?? [];
+  for (const e of [...entries].sort((a, b) => Math.abs(a.offset ?? 0) - Math.abs(b.offset ?? 0))) {
+    if (!e.s || !e.leaf || e.status !== 'verified') continue;
+    const key = `${e.s}|${e.loc ?? ''}`;
+    if (!out.has(key)) out.set(key, e.leaf);
+  }
+  return out;
+}
+
+/**
+ * A locator in words. The page of a book marker is the page of the scan, counted from 1, and not the printed
+ * number (lesson index-page-is-the-scan-leaf), so the words say so: "v.2 p.64" gives "volume 2, page 64 of the
+ * scan". Any other locator (an object number, a Wikidata id) is shown as it is.
+ */
+export function locWords(loc: string): string {
+  const m = /^(?:v\.(\S+))?\s*(?:p\.(\d+))?$/.exec(loc.trim());
+  if (!m || (!m[1] && !m[2])) return loc;
+  return [m[1] ? `volume ${m[1]}` : '', m[2] ? `page ${m[2]} of the scan` : ''].filter(Boolean).join(', ');
+}
+
+function withCites(html: string, notes: Notes, leaves?: Leaves): string {
   return html.replace(CITE, (_m, slug: string, loc?: string) => {
     const locator = loc?.replace(/"[^"]*"/g, '').trim();
-    return notes.mark({ id: `source/${slug}`, ...(locator ? { loc: locator } : {}) }).s;
+    const leaf = leaves?.get(`source/${slug}|${locator ?? ''}`);
+    // Only a marker of prose is reworded: the locator of a record can be a printed page, and stays as it is.
+    return notes.mark({ id: `source/${slug}`, ...(locator ? { loc: locWords(locator) } : {}), ...(leaf ? { url: leaf } : {}) }).s;
   });
 }
 
@@ -57,13 +92,50 @@ function withCites(html: string, notes: Notes): string {
  * Markdown prose to HTML. The files of content/ use `##` for their first level of headings, because the title of
  * the page is the h1. `down` moves every heading that many levels down, for prose that sits under an h2 of the page.
  */
-export function prose(text: string, notes: Notes, down = 0): Raw {
+export function prose(text: string, notes: Notes, down = 0, leaves?: Leaves): Raw {
   let html = md.render(text);
   if (/<h1>/.test(html)) throw new Error('Prose must not hold a first-level heading (#); the page title is the h1.');
   if (down > 0) {
     html = html.replace(/<(\/?)h([1-6])>/g, (_m, slash: string, n: string) => `<${slash}h${Math.min(6, Number(n) + down)}>`);
   }
-  return raw(withCites(html, notes));
+  return raw(withCites(html, notes, leaves));
+}
+
+/** The front part of a prose file: who wrote the text and on which day. */
+export type Written = { by: string; written: { y: number; m: number; d: number; p: 'day' } };
+
+/**
+ * Splits a prose file into its front part and its text. The front part stands between two lines of `---` and
+ * holds `by:` (the writer; for a model, the name of the model) and `written:` (the day, as 2026-12-24). A prose
+ * file of a record must have both: the museum says on the page who wrote each text (kickoff prompt, section 4).
+ */
+export function splitFront(text: string, file: string): { front: Written; body: string } {
+  const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!m) throw new Error(`${file}: the prose needs a front part between two lines of --- with "by:" and "written:"`);
+  const fields = new Map<string, string>();
+  for (const line of m[1].split('\n')) {
+    const f = /^([a-z]+):\s*(.+?)\s*$/.exec(line);
+    if (!f) throw new Error(`${file}: the line "${line}" of the front part is not "name: value"`);
+    fields.set(f[1], f[2]);
+  }
+  const by = fields.get('by');
+  const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fields.get('written') ?? '');
+  if (!by) throw new Error(`${file}: the front part does not say who wrote the text ("by:")`);
+  if (!day) throw new Error(`${file}: the front part needs "written:" with a day such as 2026-12-24`);
+  for (const k of fields.keys()) if (k !== 'by' && k !== 'written') throw new Error(`${file}: the front part has an unknown line "${k}:"`);
+  return { front: { by, written: { y: Number(day[1]), m: Number(day[2]), d: Number(day[3]), p: 'day' } }, body: text.slice(m[0].length) };
+}
+
+/**
+ * The section "The account" of a page, from the text of a prose file of a record: the heading, the prose, and
+ * the line that says who wrote it and when. Every page that shows an account uses this function, so no page can
+ * show the front part as text or leave the line out.
+ */
+export function accountSection(text: string, file: string, notes: Notes, cites: string | null = null): Raw {
+  const { front, body } = splitFront(text, file);
+  const leaves = leavesOf(cites);
+  const line = `<p class="written">${esc(t('rec.written', front.by, date(front.written)))} <a href="/about/method/">${esc(t('rec.written.how'))}</a>.</p>`;
+  return raw(`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${esc(t('rec.account'))}</h2>${prose(body, notes, 1, leaves).s}${line}</section>`);
 }
 
 /** Plain text with citation markers (a summary copied from islam.museum) to paragraphs. */

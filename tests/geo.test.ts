@@ -172,3 +172,12 @@ test('river kilometres are interpolated between the points of the line', () => {
   assert.equal(south.km, 0);
   assert.ok(Math.abs(south.offsetKm - 111.19) < 0.02);
 });
+
+test('a place beyond a land border is not moved to a district', () => {
+  // Nessana in the Negev (Pleiades 687988) and Argin in Sudan (Pleiades 795779): both within 5 km of a district.
+  assert.equal(locate(30.87483, 34.43173), null);
+  assert.equal(locate(21.97393, 31.35328), null);
+  // Rafah and Taba, on the Egyptian side, stay.
+  assert.equal(locate(31.28, 34.23)?.governorate, 'EG34');
+  assert.equal(locate(29.4925, 34.8936)?.governorate, 'EG35');
+});

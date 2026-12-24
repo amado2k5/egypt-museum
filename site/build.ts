@@ -10,12 +10,15 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { Out } from './lib/out.ts';
 import { byImportance, byName, load, type R } from './lib/store.ts';
 import { buildAssets } from './lib/assets.ts';
-import { azIndex, listPages } from './templates/lists.ts';
+import { arabicIndex, azIndex, listPages } from './templates/lists.ts';
 import { CLASS_INDEX, GROUP_CAP, groupSlug, recordPage } from './templates/record.ts';
-import { hallPages } from './templates/halls.ts';
+import { governorateList, hallPages, placeWays } from './templates/halls.ts';
 import { axisPages } from './templates/axes.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
+import { emitSearch } from './lib/search.ts';
+import { emitAtlas } from './lib/atlas.ts';
+import { atlasPage } from './templates/atlas.ts';
 
 const args = process.argv.slice(2);
 const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -55,9 +58,9 @@ for (const [cls, list] of store.byClass) {
     out.page(r.url, html);
     bump(`page:${cls}`);
     for (const g of groups) {
-      if (g.list.length <= GROUP_CAP) continue;
+      if (g.list.length <= (g.cap ?? GROUP_CAP)) continue;
       bump('page:connections', listPages(store, out, {
-        base: `${r.url}${groupSlug(g.key)}/`, title: `${r.label}: ${g.title}`, items: g.list,
+        base: `${r.url}${groupSlug(g.key)}/`, title: `${r.label}: ${g.title}`, items: g.list, from: r.id,
         crumbs: [[r.url, r.label]], hall: store.schema.classes[cls].hall, chapter: r.chapter, reach: r.reach,
       }));
     }
@@ -72,10 +75,18 @@ if (!only) {
     const list = store.byClass.get(cls) ?? [];
     const c = store.schema.classes[cls];
     const title = c.plural.charAt(0).toUpperCase() + c.plural.slice(1);
+    const hallCrumb: [string, string][] = [[`/${c.hall}/`, c.hall.charAt(0).toUpperCase() + c.hall.slice(1)]];
     bump('page:index', azIndex(store, out, {
-      base, title, items: list, crumbs: [[`/${c.hall}/`, c.hall.charAt(0).toUpperCase() + c.hall.slice(1)]], hall: c.hall,
+      base, title, items: list, crumbs: hallCrumb, hall: c.hall,
       featured: list.filter((r) => r.imp === 1).sort(byImportance).slice(0, 100),
+      ...(cls === 'place' ? { top: placeWays(store) } : {}),
     }));
+    if (cls === 'place') {
+      bump('page:index', arabicIndex(store, out, {
+        base: '/places/arabic/', title: 'Places by Arabic name', items: list, crumbs: hallCrumb, hall: c.hall,
+        intro: 'Every place that has a name in Arabic, in the order of the Arabic alphabet. The article "ال" at the start of a name does not count.',
+      }));
+    }
     // One list for each kind of the class that has records.
     const byKind = new Map<string, R[]>();
     for (const r of list) { const l = byKind.get(r.kind); if (l) l.push(r); else byKind.set(r.kind, [r]); }
@@ -98,6 +109,13 @@ if (!only) {
   bump('page:about', aboutPages(store, out));
   notFoundPage(store, out);
   lap('about pages');
+  const atlas = emitAtlas(store, out);
+  bump('page:atlas', atlasPage(store, out, atlas, governorateList(store)));
+  console.log(`atlas: ${atlas.points} points in ${atlas.files} files, the largest ${atlas.largest} bytes`);
+  lap('atlas');
+  const idx = emitSearch(store, out);
+  console.log(`search index: ${idx.names} names of ${idx.records} records in ${idx.files} files, ${idx.bytes} bytes`);
+  lap('search index');
 }
 
 const pages = [...out.files.keys()].filter((f) => f.endsWith('/index.html') || f === 'index.html').length;

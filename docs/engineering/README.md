@@ -12,8 +12,11 @@ can continue without asking.
 | `05-hieroglyphs.md` | Hieroglyphs and the other scripts as text: what fonts and browsers do, the plan, the test |
 | `06-hosting-and-deploy.md` | The site Worker, the bucket layout, the deploy tools and workflows, the guards, roll back, the founder's runbook |
 | `07-maps.md` | The basemap in two styles as PMTiles: sources, method, measured sizes and times, colours, credit lines. The geometry files of `schema/geo/` and the place functions `locate` and `riverKm` |
-| `08-media.md` | Pictures: the media record, the AVIF benchmark, derivatives, packs and their index, the check `licences` |
+| `08-places.md` | The place records: sources, how entries are matched to the administrative list, names (the romaniser, the spacer, language tags), what is left out, ids and the River, places where sources disagree |
 | `09-graph-service.md` | The graph service: what Neo4j holds and what it leaves out, the sync and its guards, the Worker's endpoints, the first sync, the Free limits, a paused or deleted instance |
+| `13-media.md` | Pictures: the media record, the AVIF benchmark, derivatives, packs and their index, the check `licences` |
+| `12-chapters.md` | The guide for the writer of an account: the file, the shape of a chapter, sources and the page reader, old books, the frame and the hard rules, the language, the checks before a commit |
+| `11-search.md` | The names index: the keys of a name, the files, the lookup and its ranking, similar spellings, the check |
 | `10-library-and-citations.md` | The library: source records for the books, the citation markers and their checker, the search helper, the check `cites`, the data for "In the library", the OCR of the books on the LaCie |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson per file. Read the folder again after every compaction |

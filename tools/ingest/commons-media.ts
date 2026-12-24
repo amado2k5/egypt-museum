@@ -23,7 +23,7 @@ import type { Rec } from './lib/types.ts';
 // `node tools/media/pack.ts`, and commit the records and the pack index together (the check `licences` asks for
 // every file of every record).
 export const SETS: string[] = ['bonfils', 'david-roberts-egypt', 'frith-egypt', 'lepsius-denkmaeler', 'prisse-d-avesnes'];
-/** Sets of the harvest whose pictures are not derived yet. `docs/engineering/08-media.md`, section 10, says why. */
+/** Sets of the harvest whose pictures are not derived yet. `docs/engineering/13-media.md`, section 10, says why. */
 export const WAITING: string[] = [
   'description-de-l-egypte', 'egyptian-revolution-1919', 'egyptian-revolution-1952', 'egyptian-revolution-2011',
   'elephantine-papyri', 'history-of-cairo', 'islamic-architecture-cairo', 'october-war-1973', 'suez-crisis',

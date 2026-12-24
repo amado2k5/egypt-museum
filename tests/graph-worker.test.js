@@ -276,7 +276,7 @@ test('search matches the start of a label or of a word of it, without case and w
   assert.deepEqual(answer.results[0], { id: 'person/sened', cls: 'person', kind: 'person', label: 'Sened', imp: 2, start: -1870, end: -1820 });
   assert.deepEqual(answer.query, { q: 'sen' });
   assert.deepEqual(answer.graph, { rev: w.want.rev, commit: COMMIT, at: '2026-12-24T06:00:00Z' });
-  assert.equal(answer.licence, 'CC0-1.0');
+  assert.equal(answer.licence, 'https://egypt.islam.museum/about/licences/');
   assert.equal(w.sent().find((c) => c.statement === squeeze(S.SEARCH)).parameters.limit, 20);
 });
 

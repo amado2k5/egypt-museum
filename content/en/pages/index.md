@@ -26,7 +26,7 @@ Both are on every page. Four directions lead on from every record: earlier, late
 
 ## Open by design
 
-- The text is free to reuse under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The data is in the public domain under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Each picture keeps the licence named beside it. See [Licences and credits](/about/licences/).
+- The text is free to reuse under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The museum's own work on the data is in the public domain under [CC0](https://creativecommons.org/publicdomain/zero/1.0/); records made from a source that asks for credit keep that duty. Each picture keeps the licence named beside it. See [Licences and credits](/about/licences/).
 - All records can be [downloaded](/about/data/).
 - The source code is public: [{{repo}}]({{repo}}).
 - There are no accounts, no cookies, no tracking and no advertising. See [Privacy](/about/privacy/).

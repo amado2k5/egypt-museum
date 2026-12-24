@@ -1,6 +1,6 @@
 // Benchmark of AVIF against WebP on harvested Met pictures, at the three widths of a derivative.
 // It measures the bytes, the time to encode and the structural similarity (SSIM) to the resized original.
-// The result decides the format and the settings of tools/media/derive.ts; see docs/engineering/08-media.md.
+// The result decides the format and the settings of tools/media/derive.ts; see docs/engineering/13-media.md.
 //
 //   node tools/media/benchmark.ts [count]        (count: pictures to test, 40 by default)
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';

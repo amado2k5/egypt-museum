@@ -52,15 +52,27 @@ export function thumb(store: Store, r: R, width = 400): Raw | '' {
   return h`<img class="thumb" src="/media/${m.file.base}-${w}.${m.file.fmt}" width="${w}" height="${Math.round(w * ratio)}" alt="" loading="lazy" decoding="async">`;
 }
 
-/** One record as an item of a list: name, Arabic name, kind and years, one line. */
-export function card(store: Store, r: R, opts: { pic?: boolean; desc?: boolean } = {}): Raw {
+/** The unit that holds a place or a monument, for a list: "Markaz Zagazig". A governorate and a district say it in their kind. */
+function holderLabel(store: Store, r: R, from?: string): string {
+  if (!r.within?.length || r.kind === 'governorate') return '';
+  const holder = r.within[r.within.length - 1];
+  // On the page of the holder itself, the name of the holder says nothing.
+  return holder === from ? '' : store.byId.get(holder)?.label ?? '';
+}
+
+/**
+ * One record as an item of a list: name, Arabic name, kind and years, one line. A place also says where it is,
+ * because many villages share a name. With `ar`, the Arabic name is the link and comes first.
+ */
+export function card(store: Store, r: R, opts: { pic?: boolean; desc?: boolean; ar?: boolean; from?: string } = {}): Raw {
   const ar = arabicName(r);
   // A kind that only repeats the class ("person") says nothing in a list.
-  const meta = join([r.kind === r.cls ? '' : kindLabel(store, r), years(r)], ' · ');
+  const meta = join([r.kind === r.cls ? '' : kindLabel(store, r), r.cls === 'place' ? holderLabel(store, r, opts.from) : '', years(r)], ' · ');
+  if (opts.ar && ar) return h`<li class="card"><a href="${r.url}">${foreign(ar, 'ar')}</a> ${r.label}<span class="meta">${meta}</span></li>`;
   return h`<li class="card">${opts.pic ? thumb(store, r) : ''}<a href="${r.url}">${r.label}</a>${ar ? h` ${foreign(ar, 'ar')}` : ''}<span class="meta">${meta}</span>${opts.desc !== false && r.desc ? h`<span class="desc">${r.desc}</span>` : ''}</li>`;
 }
 
-export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boolean; cls?: string } = {}): Raw {
+export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boolean; cls?: string; ar?: boolean; from?: string } = {}): Raw {
   return h`<ul class="cards${opts.cls ? ' ' + opts.cls : ''}">${list.map((r) => card(store, r, opts))}</ul>`;
 }
 

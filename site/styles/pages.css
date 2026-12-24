@@ -34,3 +34,20 @@
   main { padding-left: max(var(--gutter), calc((100vw - 10.5rem - 96rem) / 3)); }
   .rec, .list-page, .hall, .home { max-width: 96rem; }
 }
+
+/* The search page: what the script writes into the results. */
+.results:empty { display: none; }
+.results { margin-top: var(--s-5); }
+.results h2 { margin-top: var(--s-5); }
+.results .find-note { max-width: 40rem; color: var(--text-muted); font: 400 var(--t--1)/1.5 var(--sans); }
+.results .find-year a { font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-1); margin: 0 0 var(--s-4); }
+.chips button, .results .more {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--s-3);
+  border: 1px solid var(--line-strong); border-radius: 2px; background: var(--bg-raised); color: var(--text);
+  font: 500 var(--t--1)/1 var(--sans);
+}
+.chips button:hover, .results .more:hover { background: var(--bg-sunken); color: var(--link-hover); }
+.chips button[aria-pressed="true"] { border-color: var(--heading); box-shadow: inset 0 -.2rem 0 var(--heading); }
+.chips .count { margin-inline-start: .4em; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.results .aka { color: var(--text-muted); }

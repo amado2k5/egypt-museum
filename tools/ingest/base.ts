@@ -48,6 +48,8 @@ const reaches: Rec[] = read('reaches.json').reaches.map((r: any) => ({
 const sources: Rec[] = read('sources.json').sources.map((s: any) => ({
   id: s.id, kind: s.kind, label: s.label, desc: s.desc, lic: s.lic, page: s.url,
   facts: [{ k: 'publisher', v: s.publisher }],
+  // The exact licence, as the source states it, where the museum has read it (schema/sources.json, "terms").
+  ...(s.terms ? { x: { terms: s.terms } } : {}),
   src: [{ id: s.id, url: s.url }], prov: PROV, imp: 2,
 }) satisfies Rec);
 

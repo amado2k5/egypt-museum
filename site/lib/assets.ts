@@ -11,7 +11,15 @@ const STYLE_ORDER = ['tokens.css', 'fonts.css', 'base.css', 'shell.css', 'locato
   'pages.css', 'room.css', 'print.css'];
 // Style files that are served on their own, to the pages that need them. The stylesheet of the hieroglyphs is
 // about 24 KB (forty font subsets and the layout classes); a page with no hieroglyphs does not load it.
-const OWN_FILES = ['hiero.css'];
+const OWN_FILES = ['hiero.css', 'atlas.css'];
+// Files of other makers that the atlas loads: Leaflet (BSD 2-Clause) and PMTiles (BSD 3-Clause), as their
+// packages give them, and the museum's own basemap layer, which the basemap tools keep (tools/maps/).
+const VENDOR: [string, string][] = [
+  ['assets/vendor/leaflet.js', 'node_modules/leaflet/dist/leaflet.js'],
+  ['assets/vendor/leaflet.css', 'node_modules/leaflet/dist/leaflet.css'],
+  ['assets/vendor/pmtiles.js', 'node_modules/pmtiles/dist/pmtiles.js'],
+  ['assets/basemap-layer.js', 'tools/maps/basemap-layer.js'],
+];
 /** The address of the stylesheet of the hieroglyphs. The page template links it when a page has hieroglyphs. */
 export const HIERO_CSS = '/assets/hiero.css';
 
@@ -52,6 +60,12 @@ export function buildAssets(store: Store, out: Out): void {
   out.write('assets/site.css', squeezeCss(served(css)));
   for (const f of walk(join(SITE, 'scripts'))) {
     if (f.endsWith('.js')) out.write(`assets/${f}`, readFileSync(join(SITE, 'scripts', f)));
+  }
+  for (const [to, from] of VENDOR) {
+    let body = readFileSync(join(ROOT, from));
+    // The source maps are not served, so the lines that name them are taken out.
+    if (to.endsWith('.js')) body = Buffer.from(body.toString('utf8').replace(/\n\/\/# sourceMappingURL=\S+\s*$/, '\n'));
+    out.write(to, body);
   }
   for (const f of walk(join(SITE, 'fonts'))) {
     if (f.endsWith('.woff2')) out.write(`assets/fonts/${f}`, readFileSync(join(SITE, 'fonts', f)));

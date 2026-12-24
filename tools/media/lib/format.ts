@@ -1,5 +1,5 @@
 // The format and the settings of every derivative. Chosen by the benchmark of 23 December 2026
-// (tools/media/benchmark.ts; the numbers are in docs/engineering/08-media.md). Changing a value here changes the
+// (tools/media/benchmark.ts; the numbers are in docs/engineering/13-media.md). Changing a value here changes the
 // bytes of new files only: files that exist are never made again, so their names and hashes stay as they are.
 export const FORMAT = 'avif';
 export const ENCODE = { quality: 60, effort: 2, chromaSubsampling: '4:4:4' } as const;

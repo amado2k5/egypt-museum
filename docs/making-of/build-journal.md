@@ -150,3 +150,173 @@ link to a page that is not built would be a false statement.
 
 **Not done in this set.** The pages have no pictures, no map, no search results and no hieroglyphs yet; those
 arrive with the helpers' sets and the sets after. Records have no place on the river until the places are in.
+
+## Sets 4a to 4e · Five sets built by helper agents (24 December 2026)
+
+While the lead agent built the page generator, five helper agents each built one part on a branch of its own. Each
+part came back as a pull request. The lead agent read each one against its files, CI ran, and each was merged.
+
+| Pull request | What it holds | CI |
+|---|---|---|
+| 12 | The site Worker, the publisher that uploads only what changed, and the deploy workflows (production and UAT) | Checks, tests and build: passed |
+| 13 | The graph query service: the projection of the records, the sync script, the read-only Worker with fixed queries, the weekly workflow | Checks, tests and build: passed |
+| 15 | The library: 699 source records for the books, the citation checker, and the "In the library" matches | Both jobs passed |
+| 16 | The hieroglyph engine: Unicode text laid out in quadrats at build time, the font in subsets | Both jobs passed |
+| 17 | The basemap as PMTiles, the geometry files of Egypt and the Nile, and the functions that place a point on the river | Both jobs passed |
+
+Nothing in these sets is deployed. The founder starts every deploy.
+
+## Set 5 · Every place in Egypt (24 December 2026)
+
+**What was built.** The place records of the museum, and the pages that show them.
+
+- 17,801 place records of the museum's own, in five files: 6,106 from the administrative list (27 governorates,
+  365 districts, 5,714 units below the district: villages, quarters and cities), 10,517 more from Wikidata and GeoNames, 633 that only
+  OpenStreetMap has, 516 ancient places from Pleiades, and 29 places outside Egypt that Egyptian history needs.
+  259 ancient monuments from Pleiades came with them. 14,383 places have a name in Arabic; 17,618 have a point;
+  14,250 have a position along the Nile.
+- Each place page says where the place is (governorate, district), shows its names, its point, its place on the
+  River with its neighbours upstream and downstream, and lists what belongs to it. A governorate lists its districts
+  and a district its villages. The people, monuments and objects of the other records now link to their places.
+- An index of the places by the Arabic alphabet, beside the English one.
+- The site has 46,709 pages. The graph would hold 39,886 nodes and 88,347 relationships (a dry run; about a fifth
+  of the free limit).
+
+**Decisions (D51 to D58).** Places that only OpenStreetMap has are in a file of their own under the ODbL, and no
+other record takes anything from OpenStreetMap. The statement "Data: CC0" was no longer true once records came from
+sources that ask for credit, so the terms of each data file are now computed from the sources of its records, and
+the footer, the data page and `llms.txt` read them. The licence of each of the four place sources was read on its
+own site. For the islands of Tiran and Sanafir, where two sources name different countries, the page says what each
+source says and gives no verdict. The museum repairs two things in the names of the administrative list and says so
+on the page: an English spelling for a place that has only an Arabic name, and the spaces of an Arabic name that
+the list writes as one word.
+
+**What went wrong and how it was fixed.**
+
+- The first runs passed every check and were wrong in ways that only reading samples showed: the city of Zagazig
+  had no record; Spanish and Finnish spellings were tagged as English; one record had 84 names; Tiran, Sanafir,
+  Halayeb and Shalateen each had two records. Sixteen runs of the tool, each followed by a sample, found and fixed
+  these. Lesson: `read-samples-of-ingest-output`.
+- GeoNames gives no language for its spellings. The file that does is on a host whose `robots.txt` disallows every
+  robot, so the museum did not fetch it; the spellings carry the tag "language not known". Lesson:
+  `robots-txt-on-a-dump-host`.
+- The spacer for Arabic names made wrong cuts in its first versions ("البح رية"). It now needs the English name
+  of the same list to agree word by word, and leaves the name alone when there is more than one way. A sample of 70
+  changed names had two doubtful ones, both from a slip in the list itself.
+- Five district records had taken a name from OpenStreetMap, against the museum's own licence rule. The last check
+  before the commit found it; the tool now keeps OpenStreetMap out of every unit record.
+- A one-line edit of three schema files was made by loading and writing them, which rewrote every line. They were
+  restored and edited as text. Lesson: `edit-schema-files-as-text`.
+
+**Checks.** All 16 checks of the repository pass. 427 tests: 426 pass, 1 is skipped (the live graph test, which
+needs the database). The browser check passes on 47 pages at 13 screen sizes.
+
+**Not done in this set.** Search does not exist yet, so a visitor cannot yet type the name of a village; the index
+pages and the governorate lists are the way in. Hamlets that no source of the museum names are not in the museum.
+What a place belonged to in each period is recorded only for the nomes and the Pleiades periods. No fresh agent has
+reviewed this set yet.
+
+## Set 5, reviewed · What an independent review found in the places, and the fixes (24 December 2026)
+
+**What happened.** The pull request of the places was open and its checks were green. Before the merge, a fresh
+agent with no part in the work read the set against the founder's brief. Its verdict: do not go live as it is. The
+author checked a sample of every finding against the records; all were real. The pull request stayed open until
+they were fixed.
+
+**What was wrong, in the words of a visitor.**
+
+- A person from Sohag would not have found the city: it was inside the page of its district. So were about twenty
+  other cities.
+- About 675 villages had two pages, because the administrative list and the other sources spell a name in
+  different ways ("Bel-Masht", "Bilmisht").
+- The towns of Esna and Armant were under Qena. The list is older than the Luxor Governorate.
+- Settlements of the years of Israeli rule in Sinai were shown as settlements of Egypt today. Halayeb had no note.
+  A site in Israel and a site in Sudan lay in Egyptian districts. Two places of the Bible were stated as fact.
+- A page said "Attested 2600000 BCE to 2100". The town of Armant was labelled "Hermonthis", and a village in Qena
+  "Continent".
+- 11,666 relations and about 2,800 points cited a source that did not hold that fact. Pages with a description
+  from Pleiades did not credit it.
+
+**What was done.** The rules of the tool were changed, not the records by hand (`docs/engineering/08-places.md`,
+sections 3 to 8 and 11; decisions D65 to D70). A city is a district only when its own name or type says so. A
+village joins its unit also by the consonants of its Latin spelling, at short range. A place beyond a land border
+is never moved into a district. Former Israeli settlements in Sinai are former settlements; places of the Bible
+are "places named in scripture" with no verdict; Halayeb carries a note that names both sources. The label of a
+living town is its name of today. Each computed relation names the district polygons as its source, and each point
+names the source that gave it. The page of a place credits Pleiades and OpenStreetMap where their terms ask for it.
+
+**The numbers, read from the tool and the records on 24 December 2026.** 17,015 place records of the museum's own
+(14,121 with a name in Arabic, 16,838 with a point), and 251 monument records from Pleiades. By the reviewer's own
+measure the double pages went from about 675 to 135 pairs; 6 pairs lie within 500 m, and each of the 6 is an
+ancient site beside the town of today or a park beside its quarter. The other pairs are hamlets with a common name
+500 m to 3 km apart: the sources do not say whether they are one hamlet or two, and both stay.
+
+**Checks.** All 16 checks pass on a full build (45,896 pages). 435 tests: 434 pass, 1 is skipped (the live graph
+test). A second run of the tool writes the same files.
+
+**Not done, and known.** 2,894 place records have no name in Arabic and 177 have no point. 202 points are shared by
+two or more records, because GeoNames gives several hamlets one rounded point. Two entities of Wikidata for one
+quarter stay two pages. "What it belonged to in each period" is still recorded only for the nomes and the Pleiades
+periods. Lesson: `a-reviewer-with-no-stake-before-the-merge`.
+
+## Set 6 · Search by name (24 December 2026)
+
+**What was built.** The search page now finds a record by its name. A visitor can type the name of a village in
+English or in Arabic, with or without spaces, with or without accents, with or without the article, or some words of
+it. The index holds 103,259 names of 40,622 records in about 5,600 small files
+(counted again after the review of the places, which removed the double pages); the page loads two of them for a
+query, and a third when it looks for a similar spelling. The two script files are 17 KB together.
+
+**How it works.** The build and the page run one file of code, so a name is cut into keys in one way only. "Kafr El
+Sheikh", "Kafr el-Sheikh" and "Kafrelsheikh" give one key; so do "كفر الشيخ" and "كفرالشيخ". When no name is
+written the way the visitor typed it, the page offers names that sound the same ("Mansoorah" finds Mansoura) under
+their own heading. Without JavaScript the page shows the lists from A to Z, as before.
+
+**What went wrong and how it was fixed.**
+
+- The first index had files of 750 KB: 5,000 hamlets all have the word "izbat". A very common word now keeps its 500
+  best-known names, and a hamlet is found by its whole name or by its other word.
+- "ibn tulun" put the chapter "The Tulunids" before Ahmad ibn Tulun. Whole words now count more than the beginning
+  of a word, and of equal answers the better-known record comes first.
+- The check that looks up every name took 133 seconds. The lookup now rates only the names that hold the typed word,
+  found by a binary search; the check takes 9 seconds, and the page is faster on a phone for the same reason.
+
+**Checks.** A new check looks up every one of the 103,544 names with the code of the page and passes. 435 tests: 434
+pass, 1 is skipped (it needs a local Neo4j). The browser check passes on 50 pages at 13 screen sizes, three of them
+search pages with results in Latin and in Arabic letters. In one run of the tests the local Workers runtime took 175
+seconds to start on the loaded Mac and its test timed out; run again it passed.
+
+**Not done in this set.** Full-text search of the prose; museum numbers of objects as keys.
+
+## Set 6 · The atlas (24 December 2026)
+
+**What was built.** The page `/places/atlas/` is the map of every place and monument that has a point: 18,248
+points on the museum's own basemap, in four groups that the visitor can switch (towns and villages; ancient
+places; monuments and sites; natural places). The best-known places show first. Nearer, the towns come; close,
+every village. A point opens a small card with the name, the Arabic name and a link to the record. Each place
+page and each monument page now links to the atlas at its own point.
+
+**How it works.** The points are in 577 small files in three steps of detail, so that no view needs a large
+file: one file for the first view, one for each reach, and 563 for cells of a quarter of a degree. The largest
+file (the Delta) has 186 KB before compression. The map software (Leaflet and PMTiles) is served from the
+museum's own address; no visitor is sent to another company's server.
+
+**For a keyboard and a screen reader.** The points are drawn on a canvas, which cannot take the focus. So a
+list "In view" after the map names the same places as links. Without JavaScript the page shows the governorates
+by reach with their districts.
+
+**What went wrong and how it was fixed.**
+
+- The first point file for the Delta was 860 KB, because the Delta alone has about 9,000 places. The cell files
+  were added for that reason (decision D62).
+- The browser check read a page before its script had filled it. The check now waits for a page that a script
+  fills, and it reports a script that does not finish.
+- The atlas was built before the review of the places. After the review fixes it was put on top of them again;
+  two files had changes from both sides (the position row of a record page, and the decisions log) and were
+  joined by hand. The figures on this page are from the build after that.
+
+**Checks.** All 17 checks pass. 448 tests: 447 pass, 1 is skipped (it needs a local Neo4j). The browser check
+passes on 52 pages at 13 screen sizes, two of them atlas views (the first view, and a close view of the Delta).
+
+**Not done in this set.** Names on the basemap itself; the borders of governorates and districts as lines;
+layers by period (the nomes, the provinces of other times).
