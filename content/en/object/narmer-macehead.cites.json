@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-museum-narmer-macehead","loc":"","hash":"1e6958386063cbfb","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-narmer-macehead","loc":"","hash":"a7f765f0a3cd7ad4","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-narmer-macehead","loc":"","hash":"cbabe0f6ce67b237","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-narmer-macehead","loc":"","hash":"cf4f6a5a0580c94a","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-narmer-macehead","loc":"","hash":"f39a1ca8b7a77da5","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.5 p.34","hash":"867e205bda0b007c","status":"verified","hint":["heiress to the throne, by marriage"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34010/page/n33"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.129","hash":"56e0269b67f0b43c","status":"verified","hint":["seated before him in a palanquin","enthroned under a canopy"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n128"},
+{"s":"source/wikidata","loc":"Q3489849","hash":"cf4f6a5a0580c94a","status":"unverifiable-by-index"}
+]}

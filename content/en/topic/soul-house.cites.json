@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/penn-museum","loc":"E2942D","hash":"f3e014d666dbaf92","status":"unverifiable-by-index"},
+{"s":"source/petrie-religious-life-in-ancient-egypt-1924","loc":"p.187","hash":"3ead4758e526e9f3","status":"verified","hint":["a servant to prepare it"],"offset":0,"leaf":"https://archive.org/details/religiouslifeina00petr/page/n186"},
+{"s":"source/petrie-religious-life-in-ancient-egypt-1924","loc":"p.187","hash":"7cc4402eed159e0f","status":"verified","terms":["Rifeh"],"hint":["wandered about and needed shelter"],"offset":0,"leaf":"https://archive.org/details/religiouslifeina00petr/page/n186"},
+{"s":"source/petrie-religious-life-in-ancient-egypt-1924","loc":"p.187","hash":"feca9d9d890f8fa3","status":"verified","hint":["placed at the side of the"],"offset":0,"leaf":"https://archive.org/details/religiouslifeina00petr/page/n186"},
+{"s":"source/ucl-soul-houses","loc":"","hash":"8c19913365b50da5","status":"unverifiable-by-index"},
+{"s":"source/ucl-soul-houses","loc":"","hash":"a2478f33b23b8626","status":"unverifiable-by-index"},
+{"s":"source/ucl-soul-houses","loc":"","hash":"ce5fcec147273264","status":"unverifiable-by-index"},
+{"s":"source/ucl-soul-houses","loc":"","hash":"e9ec3abbbcb7f026","status":"unverifiable-by-index"},
+{"s":"source/ucl-soul-houses","loc":"","hash":"feca9d9d890f8fa3","status":"unverifiable-by-index"}
+]}

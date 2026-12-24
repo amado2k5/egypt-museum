@@ -780,3 +780,34 @@ set closes most of their points; the rest are in work.
 - **The page said more than we did.** A fresh reader laid 45 of the new texts beside their sources. Nine had to change. The text on the war of 1948 was silent on the refugees, the one on
   the stadium of Port Said on the knives and the closed gates, and the one on the American ship gave only one side's words. Jerusalem seemed to stay Christian after 1229, and it did not.
 - **Three links to nowhere.** Only the full build could see them. A new check reads the links straight from the texts, in less than a second.
+
+## 24 December 2026 · Set 37 · The League that nobody had asked for
+
+- **The Arab League has a page.** It was founded in Cairo and sits there, and the museum had no record of it. The harvest had asked Wikidata for everything that names the country
+  Egypt, and the League names only the city. Its first secretary general, Abdul Rahman Hassan Azzam, has an account too.
+- **252 new accounts.** Fifty-two tell an emperor of Rome or Byzantium by what happened in Egypt in his years: the people of Alexandria whom Caracalla let his soldiers kill, the certificate that
+  Decius asked of everybody. Sixty-nine tell a subject: feteer, henna, the scarab, football, the stock market that began in a café. Others tell the queens of the pyramids, the kings next door to the
+  Ptolemies, an object, a Sufi order, or a museum abroad and how its Egyptian things came there.
+- **315 more pages have a picture.** 310 free pictures came in. 43 more were fetched and left out: dead or wounded people, human remains, pictures of Jesus in churches,
+  faces without a name, and pictures whose rights are not clear.
+- **Thirteen things that stood twice** are one now: three buildings, two libraries, two films, a goddess, a battle, a harbour, a valley and two people. A small tool looks for the same name within 250 metres,
+  and for the same name in one class.
+- The museum has 2,013 texts with 19,620 citations. The tool found the words of 15,489 on the page that they name. The other 4,131 point to web pages and to records, which it cannot
+  open; the writers read those themselves.
+
+**What went wrong, and what it taught.**
+
+- **A door marked "not for robots".** One of our tools asked Wikidata through an address that its `robots.txt` closes to robots. The same file opens another address for single entries. The tool uses
+  that one now, and gives the museum's name.
+- **The League without its host.** The card of the League listed its founders without Egypt, because a rule leaves out "Egypt" where every record has it. And it listed Morocco, which joined in 1958. Both
+  are right now. The same look found 25 odd rows on other cards, such as a wall with an occupation.
+- **The birthday of a footballer.** A scholar of the same name as Mohamed Salah was "born in 1992" in the museum. That is the footballer's year. It is gone, and so is the year of one more namesake.
+- **Half of a sentence.** The first text on the League said that only twelve members wanted its offices back in Cairo in 1990. The sentence of the book runs on to the next page, and there it says that
+  only twelve sent their ministers. It was seen before the text went in, because the next page was read too.
+- **The peaceful emperors.** A fresh reader laid 109 of 132 new texts beside all their pages. 80 were right, 26 needed a repair, and 9 had a serious fault. Most of the nine told of an emperor's baths and
+  journeys and passed over the dead. Titus had brought thousands of captives from Jerusalem to the mines of Egypt; Galerius and Maximinus Daza had Christians executed, "certainly many"; Julian
+  threatened a librarian with torture. The words stood on the very pages that we cite. They stand in the texts now. 47 texts changed.
+- **Two sides, or none.** The text on women in ancient Egypt told what they could not do. It now also tells that a wife could choose her husband, leave him, and own a house. The text on
+  a bishop of Alexandria's quarrel with an emperor told one side's violence, and now tells both.
+- **Three more doors.** The Penn Museum's site shuts out programs like us: we use the data file that it gives to everybody, and do not read its pages. The pages of University College London and of
+  Smithsonian Magazine answered in the afternoon and refused in the evening. We do not ask them again, and nobody has compared 26 of our texts with those pages a second time.

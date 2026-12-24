@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/smithsonian-egyptian-head-cones-2019","loc":"","hash":"075dea4a526bc53c","status":"unverifiable-by-index"},
+{"s":"source/smithsonian-egyptian-head-cones-2019","loc":"","hash":"c4ca140d1099525d","status":"unverifiable-by-index"},
+{"s":"source/smithsonian-egyptian-head-cones-2019","loc":"","hash":"ca153d5f5bd514dd","status":"unverifiable-by-index"},
+{"s":"source/smithsonian-egyptian-head-cones-2019","loc":"","hash":"d94457f1270fb827","status":"unverifiable-by-index"},
+{"s":"source/smithsonian-egyptian-head-cones-2019","loc":"","hash":"e973d88c20f5d482","status":"unverifiable-by-index"},
+{"s":"source/smithsonian-egyptian-head-cones-2019","loc":"","hash":"f7f2c9907d345f1f","status":"unverifiable-by-index"},
+{"s":"source/weigall-treasury-of-ancient-egypt-1912","loc":"p.132","hash":"9febcc72bb82f1de","status":"verified","hint":["slowly melted"],"offset":0,"leaf":"https://archive.org/details/treasuryofancien00weig/page/n131"},
+{"s":"source/wilkinson-topography-of-thebes-and-general-view-of-egypt-1835","loc":"p.191","hash":"e5f59542c0c5a896","status":"verified","missing":["1820"],"hint":["putting it on the heads of the guests"],"offset":0,"leaf":"https://archive.org/details/topographythebe02wilkgoog/page/n190"}
+]}

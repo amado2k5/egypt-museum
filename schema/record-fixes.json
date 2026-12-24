@@ -118,9 +118,16 @@
     ["Q1394174", "Paphnutius of Thebes", "P569", "+0360-01-01", "The same entity says that he took part in the First Council of Nicaea, in 325."],
     ["Q1394174", "Paphnutius of Thebes", "P570", "+0400-00-00", "The same entity says that he took part in the First Council of Nicaea, in 325."],
     ["Q270376", "Tjuyu", "P569", "-1400-00-00", "Her daughter Tiye was born in 1398 BCE after the dates of the same source (Q152230)."],
-    ["Q141572375", "Wakala of Qa’itbay", "P88", "Q34509139", "The source says \"commissioned by: Sultan Qaytbay Roda Mosque\": a building, not a person."]
+    ["Q141572375", "Wakala of Qa’itbay", "P88", "Q34509139", "The source says \"commissioned by: Sultan Qaytbay Roda Mosque\": a building, not a person."],
+    ["Q7172", "Arab League", "P112", "Q1028", "Encyclopaedia of Islam, second edition, v. 12, p. 277 of the scan: the first members were seven states, and Morocco joined later."],
+    ["Q1535255", "Mosque of al-Zahir Baybars", "P88", "Q1669415", "Wazir Khan was a governor of the Mughals in Lahore. Baybars built the mosque (Yeomans, Islamic Cairo, p. 127 of the scan)."],
+    ["Q970573", "Allahu Akbar", "P2596", "Q312093", "\"Culture: Camarón de la Isla\" names a singer of flamenco, and no culture."],
+    ["Q2177194", "Deir el-Muharraq", "P112", "Q618057", "\"Founder: Holy Family\": the monastery stands where a tradition lets the Holy Family rest. No person of that family founded it."]
   ],
   "labels": [
+    ["Q124304424", "AlNamar Al'Aswad", "The Black Tiger", "The label of the second entity of the same film (Q12194490)"],
+    ["Q141726830", "Battle of Sahmoud", "Battle of Samhoud", "The village is Samhoud (سمهود) near Abu Tisht; \"Battle of Samahout\" is among the names of the source"],
+    ["Q132860578", "Capital University (Egypt)", "Capital University, Helwan campus", "The Arabic name of the entity is \"جامعة العاصمة فرع حلوان\"; the university as a whole has a record of its own"],
     ["Q82245", "Shafi'i", "Shafi'i school", "The title of the English article; the imam al-Shafi'i has a record of this name"],
     ["Q1982996", "Toshka", "Toshka Project", "Another English name of the entity; the village of Toshka and the lakes have records of their own"],
     ["Q1889662", "The so-called “Goldmine Papyrus” with a map of the Wadi Hammamat on the recto and several texts (letters, administrative, and literary) on the verso", "Turin Papyrus Map", "The title of the English article of the same entity; the label of the source is the full title of the museum"],
@@ -191,6 +198,8 @@
     ["Q12195251", "Inshirah Moussa and Ibrahim Shaheen", "Egyptian couple who were Israeli spies", "Egyptian woman who was a spy for Israel, together with her husband Ibrahim Shaheen", "The record is of one of the two"]
   ],
   "dates": [
+    {"im": "person/muhammad-salah", "label": "Muhammad Salah", "start": null, "src": {"id": "source/wikidata", "loc": "Q1354960", "url": "https://www.wikidata.org/wiki/Q1354960", "at": "2026-12"}, "says": "1992 is the year of birth of the footballer Mohamed Salah. The text of islam.museum says of this scholar: \"not the footballer of a similar name\", and gives no year"},
+    {"im": "person/abd-al-rahman-mansour", "label": "Abd al-Rahman Mansour", "start": null, "src": {"id": "source/wikidata", "loc": "Q16117925", "url": "https://www.wikidata.org/wiki/Q16117925", "at": "2026-12"}, "says": "1986 is the year of birth of an activist of the same name. The text of islam.museum on this preacher gives no year"},
     {"wikidata": "Q12022157", "label": "Israeli occupation of the Sinai Peninsula", "start": {"y": 1967, "p": "year"}, "end": {"y": 1982, "p": "year"}, "src": {"id": "source/wikidata", "loc": "Q12022157", "url": "https://www.wikidata.org/wiki/Q12022157", "at": "2026-12"}, "says": "the description of the entity: military occupation of the Sinai Peninsula in Egypt, 1967-1982"},
     {"wikidata": "Q4163289", "label": "The Days", "start": {"y": 1926, "p": "year"}, "end": {"y": 1927, "p": "year"}, "src": {"id": "source/encyclopaedia-of-islam-2", "loc": "vol. 10, p. 111 of the scan"}, "says": "the first volume of his fictionalised autobiography, serialised in al-Hilal ... in 1926-7"},
     {"wikidata": "Q4664717", "label": "Abdeen Palace Incident of 1942", "start": {"y": 1942, "m": 2, "d": 4, "p": "day"}, "src": {"id": "source/frus-1942-v4-d73", "loc": "document 73"}, "says": "The Minister in Egypt (Kirk) to the Secretary of State, 4 February 1942, on what had happened at the palace that night"},
@@ -218,6 +227,9 @@
     {"wikidata": "Q241790", "label": "Kingdom of Kush", "start": {"y": -1070, "p": "year", "c": true}, "src": {"id": "source/wikidata", "loc": "Q241790", "url": "https://www.wikidata.org/wiki/Q241790"}, "says": "c. 1070 BCE – c. CE 350"}
   ],
   "rels": [
+    {"wikidata": "Q1536350", "label": "Mersa Gawasis", "pred": "in_period", "target": "period/middle-kingdom", "src": {"id": "source/bard-fattovich-gawasis-2010", "loc": "p. 1", "url": "https://journals.librarypublishing.arizona.edu/jaei/article/id/929/", "at": "2026-12-24"}, "says": "most of the excavated finds at Mersa/Wadi Gawasis date to the Twelfth Dynasty"},
+    {"wikidata": "Q124304424", "label": "AlNamar Al'Aswad", "pred": "features", "target": "Q401563", "targetLabel": "Ahmad Zaki", "src": {"id": "source/wikidata", "loc": "Q12194490", "url": "https://www.wikidata.org/wiki/Q12194490", "at": "2026-12"}, "says": "cast member: Ahmed Zaki (the second entity of the same film)"},
+    {"wikidata": "Q124304424", "label": "AlNamar Al'Aswad", "pred": "composed_by", "target": "Q12205887", "targetLabel": "Jamal Salameh", "src": {"id": "source/wikidata", "loc": "Q12194490", "url": "https://www.wikidata.org/wiki/Q12194490", "at": "2026-12"}, "says": "composer: Jamal Salameh (the second entity of the same film)"},
     {"wikidata": "Q4872816", "label": "Battle of al-Babein", "pred": "located_in", "target": "place/minya-governorate", "src": {"id": "source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901", "loc": "p. 205 of the scan"}, "says": "The king pursuing came up with him at \"the two Gates\" (el-Baban), ten miles south of Minya"},
     {"wikidata": "Q302350", "label": "The Eloquent Peasant", "pred": "in_period", "target": "period/middle-kingdom", "src": {"id": "source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909", "loc": "p. 304 of the scan"}, "says": "commonly known at the present day as the Tale of the Eloquent Peasant (in the chapter on the letters of the Middle Kingdom)"},
     {"wikidata": "Q1517484", "label": "Tale of the Shipwrecked Sailor", "pred": "in_period", "target": "period/middle-kingdom", "src": {"id": "source/ancient-records-of-egypt-1906", "loc": "vol. 2, p. 132 of the scan"}, "says": "A fairy-tale in a St. Petersburg papyrus of the Middle Kingdom"},
@@ -437,7 +449,12 @@
     ["person/rabia-khatun-bint-ayyub", "Rabi'a Khatun bint Ayyub", "Q27921911", "Rabia Khatoon", "The sister of Saladin and widow of Gokbori of Irbil; died in 1246 (643 AH) here, in 1245 there"],
     ["person/asiya", "Asiya, wife of Pharaoh", "Q3240241", "Asiya bint Muzahim", "The wife of Pharaoh in the Quran, called Asiya bint Muzahim"],
     ["person/nadia-emara", "Nadia Emara", "Q25454596", "Nadia Amara", "The preacher Nadia Emara of Alexandria, who teaches the law for women, in both"],
-    ["person/al-malik-al-mansur-nasir-al-din-muhammad", "al-Malik al-Mansur Nasir al-Din Muhammad", "Q16148598", "Al Mansur Muhammad", "The Ayyubid ruler of Hama, son of al-Muzaffar Umar; died in 617 AH, which is 1220 or 1221"]
+    ["person/al-malik-al-mansur-nasir-al-din-muhammad", "al-Malik al-Mansur Nasir al-Din Muhammad", "Q16148598", "Al Mansur Muhammad", "The Ayyubid ruler of Hama, son of al-Muzaffar Umar; died in 617 AH, which is 1220 or 1221"],
+    ["building/mosque-of-al-zahir-baybars", "Mosque of al-Zahir Baybars, Cairo", "Q1535255", "Mosque of al-Zahir Baybars", "The mosque of 1266 north of Bab al-Futuh; the same builder, year and Arabic name in both"],
+    ["building/mausoleum-of-the-abbasid-caliphs-cairo", "Mausoleum of the Abbasid Caliphs, Cairo", "Q98729477", "Qubba of Abbasid Caliphs", "The dome near Sayyida Nafisa; the same Arabic name and the same year (1242) in both"],
+    ["building/madrasa-of-sultan-al-ghuri", "Madrasa and Mosque of Sultan al-Ghuri, Cairo", "Q126914811", "Mosque and Madrasa of Sultan al-Ghuri", "The madrasa of Qansuh al-Ghuri in the Ghuriyya; the same Arabic name in both"],
+    ["person/ammar-al-mawsili", "Ammar ibn Ali al-Mawsili", "Q472804", "Ammar ibn Ali al-Mawsili", "The eye doctor from Mosul who worked in Egypt about 1000; the same Arabic name in both"],
+    ["person/ibn-darbas", "Ibn Darbas", "Q63406358", "Ibn Durbas", "Kamal al-Din Muhammad ibn Abd al-Malik ibn Darbas, 1180-1261 in both. The description of Wikidata, a judge from 1171 to 1194, is that of his father"]
   ],
   "imSame": [
     ["person/maria-al-hakima", "Maria Al Hakima", "person/mary-the-jewess", "The alchemist of the Fihrist of Ibn al-Nadim, whose book is \"Mariya the Copt with the sages when they gathered around her\" (p. 494 of the scan): islam.museum says \"her books in dialogue with the sages\", and the Arabic label of the entity is the name in the Fihrist"],
@@ -446,7 +463,8 @@
     ["person/al-adfawi-jafar-ibn-thaalaba", "Al-Adfawi, Ja'far ibn Tha'laba", "person/al-udfawi", "Ja'far ibn Tha'lab al-Udfuwi, the historian of Edfu, 1286-1347 in both"],
     ["person/al-shamni-qistantini", "Taqi al-Din al-Shamni al-Qustantini", "person/al-shamunni", "Taqi al-Din Ahmad al-Shamunni, born in Alexandria, 1399-1468 in both"],
     ["person/zaki-al-din-ibn-abi-al-asba", "Zaki al-Din Ibn Abi al-Asba'", "person/ibn-abi-al-isba", "Ibn Abi al-Isba', author of works on rhetoric, died in 1256 (654 AH) in both"],
-    ["place/al-manara-iskandariyya", "Lighthouse of Alexandria", "monument/lighthouse-of-alexandria", "The one lighthouse of Alexandria; this museum has it among the monuments, with its builder and its years"]
+    ["place/al-manara-iskandariyya", "Lighthouse of Alexandria", "monument/lighthouse-of-alexandria", "The one lighthouse of Alexandria; this museum has it among the monuments, with its builder and its years"],
+    ["place/wadi-al-allaki", "Wadi al-Allaki (gold valley in Lower Nubia)", "place/wadi-allaqi", "The one valley of the gold mines east of Aswan, with the same Arabic name; the record that stays has the Wikidata id"]
   ],
   "onePerson": [
     ["person/abdullah-ibn-sad-ibn-abi-sarh", "Q423552", "Abd Allah ibn Sa'ad", "Both are the governor of Egypt under Uthman, after Amr ibn al-As. Wikidata has his death in 656; islam.museum has 679"]
@@ -471,7 +489,8 @@
     ["Q56035692", "Umm Kabu", "786138", "Umm Kabu", "The same name; 2 km between the points"],
     ["Q131161325", "Deir el-Bakhit", "786014", "Deir el-Bakhit", "The same name, a monastery and a church at Thebes; 7 km between the points"],
     ["Q3377285", "Small Temple of Abu Simbel", "115852119", "Temple to Nefertari at Abu Simbel", "The smaller of the two temples of Abu Simbel in both"],
-    ["Q3114835", "Great Temple of Abu Simbel", "424487311", "Temple to Ramesses II at Abu Simbel", "The larger of the two temples of Abu Simbel in both"]
+    ["Q3114835", "Great Temple of Abu Simbel", "424487311", "Temple to Ramesses II at Abu Simbel", "The larger of the two temples of Abu Simbel in both"],
+    ["Q1536350", "Mersa Gawasis", "164651500", "Saww", "The harbour of the Middle Kingdom; \"Mersa Gawāsīs\" is among the names of the second source, and both have the same point"]
   ],
   "former": [
     ["monument/an-nusb-at-tadhkari", "monument/unknown-soldier-memorial"],
@@ -667,6 +686,19 @@
     ["place/al-kanais", "monument/al-kanais"],
     ["place/barramiya", "monument/barramiya"],
     ["place/qasr-al-sagha", "monument/qasr-el-sagha"],
-    ["place/monastery-of-saint-anthony", "monument/monastery-of-saint-anthony"]
+    ["place/monastery-of-saint-anthony", "monument/monastery-of-saint-anthony"],
+    ["monument/mosque-of-sultan-al-ghuri", "monument/madrasa-of-sultan-al-ghuri"],
+    ["monument/mosque-and-madrasa-of-sultan-al-ghuri", "monument/madrasa-of-sultan-al-ghuri"],
+    ["monument/mosque-of-al-zahir-baybars-mosque", "monument/mosque-of-al-zahir-baybars"],
+    ["monument/qubba-of-abbasid-caliphs", "monument/mausoleum-of-the-abbasid-caliphs-cairo"],
+    ["person/ammar-ibn-ali-al-mawsili", "person/ammar-al-mawsili"],
+    ["person/ibn-durbas", "person/ibn-darbas"],
+    ["work/al-usfur", "work/the-sparrow"],
+    ["work/the-black-tiger", "work/alnamar-alaswad"],
+    ["event/battle-of-samanouth", "event/battle-of-sahmoud"],
+    ["deity/heket", "deity/heqet"],
+    ["holder/mansoura-public-library-in-egypt", "holder/misr-public-library-mansoura"],
+    ["holder/misr-public-library-dokki-library", "holder/misr-public-library-dokki"],
+    ["place/saww", "monument/mersa-gawasis"]
   ]
 }

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"133543","hash":"ba09ae46af9ee89b","status":"unverifiable-by-index"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.101","hash":"0023cb7a7231b2b8","status":"verified","terms":["Aemilianus"],"hint":["fairly certain"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n100"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.101","hash":"32301d9f91fc4840","status":"verified","hint":["barely a third"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n100"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.101","hash":"6918f931083695d4","status":"verified","terms":["Theodotus"],"hint":["left in ruins"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n100"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.250","hash":"161a7cbc876a8650","status":"verified","hint":["shoes were better"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n249"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.250","hash":"9c6a8650421b9a3c","status":"verified","missing":["Aemilianus"],"hint":["Alexandria then sent no tribute"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n249"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.250","hash":"c9ea391ba97e3167","status":"verified","terms":["Gallienus","Cannot"],"hint":["live without Egyptian linen"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n249"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.251","hash":"6592b2242ab4b775","status":"verified","terms":["Dionysius"],"hint":["full indulgence"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n250"}
+]}

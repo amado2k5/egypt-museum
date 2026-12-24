@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.498","hash":"01f7f35f647f115d","status":"verified","terms":["Dendera","Augustus","Trajan","Hadrian"],"hint":["Trajan and Hadrian"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n497"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.498","hash":"42af6d266b895a4f","status":"verified","terms":["Figures","Bes"],"hint":["patron deity of women in labour"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n497"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.498","hash":"72e8169782aad3b2","status":"verified","terms":["Beside"],"hint":["erected beside all large temples"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n497"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.498","hash":"c170d3e6d00fba0d","status":"verified","terms":["Dendera"],"missing":["Christians"],"hint":["large Coptic Church"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n497"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.498","hash":"f95ba7f15bdc2395","status":"verified","hint":["birth and nursing"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n497"},
+{"s":"source/bell-the-architecture-of-ancient-egypt-1915","loc":"p.155","hash":"5c83a250cc71bd4e","status":"verified","terms":["Horus"],"hint":["chapels or shrines"],"offset":0,"leaf":"https://archive.org/details/rsarchitectureof00belluoft/page/n154"},
+{"s":"source/bell-the-architecture-of-ancient-egypt-1915","loc":"p.155","hash":"9dd9f315e20a5b9a","status":"verified","hint":["presumed progenitor of the king"],"offset":0,"leaf":"https://archive.org/details/rsarchitectureof00belluoft/page/n154"},
+{"s":"source/bell-the-architecture-of-ancient-egypt-1915","loc":"p.155","hash":"b3b8ad9191636d1a","status":"verified","missing":["Egyptologists"],"hint":["mammisi, or Birth-houses"],"offset":0,"leaf":"https://archive.org/details/rsarchitectureof00belluoft/page/n154"},
+{"s":"source/egymonuments-philae","loc":"","hash":"5c83a250cc71bd4e","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-philae","loc":"","hash":"a06db8ac18f275e1","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-bes-at-dendera","loc":"","hash":"72e8169782aad3b2","status":"unverifiable-by-index"}
+]}

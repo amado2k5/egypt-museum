@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-museum-khopesh-of-tutankhamun","loc":"","hash":"01392a282ef6c592","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-khopesh-of-tutankhamun","loc":"","hash":"3c93a8cfbdd5065a","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-khopesh-of-tutankhamun","loc":"","hash":"57f418c8453e3148","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.9 p.121","hash":"20f4ef9920b0a121","status":"verified","missing":["Take"],"hint":["exterminer ses ennemis"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34014/page/n120"},
+{"s":"source/petrie-ancient-egypt","loc":"v.9 p.121","hash":"4ec697678d57c256","status":"verified","terms":["Seti","Syria"],"hint":["Tell Nebi Mendou"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34014/page/n120"},
+{"s":"source/smithsonian-tell-al-abqain-2024","loc":"","hash":"1d5b5cb5205bcbf5","status":"unverifiable-by-index"},
+{"s":"source/wilkinson-popular-account-of-the-ancient-egyptians-1854","loc":"v.1 p.383","hash":"270c5ded48a79e5e","status":"verified","terms":["Foot"],"hint":["light as well as heavy armed troops","Officers as well as privates"],"offset":0,"leaf":"https://archive.org/details/popularaccountof01wilk/page/n382"},
+{"s":"source/wilkinson-popular-account-of-the-ancient-egyptians-1854","loc":"v.1 p.383","hash":"699f58c900f5ef36","status":"verified","hint":["in close combat with the enemy"],"offset":0,"leaf":"https://archive.org/details/popularaccountof01wilk/page/n382"}
+]}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.130","hash":"74e43ac145513870","status":"verified","terms":["Numbers"],"hint":["decimal system"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n129"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.130","hash":"7e9acf377dc13fb2","status":"verified","hint":["boundaries of property"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n129"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.130","hash":"b5a31b1d29cee25a","status":"verified","terms":["Scribes"],"hint":["number of loaves among a gang","pyramid calculations"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n129"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.131","hash":"13ed5bf4f91a6827","status":"verified","hint":["successive doublings"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n130"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.131","hash":"39637089f97a2be2","status":"verified","terms":["54"],"hint":["ticking those which totalled"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n130"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.131","hash":"bf4afcc4bb444cad","status":"verified","terms":["Division"],"hint":["treated as a form of multiplication"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n130"},
+{"s":"source/ucl-lahun-mathematics","loc":"","hash":"23eddf318be84014","status":"unverifiable-by-index"},
+{"s":"source/ucl-lahun-mathematics","loc":"","hash":"9dd667953a7f6844","status":"unverifiable-by-index"},
+{"s":"source/ucl-lahun-mathematics","loc":"","hash":"cf00d5666989cc2d","status":"unverifiable-by-index"}
+]}

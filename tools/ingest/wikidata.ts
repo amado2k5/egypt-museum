@@ -22,6 +22,7 @@ import { labelFile, labelOnly, WIKIMEDIA_DESC } from './lib/labelonly.ts';
 import { keepRules, typesFile, verdict } from './lib/leftout.ts';
 import { tombNameIn } from './lib/tomb-name.ts';
 import { measureFacts, readMeasures } from './lib/measures.ts';
+import { oddFact } from './lib/odd-facts.ts';
 import { notableWork } from './lib/notable.ts';
 import { gapReader, gapsFile } from './lib/gaps.ts';
 import { labelProblems, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
@@ -595,7 +596,8 @@ function build(k: Kept, id: string): Rec {
       if (typeof q !== 'string' || !/^Q\d+$/.test(q) || q === e.q) continue;
       // "Egypt" says nothing on the page of a temple. On the page of a person it is the reason why the person is in this museum.
       // An animal of the time before people that was found in Libya, Kenya and Egypt: without "Egypt" the page would say that it was not found here.
-      if (q === EGYPT && !(k.cls === 'person' && TIES.has(p)) && !(p === 'P189' && k.cls === 'topic' && ids(e, p).length > 1)) continue;
+      // The Arab League was founded by Egypt and six others: a list of founders without Egypt would say that Egypt was not one of them.
+      if (q === EGYPT && !(k.cls === 'person' && TIES.has(p)) && !(p === 'P189' && k.cls === 'topic' && ids(e, p).length > 1) && !(p === 'P112' && ids(e, p).length > 1)) continue;
       // "Residence: Hanging Church" on a pope names the seat of his office, and nobody lives in a church: he worked there.
       // A monastery or a church keeps icons and books. "Collection: TT69" on a picture says where it is, and a tomb keeps nothing.
       const pred = p === 'P551' && kindOfQ.get(q) === 'church' ? 'worked_in' : p === 'P195' && TOMB_KINDS.has(kindOfQ.get(q) ?? '') ? 'located_in' : EDGE[p];
@@ -752,6 +754,10 @@ function build(k: Kept, id: string): Rec {
   const found = k.cls === 'event' ? undefined : at('P575');
   if (found && !COARSE.has(found.p ?? '')) facts.push({ k: 'discovered', v: shortDate(found), s: 0 });
   if (floruit) facts.push({ k: 'active', v: activeText(floruit[0], floruit[1]), s: 0 });
+  for (let i = facts.length - 1; i >= 0; i--) {
+    const why = oddFact(k.cls, facts[i]!);
+    if (why) { bump(`odd facts, left out: ${why}`); facts.splice(i, 1); }
+  }
 
   // Time: the chapter. A dynasty takes it from its number, and a person of a dynasty from the dynasty. Another
   // person takes it from the years in office, and else from the dates of life. A state takes it from its name, and

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/daily-meal-shakshuka-2023","loc":"","hash":"470ce344c007614a","status":"unverifiable-by-index"},
+{"s":"source/daily-meal-shakshuka-2023","loc":"","hash":"959007cedbbe8f3e","status":"unverifiable-by-index"},
+{"s":"source/daily-meal-shakshuka-2023","loc":"","hash":"b7e75f91f7e95b78","status":"unverifiable-by-index"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.234","hash":"92c62191e2881a8b","status":"verified","missing":["1870"],"hint":["tomatoes"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n233"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.238","hash":"8ed0547cffd3329b","status":"verified","terms":["1987"],"hint":["tomatoes"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.234","hash":"be1fcb4ef48c4626","status":"verified","missing":["Cooks"],"hint":["tomata"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n233"}
+]}

@@ -47,6 +47,8 @@ A point that is settled is deleted here, with the commit that settled it.
   temple of Amenhotep IV, the Mogamma, TT8, the Valley of the Golden Mummies, Wadi al-Jarf and the White Chapel. The weakest sources of the set
   are the pages of travel guides (the tomb of Pashedu, the Layer Pyramid, Gerf Hussein), and one scholar's own site is the only source for the servants and wives
   killed at the burials of Ballana and Qustul.
+- **Set 37**: most accounts of dishes, fossils, clubs, companies, foreign museums and modern subjects rest on web pages alone. The library is older than
+  they are. The numbers of today (visitors, inhabitants, prices) carry their year in the text and age first.
 - **The news in "What nobody knows yet"** (2014 to 2026) was read by an agent on news pages. The grave of Alexander may
   change first.
 
@@ -108,6 +110,13 @@ These sentences join two sources that no author of ours joined.
   after 78 pictures chosen by hand; the other 162 came later, slower, without a refusal. `schema/pictures-waiting.json` keeps the files that
   nobody has looked at yet for 182 more records (`13-media.md`, section 12).
 
+- **Two more by a rule of a server**: four sites were closed to us and were not known as such in time (`schema/closed-sites.json` has all). The API of Wikidata
+  was used for 790 single entities before we read that its `robots.txt` closes that path; the tool reads another address now (D341).
+- **Two that refuse since the evening of 24 December 2026**: University College London ("Digital Egypt for Universities") and Smithsonian
+  Magazine answer 403. 26 texts have sentences from their pages, read earlier that day (`grep -rlE 'cite:(ucl|smithsonian)-' content/en`). A person
+  can open the pages in a browser and compare them (D344). The Penn Museum's site names Claude's agents in its `robots.txt`: its data file stays, its pages are
+  not read (D343).
+
 ## 6. Not checked by a person
 
 The museum was built by AI agents. No person has checked: the accounts and chapters, the translations of titles (D246) and of the captions, the
@@ -138,9 +147,27 @@ the audio descriptions and captions of the films. The method page says so.
 - `schema/commons-us-grounds.json`: Egyptian photographs that Commons holds by the law of Egypt alone. The word on the United States is our
   reading of that law (D306). A person who knows the law should read the list once.
 - Pictures of new buildings that came with the image statements of Wikidata (D309).
+- Set 36 (D339): the staircase of the Grand Egyptian Museum with the statues of kings, the Suez Canal Bridge and the railway bridge of
+  El Ferdan are works of our time in part or whole. The museum shows them as things in use. A person who knows the law should look.
 - The picture of Philo of Alexandria is an engraving of 1584, taken from a book of 1952. Commons says public domain; the retouching of 1952 is the doubt.
 - al-Mansur, al-Muqtadir, al-Musta'sim, Harun al-Rashid and Hasan-i Sabbah still show a picture that a painter made up centuries later. The
   page of al-Shafi'i lost its own for that reason (D301) and shows the cemetery that bears his name.
 - 21 pages still open with a map or a plan (Damanhur, Gaza, Tahta and others): the museum holds no photograph of them. The
   Narmer Palette is shown by a photograph of a copy, and the Red Monastery by none: the photographs show its painted apses.
 - The page of the battle of Ain Jalut has no picture: no free picture of the battle or its field is known to us.
+
+## 9. Faults seen in islam.museum's own records
+
+This museum copies those records read-only. Where a source shows a fault, our copy is repaired in `schema/record-fixes.json` with the evidence, and
+islam.museum still has the fault. Its keeper may want to repair these there:
+
+- Dates: al-Musabbihi was born in AH 366 (there: 306); al-Qadi al-Fadil in AH 529 (there: 535); Qara Ya'qub al-Nukdi in AH 789 (there: 809 in the date field and 709 in the text).
+- `building/mosque-of-al-zahir-baybars` is "ruined" there. The Ministry of Tourism and Antiquities says that the repair ended in 2022.
+- The line on the Juyushi mosque of Cairo seems to mix two buildings (section 3).
+- Three records carry the Wikidata id of another person: al-Qa'id Fadl ibn Salih, al-Qayati, Muhammad al-Subay' al-Dhahabi.
+- Eight pairs of records are one person or one thing (`imSame`), Piri Reis, Ibn Iyas and Wadi al-Allaki among them.
+- 46 texts give a year of the Hijra without a sign, beside years of the common era ("in 378" for 988–989).
+- `person/muhammad-salah`, a scholar, has the year of birth of the footballer (1992), and `person/abd-al-rahman-mansour`, a preacher, that of an activist of the same name
+  (1986). The texts there give neither. Our copies have no year of birth now.
+- Five faults of fact in texts (al-Mu'ayyad Shaykh and Faraj, the word "Ubaydid", the mosque of Muhammad Ali, Maryam, Kom Sharik): `texts` has each.
+- Its document on content safety says that no list of the United States has the Egyptian Muslim Brotherhood. That is out of date (section 1, point 6).

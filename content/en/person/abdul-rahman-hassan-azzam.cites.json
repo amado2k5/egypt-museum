@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.277","hash":"fa314c8656f41550","status":"verified","terms":["Rahman","Azzam","1945","1952"],"missing":["Abdul"],"hint":["Three Egyptians"],"offset":0},
+{"s":"source/frus-1955-57v16","loc":"p.347","hash":"3a7cb4e50ac433eb","status":"verified","terms":["France"],"missing":["Americans","Britain"],"hint":["completely unjustified"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml"},
+{"s":"source/frus-1955-57v17","loc":"p.605","hash":"60070ebade6ba5e4","status":"verified","terms":["1957","Israeli","Gulf","Aqaba"],"hint":["Israeli warships"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v17.xml"},
+{"s":"source/wikidata","loc":"Q307814","hash":"708d3d820845bb40","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q307814","hash":"98063c6be29ed0e5","status":"unverifiable-by-index"}
+]}

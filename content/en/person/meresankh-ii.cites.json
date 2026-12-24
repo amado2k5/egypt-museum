@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/giza-project-horbaef","loc":"","hash":"584d3afe6b37d638","status":"unverifiable-by-index"},
+{"s":"source/giza-project-sarcophagus-meresankh-ii","loc":"","hash":"584d3afe6b37d638","status":"unverifiable-by-index"},
+{"s":"source/giza-project-sarcophagus-meresankh-ii","loc":"","hash":"616418c29f41bd6c","status":"unverifiable-by-index"},
+{"s":"source/giza-project-sarcophagus-meresankh-ii","loc":"","hash":"dedc28e8f14afed6","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.145","hash":"616418c29f41bd6c","status":"verified","terms":["Reisner","Giza","1927","Museum","Fine","Arts"],"missing":["George"],"hint":["granite sarcophagus of Queen"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n144"},
+{"s":"source/wikidata","loc":"Q453207","hash":"8812b1cc9eae4d85","status":"unverifiable-by-index"}
+]}

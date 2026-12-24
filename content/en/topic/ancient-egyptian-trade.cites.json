@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.195","hash":"28cbe2ba42d443d2","status":"verified","terms":["Nubia"],"missing":["7,000","200,000"],"hint":["seven thousand prisoners"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n194"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.195","hash":"fd00d0c2cb0f93a5","status":"verified","terms":["Sneferu","Lebanon"],"hint":["forty vessels"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n194"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.388","hash":"0ef2e73bc4ffd52a","status":"verified","hint":["with natives"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n387"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.388","hash":"c199bc23540fddfd","status":"verified","terms":["Punt"],"missing":["Hatshepsut"],"hint":["heaps of myrrh-resin"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n387"},
+{"s":"source/ucl-sources-for-trade","loc":"","hash":"3ffbf77c0c2a81ba","status":"unverifiable-by-index"},
+{"s":"source/ucl-sources-for-trade","loc":"","hash":"8cba9b0bfdbd0559","status":"unverifiable-by-index"},
+{"s":"source/ucl-sources-for-trade","loc":"","hash":"c25853bb8efd5497","status":"unverifiable-by-index"},
+{"s":"source/ucl-sources-for-trade","loc":"","hash":"ecde17be6760d725","status":"unverifiable-by-index"}
+]}

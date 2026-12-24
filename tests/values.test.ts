@@ -1,7 +1,7 @@
 // The lists of occupations, offices and titles that were read, and the checks of the words of a record (decision D260).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { notAtOneTime } from '../tools/check/lives.ts';
+import { longestLife, notAtOneTime } from '../tools/check/lives.ts';
 import { rawProblems } from '../tools/check/words.ts';
 import { VALUE_KINDS, valueProblems, valueReader, valuesFile, type Values } from '../tools/ingest/lib/values.ts';
 
@@ -56,7 +56,12 @@ test('ties between people who did not live at one time', () => {
   assert.match(notAtOneTime('spouse_of', p('person/a', 1915, 1959), p('person/b', 1834, 1911))!, /the other died in 1911/);
   assert.match(notAtOneTime('student_of', p('person/a', 900, 950), p('person/b', 960, 1000))!, /the other was born in 960/);
   assert.match(notAtOneTime('participated_in', p('person/a', 1753, 1798), p('event/wars', 1803, 1815))!, /before the event/);
-  // A date to the century is not compared, and a sibling can be born after a death.
+  // A date to the century is not compared to the year, and a sibling can be born after a death.
   assert.equal(notAtOneTime('child_of', p('person/a', 1910), p('person/b', 1801, 1900, 'century')), undefined);
   assert.equal(notAtOneTime('sibling_of', p('person/a', 1910), p('person/b', 1850, 1900)), undefined);
+  // Rough dates that lie widely apart are found too: Sitamun, daughter of Amenhotep III, was no sister of Amenhotep I.
+  assert.match(notAtOneTime('sibling_of', { id: 'person/sitamun', start: { y: -1370, p: 'circa' }, end: { y: -1300, p: 'decade' } }, { id: 'person/amenhotep-i', start: { y: -1600, p: 'century' }, end: { y: -1506, p: 'circa' } })!, /at least 106 years apart/);
+  assert.equal(notAtOneTime('child_of', p('person/a', -2600, -2550, 'century'), p('person/b', -2550, -2500, 'century')), undefined);
+  assert.deepEqual(longestLife({ start: { y: -1370, p: 'circa' } }), [-1385, -1275]);
+  assert.equal(longestLife({}), undefined);
 });

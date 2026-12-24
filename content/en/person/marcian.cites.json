@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.128","hash":"97fd3e7f2b097257","status":"verified","hint":["Maximinus died"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n127"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.128","hash":"a50cfed4b79fc4b0","status":"verified","terms":["Isis","Philae"],"hint":["borrow her statue"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n127"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.129","hash":"09f3b0e650121bce","status":"verified","hint":["regular sack of Alexandria"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n128"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.129","hash":"fe4c4885498fef03","status":"verified","hint":["old temple of Sarapis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n128"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.355","hash":"1ecdad8fb26682bb","status":"verified","terms":["Chalcedon","Dioscorus","Alexandria"],"hint":["rejected by the whole of Egypt"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n354"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.356","hash":"fe4c4885498fef03","status":"verified","missing":["Milne"],"hint":["burned alive the Greek magistrates"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n355"}
+]}

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/bas-out-of-egypt-big-six","loc":"","hash":"a0981c257acbfaf8","status":"unverifiable-by-index"},
+{"s":"source/bnf-prisse-davennes","loc":"","hash":"57a19bf3c57c4a39","status":"unverifiable-by-index"},
+{"s":"source/college-de-france-oldest-book","loc":"","hash":"3d65c7be1e4490dc","status":"unverifiable-by-index"},
+{"s":"source/college-de-france-oldest-book","loc":"","hash":"84eb2c7462c332ce","status":"unverifiable-by-index"},
+{"s":"source/history-of-information-codex-parisino","loc":"","hash":"db6e26b3c9e8eea5","status":"unverifiable-by-index"},
+{"s":"source/records-of-the-past-being-english-translations-of-the-1889","loc":"p.29","hash":"3d65c7be1e4490dc","status":"verified","missing":["Kagemni","Ptahhotep"],"hint":["most ancient book in the world"],"offset":0,"leaf":"https://archive.org/details/recordsofpastbei0000unse_c7y1/page/n28"}
+]}

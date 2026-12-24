@@ -2097,3 +2097,45 @@ subjects brought them in, and the helper left them to be judged. They are part o
 organisations names them, and their records hold dates and places and no judgement. The rule for a body like these: a neutral line, no praise and
 no blame, and an account only when sources of more than one side can be cited. Set aside: leaving modern politics out, because the brief gives every
 period its full weight. Cost: such pages must be read again when the country changes.
+## Pictures for the well-known records (added with Set 36)
+
+**D338 · A museum or a library shows the picture that Wikidata names, and nothing from its category.** The linker left out the class
+`holder`, so the page of the Egyptian Museum had no picture. Now it takes the image statement, as it does for a person. The Commons category
+of a museum holds everything that stands in the museum, so it would put a stela where the reader expects the building. Set aside: a picture
+of each museum by hand, which is needed only where Wikidata names a building of our time (D309) or a small file.
+
+**D339 · A new museum in Egypt is shown by a hall with old things, and not by its front.** The Grand Egyptian Museum, the Nubia Museum and
+the Luxor Museum are buildings of our time, and Egypt has no freedom of panorama for them (D309). Their pages show the staircase with the
+statues, a carved stone and a statue. For an airport, a stadium and a new mosque there is no such picture, and the page says nothing in its place.
+
+**D340 · A plan by a free author stands for a tomb that nobody can photograph.** Most of the small tombs of the Valley of the Kings are
+filled with sand or closed, and the pictures of the valley show no single tomb. The view, plan and section of R. F. Morgan (CC BY-SA 3.0)
+show what is known of each. A drawing that rebuilds a lost building says so in its caption: "a reconstruction drawing", "a drawing from a
+3D model". Set aside: one view of the valley on twenty pages.
+
+**D341 · Single entities of Wikidata are read from `Special:EntityData`.** The harvest took what names the country Egypt. The Arab League names the
+city of Cairo, so it was missing, although it was founded in Cairo and sits there. `schema/wikidata-more.json` is the list of such subjects, and
+`tools/ingest/wikidata-more.ts` asked the API for them under `/w/`, which the `robots.txt` of Wikidata closes to robots. The same file allows
+`/wiki/Special:EntityData/` by name, so the tool reads that address now, one entity at a time with a pause, with the client name of the brief.
+The robot policy of Wikimedia (read on 24 December 2026) asks robots to honour `robots.txt` and, in the same text, gives rules for programs that
+use the action API: one request at a time and fewer than five in a second without an account, a clear client name, many items in one request. So
+the tools that still need the API (Commons files with their licences, labels, the test pictures of the hieroglyphs) keep to those rules. Where an
+address that `robots.txt` allows gives the same thing, a tool uses that address.
+
+**D342 · A fact card prints no statement that only a database needs.** `tools/ingest/lib/odd-facts.ts` leaves out facts that a class cannot have
+(the occupation of a legend, the citizenship of a library), "part of: list of …", and words for a period that say less than the date beside them.
+A list of founders names Egypt too, where the source does. The three statements that were simply wrong stand in `schema/record-fixes.json`.
+
+**D343 · The Penn Museum's data file stays, and its pages are not read.** The `robots.txt` of www.penn.museum names ClaudeBot, Claude-Web and
+anthropic-ai. A fresh reader found this on 24 December 2026. What the museum holds of Penn is one file, `Penn_Museum_Collections_Data.csv`, which
+Penn gives to everybody under CC BY and which was fetched once, on 23 December. A licence to use a file is a clear yes from its owner, so
+the 7 shards of records stay, and so do the 17 texts that cite them. `penn.museum` stands in `schema/closed-sites.json` now, and the check `closed` lets
+through only a source of the kind `museum-collection` with an open licence. Twenty pages of the site had been opened to learn the unit of its
+sizes (D231), before anybody read that `robots.txt`. That was a mistake by the rule of D336, and it is not repeated. Set aside: taking the 7 shards out, because
+Penn wants its data to be used. Cost: a new export must be fetched by a person.
+
+**D344 · A site that answers with a bot check is not asked again, and what was read before stays.** The pages of "Digital Egypt for Universities"
+(University College London) and of Smithsonian Magazine were read on 24 December 2026, when their `robots.txt` allowed it and the servers
+answered. Later on the same day both answered 403, UCL with a page that wants to know whether a person is there. The brief says never to
+get around a bot check, so nobody asks them again. The sentences and the links stay: they were true to the page when they were written, and a visitor's
+browser opens it. Cost: nobody but the writer has compared those sentences with their pages; `docs/engineering/18-open-points.md` lists them.
