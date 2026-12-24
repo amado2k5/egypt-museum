@@ -17,7 +17,7 @@
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.218","hash":"2d46af0955ca1fef","status":"verified","hint":["When the land was in need","grain","remitted"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n217"},
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.219","hash":"a36feca590521845","status":"verified","hint":["swimming along with the royal children"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n218"},
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.219","hash":"c8a8da138a011f0b","status":"verified","terms":["Kheti"],"hint":["lofty tomb with a wide stair"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n218"},
-{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.222","hash":"d8d050d9f9b6428d","status":"verified","hint":["reigned at least 50 years"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n221"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.222","hash":"4a1aae4d61cece8c","status":"verified","hint":["reigned at least 50 years"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n221"},
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.224","hash":"a39d5f19584e64d1","status":"verified","terms":["Mentuhotep","Nibtowere"],"missing":["1906","1909"],"hint":["Nibtowere-Mentuhotep IV"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n223"},
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.226","hash":"227bdf10ba656c0d","status":"verified","terms":["Cairo"],"missing":["Breasted"],"hint":["five dogs","now in Cairo"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n225"},
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.226","hash":"30263bf83226cd68","status":"verified","terms":["Thebes","Mariette","Intef","1860","Naga"],"missing":["Auguste","Dra"],"hint":["Lower portion","discovered in 1860, by Mariette","Neggah"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n225"},
@@ -65,5 +65,6 @@
 {"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.330","hash":"ffd3e09731afff1c","status":"verified","hint":["son of a noble","humble birth","capacity"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n329"},
 {"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.334","hash":"34e1644b949ba04e","status":"verified","hint":["donkeys","High Steward","Nine times"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n333"},
 {"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.349","hash":"46fdc0574b9775e3","status":"verified","terms":["Mentuhotep","Hermonthis"],"missing":["Monthu","Armant"],"hint":["war-god Mentu, the local deity of Hermonthis"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n348"},
-{"s":"source/wikidata","loc":"Q1428264","hash":"377f039521cbcd85","status":"unverifiable-by-index"}
+{"s":"source/wikidata","loc":"Q1428264","hash":"377f039521cbcd85","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q313869","hash":"4a1aae4d61cece8c","status":"unverifiable-by-index"}
 ]}
