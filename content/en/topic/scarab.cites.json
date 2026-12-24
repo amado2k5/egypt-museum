@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.376","hash":"96b519301faa0e29","status":"verified","terms":["102"],"hint":["fierce lions, 102"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n375"},
+{"s":"source/british-museum-a-guide-to-the-egyptian-collections-in-the-british","loc":"","hash":"96f30fc3a03f5bcf","status":"verified","hint":["generation, new life"],"leaf":"https://www.gutenberg.org/ebooks/76000"},
+{"s":"source/british-museum-a-guide-to-the-egyptian-collections-in-the-british","loc":"","hash":"a4174d0aad801ee0","status":"verified","hint":["Heart-scarab","take the place of his heart"],"leaf":"https://www.gutenberg.org/ebooks/76000"},
+{"s":"source/newberry-scarabs","loc":"","hash":"37c41c3609a585ff","status":"verified","hint":["rolling up balls"],"leaf":"https://www.gutenberg.org/ebooks/59233"},
+{"s":"source/newberry-scarabs","loc":"","hash":"96f30fc3a03f5bcf","status":"verified","hint":["self-produced"],"leaf":"https://www.gutenberg.org/ebooks/59233"},
+{"s":"source/newberry-scarabs","loc":"","hash":"c0c167cc4c677926","status":"verified","missing":["Khepri"],"hint":["caused the sun to move across the sky"],"leaf":"https://www.gutenberg.org/ebooks/59233"},
+{"s":"source/ucl-scarabs","loc":"","hash":"1dab64435def71c4","status":"unverifiable-by-index"},
+{"s":"source/ucl-scarabs","loc":"","hash":"385dbe24472d0695","status":"unverifiable-by-index"}
+]}

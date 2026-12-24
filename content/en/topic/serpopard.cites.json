@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.173","hash":"2d989b527d340e01","status":"verified","hint":["hollow to receive the paint"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n172"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.173","hash":"4a39531890e655d9","status":"verified","hint":["captives are being butchered"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n172"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.173","hash":"606d5b28bf13fd50","status":"verified","terms":["Narmer","Palette"],"hint":["necks of two monsters"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n172"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.244","hash":"766652237c0fe03b","status":"verified","terms":["Sumer"],"missing":["Iraq"],"hint":["earliest Sumerian seals"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n243"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.244","hash":"ee2c5655b0d38ad6","status":"verified","terms":["Sumer"],"missing":["5,000"],"hint":["intercommunication"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n243"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.103","hash":"7e6a513bb2a16c6e","status":"verified","terms":["Kusae"],"hint":["hieroglyph of Kusae"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n102"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.103","hash":"e091fcd80d6cf3a9","status":"verified","hint":["long-necked panthers"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n102"},
+{"s":"source/wikidata","loc":"Q499356","hash":"59974ad55a74b9b7","status":"unverifiable-by-index"}
+]}

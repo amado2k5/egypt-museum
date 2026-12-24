@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.227","hash":"1a111d1ad4fabb6e","status":"verified","hint":["trod the grapes with their feet"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n226"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.227","hash":"c024a3736f7bab59","status":"verified","terms":["Grapes","Delta"],"hint":["southern and northern oases"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n226"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.227","hash":"fdd61f2f203b490b","status":"verified","terms":["Ramesses"],"hint":["foreign slaves"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n226"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.228","hash":"62d9433e69cd964d","status":"verified","hint":["twisted as far as it would go"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n227"},
+{"s":"source/ucl-wine","loc":"","hash":"c024a3736f7bab59","status":"unverifiable-by-index"},
+{"s":"source/ucl-wine-history","loc":"","hash":"793199784276e50d","status":"unverifiable-by-index"},
+{"s":"source/ucl-wine-history","loc":"","hash":"bfe8fbc53ec7c03c","status":"unverifiable-by-index"},
+{"s":"source/ucl-wine-production","loc":"","hash":"3204812ba41255ca","status":"unverifiable-by-index"},
+{"s":"source/ucl-wine-production","loc":"","hash":"6039baa553917037","status":"unverifiable-by-index"},
+{"s":"source/ucl-wine-production","loc":"","hash":"8dec69ca1edd9200","status":"unverifiable-by-index"},
+{"s":"source/wilkinson-the-manners-and-customs-of-the-ancient-egyptians-1847","loc":"p.228","hash":"c89d218f90525112","status":"verified","missing":["Ordinary"],"hint":["were confined to the rich","content with beer"],"offset":0,"leaf":"https://archive.org/details/mannersandcusto14wilkgoog/page/n227"}
+]}

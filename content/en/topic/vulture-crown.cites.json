@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/cleveland-open-access","loc":"101378","hash":"9e84c8df52cfaebe","status":"unverifiable-by-index"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.258","hash":"a9a5d431c4d80bb1","status":"verified","hint":["spread his wings over the head"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n257"},
+{"s":"source/met-open-access","loc":"329864","hash":"c070cc0caf5ec4e6","status":"unverifiable-by-index"},
+{"s":"source/natgeo-tomb-of-nefertari-2025","loc":"","hash":"2c20f05f601bf974","status":"unverifiable-by-index"},
+{"s":"source/natgeo-tomb-of-nefertari-2025","loc":"","hash":"6c688deac74aea40","status":"unverifiable-by-index"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.134","hash":"0e7fabc1a2c3abe8","status":"verified","terms":["Kab"],"hint":["Nekheb, now called El"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n133"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.134","hash":"23b3542e566293db","status":"verified","hint":["definitely a queen's symbol"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n133"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.134","hash":"599499f13cbb1115","status":"verified","hint":["motherhood"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n133"}
+]}
