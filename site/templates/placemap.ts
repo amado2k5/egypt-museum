@@ -57,5 +57,5 @@ export function placeMap(map: PlaceMap, r: R): Raw {
   const own = map.spots.some((m) => m.found) || r.cls === 'place' || r.cls === 'monument';
   return h`<figure class="pm"><svg viewBox="0 0 ${MAP_W} ${MAP_H}" role="img" aria-label="${t('pm.alt', words)}"><use href="${MAP_FILE}#egypt"/>${
     govs.map((g) => h`<use class="pm-gov" href="${MAP_FILE}#${g}"/>`)}${marks}</svg>
-<figcaption><p>${words}</p><p>${mapLinks(map.lat, map.lon, own)}</p><p class="credit"><a href="/about/licences/#maps">${t('pm.credit')}</a></p></figcaption></figure>`;
+<figcaption><p>${words}</p><p>${mapLinks(map.lat, map.lon, own)}</p><p class="credit"><a href="/about/licences/#a-maps">${t('pm.credit')}</a></p></figcaption></figure>`;
 }

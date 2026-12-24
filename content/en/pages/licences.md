@@ -19,6 +19,12 @@ A record names every source that it is made from. Where a source is a dataset th
 - The course of the Nile and of the main canals, which the museum uses to measure the river kilometre of a place and to draw its maps, comes from OpenStreetMap, under the ODbL. The river kilometre of a record is a number that the museum computed from that line.
 - The descriptions and the summaries of records kept by islam.museum (the fields `desc` and `x.summary`) are text of islam.museum, under CC BY-SA 4.0.
 
+## Maps
+
+- The small map on the page of a record is drawn by the museum from Natural Earth (public domain; the land, the lakes and the outline of Egypt), OpenStreetMap (the Nile; © OpenStreetMap contributors, ODbL 1.0) and geoBoundaries (the governorates; CC BY 3.0 IGO; source of the boundaries: OCHA ROMENA/HDX and the Central Agency for Public Mobilization and Statistics, CAPMAS).
+- The atlas shows a relief and a land cover. Relief: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Land cover: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0. Rivers, canals and border: © OpenStreetMap contributors, ODbL 1.0. Seas and land outside the data: Natural Earth.
+- The atlas names the seats of the governorates first. Which town is the seat comes from GeoNames (CC BY 4.0).
+
 ## Pictures
 
 Each picture keeps the licence and the credit of its source. Both are named in the caption of the picture, with a link to the record of the museum or library that holds the object. The museum copies a picture only when its licence allows reuse.

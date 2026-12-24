@@ -199,7 +199,7 @@ In Room mode:
 | Veil | A notice over human remains: a `<details>` element with a blurred preview made at build time; the visitor opens it. It works without JavaScript |
 | "Sources" | The sources of the page, numbered, with page links where a scan is open |
 | Cards and lists | At most 100 rows a page, with numbered pages and A–Z jumps |
-| Map and locator | See `04-architecture.md`, section 9 |
+| Map and locator | The atlas and the small map of a record: `07-maps.md`, sections 8 and 9 |
 | Notice | Labelled perspectives ("Egyptology says…", "The Qur'anic account says…"), a note on contested dating, a "Kept by islam.museum" mark |
 | Footer | The legal family of links, the sources, the licences, how to cite |
 
