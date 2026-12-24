@@ -248,6 +248,30 @@ test('a range request answers 206 with the part', async () => {
   assert.equal(long.headers.get('content-range'), 'bytes 0-999/1000');
 });
 
+test('a film, a sound and a model are served whole or in parts, and captions like the rest of the page', async () => {
+  const film = Buffer.from(Array.from({ length: 5000 }, (_, i) => i % 251));
+  const bucket = site({ 'egypt/media/film/a.mp4': film, 'egypt/media/sound/a.m4a': film, 'egypt/media/petrie/a.glb': film, 'egypt/site/assets/captions/a.en.vtt': 'WEBVTT\n' });
+  for (const [path, type] of [['/media/film/a.mp4', 'video/mp4'], ['/media/sound/a.m4a', 'audio/mp4'], ['/media/petrie/a.glb', 'model/gltf-binary']]) {
+    const whole = await ask(production(bucket), path);
+    assert.equal(whole.status, 200);
+    assert.equal(whole.headers.get('content-type'), type);
+    assert.equal(whole.headers.get('accept-ranges'), 'bytes');
+    assert.equal(whole.headers.get('cache-control'), IMMUTABLE);
+    assert.equal((await whole.arrayBuffer()).byteLength, 5000);
+    // Safari asks for the first two bytes before it plays a film, and does not play it without a 206 answer.
+    const probe = await ask(production(bucket), path, { headers: { range: 'bytes=0-1' } });
+    assert.equal(probe.status, 206);
+    assert.equal(probe.headers.get('content-range'), 'bytes 0-1/5000');
+    const part = await ask(production(bucket), path, { headers: { range: 'bytes=4000-' } });
+    assert.equal(part.headers.get('content-range'), 'bytes 4000-4999/5000');
+    assert.deepEqual(Buffer.from(await part.arrayBuffer()), film.subarray(4000));
+  }
+  const words = await ask(production(bucket), '/assets/captions/a.en.vtt');
+  assert.equal(words.headers.get('content-type'), 'text/vtt; charset=utf-8');
+  assert.equal(words.headers.get('cache-control'), 'no-cache', 'a corrected caption is seen at once');
+  assert.equal(await words.text(), 'WEBVTT\n');
+});
+
 test('a range outside the file answers 416 with the size', async () => {
   const response = await ask(production(), '/tiles/egypt.pmtiles', { headers: { range: 'bytes=1000-' } });
   assert.equal(response.status, 416);

@@ -11,6 +11,7 @@
     {"id": "holder/freer-sackler", "label": "National Museum of Asian Art (Freer Gallery of Art and Arthur M. Sackler Gallery)", "city": "Washington", "country": "United States", "url": "https://asia.si.edu/", "source": "source/smithsonian-open-access", "wikidata": "Q105749808"},
     {"id": "holder/cooper-hewitt", "label": "Cooper Hewitt, Smithsonian Design Museum", "city": "New York", "country": "United States", "url": "https://www.cooperhewitt.org/", "source": "source/smithsonian-open-access", "wikidata": "Q1129820"},
     {"id": "holder/nmah", "label": "National Museum of American History", "city": "Washington", "country": "United States", "url": "https://americanhistory.si.edu/", "source": "source/smithsonian-open-access", "wikidata": "Q148584"},
-    {"id": "holder/nmnh", "label": "National Museum of Natural History", "city": "Washington", "country": "United States", "url": "https://naturalhistory.si.edu/", "source": "source/smithsonian-open-access", "wikidata": "Q148554"}
+    {"id": "holder/nmnh", "label": "National Museum of Natural History", "city": "Washington", "country": "United States", "url": "https://naturalhistory.si.edu/", "source": "source/smithsonian-open-access", "wikidata": "Q148554"},
+    {"id": "holder/petrie-museum", "label": "Petrie Museum of Egyptian and Sudanese Archaeology", "city": "London", "country": "United Kingdom", "url": "https://www.ucl.ac.uk/culture/petrie-museum", "source": "source/petrie-vessel-scans", "wikidata": "Q2002512"}
   ]
 }

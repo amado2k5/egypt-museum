@@ -77,9 +77,10 @@ export function sourceOfId(id: string): string {
 
 /**
  * The set of a media record, as `looked` names it: the set of the harvest for a picture of Wikimedia Commons
- * (`x.set`), and the source for a picture of a museum.
+ * (`x.set`), `film` for the still of a film, and the source for a picture of a museum.
  */
-export function setOfMedia(rec: { id: string; x?: Record<string, unknown> }): string {
+export function setOfMedia(rec: { id: string; kind?: string; x?: Record<string, unknown> }): string {
+  if (rec.kind === 'film') return 'film';
   const set = rec.x?.set;
   return typeof set === 'string' && set ? set : sourceOfId(rec.id);
 }

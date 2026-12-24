@@ -21,6 +21,13 @@ export type Fact = { k: string; v: string | number; u?: string; at?: string; s?:
 /** A source of the record. `id` is a `source/…` record; `loc` says where in it (page, identifier). */
 export type Src = { id: string; loc?: string; url?: string; at?: string; note?: string };
 
+/**
+ * A file that is not a picture: a model to turn (.glb), a film (.mp4) or a sound (.m4a). `key` is its address
+ * below `/media/` and `n` its size in bytes. A film also has its size in pixels, a film and a sound their length in
+ * seconds, and a film or sound with speech the languages of its captions.
+ */
+export type Play = { key: string; n: number; w?: number; h?: number; dur?: number; captions?: string[] };
+
 export type Rec = {
   id: string;
   kind: string;
@@ -37,6 +44,8 @@ export type Rec = {
   img?: string[];
   /** Media records only: the stored file. */
   file?: { base: string; w: number[]; ow?: number; oh?: number; fmt: string };
+  /** Media records of the kinds model, film and sound: the file that opens, turns or plays. `file` is then its still. */
+  play?: Play;
   /** Media records only: licence class, credit line, page of the original. */
   lic?: string;
   credit?: string;

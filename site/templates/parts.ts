@@ -3,6 +3,7 @@ import { h, join, num, raw, type Raw } from '../lib/html.ts';
 import { span } from '../lib/dates.ts';
 import { hasString, t } from '../lib/strings.ts';
 import type { R, Store } from '../lib/store.ts';
+import { modelFigure } from './model.ts';
 
 const RTL = new Set(['ar', 'arz', 'he', 'fa', 'ota', 'ur', 'syr']);
 const langBase = (tag: string) => tag.split('-')[0];
@@ -234,5 +235,7 @@ export function figure(store: Store, mediaId: string, lead = false, of?: Pick<R,
     return h`<figure class="fig veil"><details><summary><img class="veil-img" src="/media/${f.base}-veil.${f.fmt}" width="64" height="${Math.round(64 * ratio)}" alt=""> <span>${t('veil.summary')}</span></summary>${
       h`<p class="veil-open"><a href="${src(mid)}" data-w="${mid}" data-h="${Math.round(mid * ratio)}" data-alt="${m.desc ?? m.label}">${t('veil.open')}</a></p>`}</details><p class="veil-note">${t('veil.note')}</p>${caption}</figure>`;
   }
-  return h`<figure class="fig${lead ? ' lead' : ''}"><a href="${src(largest)}">${img}</a>${caption}</figure>`;
+  const still = h`<a href="${src(largest)}">${img}</a>`;
+  if (m.kind === 'model' && m.play) return modelFigure(m, still, caption, lead);
+  return h`<figure class="fig${lead ? ' lead' : ''}">${still}${caption}</figure>`;
 }

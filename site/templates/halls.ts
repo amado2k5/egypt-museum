@@ -12,6 +12,7 @@ import { chapterYears, page } from './shell.ts';
 import { guides, peopleToStartWith } from '../lib/guides.ts';
 import { ORIGINS_INDEX } from './origins.ts';
 import { startWith } from './start.ts';
+import { AV_URL, pieces, shapes } from './av.ts';
 import { LONG_VIEW } from '../lib/story.ts';
 import { slideCount } from './story.ts';
 import { homePage } from './home.ts';
@@ -154,6 +155,7 @@ ${start.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">${t('start.ti
     h`<section aria-labelledby="h-more"><h2 id="h-more">Ways into the collection</h2>${doors([
       [ORIGINS_INDEX, t('from.index.title'), t('from.index.desc')],
       classDoor(store, 'object', 'Every object, by name.'), classDoor(store, 'holder', `The keepers of the objects, and more museums and libraries of Egypt. ${num(held.holders)} of them keep an object of the collection.`),
+      ...(shapes(store).length || pieces(store).length ? [[AV_URL, t('av.title'), t('av.door')] as [string, string, string]] : []),
       ...(early ? [[PICTURES, `${t('pic.title')} (${num(early)})`, t('pic.door')] as [string, string, string]] : [])])}</section>
 ${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">Where the objects are now</h2>${unnamed ? h`<p>${num(held.named)} of the ${num(held.objects)} objects name their keeper. For the other ${num(unnamed)} the sources of this museum name none.</p>` : ''}<ul class="tally">${held.keepers.slice(0, 40).map((o) => h`<li><a href="${o.x.url}">${o.x.label}</a> <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
 <section aria-labelledby="h-kinds"><h2 id="h-kinds">By kind of object</h2><ul class="tally">${[...kinds].sort((a, b) => b[1] - a[1]).map(([k, c]) => h`<li><a href="/collection/all/kind/${k}/">${cap(store.schema.kinds.object[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>

@@ -70,7 +70,10 @@ function samplePages(): string[] {
     // a plate behind the notice, a photograph, and a search that finds a plate by its French title.
     '/collection/pictures/', '/collection/pictures/description-de-l-egypte/', '/collection/pictures/description-de-l-egypte/philae/',
     '/collection/pictures/description-de-l-egypte/part/antiquities-1/', '/collection/pictures/description-de-l-egypte/1268116/',
-    '/collection/pictures/description-de-l-egypte/1267978/', '/collection/pictures/frith-egypt/1768041/', '/search/?q=mosqu%C3%A9e+de+Touloun'];
+    '/collection/pictures/description-de-l-egypte/1267978/', '/collection/pictures/frith-egypt/1768041/', '/search/?q=mosqu%C3%A9e+de+Touloun',
+    // Film, sound and shapes: the list, a film with captions in two languages, a sound, and an object with a 3D model.
+    '/collection/film-sound-shapes/', '/collection/film-sound-shapes/frogs-ancient-egypt/', '/collection/film-sound-shapes/evening-tahrir-square/',
+    '/object/petrie-uc15581/'];
   const urls: string[] = [];
   for (let i = 1; existsSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`)); i++) {
     for (const m of readFileSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) urls.push(m[1]);
