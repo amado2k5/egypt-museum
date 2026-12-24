@@ -11,7 +11,7 @@ Resumable: anything already in the manifest with the same size on disk is skippe
 import argparse, json, os, sys, urllib.error
 from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.path.insert(0, os.path.dirname(__file__))
-from common import ROOT, RateLimiter, fetch, load_manifest, already_have, write_file, record
+from common import ROOT, RateLimiter, fetch, safe_url, load_manifest, already_have, write_file, record
 
 API = "https://collectionapi.metmuseum.org/public/collection/v1"
 LICENSE = "CC0 1.0 (The Met Open Access, isPublicDomain=true)"
@@ -23,7 +23,7 @@ def head_size(url):
     import urllib.request
     limiter.wait()
     try:
-        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "egypt-museum-raw-harvest/1.0"})
+        req = urllib.request.Request(safe_url(url), method="HEAD", headers={"User-Agent": "egypt-museum-raw-harvest/1.0"})
         with urllib.request.urlopen(req, timeout=30) as r:
             return int(r.headers.get("Content-Length") or 0)
     except Exception:
