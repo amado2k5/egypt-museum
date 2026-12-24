@@ -8,7 +8,7 @@ import { Notes } from '../site/lib/prose.ts';
 import { scanAddress, volumeAndPage, type ScanVolume } from '../site/lib/scan.ts';
 import type { R, Store } from '../site/lib/store.ts';
 import { arabicName } from '../site/templates/parts.ts';
-import { chapterOfYear, villageSection } from '../site/templates/village.ts';
+import { chapterOfYear, movedNote, villageSection } from '../site/templates/village.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
 import { addVillageBook, addVillageCounts, addVillageHistory, addVillageLand, CENSUS, districtOf1888, KHITAT, RAMZI, TUHFA, unitTables, villageProblems, witnessOf, type UnitTables } from '../tools/ingest/lib/villages.ts';
 
@@ -222,4 +222,16 @@ test('the entry in the Khitat is a line with a link to its page of the scan', ()
 
 test('a place that no such book tells of has no section', () => {
   assert.equal(villageSection(storeWith(), { id: 'place/a', kind: 'village', src: [{ id: 'source/list' }], names: [] } as unknown as R, new Notes()), '');
+});
+
+test('a village of the resettled Nubians says that the old one lies under the lake', () => {
+  const store = { byId: new Map([['story/drowned-temples', { id: 'story/drowned-temples', url: '/story/drowned-temples/', label: 'Drowned temples' }]]) } as unknown as Store;
+  const place = (over: object): R => ({ id: 'place/x', cls: 'place', label: 'X', rel: [['located_in', 'place/markaz-nasr']], src: [], ...over }) as unknown as R;
+  const plain = String(movedNote(store, place({}), new Notes()));
+  assert.match(plain, /lake of the High Dam covered that valley/);
+  assert.match(plain, /href="\/story\/drowned-temples\/"/);
+  assert.doesNotMatch(plain, /that of the old village/);
+  assert.match(String(movedNote(store, place({ x: { units: [{ m: 'عنيبة', y: 1945 }] } }), new Notes())), /that of the old village/);
+  assert.match(String(movedNote(store, place({ id: 'place/markaz-nasr', rel: [] }), new Notes())), /covered that valley/);
+  assert.equal(movedNote(store, place({ rel: [['located_in', 'place/markaz-kom-ombo']] }), new Notes()), '');
 });

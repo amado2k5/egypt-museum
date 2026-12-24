@@ -42,11 +42,13 @@
     ["Q12406510", "Naval campaign of the Yom Kippur War", "Naval campaign of the October War of 1973", "The same war under the same neutral name; the label of the source stays among the names"],
     ["Q11056", "Temple of Ptah", "Temple of Ptah (Memphis)", "The source has two temples of this label. This one is the temple at Memphis, by its point and by the name of its category at Commons"],
     ["Q284794", "Pyramid of Amenemhat III", "Black Pyramid", "The king built two pyramids. This one is the Black Pyramid at Dahshur, by the description of the source and by one of its other names"],
+    ["Q38891", "Aswan Dam", "Aswan High Dam", "The dam of 1960 to 1971: its Arabic name is \"the High Dam\", and the older dam of 1902 has a record of its own (monument/aswan-low-dam)"],
     ["Q134029317", "Suez Canal Stadium", "Suez Canal Authority Stadium", "Its description at the source; another stadium of Ismailia bears the label without the word"]
   ],
   "descs": [
     ["Q170468", "United Arab Republic", "Middle Eastern state between 1958 and 1961 in the present territories of Egypt and Syria", "Union of Egypt and Syria from 1958 to 1961, and the name of Egypt alone until 1971", "The entity has both: its description ends in 1961, and its statement \"dissolved\" says 1971. Wikidata has the years 1961 to 1971, without Syria, as an entity of their own too (Q137583681)."],
     ["Q7698721", "Temple of Derr", "ancient temple in Southern Egypt, now covered by Lake Nasser", "Rock-cut temple of Ramesses II in Nubia, moved in 1964 to a place beside the temple of Amada", "Pleiades 314616533: \"The temple was relocated to its current position in 1964 along with the Temple of Amada.\" The lake covers the place where it stood."],
+    ["Q38891", "Aswan Dam", "Dam in Aswan, Egypt", "High dam across the Nile at Aswan, built from 1960 to 1971; its lake covered the valley of Nubia", "Egypt: A Country Study (1991), pp. 141, 155 and 240 of the scan"],
     ["Q20424368", "Mufidah Abdul Rahman", "first female Egyptian lawyer", "Egyptian lawyer", "Who was the first is disputed; the entity gives no source for the word \"first\"."]
   ],
   "dates": [

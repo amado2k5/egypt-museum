@@ -103,9 +103,9 @@ In the First World War the British took about 500,000 peasants by force for thei
 ## 1948 and 1956
 
 :: period period/republic-nasser
-:: see event/1948-arab-israeli-war, person/gamal-abdel-nasser, place/port-said
+:: see event/1948-arab-israeli-war, event/suez-crisis, person/gamal-abdel-nasser
 
-When Israel declared its independence in 1948, Egypt and other Arab states sent armies into Palestine, against what they saw as aggression. {cite:egypt-a-country-study-1991 p.96 "aggression"} The armistice of February 1949 let the Egyptians encircled at al-Faluja leave. {cite:un-s-1264-armistice-agreement-between-egypt-and-israel-1949 p.2 "Faluja"} On 29 October 1956 Israel attacked across Sinai, and British and French troops landed at [Port Said](/place/port-said/). {cite:egypt-a-country-study-1991 p.342 "October 29"} {cite:egypt-a-country-study-1991 p.105 "Port Said"} On 2 November the United Nations asked for a cease-fire. {cite:un-general-assembly-resolution-997-es-i p.1 "cease-fire"}
+When Israel declared its independence in 1948, Egypt and other Arab states sent armies into Palestine, against what they saw as aggression. {cite:egypt-a-country-study-1991 p.96 "aggression"} The armistice of February 1949 let the Egyptians encircled at al-Faluja leave. {cite:un-s-1264-armistice-agreement-between-egypt-and-israel-1949 p.2 "Faluja"} On 26 July 1956 President [Nasser](/person/gamal-abdel-nasser/) took over the Suez Canal for the state. {cite:egypt-a-country-study-1991 p.104 "July 26, 1956|takeover of the Suez Canal"} Britain, France and Israel then made a secret plan to attack Egypt together. {cite:egypt-a-country-study-1991 p.105 "concealed the|Israel to attack across"} On 29 October Israel attacked across Sinai, and British and French troops landed at [Port Said](/place/port-said/). {cite:egypt-a-country-study-1991 p.342 "October 29"} {cite:egypt-a-country-study-1991 p.105 "Port Said"} On 2 November the United Nations asked for a cease-fire, and by 22 December the British and French were gone. {cite:un-general-assembly-resolution-997-es-i p.1 "cease-fire"} {cite:egypt-a-country-study-1991 p.106 "December 22"}
 
 :: view A study for the Congress of the United States
 
@@ -122,7 +122,7 @@ About 500 were wounded and 100 to 300 killed, most because Egypt broke the cease
 :: period period/republic-nasser
 :: see event/six-day-war, event/war-of-attrition, place/sinai-peninsula
 
-On 5 June 1967 Israel attacked, and by 8 June its army stood at the Suez Canal. {cite:egypt-a-country-study-1991 p.111 "June 5|June 8"} Observers thought that half of the Egyptian dead had died of thirst or exhaustion in the desert. {cite:egypt-a-country-study-1991 p.345 "thirst|exhaustion"} On 14 June the Security Council asked Israel to let people who had fled come home. {cite:un-security-council-resolution-237-1967 p.1 "inhabitants|fled"}
+On 5 June 1967 Israel attacked, and by 8 June its army stood at the Suez Canal. {cite:egypt-a-country-study-1991 p.111 "June 5|June 8"} It held all of Sinai from then on. {cite:egypt-a-country-study-1991 p.111 "Sinai was"} An American study says that about 10,000 Egyptian soldiers and 1,500 officers were killed; another chapter of it calls the same numbers casualties. {cite:egypt-a-country-study-1991 p.111 "1,500 officers killed"} {cite:egypt-a-country-study-1991 p.345 "1,500 officers were casualties"} Observers thought that half of the Egyptian dead had died of thirst or exhaustion in the desert. {cite:egypt-a-country-study-1991 p.345 "thirst|exhaustion"} On 14 June the Security Council asked Israel to let people who had fled come home. {cite:un-security-council-resolution-237-1967 p.1 "inhabitants|fled"}
 
 :: view Israel
 
@@ -141,7 +141,7 @@ Fighting along the canal went on until August 1970, and Israeli aircraft bombed 
 :: period period/republic-sadat-mubarak
 :: see event/yom-kippur-war, person/anwar-sadat, place/suez
 
-On 6 October 1973 Egyptian troops crossed the canal in four hours, while Syria attacked in the north. {cite:egypt-a-country-study-1991 p.120 "October 6|four hours"} Israel then crossed too, and surrounded the Third Army. {cite:egypt-a-country-study-1991 p.120 "Third Army"} An American study counts about 8,000 Egyptians killed. {cite:egypt-a-country-study-1991 p.121 "8,000"} In November an agreement brought food, water and medicine to the town of [Suez](/place/suez/), and took its wounded civilians out. {cite:frus-1969-76v25 p.925 "Suez|medicine|civilians"} In December President [Sadat](/person/anwar-sadat/) said that the refugees of the canal cities would return. {cite:frus-1969-76v25 p.1063 "refugees|Canal cities"}
+On 6 October 1973 Egypt and Syria attacked by surprise, to win back the land that Israel held since 1967. {cite:egypt-a-country-study-1991 p.120 "October 6|surprise attack|lost territories"} Egyptian troops crossed the canal in four hours. {cite:egypt-a-country-study-1991 p.120 "four hours"} Israel then crossed too, and surrounded the Third Army. {cite:egypt-a-country-study-1991 p.120 "Third Army"} An American study counts about 8,000 Egyptians killed. {cite:egypt-a-country-study-1991 p.121 "8,000"} In November an agreement brought food, water and medicine to the town of [Suez](/place/suez/), and took its wounded civilians out. {cite:frus-1969-76v25 p.925 "Suez|medicine|civilians"} In December President [Sadat](/person/anwar-sadat/) said that the refugees of the canal cities would return. {cite:frus-1969-76v25 p.1063 "refugees|Canal cities"}
 
 :: view Egypt
 
@@ -152,3 +152,5 @@ Israeli planes and ships had struck first that morning, wrote Foreign Minister a
 Foreign Minister Eban called this false. {cite:frus-1969-76v25 p.306 "Eban|false"}
 
 :: end
+
+The American study tells the first day as an Egyptian and Syrian attack. {cite:egypt-a-country-study-1991 p.120 "surprise attack|The Syrians"} Sinai came back by a [peace treaty](/event/egypt-israel-peace-treaty/), signed in March 1979. {cite:egypt-a-country-study-1991 p.125 "March 26, 1979"} The last Israeli soldiers left in April 1982. {cite:egypt-a-country-study-1991 p.129 "April 1982"}

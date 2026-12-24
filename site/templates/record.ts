@@ -27,7 +27,7 @@ import { page } from './shell.ts';
 import { recordExtras } from './signs.ts';
 import { originsLink } from './origins.ts';
 import { visitLink } from './visit.ts';
-import { villageSection } from './village.ts';
+import { movedNote, villageSection } from './village.ts';
 
 /** How many related records a group shows on the record page before it links to its own list. */
 export const GROUP_CAP = 12;
@@ -364,6 +364,7 @@ export function recordPage(store: Store, r: R): RecordPage {
   const repeated = desc !== '' && body !== '' && opensWith(String(body), desc);
   const ids = identifiers(r);
 
+  const moved = movedNote(store, r, notes);
   const village = r.cls === 'place' ? villageSection(store, r, notes) : '';
   const conn = groups.map((g) => {
     const shown = g.list.slice(0, g.cap ?? GROUP_CAP);
@@ -394,6 +395,7 @@ ${extra.head}
 ${lead}
 ${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
+${moved}
 <div class="rec-cols${locator || facts.length || ids ? '' : ' no-side'}">
 ${body ? h`<div class="rec-story">${body}</div>` : ''}
 ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${locator}${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}

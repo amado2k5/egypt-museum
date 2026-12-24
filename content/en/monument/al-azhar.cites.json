@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.2 p.26","hash":"dab534e868481433","status":"verified","missing":["18","Katkhuda"],"hint":["خمسين","الايتام"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.2 p.331","hash":"6287564fb3a1e754","status":"verified","terms":["1795"],"hint":["الازهر","بغلق الاسواق"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.60","hash":"2701293a8dba5cca","status":"verified","missing":["1798","Cairo","French","Azhar"],"hint":["الازهر","بالمدافع"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.259","hash":"17f3e13fd9962153","status":"verified","terms":["1303","Salar"],"hint":["1303"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n258"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.259","hash":"372399b2ff8486cc","status":"verified","terms":["1912","14,959","587"],"hint":["14,959"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n258"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.180","hash":"0537c5740b6046d3","status":"verified","terms":["1961"],"hint":["1961","medicine, engineering"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-2014-amended-2019","loc":"p.1","hash":"86701acdf05f65e6","status":"verified","missing":["Azhar","Islamic"],"hint":["الأزهر الشريف هيئة إسلامية علمية مستقلة"],"offset":0,"leaf":"https://manshurat.org/node/14675"},
+{"s":"source/khitat-maqrizi","loc":"v.2 p.274","hash":"4ab4022cfa281a60","status":"verified","missing":["Jawhar","Fatimid","970","972"],"hint":["أول مسجد أسس","جوهر","شهرر مضان"],"offset":0,"leaf":"https://archive.org/details/2_20201209_202012/page/n273"},
+{"s":"source/khitat-maqrizi","loc":"v.2 p.274","hash":"6c048d840d869e54","status":"verified","missing":["Friday"],"hint":["خمسة وثلاثين","وتحلقوافيه"],"offset":0,"leaf":"https://archive.org/details/2_20201209_202012/page/n273"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.161","hash":"dd547c747a8eae4f","status":"verified","terms":["Azhar","Hakim"],"missing":["Sunni"],"hint":["Ayyubid restoration","disused for a time"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n160"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.61","hash":"12df54740d1e1945","status":"verified","missing":["Shia"],"hint":["thirty-five teachers"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n60"}
+]}

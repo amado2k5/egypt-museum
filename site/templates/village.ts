@@ -3,6 +3,8 @@
 // "old"), with its land and tax value in the register of 883 AH (`x.land`), its people in the censuses (`x.pop`) and the page
 // of al-Khitat al-Tawfiqiyya that tells of it (`x.told`). The order is the order of time, under the chapter of the museum that holds the date of each witness.
 // Design: docs/engineering/08-places.md, "The history of the villages".
+import { readFileSync } from 'node:fs';
+import { join as joinPath } from 'node:path';
 import { commonEraYears, year } from '../lib/dates.ts';
 import { h, join, num, type Raw } from '../lib/html.ts';
 import { locWords, type Notes } from '../lib/prose.ts';
@@ -10,6 +12,7 @@ import { scanAddress, type ScanVolume } from '../lib/scan.ts';
 import type { R, Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { CENSUS, districtOf1888, KHITAT, RAMZI, TUHFA, unitTables, witnessOf, type Count, type District, type Land, type Origin, type Told, type Unit, type UnitTables, type Witness } from '../../tools/ingest/lib/villages.ts';
+import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Src } from '../../tools/ingest/lib/types.ts';
 import { foreign } from './parts.ts';
 
@@ -147,4 +150,18 @@ export function villageSection(store: Store, r: R, notes: Notes): Raw | '' {
 <p class="intro">${units.length || origin || old.length ? h`${t('village.intro.a')} ${book ? h`<a href="${book.url}">${t('village.intro.book')}</a>` : t('village.intro.book')} ${t('village.intro.b')}` : t(land.length || told.length ? 'village.intro.books' : 'village.intro.count')}</p>
 <ol class="village-list">${list}</ol>
 <p class="derived">${t('village.machine')} ${join(read, '; ')}.</p></section>`;
+}
+
+type Move = { under: string; en: string; kept: string; story: string; src: Src };
+let moves: Move[] | undefined;
+
+/** The note on a place that is the new home of people who had to leave the old one (schema/moved.json). */
+export function movedNote(store: Store, r: R, notes: Notes): Raw | '' {
+  if (r.cls !== 'place') return '';
+  moves ??= (JSON.parse(readFileSync(joinPath(ROOT, 'schema', 'moved.json'), 'utf8')) as { moves: Move[] }).moves;
+  const m = moves.find((x) => x.under === r.id || (r.rel ?? []).some(([p, to]) => p === 'located_in' && to === x.under));
+  if (!m) return '';
+  const story = store.byId.get(m.story);
+  const old = [r.x?.units, r.x?.pop].some((l) => Array.isArray(l) && l.length > 0);
+  return h`<aside class="notice moved"><p>${m.en}${notes.mark(m.src)}${old ? ` ${m.kept}` : ''}${story ? h` <a href="${story.url}">${story.label}</a>` : ''}</p></aside>`;
 }

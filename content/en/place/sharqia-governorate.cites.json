@@ -7,8 +7,8 @@
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.407","hash":"e1d2c9641c63a2fe","status":"verified","terms":["Tell","Kebir"],"hint":["Arabi's defeat"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n406"},
 {"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.147","hash":"3d7205c47bb97421","status":"verified","terms":["Ahmad"],"missing":["Urabi","1882","Zagazig"],"hint":["village sheykh"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n146"},
 {"s":"source/khitat-maqrizi","loc":"v.5 p.241","hash":"f82a7baacc89727d","status":"verified","terms":["Torah","Bilbeis"],"missing":["Maqrizi"],"hint":["Goshen"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
-{"s":"source/khitat-maqrizi","loc":"v.5 p.245","hash":"0456e33555c53cf9","status":"verified","terms":["1246","Salih","Ayyub","Salihiyya"],"hint":["1246","Salihiyyah"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/khitat-maqrizi","loc":"v.5 p.245","hash":"168524adacf2ad60","status":"verified","hint":["troops","mosque and a market"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.245","hash":"2019f07fd26a5d74","status":"verified","terms":["1246","Salih","Ayyub","Salihiyya"],"hint":["1246","Salihiyyah"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/oleary-a-short-history-of-the-fatimid-khalifate-1923","loc":"p.250","hash":"649235dbd56f151d","status":"verified","terms":["Sharqia"],"missing":["Delta"],"hint":["eastern province"],"offset":0,"leaf":"https://archive.org/details/shorthistoryoffa00olea/page/n249"},
 {"s":"source/wikidata","loc":"Q31074","hash":"feb1b9efe51506ab","status":"unverifiable-by-index"}
 ]}

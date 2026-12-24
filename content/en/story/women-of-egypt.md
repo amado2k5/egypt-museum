@@ -54,7 +54,7 @@ Under Rome a woman could act for herself if she could write and had three childr
 :: place monument/caesareum-of-alexandria
 :: see person/theon-of-alexandria, person/cyril-of-alexandria, person/pachomius-the-great
 
-[Hypatia](/person/hypatia/) taught philosophy in Alexandria, and students came to her from far away. {cite:butcher-the-story-of-the-church-of-egypt-1897 p.295 "Hypatia|principles of philosophy|from a distance"} In 415 she was murdered. {cite:milne-a-history-of-egypt-under-roman-rule-1924 p.126 "415|murdered her"} Historians do not agree on the reason.
+[Hypatia](/person/hypatia/) taught philosophy in Alexandria, and students came to her from far away. {cite:butcher-the-story-of-the-church-of-egypt-1897 p.295 "Hypatia|principles of philosophy|from a distance"} In 415 a Christian mob, monks among them, dragged her into a church and murdered her there. {cite:milne-a-history-of-egypt-under-roman-rule-1924 p.126 "415|murdered her"} {cite:butcher-the-story-of-the-church-of-egypt-1897 p.296 "dragged her from it"} Historians do not agree on the reason.
 
 :: view Milne, 1924
 
@@ -152,7 +152,7 @@ Lane saw poor women fetch water, spin cotton and linen and make fuel; some kept 
 
 Other women were bought and sold. A girl called Abyssinian cost ten to fifteen pounds, and a white slave three to ten times as much. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.291 "ten to fifteen pounds|treble to tenfold"} The traders treated children with brutal violence. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.293 "eight or nine years|brutal violence"} Many, Lane writes, drowned themselves on the way down the Nile. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.294 "Abyssinians|voyage down the Nile"} A slave who had borne her master a child could not be sold, and at his death she was free. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.1 p.293 "cannot sell a slave who has borne him a child|freedom on his death"}
 
-In 1877 Egypt and Britain signed a convention to abolish slavery. {cite:cromer-modern-egypt-1908 v.1 p.504 "1877|abolition of slavery"}
+In 1877 Egypt and Britain signed a convention to end slavery. {cite:cromer-modern-egypt-1908 v.1 p.504 "1877|abolition of slavery"} It forbade the trade, but one family could still sell a slave to another until August 1884. {cite:cromer-modern-egypt-1908 v.2 p.519 "formally forbidden|family to family|August 1884"}
 
 ## From the school to the street
 
