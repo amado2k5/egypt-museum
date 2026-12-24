@@ -13,6 +13,7 @@ import { startWith } from './start.ts';
 import { LONG_VIEW } from '../lib/story.ts';
 import { slideCount } from './story.ts';
 import { homePage } from './home.ts';
+import { gallery, PICTURES } from '../lib/early.ts';
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -83,6 +84,8 @@ function searchClasses(store: Store): Record<string, string> {
   for (const cls of order) {
     const c = store.schema.classes[cls];
     if (c && c.page !== false && store.byClass.get(cls)?.length) out[cls] = c.plural.charAt(0).toUpperCase() + c.plural.slice(1);
+    // The early pictures have no class of their own: they stand after the objects (see classOf in search.js).
+    if (cls === 'object' && gallery(store).byId.size) out.pictures = t('pic.short');
   }
   return out;
 }
@@ -141,10 +144,12 @@ ${start.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">${t('start.ti
   const unnamed = held.objects - held.named;
   const kinds = new Map<string, number>();
   for (const o of objects) kinds.set(o.kind, (kinds.get(o.kind) ?? 0) + 1);
+  const early = gallery(store).byId.size;
   const topObj = objects.filter((r) => r.imp === 1).sort(byImportance).slice(0, 24);
   hall('/collection/', 'collection', 'Collection', 'Objects of Egypt\'s history that are kept in museums around the world. Each one names where it was found and where it is now, where the sources say so.',
     h`<section aria-labelledby="h-more"><h2 id="h-more">Ways into the collection</h2>${doors([
-      classDoor(store, 'object', 'Every object, by name.'), classDoor(store, 'holder', `The keepers of the objects, and more museums and libraries of Egypt. ${num(held.holders)} of them keep an object of the collection.`)])}</section>
+      classDoor(store, 'object', 'Every object, by name.'), classDoor(store, 'holder', `The keepers of the objects, and more museums and libraries of Egypt. ${num(held.holders)} of them keep an object of the collection.`),
+      ...(early ? [[PICTURES, `${t('pic.title')} (${num(early)})`, t('pic.door')] as [string, string, string]] : [])])}</section>
 ${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">Where the objects are now</h2>${unnamed ? h`<p>${num(held.named)} of the ${num(held.objects)} objects name their keeper. For the other ${num(unnamed)} the sources of this museum name none.</p>` : ''}<ul class="tally">${held.keepers.slice(0, 40).map((o) => h`<li><a href="${o.x.url}">${o.x.label}</a> <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
 <section aria-labelledby="h-kinds"><h2 id="h-kinds">By kind of object</h2><ul class="tally">${[...kinds].sort((a, b) => b[1] - a[1]).map(([k, c]) => h`<li><a href="/collection/all/kind/${k}/">${cap(store.schema.kinds.object[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>
 <section aria-labelledby="h-chap"><h2 id="h-chap">By chapter</h2><ol class="tally">${store.chapters.map((c) => { const k = (store.inChapter.get(c.id) ?? []).filter((r) => r.cls === 'object').length; return k ? h`<li><a href="/${c.id}/${k > 12 ? 'object/' : ''}">${c.label}</a> <span class="count">${num(k)}</span></li>` : ''; })}</ol></section>

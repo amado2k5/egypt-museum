@@ -74,6 +74,7 @@ This time the pages stayed in Egypt. The Coptic authorities ruled that they were
 
 ## Four doors in the desert
 :: place monument/monastery-of-saint-pishoy
+:: picture media/description-1268817
 :: see monument/syrian-monastery, holder/coptic-museum, monument/hanging-church
 
 When A. J. Butler came in the winter of 1883, a lantern on the wall of Saint Macarius led him in from the dark. {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.1 p.323 "lantern|convent walls"} Four monasteries of the many were still lived in. {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.1 p.316 "only four now remain"} The monks showed him all they had, and would take no money. {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.1 p.347 "refused to take our money"} In the Syrian monastery the church of the Virgin still has its carved plaster of 913. {cite:islamic-architecture p.309 "913|السرياني"} The [monastery of Saint Pishoy](/monument/monastery-of-saint-pishoy/) keeps a carved door that is more than nine hundred years old. {cite:islamic-architecture p.310 "بيشوي|النطرون"} The pages from the trapdoor went to the [Coptic Museum](/holder/coptic-museum/) in Old Cairo. {cite:evelyn-white-the-monasteries-of-the-wadi-n-natrun-1926 p.54 "Coptic Museum|deposited"}

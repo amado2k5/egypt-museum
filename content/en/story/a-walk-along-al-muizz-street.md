@@ -10,6 +10,7 @@ The general Jawhar laid out Cairo for the Fatimid caliph [al-Mu'izz](/person/al-
 
 ## Three brothers and a gate
 :: place monument/bab-al-futuh
+:: picture media/description-1268758
 :: see person/badr-al-jamali, monument/bab-al-nasr
 
 [Bab al-Futuh](/monument/bab-al-futuh/), the Gate of Conquest, was built in 1087. People told al-Maqrizi that three brothers, builders from Edessa, had come to Cairo and that each made one of its great gates. {cite:khitat-maqrizi v.1 p.1075 "ثلاثة أخوة|الرها"} The walls were the work of [Badr al-Jamali](/person/badr-al-jamali/), an Armenian who had once been a slave. The caliph called him to Egypt in a time of famine and disorder. {cite:khitat-maqrizi v.1 p.1077 "أرمنيا|يستدعيه"} He restored order, and he had the leading officers of the palace put to death in one night. {cite:yeomans-islamic-cairo-2006 p.55 "executed in one night"} On the next gate, [Bab al-Nasr](/monument/bab-al-nasr/), stands the Fatimid creed, which also names Ali as the friend of God. {cite:khitat-maqrizi v.1 p.1076 "بالكوفى|ولى"}

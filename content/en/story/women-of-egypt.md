@@ -125,6 +125,7 @@ The sultan forbade the streets to all women, on pain of death. The sale of many 
 
 :: period period/ottoman
 :: place monument/citadel-of-cairo
+:: picture media/description-w87767773
 :: see person/murad-bey, monument/wikala-of-nafisa-al-bayda, person/abd-al-rahman-al-jabarti
 
 [Nafisa al-Bayda](/person/nafisa-al-bayda/), the widow of Murad Bey, built a public fountain near Bab Zuwayla. {cite:ajaib-athar-jabarti v.4 p.323 "باب زويلة|انشاته|نفيسه المرادية"} On 22 May 1804 the Ottoman pasha had her brought to the Citadel. {cite:ajaib-athar-jabarti v.3 p.395 "نفيسه|القلعه"} Al-Jabarti gives the words of both.

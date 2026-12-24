@@ -30,6 +30,12 @@
    "sha256": "6bfda2200666c0b978cefa17a1faf16422e3f31ff64c7fb5fee5424da13e4133",
    "bytes": 278858240,
    "files": 2460
+  },
+  {
+   "name": "plates-0001.tar",
+   "sha256": "c88a4f6249e2d4f2b460563ddde0c9440530c6e15cdeebcd918dcb5c4e20daf1",
+   "bytes": 295416320,
+   "files": 2699
   }
  ]
 }

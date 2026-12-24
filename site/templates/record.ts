@@ -15,6 +15,7 @@ import { hasString, t } from '../lib/strings.ts';
 import { partsOf } from '../lib/texts.ts';
 import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, picturesOf, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
+import { earlySection, thenNowSection } from './early.ts';
 import { librarySection } from './library.ts';
 import { mosquesSection, nearbySection } from './nearby.ts';
 import { mapLinks, placeMap } from './placemap.ts';
@@ -384,6 +385,8 @@ ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-
 <div class="rec-main">
 ${extra.names}
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
+${thenNowSection(store, r)}
+${earlySection(store, r)}
 ${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}
 ${extra.main}
 ${nearbySection(store, r)}

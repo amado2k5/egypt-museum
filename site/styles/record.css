@@ -45,6 +45,8 @@
 .books li { padding: var(--s-2) 0; border-top: 1px solid var(--line); line-height: 1.45; }
 .books .by { font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
 .books .at { display: block; font: 400 var(--t--1)/1.6 var(--sans); color: var(--text-muted); }
+/* The link to a page of a book is a target for a finger: 24 px high. */
+.books .at .ext { display: inline-block; line-height: 1.5rem; }
 .sources { max-width: 52rem; clear: both; }
 .sources p, .sources li { font: 400 var(--t--1)/1.5 var(--sans); }
 .src-list { padding-left: 1.6em; }

@@ -14,6 +14,15 @@ export function baseOf(rec: Pick<Rec, 'file' | 'x'>): string | undefined {
 }
 
 /**
+ * The name of a record's original in the probe index. Most pictures are published under the name that the harvest
+ * gives them. A plate is published under the number of its library, and `x.original` names the harvested file.
+ */
+export function originalOf(rec: Pick<Rec, 'file' | 'x'>): string | undefined {
+  const x = (rec.x as { original?: unknown } | undefined)?.original;
+  return typeof x === 'string' ? x : rec.file?.base;
+}
+
+/**
  * The keys of the files that a media record publishes: one for each width, and the veil for human remains.
  * A hidden picture publishes nothing.
  */

@@ -243,6 +243,12 @@ The rules of the plan (`planPacks` in `tools/media/lib/pack-plan.ts`, with tests
    index gives to it, and a picture that must not be shown does not stay in a release asset.
 4. A pack number is never used again.
 
+**Families.** `tools/media/lib/pack-family.ts` divides the pictures into families by the first folder of their keys. Each
+family has its own prefix for the names of its packs and its own files in the index: the plates of the Description de
+l'Égypte are `plates-0001.tar` and `files-plates00.jsonl`. `node tools/media/pack.ts --family plates` packs one family
+and leaves the others as they are, so two helpers can pack at the same time. `packs.json` lists the packs of all
+families (D215).
+
 The index is in git, under `derived/media/`:
 
 - `packs.json`: `{"v":1,"packs":[{"name":"pack-0001.tar","sha256":"…","bytes":…,"files":…}]}`
@@ -424,11 +430,12 @@ release before the commit with its index is deployed, or the workflow `media.yml
 - **Sets of Commons that wait.** A set enters the museum only after every one of its pictures was looked at
   (section 12). In `tools/ingest/commons-media.ts` the sets that wait are in the list `WAITING`:
 <!-- waiting:start -->
-  `description-de-l-egypte` (3,336 files of the harvest), `egyptian-revolution-2011` (595 files of the harvest),
+  `egyptian-revolution-2011` (595 files of the harvest),
   `elephantine-papyri` (743 files of the harvest), `history-of-cairo` (2,971 files of the harvest),
   `islamic-architecture-cairo` (4,991 files of the harvest), `october-war-1973` (1,805 files of the harvest),
   `suez-crisis` (607 files of the harvest).
 <!-- waiting:end -->
+  The set `description-de-l-egypte` is in the museum by a tool of its own (`17-plates.md`).
   For each set: list its pictures and look at every one (section 12), move its name to `SETS`, run
   `node tools/ingest/commons-media.ts`, then `node tools/media/derive.ts --sets <name>`, then
   `node tools/ingest/commons-media.ts` again if a picture failed, then `node tools/media/pack.ts`,

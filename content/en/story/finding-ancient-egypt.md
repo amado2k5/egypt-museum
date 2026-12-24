@@ -55,6 +55,7 @@ The geographer al-Idrisi heard that the pyramids marked the graves of kings. {ci
 
 :: period period/bahri-mamluk
 :: place monument/the-great-sphinx
+:: picture media/description-1268179
 :: see person/al-maqrizi, monument/the-great-sphinx, place/fustat
 
 Al-Maqrizi copied the praise of an older writer: nothing was more wonderful than the proportions of the Sphinx's face. {cite:khitat-maqrizi v.4 p.542 "perfect proportions"} People said that the statue kept the sand off the fields of Giza. {cite:khitat-maqrizi v.4 p.542 "talisman"}
@@ -66,6 +67,7 @@ Another great statue stood at [Fustat](/place/fustat/). In 1311 an emir had it c
 ## Scholars arrive with an army
 
 :: period period/french-expedition
+:: picture media/description-1268766
 :: see object/rosetta-stone, work/description-de-legypte, story/the-rosetta-stone
 
 In 1798 a French army under General Bonaparte landed near Alexandria. {cite:russell-history-of-ancient-and-modern-egypt-1852 p.268} In August 1799 a French officer of engineers found the [Rosetta Stone](/object/rosetta-stone/), with one text in three scripts. {cite:budge-the-rosetta-stone "Boussard|1799"} After the defeat of the French, a treaty of 1801 gave it to the British. {cite:budge-the-rosetta-stone "Article XVI"} The French government printed the work of its scholars as the [Description de l'Égypte](/work/description-de-legypte/). {cite:renouf-lectures-on-the-origin-and-growth-of-religion-1880 p.39 "Description|1809"}
