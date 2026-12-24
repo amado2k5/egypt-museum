@@ -2125,3 +2125,17 @@ address that `robots.txt` allows gives the same thing, a tool uses that address.
 **D342 · A fact card prints no statement that only a database needs.** `tools/ingest/lib/odd-facts.ts` leaves out facts that a class cannot have
 (the occupation of a legend, the citizenship of a library), "part of: list of …", and words for a period that say less than the date beside them.
 A list of founders names Egypt too, where the source does. The three statements that were simply wrong stand in `schema/record-fixes.json`.
+
+**D343 · The Penn Museum's data file stays, and its pages are not read.** The `robots.txt` of www.penn.museum names ClaudeBot, Claude-Web and
+anthropic-ai. A fresh reader found this on 24 December 2026. What the museum holds of Penn is one file, `Penn_Museum_Collections_Data.csv`, which
+Penn gives to everybody under CC BY and which was fetched once, on 23 December. A licence to use a file is a clear yes from its owner, so
+the 7 shards of records stay, and so do the 17 texts that cite them. `penn.museum` stands in `schema/closed-sites.json` now, and the check `closed` lets
+through only a source of the kind `museum-collection` with an open licence. Twenty pages of the site had been opened to learn the unit of its
+sizes (D231), before anybody read that `robots.txt`. That was a mistake by the rule of D336, and it is not repeated. Set aside: taking the 7 shards out, because
+Penn wants its data to be used. Cost: a new export must be fetched by a person.
+
+**D344 · A site that answers with a bot check is not asked again, and what was read before stays.** The pages of "Digital Egypt for Universities"
+(University College London) and of Smithsonian Magazine were read on 24 December 2026, when their `robots.txt` allowed it and the servers
+answered. Later on the same day both answered 403, UCL with a page that wants to know whether a person is there. The brief says never to
+get around a bot check, so nobody asks them again. The sentences and the links stay: they were true to the page when they were written, and a visitor's
+browser opens it. Cost: nobody but the writer has compared those sentences with their pages; `docs/engineering/18-open-points.md` lists them.

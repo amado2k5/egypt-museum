@@ -19,6 +19,13 @@ test('a source on a closed site is a problem, and so is a row without a day', ()
   assert.match(closedProblems([], [['example.com', 'why', '']]).join(), /without a host, a reason or a day/);
 });
 
+test('the data file that a museum gives out under an open licence is no page of its site', () => {
+  const museum = { id: 'source/museum', url: 'https://www.example.com/data', kind: 'museum-collection' };
+  assert.deepEqual(closedProblems([{ ...museum, lic: 'cc-by' }], sites), []);
+  assert.equal(closedProblems([{ ...museum, lic: 'link-only' }], sites).length, 1);
+  assert.equal(closedProblems([{ ...museum, kind: 'web-page', lic: 'cc-by' }], sites).length, 1);
+});
+
 test('the sources of today are open', async () => {
   assert.deepEqual(await closedCheck.run(), []);
 });

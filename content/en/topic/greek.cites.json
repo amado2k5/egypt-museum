@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.107","hash":"455ad5eb477eba75","status":"verified","hint":["learnt Greek","both an"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n106"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.107","hash":"6d180bf69c2fd1c1","status":"verified","hint":["talk their old language"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n106"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.113","hash":"f4d231894ae6ef2e","status":"verified","terms":["Manetho","Greek"],"hint":["wrote a history of Egypt in Greek"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n112"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.148","hash":"7dff5e6cc6c6c304","status":"verified","terms":["Ptolemies","Alexandria"],"hint":["language of the court"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n147"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.148","hash":"a92101a8dfdb6861","status":"verified","terms":["Cleopatra"],"hint":["last Cleopatra learnt"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n147"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.277","hash":"bbf2e028137ff27d","status":"verified","terms":["25","643","Greek","Arabic"],"hint":["written in Greek and Arabic"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n276"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.349","hash":"d4d7f3c143f2e9e9","status":"verified","terms":["Arabic"],"hint":["policy of Arabization"],"offset":0},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.182","hash":"ec7b3b582f1e7e81","status":"verified","terms":["Coptic","Greek"],"hint":["addition of seven letters"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n181"}
+]}

@@ -403,6 +403,7 @@
     ["Q39367", "dog breed", "A breed of animal, not a subject of history"]
   ],
   "named": [
+    ["Q1739282", "Kerma kingdom", "state", "kingdom", "The source types the kingdom as an archaeological culture; the site Kerma has a record of its own"],
     ["Q3362985", "The so-called “Turin Satirical-Erotic Papyrus”", "object", "papyrus", "A papyrus; its type in the table is a find of any kind"],
     ["Q1889662", "The so-called “Goldmine Papyrus” with a map of the Wadi Hammamat on the recto and several texts (letters, administrative, and literary) on the verso", "object", "papyrus", "A papyrus; its type in the table is a find of any kind"],
     ["Q3362981", "Judicial Papyrus of Turin", "object", "papyrus", "A papyrus; its type in the table is a find of any kind"],
@@ -822,6 +823,12 @@
     ["Q23944839", "Pyramid of Niuserre", "monument/pyramid-of-nyuserre-ini", "The one pyramid of this king at Abusir; the source has it twice"],
     ["Q5839573", "Sphinxes of Hatshepsut", "object/met-544442", "The entity has the inventory number of this sphinx, MET 31.3.166"],
     ["Q138868815", "Funerary Papyrus of Tayuhenutmut", "object/aic-805", "The papyrus 1894.180 of the Art Institute of Chicago; the museum's own record is this one"],
-    ["Q111386609", "Alexandria", "monument/alexandria-port", "The port of Alexandria; the source has it twice, here from a list of ports"]
+    ["Q111386609", "Alexandria", "monument/alexandria-port", "The port of Alexandria; the source has it twice, here from a list of ports"],
+    ["Q99586251", "Al-Usfur", "work/the-sparrow", "The film \"The Sparrow\" of Youssef Chahine (1972), the entity Q3224635; \"The Sparrow\" is among the names of this one"],
+    ["Q12194490", "The Black Tiger", "work/alnamar-alaswad", "The film of Atef Salem of 1984 with the same Arabic title (النمر الأسود), the entity Q124304424"],
+    ["Q104828810", "Battle of Samanouth", "event/battle-of-sahmoud", "The battle of 22 January 1799 in Desaix's march through Upper Egypt, the entity Q141726830, which has \"Battle of Samanouth\" among its names. This entity puts it at Samannud in the Delta"],
+    ["Q7326933", "Heket", "deity/heqet", "The goddess with the head of a frog; \"Heket\" is among the names of Q604633, and this entity says nothing more"],
+    ["Q12244813", "Mansoura Public Library In Egypt", "holder/misr-public-library-mansoura", "The same Arabic name (مكتبة مصر العامة بالمنصورة); 20 m between the points"],
+    ["Q68652762", "Misr Public Library, Dokki/مكتبة مصر العامة الرئيسية - الدقي", "holder/misr-public-library-dokki", "The Misr Public Library of Dokki, the entity Q68652724; 28 m between the points"]
   ]
 }

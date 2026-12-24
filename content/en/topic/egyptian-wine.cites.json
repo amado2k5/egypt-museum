@@ -9,5 +9,5 @@
 {"s":"source/ucl-wine-production","loc":"","hash":"3204812ba41255ca","status":"unverifiable-by-index"},
 {"s":"source/ucl-wine-production","loc":"","hash":"6039baa553917037","status":"unverifiable-by-index"},
 {"s":"source/ucl-wine-production","loc":"","hash":"8dec69ca1edd9200","status":"unverifiable-by-index"},
-{"s":"source/wilkinson-the-manners-and-customs-of-the-ancient-egyptians-1847","loc":"p.228","hash":"c89d218f90525112","status":"verified","missing":["Ordinary"],"hint":["were confined to the rich","content with beer"],"offset":0,"leaf":"https://archive.org/details/mannersandcusto14wilkgoog/page/n227"}
+{"s":"source/wilkinson-the-manners-and-customs-of-the-ancient-egyptians-1847","loc":"p.228","hash":"30b378b238f52c5e","status":"verified","terms":["Alexandria"],"missing":["Roman"],"hint":["were confined to the rich","content with beer"],"offset":0,"leaf":"https://archive.org/details/mannersandcusto14wilkgoog/page/n227"}
 ]}

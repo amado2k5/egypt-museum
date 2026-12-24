@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Long before [Alexander](/person/alexander-the-great/), Greeks came to Egypt as soldiers, merchants and travellers. Under [Psamtik I](/person/psamtik-i/) they served in the army and settled in the western Delta, and Memphis had a Greek quarter. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.761 "employ the Greeks in his army|Greek merchants|Carian quarter in Memphis"} Greek soldiers of a later king left their inscription on a giant statue at [Abu Simbel](/monument/abu-simbel/). {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.769 "Greek inscription on one of the colossi"} King [Amasis](/person/amasis-ii/) allowed Greek merchants to land at one city only, [Naucratis](/place/naucratis/). It soon became the busiest port of the country. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.774 "save at a city appointed for them|most important commercial centre"}
+
+[Herodotus](/person/herodotus/) travelled up the Nile while the Persians ruled. {cite:budge-history-of-egypt-1902 v.7 p.141 "Herodotus visited Egypt"} Budge trusted what he says of the land, and not his stories about its kings. {cite:budge-history-of-egypt-1902 v.7 p.141 "highest value to Egyptologists"} {cite:budge-history-of-egypt-1902 v.7 p.142 "pure romances"} He tells that people from Elis asked an Egyptian king whether they ran the Olympic games fairly. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.769 "Eleans sent a delegation|Olympian games"}
+
+In the wars with Persia, Greeks fought for pay on both sides. King Agesilaus of Sparta came to help Egypt. {cite:budge-history-of-egypt-1902 v.7 p.142 "Agesilaus, the king of Sparta|Greek mercenaries who were in their service"} After Alexander, Greek-speaking kings ruled for three centuries; the [chapter on the Ptolemies](/period/ptolemaic/) tells of them. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.30 "From the coming of Alexander"}

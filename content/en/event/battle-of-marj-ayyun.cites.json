@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/kamil-tarikh","loc":"v.4 p.95","hash":"9665195866faf723","status":"verified","hint":["ونجا ملكهم فريداً"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n94"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.95","hash":"a8522fa2f2116180","status":"verified","missing":["150,000","Muslim"],"hint":["بمائة ألف وخمسين ألف دينار","ألف أسير"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n94"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.95","hash":"ad4c18af8ced1ce5","status":"verified","hint":["جالي الميرة"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n94"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.229","hash":"727ab62ac8240395","status":"verified","terms":["Saladin","Jacob","Ford"],"hint":["castle at Jacob's Ford"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n228"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.229","hash":"861e84878078d4a9","status":"verified","terms":["Seventy"],"missing":["Templars","Hospitallers"],"hint":["masters of the Temple and Hospital"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n228"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.229","hash":"dc80ba563709bdc8","status":"verified","terms":["Baldwin","Jerusalem","375","Ramla"],"hint":["had to ride for his life"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n228"}
+]}

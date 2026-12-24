@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"9043f0c9d4f44b62","status":"verified","missing":["Siwa","1991"],"hint":["Berber"],"offset":-1,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1233","hash":"4ee5d02410c4d327","status":"verified","terms":["Berbers","Atlantic"],"hint":["Egyptian frontier"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.319","hash":"70e780e58b4bb9ca","status":"verified","terms":["Hawwara","Arabic"],"hint":["completely arabized"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.319","hash":"895e27647f791a80","status":"verified","terms":["Barquq","Girga","1380"],"missing":["Sultan"],"hint":["settled in Upper Egypt","sugar"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.319","hash":"c3faea281d67750e","status":"verified","terms":["1412","Aswan"],"hint":["devastated"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.320","hash":"1b9818476c7ebdb3","status":"verified","terms":["Burckhardt","Copts"],"hint":["hospitable and loyal","servile status"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.320","hash":"455f7a24f838d929","status":"verified","terms":["Humam","1769"],"hint":["overshadowed","7 December 1769"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-3 p.228","hash":"39ce5f1ed2b25962","status":"verified","terms":["972","974","Cairo"],"hint":["numerous riots"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-3 p.228","hash":"9925f6b7d609455a","status":"verified","terms":["Fatimids","Kutama","Berbers"],"missing":["969"],"hint":["owed their victory"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-3 p.228","hash":"cb94bd6b669304c3","status":"verified","terms":["Jawhar"],"missing":["General"],"hint":["positions of authority"],"offset":0}
+]}

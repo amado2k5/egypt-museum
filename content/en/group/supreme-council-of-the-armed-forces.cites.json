@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/crs-r43183-egypt-in-crisis-2013","loc":"p.12","hash":"01701c13061b393e","status":"verified","terms":["2012","Mohamed","Morsi"],"hint":["June 2012"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20130912_R43183_50a6b56be773e98752087d486bbd52de1d565a40.pdf"},
+{"s":"source/crs-rl33003-egypt-2011-11-18","loc":"p.14","hash":"7e4ae758c56487fb","status":"verified","hint":["25 Egyptians were killed","frightened"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20111118_RL33003_207bcd24ee21d7d2effa37d5d0f06d399244aef5.pdf"},
+{"s":"source/crs-rl33003-egypt-2011-11-18","loc":"p.2","hash":"3137453173dea463","status":"verified","hint":["February 11, 2011","leading positions under Mubarak"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20111118_RL33003_207bcd24ee21d7d2effa37d5d0f06d399244aef5.pdf"},
+{"s":"source/crs-rl33003-egypt-2011-11-18","loc":"p.2","hash":"f44f36fec370174f","status":"verified","terms":["2011"],"hint":["March 2011 referendum"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20111118_RL33003_207bcd24ee21d7d2effa37d5d0f06d399244aef5.pdf"},
+{"s":"source/egypt-constitution-2014","loc":"p.59","hash":"84c5995007c8ea15","status":"verified","terms":["2014"],"hint":["وزير الدفاع بعد موافقة المجلس الأعلى"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.70","hash":"be6fe891971f3c83","status":"verified","terms":["2013"],"hint":["directed by the SCAF"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.74","hash":"153570bec59b69f2","status":"verified","terms":["12,000"],"hint":["12,000 civilians","virginity tests"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.74","hash":"fa2db97950df685e","status":"verified","terms":["Protests","2012"],"hint":["Anti-SCAF protests"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"}
+]}

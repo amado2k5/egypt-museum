@@ -112,6 +112,10 @@ These sentences join two sources that no author of ours joined.
 
 - **Two more by a rule of a server**: four sites were closed to us and were not known as such in time (`schema/closed-sites.json` has all). The API of Wikidata
   was used for 790 single entities before we read that its `robots.txt` closes that path; the tool reads another address now (D341).
+- **Two that refuse since the evening of 24 December 2026**: University College London ("Digital Egypt for Universities") and Smithsonian
+  Magazine answer 403. 26 texts have sentences from their pages, read earlier that day (`grep -rlE 'cite:(ucl|smithsonian)-' content/en`). A person
+  can open the pages in a browser and compare them (D344). The Penn Museum's site names Claude's agents in its `robots.txt`: its data file stays, its pages are
+  not read (D343).
 
 ## 6. Not checked by a person
 
@@ -163,6 +167,7 @@ islam.museum still has the fault. Its keeper may want to repair these there:
 - Three records carry the Wikidata id of another person: al-Qa'id Fadl ibn Salih, al-Qayati, Muhammad al-Subay' al-Dhahabi.
 - Eight pairs of records are one person or one thing (`imSame`), Piri Reis, Ibn Iyas and Wadi al-Allaki among them.
 - 46 texts give a year of the Hijra without a sign, beside years of the common era ("in 378" for 988–989).
-- `person/abd-al-rahman-mansour`, a preacher, has the year of birth (1986) of an activist of the same name. One of the two may be a mix.
+- `person/muhammad-salah`, a scholar, has the year of birth of the footballer (1992), and `person/abd-al-rahman-mansour`, a preacher, that of an activist of the same name
+  (1986). The texts there give neither. Our copies have no year of birth now.
 - Five faults of fact in texts (al-Mu'ayyad Shaykh and Faraj, the word "Ubaydid", the mosque of Muhammad Ali, Maryam, Kom Sharik): `texts` has each.
 - Its document on content safety says that no list of the United States has the Egyptian Muslim Brotherhood. That is out of date (section 1, point 6).

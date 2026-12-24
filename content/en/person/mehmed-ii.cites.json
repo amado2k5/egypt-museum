@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.495","hash":"866827b2f6cdebdc","status":"verified","terms":["Asia","Minor"],"hint":["fighting among their vassals"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.938","hash":"f3e841315719b8d4","status":"verified","terms":["Mehmed"],"hint":["my brother the"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.6 p.1006","hash":"41c94281ec737b4f","status":"verified","terms":["Mamluks","Rhodes"],"hint":["was against the Mamlüks rather than"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.201","hash":"ea8479cc283184b4","status":"verified","terms":["Selim"],"missing":["36"],"hint":["extensive territories of Syria and Egypt had been annexed"],"offset":0},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.374","hash":"1f821288bed523d8","status":"verified","terms":["1453","Inal"],"missing":["Sultan"],"hint":["Cairo for several days"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n373"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.212","hash":"c55743e7c0b4c307","status":"verified","terms":["Inal"],"hint":["conveyed to Mohammed"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n211"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.212","hash":"cde9316f46b02963","status":"verified","hint":["so soon to be their fatal foes"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n211"},
+{"s":"source/wikidata","loc":"Q494660","hash":"ea8479cc283184b4","status":"unverifiable-by-index"}
+]}

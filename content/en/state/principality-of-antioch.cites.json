@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.541","hash":"6af59fb8c31797f6","status":"verified","terms":["Ramadan"],"missing":["19"],"hint":["Baybars","1268"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.541","hash":"73b4df7637571ed3","status":"verified","terms":["Aleppo"],"hint":["minor dependency"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.541","hash":"828f992d5d8c87d2","status":"verified","terms":["Antioch","Syria"],"missing":["170"],"hint":["1098","Bohemond"],"offset":0},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.255","hash":"cc475ab7dac14769","status":"verified","terms":["Antioch"],"missing":["Nobody"],"hint":["princes of Antioch"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n254"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.315","hash":"da56797bcac2df63","status":"verified","missing":["Mamluks"],"hint":["last remnant of the crusading dominions"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n314"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.315","hash":"e7292174e41a3896","status":"verified","hint":["massacred or enslaved"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n314"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.52 p.36","hash":"0762e4085b1ee5e0","status":"verified","missing":["Christians","40,000"],"hint":["الأربعين","ألفاً","النصارى"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.52 p.36","hash":"6af59fb8c31797f6","status":"verified","missing":["19","Ramadan"],"hint":["أنطاكية","رمضان","الأمان"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.52 p.36","hash":"b41e934d6fc1cedb","status":"verified","hint":["غنائمها","مراتبهم"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

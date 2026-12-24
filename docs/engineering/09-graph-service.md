@@ -72,19 +72,22 @@ in, it was 21,811 nodes and 38,437 relationships.)
 
 | | Count | Share of the Free limit |
 |---|---:|---:|
-| Records read | 143,846 | |
-| Nodes | 116,283 | 58.1% of 200,000 |
-| Relationships | 306,675 | 76.7% of 400,000 |
+| Records read | 157,869 | |
+| Nodes | 123,084 | 61.5% of 200,000 |
+| Relationships | 341,174 | 85.3% of 400,000 |
 
-Nodes by class: object 77,574; place 17,012; person 14,526; work 2,353; monument 2,274; group 760; event 706; topic 502;
-holder 269; state 140; deity 126; period 30; reach 11.
+Nodes by class: object 84,709; place 17,014; person 14,132; work 2,404; monument 2,359; group 785; event 615; topic
+466; holder 273; deity 167; state 119; period 30; reach 11.
 
-The relationship types with the most relationships: `HELD_BY` 77,468; `IN_PERIOD` 66,939; `FOUND_AT` 55,675;
-`UNDER_STATE` 24,509; `LOCATED_IN` 20,289; `ON_REACH` 17,122; `IN_REIGN_OF` 7,194; `BORN_IN` 6,880; `FEATURES` 5,230.
+The relationship types with the most relationships: `HELD_BY` 84,570; `IN_PERIOD` 74,417; `FOUND_AT` 56,109;
+`UNDER_STATE` 24,621; `LOCATED_IN` 20,498; `ON_REACH` 17,109; `MADE_OF` 11,665; `IN_REIGN_OF` 7,290; `BORN_IN` 6,789.
 The command prints all of them.
 
-Left out on that day: 27,563 records of the classes that are not loaded (`media` 24,731, `source` 1,760, `sign` 1,072).
-Nothing was over a limit. The relationships are the ones to watch: 73,325 more reach the limit of 380,000.
+Left out on that day: 34,785 records of the classes that are not loaded (`media` 31,433, `source` 2,280, `sign` 1,072).
+Nothing was over a limit. The relationships are the ones to watch: 38,826 more reach the limit of 380,000.
+
+**The Worker and the graph go out together.** Three types of relationship are newer than the first Worker: `EXAMPLE_OF`, `MADE_OF` and
+`NOTABLE_WORK`. An older Worker has no words for them, so a deploy follows a sync that brings a new type.
 
 ## 3. What is left out, and why
 
