@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Umm Kulthum, a village girl from the Delta, became the most famous singer of Egypt in her time. {cite:encyclopaedia-of-islam-2 v.10 p.910 "most famous Egyptian singer|village"} Her father, a village imam, sang at weddings. He taught her religious songs and took her along, dressed as a boy. {cite:encyclopaedia-of-islam-2 v.10 p.910 "dressed as a boy|weddings|imam"} Around 1923 the family moved to [Cairo](/place/cairo/), and by 1928 she stood at the top of her trade. {cite:encyclopaedia-of-islam-2 v.10 p.910 "1923|1928"}
+
+She made some 300 recordings and six films, among them [Weddad](/work/weddad/). {cite:encyclopaedia-of-islam-2 v.10 p.910 "300 recordings|six films"} {cite:wikidata Q3567032} Her monthly concerts went out live on the radio, and people all over the Arab world met to listen. {cite:encyclopaedia-of-islam-2 v.10 p.910 "monthly concerts|Arabic-speaking world"} She sang the poems of [Ahmed Shawqi](/person/ahmed-shawqi/) in classical Arabic, and songs in the language of the street. {cite:encyclopaedia-of-islam-2 v.10 p.911 "Ahmad Shawki|clever"} From 1964 [Mohammed Abdel Wahab](/person/mohammed-abdel-wahab/) wrote long love songs for her. {cite:encyclopaedia-of-islam-2 v.10 p.911 "1964|love songs"} After the lost war of 1967 she toured the Arab countries and gave the money from the concerts to the Egyptian state. {cite:encyclopaedia-of-islam-2 v.10 p.910 "1967|proceeds"} She died in 1975. Her birth year is uncertain: 1898, or perhaps 1904. {cite:islam-museum person/umm-kulthum} {cite:encyclopaedia-of-islam-2 v.10 p.910 "1904|1975"}

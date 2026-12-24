@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.436","hash":"6945f915206515e8","status":"verified","terms":["1805"],"missing":["Citadel"],"hint":["بالاسلحة والعصى","المشاعل","القلعة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.143","hash":"9e500a1a94207a55","status":"verified","missing":["Asyut"],"hint":["بلده اسيوط"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.143","hash":"cf301165ef66539d","status":"verified","missing":["Damietta"],"hint":["طلوعي اليه","النفي","دمياط"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.143","hash":"d5dc7d2ed4e47fd5","status":"verified","missing":["Umar"],"hint":["فامتنع","كذب لا اصل له"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.144","hash":"495802d20a0afabf","status":"verified","terms":["1809"],"missing":["Bulaq"],"hint":["يتباكون","وملجا","بولاق"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.194","hash":"3834e75892e8e1ec","status":"verified","missing":["Damietta"],"hint":["خان انشاه","دمياط"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.889","hash":"26bffaa504b187dd","status":"verified","terms":["1793"],"missing":["Prophet"],"hint":["November 1793","common people"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.889","hash":"51a2441403052089","status":"verified","terms":["Umar","Makram","Cairo","1805"],"hint":["1805","governor"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.889","hash":"6c77c2702b8a1df4","status":"verified","terms":["Muhammad","Ali"],"hint":["Muhammad","1805"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.889","hash":"d7c861d36fa8c5dc","status":"verified","terms":["1819","1822"],"hint":["1819","1822"],"offset":0}
+]}

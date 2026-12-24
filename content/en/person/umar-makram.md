@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Umar Makram led the people of Cairo in 1805, when they threw out one governor and chose another. {cite:encyclopaedia-of-islam-2 v.10 p.889 "1805|governor"} [Asyut](/place/asyut/) was his home town. {cite:ajaib-athar-jabarti v.4 p.143 "بلده اسيوط"} In 1793 he became the head of the families that descend from the Prophet, an office of great weight. {cite:encyclopaedia-of-islam-2 v.10 p.889 "November 1793|common people"} In May 1805 crowds with weapons, sticks and clubs kept watch at night in the streets by torchlight, and besieged the governor in the [Citadel](/monument/citadel-of-cairo/). {cite:ajaib-athar-jabarti v.3 p.436 "بالاسلحة والعصى|المشاعل|القلعة"} The new governor was [Muhammad Ali](/person/muhammad-ali/). {cite:encyclopaedia-of-islam-2 v.10 p.889 "Muhammad|1805"}
+
+Four years later the two men broke. The pasha sent him accounts of his spending to sign, and Umar answered that they were lies. {cite:ajaib-athar-jabarti v.4 p.143 "فامتنع|كذب لا اصل له"} He refused to go up to the pasha, who took his office from him and banished him to [Damietta](/place/damietta/). {cite:ajaib-athar-jabarti v.4 p.143 "طلوعي اليه|النفي|دمياط"} In August 1809 many people walked with him towards Bulaq, weeping, because he had been their refuge. {cite:ajaib-athar-jabarti v.4 p.144 "يتباكون|وملجا|بولاق"} In Damietta he passed the time by building an inn, with guards always beside him. {cite:ajaib-athar-jabarti v.4 p.194 "خان انشاه|دمياط"} He was allowed home in 1819, but was sent away again in 1822 and died that year. {cite:encyclopaedia-of-islam-2 v.10 p.889 "1819|1822"}
