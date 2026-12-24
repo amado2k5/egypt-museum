@@ -158,6 +158,8 @@ export function oneRowPerSource(rec: Record<string, unknown>): void {
 /** One record as one line: fixed key order, no empty values, NFC. The same record always gives the same bytes. */
 export function recordLine(rec: Rec): string {
   const c = clean(rec) as Record<string, unknown>;
+  // The page writes a full stop and "See it at the source" after the note.
+  if (Array.isArray(c.src)) for (const s of c.src as { note?: string; url?: string }[]) if (s.url && s.note) s.note = s.note.replace(/(?<!\.)\.$/, '');
   oneRowPerSource(c);
   guardNames(c);
   guardLiving(c);

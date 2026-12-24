@@ -56,3 +56,9 @@ test('two equal rows of a source become one, and every number still points to it
   assert.equal(rec.start.s, 2);
   assert.deepEqual(rec.rel.map((e) => (e[2] as { s: number }).s), [1, 2]);
 });
+
+test('the note of a source with an address has no full stop at its end: the page writes one', () => {
+  const src = [{ id: 'source/wikidata', url: 'https://www.wikidata.org/wiki/Q1', note: 'The first. The second.' }, { id: 'source/wikidata', note: 'No address.' }];
+  const rec = JSON.parse(recordLine({ id: 'place/x', kind: 'village', label: 'X', src, prov: { by: 'test', v: 1 } } as never));
+  assert.deepEqual(rec.src.map((s: { note: string }) => s.note), ['The first. The second', 'No address.']);
+});

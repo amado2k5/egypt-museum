@@ -1,7 +1,7 @@
 // The house style of labels and descriptions (tools/ingest/lib/house-style.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { capital, eras, opening, houseStyle, linkWords, plainFact, rawMarks, saidValue } from '../tools/ingest/lib/house-style.ts';
+import { capital, eras, opening, houseStyle, linkWords, onePoint, plainFact, rawMarks, saidValue } from '../tools/ingest/lib/house-style.ts';
 
 test('the eras are BCE and CE, after the year', () => {
   for (const [from, to] of [
@@ -80,4 +80,12 @@ test('a word for "nothing" is no value, and a time in a fact has the eras of the
   houseStyle(rec);
   assert.equal(rec.label, 'Nubie, a view');
   assert.deepEqual(rec.facts, [{ k: 'period', v: 'Ptolemaic, 332–30 BCE' }]);
+});
+
+test('two full stops in a row are one, three stay, and a title keeps its own', () => {
+  assert.equal(onePoint('Three mosques on the street.. Painting.'), 'Three mosques on the street. Painting.');
+  assert.equal(onePoint('He waits... and goes'), 'He waits... and goes');
+  const film = { id: 'work/x', label: 'Too Little Love.. Too Much Violence', desc: 'A film..' };
+  houseStyle(film);
+  assert.deepEqual(film, { id: 'work/x', label: 'Too Little Love.. Too Much Violence', desc: 'A film.' });
 });

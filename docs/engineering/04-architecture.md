@@ -311,7 +311,8 @@ into one shape; the common part makes the record. The rules:
 **What the Wikidata tool takes from a statement.** A height, a length and an area have the unit that the statement
 has; without a unit, or with a unit that cannot be one of the thing measured, the size is left out and counted. The
 keeper of an object is the entity of "collection" or, without one, of "location", when its name or its type says that
-it is a museum, a library, an archive or a collection; a person or a diocese is not made a holder.
+it is a museum, a library, an archive or a collection; a person or a diocese is not made a holder. A newspaper or a
+magazine has no keeper: the source names every library that has copies (43 for *Al-Hilal*), and the tool leaves them out.
 
 Rules that every tool keeps: only records with an English name get a page; a place with only an Arabic name gets an
 English name romanised from the spellings that GeoNames uses for the same Arabic words elsewhere, and is flagged as

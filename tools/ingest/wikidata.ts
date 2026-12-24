@@ -578,6 +578,8 @@ function build(k: Kept, id: string): Rec {
   for (const [p, items] of Object.entries(e.c)) {
     // The creator of a monument is its sculptor or its maker. Of an object the holder's own record says who made it.
     if (p === 'P170' && k.cls !== 'monument') continue;
+    // The source names every library that keeps copies of a newspaper: 43 for "Al-Hilal", most of them in Germany.
+    if (p === 'P195' && k.kind === 'periodical') { bump('collection: a library that keeps copies of a newspaper or a magazine, left out'); continue; }
     const pred = EDGE[p];
     const factKey = FACT[p];
     if (!pred && !factKey) continue;
