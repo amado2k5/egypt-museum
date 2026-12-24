@@ -72,7 +72,6 @@ const out = createWriteStream(join(WORK, 'wd', 'compact.jsonl'));
 const dir = join(RAW, 'wikidata', 'entities');
 const more = join(WORK, 'wd', 'more.jsonl.gz');
 const wanted = moreEntities();
-const asked = new Set(wanted.map((row) => row[0]!));
 if (wanted.length && !existsSync(more)) throw new Error(`${more} is missing. Run \`node tools/ingest/wikidata-more.ts\` first: it reads ${wanted.length} entities from the Wikidata API.`);
 const parts = [...readdirSync(dir).filter((f) => /^part-\d+\.jsonl\.gz$/.test(f)).sort().map((f) => join(dir, f)), ...(existsSync(more) ? [more] : [])];
 const types = new Map<string, number>();
@@ -84,9 +83,8 @@ let blocked = 0;
 for (const part of parts) {
   for (const e of readJsonl<any>(part)) {
     if (!e.id || have.has(e.id)) continue;
-    // 1,104 entities of the harvest have their name only under "mul" (one name for many languages). They get no label here
-    // until somebody has read the list: docs/engineering/18-open-points.md. An entity that the museum asked for gets it.
-    const { en, ar } = asked.has(e.id) ? labelsOf(e.labels, e.sitelinks?.enwiki?.title) : { en: e.labels?.en?.value as string | undefined, ar: e.labels?.ar?.value as string | undefined };
+    // 1,104 entities of the harvest have their name only under "mul" (one name for many languages): labelsOf reads it too.
+    const { en, ar } = labelsOf(e.labels, e.sitelinks?.enwiki?.title);
     const den = e.descriptions?.en?.value as string | undefined;
     const dar = e.descriptions?.ar?.value as string | undefined;
     const aen = (e.aliases?.en ?? []).map((a: any) => a.value as string);

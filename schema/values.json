@@ -2,6 +2,7 @@
   "about": "The words that the museum prints as an occupation, an office or a title of a person (tools/ingest/lib/values.ts; decision D260). Wikidata links these statements to any item, so a nail disease stood as the office of Menkaure and an insect as the office of a general. Claude Opus 5.6 read every value on 24 December 2026. `known`: the values that are written. `out`: values that are no occupation, office or title, or that are a charge, a crime or a judgement, with the reason. `as`: a value in another language or spelling, and the word that is written for it. A value that stands in none of the three lists stops the ingest, so a new harvest cannot bring one in unread. For a person who may be living, schema/living.json is stricter.",
   "occupation": {
     "known": [
+      "executive director", "hotel owner", "sports official",
       "academic", "academic administrator", "acarologist", "accordionist", "accountant", "accounting manager", "acoustical engineer",
       "acting president", "activist", "actor", "actress", "administrator", "admiral", "adventurer", "adviser", "advocate", "Africanist",
       "agricultural engineer", "agronomist", "air force member", "aircraft pilot", "alchemist", "Aliyah Bet activist", "Almeh", "alpine skier",
@@ -273,6 +274,7 @@
   },
   "office": {
     "known": [
+      "Chief Executive Officer of the Wikimedia Foundation", "chief operating officer", "Vice President of Sudan", "President of the High Executive Council of the Southern Sudan Autonomous Region", "President of the African Paralympic Committee", "Mayor of Châteauneuf-le-Rouge", "provincial superior", "Agha of the Janissaries",
       "Abbasid caliph", "Abbasid governor of Tarsus", "abbess", "abbot", "Abbot of Cluny", "Admiral president of the Royal Naval College",
       "advocate general", "agriculture minister", "alcalde", "alderman", "aluf", "ambassador", "ambassador of Cameroon to Egypt",
       "ambassador of Canada to Egypt", "ambassador of Chile to Egypt", "ambassador of Chile to South Africa",
@@ -488,6 +490,7 @@
       "vizier", "wali", "Wali of al-Andalus", "Wali of Damascus", "Wali of Ifriqiya", "wali of Khorasan", "Yemeni ambassador to the United States"
     ],
     "out": {
+      "physician": "no office", "doctor": "no office", "teaching assistant": "no office",
       "American University in Dubai": "an institution, no office",
       "Asharq News": "an institution, no office",
       "attorney at law": "no office",

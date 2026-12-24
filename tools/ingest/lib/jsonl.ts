@@ -170,6 +170,7 @@ export function recordLine(rec: Rec): string {
     if (others.length) c.names = others; else delete c.names;
   }
   guardEarlyYears(c);
+  if (typeof c.desc === 'string') c.desc = c.desc.replace(/[\s,;:]+$/, '');
   if (typeof c.desc === 'string' && unfitDescription(String(c.id), c.desc)) delete c.desc;
   const out: Record<string, unknown> = {};
   for (const k of ORDER) if (k in c) out[k] = c[k];

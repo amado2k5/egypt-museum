@@ -100,6 +100,9 @@
     ["Q141572375", "Wakala of Qa’itbay", "P88", "Q34509139", "The source says \"commissioned by: Sultan Qaytbay Roda Mosque\": a building, not a person."]
   ],
   "labels": [
+    ["Q136542601", "Aswānī, Muḥammad ibn Jābir", "Muhammad Jabir al-Aswani", "The source prints the family name first. The Arabic label is محمد جابر الأسواني"],
+    ["Q22686456", "taj al-dyn al-ymany", "Taj al-Din al-Yamani", "The source writes the name without capitals and vowels. The Arabic label is تاج الدين اليماني"],
+    ["Q2445756", "Mortuary Temple of Thutmosis III", "Temple of Thutmose III at Deir el-Bahari", "The source has two temples of the king with one name, 1.1 km apart. It puts this one at Deir el-Bahari, the other at the edge of the fields"],
     ["Q171602", "Bilady, Bilady, Bilady", "Bilady, Bilady, Bilady", "The Arabic label of the source says what it is (النشيد الوطني المصري); the title stands among the other names", "بلادي بلادي بلادي"],
     ["Q302350", "The Eloquent Peasant", "The Eloquent Peasant (tale)", "The film of 1970 has the same name"],
     ["Q76748337", "The Eloquent Peasant", "The Eloquent Peasant (film, 1970)", "The tale has the same name"],

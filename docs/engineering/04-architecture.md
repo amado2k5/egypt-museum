@@ -227,7 +227,7 @@ Wikidata id) is never minted twice. An id that the run before gave and that no r
 | 1 | `base` | `schema/periods.json`, `reaches.json`, `sources.json`, `holders.json`, `book-records.json` | the thirty chapters, the eleven reaches, the sources and the holders; the few records whose source is a book (D169) |
 | 2 | `places` | administrative divisions, district polygons, the gazetteer, the place entities of Wikidata, Pleiades | every record of the class `place`: governorates, districts, cities, towns, villages, ancient places, natural features |
 | 3 | `islam-museum` | `$EGYPT_WORK/im/records.jsonl`, exported by `im_export.py` from islam.museum's `origin/main`; `$EGYPT_WORK/wd/compact.jsonl` for the statements of rule | read-only records with `own: "im"` and a link back, and the sources they cite |
-| 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities and the entities of `wikidata-more.ts`, and `wd/measures.json`, made by `wikidata-measures.ts` | people, monuments, events, works, states, deities, groups, topics, holders, objects |
+| 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities and the entities of `wikidata-more.ts` (the English name is the label "en", else the label "mul", one spelling for many languages), and `wd/measures.json`, made by `wikidata-measures.ts` | people, monuments, events, works, states, deities, groups, topics, holders, objects |
 | 5 | `objects-*` | the Met, Cleveland, the Walters, AIC, the Smithsonian, Wellcome, Penn, the Fitzwilliam | objects and their media records |
 | 6 | `commons` | the Commons sets | plates, photographs and media, linked to monuments and events through Commons categories |
 | 7 | `signs` | Unikemet; the names of the groups from the names list of Unicode | hieroglyphic signs |
@@ -329,7 +329,8 @@ the order in which the tool looks:
 2. A statement of a listed property whose value is of Egypt: the country itself, a place or a monument that has a
    record, an office of rule, or a value whose own label or description has such a word. Labels of `wide` (the
    Mediterranean Sea, North Africa) say nothing. A country counts only in a list of five or fewer. A citizenship of the
-   United Arab Republic says nothing about a Syrian.
+   United Arab Republic says nothing about a Syrian, and one of the Kingdom or the Republic of Egypt nothing about a person of the
+   Sudan: the source calls the people of Omdurman before 1956 citizens of Egypt.
 3. For a person: an office whose holders were sovereigns of Egypt in some years (the Abbasid caliphs), held in those years.
 4. A close relative (parent, child, sibling, husband or wife, teacher; the whole of a part) with a reason of its own. This
    goes one step and no further. A person gives the reason on only when one of the statements of `root` (birth, death, home,

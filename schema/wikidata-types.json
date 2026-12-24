@@ -512,6 +512,7 @@
     ["Q362", "World War II", "event", "war", "A war, which the source also types as a time of history"]
   ],
   "out": [
+    ["Q135313685", "al-Ǧilfu l-kabīr", "The plateau has a record, place/gilf-kebir. This entity is a point on it, called an archaeological site, with no other statement"],
     ["Q1480575", "Ajlun Castle", "A castle in Jordan; the source ties it to Egypt only by the Ayyubid dynasty, which ruled both lands"],
     ["Q997715", "Monastery of St Saviour", "A monastery in Jerusalem; no statement of the entity names Egypt"],
     ["Q5352442", "El homaydat", "The source calls it a university and says nothing more: no description, no article, no statement but the type; the villages of the name el-Homaydat have their own records"],
@@ -580,6 +581,10 @@
     ["Q7461602", "Shaher Elsohemy", "A person who may be living, and the source tells only a charge or a private matter"]
   ],
   "same": [
+    ["Q142769423", "Abbās Mustafā Ammār", "person/abbas-mustafa-ammar", "The same name and the same year of death (1974); the source has the man twice, with two years of birth, 1904 and 1907"],
+    ["Q136637722", "Abdul-Hakim Amer", "person/abdel-hakim-amer", "The same name, the same years (1919-1967) and the same office (minister of defence)"],
+    ["Q137121841", "Muḥammad Ḥilmī Murād", "person/hilmi-murad", "The same name (Muhammad Hilmi Murad in Arabic), the same year of birth (1919) in Cairo, and a minister in both"],
+    ["Q115183582", "Khufu Ships Museum", "holder/khufus-boats-museum", "The museum of the boats of Khufu at the Grand Egyptian Museum; the source has it twice, as a \"museum in Giza\" and as a part of the Grand Egyptian Museum"],
     ["Q12508", "Giza pyramid complex", "monument/giza-necropolis", "The pyramids and tombs on the Giza plateau; the source has the place twice, and one is \"part of\" the other"],
     ["Q16190895", "Muslim Brotherhood in Egypt", "group/muslim-brotherhood", "Two entities for one movement: the same founder, the same year (1928) and the same website. The Egyptian movement is the subject of the account"],
     ["Q115517727", "New Amada", "monument/amada", "Wikidata has two entities for the site of the temple of Amada: the place, and the place 1 km from it to which the temple was moved. Neither says more than \"archaeological site in Egypt\""],
