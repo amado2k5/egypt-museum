@@ -5,7 +5,7 @@ name: Neo4j keep awake
 #
 # The graph Worker writes the same mark every morning (workers/graph/wrangler.*.toml). This workflow covers the time
 # when no graph Worker is deployed, and a cron of Cloudflare that stops. The sync of every Monday does not cover it: a
-# week is longer than 72 hours. A run that fails is the sign that the instance is paused: GitHub sends a mail.
+# week is longer than 72 hours. A run that fails is the sign that the instance is paused.
 #
 # It changes no record: the mark is one property of one node, the same node every day. GitHub runs a schedule from the
 # main branch only, and it switches a schedule off after 60 days without a commit in the repository.

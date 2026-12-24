@@ -19,6 +19,7 @@ No agent deploys the Worker and no agent starts the sync. The founder starts bot
 | Client | `tools/graph/neo4j.ts` | One POST to Neo4j's HTTP Query API, with a time limit and three retries |
 | Sync | `tools/graph/sync.ts` | Reads the stored hashes, writes only the difference, keeps the guards |
 | Workflow | `.github/workflows/neo4j-sync.yml` | Runs the sync: by hand as a dry run, every Monday for real |
+| Check and heartbeat | `tools/graph/instance.mjs`, `.github/workflows/neo4j-check.yml`, `neo4j-awake.yml` | Asks the instance how it is (by hand, reads only); writes the heartbeat once a day |
 | Worker | `workers/graph/src/` | Answers the six questions. Reads only, except for the heartbeat |
 | Worker configuration | `workers/graph/wrangler.production.toml`, `wrangler.uat.toml` | Two Workers, no route |
 | Tests | `tests/graph-*.test.ts`, `tests/graph-*.test.js` | Run by `npm test`, with a stand-in for the database |
@@ -64,24 +65,26 @@ the last heartbeat. They count against the node limit: two nodes.
 The revision (`rev`) is a hash of every node hash and every relationship. It reads no clock. A sync that changes
 nothing leaves the revision as it was.
 
-### The projection of the records on 23 December 2026
+### The projection of the records on 24 December 2026
 
-Commit `ffa3439`. Command: `node tools/graph/project.ts`.
+Command: `node tools/graph/project.ts`. (On 23 December, commit `ffa3439`, before the places and most objects came
+in, it was 21,811 nodes and 38,437 relationships.)
 
 | | Count | Share of the Free limit |
 |---|---:|---:|
-| Records read | 22,639 | |
-| Nodes | 21,811 | 10.9% of 200,000 |
-| Relationships | 38,437 | 9.6% of 400,000 |
+| Records read | 143,846 | |
+| Nodes | 116,283 | 58.1% of 200,000 |
+| Relationships | 306,675 | 76.7% of 400,000 |
 
-Nodes by class: person 14,152; work 2,293; monument 1,987; object 1,399; group 697; event 534; topic 331;
-holder 210; deity 85; state 82; period 30; reach 11.
+Nodes by class: object 77,574; place 17,012; person 14,526; work 2,353; monument 2,274; group 760; event 706; topic 502;
+holder 269; state 140; deity 126; period 30; reach 11.
 
-The relationship types with the most relationships: `IN_PERIOD` 17,119; `FEATURES` 5,230; `MEMBER_OF` 2,535;
-`EDUCATED_AT` 1,750; `HELD_OFFICE` 1,593; `SIBLING_OF` 1,326; `DIRECTED_BY` 1,177; `CHILD_OF` 1,105;
-`SPOUSE_OF` 900. The command prints all of them.
+The relationship types with the most relationships: `HELD_BY` 77,468; `IN_PERIOD` 66,939; `FOUND_AT` 55,675;
+`UNDER_STATE` 24,509; `LOCATED_IN` 20,289; `ON_REACH` 17,122; `IN_REIGN_OF` 7,194; `BORN_IN` 6,880; `FEATURES` 5,230.
+The command prints all of them.
 
-Left out on that day: 828 `source` records (the class is not loaded). Nothing was over a limit.
+Left out on that day: 27,563 records of the classes that are not loaded (`media` 24,731, `source` 1,760, `sign` 1,072).
+Nothing was over a limit. The relationships are the ones to watch: 73,325 more reach the limit of 380,000.
 
 ## 3. What is left out, and why
 
@@ -187,15 +190,19 @@ counts: in the projection, stored, new, changed, to remove.
 ## 6. How the founder starts the first sync
 
 1. Run the workflow **Neo4j connection check**. It must print "Connected" and the number of nodes in the
-   database. For a first sync that number must be 0. If it is not, the instance holds something else: see
+   database. For a first sync that number must be 0 (1 when the daily heartbeat has run before). If it is not, the instance holds something else: see
    section 9.
 2. Run **Neo4j sync** as a dry run (section 5). Read the summary: "Stored before the run" is 0, and "New" is the
    size of the projection.
 3. Run **Neo4j sync** again on the branch `main` with the box "Dry run" cleared. The job writes. On a local
-   Neo4j of the same version the first load of 21,811 nodes and 38,437 relationships took 79 statements and
-   under two minutes; the time on Aura was not measured.
+   Neo4j of the same version a first load of 21,811 nodes and 38,437 relationships took 79 statements and
+   under two minutes. Today's graph is about seven times as large, and the time on Aura was not measured. The job
+   has a limit of 30 minutes. If it stops there, start it again: it writes only what is still missing.
 4. Run **Neo4j sync** once more as a dry run. The plan must be all zeros.
-5. Deploy the graph Worker and then the site Worker (section 8). Open `/api/graph/health`: the status is `ok`.
+5. Deploy: the deploy workflows bring the graph Worker and then the site Worker (section 8). Open
+   `/api/graph/health`: the status is `ok`. A Worker that is live already needs no new deploy after a sync.
+
+[06-hosting-and-deploy.md](06-hosting-and-deploy.md), section 10, has these steps in the order of the whole first deploy.
 
 After that, the workflow runs every Monday at 05:17 UTC and writes what changed. The scheduled run never does
 a first load (it skips an empty database) and never passes `--allow-large-delete`. A run that writes runs on `main` only; a dry run may run
@@ -390,22 +397,24 @@ writes one log line a day (`{"event":"graph-heartbeat",…}`), with no visitor d
 Nothing. It sets no cookie, it writes no log line for a request, observability is off in its configuration, and
 it stores no address. Every answer carries `x-robots-tag: noindex`.
 
-## 8. The deploy (for the deploy workflow)
+## 8. The deploy
 
-The graph Worker is deployed before the site Worker, because a service binding to a Worker that does not exist
-makes the site Worker's deploy fail.
+`deploy.yml` and `deploy-uat.yml` deploy the graph Worker, after the publisher and before the site Worker, because a
+service binding to a Worker that does not exist makes the site Worker's deploy fail. The order:
 
-For production (for UAT, replace `production` by `uat` in the file name):
+1. **Deploy the graph Worker**: `npx wrangler deploy --config workers/graph/wrangler.<environment>.toml`.
+2. **Set the graph Worker's secrets**: a line of Node writes the four `NEO4J_*` values as one JSON object to the standard
+   input of `npx wrangler secret bulk`. They are never on a command line and never in a file (D21, D282). A value that
+   is not set stops the run, with the name of the secret.
+3. Deploy the site Worker, which binds the graph Worker as `GRAPH`.
+4. The smoke test asks `/api/graph/health` and one fixed question. An empty or paused database is a warning; everything
+   else that is wrong is red (`06-hosting-and-deploy.md`, section 6).
 
-```
-npx wrangler deploy -c workers/graph/wrangler.production.toml
-node -e 'process.stdout.write(JSON.stringify({NEO4J_URI: process.env.NEO4J_URI, NEO4J_USERNAME: process.env.NEO4J_USERNAME, NEO4J_PASSWORD: process.env.NEO4J_PASSWORD, NEO4J_DATABASE: process.env.NEO4J_DATABASE}))' \
-  | npx wrangler secret bulk -c workers/graph/wrangler.production.toml
-```
+Between steps 1 and 2 of a first deploy the Worker answers 503 ("not configured"), and nothing reaches it yet. A later
+`wrangler deploy` keeps the secrets. On 24 December 2026 these steps had not run yet.
 
-The step needs `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and the four `NEO4J_*` secrets in its `env`. The
-four values travel as one JSON object on standard input: never on a command line and never in a file
-(decision D21 in [decisions.md](decisions.md)).
+**The state of the database never stops a deploy.** The Worker is deployed and connected in any case; when the sync has
+run or the instance is resumed, the explorer works without a new deploy.
 
 | | Production | UAT |
 |---|---|---|
@@ -416,45 +425,8 @@ four values travel as one JSON object on standard input: never on a command line
 
 Both Workers read the same database: the museum has one instance and one set of secrets.
 
-After the deploy, the check is `GET https://<the site's host>/api/graph/health`, through the site Worker. The
-graph Worker cannot be asked directly: it has no route, no workers.dev address and no preview address. Before
-the first sync the answer is 200 with the status `not-synced`; after it, `ok`.
-
-The deploy workflows (`deploy.yml`, `deploy-uat.yml`) do not have these steps yet: they belong to the set that
-connects the service. In the form of `deploy.yml`, before the step "Deploy the site Worker":
-
-```yaml
-      # The graph Worker comes before the site Worker: the site Worker binds it by name.
-      - name: Deploy the graph Worker
-        if: ${{ !inputs.plan_only }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler deploy --config workers/graph/wrangler.production.toml
-
-      # The four values go to Wrangler as JSON on standard input: never on a command line, never in a file.
-      - name: Set the graph Worker's secrets (the Neo4j connection)
-        if: ${{ !inputs.plan_only }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          NEO4J_URI: ${{ secrets.NEO4J_URI }}
-          NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
-          NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
-          NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
-        run: |
-          set -euo pipefail
-          for name in NEO4J_URI NEO4J_USERNAME NEO4J_PASSWORD NEO4J_DATABASE; do
-            if [ -z "${!name}" ]; then echo "::error::The secret $name is not set."; exit 1; fi
-          done
-          node -e 'process.stdout.write(JSON.stringify({ NEO4J_URI: process.env.NEO4J_URI, NEO4J_USERNAME: process.env.NEO4J_USERNAME, NEO4J_PASSWORD: process.env.NEO4J_PASSWORD, NEO4J_DATABASE: process.env.NEO4J_DATABASE }))' \
-            | npx wrangler secret bulk --config workers/graph/wrangler.production.toml
-```
-
-Then the `[[services]]` lines in `workers/site/wrangler.production.toml` lose their comment marks. For UAT the
-same two steps use `workers/graph/wrangler.uat.toml`, and the lines are in `workers/site/wrangler.uat.toml`.
-The Worker is deployed first and gets its secrets second, as islam.museum's deploy does; between the two steps
-it answers 503 ("not configured") and nothing reaches it yet. These steps were never run.
+The graph Worker cannot be asked directly: it has no route, no workers.dev address and no preview address. Before the
+first sync `GET https://<the site's host>/api/graph/health` answers 200 with the status `not-synced`; after it, `ok`.
 
 The site Worker passes the request on as it is (`env.GRAPH.fetch(request)`), so the graph Worker sees the
 headers `Origin` and `cf-connecting-ip`. The site Worker answers 405 to every method but GET and HEAD, so a
@@ -462,28 +434,37 @@ preflight (`OPTIONS`) never reaches the graph Worker through it; a plain cross-o
 
 ## 9. What the Free limits mean, and what to do when the instance was paused or deleted
 
-**Size.** 200,000 nodes and 400,000 relationships. The museum uses about a tenth of each today. `health` shows
-the share. The projection stops at 180,000 and 380,000 and says what it left out (section 3), so a growing
+**Size.** 200,000 nodes and 400,000 relationships. On 24 December 2026 the museum fills 58% of the nodes and 77% of
+the relationships (section 2). `health` shows the share. The projection stops at 180,000 and 380,000 and says what it left out (section 3), so a growing
 museum does not break the sync: it loads the more important records and leaves out villages first.
 
 **Pause.** Aura's documentation says that a Free instance is paused after 72 hours without activity, and that
 a paused instance is deleted when it stays paused for more than 30 days. The notes of islam.museum cite a Neo4j
-support article that says that only a write counts as activity. The heartbeat is a write once a day, and the
-weekly sync writes its `Meta` node, so either reading of the rule is met. Until a graph Worker is deployed,
-nothing but a sync keeps the instance active.
+support article that says that only a write counts as activity. The heartbeat is a write, so either reading of the rule
+is met. Three things write it, and each covers a gap of the others (D284):
+
+| Who | When | What it covers |
+|---|---|---|
+| The cron of the graph Worker of production, and that of UAT | 04:23 and 04:53 UTC every day | The normal state |
+| The workflow **Neo4j keep awake** | 16:41 UTC every day, from the day it is on `main` | The time before a first deploy; a Worker that is gone or has lost its secrets. A red run is the sign that the instance is paused. GitHub mails the person who last changed the schedule, when that person's notifications for Actions are on |
+| The workflow **Neo4j sync** | Monday 05:17 UTC | Nothing of this: a week is longer than 72 hours, and the run skips an empty database. It keeps the records fresh, not the instance awake |
+
+GitHub switches off the schedules of a public repository after 60 days without activity in it. Then only the Workers
+are left. A commit, or the button "Enable workflow", brings the schedule back.
 
 **One instance.** This museum has one Free instance. UAT and production read the same graph.
 
 ### The instance is paused
 
 Signs: `/api/graph/health` answers 503 ("The graph database is not available. It may be paused or starting."),
-the Connections explorer says that the service is away, and the sync fails after its retries.
+the Connections explorer says that the service is resting, the sync fails after its retries, and the runs of
+**Neo4j keep awake** are red.
 
 1. Open the Aura console, find the instance `egypt-islam-museum`, and press the resume (play) button on its
    card. Wait until the console shows it as running.
 2. Open `/api/graph/health`. The status is `ok` and the counts are as before: a pause loses nothing.
-3. Find out why the heartbeat stopped: `health` shows the time of the last one. The usual cause is that no
-   graph Worker is deployed.
+3. Find out why the heartbeat stopped: `health` and the workflow **Neo4j connection check** show the time of the last
+   one. Look at the runs of **Neo4j keep awake**, and at the cron events of the graph Worker in Cloudflare's dashboard.
 
 ### The instance was deleted, or a new one replaces it
 
@@ -513,7 +494,9 @@ and start the first sync. The sync never empties a database that it does not own
 | `tests/graph-projection.test.ts` | The shape of a node and a relationship, the hashes, the order of the cut, what is left out, the same output for the same input |
 | `tests/graph-sync.test.ts` | The difference, the batches and pages, every guard, the dry run, the retries, and that no output holds a connection value |
 | `tests/graph-worker.test.js` | Routing, validation, that every statement sent is a named constant and that only the heartbeat writes, each endpoint's answer, the cache, other origins, failures, the heartbeat, the rate limit |
-| `tests/graph-workflow.test.ts` | The workflow's triggers, permissions, pinned actions and secrets, and its decision whether a run writes (the workflow's own shell script, run with a stand-in for `node`) |
+| `tests/graph-workflow.test.ts` | The workflow's triggers, permissions, pinned actions and secrets, who may start it by hand, and its decision whether a run writes (the workflow's own shell scripts, run with stand-ins for `gh` and `node`) |
+| `tests/graph-instance.test.js` | The check reads and never writes; the heartbeat is the Worker's own statement; no line holds a connection value |
+| `tests/workers/site-workerd.test.js` | The graph Worker behind the binding of the site Worker, in the real Workers runtime, with a stand-in database on this machine |
 | `tests/graph-live.test.js` | Skipped unless a Neo4j on this computer is named. It holds the stand-in against a real database |
 
 `tests/graph-fake.ts` is the stand-in: a `fetch` that plays the Query API over a graph kept in Maps. It knows
@@ -565,10 +548,16 @@ on the Aura instance:
   not start a Worker whose entry module exports a number. The entry module now exports the handlers only, and a
   test checks it.
 
+Verified on 24 December 2026, on the Aura instance: the four secrets reach it through the museum's own client, it
+answers the statement of `health`, and it is empty (runs
+[51622886681](https://github.com/amado2k5/egypt-museum/actions/runs/51622886681), a dry run of the sync, and
+[51633615879](https://github.com/amado2k5/egypt-museum/actions/runs/51633615879), the check).
+
 Not verified:
 
-- **The Aura instance was never called**, by the sync or by the Worker. The first dry run from the workflow is
-  the first contact.
+- **No statement that writes ran on the Aura instance**, and no Worker called it.
+- **How a paused Aura instance answers.** The Worker and the smoke test take no answer, an answer that is not a result,
+  and an error of the database for "resting".
 - **Nothing was deployed.** `wrangler deploy --dry-run` accepted both configurations; no deploy was made.
 - **The Workers cache behind a service binding.** Cloudflare's documentation says that the cache works for a
   Worker on a custom domain. It does not say what happens in a Worker that is reached only through a service

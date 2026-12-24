@@ -1572,3 +1572,48 @@ of Ramesses.
 **D272 · The line under a title is left out when the account below opens with the same words.** The short lines of
 islam.museum are often the beginning of their text, cut with "…". 996 pages said the same sentence twice
 (`opensWith()` in `site/lib/prose.ts`). The line stays in the lists, in the search and in the data.
+
+**D280 · A deploy marks every path that it is about to change before its first upload.** The progress manifest was saved
+after every 10,000 writes and when a run failed. A run that GitHub cancels or kills gets no chance to do that. An independent
+review killed a run before its 10,000th write and deployed the earlier commit: the plan said "0 changed", and the pages of the
+killed run stayed live. Now the first write of a run is the progress manifest with every path to write or delete marked "in
+doubt" (no hash). The next run settles each of them. The tests kill a run at every one of its requests and compare every byte
+after a roll back. Set aside: taking the paths out of the manifest. The kill tests fail with it, because a page that the
+killed run added is then in no list, and no later run deletes it. Cost: one operation for each deploy.
+
+**D281 · The land under the atlas is two files of the media release, with a list of their hashes in git, and a name never gets
+other bytes.** `derived/tiles/tiles.json` holds name, size and SHA-256; `publish-tiles.mjs` brings a missing archive to
+`egypt/tiles/` in the workflow "Media". It refuses changed bytes under a live name, because `/tiles/*` is kept for a year and
+the map reads an archive in ranges: a visitor would get parts of two files. Set aside: a family of packs (a tar file around
+one large file adds a step and nothing else); an upload from this Mac (nobody could repeat it from the repository).
+
+**D282 · The graph Worker is deployed by the same two workflows, before the site Worker, and the state of the database never
+stops a deploy.** The site Worker binds the graph Worker by name, so the order is given. The four connection values travel as
+JSON on the standard input of `wrangler secret bulk` (as D21). The site is complete without the graph, so an empty or paused
+database is a warning in the run summary, and the explorer tells its visitor that the service is resting. Missing or refused
+credentials are red: they are a defect of the deploy and not a state of the database. Set aside: a deploy that waits for the
+sync (a paused Free instance would then stop a correction of a text).
+
+**D283 · The smoke test asks for every part that the museum promises.** The first version tested the home page, a sample of
+pages and three media files. A deploy without the land and without the graph would have ended green. Now `--parts
+atlas,media,texts,graph` asks for each part with the request that a visitor's browser makes, and a missing one is red with one
+sentence. The deploy workflows ask for all four, with no condition around it, and a test holds that.
+
+**D284 · The Free instance is kept awake by the Worker and, independent of it, by a daily workflow.** The instance pauses after
+72 hours without activity, and the weekly sync is too rare to prevent it. It also skips an empty database, so before the first
+sync it writes nothing at all. "Neo4j keep awake" writes the Worker's own heartbeat statement once a day at 16:41 UTC. A red run
+is the message that the instance is paused. Set aside: a sync on every day (it reads the whole database to write one mark); a
+heartbeat that only reads (one source says that a read does not count).
+
+**D285 · A workflow that holds a secret installs nothing beside it, gives it to no command line, and asks who started it.** The
+check of Neo4j installed an unpinned package in the job that held the password. It uses the museum's own client now. The check
+of Cloudflare gave the token to `curl` as an argument; it goes through standard input now, and the names of the account's other
+buckets are not printed any more, because the log is public. All seven workflows with a secret have the same first step.
+`tests/deploy/workflows.test.js` reads every file of `.github/workflows/`, so a new workflow meets the same rules.
+
+**D286 · "Deploy UAT" fetches `main` before its checks.** The check `addresses` compares the records with the published
+version. A checkout of a branch does not hold it, so the first plan of a branch failed (run 51633607985). A checkout of `main`
+holds it, so the production workflow needs no fetch.
+
+**D287 · The limit of 30 minutes in "Validate" stays.** In the ten last successful runs of 24 December 2026 the
+longest job took 8 min 37 s.

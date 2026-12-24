@@ -439,7 +439,11 @@ gh release create media-packs --repo amado2k5/egypt-museum --draft --target main
 gh release upload media-packs --repo amado2k5/egypt-museum <pack> …
 ```
 
-**A draft is not public, and the publisher cannot read it.** Before the first media run, publish the draft:
+The release also holds the two tile archives of the atlas (`black-land.pmtiles`, `papyrus.pmtiles`; `07-maps.md`,
+section 5).
+
+**A draft is not public, and the publisher cannot read it.** Before the first media run, publish the draft (step 3 of the
+runbook in `06-hosting-and-deploy.md`, section 10):
 
 ```
 gh release edit media-packs --repo amado2k5/egypt-museum --draft=false

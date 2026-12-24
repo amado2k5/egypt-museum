@@ -5,7 +5,9 @@ Written 24 December 2026, before the first deploy. No deploy has run yet. One pl
 it built the 45,897 pages of commit 8159b9e on GitHub, read the real bucket, found no manifest there (a first
 deploy) and printed a plan of 52,195 Class A operations. It wrote nothing. Everything else here was built and tested
 against stand-ins: a bucket held in memory, an S3 held in memory, the local server, and the real Workers runtime
-(`workerd`) started on this machine. Section 11 lists what only a real deploy can prove. Section 4 is measured on
+(`workerd`) started on this machine. On the evening of 24 December the branch of the set that completed the deploy
+path (D280 to D287) ran four workflows that write nothing: both checks of the secrets, and "Media" and "Deploy UAT" as
+plans. Section 10 gives their numbers. Section 11 lists what only a real deploy can prove. Section 4 is measured on
 the live islam.museum zone.
 
 The plan this document carries out is in `04-architecture.md`, section 7. The lessons it answers are in
@@ -14,24 +16,30 @@ The plan this document carries out is in `04-architecture.md`, section 7. The le
 ## 1. The short version
 
 The founder starts one workflow. The workflow builds the site into `dist/`, sends the files that changed to R2,
-deploys the Worker, and tests the live site.
+deploys the two Workers, and tests the live site. Two other workflows go before the first deploy: "Neo4j sync" fills
+the graph database, and "Media" brings the pictures, sounds, films, 3D models and the land under the atlas. Section 10
+has the whole list in order.
 
 ```
 Deploy production (workflow, started by hand from main)
   check, test, build            dist/ and dist/_meta/manifest.json
-  media check                   every media file of the index is in the bucket, or stop
+  media check, land check       every media file of the index and both tile archives are in the bucket, or stop
   publish                       plan, guards, then: assets, data, pages, feeds, redirect table,
                                 deletes, manifest (last), deploy record
-  Worker secret, Worker deploy  the first deploy creates the Custom Domain
-  smoke test                    the live site answers as the rules say, with this build
+  graph Worker, its secrets     the site Worker binds it by name, so it goes first
+  site Worker's secret, site    the first deploy creates the Custom Domain
+    Worker
+  smoke test                    the live site answers as the rules say, with this build and with every part:
+                                the atlas, the media, the texts, the graph service
   IndexNow                      the changed page addresses (production only)
 ```
 
 A visitor's request goes to one Worker. The Worker turns the path into one key under `egypt/` in the bucket and
 answers with that object and the headers of its kind. There is no Pages project and there are no release folders.
 
-Nothing in this repository deploys by itself. Every workflow here starts by hand only, and its first step lets
-only the repository owner or an admin go on.
+Nothing in this repository deploys by itself. The workflows that deploy start by hand only. The first step of every
+workflow that holds a secret lets only the repository owner or an admin start it by hand. Two workflows also run on a
+schedule, and both speak only to the graph database: "Neo4j sync" every Monday and "Neo4j keep awake" every day.
 
 ## 2. The bucket
 
@@ -43,9 +51,11 @@ egypt/site/…                         the built site. The keys mirror dist/ one
 egypt/media/…                        image derivatives, sound, 3D models. Served at /media/…
 egypt/tiles/…                        map tile archives. Served at /tiles/…
 egypt/_meta/manifest.json            what is live: path -> SHA-256 and size. Written last in a deploy
-egypt/_meta/manifest.progress.json   what an unfinished deploy has written so far. Removed when a deploy completes
+egypt/_meta/manifest.progress.json   what an unfinished deploy has written, and what it was about to write.
+                                     Removed when a deploy completes
 egypt/_meta/redirects.json           the table of former addresses. The Worker reads it
 egypt/_meta/media-manifest.json      the media that the bucket holds: key -> SHA-256 and size
+egypt/_meta/tiles-manifest.json      the tile archives that the bucket holds: name -> SHA-256 and size
 egypt/_meta/deploys/<id>.json        the record of each deploy
 ```
 
@@ -159,7 +169,7 @@ The answer is `503` with `Retry-After: 30` and a line of text. It is never a pag
 2. It sets no cookie and reads none. Of a request it reads the method, the address and three headers
    (`If-None-Match`, `Range`, `If-Range`). It never reads an IP address, a browser name or a referring page.
 3. It keeps nothing about a visitor. What it remembers between requests is about the museum only.
-4. Its only bindings are the bucket (`SITE_BUCKET`) and, when connected, the graph service (`GRAPH`).
+4. Its only bindings are the bucket (`SITE_BUCKET`) and the graph service (`GRAPH`).
 
 ### 3f. Configuration
 
@@ -177,8 +187,8 @@ Both have `workers_dev = false` and `preview_urls = false`: the museum is reache
 `compatibility_date` is `2026-12-01`. `tools/deploy/lib/environments.mjs` names the same Workers, hosts and
 buckets, and `tests/deploy/guard.test.js` fails if the files and the table ever differ.
 
-The `GRAPH` binding is written in both files as a comment. A binding to a Worker that does not exist makes a
-deploy fail, so remove the comment marks only after the graph Worker's first deploy.
+Both files bind the graph Worker of the same environment as `GRAPH`. A binding to a Worker that does not exist makes
+a deploy fail, so the two deploy workflows deploy the graph Worker first (section 8).
 
 ## 4. What the zone does to a page (measured)
 
@@ -276,8 +286,10 @@ Environment variables: `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_A
    checked against the manifest's SHA-256 before they leave. A file above 64 MiB goes up in parts of 32 MiB.
    The content type comes from the file name. No cache metadata is stored with an object: the Worker decides the
    cache headers.
-7. After every 10,000 writes it saves the progress manifest. When a run fails, it saves it once more. The next run
-   reads it and sends only the rest.
+7. **Before the first upload it saves the progress manifest, with every path that it is about to write or delete marked
+   "in doubt" (`{"h":null}`).** After every 10,000 writes it saves it again, and when a run fails, once more. A run
+   that is killed gets no chance to say how far it came; the marks say it for the run. The next run, of any commit,
+   writes or deletes every path in doubt again and believes the rest (D280).
 8. It deletes the files that left the build. A delete is free on R2.
 9. It writes `egypt/_meta/manifest.json`. This is the last write of the site: its presence says the deploy is
    complete. Then it removes the progress manifest and writes the deploy record `egypt/_meta/deploys/<id>.json`
@@ -288,10 +300,10 @@ Environment variables: `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_A
 
 A deploy id is the time and the commit: `20261224T101500Z-04944d0`.
 
-**Cost.** A file of at most 64 MiB is one Class A operation. A run adds one for each 10,000 writes (progress), one
-for the manifest and one for the record. R2's list price is $4.50 for a million Class A operations, and the first
+**Cost.** A file of at most 64 MiB is one Class A operation. A run adds one for the marks, one for each 10,000 writes
+(progress), one for the manifest and one for the record. R2's list price is $4.50 for a million Class A operations, and the first
 million of a month in the account is free (developers.cloudflare.com/r2/pricing, read 23 December 2026). As an
-example of the arithmetic, 150,000 files are about 150,017 operations: about $0.68 at list price. The plan prints
+example of the arithmetic, 150,000 files are about 150,018 operations: about $0.68 at list price. The plan prints
 the real number before anything is written.
 
 ### `publish-media.mjs`
@@ -324,13 +336,37 @@ are. A key whose bytes changed is uploaded again with a warning, because a media
 use it, so that no page goes live before its pictures.
 
 The download uses the public address of a release asset and gives the museum's client name. It needs no token
-while the repository is public.
+while the repository is public. GitHub answers `404` for a file of a **draft** release; the tool then says that the
+release is still a draft or that the file is not attached to it.
+
+### `publish-tiles.mjs`
+
+```
+node tools/deploy/publish-tiles.mjs --environment <production|uat> [--list derived/tiles/tiles.json] [--plan-only]
+     [--require-complete] [--commit <sha>] [--time <ISO time>]
+```
+
+The land under the atlas is two PMTiles archives, `black-land.pmtiles` (30,423,795 bytes) and `papyrus.pmtiles`
+(55,204,289 bytes). They are not in git. They are assets of the same release `media-packs`, and
+`derived/tiles/tiles.json` holds the name, the size and the SHA-256 of each. An archive is served at `/tiles/<name>`
+from the key `egypt/tiles/<name>`.
+
+The tool reads the list and `egypt/_meta/tiles-manifest.json`, downloads an archive only when the bucket lacks it,
+checks its size and SHA-256, uploads it, and saves the manifest after each run. The first run costs 3 Class A
+operations (two files and the manifest); a run with nothing to do costs none. It never deletes.
+
+**It refuses other bytes under a name that the bucket holds.** `/tiles/*` is kept for a year by browsers and by the
+edge, and the map reads an archive in ranges: a visitor would get parts of two different files. A new basemap gets a
+new name (`07-maps.md`, section 5).
+
+`--require-complete` writes nothing and exits 1 when an archive is missing. The deploy workflows use it.
 
 ### `smoke.mjs`
 
 ```
 node tools/deploy/smoke.mjs --origin <origin> [--robots allow|noindex] [--dist dist] [--sample 20]
-     [--changed <file>] [--media-index derived/media] [--marker <text>] [--wait-seconds 0]
+     [--changed <file>] [--media-index derived/media] [--parts atlas,media,texts,graph]
+     [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]
 ```
 
 Plain `GET` and `HEAD` requests (and one `POST`, which must be refused) to the live host. It writes nothing. It
@@ -345,6 +381,21 @@ and one range request; the IndexNow key file when the key is in the environment 
 
 With `--dist`, each page tested is compared with the built file. This is what proves that the new build is the
 one being served. The comparison allows the one script tag of section 4 and nothing else.
+
+`--parts` asks for the parts that make the museum whole. The deploy workflows ask for all four. A part that is missing
+makes the run red, with one sentence that says which part and why (D283).
+
+| Part | What is asked |
+|---|---|
+| `atlas` | the page; its index (`/atlas/index.json`), which must be the built one; from each tile archive a range at the start (`206`, the right `Content-Range`, `application/vnd.pmtiles`, the first bytes of a PMTiles file) and one at the end, and the length that the list gives |
+| `media` | one file of each pack family; a 3D model; a film with a range request; each with its size and its type |
+| `texts` | the page, its index, one lookup of a word with the museum's own search code, and the page of the passage found |
+| `graph` | `/api/graph/health`, and one fixed question: what is linked to Hatshepsut (`person/hatshepsut`) |
+
+**The one part that may rest is the graph database.** When it is empty or paused, the run stays green, prints a warning
+and puts it in the run summary: the explorer page tells its visitor that the service is resting, and every other page
+is complete. A graph Worker with no secrets, with refused credentials, or a site Worker with no binding is a defect of
+the deploy, and red.
 
 `--wait-seconds` keeps asking every 15 seconds until every check passes or the time is over. The deploy workflows
 give it 600 seconds: a new Custom Domain needs time for its certificate, and the edge may hold a page for 5
@@ -374,10 +425,11 @@ line).
 | `max_writes` | A publish that needs more Class A operations than the limit (default 20,000). The message gives the number to allow | `publish.mjs`, `publish-media.mjs` |
 | `min_pages` | A build with fewer pages than the limit (default 1): an empty or broken build | `publish.mjs` |
 | The delete limit | A publish that deletes more than 2% of the live files, unless `allow_deletes` is set | `publish.mjs` |
-| Media never deleted | A normal media run has no delete at all | `publish-media.mjs` |
+| Media never deleted | A normal media run has no delete at all | `publish-media.mjs`, `publish-tiles.mjs` |
+| The bytes of a tile archive | Other bytes under a name that is live | `publish-tiles.mjs` |
 | The manifest's shape | A manifest in the bucket that is not version 1 stops the run | `publish.mjs` |
 | The Worker's paths | A path with `..`, `//`, a percent sign or any character outside the safe set never becomes a key | `workers/site/src/route.js` `safeSegments` |
-| Who and where | Only the owner or an admin; production only from `main` | the first step of each workflow |
+| Who and where | Only the owner or an admin; production only from `main` | the first step of each workflow that holds a secret |
 
 The first deploy needs more than 20,000 operations. The plan prints the number; the founder starts the workflow
 again with that number in `max_writes`. This is on purpose: the first release states its own limit (`01`, A7).
@@ -391,27 +443,55 @@ again with that number in `max_writes`. This is on purpose: the first release st
 | Who | the owner or an admin | the owner or an admin | the owner or an admin |
 | From | `main` only | any branch | production: `main` only |
 | Inputs | `plan_only`, `max_writes`, `allow_deletes` | the same | `environment`, `plan_only`, `max_writes` |
-| Secrets used | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `EGYPT_INDEXNOW_KEY` | the first four | `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` |
+| Secrets used | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `EGYPT_INDEXNOW_KEY`, the four `NEO4J_*` | the same without `EGYPT_INDEXNOW_KEY` | `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` |
 
-The steps of a deploy: (1) the owner or admin check, and for production the `main` check; (2) check out; (3) Node
-from `.nvmrc`; (4) `npm ci`; (5) `npm run check`; (6) `npm test`; (7) `npm run build`; (8) the media check
-(`publish-media.mjs --require-complete`, skipped while `derived/media/packs.json` is not in the repository);
-(9) the publisher; then, not in a plan-only run: (10) the Worker's secret, production only; (11) `wrangler
-deploy`; (12) the smoke test; (13) the deploy record in the run summary; (14) IndexNow, production only.
+| | `neo4j-sync.yml` | `neo4j-awake.yml` | `neo4j-check.yml` | `cloudflare-check.yml` | `validate.yml` |
+|---|---|---|---|---|---|
+| Name in the Actions tab | Neo4j sync | Neo4j keep awake | Neo4j connection check | Cloudflare secrets check | Validate |
+| Starts | by hand; Monday 05:17 UTC | by hand; every day 16:41 UTC | by hand | by hand | every pull request, every push to `main` |
+| Writes | the graph database, unless it is a dry run | one mark in the graph database | nothing | nothing | nothing |
+| Secrets used | the four `NEO4J_*` | the same | the same | the five of Cloudflare | none |
 
-Rules that `tests/deploy/workflows.test.js` holds:
+**The steps of a deploy**: (1) the owner or admin check, and for production the `main` check; (2) check out; (3) Node
+from `.nvmrc`; (4) `npm ci`; for UAT, fetch `main`, because the check of the addresses compares with it; (5)
+`npm run check:data`; (6) `npm test`; (7) `npm run build`; (8) `npm run check:built`; (9) the media check
+(`publish-media.mjs --require-complete`); (10) the land check (`publish-tiles.mjs --require-complete`); (11) the
+publisher; then, not in a plan-only run: (12) deploy the graph Worker; (13) set its four secrets; (14) production
+only: set the site Worker's secret; (15) deploy the site Worker; (16) the smoke test with every part; (17) the deploy
+record in the run summary; (18) IndexNow, production only.
+
+In a plan-only run the checks of steps 9 and 10 may fail without stopping the run: the plan still shows its numbers.
+
+**The steps of "Media"**: the check of who and from where, check out, Node, `npm ci`, `npm test`, the land under the
+atlas (`publish-tiles.mjs`), the media (`publish-media.mjs`). The land is two files and comes first, so a release that
+is still a draft stops the run within minutes.
+
+The deploy does not fill the graph database. "Neo4j sync" does, before the first deploy or after it: a deploy passes
+while the database is empty or paused.
+
+Rules that `tests/deploy/workflows.test.js` holds, for the three that publish:
 
 - `workflow_dispatch` is the only trigger.
-- The first step checks both who started the run and who started this attempt (a re-run by another person).
+- The IndexNow key and the four values of the database reach the Workers as JSON on the standard input of
+  `wrangler secret bulk`: never on a command line, never in a file. UAT sets no IndexNow key and announces nothing.
+- In a plan-only run no step after the publisher runs, and no step before it has the API token.
+- The smoke test asks for every part, with no condition around it.
+- One run for an environment at a time. A second run waits; a running deploy is never cancelled.
+
+And for every workflow of the repository:
+
+- The first step of a workflow that holds a secret checks both who started the run and who started this attempt (a
+  re-run by another person). The script is the same in all of them. A scheduled run has no person and skips it.
 - Every action is pinned to a full commit hash, with its version in a comment (`actions/checkout` v7.0.1,
   `actions/setup-node` v7.2.0).
-- `permissions: contents: read`, and the checkout keeps no credential.
-- A secret is named only in an `env:` entry. No script holds an expression, and no script prints a variable that
-  holds a secret.
-- The IndexNow key reaches the Worker as JSON on the standard input of `wrangler secret bulk`: never on a command
-  line, never in a file. UAT sets no secret and announces nothing.
-- In a plan-only run no step after the publisher runs, and no step before it has the API token.
-- One run for an environment at a time. A second run waits; a running deploy is never cancelled.
+- `permissions: contents: read`, a queue, a time limit for each job, and a checkout that keeps no credential.
+- A secret is named only in the `env:` of one step. No script holds an expression, prints a variable that holds a
+  secret, or gives one to a program as an argument. Only packages of the lock file are installed.
+
+**The time limit of Validate is 30 minutes for each job.** In the ten last
+successful runs before the evening of 24 December 2026 the checks took at most 6 min 30 s and the browser check at most
+8 min 37 s; in the last of them they took 4 min 42 s and 5 min 35 s. The limit is more than three times the longest, so
+it stays (D287).
 
 ## 9. Roll back
 
@@ -422,60 +502,113 @@ Rollback is a deploy of an earlier commit. There are no release folders to switc
 2. On `main`, revert the bad commits (`git revert`), through a pull request as usual.
 3. Start "Deploy production". The plan shows only the files that differ; that is the roll back.
 
+**After a run that was cancelled or killed the same three steps hold.** The run left its marks (section 6, step 7), so
+the deploy of the earlier commit writes every page that the killed run changed or was about to change, and deletes
+the pages that it added. The plan says how many paths are in doubt. When the killed run had added many pages, the
+delete limit can stop the roll back: the plan says how many of the deletes "were never part of a complete deploy".
+When that is all or nearly all of them, start again with `allow_deletes`.
+
+**A roll back over a commit that added records is stopped by the check `addresses`,** because the addresses of those
+records are published. Run `node tools/ingest/former.ts`, or write the reason in `schema/former.json`, in the same pull
+request. A roll back of the design, of a text or of a Worker does not meet this check.
+
 If only the Worker is wrong (a header, a redirect), the same steps apply: the Worker is deployed from the commit.
 Cloudflare's dashboard can also put back the Worker's version of before (Workers, the Worker, Deployments). Use
 that only in an emergency, and then make `main` say the same.
 
 A deploy is not atomic. While it runs, a visitor can get a new page with the stylesheet of the same deploy (assets
 go first) or an old page with a new stylesheet for a short time. A run that fails in the middle leaves the site in
-that state, and the manifest still names the deploy before. Start the workflow again: it resumes.
+that state, and the manifest still names the deploy before. Start the workflow again: it resumes. Or roll back.
 
 ## 10. The founder's runbook
 
-### Before the first deploy (once)
+Every workflow is started the same way: GitHub, **Actions**, the name of the workflow on the left, **Run workflow**, the
+branch, the inputs, the green button. Only the repository owner or an admin can do it. Do the steps in this order. A
+step that is green is never done again for the same commit, unless the table below says so.
 
-1. **Secrets.** Run the workflow "Cloudflare secrets check". It reads only, and shows that the five secrets are
-   set and that the token and the R2 keys reach the account and the two buckets.
-2. **What the credentials must be able to do.**
-   - `CLOUDFLARE_API_TOKEN`: edit Workers scripts in the account (create the two Workers, deploy them, set a
-     secret), and add a Custom Domain on the `islam.museum` zone. Cloudflare's guide for GitHub Actions names the
-     permission policy "Edit Cloudflare Workers", limited to the account and the zone. Cloudflare's page on Custom
-     Domains names no permission, so only the first deploy proves that the token is enough.
-   - `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`: read, write and delete objects in `islam-museum-search` and
-     `islam-museum-uat`. The publisher makes no other call (no list, no bucket setting).
-   - `EGYPT_INDEXNOW_KEY`: 8 to 128 letters, digits or dashes.
-3. **The clean-up risk.** islam.museum's legacy clean-up script deletes objects that are not in the main site's
-   manifest, and `egypt/` is not on its list of protected folders (`01`, A9). Do not run that clean-up with dry-run
-   off until islam.museum's repository protects `egypt/`.
-4. **DNS.** Do not add a DNS record for `egypt.islam.museum` or `uat-egypt.islam.museum` by hand. The first
-   `wrangler deploy` creates the record and the certificate. Cloudflare refuses a Custom Domain on a name that
-   already has a CNAME record of its own. (The zone's wildcard record is not such a record; the school's two
-   Custom Domains live beside it.)
-5. **The zone's script.** Decide whether the WebMCP bridge of section 4 should be on this museum's pages. Nothing
-   in a deploy depends on the answer.
+The numbers are those of the plans of 24 December 2026 (commit `9e321c8`). A later commit has other numbers. **The plan
+of the day is right, and this page is only an example.** "Operations" are Class A operations of R2: $4.50 for a million,
+after a free million in each month. The free million belongs to the whole Cloudflare account, so islam.museum uses it too.
 
-### The first UAT deploy
+### The first time, from nothing to the whole museum
 
-0. The packs must be in the public release `media-packs` (`13-media.md`, section 9). A draft release is not enough.
-1. Media first, if `derived/media/packs.json` is in the repository: start "Media" with `environment: uat`,
-   `plan_only: true`. Read the plan. Start it again with `plan_only: false` and `max_writes` at least the number
-   the plan printed.
-2. Start "Deploy UAT" with `plan_only: true`. The plan says `FIRST DEPLOY` and prints the number of Class A
-   operations.
-3. Start "Deploy UAT" again with `plan_only: false` and `max_writes` at least that number.
-4. The run ends with the smoke test against `https://uat-egypt.islam.museum`. On the first deploy the smoke test
-   may wait some minutes for the certificate.
+| # | Workflow or command | Branch | Inputs | A good result | Operations |
+|---:|---|---|---|---|---:|
+| 1 | **Cloudflare secrets check** | `main` | none | Green. Five times "set"; the token is active and sees the Workers, both buckets and the zone; "the R2 keys read it", twice | 2 |
+| 2 | **Neo4j connection check** | `main` | none | Green. "Connected"; "Nodes: 0", or 1 when the daily heartbeat has run; "Last sync: none" | 0 |
+| 3 | Make the release public (below) | | | `false` | 0 |
+| 4 | **Neo4j sync** | `main` | "Dry run" set | Green. New: 116,283 nodes and 306,675 relationships. Stored before: 0 | 0 |
+| 5 | **Neo4j sync** | `main` | "Dry run" **cleared** | Green. The same numbers, now written | 0 |
+| 6 | **Neo4j sync** | `main` | "Dry run" set | Green. Nothing new, nothing changed, nothing to remove | 0 |
+| 7 | **Media** | `main` | `environment: uat`, `plan_only` set | Green. Land: 2 of 2 archives, 3 operations. Media: 69,635 files in 9 packs, 69,644 operations, "would be REFUSED" at 20,000 | 0 |
+| 8 | **Media** | `main` | `environment: uat`, `plan_only` cleared, `max_writes`: the number of step 7 or a little more (`70000`) | Green. The last line: "media published: 69,635 files uploaded from 9 pack(s)" | 69,647 |
+| 9 | **Deploy UAT** | `main` | `plan_only` set | Green. `FIRST DEPLOY`, 142,362 files, 142,379 operations. The run page shows no error from the media check or the land check | 0 |
+| 10 | **Deploy UAT** | `main` | `plan_only` cleared, `max_writes`: the number of step 9 or a little more (`145000`) | Green, with no warning in the summary. The last test line says that every check passed | 142,379 |
+| 11 | Look at `https://uat-egypt.islam.museum` (below) | | | | 0 |
+| 12 | **Media** | `main` | `environment: production`, `plan_only` set; then cleared with `max_writes` as in step 8 | As steps 7 and 8 | 69,647 |
+| 13 | **Deploy production** | `main` | `plan_only` set; then cleared with `max_writes` as in step 10 | As steps 9 and 10, at `https://egypt.islam.museum`. The last step tells IndexNow | 142,379 |
+| 14 | **Neo4j connection check**, two days later | `main` | none | "Last heartbeat" is less than a day old | 0 |
 
-### The first production deploy
+Both environments together: about 424,000 operations. That is below the free million of a month when the account has
+used little of it before; at list price it is about $1.91.
 
-The same three steps with "Media" (`environment: production`) and "Deploy production", from `main`.
+**Step 3, the release.** The packs and the two tile archives are files of the release `media-packs`, which is a draft.
+GitHub gives a file of a draft to nobody but the people of the repository, so "Media" cannot download it. Making it public
+shows the packs to everybody. On 24 December 2026 GitHub reported for the nine packs
+of the index and the two archives the sizes and the SHA-256 that git holds. The founder does this, or says yes to it:
+
+```
+gh release edit media-packs --repo amado2k5/egypt-museum --draft=false
+gh release view media-packs --repo amado2k5/egypt-museum --json isDraft --jq .isDraft
+```
+
+The second command must print `false`. After "Media" has run for
+both environments the website does not need the release any more: it reads R2 and never GitHub.
+
+**Steps 4 to 6 can wait.** Without them a deploy is still green. Its summary then has a warning ("THE GRAPH DATABASE IS
+EMPTY"), and the page `/connections/` says that the graph service is resting. Do them in time: a Free instance pauses
+after 72 hours without activity. UAT and production read the same database, so one sync serves both.
+
+**Step 11, what to look at.** The home page; `/places/atlas/` (the land must be under the places, in the light and in the
+dark theme); `/connections/?id=person/hatshepsut`; `/api/graph/health` (`"status":"ok"`); one object with pictures; one
+page with a 3D model and one with a film; the search in the texts. On a phone too.
+
+### What the credentials must be able to do
+
+- `CLOUDFLARE_API_TOKEN`: edit Workers scripts in the account (create the four Workers, deploy them, set secrets, set a
+  cron), and add a Custom Domain on the `islam.museum` zone. Cloudflare's guide for GitHub Actions names the permission
+  policy "Edit Cloudflare Workers", limited to the account and the zone. Step 1 proves only that the token can read. The
+  first deploy proves the rest.
+- `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`: read, write and delete objects in `islam-museum-search` and
+  `islam-museum-uat`. The publisher makes no other call (no list, no bucket setting).
+- `EGYPT_INDEXNOW_KEY`: 8 to 128 letters, digits or dashes.
+- `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_DATABASE`: from the credentials file of the instance
+  `egypt-islam-museum`. The name of the database is in that file. It is not `neo4j`.
+
+### Three things to know before the first deploy
+
+1. **The clean-up risk.** islam.museum's legacy clean-up script deletes objects that are not in the main site's
+   manifest, and `egypt/` is not on its list of protected folders (`01`, A9). Do not run that clean-up with dry-run off
+   until islam.museum's repository protects `egypt/`.
+2. **DNS.** Do not add a DNS record for `egypt.islam.museum` or `uat-egypt.islam.museum` by hand. The first
+   `wrangler deploy` creates the record and the certificate. Cloudflare refuses a Custom Domain on a name that already
+   has a CNAME record of its own. (The zone's wildcard record is not such a record; the school's two Custom Domains live
+   beside it.)
+3. **The zone's script.** Decide whether the WebMCP bridge of section 4 should be on this museum's pages. Nothing in a
+   deploy depends on the answer.
 
 ### A routine deploy
 
-Start "Deploy production" with the defaults. A routine deploy writes only what changed, so 20,000 is enough unless
-a change touched every page. If the run is refused, the message gives the number to put in `max_writes`, or says
-to set `allow_deletes`. Read why before you allow it: a big number after a small change means the build changed
-something in every page (`01`, A1).
+1. When pictures, sounds, films, models or the land changed: upload the new packs or archives to the release first
+   (`13-media.md`, section 9; `07-maps.md`, section 5), then "Media" for the environment. It writes only what is missing.
+2. "Deploy UAT", then "Deploy production", both with the defaults. A routine deploy writes only what changed, so 20,000
+   is enough unless a change touched every page. If the run is refused, the message gives the number to put in
+   `max_writes`, or says to set `allow_deletes`. Read why before you allow it: a big number after a small change means
+   the build changed something in every page (`01`, A1).
+3. The records reach the graph database on the next Monday, or at once with "Neo4j sync" ("Dry run" cleared).
+
+A branch that goes to UAT must hold what `main` holds: the check `addresses` compares it with `main` and stops a branch
+that lost a page. Merge `main` into the branch first.
 
 ### When a run fails
 
@@ -483,16 +616,26 @@ something in every page (`01`, A1).
 |---|---|
 | The first step | You are not the owner or an admin, or the branch is not `main` |
 | Checks, tests, build | Nothing was published. Fix the commit |
-| The media check | Start "Media" for that environment, then the deploy again |
+| "Neo4j connection check", "Neo4j sync", "Neo4j keep awake": no answer | The instance is most likely paused. Open the Aura console, press the resume button, wait until it runs, start again (`09-graph-service.md`, section 9) |
+| The same: "refused the credentials" | The four `NEO4J_*` secrets do not belong to this instance. Set them again from its credentials file |
+| "Neo4j sync" stops in the middle | Start it again. It writes only what is still missing |
+| "Media": HTTP 404 | The release is still a draft (step 3), or the file is not attached to it |
+| "Media": another SHA-256 | The file of the release is not the one of the list in git. Nothing of it was uploaded. Upload the right file to the release with `--clobber` |
+| "Media" stops in the middle, or reaches its limit of 350 minutes | Start it again with the same inputs. It goes on after the last pack that was finished |
+| The media check or the land check of a deploy | Start "Media" for that environment, then the deploy again |
 | The publisher, refused | Nothing was written. Read the plan; change the input or the commit |
-| The publisher, in the middle | Start the workflow again. It resumes from the progress manifest |
-| `wrangler deploy` | The files are in the bucket; the Worker of before still serves them. Read the error (most likely the token's permissions on the first deploy). Start again: the publish is then a few operations |
-| The smoke test | The site is live and something is wrong. The log names each failed check. A page that "differs from the built file" right after a deploy can be the edge copy of 5 minutes: the test already waited 10 minutes, so look further |
+| The publisher, in the middle, cancelled or killed | Start the workflow again: it settles every path that was in doubt and goes on. Or roll back (section 9) |
+| "Deploy the graph Worker" or "Deploy the site Worker" | The files are in the bucket; the Worker of before still serves them. Read the error (most likely the token's permissions on the first deploy). Start again: the publish is then a few operations |
+| "Set the graph Worker's secrets" | The message names the secret that is not set |
+| The smoke test | The site is live and something is wrong. The log and the run summary name each failed check in one sentence. A page that "differs from the built file" right after a deploy can be the edge copy of 5 minutes: the test already waited 10 minutes, so look further |
+| A warning about the graph database | The site is complete but for the explorer. Do what the warning says. No new deploy is needed |
 | IndexNow | A warning only. The pages are live |
 
 ## 11. What only a real deploy can prove
 
-1. That `CLOUDFLARE_API_TOKEN` can create the two Workers, add the Custom Domains and set the secret.
+1. That `CLOUDFLARE_API_TOKEN` can create the four Workers, add the Custom Domains and set the secrets. The check of
+   24 December 2026 shows that the token is active and reads the Workers, both buckets and the zone. A read does not
+   prove the right to write.
 2. That a Custom Domain can be made while the zone's wildcard record answers for the same name. (The school's
    Custom Domains suggest yes.)
 3. That R2 accepts the publisher's requests as sent: the signature, the payload hash header, multipart uploads.
@@ -506,6 +649,10 @@ something in every page (`01`, A1).
 8. The real number of Class A operations of the first deploy, and how long the upload takes. The plan prints the
    first before it starts.
 9. That IndexNow accepts the key file. The smoke test checks that the Worker serves it.
+10. That a public release gives its large files to the runner at a good speed, and how long 70,000 uploads take. "Media"
+    has a limit of 350 minutes and a deploy one of 240. A run that reaches its limit is started again and goes on.
+11. That the service binding, the cron trigger and the rate limit of the graph Worker behave on Cloudflare as in the
+    local runtime (`09-graph-service.md`, section 11).
 
 ## 12. The tests
 
@@ -515,15 +662,18 @@ All run with `npm test` (Node's own test runner; no registration).
 |---|---|
 | `tests/workers/site-route.test.js` | every rule of `route.js`: paths, kinds, content types, cache policy, ranges, the redirect table, the headers |
 | `tests/workers/site-worker.test.js` | the handler against a bucket in memory: every row of section 3a, the edge cache with a stand-in, failures of the bucket, and the promises of section 3e read from the source |
-| `tests/workers/site-workerd.test.js` | the two Workers in the real Workers runtime, started by Wrangler from the two configuration files: the runtime accepts them, gives the same answers as Node for about 45 requests, and the edge cache keeps a page |
+| `tests/workers/site-workerd.test.js` | the site Workers and the graph Workers in the real Workers runtime, started by Wrangler from the four configuration files: the runtime accepts them, gives the same answers as Node for about 45 requests, the edge cache keeps a page, a tile archive is read in ranges, and `/api/graph/` crosses the binding while the database (a stand-in on this machine) has no connection, is empty, is loaded and is paused |
 | `tests/deploy/manifest.test.js` | the manifest: hashes, order, refused names |
-| `tests/deploy/guard.test.js` | the folder guard, the bucket guard, the environments, and that the wrangler files agree with them |
+| `tests/deploy/guard.test.js` | the folder guard, the bucket guard, the environments, that the wrangler files agree with them, and that every workflow named in a wrangler file exists and deploys it |
 | `tests/deploy/s3-store.test.js` | the S3 client and the store against an S3 in memory: signing, retries, time limits, multipart, no secret in an error |
-| `tests/deploy/publish.test.js` | the plan, each guard, the upload order, the first deploy, a failed run and its resume, deletes, the manifest last, the deploy record, the changed pages |
+| `tests/deploy/publish.test.js` | the plan, each guard, the upload order, the first deploy, a failed run and its resume, deletes, the manifest last, the deploy record, the changed pages; and a run killed at every one of its requests, then a roll back, a run forward again and two kills in a row, with every byte of the bucket compared |
 | `tests/deploy/publish-media.test.js` | the media plan, packs (real tar files made in the test), checks of each SHA-256, resume, no delete |
+| `tests/deploy/publish-tiles.test.js` | the list of the tile archives, the plan, the upload, other bytes under a live name refused, a draft release told in words |
+| `tests/deploy/smoke-parts.test.js` | the four parts of the smoke test: all there, each one missing, and the database empty, paused, without a connection and with refused credentials |
+| `tests/graph-instance.test.js` | the check of the graph database and the daily heartbeat |
 | `tests/deploy/indexnow.test.js` | batches, the host, retries, a failure that does not fail, the key never printed |
 | `tests/deploy/serve-smoke.test.js` | a small `dist/` built in the test, served by the local server (pages, the 404 page, a redirect, a font, a media file with a range request), and the smoke test against it: passing, failing for each kind of defect, and behind a stand-in for the zone's edge of section 4 |
-| `tests/deploy/workflows.test.js` | the rules of section 8, read from the three workflow files |
+| `tests/deploy/workflows.test.js` | the rules of section 8, read from the workflow files |
 
 `npx wrangler deploy --dry-run --config workers/site/wrangler.production.toml` (and the same for UAT) bundles the
 Worker and prints its bindings without contacting Cloudflare. It does not start the Worker; the test in the real
@@ -532,13 +682,14 @@ runtime does.
 ## 13. For another country's museum
 
 The hosting of one museum is named in five places, and no tool holds a country's name: `PREFIX` in
-`workers/site/src/route.js`; `tools/deploy/lib/environments.mjs`; the two `wrangler.*.toml` files; the three
+`workers/site/src/route.js`; `tools/deploy/lib/environments.mjs`; the four `wrangler.*.toml` files; the
 workflows; the smoke test's list of hosts (it comes from `environments.mjs`).
 
 ## 14. Decisions
 
 Decisions D15 to D22 in `decisions.md` set the frame (one Worker, files updated in place, stable asset names,
-media packs, secrets through `wrangler secret bulk`, the UAT host). The decisions below were made while building.
+media packs, secrets through `wrangler secret bulk`, the UAT host). D280 to D287 complete the path: the marks of a
+killed run, the land under the atlas, the graph service, the smoke test of every part. The decisions below were made while building.
 Each gives the decision, the reason, and the option set aside.
 
 **H1 · The rules are pure functions in one file, and the Worker, the local server, the publisher and the smoke
@@ -599,7 +750,7 @@ on a `301`.
 **H12 · The live manifest is written last, and a second key holds the progress of an unfinished run.** Why: the
 live manifest then always describes a complete deploy, and the changed-page list for IndexNow is always computed
 against a complete deploy. The progress manifest names the deploy it started from; if the live manifest changed in
-between, it is ignored. Set aside: writing progress into the live manifest (a failed run would then look
+between, it is ignored. D280 adds the marks that a run leaves before its first upload. Set aside: writing progress into the live manifest (a failed run would then look
 complete).
 
 **H13 · `max_writes` counts Class A operations, not files, and defaults to 20,000.** Why: Class A operations are
