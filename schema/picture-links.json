@@ -500,6 +500,7 @@
     {"id": "work/description-de-legypte", "img": "media/description-1267827", "why": "the frontispiece of the book"}
   ],
   "not": [
+    {"id": "monument/german-house", "img": "media/commons-9518044", "why": "the whole necropolis of Thebes from the air, not the house"},
     {"id": "event/battle-of-ain-jalut", "img": "media/commons-2743359", "why": "a siege in a book that was made for the Mongol rulers; it shows another event"},
     {"id": "monument/abu-haggag-mosque", "img": "media/commons-2674629", "why": "Frith's view of the colonnade of Luxor Temple; the mosque is only a corner at the edge"},
     {"id": "monument/al-azhar", "img": "media/commons-190353707", "why": "a man at prayer from near; the mosque is hardly to see, and as the lead picture it would stand for the mosque"},
