@@ -1,0 +1,16 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.214","hash":"b763bc08e47b9a57","status":"verified","terms":["829"],"missing":["Venetians","828"],"hint":["removed to Venice in 829"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n213"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.155","hash":"c87dec60ed08ad11","status":"verified","hint":["survived the second Arab"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n154"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.416","hash":"ce736b4038506f3b","status":"verified","terms":["Mark"],"missing":["Saint"],"hint":["marble shrine"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n415"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.519","hash":"b1ba77a61c8e9553","status":"verified","terms":["Amr"],"hint":["plundering, burning","prize of war"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n518"},
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.519","hash":"c87dec60ed08ad11","status":"verified","hint":["perished in the fire"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n518"},
+{"s":"source/daily-news-egypt-alexandria-church-2017","loc":"","hash":"0a18aec83c7dab78","status":"unverifiable-by-index"},
+{"s":"source/daily-news-egypt-alexandria-church-2017","loc":"","hash":"47a97cc5f094d5a2","status":"unverifiable-by-index"},
+{"s":"source/daily-news-egypt-alexandria-church-2017","loc":"","hash":"9dcd9249b99e66af","status":"unverifiable-by-index"},
+{"s":"source/sacred-destinations-alexandria-st-mark","loc":"","hash":"6b1ce396cfbefffd","status":"unverifiable-by-index"},
+{"s":"source/sacred-destinations-alexandria-st-mark","loc":"","hash":"b763bc08e47b9a57","status":"unverifiable-by-index"},
+{"s":"source/sacred-destinations-alexandria-st-mark","loc":"","hash":"d86230dbb1158fb3","status":"unverifiable-by-index"},
+{"s":"source/sacred-destinations-alexandria-st-mark","loc":"","hash":"dd7ce2c71c271999","status":"unverifiable-by-index"},
+{"s":"source/sacred-destinations-alexandria-st-mark","loc":"","hash":"f352920f47bf79a9","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1581553","hash":"d86230dbb1158fb3","status":"unverifiable-by-index"}
+]}

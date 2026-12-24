@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.289","hash":"6b94582452a47b0d","status":"verified","hint":["Gaza"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n288"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.289","hash":"d09da61e8c804049","status":"verified","terms":["Hulagu","Baghdad","1258"],"hint":["Baghdad"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n288"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.290","hash":"1020c1e967ed5cc7","status":"verified","terms":["Qutuz"],"missing":["Ain","Jalut"],"hint":["executing the ambassadors"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n289"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.290","hash":"6b94582452a47b0d","status":"verified","hint":["abject submission"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n289"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.324","hash":"01dd64506904ab3f","status":"verified","terms":["Damascus"],"missing":["1299"],"hint":["Ghazan, who was a Muslim"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n323"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.325","hash":"afb60008d09ffe9e","status":"verified","terms":["10,000"],"hint":["nearly 10,000 inhabitants"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n324"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.326","hash":"b5f8c5e33bc51b97","status":"verified","terms":["1303"],"hint":["Shakhab"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n325"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.335","hash":"4107f9d4745aa517","status":"verified","terms":["Said"],"hint":["break-up of the Ilkhanate"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n334"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.335","hash":"7bbf495cdc1beb07","status":"verified","terms":["Persia"],"missing":["Mongol"],"hint":["friendly treaty"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n334"},
+{"s":"source/wikidata","loc":"Q178084","hash":"7bbf495cdc1beb07","status":"unverifiable-by-index"}
+]}

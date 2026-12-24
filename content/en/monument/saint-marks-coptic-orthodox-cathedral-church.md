@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Tradition places this church in [Alexandria](/place/alexandria/) on the spot where [Saint Mark](/person/mark-the-evangelist/) founded his own, about the year 60. {cite:sacred-destinations-alexandria-st-mark} It also says that he was killed in the city and buried under that church. {cite:sacred-destinations-alexandria-st-mark} It is not the cathedral of the same name in [Cairo](/monument/saint-marks-coptic-orthodox-cathedral/).
+
+In the 7th century a great church of Saint Mark stood near the shore, with his bones in a marble shrine. {cite:butler-the-arab-conquest-of-egypt-1902 p.416 "marble shrine"} In 646 Arab troops took the city for the second time, and by force. They plundered, burned and killed until ['Amr ibn al-'As](/person/amr-ibn-al-as/) stopped them, and women and children were carried off as spoils of war. {cite:butler-the-arab-conquest-of-egypt-1902 p.519 "plundering, burning|prize of war"} The historian Alfred Butler writes in one place that the church perished in that fire, and in another that it survived. {cite:butler-the-arab-conquest-of-egypt-1902 p.519 "perished in the fire"} {cite:butler-the-arab-conquest-of-egypt-1902 p.155 "survived the second Arab"} Later, Venetians took the body of the saint across the sea, in 828 or 829. {cite:sacred-destinations-alexandria-st-mark} {cite:baedeker-egypt-and-the-sudan-1914 p.214 "removed to Venice in 829"} Some relics came back in 1968. {cite:sacred-destinations-alexandria-st-mark}
+
+The present church is recent and is built of reinforced concrete. {cite:sacred-destinations-alexandria-st-mark} {cite:wikidata Q1581553} On Palm Sunday, 9 April 2017, a bomb exploded here minutes after [Pope Tawadros II](/person/pope-theodoros-ii-of-alexandria/) had left. {cite:daily-news-egypt-alexandria-church-2017} The first count of the Ministry of Health was at least 11 dead and 33 injured. {cite:daily-news-egypt-alexandria-church-2017} A few hours before, a bomb in a church in [Tanta](/place/tanta/) had killed 25 people. {cite:daily-news-egypt-alexandria-church-2017}

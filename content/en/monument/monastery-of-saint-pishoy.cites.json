@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.337","hash":"b02bc2fcacb11362","status":"verified","terms":["Legend"],"hint":["Path of the Angels","legend"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n336"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.338","hash":"ae98d1e5a2f8545f","status":"verified","hint":["iron-plated"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n337"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.338","hash":"ecab2dc4de590773","status":"verified","hint":["best well","waterwheel","garlic"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n337"},
+{"s":"source/evelyn-white-the-monasteries-of-the-wadi-n-natrun-1926","loc":"p.203","hash":"184030db44626479","status":"verified","terms":["Ephraem","Syrian"],"hint":["still claims to possess"],"offset":0,"leaf":"https://archive.org/details/monasteriesofwdi01evel/page/n202"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2555","hash":"0fb16aee70933581","status":"verified","missing":["Benjamin"],"hint":["بنيامين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2554"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2555","hash":"8417baf8790a1a11","status":"verified","hint":["فأحرقه بالنار"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2554"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2596","hash":"13c15dedc94005be","status":"verified","missing":["Pishoy","Macarius","John","Short"],"hint":["عظيم","مقاريوس"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2595"},
+{"s":"source/wikidata","loc":"Q3320206","hash":"f55114d75a5e7282","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q87455","hash":"3e05f2f6c7bf8881","status":"unverifiable-by-index"}
+]}
