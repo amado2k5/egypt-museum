@@ -1518,6 +1518,12 @@ the place leads to the page of the scan where the book tells of it. Why: an entr
 pages about mosques, markets, families and crops, which a machine reading cannot give without mistakes; the page itself
 is one click away. Cost: what the book tells stands in no record, so the search does not find it.
 
+**D199 · A village that is gone stands on the page of the village that has its land.** Part 1 of Ramzi's dictionary tells of the places that
+older books name and that were no villages any more in 1945. The museum shows 388 of them on 306 pages, with their books and provinces and with
+what stood there in his time, and the search finds the page by the lost name (`x.gone`, `08-places.md` 15l). A place gets no record of its
+own: the book gives the land on which it lay and no point. Why: a point in the middle of the other village would be an invention. Set aside:
+an entry whose village of the land has no record, or whose two readings name different land (118 with the ones that nobody could decide).
+
 **D200 · "Film, sound and shapes" is one page in the Collection hall, and each film and sound has a page of its own.** A visitor who
 wants to hear or see Egypt finds everything in one place, by kind and by year. A film needs room for its words, its ground and its
 sources, so it has its own page (`/collection/film-sound-shapes/<name>/`). A vessel is an object, so its page is its object page.
