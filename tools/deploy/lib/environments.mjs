@@ -1,14 +1,15 @@
 // The two places the museum is deployed to, by name. Everything a deploy tool touches comes from this table, so a
-// tool cannot be pointed at another bucket or another host by an option. The Worker's own configuration files
-// (workers/site/wrangler.*.toml) say the same; tests/deploy/guard.test.js fails if they ever differ.
+// tool cannot be pointed at another bucket or another host by an option. The configuration files of the two Workers
+// (workers/site/wrangler.*.toml, workers/graph/wrangler.*.toml) say the same; tests/deploy/guard.test.js fails if
+// they ever differ.
 //
-// Together with PREFIX in workers/site/src/route.js, the two wrangler files and the workflows, this file is where
+// Together with PREFIX in workers/site/src/route.js, the four wrangler files and the workflows, this file is where
 // the hosting of one country's museum is named. A museum of another country changes these places and no tool.
 
 /** The name that every HTTP client of this museum's tools gives. */
 export const USER_AGENT = 'islam.museum research (https://islam.museum)';
 
-/** The repository that holds the media packs as assets of one release. */
+/** The repository that holds the media packs and the tile archives as assets of one release. */
 export const REPOSITORY = 'amado2k5/egypt-museum';
 /** The tag of that release. */
 export const MEDIA_RELEASE = 'media-packs';
@@ -21,6 +22,8 @@ export const ENVIRONMENTS = Object.freeze({
     origin: 'https://egypt.islam.museum',
     worker: 'egypt-museum-site',
     config: 'workers/site/wrangler.production.toml',
+    graphWorker: 'egypt-museum-graph',
+    graphConfig: 'workers/graph/wrangler.production.toml',
     robots: 'allow',
   }),
   uat: Object.freeze({
@@ -30,6 +33,8 @@ export const ENVIRONMENTS = Object.freeze({
     origin: 'https://uat-egypt.islam.museum',
     worker: 'egypt-museum-site-uat',
     config: 'workers/site/wrangler.uat.toml',
+    graphWorker: 'egypt-museum-graph-uat',
+    graphConfig: 'workers/graph/wrangler.uat.toml',
     robots: 'noindex',
   }),
 });

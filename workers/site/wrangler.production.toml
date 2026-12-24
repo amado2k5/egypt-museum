@@ -33,9 +33,8 @@ ROBOTS = "allow"
 # The IndexNow key is not here. It is the Worker secret INDEXNOW_KEY, set by the deploy workflow from the repository
 # secret EGYPT_INDEXNOW_KEY (wrangler secret bulk, on standard input). A variable of the same name here would clash.
 
-# The graph service is a second Worker (workers/graph/). Until it is deployed, the binding stays off and
-# /api/graph/* answers 503 with a small JSON body. A binding to a Worker that does not exist makes the deploy fail,
-# so remove the comment marks only after the graph Worker's first deploy.
-# [[services]]
-# binding = "GRAPH"
-# service = "egypt-museum-graph"
+# The graph service is a second Worker (workers/graph/). This Worker passes /api/graph/* to it. A binding to a Worker
+# that does not exist makes the deploy fail, so deploy.yml deploys the graph Worker first, in the same run.
+[[services]]
+binding = "GRAPH"
+service = "egypt-museum-graph"

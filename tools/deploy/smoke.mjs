@@ -5,7 +5,7 @@
 //
 //   node tools/deploy/smoke.mjs --origin <https://egypt.islam.museum | https://uat-egypt.islam.museum | http://127.0.0.1:PORT>
 //        [--robots allow|noindex] [--dist dist] [--sample 20] [--changed <file>] [--media-index derived/media]
-//        [--marker <text>] [--wait-seconds 0]
+//        [--parts atlas,media,texts,graph] [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]
 //   Environment variable (optional): INDEXNOW_KEY. When it is set, the key file /<key>.txt is checked too.
 //
 //   --robots        the ROBOTS setting the Worker runs with: "allow" (production, the default) or "noindex" (UAT)
@@ -13,6 +13,9 @@
 //                   is compared with the built file, so the test proves that the new build is the one being served
 //   --changed       the list of changed page addresses that the publisher wrote; a few of them are tested too
 //   --media-index   the media index (derived/media). With it, a few media files and a range request are tested
+//   --parts         the parts of the museum that must be there, separated by commas (smoke-parts.mjs). The deploy
+//                   workflows name all four, so a deploy cannot end green with one of them missing. "media" reads
+//                   the index of --media-index, "atlas" the list of --tiles
 //   --marker        a text that the home page must contain
 //   --wait-seconds  how long to keep asking before a failure is final. A new Custom Domain's DNS record and
 //                   certificate take a few minutes on the first deploy, and the edge keeps a page for five minutes
@@ -25,7 +28,7 @@
 // the page of the build when it is the built file plus exactly that one tag, and a page may lack an ETag only when
 // that tag is in it. Every such page is counted, and the count is printed as a note.
 import { createHash } from 'node:crypto';
-import { createReadStream, existsSync } from 'node:fs';
+import { appendFileSync, createReadStream, existsSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -34,7 +37,10 @@ import { isMain, parseArgs, wholeNumber } from './lib/args.mjs';
 import { ENVIRONMENTS, USER_AGENT } from './lib/environments.mjs';
 import { sleep } from './lib/pool.mjs';
 import { MANIFEST_PATH, byCodeUnit, parseManifest } from './manifest.mjs';
+import { MEDIA_INDEX } from './publish-media.mjs';
+import { TILES_LIST } from './publish-tiles.mjs';
 import { REDIRECTS_PATH, pageAddress } from './publish.mjs';
+import { PARTS, loadParts, partChecks } from './smoke-parts.mjs';
 
 const ORIGINS = Object.values(ENVIRONMENTS).map((e) => e.origin);
 const isLoopback = (url) => url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
@@ -331,52 +337,67 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
 }
 
 /**
- * Runs the checks until they all pass or the wait is over. Returns { ok, checks, notes, rounds }.
- * `fetch`, `pause` and `now` are replaced in tests.
+ * Runs the checks until they all pass or the wait is over. Returns { ok, checks, notes, warnings, rounds }: a warning
+ * is a state that the founder must know and that does not make the deploy fail (smoke-parts.mjs). `fetch`, `pause` and `now` are replaced in tests.
  */
-export async function smoke({ origin, robots = 'allow', dist = null, sample = 20, changedFile = null, mediaIndex = null, marker = null, waitSeconds = 0, indexNowKey = null, fetch: ask = fetch, pause = sleep, now = Date.now, log = () => {} }) {
+export async function smoke({ origin, robots = 'allow', dist = null, sample = 20, changedFile = null, mediaIndex = null, parts = [], tilesList = TILES_LIST, marker = null, waitSeconds = 0, indexNowKey = null, fetch: ask = fetch, pause = sleep, now = Date.now, log = () => {} }) {
   assertOrigin(origin);
   const build = dist ? parseManifest(await readFile(join(dist, MANIFEST_PATH), 'utf8'), join(dist, MANIFEST_PATH)) : null;
   const changed = changedFile && existsSync(changedFile) ? (await readFile(changedFile, 'utf8')).split('\n').map((line) => line.trim()).filter((line) => line.startsWith('/')) : [];
   const media = await mediaSample(mediaIndex, 3);
+  const needed = await loadParts({ parts, tilesList, mediaIndex: mediaIndex ?? MEDIA_INDEX });
   const get = (path, init = {}) => ask(`${origin}${path}`, { redirect: 'manual', ...init, headers: { 'user-agent': USER_AGENT, ...(init.headers ?? {}) }, signal: AbortSignal.timeout(30_000) });
   const deadline = now() + waitSeconds * 1000;
   for (let round = 1; ; round++) {
     let checks;
     let notes = [];
+    let warnings = [];
     try {
       ({ checks, notes } = await hostChecks({ origin, get, robots, build, dist, sample, changed, media, marker, indexNowKey }));
+      const more = await partChecks({ parts, get, build, ...needed });
+      checks = checks.concat(more.checks);
+      warnings = more.warnings;
     } catch (error) {
       // No answer at all: the name does not resolve yet, the certificate is not ready, or the host is down.
       checks = [{ name: 'the host answers', ok: false, detail: `no answer (${error.cause?.code ?? error.name}: ${error.message})` }];
     }
     const failures = checks.filter((c) => !c.ok);
-    if (failures.length === 0 || now() >= deadline) return { ok: failures.length === 0, checks, notes, rounds: round };
+    if (failures.length === 0 || now() >= deadline) return { ok: failures.length === 0, checks, notes, warnings, rounds: round };
     log(`round ${round}: ${failures.length} of ${checks.length} checks failed (first: ${failures[0].name}); asking again in 15 s`);
     await pause(15_000);
   }
 }
 
-const USAGE = 'usage: node tools/deploy/smoke.mjs --origin <origin> [--robots allow|noindex] [--dist dist] [--sample 20] [--changed <file>] [--media-index derived/media] [--marker <text>] [--wait-seconds 0]';
+const USAGE = 'usage: node tools/deploy/smoke.mjs --origin <origin> [--robots allow|noindex] [--dist dist] [--sample 20] [--changed <file>] [--media-index derived/media] [--parts atlas,media,texts,graph] [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]';
 
 /** The command line. Returns the exit code. */
 export async function main(argv, { env = process.env, log = console.log, fetch: ask = fetch } = {}) {
-  const options = parseArgs(argv, { values: ['origin', 'robots', 'dist', 'sample', 'changed', 'media-index', 'marker', 'wait-seconds'] });
+  const options = parseArgs(argv, { values: ['origin', 'robots', 'dist', 'sample', 'changed', 'media-index', 'parts', 'tiles', 'marker', 'wait-seconds'] });
   if (!options.origin) throw Object.assign(new Error('--origin is needed'), { usage: true });
   const robots = options.robots ?? 'allow';
   if (!['allow', 'noindex'].includes(robots)) throw Object.assign(new Error('--robots is "allow" or "noindex"'), { usage: true });
+  const parts = options.parts === undefined ? [] : options.parts.split(',');
+  const unknown = parts.filter((part) => !PARTS.includes(part));
+  if (unknown.length) throw Object.assign(new Error(`--parts names "${unknown.join(', ')}": the parts are ${PARTS.join(', ')}`), { usage: true });
   const key = /^[A-Za-z0-9-]{8,128}$/.test(env.INDEXNOW_KEY ?? '') ? env.INDEXNOW_KEY : null;
   const hide = (text) => (key ? text.split(key).join('<key>') : text);
-  const { ok, checks, notes, rounds } = await smoke({
+  const { ok, checks, notes, warnings, rounds } = await smoke({
     origin: assertOrigin(options.origin), robots, dist: options.dist ?? null,
     sample: wholeNumber(options.sample, 'sample', { fallback: 20, min: 1 }),
-    changedFile: options.changed ?? null, mediaIndex: options['media-index'] ?? null, marker: options.marker ?? null,
+    changedFile: options.changed ?? null, mediaIndex: options['media-index'] ?? null, parts, tilesList: options.tiles ?? TILES_LIST, marker: options.marker ?? null,
     waitSeconds: wholeNumber(options['wait-seconds'], 'wait-seconds', { fallback: 0 }),
     indexNowKey: key, fetch: ask, log,
   });
   for (const c of checks) log(hide(`${c.ok ? 'ok  ' : 'FAIL'}  ${c.name}${c.ok ? '' : `  (${c.detail})`}`));
   for (const note of notes) log(`note  ${note}`);
+  for (const warning of warnings) log(`::warning::${warning}`);
   const failed = checks.filter((c) => !c.ok).length;
+  if (env.GITHUB_STEP_SUMMARY) {
+    const lines = ['', `### Smoke test of ${options.origin}`, '', ok ? `Passed: all ${checks.length} checks.` : `**Failed: ${failed} of ${checks.length} checks.** The files are published; this is what does not answer as it must:`, ''];
+    for (const c of checks.filter((one) => !one.ok)) lines.push(`- ${c.name}: ${c.detail}`);
+    for (const warning of warnings) lines.push('', '> [!WARNING]', `> ${warning}`);
+    appendFileSync(env.GITHUB_STEP_SUMMARY, hide(`${lines.join('\n')}\n`));
+  }
   if (ok) log(`all ${checks.length} smoke-test checks passed on ${options.origin}${rounds > 1 ? ` (after ${rounds} rounds)` : ''}`);
   else log(`::error::${failed} of ${checks.length} smoke-test checks failed on ${options.origin}`);
   return ok ? 0 : 1;

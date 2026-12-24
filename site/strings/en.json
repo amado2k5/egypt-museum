@@ -520,7 +520,7 @@
   "cx.howData": "The open data and the graph service, for your own programs",
   "cx.fromRecord": "See the connections of {0} in the explorer",
   "cx.loading": "Asking the graph service …",
-  "cx.away": "The graph service does not answer now. Nothing is lost: every record page lists the connections of its record.",
+  "cx.away": "The graph service is resting and does not answer now. Nothing is lost: every record page lists the connections of its record.",
   "cx.busy": "The graph service had too many questions from this address. Wait one minute, then try again.",
   "cx.missing": "The graph has no record with the address “{0}”. Pictures, hieroglyphic signs, sources and stories are not in the graph; their pages list their own connections.",
   "cx.bad": "This address does not name a record. Choose a record in the boxes above.",
