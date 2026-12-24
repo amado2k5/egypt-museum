@@ -26,7 +26,7 @@ The accounts of the chapters have two more checks. For each citation of a scanne
 
 - A source can be wrong, and sources disagree. The museum reports what its source says and names it.
 - A tool can misread a source, and an AI agent can make a mistake when it writes. This is why the sources are on every page.
-- Dates in early history are estimates. For the chapters of ancient Egypt, the page of the chapter names the chronology that the museum follows.
+- Dates in early history are estimates: no year before 664 BCE is exact. Where Wikidata gives a bare year for a king, a building or a battle of that time, the page says "about". The dates of objects stay as their museums give them. For the chapters of ancient Egypt, the page of the chapter names the chronology that the museum follows.
 - Dates in the Islamic calendar that are worked out from a Gregorian year are approximate, and are marked as worked out.
 
 Treat every page as a start, with its sources, and not as the last word. If you find an error, please [report it](/about/report/).

@@ -38,7 +38,7 @@ King [Amenemhat I](/person/amenemhat-i/) left Thebes and built a new capital on 
 :: place place/lisht
 :: see place/lisht, topic/egyptology
 
-The city is still missing. In 2026 Josef Wegner of the University of Pennsylvania placed it somewhere to the east of Lisht, on slightly higher ground in the flood plain or beside it. Mud from 4,000 years of floods covers it. If a part stood on the east bank, the river has probably destroyed it, because its bed moved to the east. To find the city, people would have to drill and to look below the ground over a large area, and nobody has done that yet on the scale that it needs. {cite:history-lost-cities-2026 "east of Lisht|subsurface exploration"}
+The city is still missing. In 2026 Josef Wegner of the University of Pennsylvania said that it probably lies east of Lisht, on slightly higher ground in or beside the flood plain. For 4,000 years floods have laid down silt, sand and clay there. If a part stood on the east bank, the river has probably destroyed it, because its bed moved to the east. To find the city, people would have to drill and search over a large area, and nobody has done that yet on the scale it needs. {cite:history-lost-cities-2026 "east of Lisht|subsurface exploration"}
 
 The dead are easier to find. In 2018 American and Egyptian archaeologists reported 802 tombs at Lisht, near the ancient city that is believed to be Itjtawy. {cite:natgeo-lisht-tombs-2018 "802|Itj-Tawy"}
 
@@ -84,7 +84,7 @@ Papyri from the time of [Khufu](/person/khufu/) are part of the log of an inspec
 :: place place/dakhla-oasis
 :: see person/petubastis-iii, place/dakhla-oasis
 
-In 2014 archaeologists of New York University found a part of a temple at Amheida, in the [Dakhla Oasis](/place/dakhla-oasis/). It bore the name of [Petubastis III](/person/petubastis-iii/), who had taken all the titles of a king against the Persians. The scholar Olaf Kaper proposed another end of the story. The army may have marched against this king, and perhaps it lost. {cite:isaw-amheida-cambyses-2014 "Petubastis III|humiliating defeat"} The report chooses its words with care: "may" and "perhaps".
+In 2014 archaeologists of New York University found a part of a temple at Amheida, in the [Dakhla Oasis](/place/dakhla-oasis/). It bore the name of [Petubastis III](/person/petubastis-iii/), who had taken all the titles of a king against the Persians. The scholar Olaf Kaper presented the find, which suggests another end of the story. The army may have marched against this king, and perhaps it lost. {cite:isaw-amheida-cambyses-2014 "Petubastis III|humiliating defeat"} The report chooses its words with care: "may" and "perhaps".
 
 ## Where does Alexander lie?
 

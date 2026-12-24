@@ -1,6 +1,6 @@
 {"v":1,"cites":[
 {"s":"source/atlas-egypt-2023-cairo","loc":"","hash":"41f583ddf06cefca","status":"unverifiable-by-index"},
-{"s":"source/atlas-egypt-2023-cairo","loc":"","hash":"5a33b846c3ff2e99","status":"unverifiable-by-index"},
+{"s":"source/atlas-egypt-2023-cairo","loc":"","hash":"ddc71268c9e68d10","status":"unverifiable-by-index"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.315","hash":"d657e1985cd3e182","status":"verified","terms":["Babylon"],"missing":["Romans"],"hint":["Roman citadel of Babylon"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n314"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.363","hash":"89277d6fd1cec45d","status":"verified","terms":["Memphis","Menes"],"hint":["Menes","white walls"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n362"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.150","hash":"05e4ffea349c59dd","status":"verified","missing":["14"],"hint":["500,000","textiles"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
