@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Few books of hadith, the reports of what the Prophet said and did, are read by so many people. *Riyad al-Salihin*, "the Gardens of the Righteous", holds about 1,900 of them. {cite:sunnah-riyad-as-salihin} {cite:encyclopaedia-of-islam-2 v.10 p.407 "Gardens of the righteous"} The scholar al-Nawawi finished it in 1271 or 1272. {cite:encyclopaedia-of-islam-2 v.7 p.1097 "670/1271-2"} He chose them from the best-known collections, on worship, manners and daily life. {cite:sunnah-riyad-as-salihin} There are chapters on eating, dress, sleep, greetings, visiting the sick and travel. {cite:sunnah-riyad-as-salihin}
+
+Al-Nawawi was born in 1233 in Nawa, south of Damascus, and taught in [Damascus](/place/damascus/). {cite:encyclopaedia-of-islam-2 v.7 p.1096 "born in|south of Damascus"} He lived on very little. [Al-Dhahabi](/person/al-dhahabi/) says that he ate dry rusks and figs that his father brought him, and wore patched clothes. {cite:tarikh-islam-dhahabi v.53 p.255 "كعك يابس|المرقَّعة"} His land was ruled from Cairo by the sultan [Baybars](/person/baybars/). Al-Nawawi asked him to free the people of Syria from the war taxes. {cite:encyclopaedia-of-islam-2 v.7 p.1096 "war taxes"} The sultan refused and [sent him out of Damascus](/event/al-nawawi-baybars-expulsion-676/). {cite:encyclopaedia-of-islam-2 v.7 p.1096 "expelled al-Nawawi"} One report has Baybars say: "I am afraid of him." {cite:tarikh-islam-dhahabi v.53 p.255 "أنا أفزع منه"} Al-Nawawi died in his father's house in 1277. {cite:encyclopaedia-of-islam-2 v.7 p.1096 "22 Dec. 1277"}
