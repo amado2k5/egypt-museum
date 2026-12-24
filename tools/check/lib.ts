@@ -37,7 +37,7 @@ export function isText(file: string): boolean {
 }
 
 /** Folders that hold this museum's own writing and code. The strict rules apply here. */
-const OWN = ['data/', 'content/', 'schema/', 'site/', 'tools/', 'workers/', 'tests/', 'docs/engineering/',
+const OWN = ['data/', 'derived/', 'content/', 'schema/', 'site/', 'tools/', 'workers/', 'tests/', 'docs/engineering/',
   'changelog.d/', '.github/'];
 
 export function isOwn(file: string): boolean {

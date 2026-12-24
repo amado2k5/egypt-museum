@@ -15,6 +15,7 @@
 # The museum itself: schema, records, prose, generator, tools, Workers, tests
 !/schema/
 !/data/
+!/derived/
 !/content/
 !/site/
 !/tools/
