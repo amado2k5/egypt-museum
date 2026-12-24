@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.225","hash":"30daac5f002788a3","status":"verified","missing":["French"],"hint":["المقياس","قبته","رخام"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.274","hash":"d5319b76558cc3de","status":"verified","missing":["1801","Roda","Island"],"hint":["عامود المقياس","وغرقت الروضة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.210","hash":"64cd731d6cee52ea","status":"verified","missing":["Mutawakkil","861"],"hint":["المتوكل","سبع وأربعين ومائتين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n209"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.210","hash":"94c22dc090f7ad43","status":"verified","missing":["Maqrizi"],"hint":["بأن يعزل النصارى","أبا الرداد","سبعة دنائير","إلى اليوم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n209"},
+{"s":"source/nujum-zahira","loc":"v.5 p.101","hash":"21b233b16f7ed4d5","status":"verified","missing":["Men","Qur"],"hint":["المقياس","خبز","مشويّة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.38","hash":"1ec82474f5853241","status":"verified","terms":["Islamic"],"hint":["earliest surviving"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n37"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.39","hash":"2c932af3c9ac0918","status":"verified","hint":["three lateral tunnels","octagonal","sixteenth cubit"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n38"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.39","hash":"3383737e5ae6ec84","status":"verified","hint":["modern wooden dome"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n38"}
+]}

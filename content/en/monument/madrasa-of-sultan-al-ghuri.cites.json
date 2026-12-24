@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.2 p.162","hash":"015d7b21e66ec18c","status":"verified","hint":["مدرسة الغوريه","الشباك","ورقه"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.263","hash":"e52d031a3d7250b3","status":"verified","terms":["Sultan","Ghuri","1503"],"missing":["Qansuh"],"hint":["finished in 1503"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n262"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.277","hash":"a9377e9debc32947","status":"verified","hint":["water-wheels","extortion"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n276"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.238","hash":"488c061a60f06066","status":"verified","hint":["age of sixty","bankrupt"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n237"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.238","hash":"575517c5411e15eb","status":"verified","terms":["Cairo"],"hint":["second tallest in Cairo"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n237"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.239","hash":"575517c5411e15eb","status":"verified","terms":["Cairo"],"hint":["five bulbous finials"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n238"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.239","hash":"b6faf46c7ba6f3f1","status":"verified","hint":["horseshoe arch","black and white marble"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n238"}
+]}
