@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { flagsFor, isHumanRemains, isHumanRemainsCaption, isProphetDepiction, prophetWords, prophetWordsInHeading, type FlagText } from '../tools/ingest/lib/flags.ts';
+import { flagsFor, isHumanRemains, isHumanRemainsCaption, isProphetDepiction, prophetWords, prophetWordsInHeading, saysNotHumanMummy, type FlagText } from '../tools/ingest/lib/flags.ts';
 
 // Human remains: the body of a person or a part of it. A thing made for a mummy is not the mummy.
 const remains: [boolean, FlagText][] = [
@@ -18,7 +18,12 @@ const remains: [boolean, FlagText][] = [
   [true, { name: 'Skeleton' }],
   [true, { name: 'Hair' }],
   [true, { name: 'Hair, Human Remains' }],
-  [true, { name: 'Wig', medium: 'Human hair' }],
+  // A wig, a bundle of hair extensions and a braid are made things of cut hair, worn in life (D135).
+  [false, { name: 'Wig', medium: 'Human hair' }],
+  [false, { name: 'Wig, Nauny', title: 'Wig', medium: 'Hair (probably human), beeswax' }],
+  [false, { name: 'Bundle of Hair Extensions', title: 'Bundle of Hair Extensions', medium: 'Hair (probably human)' }],
+  [false, { name: 'Hair locks', title: 'Braid of Hair and Linen', medium: 'Hair (probably human), linen' }],
+  [true, { name: 'Wig, human remains', medium: 'Hair' }],
   // A picture of a mummy shows human remains.
   [true, { name: 'Photograph', title: 'An Egyptian mummy in the Museo Nazionale, Naples' }],
   // Animals, models and things that only came from a mummy.
@@ -37,6 +42,24 @@ const remains: [boolean, FlagText][] = [
 for (const [want, text] of remains) {
   test(`human remains ${want ? 'yes' : 'no '}: ${JSON.stringify(text)}`, () => {
     assert.equal(isHumanRemains(text), want);
+  });
+}
+
+// The object tools veil the picture of an object of the kind "mummy" unless its words say that it is not a person.
+const notHuman: [boolean, FlagText][] = [
+  [true, { name: 'Mummy, Ibis', title: 'Sacred animal mummy of an ibis', medium: 'Dyed linen, animal remains' }],
+  [true, { title: 'Tab from Mummy Band', medium: 'stained leather' }],
+  [true, { name: 'Mummy, corn, falcon case', title: 'Falcon-form case containing a corn mummy' }],
+  [true, { name: 'Mummified leg of beef case', title: 'Mummified leg of beef case', medium: 'Limestone' }],
+  [false, { title: 'Profile view of a mummified male head' }],
+  [false, { title: 'A mummy brought from Egypt' }],
+  [false, { name: 'Mummy', title: 'Mummy of a child' }],
+  [false, { name: 'Mummy, cat', medium: 'Linen, human remains' }],
+];
+
+for (const [want, text] of notHuman) {
+  test(`a mummy that is not a person ${want ? 'yes' : 'no '}: ${JSON.stringify(text)}`, () => {
+    assert.equal(saysNotHumanMummy(text), want);
   });
 }
 

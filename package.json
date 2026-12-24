@@ -11,7 +11,7 @@
   "scripts": {
     "build": "node site/build.ts && node tools/deploy/manifest.mjs dist",
     "check": "node tools/check/run.ts",
-    "check:data": "node tools/check/run.ts hygiene encoding safety honorifics quran ids addresses schema sources licences cites hiero doclinks contrast",
+    "check:data": "node tools/check/run.ts hygiene encoding safety honorifics quran ids addresses schema sources licences reviewed cites hiero doclinks contrast",
     "check:built": "node tools/check/run.ts html links images weight shell sitemaps manifest search texts",
     "check:browser": "node tools/check/browser.ts",
     "serve": "node tools/dev/serve.mjs",

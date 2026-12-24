@@ -1,5 +1,10 @@
 // The id registry. It gives every entity one permanent id and never gives the same id twice.
 // It is rebuilt from the records in `data/`, so a re-run of an ingest tool reuses the ids it gave before.
+//
+// A tool leaves its own records out when it loads the registry, because it is about to write them again. With
+// `remember` the registry still knows which id each of them had: the entity gets the same id again, and no other
+// entity gets it, even when the first one is gone. An id in `aliases` is taken for good as well: it is an old
+// address of the record that carries it.
 import { allRecords } from './jsonl.ts';
 import { isSlug } from './slug.ts';
 import type { Rec } from './types.ts';
@@ -9,16 +14,58 @@ export class Registry {
   private byKey = new Map<string, string>();
   /** Lower-cased ids that are taken. */
   private taken = new Set<string>();
+  /** External key to the id that the calling tool gave to it in the run before. */
+  private former = new Map<string, string>();
+  /** Lower-cased ids that the calling tool gave in the run before. They wait for their own entity. */
+  private reserved = new Set<string>();
+  /** The former ids of each record of the calling tool. */
+  private oldNames = new Map<string, string[]>();
+  /** Lower-cased ids that a record carries as an alias. */
+  private aliasIds = new Set<string>();
 
-  static load(skipSource?: (rec: Rec) => boolean): Registry {
+  static load(skipSource?: (rec: Rec) => boolean, opts: { remember?: boolean } = {}): Registry {
+    return Registry.fromRecords(allRecords(), skipSource, opts);
+  }
+
+  static fromRecords(recs: Iterable<Rec>, skipSource?: (rec: Rec) => boolean, opts: { remember?: boolean } = {}): Registry {
     const r = new Registry();
-    for (const rec of allRecords()) {
-      if (skipSource?.(rec)) continue;
-      r.claim(rec.id, Registry.keysOf(rec));
-      // A former id leads to this record: no other record may take it.
-      for (const a of rec.aliases ?? []) r.claim(a);
+    for (const rec of recs) {
+      const own = skipSource?.(rec) ?? false;
+      if (own && !opts.remember) continue;
+      if (own) r.remember(rec);
+      else r.claim(rec.id, Registry.keysOf(rec));
+      for (const a of rec.aliases ?? []) { r.taken.add(a.toLowerCase()); r.aliasIds.add(a.toLowerCase()); }
     }
     return r;
+  }
+
+  private remember(rec: Rec): void {
+    this.reserved.add(rec.id.toLowerCase());
+    for (const k of Registry.keysOf(rec)) if (!this.former.has(k)) this.former.set(k, rec.id);
+    this.oldNames.set(rec.id, [...(rec.aliases ?? [])]);
+  }
+
+  /** The id that the calling tool gave to an external key in the run before. */
+  formerId(key: string): string | undefined {
+    return this.former.get(key);
+  }
+
+  /** True when a record carries the id as an alias. */
+  isAlias(id: string): boolean {
+    return this.aliasIds.has(id.toLowerCase());
+  }
+
+  /** The former ids of a record of the calling tool, as the run before wrote them. */
+  aliasesOf(id: string): string[] {
+    return this.oldNames.get(id) ?? [];
+  }
+
+  /**
+   * The ids that the calling tool gave in the run before and that nothing carries now: they are not among the ids
+   * that it has written, and no record has them as an alias.
+   */
+  lost(written: Set<string>): string[] {
+    return [...this.oldNames.keys()].filter((id) => !written.has(id) && !this.aliasIds.has(id.toLowerCase())).sort();
   }
 
   static keysOf(rec: Rec): string[] {
@@ -45,8 +92,9 @@ export class Registry {
   }
 
   /**
-   * Returns the id for an entity. If one of its keys is known, the same id comes back. Otherwise the first free
-   * candidate slug is taken; when all are taken a number is added to the first one.
+   * Returns the id for an entity. If one of its keys is known, the same id comes back, and so does the id that
+   * the calling tool gave to it in the run before. Otherwise the first free candidate slug is taken; when all are
+   * taken a number is added to the first one. A slug that belonged to another entity in the run before is not free.
    */
   mint(cls: string, candidates: string[], keys: string[]): string {
     const known = this.lookup(keys);
@@ -54,15 +102,18 @@ export class Registry {
       this.claim(known, keys);
       return known;
     }
+    const before = keys.map((k) => this.former.get(k)).find((id) => id?.startsWith(cls + '/') && !this.has(id));
+    if (before) { this.claim(before, keys); return before; }
     const slugs = candidates.filter((s) => s && isSlug(s));
     if (slugs.length === 0) throw new Error(`No usable slug for ${cls} with keys ${keys.join(', ')}`);
+    const free = (id: string) => !this.has(id) && !this.reserved.has(id.toLowerCase());
     for (const s of slugs) {
       const id = `${cls}/${s}`;
-      if (!this.has(id)) { this.claim(id, keys); return id; }
+      if (free(id)) { this.claim(id, keys); return id; }
     }
     for (let n = 2; ; n++) {
       const id = `${cls}/${slugs[0]}-${n}`;
-      if (!this.has(id)) { this.claim(id, keys); return id; }
+      if (free(id)) { this.claim(id, keys); return id; }
     }
   }
 }

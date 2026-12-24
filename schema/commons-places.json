@@ -1,0 +1,33 @@
+{
+  "about": "Words that say where a picture of Wikimedia Commons was made, read in its title and its categories by tools/ingest/commons-media.ts. This is a museum of Egypt: a picture that names a place of `elsewhere` and no place of `egypt` is left out. A picture that names both, or neither, stays until someone has looked at it; what the look decides is written in schema/media-review/commons.json under `drop`. A word is matched whole and without regard to capitals; `*` at its end stands for any further letters; a space also matches a hyphen. Keep `elsewhere` to names that mean one place only: a doubtful name belongs in neither list, and the look decides. The last entry of `elsewhere` is the title of the files of Félix Bonfils's album of the Holy Land (219 files: its cover, its text pages and its plates), every one of which was looked at.",
+  "egypt": [
+    "egypt*", "égypt*", "ägypt*", "egipt*", "egitt*",
+    "cairo", "caire", "kairo", "caïro", "alexandria", "alexandrie", "alexandrië",
+    "giza", "gizeh", "ghizeh", "gizah", "geezeh", "pyramid*", "piramide*", "sphinx", "sphynx", "sfinx",
+    "nile", "nil", "nilo", "nijl",
+    "karnak", "karnac", "luxor", "louxor", "louqsor", "thebes", "thèbes", "thebe", "theben",
+    "philae", "philæ", "aswan", "assouan", "assuan", "asswan", "edfu", "edfou",
+    "dendera", "denderah", "dendérah", "tentyris", "abydos", "memphis",
+    "saqqara", "saqqarah", "sakkara", "sakkarah", "medinet habu", "médinet abou", "ramesseum",
+    "kom ombo", "abu simbel", "abou simbel", "ipsamboul", "nubia", "nubian", "nubie", "nubië",
+    "suez", "port said", "port saïd", "ismailia", "ismaïlia", "sinai", "sinaï",
+    "esna", "esneh", "memnon", "fayum", "fayoum", "faiyum", "beni hasan", "beni hassan",
+    "rosetta", "rosette", "damietta", "damiette", "heliopolis", "matarieh", "matariyya",
+    "boulak", "boulaq", "bulaq", "gezira", "gezireh", "shubra", "choubra",
+    "mamluk*", "mamelouk*", "khedive", "fellah*", "copt*",
+    "kalabsha", "kalabsheh", "dakka", "dakkeh", "derr", "siout", "asyut", "assiut", "minieh", "minya",
+    "silsila", "silsileh", "biggeh", "bigeh", "elephantine", "roda", "rhoda",
+    "valley of the kings", "deir el bahari", "colossi", "gournah", "qurna", "dahshur", "dahshûr", "meidum",
+    "pharao*", "ramses", "ramsès", "rameses", "hathor", "isis", "obelisk*", "obélisque*"
+  ],
+  "elsewhere": [
+    "palestin*", "jerusalem", "jérusalem", "jeruzalem",
+    "syria", "syrian", "syrie", "syrië", "lebanon", "lebanese", "liban", "libanon",
+    "baalbek", "baalbeck", "balbek", "balbeck", "ba'albek",
+    "damascus", "damas", "damaskus", "beirut", "beyrouth",
+    "holy land", "terre sainte",
+    "greece", "grèce", "grece", "griekenland", "athens", "athènes", "athene", "acropolis", "acropole", "parthenon",
+    "constantinople", "istanbul", "turkey", "turquie", "aleppo",
+    "souvenirs d'orient, 1878"
+  ]
+}

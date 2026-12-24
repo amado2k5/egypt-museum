@@ -1,12 +1,13 @@
 // Objects of the Walters Art Museum, Baltimore, from its open data (CC0).
 //   node tools/ingest/objects/walters.ts
 // The harvest holds more than Egypt; the harvester's list `egypt-selection.txt` says which objects belong here.
+// The list was made by words, so it also holds works of other lands that only name Egypt (`ofAnotherLand`).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { harvestMonth, manifestFor } from '../lib/manifest.ts';
 import { RAW } from '../lib/paths.ts';
 import { loadJsonFolder } from '../lib/rawcache.ts';
-import { ObjectRun, type ObjIn } from './lib.ts';
+import { dynastyTerms, ObjectRun, type ObjIn } from './lib.ts';
 
 type Walters = {
   ObjectID: string; AccessionNumber?: string; ObjectName?: string; DateBeginYear?: string; DateEndYear?: string;
@@ -27,6 +28,16 @@ const slim = (d: any): Walters => {
   };
 };
 
+/**
+ * True for a work that the museum gives to another land: a French ivory, a Russian icon, a Persian painting of
+ * the Safavid court. Such a work names Egypt only in its story ("Yusuf and Zulaykha", a saint of Alexandria) and
+ * is not an object of Egypt (decision D139).
+ */
+export function ofAnotherLand(w: Pick<Walters, 'Culture' | 'DateText'>): boolean {
+  return /\b(?:Persian|Iranian|French|Russian|Chinese|Japanese|Korean|Indian|Mughal|Flemish|Sicilian|Georgian|Armenian)\b/i.test(w.Culture ?? '') ||
+    /\bSafavid\b|\bQajar\b|\bTimurid\b|\bMughal\b/i.test(w.DateText ?? '');
+}
+
 /** The museum's text without its markup and without its closing note to the reader. */
 export function plainText(html: string | undefined): string {
   return (html ?? '').replace(/<p>For the latest information[\s\S]*$/i, ' ').replace(/<[^>]+>/g, ' ')
@@ -34,12 +45,16 @@ export function plainText(html: string | undefined): string {
 }
 
 export function mapWalters(w: Walters, images: { n: number; url?: string; licence?: string }[]): ObjIn {
+  // The field "Dynasty" also holds periods ("Predynastic", "Ptolemaic"), alone or beside a dynasty with "|".
+  const terms = (w.Dynasty ?? '').split('|').map((t) => t.trim()).filter(Boolean);
+  const dynasty = dynastyTerms(terms);
+  const periods = [w.Period ?? '', ...terms.filter((t) => !dynastyTerms([t]))].filter((t, i, all) => t && !all.slice(0, i).some((x) => x.toLowerCase().includes(t.toLowerCase())));
   return {
     sid: w.ObjectID, url: w.ResourceURL || `https://art.thewalters.org/detail/${w.ObjectID}`,
     name: w.ObjectName, title: w.Title, classification: w.Classification, medium: w.Medium,
     about: plainText(w.Description),
     dateText: w.DateText, begin: w.DateBeginYear, end: w.DateEndYear, trustDates: 'numbers',
-    period: w.Period, dynasty: w.Dynasty, reign: w.Reign, culture: w.Culture,
+    period: periods.join(', ') || undefined, dynasty, reign: w.Reign, culture: w.Culture,
     dimensions: w.Dimensions, accession: w.AccessionNumber,
     creditLine: (w.CreditLine ?? '').trim(), provenance: w.Provenance,
     images: images.map((i) => ({ base: `walters/${w.ObjectID}-${i.n}`, url: i.url, licence: i.licence })),
@@ -59,6 +74,7 @@ function main(): void {
   for (const { data } of items) {
     if (!data?.ObjectID) { run.leftOut('not a record'); continue; }
     if (!selection.has(data.ObjectID)) { outside++; continue; }
+    if (ofAnotherLand(data)) { run.leftOut('a work of another land that only names Egypt'); continue; }
     const images: { n: number; url?: string; licence?: string }[] = [];
     for (let n = 0; n < 40; n++) {
       const line = manifest.get(`museums/walters/images/${data.ObjectID}-${n}.jpg`);

@@ -1,0 +1,15 @@
+{
+  "about": "The handling flags of a record (`flags[]`). A flag is set by an ingest tool from the words or the statements of the source; each one changes what a page shows. The check `schema` refuses a flag that is not in this list. `classes` names the classes that may carry the flag.",
+  "flags": {
+    "human-remains": {"classes": ["media", "object"], "about": "The picture shows, or the object is, the remains of a person. The page shows it only behind a notice and a blurred preview that the visitor chooses to open."},
+    "prophet-depiction": {"classes": ["media", "object"], "about": "A figurative depiction of a prophet or of a Companion of the Prophet Muhammad. The picture has no file and is never shown; the record keeps its text."},
+    "no-depiction": {"classes": ["person"], "about": "A prophet, a Companion or a member of the household of the Prophet Muhammad, or a figure of the stories of the prophets. No tool gives this person a picture, and no page shows one as the picture of this person. The marks that give the flag are in schema/no-depiction.json."},
+    "contested": {"classes": ["person", "event", "topic", "work", "group", "monument", "state", "object", "place"], "about": "islam.museum marks the record as sensitive or as told from several perspectives."},
+    "rough-position": {"classes": ["place", "monument"], "about": "The point is a rough position, not a surveyed one."},
+    "doubtful-position": {"classes": ["place", "monument"], "about": "The sources disagree about the point, or the point cannot be right. The page says so, and the point takes no part in the lists of what is near."},
+    "snapped": {"classes": ["place", "monument"], "about": "The point of the source lay outside its district and was moved into it."},
+    "romanised": {"classes": ["place"], "about": "The English name was romanised by the museum from the Arabic name."},
+    "ar-spaced": {"classes": ["place"], "about": "The Arabic name of the administrative list had run-together words; the museum put the spaces back."},
+    "needs-english-name": {"classes": ["source"], "about": "The title of the source is in Arabic letters; it has no English title yet."}
+  }
+}

@@ -11,6 +11,7 @@ import { Out } from './lib/out.ts';
 import { byImportance, byName, load, type R } from './lib/store.ts';
 import { buildAssets } from './lib/assets.ts';
 import { arabicIndex, azIndex, listPages } from './templates/lists.ts';
+import { hasThumb } from './templates/parts.ts';
 import { CLASS_INDEX, GROUP_CAP, groupSlug, recordPage } from './templates/record.ts';
 import { governorateList, hallPages, placeWays } from './templates/halls.ts';
 import { axisPages } from './templates/axes.ts';
@@ -76,7 +77,7 @@ for (const [cls, list] of store.byClass) {
     for (const g of groups) {
       if (g.list.length <= (g.cap ?? GROUP_CAP)) continue;
       bump('page:connections', listPages(store, out, {
-        base: `${r.url}${groupSlug(g.key)}/`, title: `${r.label}: ${g.title}`, items: g.list, from: r.id,
+        base: `${r.url}${groupSlug(g.key)}/`, title: `${r.label}: ${g.title}`, items: g.list, from: r.id, cert: g.cert,
         crumbs: [[r.url, r.label]], hall: store.schema.classes[cls].hall, chapter: r.chapter, reach: r.reach,
       }));
     }
@@ -145,10 +146,13 @@ if (!only) {
   // A name that very many objects share gets one list, and one entry in the index that leads to it.
   const groups = nameGroups(store.byClass.get('object') ?? []);
   for (const g of groups.values()) {
-    const items = g.ids.map((id) => store.byId.get(id)!).sort((a, b) => Number(!a.img?.length) - Number(!b.img?.length) || byImportance(a, b));
+    // "With a picture" means a picture that the list shows: a veiled picture is not shown in a list.
+    const items = g.ids.map((id) => store.byId.get(id)!).sort((a, b) => Number(!hasThumb(store, a)) - Number(!hasThumb(store, b)) || byImportance(a, b));
+    const anyPicture = items.some((r) => hasThumb(store, r));
     bump('page:named', listPages(store, out, {
       base: g.url, title: `Objects named “${g.name}”`, items, hall: 'collection', pic: true,
-      intro: 'Every object of the collection that has this name. Objects with a picture come first. Each line names the museum that holds the object and the number that the museum gave to it.',
+      // Most shared names are of objects that no museum gave a picture of; the list does not promise pictures then.
+      intro: `Every object of the collection that has this name. ${anyPicture ? 'Objects with a picture come first. ' : ''}Each line names the museum that holds the object and the number that the museum gave to it, where the source gives them.`,
       crumbs: [['/collection/', 'Collection'], [CLASS_INDEX.object, 'Objects']],
     }));
   }

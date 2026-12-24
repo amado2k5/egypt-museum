@@ -21,7 +21,9 @@ export type HonNames = {
   prophets: string[];
 };
 
-export const SIGN = '<span class="hon" lang="ar">\uFDFA</span>';
+// The sign is one Arabic letter form. Without its own <bdi> and the mark after it, the full stop and the number of
+// a note that follow it would jump to its left.
+export const SIGN = '<bdi class="hon" lang="ar">\uFDFA</bdi>&lrm;';
 export const FORMULA = { m: '(may God be pleased with him)', f: '(may God be pleased with her)' };
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

@@ -61,6 +61,10 @@ const REMAINS: RegExp[] = [
 // Plain statements. "Human head" and "human feet" are not among them: they describe the shape of a jar lid or
 // of a bowl ("Canopic jar with human head", "Bowl with human feet").
 const EXPLICIT = /\bhuman (?:remains?|bones?|skulls?|skeletons?|hair|teeth|tooth|tissue|skin|mandibles?|jaws?|crani(?:um|a)|mumm(?:y|ies))\b|\bmummified human\b|\((?:probably|possibly) human\)/;
+// A wig, a bundle of hair extensions and a braid are things made of cut hair and worn in life. The hair in them
+// does not make the object the remains of a person (decision D135); a plain "human remains" still does.
+const HAIR_WORK = /\bwigs?\b|\bhair ?pieces?\b|\bhair extensions?\b|\bextensions? of hair\b|\bbraids?\b|\bplaits?\b|\bfalse (?:hair|beards?)\b|\bhair ?nets?\b/;
+const HAIR_WORDS = /\b(?:human )?hair\b(?: \((?:probably|possibly) human\))?/g;
 const ANIMAL_REMAINS = new RegExp(`\\banimal remains\\b|\\bsacred animal\\b|\\banimal mumm|\\b${ANIMAL}s? bones?\\b`);
 // A title that names the remains first, or says that the object holds them.
 const TITLE_LEAD = /^\s*(?:(?:the|an?|egyptian|partial|unwrapped|wrapped|naturally|contracted|upper|lower|part of an?) ){0,3}(?:(?:head|hands?|foot|feet|arms?|legs?|body|face|skull|remains) of (?:an? |the )?(?:[a-z]+ )?)?(?:human )?(?:mumm(?:y|ies)|mummified|skulls?|skeletons?|embalmed)\b/;
@@ -80,12 +84,14 @@ function strip(text: string): string {
  * "Turban, mummy of a child"), then a title that names the remains first ("Mummy of Hapimen") or says that the
  * object holds them ("Coffin with the mummy of …"). A mummy that is only the subject of a scene ("Stela showing
  * Anubis and a mummy on a bed") or the place where a thing was found ("Bracelet from the mummy of Wah") does not
- * count. An animal mummy is not the remains of a person.
+ * count. An animal mummy is not the remains of a person, and neither is a wig or a braid of cut hair.
  */
 export function isHumanRemains(x: FlagText): boolean {
-  const medium = strip(x.medium ?? '');
-  const name = strip(x.name ?? '');
-  const title = strip(x.title ?? '');
+  const worked = HAIR_WORK.test(` ${(x.name ?? '').toLowerCase()} `) || HAIR_WORK.test(` ${(x.title ?? '').toLowerCase()} `);
+  const text = (t: string | undefined) => (worked ? strip(t ?? '').replace(HAIR_WORDS, ' ') : strip(t ?? ''));
+  const medium = text(x.medium);
+  const name = text(x.name);
+  const title = text(x.title);
   if (EXPLICIT.test(medium) || /\bhuman\b/.test(medium) && REMAINS.some((re) => re.test(medium))) return true;
   if (EXPLICIT.test(name) || EXPLICIT.test(title)) return true;
   if (ANIMAL_REMAINS.test(medium) || ANIMAL_REMAINS.test(` ${(x.name ?? '').toLowerCase()} `) ||
@@ -101,12 +107,26 @@ export function isHumanRemains(x: FlagText): boolean {
   }
   if (PICTURE_NAME.test(head)) return false;
   // A lock of hair of a person: the object is named "Hair" and nothing else.
-  if (/^\s*(?:human )?hair(?: samples?| locks?)?\s*$/.test(head)) return true;
+  if (!worked && /^\s*(?:human )?hair(?: samples?| locks?)?\s*$/.test(head)) return true;
   if (TITLE_LEAD.test(title) || TITLE_HOLDS.test(title)) return true;
   // Of the longer text only the opening words count: "Mummy of a child, wrapped in linen. …".
   const lead = strip((x.desc ?? '').split(/[.;]/)[0].slice(0, 80));
   if (TITLE_LEAD.test(lead) && !ANIMAL_REMAINS.test(lead)) return true;
   return false;
+}
+
+/**
+ * True when the words say that a thing of the kind "mummy" is not the body of a person: the remains of an
+ * animal, a figure of grain, or a thing made for a mummy ("Mummy band"). The object tools ask this before they
+ * veil a picture only because its object is of the kind "mummy".
+ */
+export function saysNotHumanMummy(x: FlagText): boolean {
+  const raw = ` ${[x.name, x.title, x.medium].filter(Boolean).join(' | ').toLowerCase()} `;
+  if (EXPLICIT.test(raw)) return false;
+  if (ANIMAL_REMAINS.test(raw) || new RegExp(`\\b${ANIMAL}s?\\b`).test(raw)) return true;
+  // Every "mummy" of the name and the title stands in a harmless phrase: "Tab from Mummy Band", "Corn mummy".
+  const left = strip([x.name, x.title].filter(Boolean).join(' | '));
+  return !REMAINS.some((re) => re.test(left));
 }
 
 // The caption of a photograph or of a plate, and a category of Wikimedia Commons, name what the picture shows.

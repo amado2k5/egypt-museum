@@ -845,3 +845,216 @@ name "الزعيم" is how many people look for Adel Emam); a list of words only
 **D182 · A measure is read together with its unit.** The compact work file of Wikidata kept the number of a quantity and dropped the unit, and the ingest wrote "m" or "km" after it: a footballer stood 183 m tall, and the tomb of Tutankhamun was 30.79 km
 long. `tools/ingest/wikidata-measures.ts` reads amount and unit from the harvest, and `tools/ingest/lib/measures.ts` turns them into one form: people and small things in centimetres, buildings in metres, lands in square kilometres. A unit that
 is not in the table and a size that the kind of thing cannot have give no fact. Run it again after every merge that brings older records. Set aside: leaving all measures out (they are worth having: the size of an amulet tells much).
+
+## The picture review of the set "objects and pictures" (24 December 2026)
+
+An independent review of the set found pictures that broke two binding rules: prophets shown, and human remains
+shown without the notice. These decisions repair it. (Their first names were `D-objsafe-1` to `D-objsafe-11`; the
+numbers D79 to D130 belong to branches that were in work at the same time.)
+
+**D131 · What the looking decides is kept in a list: `schema/media-review/<source>.json`.** Words cannot
+see a picture: a print lettered "Exod. XII 30" shows Moses and no title says so, and a title with "Mohammed Ali" is
+a page of calligraphy. So every picture set is also looked at, and the result is four small lists per source:
+`looked` (which pictures, how, when), `flag` (a flag the words did not give), `clear` (a flag the words gave
+wrongly) and `drop` (a record the museum leaves out). One loader (`tools/ingest/lib/media-review.ts`) reads the
+folder, and every tool that writes object or media records applies it after its word rules. An entry for an object
+holds for all its pictures; an entry for a picture holds for that picture and is read after the object's. An
+object whose every picture is hidden carries `prophet-depiction` itself, as in D74, so its page gives the notice
+and the link to the holder. Set aside: writing the flags into `data/` by hand (the next run would lose them) and a
+list inside each tool (nobody could read it or check it).
+
+**D132 · An entry that meets no record stops the run, and the check `reviewed` holds the list to the records.**
+The ids of dropped records are not kept anywhere, so a misspelt `drop` could only be noticed while the tool runs:
+`ObjectRun.finish()` fails when an entry of its source was never used. The check (`tools/check/media-review.ts`, part
+of `npm run check`) says: every listed id exists or is named as dropped; no flagged or dropped picture has a file in
+the pack index, in `derived/media/` or in the work folder of the derived pictures; every published picture belongs to
+a set that `looked` names, and `looked` counts at least as many pictures as are published. Why so strict: a set that
+nobody has thought of must not reach the site by being forgotten. What the check cannot do: it adds up the counts, and
+it does not read the words that say whether a picture was looked at or was covered by the word rules alone
+(D133). A person who reads the list sees that. An entry that no longer meets a record also stops the run when a
+later word rule leaves the record out; then the entry is taken out of the list.
+
+**D133 · `looked` says honestly how each picture was covered, and "by words alone" is a way that must be
+named.** Every picture of Wellcome Collection and of the Walters was looked at (640 and 19). Of the Met and of
+Cleveland the pictures looked at are those of every object that ends after 30 BCE, has no date, has a word of religion
+in its text, has a word of remains, is of the kind mummy, or carries the Met's tag Mummies or Skulls; the rest
+(objects of pharaonic Egypt with none of these words) is entered as "not looked at; covered by the word rules alone".
+The word lists are written out in `met.json`. Why: a prophet of the Bible or the Qur'an is not shown in an object made
+before the Roman period, and the Met's Egyptian department gives each object's date. Set aside: looking at all 13,588
+pictures of the Met in this set (a later pass may do it; the list would then say so). So 12,303 pictures of the Met
+and 810 of Cleveland are published that nobody has looked at. A second reader looked again at the 531 pictures of
+Wellcome Collection that the site then showed and at 444 of the Met and of Cleveland (those with the strongest words,
+with no date, or with figures of after 250 CE). That second look found no prophet and no remains that the first had
+missed; it took out one more print (D140). The counts of `looked` are not raised by a second look: a picture
+counts once.
+
+**D134 · The museum does not hand out what it does not show.** The media record of a hidden picture has no
+`file`, and its source address is the holder's page, not the picture file, so `/data/media.jsonl.gz` gives no
+direct address of a picture of a prophet. A veiled picture keeps its address in the data (the picture is shown to
+the visitor who opens it), but its caption gives no link to the original file.
+
+**D135 · Worked hair is not human remains.** A wig, a hair piece, a bundle of extensions and a braid are
+made things of cut hair, worn in life; they are shown without the notice. A record that says "human remains" in
+plain words is still flagged. One test case was changed by this decision (`Wig`, medium `Human hair`: no flag).
+
+**D136 · The notice stands where remains are in the picture, and the picture does not load before the visitor
+asks.** A veil is right for a photograph of a body or of remains, and for a drawing made as a record of a real body (a
+mummy unwrapped, men hanged, the dead of a battle). It is wrong for a coffin, case or canopic jar when no remains are
+to be seen in it, for the mummy of an animal, for a living person before an execution, for an ancient wall painting of
+a mummy and for imagined scenes; `veil.summary` says "This picture shows human remains", and that must be true. On the
+page the veil is a closed `<details>` with the 64 px blurred preview and a link to the picture file; no `<img>` of the
+sharp picture is in the page. With scripts, opening the notice puts the picture in place of the link; without scripts
+the link opens the picture. Set aside: `loading="lazy"` on a hidden image (browsers may still fetch it).
+
+**D137 · The rule that admits a work of Wellcome Collection was tightened and widened after every title
+was read.** A subject heading "Mummies" or "Pyramids" no longer admits a work (it is also given to a museum of the
+Congo and to a French herbal); a bare "pyramid" or "obelisk" does not (a garden ornament, a troupe of gymnasts);
+the Egyptian Hall of London, the Egyptian Bazaar of Constantinople and Cairo in Illinois are named as things that
+only sound Egyptian; a work that names Sudan, Abyssinia, Constantinople, the Congo, America, Turkey or Petra and
+neither Egypt nor Cairo is of that country. Hathor, Hatshepsut, Deir el-Bahri and "miles from Alexandria" were
+added, which admits works that the first rule left out. What words cannot settle is in the list as `drop`.
+
+**D138 · A work of Wellcome Collection is a picture or a book unless the catalogue says that it is a museum
+object.** The kind comes, in this order, from the technique in the title ("Coloured lithograph by …"), the genre of
+the catalogue (a genre of prints before "Sketches" and "Photographs"), the form of a library title, the picture
+number (N numbers are photographs), and only then from the words of the title. Before, the title decided, and a
+photograph of a bazaar was a "vessel".
+
+**D139 · A modern forgery and a work of another land are not objects of the history of Egypt.** Cleveland:
+a record that the museum calls a "Modern forgery", a "Modern pastiche" or "essentially modern", without an "or",
+is left out; "Roman Empire or modern forgery" stays, with the museum's doubt in its text. A note of a cataloguer is
+not printed as a date. Walters: the "Egypt" selection of the harvest holds Persian folios, a French figurine and a
+Russian icon; a record whose culture names another land (Persian, French, Russian and others) or whose date names
+a court of another land (Safavid, Qajar, Timurid, Mughal) is left out.
+
+**D140 · A nude studio photograph and erotic or bare-breasted prints of the modern period are left out; the
+nudity of ancient art stays.** The builder decided this on the founder's behalf; the founder was not asked, and the
+final report names it. They are `drop` entries with the reason, so the decision can
+be read and undone record by record. A figurine of a goddess, a tomb painting and an engraving of an ancient statue
+stay. One entry was made in doubt by the second reader: "Nubian Females" (1848, `object/wellcome-c985v6rv`) is a print
+of costumes and not of love, but it shows a bare-breasted girl, and the reason of the decision (the museum is for
+children and classrooms too) holds for it. Left for the founder: four ancient objects of the Met whose titles name a
+sexual subject (`object/met-547676`, `met-552336`, `met-553485`, `met-329899`) are shown, because the decision keeps
+ancient art.
+
+**D141 · A caption links to the object's page at its holder and, where the record has it, to the original
+picture file.** Not for a hidden or a veiled picture (D134). A named list ("amulet") puts the objects with
+a picture that can be shown as a thumbnail first, and says "Objects with a picture come first" only when one has.
+
+**D220 · A findspot that could be two places is linked to neither, and importance decides only between a
+well-known site and an obscure one.** "El-Amrah and Abydos", "Tomb of Dagi (MMA 807) and Tomb TT 66" and "Athribis"
+with no region give no closer link than the source is sure of. The words of the source stay on the page. Two sites
+that the source marks as uncertain ("Ballas (uncertain), Naqada (uncertain)") each get a link with the doubt. Why:
+the review of the objects found 204 of them at a wrong place, each because one record was taken where two could answer.
+
+**D221 · `place/nubia` is the findspot only where the source names Nubia and no site that has a record.** On
+24 December 2026 that is 1,048 objects; 620 of them are from Areika, which has no record yet. The page says "Nubia",
+and the fact "place" gives the site. "Fayum" in a museum's record is the oasis (`place/faiyum-oasis`) and not the
+city; "Medinet el-Fayum" is the city. Why: a wide link that is true brings the object to its country, and a record
+for the site, when it comes, gives the closer link in the next run with no change to the code.
+
+**D222 · A date that contradicts itself gives no year, and the label does not repeat it.** An end before
+the start, a year after the present, and an end in the common era for an object whose every period ended before it.
+The words of the museum stay as the fact "date", and each run writes the list. Set aside: turning the two years
+round, or adding a missing "BCE". Why: such a repair is a guess, and the museum cannot know which half is wrong.
+
+**D223 · An id that a run no longer gives becomes an alias, and the check `addresses` compares with the published version.** The
+registry reads the shards that its tool wrote in the run before. When the record of another tool takes the place of
+an entity, it carries the old id as an alias, and the site makes a redirect of it. The check reads the ids of the
+base commit and fails when one is neither a record nor an alias. Why: the tools of the objects took over 189 records
+of the Wikidata tool, and each address was lost while every check passed.
+
+**D224 · A monument that a museum keeps stays a monument, and the museum's record points to it.** This is
+for the Temple of Dendur and the Tomb of Perneb. The monument keeps its id, its point and its Wikidata id; the
+record of the Met has `same_as` to it and no Wikidata id of its own. Set aside: an alias from the monument to the
+object. Why: a temple belongs in the hall of the monuments and on the map of Nubia, and the record of the Met has
+what the Met says about it. Two records of one thing are allowed here because each says that the other exists.
+
+**D225 · Two records of one holder with one inventory number are one object.** The record made from the
+museum's own data stays; the other id becomes its alias, and its names stay with their source. Why: Wikidata does not
+always carry the id of the museum, and three objects had two pages.
+
+**D226 · A size without a unit is left out.** Two helpers found the same fault on the same day: the first
+version gave every height "m" and every length "km", so one man was 198 m tall. One solution stays, the one of D182:
+`tools/ingest/lib/measures.ts` reads the amount and the unit together, and an area in metres or a height in square
+metres gives nothing. The work file of the entities now keeps the unit as well.
+
+**D227 · A holder is made only for a museum, a library, an archive or a collection that holds an object of
+the museum.** The words of the label and the types of the entity say what it is. An object whose source names a
+person, or nothing, has no holder, and the Collection hall counts it. Why: "held by" is a statement about where a
+visitor can see the object.
+
+**D228 · The size of the collection is counted from the records, in one function.** `site/lib/holdings.ts`
+gives the home page, the Collection hall, the About page and `llms.txt` one sentence. Only a holder that keeps an
+object of the collection is counted. Why: three pages said "210 museums and libraries", which was the number of
+holder records and not of keepers.
+
+**D229 · A museum number is found by the forms that people type.** The words of a name are cut between
+letters and digits, and zeros at the start of a number are dropped: "9.182.7" finds "09.182.7a–c", "6043" finds
+"E6043", "77" finds "E77A". Such a short form ranks right after the same name, so that numbers which only hold a 77
+do not hide it. Only the number of the object is a name of it; the number of the lot is not. A title over 120 letters is
+filed by its first words. Why: a visitor copies the number from a label or a book, and the forms differ.
+
+**D230 · A doubt of the source is shown beside the connection, in both directions.** The words are "in the
+source:" and the doubt that the record keeps ("said to be", "uncertain", "near"). A group with a second statement
+of the same connection and no doubt shows none. Why: the records kept the doubt and no template read it, so 3,315
+links from 2,530 objects to a place were shown as certain.
+
+## Pictures on the pages of places, monuments and people (added with Set 9)
+
+(Their first names were `D-pictures-1` to `D-pictures-6`.)
+
+**D142 · A person who is never shown carries the flag `no-depiction`, and the marks that give the flag are
+data.** A prophet, a Companion or a member of the household of the Prophet Muhammad, and a figure of the stories of
+the prophets, never gets a picture: no tool links one, and no template shows one as the picture of that person.
+The flag comes from islam.museum's own marks, from statements of Wikidata and from a short hand list, all in
+`schema/no-depiction.json`; a doubt is decided for the flag. The flags of all records now have a list,
+`schema/flags.json`, and the check `schema` refuses a flag that is not in it. Why: islam.museum's rule covers
+historical art, so a portrait that Wikidata offers for such a person (a miniature, a calligraphic roundel beside
+a figure, the mosque that bears the name) must never become "the picture of" the person; and a list that a
+person can read and correct is better than a rule hidden in code.
+
+
+**D143 · Every picture of Wikimedia Commons is looked at before the museum shows it, and the look is
+written down.** `schema/media-review/commons.json` says which sets were looked at and holds what the look found:
+flags that the words did not give, flags that the words gave wrongly, and pictures to leave out. The Commons
+tool writes no record while a set of its list has a picture that nobody looked at, and the check `reviewed` reads
+the committed records against the list. When in doubt whether a figure is a prophet, the picture is flagged. Why:
+the review of the objects set found a mosaic of Christ under a title that names only a church, and ten place
+photographs that the words had flagged for the name of a gate or a pool. Words read captions; the rule is about
+what a picture shows.
+
+**D144 · A picture that is not of Egypt is left out.** The words of the title and the categories decide
+the clear cases (`schema/commons-places.json`: a place elsewhere and no place of Egypt); a person decides the
+others by looking, with a `drop` entry. The list `elsewhere` holds only names that mean one place. Why: this is a
+museum of Egypt, and 843 of the 1,081 pictures of the set `bonfils` show Jerusalem, Syria, Lebanon, Athens and
+Istanbul; a short list of sure names cannot take a picture of Egypt away in a later set, and what it misses is
+caught by the look that every picture gets anyway.
+
+**D145 · The licence of a Commons file is stored as the source states it; Egyptian public domain alone
+is not copied.** "No restrictions" (No known copyright restrictions, the statement of a holding institution on
+Flickr) has its own class, `no-known-restrictions`, and is no longer stored as public domain. A file whose one
+ground on Commons is "PD Egypt" has the class `egypt-pd` and gets no record, as `schema/licences.json` rules for
+that class; so does a file whose only grounds are the law of one other country that is not the United States. A picture that an AI tool made or changed gets no record. Why: the founder's rule copies "only
+material whose licence allows reuse", so the record must say truly what the source claims; and the museum had
+already decided for its books that public domain in Egypt, with the status elsewhere unchecked, is read and
+cited but not copied. **Open for the founder:** the rule names the public domain and the Creative Commons
+licences; "no known copyright restrictions" is neither. The museum copies these pictures for now (33 in the
+museum on 24 December 2026, from the New York Public Library and Cornell University Library), because the
+holder states that it knows of no restriction and Commons accepts the statement; setting `copy` to `false` for
+the class in `schema/licences.json` takes them all out at the next run.
+
+**D146 · When Commons names no author and the licence asks for a credit, the credit line names whom the
+file credits.** "Unknown artist; credit: Mbzt 2011, CC BY 3.0, via Wikimedia Commons". Why: third-party material
+keeps its credit; for a photograph of an ancient work the "artist" is unknown and the photographer, who holds
+the licence, stands in the other field.
+
+**D147 · Picture links are derived data in `derived/pictures/`, made by two rules, and a person can refuse
+one.** A picture of Commons belongs to a record when its file name is the record's image statement on Wikidata,
+or when one of its categories is the record's Commons category (not for people). The links are written to
+`derived/pictures/<class>.jsonl` and the site adds them to the record when it loads; they are not written into
+the shards. A link that a person looked at and found wrong goes into `schema/picture-links.json`. Why: both
+rules rest on statements that are already sourced, so a link needs no new judgement by a model; a shard belongs
+to the one tool that writes it, and islam.museum's records are read-only copies, so a second tool must not write
+into either; and a category on Commons is wide enough to hold the title page of a book beside the fortress it is
+filed under, which only a look finds.

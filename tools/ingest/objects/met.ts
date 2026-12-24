@@ -13,6 +13,8 @@ type Met = {
   geographyType?: string; country?: string; region?: string; subregion?: string; locale?: string; locus?: string;
   excavation?: string; objectURL?: string; objectWikidata_URL?: string; artistDisplayName?: string; artistRole?: string;
   classification?: string; culture?: string; department?: string;
+  /** The subject terms that the Met gives to the object: "Christ", "Virgin Mary", "Mummies". */
+  tags?: string[];
 };
 
 const KEEP: (keyof Met)[] = ['objectID', 'isHighlight', 'accessionNumber', 'isPublicDomain', 'primaryImage', 'objectName',
@@ -39,6 +41,14 @@ export function isPlaceholder(url: string | undefined): boolean {
   return /\/(?:image-number-only|Images-Restricted)\.jpe?g$/i.test(url ?? '');
 }
 
+/**
+ * An address as it can be followed. The Met has file names with spaces, some with two in a row
+ * ("16.10.400  1.jpg"); as text the two would become one, and the address would lead nowhere.
+ */
+export function address(url: string | undefined): string | undefined {
+  return url?.trim().replace(/ /g, '%20');
+}
+
 export function mapMet(m: Met, image: { url?: string; licence?: string } | undefined): ObjIn {
   const sid = String(m.objectID);
   // "See 58.44.2a": the object is a part of another object, and the title only points to that record.
@@ -51,6 +61,8 @@ export function mapMet(m: Met, image: { url?: string; licence?: string } | undef
     url: m.objectURL || `https://www.metmuseum.org/art/collection/search/${sid}`,
     wikidata: q,
     name: m.objectName, title: pointer ? undefined : m.title, classification: m.classification, medium: m.medium,
+    // The prophet rule reads the Met's subject terms as it reads a title: "Christ", "Virgin Mary", "Crucifixion".
+    subjects: m.tags,
     moreFacts: pointer ? [{ k: 'note', v: m.title!.trim() }] : [],
     dateText: m.objectDate, begin: m.objectBeginDate, end: m.objectEndDate,
     period: m.period, dynasty: m.dynasty, reign: m.reign, culture: m.culture,
@@ -61,7 +73,7 @@ export function mapMet(m: Met, image: { url?: string; licence?: string } | undef
       locus: m.locus, excavation: m.excavation,
     },
     highlight: m.isHighlight === true,
-    images: shown ? [{ base: `met/${sid}`, url: image.url ?? m.primaryImage, licence: image.licence }] : [],
+    images: shown ? [{ base: `met/${sid}`, url: address(image.url ?? m.primaryImage), licence: image.licence }] : [],
     ...(facsimile ? { x: { facsimile: true } } : {}),
   };
 }
@@ -71,8 +83,11 @@ function main(): void {
   const { items, unreadable } = loadJsonFolder<Met>('met', dir, (d) => {
     const out: Record<string, unknown> = {};
     for (const k of KEEP) if ((d as Met)[k] !== undefined) out[k] = (d as Met)[k];
+    out.tags = ((d.tags ?? []) as { term?: string }[]).map((t) => t?.term).filter(Boolean);
     return out as Met;
-  });
+  }, 2);
+  // The work file of an older version of this tool has no subject terms, and the prophet rule would not see them.
+  if (items.length && !items.some((i) => Array.isArray(i.data?.tags))) throw new Error('met: the work file has no subject terms; run again with EGYPT_FRESH=1');
   const manifest = manifestFor(['met-open-access/images/']);
   const run = new ObjectRun({
     key: 'met', source: 'source/met-open-access', holder: 'holder/met', by: 'ingest/objects-met',

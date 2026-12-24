@@ -77,7 +77,8 @@ function start() {
 
   function item(hit) {
     const li = el('li', { class: 'card' }, el('a', { href: hit.url }, hit.label));
-    if (hit.name !== hit.label) {
+    // The first words of a very long title stand in the index as a name: the label says them already.
+    if (hit.name !== hit.label && !hit.label.startsWith(hit.name)) {
       const arabic = /[\u0600-\u06ff]/.test(hit.name);
       li.append(' ', el('span', { class: 'aka', lang: arabic ? 'ar' : 'und', dir: arabic ? 'rtl' : undefined }, hit.name));
     }

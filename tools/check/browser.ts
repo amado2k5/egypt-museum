@@ -80,10 +80,11 @@ function samplePages(): string[] {
   // Records chosen because they are long or hold much mixed-script text.
   // Places: the Arabic index, a governorate with its long lists, a district, a city, a village with a name that
   // the museum spaced, and a place with a hand-written note.
-  // Objects: the list of a shared name; an object with a picture, one whose picture is not shown (a depiction
-  // of a prophet), and one whose picture is behind the notice for human remains.
+  // Objects: the list of a shared name; an object with a picture, two whose picture is not shown (a depiction
+  // of a prophet; the second had a picture that the review list hides), one whose picture is behind the notice
+  // for human remains (a wrapped mummy), and a canopic jar whose picture needs no notice.
   first(/^\/collection\/named\/[^/]+\/$/);
-  for (const u of ['/object/met-543866/', '/object/si-chndm-1902-1-14/', '/object/met-543952/']) if (urls.includes(u)) pages.push(u);
+  for (const u of ['/object/met-543866/', '/object/si-chndm-1902-1-14/', '/object/wellcome-bvfrue4z/', '/object/met-547696/', '/object/met-543952/']) if (urls.includes(u)) pages.push(u);
   first(/^\/places\/arabic\/$/);
   first(/^\/places\/arabic\/\d+\/$/);
   for (const u of ['/place/giza-governorate/', '/place/markaz-zagazig/', '/place/cairo/', '/place/abd-al-halim/', '/place/tiran-island/',
