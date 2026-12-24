@@ -156,6 +156,7 @@
     ["Q1364550", "Capital University (Egypt)", "Capital University (Helwan)", "The same university; the source describes it as a \"public university in Helwan\""]
   ],
   "descs": [
+    ["Q496002", "Uronarti", "archaeological site in Northern State, Egypt", "Egyptian fortress of the Middle Kingdom on an island in the Nile, in the Northern State of Sudan", "The Northern State is a state of Sudan, and the Arabic description of the same entity says so; the fortress: Breasted, A History of Egypt (1909), and the Uronarti project (source/jaei-uronarti-2014)"],
     ["Q1312471", "Kefaya", "organization", "Egyptian movement, founded in 2004", "The statements of the same entity: the country Egypt, founded in 2004, and the Arabic name \"the Egyptian movement for change\""],
     ["Q1756125", "SEKEM", "village in Sharqia Governorate, Egypt", "Organisation in Sharqia Governorate, Egypt, founded in 1977", "The statements of the same entity: an organisation, founded in 1977, with a website"],
     ["Q240236", "Our Lady of Zeitoun", "Marian apparition that occurred in Zeitoun, a district of Cairo, Egypt, beginning 1968", "Reported apparition of Mary in Zeitoun, a district of Cairo, from 1968 to 1971", "The Arabic description of the same entity says \"said to have occurred\"; the years are its dates of start and end"],
@@ -479,7 +480,8 @@
     ["person/dioscorus", "person/antipope-dioscorus"],
     ["person/joseph-in-islam", "person/yusuf"],
     ["person/jacob-in-islam", "person/yaqub"],
-    ["monument/new-amada", "monument/amada"],
+    ["monument/new-amada", "monument/temple-of-amada"],
+    ["monument/amada", "monument/temple-of-amada"],
     ["place/birkat-al-hajj", "place/birket-el-haj"],
     ["event/1945-cairo-alexandria-pogrom", "event/attacks-of-november-1945-in-cairo-and-alexandria"],
     ["monument/necropolis-deir-el-medina", "place/deir-el-medina"],

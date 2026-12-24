@@ -760,16 +760,18 @@ set closes most of their points; the rest are in work.
 - **A list of what must not be missing.** The museum asked the open database Wikidata which subjects of Egypt have an article in twenty languages or more, and compared the answer with
   its own records. 229 were missing. They are here now: 67 topics, 39 gods, 30 groups, 30 monuments, 26 objects and more. The sons of Horus, the diary of Merer, the Cairo Opera House
   and the dinosaur Spinosaurus are among them. From now on the build stops when such a subject has no record and no written reason.
-- **145 new accounts.** 52 tell an event: the First Crusade, the French landing of 1798, Port Said in 1956 and in 2012, the parade of the royal mummies. 28 tell a monument and 12 a
-  person. The rest go from the Blue Qur'an and the curse of the pharaohs to the film "Destiny" and the club Ismaily.
-- The museum has 1,615 texts with 17,125 citations. A tool found the words of 14,078 on the page that they name. The other 3,047 point to web pages and to Wikidata, which the tool
+- **240 new accounts.** 103 tell a monument: the pyramid of Unas, the sun temple of Abu Gorab, the synagogue in Adly Street, the Mogamma, the bridge over the canal. 52 tell an
+  event, from the First Crusade to the parade of the royal mummies, and 27 a god, 12 a person. The rest go from the curse of the pharaohs to the film "Destiny" and the club Ismaily.
+- **What was in the jars.** Old books say which son of Horus guarded which organ. The new accounts also say what Grafton Elliot Smith found when he opened mummies, and it was often
+  another organ.
+- The museum has 1,710 texts with 17,720 citations. A tool found the words of 14,419 on the page that they name. The other 3,301 point to web pages and to Wikidata, which the tool
   cannot open; the writers read those themselves.
 
 **What went wrong, and what it taught.**
 
 - **We had read pages of sites that say no.** Five sources of the museum were pages of two news sites whose `robots.txt` asks programs like us to stay away. We had read that file for
-  the big harvests and not for single pages. The five sources are gone, and other papers tell the same facts. A new check stops the build when a source lies on a closed site. The files of all
-  81 sites that we cite were read, comment lines included.
+  the big harvests and not for single pages. The five sources are gone, and other papers tell the same facts. A new check stops the build when a source lies on a closed site. The files of all the
+  sites that we cite were read, comment lines included.
 - **An identifier from memory.** Two of the new texts had a wrong number of Wikidata, written from memory. No tool sees that. Both were found by hand, and the numbers come from the records now.
 - **A film with the wrong writer.** Wikidata says that the actress Faten Hamama wrote "I Want a Solution", and our page repeated it. A writer of ours found the
   true name in a Cairo newspaper. The dish shakshuka stood in the year 1500, before the first tomato came to Egypt.
