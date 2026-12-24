@@ -19,6 +19,10 @@ Run (Python standard library only):
     uv run python tools/ingest/library-matches.py --explain deity/amun
     uv run python tools/ingest/library-matches.py --classes monument,state,deity,event,place
 
+Two things keep a book out of a list. A book cannot name what is younger than itself: a record that begins after
+the text was written gets no hit from it (a person counts from the age of 15). And schema/library-books.json names
+the books that are not offered as reading on a subject, with the reason for each.
+
 Scope: every record with `imp` 1 or 2, and every record of the classes in --classes. Class `source` is left out.
 The run can be stopped and started again: every search is kept in $EGYPT_WORK/library/search-cache.jsonl, and
 the file is thrown away only when the index or the set of open books changed. A change of the rules below needs no
@@ -57,12 +61,17 @@ RULES = {
     'max_hits': 8,
     # Only books that anyone may read in full.
     'licences': ['egypt-pd', 'pd'],
+    # A person can be named in a book from this age on.
+    'age_named': 15,
 }
+BOOKS = ROOT / 'schema' / 'library-books.json'
 MAX_FILE = 6 * 1024 * 1024
 # Searches with more matching pages than this keep only the count: such a name is never used.
 KEEP_ROWS = 20000
 DEFAULT_CLASSES = 'monument,state,deity,event'
 SKIP_CLASSES = {'source'}
+# The titles of films and songs are common words (Destiny, The Land, The Square), and the library has no books on them.
+SKIP_KINDS = {'film', 'short-film', 'television-series', 'television-film', 'music', 'song', 'album', 'play'}
 
 
 def fold(text: str) -> str:
@@ -159,12 +168,54 @@ def pick(pages: dict[int, float], where, works: dict[str, str] | None = None, ru
     return hits
 
 
+def written_by(author: str, year) -> int | None:
+    """
+    The last year that the text of a book can know of: the year of the print, or the year in which the last of its
+    authors died when that is earlier. A year of print before an author was 15 is an error of the catalogue. None
+    when neither is known.
+    """
+    lives = [(int(a), int(b)) for a, b in re.findall(r'\b(\d{4})\??\s*-\s*(\d{4})\b', author)]
+    print_year = int(year) if str(year or '').isdigit() else None
+    if print_year is not None and any(print_year < born + 15 for born, _ in lives):
+        print_year = None
+    # An author whose years are not given may have lived longer than the others: then only the print counts.
+    names = [a for a in author.split(';') if a.strip()]
+    died = max(d for _, d in lives) if lives and len(lives) >= len(names) else None
+    known = [y for y in (print_year, died) if y is not None]
+    return min(known) if known else None
+
+
+def load_written() -> dict[str, int]:
+    """Source id -> the last year that its text can know of, for every source record that lets us say it."""
+    out: dict[str, int] = {}
+    for file in sorted((DATA / 'source').glob('*.jsonl')):
+        for line in file.read_text(encoding='utf-8').splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                facts = {f.get('k'): f.get('v') for f in rec.get('facts', [])}
+                year = written_by(str(facts.get('author') or ''), facts.get('year'))
+                if year is not None:
+                    out[rec['id']] = year
+    for sid, year, _ in json.loads(BOOKS.read_text(encoding='utf-8'))['written']:
+        out[sid] = year
+    return out
+
+
+def named_from(cls: str, rec: dict, rules: dict = RULES) -> int | None:
+    """The first year in which a book could name the record; None when the record has no beginning."""
+    year = (rec.get('start') or {}).get('y')
+    if not isinstance(year, int):
+        return None
+    return year + rules['age_named'] if cls == 'person' and year > 0 else year
+
+
 def load_books(rules: dict = RULES) -> dict[str, tuple[str, int, str, bool]]:
     """Index folder -> (source id, order of the volume, volume label, True when the text has no pages)."""
     out: dict[str, tuple[str, int, str, bool]] = {}
+    left_out = {row[0] for row in json.loads(BOOKS.read_text(encoding='utf-8'))['leave_out']}
 
     def take(sid: str, lic: str, x: dict) -> None:
-        if lic not in rules['licences'] or not x.get('indexed'):
+        if lic not in rules['licences'] or not x.get('indexed') or sid in left_out:
             return
         for order, vol in enumerate(x.get('vols', [])):
             if vol.get('f'):
@@ -197,6 +248,7 @@ def load_works() -> dict[str, str]:
 
 
 def load_records(classes: set[str]):
+    not_searched = {row[0] for row in json.loads(BOOKS.read_text(encoding='utf-8'))['not_searched']}
     for folder in sorted(p for p in DATA.iterdir() if p.is_dir()):
         cls = folder.name
         if cls in SKIP_CLASSES:
@@ -207,6 +259,12 @@ def load_records(classes: set[str]):
                     if not line.strip():
                         continue
                     rec = json.loads(line)
+                    if rec.get('kind') in SKIP_KINDS or rec['id'] in not_searched:
+                        continue
+                    # "Funerary Cone" and "String of beads" are kinds of things and not names: an object is searched
+                    # when it is known by a name of its own, which an article in an encyclopedia shows.
+                    if cls == 'object' and not {'enwiki', 'arwiki'} & set(rec.get('ext', {})):
+                        continue
                     if cls in classes or rec.get('imp') in (1, 2):
                         yield cls, rec
 
@@ -302,8 +360,12 @@ class Library:
             self.cache_out.close()
 
 
-def match_record(lib: Library, keys: list[str], works: dict[str, str] | None = None, rules: dict = RULES) -> dict:
-    """The hits of one record and what happened to each of its names."""
+def match_record(lib: Library, keys: list[str], works: dict[str, str] | None = None, rules: dict = RULES,
+                 since: int | None = None, written: dict[str, int] | None = None) -> dict:
+    """
+    The hits of one record and what happened to each of its names. With `since`, the first year in which a book
+    could name the record, a book whose text is older gives no hit; a book of unknown age gives its hit.
+    """
     pages: dict[int, float] = {}
     used, short, common = [], [], []
     for key in keys:
@@ -317,6 +379,8 @@ def match_record(lib: Library, keys: list[str], works: dict[str, str] | None = N
         if found['n']:
             used.append(key)
         for rowid, score in found['rows']:
+            if since is not None and (written or {}).get(lib.where(rowid)[0], since) < since:
+                continue
             if rowid not in pages or score > pages[rowid]:
                 pages[rowid] = score
     hits = []
@@ -365,6 +429,7 @@ def main() -> int:
 
     books = load_books()
     works = load_works()
+    written = load_written()
     if not INDEX.exists():
         print(f'The index is not at {INDEX}. Set EGYPT_INDEX or EGYPT_RAW.', file=sys.stderr)
         return 2
@@ -378,7 +443,8 @@ def main() -> int:
     if args.explain:
         for cls, rec in load_records(classes | {args.explain.split('/')[0]}):
             if rec['id'] == args.explain:
-                print(dump({'id': rec['id'], **match_record(lib, names_of(rec), works)}))
+                print(dump({'id': rec['id'], **match_record(lib, names_of(rec), works, since=named_from(cls, rec),
+                                                                   written=written)}))
                 lib.close()
                 return 0
         print(f'no record {args.explain} in scope', file=sys.stderr)
@@ -392,7 +458,7 @@ def main() -> int:
         if args.limit and records >= args.limit:
             break
         keys = names_of(rec)
-        result = match_record(lib, keys, works)
+        result = match_record(lib, keys, works, since=named_from(cls, rec), written=written)
         records += 1
         if records % 250 == 0:
             seconds = time.time() - t1
