@@ -81,7 +81,7 @@ function config(): Files {
   return files;
 }
 
-type Media = Pick<R, 'label' | 'desc' | 'facts' | 'credit'>;
+type Media = Pick<R, 'label' | 'names' | 'desc' | 'facts' | 'credit'>;
 const factOf = (r: Pick<R, 'facts'>, k: string): string | undefined => {
   const v = r.facts?.find((f) => f.k === k)?.v;
   return v === undefined ? undefined : String(v).trim();
@@ -114,7 +114,7 @@ export function earlyDate(r: Media, set: Pick<EarlySet, 'last' | 'says'>): { whe
   const date = factOf(r, 'date') ?? factOf(r, 'date that the library gives');
   const year = date ? lastYearOf(date) : undefined;
   if (year !== undefined && year <= set.last) return { when: dateWords(date!), year };
-  const words = [r.label, r.desc, factOf(r, 'author')].filter(Boolean).join('\n');
+  const words = [...(r.names ?? []).map((n) => n.t), r.label, r.desc, factOf(r, 'author')].filter(Boolean).join('\n');
   for (const s of set.says ?? []) if (words.includes(s.has)) return { when: s.when, year: s.year, fromWords: true };
   if (!date) {
     const m = /\b(?:c\.|ca\.|circa) ?(1[5-9]\d\d)\b/.exec(words);
@@ -134,6 +134,11 @@ export function shortTitle(label: string, strip: string[]): string {
     }
   }
   return s;
+}
+
+/** A title of the source for the page of a picture: the title of a plate as it stands, that of a photograph without the parts of a file name. */
+export function titleAtSource(p: Pick<EarlyPicture, 'set'>, title: string): string {
+  return p.set.book ? title : shortTitle(title, [...(p.set.strip ?? []), ...config().strip]);
 }
 
 /** The last part of the address of a picture: the number of its library or of its page, as in its id. */
@@ -197,7 +202,9 @@ export function gallery(store: Store): Gallery {
       for (const x of users.get(r.id) ?? []) if (!shows.includes(x)) shows.push(x);
       const about = [...linked('related_to'), ...linked('about')];
       if (!set.book) {
-        const named = namedIn(r.label, r.desc, set.id);
+        // A picture with an English title of ours keeps the title of its source as a name: the table reads that one.
+        const own = r.names?.[0]?.t;
+        const named = namedIn(own ?? r.label, own ? `${own} ${r.desc ?? ''}` : r.desc, set.id);
         for (const [ids, to] of [[named.shows, shows], [named.about, about]] as const) {
           for (const id of ids) {
             const x = store.byId.get(id);

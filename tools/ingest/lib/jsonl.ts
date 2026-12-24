@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { englishTitle } from './english-titles.ts';
 import { stripHonorifics } from './formulas.ts';
 import { houseStyle } from './house-style.ts';
 import { guardNames } from './names-guard.ts';
@@ -118,6 +119,7 @@ export function unfitDescription(id: string, desc: string): boolean {
 export function recordLine(rec: Rec): string {
   const c = clean(rec) as Record<string, unknown>;
   guardNames(c);
+  englishTitle(c);
   houseStyle(c);
   if (typeof c.desc === 'string' && unfitDescription(String(c.id), c.desc)) delete c.desc;
   const out: Record<string, unknown> = {};

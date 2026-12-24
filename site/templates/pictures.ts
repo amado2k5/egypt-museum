@@ -6,7 +6,7 @@ import { join as joinPath } from 'node:path';
 import { chapterForYear } from '../../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { date } from '../lib/dates.ts';
-import { bookParts, cutPages, gallery, PICTURES, placeInBook, riverSteps, storiesOf, yearsOf, type Chapter, type EarlyPicture, type Gallery, type SetPictures } from '../lib/early.ts';
+import { bookParts, cutPages, gallery, PICTURES, placeInBook, riverSteps, storiesOf, titleAtSource, yearsOf, type Chapter, type EarlyPicture, type Gallery, type SetPictures } from '../lib/early.ts';
 import { plainTitle, wholeTitle } from '../lib/early-names.ts';
 import { h, join, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
@@ -220,13 +220,13 @@ export function picturePage(store: Store, g: Gallery, s: SetPictures, p: EarlyPi
     ...(placeInBook(p) ? [[t('pic.place'), placeInBook(p)] as [string, string]] : []),
     ...(p.when ? [[set.book ? t('pic.date.library') : p.fromWords ? t('pic.date.words') : t('pic.date.source'), p.when] as [string, string]] : []),
     ...(factOf(r, 'author') ? [[t('pic.author'), factOf(r, 'author')] as [string, string]] : []),
-    ...(p.title !== r.label ? [[t('pic.title.source'), wholeTitle(r.label, r.desc)] as [string, string]] : []),
+    ...(p.title !== r.label && !r.names?.length ? [[t('pic.title.source'), wholeTitle(r.label, r.desc)] as [string, string]] : []),
     ...(!set.book && wordsOf(p) ? [[t('pic.words'), wordsOf(p)] as [string, string]] : []),
     ...(r.file?.ow && r.file.oh ? [[t('pic.size'), t('pic.size.px', num(r.file.ow), num(r.file.oh))] as [string, string]] : []),
     ...(lic ? [[t('pic.licence'), lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : lic.label] as [string, Raw | string]] : []),
-    ...(set.book ? [[t('pic.english'), t('pic.english.by')] as [string, string]] : []),
+    ...(set.book || r.names?.length ? [[t('pic.english'), t('pic.english.by')] as [string, string]] : []),
   ];
-  const old = (r.names ?? []).map((n) => h`<p class="old-title"><span class="k">${r.x?.read === 'plate' ? t('pic.fr.plate') : t('pic.fr.library')}</span> ${foreign(n.t, n.lang)}</p>`);
+  const old = (r.names ?? []).map((n) => h`<p class="old-title"><span class="k">${!set.book ? t('pic.title.source') : r.x?.read === 'plate' ? t('pic.fr.plate') : t('pic.fr.library')}</span> ${foreign(titleAtSource(p, n.t), n.lang)}</p>`);
   const at = mates.indexOf(p);
   const more = mates.length > 1 ? [1, 2, 3, 4, 5, 6].map((n) => mates[(at + n) % mates.length]).filter((x, i, l) => x !== p && l.indexOf(x) === i) : [];
   // A photograph has no chapter: it leads to the other early pictures of the thing that it shows.

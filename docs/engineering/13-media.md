@@ -140,6 +140,10 @@ pages with a picture's name), a picture smaller than 200 pixels on its longer si
 500 million pixels, a placeholder card of the museum (the Met's "consult primary record" and "images restricted"
 cards), and a picture that the derive tool could not make.
 
+The label of a picture is its caption and, when the source has no English description, its alternative text. A title in another
+language gets an English one in `schema/english-titles.json`; the title of the source becomes `names` with its language
+(`tools/ingest/lib/english-titles.ts`, decision D246). After a change of the table run `node tools/ingest/retidy.ts`.
+
 ## 3. The benchmark: AVIF or WebP
 
 `node tools/media/benchmark.ts` encodes 40 Met pictures, spread evenly over the harvest, at the three widths, with

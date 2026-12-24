@@ -1171,3 +1171,11 @@ of Egypt Sumerians. They stay in the library, because their reading is part of t
 says that most of its books are old. Films, songs and objects without a name of their own are not searched. Why: the lists
 are made by a machine; a wrong line in them looks like a recommendation of the museum. Set aside: a list of good books,
 which would need a reader for each of them.
+
+**D246 · Every picture and every object has an English title.** 288 pictures and objects came with a Dutch, French, German,
+Latin or other title, and a title is also the alternative text of its picture. `schema/english-titles.json` gives each one an
+English title, written by Claude Opus 5.6 from the words of the source. The title of the source stays on the page with its
+language, the search finds both, and the gallery of early pictures still reads its place names from the title of the source.
+The table works in `recordLine`, the one place where every tool writes a record, so no import can undo it. A test fails when
+a caption in another language comes in. Set aside: a translation by the browser or at build time, which nobody would have read.
+No person has checked the translations.
