@@ -107,6 +107,13 @@ file, from `/search/sk/`. It holds the names by the skeleton of each word: conso
 q, for s and z, for kh, for sh; no h at the end. "Mansoura" and "Mansurah" both give `mnsr`. A skeleton of fewer than
 three letters is not used. These records are shown under their own heading, with a sentence that says why.
 
+**A title before the name.** Farouk has no name with "الملك", so "الملك فاروق" found nothing. When no record answers and the
+query begins with a title or with the kind of a building ("King", "President", "الملكة", "سيدنا", "Mosque of", "جامع"), the
+script asks again without that word (`untitled`), and the page says so: 'These are the results for “فاروق”, without the
+first word.' A name that has its title in the museum is found with it, and nothing is dropped. There is one more case: "Queen
+Hatshepsut" stands in the title of nine works, so there are results, but the queen was not among them. When the query begins with
+the title of a person and no person answers, the best-known person of the bare name comes first.
+
 ## 5. The page
 
 `/search/` is a complete page without the script: the form, and the lists from A to Z of every class. The script
@@ -123,7 +130,9 @@ asks for more: the entry of the list must be among the first 10 results for that
 the built site must hold the object. A museum number is a name like any other, so every object must be found by its
 number, and by the short ways to write it (`typedForms`: without zeros at the start, without the letters before it,
 without the letters of its parts after it). The check also reports a name of two letters or more that is too short
-to look up, and an index that was built from other data than the repository holds. On 24 December 2026 it passes for
+to look up, and an index that was built from other data than the repository holds. It asks for the names of the records without
+the help of the titles (section 4), so that this help cannot hide a gap in the index. Last, it asks a list of queries as visitors
+type them (`TYPED`) and every famous name (section 9), and wants the right page first. On 24 December 2026 it passes for
 all 256,381 names and for 38,068 short forms of numbers.
 
 The first run of the check with the objects failed with 21,547 problems: an object was "result 201 for its own name
@@ -190,13 +199,23 @@ The check `search` looks up every such number of every record.
 ## 9. Where to begin
 
 A visitor who types "mummies" or "Suez Canal" meets hundreds of names. A guide at the desk of a museum would name five pages. The
-file `schema/search-guides.json` holds that answer for the words that visitors search most: 84 guides, 503 words (24 December 2026).
+file `schema/search-guides.json` holds that answer for the words that visitors search most: 112 guides, 650 English and 600 Arabic
+words (24 December 2026).
 
-- **A guide** has its words, a heading, and two to seven pages: a record (`deity/anubis`), a story or one part of it
+- **A guide** has its words, the same words in Arabic (`ar`), a heading, and two to seven pages: a record (`deity/anubis`), a story or one part of it
   (`story/the-dead-and-their-tombs#3`), or an address with its name.
 - **The key.** `guideKey` in `search-keys.js` takes the plain words of the query and leaves out those that name no
   subject ("the", "ancient", "Egypt", "history", "who was"). A query of such words only keeps them: "history of Egypt"
-  is a question of its own. One word belongs to one guide.
+  is a question of its own. One word belongs to one guide. An Arabic word loses its article, so "المرأة" and "مرأة" are one key.
+  A query that begins with a title and has no guide is asked again without the title.
+- **`lead`** names, for some of the words, the page that stands first. "Sadat", "Mubarak" and "Nasser" share the guide of the
+  presidents; each word puts its own president at the head.
+- **Every exhibit and every hall** is a page of at least one guide with Arabic words; a test holds this.
+- **`first`: the famous names.** The rules of section 4 put a namesake first where a well-known name is only a part of the
+  name of its record: "صلاح الدين" gave al-Ashraf Khalil, "الحسين" gave Umar Makram, "mary" gave the Hanging Church. A short
+  table by hand (15 rows) names the records that stand before all other results. The query must be exactly the word, in the
+  plain form of section 2 with its article: "الحسين" is the mosque and its quarter, "حسين" is a name of many men. All other
+  results stay below. `answer` in `search-keys.js` puts the names, the famous names and the guide together.
 - **The file** is `/search/guides.json`. The search page loads it with the first query and shows the guide above the
   names. The names stay: a guide adds and never hides.
 - **Without a script** the page `/search/subjects/`, "Where to begin", shows every guide.

@@ -38,7 +38,8 @@ export function capital(cls: string, label: string): string {
 export const linkWords = (text: string): string => text.replace(/\[\[[^\]|]*\|([^\]]+)\]\]/g, '$1');
 
 /** A description that starts with a code of its source or with a capital "circa": "= Q12 — a village" becomes "A village". */
-export const opening = (text: string): string => text.replace(/^=?\s?Q\d+\s[—–-]\s(\p{L})/u, (_, c: string) => c.toUpperCase()).replace(/^C\.\s?(?=\d{3,4}\b)/, 'c. ');
+/** The number of a World Heritage site that Wikidata writes into a description ("WHS#90") tells the visitor nothing. */
+export const opening = (text: string): string => text.replace(/\s*\bWHS#\d+\b\.?/g, '').replace(/^=?\s?Q\d+\s[—–-]\s(\p{L})/u, (_, c: string) => c.toUpperCase()).replace(/^C\.\s?(?=\d{3,4}\b)/, 'c. ');
 
 /**
  * The marks that a source left in a text: "[[Karnak]]" and "{{الحرمين}}" give their words, a mark without its partner goes, "\"" is a

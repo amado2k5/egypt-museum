@@ -73,6 +73,14 @@ function sourcesList(store: Store, notes: Notes): Raw | '' {
     })}</ol></section>`;
 }
 
+/**
+ * One line of a tally of crossings. Where the museum has no record with a date and a place there, the name is no link: the
+ * page behind it is empty, and it said of a reach in the Old Kingdom that nothing is known while the account told of a king there.
+ */
+export function crossingLine(url: string, label: string, n: number): Raw {
+  return n ? h`<li><a href="${url}">${label}</a> <span class="count">${num(n)}</span></li>` : h`<li><span class="none">${label}</span> <span class="count">0</span></li>`;
+}
+
 export function axisPages(store: Store, out: Out): number {
   let pages = 0;
   const chapters = store.chapters;
@@ -96,7 +104,7 @@ export function axisPages(store: Store, out: Out): number {
     if (dyn.length) facts.push(h`<div><dt>Dynasties</dt><dd>${dyn.map((d, k) => h`${k ? ', ' : ''}${link(d)}`)} <span class="derived">${t('chapter.dynasties.years')}</span></dd></div>`);
     const river = reaches.map((r) => {
       const n = store.inCrossing.get(`${r.id}|${c.id}`)?.length ?? 0;
-      return h`<li><a href="/at/${slugOf(r.id)}/${slug}/">${r.label}</a> <span class="count">${num(n)}</span></li>`;
+      return crossingLine(`/at/${slugOf(r.id)}/${slug}/`, r.label, n);
     });
     const secs = classSections(store, out, `/${c.id}/`, c.label, list,
       { crumbs: [['/time/', 'Time'], [`/${c.id}/`, c.label]], chapter: c.id, hall: 'time' });
@@ -112,7 +120,7 @@ export function axisPages(store: Store, out: Out): number {
 <nav class="open-jump" aria-label="${t('chapter.jump')}"><ul>${jump.map(([id, label, n]) => h`<li><a href="#${id}">${label}</a>${n === undefined ? '' : h` <span class="count">${num(n)}</span>`}</li>`)}</ul></nav></header>
 <div class="rec-cols">${story ? h`<div class="rec-story">${story}</div>` : ''}
 <div class="rec-side"><section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">${t('chapter.glance')}</h2><dl class="facts">${facts}</dl></section>
-<section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('chapter.along')}</h2><ul class="tally">${river}</ul></section></div></div>
+<section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('chapter.along')}</h2><p class="tally-note">${t('along.note')}</p><ul class="tally">${river}</ul></section></div></div>
 ${secs.html}
 ${librarySection(store, c.id)}
 <nav class="compass" aria-label="Four directions"><ul>${prev ? h`<li class="go-e"><a rel="prev" data-go="e" href="/${prev.id}/"><span class="dir">Earlier</span> <span class="to">${prev.label}</span></a></li>` : ''}${
@@ -130,7 +138,7 @@ ${sourcesList(store, notes)}</article>`;
     const govs = governorates.filter((g) => r.governorates.includes(String(g.x?.gov ?? ''))).sort(byName);
     const through = chapters.map((c) => {
       const n = store.inCrossing.get(`${r.id}|${c.id}`)?.length ?? 0;
-      return h`<li><a href="/at/${slug}/${slugOf(c.id)}/">${c.label}</a> <span class="count">${num(n)}</span></li>`;
+      return crossingLine(`/at/${slug}/${slugOf(c.id)}/`, c.label, n);
     });
     const secs = classSections(store, out, `/${r.id}/`, r.label, list,
       { crumbs: [['/places/', 'Places'], [`/${r.id}/`, r.label]], reach: r.id, hall: 'places' });
@@ -144,13 +152,13 @@ ${sourcesList(store, notes)}</article>`;
     const pic = openingFigure(store, openings().reaches[slug]);
     const jump: [string, string, number?][] = [...(story ? [['h-account', t('rec.account')] as [string, string]] : []), ...(govs.length ? [['h-govs', t('reach.govs.short'), govs.length] as [string, string, number]] : []),
       ['h-along', t('reach.along.short')], ...secs.here];
-    const along = h`<section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('reach.along')}</h2><ol class="tally">${through}</ol></section>`;
+    const along = h`<section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('reach.along')}</h2><p class="tally-note">${t('along.note')}</p><ol class="tally">${through}</ol></section>`;
+    // The thirty chapters stand beside the account, and the account is short: the governorates fill the column below it.
+    const units = govs.length ? h`<section class="group">${countHead(2, t('visit.govs'), govs.length, 'h-govs')}${governorateCards(store, govs)}</section>` : '';
     const body = h`<article class="rec rec-reach">${crumbs([['/places/', 'Places']])}
 <header class="open${pic ? (pic.tall ? ' open-tall' : ' open-wide') : ''}"><div class="open-words"><p class="kicker">Reach ${r.order} of ${reaches.length} of the River</p><h1>${r.label}</h1><p class="lede">${r.note}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
 <nav class="open-jump" aria-label="${t('chapter.jump')}"><ul>${jump.map(([id, label, n]) => h`<li><a href="#${id}">${label}</a>${n === undefined ? '' : h` <span class="count">${num(n)}</span>`}</li>`)}</ul></nav></header>
-${story ? h`<div class="rec-cols"><div class="rec-story">${story}</div><div class="rec-side">${along}</div></div>` : ''}
-${govs.length ? h`<section class="group">${countHead(2, t('visit.govs'), govs.length, 'h-govs')}${governorateCards(store, govs)}</section>` : ''}
-${story ? '' : along}
+${story ? h`<div class="rec-cols"><div class="rec-story">${story}</div><div class="rec-side">${along}</div><div class="rec-main">${units}</div></div>` : h`${units}${along}`}
 ${secs.html}
 <nav class="compass" aria-label="Four directions"><ul>${up ? h`<li class="go-u"><a data-go="u" href="/${up.id}/"><span class="dir">Upstream</span> <span class="to">${up.label}</span></a></li>` : ''}${
       down ? h`<li class="go-d"><a data-go="d" href="/${down.id}/"><span class="dir">Downstream</span> <span class="to">${down.label}</span></a></li>` : ''}</ul></nav>
@@ -175,7 +183,8 @@ ${sourcesList(store, notes)}</article>`;
       const body = h`<article class="rec rec-crossing">${crumbs([[`/${r.id}/`, r.label], [`/${c.id}/`, c.label]])}
 <header class="rec-head"><p class="kicker">One place on the River, one chapter of time</p><h1>${title}</h1>
 <p class="when">${cap(chapterYears(c))}</p>
-<p class="lede">${list.length ? `${num(list.length)} records of the museum belong to this reach and this chapter.` : 'The museum has no record yet that belongs to this reach and this chapter. The same reach in other chapters, and the same chapter in other reaches, are one step away.'}</p></header>
+<p class="lede">${list.length ? t(list.length === 1 ? 'crossing.one' : 'crossing.many', num(list.length)) : t('crossing.none')}</p>${
+        list.length ? '' : h`<p>${raw(t('crossing.read', String(h`<a href="/${r.id}/${contentFile('reach', slugOf(r.id)) ? '#h-account' : ''}">${r.label}</a>`), String(h`<a href="/${c.id}/${contentFile('period', slugOf(c.id)) ? '#h-account' : ''}">${c.label}</a>`)))}</p>`}</header>
 ${secs.html}
 <nav class="compass" aria-label="Four directions"><ul>${[
         go('e', 'Earlier', prevC && `/at/${slugOf(r.id)}/${slugOf(prevC.id)}/`, prevC?.label),

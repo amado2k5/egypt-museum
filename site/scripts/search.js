@@ -1,7 +1,7 @@
 // The search page. It looks a name up in the names index: small files that the build wrote, one for each
 // beginning of a key. Nothing is sent to a server but the requests for those files.
 // Design: docs/engineering/11-search.md. The page works without this script: it then shows the A–Z lists.
-import { guideKey, idKeys, idUrl, lookup } from './search-keys.js';
+import { answer, idKeys, idUrl } from './search-keys.js';
 import { passageUrl, snippet, textLookup } from './search-text.js';
 
 const box = document.getElementById('results');
@@ -38,20 +38,11 @@ function start() {
   async function find(q) {
     index ??= await getJson('/search/index.json');
     if (!index) return { q, hits: [], loose: [], more: false, failed: true };
-    const [names, byId] = await Promise.all([lookup(q, index, getJson), findIds(q)]);
+    const [names, byId] = await Promise.all([getJson('/search/guides.json').then((file) => answer(q, index, getJson, file)), findIds(q)]);
     // A number that is an identifier leads to one record, or to very few: they stand before the names.
     if (!byId.length) return { q, ...names };
     const have = new Set(byId.map((h) => h.url));
     return { q, ...names, short: false, hits: [...byId, ...names.hits.filter((h) => !have.has(h.url))], loose: names.loose ?? [] };
-  }
-
-  /** The guide for a query: a few pages to read first, for the words that visitors search most. */
-  async function findGuide(q) {
-    const key = guideKey(q);
-    if (key.length < 3) return null;
-    const file = await getJson('/search/guides.json');
-    const at = file && Object.hasOwn(file.k, key) ? file.k[key] : -1;
-    return file?.g[at] ?? null;
   }
 
   /** The records that carry an identifier of another list: a Wikidata, Pleiades, GeoNames or VIAF number. */
@@ -156,7 +147,9 @@ function start() {
     if (only && !counts.has(only)) only = '';
     const list = only ? hits.filter((h) => classOf(h.url) === only) : hits;
     if (hits.length) {
-      box.append(el('h2', {}, say(hits.length === 1 ? S.one : S.many, hits.length, q)));
+      // The name has no such title in the museum: the page says what it looked for in place of the query.
+      box.append(el('h2', {}, say(hits.length === 1 ? S.one : S.many, hits.length, last.as ?? q)));
+      if (last.as) box.append(el('p', { class: 'find-note' }, say(S.untitled, q, last.as)));
       if (counts.size > 1) {
         const chips = el('div', { class: 'chips', role: 'group', 'aria-label': S.filter });
         const chip = (cls, label, n) => {
@@ -203,10 +196,10 @@ function start() {
 
   async function search(q, push) {
     const mine = ++run;
-    const [found, year, guide] = await Promise.all([q.trim() ? find(q) : { q, hits: [], loose: [], more: false }, yearLink(q), findGuide(q)]);
+    const [found, year] = await Promise.all([q.trim() ? find(q) : { q, hits: [], loose: [], more: false }, yearLink(q)]);
     // A slower answer to an older query is dropped.
     if (mine !== run) return;
-    last = { ...found, ...year, guide, texts: null, done: false };
+    last = { ...found, ...year, texts: null, done: false };
     shown = PAGE;
     shownTexts = TEXTS;
     paint();

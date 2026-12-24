@@ -1,7 +1,7 @@
 // Where the objects are: which holders keep them, and how many objects name one. Every page that speaks of this
 // takes its figures from here, so that no page counts a museum that holds no object of the collection, and no page
 // says that every object names its holder.
-import { num } from './html.ts';
+import { h, num, type Raw } from './html.ts';
 import { byName, type R, type Store } from './store.ts';
 
 export type Holdings = {
@@ -37,4 +37,18 @@ export function holdingsLine(store: Store): string {
   const s = holdings(store);
   const of = s.inHolders === s.objects ? '' : `, ${num(s.inHolders)} of them`;
   return `${num(s.objects)} objects${of} in ${num(s.holders)} museums, libraries and collections`;
+}
+
+/**
+ * Where the objects are, in one paragraph whose figures add up: those in museums, libraries and collections, those in other
+ * places (the monastery of Saint Catherine keeps its own), and those whose keeper no source names.
+ */
+export function keepersLine(store: Store): Raw {
+  const s = holdings(store);
+  const others = s.keepers.filter((k) => k.x.cls !== 'holder').map((k) => k.x);
+  const rest = s.named - s.inHolders;
+  const unnamed = s.objects - s.named;
+  return h`${num(s.inHolders)} of the ${num(s.objects)} objects are in ${num(s.holders)} museums, libraries and collections.${
+    rest ? h` Another ${num(rest)} ${rest === 1 ? 'is' : 'are'} in ${others.length === 1 ? h`<a href="${others[0].url}">${others[0].label}</a>` : 'other places'}.` : ''}${
+    unnamed ? h` For ${num(unnamed)} the sources of this museum name no keeper.` : ''}`;
 }

@@ -16,11 +16,18 @@
     ["source/smith-the-ancient-egyptians-and-the-origin-of-civilization-1923", "It builds the history of civilisation on theories of race."],
     ["source/smith-the-migrations-of-early-culture-a-study-of-the", "It argues from the custom of mummification that peoples carried one early culture over the world."],
     ["source/smith-the-evolution-of-the-dragon", "It argues that the myths of many lands go back to one story; Egypt is one of its examples."],
-    ["source/brother-elias-ancient-egypt-book-collection-1900", "A bundle of several books in one file: the record cannot say which book a page belongs to."]
+    ["source/brother-elias-ancient-egypt-book-collection-1900", "A bundle of several books in one file: the record cannot say which book a page belongs to."],
+    ["source/census-of-egypt-1897-published-1898", "It is a book of tables; the page of a village gives its number from it with the page."]
   ],
   "written": [
     ["source/ia-aalexandrina-166990", 1470, "Ibn Taghribirdi, who died in 1470; the year of the record is the year of the print."],
-    ["source/ancient-alphabets-and-hieroglyphic-characters-1806", 1806, "A text under the name of Ibn Wahshiyya, printed with a translation in 1806."]
+    ["source/ancient-alphabets-and-hieroglyphic-characters-1806", 1806, "A text under the name of Ibn Wahshiyya, printed with a translation in 1806."],
+    ["source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-ba-copy-187967", 1888, "Printed in 1305 and 1306 AH; the record gives no year."],
+    ["source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-ba-copy-164344", 1888, "Another part of the same work."],
+    ["source/ali-mubarak-al-khitat-al-tawfiqiyya-al-jadida-bulaq-1305-1306-1887-1888", 1888, "Another part of the same work."],
+    ["source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-ba-copy-187873", 1888, "Another part of the same work."],
+    ["source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-part-from-vols", 1888, "Another part of the same work."],
+    ["source/muhammad-ramzi-d-1945-al-qamus-al-jughrafi-li-l-bilad-al-misriyya-5", 1945, "Muhammad Ramzi died in 1945; the year of the record is the year of the reprint."]
   ],
   "common_words": [
     "qasr", "kasr", "kom", "koum", "kawm", "deir", "dayr", "der", "izba", "izbah", "ezba", "ezbah", "izbat", "ezbet", "kafr", "naga", "nag", "naj", "nazla", "nazlah", "nazlet", "manshiya", "manshiyah", "manshia", "manashi", "minshat", "hagar", "hajar", "hager", "hajir", "gezira", "gazira", "jazeera", "jazira", "gebel", "gabal", "jabal", "wadi", "bahr", "bahri", "qibli", "sharq", "gharb", "sharqiya", "gharbiya", "birka", "birket", "tell", "tall", "borg", "burg", "burj", "qala", "qalah", "kola", "suq", "souk", "hammam", "hamam", "balad", "bandar", "mahatta", "madina", "madinah", "medina", "madinat", "medinet", "rawda", "rawdah", "roda", "bustan", "basatin", "bassatin", "zawya", "zawiya", "zawiyah", "sahel", "sahil", "sawahil", "hod", "hawd", "saqiya", "tahuna", "hara", "darb", "hayy", "hella", "hilla", "khor", "khalig", "khalij", "birba", "sabil", "gami", "jami", "wakf", "waqf", "haram", "ahram", "geneina", "nahiya", "sahara", "barrage", "marina",
@@ -29,7 +36,23 @@
   ],
   "not_searched": [
     ["work/milestones", "The title of a modern book; the pages found speak of milestones of other things."],
-    ["work/the-book-of-the-law", "A book of 1909; the pages found speak of books of law."]
+    ["work/the-book-of-the-law", "A book of 1909; the pages found speak of books of law."],
+    ["deity/hauron", "Its Arabic name is that of the Hawran in Syria too."],
+    ["monument/shallalat-gardens", "The books mean the cataracts of the Nile: al-Shallalat."],
+    ["person/ahmed-mohammed-al-maqqari", "The one page has a word that is written like al-Maqqari."],
+    ["person/al-mutawakkil-iii", "The one page is about another Abbasid."],
+    ["person/al-yaqubi", "The one page is about the Jacobites."],
+    ["person/conon-of-samos", "The one page is about Conon the Athenian."],
+    ["person/djehuty", "The pages are about Thutmose III."],
+    ["person/horus-crocodile", "The Arabic name is the word for a crocodile."],
+    ["person/mentuhotep", "The pages are about the kings of this name and not about the queen."],
+    ["person/sobekemsaf-q1299449", "The page is about the king of this name and not about the queen."],
+    ["person/yaqub", "Most of the pages are about other people called Yaqub."],
+    ["person/zeno", "The Arabic name is on the page a kind of olive."],
+    ["topic/al-tughyan", "The page has the word and nothing on the subject."],
+    ["topic/duqqa", "The word means \"exactness\" on the pages."],
+    ["topic/mashq-script", "The one page has another word (mashaqqa, \"hardship\")."],
+    ["topic/naqada-culture", "The page is about the town of Naqada."]
   ],
   "years": [
     {"scan": "great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1", "stored": 1830, "year": 1930, "says": "The preface is signed \"T. E. P. Liverpool, 1930.\" (scan p. 7)"}

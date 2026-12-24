@@ -106,11 +106,20 @@ function holderLabel(store: Store, r: R, from?: string): string {
   return holder === from ? '' : store.byId.get(holder)?.label ?? '';
 }
 
+/** The words with which Wikidata says that it knows only the kind of a thing: "Building in Egypt". */
+const BARE = ['building', 'structure', 'archaeological site', 'archeological site'];
+/** True when the line of a record says no more than its kind, which the list shows already, and that it is in Egypt. */
+export function saysNothing(kind: string, desc: string): boolean {
+  const m = /^(.+) in Egypt\.?$/i.exec(desc.trim());
+  return Boolean(m) && [kind.toLowerCase(), ...BARE].includes(m![1].toLowerCase());
+}
+
 /**
  * One record as an item of a list: name, Arabic name, kind and years, one line. A place also says where it is,
- * because many villages share a name. With `ar`, the Arabic name is the link and comes first.
+ * because many villages share a name. With `ar`, the Arabic name is the link and comes first. `lines` gives a line
+ * written by hand in place of the line of the record.
  */
-export function card(store: Store, r: R, opts: { pic?: boolean; desc?: boolean; ar?: boolean; from?: string; cert?: Map<string, string> } = {}): Raw {
+export function card(store: Store, r: R, opts: { pic?: boolean; desc?: boolean; ar?: boolean; from?: string; cert?: Map<string, string>; lines?: Record<string, string> } = {}): Raw {
   const ar = arabicName(r);
   // A kind that only repeats the class ("person") says nothing in a list.
   // Many objects share a name too: the museum and its number tell them apart. On the page of the museum itself, only the number.
@@ -120,10 +129,11 @@ export function card(store: Store, r: R, opts: { pic?: boolean; desc?: boolean; 
   const doubt = opts.cert?.get(r.id);
   const meta = join([r.kind === r.cls ? '' : kindLabel(store, r), where, years(r), doubt ? t('rec.cert', doubt) : ''], ' · ');
   if (opts.ar && ar) return h`<li class="card"><a href="${r.url}">${foreign(ar, 'ar')}</a> ${r.label}<span class="meta">${meta}</span></li>`;
-  return h`<li class="card">${opts.pic ? thumb(store, r) : ''}<a href="${r.url}">${r.label}</a>${ar ? h` ${foreign(ar, 'ar')}` : ''}<span class="meta">${meta}</span>${opts.desc !== false && r.desc ? h`<span class="desc">${r.desc}</span>` : ''}</li>`;
+  const line = opts.lines?.[r.id] ?? (opts.desc !== false && r.desc && !saysNothing(kindLabel(store, r), r.desc) ? r.desc : '');
+  return h`<li class="card">${opts.pic ? thumb(store, r) : ''}<a href="${r.url}">${r.label}</a>${ar ? h` ${foreign(ar, 'ar')}` : ''}<span class="meta">${meta}</span>${line ? h`<span class="desc">${line}</span>` : ''}</li>`;
 }
 
-export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boolean; cls?: string; ar?: boolean; from?: string; cert?: Map<string, string> } = {}): Raw {
+export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boolean; cls?: string; ar?: boolean; from?: string; cert?: Map<string, string>; lines?: Record<string, string> } = {}): Raw {
   return h`<ul class="cards${opts.cls ? ' ' + opts.cls : ''}">${list.map((r) => card(store, r, opts))}</ul>`;
 }
 

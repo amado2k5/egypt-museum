@@ -18,7 +18,7 @@
 {"id":"place/al-muski","img":["media/commons-11512350","media/commons-11511581","media/commons-18803181"],"by":["category","category","category"]}
 {"id":"place/alexandria","img":["media/commons-63990738"],"by":["p18"]}
 {"id":"place/alexandria-governorate","img":["media/commons-50571133"],"by":["hand"]}
-{"id":"place/amarna","img":["media/description-1268158"],"by":["plate"]}
+{"id":"place/amarna","img":["media/wellcome-u63nhhj8"],"by":["hand"]}
 {"id":"place/apollinopolis-magna","img":["media/description-1267894"],"by":["plate"]}
 {"id":"place/arish","img":["media/commons-8647695"],"by":["p18"]}
 {"id":"place/armant","img":["media/commons-10098473"],"by":["p18"]}
@@ -81,7 +81,7 @@
 {"id":"place/el-qurn","img":["media/commons-60416608","media/commons-60498910"],"by":["category","category"]}
 {"id":"place/el-quseyya","img":["media/commons-34648459"],"by":["p18"]}
 {"id":"place/el-shorouk","img":["media/commons-134481707"],"by":["category"]}
-{"id":"place/el-tarif","img":["media/commons-469829"],"by":["p18"]}
+{"id":"place/el-tarif","img":["media/met-544007","media/commons-469829"],"by":["hand","p18"]}
 {"id":"place/el-tod","img":["media/commons-14672740"],"by":["p18"]}
 {"id":"place/el-tor","img":["media/commons-30710966"],"by":["p18"]}
 {"id":"place/elephantine","img":["media/commons-85407986"],"by":["category"]}
@@ -111,6 +111,7 @@
 {"id":"place/heliopolis","img":["media/commons-151632042","media/commons-49877965","media/commons-85001645","media/commons-107943633","media/commons-115059478","media/commons-49831660","media/commons-148223702","media/commons-63936145","media/commons-120049700","media/commons-822907","media/commons-2325507","media/commons-1651279"],"by":["category","category","category","category","category","category","category","category","category","category","category","category"]}
 {"id":"place/heliopolis-cairo","img":["media/commons-11511075","media/commons-11510446","media/commons-11511069","media/commons-11511072","media/commons-11511077","media/commons-11511080","media/commons-11511084","media/commons-11511087","media/commons-1377977","media/commons-90410837"],"by":["category","category","category","category","category","category","category","category","category","category"]}
 {"id":"place/helwan","img":["media/commons-22692167"],"by":["p18"]}
+{"id":"place/hermopolis-parva-7th-nome","img":["media/commons-8161010"],"by":["category"]}
 {"id":"place/hierakonpolis","img":["media/commons-10353240"],"by":["p18"]}
 {"id":"place/hittin","img":["media/commons-2385010"],"by":["category"]}
 {"id":"place/huckstep","img":["media/commons-35999586"],"by":["p18"]}
@@ -129,7 +130,7 @@
 {"id":"place/khan-el-khalili","img":["media/commons-86461691","media/commons-86388359","media/commons-86461511","media/commons-86388311","media/commons-86388313","media/commons-86461692","media/commons-86388360","media/commons-86461515","media/commons-35680912","media/commons-86461509","media/commons-61734133","media/commons-20161247"],"by":["category","category","category","category","category","category","category","category","category","category","category","category"]}
 {"id":"place/kharga-oasis","img":["media/commons-5411325"],"by":["p18"]}
 {"id":"place/kom-ombo","img":["media/description-1267875"],"by":["plate"]}
-{"id":"place/kurna","img":["media/description-1267970"],"by":["plate"]}
+{"id":"place/kurna","img":["media/later-met-287137"],"by":["hand"]}
 {"id":"place/lake-bardawil","img":["media/description-1534498"],"by":["plate"]}
 {"id":"place/lake-burullus","img":["media/commons-35244309"],"by":["p18"]}
 {"id":"place/lake-manzala","img":["media/commons-18663559"],"by":["p18"]}
@@ -138,11 +139,11 @@
 {"id":"place/lake-qarun-protected-area","img":["media/description-1268164"],"by":["plate"]}
 {"id":"place/latopolis","img":["media/description-1267919"],"by":["plate"]}
 {"id":"place/letopolis","img":["media/commons-36260525"],"by":["p18"]}
-{"id":"place/lisht","img":["media/commons-2201964"],"by":["p18"]}
+{"id":"place/lisht","img":["media/met-543864","media/commons-2201964"],"by":["hand","p18"]}
 {"id":"place/lower-egypt","img":["media/commons-22619373"],"by":["p18"]}
 {"id":"place/luxor","img":["media/commons-22692830"],"by":["p18"]}
 {"id":"place/luxor-governorate","img":["media/commons-107810935"],"by":["p18"]}
-{"id":"place/lycopolis","img":["media/description-1268141"],"by":["plate"]}
+{"id":"place/lycopolis","img":["media/met-544740","media/later-met-287092"],"by":["hand","hand"]}
 {"id":"place/maadi","img":["media/commons-128163505"],"by":["category"]}
 {"id":"place/madinaty","img":["media/commons-124251480","media/commons-37982813"],"by":["category","p18"]}
 {"id":"place/mahatet-el-raml","img":["media/commons-119412482"],"by":["p18"]}
@@ -154,9 +155,9 @@
 {"id":"place/matruh-governorate","img":["media/commons-121312520"],"by":["p18"]}
 {"id":"place/medamud","img":["media/description-1268091"],"by":["plate"]}
 {"id":"place/meidum","img":["media/commons-19314224"],"by":["p18"]}
-{"id":"place/memphis","img":["media/commons-11225567","media/commons-25105519"],"by":["category","category"]}
+{"id":"place/memphis","img":["media/commons-85373850","media/commons-25105519","media/commons-11225567"],"by":["hand","category","category"]}
 {"id":"place/menouf","img":["media/description-1534494"],"by":["plate"]}
-{"id":"place/middle-egypt","img":["media/description-1268159"],"by":["plate"]}
+{"id":"place/middle-egypt","img":["media/later-met-261809"],"by":["hand"]}
 {"id":"place/minya","img":["media/description-1268715"],"by":["plate"]}
 {"id":"place/minya-governorate","img":["media/commons-67458387"],"by":["hand"]}
 {"id":"place/mit-ghamr","img":["media/commons-177567550","media/commons-176741222"],"by":["category","category"]}
@@ -167,6 +168,7 @@
 {"id":"place/mount-sinai","img":["media/commons-125263156"],"by":["p18"]}
 {"id":"place/myos-hormos","img":["media/commons-5953912"],"by":["p18"]}
 {"id":"place/nasser","img":["media/description-1268719"],"by":["plate"]}
+{"id":"place/naucratis","img":["media/met-550928","media/commons-8161010"],"by":["hand","category"]}
 {"id":"place/nekhel","img":["media/commons-8647517"],"by":["p18"]}
 {"id":"place/new-cairo","img":["media/commons-37982813"],"by":["p18"]}
 {"id":"place/new-kalabsha","img":["media/commons-1178079"],"by":["p18"]}
@@ -209,6 +211,7 @@
 {"id":"place/sa-el-hagar","img":["media/commons-49877965","media/commons-2325507","media/commons-2325506"],"by":["category","category","category"]}
 {"id":"place/safaga","img":["media/commons-3800166"],"by":["p18"]}
 {"id":"place/sahara","img":["media/commons-122123580"],"by":["category"]}
+{"id":"place/sahel","img":["media/commons-22141158"],"by":["hand"]}
 {"id":"place/saint-catherine","img":["media/commons-21995679","media/commons-53193717"],"by":["category","category"]}
 {"id":"place/sakha","img":["media/commons-22694475"],"by":["p18"]}
 {"id":"place/sallum","img":["media/commons-958936"],"by":["p18"]}
@@ -245,7 +248,7 @@
 {"id":"place/the-new-capital","img":["media/commons-167196059"],"by":["p18"]}
 {"id":"place/thebes","img":["media/commons-7258613"],"by":["p18"]}
 {"id":"place/thmuis","img":["media/description-1268197"],"by":["plate"]}
-{"id":"place/tinnis","img":["media/description-1534499"],"by":["plate"]}
+{"id":"place/tinnis","img":["media/later-cleveland-113157"],"by":["hand"]}
 {"id":"place/tiran-island","img":["media/commons-8739404"],"by":["p18"]}
 {"id":"place/tohna-el-gabal","img":["media/commons-7347456"],"by":["p18"]}
 {"id":"place/tura","img":["media/commons-85528141","media/commons-20166286"],"by":["category","category"]}

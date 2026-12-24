@@ -18,14 +18,16 @@ import { FORMAT } from '../media/lib/format.ts';
 import { usablePictures } from '../media/lib/probe.ts';
 import { widthsFor } from '../media/lib/widths.ts';
 import {
-  categoriesOf, commonsFlagWords, commonsMediaRecord, fileTitle, localPd, lookedProblems, plain, usGroundProblems, type Sidecar, type UsGrounds,
+  categoriesOf, commonsFlagWords, commonsMediaRecord, fileTitle, localPd, lookedProblems, plain, usGroundProblems, type Sidecar, type UsGrounds, clip,
 } from './lib/commons-media.ts';
 import { placeReader, placesProblems, type Places } from './lib/commons-places.ts';
+import { sourceTitle, TITLE_LIMIT, titleOf } from './lib/english-titles.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { harvestMonth, manifestFor } from './lib/manifest.ts';
 import { MediaReview } from './lib/media-review.ts';
 import { DATA, RAW, ROOT, WORK } from './lib/paths.ts';
 import { readAdded } from './lib/pictures.ts';
+import { numberCaptions, plainCaption } from './lib/plain-caption.ts';
 import { loadJsonFolder } from './lib/rawcache.ts';
 import type { Rec } from './lib/types.ts';
 
@@ -180,10 +182,29 @@ function main(): void {
   for (const e of review.unused('commons')) if (e.list === 'drop') problems.push(`drop ${e.id}: no set of SETS has this picture`);
   for (const id of us.keys()) if (!usMet.has(id)) problems.push(`schema/commons-us-grounds.json: ${id}: no set of SETS has this picture`);
   if (problems.length) throw new Error(`schema/media-review/commons.json:\n  ${problems.join('\n  ')}\nNo record was written.`);
+  plainCaptions(recs);
   if (recs.length) writeShards('media', 'commons', recs);
   else for (const f of existsSync(join(DATA, 'media')) ? readdirSync(join(DATA, 'media')) : []) if (/^commons-\d\d\.jsonl$/.test(f)) rmSync(join(DATA, 'media', f));
   writeFileSync(join(WORK, 'objects', 'commons-stats.json'), JSON.stringify({ sets, perSet, candidates, stats, flagSamples, cleared, dropped, notOfEgypt }, null, 1) + '\n');
   console.log(`commons: sets ${sets.join(', ') || '(none)'}; ${JSON.stringify(stats)}`);
+}
+
+/** Gives each picture without a caption written by hand a plain one (tools/ingest/lib/plain-caption.ts). */
+function plainCaptions(recs: Rec[]): void {
+  const made = new Set<string>();
+  const was = new Map<string, string>();
+  for (const r of recs) {
+    if (titleOf(r.id)) continue;
+    const title = sourceTitle(r);
+    const next = clip(plainCaption(title, r.desc), TITLE_LIMIT);
+    if (next === clip(title, TITLE_LIMIT)) continue;
+    was.set(r.id, r.label);
+    r.label = next;
+    made.add(r.id);
+  }
+  numberCaptions(recs, made);
+  for (const r of recs) if (made.has(r.id) && r.desc === was.get(r.id)) r.desc = r.label;
+  console.log(`commons: ${made.size} captions made plain`);
 }
 
 if (import.meta.main) main();

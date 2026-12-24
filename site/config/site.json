@@ -26,6 +26,7 @@
   "ages": ["object/met-544067", "person/narmer", "monument/great-pyramid-of-giza", "person/hatshepsut", "person/cleopatra", "object/cleveland-145925",
     "monument/saint-catherine-monastery", "monument/masjid-ibn-tulun", "monument/al-azhar", "person/shajar-al-durr", "monument/masjid-sultan-hasan",
     "monument/al-suhaymi-house", "person/muhammad-ali", "event/1919-egyptian-revolution", "person/umm-kulthum", "monument/aswan-dam"],
+  "age_lines": { "monument/al-suhaymi-house": "A house of old Cairo in the Ottoman style." },
   "children": ["walk-the-river", "the-tomb-of-tutankhamun", "the-lighthouse-of-alexandria", "feasts-and-holidays"],
   "parent": {
     "name": "islam.museum",
