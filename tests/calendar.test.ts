@@ -247,7 +247,7 @@ test('a gap is a run of whole years that no reign covers', () => {
   assert.deepEqual(gapsIn([[100, 149]], []), [[100, 149]]);
 });
 
-test('the rulers stand under the chapter of the first year of the reign, with the gaps of the chapter between them', () => {
+test('the rulers stand under each chapter in which they have a year of rule, with the gaps of the chapter between them', () => {
   const chapters = [{ id: 'one', start: 100, end: 200 }, { id: 'two', start: 200, end: 300 }, { id: 'three', start: 300, end: 400 }];
   const chapterOf = (y: number) => chapters.find((c) => y >= c.start && y < c.end)?.id;
   const reigns: Reign[] = [reign('b', 150, 210), reign('a', 100, 120), reign('c', 250, 260), { ...reign('u1'), house: 'state/h' },
@@ -258,8 +258,8 @@ test('the rulers stand under the chapter of the first year of the reign, with th
   assert.deepEqual(show(got.chapters[0]), ['a', '121-149', 'b']);
   // The years before the first reign of the whole list are no gap: the reign of "early" is the first here.
   assert.deepEqual(rulersByChapter(reigns.filter((x) => x.person !== 'a' && x.person !== 'early'), chapters, chapterOf, placeOf, 2026).chapters[0].rows.length, 1);
-  // The reign of "b" began in the first chapter and covers the first years of the second.
-  assert.deepEqual(show(got.chapters[1]), ['211-249', 'c', '261-299']);
+  // The reign of "b" began in the first chapter and goes on in the second: it stands under both.
+  assert.deepEqual(show(got.chapters[1]), ['b', '211-249', 'c', '261-299']);
   assert.deepEqual(got.chapters[1].undated.map(([house, list]) => [house, list.map((x) => x.person)]), [['state/h', ['u1', 'u2']]]);
   // A chapter with no reign that has years shows no gap: the page says that it has no ruler on record.
   assert.deepEqual(got.chapters[2], { id: 'three', rows: [], gaps: [], undated: [] });

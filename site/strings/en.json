@@ -240,7 +240,7 @@
   "cal.rulers.title": "The rulers in order",
   "cal.rulers.count": "Rows: {0}",
   "cal.rulers.lede": "Who ruled {0}, in the order of time, under the chapters of the museum. Each row says what a record says, and the page of the person names the source.",
-  "cal.rulers.rule1": "A row with years comes from a record that names an office of rule and the years of it. A row with no years comes from a record that names the office, or a word of rule beside a ruling house, and gives no years. For such a person the page shows the years of life and the description of the record.",
+  "cal.rulers.rule1": "A row with years comes from a record that names an office of rule and the years of it. A rule that goes on from one chapter into the next stands under both. A row with no years comes from a record that names the office, or a word of rule beside a ruling house, and gives no years. For such a person the page shows the years of life and the description of the record.",
   "cal.rulers.rule2": "Where no record gives the ruler of some years, the page says so. The museum does not fill a gap from memory. A gap means that a record is missing. It does not mean that nobody ruled.",
   "cal.rulers.rule3": "The museum leaves out {0} statements of a source, because the description of the same record says otherwise. The file schema/rulers.json in the open data names each one with the reason.",
   "cal.rulers.gap": "The museum has no record that gives the ruler of these years yet.",

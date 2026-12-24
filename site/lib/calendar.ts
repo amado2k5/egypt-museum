@@ -403,43 +403,41 @@ export type RulerChapter = {
 };
 
 /**
- * The rulers under their chapters. A reign with years goes to the chapter of its first year. A ruler with no years
- * goes where `placeOf` says. A chapter with one reign or more that has years also shows its gaps: the years of its
- * own that no reign covers. The list begins with the first reign that has years: the years before it are no gap.
- * Reigns that find no chapter are returned as `unplaced`.
+ * The rulers under their chapters. A reign with years stands under every chapter in whose own years it has a
+ * year: a reign that crosses from one chapter into the next is in both. A ruler with no years goes where
+ * `placeOf` says. A chapter with one reign or more also shows its gaps: the years of its own that no reign
+ * covers. The list begins with the first reign that has years: the years before it are no gap. Reigns that
+ * find no chapter are returned as `unplaced`.
  */
 export function rulersByChapter(reigns: Reign[], chapters: YearSpan[], chapterOf: (y: number) => string | undefined,
   placeOf: (x: Reign) => string | undefined, lastYear: number): { chapters: RulerChapter[]; unplaced: Reign[] } {
   const dated = reigns.filter((x) => reignYears(x) !== undefined).sort(byReign);
-  const byChapter = new Map<string, { dated: Reign[]; undated: Map<string, Reign[]> }>();
-  const slot = (id: string) => {
-    let v = byChapter.get(id);
-    if (!v) { v = { dated: [], undated: new Map() }; byChapter.set(id, v); }
-    return v;
-  };
+  const begin = dated.length ? reignYears(dated[0])![0] : Infinity;
   const known = new Set(chapters.map((c) => c.id));
+  const undated = new Map<string, Map<string, Reign[]>>();
   const unplaced: Reign[] = [];
-  for (const x of dated) {
-    const [a, b] = reignYears(x)!;
-    const id = chapterOf(a) ?? chapterOf(b);
-    if (id && known.has(id)) slot(id).dated.push(x); else unplaced.push(x);
-  }
   for (const x of reigns) {
     if (reignYears(x) !== undefined) continue;
     const id = placeOf(x);
-    if (id && known.has(id)) push(slot(id).undated, x.house ?? '', x); else unplaced.push(x);
+    if (!id || !known.has(id)) { unplaced.push(x); continue; }
+    let houses = undated.get(id);
+    if (!houses) { houses = new Map(); undated.set(id, houses); }
+    push(houses, x.house ?? '', x);
   }
+  const placed = new Set<Reign>();
   const out: RulerChapter[] = [];
   for (const c of chapters) {
-    const v = byChapter.get(c.id);
-    if (!v) { out.push({ id: c.id, rows: [], gaps: [], undated: [] }); continue; }
-    const begin = reignYears(dated[0])?.[0] ?? Infinity;
-    const gaps = v.dated.length ? gapsIn(ownYears(chapters, c.id, chapterOf, lastYear), dated).filter((g) => g[0] > begin) : [];
-    const rows: RulerRow[] = [...v.dated.map((reign) => ({ reign })), ...gaps.map((gap) => ({ gap }))];
+    const own = ownYears(chapters, c.id, chapterOf, lastYear);
+    const here = dated.filter((x) => { const [a, b] = reignYears(x)!; return own.some(([p, q]) => a <= q && b >= p); });
+    for (const x of here) placed.add(x);
+    const gaps = here.length ? gapsIn(own, dated).filter((g) => g[0] > begin) : [];
+    const rows: RulerRow[] = [...here.map((reign) => ({ reign })), ...gaps.map((gap) => ({ gap }))];
     const first = (r: RulerRow) => (r.reign ? reignYears(r.reign)![0] : r.gap[0]);
     rows.sort((p, q) => first(p) - first(q));
-    out.push({ id: c.id, rows, gaps, undated: [...v.undated] });
+    out.push({ id: c.id, rows, gaps, undated: [...(undated.get(c.id) ?? [])] });
   }
+  // A reign in years that belong to no chapter stands at the end of the page, with the rulers of no chapter.
+  unplaced.unshift(...dated.filter((x) => !placed.has(x)));
   return { chapters: out, unplaced };
 }
 

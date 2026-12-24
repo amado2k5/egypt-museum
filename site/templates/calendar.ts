@@ -280,18 +280,23 @@ function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps
     const life = whenWords(p);
     return h`<li><span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x)}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc ? h`<span class="desc">${p.desc}</span>` : ''}</span></li>`;
   };
-  let rows = 0;
+  const datedRow = (x: Reign) => {
+    const p = person(x);
+    const [a, b] = reignYears(x)!;
+    return h`<li><span class="when">${yearsWords(a, b)}</span> <span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x)}</span></span></li>`;
+  };
+  // A reign that stands under two chapters is one row of the count.
+  const counted = new Set<Reign>(got.unplaced);
   let gaps = 0;
   const sections = got.chapters.map((c) => {
     const ch = store.chapters.find((x) => x.id === c.id)!;
     const slug = slugOf(c.id);
-    rows += c.rows.filter((r) => r.reign).length + c.undated.reduce((n, [, l]) => n + l.length, 0);
+    for (const r of c.rows) if (r.reign) counted.add(r.reign);
+    for (const [, l] of c.undated) for (const x of l) counted.add(x);
     gaps += c.gaps.length;
     const dated = c.rows.length ? h`<ol class="reigns">${c.rows.map((r) => {
       if (r.gap) return h`<li class="gap"><span class="when">${yearsWords(r.gap[0], r.gap[1])}</span> <span class="what">${t('cal.rulers.gap')}</span></li>`;
-      const p = person(r.reign);
-      const [a, b] = reignYears(r.reign)!;
-      return h`<li><span class="when">${yearsWords(a, b)}</span> <span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, r.reign)}</span></span></li>`;
+      return datedRow(r.reign);
     })}</ol>` : '';
     const undated = c.undated.length ? h`<h3 id="u-${slug}">${t('cal.rulers.undated')}</h3>${!c.rows.length ? h`<p>${t('cal.rulers.noyears')}</p>` : ''}${c.undated.map(([house, list]) => {
       const s = house ? store.byId.get(house) : undefined;
@@ -300,8 +305,8 @@ function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps
     return h`<section data-c="${slug}" aria-labelledby="c-${slug}"><h2 id="c-${slug}"><span class="n">${ch.n}</span> <a href="/${ch.id}/">${ch.label}</a> <span class="y">${cap(chapterYears(ch))}</span></h2>${
       !c.rows.length && !c.undated.length ? h`<p class="none">${t('cal.rulers.none')}</p>` : h`${dated}${undated}`}</section>`;
   });
-  const lost = got.unplaced.length ? h`<section aria-labelledby="c-none"><h2 id="c-none">${t('cal.rulers.unplaced')}</h2><ul class="reigns undated">${got.unplaced.map(undatedRow)}</ul></section>` : '';
-  rows += got.unplaced.length;
+  const lost = got.unplaced.length ? h`<section aria-labelledby="c-none"><h2 id="c-none">${t('cal.rulers.unplaced')}</h2><ul class="reigns">${got.unplaced.map((x) => (reignYears(x) ? datedRow(x) : undatedRow(x)))}</ul></section>` : '';
+  const rows = counted.size;
   const url = '/time/rulers/';
   const body = h`<div class="list-page cal rulers">${crumbs([['/time/', 'Time']])}
 <header class="list-head"><h1>${t('cal.rulers.title')}</h1><p class="list-count">${t('cal.rulers.count', num(rows))}</p>
