@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"452309","hash":"7ef6415e1b983799","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"452309","hash":"a1719627a0e93a17","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"452309","hash":"d24331b9397b1a10","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"452309","hash":"d4925f28903ac7c5","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.204","hash":"7933651d13fba0f1","status":"verified","terms":["Ottoman"],"hint":["floral elements"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n203"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.204","hash":"b28f5caca8ca5424","status":"verified","terms":["1585","Istanbul"],"missing":["Sultan","Murad"],"hint":["eleven weavers"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n203"}
+]}

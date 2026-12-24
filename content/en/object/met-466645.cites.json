@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"466645","hash":"361c976cd9767b72","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"466645","hash":"57854d4e81b091dc","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"466645","hash":"c4b37e090eada6c4","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"466645","hash":"db0eb628c84ffe03","status":"unverifiable-by-index"},
+{"s":"source/perrot-a-history-of-art-in-ancient-egypt-1883","loc":"v.2 p.411","hash":"2fa4e13bdaf21e70","status":"verified","hint":["soda"],"offset":0,"leaf":"https://archive.org/details/historyofartinan02perruoft/page/n410"},
+{"s":"source/perrot-a-history-of-art-in-ancient-egypt-1883","loc":"v.2 p.411","hash":"a920f48fd21118b0","status":"verified","terms":["Strabo"],"missing":["Greek"],"hint":["peculiar vitrifiable earth"],"offset":0,"leaf":"https://archive.org/details/historyofartinan02perruoft/page/n410"}
+]}

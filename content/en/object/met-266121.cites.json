@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.111","hash":"2613e006fc69c38b","status":"verified","missing":["Fifty"],"hint":["Greene"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n110"},
+{"s":"source/bunsen-egypts-place-in-universal-history-1854","loc":"v.3 p.106","hash":"fbbd26dd21ffcc83","status":"verified","terms":["1855","Thebes","Paris"],"hint":["Greene"],"offset":0,"leaf":"https://archive.org/details/egyptsplaceinuni03buns/page/n105"},
+{"s":"source/met-open-access","loc":"266121","hash":"06754d531b106a6f","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"266121","hash":"3d65e4ff8b264bae","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"266121","hash":"7d4f4498352bb9e7","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"266121","hash":"c5e043cf6ab0437b","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1699205","hash":"0df985550ca4259b","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1699205","hash":"3d65e4ff8b264bae","status":"unverifiable-by-index"}
+]}

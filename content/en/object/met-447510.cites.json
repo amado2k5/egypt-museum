@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"447510","hash":"44d15b11a6eb5fd3","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"447510","hash":"7e314a7645e5b9db","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"447510","hash":"eada6957ce168594","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"447510","hash":"fa094af2881088eb","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.202","hash":"325d41bcd2e82445","status":"verified","terms":["Persian"],"hint":["sudden appearance"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n201"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.203","hash":"171612f58cd475b9","status":"verified","terms":["Italy","Cairino","Medici","Florence"],"hint":["Cairino"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n202"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.203","hash":"325d41bcd2e82445","status":"verified","missing":["Persian"],"hint":["distinctly Egyptian"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n202"}
+]}
