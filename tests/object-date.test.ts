@@ -173,3 +173,8 @@ test('a date that the museum marks as approximate or doubts is never stored as a
   // "or later": only the start, with the word of the source.
   assert.deepEqual(readSpan('664 BCE or later', -664, 0).span, { start: { y: -664, p: 'circa', note: 'or later' } });
 });
+
+test('"completed by 10 CE" is a bound; the ruler after "by" is not', () => {
+  assert.deepEqual(readSpan('completed by 10 CE', 10, 10).span, { end: { y: 10, p: 'circa', note: 'or earlier' } });
+  assert.deepEqual(readSpan('117-111 BCE, issued by Ptolemy X (Soter II)', -117, -111, 'numbers').span, { start: { y: -117, p: 'year' }, end: { y: -111, p: 'year' } });
+});

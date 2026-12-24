@@ -237,7 +237,9 @@ const PLACE_TABLE: Record<string, string[]> = {
   'Deir el-Medina': ['Deir el-Medina', 'Deir el-Medineh'],
   'Valley of the Kings': ['Valley of the Kings', "Wadi al-Muluk", 'Biban el-Muluk'],
   'Valley of the Queens': ['Valley of the Queens'],
-  'Southern Asasif': ['South Asasif', 'Asasif', 'El-Assasif'],
+  // The Met's "Southern Asasif" is the valley with the tomb of Meketre, not the Asasif before Deir el-Bahri. No
+  // record of this museum is that valley under that name, so such a findspot is as close as its tomb or Thebes.
+  'Southern Asasif': ['Southern Asasif'],
   'Medinet Habu': ['Medinet Habu'],
   'Karnak': ['Karnak', 'Karnak Temple Complex'],
   'Luxor': ['Luxor'],
@@ -398,7 +400,8 @@ const PLACE_TABLE: Record<string, string[]> = {
   'Great Aten Temple': ['Great Temple of the Aten'],
   'Great Temple of the Aten': ['Great Temple of the Aten'],
   'Temple of Hibis': ['Temple of Hibis', 'Hibis'],
-  'Hibis': ['Temple of Hibis', 'Hibis'],
+  // The town, of which the temple is a part.
+  'Hibis': ['Hibis'],
   'Monastery of Epiphanius': ['Monastery of Epiphanius'],
   'Palace of Apries': ['Palace of Apries'],
   'Bab el-Gasus': ['Bab el-Gasus'],
@@ -497,12 +500,17 @@ export function digNumbers(locale: string | undefined): string[] {
 // the debris thrown out of a tomb). With one of them the tomb is not the findspot; the site around it is.
 const BESIDE = /\b(?:below|beneath|above|near|outside|between|beside|behind|opposite|adjacent|in front of|(?:north|south|east|west) of|slope|vicinity|radim)\b/i;
 
+/** "Tomb of Dagi (MMA 807) and Tomb TT 66": two tombs. "Tomb of Hatnefer and Ramose" is one tomb of two people. */
+const TWO_TOMBS = /\btombs?\b.*\band\s+(?:the\s+)?tombs?\b/i;
+/** "El-Amrah and Abydos": two sites. "Tomb of Iniuia and Iuy, Saqqara" is one site; its two names are people. */
+const TWO_SITES = /^(?!.*\b(?:tombs?|burials?|graves?|mastabas?|chapels?|temples?|houses?|pyramids?) of\b).*\S\s+and\s+\S/i;
+
 /**
  * True when a locale names exactly one tomb as the place of the object: one tomb number, and no word that puts
  * the object beside the tomb. "Tomb of Neferu or Khety (TT 319/311)" names two, and which one is not known.
  */
 export function inOneTomb(locale: string | undefined): boolean {
-  return !!locale && !BESIDE.test(locale) && !/\bor\b/i.test(locale) && !/\b(?:TT|KV|QV|WV)\s?\d{1,3}[A-Z]?\s*\/\s*\d/.test(locale) && tombNumbers(locale).length === 1;
+  return !!locale && !BESIDE.test(locale) && !/\bor\b/i.test(locale) && !TWO_TOMBS.test(locale) && !/\b(?:TT|KV|QV|WV)\s?\d{1,3}[A-Z]?\s*\/\s*\d/.test(locale) && tombNumbers(locale).length === 1;
 }
 
 // ── The context of a findspot ────────────────────────────────────────────────────────────────────────────
@@ -632,7 +640,7 @@ type Picked = { id?: string; via?: string; why?: 'ambiguous' | 'unsure'; name?: 
  *    region, or inside the box of a wide region when no other record carries the name;
  *  - records of one name that lie within a few kilometres are one site, and there the place comes before the
  *    monument, and then the importance decides; records far apart are told apart by the records above them, then
- *    by importance; if more than one is left, nothing is linked.
+ *    by a clear difference of importance; if more than one is left, nothing is linked.
  */
 function pick(ix: NameIndex, names: string[], ctx: Context, anchors: string[], ok?: (id: string) => boolean): Picked {
   let failed: Picked = {};
@@ -672,10 +680,12 @@ function pick(ix: NameIndex, names: string[], ctx: Context, anchors: string[], o
         top();
         if (c.length > 1 && byLabel) known();
       } else {
-        // Two places of one name far apart: the one near the site above, then the one of more weight, then the ancient one.
+        // Two places of one name far apart: the one near the site above. Without a site above, a well-known site is
+        // taken before an obscure one (Tanis of the Delta, not Tanis of the Fayum), but two sites of about the same
+        // weight are not told apart: "Athribis" alone is the one of the Delta or the one of Upper Egypt.
         if (c.some(nearAnchor)) c = c.filter(nearAnchor);
-        if (c.length > 1) top();
-        if (c.length > 1) known();
+        const best = Math.min(...c.map((e) => e.hit.imp));
+        if (c.every((e) => e.hit.imp === best || e.hit.imp >= best + 2)) top();
       }
     }
     if (c.length === 1) return { id: c[0].hit.id, via: name };
@@ -727,6 +737,10 @@ export function resolveFindspot(ix: NameIndex, f: SpotIn): SpotAnswer | undefine
     : level('region', f.region, f.region ? namesFor(f.region) : [], []);
   ctx.boxes = whole;
   const up = (...hits: ({ id: string } | undefined)[]) => hits.filter((h): h is Got => !!h).map((h) => h.id);
+  // "El-Amrah and Abydos": two sites in one string, and no word on which.
+  if ([f.site, f.subregion].some((s) => !!s && TWO_SITES.test(s) && !isListedPlace(s))) {
+    return region ?? { why: 'several', tried: (f.site && TWO_SITES.test(f.site) ? f.site : f.subregion)! };
+  }
   const subregion = level('subregion', f.subregion, f.subregion ? namesFor(f.subregion) : [], up(region));
   let site = level('site', f.site, f.site ? namesFor(f.site) : [], up(subregion, region));
   let or: { id: string; via: string }[] | undefined;
@@ -756,7 +770,7 @@ export function resolveFindspot(ix: NameIndex, f: SpotIn): SpotAnswer | undefine
   // its own tomb outside the brackets and the neighbour inside them.
   const beside = BESIDE.test(locale.replace(/\([^)]*\)/g, ' '));
   const oneTomb = inOneTomb(locale);
-  const either = BESIDE.test(locale) || /\bor\b/i.test(locale);
+  const either = BESIDE.test(locale) || /\bor\b/i.test(locale) || TWO_TOMBS.test(locale);
   const notATomb = (t: Try) => oneTomb || !/^(?:TT|KV|QV|WV)\s?\d/i.test(t.name);
   const closer = beside ? undefined : (oneTomb ? level('tomb', locale, tombNumbers(locale), anchors) : undefined) ??
     (either ? undefined : level('locale', locale, digNumbers(locale), anchors)) ??

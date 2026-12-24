@@ -34,6 +34,31 @@ export function quals(item: unknown): Record<string, unknown> {
   return (item && typeof item === 'object' && !Array.isArray(item) && 'q' in (item as object)
     ? (item as { q: Record<string, unknown> }).q : {});
 }
+// The units of the sizes, by the id of the unit in Wikidata. The labels in the comments were read from the
+// Wikidata API (wbgetentities) on 24 December 2026. A unit that is not here gives no size: it is counted.
+const UNITS: Record<string, string> = {
+  Q11573: 'm', // metre
+  Q174728: 'cm', // centimetre
+  Q174789: 'mm', // millimetre
+  Q828224: 'km', // kilometre
+  Q218593: 'in', // inch
+  Q3710: 'ft', // foot
+  Q712226: 'km²', // square kilometre
+  Q25343: 'm²', // square metre
+  Q35852: 'ha', // hectare
+  Q1399890: 'feddan', // feddan
+  Q81292: 'acres', // acre
+  Q232291: 'sq mi', // square mile
+};
+/**
+ * The unit of a quantity as the source states it. `none`: the statement has no unit, or the work file was made
+ * before the unit was kept (run `wikidata-compact.ts` again). `unknown`: a unit that the table does not have.
+ */
+export function unitOf(item: unknown): { u: string } | { why: 'none' | 'unknown' } {
+  const q = item && typeof item === 'object' && !Array.isArray(item) ? (item as { u?: string }).u : undefined;
+  if (!q) return { why: 'none' };
+  return UNITS[q] ? { u: UNITS[q] } : { why: 'unknown' };
+}
 /** All values of a property that are not marked as "normal beside a preferred one". */
 export function best(e: WdEntity, p: string): unknown[] {
   const all = e.c[p] ?? [];

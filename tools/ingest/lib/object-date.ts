@@ -160,12 +160,13 @@ export function parseDateText(text: string | undefined): Parsed | undefined {
   // "after 600 CE", "600 CE or later": only the start is known. "before", "or earlier": only the end. Such a year
   // is a bound and not the year of the object, so it is never stored as an exact year.
   const later = /\b(?:after|post)\b|\bor later\b|\band later\b|\bonwards?\b/.exec(t);
-  const earlier = /\b(?:before|pre|until|up to)\b|\bor earlier\b/.exec(t);
+  // "completed by 10 CE" is a bound as well; "issued by Ptolemy II, 285 BCE" is not: a year follows the "by".
+  const earlier = /\b(?:before|pre|until|up to)\b|\bor earlier\b|\bby(?= (?:ca?\.? |circa |about )?\d)/.exec(t);
   if (later) out.e = undefined;
   if (earlier) out.b = undefined;
   if (out.b === undefined && out.e === undefined) return undefined;
   if (later || earlier) {
-    out.open = (later ?? earlier)![0].replace(/^(?:post)$/, 'after').replace(/^(?:pre|until|up to)$/, 'before').replace(/^and later$|^onwards?$/, 'or later');
+    out.open = (later ?? earlier)![0].replace(/^(?:post)$/, 'after').replace(/^(?:pre|until|up to)$/, 'before').replace(/^by$/, 'or earlier').replace(/^and later$|^onwards?$/, 'or later');
     if (out.p === 'year') out.p = 'circa';
   }
   return out;

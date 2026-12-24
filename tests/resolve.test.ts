@@ -225,6 +225,36 @@ test('several site names in one field: one place, either of two, or no link', ()
   assert.equal(resolveFindspot(lx, { country: 'Sudan', region: 'Nubia', sites: ['Halfa', 'Buhen'] })?.id, 'place/nubia');
 });
 
+// Found by reading every pair of a source name and its record (24 December 2026).
+test('a neighbour, a part, one of two, or one of two of the same name is not the findspot', () => {
+  const more = NameIndex.fromRecords([...land,
+    rec('place/el-assasif', 'valley', 'El-Assasif', { geo: [25.7357, 32.612], names: [{ t: 'Asasif', lang: 'en' }] }),
+    rec('monument/tt66', 'tomb', 'TT66', { rel: [['located_in', 'place/sheikh-abd-el-qurna']] }),
+    rec('place/hibis', 'ancient-place', 'Hibis', { geo: [25.4766, 30.5559] }),
+    rec('monument/temple-of-hibis', 'temple', 'Temple of Hibis', { geo: [25.4768, 30.556] }),
+    rec('place/el-amrah', 'village', 'El-Amrah', { geo: [26.138, 31.985], ext: { pleiades: '7' } }),
+    rec('place/athribis', 'settlement', 'Athribis', { geo: [26.511, 31.665], ext: { pleiades: '8' }, imp: 1 }),
+    rec('monument/athribis', 'archaeological-site', 'Athribis', { geo: [30.467, 31.183], imp: 2 }),
+    rec('place/san-el-hagar', 'village', 'San el-Hagar', { geo: [30.977, 31.88], ext: { pleiades: '9' }, imp: 1, names: [{ t: 'Tanis', lang: 'en' }] }),
+    rec('place/tanis-fayum', 'ancient-place', 'Old Tanis', { geo: [29.4, 30.6], imp: 3, names: [{ t: 'Tanis', lang: 'en' }] }),
+  ]);
+  const thebes = 'Upper Egypt, Thebes';
+  // The valley of the tomb of Meketre is not the Asasif before Deir el-Bahri.
+  assert.equal(resolveFindspot(more, { region: thebes, subregion: 'Asasif' })?.id, 'place/el-assasif');
+  assert.equal(resolveFindspot(more, { region: thebes, subregion: 'Southern Asasif', locale: 'Tomb of Wah (MMA 1102)' })?.id, 'place/thebes');
+  assert.equal(resolveFindspot(more, { region: thebes, subregion: 'Southern Asasif, unfinished temple area' })?.id, 'place/thebes');
+  // The town is not its temple.
+  assert.equal(resolveFindspot(more, { region: 'Western Desert; Kharga Oasis', subregion: 'Hibis' })?.id, 'place/hibis');
+  // Two sites, two tombs: neither. One tomb of two people is one tomb.
+  assert.deepEqual(resolveFindspot(more, { country: 'Egypt', site: 'Amrah, el- and Abydos' }), { why: 'several', tried: 'Amrah, el- and Abydos' });
+  assert.equal(resolveFindspot(more, { region: thebes, subregion: 'Sheikh Abd el-Qurna', locale: 'Tomb of Dagi (MMA 807) and Tomb TT 66' })?.id, 'place/sheikh-abd-el-qurna');
+  assert.equal(resolveFindspot(more, { region: thebes, subregion: 'Sheikh Abd el-Qurna', locale: 'Tomb of Hatnefer and Ramose' })?.id, 'monument/kampp-313');
+  assert.equal(resolveFindspot(more, { country: 'Egypt', site: 'Tomb of Iniuia and Iuy, Thebes' })?.id, 'place/thebes');
+  // Two sites of one name, both known: the source has to say which. A known site comes before an obscure one.
+  assert.deepEqual(resolveFindspot(more, { site: 'Athribis' }), { why: 'ambiguous', tried: 'Athribis' });
+  assert.equal(resolveFindspot(more, { country: 'Egypt', site: 'Tanis' })?.id, 'place/san-el-hagar');
+});
+
 test('"Fayum" is the region and not the city; a governorate is not the city of its name', () => {
   assert.equal(resolveFindspot(lx, { country: 'Egypt', region: 'Fayum' })?.id, 'place/faiyum-oasis');
   assert.equal(resolveFindspot(lx, { country: 'Egypt', site: 'Medinet el-Fayum' })?.id, 'place/faiyum');

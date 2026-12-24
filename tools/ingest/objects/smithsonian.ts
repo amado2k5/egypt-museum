@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { readJsonl } from '../lib/jsonl.ts';
 import { harvestMonth, manifestFor } from '../lib/manifest.ts';
 import { RAW } from '../lib/paths.ts';
+import type { Fact } from '../lib/types.ts';
 import { siSlug, SI_UNITS } from '../../media/lib/originals.ts';
 import { ObjectRun, type ObjIn } from './lib.ts';
 
@@ -111,6 +112,23 @@ export function egyptPlace(r: Si): SiPlace | undefined {
   return all.find((p) => p.site && /made|from/i.test(p.type)) ?? all.find((p) => p.site) ?? all.find((p) => /made|from/i.test(p.type)) ?? all[0];
 }
 
+/**
+ * The number of the object and the number of its lot. The Freer, the Sackler and Cooper Hewitt give each object an
+ * accession number of its own. The two other museums number the gift or the purchase ("003289" is on 93 objects)
+ * and give the object an "ID Number" (American History) or a "USNM Number" (Natural History).
+ */
+export function siNumbers(unit: string, ids: Labelled[] | undefined): { accession?: string; own?: Fact; lot?: Fact } {
+  const accession = texts(ids, /^accession number$/i)[0];
+  if (unit !== 'nmah' && unit !== 'nmnhanthro') return { accession };
+  const usnm = texts(ids, /^usnm number$/i)[0];
+  const id = texts(ids, /^id number$/i)[0];
+  const lot = accession ?? texts(ids, /^nonaccession number$/i)[0];
+  return {
+    ...(usnm ? { own: { k: 'USNM number', v: usnm } } : id ? { own: { k: 'ID number', v: id } } : {}),
+    ...(lot ? { lot: { k: 'accession lot', v: lot } } : {}),
+  };
+}
+
 export function mapSi(r: Si, unit: string, place: SiPlace): ObjIn {
   const d = r.content?.descriptiveNonRepeating ?? {};
   const ft = r.content?.freetext ?? {};
@@ -119,6 +137,7 @@ export function mapSi(r: Si, unit: string, place: SiPlace): ObjIn {
   const dims = (ft.physicalDescription ?? []).filter((x) => /dimension|measure|width|length|height|diameter|depth|circumference/i.test(x.label ?? ''))
     .map((x) => (/^(?:dimensions|measurements)$/i.test(x.label ?? '') ? x.content : `${x.label}: ${x.content}`)).join('; ');
   const siteName = texts(ft.name, /^site name$/i)[0];
+  const numbers = siNumbers(unit, ft.identifier);
   return {
     sid, slug: siSlug(sid), url: d.record_link || d.guid || `https://collections.si.edu/search/results.htm?q=record_ID:${sid}`,
     name: types.join(', ') || undefined, title: d.title?.content,
@@ -128,7 +147,8 @@ export function mapSi(r: Si, unit: string, place: SiPlace): ObjIn {
     dateText: texts(ft.date, /^(?:date|date made|period of administration|regnal date|associated date)$/i)[0],
     period: texts(ft.date, /^period$/i)[0], culture: texts(ft.culture).join('; ') || undefined,
     dimensions: dims || undefined,
-    accession: texts(ft.identifier, /^(?:accession number|id number|usnm number|catalog number)$/i)[0],
+    accession: numbers.accession,
+    moreFacts: [numbers.own, numbers.lot].filter((f): f is Fact => !!f),
     creditLine: texts(ft.creditLine)[0],
     provenance: texts(ft.notes, /^provenance$/i).join(' ') || undefined,
     maker: texts(ft.name, /^(?:artist|maker|manufacturer|issuing authority)$/i).join('; ') || undefined,

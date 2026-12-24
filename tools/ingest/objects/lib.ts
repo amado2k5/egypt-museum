@@ -5,15 +5,16 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHAPTERS, chapterForDynasty, chapterForYear, chapterNear, dynastiesInText, periodChapters } from '../lib/chronology.ts';
 import { flagsFor, isProphetDepiction } from '../lib/flags.ts';
+import { inventoryKey } from '../lib/holders.ts';
 import { allRecords, tidy, writeShards } from '../lib/jsonl.ts';
 import { normaliseLicence } from '../lib/licence.ts';
-import { midYear, readSpan } from '../lib/object-date.ts';
+import { midYear, readSpan, type DateRefusal, type Span } from '../lib/object-date.ts';
 import { objectKind, type KindText } from '../lib/object-kind.ts';
 import { DATA, ROOT, WORK } from '../lib/paths.ts';
 import { Registry } from '../lib/registry.ts';
 import { NameIndex, reignNames, resolveFindspot, resolveRuler, type Findspot, type SpotIn } from '../lib/resolve.ts';
 import { isSlug, slugify } from '../lib/slug.ts';
-import type { Fact, Rec, Rel } from '../lib/types.ts';
+import type { Fact, Name, Rec, Rel, Src } from '../lib/types.ts';
 import { FORMAT } from '../../media/lib/format.ts';
 import { loadFailed, loadProbe, MIN_SIDE, type Probe } from '../../media/lib/probe.ts';
 import { widthsFor } from '../../media/lib/widths.ts';
@@ -193,13 +194,15 @@ export function spotCertainty(type: string | undefined): string | undefined {
 /**
  * The doubt that the source writes inside the name of the place that was linked: "Thebes (not certain)",
  * "Saqqara ?", "Tomb TT 150 probably", "Tell el Amarna (or Malkata)", "Thebes (Near)". In the words of a spot
- * inside a site, "near" and "or" say where in the site the object lay, so there only a word of doubt counts.
+ * inside a site, "near" and "or" say where in the site the object lay, so there only a word of doubt counts, and
+ * the mark "(Near)" or "(At Or Near)" that the Smithsonian sets behind a name.
  */
 export function placeHedge(text: string | undefined, level: string): string | undefined {
   const t = (text ?? '').toLowerCase();
   const inner = level === 'tomb' || level === 'locale';
   const m = (inner ? /\b(?:presumably|probably|possibly|perhaps|likely|not certain|uncertain)\b/ : /\b(?:presumably|probably|possibly|said to be|perhaps|likely|not certain|uncertain|near)\b/).exec(t);
   if (m) return m[0] === 'not certain' ? 'uncertain' : m[0];
+  if (/\((?:at or )?near\)/.test(t)) return 'near';
   if (t.includes('?')) return 'possibly';
   return !inner && /\bor\b/.test(t) ? 'possibly' : undefined;
 }
@@ -271,11 +274,67 @@ export function dynastyTerms(terms: string[]): string | undefined {
 // Words with which a museum says that an object is not of the time that its style shows.
 const NOT_ANCIENT = /\b(?:modern|forger(?:y|ies)|fake|pastiche|imitation)\b/i;
 
+/** Why a date was not taken whole: a refusal of `readSpan`, or an end that no period of the object reaches. */
+type Refused = DateRefusal | 'end-against-period';
+
+/**
+ * The time of an object: its dates, what was refused, the chapters that its period words name, and the date words
+ * that its label and its sentence (`shown`) and its fact "date" (`fact`) may state.
+ */
+export function datesOf(o: ObjIn): { span: Span; refused?: Refused; words: string[]; doubted: boolean; periodText: string; shown?: string; fact?: string } {
+  const periodText = [o.period, o.culture, o.dynasty].filter(Boolean).join('; ');
+  // "Modern forgery", "Style of late Dynasty 18 but essentially modern": the period words describe a style.
+  const doubted = NOT_ANCIENT.test(`${o.period ?? ''} ${o.dynasty ?? ''} ${o.dateText ?? ''}`);
+  const words = doubted ? [] : periodChapters(periodText);
+  const { span, refused } = readSpan(o.dateText, o.begin, o.end, o.trustDates ?? 'text');
+  const base = { span, words, doubted, periodText, fact: o.dateText };
+  // A start before the common era and an end that the source does not say is in the common era, although every
+  // period and dynasty that the museum names ended before 30 BCE: the sign of the end is a slip of the source
+  // ("-664" and "332" for the Late Period). The tool does not guess the right year; it leaves the end out.
+  const stated = [...words, ...dynastyNumbers(doubted ? undefined : o.dynasty ?? periodText).map((n) => chapterForDynasty(n)?.id).filter((id): id is string => !!id)];
+  const ceStated = o.endEraStated ?? /(?<![a-z])(?:c\.?e\.?|a\.?d\.?)(?![a-z])/i.test(o.dateText ?? '');
+  if (span.start && span.end && span.start.y < 0 && span.end.y > 0 && stated.length && !ceStated &&
+    stated.every((id) => (CHAPTERS.find((c) => c.id === id)?.end ?? 9999) <= -30)) {
+    // Date words that a tool of this museum wrote from the numbers ("664 BCE–332 CE") would state the slip as a
+    // fact. The label says only the start then, and the fact gives the numbers as the source has them.
+    const made = o.endEraStated !== undefined;
+    const from = `${/^c\. /.test(o.dateText ?? '') ? 'c. ' : ''}${-span.start.y} BCE`;
+    return { ...base, span: { start: span.start }, refused: 'end-against-period', shown: made ? `from ${from}` : o.dateText, fact: made ? `${String(o.begin)} to ${String(o.end)}` : o.dateText };
+  }
+  // An end before the start, a year that has not come, a "year" of five digits: the fact keeps the words of the
+  // source, and the label and the sentence state no date.
+  const broken = refused === 'order' || refused === 'future' || (refused === 'unread' && /(?<![\d,])\d{5,}(?![\d,])/.test(o.dateText ?? ''));
+  return { ...base, ...(refused ? { refused } : {}), shown: broken ? undefined : o.dateText };
+}
+
+/**
+ * The names that an object takes over from the Wikidata record that it replaces: its label, when the museum's is
+ * another, and its names. On a later run the Wikidata record is gone, and the names come from the object's own
+ * record of the run before. `s` is 1: the second source of the record.
+ */
+function namesOfTwin(label: string, owner: Owner | undefined, before: Rec | undefined): Name[] {
+  const at = before?.src.findIndex((x) => x.id === 'source/wikidata') ?? -1;
+  const list: Name[] = owner ? [{ t: owner.label, lang: 'en', type: 'variant' }, ...owner.names]
+    : at > 0 ? (before?.names ?? []).filter((n) => n.s === at) : [];
+  const out: Name[] = [];
+  for (const n of list) {
+    if (n.t.toLowerCase() === label.toLowerCase() || out.some((x) => x.t === n.t && x.lang === n.lang)) continue;
+    out.push({ ...n, s: 1 });
+  }
+  return out;
+}
+
 type Stats = {
   read: number; written: number; skipped: Record<string, number>; kinds: Record<string, number>;
   flags: Record<string, number>; imp: Record<string, number>; labelsBuilt: number;
   pictures: { objectsWithPicture: number; mediaRecords: number; notUsable: number; licenceNoCopy: number; flaggedNotShown: number };
-  wikidata: { given: number; duplicatesOfWikidataTool: number; heldByOtherRecord: number };
+  /**
+   * `sameNumber`: an object of the Wikidata tool has the same holder and the same inventory number.
+   * `duplicatesOfWikidataTool`: the Wikidata tool had made an object of the same entity; its id became an alias of
+   * the museum's record. `besideMonument`: it had made a monument of it (the temple of Dendur, which stands in the
+   * Met); both records stay and point to each other. `aliases`: former ids that the records carry.
+   */
+  wikidata: { given: number; sameNumber: number; duplicatesOfWikidataTool: number; besideMonument: number; heldByOtherRecord: number; aliases: number };
   /**
    * `none`: no record answers to the name. `ambiguous`: several do, and nothing tells them apart. `unsure`: only a
    * village or a hamlet of today's map answers, and the source does not confirm where it lies. `outside`: the
@@ -299,11 +358,18 @@ type Stats = {
   dates: { withStart: number; withEnd: number; none: number; unread: number; order: number; future: number; numbersAgainstText: number; endAgainstPeriod: number };
 };
 
+/** What the object run needs of a record of another tool. */
+type Owner = { id: string; q?: string; by: string; aliases: string[]; label: string; names: Name[]; src?: Src };
+
 export class ObjectRun {
   readonly def: SourceDef;
   private registry: Registry;
   private index: NameIndex;
-  private wdOwner = new Map<string, { id: string; by: string }>();
+  private wdOwner = new Map<string, Owner>();
+  /** Objects of the Wikidata tool by "holder|inventory number". Two with one number: neither is taken. */
+  private wdByNumber = new Map<string, Owner | null>();
+  /** The records of this tool in the run before that had taken the place of a Wikidata record. */
+  private former = new Map<string, Rec>();
   private probe: Map<string, Probe>;
   private failed: Set<string>;
   private kindLabels: Record<string, string[]>;
@@ -325,7 +391,7 @@ export class ObjectRun {
   readonly stats: Stats = {
     read: 0, written: 0, skipped: {}, kinds: {}, flags: {}, imp: {}, labelsBuilt: 0,
     pictures: { objectsWithPicture: 0, mediaRecords: 0, notUsable: 0, licenceNoCopy: 0, flaggedNotShown: 0 },
-    wikidata: { given: 0, duplicatesOfWikidataTool: 0, heldByOtherRecord: 0 },
+    wikidata: { given: 0, sameNumber: 0, duplicatesOfWikidataTool: 0, besideMonument: 0, heldByOtherRecord: 0, aliases: 0 },
     findspot: { stated: 0, linked: 0, noEdge: 0, byLevel: {}, none: 0, ambiguous: 0, tooWide: 0, unsure: 0, outside: 0, several: 0, hedged: 0, eitherOr: 0 },
     reign: { stated: 0, linked: 0, edges: 0 },
     dynasty: { stated: 0, linked: 0 },
@@ -337,12 +403,24 @@ export class ObjectRun {
     this.def = def;
     // The tool's own records of the last run are left out, so the same ids come out again.
     const own = (r: Rec) => r.prov?.by === def.by;
-    this.registry = Registry.load(own);
+    this.registry = Registry.load(own, { remember: true });
     const others: Rec[] = [];
     for (const r of allRecords()) {
-      if (own(r)) continue;
+      if (own(r)) {
+        if (r.aliases?.length) this.former.set(r.id, r);
+        continue;
+      }
       const q = r.ext?.wikidata;
-      if (q && !this.wdOwner.has(q)) this.wdOwner.set(q, { id: r.id, by: r.prov?.by ?? '' });
+      const by = r.prov?.by ?? '';
+      const owner: Owner = { id: r.id, q, by, aliases: r.aliases ?? [], label: r.label, names: r.names ?? [], src: r.src.find((x) => x.id === 'source/wikidata') };
+      if (q && !this.wdOwner.has(q)) this.wdOwner.set(q, owner);
+      if (q && by === 'ingest/wikidata' && r.id.startsWith('object/')) {
+        const n = r.facts?.find((f) => f.k === 'inventory number')?.v;
+        for (const e of r.rel ?? []) if (e[0] === 'held_by' && n) {
+          const k = inventoryKey(e[1], String(n));
+          this.wdByNumber.set(k, this.wdByNumber.has(k) ? null : owner);
+        }
+      }
       if (r.id.startsWith('place/') || r.id.startsWith('monument/') || r.id.startsWith('person/') || r.id.startsWith('state/')) others.push(r);
     }
     this.index = NameIndex.fromRecords(others);
@@ -374,26 +452,54 @@ export class ObjectRun {
     if (this.seen.has(part)) return this.skip('the id appears twice in the source');
     const kind = objectKind(o.kindText ?? { name: o.name, title: o.title, classification: o.classification });
     const kindLabel = this.kindLabels[kind]?.[0] ?? 'object';
-    const label = labelFor(o, kindLabel);
+    const when = datesOf(o);
+    // The label and the sentence speak for the museum, so they state no date that was refused.
+    const told: ObjIn = { ...o, dateText: when.shown };
+    const label = labelFor(told, kindLabel);
     if (!label || !/[A-Za-z]/.test(label)) return this.skip('no English label');
     if (tidyTitle(o.title) !== label) stats.labelsBuilt++;
 
     // A record of another tool (not the Wikidata tool) with the same Wikidata id is the same object: no second record.
-    const q = o.wikidata && /^Q\d+$/.test(o.wikidata) ? o.wikidata : undefined;
+    const given = o.wikidata && /^Q\d+$/.test(o.wikidata) ? o.wikidata : undefined;
+    // An object of the Wikidata tool at the same holder with the same inventory number is this object as well,
+    // also when the museum gives no Wikidata id ("82.1972" at the Art Institute stood there twice) or the id of
+    // another item (Wikidata has two items for the Metternich Stela, "50.85" at the Met).
+    const holder = typeof def.holder === 'string' ? def.holder : def.holder(o);
+    const numberKey = o.accession ? inventoryKey(holder, o.accession) : undefined;
+    const sameNumber = numberKey ? this.wdByNumber.get(numberKey) ?? undefined : undefined;
+    const before = this.former.get(`object/${part}`);
+    const q = given ?? sameNumber?.q ?? before?.ext?.wikidata;
     const owner = q ? this.wdOwner.get(q) : undefined;
-    if (q) stats.wikidata.given++;
+    if (given) stats.wikidata.given++;
+    if (sameNumber) { stats.wikidata.sameNumber++; this.wdByNumber.delete(numberKey!); }
     if (owner && owner.by !== 'ingest/wikidata') {
       stats.wikidata.heldByOtherRecord++;
       return this.skip(`a record of ${owner.by || 'another tool'} has the same Wikidata id`);
     }
     this.seen.add(part);
     const id = this.registry.mint('object', [part], [`${def.key}:${o.sid}`]);
-    if (owner) {
+    // The former ids of this record are kept for good: they are old addresses of its page.
+    const aliases = new Set(this.registry.aliasesOf(id));
+    // The Wikidata tool made a record of the same entity. An object is this object: the museum's own record takes
+    // its place, the next run of the Wikidata tool leaves its own out, and its id stays as an alias. A monument
+    // that stands in a museum (the temple of Dendur) is a monument all the same: a visitor looks for it among the
+    // temples. It keeps its record and its Wikidata id, and the two records point to each other.
+    const twin = owner && !owner.id.startsWith('object/') ? owner.id : undefined;
+    if (twin) stats.wikidata.besideMonument++;
+    const replaced = [...new Set([twin ? undefined : owner, sameNumber])].filter((x): x is Owner => !!x && x.id !== twin);
+    for (const w of replaced) {
       stats.wikidata.duplicatesOfWikidataTool++;
-      this.duplicates.push({ mine: id, wikidata: q!, duplicate: owner.id });
+      this.duplicates.push({ mine: id, wikidata: w.q!, duplicate: w.id });
+      for (const a of [w.id, ...w.aliases]) aliases.add(a);
     }
+    aliases.delete(id);
+    stats.wikidata.aliases += aliases.size;
 
-    const src = [{ id: def.source, loc: o.sid, url: o.url, ...(def.at ? { at: def.at } : {}) }];
+    const src: Src[] = [{ id: def.source, loc: o.sid, url: o.url, ...(def.at ? { at: def.at } : {}) }];
+    // The names under which the object stood before stay with it, with their source: a visitor who knows the
+    // "Metternich Stela" does not know the title of the museum, "Magical Stela (Cippus of Horus)".
+    const names = namesOfTwin(label, replaced[0], before);
+    if (names.length) src.push((replaced[0]?.src ?? before?.src.find((x) => x.id === 'source/wikidata'))!);
     const prov = { by: def.by, v: 1 };
     const flags = flagsFor({ name: o.name, title: o.title, medium: o.medium, desc: o.about });
     if (!flags.includes('prophet-depiction') && (o.subjects ?? []).some((t) => isProphetDepiction({ title: t }))) flags.push('prophet-depiction');
@@ -403,38 +509,20 @@ export class ObjectRun {
     }
     const hidden = flags.includes('prophet-depiction');
 
-    // What the museum says of the time of the object.
-    const periodText = [o.period, o.culture, o.dynasty].filter(Boolean).join('; ');
-    // "Modern forgery", "Style of late Dynasty 18 but essentially modern": the period words describe a style.
-    const doubted = NOT_ANCIENT.test(`${o.period ?? ''} ${o.dynasty ?? ''} ${o.dateText ?? ''}`);
-    const words = doubted ? [] : periodChapters(periodText);
-
-    // Dates.
-    const read = readSpan(o.dateText, o.begin, o.end, o.trustDates ?? 'text');
-    const span = read.span;
-    if (read.refused === 'numbers-against-text') stats.dates.numbersAgainstText++;
-    else if (read.refused) {
-      stats.dates[read.refused]++;
-      this.bump(this.refusedDates, `${read.refused}: ${tidy(o.dateText ?? '') || `${String(o.begin)} to ${String(o.end)}`}`);
-    }
-    // A start before the common era and an end that the source does not say is in the common era, although every
-    // period and dynasty that the museum names ended before 30 BCE: the sign of the end is a slip of the source
-    // ("-664" and "332" for the Late Period). The tool does not guess the right year; it leaves the end out.
-    const stated = [...words, ...dynastyNumbers(doubted ? undefined : o.dynasty ?? periodText).map((n) => chapterForDynasty(n)?.id).filter((id): id is string => !!id)];
-    const ceStated = o.endEraStated ?? /(?<![a-z])(?:c\.?e\.?|a\.?d\.?)(?![a-z])/i.test(o.dateText ?? '');
-    if (span.start && span.end && span.start.y < 0 && span.end.y > 0 && stated.length && !ceStated &&
-      stated.every((id) => (CHAPTERS.find((c) => c.id === id)?.end ?? 9999) <= -30)) {
-      delete span.end;
-      stats.dates.endAgainstPeriod++;
-      this.bump(this.refusedDates, `end against the period: ${tidy(o.dateText ?? '')} | ${tidy(o.period ?? '')}`);
+    // The time of the object, read before the label.
+    const { span, words, doubted, periodText } = when;
+    if (when.refused === 'numbers-against-text') stats.dates.numbersAgainstText++;
+    else if (when.refused) {
+      stats.dates[when.refused === 'end-against-period' ? 'endAgainstPeriod' : when.refused]++;
+      this.bump(this.refusedDates, `${when.refused}: ${tidy(o.dateText ?? '') || `${String(o.begin)} to ${String(o.end)}`}${when.refused === 'end-against-period' ? ` | ${tidy(o.period ?? '')}` : ''}`);
     }
     if (span.start) stats.dates.withStart++;
     if (span.end) stats.dates.withEnd++;
     if (!span.start && !span.end) stats.dates.none++;
 
     // Edges.
-    const holder = typeof def.holder === 'string' ? def.holder : def.holder(o);
     const rel: Rel[] = [['held_by', holder, { s: 0 }]];
+    if (twin) rel.push(['same_as', twin, { s: 0 }]);
     const dynasties = doubted ? [] : dynastyNumbers(o.dynasty).length ? dynastyNumbers(o.dynasty) : dynastyNumbers(periodText);
     // The years by which a chapter is tested: both ends, or the one year of a record that has one. A bound
     // ("after 600 CE") is no such year.
@@ -527,7 +615,7 @@ export class ObjectRun {
       if (t) facts.push({ k, v: clip(t, max), s: 0 });
     };
     fact('object name', o.name);
-    fact('date', o.dateText);
+    fact('date', when.fact);
     fact('period', o.period);
     fact('dynasty', o.dynasty);
     fact('reign', o.reign);
@@ -588,12 +676,12 @@ export class ObjectRun {
     const spot = o.spot ? { ...said, text: spotText(o.spot) } : undefined;
     const x = { ...(o.x ?? {}), ...(spot && spot.text ? { findspot: spot } : {}) };
     this.objects.push({
-      id, kind, label, ...(descFor(o, kindLabel) ? { desc: descFor(o, kindLabel) } : {}),
+      id, kind, label, ...(names.length ? { names } : {}), ...(descFor(told, kindLabel) ? { desc: descFor(told, kindLabel) } : {}),
       ...span, rel, facts,
-      ext: { [def.key]: o.sid, ...(q ? { wikidata: q } : {}) },
+      ext: { [def.key]: o.sid, ...(q && !twin ? { wikidata: q } : {}) },
       ...(img.length ? { img } : {}),
       ...(Object.keys(x).length ? { x } : {}),
-      src, prov, imp, ...(flags.length ? { flags } : {}),
+      src, prov, imp, ...(flags.length ? { flags } : {}), ...(aliases.size ? { aliases: [...aliases].sort() } : {}),
     });
     stats.written++;
   }

@@ -15,7 +15,7 @@ import { tarEntries } from '../lib/tar.ts';
 import { dynastyTerms, ObjectRun, type ObjIn } from './lib.ts';
 
 type Place = { title: string; lat?: number; lng?: number };
-type Fitz = {
+export type Fitz = {
   priref: string; accession?: string; names: string[]; title?: string; description?: string; department?: string;
   categories: string[]; materials: string[]; techniques: string[]; dimensions: string[];
   found: Place[]; made: Place[]; periods: string[]; from?: string; to?: string; makers: string[];
@@ -137,6 +137,8 @@ export function mapFitz(f: Fitz): ObjIn {
   const where = found.length ? found : made;
   const chosen = where.find((p) => !/^\s*\??\s*Egypt\s*(?:\(\?\)|\?)?\s*$/i.test(p.title)) ?? where[0];
   const place = fitzPlace(chosen?.title ?? '');
+  // "said to be from Dendera Egypt": the words before the site are a doubt about the find, and no spot.
+  const saidToBe = /^said to be(?: from)?$/i.test(place.locale ?? '');
   const approximate = [f.fromP, f.toP].some((p) => !!p && /circa|about|approx|inferred|uncertain|probabl|poss|nearer/i.test(p));
   const ceStated = /^(?:CE|AD)$/i.test((f.toEra ?? '').trim());
   const from = year(f.from);
@@ -152,8 +154,9 @@ export function mapFitz(f: Fitz): ObjIn {
     dimensions: f.dimensions.join('; ') || undefined, accession: f.accession,
     maker: uniq(f.makers).join('; ') || undefined,
     spot: {
-      type: `${place.unsure ? 'Possibly ' : ''}${found.length ? 'found in' : 'made in'}`.replace(/^./, (c) => c.toUpperCase()),
-      country: 'Egypt', site: place.site, locale: place.locale,
+      type: saidToBe && found.length ? 'Said to be from'
+        : `${saidToBe ? 'said to be ' : place.unsure ? 'possibly ' : ''}${found.length ? 'found in' : 'made in'}`.replace(/^./, (c) => c.toUpperCase()),
+      country: 'Egypt', site: place.site, locale: saidToBe ? undefined : place.locale,
       // The point that the museum gives for the place. It comes from a geocoder and is often wrong ("Ballas" lies
       // in the Western Desert there), so it never places anything: it only confirms a village of the same name.
       ...(chosen?.lat !== undefined && chosen.lng !== undefined ? { at: [chosen.lat, chosen.lng] as [number, number] } : {}),
