@@ -163,15 +163,20 @@ function namePlate(r: R): Raw | '' {
     r.flags?.includes('ar-spaced') && typeof r.x?.arList === 'string' ? h`<p class="variants note-own">${t('rec.flag.arSpaced.a')} ${foreign(r.x.arList as string, 'ar')}. ${t('rec.flag.arSpaced.b')}</p>` : ''}</div>`;
 }
 
-function sourcesSection(store: Store, r: R, notes: Notes): Raw {
-  // Every source of the record is listed, used by a mark or not.
-  for (const s of r.src) notes.add(s);
-  const items = notes.list.map((s: Src, i) => {
+/** The numbered sources of a page, one list item for each: the name, the place in it, and the link to it. */
+export function sourceItems(store: Store, notes: Notes): Raw[] {
+  return notes.list.map((s: Src, i) => {
     const rec = store.byId.get(s.id);
     const name = rec ? link(rec) : s.id.replace(/^source\//, '');
     return h`<li id="src-${i + 1}">${name}${s.loc ? h`, <span class="loc">${s.loc}</span>` : ''}${s.note ? h`. ${s.note}` : ''}${
       s.url ? h`. <a href="${s.url}" rel="external">See it at the source</a>` : ''}${s.at ? h` <span class="derived">(read ${s.at})</span>` : ''}</li>`;
   });
+}
+
+function sourcesSection(store: Store, r: R, notes: Notes): Raw {
+  // Every source of the record is listed, used by a mark or not.
+  for (const s of r.src) notes.add(s);
+  const items = sourceItems(store, notes);
   const site = store.site;
   return h`<section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2>
 <p>${t('rec.sources.intro')}</p><ol class="src-list">${items}</ol>

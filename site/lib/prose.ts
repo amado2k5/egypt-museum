@@ -108,8 +108,10 @@ export type Written = { by: string; written: { y: number; m: number; d: number; 
  * Splits a prose file into its front part and its text. The front part stands between two lines of `---` and
  * holds `by:` (the writer; for a model, the name of the model) and `written:` (the day, as 2026-12-24). A prose
  * file of a record must have both: the museum says on the page who wrote each text (kickoff prompt, section 4).
+ * `more` names the other lines that this kind of file may have (a story has a title, a kind and a line); their
+ * values come back in `fields`.
  */
-export function splitFront(text: string, file: string): { front: Written; body: string } {
+export function splitFront(text: string, file: string, more: readonly string[] = []): { front: Written; body: string; fields: Map<string, string> } {
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!m) throw new Error(`${file}: the prose needs a front part between two lines of --- with "by:" and "written:"`);
   const fields = new Map<string, string>();
@@ -122,8 +124,8 @@ export function splitFront(text: string, file: string): { front: Written; body: 
   const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fields.get('written') ?? '');
   if (!by) throw new Error(`${file}: the front part does not say who wrote the text ("by:")`);
   if (!day) throw new Error(`${file}: the front part needs "written:" with a day such as 2026-12-24`);
-  for (const k of fields.keys()) if (k !== 'by' && k !== 'written') throw new Error(`${file}: the front part has an unknown line "${k}:"`);
-  return { front: { by, written: { y: Number(day[1]), m: Number(day[2]), d: Number(day[3]), p: 'day' } }, body: text.slice(m[0].length) };
+  for (const k of fields.keys()) if (k !== 'by' && k !== 'written' && !more.includes(k)) throw new Error(`${file}: the front part has an unknown line "${k}:"`);
+  return { front: { by, written: { y: Number(day[1]), m: Number(day[2]), d: Number(day[3]), p: 'day' } }, body: text.slice(m[0].length), fields };
 }
 
 /**

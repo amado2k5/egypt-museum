@@ -58,6 +58,8 @@ function samplePages(): string[] {
   for (const cls of ['person', 'place', 'monument', 'object', 'event', 'state', 'work', 'source', 'topic', 'deity', 'group', 'holder', 'sign', 'story', 'period', 'reach']) {
     first(new RegExp(`^/${cls}/[^/]+/$`));
   }
+  // The slide show of a story: one slide to a screen, on a phone and on a television.
+  first(/^\/story\/[^/]+\/show\/$/);
   first(/^\/at\/[^/]+\/[^/]+\/$/);
   first(/^\/year\/[^/]+\/$/);
   first(/^\/century\/[^/]+\/$/);

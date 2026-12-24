@@ -79,6 +79,8 @@ export function dataFiles(store: Store): DataFile[] {
   const files: DataFile[] = [];
   filesOf.set(store, files);
   for (const cls of [...store.byClass.keys()].sort()) {
+    // A story is a text file of content/, and not a line of data/: the data files do not hold it.
+    if (cls === 'story') continue;
     const main: DataFile = { cls, name: `${cls}.jsonl.gz`, terms: 'cc0', licence: 'CC0 1.0', ids: new Set(), credit: [] };
     const odbl: DataFile = { cls, name: `${cls}-odbl.jsonl.gz`, terms: 'odbl', licence: 'ODbL 1.0', ids: new Set(), credit: [] };
     const count = new Map<DataFile, Map<R, number>>([[main, new Map()], [odbl, new Map()]]);

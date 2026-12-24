@@ -1,0 +1,103 @@
+/* Stories. The reading page (/story/<slug>/) and the show (/story/<slug>/show/), which is the same story as
+   full-screen slides. Only story pages load this file. Design: docs/engineering/15-stories.md. */
+
+/* ── The reading page ─────────────────────────────────────────────────────────────────────────────── */
+.story { max-width: 72rem; }
+.story-head .eyebrow, .slide .eyebrow { margin: 0 0 var(--s-2); font: 600 var(--t--1)/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+.story-head h1 { margin-bottom: var(--s-3); }
+.to-show { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin: var(--s-4) 0 var(--s-6); }
+.to-show .btn { display: inline-block; padding: var(--s-2) var(--s-4); border: 2px solid var(--heading); color: var(--heading); font: 600 var(--t-0)/1.3 var(--sans); text-decoration: none; }
+.to-show .btn:hover { background: var(--heading); color: var(--bg); }
+.to-show .hint { font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.story-intro { max-width: var(--measure); font-size: var(--t-1); line-height: 1.5; }
+.story-nav { margin: var(--s-6) 0; padding: var(--s-4) var(--s-5); background: var(--bg-raised); border: 1px solid var(--line); }
+.story-nav ol { margin: 0; padding-left: 1.6em; columns: 16rem; column-gap: var(--s-7); font: 400 var(--t-0)/1.5 var(--sans); }
+.story-nav li { break-inside: avoid; padding: .1em 0; }
+.story-part { margin: 0 0 var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line-strong); }
+.story-part h2 { margin-top: 0; }
+.story-part h2 .n, .stops li::marker { font: 600 var(--t-0)/1 var(--sans); color: var(--text-muted); }
+.story-part h2 .n { display: inline-block; min-width: 1.6em; margin-right: .2em; font-size: .6em; vertical-align: .25em; }
+.where, .see { font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); }
+.where .k, .see .k, .short-address .k { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-right: .4em; }
+.part-text { max-width: var(--measure); }
+.part-pic .fig { margin-bottom: var(--s-4); }
+@media (min-width: 62em) {
+  .part-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-6); align-items: start; }
+  .part-cols > .part-text:only-child { grid-column: 1 / -1; }
+  .story-part:nth-of-type(even) .part-pic { order: 2; }
+}
+
+/* A matter that is told in more than one way: the accounts stand side by side, each under its own label. */
+.views { display: grid; gap: var(--s-4); margin: var(--s-4) 0 var(--s-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.view { padding: var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); border-top: .25rem solid var(--accent-lapis); }
+.view:nth-child(even) { border-top-color: var(--accent-carnelian); }
+.view h3, .view h4 { margin: 0 0 var(--s-2); font: 600 var(--t--1)/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+.view p:last-child { margin-bottom: 0; }
+.views-note { font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); max-width: var(--measure); }
+
+/* "What you saw": the Nile as a line, and the stops in their order. */
+.saw { display: flex; gap: var(--s-5); align-items: stretch; }
+.gauge { flex: none; height: auto; max-height: 28rem; width: 1.5rem; overflow: visible; }
+.gauge .nile { stroke: var(--accent-lapis); stroke-width: 3; stroke-linecap: round; }
+.gauge .stop { fill: var(--bg); stroke: var(--text); stroke-width: 1.5; }
+.gauge .stop.lit { fill: var(--heading); stroke: var(--heading); }
+.stops { margin: 0; padding-left: 2em; columns: 15rem; column-gap: var(--s-7); font: 400 var(--t-0)/1.5 var(--sans); flex: 1; }
+.stops li { break-inside: avoid; padding: .1em 0; }
+.stops .meta { display: block; font-size: var(--t--1); color: var(--text-muted); }
+.saw-note { font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); max-width: var(--measure); }
+.story .written, .show .written { font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); max-width: var(--measure); }
+
+/* ── The show ─────────────────────────────────────────────────────────────────────────────────────── */
+/* Without this file the show is a plain page: a title, the parts under their headings, the sources. With it,
+   each part fills the screen and the page snaps from one to the next. */
+body.p-show { display: block; }
+body.p-show .site-head, body.p-show .ribbon, body.p-show .river, body.p-show .site-foot, body.p-show .skip { display: none; }
+body.p-show main { border: 0; padding: 0; max-width: none; }
+html:has(body.p-show) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
+.show { --safe-x: 5vw; --safe-y: 5vh; font-size: clamp(1.05rem, .55rem + 1.25vw + .6vh, 3.2rem); }
+.show-bar { position: fixed; z-index: 5; inset: 0 0 auto 0; margin: 0; display: flex; gap: 1.2em; align-items: baseline;
+  padding: .5em var(--safe-x); font: 600 .5em/1.3 var(--sans); letter-spacing: .06em; background: var(--bg); border-bottom: 1px solid var(--line); }
+.show-bar .show-title { flex: 1; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.show-bar a { padding: .2em 0; }
+.show-count { color: var(--text); font-variant-numeric: tabular-nums; }
+.show-bar .sw { font: inherit; padding: .1em .7em; background: none; color: var(--text); border: 1px solid var(--line-strong); cursor: pointer; }
+.show-progress { position: fixed; z-index: 6; left: 0; bottom: 0; height: .35rem; width: 0; background: var(--heading); }
+.slide { position: relative; box-sizing: border-box; min-height: 100vh; min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always;
+  display: grid; align-content: center; gap: 2vh 4vw; padding: calc(var(--safe-y) + 2.2em) var(--safe-x) var(--safe-y); border-bottom: 1px solid var(--line); }
+.slide h1 { font-size: 2.6em; line-height: 1.05; margin: 0 0 .3em; max-width: 16em; }
+.slide h2 { font-size: 1.9em; line-height: 1.1; margin: 0 0 .35em; max-width: 18em; }
+.slide p, .slide li { max-width: 30em; line-height: 1.42; }
+.slide .lede { font-size: 1.25em; line-height: 1.3; max-width: 26em; }
+.slide-n { margin: 0 0 .6em; font: 600 .5em/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.slide .where { font-size: .55em; }
+.slide .keys { margin-top: 2em; font: 400 .55em/1.4 var(--sans); color: var(--text-muted); }
+.slide sup.cite { font-size: .5em; }
+.slide .fig { margin: 0; }
+.slide .fig img { max-height: 44vh; max-height: 44svh; width: auto; max-width: 100%; }
+.slide .fig figcaption { font-size: max(.42em, .8rem); padding: .6em .9em; }
+.slide .gauge { position: absolute; right: calc(var(--safe-x) / 3); top: 18vh; height: 64vh; max-height: none; width: 1.2rem; }
+/* On a narrow screen the text takes the whole width, and the gauge of the slide would lie on it. */
+@media (max-width: 40em) { .slide > .gauge { display: none; } }
+.slide .views { font-size: .82em; }
+.slide .view h3 { font-size: .62em; }
+.slide .views-note { font-size: .5em; }
+.slide .stops { font-size: .7em; columns: 13em; column-gap: 2.5em; }
+.slide .stops li { max-width: none; }
+.slide .saw { align-items: center; gap: 3vw; }
+.slide .saw .gauge { position: static; height: 58vh; height: 58svh; max-height: none; width: auto; }
+.slide .saw-note, .slide .written, .slide .end-links { font-size: .5em; }
+.slide .src-list { font: 400 .5em/1.45 var(--sans); columns: 26em; column-gap: 3em; max-width: none; padding-left: 2em; }
+.slide .src-list li { break-inside: avoid; max-width: none; }
+.short-address { font: 600 .8em/1.3 var(--sans); }
+@media (min-width: 60em) and (min-aspect-ratio: 5/4) {
+  .slide.has-pic { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); align-items: center; }
+  .slide.has-pic .fig img { max-height: 70vh; max-height: 70svh; }
+}
+/* The reader's own choice of less motion is kept: the script scrolls without animation then. */
+@media (prefers-reduced-motion: reduce) { html:has(body.p-show) { scroll-behavior: auto; } }
+@media print {
+  body.p-show .site-head, body.p-show .site-foot { display: block; }
+  .show-bar, .show-progress { display: none; }
+  .slide { min-height: 0; break-inside: avoid; padding: 1em 0; }
+  .show { font-size: 1rem; }
+}
