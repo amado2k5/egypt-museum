@@ -7,6 +7,7 @@ import { cards, countHead, crumbs, kindLabel } from './parts.ts';
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
+import { LONG_VIEW } from '../lib/story.ts';
 import { slideCount } from './story.ts';
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
@@ -206,16 +207,22 @@ ${langs.length ? h`<section aria-labelledby="h-lang">${countHead(2, 'Languages a
   const tk = new Map<string, number>();
   for (const x of topics) tk.set(x.kind, (tk.get(x.kind) ?? 0) + 1);
   const deities = (store.byClass.get('deity') ?? []).slice().sort(byImportance);
+  const storyList = (store.byClass.get('story') ?? []).slice().sort(byImportance);
+  const longViews = storyList.filter((s) => s.kind === LONG_VIEW);
   hall('/life/', 'life', 'Life', 'Religions, the Nile and the land, daily life, work, science, law, literature, art, music, cinema, food and living culture.',
-    h`<section aria-labelledby="h-more"><h2 id="h-more">In this hall</h2>${doors([
+    h`${longViews.length ? h`<section class="long-views" aria-labelledby="h-views">${countHead(2, t('life.views'), longViews.length, 'h-views')}<p>${t('life.views.lede')}</p>${cards(store, longViews, { pic: true })}</section>` : ''}
+<section aria-labelledby="h-more"><h2 id="h-more">In this hall</h2>${doors([
       classDoor(store, 'topic', 'Ideas, offices, crafts, customs and terms.'), classDoor(store, 'deity', 'The gods of ancient Egyptian religion, told in that religion\'s own words.')])}</section>
 <section aria-labelledby="h-kinds"><h2 id="h-kinds">Subjects by kind</h2><ul class="tally">${[...tk].sort((a, b) => b[1] - a[1]).map(([k, c]) => h`<li><a href="/life/subjects/kind/${k}/">${cap(store.schema.kinds.topic[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>
 ${deities.length ? h`<section aria-labelledby="h-dei">${countHead(2, 'Deities of ancient Egypt', deities.length, 'h-dei')}${cards(store, deities.slice(0, 48), { desc: false })}</section>` : ''}`);
 
   // Stories.
-  const stories = (store.byClass.get('story') ?? []).slice().sort(byImportance);
+  const stories = [...storyList.filter((s) => s.kind !== LONG_VIEW), ...longViews];
+  const groups = ['walk', 'tour', 'exhibit', LONG_VIEW].map((k) => ({ k, list: storyList.filter((s) => s.kind === k) })).filter((g) => g.list.length);
+  const others = storyList.filter((s) => !groups.some((g) => g.k === s.kind));
+  if (others.length) throw new Error(`the Stories hall has no group for the kind "${others[0].kind}" of ${others[0].id}`);
   hall('/stories/', 'stories', 'Stories', 'Feature exhibits on single subjects, and tours along the river. Each story can be shown on a classroom screen, one slide at a time.',
-    h`${cards(store, stories, { pic: true })}
+    h`${groups.map(({ k, list }) => h`<section aria-labelledby="h-${k}">${countHead(2, k === LONG_VIEW ? t('stories.more.life') : cap(store.schema.kinds.story[k][1]), list.length, `h-${k}`)}${cards(store, list, { pic: k !== LONG_VIEW })}</section>`)}
 <section class="teach" aria-labelledby="h-teach"><h2 id="h-teach">${t('story.teach')}</h2><p>${t('story.teach.lede')}</p><ul class="cards">${stories.map((s) => {
       return h`<li class="card"><a href="${s.url}show/">${s.label}</a><span class="meta">${kindLabel(store, s)} · ${t('story.teach.meta', num(slideCount(store, store.stories.get(s.slug)!)))}</span></li>`;
     })}</ul></section>`);

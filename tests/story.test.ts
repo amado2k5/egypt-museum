@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
-import { PART_WORDS, VIEW_WORDS, parseStory, recordsOf, storyRecord, wordCount } from '../site/lib/story.ts';
+import { longViewFaults, PART_WORDS, VIEW_WORDS, parseStory, recordsOf, storyRecord, wordCount, type Story } from '../site/lib/story.ts';
 import { Notes, prose, quranRef } from '../site/lib/prose.ts';
 
 const FILE = resolve(import.meta.dirname, 'fixtures/story/trial-walk.txt');
@@ -105,4 +105,27 @@ test('a verse of the Qur\'an is cited by its numbers, linked to the reader, and 
   assert.equal(notes.list[0].id, 'source/quran');
   assert.equal(notes.list[0].loc, 'sura 12 (Yusuf), verse 21');
   assert.equal(notes.list[0].url, 'https://islam.museum/en/words/quran/12/#v21');
+});
+
+test('a part names its period, and the period is an edge of the record', () => {
+  const s = parseStory(FRONT + 'Opening.\n\n## Part\n\n:: period period/roman\n\nText.\n', 'x.md', 'x');
+  assert.equal(s.parts[0].period, 'period/roman');
+  assert.ok(recordsOf(s).records.includes('period/roman'));
+  assert.throws(() => parseStory(FRONT + 'Opening.\n\n## Part\n\n:: period place/cairo\n\nText.\n', 'x.md', 'x'), /a period is a period record/);
+});
+
+test('a long view follows the order of time and does not stop at Cleopatra', () => {
+  const start: Record<string, number> = { 'period/old-kingdom': -2670, 'period/roman': -30, 'period/fatimid': 969, 'period/ottoman': 1517 };
+  const make = (periods: (string | undefined)[], kind = 'long-view') => parseStory(FRONT.replace('kind: exhibit', `kind: ${kind}`)
+    + 'Opening.\n' + periods.map((p, i) => `\n## Part ${i + 1}\n\n${p ? `:: period ${p}\n\n` : ''}Text.\n`).join(''), 'x.md', 'x');
+  const faults = (s: Story) => longViewFaults(s, (id) => start[id], 639).join('\n');
+  const old = 'period/old-kingdom', rom = 'period/roman', fat = 'period/fatimid', ott = 'period/ottoman';
+  assert.equal(faults(make([old, old, rom, rom, fat, fat, ott, ott])), '');
+  assert.match(faults(make([old, old, rom, rom, rom, fat, ott, ott])), /3 of 8 parts are later than the year 639/);
+  assert.match(faults(make([old, rom, old, rom, fat, fat, ott, ott])), /goes back in time/);
+  assert.match(faults(make([old, old, rom, rom, fat, fat, ott])), /at least 8 parts/);
+  assert.match(faults(make([old, old, undefined, rom, fat, fat, ott, ott])), /needs its period/);
+  assert.match(faults(make([old, old, rom, rom, fat, fat, ott, 'period/none'])), /not a period with a first year/);
+  // The rule is for long views only.
+  assert.equal(faults(make([rom, old], 'exhibit')), '');
 });

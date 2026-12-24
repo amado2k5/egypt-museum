@@ -82,7 +82,7 @@ Seven halls and a search, named in plain words. The first two are the axes.
 | **Collection** | `/collection/` | Objects from every open collection, with "Where is it now?"; holders (the museums); plates of the *Description de l'Égypte*; 3D models |
 | **People** | `/people/` | Everyone with a record: rulers, officials, scholars, saints and patriarchs, writers, artists, musicians, film-makers, scientists, athletes |
 | **Writing** | `/writing/` | Scripts and languages; the hieroglyphic sign list; royal names; texts and papyri; the library of sources |
-| **Life** | `/life/` | Subjects: religions, the Nile and the land, daily life, work, science, law, literature, art, music, cinema, food, living culture |
+| **Life** | `/life/` | Long views: one subject through all ages, each a page and a slide show (decision D175). Subjects: religions, the Nile and the land, daily life, work, science, law, literature, art, music, cinema, food, living culture |
 | **Stories** | `/stories/` | Feature exhibits on single topics, and tours; each can be played in Gallery mode |
 | Search | `/search/` | Names of every record; full text of every page with prose |
 

@@ -1,4 +1,4 @@
-// Stories: feature exhibits, tours and walks. A story is one Markdown file of content/en/story/. Its front part
+// Stories: feature exhibits, long views, tours and walks. A story is one Markdown file of content/en/story/. Its front part
 // names the title, the kind and one line; the text before the first heading is the opening; each second-level
 // heading starts one part, which is one slide of the show. Design: docs/engineering/15-stories.md.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -24,6 +24,8 @@ export type Part = {
   picture?: string;
   /** The id of the place or the monument where this part is. */
   place?: string;
+  /** The id of the period that this part speaks of. */
+  period?: string;
   /** Ids of records to go on to. */
   see: string[];
   views: View[];
@@ -56,8 +58,9 @@ const RECORD_LINK = /\]\(\/([a-z]+\/[a-z0-9][a-z0-9-]*)\/\)/g;
 
 /**
  * Reads a story file. The directives are lines that start with two colons:
- * `:: picture media/<id>`, `:: place place/<id>` (or a monument), `:: see <id>, <id>`, and `:: view <label>`,
- * which starts one labelled account; the account ends at the next `:: view`, at `:: end` or with the part.
+ * `:: picture media/<id>`, `:: place place/<id>` (or a monument), `:: period period/<id>`, `:: see <id>, <id>`, and
+ * `:: view <label>`, which starts one labelled account; the account ends at the next `:: view`, at `:: end` or with
+ * the part.
  * Text after `:: end` is shown after the accounts.
  * A mistake stops the build with the file and the line, so a story cannot lose a part in silence.
  */
@@ -95,10 +98,11 @@ export function parseStory(text: string, file: string, slug: string): Story {
     if (!beside(lines[i - 1], true) || !beside(lines[i + 1], false)) throw new Error(`${where}: leave an empty line between "${line}" and the text`);
     if (!part) throw new Error(`${where}: "${line}" stands before the first heading; a directive belongs to a part`);
     const [, name, value] = d;
-    if (name === 'picture' || name === 'place') {
+    if (name === 'picture' || name === 'place' || name === 'period') {
       if (!ID.test(value)) throw new Error(`${where}: "${value}" is not the id of a record`);
       if (name === 'picture' && !value.startsWith('media/')) throw new Error(`${where}: a picture is a media record ("media/…")`);
       if (name === 'place' && !/^(place|monument)\//.test(value)) throw new Error(`${where}: a place is a place or a monument record`);
+      if (name === 'period' && !value.startsWith('period/')) throw new Error(`${where}: a period is a period record ("period/…")`);
       if (part[name]) throw new Error(`${where}: this part already has a ${name}`);
       part[name] = value;
     } else if (name === 'see') {
@@ -135,6 +139,34 @@ export function parseStory(text: string, file: string, slug: string): Story {
   return story;
 }
 
+/** The kind of a story that follows one subject through all ages. The Life hall opens with these stories. */
+export const LONG_VIEW = 'long-view';
+/** The least number of parts of a long view. */
+export const LONG_VIEW_PARTS = 8;
+
+/**
+ * What a long view must hold beyond the form of a story: a period for each part, in the order of time, and at least
+ * half of its parts in the time from the year `halfFrom` on (site/config/site.json, `long_view`). `startOf` gives the
+ * first year of a period. Returns the faults, in words.
+ */
+export function longViewFaults(story: Story, startOf: (period: string) => number | undefined, halfFrom: number): string[] {
+  if (story.kind !== LONG_VIEW) return [];
+  const faults: string[] = [];
+  if (story.parts.length < LONG_VIEW_PARTS) faults.push(`${story.file}: a long view has at least ${LONG_VIEW_PARTS} parts; this one has ${story.parts.length}`);
+  let before = -Infinity;
+  let later = 0;
+  for (const p of story.parts) {
+    if (!p.period) { faults.push(`${story.file}: the part "${p.title}" of a long view needs its period (":: period period/…")`); continue; }
+    const start = startOf(p.period);
+    if (start === undefined) { faults.push(`${story.file}: ${p.period} of the part "${p.title}" is not a period with a first year`); continue; }
+    if (start < before) faults.push(`${story.file}: the part "${p.title}" goes back in time; a long view follows the order of time`);
+    before = start;
+    if (start >= halfFrom) later++;
+  }
+  if (later * 2 < story.parts.length) faults.push(`${story.file}: ${later} of ${story.parts.length} parts are later than the year ${halfFrom}; at least half must be`);
+  return faults;
+}
+
 /** Every story of the museum, in the order of the file names. */
 export function loadStories(dir = STORY_DIR): Story[] {
   if (!existsSync(dir)) return [];
@@ -150,6 +182,7 @@ export function recordsOf(story: Story): { records: string[]; pictures: string[]
   scan(story.intro);
   for (const p of story.parts) {
     if (p.place) records.add(p.place);
+    if (p.period) records.add(p.period);
     for (const id of p.see) records.add(id);
     if (p.picture) pictures.push(p.picture);
     scan(p.text);

@@ -800,3 +800,11 @@ of the zone (`06-hosting-and-deploy.md`, section 4). The museum did not choose i
 repository, but a visitor gets it with the page, so the page says what it is and what it does. The same page says
 that the words of a search are part of an address, and that questions to the graph service are counted for one
 minute for each IP address. Each statement was checked against the code before it was written.
+
+**D175 · The subjects of the Life hall are told as long views, and a long view is a kind of story.** Food, law, music and
+faith each get one text that follows the subject from the time before writing to today, in parts that name their
+period. Why: the chapters cut the history by time, and a visitor who comes for one subject would have to put it
+together from thirty pages. As a story, a long view has a reading page, a show for a classroom, checked citations and
+edges to every record that it names, with no new machinery. Half of its parts are later than 640 CE, and the build
+checks it: other sites on Egypt stop at Cleopatra. Set aside: an account on each topic record (the topics are many
+and small, and none of them is "food"), and a new class of pages (a second format for the same thing).

@@ -14,6 +14,7 @@ Read first: `12-chapters.md` (sections 3 to 6 bind a story as they bind a chapte
 | `walk` | Stops along the Nile in the order of the river. Made for a child and for a class | Walk the river |
 | `tour` | Stops in one city or one region, in an order that a traveller can follow | A thousand years of Cairo |
 | `exhibit` | One subject in parts. A matter that is told in more than one way shows each account with its label | The Rosetta Stone |
+| `long-view` | One side of life through all ages, from the time before writing to today. The Life hall opens with these | Food and drink |
 
 The kinds are in `schema/kinds.json` under `story`. A story is a record of the class `story`: it has an id
 (`story/<slug>`), a page, a place in the Stories hall and in the search, and edges (`features`) to every record
@@ -74,6 +75,7 @@ colons:
 |---|---|
 | `:: place <id>` | Where this part is: a `place/…` or a `monument/…` record. At most one. It gives the "Where" line with the reach of the river, and the mark on the river gauge |
 | `:: picture <id>` | The picture of this part: a `media/…` record. At most one |
+| `:: period <id>` | The period that this part speaks of: a `period/…` record. At most one. It gives the "When" line with the years. A long view needs one in each part |
 | `:: see <id>, <id>` | Records to go on to ("Go deeper") |
 | `:: view <label>` | Starts one labelled account. It ends at the next `:: view` or at `:: end` |
 | `:: end` | Closes the accounts. Text after it is shown after the accounts |
@@ -141,6 +143,14 @@ label that names whose account it is ("What the Egyptian records hold", "What th
 Herodotus was told"), then, if there is something to say, what the accounts share or what is not known. The
 museum gives no verdict, and the order of the accounts is not a rank. Say so once if the order could be read
 as a rank.
+
+**A long view** follows one side of life through all ages: food, law, music. The chapters tell the history period by
+period; a long view tells it by subject, so a visitor who loves music can walk five thousand years with it. It has
+nine to twelve parts in the order of time, each with its period. The heading says something ("Bread and beer were
+wages"), not only the name of an age. **At least half of the parts are later than 640 CE**, and at least two are later than
+1800. The build enforces the first rule (`longViewFaults` in `site/lib/story.ts`; the year is in
+`site/config/site.json`): at least eight parts, a period in each, no step back in time, and half of the parts from
+that year on. A long view stands in the Life hall; the Stories hall lists it in a group of its own.
 
 For every kind:
 

@@ -3,12 +3,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
-import { date } from '../lib/dates.ts';
+import { date, span } from '../lib/dates.ts';
 import { h, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { leavesOf, Notes, prose, type Leaves } from '../lib/prose.ts';
 import type { R, Store } from '../lib/store.ts';
-import type { Part, Story } from '../lib/story.ts';
+import { longViewFaults, LONG_VIEW, type Part, type Story } from '../lib/story.ts';
 import { t } from '../lib/strings.ts';
 import { crumbs, figure, kindLabel, link } from './parts.ts';
 import { sourceItems } from './record.ts';
@@ -34,10 +34,13 @@ function placeOf(store: Store, p: Part): { rec: R; reach?: R } | undefined {
   return { rec, reach: rec.reach ? store.byId.get(rec.reach) : undefined };
 }
 
+/** When and where a part is: its period with the years, its place with the reach of the river. */
 function whereLine(store: Store, p: Part): Raw | '' {
   const at = placeOf(store, p);
-  if (!at) return '';
-  return h`<p class="where"><span class="k">${t('story.where')}</span> ${link(at.rec)}${at.reach ? h` · <a href="${at.reach.url}">${at.reach.label}</a>` : ''}</p>`;
+  const when = p.period ? store.byId.get(p.period) : undefined;
+  if (!at && !when) return '';
+  return h`<p class="where">${when ? h`<span class="when"><span class="k">${t('story.when')}</span> ${link(when)} <span class="years">${span(when.start, when.end)}</span></span>` : ''}${
+    when && at ? ' ' : ''}${at ? h`<span class="at"><span class="k">${t('story.where')}</span> ${link(at.rec)}${at.reach ? h` · <a href="${at.reach.url}">${at.reach.label}</a>` : ''}</span>` : ''}</p>`;
 }
 
 function seeLine(store: Store, p: Part): Raw | '' {
@@ -96,12 +99,18 @@ function leavesFor(story: Story): Leaves {
   return leavesOf(existsSync(f) ? readFileSync(f, 'utf8') : null);
 }
 
+/** The hall that a story belongs to: a long view stands in the Life hall, every other story in the Stories hall. */
+function hallOf(story: Story): 'life' | 'stories' {
+  return story.kind === LONG_VIEW ? 'life' : 'stories';
+}
+
 /** The reading page: the whole story as one page, with a link to the show. */
 function readingPage(store: Store, story: Story, r: R): string {
   const notes = new Notes();
   const leaves = leavesFor(story);
   const kind = kindLabel(store, r);
   const stops = stopsOf(store, story);
+  const home = hallOf(story);
   const partsHtml = story.parts.map((p) => {
     const body = raw(`<section class="story-part" id="s-${p.n}" aria-labelledby="h-s-${p.n}"><h2 id="h-s-${p.n}"><span class="n">${p.n}</span> ${h`${p.title}`.s}</h2>
 ${whereLine(store, p) ? (whereLine(store, p) as Raw).s : ''}
@@ -111,7 +120,7 @@ ${whereLine(store, p) ? (whereLine(store, p) as Raw).s : ''}
   });
   const intro = prose(story.intro, notes, 1, leaves);
   const saw = sawSection(store, story, 2, (n) => `#s-${n}`);
-  const body = h`<article class="story" data-kind="${story.kind}">${crumbs([['/stories/', t('nav.stories')]])}
+  const body = h`<article class="story" data-kind="${story.kind}">${crumbs([[`/${home}/`, t(`nav.${home}`)]])}
 <header class="story-head"><p class="eyebrow">${kind.charAt(0).toUpperCase() + kind.slice(1)} · ${stops.length >= 3 ? t('story.count.stops', String(story.parts.length)) : t('story.count.parts', String(story.parts.length))}</p>
 <h1>${story.title}</h1><p class="lede">${story.line}</p>
 <p class="to-show"><a class="btn" href="${r.url}show/">${t('story.show')}</a> <span class="hint">${t('story.show.hint')}</span></p></header>
@@ -123,7 +132,7 @@ ${saw ? h`<section class="story-saw" aria-labelledby="h-saw">${saw}</section>` :
 <p>${t('story.sources.intro')}</p><ol class="src-list">${sourceItems(store, notes)}</ol>
 ${writtenLine(story)}
 <h3>${t('rec.cite')}</h3>${citeLine(store, r)}</section></article>`;
-  return page(store, { url: r.url, title: story.title, desc: story.line, hall: 'stories', layout: 'p-story', head: STORY_CSS,
+  return page(store, { url: r.url, title: story.title, desc: story.line, hall: home, layout: 'p-story', head: STORY_CSS,
     ...(lead(store, story) ? { image: lead(store, story) } : {}) }, body);
 }
 
@@ -176,7 +185,7 @@ ${saw ? h`<section class="slide slide-saw" id="s-saw" aria-labelledby="h-saw" da
 <p class="short-address"><span class="k">${t('story.address')}</span> <a href="${r.url}">${address}</a></p>
 ${writtenLine(story)}<p class="end-links"><a href="${r.url}">${t('story.read')}</a> · <a href="/stories/">${t('story.more')}</a> · <a href="/about/licences/">${t('foot.licences')}</a></p></div></section>
 </div>`;
-  return page(store, { url: `${r.url}show/`, title: `${story.title}: ${t('story.show.title')}`, desc: story.line, hall: 'stories', layout: 'p-show',
+  return page(store, { url: `${r.url}show/`, title: `${story.title}: ${t('story.show.title')}`, desc: story.line, hall: hallOf(story), layout: 'p-show',
     head: STORY_CSS, scripts: ['/assets/show.js'] }, body);
 }
 
@@ -186,6 +195,8 @@ export function storyPages(store: Store, out: Out): number {
   for (const [slug, story] of store.stories) {
     const r = store.byId.get(`story/${slug}`)!;
     if (!store.schema.kinds.story?.[story.kind]) throw new Error(`${story.file}: "${story.kind}" is not a kind of story (schema/kinds.json)`);
+    const faults = longViewFaults(story, (id) => store.byId.get(id)?.start?.y, store.site.long_view.half_from as number);
+    if (faults.length) throw new Error(faults.join('\n'));
     // A story shows a picture on a classroom screen: the picture must be one that the museum shows to everyone.
     for (const p of story.parts) {
       if (!p.picture) continue;
