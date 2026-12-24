@@ -1,7 +1,7 @@
 // Checks that need a real browser: accessibility (axe-core, WCAG 2.2 AA), and every layout at thirteen screen
 // sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode.
 //
-//   npm run build && npm run check:browser [-- --quick]
+//   npm run build && npm run check:browser [-- --quick] [-- --pages /collection/,/about/]
 //
 // It serves dist/ on a free local port, opens one page of each template, and reports each problem with the page,
 // the size and the element. It exits with 1 when it finds a problem.
@@ -14,6 +14,8 @@ import { ROOT } from './lib.ts';
 
 const DIST = join(ROOT, 'dist');
 const quick = process.argv.includes('--quick');
+/** Only these pages: `--pages` and the paths with commas between them. */
+const only = process.argv.includes('--pages') ? process.argv[process.argv.indexOf('--pages') + 1].split(',') : undefined;
 if (!existsSync(join(DIST, 'index.html'))) { console.error('The site is not built; run `npm run build` first.'); process.exit(2); }
 
 export const SIZES: [string, number, number][] = [
@@ -45,6 +47,7 @@ const base = `http://127.0.0.1:${typeof address === 'object' && address ? addres
 
 /** One page of each template. Record pages: the first record of each class in the sitemap order. */
 function samplePages(): string[] {
+  if (only) return only;
   const pages = ['/', '/time/', '/places/', '/collection/', '/people/', '/writing/', '/life/', '/stories/', '/search/',
     '/people/all/', '/people/all/a/', '/time/centuries/', '/day/', '/day/07-23/', '/about/', '/about/licences/',
     '/about/data/', '/404.html',
@@ -62,7 +65,10 @@ function samplePages(): string[] {
     '/writing/signs/', '/writing/royal-names/',
     // The Connections explorer: the first view, and a question. The server of this check has no graph service, so
     // the second page is measured as a visitor sees it when the service is away.
-    '/connections/', '/connections/?id=person/hatshepsut'];
+    '/connections/', '/connections/?id=person/hatshepsut',
+    // Film, sound and shapes: the list, a film with captions in two languages, a sound, and an object with a 3D model.
+    '/collection/film-sound-shapes/', '/collection/film-sound-shapes/frogs-ancient-egypt/', '/collection/film-sound-shapes/evening-tahrir-square/',
+    '/object/petrie-uc15581/'];
   const urls: string[] = [];
   for (let i = 1; existsSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`)); i++) {
     for (const m of readFileSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) urls.push(m[1]);

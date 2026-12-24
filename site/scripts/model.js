@@ -130,7 +130,7 @@ function open(figure) {
   const ui = figure.querySelector('template').content.firstElementChild.cloneNode(true);
   const canvas = ui.querySelector('canvas'), stage = ui.querySelector('.model-stage'), say = figure.querySelector('.model-say');
   const words = say.dataset;
-  let view = { ...FIRST }, paint = null, due = 0;
+  let view = { ...FIRST }, gl = null, model = null, paint = null, due = 0;
   const draw = () => {
     due = 0;
     const s = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, Math.round(stage.clientWidth * s)), h = Math.max(1, Math.round(stage.clientHeight * s));
@@ -144,14 +144,14 @@ function open(figure) {
     say.textContent = words.wait;
     start.disabled = true;
     try {
-      const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+      gl ??= canvas.getContext('webgl', { antialias: true, alpha: false });
       if (!gl) { say.textContent = words.none; start.hidden = true; return; }
-      const answer = await fetch(figure.dataset.model);
-      if (!answer.ok) throw new Error(`HTTP ${answer.status}`);
-      const model = readGlb(await answer.arrayBuffer());
+      if (!model) {
+        const answer = await fetch(figure.dataset.model);
+        if (!answer.ok) throw new Error(`HTTP ${answer.status}`);
+        model = readGlb(await answer.arrayBuffer());
+      }
       paint = painter(gl, model);
-      canvas.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); paint = null; });
-      canvas.addEventListener('webglcontextrestored', () => { paint = painter(gl, model); ask(); });
       still.hidden = true; start.hidden = true;
       still.after(ui);
       say.textContent = words.ready;
@@ -161,6 +161,10 @@ function open(figure) {
     } catch { say.textContent = words.fail; }
     start.disabled = false;
   };
+
+  // The graphics part of a device can take the drawing away, for example after a sleep, and give it back later.
+  canvas.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); paint = null; });
+  canvas.addEventListener('webglcontextrestored', () => { if (model) { paint = painter(gl, model); ask(); } });
 
   for (const b of ui.querySelectorAll('button[data-do]')) {
     b.addEventListener('click', () => {

@@ -838,7 +838,7 @@ The page of a person, a place or an event names its films and sounds. Set aside:
 inside the pages of records only (nobody would find them).
 
 **D201 · The museum has its own small viewer for 3D models, and it starts only when a visitor asks.** `site/scripts/model.js` is
-10.9 kB. It draws only after an input, so nothing moves by itself. The wheel and a finger that moves up or down scroll the page, and
+11.1 kB. It draws only after an input, so nothing moves by itself. The wheel and a finger that moves up or down scroll the page, and
 buttons, keys and a pinch change the size: a page must not catch a visitor who only wants to go on. Without JavaScript or
 WebGL the picture and the link to the file stay. Set aside: three.js and `<model-viewer>` (a library for one kind of surface, and
 the policy of the site allows no worker and no inline style). Reverse: the files are plain glTF; any viewer reads them.

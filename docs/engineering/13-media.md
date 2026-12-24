@@ -396,10 +396,13 @@ measured points lie within 0.024 mm, and the largest distance is 0.42 mm. Each v
 
 ### The viewer
 
-`site/scripts/model.js` (10.9 kB, no library) draws a model with WebGL. It loads only on a page that has a model, and
+`site/scripts/model.js` (11.1 kB, no library) draws a model with WebGL. It loads only on a page that has a model, and
 the model loads only when the visitor asks for it. Without JavaScript, or without WebGL, the page keeps the picture
 and the link to the file. It draws only after an input, so nothing moves by itself. The mouse wheel and a finger that
 moves up or down scroll the page as always.
+
+A device can take the drawing away while the page is open ("context lost"), and give it back. The viewer then draws again. This
+happened once in a test in WebKit while the Mac was busy: the first version of the viewer gave up and could not start again.
 
 ### What was left out
 
