@@ -4,5 +4,6 @@
 {"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.327","hash":"c8df8f45691417b8","status":"verified","hint":["delayed","7 A.M"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n326"},
 {"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.328","hash":"92e7b5b6b7f9b990","status":"verified","terms":["Ninet","British"],"hint":["Ninet","shells"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n327"},
 {"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.354","hash":"c811830f44ddc2fc","status":"verified","terms":["Citadel","Cairo"],"hint":["without a blow","September 14"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n353"},
-{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.354","hash":"e3be8c5ea4d1c784","status":"verified","terms":["Canal","Lesseps"],"missing":["British","Suez"],"hint":["Canal was seized","Lesseps"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n353"}
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.354","hash":"e3be8c5ea4d1c784","status":"verified","terms":["Canal","Lesseps"],"missing":["British","Suez"],"hint":["Canal was seized","Lesseps"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n353"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.82","hash":"de1601e4dc27daab","status":"verified","terms":["Alexandria"],"missing":["Europeans"],"hint":["loss of life on both sides"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
 ]}
