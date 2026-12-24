@@ -1077,6 +1077,62 @@ to the one tool that writes it, and islam.museum's records are read-only copies,
 into either; and a category on Commons is wide enough to hold the title page of a book beside the fortress it is
 filed under, which only a look finds.
 
+## The plates of the Description de l'Égypte and the early pictures (added with Set 17)
+
+**D210 · A plate is known by the number of its library.** The record is `media/description-<number>`, the number of
+the New York Public Library that stands in the file name; for the twelve scans from Heidelberg it is `w` and the page
+number of Commons. The address of the page ends in the same number. Set aside: an id made of volume and plate number.
+Why: many records of the library do not say the volume or the plate, and a number that was guessed would sooner or
+later be a wrong address. The number of the library never changes and finds the plate in the library too.
+
+**D211 · Of several files of one plate the largest whole one is taken, and a hand-written list says which plates there
+are.** `schema/early-pictures/description-plates.jsonl` has one row for each plate; the tool stops when the harvest has a
+plate that is neither in this list nor in the review list. Why: 3,336 files hold about 900 plates; a rule by title alone
+would have joined the plates that have one title and shown others twice.
+
+**D212 · Volume, plate number, artist and engraver stand in a record only when the plate or the library gives
+them.** The field `Artist` of some files on Commons says "Denon", who made another book; it is not copied. When a French title was
+read from the plate because the library's title was poor, the record and the page say so. Why: the founder's rule is
+never to invent; the engravers' names are on many plates and can be read from them later, one by one.
+
+**D213 · The French names of 1809 are read through a table that a person can read, and a doubtful name makes no
+link.** Each entry says which record a name is and how that is known; the chapter decides what "le palais" or "le
+grand temple" means. A name that is doubtful has an entry without a record, so that it is counted and not forgotten.
+Set aside: matching the names to the records by likeness. Why: "Memnonium" is the Ramesseum, "Koum Omboû" is Kom Ombo, and
+"Girgéh" stands in the names of two towns; likeness gets such names wrong without a sign of it.
+
+**D214 · A plate "shows" what its title names, and it is "related to" the place where a thing comes from.** A bronze from
+Thebes is not a view of Thebes, and the "mormyre de Dendera" is a fish. Why: the page of a place shows what "shows"
+it; with one predicate for both, the section "Early pictures" of Luxor would open with papyri and mummies of birds.
+
+**D215 · The packs of the plates are a family of their own, `plates-0001.tar`.** `tools/media/lib/pack-family.ts` gives
+each family its prefix, its folders and its files in the index. Why: a pack number is never used again (13-media.md,
+section 5), and two helpers who pack at the same time on two branches would both write "pack-0006.tar". The publish
+tool reads the names from the index, so it needs no change.
+
+**D216 · A picture is an early picture only when its own record says so.** The date of the source counts, or words of the
+source; the day of a scan does not. The page says which of the two it was, and how many pictures of the set are left
+out. Why: the sets of Commons are named for a person or an event and hold modern photographs too (the set of
+Prisse d'Avennes has photographs of the Louvre). It costs about twenty old photographs whose files carry only the
+day of the scan; a wrong date on a page would cost more.
+
+**D217 · What the other early pictures show is read from their titles when the site is built.** The table is
+`schema/early-pictures/photograph-names.json`. Set aside: writing the links into the records. Why: those records belong
+to `tools/ingest/commons-media.ts`, and a second tool must not write into its shards (D147). A person who is never
+shown (D142) is never linked, and a story that uses a picture is not what the picture shows.
+
+**D218 · "Then and now" needs a view and a date.** The plate must say "vue" in its title, and the photograph must be a picture of
+the same record with a date of 1960 or later from its source. Without both there is no pair. Why: a plan beside a
+photograph shows no change, and "now" without a year says nothing. Today no record has both, and the section appears
+when one does. It is better to show no pair than to call an undated picture "now".
+
+**D219 · In the gallery the river leads from place to place, and the subjects lead to the stories.** "Upstream" and
+"downstream" on the page of a plate go to the first plate of the next place; "previous" and "next" go to the next
+plate. The museum has no record for a water wheel, a lute or a palm, so the chapters of crafts, music and plants lead to
+the story of their subject (`read` in `chapters.json`). Why: the River is the way through the whole museum, and a
+page that ends in "the museum has no page for this" ends the visit. Set aside: making records for these subjects
+only to have something to link to.
+
 **D240 · The picture of the home page is made from the records: every place is one light.** `site/lib/night.ts`
 draws the outline, the water, the Nile and one dot for each place with a position that the museum does not doubt,
 at build time, into `/egypt-night.svg`. The doors on it are the reaches of the River; they repeat the list of the

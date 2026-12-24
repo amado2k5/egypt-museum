@@ -40,9 +40,10 @@ export const SETS: string[] = [
 /**
  * Sets of the harvest that are not in the museum: nobody has looked at every one of their pictures yet.
  * `docs/engineering/13-media.md`, section 10, says why, and why the sets of the two wars and of 2011 wait longest.
+ * The set `description-de-l-egypte` is not here: it has a tool of its own, `tools/ingest/description-plates.ts`.
  */
 export const WAITING: string[] = [
-  'description-de-l-egypte', 'egyptian-revolution-2011', 'history-of-cairo', 'islamic-architecture-cairo', 'october-war-1973',
+  'egyptian-revolution-2011', 'history-of-cairo', 'islamic-architecture-cairo', 'october-war-1973',
   'suez-crisis',
 ];
 

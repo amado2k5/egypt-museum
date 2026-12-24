@@ -89,14 +89,14 @@ html:has(body.p-show) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 /* A slide that is taller than the screen gets smaller text (site/scripts/show.js). */
 .slide[data-fit="1"] { font-size: .9em; } .slide[data-fit="2"] { font-size: .8em; } .slide[data-fit="3"] { font-size: .7em; } .slide[data-fit="4"] { font-size: .62em; }
 .slide .views { font-size: .82em; }
-.slide .view h3 { font-size: .62em; }
-.slide .views-note { font-size: .5em; }
-.slide .stops { font-size: .7em; columns: 13em; column-gap: 2.5em; }
+.slide .view h3 { font-size: max(.62em, .8125rem); }
+.slide .views-note { font-size: max(.5em, .8125rem); }
+.slide .stops { font-size: max(.7em, .8125rem); columns: 13em; column-gap: 2.5em; }
 .slide .stops li { max-width: none; }
 .slide .saw { align-items: center; gap: 3vw; }
 .slide .saw .route { flex: 0 1 48%; }
 .slide .saw .gauge { position: static; height: 58vh; height: 58svh; max-height: none; width: auto; }
-.slide .saw-note, .slide .written, .slide .end-links { font-size: .5em; }
+.slide .saw-note, .slide .written, .slide .end-links { font-size: max(.5em, .8125rem); }
 .slide .src-list { font: 400 max(.5em, .8125rem)/1.45 var(--sans); columns: 26em; column-gap: 3em; max-width: none; padding-left: 2em; }
 .slide .src-list li { break-inside: avoid; max-width: none; }
 .short-address { font: 600 .8em/1.3 var(--sans); }

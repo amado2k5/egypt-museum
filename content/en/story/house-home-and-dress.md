@@ -66,6 +66,7 @@ A *rab'* was a house of flats, often above shops or the storerooms of merchants 
 ## One rich family shared a house of twelve homes
 
 :: period period/ottoman
+:: picture media/description-1268771
 :: see monument/al-suhaymi-house, place/azbakeya, person/abd-al-rahman-al-jabarti
 
 [Al-Jabarti](/person/abd-al-rahman-al-jabarti/) describes the house of the Sharaybi family, merchants of [Azbakiyya](/place/azbakeya/) {cite:ajaib-athar-jabarti v.1 p.282 "الشرايبي|التجار|بالازبكية"}. It held twelve homes, each a wide house of its own {cite:ajaib-athar-jabarti v.1 p.282 "اثنى عشر مسكنا"}. One elder received all the income and paid each person a share, with clothes for winter and summer {cite:ajaib-athar-jabarti v.1 p.282 "كبيرا|الكساوي|الشتا"}. They married only among themselves, and a woman left the house only for the grave {cite:ajaib-athar-jabarti v.1 p.282 "لا يتزوجون|للمقبرة"}. At a wedding they fed the poor, and women with candles and singers led the bride to her husband's rooms {cite:ajaib-athar-jabarti v.1 p.282 "العروس|بالشموع|الفقرا"}. When the elders died, the family quarrelled and divided the income {cite:ajaib-athar-jabarti v.1 p.282 "الاختلاف|واقتسموا"}. The windows of such houses had *mashrabiyya*: screens of up to 2,000 turned pieces of wood in a square metre {cite:yeomans-islamic-cairo-2006 p.191 "2,000 bobbins|square metre"}.

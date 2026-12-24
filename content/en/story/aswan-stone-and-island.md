@@ -18,6 +18,7 @@ A market called Swanu once stood on the east bank, opposite Elephantine, and it 
 
 ## The granite quarries and the unfinished obelisk
 :: place monument/unfinished-obelisk
+:: picture media/description-1267860
 :: see monument/stone-quarries-of-assuan
 
 The red granite of the obelisks of Egypt came from the quarries beside the town {cite:erman-life-in-ancient-egypt-1894 p.42 "quarries|granite|obelisks"}. One obelisk still lies in its quarry: 41.75 metres long, it would have weighed 1,168 tons {cite:engelbach-the-aswan-obelisk-with-some-remarks-on-the-ancient}. From the start, cracks in the granite troubled the workers, and a plan for a smaller obelisk was drawn on the stone {cite:engelbach-the-aswan-obelisk-with-some-remarks-on-the-ancient "fissures|smaller"}. Engelbach found no chisel marks in the trench round it; the tools were balls of dolerite, a very hard stone {cite:engelbach-the-aswan-obelisk-with-some-remarks-on-the-ancient "chisel|balls|dolerite"}. It was cleared in the winter of 1921 to 1922 at the wish of King [Fuad](/person/fuad-i-of-egypt/), and nothing found there tells its date {cite:engelbach-the-aswan-obelisk-with-some-remarks-on-the-ancient "Fuad|1921|cleared"}.

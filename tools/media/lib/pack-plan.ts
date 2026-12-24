@@ -32,12 +32,13 @@ export function tarBytes(sizes: number[]): number {
   return sizes.reduce((sum, n) => sum + 512 + Math.ceil(n / 512) * 512, 1024);
 }
 
-export function packName(n: number): string {
-  return `pack-${String(n).padStart(4, '0')}.tar`;
+/** The name of a pack. `prefix` is that of its family (pack-family.ts). */
+export function packName(n: number, prefix = 'pack'): string {
+  return `${prefix}-${String(n).padStart(4, '0')}.tar`;
 }
 
-export function packNumber(name: string): number {
-  const m = /^pack-(\d{4,})\.tar$/.exec(name);
+export function packNumber(name: string, prefix = 'pack'): number {
+  const m = new RegExp(`^${prefix}-(\\d{4,})\\.tar$`).exec(name);
   if (!m) throw new Error(`"${name}" is not the name of a pack`);
   return Number(m[1]);
 }
@@ -47,8 +48,9 @@ const byKey = (a: { k: string }, b: { k: string }) => (a.k < b.k ? -1 : a.k > b.
 /**
  * Plans the packs. `old` is the index as it is in git, `now` is every file that must be published.
  * `lastNumber` is the highest pack number ever used (from `packs.json`); new packs get the numbers after it.
+ * Both lists hold the files of one family of packs, and `prefix` is the prefix of its packs.
  */
-export function planPacks(old: IndexLine[], now: FileEntry[], limit = PACK_LIMIT, lastNumber = 0): PackPlan {
+export function planPacks(old: IndexLine[], now: FileEntry[], limit = PACK_LIMIT, lastNumber = 0, prefix = 'pack'): PackPlan {
   const wanted = new Map<string, FileEntry>();
   for (const f of now) {
     if (wanted.has(f.k)) throw new Error(`The file ${f.k} is listed twice`);
@@ -65,7 +67,7 @@ export function planPacks(old: IndexLine[], now: FileEntry[], limit = PACK_LIMIT
   }
   const keptKeys = new Set(kept.map((l) => l.k));
   const fresh = now.filter((f) => !keptKeys.has(f.k)).sort(byKey);
-  let number = Math.max(lastNumber, ...[...oldPacks].map(packNumber), 0);
+  let number = Math.max(lastNumber, ...[...oldPacks].map((p) => packNumber(p, prefix)), 0);
   const added: IndexLine[] = [];
   const newPacks: string[] = [];
   let room = 0;
@@ -74,11 +76,11 @@ export function planPacks(old: IndexLine[], now: FileEntry[], limit = PACK_LIMIT
     if (size + 1024 > limit) throw new Error(`The file ${f.k} (${f.n} bytes) is larger than a pack`);
     if (size > room) {
       number++;
-      newPacks.push(packName(number));
+      newPacks.push(packName(number, prefix));
       room = limit - 1024;
     }
     room -= size;
-    added.push({ ...f, p: packName(number) });
+    added.push({ ...f, p: packName(number, prefix) });
   }
   const withFiles = new Set(kept.map((l) => l.p));
   const sorted = [...oldPacks].sort();
