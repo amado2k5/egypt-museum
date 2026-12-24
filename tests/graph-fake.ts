@@ -41,7 +41,7 @@ export type FakeOptions = {
   /** The Worker's statements by name (the STATEMENTS object of workers/graph/src/statements.js). */
   statements?: Record<string, string>;
   /** The lists of the same module that the path, lineage and provenance statements are made from. */
-  lists?: { REL_TYPES: readonly string[]; HUB_TYPES: readonly string[]; LINEAGE_TYPES: readonly string[]; PROVENANCE_TYPES: readonly string[]; UPWARD_TYPES: readonly string[] };
+  lists?: { REL_TYPES: readonly string[]; HUB_TYPES: readonly string[]; KEPT_TYPES: readonly string[]; LINEAGE_TYPES: readonly string[]; PROVENANCE_TYPES: readonly string[]; UPWARD_TYPES: readonly string[] };
 };
 
 export class FakeNeo4j {
@@ -250,9 +250,11 @@ export class FakeNeo4j {
         return [{ record: this.#card(p.id), groups: [...groups.values()] }];
       }
       case 'PATH_DIRECT':
+      case 'PATH_HOLDER':
       case 'PATH_ANY': {
         if (!this.nodes.has(p.from) || !this.nodes.has(p.to)) return [];
-        const allowed = new Set(name === 'PATH_ANY' ? lists.REL_TYPES : lists.REL_TYPES.filter((t) => !lists.HUB_TYPES.includes(t)));
+        const out = name === 'PATH_ANY' ? [] : name === 'PATH_HOLDER' ? lists.HUB_TYPES : [...lists.HUB_TYPES, ...lists.KEPT_TYPES];
+        const allowed = new Set(lists.REL_TYPES.filter((t) => !out.includes(t)));
         const step = (id: string) => this.#touching(id).filter((t) => allowed.has(t.rel.type));
         const depth = this.#depths(p.from, 6, (id) => step(id).map((t) => t.other));
         const length = depth.get(p.to);

@@ -12,6 +12,7 @@ import { accountSection, Notes, plain, stripCites } from '../lib/prose.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, years } from './parts.ts';
+import { exploreLink } from './connections.ts';
 import { page } from './shell.ts';
 
 /** How many related records a group shows on the record page before it links to its own list. */
@@ -321,7 +322,7 @@ ${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2
 <div class="rec-main">
 ${body}
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
-${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}</section>` : ''}
+${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}
 </div></div>
 ${compass(store, r)}
 ${sourcesSection(store, r, notes)}
