@@ -1,5 +1,5 @@
 /* Film, sound and shapes: the players, the texts with times, and the viewer of a 3D model. Served alone, to the
-   pages that need it. Design: docs/engineering/13-media.md, section 11. */
+   pages that need it. Design: docs/engineering/13-media.md, section 14. */
 .av-play video { display: block; width: 100%; height: auto; max-height: 80vh; background: #000; }
 .av-play audio { display: block; width: calc(100% - 2 * var(--s-4)); min-height: 3.375rem; margin: var(--s-4); }
 .av-play :focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }

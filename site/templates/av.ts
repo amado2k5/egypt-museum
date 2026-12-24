@@ -1,7 +1,7 @@
 // The exhibit "Film, sound and shapes" of the Collection hall: one page that lists every film, every sound and
 // every 3D model of the museum, and a page for each film and each sound. The players are the browser's own
 // (<video> and <audio> with controls), so a page works without JavaScript, and nothing plays by itself.
-// Design: docs/engineering/13-media.md, section 11.
+// Design: docs/engineering/13-media.md, section 14.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';

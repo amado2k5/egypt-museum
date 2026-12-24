@@ -2,7 +2,7 @@
 
 Written 23 December 2026, with the first run of the pipeline. The plan this document carries out is in
 `04-architecture.md`, section 7d. The other end of the packs (the upload to R2) is in `06-hosting-and-deploy.md`.
-Every number here comes from a run on this Mac; section 8 gives the numbers of the first run. Section 11 is about
+Every number here comes from a run on this Mac; section 8 gives the numbers of the first run. Section 14 is about
 the files that are not pictures: 3D models, films and sounds.
 
 ## 1. The short version
@@ -216,7 +216,7 @@ media record publishes (do not use it while the derive tool runs).
   `prophet-depiction` has an `img`;
 - a media record flagged `prophet-depiction` has a `file`, or any file of its base is in the pack index;
 - a file of a media record that is not hidden is missing from the pack index;
-- a model, a film or a sound has no file to play, no words, or sound without captions (`playFaults`, section 11);
+- a model, a film or a sound has no file to play, no words, or sound without captions (`playFaults`, section 14);
 - the index has a file that no media record publishes, a key twice, keys out of order, a pack that
   `packs.json` does not list, a wrong count of files for a pack, a pack above the limit, or a bad hash.
 
@@ -328,9 +328,9 @@ release before the commit with its index is deployed, or the workflow `media.yml
 - The pack tool reads every file once to hash it (about two minutes for 42,274 files) and keeps the hashes in a
   work file. A file is trusted while its size and time are the same.
 
-## 11. Film, sound and shapes
+## 14. Film, sound and shapes
 
-Added on 24 December 2026. The exhibit is at `/collection/film-sound-shapes/`: 16 films, 6 sounds and 20 stone
+(The numbers 11 to 13 belong to sections of another branch, `set-15-texts`.) Added on 24 December 2026. The exhibit is at `/collection/film-sound-shapes/`: 16 films, 6 sounds and 20 stone
 vessels that a visitor can turn. Each film and sound has a page below that address. Each vessel is an object with its
 own object page. The decisions are D200 to D209 in `decisions.md`.
 

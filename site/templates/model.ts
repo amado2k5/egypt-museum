@@ -1,6 +1,6 @@
 // A record with a 3D model: the still picture with the button of the viewer, and what the page says about the model.
 // Without JavaScript the visitor sees the still and a link to the file. Viewer: site/scripts/model.js.
-// Design: docs/engineering/13-media.md, section 11.
+// Design: docs/engineering/13-media.md, section 14.
 import { h, num, raw, type Raw } from '../lib/html.ts';
 import type { R, Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';

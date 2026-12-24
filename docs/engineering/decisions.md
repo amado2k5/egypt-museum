@@ -856,7 +856,7 @@ them; the rule that every fact has a source does not. Reverse: when the makers a
 maker gave a free licence; an agency of the United States Government made it; the owner gave the rights away in public (the Universal newsreels);
 or it is old enough. The ground stands on the page and the check asks for it. A mark "public domain" that an uploader chose is not a
 ground. Why: such marks are often wrong for films, and a visitor who copies a film trusts us. Cost: well-known recordings are missing,
-such as the speeches on Egyptian radio. The list is in `13-media.md`, section 11.
+such as the speeches on Egyptian radio. The list is in `13-media.md`, section 14.
 
 **D205 · The museum plays no recitation of the Qur'an, no scene with dead or wounded people, and no film of private people from near.** The
 museum holds the text of the Qur'an only as its frozen source gives it, and a recitation cannot be checked in that way. People who are
