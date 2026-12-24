@@ -1,0 +1,393 @@
+# 04 · Architecture
+
+Written 24 December 2026, before the build. It follows `01-lessons-from-islam-museum.md` (the pitfalls) and
+`02-concept-and-journeys.md` (what is being built). Each choice names the options set aside; the short form of every
+decision is in `decisions.md`.
+
+## 1. The shape in one paragraph
+
+The museum is a **graph of records kept in git** and a **site built from it ahead of time**. Ingest tools on the Mac
+read the harvested material on the LaCie and write records into `data/` as JSON Lines. A generator written for this
+museum turns the records and the prose in `content/` into static pages. A deploy workflow, started by the founder,
+uploads only the files that changed to the folder `egypt/` of islam.museum's R2 bucket. One Worker answers
+`egypt.islam.museum` by reading that folder. A second Worker answers graph questions from a Neo4j AuraDB instance
+that a sync script fills from git. Nothing a visitor does runs a model or per-visitor code.
+
+## 2. Repository layout
+
+```
+scripts/  catalogue/  manifests/  sources-raw/     the groundwork (harvesters, source lists, manifest); unchanged
+docs/kickoff/                                      the research and the kickoff prompt
+docs/engineering/                                  design, architecture, decisions, lessons, research notes
+docs/making-of/                                    the build journal and the live board
+schema/                                            classes, kinds, predicates, licences, periods, reaches (JSON)
+data/<class>/<source>-<nn>.jsonl                   the graph: one record per line (CC0)
+content/en/<class>/<slug>.md                       prose with citations (CC BY-SA 4.0)
+content/en/pages/*.md                              the legal and method pages
+site/                                              the generator: templates, components, styles, scripts, fonts
+tools/ingest/                                      harvested material → records (run on the Mac, not in CI)
+tools/media/                                       images → derivatives and packs (run on the Mac)
+tools/maps/                                        elevation and land cover → map tiles (run on the Mac)
+tools/cite/                                        citation checks against the book index (run on the Mac)
+tools/check/                                       every check that CI runs
+tools/deploy/                                      the publisher, the smoke test, IndexNow
+tools/graph/                                       the Neo4j projection and sync
+tools/safety/                                      the content-safety library, copied from islam.museum
+workers/site/                                      the host of egypt.islam.museum
+workers/graph/                                     the graph query service
+tests/                                             unit tests (Node's test runner)
+changelog.d/                                       one file per change
+```
+
+`.gitignore` admits only listed paths, as before. Harvested originals, OCR text, page images and scans never enter
+git. Build output (`dist/`), `node_modules/` and caches live only in the APFS build image
+(`/Volumes/LaCie/egypt-build.sparsebundle`, mounted at `/Volumes/egypt-build`), where the working clone is
+`/Volumes/egypt-build/egypt-museum`.
+
+**The country is a parameter.** Everything specific to Egypt is in `schema/` (periods, reaches, kinds),
+`scripts/countries/egypt*.json` (what to harvest) and `site/config/site.json` (name, host, language, mark, themes).
+The generator, the checks, the Workers and the deploy tools contain no Egyptian fact. A Morocco museum starts by
+copying those three places and running the same tools.
+
+## 3. Language and dependencies
+
+- **TypeScript run directly by Node 24** (type stripping), for the generator, the ingest tools and the checks. No
+  transpile step. `tsc --noEmit` checks types in CI.
+- **Plain JavaScript modules for the two Workers**, with pure routing functions that are unit-tested without a
+  Workers runtime, as islam.museum's school Worker is written.
+- **Python (through `uv`) only where the groundwork already uses it:** the harvesters in `scripts/`, OCR with Apple
+  Vision, font subsetting and the map tile renderer.
+- **Runtime dependencies of the site: none.** The pages are HTML and CSS; scripts are small modules written for this
+  museum. Two libraries are loaded only on the pages that need them: Leaflet with the PMTiles reader (the atlas) and
+  Pagefind (full-text search).
+- **No framework.** Astro, which islam.museum uses, was set aside: at this size its build time, memory use and
+  per-page overhead were islam.museum's main engineering cost (`01`, C1 to C5). The generator here is a few
+  thousand lines of string templates with indexed look-ups.
+
+## 4. The data model
+
+### 4a. A record
+
+One JSON object per line. Short keys, because there are well over 100,000 records.
+
+```json
+{"id":"place/aswan","kind":"city","label":"Aswan",
+ "names":[{"t":"أسوان","lang":"ar"},{"t":"Swenett","lang":"egy-Latn","type":"ancient"},{"t":"Syene","lang":"grc-Latn","type":"ancient"}],
+ "desc":"City on the east bank of the Nile at the First Cataract.",
+ "start":{"y":-2600,"p":"circa"},"geo":[24.0889,32.8998],
+ "rel":[["located_in","place/aswan-governorate",{"s":0}],["on_reach","reach/first-cataract",{"s":1}]],
+ "facts":[{"k":"population","v":"…","at":"2017","s":0}],
+ "ext":{"wikidata":"Q29888","geonames":"359792","pleiades":"786123"},
+ "img":["media/commons-12345"],
+ "src":[{"id":"source/wikidata","loc":"Q29888","at":"2026-12-23"},{"id":"source/egypt-museum-atlas"}],
+ "prov":{"by":"ingest/gazetteer","v":1},"imp":1}
+```
+
+| Key | Meaning |
+|---|---|
+| `id` | `<class>/<slug>`, permanent. `aliases` lists former ids |
+| `kind` | A kind from `schema/kinds.json` for the class |
+| `label` | The English name shown as the title |
+| `names[]` | Other forms: `t` text, `lang` a BCP 47 tag (`ar`, `egy`, `egy-Latn` for transliteration, `cop`, `grc`, `la`, `fr`), `type` (official, ancient, throne, birth, Horus, variant, romanised), `mdc` Manuel de Codage for a hieroglyphic form, `s` source index |
+| `desc` | One plain sentence saying what this is |
+| `start`, `end` | Dates: `y` year (negative is BCE as historians count it: `-30` is 30 BCE; there is no year 0), optional `m`, `d`; `p` precision (`day`, `month`, `year`, `circa`, `decade`, `century`); optional `cal` (`julian`, `gregorian`, `hijri`) and `note` |
+| `geo` | `[latitude, longitude]`, with optional `geop` (`exact`, `approx`, `centroid`) |
+| `rel[]` | Edges: `[predicate, target id, qualifiers]`. Written once; inverses are computed at build |
+| `facts[]` | Literal facts that are not edges: key, value, unit, date, source index |
+| `ext` | Identifiers in other systems |
+| `img[]` | Media record ids, first is the lead picture |
+| `src[]` | The sources of this record. Every fact, name and edge points to one by index (`s`). At least one is required |
+| `prov` | Provenance: which tool or model wrote the record, and its version. Records written or enriched by a model name the model |
+| `own` | `"im"` when islam.museum owns the record; such records are never edited here |
+| `imp` | Importance: 1 cornerstone, 2 major, 3 the rest. Drives search rank, indexes and the Neo4j projection |
+| `flags[]` | `human-remains`, `prophet-depiction`, `contested`, `needs-english-name` and other handling flags |
+
+**Why JSON Lines in shards, not one YAML file per record as at islam.museum.** One file per record means more than
+100,000 small files: slow checkouts, slow builds, an exFAT working tree that cannot hold them, and slugs that become
+file names (`01`, C3 and D1). A shard is a text file of at most about 8 MB, sorted by id, so a change to one record
+is a one-line diff. Shards are named by the source that owns them (`data/object/met-03.jsonl`), so two ingest tools
+never write the same file, and a record's shard is fixed by a hash of its id, so adding records does not move others.
+
+### 4b. Classes
+
+`period`, `state`, `person`, `place`, `monument`, `object`, `event`, `work`, `topic`, `deity`, `group`, `sign`,
+`holder`, `source`, `story`, and two that have no page of their own: `media` (one image, sound or model with its
+licence, credit and source address) and `reach` (the eleven stretches of the River).
+
+This reuses islam.museum's classes where they fit: `person`, `place`, `object`, `event`, `work`, `group`, `source`,
+`period`, `media` keep their names and meaning; islam.museum's `building` is `monument` here, because Egypt's
+record includes pyramids, tombs, quarries, dams and archaeological sites that are not buildings; `polity` is `state`;
+`concept` is `topic`; `exhibit` is `story`. `deity`, `sign`, `holder` and `reach` are new. Kinds are in
+`schema/kinds.json`: for objects they include stela, statue, relief, papyrus, ostracon, coffin, amulet, scarab,
+vessel, jewellery, textile, coin, manuscript, print, photograph, plate and model.
+
+### 4c. Predicates
+
+`schema/predicates.json` lists each predicate with its inverse label, its domain and its range. It reuses
+islam.museum's names where the meaning is the same (`located_in`, `part_of`, `ruler_of`, `successor_of`,
+`capital_of`, `built`, `commissioned`, `held_by`, `made_in`, `depicts`, `occurred_at`, `author_of`, `member_of`,
+`parent_of`, `spouse_of`, `teacher_of`, `born_in`, `died_in`, `buried_in`) and adds the ones Egypt needs:
+`found_at`, `excavated_by`, `in_period`, `under_state`, `in_reign_of`, `on_reach`, `dedicated_to`, `written_in`,
+`inscribed_with`, `about`, `plate_of`, `directed`, `performed_in`, `same_as`.
+
+### 4d. Time
+
+- **Thirty chapters** (`schema/periods.json`), each a `period` record with start and end years and an accent colour:
+
+| # | Chapter | Years |
+|---|---|---|
+| 1 | Before writing (prehistory and the Predynastic) | to about 3100 BCE |
+| 2 | Early Dynastic Egypt | about 3100–2686 BCE |
+| 3 | Old Kingdom | 2686–2181 BCE |
+| 4 | First Intermediate Period | 2181–2055 BCE |
+| 5 | Middle Kingdom | 2055–1650 BCE |
+| 6 | Second Intermediate Period | 1650–1550 BCE |
+| 7 | New Kingdom | 1550–1069 BCE |
+| 8 | Third Intermediate Period | 1069–664 BCE |
+| 9 | Late Period and the Persian dominations | 664–332 BCE |
+| 10 | Ptolemaic Egypt | 332–30 BCE |
+| 11 | Roman Egypt | 30 BCE–284 CE |
+| 12 | Coptic and Byzantine Egypt | 284–641 |
+| 13 | The Arab conquest and the Rashidun | 639–661 |
+| 14 | Umayyad Egypt | 661–750 |
+| 15 | Abbasid Egypt | 750–868 and 905–935 |
+| 16 | The Tulunids | 868–905 |
+| 17 | The Ikhshidids | 935–969 |
+| 18 | The Fatimids | 969–1171 |
+| 19 | The Ayyubids | 1171–1250 |
+| 20 | The Bahri Mamluks | 1250–1382 |
+| 21 | The Burji Mamluks | 1382–1517 |
+| 22 | Ottoman Egypt | 1517–1798 |
+| 23 | The French expedition | 1798–1801 |
+| 24 | Muhammad Ali and his successors | 1805–1867 |
+| 25 | The Khedivate | 1867–1882 |
+| 26 | The British occupation | 1882–1922 |
+| 27 | The Kingdom of Egypt | 1922–1953 |
+| 28 | The Republic under Nasser | 1953–1970 |
+| 29 | The Republic under Sadat and Mubarak | 1970–2011 |
+| 30 | Egypt today | 2011 to the present |
+
+  The pharaonic dates follow the chronology that the Met, the UCL *Digital Egypt* pages and most general works use
+  (Shaw, *The Oxford History of Ancient Egypt*); each period page states that other chronologies differ by decades
+  and cites PeriodO for the alternatives. Chapter boundaries overlap where history did (the conquest of 639–641
+  belongs to chapters 12 and 13). The source for every boundary is recorded on the period record, and the dates in
+  this table are checked against those sources before the period pages are published.
+- **Dates are stored as given by the source** with their precision. Conversions are computed and labelled as derived:
+  a Hijri year is shown beside dates from 622 CE in chapters 13 to 22, by the tabular Islamic calendar.
+- **States and dynasties** are `state` records linked to chapters by `in_period`; rulers link to states by
+  `ruler_of` with regnal years as qualifiers, and to each other by `successor_of`.
+
+### 4e. Place
+
+- **Eleven reaches** (`schema/reaches.json`) make the River. From south to north: Nubia and the First Cataract;
+  Upper Egypt, the Theban region; Upper Egypt, Abydos to Asyut; Middle Egypt; the Faiyum; Memphis and Cairo; the
+  Delta; Alexandria and the north-west coast; the Canal and Sinai; the Eastern Desert and the Red Sea; the Western
+  Desert and the oases. Every governorate belongs to one or more reaches; every place gets its reach from its
+  governorate or its coordinates.
+- **The administrative tree** is governorate → district (markaz or qism) → shiyakha or village, from the open
+  administrative divisions data (CC BY 4.0). Gazetteer places are attached to districts by a point-in-polygon join
+  against the district polygons (geoBoundaries ADM2), which the gazetteer did not have.
+- **River order.** Places in the valley are ordered by their distance along the Nile's centre line, measured from
+  the First Cataract. That gives every valley place an upstream and a downstream neighbour. Places off the river are
+  ordered within their reach from south to north.
+- **Ancient and medieval layers** come from Pleiades (CC BY), al-Thurayya (CC BY) and the AWMC data (ODbL). A modern
+  place and an ancient place are linked by `same_as` only where Wikidata or Pleiades records the identity;
+  otherwise the page says "near", with the distance.
+
+### 4f. Sources and citations
+
+- A `source` record describes a book, a journal volume, a dataset or a collection, with its licence class (`pd`,
+  `egypt-pd`, `official`, `open`, `read-only`, `link-only`).
+- A record cites through `src[]`. Prose cites with `{cite:<source-slug> p.<n>}`; the generator turns the marker into
+  a numbered note with a link to the scanned page where the source is on the Internet Archive.
+- **A book citation is never typed from memory.** `tools/cite/verify.py` looks up each `{cite}` in the full-text
+  index (`index/books.sqlite`) and confirms that the page exists and contains the words the sentence relies on. It
+  writes the result to `content/en/…/<slug>.cites.json`, which is committed; CI checks that every marker has a
+  verified entry. Wikipedia is used for orientation only and is never the source of prose.
+- Automatic "In the library" lists (full-text matches of a record's name) are labelled as automatic matches and
+  kept apart from the citations of the museum's own statements.
+
+## 5. Ingest
+
+Each tool in `tools/ingest/` reads one family of harvested material from the LaCie and writes shards under `data/`.
+It is deterministic: the same input gives the same bytes. It asks the id registry (`tools/ingest/lib/registry.ts`)
+for ids, so a re-run never changes an existing slug, and an entity that islam.museum already owns (matched by
+Wikidata id) is never minted twice.
+
+| Tool | Input | Output |
+|---|---|---|
+| `islam-museum` | islam.museum's repository (`origin/main`), the records flagged `strong` in `existing-museum/egypt-records.jsonl` | read-only records with `own: "im"` and a link back |
+| `places` | gazetteer, administrative divisions, district polygons, GeoNames, Pleiades | governorates, districts, cities, towns, villages, ancient places |
+| `wikidata` | the 135,818 entities | people, monuments, events, works, states, deities, groups, holders |
+| `objects-*` | the Met, Cleveland, the Walters, AIC, the Smithsonian, Wellcome, Penn, Getty, Museo Egizio | objects and their media records |
+| `commons` | the Commons sets | plates, photographs and media, linked to monuments and events through Commons categories |
+| `signs` | Unikemet, JSesh descriptions | hieroglyphic signs |
+| `library` | the book index and the harvest lists | source records; "In the library" matches |
+| `periods` | `schema/periods.json`, PeriodO | periods and states |
+
+Rules that every tool keeps: only records with an English name get a page; a place with only an Arabic name gets an
+English name romanised from the spellings that GeoNames uses for the same Arabic words elsewhere, and is flagged as
+romanised by the museum; a record needs at least one source; the manifest `license` strings are normalised through
+`schema/licences.json`, and anything that does not map to an allowed licence is not copied.
+
+## 6. The generator
+
+`site/build.ts` runs in stages, each timed in the build report:
+
+1. **Load** every shard line by line into typed arrays and maps: by id, by class, by predicate, by reach, by
+   period, by external id. Inverse edges are computed here once.
+2. **Derive**: river order, time neighbours, crossings (reach × period), counts per index page, the four directions
+   of every record.
+3. **Render** each page family with a template function and write it at once. Pages go to
+   `dist/<class>/<slug>/index.html`.
+4. **Emit data**: the names index for search, the atlas point files, the redirect table, sitemaps, `robots.txt`,
+   `llms.txt`, bulk downloads of the records, and `dist/_meta/build.json` (counts and timings).
+5. **Index prose** with Pagefind over pages marked as having prose.
+6. **Manifest**: `dist/_meta/manifest.json`, the SHA-256 and size of every file.
+
+A build is a function of the commit: no clock, no random numbers, sorted output. Target time: under 10 minutes on a
+GitHub runner for the whole museum.
+
+## 7. Hosting
+
+### 7a. Layout in the bucket
+
+The bucket is islam.museum's (`islam-museum-search` in production, `islam-museum-uat` in UAT). This museum reads and
+writes only under `egypt/`.
+
+```
+egypt/site/…                    the built pages, styles, scripts, fonts and data (keys mirror dist/)
+egypt/media/…                   image derivatives, sound and 3D models (immutable names)
+egypt/tiles/…                   map tile archives (PMTiles)
+egypt/_meta/manifest.json       what is live: key → SHA-256 (written last in a deploy)
+egypt/_meta/media-manifest.json the same for media
+egypt/_meta/deploys/<id>.json   the record of each deploy
+```
+
+### 7b. The site Worker (`workers/site/`)
+
+One Worker, a Custom Domain (`egypt.islam.museum`; UAT `uat-egypt.islam.museum`), no assets, no logs, no cookies.
+A request path becomes one R2 key by pure functions: `/x/y/` → `egypt/site/x/y/index.html`; a path with no dot and
+no final slash is redirected to the slash form if that page exists; a former id is redirected by the redirect
+table; `/media/…` and `/tiles/…` map to their folders and support range requests; `/api/graph/…` is passed to the
+graph Worker through a service binding. Anything else is the 404 page with status 404.
+
+Headers: pages `no-cache` with an ETag, and a five-minute edge cache; media, tiles and fonts immutable for a year;
+`X-Robots-Tag: all` in production and `noindex` in UAT; a strict Content-Security-Policy with no inline script;
+`/robots.txt`, the sitemaps and `/llms.txt` come from the build; the IndexNow key file is answered from a variable.
+
+### 7c. Why keys are updated in place
+
+islam.museum's subdomains write every release to a new folder and move a pointer. At about 150,000 pages that would
+cost about 150,000 Class A operations per release. This museum writes only the files whose hash changed (`01`, A7
+and A15). The publisher (`tools/deploy/publish.mjs`):
+
+1. reads `egypt/_meta/manifest.json` (one read);
+2. compares it with `dist/_meta/manifest.json`;
+3. prints the plan: files to write, bytes, files to delete, and the number of Class A operations;
+4. stops if the plan breaks a guard (`max_writes`, `min_pages`, the 2% delete limit) or if `dry_run` is set;
+5. uploads in the order assets → data → pages, in a pool with time limits and retries, saving a progress manifest
+   every 10,000 writes so a failed run resumes;
+6. deletes removed keys, then writes the manifest and the deploy record.
+
+Rollback is a deploy of an earlier commit.
+
+### 7d. Media
+
+Derivatives are made on the Mac from the harvested originals by `tools/media/derive.ts` (AVIF at widths 400, 960 and
+1920, never enlarged, metadata stripped, colour profile converted to sRGB). Each derivative's name carries the
+source and the source's own id, for example `/media/met/546454-960.avif`, and never changes.
+
+Originals never enter git, and this Mac holds no R2 credentials. So derivatives travel as **packs**: tar files of at
+most 1.9 GB attached to a GitHub release of this repository (`media-packs`), with an index in git
+(`data/media/packs.json`: file → pack, SHA-256, bytes). The deploy workflow downloads only the packs that hold files
+missing from `egypt/_meta/media-manifest.json`, one pack at a time, and uploads them. Every file in a pack carries an
+open licence recorded in its media record, so the release is lawful to publish. Option set aside: asking the founder
+for R2 keys on the Mac; it would put a production secret on a development machine.
+
+### 7e. The graph service (`workers/graph/`, `tools/graph/`)
+
+- `tools/graph/sync.ts` reads `data/` and writes nodes and relationships to the AuraDB instance
+  `egypt-islam-museum` through the HTTP Query API, in batches, writing only differences, with a 2% delete guard and
+  an environment stamp. It runs in the `neo4j-sync` workflow, by hand and every Monday.
+- **Free-tier plan.** The limits are 200,000 nodes and 400,000 relationships. Nodes are loaded in this order until
+  180,000: importance 1 and 2; then people, monuments, states, events, works, topics, deities; then objects that
+  have a findspot or a named owner; then cities and districts; then the remaining objects; then villages. Signs and
+  sources are not loaded. Relationships are loaded for loaded nodes only, in the order: rule and succession, family,
+  found at and held by, built and commissioned, located in. The sync prints what it left out.
+- The Worker answers fixed questions only: `health`, `search`, `neighbours`, `path` (how two records are
+  connected), `lineage` (succession chains), `provenance` (from findspot to holder). Statement texts are constants;
+  visitor input is passed as parameters after validation. Answers are cached with the synced revision in the key. A
+  daily cron trigger writes a heartbeat so the instance stays active.
+- Every page is complete without the service. Only the "Connections" explorer calls it.
+
+### 7f. Sharing the graph with islam.museum
+
+Records that islam.museum owns are copied by `tools/ingest/islam-museum.ts` from its repository at a recorded
+commit. They keep islam.museum's id, carry `own: "im"`, link back with `same_as`, and show a "Kept by islam.museum"
+notice. They are regenerated, never edited. Where both museums could describe the same entity, the Wikidata id
+decides: islam.museum's record wins and this museum adds only its own edges (for example an object found at that
+place). The option of building both sites from one repository was set aside: it would add this museum's records to
+a build that is already heavy.
+
+## 8. Search
+
+1. **Names index** (every record). The build writes small JSON shards keyed by the first two letters of each
+   normalised name, in English and in Arabic (Arabic is normalised: no diacritics, unified alef, ya and ta marbuta).
+   The search script loads only the shards for what the visitor typed and ranks by match quality, then importance.
+   Total size grows with the museum; each request stays small.
+2. **Full text** (pages with prose), by Pagefind, loaded only when the visitor asks for full-text results.
+3. **Without JavaScript**: A–Z indexes for every class and for the places of every governorate, and the sitemaps.
+
+## 9. Maps
+
+- **Locator** on every record with coordinates: an inline SVG of Egypt (outline, the Nile, the reach) with one
+  point. No script and no network request beyond one shared outline file.
+- **The atlas**: Leaflet with a raster basemap drawn for this museum in both themes and stored as PMTiles: hill
+  shading from the Copernicus 30 m elevation model, the cultivated land from ESA WorldCover (the Black Land against
+  the Red Land), water from Natural Earth and OpenStreetMap. Zoom levels 4 to 10. Points are drawn from per-reach
+  files so a phone never loads all 20,000 places at once. Street-level detail is a link to OpenStreetMap.
+- Options set aside: MapLibre with vector tiles (heavier script, needs WebGL, and islam.museum planned it and did
+  not ship it); third-party tile servers (a runtime dependency and a privacy leak).
+- Without JavaScript the atlas page is a list of reaches and governorates with their static maps.
+
+## 10. Checks
+
+All run by `npm run check` and in CI. None is ever weakened to pass.
+
+| Check | Asserts |
+|---|---|
+| `check:encoding` | UTF-8, NFC, no U+FFFD, no control characters, balanced bidirectional controls |
+| `check:schema` | every record matches the schema; kinds, predicates and licences come from the lists |
+| `check:ids` | slugs legal on every file system, unique without regard to case; no id lost without an alias |
+| `check:sources` | every record has a source; every fact points to one; every `{cite}` is verified |
+| `check:licences` | every media record has an allowed licence, a credit and a source address; no `link-only` media |
+| `check:safety` | the content-safety patterns find nothing in records, prose or built pages |
+| `check:quran` | no Qur'anic text in this museum's own records and prose |
+| `check:images` | no media flagged as a prophet depiction is shown; human remains are behind the notice |
+| `check:html` | one `h1`, heading order, `lang` on every foreign string, alt text on every image, labelled controls |
+| `check:links` | every internal link resolves to a built page or an alias |
+| `check:weight` | HTML ≤ 200 KB per page; first-load script ≤ 35 KB; stylesheet ≤ 60 KB; list pages ≤ 100 rows |
+| `check:shell` | nothing volatile in the shared parts of a page |
+| `check:deterministic` | two builds of one commit are byte-identical |
+| `check:contrast` | every colour pair in the tokens meets WCAG 2.2 AA in both themes |
+| `check:hiero` | every hieroglyphic string parses, every sign has a glyph, every group lays out |
+| `check:a11y` | axe finds nothing on one page per template, in both themes |
+| `check:screens` | no horizontal overflow and no clipped control at 13 viewport sizes, phone to 4K |
+| `check:sitemaps` | every indexable page is in exactly one sitemap; no file above 45,000 addresses |
+| `npm test` | unit tests of the Workers, the publisher, the date and name code, the layout engine |
+
+## 11. Workflows
+
+| Workflow | Starts | Does |
+|---|---|---|
+| `validate.yml` | every pull request and push to main | checks, tests, the full build, the churn report |
+| `deploy.yml` | by hand, owner or admin only, from main | build, publish the difference to R2, deploy the Workers, smoke test, deploy record, IndexNow |
+| `deploy-uat.yml` | by hand, owner or admin only | the same against the UAT bucket and host, never indexed, never announced |
+| `media.yml` | by hand, owner or admin only | upload missing media packs to R2 |
+| `neo4j-sync.yml` | by hand and every Monday | load the graph from git into AuraDB |
+| `links.yml` | every Sunday | check outbound links, open an issue with what broke |
+| `neo4j-check.yml`, `cloudflare-check.yml` | by hand | the two read-only checks that already existed |
+
+Actions are pinned to full commit hashes, each workflow asks only for the permissions it uses, and no step prints a
+secret.
