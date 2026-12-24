@@ -150,7 +150,7 @@ test('the account section shows the prose and the line of its writer, never the 
   const notes = new Notes();
   const html = accountSection('---\nby: Claude Fable 5.2\nwritten: 2026-12-24\n---\n\nOpening. {cite:a p.1}\n\n## Part\n\nText.\n', 'x.md', notes).s;
   assert.match(html, /<h2 id="h-account">The account<\/h2>/);
-  assert.match(html, /<h3>Part<\/h3>/);
+  assert.match(html, /<h3 id="a-part">Part<\/h3>/);
   assert.match(html, /written by an AI model \(Claude Fable 5\.2\) on 24 December 2026/);
   assert.doesNotMatch(html, /by: Claude|<hr>/);
   assert.equal(notes.list.length, 1);

@@ -12,8 +12,10 @@ import { licenceOf } from '../lib/licence.ts';
 import { accountSection, Notes, plain, stripCites } from '../lib/prose.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
+import { partsOf } from '../lib/texts.ts';
 import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
+import { librarySection } from './library.ts';
 import { page } from './shell.ts';
 import { recordExtras } from './signs.ts';
 import { visitLink } from './visit.ts';
@@ -244,16 +246,19 @@ function jsonLd(store: Store, r: R): Raw {
 }
 
 /** The prose of a record: the museum's own account in content/, or the summary copied from islam.museum. */
-function account(r: R, notes: Notes): Raw | '' {
+function account(store: Store, r: R, notes: Notes): Raw | '' {
+  const take = (html: string) => { store.texts.push({ url: r.url, title: r.label, kind: sentence(kindLabel(store, r)), parts: partsOf(html, 'h-account') }); };
   const rel = `content/en/${r.cls}/${r.slug}.md`;
   const file = join(ROOT, rel);
   if (existsSync(file)) {
     const cites = file.replace(/\.md$/, '.cites.json');
-    return accountSection(readFileSync(file, 'utf8'), rel, notes, existsSync(cites) ? readFileSync(cites, 'utf8') : null);
+    return accountSection(readFileSync(file, 'utf8'), rel, notes, existsSync(cites) ? readFileSync(cites, 'utf8') : null, take);
   }
   const summary = typeof r.x?.summary === 'string' ? (r.x.summary as string) : '';
   if (summary && summary !== r.desc) {
-    return h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${t('rec.account')}</h2>${plain(summary, notes)}</section>`;
+    const html = plain(summary, notes);
+    take(html.s);
+    return h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${t('rec.account')}</h2>${html}</section>`;
   }
   return '';
 }
@@ -291,7 +296,7 @@ export function recordPage(store: Store, r: R): RecordPage {
   const when = years(r);
   // The hieroglyphs of a king's names, or the large sign of a sign page (site/templates/signs.ts).
   const extra = recordExtras(store, r, notes);
-  const body = account(r, notes);
+  const body = account(store, r, notes);
   const facts = factRows(store, r, notes);
   const groups = [...connections(store, r), ...extra.groups];
   const lead = r.img?.[0] ? figure(store, r.img[0], true) : '';
@@ -335,6 +340,7 @@ ${body}
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
 ${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}
 ${extra.main}
+${librarySection(store, r.id)}
 </div></div>
 ${compass(store, r)}
 ${sourcesSection(store, r, notes)}

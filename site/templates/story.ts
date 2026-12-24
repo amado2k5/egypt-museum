@@ -10,6 +10,7 @@ import { leavesOf, Notes, prose, type Leaves } from '../lib/prose.ts';
 import type { R, Store } from '../lib/store.ts';
 import { longViewFaults, LONG_VIEW, type Part, type Story } from '../lib/story.ts';
 import { t } from '../lib/strings.ts';
+import { plainOf } from '../lib/texts.ts';
 import { crumbs, figure, kindLabel, link } from './parts.ts';
 import { sourceItems } from './record.ts';
 import { page } from './shell.ts';
@@ -111,14 +112,17 @@ function readingPage(store: Store, story: Story, r: R): string {
   const kind = kindLabel(store, r);
   const stops = stopsOf(store, story);
   const home = hallOf(story);
+  const intro = prose(story.intro, notes, 1, leaves);
+  const texts = plainOf(intro.s) ? [{ id: '', heading: '', html: intro.s }] : [];
   const partsHtml = story.parts.map((p) => {
+    const text = `${p.text ? prose(p.text, notes, 1, leaves).s : ''}${(views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}`;
+    texts.push({ id: `s-${p.n}`, heading: p.title, html: text.replace(t('story.views.note'), '') });
     const body = raw(`<section class="story-part" id="s-${p.n}" aria-labelledby="h-s-${p.n}"><h2 id="h-s-${p.n}"><span class="n">${p.n}</span> ${h`${p.title}`.s}</h2>
 ${whereLine(store, p) ? (whereLine(store, p) as Raw).s : ''}
-<div class="part-cols">${p.picture ? `<div class="part-pic">${(figure(store, p.picture) || raw('')).s}</div>` : ''}<div class="part-text">${p.text ? prose(p.text, notes, 1, leaves).s : ''}${
-      (views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}${(seeLine(store, p) || raw('')).s}</div></div></section>`);
+<div class="part-cols">${p.picture ? `<div class="part-pic">${(figure(store, p.picture) || raw('')).s}</div>` : ''}<div class="part-text">${text}${(seeLine(store, p) || raw('')).s}</div></div></section>`);
     return body;
   });
-  const intro = prose(story.intro, notes, 1, leaves);
+  store.texts.push({ url: r.url, title: story.title, kind: kind.charAt(0).toUpperCase() + kind.slice(1), parts: texts });
   const saw = sawSection(store, story, 2, (n) => `#s-${n}`);
   const body = h`<article class="story" data-kind="${story.kind}">${crumbs([[`/${home}/`, t(`nav.${home}`)]])}
 <header class="story-head"><p class="eyebrow">${kind.charAt(0).toUpperCase() + kind.slice(1)} · ${stops.length >= 3 ? t('story.count.stops', String(story.parts.length)) : t('story.count.parts', String(story.parts.length))}</p>

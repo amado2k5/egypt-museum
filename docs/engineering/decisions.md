@@ -103,7 +103,7 @@ optional and is also started by the founder.
 
 ## Search, maps, graph
 
-**D23 · Two search tiers: a names index for every record, Pagefind for prose.** See `04`, 8. Set aside: Pagefind
+**D23 · Two search tiers: a names index for every record, Pagefind for prose.** (The second half is replaced by D176.) See `04`, 8. Set aside: Pagefind
 over everything (index size and build time at 150,000 pages), a search service (runtime server code).
 
 **D24 · The museum draws its own basemap and serves it as PMTiles from R2, shown with Leaflet.** See `04`, 9.
@@ -808,3 +808,16 @@ together from thirty pages. As a story, a long view has a reading page, a show f
 edges to every record that it names, with no new machinery. Half of its parts are later than 640 CE, and the build
 checks it: other sites on Egypt stop at Cleopatra. Set aside: an account on each topic record (the topics are many
 and small, and none of them is "food"), and a new class of pages (a second format for the same thing).
+
+**D176 · The search in the texts is our own index, and not Pagefind.** The prose of the museum is small (about 120,000
+words on 24 December 2026), and the build knows each text at the moment that it makes the page. An index of our own cuts
+Arabic names inside an English text by the rules of the names index, leads to the heading and not only to the page,
+shares its code with the check, and needs no package. The policy of the pages lost two permissions with it: no
+WebAssembly and no worker may run. Limit: there is no search for an exact phrase. Set aside: Pagefind (D23), and a search
+that opens only when the visitor asks for it (the files for one query are small, and a visitor who finds no record would not know that
+a text has the answer).
+
+**D177 · "In the library" stands on the page of each record and chapter that an open book names.** The list was made on
+23 December and no page showed it. It names at most eight books, each with a link to one scanned page, and says that a machine
+made the list and nobody checked it. It stands after the connections and before the sources, because it is not a source of
+the page: nothing in the account rests on it.

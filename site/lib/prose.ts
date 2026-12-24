@@ -127,6 +127,22 @@ function withCites(html: string, notes: Notes, leaves?: Leaves): string {
 }
 
 /**
+ * Gives each heading of a text an anchor made from its words, so that a link or a search result can lead to it.
+ * `a-` stands before the words: no other part of a page has an id that begins so. A second heading with the same
+ * words gets a number.
+ */
+export function anchorHeadings(html: string): string {
+  const seen = new Map<string, number>();
+  return html.replace(/<h([2-6])>([\s\S]*?)<\/h\1>/g, (_m, n: string, inner: string) => {
+    const words = inner.replace(/<sup class="cite">[\s\S]*?<\/sup>/g, '').replace(/<[^>]*>|&[#a-z0-9]+;/gi, '').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '') || 'part';
+    const k = (seen.get(words) ?? 0) + 1;
+    seen.set(words, k);
+    return `<h${n} id="a-${words}${k > 1 ? `-${k}` : ''}">${inner}</h${n}>`;
+  });
+}
+
+/**
  * Markdown prose to HTML. The files of content/ use `##` for their first level of headings, because the title of
  * the page is the h1. `down` moves every heading that many levels down, for prose that sits under an h2 of the page.
  */
@@ -186,15 +202,17 @@ export function splitFront(text: string, file: string, more: readonly string[] =
 /**
  * The section "The account" of a page, from the text of a prose file of a record: the heading, the prose, and
  * the line that says who wrote it and when. Every page that shows an account uses this function, so no page can
- * show the front part as text or leave the line out.
+ * show the front part as text or leave the line out. `take` gets the HTML of the text alone, for the text search.
  */
-export function accountSection(text: string, file: string, notes: Notes, cites: string | null = null): Raw {
+export function accountSection(text: string, file: string, notes: Notes, cites: string | null = null, take?: (html: string) => void): Raw {
   const { front, body } = splitFront(text, file);
   const leaves = leavesOf(cites);
   const who = [t('rec.written', front.by, date(front.written)),
     ...(front.revised ?? []).map((r) => t('rec.revised', r.by, date(r.on))), t('rec.written.check')].join(' ');
+  const html = anchorHeadings(prose(body, notes, 1, leaves).s);
+  take?.(html);
   const line = `<p class="written">${esc(who)} <a href="/about/method/">${esc(t('rec.written.how'))}</a>.</p>`;
-  return raw(`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${esc(t('rec.account'))}</h2>${prose(body, notes, 1, leaves).s}${line}</section>`);
+  return raw(`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${esc(t('rec.account'))}</h2>${html}${line}</section>`);
 }
 
 /** Plain text with citation markers (a summary copied from islam.museum) to paragraphs. */

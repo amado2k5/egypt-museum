@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { esc, h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
-import { Notes, prose } from '../lib/prose.ts';
+import { anchorHeadings, Notes, prose } from '../lib/prose.ts';
+import { partsOf } from '../lib/texts.ts';
 import { dataFiles, licenceName, licenceOf } from '../lib/licence.ts';
 import { royalCounts } from '../lib/royal.ts';
 import { byName, type Store } from '../lib/store.ts';
@@ -89,7 +90,8 @@ export function aboutPages(store: Store, out: Out): number {
     // Raw HTML from the tokens is put in after the Markdown is rendered, so that Markdown never sees it.
     const holders: string[] = [];
     const filled = fill(store, front.body, f).replace(/\n\n<div class="table-wrap">[\s\S]*?<\/div>\n\n/g, (m) => { holders.push(m.trim()); return `\n\nTABLEHOLDER${holders.length - 1}\n\n`; });
-    let html = prose(filled, notes).s;
+    let html = anchorHeadings(prose(filled, notes).s);
+    store.texts.push({ url, title: front.title, kind: t('foot.about'), parts: partsOf(html.replace(/<p>TABLEHOLDER\d+<\/p>/g, '')) });
     html = html.replace(/<p>TABLEHOLDER(\d+)<\/p>/g, (_m, i: string) => holders[Number(i)]);
     const body = h`<article class="doc">${crumbs(slug === 'index' ? [] : [['/about/', t('foot.about')]])}
 <header class="rec-head"><h1>${front.title}</h1>${front.desc ? h`<p class="lede">${front.desc}</p>` : ''}</header>

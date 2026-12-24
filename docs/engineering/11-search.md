@@ -1,8 +1,8 @@
 # 11 · Search
 
 How a visitor finds a record by its name: a town, a village, a person, a monument, an object. This document is the
-design of the first tier of search (`04-architecture.md`, section 8): the names index. The second tier, full text of
-the prose, comes with the prose.
+design of the two tiers of search (`04-architecture.md`, section 8): the names index (sections 1 to 6) and the search
+in the texts of the museum (section 7).
 
 Files: `site/scripts/search-keys.js` (the keys and the lookup; the build and the browser both run it),
 `site/lib/search.ts` (the build writes the index), `site/scripts/search.js` (the search page),
@@ -110,7 +110,50 @@ The first run of the check with the objects failed with 21,547 problems: an obje
 Jar". The check was right. The cause was the index, which filed thousands of objects under one name, and the fix is
 the two rules of section 3.
 
-## 7. Not built yet
+## 7. The search in the texts
 
-- Full text of the prose (Pagefind), loaded only when the visitor asks for it.
+A visitor who looks for "clover", "ransom" or "strike" looks for no record. The words stand in a chapter, a story,
+the account of a record or a page about the museum. The search page shows these passages under the names, with the
+heading "In the texts of the museum".
+
+**A passage** is the text under one heading. Every heading of an account and of a page about the museum has an anchor
+made from its words (`a-the-canal`), and a part of a story has its number (`s-3`). A result leads to that place on the
+page, and not only to the page. The headings of a text can therefore be linked from outside too.
+
+**Where the text comes from.** Each template hands in the HTML of the text that it has just made (`store.texts`), so the
+index holds what the page shows: the numbers of the notes are taken out, and the honorifics are in. The formula of
+honour is shown in a result and is not looked up.
+
+**The words.** `site/scripts/search-text.js` cuts a text and a query in the same way (`norm` of section 2, then `stem`):
+an English plural is filed under its singular, an Arabic word loses its article, and about a hundred very common
+English words are left out. Nothing else is cut. A query word of four letters or more also finds the words that begin
+with it: "farm" finds "farmer", for fewer points.
+
+**The files** (`site/lib/texts.ts`):
+
+| File | What it holds |
+|---|---|
+| `/search/text/index.json` | the number of passages, the length of each, and the page that each belongs to |
+| `/search/text/w/<xx>.json` | the words that begin with two letters; for each word its passages and how often each holds it |
+| `/search/text/p/<n>.json` | sixteen passages: address, title, kind of page, heading, text |
+
+A word of the title counts twice more for its passages, and a word of the heading three times more.
+
+**The order.** Only the passages that hold every word of the query are shown. When there is none, the page says so and
+shows the ones that hold the most of them, and at least half. The points are BM25: a word that few passages have counts
+more, and a long passage does not win by its length. Not more than two passages of one page stand before the passages of
+other pages.
+
+**The result** shows the page, the heading, the kind of page, and a piece of 34 words round the words of the query,
+which are marked by weight and by an underline, and not by a colour alone.
+
+**Why not Pagefind.** The first design named Pagefind for this tier. Decision D176 replaced it: the prose is small, the
+letter rules of the names index serve Arabic names inside an English text, the check can ask the index with the code of
+the page, and the site needs no WebAssembly and no further package.
+
+**The check** `node tools/check/run.ts texts` (in `npm run check:built`) asks the built index, for every passage, for three
+of its own rarest words. The passage must be among the first 20 results, its page must exist, and the page must hold its anchor.
+
+## 8. Not built yet
+
 - Suggestions while typing in the header of other pages: the header field sends the visitor to `/search/`.

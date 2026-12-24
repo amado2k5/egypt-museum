@@ -68,7 +68,7 @@ export function governorateList(store: Store): Raw {
 
 /** The words of the search script. They are in the page, so the script holds no text of the interface. */
 function searchStrings(): Record<string, string> {
-  const keys = ['title', 'one', 'many', 'none', 'noneHelp', 'short', 'failed', 'filter', 'all', 'more', 'moreLetters', 'similar', 'similarOnly', 'similarHelp', 'year'];
+  const keys = ['title', 'one', 'many', 'none', 'noneHelp', 'short', 'failed', 'filter', 'all', 'more', 'moreLetters', 'similar', 'similarOnly', 'similarHelp', 'year', 'texts', 'textsHelp', 'textsSome', 'textsOnly'];
   return Object.fromEntries(keys.map((k) => [k, t(`search.${k}`)]));
 }
 
@@ -228,7 +228,7 @@ ${deities.length ? h`<section aria-labelledby="h-dei">${countHead(2, 'Deities of
     })}</ul></section>`);
 
   // Search. The script fills the results; without it the page points to the A–Z indexes.
-  hall('/search/', 'search', 'Search', 'Type a name in English or in Arabic: a town, a person, a monument, an object, a museum number.',
+  hall('/search/', 'search', 'Search', 'Type a name in English or in Arabic (a town, a person, a monument, an object, a museum number), or a subject such as cotton or medicine.',
     h`<form class="find find-big" action="/search/" role="search"><label for="q2">Search the museum</label><div><input id="q2" name="q" type="search" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div></form>
 <div id="results" class="results" aria-live="polite" data-strings="${JSON.stringify(searchStrings())}" data-classes="${JSON.stringify(searchClasses(store))}"></div>
 <section class="nojs-search" aria-labelledby="h-az"><h2 id="h-az">Find by name, from A to Z</h2><p>These lists hold every record of the museum and need no script.</p>${doors([

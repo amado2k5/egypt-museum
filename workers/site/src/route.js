@@ -265,21 +265,19 @@ export function redirectFor(map, pathname) {
 
 /**
  * The policy of a page. Scripts, styles, fonts, media and connections come from this host only. There is no inline
- * script and no inline style. Three additions, each for one part of the museum (docs/engineering/06, Decisions):
- *   'wasm-unsafe-eval'   the full-text search (Pagefind) compiles a WebAssembly module; this allows nothing else
+ * script, no inline style, no WebAssembly and no worker. One addition (docs/engineering/06, decision H6):
  *   img-src blob:        the atlas (the PMTiles layer of Leaflet) draws each map tile from a blob address
- *   worker-src blob:     Pagefind may start its search in a worker made from a blob
  */
 export const PAGE_CSP = [
   "default-src 'none'",
-  "script-src 'self' 'wasm-unsafe-eval'",
+  "script-src 'self'",
   "style-src 'self'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
   "connect-src 'self'",
   "media-src 'self'",
   "manifest-src 'self'",
-  "worker-src 'self' blob:",
+  "worker-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
   "frame-ancestors 'none'",

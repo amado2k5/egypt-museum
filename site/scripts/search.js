@@ -2,6 +2,7 @@
 // beginning of a key. Nothing is sent to a server but the requests for those files.
 // Design: docs/engineering/11-search.md. The page works without this script: it then shows the A–Z lists.
 import { lookup } from './search-keys.js';
+import { passageUrl, snippet, textLookup } from './search-text.js';
 
 const box = document.getElementById('results');
 const input = document.getElementById('q2');
@@ -11,12 +12,15 @@ function start() {
   const S = JSON.parse(box.dataset.strings);
   const CLASSES = JSON.parse(box.dataset.classes);
   const PAGE = 50;
+  const TEXTS = 6;
   const files = new Map();
   let index;
+  let textIndex;
   let run = 0;
   let only = '';
   let shown = PAGE;
-  let last = { q: '', hits: [], loose: [], more: false };
+  let shownTexts = TEXTS;
+  let last = { q: '', hits: [], loose: [], more: false, texts: null };
 
   const say = (text, ...args) => text.replace(/\{(\d)\}/g, (_, i) => String(args[Number(i)]));
   const el = (tag, attrs = {}, ...kids) => {
@@ -37,6 +41,23 @@ function start() {
     return { q, ...(await lookup(q, index, getJson)) };
   }
 
+  /** The passages for a query: their numbers, and the text of the first ones. */
+  async function findTexts(q) {
+    textIndex ??= await getJson('/search/text/index.json');
+    if (!textIndex?.n) return null;
+    const got = await textLookup(q, textIndex, getJson);
+    await loadPassages(got.hits.slice(0, TEXTS));
+    return got;
+  }
+  const passages = new Map();
+  async function loadPassages(numbers) {
+    await Promise.all(numbers.filter((n) => !passages.has(n)).map(async (n) => {
+      const file = await getJson(passageUrl(n, textIndex.per));
+      const p = file?.p[n % textIndex.per];
+      if (p) passages.set(n, p);
+    }));
+  }
+
   const classOf = (url) => url.split('/')[1];
 
   function item(hit) {
@@ -49,6 +70,38 @@ function start() {
     return li;
   }
 
+  /** One passage: the page and the heading, what kind of page it is, and the piece of text with the words marked. */
+  function passage(n, terms) {
+    const [url, title, kind, heading, text] = passages.get(n);
+    const li = el('li', { class: 'passage' }, el('a', { href: url }, title, ...(heading ? [': ', heading] : [])), el('span', { class: 'meta' }, kind));
+    const p = el('p');
+    for (const [piece, hit] of snippet(text, terms)) p.append(hit ? el('mark', {}, piece) : piece);
+    li.append(p);
+    return li;
+  }
+
+  function paintTexts() {
+    const { texts } = last;
+    const have = texts?.hits.filter((n) => passages.has(n)) ?? [];
+    if (!have.length) return;
+    box.append(el('h2', { id: 'h-texts' }, S.texts), el('p', { class: 'find-note' }, texts.all ? S.textsHelp : S.textsSome));
+    const ul = el('ul', { class: 'passages' });
+    for (const n of have.slice(0, shownTexts)) ul.append(passage(n, texts.terms));
+    box.append(ul);
+    const rest = texts.hits.length - Math.min(shownTexts, have.length);
+    if (rest > 0) {
+      const b = el('button', { type: 'button', class: 'more' }, say(S.more, Math.min(TEXTS * 2, rest)));
+      b.addEventListener('click', async () => {
+        const first = shownTexts;
+        shownTexts += TEXTS * 2;
+        await loadPassages(texts.hits.slice(0, shownTexts));
+        paint();
+        box.querySelectorAll('.passages > li')[first]?.querySelector('a')?.focus();
+      });
+      box.append(b);
+    }
+  }
+
   function paint() {
     const { q, hits, loose, more } = last;
     box.replaceChildren();
@@ -58,7 +111,10 @@ function start() {
     const year = /^(\d{1,4})\s*(bce|bc|ce|ad)?$/i.exec(q.trim());
     if (year && last.yearUrl) box.append(el('p', { class: 'find-year' }, el('a', { href: last.yearUrl }, say(S.year, last.yearLabel))));
     if (!hits.length && !loose.length) {
-      box.append(el('h2', {}, say(S.none, q)), el('p', { class: 'find-note' }, S.noneHelp));
+      if (last.texts?.hits.length) box.append(el('p', { class: 'find-note' }, say(S.textsOnly, q)));
+      // The texts are looked up after the names: until they are here, nothing is said about the query.
+      else if (last.done) box.append(el('h2', {}, say(S.none, q)), el('p', { class: 'find-note' }, S.noneHelp));
+      paintTexts();
       return;
     }
     const counts = new Map();
@@ -99,6 +155,7 @@ function start() {
       for (const h of loose.slice(0, PAGE)) ul.append(item(h));
       box.append(ul);
     }
+    paintTexts();
   }
 
   async function yearLink(q) {
@@ -115,13 +172,20 @@ function start() {
     const [found, year] = await Promise.all([q.trim() ? find(q) : { q, hits: [], loose: [], more: false }, yearLink(q)]);
     // A slower answer to an older query is dropped.
     if (mine !== run) return;
-    last = { ...found, ...year };
+    last = { ...found, ...year, texts: null, done: false };
     shown = PAGE;
+    shownTexts = TEXTS;
     paint();
     const url = new URL(location.href);
     if (q.trim()) url.searchParams.set('q', q); else url.searchParams.delete('q');
     if (push) history.replaceState(null, '', url);
     document.title = q.trim() ? `${q} · ${S.title}` : S.title;
+    // The names are on the page; the texts come after them, and only for the query that is still in the box.
+    const texts = q.trim() && !found.short && !found.failed ? await findTexts(q).catch(() => null) : null;
+    if (mine !== run) return;
+    last = { ...last, texts, done: true };
+    // The list of names stays as it is, so that a visitor who has moved into it keeps the place.
+    if (last.hits.length || last.loose.length) paintTexts(); else paint();
   }
 
   let timer;

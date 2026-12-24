@@ -27,6 +27,13 @@
 .group h3, .group h2 { display: flex; align-items: baseline; gap: var(--s-3); }
 .gallery { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
 .gallery .fig { margin: 0; }
+/* In the library: the books that name the record, each with the page that opens. */
+.library { max-width: 52rem; }
+.library-note { font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); }
+.books { list-style: none; margin: 0 0 var(--s-5); padding: 0; }
+.books li { padding: var(--s-2) 0; border-top: 1px solid var(--line); line-height: 1.45; }
+.books .by { font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
+.books .at { display: block; font: 400 var(--t--1)/1.6 var(--sans); color: var(--text-muted); }
 .sources { max-width: 52rem; clear: both; }
 .sources p, .sources li { font: 400 var(--t--1)/1.5 var(--sans); }
 .src-list { padding-left: 1.6em; }

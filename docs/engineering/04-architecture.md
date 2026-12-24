@@ -60,8 +60,7 @@ copying those three places and running the same tools.
 - **Python (through `uv`) only where the groundwork already uses it:** the harvesters in `scripts/`, OCR with Apple
   Vision, font subsetting and the map tile renderer.
 - **Runtime dependencies of the site: none.** The pages are HTML and CSS; scripts are small modules written for this
-  museum. Two libraries are loaded only on the pages that need them: Leaflet with the PMTiles reader (the atlas) and
-  Pagefind (full-text search).
+  museum. One library is loaded, only on the page that needs it: Leaflet with the PMTiles reader (the atlas).
 - **No framework.** Astro, which islam.museum uses, was set aside: at this size its build time, memory use and
   per-page overhead were islam.museum's main engineering cost (`01`, C1 to C5). The generator here is a few
   thousand lines of string templates with indexed look-ups.
@@ -259,7 +258,7 @@ romanised by the museum; a record needs at least one source; the manifest `licen
    `dist/<class>/<slug>/index.html`.
 4. **Emit data**: the names index for search, the atlas point files, the redirect table, sitemaps, `robots.txt`,
    `llms.txt`, bulk downloads of the records, and `dist/_meta/build.json` (counts and timings).
-5. **Index prose** with Pagefind over pages marked as having prose.
+5. **Index the texts**: each template hands in the prose of its page; the index is written at the end (`11-search.md`, 7).
 6. **Manifest**: `dist/_meta/manifest.json`, the SHA-256 and size of every file, written by
    `tools/deploy/manifest.mjs` after the generator ends (D43).
 
@@ -357,7 +356,8 @@ a build that is already heavy.
    normalised name, in English and in Arabic (Arabic is normalised: no diacritics, unified alef, ya and ta marbuta).
    The search script loads only the shards for what the visitor typed and ranks by match quality, then importance.
    Total size grows with the museum; each request stays small.
-2. **Full text** (pages with prose), by Pagefind, loaded only when the visitor asks for full-text results.
+2. **Texts** (pages with prose): an index of our own, one entry for each passage under a heading, shown below the names
+   (decision D176; `11-search.md`, section 7).
 3. **Without JavaScript**: A–Z indexes for every class and for the places of every governorate, and the sitemaps.
 
 ## 9. Maps

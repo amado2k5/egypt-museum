@@ -6,6 +6,7 @@ import { loadRiver, riverKm } from '../../tools/ingest/lib/geo.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
+import type { TextPage } from './texts.ts';
 
 /** A record with the values the build adds. */
 export type R = Rec & {
@@ -35,6 +36,9 @@ export type R = Rec & {
 
 export type Reach = { id: string; order: number; short: string; label: string; note: string; governorates: string[]; /** Districts that belong to this reach and not to the reach of their governorate. */ districts?: string[]; /** True for a reach on the line of the River. */ river?: boolean; /** True for the lands beside the valley, which are not on the line of the River. */ beside?: boolean };
 
+/** One book that names a record: its source record, the volume and page of the best place, and the pages in all. */
+export type LibraryHit = { s: string; v?: string | number; p?: number; n: number };
+
 export type Store = {
   byId: Map<string, R>;
   byClass: Map<string, R[]>;
@@ -46,6 +50,10 @@ export type Store = {
   inCrossing: Map<string, R[]>;
   /** The stories, by slug. Their records are in `byClass` under "story". */
   stories: Map<string, Story>;
+  /** The prose of the pages, for the text search: each template hands in the text of the page that it makes. */
+  texts: TextPage[];
+  /** The pages of open books that name a record, by record (derived/library/, docs/engineering/10, section 7). */
+  library: Map<string, LibraryHit[]>;
   schema: {
     classes: Record<string, { label: string; plural: string; hall: string; page: boolean }>;
     kinds: Record<string, Record<string, [string, string]>>;
@@ -81,6 +89,21 @@ const KIN_TIME = ['under_state', 'in_reign_of', 'member_of', 'commissioned_by', 
   'written_by', 'directed_by', 'composed_by', 'child_of', 'spouse_of', 'successor_of', 'part_of', 'held_office'];
 const KIN_PLACE = ['located_in', 'found_at', 'occurred_at', 'made_in', 'born_in', 'buried_in', 'died_in', 'lived_in',
   'worked_in', 'part_of', 'founded_in', 'capital_of'];
+
+/** The matches of the library: a line for each record that an open book names. */
+function loadLibrary(): Map<string, LibraryHit[]> {
+  const out = new Map<string, LibraryHit[]>();
+  const dir = join(ROOT, 'derived', 'library');
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => /^[a-z]+-\d\d\.jsonl$/.test(x)).sort()) {
+    for (const line of readFileSync(join(dir, f), 'utf8').split('\n')) {
+      if (!line) continue;
+      const { id, hits } = JSON.parse(line) as { id: string; hits: LibraryHit[] };
+      out.set(id, hits);
+    }
+  }
+  return out;
+}
 
 export function load(): Store {
   const byId = new Map<string, R>();
@@ -134,7 +157,7 @@ export function load(): Store {
   const reaches: Reach[] = readJson('schema', 'reaches.json').reaches;
   const store: Store = {
     byId, byClass, chapters: CHAPTERS, reaches,
-    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(), stories,
+    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(), stories, texts: [], library: loadLibrary(),
     schema: {
       classes: readJson('schema', 'classes.json').classes,
       kinds: readJson('schema', 'kinds.json').kinds,

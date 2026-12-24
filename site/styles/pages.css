@@ -51,6 +51,13 @@
 .chips button[aria-pressed="true"] { border-color: var(--heading); box-shadow: inset 0 -.2rem 0 var(--heading); }
 .chips .count { margin-inline-start: .4em; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .results .aka { color: var(--text-muted); }
+/* A passage of a text that answers: the page and the heading, then the piece of text with the words marked. */
+.passages { list-style: none; margin: 0 0 var(--s-4); padding: 0; max-width: var(--measure); }
+.passages li { padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+.passages li > a { display: inline-block; padding: .2rem 0; font-size: var(--t-0); }
+.passages .meta { display: block; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.passages p { margin: var(--s-1) 0 0; font-size: var(--t--1); line-height: 1.5; }
+.passages mark { padding: 0 .1em; background: none; color: var(--heading); font-weight: 700; text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .18em; }
 
 /* What to see in a governorate: a list to read on a phone and to print. */
 .to-see { list-style: none; margin: 0 0 var(--s-5); padding: 0; max-width: var(--measure); }

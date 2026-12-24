@@ -8,6 +8,7 @@ import { nameGroups, namesOf } from '../../site/lib/search.ts';
 import { museumNumber } from '../../site/templates/parts.ts';
 import type { R } from '../../site/lib/store.ts';
 import { cut, lookup, type Index, type IndexFile } from '../../site/scripts/search-keys.js';
+import { passageUrl, textLookup, wordsOf, type Passage, type PassageFile, type TextIndex, type WordFile } from '../../site/scripts/search-text.js';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 const DIST = join(ROOT, 'dist');
@@ -25,6 +26,48 @@ function listed(base: string): Set<string> {
     for (const m of readFileSync(f, 'utf8').matchAll(/<li class="card">(?:<img[^>]*>)?<a href="([^"]+)"/g)) out.add(m[1]);
   }
   return out;
+}
+
+/** A passage must be among this many first results for three of its own rarest words. */
+const TEXT_WITHIN = 20;
+
+/**
+ * The index of the texts of the built site, asked with the code that the search page runs: every passage is found
+ * by its own words, its address leads to a place that exists on a page, and that page shows the passage.
+ */
+export async function textProblems(): Promise<Problem[]> {
+  const file = 'dist/search/text/index.json';
+  const read = <T>(url: string): T | null => { const f = join(DIST, url); return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) as T : null; };
+  const index = read<TextIndex>('search/text/index.json');
+  if (!index) return [{ file, message: 'the index of the texts is not built' }];
+  const problems: Problem[] = [];
+  const loaded = new Map<string, WordFile | null>();
+  const load = (url: string) => { if (!loaded.has(url)) loaded.set(url, read<WordFile>(url)); return loaded.get(url)!; };
+  const passages: Passage[] = [];
+  for (let n = 0; n < index.n; n += index.per) passages.push(...(read<PassageFile>(passageUrl(n, index.per))?.p ?? []));
+  if (passages.length !== index.n || index.len.length !== index.n) problems.push({ file, message: `the index names ${index.n} passages; the files hold ${passages.length}` });
+  const times = new Map<string, number>();
+  const words = passages.map((p) => [...new Set(wordsOf(p[4]))]);
+  for (const list of words) for (const w of list) times.set(w, (times.get(w) ?? 0) + 1);
+  let page = '';
+  let html = '';
+  for (let n = 0; n < passages.length; n++) {
+    const [address, , , , text] = passages[n];
+    const [url, id] = address.split('#');
+    if (url !== page) {
+      page = url;
+      const f = join(DIST, url, 'index.html');
+      html = existsSync(f) ? readFileSync(f, 'utf8') : '';
+      if (!html) problems.push({ file, message: `the passage ${address} is of a page that is not built` });
+    }
+    if (html && id && !html.includes(` id="${id}"`)) problems.push({ file, message: `the page ${url} has no place "${id}"` });
+    const rare = words[n].filter((w) => /^[a-z]{4,}$/.test(w)).sort((a, b) => times.get(a)! - times.get(b)! || (a < b ? -1 : 1)).slice(0, 3);
+    if (!rare.length || !text) continue;
+    const { hits } = await textLookup(rare.join(' '), index, load);
+    const at = hits.indexOf(n);
+    if (at < 0 || at >= TEXT_WITHIN) problems.push({ file, message: `the passage ${address} is ${at < 0 ? 'not found' : `result ${at + 1}`} for its own words "${rare.join(' ')}"` });
+  }
+  return problems;
 }
 
 export async function searchProblems(): Promise<Problem[]> {
@@ -105,3 +148,4 @@ export async function searchProblems(): Promise<Problem[]> {
 }
 
 export const searchCheck: Check = { name: 'search', about: 'every record is found by each of its names, in English, in Arabic and in the other spellings', run: searchProblems };
+export const textCheck: Check = { name: 'texts', about: 'every passage of prose is found by its own words, and its address leads to its place on a page', run: textProblems };

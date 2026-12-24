@@ -508,6 +508,13 @@ source record: the item of volume `v` in `x.vols`, then `/page/n<p-1>`.
   so that two spellings of one name can be compared: it says how often the name is on the page for the length
   of the page.
 
+### On the page
+
+`site/templates/library.ts` writes the section "In the library" on the page of the record and of the chapter: the title of
+the book with a link to its source record, the author and the year, the page that opens, and the number of pages of the
+book that print the name. A scan of the Internet Archive opens at its page; any other book opens at the `page` address of
+its record. The section says that a machine made the list.
+
 ### The thresholds were tested
 
 - **5 letters.** The records in scope have 459 names of one word with 3 or 4 Latin letters. 101 of the 352
