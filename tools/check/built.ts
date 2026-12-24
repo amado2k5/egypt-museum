@@ -165,6 +165,9 @@ function scan(): Found {
   const css = sizeOf('assets/site.css');
   if (!css) found.weight.push({ file: 'dist/assets/site.css', message: 'the stylesheet is missing' });
   if (css > LIMITS.css) found.weight.push({ file: 'dist/assets/site.css', message: `the stylesheet is ${css} bytes; the limit is ${LIMITS.css}` });
+  // A stylesheet that only some pages load (the hieroglyphs) has the same limit of its own.
+  const hieroCss = sizeOf('assets/hiero.css');
+  if (hieroCss > LIMITS.css) found.weight.push({ file: 'dist/assets/hiero.css', message: `the stylesheet is ${hieroCss} bytes; the limit is ${LIMITS.css}` });
   const js = sizeOf('assets/theme.js') + sizeOf('assets/site.js');
   if (js > LIMITS.firstScripts) found.weight.push({ file: 'dist/assets/', message: `the scripts of every page are ${js} bytes; the limit is ${LIMITS.firstScripts}` });
 

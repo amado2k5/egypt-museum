@@ -8,7 +8,12 @@ import type { Store } from './store.ts';
 const SITE = join(ROOT, 'site');
 // The order of the style files in the one stylesheet.
 const STYLE_ORDER = ['tokens.css', 'fonts.css', 'base.css', 'shell.css', 'locator.css', 'parts.css', 'record.css',
-  'pages.css', 'hiero.css', 'room.css', 'print.css'];
+  'pages.css', 'room.css', 'print.css'];
+// Style files that are served on their own, to the pages that need them. The stylesheet of the hieroglyphs is
+// about 24 KB (forty font subsets and the layout classes); a page with no hieroglyphs does not load it.
+const OWN_FILES = ['hiero.css'];
+/** The address of the stylesheet of the hieroglyphs. The page template links it when a page has hieroglyphs. */
+export const HIERO_CSS = '/assets/hiero.css';
 
 /** Removes comments and needless space from CSS. Strings are kept as they are. It renames and reorders nothing. */
 export function squeezeCss(css: string): string {
@@ -33,14 +38,18 @@ function walk(dir: string, base = ''): string[] {
 export function buildAssets(store: Store, out: Out): void {
   const dir = join(SITE, 'styles');
   const have = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.css')) : [];
-  const unknown = have.filter((f) => !STYLE_ORDER.includes(f));
-  if (unknown.length) throw new Error(`Style files not in STYLE_ORDER of site/lib/assets.ts: ${unknown.join(', ')}`);
+  const unknown = have.filter((f) => !STYLE_ORDER.includes(f) && !OWN_FILES.includes(f));
+  if (unknown.length) throw new Error(`Style files not in STYLE_ORDER or OWN_FILES of site/lib/assets.ts: ${unknown.join(', ')}`);
+  // A tool that writes a style file names its fonts from the source folder (../fonts/); the site serves them
+  // under /assets/fonts/.
+  const served = (css: string) => css.replaceAll('url(../fonts/', 'url(/assets/fonts/');
+  for (const f of OWN_FILES) if (have.includes(f)) out.write(`assets/${f}`, squeezeCss(served(readFileSync(join(dir, f), 'utf8'))));
   let css = '';
   for (const f of STYLE_ORDER) if (have.includes(f)) css += readFileSync(join(dir, f), 'utf8') + '\n';
   // The accent of each chapter and the marks of the current chapter and reach come from the schema.
   const slug = (id: string) => id.slice(id.indexOf('/') + 1);
   css += store.chapters.map((c) => `[data-c="${slug(c.id)}"],[data-chapter="${slug(c.id)}"]{--hue:${c.hue}}`).join('\n') + '\n';
-  out.write('assets/site.css', squeezeCss(css));
+  out.write('assets/site.css', squeezeCss(served(css)));
   for (const f of walk(join(SITE, 'scripts'))) {
     if (f.endsWith('.js')) out.write(`assets/${f}`, readFileSync(join(SITE, 'scripts', f)));
   }

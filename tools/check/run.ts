@@ -4,13 +4,14 @@ import { BUILT } from './built.ts';
 import { contrastCheck } from './contrast.ts';
 import { doclinks } from './doclinks.ts';
 import { encoding } from './encoding.ts';
+import { hiero } from './hiero.ts';
 import { hygiene } from './hygiene.ts';
 import type { Check } from './lib.ts';
 import { idsCheck, safetyCheck, schemaCheck, sourcesCheck } from './records.ts';
 
 // Fast checks first, so a defect is reported in seconds. The checks of the built site come last; they need
 // `npm run build` first.
-export const CHECKS: Check[] = [hygiene, encoding, safetyCheck, idsCheck, schemaCheck, sourcesCheck, doclinks,
+export const CHECKS: Check[] = [hygiene, encoding, safetyCheck, idsCheck, schemaCheck, sourcesCheck, hiero, doclinks,
   contrastCheck, ...BUILT];
 
 const wanted = process.argv.slice(2);
