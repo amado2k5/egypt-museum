@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/rihla-ibn-jubayr","loc":"v.1 p.11","hash":"93572c18af6fc3af","status":"verified","missing":["Granada","1183","Ceuta","Alexandria","Genoese"],"hint":["غرناطة","سبتة","جنوة"],"offset":0,"leaf":"https://archive.org/details/20200407_20200407_1750/page/n10"},
+{"s":"source/rihla-ibn-jubayr","loc":"v.1 p.15","hash":"d3f84635da61d08b","status":"verified","missing":["Customs","Saladin"],"hint":["أمناء","زكاة"],"offset":0,"leaf":"https://archive.org/details/20200407_20200407_1750/page/n14"},
+{"s":"source/rihla-ibn-jubayr","loc":"v.1 p.16","hash":"bf39db46ea9dcbcb","status":"verified","hint":["للمسافرين","الإسكندرية"],"offset":0,"leaf":"https://archive.org/details/20200407_20200407_1750/page/n15"},
+{"s":"source/rihla-ibn-jubayr","loc":"v.1 p.17","hash":"7a5295f03a2d8579","status":"verified","missing":["Jubayr","Andalusia","Saladin"],"hint":["صلاح الد ين","السلطان"],"offset":0,"leaf":"https://archive.org/details/20200407_20200407_1750/page/n16"},
+{"s":"source/rihla-ibn-jubayr","loc":"v.1 p.17","hash":"b973ba6887e81089","status":"verified","missing":["Maghreb"],"hint":["املغاربة","خبز"],"offset":0,"leaf":"https://archive.org/details/20200407_20200407_1750/page/n16"},
+{"s":"source/rihla-ibn-jubayr","loc":"v.1 p.40","hash":"ed4882fb5a40d17f","status":"verified","missing":["Aydhab","Red","Sea"],"hint":["الحياة","الش احبة"],"offset":0,"leaf":"https://archive.org/details/20200407_20200407_1750/page/n39"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.47 p.212","hash":"c0e3a2199925c1d1","status":"verified","missing":["Alexandria"],"hint":["بالإسكندرية","ثالثة إلى المشرق"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

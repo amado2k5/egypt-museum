@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/duha-islam","loc":"v.2 p.109","hash":"0c68ca52af5b6a09","status":"verified","hint":["خمس","المصريين"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-04657/page/n108"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.17 p.305","hash":"4f49c0c67c6d57b9","status":"verified","missing":["Sunni","Muslims","Shafi","Gaza","150","767","Mecca"],"hint":["سنة خمسين ومائة","مكة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.17 p.307","hash":"296f72acdc3b5cd6","status":"verified","hint":["الديوان","الظهور"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.17 p.307","hash":"3be8729ead547da0","status":"verified","hint":["الرمي","عشرة من عشرة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.17 p.318","hash":"2e61107ad95f286f","status":"verified","missing":["Rabi"],"hint":["تتوق إلى مصر","قبري"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.17 p.332","hash":"2a893d39513fbd4f","status":"verified","missing":["Take","Hanbal"],"hint":["وضعها بمصر","أحمد بن حنبل"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.17 p.336","hash":"05fc81428b8d341a","status":"verified","missing":["Malik"],"hint":["أصحاب مالك","وجفوه"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.17 p.341","hash":"ba981ff18dd396a0","status":"verified","missing":["204","820"],"hint":["سنة أربع ومائتين","شعبان"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.120","hash":"676ab868c6826fab","status":"verified","terms":["Sunni","Muslims","Shafi"],"hint":["Sunni Muslims in Egypt","madhhab"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n119"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.121","hash":"df569da2da11234e","status":"verified","terms":["Cairo","Muslim"],"hint":["largest mausoleums"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n120"}
+]}

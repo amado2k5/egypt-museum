@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Arsinoe II was a queen who became a goddess in every temple of Egypt. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.158 "all the Egyptian temples of the land"} She had been queen in the north of the Greek world before she came home to Alexandria. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.92 "when she was queen of Thrace"} Her brother [Ptolemy II Philadelphus](/person/ptolemy-ii-philadelphus/) sent away his wife, [Arsinoe I](/person/arsinoe-i/), and married her. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.87 "banished to Coptos|took her|brother Ptolemy to husband"} Such a marriage was an old custom in Egypt, but it shocked the Greeks. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.88 "practice of the|scandalized"} The poet Sotades mocked it, and one story says that he was thrown into the sea in a coffin of lead. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.88 "Sotades|leaden coffin"}
+
+After her death a priestess with a basket served her in Alexandria, and documents were dated by the name of this priestess. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.157 "basket|dating of documents"} The province of the [Faiyum](/place/faiyum/) was named after her. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.158 "name of the Arsinoite nome"} In Greece a statue showed her sitting on an ostrich. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.92 "statue of her, seated|upon an ostrich"}

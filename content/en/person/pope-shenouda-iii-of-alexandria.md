@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Shenouda III was pope of the Coptic Orthodox Church for forty years, from 1971 until his death in 2012. {cite:egypt-a-country-study-1991 p.186 "elected in 1971"} {cite:wikidata Q87455} He was born in [Manfalut](/place/manfalut/) in 1923 and was a pupil of [Habib Girgis](/person/habib-girgis/). {cite:wikidata Q87455} In 1977 he called on the Copts to fast for five days, against proposed penalties for Muslims who changed their religion. {cite:egypt-a-country-study-1991 p.186 "fast for five days|sharia"} In 1980 he cancelled the official Easter celebrations as the harassment of Copts increased. {cite:egypt-a-country-study-1991 p.186 "Easter celebrations|harassment of Copts"} President [Sadat](/person/anwar-sadat/) accused him of inciting strife, and in September 1981 banished him to a desert monastery. {cite:egypt-a-country-study-1991 p.186 "inciting|September 1981"} {cite:egypt-a-country-study-1991 p.127 "desert monastery"} The government asked for the election of a new pope, and the clergy refused. {cite:egypt-a-country-study-1991 p.187 "rejected this state intervention"} He returned to his duties in 1985. {cite:egypt-a-country-study-1991 p.187 "In 1985|resume his religious duties"} He is buried in the [Monastery of Saint Pishoy](/monument/monastery-of-saint-pishoy/). {cite:wikidata Q87455}

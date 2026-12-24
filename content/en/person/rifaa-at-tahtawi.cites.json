@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.3 p.326","hash":"8e0cd3f9f9330d74","status":"verified","missing":["Tahta"],"hint":["طهطا","رفاعة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n325"},
+{"s":"source/alam-zirikli","loc":"v.3 p.327","hash":"38b47c07c31b6da3","status":"verified","hint":["البنات","تربية"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n326"},
+{"s":"source/alam-zirikli","loc":"v.3 p.327","hash":"39670e6e1a5e78be","status":"verified","missing":["French"],"hint":["الافرنسية","الجغرافية"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n326"},
+{"s":"source/alam-zirikli","loc":"v.3 p.327","hash":"4e149f7bdf958ae9","status":"verified","missing":["Rifa","Tahtawi","France"],"hint":["إماما","الترجمة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n326"},
+{"s":"source/alam-zirikli","loc":"v.3 p.327","hash":"64f63de74274a676","status":"verified","missing":["French"],"hint":["القانون","المصريين"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n326"},
+{"s":"source/alam-zirikli","loc":"v.3 p.327","hash":"65c4329f47de0c68","status":"verified","missing":["School","Medicine"],"hint":["الطبية","رئاسة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n326"},
+{"s":"source/alam-zirikli","loc":"v.3 p.327","hash":"a4a7a4ec2b14e8f2","status":"verified","missing":["Azhar","Hasan","Attar"],"hint":["الازهر","فتعلم"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n326"},
+{"s":"source/alam-zirikli","loc":"v.3 p.327","hash":"c0ccb088415d8d34","status":"verified","missing":["France"],"hint":["رحلته","فرنسة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n326"},
+{"s":"source/wikidata","loc":"Q981929","hash":"a4a7a4ec2b14e8f2","status":"unverifiable-by-index"}
+]}

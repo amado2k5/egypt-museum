@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+General Mohamed Naguib became the first president of Egypt when the republic was declared on 18 June 1953. {cite:egypt-a-country-study-1991 p.101 "declared a republic|first president"} The Free Officers, who took power in 1952, had put him at their head as a popular hero of the [war of 1948](/event/1948-arab-israeli-war/). {cite:egypt-a-country-study-1991 p.98 "popular hero of the 1948"} In their council he had one vote and had to carry out what it decided. {cite:egypt-a-country-study-1991 p.101 "one vote"} He resigned in February 1954, but the outcry was so great that he was brought back. {cite:egypt-a-country-study-1991 p.101 "popular outcry|reinstated"} Young cavalry officers had gone to [Nasser](/person/gamal-abdel-nasser/) at night to demand it. {cite:frus-1952-54v09p2 p.2223 "young cavalry officers|reinstatement"} In November the council removed him from all his functions, on the charge that he had joined a plan to overthrow it. {cite:frus-1952-54v09p2 p.2316 "all his functions|overthrow regime"} An American handbook doubts that he had any link with the attack on Nasser that autumn. {cite:egypt-a-country-study-1991 p.102 "doubtful that he had any connection"} He died in [Cairo](/place/cairo/) in 1984. {cite:wikidata Q104392}

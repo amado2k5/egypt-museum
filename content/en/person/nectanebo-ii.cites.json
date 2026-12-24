@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.129","hash":"f0c180add5ca4c64","status":"verified","terms":["Persian","Artaxerxes"],"missing":["Diodorus"],"hint":["300,000 infantry"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n128"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.132","hash":"5ba851a20cdef10a","status":"verified","terms":["Greeks"],"missing":["Thousands"],"hint":["20,000 Greeks"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n131"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.133","hash":"1ed255e499ea91a3","status":"verified","terms":["Persians"],"hint":["redeemed at great cost by the priests"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n132"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.133","hash":"502c2ab18ec6a5bf","status":"verified","terms":["Persians"],"missing":["Nectanebo"],"hint":["last native king"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n132"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.133","hash":"696ba53c3f0b7236","status":"verified","missing":["Nubia"],"hint":["fled into Ethiopia"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n132"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.133","hash":"6e2d696a3b23aa28","status":"verified","terms":["Pelusium","Memphis","Delta"],"missing":["Nectanebo"],"hint":["opened their gates"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n132"},
+{"s":"source/met-open-access","loc":"544887","hash":"1ad78d17cfd2726d","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.177","hash":"95ba49b0a0c6fad2","status":"verified","missing":["Painters"],"hint":["protecting wings","cover of the coffin"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n176"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.34","hash":"de54ac1df2de7828","status":"verified","missing":["People"],"hint":["scarcely any veneration"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n33"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.51","hash":"8089d22f2dc01a68","status":"verified","terms":["Shu"],"missing":["Geb"],"hint":["Shu raised up Nut"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n50"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.53","hash":"286f347a71b51cf2","status":"verified","hint":["cow-faced Nut","trembled on account of the height"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n52"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.53","hash":"ed0dfa8c27af4668","status":"verified","terms":["Shu"],"hint":["supported the celestial cow"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n52"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.54","hash":"e93fcd4fd3f327a1","status":"verified","terms":["Osiris","Isis","Nephthys"],"missing":["Seth"],"hint":["four children"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n53"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.257","hash":"91e93d09eb719558","status":"verified","terms":["Nut"],"hint":["arching her body over the earth"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n256"}
+]}

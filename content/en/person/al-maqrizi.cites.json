@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/daw-lami","loc":"v.3 p.21","hash":"63980f23aca8f3fa","status":"verified","missing":["Cairo","760","1360","Baalbek","Lebanon"],"hint":["بحارة المقارزة","بعلبك"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.3 p.22","hash":"45170a26cdb9664a","status":"verified","missing":["Maqrizi","Cairo","Khitat"],"hint":["كالخطط للقاهرة"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.3 p.22","hash":"614fc2f37264609e","status":"verified","missing":["Damascus"],"hint":["دمشق","قضاؤها مرارا"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.3 p.22","hash":"b0031e4db6524028","status":"verified","missing":["Khitat","Awhadi"],"hint":["الأوحدى","فأخذها"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.3 p.23","hash":"2c537dec6a30231d","status":"verified","missing":["200","600"],"hint":["مائتى مجلدة","ستمأمة"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.3 p.24","hash":"d3ecf7713a3eb3df","status":"verified","hint":["من قلمه"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.3 p.24","hash":"e9057c30f85b11d8","status":"verified","missing":["Hajar","Cairo"],"hint":["شيخنا فى معجمه","أحيا معالمها"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.17","hash":"559c09bbd684d824","status":"verified","terms":["Qalqashandi","Sultan"],"missing":["Barquq"],"hint":["al-Qalqashandi","inspector of the Cairo markets"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"}
+]}

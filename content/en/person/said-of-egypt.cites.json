@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.3 p.376","hash":"745ad18f4f60fb53","status":"verified","missing":["Muhammad","Ali","Suez","Canal","Port","Said"],"hint":["بور سعيد","باسمه","السويس"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n375"},
+{"s":"source/alam-zirikli","loc":"v.3 p.376","hash":"7d4b2e4c6e4f75d6","status":"verified","terms":["1273"],"missing":["Syrian","1856","57"],"hint":["الاتجار بالرقيق","وحرر"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n375"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.42","hash":"6a11968efb5d5095","status":"verified","terms":["1863"],"hint":["8,298,000","1863"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n41"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.73","hash":"2e9256cf045801da","status":"verified","hint":["monopolies","crops to cultivate"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.73","hash":"4457caa77a1e4c45","status":"verified","terms":["1854","Ferdinand","Lesseps"],"hint":["friend of the French","concession in 1854"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.74","hash":"2d5c20e15b3824e0","status":"verified","hint":["forced labor","undertook"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/moret-in-the-time-of-the-pharaohs-1911","loc":"p.34","hash":"453b742261cb81dd","status":"verified","terms":["1858","Mariette"],"missing":["Auguste"],"hint":["Mariette","prison","inside a temple"],"offset":0,"leaf":"https://archive.org/details/intimeofpharaohs00more/page/n33"}
+]}
