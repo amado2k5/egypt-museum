@@ -2,17 +2,19 @@
 // sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode.
 //
 //   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /places/from-here/,/people/]
-//                                          [-- --visitors 4]
+//                                          [-- --visitors 4] [-- --engine webkit]
 //
 // --visitors is the number of pages that are open at the same time.
 // --only looks at the named pages alone, after a repair. A merge needs the whole list.
+// --engine is chromium, webkit (the engine of Safari and of every browser on an iPhone) or firefox. CI runs chromium; run
+// the other two before a launch and after a change of the style sheets (`npx playwright install webkit firefox`).
 // It serves dist/ on a free local port, opens one page of each template, and reports each problem with the page,
 // the size and the element. It exits with 1 when it finds a problem.
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
-import { chromium, type Page } from 'playwright';
+import { chromium, firefox, webkit, type Page } from 'playwright';
 import { ROOT } from './lib.ts';
 
 const option = (name: string): string | undefined => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
@@ -139,9 +141,12 @@ async function layoutProblems(page: Page): Promise<string[]> {
   return page.evaluate(IN_PAGE) as Promise<string[]>;
 }
 
-const browser = await chromium.launch();
+const ENGINES = { chromium, firefox, webkit };
+const engine = option('--engine') ?? 'chromium';
+if (!(engine in ENGINES)) { console.error(`--engine is one of ${Object.keys(ENGINES).join(', ')}, not "${engine}".`); process.exit(2); }
+const browser = await ENGINES[engine as keyof typeof ENGINES].launch();
 const pages = only ?? samplePages();
-console.log(`${pages.length} pages × ${SIZES.length} sizes, at ${base}${only ? ' (only the named pages, not the whole check)' : ''}`);
+console.log(`${engine} ${browser.version()}: ${pages.length} pages × ${SIZES.length} sizes, at ${base}${only ? ' (only the named pages, not the whole check)' : ''}`);
 
 /** Looks at one page, at every size, and writes down what is wrong. */
 async function look(page: Page, url: string, js: boolean): Promise<void> {
