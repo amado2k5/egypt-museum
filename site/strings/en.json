@@ -127,7 +127,7 @@
   "mosques.more": "Show {0} more",
   "mosques.note": "Names and points come from Wikidata. A machine put each mosque under the place whose point is nearest, so one of them can belong to the next village. The museum has not checked them one by one.",
   "rec.library": "In the library",
-  "rec.library.note": "Pages of public-domain books that print this name. The list is made by a machine from the scanned text and is not checked by hand.",
+  "rec.library.note": "Pages of public-domain books that print this name. The list is made by a machine from the scanned text and is not checked by hand. The books are out of copyright, so most of them are old: later research may have changed what they say.",
   "rec.library.page": "Page {0} of the scan",
   "rec.library.volPage": "Volume {0}, page {1} of the scan",
   "rec.library.open": "Open the book",

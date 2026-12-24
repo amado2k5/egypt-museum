@@ -1,0 +1,29 @@
+{
+  "about": "What the section In the library must know about a book and cannot read from its record. Read by tools/ingest/library-matches.py. leave_out: books that are not offered as reading on a subject, with the reason; they stay in the library and can still be cited where the text is about them. written: the last year that the text of a book can know of, where the record gives the year of a later print. not_searched: records whose name is a common word, so that a search for it finds other things.",
+  "leave_out": [
+    ["source/laurence-austine-egyptian-civilization-its-sumerian-origin-1930", "It argues that the first kings of Egypt were Sumerians and Aryans, and it reads royal names in a way of its own."],
+    ["source/massey-a-book-of-the-beginnings-1881", "It derives the languages and the peoples of Britain from Egypt by the sound of words."],
+    ["source/skinner-key-to-the-hebrew-egyptian-mystery-in-the-source-of-1875", "It looks for a secret system of numbers in the Hebrew Bible and the Great Pyramid."],
+    ["source/schmidt-a-self-verifying-chronological-history-of-ancient-egypt-1900", "It claims to prove every date by the star Sirius, puts Menes in 4244 BC and rejects the Egyptologists of its time."],
+    ["source/fludd-utriusque-cosmi-maioris-scilicet-et-minoris-metaphysica-physica", "A Latin book of 1617 on the harmony of the world; it is not about Egypt."],
+    ["source/wood-ideal-metrology-in-nature-art-religion-and-history-1908", "It derives units of length and history from the Great Pyramid."],
+    ["source/ballard-the-solution-of-the-pyramid-problem", "It explains the pyramids as instruments of land surveyors."],
+    ["source/gelder-the-storehouses-of-the-king", "It explains the pyramids as the granaries of Joseph."],
+    ["source/ginkel-de-groote-pyramide", "A book of the theosophical movement on the Great Pyramid."],
+    ["source/st-clair-creation-records-discovered-in-egypt-studies-in-the-book-1898", "It explains the gods and myths as records of an old astronomy."],
+    ["source/lamb-hebrew-characters-derived-from-hieroglyphics-the-original-pictures", "It derives the Hebrew letters from hieroglyphs that it reads by their pictures."],
+    ["source/seyffarth-summary-of-recent-discoveries-in-biblical-chronology", "Seyffarth did not accept the way in which Champollion read hieroglyphs, and used another of his own."],
+    ["source/smith-the-ancient-egyptians-and-the-origin-of-civilization-1923", "It builds the history of civilisation on theories of race."],
+    ["source/smith-the-migrations-of-early-culture-a-study-of-the", "It argues from the custom of mummification that peoples carried one early culture over the world."],
+    ["source/smith-the-evolution-of-the-dragon", "It argues that the myths of many lands go back to one story; Egypt is one of its examples."],
+    ["source/brother-elias-ancient-egypt-book-collection-1900", "A bundle of several books in one file: the record cannot say which book a page belongs to."]
+  ],
+  "written": [
+    ["source/ia-aalexandrina-166990", 1470, "Ibn Taghribirdi, who died in 1470; the year of the record is the year of the print."],
+    ["source/ancient-alphabets-and-hieroglyphic-characters-1806", 1806, "A text under the name of Ibn Wahshiyya, printed with a translation in 1806."]
+  ],
+  "not_searched": [
+    ["work/milestones", "The title of a modern book; the pages found speak of milestones of other things."],
+    ["work/the-book-of-the-law", "A book of 1909; the pages found speak of books of law."]
+  ]
+}

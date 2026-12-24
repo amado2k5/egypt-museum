@@ -1164,6 +1164,14 @@ Why: the page of Ramesses II opened with five names in hieroglyphs and their cod
 twenty ancient names and a balloon crash; a visitor asks "who was he?" and "what is here?" first. The height of a
 person who died before 1850 is not shown: the source took it from the mummy and does not say so.
 
+**D245 · "In the library" offers no book that cannot know the subject, and no book of a theory that was given up.** A book
+gets no line on the page of a person or a thing that is younger than its text. Sixteen books are left out by a list with
+reasons (`schema/library-books.json`): the pages of Menes and of the first dynasties opened with a book that makes the kings
+of Egypt Sumerians. They stay in the library, because their reading is part of the history of the subject. The section now
+says that most of its books are old. Films, songs and objects without a name of their own are not searched. Why: the lists
+are made by a machine; a wrong line in them looks like a recommendation of the museum. Set aside: a list of good books,
+which would need a reader for each of them.
+
 ## The maps and the hall of the places (added with Set 18)
 
 These seven were decided on the founder's behalf on 24 December 2026.

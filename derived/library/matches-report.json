@@ -8,86 +8,93 @@
     "licences": [
       "egypt-pd",
       "pd"
-    ]
+    ],
+    "age_named": 15
   },
   "index": {
-    "books": 1096,
-    "volumes": 1989,
-    "pages": 1184330
+    "books": 1280,
+    "volumes": 2173,
+    "pages": 1217494
   },
-  "open_books_in_index": 288,
+  "open_books_in_index": 385,
   "classes": {
     "deity": {
       "records": 85,
-      "with_hits": 48,
-      "hits": 282,
-      "no_usable_name": 17
+      "with_hits": 47,
+      "hits": 281,
+      "no_usable_name": 18
     },
     "event": {
       "records": 534,
-      "with_hits": 34,
-      "hits": 110,
+      "with_hits": 53,
+      "hits": 220,
       "no_usable_name": 0
     },
     "group": {
       "records": 86,
-      "with_hits": 12,
-      "hits": 64,
+      "with_hits": 29,
+      "hits": 136,
       "no_usable_name": 0
     },
     "holder": {
-      "records": 29,
-      "with_hits": 8,
-      "hits": 36,
+      "records": 34,
+      "with_hits": 9,
+      "hits": 45,
       "no_usable_name": 0
     },
     "monument": {
-      "records": 1987,
-      "with_hits": 262,
-      "hits": 1194,
-      "no_usable_name": 258
+      "records": 2238,
+      "with_hits": 365,
+      "hits": 1582,
+      "no_usable_name": 261
     },
     "object": {
-      "records": 33,
-      "with_hits": 19,
-      "hits": 91,
+      "records": 29,
+      "with_hits": 16,
+      "hits": 79,
       "no_usable_name": 0
     },
     "period": {
       "records": 30,
-      "with_hits": 13,
-      "hits": 68,
+      "with_hits": 19,
+      "hits": 98,
       "no_usable_name": 0
     },
     "person": {
       "records": 3272,
-      "with_hits": 539,
-      "hits": 2539,
-      "no_usable_name": 24
+      "with_hits": 680,
+      "hits": 3080,
+      "no_usable_name": 28
+    },
+    "place": {
+      "records": 5546,
+      "with_hits": 1454,
+      "hits": 5789,
+      "no_usable_name": 33
     },
     "reach": {
       "records": 11,
       "with_hits": 2,
-      "hits": 10,
+      "hits": 11,
       "no_usable_name": 1
     },
     "state": {
       "records": 82,
-      "with_hits": 35,
-      "hits": 185,
+      "with_hits": 44,
+      "hits": 243,
       "no_usable_name": 0
     },
     "topic": {
       "records": 130,
-      "with_hits": 51,
-      "hits": 257,
+      "with_hits": 60,
+      "hits": 323,
       "no_usable_name": 0
     },
     "work": {
-      "records": 66,
-      "with_hits": 33,
-      "hits": 178,
-      "no_usable_name": 0
+      "records": 23,
+      "with_hits": 11,
+      "hits": 57,
+      "no_usable_name": 1
     }
   },
   "files": [
@@ -99,6 +106,7 @@
     "object-00.jsonl",
     "period-00.jsonl",
     "person-00.jsonl",
+    "place-00.jsonl",
     "reach-00.jsonl",
     "state-00.jsonl",
     "topic-00.jsonl",
