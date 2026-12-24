@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+An army that crosses Sinai needs water. In 670 BCE King Esarhaddon of Assyria got it from Bedouin, whose camels carried it across the desert. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.735 "native Beduin|furnished him with water"} His first attack, three years before, had failed. Now he defeated [Taharqa](/person/taharqa/), took Memphis and plundered it. Twenty lords of the Delta swore loyalty to him. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.735 "unfavourable|fell a rich prey|twenty lords of the Delta"} On his way home he had his victory cut into the rock at the Dog River in Lebanon, beside the monuments of [Ramesses II](/person/ramesses-ii/). {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.736 "Nahr el-Kelb|Ramses II"}
+
+The lords soon plotted with Taharqa. The next king, Ashurbanipal, had them brought to Nineveh in chains. He pardoned one of them, [Necho](/person/necho-i/) of Sais, and sent him back as king. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.737 "in chains|pardoned him"} In 661 BCE, by Breasted's count, his soldiers sacked [Thebes](/place/thebes/). They took the images and vessels of the temples and two great obelisks. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.739 "661|cultus images|two enormous obelisks"} The prophet Nahum speaks of people led into captivity and of children killed. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.739 "went into captivity|dashed to pieces"} The Assyrians also moved foreigners from other lands into Egypt by force. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.747 "Deportations"}
+
+Necho's son [Psamtik I](/person/psamtik-i/) freed himself from the Assyrian officials. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.747 "shook off"} The [Late Period](/period/late-period/) begins with him. {cite:uee-chronology}

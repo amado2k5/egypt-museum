@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.676","hash":"86501c5882393bc8","status":"verified","terms":["Meroitic"],"missing":["Nubia","Kalabsha","Dakka"],"hint":["Meroitic cursive character"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n675"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.682","hash":"86501c5882393bc8","status":"verified","terms":["Meroitic","Dakka"],"missing":["Nubia","Kalabsha"],"hint":["demotic and Meroitic"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n681"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.204","hash":"1c5bb85ce477c7d2","status":"verified","terms":["Meroe"],"hint":["two great steles"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n203"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.204","hash":"45e2559582b48dc1","status":"verified","terms":["Sayce"],"missing":["Archibald"],"hint":["very little is yet known"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n203"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.204","hash":"73585da2e2f0be1c","status":"verified","hint":["very little is yet known"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n203"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.409","hash":"17be429b8502e456","status":"verified","terms":["Meroe"],"hint":["hieroglyphic writing gave place"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n408"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.409","hash":"5213fd9993e36833","status":"verified","terms":["Griffith"],"hint":["Griffith has interpreted"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n408"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.409","hash":"73585da2e2f0be1c","status":"verified","hint":["Griffith has interpreted"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n408"},
+{"s":"source/petrie-ancient-egypt","loc":"v.5 p.93","hash":"476a8a69e317afe6","status":"verified","hint":["abr"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34010/page/n92"},
+{"s":"source/wikidata","loc":"Q13366","hash":"213ce7f80b954bab","status":"unverifiable-by-index"}
+]}

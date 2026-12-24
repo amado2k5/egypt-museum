@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.133","hash":"b72a04ccb60572c5","status":"verified","terms":["Artaxerxes"],"hint":["vast quantities of gold and silver"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n132"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.142","hash":"424416877654b040","status":"verified","hint":["several revolts"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n141"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.62","hash":"01b36f1b7455e9af","status":"verified","terms":["Cyrus"],"missing":["Achaemenids","Darius","Xerxes"],"hint":["TWENTY-SEVENTH"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n61"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.65","hash":"16d359f2b7319439","status":"verified","terms":["Cambyses"],"missing":["Udjahorresnet"],"hint":["official name"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n64"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.66","hash":"5f96796b2769e8c2","status":"verified","hint":["very heavy misfortune"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n65"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.66","hash":"bdcfd1618cd41220","status":"verified","hint":["made gifts to her temple"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n65"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.67","hash":"a96939579d73acc4","status":"verified","terms":["Darius"],"missing":["Udjahorresnet"],"hint":["Utcha-Her-resenet"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n66"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.85","hash":"008334288048b2bc","status":"verified","terms":["700"],"hint":["700 talents"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n84"},
+{"s":"source/wikidata","loc":"Q389688","hash":"01b36f1b7455e9af","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q926624","hash":"424416877654b040","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q978071","hash":"424416877654b040","status":"unverifiable-by-index"}
+]}

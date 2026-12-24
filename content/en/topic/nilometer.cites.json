@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.601","hash":"86b23b9c82b9624d","status":"verified","missing":["Temples","Edfu"],"hint":["staircase"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n600"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.635","hash":"74672fe27bb5352f","status":"verified","terms":["Elephantine","1870"],"hint":["thousand years of neglect","1870"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n634"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.210","hash":"99ce20a49fd778cf","status":"verified","missing":["Roda","Cairo","861"],"hint":["سبع وأربعين ومائتين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n209"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.210","hash":"c0e1dad93cb964d6","status":"verified","missing":["Arab","Aswan","Dendera","Antinoe","Helwan"],"hint":["مقياساً بأسوان","بأنصنا","بحلوان"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n209"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.212","hash":"5c22cf0e1fa3b827","status":"verified","missing":["Amr"],"hint":["وجدت ما تروى","قوت سنة أخرى"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n211"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.212","hash":"ceaa52f5b6bc1f1f","status":"verified","hint":["الأرجاف","أربع عشرة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n211"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.212","hash":"e680edecb7631942","status":"verified","hint":["الاحتكار","بغير قحط"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n211"}
+]}
