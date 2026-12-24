@@ -7,6 +7,17 @@
     ["Q335114", "Saint Apollos", "P1412", "Q13955", "He lived in the first century (the dates of the same entity), long before Arabic came to Egypt"],
     ["Q335114", "Saint Apollos", "P1412", "Q29919", "He lived in the first century (the dates of the same entity), long before Arabic came to Egypt"],
     ["Q3132953", "Heliopolis Palace", "P88", "Q34105", "The palace was built from 1908 to 1910 (the dates of the same entity); Hosni Mubarak was born in 1928 (his own record)"],
+    ["Q270864", "Sitamun", "P3373", "Q181985", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q270864", "Sitamun", "P3373", "Q157966", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q270864", "Sitamun", "P3373", "Q239287", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q270864", "Sitamun", "P3373", "Q447283", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q157966", "Amenhotep I", "P3373", "Q270864", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q181985", "Mutnofret", "P3373", "Q270864", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q239287", "Ahmose-Meritamun", "P3373", "Q270864", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q447283", "Ahmose-Sitamun", "P3373", "Q270864", "Two princesses of this name are one in this list. Sitamun, daughter of Amenhotep III and Tiye, lived about 150 years after the children of Ahmose I; their sister is Ahmose-Sitamun (Q447283)"],
+    ["Q1052959", "Nefer", "P569", "-2550-00-00", "The same entity makes him a king of the Sixth Dynasty and a brother of Merenre Nemtyemsaf II, who lived two centuries after this date"],
+    ["Q5979565", "I Want a Solution", "P58", "Q2424957", "The Egyptian Gazette (source/egyptian-gazette-divorce-films-2026) names Hosn Shah as the writer of the story; Faten Hamama played the leading part"],
+    ["Q2474644", "shakshuka", "P571", "+1500-00-00", "The same entity describes a dish of eggs with tomato, and the tomato came to Egypt from America; no dish of tomatoes was eaten there about 1500"],
     ["Q1637382", "Hounds and Jackals", "P571", "-4000-00-00", "The same entity gives the Middle Kingdom as the period of the game, and the Middle Kingdom began about 2000 years later"],
     ["Q276172", "Jewish exodus from the Muslim world", "name", "Jewish Nakba", "A name from an argument of our days; the museum uses the plain names of the source"],
     ["Q12022157", "Israeli occupation of the Sinai Peninsula", "P571", "+1446-00-00", "The description of the same entity says 1967 to 1982; 1446 is no year of this event"],
@@ -107,7 +118,8 @@
     ["Q1394174", "Paphnutius of Thebes", "P569", "+0360-01-01", "The same entity says that he took part in the First Council of Nicaea, in 325."],
     ["Q1394174", "Paphnutius of Thebes", "P570", "+0400-00-00", "The same entity says that he took part in the First Council of Nicaea, in 325."],
     ["Q270376", "Tjuyu", "P569", "-1400-00-00", "Her daughter Tiye was born in 1398 BCE after the dates of the same source (Q152230)."],
-    ["Q141572375", "Wakala of Qa’itbay", "P88", "Q34509139", "The source says \"commissioned by: Sultan Qaytbay Roda Mosque\": a building, not a person."]
+    ["Q141572375", "Wakala of Qa’itbay", "P88", "Q34509139", "The source says \"commissioned by: Sultan Qaytbay Roda Mosque\": a building, not a person."],
+    ["Q7172", "Arab League", "P112", "Q1028", "Encyclopaedia of Islam, second edition, v. 12, p. 277 of the scan: the first members were seven states, and Morocco joined later."]
   ],
   "labels": [
     ["Q82245", "Shafi'i", "Shafi'i school", "The title of the English article; the imam al-Shafi'i has a record of this name"],
@@ -154,6 +166,7 @@
     ["Q1364550", "Capital University (Egypt)", "Capital University (Helwan)", "The same university; the source describes it as a \"public university in Helwan\""]
   ],
   "descs": [
+    ["Q496002", "Uronarti", "archaeological site in Northern State, Egypt", "Egyptian fortress of the Middle Kingdom on an island in the Nile, in the Northern State of Sudan", "The Northern State is a state of Sudan, and the Arabic description of the same entity says so; the fortress: Breasted, A History of Egypt (1909), and the Uronarti project (source/jaei-uronarti-2014)"],
     ["Q1312471", "Kefaya", "organization", "Egyptian movement, founded in 2004", "The statements of the same entity: the country Egypt, founded in 2004, and the Arabic name \"the Egyptian movement for change\""],
     ["Q1756125", "SEKEM", "village in Sharqia Governorate, Egypt", "Organisation in Sharqia Governorate, Egypt, founded in 1977", "The statements of the same entity: an organisation, founded in 1977, with a website"],
     ["Q240236", "Our Lady of Zeitoun", "Marian apparition that occurred in Zeitoun, a district of Cairo, Egypt, beginning 1968", "Reported apparition of Mary in Zeitoun, a district of Cairo, from 1968 to 1971", "The Arabic description of the same entity says \"said to have occurred\"; the years are its dates of start and end"],
@@ -319,6 +332,7 @@
     ["person/al-qadi-al-fadil", "(535–596)", "(529–596 AH)", "al-Maqrizi, al-Khitat, vol. 1, p. 2236 of the scan: born at Ascalon on 15 Jumada II AH 529. The Encyclopaedia of Islam of the Diyanet, which the source record quotes in its own note, gives the same day. The same note names AH 533 for the birth, and no source there gives AH 535."],
     ["person/al-musabbihi", "(306–420)", "(366–420 AH)", "He was born on Sunday 10 Rajab 366 (4 March 977) after the Encyclopaedia of Islam, vol. VII, p. 650. 10 Rajab 306 was a Thursday, and it would make a life of 114 years"],
     ["*", "Ubaydid", "Fatimid", "\"Ubaydid\" denies the descent that the family claimed. It is the word of their opponents: al-Suyuti, whom these records follow, leaves these caliphs out of his line because he holds their imamate void. \"Fatimid\" is the name that both sides understand; the chapter on the Fatimids says that the descent was disputed."],
+    ["building/mosque-of-al-zahir-baybars", "ruined", "restored", "The Ministry of Tourism and Antiquities (egymonuments.gov.eg) says that the repair with Kazakhstan ended in 2022; Yeomans saw the ruin in 2006"],
     ["person/al-muayyad-shaykh", "routed and killed Faraj", "defeated and killed Faraj", "A plain word for a battle lost: the museum does not cheer."],
     ["building/mosque-of-muhammad-ali-cairo", ", on which Yeomans passes a harsh judgement", "", "A judgement that the text names and does not tell says nothing to a reader."],
     ["person/firawn", "Pharaoh as Sheikh Omar Abdelkafy mentions him in the series 'Al Fawzu Al Moubeen': his dream, which his counsellors read as the loss of his kingdom to a boy from the Children of Israel; his arrogance in what he said; a comparison between the sending of Musa to him and the sending of the prophets to their peoples; and what the Sheikh says of his words to Musa about his upbringing.", "The king of Egypt in the story of Musa (Moses) that the Qur'an tells.", "The text retold what one preacher of today says in a television series, with his judgement. The exhibit \"Joseph, Moses and Pharaoh\" gives the words of the Qur'an with the verses, beside the Egyptian evidence.", "source/assabile-omar-abdelkafy"]
@@ -477,7 +491,8 @@
     ["person/dioscorus", "person/antipope-dioscorus"],
     ["person/joseph-in-islam", "person/yusuf"],
     ["person/jacob-in-islam", "person/yaqub"],
-    ["monument/new-amada", "monument/amada"],
+    ["monument/new-amada", "monument/temple-of-amada"],
+    ["monument/amada", "monument/temple-of-amada"],
     ["place/birkat-al-hajj", "place/birket-el-haj"],
     ["event/1945-cairo-alexandria-pogrom", "event/attacks-of-november-1945-in-cairo-and-alexandria"],
     ["monument/necropolis-deir-el-medina", "place/deir-el-medina"],

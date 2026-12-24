@@ -18,7 +18,7 @@
 {"id":"place/al-muski","img":["media/commons-11512350","media/commons-11511581","media/commons-18803181"],"by":["category","category","category"]}
 {"id":"place/alexandria","img":["media/commons-63990738"],"by":["p18"]}
 {"id":"place/alexandria-governorate","img":["media/commons-50571133"],"by":["hand"]}
-{"id":"place/amarna","img":["media/wellcome-u63nhhj8"],"by":["hand"]}
+{"id":"place/amarna","img":["media/wellcome-u63nhhj8","media/commons-1846223"],"by":["hand","p18"]}
 {"id":"place/apollinopolis-magna","img":["media/description-1267894"],"by":["plate"]}
 {"id":"place/arish","img":["media/commons-8647695"],"by":["p18"]}
 {"id":"place/armant","img":["media/commons-10098473"],"by":["p18"]}
@@ -60,7 +60,7 @@
 {"id":"place/deir-el-bersha","img":["media/commons-22678195"],"by":["p18"]}
 {"id":"place/deir-el-medina","img":["media/commons-122615283"],"by":["p18"]}
 {"id":"place/dendera","img":["media/commons-85528168","media/commons-5684677"],"by":["hand","p18"]}
-{"id":"place/downtown-cairo","img":["media/commons-11482156","media/commons-8672064","media/commons-8674673","media/commons-11482158","media/commons-11481882","media/commons-8734007"],"by":["category","category","category","category","category","category"]}
+{"id":"place/downtown-cairo","img":["media/commons-11482156","media/commons-4492606","media/commons-8672064","media/commons-8674673","media/commons-11482158","media/commons-11481882","media/commons-8734007"],"by":["category","category","category","category","category","category","category"]}
 {"id":"place/dra-abu-el-naga","img":["media/commons-22682887"],"by":["p18"]}
 {"id":"place/edfu","img":["media/description-1267890"],"by":["plate"]}
 {"id":"place/edku","img":["media/commons-69074146"],"by":["p18"]}
@@ -194,7 +194,7 @@
 {"id":"place/port-said-governorate","img":["media/commons-12137555"],"by":["p18"]}
 {"id":"place/qalyubia-governorate","img":["media/commons-67470527"],"by":["hand"]}
 {"id":"place/qara-oasis","img":["media/commons-22697678"],"by":["p18"]}
-{"id":"place/qasr-el-nil-street","img":["media/commons-8734007"],"by":["category"]}
+{"id":"place/qasr-el-nil-street","img":["media/commons-8734007","media/commons-4492606"],"by":["category","category"]}
 {"id":"place/qasr-qarun","img":["media/commons-22694058"],"by":["p18"]}
 {"id":"place/qattara-depression","img":["media/commons-7447731"],"by":["p18"]}
 {"id":"place/qaw-el-kebir","img":["media/description-1268134"],"by":["plate"]}
@@ -239,7 +239,7 @@
 {"id":"place/sohag","img":["media/commons-12802968"],"by":["p18"]}
 {"id":"place/sohag-governorate","img":["media/wellcome-gbe76bfx"],"by":["hand"]}
 {"id":"place/south-sinai-governorate","img":["media/commons-17513834","media/commons-57065812"],"by":["p18","category"]}
-{"id":"place/suez","img":["media/wellcome-q46dbffb","media/commons-3832302"],"by":["hand","category"]}
+{"id":"place/suez","img":["media/wellcome-q46dbffb","media/commons-3832302","media/commons-3292490"],"by":["hand","category","category"]}
 {"id":"place/suez-canal","img":["media/wellcome-uescdbb5","media/commons-54160512"],"by":["hand","category"]}
 {"id":"place/suez-governorate","img":["media/commons-3832302"],"by":["p18"]}
 {"id":"place/taba","img":["media/commons-1894055"],"by":["p18"]}

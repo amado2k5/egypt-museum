@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"62767","hash":"7b2cc1fe304794e1","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.649","hash":"7f4e95ede3e5ad41","status":"verified","terms":["Isis","Osiris"],"missing":["Philae"],"hint":["builder of this room"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n648"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.663","hash":"c98bc2bfdf112270","status":"verified","missing":["Kharga"],"hint":["Antoninus Pius"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n662"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.77","hash":"3d215850b507fc4f","status":"verified","missing":["Alexandria"],"hint":["Phœnix"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n76"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.77","hash":"7bacccddca4ee58a","status":"verified","terms":["Sothic"],"hint":["Sothic period"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n76"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.77","hash":"f1b22f57674b500b","status":"verified","terms":["1,460"],"hint":["1460 years"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n76"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.78","hash":"54757542f0b57804","status":"verified","terms":["Alexandria"],"hint":["outbreak of rioting"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n77"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.78","hash":"8c0cf3c219268f13","status":"verified","terms":["Sun","Moon"],"hint":["hippodrome"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n77"}
+]}

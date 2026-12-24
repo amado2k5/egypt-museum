@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.315","hash":"3fc9b9da190d5320","status":"verified","missing":["1914","Arab"],"hint":["crypt only"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n314"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.315","hash":"809ef41ec934467d","status":"verified","terms":["Hanging","Church"],"hint":["El-Mo'allaka"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n314"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.315","hash":"bbfc1542f4a1ef9e","status":"verified","terms":["Serga","Roman","Babylon"],"hint":["St. Sergius","citadel of Babylon"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n314"},
+{"s":"source/egymonuments-saint-sergius-and-bacchus","loc":"","hash":"23f311e6cb621f60","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-saint-sergius-and-bacchus","loc":"","hash":"73fc52345acfd9be","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-saint-sergius-and-bacchus","loc":"","hash":"cb4c64641cc6177a","status":"unverifiable-by-index"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.80","hash":"a8eacba776a51570","status":"verified","terms":["Cairo","Holy","Family"],"missing":["Copts"],"hint":["Abu-Sarga","Holy Family"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n79"}
+]}

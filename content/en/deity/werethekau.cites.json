@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.302","hash":"13441e7e7d4610b2","status":"verified","terms":["Magic"],"hint":["the crown called"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n301"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.158","hash":"95ffe44e2bc70fc5","status":"verified","missing":["Horakhty"],"hint":["a lion-headed goddess, wife of"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n157"},
+{"s":"source/birch-records-of-the-past-1873","loc":"v.10 p.147","hash":"388cd1786982b907","status":"verified","missing":["Werethekau"],"hint":["was impersonated as a goddess"],"offset":0,"leaf":"https://archive.org/details/recordsofthepast10unknuoft/page/n146"},
+{"s":"source/boylan-thoth-the-hermes-of-egypt-1922","loc":"p.141","hash":"378fbc4465b26c70","status":"verified","terms":["Magic"],"hint":["the deities who guard the king"],"offset":0,"leaf":"https://archive.org/details/thoththehermes00boyluoft/page/n140"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.214","hash":"b56cf560b581e2ed","status":"verified","terms":["Ramesses","Valley"],"hint":["On the walls of the hall are figures"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n213"},
+{"s":"source/weigall-travels-in-the-upper-egyptian-deserts","loc":"","hash":"89cfccf030acd38d","status":"verified","hint":["before the goddess great in magic"],"leaf":"https://www.gutenberg.org/ebooks/70394"}
+]}

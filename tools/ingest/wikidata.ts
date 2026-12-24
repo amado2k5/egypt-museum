@@ -595,7 +595,8 @@ function build(k: Kept, id: string): Rec {
       if (typeof q !== 'string' || !/^Q\d+$/.test(q) || q === e.q) continue;
       // "Egypt" says nothing on the page of a temple. On the page of a person it is the reason why the person is in this museum.
       // An animal of the time before people that was found in Libya, Kenya and Egypt: without "Egypt" the page would say that it was not found here.
-      if (q === EGYPT && !(k.cls === 'person' && TIES.has(p)) && !(p === 'P189' && k.cls === 'topic' && ids(e, p).length > 1)) continue;
+      // The Arab League was founded by Egypt and six others: a list of founders without Egypt would say that Egypt was not one of them.
+      if (q === EGYPT && !(k.cls === 'person' && TIES.has(p)) && !(p === 'P189' && k.cls === 'topic' && ids(e, p).length > 1) && !(p === 'P112' && ids(e, p).length > 1)) continue;
       // "Residence: Hanging Church" on a pope names the seat of his office, and nobody lives in a church: he worked there.
       // A monastery or a church keeps icons and books. "Collection: TT69" on a picture says where it is, and a tomb keeps nothing.
       const pred = p === 'P551' && kindOfQ.get(q) === 'church' ? 'worked_in' : p === 'P195' && TOMB_KINDS.has(kindOfQ.get(q) ?? '') ? 'located_in' : EDGE[p];

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"133512","hash":"fcb995e360b01599","status":"unverifiable-by-index"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.100","hash":"cd5c4e9e813e71b8","status":"verified","terms":["Persians"],"hint":["taken prisoner by the Persians"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n99"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.100","hash":"ece6debd6d625ef8","status":"verified","hint":["Egypt also fell away"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n99"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.101","hash":"5200d891f3110274","status":"verified","terms":["261","Thebes","Valerian"],"hint":["ostrakon was dated at Thebes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n100"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.101","hash":"975131324cf3f369","status":"verified","hint":["nine days later an ostrakon"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n100"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.101","hash":"a40762569a501b74","status":"verified","terms":["Hermopolis"],"hint":["distribution of corn"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n100"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.251","hash":"89c7e48edf8d2b1f","status":"verified","terms":["Alexandrians"],"hint":["mild treatment of the Christians"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n250"}
+]}

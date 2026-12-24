@@ -14,13 +14,18 @@ import { prophetWords } from './flags.ts';
 import { ROOT } from './paths.ts';
 
 /** The classes whose records get pictures from the linker. */
-export const LINK_CLASSES = ['deity', 'event', 'group', 'monument', 'object', 'person', 'place', 'state', 'topic', 'work'];
+export const LINK_CLASSES = ['deity', 'event', 'group', 'holder', 'monument', 'object', 'person', 'place', 'state', 'topic', 'work'];
 /**
  * The classes that get a picture only by hand (`add`): an object, when its museum gave none (the Narmer Palette, the bust of
  * Nefertiti); and a god, a subject and a group, for which a category of Commons holds anything at all. They show a thing of the museum
  * that a person chose: Osiris a statue of the god, the page on faience the blue hippopotamus.
  */
 export const HAND_ONLY: readonly string[] = ['deity', 'group', 'object', 'topic'];
+/**
+ * The classes that get no picture from a category and no plate: the category of a person holds everything about the person, and
+ * the category of a museum holds everything that stands in it. A picture "of" them is the one that Wikidata names, or one given by hand.
+ */
+export const BY_NAME_ONLY: readonly string[] = ['person', 'holder'];
 /** The picture of a thing may lead the page of the thing and one other page, for example the page of the king that it shows. */
 export const THING = 'object';
 /** At most this many pictures for one record: the lead picture and eleven more. */
@@ -508,14 +513,14 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
       const p = byTitle.get(commonsName(f));
       if (p && !first.includes(p) && !hand.includes(p) && allowed(p)) first.push(p);
     }
-    const wide = t.cls !== 'person' && t.commonscat !== undefined && WIDE.test(commonsName(t.commonscat));
+    const wide = !BY_NAME_ONLY.includes(t.cls) && t.commonscat !== undefined && WIDE.test(commonsName(t.commonscat));
     if (wide && byCat.has(commonsName(t.commonscat!))) bump('record whose Commons category names a class of things: no link by category');
     const but = t.commonscat === undefined ? undefined : notCat.get(`${t.id} ${commonsName(t.commonscat)}`);
     if (but) bump('record whose Commons category was refused after a look: at most the pictures named there');
-    const others = t.cls !== 'person' && t.commonscat && !wide
+    const others = !BY_NAME_ONLY.includes(t.cls) && t.commonscat && !wide
       ? inOrder((byCat.get(commonsName(t.commonscat)) ?? []).filter((p) => !first.includes(p) && !hand.includes(p) && (!but || but.has(p.id)) && allowed(p))) : [];
     if (!hand.length && !first.length && !others.length) {
-      if (t.cls === 'person' || t.own || neverShown(t) || ((t.cls === 'event' || t.cls === 'work') && prophetWords({ title: t.label }))) continue;
+      if (BY_NAME_ONLY.includes(t.cls) || t.own || neverShown(t) || ((t.cls === 'event' || t.cls === 'work') && prophetWords({ title: t.label }))) continue;
       const cat = t.commonscat && !wide && !but ? commonsName(t.commonscat) : undefined;
       const fit = plates.filter((p) => !p.flags.length && !not.has(`${t.id} ${p.id}`));
       const shown = fit.filter((p) => p.shows.includes(t.id));

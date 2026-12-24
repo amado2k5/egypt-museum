@@ -42,6 +42,11 @@ A point that is settled is deleted here, with the commit that settled it.
   football association 1907.
 - **Web sources were first read by an agent that answers questions about a page**, not as a whole text. On 24 December 2026 every
   sentence on a web source was put against its page a second time; the sentences that said more than the page were corrected.
+- **Web pages alone**: 17 accounts of monuments of Set 36, because the library is older than the finds: the Buried and the Headless Pyramid,
+  KV54, KV60, the Maimonides and the Shaar Hashamayim Synagogue, Medinet Madi, the mosque of Baybars, the pyramid of Ahmose, Qustul, the Small Aten Temple, the
+  temple of Amenhotep IV, the Mogamma, TT8, the Valley of the Golden Mummies, Wadi al-Jarf and the White Chapel. The weakest sources of the set
+  are the pages of travel guides (the tomb of Pashedu, the Layer Pyramid, Gerf Hussein), and one scholar's own site is the only source for the servants and wives
+  killed at the burials of Ballana and Qustul.
 - **The news in "What nobody knows yet"** (2014 to 2026) was read by an agent on news pages. The grave of Alexander may
   change first.
 
@@ -67,6 +72,12 @@ The page gives one, or both, as the text says. Nothing here is an error that we 
 | Nubians who lost their homes to the High Dam | about 50,000 moved to Kom Ombo; 70,000 to 120,000 in the Encyclopaedia of Islam |
 | Greeks in Egypt in 1907 | 62,978 by the census (Baedeker); a web page of a church aid agency has 192,000, more than all Europeans of that census, and is not followed |
 | Members of the Greek Orthodox church of Alexandria | 500,000 or 1.3 million |
+| Dead of the bombing in Alexandria in 2017 and in the cathedral of Cairo in 2016 | first count at least 11, later 17; at least 25, later 28. The text gives the first |
+| Church of Saint Mark in Alexandria in the Arab conquest | Butler says that it burned (p. 519) and that it survived (p. 155) |
+| Mosque of Qijmas al-Ishaqi | 1478–79 or 1481 |
+| Church of Abu Serga | 4th or 5th century, or 17th |
+| The Mogamma | finished before the revolution of 1952, or opened after it |
+| Juyushi Mosque | built by Badr al-Jamali in 1085 (the state's page); al-Maqrizi tells of a Juyushi mosque built by al-Afdal. The line of the record comes from islam.museum and has the second |
 | End dates of several dynasties, Yarmouk, Kadesh, Megiddo, the Battle of the Masts | our books differ |
 
 ## 4. What the writers inferred
@@ -127,6 +138,8 @@ the audio descriptions and captions of the films. The method page says so.
 - `schema/commons-us-grounds.json`: Egyptian photographs that Commons holds by the law of Egypt alone. The word on the United States is our
   reading of that law (D306). A person who knows the law should read the list once.
 - Pictures of new buildings that came with the image statements of Wikidata (D309).
+- Set 36 (D339): the staircase of the Grand Egyptian Museum with the statues of kings, the Suez Canal Bridge and the railway bridge of
+  El Ferdan are works of our time in part or whole. The museum shows them as things in use. A person who knows the law should look.
 - The picture of Philo of Alexandria is an engraving of 1584, taken from a book of 1952. Commons says public domain; the retouching of 1952 is the doubt.
 - al-Mansur, al-Muqtadir, al-Musta'sim, Harun al-Rashid and Hasan-i Sabbah still show a picture that a painter made up centuries later. The
   page of al-Shafi'i lost its own for that reason (D301) and shows the cemetery that bears his name.

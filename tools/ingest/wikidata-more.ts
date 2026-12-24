@@ -5,8 +5,9 @@
 //
 //   node tools/ingest/wikidata-more.ts [--dry]
 //
-// Reads the Wikidata API (wbgetentities, 50 entities for one request) and writes the entities as the harvest has
-// them, one JSON object on a line, to $EGYPT_WORK/wd/more.jsonl.gz. An entity that the file holds already is not
+// Reads each entity from wikidata.org/wiki/Special:EntityData, the address that the robots.txt of Wikidata allows by
+// name (it closes /w/, where the API is), with a pause between two requests, and writes the entities as the harvest
+// has them, one JSON object on a line, to $EGYPT_WORK/wd/more.jsonl.gz. An entity that the file holds already is not
 // asked for again. `wikidata-compact.ts` reads the file after the parts of the harvest. The label of each entity
 // must be the label of the list (lesson `identifiers-from-tools`).
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -26,18 +27,25 @@ console.log(`${rows.length} entities on the list; ${ask.length} to ask for`);
 if (process.argv.includes('--dry')) process.exit(0);
 
 const wait = (s: number) => new Promise((ok) => setTimeout(ok, s * 1000));
-for (let i = 0; i < ask.length; i += 50) {
-  const url = `https://www.wikidata.org/w/api.php?${new URLSearchParams({ action: 'wbgetentities', format: 'json', maxlag: '5',
-    ids: ask.slice(i, i + 50).join('|'), props: 'labels|descriptions|aliases|claims|sitelinks', languages: 'en|ar|mul' })}`;
+const LANGUAGES = ['en', 'ar', 'mul'];
+const PARTS = ['labels', 'descriptions', 'aliases'] as const;
+for (const q of ask) {
   for (let n = 1; ; n++) {
-    const res = await fetch(url, { headers: { 'User-Agent': 'museum-data-ingest/1.0 (read only, low rate)' } });
-    const body = res.ok ? await res.json() as { entities?: Record<string, Entity>; error?: { code: string } } : undefined;
-    if (body?.entities) { for (const e of Object.values(body.entities)) if (e.missing === undefined) have.set(e.id, e); break; }
-    // The server asks a client to slow down with the status 429, or with the error "maxlag".
-    if (n === 6) throw new Error(`The Wikidata API gave no answer after ${n} requests (status ${res.status} ${body?.error?.code ?? ''})`);
+    const res = await fetch(`https://www.wikidata.org/wiki/Special:EntityData/${q}.json`, { headers: { 'User-Agent': 'islam.museum research (https://islam.museum)' } });
+    const body = res.ok ? await res.json() as { entities?: Record<string, Entity & Record<string, unknown>> } : undefined;
+    const e = body?.entities?.[q];
+    if (e) {
+      // The file of an entity has every language; the harvest keeps three.
+      for (const part of PARTS) (e as Record<string, unknown>)[part] = Object.fromEntries(Object.entries((e[part] ?? {}) as Record<string, unknown>).filter(([l]) => LANGUAGES.includes(l)));
+      have.set(q, e);
+      break;
+    }
+    if (body) throw new Error(`Wikidata has no entity ${q}: it may be joined with ${Object.keys(body.entities ?? {}).join(', ') || 'another one'}`);
+    // The server asks a client to slow down with the status 429.
+    if ((res.status !== 429 && res.status < 500) || n === 6) throw new Error(`Wikidata gave no answer for ${q} (status ${res.status}, request ${n})`);
     await wait(Number(res.headers.get('retry-after')) || 20 * n);
   }
-  await wait(3);
+  await wait(2);
 }
 // The answers are kept before the labels are tested, so that a wrong label does not make the tool ask for all of them again.
 mkdirSync(join(WORK, 'wd'), { recursive: true });

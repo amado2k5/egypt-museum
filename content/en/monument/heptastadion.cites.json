@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.213","hash":"20e15bddc012441e","status":"verified","terms":["1,600"],"missing":["1914"],"hint":["1600 yds","modern city"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n212"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.213","hash":"43a19f727b76a087","status":"verified","terms":["Caesar"],"hint":["two passages","aqueduct"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n212"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.213","hash":"f0e079e12af3a199","status":"verified","missing":["1,100"],"hint":["seven stadia"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n212"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.122","hash":"37e5f5b1e875ff53","status":"verified","terms":["Harbour","Eunostos"],"hint":["Great Harbour","Eunostos"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n121"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.122","hash":"90c6f9f333460ca4","status":"verified","hint":["Heptastadion","populous quarters"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n121"}
+]}

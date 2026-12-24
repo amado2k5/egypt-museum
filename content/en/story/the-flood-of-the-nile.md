@@ -7,7 +7,7 @@ written: 2026-12-24
 revised: Claude Opus 5.6, 2026-12-24
 ---
 
-Egypt has almost no rain, and its water comes from the Nile alone {cite:erman-life-in-ancient-egypt-1894 p.31}. Once a year, from June to September, the Nile rose and covered the land {cite:moret-the-nile-and-egyptian-civilization-1927 p.66}. This exhibit asks nine questions about that flood: where it came from, how people measured it, and what a good or a bad year meant. It ends with the barrages and the two dams at Aswan that stopped it.
+Egypt has almost no rain, and its water comes from the Nile alone {cite:erman-life-in-ancient-egypt-1894 p.31}. Once a year, from June to September, the Nile rose and covered the land {cite:moret-the-nile-and-egyptian-civilization-1927 p.66}. This exhibit asks ten questions about that flood: where it came from, how people measured it, and what a good or a bad year meant. It ends with the barrages and the two dams at Aswan that stopped it.
 
 ## When did the flood come?
 :: picture media/commons-20098856
@@ -62,6 +62,21 @@ Dikes ran from the river to the desert cliffs and cut the valley into basins lik
 :: see monument/nilometer-of-rawda
 
 Al-Maqrizi wrote that criers called out the rise of the river, by custom from the twenty-seventh day of the month Ba'una {cite:khitat-maqrizi v.4 p.289 "criers|proclaimed"}. When the water reached a full sixteen cubits, the main canal of Cairo was opened {cite:khitat-maqrizi v.4 p.289 "canal|sixteen|opened"}. That day was a feast: the sultan rode out with his soldiers and went by boat to anoint the Nilometer {cite:khitat-maqrizi v.4 p.291}. In 973 the Fatimid caliph [al-Mu'izz](/person/al-muizz-li-din-allah/) forbade any calling of the height before it reached sixteen cubits {cite:khitat-maqrizi v.4 p.292}. The guide of the British Museum tells how workmen thinned an earth dam in the canal, and a boat was rowed against it {cite:british-museum-a-guide-to-the-egyptian-collections-in-the-british "dam|boat|rowed"}. Petrie called the cutting of this dam the greatest festival of the year {cite:petrie-social-life-in-ancient-egypt-1923 p.206 "dam|canal|Cairo|festival"}.
+
+## Did Egypt once give the Nile a bride?
+:: see person/amr-ibn-al-as, work/bride-of-the-nile
+
+A film of 1963 is called "Bride of the Nile", after an old tale {cite:wikidata Q12224763}. Here are the tale and two doubts.
+
+:: view The account of Ibn Abd al-Hakam, as al-Maqrizi copied it
+
+After the conquest, people told [Amr ibn al-As](/person/amr-ibn-al-as/) that each year they took a young woman, dressed her in jewels and threw her into the river. He forbade it, and for three months the water did not come. The caliph Umar then sent a note for the Nile. If it flowed by its own will, it need not flow, and if God made it flow, he asked God for the water. Amr threw the note in. In one night the river rose sixteen cubits {cite:khitat-maqrizi v.4 p.280 "Hakam relates"} {cite:khitat-maqrizi v.4 p.281 "young virgin|If you only flow|sixteen cubits in one night"}.
+
+:: view What Alfred Butler and Edward Lane say
+
+Butler called the story a legend. Christian Egypt, he wrote, would not have allowed human sacrifice. But he thought that such a custom existed far to the south {cite:butler-the-arab-conquest-of-egypt-1902 p.481 "mere, legend|human sacrifice in Christian Egypt"}. Lane too found the tale hard to believe {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.287 "hard to be believed"}. In his day the "bride" was a cone of earth in front of the canal dam, with a little grain on top. The flood washed her away {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.286 "truncated cone|or bride|washed down"}.
+
+:: end
 
 ## What did the barrages and the first dam at Aswan change?
 :: place monument/delta-barrage

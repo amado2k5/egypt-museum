@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.210","hash":"35a47ade9ae8605a","status":"verified","hint":["Son of Re","huge altar","obelisk"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n209"},
+{"s":"source/griffith-abusir","loc":"","hash":"14ede01dd1e021be","status":"unverifiable-by-index"},
+{"s":"source/griffith-abusir","loc":"","hash":"6a7e4b41808b1035","status":"unverifiable-by-index"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.203","hash":"55e502d89d3cc027","status":"verified","hint":["petrified ray"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n202"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.203","hash":"70c3bc3ad3634898","status":"verified","missing":["Priests"],"hint":["maintained clergy","high priest every day"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n202"}
+]}

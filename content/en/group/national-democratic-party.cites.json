@@ -1,11 +1,11 @@
 {"v":1,"cites":[
 {"s":"source/crs-rl33003-egypt-2006-02-08","loc":"p.10","hash":"710f654f80be53cb","status":"verified","terms":["Mubarak"],"missing":["Sadat"],"hint":["ruling National Democratic Party"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20060208_RL33003_33c1b242001438c69634c17c886ce7c82885c45c.pdf"},
-{"s":"source/crs-rl33003-egypt-2011-01-28","loc":"p.8","hash":"5eb137009f5fdda8","status":"verified","terms":["2010","96"],"hint":["96%"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20110128_RL33003_b7aeb1745fb2b7a93b37773bed2eff3cd4bfb143.pdf"},
+{"s":"source/crs-rl33003-egypt-2011-01-28","loc":"p.8","hash":"acafcbb2dd16ac07","status":"verified","hint":["96%"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20110128_RL33003_b7aeb1745fb2b7a93b37773bed2eff3cd4bfb143.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.123","hash":"d5f90bf11803a02f","status":"verified","terms":["Sadat","1977"],"missing":["Anwar","Nasser"],"hint":["National Democratic Party","Arab Socialist Union"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.129","hash":"b3355a775e91d606","status":"verified","terms":["1984"],"hint":["election was rigged"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.313","hash":"308575b6c7a6f745","status":"verified","missing":["High"],"hint":["senior bureaucrats"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
-{"s":"source/egypt-a-country-study-1991","loc":"p.314","hash":"c52a4be65351960f","status":"verified","hint":["weak party","police officials played"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.314","hash":"76ba8e7a6ad57da5","status":"verified","hint":["weak party","police officials played"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.46","hash":"0976241d6352a676","status":"verified","terms":["2011","Cairo"],"hint":["National Democratic Party (NDP) headquarters"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
-{"s":"source/wikidata","loc":"Q841133","hash":"6d8751392cd2d8ce","status":"unverifiable-by-index"},
-{"s":"source/wikidata","loc":"Q841133","hash":"710f654f80be53cb","status":"unverifiable-by-index"}
+{"s":"source/wikidata","loc":"Q841133","hash":"710f654f80be53cb","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q841133","hash":"78c38a05bafd1e04","status":"unverifiable-by-index"}
 ]}

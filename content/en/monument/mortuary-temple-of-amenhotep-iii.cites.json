@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.604","hash":"c563ee7cf653765d","status":"verified","missing":["1914"],"hint":["colossi","only relic"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n603"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.643","hash":"219c2082a10e9c32","status":"verified","terms":["Israel"],"hint":["black granite stela","earliest known reference to Israel"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n642"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.643","hash":"2b18b42832362a1e","status":"verified","terms":["Merneptah"],"hint":["tore down its walls","statues"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n642"},
+{"s":"source/egymonuments-amenhotep-iii-sphinxes","loc":"","hash":"759f45bfde38cd50","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-amenhotep-iii-sphinxes","loc":"","hash":"89c711c9a7a6fa0a","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-amenhotep-iii-sphinxes","loc":"","hash":"c108c4625736295e","status":"unverifiable-by-index"}
+]}

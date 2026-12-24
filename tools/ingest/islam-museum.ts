@@ -127,6 +127,7 @@ const labelThere = new Map<string, string>();
 for (const r of chosen) {
   labelThere.set(r.id, r.label.en);
   r.label.en = TEXTS.apply(r.id, r.label.en);
+  if (typeof r.status_now === 'string') r.status_now = TEXTS.apply(r.id, r.status_now);
   if (typeof r.summary?.en !== 'string') continue;
   r.summary.en = TEXTS.apply(r.id, r.summary.en);
   const card = DRAFT_CARD.exec(r.summary.en.trim());

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"552241","hash":"d7a5a8236b2b028f","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"552242","hash":"d7a5a8236b2b028f","status":"unverifiable-by-index"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.253","hash":"42d7feade351136b","status":"verified","terms":["Min","Coptos"],"hint":["Pepi I, renewed","labour, and services"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n252"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.253","hash":"ce03620c317b9f31","status":"verified","terms":["Min","Coptos"],"missing":["Qift"],"hint":["Weill dug up","Min at Coptos"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n252"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.253","hash":"d217a792f5ad01d0","status":"verified","terms":["Raymond","Weill","1912"],"hint":["Raymond Weill","1912"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n252"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.254","hash":"5618a49f9fdbe38c","status":"verified","hint":["No royal messenger","Royal Pyramids"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n253"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.254","hash":"c0192682bc46ae75","status":"verified","missing":["Egyptologist","1927"],"hint":["draining of the Treasury","bit by bit"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n253"}
+]}

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.158","hash":"2492166c0854bac5","status":"verified","missing":["Sokar"],"hint":["falcon-headed god of the dead"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n157"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.37","hash":"2492166c0854bac5","status":"verified","missing":["Sokar"],"hint":["another god of the dead, whose","the gates of the ways"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n36"},
+{"s":"source/met-open-access","loc":"550795","hash":"556336346aeddf55","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"558514","hash":"e717d6689ebc3edf","status":"unverifiable-by-index"},
+{"s":"source/petrie-the-religion-of-ancient-egypt-1906","loc":"p.73","hash":"2e98d8bd849c9592","status":"verified","terms":["Ptah","Osiris"],"missing":["Sokar"],"hint":["the old Memphite god of the","as Ptah-Seker-Osiris"],"offset":0,"leaf":"https://archive.org/details/religionancient00petr/page/n72"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.159","hash":"6e3a047810da3fd1","status":"verified","hint":["adorned with the head of a gazelle","borne in solemn procession round the walls"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n158"}
+]}

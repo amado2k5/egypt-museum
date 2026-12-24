@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/fitzwilliam-museum","loc":"62134","hash":"8605ca78671518f7","status":"unverifiable-by-index"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.56","hash":"251bd1c25f5a4264","status":"verified","terms":["69","Alexandria"],"hint":["beginning of his principate"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n55"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.57","hash":"5edf3ac3d6292c57","status":"verified","terms":["Rome"],"hint":["starvation on Rome"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n56"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.57","hash":"f7aaeb0fa3ca372e","status":"verified","terms":["Sarapis"],"hint":["withered hand"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n56"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.58","hash":"bff4cae2a4f97ccf","status":"verified","terms":["Alexandrians"],"hint":["salt fish"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n57"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.58","hash":"e6bce020e4e6de5a","status":"verified","terms":["Karanis"],"missing":["Fayum"],"hint":["Gateway of Vespasian"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n57"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.59","hash":"3c7176f215d93c98","status":"verified","terms":["Jerusalem","Romans","Jewish","Onias","Delta"],"hint":["temple of Onias"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n58"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.60","hash":"3c7176f215d93c98","status":"verified","terms":["Romans"],"missing":["Jerusalem","Jewish","Onias","Delta"],"hint":["sacked of its treasures"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n59"}
+]}
