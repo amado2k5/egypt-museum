@@ -1,5 +1,5 @@
 {"v":1,"cites":[
-{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.246","hash":"eb570ee371d0bcf6","status":"verified","hint":["women of the harem","found him guilty"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n245"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.246","hash":"4d2880e5ea9b65b3","status":"verified","hint":["women of the harem","found him guilty"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n245"},
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.649","hash":"bc1b4c0b91b32220","status":"verified","hint":["peoples of the sea"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n648"},
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.651","hash":"bc1b4c0b91b32220","status":"verified","hint":["forward to Egypt"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n650"},
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.660","hash":"87530164004240b9","status":"verified","terms":["Ramesses","Medinet","Habu","Thebes"],"hint":["Medinet Habu","annals of his campaigns"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n659"},
@@ -7,5 +7,6 @@
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.676","hash":"4f12febdb909bc07","status":"verified","hint":["caroused with them","indiscreet judges"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n675"},
 {"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.153","hash":"3d2b4b6f8ca81eaf","status":"verified","hint":["strike of work","wives and children"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n152"},
 {"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.153","hash":"b1ec3e60ecb51ff6","status":"verified","missing":["29"],"hint":["29th year"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n152"},
-{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.154","hash":"931af41ab5590c6f","status":"verified","hint":["we have no clothes, we have no oil, we have no food"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n153"}
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.154","hash":"931af41ab5590c6f","status":"verified","hint":["we have no clothes, we have no oil, we have no food"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n153"},
+{"s":"source/hawass-ramesses-iii-2012","loc":"","hash":"175d4cd387358ccf","status":"unverifiable-by-index"}
 ]}

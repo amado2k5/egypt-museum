@@ -112,6 +112,10 @@ These sentences join two sources that no author of ours joined.
 
 - **Two more by a rule of a server**: four sites were closed to us and were not known as such in time (`schema/closed-sites.json` has all). The API of Wikidata
   was used for 790 single entities before we read that its `robots.txt` closes that path; the tool reads another address now (D341).
+- **Two that refuse since the evening of 24 December 2026**: University College London ("Digital Egypt for Universities") and Smithsonian
+  Magazine answer 403. 26 texts have sentences from their pages, read earlier that day (`grep -rlE 'cite:(ucl|smithsonian)-' content/en`). A person
+  can open the pages in a browser and compare them (D344). The Penn Museum's site names Claude's agents in its `robots.txt`: its data file stays, its pages are
+  not read (D343).
 
 ## 6. Not checked by a person
 

@@ -7,5 +7,5 @@
 {"s":"source/ucl-cosmetic-materials","loc":"","hash":"2725e80560130681","status":"unverifiable-by-index"},
 {"s":"source/ucl-cosmetic-materials","loc":"","hash":"ac3d6dd7c545718f","status":"unverifiable-by-index"},
 {"s":"source/ucl-cosmetic-materials","loc":"","hash":"ba301e0dcc48fcfe","status":"unverifiable-by-index"},
-{"s":"source/wilkinson-manners-and-customs-of-the-ancient-egyptians-1878","loc":"v.1 p.536","hash":"83bbfd4e665056c9","status":"verified","missing":["37","Asia"],"hint":["collyrium"],"offset":0,"leaf":"https://archive.org/details/mannerscustomsof01wilk_0/page/n535"}
+{"s":"source/wilkinson-manners-and-customs-of-the-ancient-egyptians-1878","loc":"v.1 p.536","hash":"ad13c11621454cba","status":"verified","missing":["37"],"hint":["collyrium"],"offset":0,"leaf":"https://archive.org/details/mannerscustomsof01wilk_0/page/n535"}
 ]}
