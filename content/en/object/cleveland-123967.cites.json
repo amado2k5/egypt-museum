@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/cleveland-open-access","loc":"123967","hash":"3aa704304137cc2d","status":"unverifiable-by-index"},
+{"s":"source/cleveland-open-access","loc":"123967","hash":"3cf79ee8b168f69b","status":"unverifiable-by-index"},
+{"s":"source/cleveland-open-access","loc":"123967","hash":"94df74f0bddf3064","status":"unverifiable-by-index"},
+{"s":"source/cleveland-open-access","loc":"123967","hash":"d3ee66411f73498f","status":"unverifiable-by-index"},
+{"s":"source/cleveland-open-access","loc":"123967","hash":"d70d817edbb4461e","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.95","hash":"ea3c08235f4b5e38","status":"verified","hint":["magnificent deer with a foliate spray"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n94"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.95","hash":"feebb57c1c4f9bd5","status":"verified","terms":["Cairo"],"hint":["similar prancing stag"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n94"}
+]}

@@ -109,10 +109,15 @@ if (show) {
   };
   fit();
   let wait = 0;
-  const later = () => { clearTimeout(wait); wait = setTimeout(fit, 150); };
+  // "data-fitting" says that the slides will change in a moment: tools/check/browser.ts waits until it is gone.
+  const later = () => { clearTimeout(wait); show.dataset.fitting = ''; wait = setTimeout(() => { fit(); delete show.dataset.fitting; }, 150); };
   document.fonts?.ready.then(later);
   for (const img of show.querySelectorAll('img')) if (!img.complete) img.addEventListener('load', later, { once: true });
-  addEventListener('resize', later);
+  // On a phone the height changes each time the address bar comes or goes. That is no new screen: a new fit would
+  // throw the visitor back to the top of a long slide.
+  const screenNow = () => (desk.matches ? `${innerWidth}x${innerHeight}` : `${innerWidth}`);
+  let fitted = screenNow();
+  addEventListener('resize', () => { const size = screenNow(); if (size !== fitted) { fitted = size; later(); } });
 
   // The switch between the two themes. The header has one, and the show hides the header: a bright room needs
   // the light theme, a dark room the dark one.

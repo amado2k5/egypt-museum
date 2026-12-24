@@ -1810,3 +1810,21 @@ Code: `site/scripts/show.js`.
 Why: The page of the Fatimids began with a table of two rows. The rulers were a page of 78,500 pixels. Five of six halls showed a pharaonic or Roman object, in a museum that says that all ages weigh the same.
 Cost: The pictures of Beni Hasan, the High Dam and the year 1919 are small files (600 to 800 px). When a harvest brings a better picture for a chapter, somebody has to put it into the file.
 Code: `site/config/openings.json`, `site/lib/openings.ts`, `site/styles/time.css`; `tests/openings.test.ts`.
+
+**D314 · The parts of the River open like the chapters.** Each of the eleven has a picture chosen by hand, a jump list and an
+account; before, a visitor met only lists. `site/config/openings.json` names the pictures.
+
+**D315 · The first row of objects is chosen by a rule, not by the alphabet.** By name alone, five chapters opened with coins of one
+value and one with six bracelets. `site/lib/front.ts` takes the highest rank, then objects with a picture, then one of each name.
+The whole list keeps its order. Set aside: three objects for each chapter chosen by hand, because a list by hand grows old with
+each harvest.
+
+**D316 · "Before 1968" gives no chapter.** Fifteen objects carry only the year in which a museum had them. The museum had put
+textiles of unknown age into the age of Nasser. Such an object has its page and its place in the lists, and no chapter.
+
+**D317 · A title that degrades people is replaced, and the title of the source stays as a name.** One photograph of 1852 is the first
+case. `schema/english-titles.json` takes an English title only with a reason. Titles that name a trade, a faith or slavery as such stay.
+
+**D318 · The Pharaoh of Moses and his minister Haman have the museum's own accounts.** islam.museum's text gave one modern
+preacher's view as the whole story of Haman. The new text tells the Qur'an's words, the Egyptian story of the winding canal, and
+the two views on who he was, and gives no verdict.
