@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.429","hash":"dc8faff3d2cd052e","status":"verified","terms":["Eye"],"hint":["Eye of Ra","the Sun"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n428"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.454","hash":"b9d3bde95bd555b7","status":"verified","terms":["Hathor"],"missing":["Wadjet"],"hint":["eye of Ra"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n453"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.467","hash":"b9d3bde95bd555b7","status":"verified","missing":["Hathor","Wadjet"],"hint":["eye of Ra"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n466"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.34","hash":"b9d3bde95bd555b7","status":"verified","terms":["Hathor"],"missing":["Wadjet"],"hint":["eye of Re"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n33"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.51","hash":"c48677d9b21a1db6","status":"verified","hint":["grew old","blasphemously"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n50"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.52","hash":"50443333b8f631f7","status":"verified","terms":["Hathor"],"hint":["send his eye","goddess Hathor"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n51"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.52","hash":"ef74c47fb0b23bbf","status":"verified","hint":["Seven thousand jars","drunken"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n51"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.53","hash":"ed9a9525727947f0","status":"verified","terms":["Nut"],"hint":["weary","cow-faced Nut"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n52"}
+]}
