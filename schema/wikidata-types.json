@@ -26,6 +26,7 @@
     ["Q82794", "region", "place", "region"],
     ["Q43742", "oasis", "place", "oasis"],
     ["Q23442", "island", "place", "island"],
+    ["Q162602", "river island", "place", "island"],
     ["Q187971", "wadi", "place", "wadi"],
     ["Q54050", "hill", "place", "hill"],
     ["Q8502", "mountain", "place", "mountain"],

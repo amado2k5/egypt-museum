@@ -816,6 +816,10 @@
     "ancient city",
     "ancient cities"
    ],
+   "ancient-place": [
+    "ancient place",
+    "ancient places"
+   ],
    "bay": [
     "bay",
     "bays"
@@ -915,6 +919,10 @@
    "settlement": [
     "settlement",
     "settlements"
+   ],
+   "scripture-place": [
+    "place named in scripture",
+    "places named in scripture"
    ],
    "site": [
     "site",

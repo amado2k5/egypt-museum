@@ -59,7 +59,12 @@ function samplePages(): string[] {
   first(/^\/century\/[^/]+\/$/);
   first(/^\/[a-z]+\/[^/]+\/[a-z-]+\/2\/$/);
   // Records chosen because they are long or hold much mixed-script text.
-  for (const u of ['/person/hatshepsut/', '/monument/great-pyramid-of-giza/', '/period/new-kingdom/', '/at/thebes/new-kingdom/', '/person/saladin/']) {
+  // Places: the Arabic index, a governorate with its long lists, a district, a city, a village with a name that
+  // the museum spaced, and a place with a hand-written note.
+  first(/^\/places\/arabic\/$/);
+  first(/^\/places\/arabic\/\d+\/$/);
+  for (const u of ['/place/giza-governorate/', '/place/markaz-zagazig/', '/place/cairo/', '/place/abd-al-halim/', '/place/tiran-island/',
+    '/person/hatshepsut/', '/monument/great-pyramid-of-giza/', '/period/new-kingdom/', '/at/thebes/new-kingdom/', '/person/saladin/']) {
     if (urls.includes(u) && !pages.includes(u)) pages.push(u);
   }
   return quick ? pages.slice(0, 6) : pages;

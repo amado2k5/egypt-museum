@@ -227,8 +227,51 @@ export function loadDivisions(folder: string = GEO_FOLDER, districtsFile = 'dist
   );
 }
 
+/** The south border of Egypt on the maps of Egypt: the 22nd parallel. No district reaches south of it. */
+export const SOUTH_BORDER_LAT = 22;
+/** West of this meridian no point outside the districts is in Egypt: the border with Libya is the 25th meridian or east of it, but for the land of Siwa, which the districts hold. */
+export const WEST_BORDER_LON = 25;
+
+const eastLines = new WeakMap<Divisions, { north: [number, number]; south: [number, number] }>();
+/** The two ends of the border between Sinai and the Negev, read from the districts: near Rafah and at Taba. [lat, lon] */
+function eastLine(divisions: Divisions): { north: [number, number]; south: [number, number] } {
+  const known = eastLines.get(divisions);
+  if (known) return known;
+  let north: [number, number] = [31.3, 34.2];
+  let south: [number, number] = [29.5, 34.9];
+  let nBest = -Infinity;
+  let sBest = -Infinity;
+  for (const d of divisions.districts) {
+    if (d.box.east < 34) continue;
+    for (const part of d.parts) for (const [lon, lat] of part.rings[0]!) {
+      if (lat > 31.15 && lon > nBest) { nBest = lon; north = [lat, lon]; }
+      if (lat > 29.4 && lat < 29.7 && lon > sBest) { sBest = lon; south = [lat, lon]; }
+    }
+  }
+  const line = { north, south };
+  eastLines.set(divisions, line);
+  return line;
+}
+
+/**
+ * True for a point outside the districts that lies beyond a land border of Egypt: south of the 22nd parallel,
+ * west of the 25th meridian, or east of the line from Rafah to Taba. `locate` does not move such a point to a
+ * district: a place 4 km inside Sudan, Libya or the Negev is not in Egypt. Use it only for a point that is
+ * outside every district.
+ */
+export function beyondLandBorder(lat: number, lon: number, divisions: Divisions = loadDivisions()): boolean {
+  if (lat < SOUTH_BORDER_LAT || lon < WEST_BORDER_LON) return true;
+  const { north, south } = eastLine(divisions);
+  if (lat > south[0] && lat < north[0]) {
+    const lineLon = north[1] + ((north[0] - lat) / (north[0] - south[0])) * (south[1] - north[1]);
+    if (lon > lineLon) return true;
+  }
+  return false;
+}
+
 /**
  * The governorate and district of a place, or null when the place is more than 5 km outside every district.
+ * A place beyond a land border is not moved to a district (`beyondLandBorder`).
  * A place outside every district but within 5 km of one (a harbour, an island, a point on the shore) gets
  * the nearest district, and `snapped` is true.
  */
@@ -242,6 +285,7 @@ export function locate(lat: number, lon: number, divisions: Divisions = loadDivi
       }
     }
   }
+  if (beyondLandBorder(lat, lon, divisions)) return null;
   const margin = SNAP_LIMIT_KM / KM_PER_DEGREE;
   let best: { district: District; km: number } | null = null;
   for (const district of divisions.districts) {

@@ -14,7 +14,8 @@ export const EDGE_SECONDS = 86_400;
 /** How long a browser may keep an answer when the variable CACHE_SECONDS does not say. */
 export const DEFAULT_CACHE_SECONDS = 300;
 const HEALTH_SECONDS = 60;
-const LICENCE = 'CC0-1.0';
+// The terms of the records depend on their sources: the answer points to the page that states them.
+const LICENCE = 'https://egypt.islam.museum/about/licences/';
 
 /** The headers of a stored answer. It carries no origin, so one stored copy serves every allowed origin. */
 const storedHeaders = (extra) => ({

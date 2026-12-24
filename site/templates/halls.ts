@@ -30,6 +30,38 @@ function classDoor(store: Store, cls: string, text: string): [string, string, st
   return [CLASS_INDEX[cls], `${cap(c.plural)} (${num(n)})`, text];
 }
 
+/** The other ways to find a place: by its Arabic name, by its governorate, by its reach of the River. */
+export function placeWays(store: Store): Raw {
+  const withArabic = (store.byClass.get('place') ?? []).filter((p) => p.names?.some((n) => n.lang === 'ar')).length;
+  return h`<section aria-labelledby="h-ways"><h2 id="h-ways">Other ways to find a place</h2>${doors([
+    ['/places/arabic/', 'By Arabic name', `${num(withArabic)} places have a name in Arabic. They are listed in the order of the Arabic alphabet.`],
+    ['/places/#h-govs', 'By governorate and district', 'Each governorate lists its districts. Each district lists its cities, towns, villages and quarters.'],
+    ['/places/#h-river', 'By reach of the River', 'From the border with Sudan to the sea, and the lands beside the valley.']])}</section>`;
+}
+
+/** The governorates under their reach, from south to north, with the number of districts and places of each. */
+function governorateList(store: Store): Raw {
+  const places = store.byClass.get('place') ?? [];
+  const govs = places.filter((p) => p.kind === 'governorate');
+  const inGov = new Map<string, { districts: number; places: number }>();
+  for (const p of places) {
+    const g = typeof p.x?.gov === 'string' ? (p.x.gov as string) : '';
+    if (!g || p.kind === 'governorate') continue;
+    const c = inGov.get(g) ?? { districts: 0, places: 0 };
+    if (p.kind === 'district') c.districts++; else c.places++;
+    inGov.set(g, c);
+  }
+  return h`<ol class="gov-list">${store.reaches.map((reach) => {
+    const mine = govs.filter((g) => g.reach === reach.id).sort(byName);
+    if (!mine.length) return '';
+    return h`<li><h3><a href="/${reach.id}/">${reach.label}</a></h3><ul class="cards">${mine.map((g) => {
+      const c = inGov.get(String(g.x?.gov ?? '')) ?? { districts: 0, places: 0 };
+      const ar = g.names?.find((x) => x.lang === 'ar')?.t;
+      return h`<li class="card"><a href="${g.url}">${g.label}</a>${ar ? h` <bdi lang="ar" dir="rtl">${ar}</bdi>` : ''}<span class="meta">${num(c.districts)} districts · ${num(c.places)} places</span></li>`;
+    })}</ul></li>`;
+  })}</ol>`;
+}
+
 export function hallPages(store: Store, out: Out): number {
   let pages = 0;
   const n = (cls: string) => store.byClass.get(cls)?.length ?? 0;
@@ -87,10 +119,11 @@ ${featured.length ? h`<section aria-labelledby="h-feat"><h2 id="h-feat">Start wi
   const govs = (store.byClass.get('place') ?? []).filter((p) => p.kind === 'governorate').sort(byName);
   const topMon = (store.byClass.get('monument') ?? []).filter((r) => r.imp === 1).sort(byImportance).slice(0, 24);
   hall('/places/', 'places', 'Places', `The River: ${store.reaches.length} reaches from the First Cataract to the sea, and the lands beside the valley.`,
-    h`${riverList(store)}<section aria-labelledby="h-more"><h2 id="h-more">More ways through the land</h2>${doors([
-      classDoor(store, 'place', 'Governorates, districts, cities, towns, villages, ancient places and natural features.'),
+    h`<section aria-labelledby="h-river"><h2 id="h-river" class="vh">The reaches of the River</h2>${riverList(store)}</section><section aria-labelledby="h-more"><h2 id="h-more">More ways through the land</h2>${doors([
+      classDoor(store, 'place', 'Governorates, districts, cities, towns, villages, ancient places and natural features, by name.'),
+      ['/places/arabic/', 'Places by Arabic name', 'Every place that has a name in Arabic, in the order of the Arabic alphabet.'],
       classDoor(store, 'monument', 'Pyramids, temples, tombs, mosques, churches, monasteries, forts, dams and archaeological sites.')])}</section>
-${govs.length ? h`<section aria-labelledby="h-govs">${countHead(2, 'The governorates', govs.length, 'h-govs')}${cards(store, govs, { desc: false })}</section>` : ''}
+${govs.length ? h`<section aria-labelledby="h-govs">${countHead(2, 'The governorates, by reach', govs.length, 'h-govs')}<p>Egypt has ${num(govs.length)} governorates. Each governorate is divided into districts: a <i lang="ar-Latn">markaz</i> is a town with the villages around it, and a <i lang="ar-Latn">qism</i> is a district of a city.</p>${governorateList(store)}</section>` : ''}
 ${topMon.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">Monuments and sites to start with</h2>${cards(store, topMon, { pic: true })}</section>` : ''}`);
 
   // Collection.

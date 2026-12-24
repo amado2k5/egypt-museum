@@ -21,7 +21,7 @@ docs/kickoff/                                      the research and the kickoff 
 docs/engineering/                                  design, architecture, decisions, lessons, research notes
 docs/making-of/                                    the build journal and the live board
 schema/                                            classes, kinds, predicates, licences, periods, reaches, sources (JSON)
-data/<class>/<source>-<nn>.jsonl                   the graph: one record per line (CC0)
+data/<class>/<source>-<nn>.jsonl                   the graph: one record per line (terms by source: D52)
 derived/<name>/…                                   data computed from the records and the harvest by a tool on the Mac
                                                    (library matches, media pack lists); never edited by hand
 content/en/<class>/<slug>.md                       prose with citations (CC BY-SA 4.0)
@@ -239,6 +239,8 @@ label; a type that `schema/wikidata-types.json` does not map or lists under `ski
 but a name and a point (decision D4); a person with no article in the English or Arabic Wikipedia and no office; an
 entity that the hard block matches or that is linked to a listed organisation; and a person or event whose short
 description matches the museum's own caution patterns (`schema/caution.json`, decision D36).
+
+The places tool has its own document, `08-places.md`.
 
 Rules that every tool keeps: only records with an English name get a page; a place with only an Arabic name gets an
 English name romanised from the spellings that GeoNames uses for the same Arabic words elsewhere, and is flagged as
