@@ -388,6 +388,16 @@ const PLACE_TABLE: Record<string, string[]> = {
   'Wadi Natrun': ['Wadi El Natrun', 'Wadi Natrun', 'Scetis'],
   'Saqqara, Monastery of Apa Jeremias': ['Monastery of Apa Jeremias', 'Monastery of Saint Jeremiah', 'Saqqara'],
   'Bawit': ['Bawit', 'Monastery of Apa Apollo'],
+  // The towns of Coptic and Islamic Egypt, as the departments of Islamic and of Medieval Art spell them.
+  'Kus': ['Qus'],
+  'Kuft': ['Qift'],
+  'Erment': ['Armant'],
+  'Eshmunein': ['El-Ashmouneen'],
+  'Balyzeh': ['El-Balayza'],
+  'Ahnas': ['Ihnasiya'],
+  'Antinopolis': ['Antinoöpolis'],
+  'Mitrahina': ['Mit Rahina', 'Memphis'],
+  'Tuna al-Gebel': ['Tuna el-Gebel'],
   // Parts of sites that the Met names in the locale.
   'Temple of Hatshepsut': ['Mortuary Temple of Hatshepsut', 'Temple of Hatshepsut', 'Djeser-Djeseru'],
   'Temple of Mentuhotep II': ['Mortuary temple of Mentuhotep II', 'Temple of Mentuhotep II'],

@@ -1629,3 +1629,55 @@ Why: A rule had chosen Hasan-i Sabbah for the Fatimids and Claude François for 
 Why: The last review compared these sentences with the data and found them wrong.
 
 **D279 · What a traveller should see first is chosen by hand.** The rule took the records of the first rank and the kinds of a sight. So Luxor began without the Valley of the Kings (its kind is "valley"), and Aswan with Faras, which lies under the lake. `schema/to-see.json` now names 2 to 16 sights for each of the 27 governorates, in the order in which a guide would name them. The full list below them keeps its rule. The choice is that of the AI builder; it says nothing on whether a place is open.
+
+## The objects of later Egypt (added with Set 20)
+
+These seven were decided on the founder's behalf on 24 December 2026. The founder was not asked.
+
+**D250 · Egypt after the pharaohs is harvested by the place of the object, not by the department of the museum.** The first
+harvests took the Egyptian departments, so the museum had 13 objects with a picture from the Umayyads to the Mamluks. The tools
+now read every department of the Met but Egyptian Art (its open-access file, for a place, a culture or a title that names Egypt), what the
+first harvest left out at Cleveland, and the 280 works that the search of the Art Institute of Chicago had cut off. What is only about
+Egypt is left out: European paintings and prints, the "Flight into Egypt", the Alexandria of Virginia, Greek and Roman things
+that end before 250 CE, a maker born in Egypt who worked elsewhere, and 97 leaves of an Indian copy "probably based on an Egyptian original".
+Why: a museum of the 19th century put the Egypt of the Copts and of Islam into other departments, and the hole followed its
+floor plan. The records stand in shards of their own (`met-later`, `cleveland-later`, `aic-later`), so the old lines did not move.
+
+**D251 · The doubt of the source about the land stays in its own words.** "Attributed to Egypt", "Egypt or Syria" and "probably Egypt" are
+on the page as the museum wrote them. "Attributed to Egypt, Akhmim" is a link to the place where the thing was made, with the word kept in the
+fact "place"; two lands give no link. A museum that names two places has both of them: the interface of the Met gives only one, so
+the open-access file wins. A thing that the museum says was made in another land and not found in Egypt is left out. A museum's "Egypt" for the
+dirhams and dinars of Abydos on the Dardanelles is not believed. Why: a Mamluk bowl is often "Egypt or Syria", and a museum that
+drops the second word invents an origin.
+
+**D252 · The dates of later objects have a reader of their own.** `tools/ingest/lib/later-date.ts` reads parts of a century, decades, months, Hijri
+years beside common ones, and "printed 1852". A part of a century ("early 14th century") takes its years from the museum's own numbers, and only when
+they lie inside the century that the words name. A ruler is linked only from a table read by hand, and only when the
+dates of the object meet the years of the rule (`later-rulers.ts`). Why: the old reader was made for dynasties and gave the year
+850 for November 1850; and "al-Mustansir" is three men in this museum.
+
+**D253 · A photograph of Egypt is an object, and it shows the monument that its title names.** The Met keeps 19th-century photographs of Egypt by
+Du Camp, Teynard, Greene, Frith and others. Their titles name the temple, so the record has the edge `depicts` to the monument
+or the place, from a table that reads the English title (`photograph-places.ts`). A name that nobody has placed gives no link, and
+no person is linked from a title. The chapter is that of the day of the photograph, not of the temple. Why: the picture of the
+Ramesseum in 1851 belongs on the page of the Ramesseum and in the chapter of Muhammad Ali. Set aside: a link by the
+general search for names, which finds "Luxor" in the obelisk of Paris.
+
+**D254 · The first objects of a hall are named by hand, with a reason.** The rule gave importance 1 to a museum's highlight and 2 to a
+picture with a findspot. Most Islamic pieces have no findspot, so a Fatimid bowl stood behind a potsherd. `schema/object-importance.json`
+names 92 objects with their importance and one line why, and wins over the rule; a run stops when an entry meets no object. A
+fragment and the back of a sherd get 3 from the rule. Why: a choice that a reader can check is better than a formula that hides one.
+
+**D255 · A figure with a halo that the museum does not name is not shown.** Every one of the 6,470 new pictures was looked at. Many Coptic
+textiles show small figures in the scheme of the story of Joseph or of the childhood of Jesus, and the catalogue says only "Textile
+fragment". Where a prophet, or Mary with the Child, cannot be ruled out, the picture stays away and the page gives the link to the
+museum (40 objects). Angels, named saints, riders, the figures of Greek myth and unnamed people without a halo are shown. **A leaf of the
+Quran may be shown as the picture of an object;** its text is not copied, completed or translated, and the record says so little about it as
+the museum does. The earlier decisions did not speak of it. Why: the rule of the museum says "when unsure, do not show", and a page of the
+Quran is among the finest things that Egypt made.
+
+**D256 · The harvest of pictures stops where a server says no, and the new pictures have packs of their own.** The picture server of the Art
+Institute of Chicago gave 65 pictures and then refused three times; the harvest ended there and is not to be started again without a word
+from the museum. The works keep their records and links. One of the 65, a painted nude of 1891, is left out by the rule of D140, and so
+are two photographs of the Met, of 1852 and about 1857, of children without clothes. The pictures of the three museums are the family `later` (`later-0001.tar` and on), so the packs of the first run keep their bytes. Why: a
+refusal is an answer; and two helpers can pack at the same time (D215).

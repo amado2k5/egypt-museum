@@ -11,6 +11,7 @@
 //                                              exist (a head start; the pack tool leaves out what no record names)
 //   node tools/media/derive.ts --workers 3     pictures in work at a time: 1 to 4, 4 unless given
 //   node tools/media/derive.ts --sets bonfils,frith-egypt     only the media records of these Commons sets (`x.set`)
+//   node tools/media/derive.ts --family later                 only the pictures of one family of packs
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import sharp, { type Sharp } from 'sharp';
@@ -18,6 +19,7 @@ import { allRecords } from '../ingest/lib/jsonl.ts';
 import { RAW, WORK } from '../ingest/lib/paths.ts';
 import { ENCODE, FORMAT, MAX_PIXELS, VEIL } from './lib/format.ts';
 import { SOURCES } from './lib/originals.ts';
+import { familyNamed, familyOfKey, type Family } from './lib/pack-family.ts';
 import { FAILED_FILE, loadProbe, MEDIA_WORK, usablePictures } from './lib/probe.ts';
 import { isHidden, originalOf } from './lib/published.ts';
 import { fileKey, VEIL_WIDTH, widthsFor } from './lib/widths.ts';
@@ -40,7 +42,16 @@ function setsWanted(argv: string[]): Set<string> | undefined {
   argv.splice(i, 2);
   return new Set(names);
 }
+/** The family of packs to make, when the run is for one family only (`lib/pack-family.ts`). */
+function familyWanted(argv: string[]): Family | undefined {
+  const i = argv.indexOf('--family');
+  if (i < 0) return undefined;
+  const f = familyNamed(argv[i + 1] ?? '');
+  argv.splice(i, 2);
+  return f;
+}
 const ARGS = process.argv.slice(2);
+const FAMILY = familyWanted(ARGS);
 const WORKERS = workerCount(ARGS);
 const SETS_WANTED = setsWanted(ARGS);
 sharp.concurrency(1);
@@ -67,6 +78,7 @@ function jobs(): Job[] {
     // The still of a model or a film is made with the model or the film (tools/media/models.py, tools/media/av.ts).
     if (rec.play) continue;
     if (!rec.lic || !licences[rec.lic]?.copy) continue;
+    if (FAMILY && familyOfKey(`${rec.file.base}-0`) !== FAMILY) continue;
     if (SETS_WANTED && !SETS_WANTED.has(String((rec.x as { set?: unknown } | undefined)?.set))) continue;
     const p = probe.get(originalOf(rec)!);
     if (!p) { fail(rec.file.base, 'the original is not in the probe index'); continue; }

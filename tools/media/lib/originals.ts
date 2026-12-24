@@ -27,7 +27,17 @@ export function siSlug(recordId: string): string {
   return slugify(recordId);
 }
 
-export const SOURCES = ['met', 'cleveland', 'walters', 'wellcome', 'si', 'commons'] as const;
+/** The museums of the later objects, and the folders of their pictures. */
+export const LATER: [string, string][] = [
+  ['met', 'met-open-access/images-later'], ['cleveland', 'cleveland-open-access/images-later'], ['aic', 'museums/aic/images'],
+];
+
+/** The base of the picture of a later object: `later/met-447000`. */
+export function laterBase(museum: string, sid: string | number): string {
+  return `later/${museum}-${sid}`;
+}
+
+export const SOURCES = ['met', 'cleveland', 'walters', 'wellcome', 'si', 'commons', 'later'] as const;
 export type SourceName = (typeof SOURCES)[number];
 
 /** Every harvested picture of the named sources (all when none is named), in a stable order. */
@@ -43,6 +53,13 @@ export function* originals(sources: readonly string[] = SOURCES): Generator<Orig
       const stem = f.slice(0, f.lastIndexOf('.'));
       if (!/^[A-Za-z0-9-]+$/.test(stem)) continue;
       yield { base: `${source}/${stem.toLowerCase()}`, path: `${dir}/${f}`, source };
+    }
+  }
+  // The later objects (from late Roman times to the 20th century) were harvested after the first packs were made.
+  // Their pictures have bases of their own, so that they travel in packs of their own (`pack-family.ts`).
+  if (sources.includes('later')) {
+    for (const [museum, dir] of LATER) {
+      for (const f of list(dir)) if (/^\d+\.jpg$/.test(f)) yield { base: laterBase(museum, f.slice(0, -4)), path: `${dir}/${f}`, source: 'later' };
     }
   }
   if (sources.includes('si')) {
