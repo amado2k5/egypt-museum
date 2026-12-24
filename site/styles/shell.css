@@ -1,0 +1,93 @@
+/* The frame of every page: header, main, footer. The Ribbon and the River are in locator.css. */
+body {
+  display: grid; min-height: 100vh; min-height: 100dvh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-areas: "head" "ribbon" "river" "main" "foot";
+  border-top: .25rem solid var(--chapter);
+}
+.site-head {
+  grid-area: head; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-4);
+  padding: var(--s-1) max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
+  background: var(--bg-raised); view-transition-name: head;
+}
+.mark {
+  display: inline-flex; align-items: baseline; gap: .4em; min-height: 2.75rem; padding: .35rem 0;
+  color: var(--heading); text-decoration: none; font-size: var(--t-2); line-height: 1.2; margin-right: auto; white-space: nowrap;
+}
+.mark:hover { color: var(--link-hover); }
+.mark-g { font-size: 1.05em; line-height: 1; }
+.mark-n { letter-spacing: .12em; text-transform: uppercase; font-size: .8em; }
+.mark-s { display: none; font: italic 400 var(--t--1)/1 var(--serif); color: var(--text-muted); }
+.halls { order: 3; flex: 1 0 100%; min-width: 0; margin: 0 calc(-1 * var(--s-2)); }
+.halls ul { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
+.halls a {
+  display: block; padding: .85rem var(--s-2) .7rem; border-bottom: .2rem solid transparent; white-space: nowrap;
+  font: 500 var(--t--1)/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; text-decoration: none;
+  color: var(--text);
+}
+.halls a:hover { color: var(--link-hover); border-bottom-color: var(--line-strong); }
+.halls a[aria-current] { color: var(--heading); border-bottom-color: var(--heading); }
+.find { display: flex; min-width: 0; }
+.find input {
+  min-height: 2.75rem; min-width: 0; width: 9.5rem; padding: 0 var(--s-3); background: var(--bg); color: var(--text);
+  border: 1px solid var(--line-strong); border-right: 0; border-radius: 2px 0 0 2px; font: 400 var(--t--1)/1 var(--sans);
+}
+.find input::placeholder { color: var(--text-muted); opacity: 1; }
+.find button, .sw {
+  min-height: 2.75rem; padding: 0 var(--s-3); background: var(--bg); color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: 0 2px 2px 0; font: 500 var(--t--1)/1 var(--sans);
+}
+.find button:hover, .sw:hover { background: var(--bg-sunken); color: var(--link-hover); }
+.switches { display: flex; gap: var(--s-2); }
+.switches[hidden] { display: none; }
+.sw { border-radius: 2px; }
+.sw[aria-pressed="true"] { border-color: var(--heading); box-shadow: inset 0 -.2rem 0 var(--heading); }
+main {
+  grid-area: main; min-width: 0;
+  padding: var(--s-5) max(var(--gutter), env(safe-area-inset-right)) var(--s-8) max(var(--gutter), env(safe-area-inset-left));
+}
+.site-foot {
+  grid-area: foot; display: grid; gap: var(--s-5) var(--s-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  padding: var(--s-6) max(var(--gutter), env(safe-area-inset-right)) max(var(--s-6), env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  background: var(--bg-sunken); border-top: 3px double var(--line-strong);
+  font: 400 var(--t--1)/1.5 var(--sans);
+}
+.site-foot h2 { font: 600 var(--t--1)/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 var(--s-2); }
+.site-foot ul { list-style: none; margin: 0; padding: 0; }
+.site-foot li a { display: inline-block; padding: .3rem 0; }
+.foot-line { grid-column: 1 / -1; margin: 0; padding-top: var(--s-4); border-top: 1px solid var(--line); color: var(--text-muted); max-width: 60em; }
+
+/* Phones: the search box gives its place to a link in the row of halls, and Room mode is not offered. */
+.halls .nav-search { margin-left: auto; }
+@media (max-width: 44.99em) {
+  .site-head .find, .sw[data-switch="room"] { display: none; }
+  .sw { min-height: 2.25rem; }
+}
+@media (min-width: 45em) {
+  .mark-s { display: inline; }
+  .halls .nav-search { display: none; }
+  .find { margin-left: auto; }
+  .mark { margin-right: 0; }
+  .find input { width: 13rem; }
+}
+@media (min-width: 60em) {
+  .halls a { padding: 1rem var(--s-3) .85rem; }
+  .find input { width: 16rem; }
+  .sw { white-space: nowrap; }
+}
+/* Wide screens: the header is one row. */
+@media (min-width: 100em) {
+  .site-head { flex-wrap: nowrap; padding-top: 0; }
+  .mark { margin-right: var(--s-5); }
+  .halls { order: 0; flex: 1 1 auto; margin: 0; }
+  .halls a { padding: 1.35rem var(--s-3) 1.15rem; }
+  .find { margin-left: 0; }
+}
+/* A low and wide screen (a phone on its side): nothing sticks, and the header stays one row. */
+@media (max-height: 30em) and (min-width: 30em) {
+  .site-head { flex-wrap: nowrap; }
+  .halls { order: 0; flex: 1 1 auto; margin: 0; }
+  .find input { width: 7rem; }
+}

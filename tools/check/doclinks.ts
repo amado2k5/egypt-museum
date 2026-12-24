@@ -1,4 +1,6 @@
 // check:doclinks. Every relative link in this museum's Markdown documents points to a file that exists.
+// The prose of the site (content/) is not a document of the repository: its links are addresses of the site, and
+// the check `links` tests each of them on the built pages.
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { ROOT, isOwn, read, trackedFiles, type Check, type Problem } from './lib.ts';
@@ -11,7 +13,7 @@ export const doclinks: Check = {
   run() {
     const problems: Problem[] = [];
     for (const file of trackedFiles()) {
-      if (!file.endsWith('.md') || !(isOwn(file) || !file.includes('/'))) continue;
+      if (!file.endsWith('.md') || file.startsWith('content/') || !(isOwn(file) || !file.includes('/'))) continue;
       const lines = read(file).toString('utf8').split('\n');
       let fenced = false;
       for (let i = 0; i < lines.length; i++) {

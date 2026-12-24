@@ -1,0 +1,109 @@
+// Builds the whole site into dist/. A build is a function of the commit: no clock, no random number, sorted output.
+//
+//   node site/build.ts [--out <folder>] [--only <class>[,<class>]] [--limit <n>]
+//   node site/build.ts --sample 30   every page family, 30 records of each class (to look at the design quickly)
+//   node site/build.ts --assets      writes only the styles, scripts and static files on top of the last build
+//                                    (for work on the design; the manifest is not written)
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from '../tools/ingest/lib/paths.ts';
+import { Out } from './lib/out.ts';
+import { byImportance, byName, load, type R } from './lib/store.ts';
+import { buildAssets } from './lib/assets.ts';
+import { azIndex, listPages } from './templates/lists.ts';
+import { CLASS_INDEX, GROUP_CAP, groupSlug, recordPage } from './templates/record.ts';
+import { hallPages } from './templates/halls.ts';
+import { axisPages } from './templates/axes.ts';
+import { aboutPages, notFoundPage } from './templates/about.ts';
+import { emitMeta } from './lib/meta.ts';
+
+const args = process.argv.slice(2);
+const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+const outDir = arg('--out') ?? join(ROOT, 'dist');
+const only = arg('--only')?.split(',');
+const limit = arg('--limit') ? Number(arg('--limit')) : Infinity;
+// --sample <n>: every page family, but only the n most important records of each class (links to the others break).
+const sample = arg('--sample') ? Number(arg('--sample')) : Infinity;
+
+const timings: [string, number][] = [];
+let mark = performance.now();
+const lap = (name: string) => { const now = performance.now(); timings.push([name, Math.round(now - mark)]); mark = now; };
+
+const store = load();
+lap('load and derive');
+const assetsOnly = args.includes('--assets');
+const out = new Out(outDir, assetsOnly);
+if (assetsOnly) {
+  buildAssets(store, out);
+  console.log(`assets: ${out.files.size} files`);
+  process.exit(0);
+}
+const counts: Record<string, number> = {};
+const bump = (k: string, n = 1) => { counts[k] = (counts[k] ?? 0) + n; };
+
+buildAssets(store, out);
+lap('assets');
+
+// Record pages, and the full list of every group of connections that is longer than the page shows.
+for (const [cls, list] of store.byClass) {
+  if (!store.schema.classes[cls]?.page || cls === 'period' || cls === 'reach') continue;
+  if (only && !only.includes(cls)) continue;
+  let n = 0;
+  for (const r of sample < Infinity ? list.slice().sort(byImportance).slice(0, sample) : list) {
+    if (n++ >= limit) break;
+    const { html, groups } = recordPage(store, r);
+    out.page(r.url, html);
+    bump(`page:${cls}`);
+    for (const g of groups) {
+      if (g.list.length <= GROUP_CAP) continue;
+      bump('page:connections', listPages(store, out, {
+        base: `${r.url}${groupSlug(g.key)}/`, title: `${r.label}: ${g.title}`, items: g.list,
+        crumbs: [[r.url, r.label]], hall: store.schema.classes[cls].hall, chapter: r.chapter, reach: r.reach,
+      }));
+    }
+  }
+  lap(`records: ${cls}`);
+}
+
+if (!only) {
+  // The A–Z index of each class.
+  for (const [cls, base] of Object.entries(CLASS_INDEX)) {
+    if (cls === 'period' || cls === 'reach' || cls === 'story') continue;
+    const list = store.byClass.get(cls) ?? [];
+    const c = store.schema.classes[cls];
+    const title = c.plural.charAt(0).toUpperCase() + c.plural.slice(1);
+    bump('page:index', azIndex(store, out, {
+      base, title, items: list, crumbs: [[`/${c.hall}/`, c.hall.charAt(0).toUpperCase() + c.hall.slice(1)]], hall: c.hall,
+      featured: list.filter((r) => r.imp === 1).sort(byImportance).slice(0, 100),
+    }));
+    // One list for each kind of the class that has records.
+    const byKind = new Map<string, R[]>();
+    for (const r of list) { const l = byKind.get(r.kind); if (l) l.push(r); else byKind.set(r.kind, [r]); }
+    if (byKind.size > 1) {
+      for (const [kind, items] of [...byKind].sort()) {
+        const k = store.schema.kinds[cls]?.[kind];
+        const kt = (k?.[1] ?? kind).replace(/^./, (ch) => ch.toUpperCase());
+        bump('page:kind', listPages(store, out, {
+          base: `${base}kind/${kind}/`, title: kt, items: items.slice().sort(byImportance), hall: c.hall,
+          crumbs: [[`/${c.hall}/`, c.hall.charAt(0).toUpperCase() + c.hall.slice(1)], [base, title]],
+        }));
+      }
+    }
+  }
+  lap('indexes');
+  bump('page:axis', axisPages(store, out));
+  lap('chapters, reaches and crossings');
+  bump('page:hall', hallPages(store, out));
+  lap('halls and home');
+  bump('page:about', aboutPages(store, out));
+  notFoundPage(store, out);
+  lap('about pages');
+}
+
+const pages = [...out.files.keys()].filter((f) => f.endsWith('/index.html') || f === 'index.html').length;
+emitMeta(store, out, { counts, timings, pages });
+lap('sitemaps and manifest');
+
+const total = timings.reduce((n, [, ms]) => n + ms, 0);
+console.log(timings.map(([k, ms]) => `${String(ms).padStart(7)} ms  ${k}`).join('\n'));
+console.log(`${pages} pages, ${out.files.size} files, ${Math.round(total / 100) / 10} s`);

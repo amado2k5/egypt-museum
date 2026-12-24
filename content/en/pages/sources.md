@@ -1,0 +1,35 @@
+---
+title: Sources policy
+desc: The rules that decide what the museum states, what it shows, and where each fact comes from.
+---
+
+## Every fact names its source
+
+- Every record names at least one source. One source is enough.
+- The museum never invents a date, a quotation, a page number or a citation.
+- Anything may be read. What the museum learns from a source is written in the museum's own words, with a citation.
+- Text, pictures and data are copied only when their licence allows reuse: public domain, CC0, CC BY, CC BY-SA, and works of governments and public bodies that are free to reuse. Other material is linked, and not copied.
+- Everything an AI model wrote is marked as such in the record's data.
+
+## How subjects are told
+
+- **Voice.** The museum describes; it does not tell the reader what to think or do.
+- **Pharaonic, Coptic, Jewish and other non-Islamic Egypt.** The consensus of scholarship is the default.
+- **Where the Qur'anic accounts and Egyptology meet** (Moses, Joseph, Pharaoh), the museum shows each as a labelled perspective with its sources, and gives no verdict.
+- **The Islamic era** follows the editorial frame of [islam.museum](https://islam.museum/).
+- **Contested matters** are shown as labelled perspectives with their sources, and no verdict.
+- **Dates.** For the chapters of ancient Egypt the museum follows one published chronology and names it on each chapter's page. Other chronologies differ by years or decades.
+
+## What the museum does not show
+
+- **Qur'an text** is shown only from a fixed, published source. It is never typed, completed or corrected by the museum.
+- **Prophets and Companions are not pictured.** An icon, a manuscript painting or a relief that shows a prophet or a Companion is described and linked, and not shown. This holds for historical art too.
+- **Human remains** are shown only where an exhibit needs them, behind a notice, with a blurred preview that the visitor chooses to open.
+- **AI pictures.** A picture made by an AI model is always labelled as the model's imagining. The museum never shows an AI portrait of a real person or of a prophet.
+- **Violence in modern history** is told plainly and neutrally. The museum carries no material of armed extremist organisations.
+
+## The collections and datasets behind the records
+
+{{sources-table}}
+
+The books and articles that single pages cite are listed in [the library](/writing/library/).

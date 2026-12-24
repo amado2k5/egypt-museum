@@ -1,0 +1,128 @@
+[
+ {
+  "family": "Gentium Book Plus",
+  "weight": "400",
+  "style": "normal",
+  "subset": "latin",
+  "file": "gentium-book-plus-regular-latin-9d2b554a38.woff2",
+  "bytes": 27596,
+  "glyphs_for": 226
+ },
+ {
+  "family": "Gentium Book Plus",
+  "weight": "400",
+  "style": "normal",
+  "subset": "latin-ext",
+  "file": "gentium-book-plus-regular-latin-ext-e2e2d08986.woff2",
+  "bytes": 69608,
+  "glyphs_for": 731
+ },
+ {
+  "family": "Gentium Book Plus",
+  "weight": "400",
+  "style": "normal",
+  "subset": "latin-more",
+  "file": "gentium-book-plus-regular-latin-more-e59eb729b7.woff2",
+  "bytes": 52520,
+  "glyphs_for": 336
+ },
+ {
+  "family": "Gentium Book Plus",
+  "weight": "400",
+  "style": "normal",
+  "subset": "greek",
+  "file": "gentium-book-plus-regular-greek-e99d357672.woff2",
+  "bytes": 22984,
+  "glyphs_for": 354
+ },
+ {
+  "family": "Gentium Book Plus",
+  "weight": "400",
+  "style": "italic",
+  "subset": "latin",
+  "file": "gentium-book-plus-italic-latin-7cf15ba1cf.woff2",
+  "bytes": 30856,
+  "glyphs_for": 226
+ },
+ {
+  "family": "Gentium Book Plus",
+  "weight": "400",
+  "style": "italic",
+  "subset": "latin-ext",
+  "file": "gentium-book-plus-italic-latin-ext-9bdb7a4d2b.woff2",
+  "bytes": 76736,
+  "glyphs_for": 731
+ },
+ {
+  "family": "Gentium Book Plus",
+  "weight": "400",
+  "style": "italic",
+  "subset": "greek",
+  "file": "gentium-book-plus-italic-greek-1c29f2899a.woff2",
+  "bytes": 23120,
+  "glyphs_for": 354
+ },
+ {
+  "family": "Gentium Book Plus",
+  "weight": "700",
+  "style": "normal",
+  "subset": "latin",
+  "file": "gentium-book-plus-bold-latin-6f245fad52.woff2",
+  "bytes": 27660,
+  "glyphs_for": 226
+ },
+ {
+  "family": "Gentium Book Plus",
+  "weight": "700",
+  "style": "normal",
+  "subset": "latin-ext",
+  "file": "gentium-book-plus-bold-latin-ext-b0741d64e9.woff2",
+  "bytes": 68768,
+  "glyphs_for": 731
+ },
+ {
+  "family": "Noto Sans",
+  "weight": "400 700",
+  "style": "normal",
+  "subset": "latin",
+  "file": "noto-sans-var-latin-9d5edf2913.woff2",
+  "bytes": 25020,
+  "glyphs_for": 222
+ },
+ {
+  "family": "Noto Sans",
+  "weight": "400 700",
+  "style": "normal",
+  "subset": "latin-ext",
+  "file": "noto-sans-var-latin-ext-66a2d13e5d.woff2",
+  "bytes": 66428,
+  "glyphs_for": 769
+ },
+ {
+  "family": "Noto Sans",
+  "weight": "400 700",
+  "style": "normal",
+  "subset": "latin-more",
+  "file": "noto-sans-var-latin-more-5cdb798f02.woff2",
+  "bytes": 37580,
+  "glyphs_for": 336
+ },
+ {
+  "family": "Amiri",
+  "weight": "400",
+  "style": "normal",
+  "subset": "arabic",
+  "file": "amiri-regular-arabic-701634c834.woff2",
+  "bytes": 107452,
+  "glyphs_for": 1096
+ },
+ {
+  "family": "Noto Sans Coptic",
+  "weight": "400",
+  "style": "normal",
+  "subset": "coptic",
+  "file": "noto-sans-coptic-regular-coptic-72f4dcaf43.woff2",
+  "bytes": 16004,
+  "glyphs_for": 165
+ }
+]
