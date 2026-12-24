@@ -22,6 +22,7 @@ import { labelFile, labelOnly, WIKIMEDIA_DESC } from './lib/labelonly.ts';
 import { keepRules, typesFile, verdict } from './lib/leftout.ts';
 import { tombNameIn } from './lib/tomb-name.ts';
 import { measureFacts, readMeasures } from './lib/measures.ts';
+import { oddFact } from './lib/odd-facts.ts';
 import { notableWork } from './lib/notable.ts';
 import { gapReader, gapsFile } from './lib/gaps.ts';
 import { labelProblems, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
@@ -753,6 +754,10 @@ function build(k: Kept, id: string): Rec {
   const found = k.cls === 'event' ? undefined : at('P575');
   if (found && !COARSE.has(found.p ?? '')) facts.push({ k: 'discovered', v: shortDate(found), s: 0 });
   if (floruit) facts.push({ k: 'active', v: activeText(floruit[0], floruit[1]), s: 0 });
+  for (let i = facts.length - 1; i >= 0; i--) {
+    const why = oddFact(k.cls, facts[i]!);
+    if (why) { bump(`odd facts, left out: ${why}`); facts.splice(i, 1); }
+  }
 
   // Time: the chapter. A dynasty takes it from its number, and a person of a dynasty from the dynasty. Another
   // person takes it from the years in office, and else from the dates of life. A state takes it from its name, and

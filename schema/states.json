@@ -83,6 +83,8 @@
     ["state/babylonia", "Q47690", "Babylonia", "Its king wrote to Akhenaten (account of Nefertiti)"],
     ["state/neo-babylonian-empire", "Q624887", "Neo-Babylonian Empire", "The rival of the Twenty-sixth Dynasty in Syria (event/battle-of-carchemish)"],
     ["state/hatti", "Q4496560", "Hatti", "Kadesh, and the peace with Ramesses II (event/battle-of-kadesh, event/egyptian-hittite-peace-treaty)"],
+    ["state/kerma-kingdom", "Q1739282", "Kerma kingdom", "The Nubian kingdom south of Egypt that the kings of the Middle and the New Kingdom fought"],
+    ["state/land-of-punt", "Q282350", "Land of Punt", "Egyptian kings sent ships there for incense, gold and animals (account of the expedition of Hatshepsut)"],
     ["state/mitanni", "Q178665", "Mitanni", "Its king gave Thutmose IV a daughter in marriage (account of Thutmose IV)"],
     ["state/ancient-greece", "Q11772", "Ancient Greece", "Greek towns and Greek soldiers in Egypt from the Late Period on"],
     ["state/macedonia", "Q83958", "Macedonia", "The home of Alexander and of Ptolemy I"],

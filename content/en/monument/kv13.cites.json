@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/arizona-creasman-2013","loc":"","hash":"f48cfa3dbc578970","status":"unverifiable-by-index"},
+{"s":"source/arizona-sun-kings","loc":"","hash":"d6199b09e292d6a7","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.557","hash":"1c570b5dc7f2e9dd","status":"verified","terms":["Siptah"],"missing":["Bay"],"hint":["chief minister of King Siptah"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n556"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.557","hash":"1d3c388e710862ba","status":"verified","missing":["1914"],"hint":["very low, and largely filled up"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n556"}
+]}

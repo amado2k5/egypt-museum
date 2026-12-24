@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.358","hash":"62130841c05d710e","status":"verified","hint":["large Obelisk of the Sun"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n357"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.359","hash":"34042b9cbbb5e292","status":"verified","hint":["At the S.E. corner of the pyramid"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n358"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.359","hash":"a65d9243b962794e","status":"verified","hint":["granite papyrus-columns"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n358"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.359","hash":"b0cc7200441ada0e","status":"verified","missing":["Nyuserre"],"hint":["an easy winding path ascends"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n358"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.254","hash":"2ab6961610ad7485","status":"verified","terms":["Reliefs"],"missing":["Libya","Syria"],"hint":["conquest of Libyan and Syrian enemies"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n253"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.254","hash":"6df0acd33386a8e0","status":"verified","hint":["the middle one in the Abusir group"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n253"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.256","hash":"4f1d13a1e33906a8","status":"verified","terms":["Nubi"],"missing":["Khentikheus"],"hint":["Khenti-kheus and Nubi"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n255"}
+]}

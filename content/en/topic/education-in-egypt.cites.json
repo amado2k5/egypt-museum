@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/daily-news-egypt-education-2026","loc":"","hash":"2a03382283f50a6b","status":"unverifiable-by-index"},
+{"s":"source/egypt-a-country-study-1991","loc":"v.1 p.187","hash":"13846d0ecba95078","status":"verified","missing":["19"],"hint":["mosques and churches"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"v.1 p.187","hash":"35ce4c027790fccf","status":"verified","terms":["British","1882","1922"],"hint":["Muhammad Ali","1873","1882 and 1922"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"v.1 p.188","hash":"106e3dcd56c2a0db","status":"verified","terms":["1952"],"hint":["abolished all fees","doubled"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"v.1 p.188","hash":"9e4cef1bb115a522","status":"verified","hint":["75 percent","90 percent"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/unicef-egypt-education-2024","loc":"","hash":"b49c5c61547dd649","status":"unverifiable-by-index"},
+{"s":"source/unicef-egypt-education-2024","loc":"","hash":"bb293145707dae21","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egymonuments-qaytbay-complex","loc":"","hash":"22033cd1f0717cb2","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.228","hash":"74774cd4692d62a8","status":"verified","terms":["Sultan","1472","Cemetery","Cairo"],"missing":["Qaytbay","1474"],"hint":["Eastern Cemetery"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n227"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.228","hash":"91f623d9a93e0eff","status":"verified","terms":["12,000"],"hint":["forced to raise taxes on trade"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n227"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.230","hash":"fe4f667773949ec1","status":"verified","hint":["elaboration of interlaced arabesque"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n229"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.231","hash":"0841cc6d1b841f7a","status":"verified","hint":["roofed by an octagonal lantern"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n230"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.231","hash":"fe4f667773949ec1","status":"verified","hint":["sixteen-pointed star centred on the apex"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n230"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.232","hash":"2fa6ba6caee0577f","status":"verified","hint":["inlaid ivory"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n231"}
+]}

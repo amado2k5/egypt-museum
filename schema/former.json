@@ -3,6 +3,7 @@
  "former": {
   "group/amazigh": "group/berbers",
   "group/amazighi": "group/berbers",
+  "place/wadi-al-allaki": "place/wadi-allaqi",
   "state/chalcolithic": "period/before-writing",
   "state/mesolithic": "period/before-writing"
  },

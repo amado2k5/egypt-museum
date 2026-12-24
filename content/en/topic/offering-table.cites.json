@@ -1,5 +1,5 @@
 {"v":1,"cites":[
-{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.483","hash":"d8ac78649e4eaf79","status":"verified","hint":["offering-tables of silver, gold, and copper"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n482"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.483","hash":"35d468d349b3a00b","status":"verified","terms":["Thebes"],"missing":["Mentuemhat"],"hint":["offering-tables of silver, gold, and copper"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n482"},
 {"s":"source/maspero-manual-of-egyptian-archaeology-and-guide-to-the-study","loc":"","hash":"92bd0bc1fa00a0ee","status":"verified","terms":["Nile"],"hint":["height of the Nile at the different seasons"],"leaf":"https://www.gutenberg.org/ebooks/14400"},
 {"s":"source/maspero-manual-of-egyptian-archaeology-and-guide-to-the-study","loc":"","hash":"a44ab04a51251281","status":"verified","hint":["sculptured in relief with a service of loaves"],"leaf":"https://www.gutenberg.org/ebooks/14400"},
 {"s":"source/maspero-manual-of-egyptian-archaeology-and-guide-to-the-study","loc":"","hash":"dbc8d07d4e27f07b","status":"verified","hint":["mere flat discs"],"leaf":"https://www.gutenberg.org/ebooks/14400"},

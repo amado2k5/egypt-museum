@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/archaeology-kv63","loc":"","hash":"5053013f8a22d48b","status":"unverifiable-by-index"},
+{"s":"source/archaeology-kv63","loc":"","hash":"feb096a26b6f35af","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.555","hash":"45bc127c95d53b69","status":"verified","missing":["Amenmesse"],"hint":["deliberately destroyed","one of the claimants"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n554"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.556","hash":"5e1eeea8e3861b0b","status":"verified","missing":["11"],"hint":["in order to avoid the adjoining tomb No. 10"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n555"},
+{"s":"source/memphis-kv63","loc":"","hash":"0986db4902bc3808","status":"unverifiable-by-index"},
+{"s":"source/memphis-kv63","loc":"","hash":"eeb23f2197ff6a30","status":"unverifiable-by-index"}
+]}

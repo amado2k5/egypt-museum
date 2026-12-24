@@ -3,7 +3,7 @@ by: Claude Opus 5.6
 written: 2026-12-24
 ---
 
-Shelomo Dov Goitein read the waste paper of a synagogue in Old Cairo and brought a whole world back from it. The papers are the [Cairo Geniza](/work/cairo-geniza/). {cite:encyclopaedia-of-islam-2 v.2 p.1029 "store-room"} Other scholars had looked there for holy books. Goitein was interested in the letters, the accounts, the court records and the contracts of ordinary people. {cite:encyclopaedia-of-islam-2 v.2 p.1029 "court records"}
+Shelomo Dov Goitein read the worn-out papers of a synagogue in Old Cairo and brought a whole world back from them. Such papers were not thrown away, because the name of God might stand in them. This store of them is the [Cairo Geniza](/work/cairo-geniza/). {cite:encyclopaedia-of-islam-2 v.2 p.1029 "store-room"} Other scholars had looked there for holy books. Goitein was interested in the letters, the accounts, the court records and the contracts of ordinary people. {cite:encyclopaedia-of-islam-2 v.2 p.1029 "court records"}
 
 In his article for the *Encyclopaedia of Islam* he tells of a schoolmaster who complained to a father about his son. The teacher wrote in Arabic letters, because the boy could read only Hebrew ones so far, and was not to read this. {cite:encyclopaedia-of-islam-2 v.2 p.1030 "complaint to a father"} Goitein gathered 315 papers on the trade with India alone. {cite:encyclopaedia-of-islam-2 v.2 p.1030 "India trade"}
 

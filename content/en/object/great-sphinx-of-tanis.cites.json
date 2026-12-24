@@ -1,7 +1,6 @@
 {"v":1,"cites":[
 {"s":"source/louvre-crypt-of-the-sphinx","loc":"","hash":"240b85c71780ec88","status":"unverifiable-by-index"},
 {"s":"source/louvre-crypt-of-the-sphinx","loc":"","hash":"da378a965362af69","status":"unverifiable-by-index"},
-{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.343","hash":"afc22672a79d66e2","status":"verified","missing":["1927","Egyptologist"],"hint":["SPHINX FROM TANIS","Old Kingdom (?)"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n342"},
 {"s":"source/petrie-the-arts-and-crafts-of-ancient-egypt","loc":"","hash":"ebdd515766647219","status":"verified","terms":["Hyksos"],"hint":["roughly cut on the shoulders","clearly not the original inscriptions"],"leaf":"https://www.gutenberg.org/ebooks/52830"},
 {"s":"source/wikidata","loc":"Q6028852","hash":"240b85c71780ec88","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q6028852","hash":"a1e1d62b8b0c86e2","status":"unverifiable-by-index"}

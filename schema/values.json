@@ -1,7 +1,7 @@
 {
   "about": "The words that the museum prints as an occupation, an office or a title of a person (tools/ingest/lib/values.ts; decision D260). Wikidata links these statements to any item, so a nail disease stood as the office of Menkaure and an insect as the office of a general. Claude Opus 5.6 read every value on 24 December 2026. `known`: the values that are written. `out`: values that are no occupation, office or title, or that are a charge, a crime or a judgement, with the reason. `as`: a value in another language or spelling, and the word that is written for it. A value that stands in none of the three lists stops the ingest, so a new harvest cannot bring one in unread. For a person who may be living, schema/living.json is stricter.",
   "occupation": {
-    "known": [
+    "known": ["printer", "crime fiction writer", "hellenist", "etcher", "numismatist", "local historian", "Church Father",
       "executive director", "hotel owner", "sports official",
       "academic", "academic administrator", "acarologist", "accordionist", "accountant", "accounting manager", "acoustical engineer",
       "acting president", "activist", "actor", "actress", "administrator", "admiral", "adventurer", "adviser", "advocate", "Africanist",
@@ -148,7 +148,7 @@
       "watercolorist", "web developer", "weightlifter", "wet nurse", "wholesaler", "windsurfer", "women's rights activist", "world traveler",
       "wrestler", "writer", "YouTuber", "Zionist activist", "zoological collector", "zoologist", "ʾuṣūlī"
     ],
-    "out": {
+    "out": {"governor-general": "an office, not an occupation", "head of state": "an office, not an occupation", "King of Jerusalem": "an office, not an occupation", "Major": "a rank in the army", "baron": "a title",
       "administration": "an activity with no person named",
       "Al Ahly": "a sports club",
       "anti-Catholic activist": "a judgement",
@@ -223,7 +223,7 @@
       "Wikimedian": "a user of a website",
       "Women Living Under Muslim Laws": "an organisation"
     },
-    "as": {
+    "as": {"Church Fathers": "Church Father",
       "activism": "activist",
       "Anwalt": "lawyer",
       "Auther": "author",
@@ -273,7 +273,7 @@
     }
   },
   "office": {
-    "known": [
+    "known": ["Secretary-General of the United Nations", "secretary", "ambassador of the United Kingdom to Egypt",
       "apostle",
       "Chief Executive Officer of the Wikimedia Foundation", "chief operating officer", "Vice President of Sudan", "President of the High Executive Council of the Southern Sudan Autonomous Region", "President of the African Paralympic Committee", "Mayor of Châteauneuf-le-Rouge", "provincial superior", "Agha of the Janissaries",
       "Abbasid caliph", "Abbasid governor of Tarsus", "abbess", "abbot", "Abbot of Cluny", "Admiral president of the Royal Naval College",
@@ -532,7 +532,7 @@
       "superior": "says nothing",
       "teacher": "no office"
     },
-    "as": {
+    "as": {"United Nations Secretary-General": "Secretary-General of the United Nations",
       "18th dynasty pharaoh": "pharaoh of the Eighteenth Dynasty",
       "Arzobispo de Nova Justiniana y Todo Chipre": "Archbishop of Nova Justiniana and All Cyprus",
       "co-chairmanship": "co-chairperson",
@@ -558,7 +558,7 @@
     }
   },
   "title": {
-    "known": [
+    "known": ["baron of the French Empire",
       "Allamah", "Amir al-Mu'minin", "Baba", "baron", "Baron Clinton", "Baron Moyne", "Baron North", "Baron Shuttleworth", "baronet", "bey",
       "caliph", "count", "Count of Angoulême", "count of Artois", "count of Bar", "count of Brienne", "Count of Edessa",
       "count of Jaffa and Ascalon", "count of La Marche", "count of Verdun", "countess", "crown prince", "duke", "Duke of Fife",
@@ -575,7 +575,7 @@
       "professor": "no title of rank",
       "treasurer": "no title of rank"
     },
-    "as": {
+    "as": {"Baron of the First French Empire": "baron of the French Empire",
       "Basha": "pasha",
       "conde": "count",
       "Emir": "emir",

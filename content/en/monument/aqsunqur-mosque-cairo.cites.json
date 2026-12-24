@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.452","hash":"9fa9903a378a8ad0","status":"verified","hint":["made it known as the Blue Mosque"],"offset":0},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.160","hash":"5455e283f2911b2d","status":"verified","terms":["Amir","Aqsunqur","Sultan","Nasir","Muhammad"],"missing":["1347"],"hint":["sons-in-law of al-Nasir Muhammad"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n159"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.161","hash":"4bbad30cdfda6069","status":"verified","hint":["Ibrahim Agha during the Ottoman restorations of 1652"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n160"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.161","hash":"5455e283f2911b2d","status":"verified","terms":["Amir","Aqsunqur","Sultan","Nasir","Muhammad","1347"],"hint":["also known as the Blue Mosque"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n160"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.161","hash":"6192d93a6f2ea94c","status":"verified","missing":["Mecca"],"hint":["structural irregularity of the building"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n160"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.162","hash":"26f0b25bab365fa8","status":"verified","terms":["Iznik"],"hint":["These tiles are Iznik"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n161"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.162","hash":"6192d93a6f2ea94c","status":"verified","terms":["Mecca"],"hint":["aligned to the street and not Mecca"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n161"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.162","hash":"9f1bc35e4e7c06ab","status":"verified","hint":["white marble minbar"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n161"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.163","hash":"339ae537eee56952","status":"verified","terms":["Ludwig","Prayer"],"missing":["Deutsch"],"hint":["The Prayer at the Tomb"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n162"}
+]}

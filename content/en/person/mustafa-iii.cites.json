@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.500","hash":"7628fc6e40e832de","status":"verified","hint":["بالعلوم الرياضيه والنجوميه","بثلاث كتب"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-ba-copy-164344","loc":"p.232","hash":"a564ef8379aa1f40","status":"verified","hint":["سبيل السلطان مصطفى"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-164344/page/n231"},
+{"s":"source/ali-mubarak-al-khitat-al-tawfiqiyya-bulaq-1887-1888-ba-copy-187967","loc":"p.327","hash":"cf211ed3e85d3ff3","status":"verified","missing":["1758","1759","Sayyida","Zaynab"],"hint":["سبيل السلطان مصطفى"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-187967/page/n326"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.409","hash":"c9e402a6b35c64af","status":"verified","terms":["Isthmus","Suez"],"hint":["admirer of Frederick the Great"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n408"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.203","hash":"2837db8517cb9da1","status":"verified","terms":["1769","Ali","Bey","Syria"],"hint":["ruled Egypt autocratically"],"offset":0},
+{"s":"source/wikidata","loc":"Q12178566","hash":"7628fc6e40e832de","status":"unverifiable-by-index"}
+]}

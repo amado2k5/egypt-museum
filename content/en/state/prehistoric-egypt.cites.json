@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.73","hash":"64af2f6e808f5767","status":"verified","missing":["Rain"],"hint":["flint","rains"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n72"},
+{"s":"source/cu-boulder-nabta-playa-1998","loc":"","hash":"c2be69905179b3d9","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.136","hash":"52132c3e59f9aa9f","status":"verified","terms":["Merimde","Delta"],"hint":["granary pit"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n135"},
+{"s":"source/ucl-badarian-culture","loc":"","hash":"4520a3439d647d22","status":"unverifiable-by-index"},
+{"s":"source/uee-chronology","loc":"","hash":"372fbc754e432226","status":"unverifiable-by-index"},
+{"s":"source/uee-chronology","loc":"","hash":"b662c399f09fc981","status":"unverifiable-by-index"},
+{"s":"source/uee-chronology","loc":"","hash":"e61c460f0721deae","status":"unverifiable-by-index"}
+]}

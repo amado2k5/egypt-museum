@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.206","hash":"71db994beb7b539d","status":"verified","missing":["50,000"],"hint":["من بلاد الانكليز فيه بضائع"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.207","hash":"67a52b2d94c068c5","status":"verified","hint":["يكبسون الدور","مراكب الافرنج"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.207","hash":"71db994beb7b539d","status":"verified","missing":["50,000"],"hint":["خمسون الف كيس ثمن غلال وخيول"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.90","hash":"ba18658d1435e560","status":"verified","missing":["466","Cairo","Citadel","340"],"hint":["ثلاثماية ونيف واربعون"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.285","hash":"f387cf026bd86096","status":"verified","terms":["Alexandria","Rosetta"],"hint":["Alexandria yielded to General Fraser"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n284"},
+{"s":"source/wikidata","loc":"Q78994","hash":"73bfc6a99002d160","status":"unverifiable-by-index"}
+]}
