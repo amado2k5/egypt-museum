@@ -466,8 +466,9 @@ function build(k: Kept, id: string): Rec {
   if (relabel?.[4]) names.push({ t: relabel[4], lang: 'ar' });
   if (e.ar && arabic(e.ar) && e.ar !== relabel?.[4]) names.push({ t: e.ar, lang: 'ar', ...(relabel?.[4] ? { type: 'variant' as const } : {}), s: 0 });
   // The label of the source stays among the names of a record that has another label (schema/record-fixes.json), when the
-  // new label does not hold it: "Moses" says nothing beside "Moses, bishop of Awsim", and stands for a prophet.
-  for (const a of [...(relabel && !label.includes(e.en!) && !(k.cls === 'person' && titleOfALife(e.en!)) ? [e.en!] : []), ...(e.aen ?? []).slice(0, 8)]) if (a !== label && !names.some((n) => n.t === a)) names.push({ t: a, lang: 'en', type: 'variant', s: 0 });
+  // new label does not hold it: "Moses" says nothing beside "Moses, bishop of Awsim", and stands for a prophet. A label of
+  // more than 80 letters is a sentence about the thing, not a name.
+  for (const a of [...(relabel && e.en!.length <= 80 && !label.includes(e.en!) && !(k.cls === 'person' && titleOfALife(e.en!)) ? [e.en!] : []), ...(e.aen ?? []).slice(0, 8)]) if (a !== label && !names.some((n) => n.t === a)) names.push({ t: a, lang: 'en', type: 'variant', s: 0 });
   for (const a of [e.ar, ...(e.aar ?? []).slice(0, 4)]) {
     if (!a || names.some((n) => n.t === a)) continue;
     if (arabic(a)) names.push({ t: a, lang: 'ar', type: 'variant', s: 0 });

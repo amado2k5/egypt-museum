@@ -164,6 +164,11 @@ export function recordLine(rec: Rec): string {
   rankByHand(c);
   englishTitle(c);
   houseStyle(c);
+  // "Tiraz, also written: Tiraz" says nothing. An ancient name that is spelled like the label stays: it says who used it.
+  if (Array.isArray(c.names)) {
+    const others = (c.names as { t?: string; lang?: string; type?: string }[]).filter((n) => !(n.t === c.label && n.lang === 'en' && (!n.type || n.type === 'variant' || n.type === 'native')));
+    if (others.length) c.names = others; else delete c.names;
+  }
   guardEarlyYears(c);
   if (typeof c.desc === 'string' && unfitDescription(String(c.id), c.desc)) delete c.desc;
   const out: Record<string, unknown> = {};
