@@ -7,7 +7,7 @@
     {"set": "egyptian-revolution-1952", "pictures": 20, "how": "every picture on a contact sheet, 200 px a picture; 3 doubtful ones at 530 px", "at": "2026-12-24"},
     {"set": "elephantine-papyri", "pictures": 743, "how": "every picture on contact sheets of 80, 160 px a picture (fragments of papyrus with writing); 6 doubtful ones at 530 px", "at": "2026-12-24"},
     {"set": "frith-egypt", "pictures": 233, "how": "every picture on contact sheets of 48, 200 px a picture; 6 doubtful ones at 530 px", "at": "2026-12-24"},
-    {"set": "hand-picked", "pictures": 78, "how": "every picture as a small picture before the harvest, and twice from the original on contact sheets of 40, 240 and 260 px a picture; 11 doubtful ones at 600 px or more", "at": "2026-12-24"},
+    {"set": "hand-picked", "pictures": 240, "how": "every picture as a small picture before the harvest; the first 78 twice from the original on contact sheets of 40, 240 and 260 px a picture, the other 162 once at 330 or 380 px beside the record that asked for them; 11 and 24 doubtful ones at 600 px or more, every painting with a holy scene and every church at 800 px or more", "at": "2026-12-24"},
     {"set": "history-of-cairo", "pictures": 2775, "how": "every picture on contact sheets of 80, 160 px a picture; 49 doubtful ones at 320 to 530 px", "at": "2026-12-24"},
     {"set": "islamic-architecture-cairo", "pictures": 4498, "how": "every picture on contact sheets of 80, 160 px a picture; 87 doubtful ones at 320 to 530 px", "at": "2026-12-24"},
     {"set": "lepsius-denkmaeler", "pictures": 1, "how": "the one picture at 790 px", "at": "2026-12-24"},
@@ -33,7 +33,9 @@
     {"id": "media/commons-48230362", "flag": "prophet-depiction", "why": "a street with a mosque in Cairo; no figure of a prophet (the word stands in the names of the authors)"},
     {"id": "media/commons-51283968", "flag": "human-remains", "why": "coffins and mummy cases in the glass cases of the Egyptian Museum; no human remains can be seen"},
     {"id": "media/commons-51286421", "flag": "human-remains", "why": "coffins and mummy cases in the glass cases of the Egyptian Museum; no human remains can be seen"},
-    {"id": "media/commons-179682706", "flag": "prophet-depiction", "why": "a book with writing only: the name of the translator, Saadia ben Joseph, gave the flag"}
+    {"id": "media/commons-179682706", "flag": "prophet-depiction", "why": "a book with writing only: the name of the translator, Saadia ben Joseph, gave the flag"},
+    {"id": "media/commons-22174172", "flag": "prophet-depiction", "why": "the word that asked for the flag is the name of the painter, Jacques-Louis David; the picture shows Napoleon"},
+    {"id": "media/commons-9564502", "flag": "human-remains", "why": "the picture shows the closed coffin with its carved lid; nothing of the body is seen"}
   ],
   "drop": [
     {"id": "media/commons-73991", "why": "not needed: a second, weaker copy of 60499077"},
@@ -979,6 +981,14 @@
     {"id": "media/commons-202029959", "why": "a private person close up, whom no caption names (in doubt: left out)"},
     {"id": "media/commons-202031546", "why": "not usable: the picture lies on its side"},
     {"id": "media/commons-202032493", "why": "not usable: the picture lies on its side"},
-    {"id": "media/commons-202032494", "why": "not usable: the picture lies on its side"}
+    {"id": "media/commons-202032494", "why": "not usable: the picture lies on its side"},
+    {"id": "media/commons-50440837", "why": "a painting of the battle of Tel el-Kebir that shows dead and wounded soldiers in front"},
+    {"id": "media/commons-85664770", "why": "a drawing of the sea battle of Ramesses III that is full of the dead"},
+    {"id": "media/commons-2696347", "why": "a painting of the battle of the Nile with drowning men in front, some of them without life (in doubt: left out)"},
+    {"id": "media/commons-18178579", "why": "the licence cannot be what the file page says: a press photograph of 1956 by an unknown photographer, given as the work of a maker who died seventy years ago"},
+    {"id": "media/commons-34648936", "why": "the mosaic over the gate shows the flight into Egypt with the child Jesus, a prophet"},
+    {"id": "media/commons-96367621", "why": "the painted apse of a church: in the half-dome, cut by the edge, sits the Virgin with the child Jesus, a prophet, and figures stand in the niches (in doubt: left out)"},
+    {"id": "media/commons-193031", "why": "the file page names no maker and no source, and CC BY-SA asks for the name"},
+    {"id": "media/commons-36429542", "why": "the print of 1572 shows a naked man in front, and it would lead the page of a scholar"}
   ]
 }
