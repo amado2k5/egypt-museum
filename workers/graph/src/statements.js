@@ -15,14 +15,15 @@ export const REL_TYPES = Object.freeze([
   'BUILT', 'DESIGNED_BY', 'COMMISSIONED_BY', 'COMMISSIONED', 'PATRON_OF', 'FOUNDED_BY', 'FOUNDER_OF', 'FOUNDED_IN',
   'NAMED_AFTER', 'AUTHOR_OF', 'WRITTEN_BY', 'DIRECTED_BY', 'COMPOSED_BY', 'FEATURES', 'ABOUT', 'DEPICTS', 'HELD_BY',
   'FOUND_AT', 'MADE_IN', 'EXCAVATED_BY', 'DEDICATED_TO', 'OCCURRED_AT', 'HAD_PARTICIPANT', 'PARTICIPATED_IN',
-  'RELATED_TO', 'SAME_AS', 'NEAR', 'PLATE_OF', 'INSCRIBED_WITH',
+  'RELATED_TO', 'SAME_AS', 'NEAR', 'NAMESAKE_NEAR', 'PLATE_OF', 'INSCRIBED_WITH',
 ]);
 
 /**
- * The two types that give a record its chapter and its reach. Thousands of records share one chapter, so a path
- * through a chapter says little. A path search tries every other type first.
+ * The types that lead a path astray: the two that give a record its chapter and its reach, and the like names.
+ * Thousands of records share one chapter, so a path through a chapter says little; and that two villages have a
+ * like name says nothing about their history. A path search tries every other type first.
  */
-export const HUB_TYPES = Object.freeze(['IN_PERIOD', 'ON_REACH']);
+export const HUB_TYPES = Object.freeze(['IN_PERIOD', 'ON_REACH', 'NAMESAKE_NEAR']);
 /** The types that make a chain: who ruled after whom, what came after what, who is the child of whom. */
 export const LINEAGE_TYPES = Object.freeze(['SUCCESSOR_OF', 'FOLLOWS', 'CHILD_OF']);
 /** The types that say where an object was found, where it was made, who holds it and where it is. */

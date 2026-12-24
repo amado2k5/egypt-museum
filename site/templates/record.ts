@@ -51,6 +51,8 @@ export function connections(store: Store, r: R): Group[] {
     if (!p) continue;
     const x = store.byId.get(e[1]);
     if (!x) continue;
+    // An edge that reads the same in both directions (two places with a like name beside each other): one list.
+    if (p.sym) { add(`o-${e[0]}`, p.out, e[1]); continue; }
     // A governorate lists its districts, and a district its cities, towns, villages and quarters, in full.
     if (r.cls === 'place' && x.cls === 'place' && (e[0] === 'located_in' || e[0] === 'part_of') && (r.kind === 'governorate' || r.kind === 'district')) {
       if (x.kind === 'district') add('i-districts', t('rec.group.districts'), e[1]);
@@ -118,8 +120,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   if (r.geo) {
     const [la, lo] = r.geo;
     const text = `${Math.abs(la).toFixed(4)}° ${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(4)}° ${lo >= 0 ? 'E' : 'W'}`;
-    // What kind of point it is, said plainly: the centre of a unit, a rough position, or a point moved to a district.
-    const kindOfPoint = r.flags?.includes('rough-position') ? t('rec.geo.rough') : r.geop === 'centroid' ? t('rec.geo.centroid') : '';
+    // What kind of point it is, said plainly: the centre of a unit, a rough position, or a point that does not agree with the stated unit.
+    const kindOfPoint = r.flags?.includes('doubtful-position') ? t('rec.geo.doubt') : r.flags?.includes('rough-position') ? t('rec.geo.rough') : r.geop === 'centroid' ? t('rec.geo.centroid') : '';
     // Two maps of the same point: the museum's own atlas, and OpenStreetMap for the streets of today.
     const onAtlas = (r.cls === 'place' || r.cls === 'monument') && la >= FRAME.south && la <= FRAME.north && lo >= FRAME.west && lo <= FRAME.east;
     row(t('rec.coords'), h`${text}${onAtlas ? h` <a href="${atlasAt(la, lo)}">${t('rec.onAtlas')}</a> ·` : ''} <a class="ext" href="https://www.openstreetmap.org/?mlat=${la}&amp;mlon=${lo}#map=13/${la}/${lo}" rel="external">${t('rec.openMap')}</a>${
@@ -160,7 +162,9 @@ function namePlate(r: R): Raw | '' {
     latin.length ? h`<p class="variants">${t('rec.name.latin')}: ${joinParts(latin.map((n) => foreign(n.t, n.lang)), ', ')}</p>` : ''}${
     variantsOther.length ? h`<p class="variants">${joinParts(variantsOther.map((n) => foreign(n.t, n.lang)), ', ')}</p>` : ''}${
     r.flags?.includes('romanised') ? h`<p class="variants note-own">${t('rec.flag.romanised')}</p>` : ''}${
-    r.flags?.includes('ar-spaced') && typeof r.x?.arList === 'string' ? h`<p class="variants note-own">${t('rec.flag.arSpaced.a')} ${foreign(r.x.arList as string, 'ar')}. ${t('rec.flag.arSpaced.b')}</p>` : ''}</div>`;
+    r.x?.listNote === true && typeof r.x?.arList === 'string'
+      ? h`<p class="variants note-own">${t('rec.listNote.a')} ${foreign(r.x.arList as string, 'ar')}. ${t('rec.listNote.b')}${r.flags?.includes('ar-spaced') ? ` ${t('rec.flag.arSpaced.b')}` : ''}</p>`
+      : r.flags?.includes('ar-spaced') && typeof r.x?.arList === 'string' ? h`<p class="variants note-own">${t('rec.flag.arSpaced.a')} ${foreign(r.x.arList as string, 'ar')}. ${t('rec.flag.arSpaced.b')}</p>` : ''}</div>`;
 }
 
 function sourcesSection(store: Store, r: R, notes: Notes): Raw {
