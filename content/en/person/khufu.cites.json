@@ -7,6 +7,6 @@
 {"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"9559c025952d807e","status":"verified","hint":["radishes and onions and leeks"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
 {"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"c03690c5d4072946","status":"verified","terms":["Khufu"],"missing":["Greek","100,000"],"hint":["shut up all the temples","hundred thousand men at a time"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
 {"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.119","hash":"3e8df7d3d7a56117","status":"verified","terms":["Petrie","Abydos"],"missing":["Flinders"],"hint":["small ivory statuette of Khufu","Abydos"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n118"},
-{"s":"source/pleiades","loc":"420811320","hash":"612e33bb92416548","status":"unverifiable-by-index"},
-{"s":"source/pleiades","loc":"420811320","hash":"6309b8ab167c8700","status":"unverifiable-by-index"}
+{"s":"source/pleiades","loc":"420811320","hash":"6309b8ab167c8700","status":"unverifiable-by-index"},
+{"s":"source/pleiades","loc":"420811320","hash":"80a8190cafd310c0","status":"unverifiable-by-index"}
 ]}

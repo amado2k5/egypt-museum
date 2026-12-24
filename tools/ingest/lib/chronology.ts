@@ -1,8 +1,9 @@
 // Time helpers: the thirty chapters, dynasties, and the reading of period words that museums use.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { centuryName, centuryOf } from '../../../site/lib/dates.ts';
 import { ROOT } from './paths.ts';
-import type { DateV } from './types.ts';
+import type { DateV, Rel } from './types.ts';
 
 export type Chapter = {
   n: number; id: string; label: string; long: string; start: number; end: number | null; hue: number;
@@ -205,6 +206,38 @@ export function lifeCannotBe(start: DateV | undefined, end: DateV | undefined): 
 }
 
 /**
+ * The chapters of a state that is known by its first and its last year, the one it lived in longest first. Hatti began
+ * ten years before the end of the Middle Kingdom, and it is a state of the New Kingdom. A chapter that it filled almost
+ * as long is named too (the Mamluk sultanate has two), and the first one in which it lived for twenty years.
+ */
+export function chaptersOfSpan(start: DateV | undefined, end: DateV | undefined): string[] {
+  if (!start || !end || end.y <= start.y) return [];
+  const spans = CHAPTERS.map((c) => ({ id: c.id, years: Math.min(end.y, c.end ?? THIS_YEAR_CAP) - Math.max(start.y, c.start) })).filter((x) => x.years > 0);
+  const longest = [...spans].sort((a, b) => b.years - a.years)[0];
+  if (!longest) return [];
+  const more = spans.filter((x) => x !== longest && (x.years >= 0.8 * longest.years || x === spans.find((f) => f.years >= 20)));
+  return [longest, ...more].slice(0, 3).map((x) => x.id);
+}
+
+/**
+ * True for a person whom the source describes as an ancient Egyptian and whose years lie in the Middle Ages or later:
+ * "Ancient Egyptian high priest", died 1259. The year has lost its minus. An "Ancient
+ * Egypt contemporary poet" born in 1935 is no ancient Egyptian, and an ancient Egyptian astrologer of the fifth century is one.
+ */
+export const signIsMissing = (desc: string | undefined, start: DateV | undefined, end: DateV | undefined): boolean =>
+  /^(?:ancient egyptian\b|\d+(?:st|nd|rd|th) dynasty\b)/i.test(desc ?? '') && ((end ?? start)?.y ?? 0) >= 700;
+
+/**
+ * The years in which a person was active, as one text: "1978/2008". A date that the source gives to the century
+ * is one year there ("+0300"), and that year must not stand on a page: it is "3rd century".
+ */
+export function activeText(from: DateV | undefined, to: DateV | undefined): string {
+  const coarse = (d: DateV | undefined) => (d?.p === 'century' ? centuryName(centuryOf(d.y)) : undefined);
+  const [a, b] = [coarse(from), coarse(to)];
+  if (a || b) return [...new Set([a ?? (from ? yearText(from.y) : undefined), b ?? (to ? yearText(to.y) : undefined)])].filter(Boolean).join(' to ');
+  return `${from?.y ?? ''}/${to?.y ?? ''}`;
+}
+/**
  * A life of more than 110 years that is not longer than 130: the dates stay, for tradition gives Shenute 118 years, and
  * the note of the death says how long a life the two dates make.
  */
@@ -297,4 +330,22 @@ export function otherYearInDescription(desc: string | undefined, start: DateV | 
 
 export function yearText(y: number): string {
   return y < 0 ? `${-y} BCE` : `${y}`;
+}
+
+/** Year of the Roman conquest of Egypt. */
+const ROMAN = -30;
+/**
+ * A person of ancient Egypt for whom the source names two fathers or two mothers: Siptah, son of Seti II and son of
+ * Amenmesse. One of the two at most is right, so both are marked as uncertain. Under the Romans the second father is as a
+ * rule the one who adopted (Augustus and Caesar), and both statements stand. Returns the number of relations marked.
+ */
+export function twoParents(rel: Rel[], year: number | undefined): number {
+  if (year === undefined || year >= ROMAN) return 0;
+  let marked = 0;
+  for (const role of ['father', 'mother']) {
+    const of = rel.filter((r) => r[0] === 'child_of' && r[2]?.role === role);
+    if (new Set(of.map((r) => r[1])).size < 2) continue;
+    for (const r of of) if (r[2]!.cert === undefined) { r[2]!.cert = 'uncertain'; marked++; }
+  }
+  return marked;
 }

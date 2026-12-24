@@ -711,7 +711,40 @@ entities that nobody asked for.
 
 A join or a rename leaves an alias, and the site sends the old address on. A story that names the old id stopped the
 build. `tools/ingest/content-ids.ts` puts the present id into `content/`, `schema/` and `site/config/`. It runs after an
-ingest or a merge that joined records.
+ingest or a merge that joined records. The Wikidata tool stops when a
+record that it would leave out is named in a text of `content/` or in `schema/search-guides.json`, so that a person
+decides: the text or the record.
+
+### D167 · A record is in the museum when one line says what it has to do with Egypt
+
+The harvest held every event that names the Mediterranean Sea and every person who died on it: the Franco-Dutch War, the
+Punic Wars, 165 politicians of Syria. An event, a person, a topic, a group or a work of the Wikidata tool now keeps its
+record only when a word of its name or description, a statement, or a close link to such a record names Egypt, an
+Egyptian place, state or office (`tools/ingest/lib/belong.ts`, `schema/belong.json`; `04-architecture.md`, section 5b).
+A citizenship of the United Arab Republic alone, 1958 to 1961, is no tie for a Syrian. `keep` holds the 21 entities that
+a person kept against the rule, each with a page of a book or with the text of the museum that needs it. The whole list
+of what the rule drops was read before it was used, and each id that went stands in `schema/former.json`. The same
+rule says what may be of the first importance: a thing that is itself in Egypt or of Egypt; an accident never is.
+
+Our choice, and open to change: Lady Strangford, Operation Tiger, the Aterian, Latifi, Umayyad
+architecture and the Dom people have a tie that a reader could argue for, and they are left out. So are Tony Fasson and
+Colin Grazier, who died taking the code books out of the submarine U-559 off Port Said on 30 October 1942: they come
+back when the museum has a record of that event.
+
+### D168 · The states are a list that a person wrote, and a new one stops the ingest
+
+Wikidata types as a state what a book calls a period, a dynasty, a chapter or a policy; "Roman Egypt" had two records and
+the Fatimids four. `schema/states.json` names each state of the museum: the line of the states that ruled Egypt, from
+the first kings to the Arab Republic, the numbered dynasties, the names of eras, and the states abroad with what ties
+each to Egypt. An entity that Wikidata types as a state and that is not on the list stops the run. Set aside: a rule
+by type, which gave the two and the four.
+
+### D169 · A subject that the harvest lacks can come from a book
+
+The opening of the Suez Canal, the building of the High Dam and the Arab Republic of Egypt had no entity in the stored
+harvest, or one without a date. `schema/book-records.json` holds such records with a page for every fact, and
+`base` writes them into `data/<class>/books-00.jsonl`. It is for a few well-known subjects, not a second way to
+write records.
 
 ## The Writing hall (added with Set 8)
 

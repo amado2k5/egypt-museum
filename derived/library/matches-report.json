@@ -25,15 +25,15 @@
       "no_usable_name": 33
     },
     "event": {
-      "records": 706,
-      "with_hits": 108,
-      "hits": 450,
+      "records": 607,
+      "with_hits": 107,
+      "hits": 455,
       "no_usable_name": 0
     },
     "group": {
-      "records": 130,
-      "with_hits": 60,
-      "hits": 310,
+      "records": 125,
+      "with_hits": 57,
+      "hits": 295,
       "no_usable_name": 1
     },
     "holder": {
@@ -43,9 +43,9 @@
       "no_usable_name": 0
     },
     "monument": {
-      "records": 2274,
-      "with_hits": 372,
-      "hits": 1584,
+      "records": 2262,
+      "with_hits": 369,
+      "hits": 1573,
       "no_usable_name": 261
     },
     "object": {
@@ -61,15 +61,15 @@
       "no_usable_name": 0
     },
     "person": {
-      "records": 3442,
-      "with_hits": 792,
-      "hits": 3707,
+      "records": 3384,
+      "with_hits": 784,
+      "hits": 3695,
       "no_usable_name": 28
     },
     "place": {
       "records": 5599,
-      "with_hits": 1501,
-      "hits": 6126,
+      "with_hits": 1502,
+      "hits": 6128,
       "no_usable_name": 33
     },
     "reach": {
@@ -79,15 +79,15 @@
       "no_usable_name": 1
     },
     "state": {
-      "records": 140,
-      "with_hits": 89,
-      "hits": 496,
+      "records": 119,
+      "with_hits": 78,
+      "hits": 431,
       "no_usable_name": 0
     },
     "topic": {
-      "records": 223,
-      "with_hits": 126,
-      "hits": 732,
+      "records": 195,
+      "with_hits": 106,
+      "hits": 615,
       "no_usable_name": 0
     },
     "work": {

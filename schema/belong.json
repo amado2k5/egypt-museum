@@ -1,0 +1,61 @@
+{
+  "about": "Why a record of the Wikidata tool is in a museum of Egypt (tools/ingest/lib/belong.ts). The harvest holds every event that names the Mediterranean Sea and every person who died on it. An event, a person or a subject keeps its record only when one line can say what it has to do with Egypt. 'words' are parts of regular expressions: one of them in the label, in another English name or in the description is a reason. 'names' are those of them that are also names of people: in the name of a person they say nothing. 'egypt' is the country of today and what Wikidata calls Egypt in other times. 'statements' are the properties whose value is a reason when it is one of these, a place or a monument of Egypt with a record, an office of rule, or has one of the words in its label. For the properties of 'through' a value also counts when its own country is Egypt (a club, a university). 'wide' are values that say nothing, because they are larger than Egypt. 'union': the United Arab Republic was Egypt and Syria from 1958 to 1961. Its citizenship says nothing about a person who also has a citizenship of the 'other' part, or whose description has that word. 'many': a country counts as one of a list no longer than this; a language or a people of twenty countries is not of Egypt because Egypt is one of the twenty. 'kin' are the properties that carry a reason one step further: to the family, the teacher and the pupil of a person, and from a part to the whole. 'took_part' gives an event a reason when so many people who have a reason themselves took part in it. 'offices' are offices whose holders were sovereigns of Egypt in some years. 'keep' are entities that stay although the rule finds no reason, and 'out' those that go although it finds one: the Wikidata id, the label, the reason. 'lower' are records that stay and that are not of the first importance, although many languages have an article. By rule a record is of the first importance only when its own name or description has one of the words, or a statement of its own country or place names Egypt; an accident never is. 'first' are records that are of the first importance against this rule. The label is read back from the stored file, and a row that finds nothing stops the run. The published addresses of the records that go stand in schema/former.json (gone).",
+  "words": ["egypt\\w*", "cairo", "cairene", "alexandri\\w*", "nile", "suez", "sinai", "copt\\w*", "mamlu[kc]\\w*", "mameluke\\w*", "fatimid\\w*", "ayyubid\\w*", "tulunid\\w*", "ikhshidid\\w*", "ptolem\\w*", "pharao\\w*", "nubia\\w*", "memphis", "theban", "giza", "luxor", "karnak", "aswan", "damietta", "rosetta", "fustat", "port said", "khediv\\w*", "(?:el|al) alamein", "al-?azhar", "hieroglyph\\w*", "hyksos", "dynasty (?:\\d+|[ivx]+)", "\\d+(?:st|nd|rd|th) dynasty", "muhammad ali", "mehmed ali", "saladin", "nasser", "amarna", "deir el", "saqqara", "faiyum", "fayum", "oxyrhynch\\w*", "gaza"],
+  "names": ["nasser", "muhammad ali", "mehmed ali", "saladin", "gaza"],
+  "wide": ["Mediterranean Sea", "Eastern Mediterranean", "Southern Mediterranean", "Red Sea", "Middle East", "Near East", "Ancient Near East", "North Africa", "Northern Africa", "Africa", "Asia", "West Asia", "Sahara", "Sahel", "Libyan Desert", "Maghreb", "Mashriq", "Levant", "Fertile Crescent", "Arab world", "Muslim world", "Islamic world", "Roman Empire", "Byzantine Empire", "Ottoman Empire", "World War I", "World War II", "Berbers", "Arab–Byzantine wars"],
+  "egypt": [
+    ["Q79", "Egypt"],
+    ["Q170468", "United Arab Republic"],
+    ["Q124943", "Kingdom of Egypt"]
+  ],
+  "statements": {
+    "event": ["P17", "P276", "P131", "P495", "P1001", "P159", "P740", "P361", "P710", "P1344", "P2348", "P138", "P189", "P112", "P921", "P2596"],
+    "person": ["P27", "P19", "P20", "P119", "P551", "P937", "P39", "P97", "P53", "P69", "P108", "P463", "P102", "P106", "P101", "P140", "P607", "P1344", "P800", "P54", "P2348", "P2596", "P172", "P103"],
+    "topic": ["P17", "P276", "P131", "P495", "P1001", "P159", "P740", "P361", "P2348", "P2596", "P279", "P31", "P36", "P112", "P138", "P921", "P366", "P101", "P140", "P127", "P137", "P37", "P155", "P156", "P50", "P86", "P136", "P189", "P195", "P1269", "P1408", "P103", "P180", "P84", "P88", "P176"],
+    "group": ["P17", "P276", "P131", "P495", "P1001", "P159", "P740", "P361", "P2348", "P2596", "P279", "P112", "P127", "P138", "P140", "P463", "P118", "P115", "P155", "P156", "P1365", "P1366", "P921", "P53", "P37", "P2936"],
+    "work": ["P17", "P276", "P131", "P495", "P1001", "P159", "P740", "P361", "P2348", "P2596", "P50", "P57", "P58", "P86", "P98", "P110", "P123", "P161", "P162", "P170", "P175", "P136", "P407", "P1071", "P180", "P189", "P195", "P291", "P840", "P915", "P921", "P144", "P941", "P179", "P272", "P138", "P84", "P88", "P112", "P37", "P7937"]
+  },
+  "through": ["P19", "P20", "P39", "P54", "P69", "P102", "P108", "P119", "P361", "P463", "P551", "P607", "P937", "P1344", "P50", "P57", "P58", "P86", "P98", "P112", "P161", "P162", "P170", "P175", "P272", "P291", "P123", "P118"],
+  "many": 5,
+  "union": {"state": "Q170468", "other": "Syria\\w*"},
+  "kin": {
+    "person": ["P22", "P25", "P26", "P40", "P3373", "P1066", "P802"],
+    "event": ["P361"],
+    "group": ["P361", "P279"],
+    "work": ["P361", "P155", "P156"]
+  },
+  "took_part": {"properties": ["P607", "P1344"], "people": 3},
+  "offices": [
+    {"wikidata": "Q28541943", "label": "Abbasid caliph", "years": [[750, 969], [1171, 1250]], "why": "Egypt was a province of the Abbasid caliphs from 750, and Saladin had the Abbasid caliph named in the Friday prayer again in 1171"}
+  ],
+  "keep": [
+    ["Q42005", "Black Death", "The plague reached Egypt in 1348 (chapter The Bahri Mamluks, and the story The Black Death in Cairo)"],
+    ["Q6254", "Diaspora Revolt", "The Jews of Egypt rose in 115 (chapter Roman Egypt)"],
+    ["Q313922", "Epiphanius of Salamis", "Theophilus of Alexandria had him call the council in Cyprus that condemned the writings of Origen (Sharpe, The History of Egypt, vol. 2, p. 331 of the scan)"],
+    ["Q238440", "Battle of Navarino", "The fleet that Ibrahim Pasha had with him in Greece was destroyed there in 1827 (Baedeker 1914, p. 127; chapter Muhammad Ali)"],
+    ["Q1265674", "Diocletianic Persecution", "The Coptic church counts its years from the reign of Diocletian, as the Era of the Martyrs (Milne, A History of Egypt under Roman Rule, p. 110 of the scan)"],
+    ["Q517", "Napoleon", "He led the French invasion of Egypt in 1798; Wikidata names him as a founder of the Institut d'Égypte"],
+    ["Q193027", "Mawlid", "Barquq kept the feast every year in a tent in the Citadel (al-Maqrizi, al-Suluk, vol. 9, p. 456; the story of feasts and holidays)"],
+    ["Q514400", "Eid al-Adha", "For this feast the flocks of sheep came into Cairo (Lane 1836, vol. 2, p. 277; the story of feasts and holidays)"],
+    ["Q4231368", "walī", "The dispute of 1711 in Cairo about customs at the tombs of saints (al-Jabarti, vol. 1, p. 106; the story of the dead and their tombs)"],
+    ["Q4213995", "Karāma", "In 1711 two scholars of Cairo wrote that the wonders of saints do not end at death (al-Jabarti, vol. 1, p. 107; the story of the dead and their tombs)"],
+    ["Q193476", "Pan-Arabism", "A belief in pan-Arab unity was part of the politics of Nasser (Egypt: A Country Study, p. 288 of the scan)"],
+    ["Q2892720", "Sufi", "Saladin opened the first khanqah of Egypt, a house for Sufis from distant lands (al-Maqrizi, al-Khitat, vol. 1, p. 2361)"],
+    ["Q2433141", "Tilawa", "Muhammad Rifat recited the Qur'an at the opening of Egyptian Radio in 1934 (chapter The Kingdom of Egypt)"],
+    ["Q9129", "Greek", "Under the Ptolemies the king, the court and the army were Greek (Budge, A History of Egypt, vol. 8, p. 142; chapter The Ptolemies)"],
+    ["Q36730", "Ottoman Turkish", "In 1711 a Turkish preacher spoke in the mosque of al-Mu'ayyad in Cairo (al-Jabarti, vol. 1, p. 106; chapter Ottoman Egypt)"],
+    ["Q56467", "Modern Standard Arabic", "Arabic is the official language of the state in the constitution of 1923 (p. 18 of the scan)"],
+    ["Q15763", "Circassians", "Barquq, who took the throne of Egypt in 1382, was a Circassian (Ibn Taghribirdi, vol. 12, p. 223; Lane-Poole, p. 350)"],
+    ["Q180688", "Bedoui", "Bedouin robbed a caravan on the road from Suez to Cairo in January 1804 (al-Jabarti, vol. 3, p. 419; the story of roads, boats and trade)"],
+    ["Q59981", "Shukri al-Quwatli", "He was President of Syria when it became a part of the United Arab Republic in February 1958 (Foreign Relations of the United States 1958-1960, vol. 13, p. 429 of the scan)"],
+    ["Q382312", "Nizar Qabbani", "Umm Kulthum and Abdel Halim Hafez sang his poems (Encyclopaedia of Islam, new edition, vol. XII, p. 483)"],
+    ["Q180548", "neolithic revolution", "The oldest farming villages that Frankfort knew in Egypt lay in the Faiyum (Frankfort, The Birth of Civilization in the Near East; the account of the event)"]
+  ],
+  "out": [],
+  "lower": [
+    ["Q970573", "Allahu Akbar", "An Egyptian song of 1956; most of its articles are about the anthem of Libya"]
+  ],
+  "first": [
+    ["Q13955", "Arabic", "Arabic is the official language of the state in the constitution of 1923 (p. 18 of the scan); the source lists twenty and more countries"]
+  ]
+}
