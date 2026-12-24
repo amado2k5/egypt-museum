@@ -18,6 +18,7 @@ The first canals here ran from the Nile to the Red Sea. King Necho II began one.
 After the Muslim conquest, the caliph Umar ibn al-Khattab ordered a canal to carry food to Medina and Mecca. Ibn Abd al-Hakam writes that the Egyptians feared harm to their country. {cite:futuh-misr-amir-1999 p.250 "ضرر|خليج"} Amr ibn al-As dug it within a year. Later governors neglected it, and sand filled it. {cite:futuh-misr-amir-1999 p.251 "الحول|الرمل"}
 
 ## A mistake of ten metres
+:: picture media/description-1268725
 :: see person/louis-maurice-adolphe-linant-de-bellefonds, period/french-expedition
 
 Bonaparte took up the old idea. During his war in Egypt his engineer Lepère measured the land. He made a mistake. He thought that the Red Sea stood about ten metres higher than the Mediterranean. In truth the two seas are almost level. Engineers proved this in the 1840s. {cite:baedeker-egypt-and-the-sudan-1914 p.409 "miscalculation|33"}

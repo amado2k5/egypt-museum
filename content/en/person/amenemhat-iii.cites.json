@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.284","hash":"d79e0fcb91a4a4d4","status":"verified","terms":["Sinai"],"hint":["highlands are hot in summer"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n283"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.285","hash":"8973b9230563b7bc","status":"verified","terms":["Nile","Semna"],"missing":["Nubia"],"hint":["record the height of the Nile","twenty five to thirty feet higher"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n284"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.289","hash":"73fc1992e94f3377","status":"verified","terms":["Amenemhat"],"missing":["Greece","Rome","1,800"],"hint":["Lamares","Strabo"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n288"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.290","hash":"4080a7afe870e164","status":"verified","terms":["Beside","Greeks","Labyrinth"],"hint":["Labyrinth","intricate complex of halls"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n289"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.291","hash":"73fc1992e94f3377","status":"verified","terms":["Amenemhat"],"missing":["Greece","Rome","1,800"],"hint":["nearly half a century"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n290"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.298","hash":"2f9f62fa8b2b6c5d","status":"verified","hint":["few traces of the Labyrinth"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n297"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"8dd46d84c04c69bb","status":"verified","hint":["labyrinth surpasses even the pyramids"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/wikidata","loc":"Q11818430","hash":"df5a86f3a292e029","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q284794","hash":"df5a86f3a292e029","status":"unverifiable-by-index"}
+]}

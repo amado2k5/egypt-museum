@@ -20,6 +20,7 @@ import { measureFacts, readMeasures } from './lib/measures.ts';
 import { labelProblems, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
+import { capital } from './lib/house-style.ts';
 import { chapterInOffice, dateOf, officeDates, officeStatements, ruleReader, samePerson } from './lib/rule.ts';
 import { slugify } from './lib/slug.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
@@ -118,6 +119,7 @@ const entityOf = new Map<string, WdEntity>();
 // (lib/labelonly.ts). "Child" makes no relation of its own: for a child that is known by its label only, the
 // statement of the parent gives the relation.
 const storedIds = new Set<string>();
+const ONE_PERSON = new Set(fixesFile().onePerson.map((row) => row[1]));
 const namedBy = new Map<string, Set<string>>();
 const childOf = new Map<string, { parent: string }[]>();
 const fromLabel = new Set<string>();
@@ -132,7 +134,7 @@ for (const e of wdEntities()) {
   }
   const office = RULE.byQ.get(e.q);
   if (office) {
-    if (e.en !== office.label) throw new Error(`schema/rulers.json expects the label "${office.label}" for ${e.q}; the stored file has "${e.en}"`);
+    if (capital('topic', e.en ?? '') !== office.label) throw new Error(`schema/rulers.json expects the label "${office.label}" for ${e.q}; the stored file has "${e.en}"`);
     officeInFile.add(e.q);
     kept.push({ e, cls: 'topic', kind: 'office', imp: importance(e) });
     bump('office of rule (schema/rulers.json): a record from its entity');
@@ -140,7 +142,7 @@ for (const e of wdEntities()) {
   }
   if (ids(e, 'P31').includes('Q5')) {
     const other = registry.lookup([`wikidata:${e.q}`]);
-    if (other && lifeOf.has(other) && !samePerson(lifeOf.get(other), { born: dateFromWikidata(first<WdTime>(e, 'P569')), died: dateFromWikidata(first<WdTime>(e, 'P570')) })) {
+    if (other && lifeOf.has(other) && !ONE_PERSON.has(e.q) && !samePerson(lifeOf.get(other), { born: dateFromWikidata(first<WdTime>(e, 'P569')), died: dateFromWikidata(first<WdTime>(e, 'P570')) })) {
       notSame.add(e.q);
       bump('another source keeps the Wikidata id on the record of another person (the years of life contradict): no relation points to it');
       console.log(`  ${other} carries the Wikidata id ${e.q}, "${e.en}"${e.den ? ` (${e.den})` : ''}: the years of life contradict`);
@@ -163,7 +165,7 @@ for (const q of NAMED_LABEL.keys()) if (!namedSeen.has(q)) throw new Error(`sche
 for (const office of RULE.byQ.values()) {
   if (officeInFile.has(office.wikidata)) continue;
   const l = labels.get(office.wikidata);
-  if (l?.en !== office.label) throw new Error(`schema/rulers.json expects the label "${office.label}" for ${office.wikidata}; the harvest of labels has "${l?.en}"`);
+  if (!l || capital('topic', l.en ?? '') !== office.label) throw new Error(`schema/rulers.json expects the label "${office.label}" for ${office.wikidata}; the harvest of labels has "${l?.en}"`);
   if (findBlocked([l.en, l.ar, l.den].filter(Boolean).join(' \n ')).length) throw new Error(`The office ${office.wikidata} names a listed organisation`);
   const den = l.den && !WIKIMEDIA_DESC.test(l.den) ? l.den : undefined;
   kept.push({ e: { q: office.wikidata, en: l.en, ar: l.ar, den, sl: {}, nsl: 0, c: {} }, cls: 'topic', kind: 'office', imp: 3 });

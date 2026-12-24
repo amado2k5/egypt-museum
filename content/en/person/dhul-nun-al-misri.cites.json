@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.3 p.176","hash":"8e6daf9cb9d618a5","status":"verified","missing":["Mutawakkil"],"hint":["المتوكل","بالزندقة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n175"},
+{"s":"source/nujum-zahira","loc":"v.3 p.240","hash":"cc75b52b01022465","status":"verified","missing":["Fatima","Nishapur"],"hint":["النيسابورية","أستاذتى"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.21 p.265","hash":"4c0e37fb95f939ad","status":"verified","missing":["Malik","Layth"],"hint":["مالك","والليث"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.21 p.265","hash":"839cbc814673d872","status":"verified","missing":["Dhu","Nun","Akhmim","Nubian"],"hint":["الإخميمي","نوبي"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.21 p.267","hash":"120d2f5443ac1a35","status":"verified","hint":["ترتيب","الأحوال"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.21 p.267","hash":"a1d2cb476c1136ee","status":"verified","missing":["Muslims"],"hint":["السلف","بالزندقة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.21 p.269","hash":"cb3e11ff0531b412","status":"verified","missing":["Giza"],"hint":["بالجيزة","الجسر"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.108","hash":"e7fe081fdbad4bcf","status":"verified","hint":["occurrence of smiting the"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n107"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.109","hash":"f23cb94d4fedf3b5","status":"verified","terms":["Abydos"],"missing":["Nile"],"hint":["granite to pave one of the chambers"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n108"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.98","hash":"f875a0a7f38ab937","status":"verified","hint":["granite floor"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n97"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.227","hash":"02acf499ab1c4cc6","status":"verified","terms":["Anubis"],"hint":["Anubis in the city of Letopolis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n226"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.88","hash":"f875a0a7f38ab937","status":"verified","hint":["granite blocks","brick walls"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n87"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.98","hash":"7917f3e961a0ef51","status":"verified","hint":["religious dance"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n97"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.98","hash":"c16c6af5f976c790","status":"verified","missing":["Small"],"hint":["records of single years"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n97"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.25","hash":"c16c6af5f976c790","status":"verified","terms":["Small"],"hint":["twenty tablets"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n24"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.26","hash":"e0614d819c2ebe7c","status":"verified","hint":["system begun by the previous king, Den"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n25"}
+]}

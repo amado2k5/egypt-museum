@@ -495,6 +495,10 @@ source record: the item of volume `v` in `x.vols`, then `/page/n<p-1>`.
   or 2 is in scope without any change; `--classes monument,state,deity,event,place` takes all places.
 - **Names.** The English label, every name of type `variant`, and the Arabic name. Only names in Latin or
   Arabic letters. Two spellings that the index reads as the same words count once.
+- **An object needs a name of its own.** "Funerary Cone" and "String of beads" are on many pages and say nothing about
+  one object. An object is searched only when Wikipedia has an article on it (`ext.enwiki` or `ext.arwiki`).
+- **Films, series and songs are not searched.** Their titles are common words ("Destiny", "The Land"), and the library
+  has no books on them. Two more records are named in `schema/library-books.json`, `not_searched`.
 - **Exact phrase.** The name is one FTS5 phrase: the words of the name side by side, without regard to case and
   Latin diacritics. An Arabic name can only match Arabic text.
 - **Too short.** A name of one word with fewer than 5 letters is not used.
@@ -502,6 +506,14 @@ source record: the item of volume `v` in `x.vols`, then `/page/n<p-1>`.
 - **Which books.** Only books with the licence class `pd` or `egypt-pd` and with text in the index: 288 books
   (346 volumes, 98,575 pages) on the day of the run. The next run will also take the `pd` documents of section 10.
   They have no Internet Archive item, so their link is the `page` address of the record, without `/page/n<p-1>`.
+- **A book cannot name what is younger than itself.** A record that begins after the text was written gets no hit from
+  it; a person counts from the age of 15. The age of a text is the year of its print, or the year in which the last of
+  its authors died when that is earlier (`written_by`). Where the record of a book gives only the year of a later
+  print, `schema/library-books.json`, `written`, says when the author died. A text of unknown age gives its hits.
+  Before this rule, a book of 1852 stood on the page of Abbas II, who was born in 1874.
+- **Books that are left out.** `schema/library-books.json`, `leave_out`, names the books that are not offered as reading
+  on a subject, each with its reason: books on secret measures in the pyramids, on Sumerian or British origins, on
+  myths as old astronomy, or on race. They stay in the library, and a text that is about them can cite them.
 - **Which hits.** One hit per book: the best page of the book. The books with the best pages come first, 8 at
   most. Of two scans or editions of one work (the same first author and the same first four words of the
   title) only the better one is kept. "Best" is the rank of the index (BM25) without its weight for rare words,
@@ -513,7 +525,7 @@ source record: the item of volume `v` in `x.vols`, then `/page/n<p-1>`.
 `site/templates/library.ts` writes the section "In the library" on the page of the record and of the chapter: the title of
 the book with a link to its source record, the author and the year, the page that opens, and the number of pages of the
 book that print the name. A scan of the Internet Archive opens at its page; any other book opens at the `page` address of
-its record. The section says that a machine made the list.
+its record. The section says that a machine made the list, and that most of the books are old.
 
 ### The thresholds were tested
 
@@ -531,7 +543,12 @@ its record. The section says that a machine made the list.
   airport of Cairo; it also removes the main name of Thebes, Osiris, Horus and Karnak. Those records need a
   rule of their own (section 9).
 
-### Coverage and speed (run of 23 December 2026)
+### Coverage and speed
+
+On 24 December 2026, with the index on a RAM disk, a run without kept searches took under half a minute. The numbers of
+that run are in `derived/library/matches-report.json`. The table is the run of 23 December 2026, before the modern
+documents came:
+
 
 | Class | Records in scope | With a match | No usable name |
 |---|---|---|---|

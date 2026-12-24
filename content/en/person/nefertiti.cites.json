@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/borchardt-portrats-der-konigin-nofret-ete-aus-den-grabungen-1912-13-in","loc":"","hash":"1c5bacc3f548863a","status":"verified","hint":["nie vorhanden gewesen"],"leaf":"https://www.gutenberg.org/ebooks/79802"},
+{"s":"source/borchardt-portrats-der-konigin-nofret-ete-aus-den-grabungen-1912-13-in","loc":"","hash":"40fc0708919b43dd","status":"verified","hint":["im linken Auge fehlte die Einlage","gesiebt"],"leaf":"https://www.gutenberg.org/ebooks/79802"},
+{"s":"source/borchardt-portrats-der-konigin-nofret-ete-aus-den-grabungen-1912-13-in","loc":"","hash":"7e76f337f04c41f4","status":"verified","terms":["1912","Thutmose"],"hint":["6. Dezember 1912","P 47,2"],"leaf":"https://www.gutenberg.org/ebooks/79802"},
+{"s":"source/borchardt-portrats-der-konigin-nofret-ete-aus-den-grabungen-1912-13-in","loc":"","hash":"8ce4a1fcf8c48ae0","status":"verified","terms":["Mohammed","Ahmed","Senussi"],"hint":["Mohammed Ahmed es-Senussi","leicht verletzbare"],"leaf":"https://www.gutenberg.org/ebooks/79802"},
+{"s":"source/borchardt-portrats-der-konigin-nofret-ete-aus-den-grabungen-1912-13-in","loc":"","hash":"ff9cb5e1553c5a2b","status":"verified","terms":["Mahu"],"hint":["Polizeiobersten","auf die Pferde haut"],"leaf":"https://www.gutenberg.org/ebooks/79802"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.228","hash":"03053c803f01f8cf","status":"verified","terms":["Nefertiti","Akhenaten","Amarna","Berlin"],"hint":["Queen Nefertiti","now in Berlin"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n227"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.239","hash":"8fdefa5b1469040d","status":"verified","terms":["Babylon"],"hint":["never sent her condolences","mistress of his house"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n238"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.281","hash":"1fd06ca1670cad37","status":"verified","hint":["final fate of Nefertiti"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n280"}
+]}

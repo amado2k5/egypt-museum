@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.38","hash":"304259046c3698d0","status":"verified","hint":["sandstone cliff","climb"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n37"},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.39","hash":"304259046c3698d0","status":"verified","hint":["one mass of ruin"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n38"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.22","hash":"09a8f517f754edc7","status":"verified","terms":["Serabit","Sinai"],"missing":["Khadim"],"hint":["copper and turquoise"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n21"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.22","hash":"e8eaedcfc95bb2bd","status":"verified","terms":["Hathor"],"hint":["two adjacent caves","mistress of turquoise"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n21"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.24","hash":"a2dea1372a7909af","status":"verified","terms":["Sneferu"],"hint":["Sneferu","figure of a hawk"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n23"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.72","hash":"3569edded482795a","status":"verified","terms":["Sethe","Jean"],"missing":["Kurt"],"hint":["Sethe","Serabit script"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n71"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.73","hash":"3569edded482795a","status":"verified","terms":["Jean"],"missing":["Kurt","Sethe"],"hint":["does not seem sufficiently established"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n72"}
+]}

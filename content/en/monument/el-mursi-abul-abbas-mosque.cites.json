@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/islam-museum","loc":"person/abu-al-abbas-al-mursi","hash":"24aaa109512d4413","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/abu-al-abbas-al-mursi","hash":"4359277ef13c7707","status":"unverifiable-by-index"},
+{"s":"source/rihla-ibn-battuta-2020-b","loc":"p.17","hash":"4359277ef13c7707","status":"verified","missing":["Shadhili"],"hint":["تلميذ","الشاذلى"],"offset":0},
+{"s":"source/rihla-ibn-battuta-2020-b","loc":"p.17","hash":"74d77a76671ebedb","status":"verified","hint":["ياقوت","فأسا وقفة"],"offset":0},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.56 p.95","hash":"210aa1f5d1020b45","status":"verified","missing":["Ata","Allah"],"hint":["عبارة عذبة","المرسي"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/wikidata","loc":"Q1323845","hash":"eb510a27948c8218","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q141450684","hash":"eb510a27948c8218","status":"unverifiable-by-index"}
+]}

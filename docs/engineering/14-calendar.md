@@ -201,7 +201,7 @@ The numbers come from the output of the build and from the built files.
 | Day pages | 366 | `/day/01-01/` | 75,378 |
 | The index of the days | 1 | `/day/` | 25,470 |
 | The index of the centuries | 1 | `/time/centuries/` | 18,660 |
-| The rulers in order | 1 | `/time/rulers/` | 189,613 |
+| The rulers in order | 1 | `/time/rulers/` | 189,690 |
 | Today | 1 | `/time/today/` | 25,485 |
 | Surprise me | 1 | `/surprise/` | 64,580 |
 
@@ -227,7 +227,7 @@ The numbers come from the output of the build and from the built files.
   list pages, 699 rulers and 53 gaps, 123 pages to surprise, 2 records with a date in the future left out". The
   page of the rulers is 185,122 bytes of 200,000. It was 207,774 bytes until the rows with no years stopped
   repeating the ruling house that stands in the heading above them.
-- After the second round (D159 to D162): "rows 826; rows with years 463; rows with no years 363; places of a row with years 485; gap rows 41; rows that find no chapter 27; people 791". The page of the rulers is now 189,613 bytes of 200,000.
+- After the second round (D159 to D162): "rows 827; rows with years 464; rows with no years 363; places of a row with years 486; gap rows 40; rows that find no chapter 27; people 792". The page of the rulers is now 189,690 bytes of 200,000.
 - "Surprise me" has 123 pages. All are objects: no record of another class has a picture.
 - The check `search` failed with 21,547 problems on the first build of the calendar and on the build of the
   commit before it. On the build after the work on the rulers it passes, with the six other checks of the built
@@ -254,7 +254,7 @@ had no row with years, and chapters 12, 23 and 29 had no ruler at all.
 | 10 Ptolemaic Egypt | 25 | 8 | 331 BCE; 308 BCE to 306 BCE |
 | 11 Roman Egypt | 66 | 0 | 29 BCE to 28 BCE |
 | 12 Byzantine and Coptic Egypt | 18 | 0 | none |
-| 13 The Arab conquest and the Rashidun | 9 | 0 | 647 CE to 655 CE; 659 CE to 660 CE |
+| 13 The Arab conquest and the Rashidun | 10 | 0 | 659 CE to 660 CE |
 | 14 Umayyad Egypt | 23 | 0 | 716 CE |
 | 15 Abbasid Egypt | 84 | 0 | 818 CE to 819 CE; 858 CE to 866 CE |
 | 16 The Tulunids | 8 | 1 | none |

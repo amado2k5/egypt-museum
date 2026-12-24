@@ -225,7 +225,7 @@ Wikidata id) is never minted twice. An id that the run before gave and that no r
 | 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities and the entities of `wikidata-more.ts`, and `wd/measures.json`, made by `wikidata-measures.ts` | people, monuments, events, works, states, deities, groups, topics, holders, objects |
 | 5 | `objects-*` | the Met, Cleveland, the Walters, AIC, the Smithsonian, Wellcome, Penn, the Fitzwilliam | objects and their media records |
 | 6 | `commons` | the Commons sets | plates, photographs and media, linked to monuments and events through Commons categories |
-| 7 | `signs` | Unikemet, JSesh descriptions | hieroglyphic signs |
+| 7 | `signs` | Unikemet; the names of the groups from the names list of Unicode | hieroglyphic signs |
 | 8 | `library` | the book index and the harvest lists | source records; "In the library" matches |
 
 **The order matters once, at the first run.** The id registry is rebuilt from `data/`, and each tool leaves out its
@@ -453,6 +453,7 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:quran` | no Qur'anic text in this museum's own records and prose: Arabic words in a row that stand so in the Qur'an, seven English words in a row of the frozen translation, the signs that frame a verse |
 | `check:images` | on the built pages: no media flagged as a prophet depiction is shown in any form; human remains stand inside their notice, and outside it only as the blurred preview |
 | `check:html` | one `h1`, heading order, `lang` on every foreign string, alt text on every image, labelled controls |
+| `check:accounts` | every account `content/en/<class>/<slug>.md` has its record; a former id says which record has it now |
 | `check:links` | every internal link resolves to a built page or an alias |
 | `check:weight` | HTML ≤ 200 KB per page; first-load script ≤ 35 KB; stylesheet ≤ 60 KB; list pages ≤ 100 rows |
 | `check:shell` | nothing volatile in the shared parts of a page |
@@ -464,9 +465,9 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:sitemaps` | every indexable page is in exactly one sitemap; no file above 45,000 addresses |
 | `npm test` | unit tests of the Workers, the publisher, the date and name code, the layout engine |
 
-**State on 24 December 2026.** `npm run check` runs 20 checks: `hygiene`, `encoding`, `safety`, `honorifics`, `quran`, `ids`,
-`schema`, `sources`, `licences`, `cites`, `hiero`, `doclinks` and `contrast` on the repository
-(`npm run check:data`), then `html`, `links`, `weight`, `shell`, `sitemaps`, `manifest` and `search` on the built
+**State on 24 December 2026.** `npm run check` runs 25 checks: `hygiene`, `encoding`, `safety`, `honorifics`, `quran`, `ids`,
+`addresses`, `schema`, `sources`, `licences`, `reviewed`, `cites`, `accounts`, `hiero`, `doclinks` and `contrast` on the repository
+(`npm run check:data`), then `html`, `links`, `images`, `weight`, `shell`, `sitemaps`, `manifest`, `search` and `texts` on the built
 site (`npm run check:built`; one scan of `dist/` feeds the first six).
 `check:a11y` and `check:screens` are one tool, `npm run check:browser` (`tools/check/browser.ts`): Playwright and
 axe on one page of every family, 13 sizes from 320×568 to 3840×2160, both themes, Room mode, with and without

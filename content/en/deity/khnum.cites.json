@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.157","hash":"b0f53ac8e45216fe","status":"verified","terms":["Esna"],"hint":["Khnum","Esneh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n156"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.94","hash":"27ed8b4eef9f0b14","status":"verified","terms":["Famine","Stela"],"hint":["Seven Years' Famine"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n93"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.94","hash":"8347f33ce16f9e25","status":"verified","missing":["Ptolemies"],"hint":["Ptolemaic period"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n93"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.94","hash":"c6fb3d85ff5cbd85","status":"verified","hint":["trouble to repair his shrine"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n93"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.239","hash":"86e3982934f84159","status":"verified","terms":["Djoser","Nile"],"hint":["Zoser","seventh year of scarcity"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n238"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.239","hash":"c1e009ba9f4d3b2e","status":"verified","terms":["People","Elephantine","Nile"],"hint":["guardian of the","sources of the Nile at Elephantine"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n238"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.152","hash":"5b6c5d02d5523278","status":"verified","terms":["Khnum"],"hint":["Modeller","potter's wheel"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n151"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.152","hash":"bb865a567d204be2","status":"verified","hint":["ram headed","horns horizontally"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n151"}
+]}

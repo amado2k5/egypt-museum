@@ -80,8 +80,9 @@ function header(store: Store, hall?: string): Raw {
   const halls = (store.site.halls as { id: string; path: string }[]).map((x) =>
     h`<li><a href="${x.path}"${x.id === hall ? raw(' aria-current="page"') : ''}>${t(`nav.${x.id}`)}</a></li>`);
   const out = h`<header class="site-head">
-<a class="mark" href="/" aria-label="${t('site.home')}"><span class="mark-g" lang="egy" aria-hidden="true">${raw(store.site.mark_html ?? '')}</span><span class="mark-n">${t('mark.name')}</span> <span class="mark-s">${t('mark.sub')}</span></a>
-<nav class="halls" aria-label="${t('nav.halls')}"><ul>${halls}<li class="nav-search"><a href="/search/"${hall === 'search' ? raw(' aria-current="page"') : ''}>${t('nav.search')}</a></li></ul></nav>
+<a class="mark" href="/" aria-label="${t('site.home')}"><span class="mark-g" aria-hidden="true"></span><span class="mark-n">${t('mark.name')}</span> <span class="mark-s">${t('mark.sub')}</span></a>
+<nav class="halls" aria-label="${t('nav.halls')}"><ul>${halls}</ul></nav>
+<a class="find-link" href="/search/"${hall === 'search' ? raw(' aria-current="page"') : ''}>${t('nav.search')}</a>
 <form class="find" action="/search/" role="search"><label class="vh" for="q">${t('find.label')}</label><input id="q" name="q" type="search" placeholder="${t('find.placeholder')}" autocomplete="off" spellcheck="false"><button type="submit">${t('find.button')}</button></form>
 <div class="switches" hidden><button type="button" class="sw" data-switch="theme" aria-pressed="false">${t('switch.theme')}</button><button type="button" class="sw" data-switch="room" aria-pressed="false" title="${t('switch.room.hint')}">${t('switch.room')}</button></div>
 </header>`;

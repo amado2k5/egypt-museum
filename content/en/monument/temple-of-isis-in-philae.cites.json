@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.645","hash":"99abe218795ffadd","status":"verified","terms":["Nile"],"missing":["Aswan"],"hint":["Aug. and Dec","dam"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n644"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.645","hash":"9a9315c7309da2a7","status":"verified","terms":["Justinian"],"hint":["Justinian","Christian services"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n644"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.645","hash":"a51df61a4536ffcb","status":"verified","terms":["Nubia"],"missing":["Peoples"],"hint":["miraculous image","festivals"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n644"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.645","hash":"c5b5999d845dcdf2","status":"verified","terms":["Isis","Philae","Christian"],"hint":["long been Christianized"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n644"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.647","hash":"294b9d2e9963ed46","status":"verified","terms":["Napoleon","1799"],"missing":["Mamluks"],"hint":["Desaix","1799"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n646"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.492","hash":"aa1afe08ba6b4ea5","status":"verified","terms":["Engineers","22,000"],"hint":["£22,000","underpinned"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n491"},
+{"s":"source/wikidata","loc":"Q1503673","hash":"d144894a01ac2225","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.3 p.139","hash":"af039cfc0ebc9e85","status":"verified","missing":["Ayyub","Kurdish","Dvin","Caucasus","Ayyubids","Saladin"],"hint":["الايوبيين","دوين"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-159187/page/n138"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.42 p.311","hash":"852c2d9a0d9ae11a","status":"verified","missing":["Takrit","Tigris","Baalbek"],"hint":["تكريت","بعلبك"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.42 p.312","hash":"128ce4317e916cff","status":"verified","missing":["Cairo","Rajab","565","1170","Adid","Saladin"],"hint":["العاضد للقائه","وترجل ولده"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.42 p.312","hash":"50054983fa1266a4","status":"verified","missing":["Shirkuh","579","1183","84","Medina"],"hint":["أخيه أسد الدين","المدينة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.42 p.312","hash":"5063df8f9ecd9a1d","status":"verified","missing":["Cairo"],"hint":["فرسه","تسعة أيام"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.42 p.312","hash":"8391dbed56badce3","status":"verified","missing":["Saladin"],"hint":["فأبى وقال","له أهل"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

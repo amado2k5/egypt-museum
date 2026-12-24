@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { formerIds, type OldRecord } from '../tools/ingest/lib/formerids.ts';
 import { Registry } from '../tools/ingest/lib/registry.ts';
+import type { Rec } from '../tools/ingest/lib/types.ts';
 
 const old = (rows: Record<string, Partial<OldRecord>>) => new Map(Object.entries(rows).map(([id, r]) => [id, { keys: [], aliases: [], ...r }]));
 
@@ -47,4 +48,19 @@ test('the registry gives an id that is taken to no other record', () => {
   assert.equal(r.mint('place', ['former', 'former-gharbia'], ['geonames:9']), 'place/former-gharbia');
   assert.equal(r.mint('place', ['other'], ['wikidata:Q1']), 'place/tanta');
   assert.equal(r.mint('place', ['tanta'], ['geonames:10']), 'place/tanta-2');
+});
+
+test('a record that has its first id again does not keep it as a former one', () => {
+  const r = formerIds(old({ 'place/b': { keys: ['oad:EG1'], aliases: ['place/a', 'place/older'] } }), new Set(['place/a']), (k) => (k === 'oad:EG1' ? 'place/a' : undefined));
+  assert.deepEqual([...r.aliases], [['place/a', ['place/b', 'place/older']]]);
+});
+
+test('the heir of a joined record keeps its id when its own tool runs again', () => {
+  // schema/record-fixes.json (former): monument/saqqara of the Wikidata tool leads to place/saqqara of the places tool.
+  const recs = [
+    { id: 'place/saqqara', label: 'Saqqara', ext: { geonames: '900' }, prov: { by: 'ingest/places', v: 1 } },
+    { id: 'monument/saqqara', label: 'Saqqara', ext: { wikidata: 'Q90000001' }, prov: { by: 'ingest/wikidata', v: 1 } },
+  ] as unknown as Rec[];
+  const r = Registry.fromRecords(recs, (x) => x.prov.by === 'ingest/places', { remember: true });
+  assert.equal(r.mint('place', ['saqqara', 'saqqara-giza'], ['geonames:900']), 'place/saqqara');
 });

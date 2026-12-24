@@ -726,7 +726,7 @@ its XML states no licence, and the brief allows them only with one. The source r
 domain"; it now says "Unicode License V3" (class `open-attribution`), because that is the licence in the file.
 `05-hieroglyphs.md`, section 10.
 
-### D100 · The names of the sign categories are not copied
+### D100 · The names of the sign categories are not copied (replaced by D232)
 
 A sign record has the letter of its category; the pages say "Category A". Why: in the harvest only the Unicode
 code chart has the names of the categories, and its terms of use forbid a copy in a product. The list of signs
@@ -790,7 +790,7 @@ name. The hieroglyph engine puts a span for each group and each sign inside the 
 reported every name plate. It now counts the opening and closing tags. An element that is never closed covers
 nothing. Why: the check was wrong about nested elements; it is as strict as before for text outside them.
 
-### D108 · The wordmark has a page in the book index, but not a dictionary page
+### D108 · The wordmark has a page in the book index, but not a dictionary page (replaced by D184)
 
 The four signs I6, G17, X1, O49 stand in Budge, *A History of Egypt*, volume 5, page 165 of the scan. The
 vocabulary of Budge's *Egyptian Reading Book*, page 624 of the scan, spells the name without G17. The index has
@@ -1017,6 +1017,24 @@ name "الزعيم" is how many people look for Adel Emam); a list of words only
 long. `tools/ingest/wikidata-measures.ts` reads amount and unit from the harvest, and `tools/ingest/lib/measures.ts` turns them into one form: people and small things in centimetres, buildings in metres, lands in square kilometres. A unit that
 is not in the table and a size that the kind of thing cannot have give no fact. Run it again after every merge that brings older records. Set aside: leaving all measures out (they are worth having: the size of an amulet tells much).
 
+**D183 · A part of a scan that is a work of its own is cited as that work.** Volumes 4 and 5 of the scan of al-Maqrizi are the English translation of Karl Stowasser (Liège, 2022), and the first volume of al-Jabarti opens with a study by David Ayalon
+and an introduction by Shmuel Moreh. The notes named al-Maqrizi and al-Jabarti as the authors of those pages. `schema/source-parts.json` names the volume, the pages and the source record of the part; the notes of a text and the lists "In the library"
+read it. The markers in the texts keep the address of the scan, so the citation checker still finds the page. The 44 cited pages of the translation were compared with the files of the University of Liège: all 44 hold the same text, so the link opens at
+the page. Set aside: new slugs in the texts and in the index (every marker and every checked result would change for the same page).
+
+**D184 · The wordmark is cited to a page that prints the four signs, though it is no dictionary.** Budge, *A History of Egypt*, volume 5, printed page 145, writes 𓆎𓅓𓏏𓐰𓊖 beside "The land of Qemt … (i.e., Egypt)". This replaces D108. The home page shows the
+signs as text with their reading, their meaning and the link to the page; the header shows a drawing of 4 KB that the browser keeps, so no page loads the sign font for its header. Set aside: waiting for a dictionary (the four signs, the reading and the
+meaning stand on one printed page), and the outlines inside every page (4 KB times 129,186 pages).
+
+**D185 · Labels follow one house style; names and facts keep the source's words.** `tools/ingest/lib/house-style.ts` works on the label and the description of every record as it is written: a first capital ("Mosque of …", but "al-Azhar"), and the eras as "BCE"
+and "CE" after the year. 1,163 records changed. The titles of books and works keep their eras as printed. Set aside: a change in each ingest tool (nine places for one rule).
+
+**D231 · The sizes of the Penn Museum are centimetres, and its weights are left out.** The export says "Centimeters/Inches" on each of its 17,977 rows with a size. Twenty pages of the museum's own site, sixteen chosen by chance and the four largest objects,
+print the same numbers with "cm", and none prints a weight. Set aside: the words of the export as they are (a reader cannot use "8 (Centimeters/Inches)").
+
+**D232 · The groups of signs have their names.** This replaces D100. The names list of the Unicode Standard is a data file under the Unicode License V3, which allows a copy with the notice; only the printed code chart does not. `site/lib/hiero/categories.json`
+holds the 28 names.
+
 ## The picture review of the set "objects and pictures" (24 December 2026)
 
 An independent review of the set found pictures that broke two binding rules: prophets shown, and human remains
@@ -1229,3 +1247,98 @@ rules rest on statements that are already sourced, so a link needs no new judgem
 to the one tool that writes it, and islam.museum's records are read-only copies, so a second tool must not write
 into either; and a category on Commons is wide enough to hold the title page of a book beside the fortress it is
 filed under, which only a look finds.
+
+## The plates of the Description de l'Égypte and the early pictures (added with Set 17)
+
+**D210 · A plate is known by the number of its library.** The record is `media/description-<number>`, the number of
+the New York Public Library that stands in the file name; for the twelve scans from Heidelberg it is `w` and the page
+number of Commons. The address of the page ends in the same number. Set aside: an id made of volume and plate number.
+Why: many records of the library do not say the volume or the plate, and a number that was guessed would sooner or
+later be a wrong address. The number of the library never changes and finds the plate in the library too.
+
+**D211 · Of several files of one plate the largest whole one is taken, and a hand-written list says which plates there
+are.** `schema/early-pictures/description-plates.jsonl` has one row for each plate; the tool stops when the harvest has a
+plate that is neither in this list nor in the review list. Why: 3,336 files hold about 900 plates; a rule by title alone
+would have joined the plates that have one title and shown others twice.
+
+**D212 · Volume, plate number, artist and engraver stand in a record only when the plate or the library gives
+them.** The field `Artist` of some files on Commons says "Denon", who made another book; it is not copied. When a French title was
+read from the plate because the library's title was poor, the record and the page say so. Why: the founder's rule is
+never to invent; the engravers' names are on many plates and can be read from them later, one by one.
+
+**D213 · The French names of 1809 are read through a table that a person can read, and a doubtful name makes no
+link.** Each entry says which record a name is and how that is known; the chapter decides what "le palais" or "le
+grand temple" means. A name that is doubtful has an entry without a record, so that it is counted and not forgotten.
+Set aside: matching the names to the records by likeness. Why: "Memnonium" is the Ramesseum, "Koum Omboû" is Kom Ombo, and
+"Girgéh" stands in the names of two towns; likeness gets such names wrong without a sign of it.
+
+**D214 · A plate "shows" what its title names, and it is "related to" the place where a thing comes from.** A bronze from
+Thebes is not a view of Thebes, and the "mormyre de Dendera" is a fish. Why: the page of a place shows what "shows"
+it; with one predicate for both, the section "Early pictures" of Luxor would open with papyri and mummies of birds.
+
+**D215 · The packs of the plates are a family of their own, `plates-0001.tar`.** `tools/media/lib/pack-family.ts` gives
+each family its prefix, its folders and its files in the index. Why: a pack number is never used again (13-media.md,
+section 5), and two helpers who pack at the same time on two branches would both write "pack-0006.tar". The publish
+tool reads the names from the index, so it needs no change.
+
+**D216 · A picture is an early picture only when its own record says so.** The date of the source counts, or words of the
+source; the day of a scan does not. The page says which of the two it was, and how many pictures of the set are left
+out. Why: the sets of Commons are named for a person or an event and hold modern photographs too (the set of
+Prisse d'Avennes has photographs of the Louvre). It costs about twenty old photographs whose files carry only the
+day of the scan; a wrong date on a page would cost more.
+
+**D217 · What the other early pictures show is read from their titles when the site is built.** The table is
+`schema/early-pictures/photograph-names.json`. Set aside: writing the links into the records. Why: those records belong
+to `tools/ingest/commons-media.ts`, and a second tool must not write into its shards (D147). A person who is never
+shown (D142) is never linked, and a story that uses a picture is not what the picture shows.
+
+**D218 · "Then and now" needs a view and a date.** The plate must say "vue" in its title, and the photograph must be a picture of
+the same record with a date of 1960 or later from its source. Without both there is no pair. Why: a plan beside a
+photograph shows no change, and "now" without a year says nothing. Today no record has both, and the section appears
+when one does. It is better to show no pair than to call an undated picture "now".
+
+**D219 · In the gallery the river leads from place to place, and the subjects lead to the stories.** "Upstream" and
+"downstream" on the page of a plate go to the first plate of the next place; "previous" and "next" go to the next
+plate. The museum has no record for a water wheel, a lute or a palm, so the chapters of crafts, music and plants lead to
+the story of their subject (`read` in `chapters.json`). Why: the River is the way through the whole museum, and a
+page that ends in "the museum has no page for this" ends the visit. Set aside: making records for these subjects
+only to have something to link to.
+
+**D240 · The picture of the home page is made from the records: every place is one light.** `site/lib/night.ts`
+draws the outline, the water, the Nile and one dot for each place with a position that the museum does not doubt,
+at build time, into `/egypt-night.svg`. The doors on it are the reaches of the River; they repeat the list of the
+River, so the Tab key and a screen reader skip them. Why: the founder asks for the whole country, "every place";
+the picture shows that at a glance, it is true on the day of the build, it needs no licence but the credits of the
+positions, and no visitor's browser has to run anything. The caption gives the number, read from the data.
+
+**D241 · A show answers with a map where it has no picture, and its text always fits the screen.** Thirty stops
+along the river need a picture each; a stop with no free picture would be a wall of text. The night map comes close
+to the stop instead. A slide that is too tall for the screen gets smaller text by script, because a slide that
+runs over the edge of a projector cannot be read by the class at the back.
+
+**D242 · In Room mode the header says when and where, and nothing more.** The rows of the Ribbon and the River, the
+search box and the row of halls (but on the home page) are not shown. Why: they are targets for a mouse or a
+finger, and they took a third of a television's screen; the arrow keys go earlier, later, upstream and downstream.
+The visitor leaves Room mode with the switch, which stays.
+
+**D243 · Each hall opens with one large thing.** The seven pictures are named in `site/config/site.json`: a shadow
+clock, a blue hippopotamus, the face of a boy, a king as a scribe, a granary with its scribes, a street in Cairo,
+and the night map for the places. "Start here" on the home page is not a hand-made list: `acrossAges` takes the
+best-known record with a picture from each part of the thirty chapters, of a kind that changes from one to the
+next, with at most two of one keeper. Why: a list made by the rank alone showed the pyramid age only.
+
+**D244 · A record page tells first, and lists after.** The order is: the names, the dates, one line, the account,
+then the table of facts (beside the account on a wide screen, after it on a phone), the names of a king with their
+readings, the pictures and the connections. On the page of a place the connections begin with the monuments, the
+finds, the people and the events; what holds the place comes last, because the path at the top says it already.
+Why: the page of Ramesses II opened with five names in hieroglyphs and their codes, and the page of Luxor with
+twenty ancient names and a balloon crash; a visitor asks "who was he?" and "what is here?" first. The height of a
+person who died before 1850 is not shown: the source took it from the mummy and does not say so.
+
+**D245 · "In the library" offers no book that cannot know the subject, and no book of a theory that was given up.** A book
+gets no line on the page of a person or a thing that is younger than its text. Sixteen books are left out by a list with
+reasons (`schema/library-books.json`): the pages of Menes and of the first dynasties opened with a book that makes the kings
+of Egypt Sumerians. They stay in the library, because their reading is part of the history of the subject. The section now
+says that most of its books are old. Films, songs and objects without a name of their own are not searched. Why: the lists
+are made by a machine; a wrong line in them looks like a recommendation of the museum. Set aside: a list of good books,
+which would need a reader for each of them.

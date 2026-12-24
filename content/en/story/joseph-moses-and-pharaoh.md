@@ -4,9 +4,10 @@ kind: exhibit
 line: What the Qur'an tells of Egypt, and what the Egyptian evidence holds, side by side.
 by: Claude Fable 5.2
 written: 2026-12-24
+revised: Claude Opus 5.6, 2026-12-24
 ---
 
-This exhibit sets two accounts side by side. The first is what the Qur'an tells of Joseph (Yusuf), of Moses (Musa) and of Pharaoh (Fir'awn) in Egypt. The second is what the Egyptian evidence holds: inscriptions, papyri and the finds of excavators. The parts on the Qur'an are short summaries in the museum's own words. They are not the text of the Qur'an. Each one cites its sura and verses, and its note at the end of the page leads to the text at islam.museum. Each account has its own sources, and the museum gives no verdict between them. The order of the two accounts in a part is not a rank.
+This exhibit sets two accounts side by side. The first is what the Qur'an tells of Joseph (Yusuf), of Moses (Musa) and of Pharaoh (Fir'awn) in Egypt. The second is what the Egyptian evidence holds: inscriptions, papyri and the finds of excavators. The parts on the Qur'an are short summaries in the museum's own words. They are not the text of the Qur'an. Each one cites its sura and verses, and its note at the end of the page leads to the text at islam.museum. Each account has its own sources, and the museum gives no verdict between them. The scholars cited for the Egyptian evidence wrote between 1878 and 1924, and later finds may have changed what they say. The order of the two accounts in a part is not a rank.
 
 ## Joseph is brought to Egypt
 

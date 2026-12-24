@@ -12,6 +12,7 @@ A tablet in the British Museum names forty-three workmen of ancient Egypt and th
 
 :: place monument/pyramid-of-khafre
 :: period period/old-kingdom
+:: picture media/description-1268178
 :: see monument/great-pyramid-of-giza, person/khufu, place/giza
 
 Herodotus wrote that 100,000 men built the [Great Pyramid](/monument/great-pyramid-of-giza/) in twenty years {cite:rawlinson-the-story-of-ancient-egypt-1887 p.105 "Herodotus|hundred thousand|twenty years"}. Behind the [pyramid of Khafre](/monument/pyramid-of-khafre/) Petrie found long barracks for workmen {cite:petrie-ten-years-digging-in-egypt-1881-1891 "great barracks|second pyramid"}. They had ninety-one galleries, and he thought that 4,000 men could live there {cite:frankfort-the-birth-of-civilization-in-the-near-east "ninety-one galleries|Petrie"}. These were probably the skilled masons, who worked all year {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.84 "skilled masons|permanently"}. Other men were probably called up in the flood, when the fields lay under water, to move the stone {cite:frankfort-the-birth-of-civilization-in-the-near-east "inundation|levies|stone"}. In the mines of Sinai every ten men had a headman {cite:petrie-social-life-in-ancient-egypt-1923 p.43 "ten men|headman|Sinai"}. Unpaid labour also kept up the dykes that held the flood {cite:petrie-social-life-in-ancient-egypt-1923 p.44 "unpaid labour|dykes"}.
@@ -62,6 +63,7 @@ In the Islamic year 738 (1337–1338) {cite:suluk-maqrizi v.6 p.127 "ثمان|و
 
 :: place monument/al-azhar
 :: period period/ottoman
+:: picture media/description-1268830
 :: see person/umar-makram, person/abd-al-rahman-al-jabarti, monument/al-azhar
 
 When Sultan Selim left Egypt after his conquest, he took chosen craftsmen with him {cite:ajaib-athar-jabarti v.1 p.72 "سليم|أرباب الصنايع"}. [Al-Jabarti](/person/abd-al-rahman-al-jabarti/) writes that Egypt lost more than fifty crafts {cite:ajaib-athar-jabarti v.1 p.72 "وخمسون|صنعه"}. The trades still acted as bodies: in August 1802 they came in turn, with drums, to carry earth for the governor {cite:ajaib-athar-jabarti v.3 p.310 "ارباب الحرف|الطبول|التراب"}. In May 1804 the rulers asked the craftsmen for 500 purses of money {cite:ajaib-athar-jabarti v.3 p.397 "الحرف|خمسمائة كيس"}. The shops stayed shut, and a crowd with children beat drums on the minarets of [al-Azhar](/monument/al-azhar/) {cite:ajaib-athar-jabarti v.3 p.397 "الحوانيت|والاطفال|المنارات"}. [Umar Makram](/person/umar-makram/) told the governor's messenger that all the craftsmen were poor {cite:ajaib-athar-jabarti v.3 p.397 "السيد عمر|فقرا"}. The same afternoon a written order cancelled the tax {cite:ajaib-athar-jabarti v.3 p.397 "العصر|فرمان|الغرامة"}.

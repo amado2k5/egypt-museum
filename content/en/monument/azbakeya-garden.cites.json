@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.143","hash":"1911d71d86048c1e","status":"verified","missing":["Attar"],"hint":["حسن العطار","بالزوارق"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.224","hash":"dbf3d7a029aedef0","status":"verified","missing":["French"],"hint":["تخريب دور"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.255","hash":"9bea35055678d543","status":"verified","terms":["Garden","Cairo","Azbak","Sultan","Qaitbay"],"missing":["Azbakeya"],"hint":["Ezbekiyeh Lake","Emir Ezbek"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n254"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.255","hash":"ac64a353bc2f5342","status":"verified","missing":["1914"],"hint":["Barillet","skating rink"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n254"},
+{"s":"source/daw-lami","loc":"v.3 p.272","hash":"cf5de0fd46db9b1e","status":"verified","missing":["Nile"],"hint":["جامعاً هائلا","يوم مشهود"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/wikidata","loc":"Q12217224","hash":"10329e4a8295150f","status":"unverifiable-by-index"}
+]}

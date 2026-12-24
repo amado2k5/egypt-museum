@@ -1,12 +1,13 @@
 ---
 title: Aswan: stone and island
 kind: tour
-line: Twelve stops at Aswan, from the granite quarries and the islands of the First Cataract to the old dam and the temples of Lower Nubia.
+line: Thirteen stops at Aswan, from the granite quarries and the islands of the First Cataract to the two dams and the drowned valley of Nubia.
 by: Claude Fable 5.2
 written: 2026-12-24
+revised: Claude Opus 5.6, 2026-12-24
 ---
 
-Aswan lies at the southern edge of Egypt, where the Nile breaks through a barrier of granite at the First Cataract {cite:erman-life-in-ancient-egypt-1894 p.42}. This tour has twelve stops. It starts in the town, crosses to the island and the western hills, and then goes south past the old dam. The stops reach from the quarries of the pharaohs to a dam of modern times.
+Aswan lies at the southern edge of Egypt, where the Nile breaks through a barrier of granite at the First Cataract {cite:erman-life-in-ancient-egypt-1894 p.42}. This tour has thirteen stops. It starts in the town, crosses to the island and the western hills, and then goes south past the old dam. The stops reach from the quarries of the pharaohs to the High Dam, which drowned the valley of Nubia.
 
 ## The old town of Aswan
 :: place place/aswan
@@ -17,6 +18,7 @@ A market called Swanu once stood on the east bank, opposite Elephantine, and it 
 
 ## The granite quarries and the unfinished obelisk
 :: place monument/unfinished-obelisk
+:: picture media/description-1267860
 :: see monument/stone-quarries-of-assuan
 
 The red granite of the obelisks of Egypt came from the quarries beside the town {cite:erman-life-in-ancient-egypt-1894 p.42 "quarries|granite|obelisks"}. One obelisk still lies in its quarry: 41.75 metres long, it would have weighed 1,168 tons {cite:engelbach-the-aswan-obelisk-with-some-remarks-on-the-ancient}. From the start, cracks in the granite troubled the workers, and a plan for a smaller obelisk was drawn on the stone {cite:engelbach-the-aswan-obelisk-with-some-remarks-on-the-ancient "fissures|smaller"}. Engelbach found no chisel marks in the trench round it; the tools were balls of dolerite, a very hard stone {cite:engelbach-the-aswan-obelisk-with-some-remarks-on-the-ancient "chisel|balls|dolerite"}. It was cleared in the winter of 1921 to 1922 at the wish of King [Fuad](/person/fuad-i-of-egypt/), and nothing found there tells its date {cite:engelbach-the-aswan-obelisk-with-some-remarks-on-the-ancient "Fuad|1921|cleared"}.
@@ -55,14 +57,14 @@ At the First Cataract the Nile runs through rapids about 11 kilometres long, bet
 :: place place/aswan-reservoir-colony
 :: see place/shellal
 
-In 1898 the government of Egypt signed a contract for a dam and a reservoir at Shellal, above the cataract {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.491}. The dam was built of local red granite, about 2 kilometres long, with 180 sluices {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.491}. Each year the sluices were shut at the end of November, and by the end of February the reservoir was full {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.491 "November|February|reservoir"}. In the summer of 1912 Weigall went by steamer through the five great locks of the dam {cite:weigall-the-glory-of-the-pharaohs-1923 p.239}. He wrote that the people of the flooded valley were paid and built their villages again higher on the hillsides {cite:weigall-the-glory-of-the-pharaohs-1923 p.238 "compensated|villages|hillsides"}.
+In 1898 the government of Egypt signed a contract for a dam and a reservoir at Shellal, above the cataract {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.491}. The dam was built of local red granite, about 2 kilometres long, with 180 sluices {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.491}. Each year the sluices were shut at the end of November, and by the end of February the reservoir was full {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.491 "November|February|reservoir"}. In the summer of 1912 Weigall went by steamer through the five great locks of the dam {cite:weigall-the-glory-of-the-pharaohs-1923 p.239}. He was the government's inspector of antiquities, and he wrote that the people of the flooded valley were paid and built their villages again higher on the hillsides {cite:weigall-the-glory-of-the-pharaohs-1923 p.238 "compensated|villages|hillsides"}.
 
 ## Philae: the temple of Isis
 :: place monument/temple-of-isis-in-philae
 :: picture media/wellcome-f5wsdrvr
 :: see deity/isis, place/philae-island, monument/agilkia-island
 
-A new temple of [Isis](/deity/isis/) was begun at Philae under [Ptolemy II Philadelphus](/person/ptolemy-ii-philadelphus/) {cite:erman-a-handbook-of-egyptian-religion-1907 p.239}. Nubians and the Blemmyes of the desert came to Isis on pilgrimage, and a treaty of 452 still allowed it {cite:erman-a-handbook-of-egyptian-religion-1907 p.240}. Erman wrote that the latest hieroglyphs ever written by Egyptians are here {cite:erman-a-handbook-of-egyptian-religion-1907 p.240 "latest|hieroglyphs"}. In the sixth century, under Justinian, the worship of Isis was ended and the columned hall became a church {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.425}. The museum's record places the temple today on Agilkia island {cite:wikidata Q1503673}.
+A new temple of [Isis](/deity/isis/) was begun at Philae under [Ptolemy II Philadelphus](/person/ptolemy-ii-philadelphus/) {cite:erman-a-handbook-of-egyptian-religion-1907 p.239}. Nubians and the Blemmyes of the desert came to Isis on pilgrimage, and a treaty of 452 still allowed it {cite:erman-a-handbook-of-egyptian-religion-1907 p.240}. Erman wrote that the latest hieroglyphs ever written by Egyptians are here {cite:erman-a-handbook-of-egyptian-religion-1907 p.240 "latest|hieroglyphs"}. In the sixth century, under Justinian, the worship of Isis was ended and the columned hall became a church {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.425}. The temple was moved in modern times, and it stands on the island of Agilkia now {cite:wikidata Q1503673}.
 
 ## Philae: the kiosk
 :: place monument/trajans-kiosk
@@ -76,7 +78,14 @@ The kiosk of Philae, which visitors called Pharaoh's Bed, is one of the latest o
 :: picture media/wellcome-kmt9cjmq
 :: see deity/mandulis, monument/temple-of-beit-el-wali, place/new-kalabsha
 
-Kalabsha is the ancient Talmis, and its temple was built for the god [Mandulis](/deity/mandulis/), as texts in Egyptian and in Greek say {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.43}. Kenrick wrote that one of the Ptolemies rebuilt it and that Augustus, Caligula and Trajan repaired it {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.43}. A Greek text in the temple records the victories of Silko, a king of Nubia, over the Blemmyes {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.43}. Close by is the rock temple of Beit el-Wali, with pictures of the wars of [Ramesses II](/person/ramesses-ii/) {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.43 "Beitoualli|Rameses|rock"}. The museum's record places the temple of Kalabsha today on the island of New Kalabsha {cite:wikidata Q11704302}.
+Kalabsha is the ancient Talmis, and its temple was built for the god [Mandulis](/deity/mandulis/), as texts in Egyptian and in Greek say {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.43}. Kenrick wrote that one of the Ptolemies rebuilt it and that Augustus, Caligula and Trajan repaired it {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.43}. A Greek text in the temple records the victories of Silko, a king of Nubia, over the Blemmyes {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.43}. Close by is the rock temple of Beit el-Wali, with pictures of the wars of [Ramesses II](/person/ramesses-ii/) {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.43 "Beitoualli|Rameses|rock"}. The temple stands on the island of New Kalabsha now {cite:wikidata Q11704302}.
+
+## The drowned valley and the High Dam
+:: place place/buhayrat-nasser
+:: period period/republic-nasser
+:: see group/nubian-people, place/kom-ombo, monument/abu-simbel, monument/aswan-dam
+
+South of Aswan the valley lies under a lake. Until the 1960s Nubians lived there in villages along the river, in three groups with different languages {cite:egypt-a-country-study-1991 p.155 "linguistically separate"}. For the High Dam the government moved about 50,000 of them, in 1963 and 1964, to thirty-three villages near Kom Ombo {cite:egypt-a-country-study-1991 p.155 "50,000|thirty-three"}. It gave them land and houses, but many were unhappy: the cement houses were nothing like their old homes, and families were parted {cite:egypt-a-country-study-1991 p.155 "cement-block|family ties"}. After 1971 a few went back and built villages on the shore of the lake {cite:egypt-a-country-study-1991 p.156 "handful of Nubians"}. The temples were in danger too, and UNESCO called on all countries to save them {cite:frus-1961-63v17 p.113 "UNESCO|inundation"}.
 
 ## The road to the gold of Wadi Allaqi
 :: place place/wadi-allaqi

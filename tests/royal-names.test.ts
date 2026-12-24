@@ -182,7 +182,7 @@ import { parseHiero } from '../site/lib/hiero/parse.ts';
 import { Notes } from '../site/lib/prose.ts';
 import { parseRoyal, royalIds, royalOf, usersOf, usersOfSigns, widestUnit } from '../site/lib/royal.ts';
 import type { R, Store } from '../site/lib/store.ts';
-import { fitClass, recordExtras, royalPlate } from '../site/templates/signs.ts';
+import { fitClass, recordExtras, royalHead, royalPlate } from '../site/templates/signs.ts';
 
 const STYLES = readFileSync(new URL('../site/styles/signs.css', import.meta.url), 'utf8');
 const SOURCE_REC = {
@@ -308,7 +308,16 @@ test('a record with no names, and a record of another class, get no plate', () =
   assert.equal(royalPlate(STORE, person('person/nobody', 'Nobody'), new Notes()), '');
   assert.equal(royalPlate(STORE, { ...person('person/hatshepsut', 'Hatshepsut'), cls: 'place' } as R, new Notes()), '');
   const extra = recordExtras(STORE, person('person/nobody', 'Nobody'), new Notes());
-  assert.deepEqual(extra, { top: '', head: '', main: '', groups: [] });
+  assert.deepEqual(extra, { top: '', head: '', names: '', main: '', groups: [] });
+});
+
+test('the head of a king shows the throne name and the birth name, once each, with a link to the whole list', () => {
+  const html = String(royalHead(person('person/hatshepsut', 'Hatshepsut')));
+  assert.equal(html.match(/<li>/g)?.length, 2);
+  assert.ok(html.indexOf('Throne name') < html.indexOf('Birth name'));
+  assert.ok(html.includes('href="#h-royal"'));
+  assert.equal(royalHead(person('person/nobody', 'Nobody')), '');
+  assert.equal(royalHead(person('person/hatshepsut', 'Hatshepsut', ['prophet-depiction'])), '', 'no drawn sign of a record that shows no figure');
 });
 
 test('a record that must show no figure gets the codes and no drawn sign', () => {

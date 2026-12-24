@@ -10,6 +10,7 @@ Before Muhammad Ali brought the press, a printed book was a rare sight in Egypt.
 
 ## Printed sheets on the market walls
 :: place place/azbakeya
+:: picture media/description-1268751
 :: see person/abd-al-rahman-al-jabarti, work/bonaparte-proclamation-1213, event/first-cairo-revolt-1213
 
 Twenty-two years earlier, the French army had put printed sheets on the walls of Cairo. The historian al-Jabarti, who lived in the city, wrote down what he saw. In September 1798 the French wrote a letter to the sultan in the name of the sheikhs. They printed copies and stuck them up at the crossroads. {cite:ajaib-athar-jabarti v.3 p.54 "بصموا منه|ولصقوها"} In November, printed sheets announced a ship that would fly over Azbakiyya. {cite:ajaib-athar-jabarti v.3 p.67 "مطبوعه|الازبكيه|نطير"} Al-Jabarti went to look. It was a cloth balloon. It rose, fell, and scattered more printed sheets. {cite:ajaib-athar-jabarti v.3 p.68 "المبصومة|فانتفخ"}

@@ -28,6 +28,8 @@ export type FixFile = {
   texts: string[][];
   /** Id at islam.museum, label there, Wikidata id, label there, evidence. */
   wikidataOf: string[][];
+  /** Id at islam.museum, Wikidata id, label there, evidence: one person, though the years of life of the two differ widely. */
+  onePerson: string[][];
   /** Wikidata id, label, Pleiades id, title there, evidence. */
   pleiadesOf: string[][];
   /** Former id, id today. */

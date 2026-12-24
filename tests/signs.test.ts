@@ -136,7 +136,7 @@ test('a sign record has one canonical line, the same each time', () => {
 import { Notes } from '../site/lib/prose.ts';
 import { usersOf } from '../site/lib/royal.ts';
 import type { R, Store } from '../site/lib/store.ts';
-import { recordExtras, signBeside, signHead, signUsers, USES_CAP } from '../site/templates/signs.ts';
+import { categoryTitle, recordExtras, signBeside, signHead, signUsers, USES_CAP } from '../site/templates/signs.ts';
 
 const asR = (cp: number, id: string): R => {
   const file = parseUnikemet(SAMPLE);
@@ -148,9 +148,13 @@ test('the head of a sign page draws the sign large and names its category and it
   const html = String(signHead(asR(0x1340d, 'sign/aa1')));
   assert.ok(html.includes('<span class="hiero hiero-xl" lang="egy" role="img" aria-label="The hieroglyph Aa1">'));
   assert.ok(html.includes(String.fromCodePoint(0x1340d)));
-  assert.ok(html.includes('<a href="/writing/signs/#cat-aa">Category Aa</a>'));
+  assert.ok(html.includes('<a href="/writing/signs/#cat-aa">Category Aa: Unclassified</a>'));
   assert.ok(html.includes('U+1340D'));
   assert.ok(!/\sstyle=/.test(html));
+});
+
+test('every category of the sign list has a name', () => {
+  for (const cat of new Set([...parseUnikemet(SAMPLE).signs.keys()].map((cp) => String(asR(cp, `sign/${cp}`).x?.cat)))) assert.match(categoryTitle(cat), /^Category [A-Z][A-Za-z]?: \S/, cat);
 });
 
 test('a sign page lists the rulers whose names use the sign, and the signs beside it', () => {

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.477","hash":"0ac3005c8d985802","status":"verified","hint":["tomb of Osiris was transferred"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n476"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.477","hash":"0ee82efc1a258fae","status":"verified","hint":["temporarily to Abydos","memorial stone"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n476"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.477","hash":"253ab3024df7cdc0","status":"verified","terms":["Abydos","Osiris"],"hint":["Osiris","last abode"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n476"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.478","hash":"049abb36f10b60bc","status":"verified","terms":["Seti"],"missing":["Osireion"],"hint":["southernmost","temples of Sethos"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n477"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.485","hash":"f9dd14bc65762698","status":"verified","hint":["mother of pots"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n484"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.42","hash":"4ee554e9979b7e67","status":"verified","hint":["royal cemetery of Abydos"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n41"},
+{"s":"source/wikidata","loc":"Q192268","hash":"4831bff215aae051","status":"unverifiable-by-index"}
+]}

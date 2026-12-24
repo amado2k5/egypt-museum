@@ -29,7 +29,8 @@ export function formerIds(old: Map<string, OldRecord>, now: Set<string>, heir: (
   const add = (to: string, ids: string[]) => {
     if (!ids.length) return;
     if (!found.has(to)) found.set(to, new Set());
-    for (const id of ids) found.get(to)!.add(id);
+    // An id that a record has again (a rename that was taken back) is no former id of it.
+    for (const id of ids) if (id !== to) found.get(to)!.add(id);
   };
   const classOf = (id: string) => id.slice(0, id.indexOf('/') + 1);
   const heirOfRecord = (id: string, r: OldRecord) => r.keys.map(heir).find((x) => x !== undefined && now.has(x) && classOf(x) === classOf(id));

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.22","hash":"ad705bb2a60ec2e0","status":"verified","missing":["Abd","Latif"],"hint":["wisdom of Maimonides"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n21"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2517","hash":"11f84bd0de325ceb","status":"verified","missing":["Maqrizi","Jews","Guide"],"hint":["كتاب الدلالة","زمننا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2516"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.46 p.396","hash":"6a09a2d19a49b746","status":"verified","missing":["Saladin","Afdal"],"hint":["الأفضل","صلاح الدين"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.46 p.396","hash":"71a6597db2f5575c","status":"verified","missing":["Muslim","Usaybi"],"hint":["أصيبعة","بالفلسفة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.46 p.396","hash":"8f5646f6af70f6ce","status":"verified","missing":["Ibrahim","Sultan","Kamil"],"hint":["إبراهيم","الكامل"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.46 p.396","hash":"abfc3937d4c6e239","status":"verified","missing":["Jewish"],"hint":["تصانيف","كتاب كبير"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.46 p.396","hash":"db3cba2527e30473","status":"verified","missing":["Moses","Maimonides","Hebrew","Moshe","Maimon","Jews"],"hint":["رئيس اليهود","ميمون"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.140","hash":"c31cf5225d373d7f","status":"verified","terms":["Andalusia","Cairo","Saladin"],"hint":["Maimonides","Andalusia","physician to Salah"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n139"}
+]}

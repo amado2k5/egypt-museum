@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2052","hash":"a8e00df8cb445a09","status":"verified","missing":["Husayn"],"hint":["بعسقلان","داخل القصور الزاهرة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2051"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2052","hash":"efa9eb3951dc14a7","status":"verified","missing":["1160","Bab","Zuwayla"],"hint":["خارج باب زويلة","ليدفنه به"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2051"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2053","hash":"af92fef6bba224b9","status":"verified","hint":["ندمت","باب القاهرة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2052"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.72","hash":"efa9eb3951dc14a7","status":"verified","terms":["1160"],"missing":["Bab","Zuwayla"],"hint":["1160"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n71"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.73","hash":"fee7afc52d5815ec","status":"verified","hint":["series of shops","rents"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n72"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.76","hash":"944b92d69807aa14","status":"verified","terms":["Cairo"],"hint":["unique feature","five keel-arches"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n75"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.76","hash":"eb99d9c67b97b16b","status":"verified","hint":["below street level","Tala’i"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n75"}
+]}

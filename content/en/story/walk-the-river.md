@@ -27,6 +27,7 @@ The temples of Philae were built on a small island; today they stand on the isla
 ## The quarries of Aswan
 
 :: place monument/unfinished-obelisk
+:: picture media/description-1267861
 :: see monument/stone-quarries-of-assuan, place/aswan
 
 In the old granite quarries of Aswan lies an obelisk that was never finished. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.414} Masons of the pharaohs cut three of its sides, about 1500 BCE, but it is still joined to the rock. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.414 "three sides|masons"} {cite:wikidata Q735438} Look for the marks that the workers' tools left in the stone. {cite:king-cleopatras-needle-1883 p.23 "tools|obelisk"}
@@ -168,6 +169,7 @@ Three great pyramids stand on a rocky height above the valley; the largest was a
 ## Fustat
 
 :: place place/fustat
+:: picture media/description-1268188
 :: see monument/masjid-amr-fustat, person/amr-ibn-al-as, monument/babylon-fortress
 
 Here the Arab army founded the town of Fustat in 641, beside the old Roman fort of Babylon. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.163} Its general, Amr ibn al-As, founded a mosque here in the winter of 641 to 642. {cite:yeomans-islamic-cairo-2006 p.29 "mosque|winter|Fustat"} That first mosque was small, with walls of mud brick and a roof on palm trunks. {cite:yeomans-islamic-cairo-2006 p.29 "mud-brick|palm"}
@@ -175,6 +177,7 @@ Here the Arab army founded the town of Fustat in 641, beside the old Roman fort 
 ## The Nilometer of Roda
 
 :: place monument/nilometer-of-rawda
+:: picture media/description-1268734
 :: see monument/nilometer-of-rawda, place/roda-island, person/al-mutawakkil
 
 On the island of Roda a pit lined with stone holds a marble column that measured the Nile flood. {cite:yeomans-islamic-cairo-2006 p.38 "Nilometer|Rawdah"} {cite:yeomans-islamic-cairo-2006 p.39 "pit|marble|column"} The caliph al-Mutawakkil ordered it, and Ahmad ibn Muhammad al-Hasib built it in 861 or 862. {cite:yeomans-islamic-cairo-2006 p.38} {cite:khitat-maqrizi v.4 p.279} Look for the marks on the column: the sixteenth mark showed the best flood. {cite:yeomans-islamic-cairo-2006 p.39 "sixteenth"}
@@ -182,6 +185,7 @@ On the island of Roda a pit lined with stone holds a marble column that measured
 ## The Mosque of Ibn Tulun
 
 :: place monument/masjid-ibn-tulun
+:: picture media/description-1268742
 :: see person/ahmad-ibn-tulun, place/al-qatai
 
 This mosque of red brick has a square court with thirteen pointed arches on each side. {cite:yeomans-islamic-cairo-2006 p.41 "brick|thirteen"} Ahmad ibn Tulun had it built from 876 to 879 in his new quarter, al-Qata'i. {cite:in-gov-ignca-11661 p.202 "Tûlûn|876-9"} {cite:yeomans-islamic-cairo-2006 p.38 "Qata’i|mosque"} Look for the stone minaret: its stairs wind round the outside. {cite:yeomans-islamic-cairo-2006 p.41 "minaret|external staircase"}
@@ -205,6 +209,7 @@ Al-Azhar was founded as a mosque and a place of learning, and it is still both. 
 ## Heliopolis
 
 :: place place/heliopolis
+:: picture media/description-1268194
 :: see monument/obelisk-of-senusret-i, person/senusret-i
 
 The oldest of Egypt's giant obelisks, about 20 metres high, still stands on the ground of old Heliopolis. {cite:perrot-a-history-of-art-in-ancient-egypt-1883 v.2 p.195 "Heliopolis|oldest|67"} It bears the name of King Senusret I of the 12th Dynasty (about 1991 to 1802 BCE). {cite:perrot-a-history-of-art-in-ancient-egypt-1883 v.2 p.195 "Ousourtesen|twelfth"} {cite:wikidata Q719639} Two later obelisks from this city now stand far away, in London and in New York. {cite:bell-the-architecture-of-ancient-egypt-1915 p.274}
@@ -220,6 +225,7 @@ North of Cairo, where the Nile divides, a huge dam with gates crosses the river.
 ## Rosetta
 
 :: place place/rosetta
+:: picture media/description-1268792
 :: see object/rosetta-stone, person/ptolemy-v-epiphanes
 
 Rosetta is a harbour town on the western branch of the Nile, now called the Rosetta branch. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.115} {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.103} In 1799 workmen of a French officer, digging at a fort near the town, found a carved stone. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.115} The same text is on it in three kinds of writing, and so people learned to read hieroglyphs again. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.115 "three|decipher|hieroglyphic"}
@@ -227,6 +233,7 @@ Rosetta is a harbour town on the western branch of the Nile, now called the Rose
 ## Damietta
 
 :: place place/damietta
+:: picture media/description-1534506
 :: see person/louis-ix, place/mansoura
 
 Near Damietta the eastern branch of the Nile reaches the sea, past fields of rice. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.148} {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.103} Under Arab rule the town was known for fine woven cloth with pictures and patterns. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.149 "woven|patterns"} It has a place in history because Crusaders from Europe took it after a long siege. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.1 p.149 "siege|Crusaders"}

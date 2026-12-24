@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.173","hash":"ae8ff14b62aa05e4","status":"verified","hint":["single judge"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n172"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.221","hash":"ef6c134b40bf4d0a","status":"verified","terms":["Men","Greeks","Memphis"],"hint":["corrupted by the Greeks to Memphis"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n220"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.222","hash":"2f2f1195b14c4f1e","status":"verified","missing":["Weni"],"hint":["biography"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n221"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.223","hash":"5ca8d94c1b019881","status":"verified","terms":["Palestine"],"missing":["Weni"],"hint":["troopships"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n222"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.62","hash":"0eb549db0dbc03a0","status":"verified","terms":["Hierakonpolis"],"hint":["found broken"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n61"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.62","hash":"479e027940ffe5a0","status":"verified","terms":["Pepi","Cairo"],"missing":["Sixth"],"hint":["beaten copper"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n61"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.62","hash":"5fd81b8b44e12403","status":"verified","hint":["wooden core"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n61"}
+]}

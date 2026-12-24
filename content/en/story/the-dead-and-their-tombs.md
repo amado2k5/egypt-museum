@@ -35,6 +35,7 @@ From the time of Thutmose I, the kings cut their own tombs into the rock of the 
 ## The craft of the embalmers
 
 :: period period/late-period
+:: picture media/description-1267988
 :: see place/memphis, place/saqqara, deity/anubis
 
 The Greek writer Herodotus says that embalming was a craft which certain men inherited. {cite:herodotus-an-account-of-egypt "inherit this as a craft"} They showed the family painted models of wood and offered three kinds of work, each with its price. {cite:herodotus-an-account-of-egypt "wooden models of corpses|third is the least expensive"} The best work took seventy days, with a salt called natron and bands of fine linen. {cite:herodotus-an-account-of-egypt "natron for seventy days|fine linen cut into bands"} The family then ordered a wooden case in the shape of a person. {cite:herodotus-an-account-of-egypt "wooden figure made in the shape of a man"}
@@ -66,6 +67,7 @@ According to his legend, Saint Menas was a Roman soldier who died for his faith.
 
 :: period period/arab-conquest-rashidun
 :: place place/al-muqattam
+:: picture media/description-1268774
 :: see person/amr-ibn-al-as, place/fustat, place/al-qarafa
 
 The Muslims of Fustat received a burial ground at the foot of al-Muqattam. A legend says that the Christian leader called the Muqawqis offered 70,000 dinars for it. {cite:butler-the-arab-conquest-of-egypt-1902 p.389 "Mukaukas|70,000|Mukattam"} Old writings named it the Plantation of Paradise, he said. {cite:butler-the-arab-conquest-of-egypt-1902 p.389 "Plantation of Paradise"} The caliph Umar kept the ground for the believers. Amr ibn al-As and four other Companions were later buried there. {cite:butler-the-arab-conquest-of-egypt-1902 p.389 "Omar|four other of the Prophet's companions"}

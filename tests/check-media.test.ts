@@ -72,3 +72,15 @@ test('many problems of one sort are counted, not all listed', () => {
   assert.equal(got.length, 26);
   assert.match(got[25], /15 more problems of the sort "missing"/);
 });
+
+test('each family of packs has its own order, and a file stands in a pack of its own family', () => {
+  const m = [media('media/met-1'), media('media/description-1')];
+  const both = [...packs(1), { ...packs(1)[0], name: 'plates-0001.tar' }];
+  const met = line('met/1-400.avif');
+  const plate = line('description/1-400.avif', 'plates-0001.tar');
+  assert.deepEqual(messages(m, [], { packs: both, lines: [met, plate] }, licences), []);
+  const wrong = messages(m, [], { packs: [{ ...packs(2)[0] }], lines: [met, line('description/1-400.avif')] }, licences);
+  assert.deepEqual(wrong, ['description/1-400.avif is of the family "plates" and is in pack-0001.tar']);
+  const torn = messages([...m, media('media/met-2')], [], { packs: [packs(2)[0], both[1]], lines: [met, plate, line('met/2-400.avif')] }, licences);
+  assert.deepEqual(torn, ['the lines of the family "main" do not stand together at met/2-400.avif']);
+});

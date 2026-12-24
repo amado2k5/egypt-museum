@@ -148,7 +148,7 @@ The public functions:
 | The names of kings (the five-name titulary) | The MdC in Wikipedia infoboxes (`<hiero>` markup), read through the API, CC BY-SA, cited to the article and its revision | Checked against the royal-name lists in the book index (Gauthier, *Le livre des rois d'Égypte*; Budge, *The Book of the Kings of Egypt*) where the OCR allows |
 | The names of gods and places | The same | `hieroglyphs/mdc-samples/namemdc.csv` in the harvest is under the LGPL, which is not on the list of licences that this museum copies. It is not used |
 | The sign list | Unikemet (Unicode License V3) | One `sign` record for each of the 1,072 signs of the first block: its code, its description, its function and its phonetic value where Unikemet has them, and the rulers whose names use it. Section 10. The JSesh sign descriptions are not used: the harvest has no licence file for them |
-| The wordmark, *Kemet* | Signs I6, G17, X1, O49 (𓆎𓅓𓏏𓊖) | The spelling must be cited to a dictionary page in the book index before it is published. The index has no dictionary page with this spelling: see below |
+| The wordmark, *Kemet* | Signs I6, G17, X1, O49 (𓆎𓅓𓏏𓊖) | Cited to the page of Budge, *A History of Egypt*, volume 5, that prints the four signs: see below |
 
 No hieroglyphic text is typed from memory. A string with no citable source is not shown.
 
@@ -161,12 +161,12 @@ from the print.
 | Budge, *An Egyptian Reading Book for Beginners* (1896), page 624 of the scan, printed page 562, "Vocabulary". Record `source/budge-an-egyptian-reading-book-for-beginners-being-a-series-1896`. <https://archive.org/details/egyptianreadingb00budguoft/page/n623> | The entry *Qemt*, "the black land, Egypt", with two spellings. The first is I6, then X1 over O49. The second is I6 over a flat sign that was not identified, then X1 over O49. Neither spelling has G17 | The vocabulary of a reader. It is the nearest thing to a dictionary page that the index has |
 | Budge, *A History of Egypt*, volume 5 (1902), page 165 of the scan, printed page 145. Record `source/budge-history-of-egypt-1902`. <https://archive.org/details/historyofegyptfr05budg_0/page/n164> | "The land of Qemt, … (i.e., Egypt)", in a passage that Budge gives from "the great papyrus written by order of Rameses III". The signs are I6, G17, then X1 over O49: the four signs of the wordmark | A history, not a dictionary |
 
-The four signs of the wordmark stand on a page of the index, but not on a dictionary page. The vocabulary page
-spells the name without G17. The index has no hieroglyphic dictionary: a search for the dictionary of Budge and
-for the dictionary of Erman and Grapow found neither. The rule of the table is therefore not met, and the
-wordmark stays unpublished. One of three things settles it: a dictionary is added to the library and its page is
-read; or the wordmark takes the first spelling of the vocabulary page (I6, X1, O49); or the lead accepts the page
-of the *History* as the citation. The header of the site was not changed.
+The four signs of the wordmark stand on a page of the index, but not on a dictionary page, and the index has no
+hieroglyphic dictionary. On 24 December 2026 the lead read the page image of the *History* again and accepted it as
+the citation (decision D184): the page prints exactly these four signs, gives their reading and says "i.e., Egypt".
+The text, its reading and its page stand in `site/config/site.json` ("mark"). The home page shows the signs as text,
+with the reading, the meaning and a link to the page of the book. The header shows a drawing of them,
+`site/static/mark.svg`, made by `tools/hiero/mark.ts` from the same text.
 
 The tables of the engine have these sources. `tools/hiero/tables.py` makes them and records each source in the
 file that it writes.
@@ -461,14 +461,9 @@ Every record cites `source/unikemet` with the code point as locator and the addr
 **The licence of Unikemet.** The source record said "public domain". The file is under the Unicode License V3,
 which asks for the notice. The record now has the class `open-attribution` and the terms "Unicode License V3".
 
-**The names of the categories are not copied.** The brief asked for the name of each category ("Man and his
-occupations"). In the harvest only the code chart of Unicode (`U13000.pdf`) has these names, and the terms of
-use of the chart forbid a copy of it in a product. No open source in the harvest has them. So a record has the
-letter of its category, the pages say "Category A", and the list of signs links to a source record for the chart
-(`source/unicode-chart-egyptian-hieroglyphs`, licence class `link-only`). `NamesList.txt` of the Unicode
-Character Database is in the same folder as Unikemet and under the same licence; it probably has the same
-headings. It was not harvested and was not read. To add the names: harvest the file, and read the headings in
-`tools/ingest/signs.ts`.
+**The names of the categories** ("Man and his occupations") come from the names list of the Unicode Standard 18.0.0,
+a data file under the Unicode License V3 (decision D232). They stand in `site/lib/hiero/categories.json`, and the
+templates put them beside the letter. The code chart prints the same names, but its terms do not allow a copy.
 
 **Two codes mean another sign in Wikipedia.** The page of a sign shows the code of the Unicode name. WikiHiero
 reads `F51B` and `V11A` as other signs than the Unicode names say (section 5). The engine follows WikiHiero for
@@ -478,7 +473,6 @@ with the catalogue code that the engine has for the same code point, from `Unico
 Not done:
 
 - The JSesh sign descriptions. The harvest folder has no licence file and the XML states no licence.
-- The names of the categories (above).
 - The signs of Extended-A (U+13460 and above). The font has no glyph for 568 of them (section 3).
 - The page of a sign does not list the phonetic codes of the Manuel de Codage for it (`ra` for N5).
 

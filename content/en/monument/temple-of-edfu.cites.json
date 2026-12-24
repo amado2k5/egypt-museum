@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.430","hash":"5267696a425238cc","status":"verified","terms":["Mariette"],"missing":["Auguste","64","28"],"hint":["sixty-four houses","Mariette"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n429"},
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.430","hash":"fcbb44c2f71b6f37","status":"verified","terms":["Edfu"],"missing":["Horus"],"hint":["forty feet of soil","huts"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n429"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.616","hash":"70082b7c6c70a6c8","status":"verified","terms":["Ptolemy","237","57"],"hint":["237","57"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n615"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.616","hash":"a77d1916df80860e","status":"verified","hint":["lengthy inscriptions"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n615"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.616","hash":"fcbb44c2f71b6f37","status":"verified","terms":["Horus","Edfu"],"hint":["wonderful, almost perfect preservation"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n615"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.620","hash":"946778bb3f7bbe5b","status":"verified","missing":["1914"],"hint":["catalogue of the books"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n619"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.621","hash":"9b7cddc6c7f2e4f2","status":"verified","terms":["Horus"],"hint":["hippopotamus"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n620"}
+]}

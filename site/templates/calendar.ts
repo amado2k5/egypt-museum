@@ -221,6 +221,20 @@ function monthLists(): Raw {
   return h`${MONTHS.map((name, mi) => h`<section aria-labelledby="h-m${mi + 1}"><h2 id="h-m${mi + 1}">${name}</h2><ol class="days">${Array.from({ length: DAYS_IN[mi] }, (_x, di) => h`<li><a href="${dayUrl(mi + 1, di + 1)}">${di + 1}</a></li>`)}</ol></section>`)}`;
 }
 
+const rank = (r: R): number => r.imp ?? 3;
+/** What the home page shows of a day: at most four entries, the best known first, events before births and deaths; then by year. */
+export function dayBest(list: DayEntry<R>[], n = 4): DayEntry<R>[] {
+  const known = list.filter((e) => rank(e.r) <= 2);
+  return (known.length >= 2 ? known : list).slice()
+    .sort((p, q) => rank(p.r) - rank(q.r) || Number(q.r.cls === 'event') - Number(p.r.cls === 'event') || byImportance(p.r, q.r) || p.y - q.y)
+    .slice(0, n).sort((p, q) => p.y - q.y || p.r.sort.localeCompare(q.r.sort));
+}
+
+/** "Born", "Died", or the kind of the record. */
+function dayWord(store: Store, e: DayEntry<R>): string {
+  return e.r.cls === 'person' ? t(e.what === 'end' ? 'home.today.died' : 'home.today.born') : cap(kindLabel(store, e.r));
+}
+
 function dayPages(store: Store, out: Out): number {
   const { cal } = indexOf(store);
   const country = String(store.site.country?.name ?? '');
@@ -256,6 +270,7 @@ ${section('other', t('cal.day.other'), list.filter((e) => e.r.cls !== 'event' &&
 ${compass(near.prev ? [dayUrl(...near.prev), dayName(...near.prev)] : undefined, near.next ? [dayUrl(...near.next), dayName(...near.next)] : undefined,
     [t(near.prev && next(near.prev) === dayKey(m, d) ? 'cal.day.before' : 'cal.day.before.has'), t(near.next && dayKey(...near.next) === next([m, d]) ? 'cal.day.after' : 'cal.day.after.has')])}</div>`;
     out.page(url, page(store, { url, title, desc: t('cal.day.desc', dayName(m, d), country), hall: 'time', layout: 'p-list' }, body));
+    out.write(`${url.slice(1)}today.json`, JSON.stringify({ title, all: t('home.today.all', num(list.length)), items: dayBest(list).map((e) => ({ u: e.r.url, l: e.r.label, y: year(e.y), m: dayWord(store, e), ...(e.r.desc ? { d: e.r.desc } : {}) })) }));
   }
   const index = h`<div class="list-page cal">${crumbs([['/time/', 'Time']])}<header class="list-head"><h1>${t('cal.days.title')}</h1>
 <p class="lede">${t('cal.days.lede', country)}</p><p class="more"><a href="/time/today/">${t('cal.today.title', country)}</a></p></header>

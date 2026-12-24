@@ -49,11 +49,12 @@ for (const veil of document.querySelectorAll('.veil details')) {
   });
 }
 
-// On a narrow screen the Ribbon scrolls sideways: bring the current chapter and reach into view.
-for (const now of document.querySelectorAll('.ribbon [aria-current], .river [aria-current]')) {
-  const strip = now.closest('ol');
+// On a narrow screen the halls, the Ribbon and the River scroll sideways: bring the current one into view.
+for (const now of document.querySelectorAll('.halls [aria-current], .ribbon [aria-current], .river [aria-current]')) {
+  const strip = now.closest('ol, ul');
   if (strip && strip.scrollWidth > strip.clientWidth) {
-    strip.scrollLeft = now.offsetLeft - strip.offsetLeft - (strip.clientWidth - now.offsetWidth) / 2;
+    const a = now.getBoundingClientRect(), b = strip.getBoundingClientRect();
+    strip.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
   }
 }
 

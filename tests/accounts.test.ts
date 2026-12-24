@@ -1,0 +1,40 @@
+// An account of a record without its record, and the present ids in the texts.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { withFormerHits } from '../site/lib/store.ts';
+import { accounts, accountsWithoutRecord } from '../tools/check/accounts.ts';
+import { presentAccount, withPresentIds } from '../tools/ingest/content-ids.ts';
+
+const heir = new Map([['person/old-name', 'person/new-name']]);
+
+test('an account with no record is a problem, and a former id says where the record is now', () => {
+  const ids = new Set(['person/new-name', 'deity/one']);
+  const got = accountsWithoutRecord(['content/en/person/new-name.md', 'content/en/deity/one.cites.json', 'content/en/person/old-name.md',
+    'content/en/deity/two.md', 'content/en/story/anything.md', 'content/en/period/kingdom.md', 'content/en/pages/about.md'], ids, heir);
+  assert.deepEqual(got.map((p) => p.file), ['content/en/person/old-name.md', 'content/en/deity/two.md']);
+  assert.match(got[0]!.message, /person\/new-name/);
+  assert.match(got[1]!.message, /no record deity\/two/);
+});
+
+test('every account of the museum has its record', async () => {
+  assert.deepEqual(await accounts.run(), []);
+});
+
+test('the present id takes the place of a former one, and only where the id stands alone', () => {
+  const text = 'See [him](/person/old-name/) and person/old-name, not person/old-name-ii, x-person/old-name or https://a.org/x/person/old-name.';
+  const got = withPresentIds(text, heir);
+  assert.equal(got.text, 'See [him](/person/new-name/) and person/new-name, not person/old-name-ii, x-person/old-name or https://a.org/x/person/old-name.');
+  assert.equal(got.found.length, 2);
+});
+
+test('the file of an account takes the present slug; a story does not', () => {
+  assert.equal(presentAccount('content/en/person/old-name.cites.json', heir), 'content/en/person/new-name.cites.json');
+  assert.equal(presentAccount('content/en/person/new-name.md', heir), undefined);
+  assert.equal(presentAccount('schema/person/old-name.md', heir), undefined);
+});
+
+test('the library matches of a former id belong to the present record, one line for each book', () => {
+  const hits = new Map([['person/old-name', [{ s: 'source/a', p: 1, n: 1 }, { s: 'source/b', p: 2, n: 1 }]], ['person/new-name', [{ s: 'source/a', p: 7, n: 4 }]]]);
+  const got = withFormerHits(hits, [{ id: 'person/new-name', aliases: ['person/old-name'] }]);
+  assert.deepEqual([...got], [['person/new-name', [{ s: 'source/a', p: 7, n: 4 }, { s: 'source/b', p: 2, n: 1 }]]]);
+});

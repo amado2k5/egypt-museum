@@ -9,8 +9,8 @@
 // phonetic value (kEH_FVal) and the catalogue numbers. Nothing is added and nothing is guessed.
 //
 // Not used, and why (docs/engineering/decisions.md):
-// - the names of the categories ("Man and his occupations"): the harvest has them only in the code chart, whose
-//   terms of use do not allow a copy. A record carries the letter of its category;
+// - the names of the categories ("Man and his occupations"): a record carries the letter of its category, and the
+//   templates read the names from site/lib/hiero/categories.json, which comes from the names list of Unicode;
 // - the JSesh sign descriptions: the harvest holds no licence file for them.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

@@ -38,7 +38,7 @@ export type R = Rec & {
   nb?: { e?: string; l?: string; u?: string; d?: string };
 };
 
-export type Reach = { id: string; order: number; short: string; label: string; note: string; governorates: string[]; /** Districts that belong to this reach and not to the reach of their governorate. */ districts?: string[]; /** True for a reach on the line of the River. */ river?: boolean; /** True for the lands beside the valley, which are not on the line of the River. */ beside?: boolean };
+export type Reach = { id: string; order: number; short: string; label: string; note: string; governorates: string[]; /** Districts that belong to this reach and not to the reach of their governorate. */ districts?: string[]; /** True for a reach on the line of the River. */ river?: boolean; /** True for the lands beside the valley, which are not on the line of the River. */ beside?: boolean; /** Its point on the night picture of the home page, and the side where its name stands. */ door?: { at: [number, number]; side: 'left' | 'right' | 'top' } };
 
 /** One book that names a record: its source record, the volume and page of the best place, and the pages in all. */
 export type LibraryHit = { s: string; v?: string | number; p?: number; n: number };
@@ -102,7 +102,7 @@ const KIN_PLACE = ['located_in', 'found_at', 'occurred_at', 'made_in', 'born_in'
   'worked_in', 'part_of', 'founded_in', 'capital_of'];
 
 /** The matches of the library: a line for each record that an open book names. */
-function loadLibrary(): Map<string, LibraryHit[]> {
+function loadLibrary(byId: Map<string, R>): Map<string, LibraryHit[]> {
   const out = new Map<string, LibraryHit[]>();
   const dir = join(ROOT, 'derived', 'library');
   if (!existsSync(dir)) return out;
@@ -113,7 +113,24 @@ function loadLibrary(): Map<string, LibraryHit[]> {
       out.set(id, hits);
     }
   }
-  return out;
+  return withFormerHits(out, byId.values());
+}
+
+/** A record names eight books at most (tools/ingest/library-matches.py). */
+const MAX_HITS = 8;
+/** The matches of a former id belong to the record that carries it as an alias: the matches were made before the join. */
+export function withFormerHits(hits: Map<string, LibraryHit[]>, recs: Iterable<Pick<R, 'id' | 'aliases'>>): Map<string, LibraryHit[]> {
+  for (const r of recs) {
+    for (const old of r.aliases ?? []) {
+      const more = hits.get(old);
+      if (!more) continue;
+      const own = hits.get(r.id) ?? [];
+      const books = new Set(own.map((h) => h.s));
+      hits.set(r.id, [...own, ...more.filter((h) => !books.has(h.s))].slice(0, MAX_HITS));
+      hits.delete(old);
+    }
+  }
+  return hits;
 }
 
 function loadMosques(): Store['mosques'] {
@@ -196,7 +213,7 @@ export function load(): Store {
   const reaches: Reach[] = readJson('schema', 'reaches.json').reaches;
   const store: Store = {
     byId, byClass, chapters: CHAPTERS, reaches,
-    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(), stories, texts: [], library: loadLibrary(), mosques: loadMosques(),
+    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(), stories, texts: [], library: loadLibrary(byId), mosques: loadMosques(),
     schema: {
       classes: readJson('schema', 'classes.json').classes,
       kinds: readJson('schema', 'kinds.json').kinds,

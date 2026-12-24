@@ -164,6 +164,7 @@ for (const r of chosen) {
 const ruleOf = new Map<string, OfficeStatement[]>();
 const officeChapter = new Map<string, string>();
 const joinedQ = new Map(fixesFile().wikidataOf.map((row) => [row[2]!, row]));
+const onePerson = new Map(fixesFile().onePerson.map((row) => [row[1]!, row]));
 const joinedEntity = new Map<string, WdEntity>();
 const cameAfter = new Map<string, { before: string; office: string }[]>();
 // A Wikidata id on islam.museum's record that names another person: the years of life contradict (lib/rule.ts).
@@ -176,7 +177,11 @@ for (const e of wdEntities()) {
     joinedEntity.set(e.q, e);
   }
   if (!ids(e, 'P31').includes('Q5')) continue;
-  if (personOfQ.has(e.q) && !samePerson(lifeOfQ.get(e.q), { born: dateFromWikidata(first<WdTime>(e, 'P569')), died: dateFromWikidata(first<WdTime>(e, 'P570')) })) {
+  const one = onePerson.get(e.q);
+  if (one && personOfQ.has(e.q)) {
+    if (e.en !== one[2]) throw new Error(`schema/record-fixes.json (onePerson) expects the label "${one[2]}" for ${e.q}; the stored file has "${e.en}"`);
+    onePerson.delete(e.q);
+  } else if (personOfQ.has(e.q) && !samePerson(lifeOfQ.get(e.q), { born: dateFromWikidata(first<WdTime>(e, 'P569')), died: dateFromWikidata(first<WdTime>(e, 'P570')) })) {
     notSame.add(e.q);
     bump('the Wikidata id on the record names another person (the years of life contradict): nothing is added');
     console.log(`  the Wikidata id of ${personOfQ.get(e.q)} is ${e.q}, "${e.en}"${e.den ? ` (${e.den})` : ''}: the years of life contradict`);
@@ -202,6 +207,7 @@ const personByQ = (q: string): string | undefined => {
   return id?.startsWith('person/') ? id : undefined;
 };
 const fromWikidata = new Set<string>();
+for (const [q, row] of onePerson) throw new Error(`schema/record-fixes.json (onePerson) names ${row[0]} with ${q}, and no record has that id`);
 for (const q of joinedQ.keys()) if (!joinedEntity.has(q)) throw new Error(`schema/record-fixes.json (wikidataOf) names ${q}, and the stored file has no such entity`);
 /** What a joined record gets from its entity, where islam.museum's record has no such relation. */
 const LIFE: Record<string, [string, string?]> = {
