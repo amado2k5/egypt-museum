@@ -1,8 +1,10 @@
 {"v":1,"cites":[
-{"s":"source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895","loc":"p.98","hash":"aa85969f3c30b6d3","status":"verified","terms":["Gospel","Joseph"],"hint":["flee into the land of Egypt","two years"],"offset":0,"leaf":"https://archive.org/details/churchesmonaster00abusuoft/page/n97"},
+{"s":"source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895","loc":"p.98","hash":"fa0b5bb40faf4d8f","status":"verified","terms":["Gospel","Joseph"],"missing":["Herod"],"hint":["flee into the land of Egypt","two years"],"offset":0,"leaf":"https://archive.org/details/churchesmonaster00abusuoft/page/n97"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.682","hash":"25672d487995a423","status":"verified","missing":["Muharraq"],"hint":["السنكسار","الأشمونين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n681"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.683","hash":"366b0047b7ca30d1","status":"verified","missing":["Ayn","Shams","Mary"],"hint":["عين شمس","البلسان"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n682"},
+{"s":"source/religion-unplugged-holy-family-2022","loc":"","hash":"1cb650c97e90fa1a","status":"unverifiable-by-index"},
 {"s":"source/religion-unplugged-holy-family-2022","loc":"","hash":"e3305041626b8e53","status":"unverifiable-by-index"},
 {"s":"source/terra-sancta-egypt-holy-land-2022","loc":"","hash":"88fd469cf6233291","status":"unverifiable-by-index"},
+{"s":"source/terra-sancta-egypt-holy-land-2022","loc":"","hash":"fa0b5bb40faf4d8f","status":"unverifiable-by-index"},
 {"s":"source/unesco-holy-family-festivals-2022","loc":"","hash":"828f76999ea6ca06","status":"unverifiable-by-index"}
 ]}

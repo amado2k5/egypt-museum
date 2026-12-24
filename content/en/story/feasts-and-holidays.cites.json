@@ -4,7 +4,6 @@
 {"s":"source/ajaib-athar-jabarti","loc":"v.1 p.302","hash":"3e4aaf66df3e3db2","status":"verified","hint":["من غير انكار","قربة وعبادة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
 {"s":"source/ajaib-athar-jabarti","loc":"v.3 p.263","hash":"d896d96ca9cd12eb","status":"verified","missing":["Lamps"],"hint":["المولد النبوي","الحرير","ومنارات المساجد","الصغار"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
 {"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.54","hash":"8d1d8d4f391245e8","status":"verified","missing":["Soldiers","Sufis"],"hint":["two thousand","sheykhs of the principal orders"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n53"},
-{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.55","hash":"41c3e976f2434048","status":"verified","terms":["Sultan","Baybars","1272"],"hint":["Beybars","1272","Mahmal with the caravan"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n54"},
 {"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.55","hash":"76e77c64d5360a01","status":"verified","terms":["Mecca"],"hint":["litter of the Sultan","richly decorated","camel"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n54"},
 {"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.55","hash":"feb832a0d2affe38","status":"verified","hint":["women held up their children","swings"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n54"},
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.386","hash":"494b0ef5148a1b88","status":"verified","terms":["Feast","Valley","Amun"],"hint":["Feast of the Valley","western voyage of Amon"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n385"},
@@ -19,6 +18,7 @@
 {"s":"source/egypt-a-country-study-1991","loc":"p.128","hash":"7b51eea69e911f25","status":"verified","terms":["1981","President","Sadat"],"missing":["Anwar"],"hint":["October 6","military parade","Sadat was assassinated"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.177","hash":"8a1c13c876d658eb","status":"verified","terms":["20,000"],"missing":["1980"],"hint":["20,000 Egyptians","late 1980s"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.88","hash":"627945868362b694","status":"verified","terms":["Day","Struggle"],"hint":["November 13, 1918","Day of Struggle"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.6 p.54","hash":"3f74840f1790e9d3","status":"verified","terms":["Sultan","Baybars","1266"],"hint":["seems to be a creation"],"offset":0},
 {"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.69","hash":"90ff08a41fbe976d","status":"verified","terms":["90,250"],"missing":["Thebes"],"hint":["90,250","loaves"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n68"},
 {"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.71","hash":"72bcccfff3ed7407","status":"verified","hint":["whole town is in festival"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n70"},
 {"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.72","hash":"93059580ec11de2c","status":"verified","missing":["People"],"hint":["withdrawn","excited crowd","shouts"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n71"},
@@ -65,9 +65,9 @@
 {"s":"source/suluk-maqrizi","loc":"v.9 p.456","hash":"2c54a5886054edcc","status":"verified","missing":["Sultan","Barquq","Prophet","Citadel"],"hint":["المولد النبوى","عادته فى كل سنة","خيمة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
 {"s":"source/suluk-maqrizi","loc":"v.9 p.456","hash":"ac2ccfdec729893a","status":"verified","missing":["Men","Qur"],"hint":["قراءة القرآن","الوعاظ واحدا بعد واحد"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
 {"s":"source/suluk-maqrizi","loc":"v.9 p.456","hash":"ec7bafdd9fb7ed31","status":"verified","missing":["Sunni","Siraj","Bulqini"],"hint":["البلقينى","القضاة","يساره"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/the-national-egypt-football-2015","loc":"","hash":"4e1cfbc4229de574","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q19772367","hash":"b3516959ce5a4c04","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q223566","hash":"b79b88641f66bd2e","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q286504","hash":"b79b88641f66bd2e","status":"unverifiable-by-index"},
-{"s":"source/wikidata","loc":"Q685746","hash":"3b5890c136116e71","status":"unverifiable-by-index"},
 {"s":"source/zuhur-egypt-security-political-and-islamist-challenges-2007","loc":"p.93","hash":"4257ce83b2d12186","status":"verified","terms":["23","1952"],"hint":["July 23","national holiday","1952 revolution"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA472938/DTIC_ADA472938.pdf"}
 ]}

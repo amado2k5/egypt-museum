@@ -133,7 +133,7 @@ In the week before the Coptic Easter, many Muslims also ate coloured eggs. {cite
 :: picture media/wellcome-jt3v9b6s
 :: see topic/amir-al-hajj, person/baybars
 
-Each year a camel carried the mahmal, a richly decorated litter with nobody in it, with the pilgrims to Mecca. {cite:amelia-edwards-a-thousand-miles-up-the-nile-1888 p.55 "litter of the Sultan|richly decorated|camel"} Amelia Edwards repeats the common account that Sultan Baybars first sent it, in 1272. {cite:amelia-edwards-a-thousand-miles-up-the-nile-1888 p.55 "Beybars|1272|Mahmal with the caravan"}
+Each year a camel carried the mahmal, a richly decorated litter with nobody in it, with the pilgrims to Mecca. {cite:amelia-edwards-a-thousand-miles-up-the-nile-1888 p.55 "litter of the Sultan|richly decorated|camel"} It seems that Sultan Baybars first sent it, in 1266. {cite:encyclopaedia-of-islam-2 v.6 p.54 "seems to be a creation"}
 
 Edwards watched it leave Cairo herself. Soldiers, some two thousand pilgrims, and Sufis with their shaykhs went ahead. {cite:amelia-edwards-a-thousand-miles-up-the-nile-1888 p.54 "two thousand|sheykhs of the principal orders"} When the mahmal appeared, women held up their children and men climbed on the swings. {cite:amelia-edwards-a-thousand-miles-up-the-nile-1888 p.55 "women held up their children|swings"} In the same season Cairo sent the new cover of the Ka'ba, woven in the Citadel. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.267 "Citadel|great caravan of pilgrims"}
 
@@ -150,4 +150,4 @@ The national holiday, 23 July, commemorates the revolution of 1952. {cite:zuhur-
 
 In December 2003 President Hosni Mubarak made the Coptic Christmas a national holiday. {cite:crs-ib93087-egypt-united-states-relations-2005 p.9 "December 2003|Coptic Christmas|national holiday"}
 
-Two football clubs of greater Cairo are more than a century old: Al Ahly dates from 1907 and Zamalek from 1911. {cite:wikidata Q223566} {cite:wikidata Q286504} On 1 February 2012 there was a riot at the football stadium of Port Said. {cite:wikidata Q685746}
+Two football clubs of greater Cairo are more than a century old: Al Ahly dates from 1907 and Zamalek from 1911. {cite:wikidata Q223566} {cite:wikidata Q286504} On 1 February 2012 more than 70 people were killed in the football stadium of Port Said. {cite:the-national-egypt-football-2015}
