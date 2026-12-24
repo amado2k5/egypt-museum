@@ -352,6 +352,20 @@ each person, and a row for each office of a foreign sovereign with the years in 
 A state has a record only when `schema/states.json` names it (D168). `schema/belong.json` also decides who may have
 importance 1 (`central`, `lower`, `first`).
 
+### 5c. The list of the gaps
+
+`schema/gaps.json` holds the well-known subjects of Egypt. Each is a record of the museum (`subjects`) or has a written reason
+(`left`). Two things read it:
+
+- **The ingest** (`tools/ingest/lib/gaps.ts`) stops when the stored copy of Wikidata holds a subject of Egypt with articles in
+  20 languages or more that has no class, no record and no reason. Give it a row of `named` in `schema/wikidata-types.json`, or
+  a reason in `left`.
+- **The check `gaps`** fails when a subject of the list has lost its record, when the record is that of another subject, or when
+  a subject that is left out has a record after all.
+
+A subject that must go moves from `subjects` to `left`, with the reason. A row of `named` also gives the kind of a place, and it
+wins over the kinds of the types.
+
 ## 6. The generator
 
 `site/build.ts` runs in stages, each timed in the build report:
@@ -515,8 +529,8 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:sitemaps` | every indexable page is in exactly one sitemap; no file above 45,000 addresses |
 | `npm test` | unit tests of the Workers, the publisher, the date and name code, the layout engine |
 
-**State on 24 December 2026.** `npm run check` runs 28 checks: `hygiene`, `encoding`, `safety`, `honorifics`, `quran`, `ids`,
-`addresses`, `schema`, `sources`, `values`, `rawtext`, `lives`, `licences`, `reviewed`, `cites`, `accounts`, `hiero`, `doclinks` and
+**State on 24 December 2026.** `npm run check` runs 29 checks: `hygiene`, `encoding`, `safety`, `honorifics`, `quran`, `ids`,
+`addresses`, `gaps`, `schema`, `sources`, `values`, `rawtext`, `lives`, `licences`, `reviewed`, `cites`, `accounts`, `hiero`, `doclinks` and
 `contrast` on the repository (`npm run check:data`), then `html`, `links`, `images`, `weight`, `shell`, `sitemaps`, `manifest`, `search` and `texts` on the built
 site (`npm run check:built`; one scan of `dist/` feeds the first six).
 `check:a11y` and `check:screens` are one tool, `npm run check:browser` (`tools/check/browser.ts`): Playwright and

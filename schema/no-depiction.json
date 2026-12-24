@@ -28,6 +28,8 @@
     {"id": "person/kharija-ibn-hudhafa-al-adawi", "wikidata": "Q12209838", "label": "Kharija ibn Hudhafa al-Adawi", "why": "A commander of the conquest of Egypt (died 661) whom biographical dictionaries count among the Companions; islam.museum's record does not mark him. Entered by hand. In doubt, flagged."},
     {"id": "person/uqba-ibn-nafi", "wikidata": "Q423772", "label": "Uqba ibn Nafi' al-Fihri", "why": "Born in the lifetime of the Prophet (about 622) and counted among the Companions by some biographical dictionaries; islam.museum's record does not mark him. Entered by hand. In doubt, flagged."},
     {"id": "person/sharik-ibn-sumayy", "label": "Sharik ibn Sumayy", "why": "A commander of the conquest of Egypt (died about 660) whom biographical dictionaries count among the Companions; islam.museum's record does not mark him. Entered by hand. In doubt, flagged."},
+    {"id": "event/our-lady-of-zeitoun", "wikidata": "Q240236", "label": "Our Lady of Zeitoun", "why": "The pictures of this subject show Mary. No picture of it is taken, the one that Wikidata names included. Entered by hand."},
+    {"id": "object/christ-and-abbot-mena", "wikidata": "Q9191525", "label": "Christ and Abbot Mena", "why": "An icon that shows Jesus. No picture of it is taken, the one that Wikidata names included. Entered by hand."},
     {"id": "topic/flight-into-egypt", "wikidata": "Q837143", "label": "Flight into Egypt", "why": "The pictures of this subject show Jesus as a child, Mary and Joseph. No picture of it is taken, the one that Wikidata names included. Entered by hand."}
   ]
 }

@@ -23,6 +23,7 @@ import { keepRules, typesFile, verdict } from './lib/leftout.ts';
 import { tombNameIn } from './lib/tomb-name.ts';
 import { measureFacts, readMeasures } from './lib/measures.ts';
 import { notableWork } from './lib/notable.ts';
+import { gapReader, gapsFile } from './lib/gaps.ts';
 import { labelProblems, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { WORK } from './lib/paths.ts';
 import { timeInDescription } from './lib/object-date.ts';
@@ -143,6 +144,9 @@ const cameAfter = new Map<string, { before: string; office: string }[]>();
 // An entity whose Wikidata id stands on the record of another person: another source keeps the id, and the years
 // of life contradict (lib/rule.ts). No relation of this tool points to that record through this entity.
 const notSame = new Set<string>();
+const GAPS = gapReader(gapsFile());
+/** The entities that are a place: tools/ingest/places.ts keeps them. */
+const atPlaces = new Set<string>();
 const entityOf = new Map<string, WdEntity>();
 // The ids of the stored entities, and by which properties the kept records name an entity that is not stored
 // (lib/labelonly.ts). "Child" makes no relation of its own: for a child that is known by its label only, the
@@ -191,8 +195,8 @@ for (const e of wdEntities()) {
   }
   const v = verdict(e, KEEPING);
   if (e.en && (v.keep || !SILENT.test(v.reason))) nameOnly.set(e.q, WORDS.get(e.q)?.[2] ?? e.en);
-  if (!v.keep) { bump(v.reason); continue; }
-  if (v.cls === 'place') { bump('left to the places ingest'); continue; }
+  if (!v.keep) { bump(v.reason); if (v.why === 'type not in the table' && !registry.lookup([`wikidata:${e.q}`])) GAPS.meet(e); continue; }
+  if (v.cls === 'place') { atPlaces.add(e.q); bump('left to the places ingest'); continue; }
   if (v.cls === 'state' && !STATES.has(e)) { bump('skip: no state of the list (schema/states.json, out)'); continue; }
   if (BELONGING.has(v.cls) && !BELONG.why(e, v.cls)) {
     bump(`skip: nothing ties it to Egypt (schema/belong.json): ${v.cls}`);
@@ -230,6 +234,9 @@ for (const r of labelOnly(LABELS, labels, storedIds, namedBy, KEEPING)) {
 }
 
 { const news = STATES.unknown(); if (news.length) throw new Error(`the harvest has ${news.length} states that schema/states.json does not know; read each and give it a row:\n  ${news.join('\n  ')}`); }
+
+// A subject of Egypt that many languages write about does not fall out without a word.
+{ const news = GAPS.unknown(); if (news.length) throw new Error(`${news.length} well-known subjects of Egypt have no class; give each a row in schema/wikidata-types.json (named), or a reason in schema/gaps.json (left):\n  ${news.join('\n  ')}`); }
 
 /** The records that a page or a guide of the search names. */
 const inTexts = idsInTexts();
@@ -587,7 +594,8 @@ function build(k: Kept, id: string): Rec {
       const q = val<unknown>(item);
       if (typeof q !== 'string' || !/^Q\d+$/.test(q) || q === e.q) continue;
       // "Egypt" says nothing on the page of a temple. On the page of a person it is the reason why the person is in this museum.
-      if (q === EGYPT && !(k.cls === 'person' && TIES.has(p))) continue;
+      // An animal of the time before people that was found in Libya, Kenya and Egypt: without "Egypt" the page would say that it was not found here.
+      if (q === EGYPT && !(k.cls === 'person' && TIES.has(p)) && !(p === 'P189' && k.cls === 'topic' && ids(e, p).length > 1)) continue;
       // "Residence: Hanging Church" on a pope names the seat of his office, and nobody lives in a church: he worked there.
       // A monastery or a church keeps icons and books. "Collection: TT69" on a picture says where it is, and a tomb keeps nothing.
       const pred = p === 'P551' && kindOfQ.get(q) === 'church' ? 'worked_in' : p === 'P195' && TOMB_KINDS.has(kindOfQ.get(q) ?? '') ? 'located_in' : EDGE[p];
@@ -839,8 +847,8 @@ function build(k: Kept, id: string): Rec {
   const said = DESC.get(e.q);
   if (said) {
     useFix('descs', e.q, said[1]!, e);
-    // The harvest and the API differ in the first letter of some descriptions.
-    if (e.den?.toLowerCase() !== said[2]!.toLowerCase()) throw new Error(`schema/record-fixes.json (descs) expects the description "${said[2]}" for ${e.q}; the stored file has "${e.den}"`);
+    // The harvest and the API differ in the first letter of some descriptions. An empty text: the source has no line in English.
+    if ((e.den ?? '').toLowerCase() !== said[2]!.toLowerCase()) throw new Error(`schema/record-fixes.json (descs) expects the description "${said[2]}" for ${e.q}; the stored file has "${e.den}"`);
   }
   // Two records became one: the join keeps the better line. "Temple" of Wikidata gives way to "The smaller of the two temples at Abu Simbel …".
   const other = pl && ext.pleiades && !said ? betterLine(e.den, pleiadesDesc.get(ext.pleiades)) : undefined;
@@ -875,10 +883,10 @@ for (const k of kept) {
   if (findBlocked(JSON.stringify(rec)).length) { bump('skip: content-safety (finished record)'); continue; }
   (byClass.get(k.cls) ?? byClass.set(k.cls, []).get(k.cls)!).push(rec);
 }
-// The islam.museum tool uses the Pleiades id of an entity that it keeps.
-const atIslamMuseum = new Set(FIXES.wikidataOf.map((row) => row[2]!));
+// The islam.museum tool and the places tool use the Pleiades id of an entity that they keep.
+const elsewhere = new Set([...FIXES.wikidataOf.map((row) => row[2]!), ...atPlaces]);
 for (const [what, rows] of [['labels', FIXES.labels], ['descs', FIXES.descs], ['pleiadesOf', FIXES.pleiadesOf], ['dates', FIXES.dates.filter((d) => d.wikidata).map((d) => [d.wikidata])], ['rels', FIXES.rels.map((d) => [d.wikidata])]] as [string, string[][]][]) {
-  for (const row of rows) if (!fixed.has(`${what} ${row[0]}`) && !(what === 'pleiadesOf' && atIslamMuseum.has(row[0]!))) throw new Error(`schema/record-fixes.json (${what}) names ${row[0]}, and this tool makes no record of it`);
+  for (const row of rows) if (!fixed.has(`${what} ${row[0]}`) && !(what === 'pleiadesOf' && elsewhere.has(row[0]!))) throw new Error(`schema/record-fixes.json (${what}) names ${row[0]}, and this tool makes no record of it`);
 }
 for (const row of tiesFile().books) if (row.wikidata && !tiesUsed.has(row)) throw new Error(`schema/ties.json names ${row.wikidata} (${row.label}), and the tool did not use the row`);
 for (const q of RULE.reigns.keys()) if (mine.has(q) && !reignsUsed.has(q)) throw new Error(`schema/rulers.json (reigns) names ${q}, and the tool did not use the row`);

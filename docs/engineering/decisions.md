@@ -819,6 +819,12 @@ The fourth field of a row of `schema/wikidata-more.json` is the id that the reco
 made, and its file name is that id. The tool stops when another record has the id already. 33 of the 40 subjects of 24 December
 2026 came in this way; `named` in `schema/wikidata-types.json` gives the class where the type of the source does not say it.
 
+The museum lacked the Egyptian pound, the khopesh, the cataracts of the Nile and Seshat, and no one knew: the type of the entity
+was in no table, and the tool left it out without a word. `schema/gaps.json` is now the list of such subjects, each with its
+record or with the reason why it has none; the ingest and the check `gaps` read it (docs/engineering/04-architecture.md, section
+5c). Set aside: a class for every type of the harvest.
+A type can cover the subjects of every country, and a person decides better which of them belongs here.
+
 ### D267 · The name of a prophet belongs to the prophet
 
 `/person/moses/` was a bishop of Awsim. A person who is no prophet does not have a page whose whole title is a prophet's name: a
