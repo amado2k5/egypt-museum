@@ -1,0 +1,26 @@
+# Engineering notes of egypt.islam.museum
+
+Read these before you change the museum. They are written so that the next agent, or the next country's museum,
+can continue without asking.
+
+| File | What it holds |
+|---|---|
+| `01-lessons-from-islam-museum.md` | The pitfalls found in islam.museum's engineering, and how this museum avoids each |
+| `02-concept-and-journeys.md` | The concept, the visitors and their journeys, the halls, the page of a record |
+| `03-design-system.md` | Colour, type, space, layouts by screen, Room mode, motion, components, key screens |
+| `04-architecture.md` | Repository layout, data model, ingest, generator, hosting, media, graph, search, maps, checks, workflows |
+| `05-hieroglyphs.md` | Hieroglyphs and the other scripts as text: what fonts and browsers do, the plan, the test |
+| `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
+| `lessons/` | Working memory: one lesson per file. Read the folder again after every compaction |
+| `research/` | Dated notes: the data inventory and other measurements |
+
+Related, outside this folder:
+
+- `docs/kickoff/fable-kickoff-draft.md`: the founder's commission (the prompt) and his answers. It is the
+  specification.
+- `docs/making-of/build-journal.md`: one dated entry per completed set of work.
+- `START-HERE.md` and `GROUNDWORK.md`: what the harvested material is and where it is on the drive.
+
+The order of work: learn (01), design (02, 03, 05), architecture (04), then build in sets. A set ends with a
+commit, a pull request, a CI run and a merge. When the build teaches something, the document that covers it
+changes in the same pull request.

@@ -12,6 +12,21 @@
 !/manifests/
 !/docs/
 !/.github/
+# The museum itself: schema, records, prose, generator, tools, Workers, tests
+!/schema/
+!/data/
+!/content/
+!/site/
+!/tools/
+!/workers/
+!/tests/
+!/changelog.d/
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/.nvmrc
+!/.editorconfig
+!/.gitattributes
 scripts/__pycache__/
 ._*
 .DS_Store
@@ -21,3 +36,17 @@ scripts/__pycache__/
 docs/kickoff/concepts-*/*.png
 /making-of/
 docs/kickoff/concepts-*/*.zip
+
+# Build output, dependencies and caches (they live only in the APFS build image)
+node_modules/
+/dist/
+.cache/
+.wrangler/
+*.tsbuildinfo
+__pycache__/
+# Font sources are fetched by tools/fonts; only the subsets in site/fonts/ are committed
+/site/fonts/src/
+# Local environment files never enter git
+.env
+.env.*
+.dev.vars
