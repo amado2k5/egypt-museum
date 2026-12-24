@@ -374,8 +374,11 @@ for (const r of chosen) {
   const other = fixesFile().dates.find((x) => x.im === r.id);
   if (other) {
     if (r.label.en !== other.label) throw new Error(`schema/record-fixes.json (dates) expects the label "${other.label}" for ${r.id}; islam.museum has "${r.label.en}"`);
+    // `null` says that the date of islam.museum belongs to somebody else: then the record has none.
     if (other.start) start = { ...other.start, s: src.push(other.src) - 1 };
+    else if (other.start === null) { if (!start) throw new Error(`schema/record-fixes.json (dates): ${r.id} has no date of birth at islam.museum now`); start = undefined; }
     if (other.end) end = { ...other.end, s: src.push(other.src) - 1 };
+    else if (other.end === null) { if (!end) throw new Error(`schema/record-fixes.json (dates): ${r.id} has no date of death at islam.museum now`); end = undefined; }
     datesUsed.add(other);
   }
   // A Hijri year touches two years of the common era. Where the text says the month, that decides.

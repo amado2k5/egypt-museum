@@ -476,7 +476,7 @@
       ],
       "speech": {"lang": "de", "how": "The German words come from two speech models that agree but for the spelling of a few words. The English is the translation of the museum, not of the makers."},
       "captions": ["de", "en"],
-      "rel": [["about", "deity/heket"]],
+      "rel": [["about", "deity/heqet"]],
       "src": [
         {"id": "source/wikimedia-commons", "loc": "File:Die Bedeutung von Fröschen im alten Ägypten.webm", "url": "https://commons.wikimedia.org/wiki/File:Die_Bedeutung_von_Fr%C3%B6schen_im_alten_%C3%84gypten.webm", "at": "2026-12"}
       ]
