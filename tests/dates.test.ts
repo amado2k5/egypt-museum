@@ -23,6 +23,22 @@ test('dates say their precision', () => {
   assert.equal(date({ y: 1250, p: 'century' }), 'the 13th century');
 });
 
+test('a date known to its century or millennium never shows a year', () => {
+  // Wikidata writes "11th century" as the year 1050 and "2nd millennium" as the year 1100.
+  assert.equal(span({ y: 1050, p: 'century' }, { y: 1050, p: 'century' }), '11th century');
+  assert.equal(span({ y: 1100, p: 'millennium' }, { y: 1153, m: 4, d: 3, p: 'day' }), '2nd millennium – 1153');
+  assert.equal(span({ y: 801, p: 'century' }, { y: 929, p: 'year' }), '9th century – 929 CE');
+  assert.equal(span({ y: 401, p: 'century' }, { y: 600, p: 'century' }), '5th–6th century');
+  assert.equal(span({ y: -400, p: 'century' }, { y: -30, p: 'century' }), '4th–1st century BCE');
+  assert.equal(span({ y: -25, p: 'century' }, { y: 100, p: 'century' }), '1st century BCE – 1st century');
+  assert.equal(span({ y: 400, p: 'century' }, undefined, { from: 'born' }), 'born in the 4th century');
+  assert.equal(span(undefined, { y: -1650, p: 'millennium' }, { until: 'died' }), 'died in the 2nd millennium BCE');
+  assert.equal(span({ y: -1000, p: 'millennium' }, undefined, { from: '' }), '1st millennium BCE');
+  // A round year long before writing stays a round year; the same rough year twice keeps its "c.".
+  assert.equal(span({ y: -7500, p: 'century' }, { y: -5500, p: 'century' }), 'c. 7500–c. 5500 BCE');
+  assert.equal(span({ y: 1930, p: 'decade' }, { y: 1930, p: 'decade' }), 'c. 1930');
+});
+
 test('centuries have no year 0', () => {
   assert.equal(centuryOf(1), 1);
   assert.equal(centuryOf(100), 1);

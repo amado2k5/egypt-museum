@@ -19,6 +19,7 @@ import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
 import { dateFromWikidata } from './lib/chronology.ts';
 import { officeStatements, ruleReader, samePerson, withoutBareRepeats, type OfficeStatement } from './lib/rule.ts';
+import { firstSentence } from './lib/sentence.ts';
 import { isSlug } from './lib/slug.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { first, HARVESTED, ids, needQualifiers, wdEntities, type WdTime } from './lib/wd.ts';
@@ -176,13 +177,6 @@ function parseDate(v: any): DateV | undefined {
   if (v.calendar === 'julian') out.cal = 'julian';
   if (typeof v.hijri === 'string') out.note = `${out.note ? out.note + '; ' : ''}AH ${v.hijri.replace(/^0+/, '').replace('~', ' (about)')}`;
   return out;
-}
-
-/** The first sentence of a summary, without citation markers, for the one-line description. */
-function firstSentence(text: string): string {
-  const plain = text.replace(/\s*\{cite:[^}]*\}/g, '').replace(/[\u2066-\u2069]/g, '').trim();
-  const m = /^(.{40,260}?[.!?])(\s|$)/.exec(plain);
-  return (m ? m[1] : plain.slice(0, 240)).trim();
 }
 
 const out = new Map<string, Rec[]>();

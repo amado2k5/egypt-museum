@@ -44,17 +44,43 @@ export function date(d: DateV): string {
   }
 }
 
-/** A span of years, short: "1507–1458 BCE", "30 BCE–14 CE", "1911–2006", "born 1957", "died 705 CE". */
+/** The words of a date that is known only to its century or its millennium ("11th century", "3rd millennium BCE"),
+ * or nothing. Wikidata writes such a date as one year (1050, 1100), and that year must never stand on a page.
+ * Before 3000 BCE a century has no name that people use: "75th century BCE" stays "c. 7500". */
+function coarse(d: DateV | undefined): string | undefined {
+  if (d?.p === 'century' && d.y > -3000) return centuryName(centuryOf(d.y));
+  if (d?.p === 'millennium' && d.y > -20000) return date(d).slice('the '.length);
+  return undefined;
+}
+
+/** A span of years, short: "1507–1458 BCE", "30 BCE–14 CE", "1911–2006", "born 1957", "died 705 CE",
+ * "11th century", "9th century – 929 CE", "born in the 5th century". */
 export function span(start?: DateV, end?: DateV, words: { from?: string; until?: string } = {}): string {
+  const from = coarse(start);
+  const to = coarse(end);
   if (start && end) {
-    if (start.y === end.y) return year(start.y);
+    if (from && to) {
+      if (from === to) return from;
+      // "5th–6th century", "4th–1st century BCE"
+      const [a, b] = [from.split(' '), to.split(' ')];
+      return a.slice(1).join(' ') === b.slice(1).join(' ') ? `${a[0]}–${to}` : `${from} – ${to}`;
+    }
+    if (from || to) return `${from ?? approx(start) + year(start.y)} – ${to ?? approx(end) + year(end.y)}`;
+    if (start.y === end.y) return `${approx(start)}${year(start.y)}`;
     if (start.y < 0 && end.y < 0) return `${approx(start)}${-start.y}–${approx(end)}${-end.y} BCE`;
     if (start.y < 0) return `${approx(start)}${-start.y} BCE–${approx(end)}${end.y} CE`;
     return `${approx(start)}${start.y}–${approx(end)}${end.y}${end.y < 1000 ? ' CE' : ''}`;
   }
-  if (start) return `${words.from ?? 'from'} ${approx(start)}${year(start.y)}`;
-  if (end) return `${words.until ?? 'until'} ${approx(end)}${year(end.y)}`;
+  if (start) return one(words.from ?? 'from', from, start);
+  if (end) return one(words.until ?? 'until', to, end);
   return '';
+}
+
+/** A word and one date: "born 1957", "from c. 700 CE", "born in the 5th century", "until the 4th century". */
+function one(word: string, words: string | undefined, d: DateV): string {
+  if (!words) return `${word} ${approx(d)}${year(d.y)}`;
+  if (!word) return words;
+  return `${word}${word === 'born' || word === 'died' ? ' in' : ''} the ${words}`;
 }
 
 function approx(d: DateV): string {

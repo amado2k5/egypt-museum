@@ -1,6 +1,7 @@
 """Step 1 of the islam.museum ingest. Reads islam.museum's YAML records (exported from its main branch into the
 reference folder) and writes the records about Egypt as JSON Lines in the work folder. Only English and Arabic
-strings are kept. Nothing is changed in islam.museum.
+strings are kept. Nothing is changed in islam.museum. The records of schema/im-more.json are added to the list,
+with the sources that they cite: the first list holds only records whose words name Egypt.
 
   uv run --with pyyaml python tools/ingest/im_export.py <im-data folder> <egypt-records.jsonl> <out.jsonl>
 """
@@ -29,6 +30,22 @@ def slim(v):
     return v
 
 
+def load(im_data, rid):
+    cls, slug = rid.split("/", 1)
+    p = os.path.join(im_data, "data", cls, slug + ".yaml")
+    return yaml.load(open(p, encoding="utf8"), Loader=Loader) if os.path.exists(p) else None
+
+
+def cited(v):
+    """The ids of the sources that a record cites, wherever they stand."""
+    if isinstance(v, list):
+        return [s for x in v for s in cited(x)]
+    if not isinstance(v, dict):
+        return []
+    own = [s for s in v.get("sources") or [] if isinstance(s, str) and s.startswith("source/")]
+    return own + [s for k, x in v.items() if k != "sources" for s in cited(x)]
+
+
 def main():
     im_data, listing, out = sys.argv[1:4]
     wanted = {}
@@ -36,15 +53,23 @@ def main():
         if line.strip():
             e = json.loads(line)
             wanted[e["id"]] = e
+    more = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "schema", "im-more.json")
+    for rid, label, _why in json.load(open(more, encoding="utf8"))["records"]:
+        if rid in wanted:
+            continue
+        rec = load(im_data, rid)
+        if rec is None or rec.get("label", {}).get("en") != label or rec.get("status", {}).get("review") != "published":
+            sys.exit(f"schema/im-more.json: {rid} is not a published record of islam.museum with the label {label!r}")
+        wanted[rid] = {"id": rid, "strong": True}
+        for s in cited(rec):
+            wanted.setdefault(s, {"id": s, "strong": False})
     n = missing = 0
     with open(out, "w", encoding="utf8") as f:
         for rid in sorted(wanted):
-            cls, slug = rid.split("/", 1)
-            p = os.path.join(im_data, "data", cls, slug + ".yaml")
-            if not os.path.exists(p):
+            rec = load(im_data, rid)
+            if rec is None:
                 missing += 1
                 continue
-            rec = yaml.load(open(p, encoding="utf8"), Loader=Loader)
             rec = slim(rec)
             rec["_strong"] = bool(wanted[rid].get("strong"))
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
