@@ -242,6 +242,17 @@
   ["Q517", "Napoleon", "The commander of the French expedition"],
   ["Q18577504", "Byzantine emperor", "The office of the emperors of the East, who held Egypt until 641"],
   ["Q15315411", "sultan of the Ottoman Empire", "The office of the sultans who held Egypt from 1517"],
-  ["Q842606", "Roman emperor", "The office of the emperors who held Egypt from 30 BCE"]
+  ["Q842606", "Roman emperor", "The office of the emperors who held Egypt from 30 BCE"],
+  ["Q26825", "Herodotus", "A great name of the history of Egypt that the harvest lacks (the list of the gaps of December 2026)"],
+  ["Q8747", "Euclid", "A great name of the history of Egypt that the harvest lacks (the list of the gaps of December 2026)"],
+  ["Q8739", "Archimedes", "A great name of the history of Egypt that the harvest lacks (the list of the gaps of December 2026)"],
+  ["Q133682", "Howard Carter", "A great name of the history of Egypt that the harvest lacks (the list of the gaps of December 2026)"],
+  ["Q180339", "Giovanni Battista Belzoni", "A great name of the history of Egypt that the harvest lacks (the list of the gaps of December 2026)"],
+  ["Q45936", "Strabo", "A great name of the history of Egypt that the harvest lacks (the list of the gaps of December 2026)"],
+  ["Q437356", "Amelia Edwards", "A great name of the history of Egypt that the harvest lacks (the list of the gaps of December 2026)"],
+  ["Q209169", "Ferdinand de Lesseps", "A great name; the harvest holds the label only, and the record had no dates"],
+  ["Q260", "Jean-François Champollion", "A great name; the harvest holds the label only, and the record had no dates"],
+  ["Q220130", "Flinders Petrie", "A great name; the harvest holds the label only, and the record had no dates"],
+  ["Q7331", "Ibn Battuta", "A great name; the harvest holds the label only, and the record had no dates"]
   ]
 }

@@ -11,6 +11,9 @@
     ["person/hisham-ibn-abd-al-malik", "Hisham ibn Abd al-Malik", "caliph while Egypt was a province of the caliphate"],
     ["person/jafar-al-sadiq", "Ja'far ibn Muhammad al-Sadiq", "the imam from whom the Fatimid caliphs traced their line"],
     ["person/sayf-al-dawla", "Sayf al-Dawla", "the Hamdanid lord of Aleppo, who fought the Ikhshidids of Egypt over Syria"],
-    ["place/askalan", "Ascalon", "the last town that the Fatimids held in Syria"]
+    ["place/askalan", "Ascalon", "the last town that the Fatimids held in Syria"],
+    ["person/edward-william-lane", "Edward William Lane", "lived in Cairo and described the people of Egypt in An Account of the Manners and Customs of the Modern Egyptians"],
+    ["person/yaqut-al-hamawi", "Yaqut al-Hamawi", "the geographer whose Mu'jam al-Buldan describes the towns of Egypt; he came to Egypt in 1227 (event/yaqut-egypt-624)"],
+    ["person/abd-al-latif-al-baghdadi", "Muwaffaq al-Din Abd al-Latif al-Baghdadi", "the physician who taught in Cairo and wrote an eyewitness account of Egypt and of the famine of 1200 to 1202"]
   ]
 }
