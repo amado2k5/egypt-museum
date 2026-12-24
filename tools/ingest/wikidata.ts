@@ -10,7 +10,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadFormer } from '../check/addresses.ts';
 import { findBlocked } from '../safety/blocked.ts';
-import { COARSE, activeText, addNote, chapterForDate, chaptersOfSpan, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, fitsDates, lifeCannotBe, longLife, shortDate, otherYearInDescription, periodChapters, signIsMissing, twoParents, yearFor, yearsInName } from './lib/chronology.ts';
+import { COARSE, activeText, addNote, chapterForDate, chaptersOfSpan, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, fitsDates, lifeCannotBe, longLife, sharperDate, shortDate, otherYearInDescription, periodChapters, signIsMissing, twoParents, yearFor, yearsInName } from './lib/chronology.ts';
 import { belongFile, belonging, egyptianPlaces } from './lib/belong.ts';
 import { fixesFile, formerIdsOfFixes } from './lib/fixes.ts';
 import { loadDivisions, locate, kmToGovernorate } from './lib/geo.ts';
@@ -117,6 +117,13 @@ const EDGE: Record<string, string> = {
 type Kept = { e: WdEntity; cls: string; kind: string; imp: 1 | 2 | 3 };
 const kept: Kept[] = [];
 const labelOf = (q: string): string | undefined => labels.get(q)?.en;
+// The harvest of labels holds the entities that are not stored. A stored entity that gets no record of its own (an office, a faculty,
+// a town abroad) is still the value of a statement, and its label is told as a fact: without this map "ambassador of Hungary to Egypt"
+// was missing on the page of the ambassador, and nothing there named Egypt. An entity that the hard block or the caution took out is
+// not in it.
+const nameOnly = new Map<string, string>();
+const WORDS = new Map(fixesFile().words.map((row) => [row[0]!, row]));
+const SILENT = /content-safety|caution|left out on purpose/;
 // An entity that was fetched because the harvest did not take it (schema/wikidata-more.json) names Egypt in none of
 // its statements: the Gulf War has articles in 115 languages, and it is no main event of the history of Egypt.
 const MORE = new Set(moreEntities().map((row) => row[0]!));
@@ -149,6 +156,8 @@ const STATES = stateReader(stateFile(), new Set([...SAME.keys(), ...labelFile().
 
 for (const e of wdEntities()) {
   storedIds.add(e.q);
+  const words = WORDS.get(e.q);
+  if (words && words[1] !== e.en) throw new Error(`schema/record-fixes.json (words) expects the label "${words[1]}" for ${e.q}; the stored file has "${e.en}"`);
   const expected = NAMED_LABEL.get(e.q);
   if (expected !== undefined) {
     if (e.en !== expected) throw new Error(`schema/wikidata-types.json expects the label "${expected}" for ${e.q}; the stored file has "${e.en}"`);
@@ -174,6 +183,7 @@ for (const e of wdEntities()) {
     }
   }
   const v = verdict(e, KEEPING);
+  if (e.en && (v.keep || !SILENT.test(v.reason))) nameOnly.set(e.q, WORDS.get(e.q)?.[2] ?? e.en);
   if (!v.keep) { bump(v.reason); continue; }
   if (v.cls === 'place') { bump('left to the places ingest'); continue; }
   if (v.cls === 'state' && !STATES.has(e)) { bump('skip: no state of the list (schema/states.json, out)'); continue; }
@@ -213,6 +223,30 @@ for (const r of labelOnly(LABELS, labels, storedIds, namedBy, KEEPING)) {
 }
 
 { const news = STATES.unknown(); if (news.length) throw new Error(`the harvest has ${news.length} states that schema/states.json does not know; read each and give it a row:\n  ${news.join('\n  ')}`); }
+
+/** The records that a page or a guide of the search names. */
+const inTexts = idsInTexts();
+// An office that nobody in the museum held, or one person only, is a fact on the page of that person and no subject of its own: 47 pages
+// were offices of ambassadors with one link or none.
+{
+  const holders = new Map<string, Set<string>>();
+  const people = new Set(kept.filter((k) => k.cls === 'person').map((k) => k.e.q));
+  for (const e of wdEntities()) {
+    if (!people.has(e.q) && !(ids(e, 'P31').includes('Q5') && !notSame.has(e.q) && registry.lookup([`wikidata:${e.q}`]))) continue;
+    for (const q of ids(e, 'P39')) (holders.get(q) ?? holders.set(q, new Set()).get(q)!).add(e.q);
+  }
+  for (let i = kept.length - 1; i >= 0; i--) {
+    const k = kept[i]!;
+    if (k.cls !== 'topic' || k.kind !== 'office' || RULE.byQ.has(k.e.q) || (holders.get(k.e.q)?.size ?? 0) > 1) continue;
+    // A title of ancient Egypt and an office with articles in five languages is a subject, also when no holder is in the harvest.
+    if (k.e.nsl >= 5 || /ancient egypt|high priest/i.test(`${k.e.en} ${k.e.den ?? ''}`)) continue;
+    // An office that an account or a guide names keeps its page (Viceroy of Kush).
+    if (inTexts.has(registry.formerId(`wikidata:${k.e.q}`) ?? '')) continue;
+    kept.splice(i, 1);
+    entityOf.delete(k.e.q);
+    bump('skip: an office that fewer than two people of the museum held (a fact on the page of the holder)');
+  }
+}
 
 // Mint ids: the most prominent entity gets the plain slug.
 kept.sort((a, b) => a.imp - b.imp || b.e.nsl - a.e.nsl || Number(a.e.q.slice(1)) - Number(b.e.q.slice(1)));
@@ -323,6 +357,9 @@ for (const [q, isCollection] of [...wantedHolders].sort((a, b) => Number(a[0].sl
 }
 
 // Property → fact key, for values that are shown by their label when the target is not a record.
+const EGYPT = 'Q79';
+/** The statements of a person that can name Egypt as a whole. */
+const TIES = new Set(['P27', 'P19', 'P20', 'P119']);
 const FACT: Record<string, string> = {
   P106: 'occupation', P27: 'citizenship', P1412: 'language', P136: 'genre', P364: 'language', P407: 'language',
   P186: 'material', P149: 'style', P1435: 'heritage status', P2596: 'culture', P2348: 'period', P641: 'sport',
@@ -488,7 +525,12 @@ function build(k: Kept, id: string): Rec {
     const b = dateFromWikidata(first<WdTime>(e, 'P2032'));
     if (a || b) floruit = [a, b];
   }
-  if (start && end && end.y < start.y) { end = undefined; start = undefined; bump('dates dropped: end before start'); }
+  if (start && end && end.y < start.y) {
+    const kept = sharperDate(start, end);
+    bump(kept ? 'dates: "born in the 13th century, died in 1260": the exact date stays, the century goes' : 'dates dropped: end before start');
+    if (kept !== 'start') start = undefined;
+    if (kept !== 'end') end = undefined;
+  }
 
   let rel: Rel[] = [];
   const facts: Fact[] = [];
@@ -502,7 +544,9 @@ function build(k: Kept, id: string): Rec {
     if (!pred && !factKey) continue;
     for (const item of best(e, p)) {
       const q = val<unknown>(item);
-      if (typeof q !== 'string' || !/^Q\d+$/.test(q) || q === e.q || q === 'Q79') continue;
+      if (typeof q !== 'string' || !/^Q\d+$/.test(q) || q === e.q) continue;
+      // "Egypt" says nothing on the page of a temple. On the page of a person it is the reason why the person is in this museum.
+      if (q === EGYPT && !(k.cls === 'person' && TIES.has(p))) continue;
       // "Residence: Hanging Church" on a pope names the seat of his office, and nobody lives in a church: he worked there.
       // A monastery or a church keeps icons and books. "Collection: TT69" on a picture says where it is, and a tomb keeps nothing.
       const pred = p === 'P551' && kindOfQ.get(q) === 'church' ? 'worked_in' : p === 'P195' && TOMB_KINDS.has(kindOfQ.get(q) ?? '') ? 'located_in' : EDGE[p];
@@ -536,7 +580,7 @@ function build(k: Kept, id: string): Rec {
         const key = `${pred}|${target}|${qual.from ?? ''}${of ? '|' + of : ''}`;
         if (!seenRel.has(key)) { seenRel.add(key); rel.push([pred, target, qual]); }
       } else if (factKey) {
-        let label = labelOf(q);
+        let label = labelOf(q) ?? nameOnly.get(q);
         if (!label || /^Q\d+$/.test(label)) continue;
         if (findBlocked(label).length) continue;
         // Only a value that was read is printed as an occupation, an office or a title (schema/values.json).
@@ -556,6 +600,11 @@ function build(k: Kept, id: string): Rec {
     }
   }
   if (k.cls === 'person') {
+    // "Born in: Egypt" beside "Born in: Cairo" says nothing more.
+    for (const [key, pred] of [['born in', 'born_in'], ['died in', 'died_in'], ['buried in', 'buried_in']] as const) {
+      const at = facts.findIndex((f) => f.k === key && f.v === 'Egypt');
+      if (at >= 0 && (rel.some((r) => r[0] === pred) || facts.some((f, i) => i !== at && f.k === key))) facts.splice(at, 1);
+    }
     if (twoParents(rel, start?.y ?? end?.y)) bump('child_of: two fathers or two mothers of a person before the Romans, marked as uncertain');
   }
   // The source often gives an office twice, as a position with years and as a title with none. The relation with
@@ -786,7 +835,6 @@ const given = new Set([...mine].map((q) => idOf.get(q)!));
 const FORMER = loadFormer();
 const lost = registry.lost(alive).filter((id) => (given.has(id) || !registry.has(id)) && !FORMER.gone[id]?.trim() && !alive.has(FORMER.former[id] ?? '') && !registry.has(FORMER.former[id] ?? ''));
 // A record that has an account, or that a page or a guide of the search leads to, does not go by a rule: a person decides.
-const inTexts = idsInTexts();
 const called = [...new Set([...lost, ...Object.keys(FORMER.gone)])].filter((id) => inTexts.has(id));
 if (called.length) throw new Error(`these records go, and a text names them; keep them by a row of the table that takes them out, or change the text:\n  ${called.map((id) => `${id} (${inTexts.get(id)})`).join('\n  ')}`);
 const back = Object.keys(FORMER.gone).filter((id) => alive.has(id));

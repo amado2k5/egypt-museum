@@ -21,7 +21,7 @@ import { readJsonl, writeShards } from './lib/jsonl.ts';
 import { imMarks, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
-import { addNote, chapterForDate, chapterOfState, dateFromHijriYear, dateFromWikidata } from './lib/chronology.ts';
+import { addNote, chapterForDate, chapterOfState, dateFromHijriYear, dateFromWikidata, yearOfHijriDeath } from './lib/chronology.ts';
 import { fixesFile, formerIdsOfFixes, textReader } from './lib/fixes.ts';
 import { chapterInOffice, dateOf, officeStatements, ruleReader, samePerson, withoutBareRepeats, type OfficeStatement } from './lib/rule.ts';
 import { firstSentence } from './lib/sentence.ts';
@@ -346,6 +346,12 @@ for (const r of chosen) {
   }
   let start = parseDate(r.born ?? r.date?.start ?? r.date ?? r.built ?? r.start ?? r.founded ?? r.composed);
   let end = parseDate(r.died ?? r.date?.end ?? r.end);
+  // A Hijri year touches two years of the common era. Where the text says the month, that decides.
+  const ah = Number(/^AH (\d+)$/.exec(end?.note ?? '')?.[1]);
+  if (end && ah && end.p === 'year') {
+    const y = yearOfHijriDeath(typeof r.summary?.en === 'string' ? r.summary.en : '', ah);
+    if (y !== undefined && y !== end.y) { bump('dates: the year of a death by the Hijri month that the text gives'); console.log(`  ${idOf.get(r.id)}: died ${end.y} -> ${y}`); end = { ...end, y }; }
+  }
   for (const n of fixesFile().notes.filter((x) => x.im === r.id)) {
     if (r.label.en !== n.label) throw new Error(`schema/record-fixes.json (notes) expects the label "${n.label}" for ${r.id}; islam.museum has "${r.label.en}"`);
     const d = n.at === 'start' ? start : end;

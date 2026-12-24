@@ -51,7 +51,9 @@
     ["Q382312", "Nizar Qabbani", "Umm Kulthum and Abdel Halim Hafez sang his poems (Encyclopaedia of Islam, new edition, vol. XII, p. 483)"],
     ["Q180548", "neolithic revolution", "The oldest farming villages that Frankfort knew in Egypt lay in the Faiyum (Frankfort, The Birth of Civilization in the Near East; the account of the event)"]
   ],
-  "out": [],
+  "out": [
+    ["Q12191626", "Al-Kamil Muhammad", "He ruled Mayyafariqin (Silvan) in the Jazira, and was the last Ayyubid there, killed in 1260 (Encyclopaedia of Islam, new edition, vol. VI, p. 958 of the scan). The source gives him the dynasty and no tie to Egypt"]
+  ],
   "lower": [
     ["Q970573", "Allahu Akbar", "An Egyptian song of 1956; most of its articles are about the anthem of Libya"]
   ],
