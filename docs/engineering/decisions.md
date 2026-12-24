@@ -813,6 +813,10 @@ The rules of the harvest leave out a person with no article and no office, and a
 for the thousands that nobody chose. `schema/wikidata-more.json` holds subjects that somebody chose, with a reason, so these two
 rules do not touch them. The hard block, the caution list and the question what the subject has to do with Egypt stay.
 
+The fourth field of a row of `schema/wikidata-more.json` is the id that the record gets. An account is often written before its record is
+made, and its file name is that id. The tool stops when another record has the id already. 33 of the 40 subjects of 24 December
+2026 came in this way; `named` in `schema/wikidata-types.json` gives the class where the type of the source does not say it.
+
 ### D267 · The name of a prophet belongs to the prophet
 
 `/person/moses/` was a bishop of Awsim. A person who is no prophet does not have a page whose whole title is a prophet's name: a

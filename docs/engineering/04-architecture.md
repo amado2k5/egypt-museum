@@ -131,6 +131,11 @@ islam.museum's names where the meaning is the same (`located_in`, `part_of`, `ru
 `found_at`, `excavated_by`, `in_period`, `under_state`, `in_reign_of`, `on_reach`, `dedicated_to`, `written_in`,
 `inscribed_with`, `about`, `plate_of`, `directed`, `performed_in`, `same_as`.
 
+`example_of` and `made_of` lead from an object to the page that explains the thing: a shabti, a canopic jar, a senet board, a tiraz
+textile, a piece of faience. `tools/ingest/lib/example-of.ts` makes them only from a sure word of the object's own museum: the word in
+its title, or the material. On 24 December 2026 they were 15,846. The graph service leaves both out when it looks for a way between two
+records (`HUB_TYPES`), because thousands of objects share one material.
+
 ### 4d. Time
 
 - **Thirty chapters** (`schema/periods.json`), each a `period` record with start and end years and an accent colour:
