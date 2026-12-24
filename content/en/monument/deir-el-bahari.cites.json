@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.567","hash":"8dc9b7fef114c0ed","status":"verified","missing":["Mentuhotep"],"hint":["11th Dynasty","terraces"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n566"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.568","hash":"2d41f43934a5de2b","status":"verified","missing":["Arabic","Christian","Hatshepsut"],"hint":["Northern Convent","monks"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n567"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.573","hash":"6e57661d61721ef8","status":"verified","terms":["Hathor","Cairo"],"hint":["Hathor","as a cow"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n572"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.573","hash":"7433893a41f2f2e9","status":"verified","hint":["1891","Common Tomb"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n572"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.573","hash":"adb80a2932c4c54c","status":"verified","terms":["1881"],"hint":["1881","shaft"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n572"},
+{"s":"source/wikidata","loc":"Q373909","hash":"b234bd5c5722cd5a","status":"unverifiable-by-index"}
+]}

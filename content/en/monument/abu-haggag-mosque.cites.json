@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.511","hash":"38b1347c21f47ee5","status":"verified","terms":["Haggag","Luxor"],"hint":["Haggag","imposing"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n510"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.413","hash":"045c65d86e879033","status":"verified","missing":["1907"],"hint":["may not be removed"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n412"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.413","hash":"38b1347c21f47ee5","status":"verified","terms":["Haggag","Luxor"],"hint":["Mosque of Abu","court"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n412"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.413","hash":"68ed1427c0297925","status":"verified","hint":["Father of Pilgrims","reverence"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n412"},
+{"s":"source/rihla-ibn-battuta-2020-b","loc":"p.39","hash":"835704a5e8c9f614","status":"verified","missing":["Battuta","Sufis"],"hint":["الحجاج","زاوية"],"offset":0},
+{"s":"source/weigall-the-treasury-of-ancient-egypt-1911","loc":"p.60","hash":"f0766efe2b15b675","status":"verified","terms":["Amun"],"missing":["Thebes"],"hint":["Haggag","a boat is dragged"],"offset":0,"leaf":"https://archive.org/details/treasuryofancien00weigrich/page/n59"}
+]}

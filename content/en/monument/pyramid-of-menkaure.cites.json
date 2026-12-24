@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.351","hash":"9e90b280dc593bbc","status":"verified","hint":["unsmoothed"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n350"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.368","hash":"fdeeee94edce34d0","status":"verified","missing":["Maqrizi"],"hint":["الهرم الصغير","شهورا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n367"},
+{"s":"source/perrot-a-history-of-art-in-ancient-egypt-vol-2","loc":"","hash":"a0fa2c4ae2d149fd","status":"verified","terms":["England"],"hint":["Howard Vyse","coffin floated"],"leaf":"https://www.gutenberg.org/ebooks/40149"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"c9f103ecafbfb1f2","status":"verified","terms":["Menkaure"],"hint":["Menkaura","greatly enlarged"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/wikidata","loc":"Q238623","hash":"f4cb56c367075b81","status":"unverifiable-by-index"}
+]}

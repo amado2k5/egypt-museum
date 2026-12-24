@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"aa40ef336c5a78fd","status":"verified","hint":["50,000 Nubians","thirty-three villages","cement-block"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1961-63v17","loc":"p.113","hash":"8d5d3cfb9aac8672","status":"verified","terms":["1961","President","Kennedy","Congress","United","States"],"hint":["UNESCO","April 7"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1961-63v17.xml"},
+{"s":"source/pleiades","loc":"424487311","hash":"c9d7163d1054e37c","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1503673","hash":"83ee309b3f9e2f41","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4923872","hash":"2a27b2302cdbee28","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4923872","hash":"bfd77aab726375ac","status":"unverifiable-by-index"}
+]}

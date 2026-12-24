@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.602","hash":"5b789a5bc98b3a50","status":"verified","terms":["York"],"hint":["Metropolitan Museum"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n601"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.602","hash":"cba39358c0371fb6","status":"verified","hint":["Malkata","remains of a Palace"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n601"},
+{"s":"source/weigall-the-treasury-of-ancient-egypt-1911","loc":"p.247","hash":"0b506b382fd8b9f8","status":"verified","terms":["Aton"],"hint":["pleasure-lake","golden barge"],"offset":0,"leaf":"https://archive.org/details/treasuryofancien00weigrich/page/n246"},
+{"s":"source/weigall-the-treasury-of-ancient-egypt-1911","loc":"p.247","hash":"2d619c5b10d887c8","status":"verified","terms":["Painted"],"hint":["lightly built","pigeons"],"offset":0,"leaf":"https://archive.org/details/treasuryofancien00weigrich/page/n246"},
+{"s":"source/weigall-the-treasury-of-ancient-egypt-1911","loc":"p.247","hash":"3148d808c2784bae","status":"verified","terms":["Akhenaten"],"hint":["wine-jars","probable"],"offset":0,"leaf":"https://archive.org/details/treasuryofancien00weigrich/page/n246"},
+{"s":"source/wikidata","loc":"Q116389556","hash":"5b789a5bc98b3a50","status":"unverifiable-by-index"}
+]}

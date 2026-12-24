@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2321","hash":"38bd8e77df9fd977","status":"verified","missing":["Bab","Zuwayla"],"hint":["خارج باب زويلة","كانت أمة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2320"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2321","hash":"946218dfd0f45c7b","status":"verified","missing":["Sha"],"hint":["بركة","عظم شأنها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2320"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2321","hash":"af9cee42988e608b","status":"verified","hint":["وحجت","قطار جمال","والخضروات"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2320"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2321","hash":"f16263bc38c75da7","status":"verified","hint":["بعد قتله"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2320"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2321","hash":"fe4bb260862c518d","status":"verified","missing":["Beside"],"hint":["مقبرة لأهل القاهرة","حوض ماء للسبيل"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2320"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2322","hash":"d5221e3607b70ccf","status":"verified","hint":["عدة سنين","وقبرها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2321"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.194","hash":"563769f0e437f2b1","status":"verified","terms":["National","Library","Cairo"],"missing":["Qur"],"hint":["National Library"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n193"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.195","hash":"563769f0e437f2b1","status":"verified","terms":["Cairo"],"missing":["Qur","National","Library"],"hint":["ultramarine","1369"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n194"}
+]}

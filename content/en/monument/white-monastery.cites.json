@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"49dbc67356738e19","status":"verified","missing":["Tradition","Helena","Shenoute","Wikidata","Saint","Pigol"],"hint":["after its founder"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"85e36f42658b8a91","status":"verified","terms":["220"],"missing":["1914"],"hint":["220 souls"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.280","hash":"ea3344305b2630d0","status":"verified","missing":["Roman"],"hint":["wealthy farmer","flocks of sheep"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n279"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.282","hash":"ea3344305b2630d0","status":"verified","terms":["Roman"],"hint":["Roman general"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n281"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.380","hash":"49dbc67356738e19","status":"verified","terms":["Tradition","Helena"],"missing":["Baedeker","Shenoute","Wikidata","Saint","Pigol"],"hint":["Empress Helena"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n379"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.380","hash":"a5bc050a389259e7","status":"verified","terms":["White","Monastery","Sohag"],"missing":["Christian"],"hint":["old Egyptian temples","white ashlar"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n379"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.381","hash":"5e75d0949e8dd3e9","status":"verified","terms":["Even","Curzon","Muslim"],"missing":["English"],"hint":["Abu Shanfid","Curzon"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n380"},
+{"s":"source/wikidata","loc":"Q202661","hash":"49dbc67356738e19","status":"unverifiable-by-index"}
+]}
