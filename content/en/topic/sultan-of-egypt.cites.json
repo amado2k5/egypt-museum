@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.65","hash":"4dec8e50d8db95c4","status":"verified","terms":["Ayyubids","1250"],"missing":["Cairo"],"hint":["Ayyubid sultans of Egypt"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.66","hash":"43f1fdcad7061d31","status":"verified","hint":["Mamluk guards","slave soldiers"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.66","hash":"4dec8e50d8db95c4","status":"verified","terms":["Cairo","1250"],"missing":["Ayyubids"],"hint":["last Ayyubid sultan"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.66","hash":"d98dd48130b8a15d","status":"verified","terms":["Baybars","Qutuz"],"hint":["assassinated Qutuz"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.91","hash":"ab0e0b175f43f67d","status":"verified","terms":["1922","Sultan","Ahmad","Fuad"],"hint":["King Fuad I"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/islam-museum","loc":"person/hussein-kamel-of-egypt","hash":"bc0c51d08f8fad8b","status":"unverifiable-by-index"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.224","hash":"b485adbce86d60bc","status":"verified","terms":["Saladin"],"missing":["350"],"hint":["independent sovereignty"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n223"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.291","hash":"fa1bb91c6aadde6f","status":"verified","hint":["slave market","cataract","supreme over all"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n290"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.105","hash":"1486746ecc8f9340","status":"verified","missing":["Shajar","Durr"],"hint":["مملكة مصر"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.112","hash":"1486746ecc8f9340","status":"verified","missing":["Shajar","Durr"],"hint":["ثمانين يوما"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/wikidata","loc":"Q4115925","hash":"44c6a5f4a4f1bb8c","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4115925","hash":"b485adbce86d60bc","status":"unverifiable-by-index"}
+]}

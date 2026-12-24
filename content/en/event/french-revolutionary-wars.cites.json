@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.60","hash":"10c51c41839f4d79","status":"verified","missing":["Cairo","French"],"hint":["بالمدافع","البيوت"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.62","hash":"5d3a0145116fbdd9","status":"verified","hint":["لا يحصى عدها"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.126","hash":"8481b5216ba4acfa","status":"verified","terms":["British","India"],"missing":["Mediterranean","Britain"],"hint":["British trade","India"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n125"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"290245b6194bd5ce","status":"verified","terms":["British","Qir","Bay"],"hint":["thirteen of their seventeen"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.250","hash":"6acbe12dddaf388e","status":"verified","terms":["French","1800"],"missing":["Kléber"],"hint":["June 14th, 1800"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n249"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.384","hash":"fa35ee272053d7ca","status":"verified","terms":["Mamluks","Pyramids"],"hint":["July 21, 1798"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n383"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.385","hash":"9c9c9ad3dc8a248e","status":"verified","terms":["French"],"missing":["Ottoman"],"hint":["March 21, 1801","authority of the Porte"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n384"},
+{"s":"source/wikidata","loc":"Q207318","hash":"06b56bfefce14027","status":"unverifiable-by-index"}
+]}

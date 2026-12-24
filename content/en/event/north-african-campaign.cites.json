@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/awm-el-alamein-battles","loc":"","hash":"96775fc12904dccc","status":"unverifiable-by-index"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"75115cb95fe19625","status":"verified","terms":["1941","German"],"hint":["Italians first brought","Afrika Korps"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"9d947260b7a0712a","status":"verified","terms":["World","War"],"hint":["technically neutral"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"afbe2a0b4da6135d","status":"verified","terms":["1942","British","Eighth","Army","Alamein"],"missing":["Alexandria"],"hint":["Eighth Army"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"b7ec5699e586b845","status":"verified","missing":["Allies"],"hint":["principal Allied base"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.342","hash":"b3c047a45323a92d","status":"verified","hint":["guard duty"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"2a5e2a103b0e542d","status":"verified","terms":["German","Britain"],"hint":["enemy of their enemy","German victory"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"eeefcc409f43157a","status":"verified","terms":["1942"],"hint":["ordered the king","intriguing against them"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q218678","hash":"9d947260b7a0712a","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q218678","hash":"e013cc4786173eff","status":"unverifiable-by-index"}
+]}
