@@ -140,6 +140,12 @@ pages with a picture's name), a picture smaller than 200 pixels on its longer si
 500 million pixels, a placeholder card of the museum (the Met's "consult primary record" and "images restricted"
 cards), and a picture that the derive tool could not make.
 
+The label of a picture is its caption and, when the source has no English description, its alternative text. A title in another
+language gets an English one in `schema/english-titles.json`; the title of the source becomes `names` with its language
+(`tools/ingest/lib/english-titles.ts`, decision D246). After a change of the table run `node tools/ingest/retidy.ts`.
+The two sets of Cairo and the lead pictures brought 1,832 such titles (1,035 Arabic, the others Dutch, French, German, Italian,
+Swedish, Catalan, Spanish, Hungarian, Polish and more). A title that comes many times ("Muizz Street, Cairo") has a number behind it.
+
 ## 3. The benchmark: AVIF or WebP
 
 `node tools/media/benchmark.ts` encodes 40 Met pictures, spread evenly over the harvest, at the three widths, with
@@ -243,6 +249,12 @@ The rules of the plan (`planPacks` in `tools/media/lib/pack-plan.ts`, with tests
    index gives to it, and a picture that must not be shown does not stay in a release asset.
 4. A pack number is never used again.
 
+**Families.** `tools/media/lib/pack-family.ts` divides the pictures into families by the first folder of their keys. Each
+family has its own prefix for the names of its packs and its own files in the index: the plates of the Description de
+l'Égypte are `plates-0001.tar` and `files-plates00.jsonl`. `node tools/media/pack.ts --family plates` packs one family
+and leaves the others as they are, so two helpers can pack at the same time. `packs.json` lists the packs of all
+families (D215).
+
 The index is in git, under `derived/media/`:
 
 - `packs.json`: `{"v":1,"packs":[{"name":"pack-0001.tar","sha256":"…","bytes":…,"files":…}]}`
@@ -282,7 +294,7 @@ So the order of work is fixed: a media record is committed together with the ind
 - a file of a hidden or dropped picture is in the pack index or, when `EGYPT_WORK` is set, in the work folder of
   the derived pictures;
 - the title or the file name of a published picture has a word of human remains, or names a prophet in a scene, and
-  neither the flag nor an entry under `clear` stands beside it (decision D153);
+  neither the flag nor an entry under `clear` stands beside it (decision D249);
 - a picture is published whose set is not under `looked`, or `looked` covers fewer pictures of the set than are
   published. The check adds up the counts; it does not judge the words of `how`.
 
@@ -338,12 +350,14 @@ unveiled and added, so files left the packs `pack-0001.tar` and `pack-0002.tar`,
 | Files in the packs | 47,191 | 46,859 |
 | Bytes of the files | 3,562,682,200 | 3,473,532,202 |
 
-**The fourth run, the papyri of Elephantine, Islamic Cairo, the history of Cairo, the Description de l'Égypte and the
-lead pictures.** `derive.ts` made 29,108 files of 10,947 originals with three workers, while other jobs used
-the same disks; 0 failed. The pack tool ran twice. The first run joined the two branches (the review of the
-object pictures and the first Commons sets): `pack-0003.tar` was written again without the pictures that had left, and
-`pack-0005.tar` took the files that had left the first two packs. The second run kept the five packs and wrote
-2 new ones with 29,427 files (3,440,987,648 bytes). All packs together: 76,297 files, 6,992,743,424 bytes.
+**The fourth run, the papyri of Elephantine, Islamic Cairo, the history of Cairo and the lead pictures.** `derive.ts` made
+29,108 files of 10,947 originals with three workers, while other jobs used the same disks; 0 failed. (9,492 of these files
+are of copies of the plates of the Description de l'Égypte, which stayed out: the plates have a tool and a family of packs of
+their own.) The pack tool ran twice. The first run joined the two branches (the review of the object pictures and the first
+Commons sets): `pack-0003.tar` was written again without the pictures that had left, and `pack-0005.tar` took the files that
+had left the first two packs. The second run kept the five packs and wrote 2 new ones with 19,935 files
+(2,457,038,848 bytes). All packs of the family "main": 66,805 files, 6,008,794,624 bytes. With the
+plates: 69,504 files, 6,304,210,944 bytes.
 
 The state in git after the fourth run:
 
@@ -353,16 +367,17 @@ The state in git after the fourth run:
 | Cleveland (`cleveland/`) | 882 | 0 | 882 | 0 | 1,983 | 50,255,686 |
 | The Walters (`walters/`) | 19 | 0 | 19 | 0 | 47 | 1,555,239 |
 | Wellcome (`wellcome/`) | 593 | 63 | 530 | 10 | 1,597 | 365,773,325 |
-| Commons, twelve sets (`commons/`) | 11,886 | 9 | 11,877 | 27 | 34,352 | 3,972,872,935 |
-| **All** | **26,968** | **72** | **26,896** | **45** | **76,297** | **6,934,142,323** |
+| Commons, eleven sets (`commons/`) | 8,709 | 9 | 8,700 | 14 | 24,860 | 2,996,198,561 |
+| The plates of the Description de l'Égypte (`description/`) | 898 | 0 | 898 | 5 | 2,699 | 293,356,187 |
+| **All** | **24,689** | **72** | **24,617** | **37** | **69,504** | **6,250,824,136** |
 
 | Width | Files | Bytes |
 |---|--:|--:|
-| 400 | 26,116 | 350,529,579 |
-| 960 | 23,321 | 1,486,539,606 |
-| 1920 | 18,799 | 4,222,332,488 |
-| the width of the original, below 1920 | 8,016 | 874,721,712 |
-| veil | 45 | 18,938 |
+| 400 | 23,844 | 324,172,096 |
+| 960 | 21,087 | 1,358,808,947 |
+| 1920 | 16,662 | 3,713,293,672 |
+| the width of the original, below 1920 | 7,874 | 854,533,830 |
+| veil | 37 | 15,591 |
 
 | Pack | Files | Bytes | SHA-256 |
 |---|--:|--:|---|
@@ -372,8 +387,9 @@ The state in git after the fourth run:
 | `pack-0003.tar` | 2,468 | 281,148,928 | `c7ea2b7eeb2d4b0a6fa099b90836094f3934c4f77ba01efb7a86837e14f45a5c` |
 | `pack-0004.tar` | 68 | 15,582,720 | `f023cfd711aaea8aa205c89f5419e2a2590ad321b9211eb1f2a09e2608e0245e` |
 | `pack-0005.tar` | 2,460 | 278,858,240 | `6bfda2200666c0b978cefa17a1faf16422e3f31ff64c7fb5fee5424da13e4133` |
-| `pack-0006.tar` | 15,545 | 1,899,657,728 | `6505ab1b9dedbb34cc90bbabf10587cf15dc549044792c409d1826116f065de1` |
-| `pack-0007.tar` | 13,882 | 1,541,329,920 | `3c88318f515eb9448fc4237409999b19b751ea48d475dd6acf9b39cde164449a` |
+| `pack-0006.tar` | 14,930 | 1,899,938,304 | `dcfff74d96effaa2ab6981a1f4b0860a8e4ee25e840ec6e50bb13c411ea90116` |
+| `pack-0007.tar` | 5,005 | 557,100,544 | `a1229bdff31393257b7bd962ff8baad49e88d58f63d04b35fa3746bb8d79a0cb` |
+| `plates-0001.tar` | 2,699 | 295,416,320 | `c88a4f6249e2d4f2b460563ddde0c9440530c6e15cdeebcd918dcb5c4e20daf1` |
 <!-- packs:end -->
 
 Checked after the third run: every pack was read again. The SHA-256 of the four tar files is that of the index;
@@ -402,11 +418,13 @@ Sources without pictures:
 The pack tool uploads nothing. The packs of an index are on this Mac in the folder `media-packs/` of the work folder
 that the pack tool ran with. The fourth run had a work folder of its own, `/Volumes/egypt-build/out/scratch-pictures/work/`,
 because other branches read the packs in `/Volumes/egypt-build/out/media-packs/`; there lie the packs of the second
-run. **The old `pack-0001.tar` and `pack-0002.tar` hold pictures that must not be shown: never upload them.** After the
-merge, copy all packs of the index over (6,992,743,424 bytes):
+run. **The old `pack-0001.tar`, `pack-0002.tar` and `pack-0003.tar` there hold pictures that must not be shown: never upload
+them.** After the merge, copy the packs of the family "main" over (6,008,794,624 bytes); the pack of the plates lies in the
+work folder of their run, `/Volumes/egypt-build/out/plates/work/media-packs/`:
 
 ```
 cp /Volumes/egypt-build/out/scratch-pictures/work/media-packs/pack-*.tar /Volumes/egypt-build/out/media-packs/
+cp /Volumes/egypt-build/out/plates/work/media-packs/plates-0001.tar /Volumes/egypt-build/out/media-packs/
 ```
 
 The publisher downloads `https://github.com/amado2k5/egypt-museum/releases/download/media-packs/<pack name>`, so the
@@ -423,7 +441,8 @@ gh release upload media-packs --repo amado2k5/egypt-museum \
   /Volumes/egypt-build/out/media-packs/pack-0004.tar \
   /Volumes/egypt-build/out/media-packs/pack-0005.tar \
   /Volumes/egypt-build/out/media-packs/pack-0006.tar \
-  /Volumes/egypt-build/out/media-packs/pack-0007.tar
+  /Volumes/egypt-build/out/media-packs/pack-0007.tar \
+  /Volumes/egypt-build/out/media-packs/plates-0001.tar
 ```
 
 If the release already holds the packs 0001, 0002 or 0003 of the second run, upload these three with `--clobber`: the
@@ -441,6 +460,7 @@ release before the commit with its index is deployed, or the workflow `media.yml
   `egyptian-revolution-2011` (595 files of the harvest), `october-war-1973` (1,805 files of the harvest),
   `suez-crisis` (607 files of the harvest).
 <!-- waiting:end -->
+  The set `description-de-l-egypte` is in the museum by a tool of its own (`17-plates.md`).
   For each set: list its pictures and look at every one (section 12), move its name to `SETS`, run
   `node tools/ingest/commons-media.ts`, then `node tools/media/derive.ts --sets <name>`, then
   `node tools/ingest/commons-media.ts` again if a picture failed, then `node tools/media/pack.ts`,
@@ -459,7 +479,8 @@ release before the commit with its index is deployed, or the workflow `media.yml
 - The trial run of 23 December over all fourteen sets, by words alone, flagged 30 Commons pictures
   `human-remains` and 24 `prophet-depiction`, left out 64 records by the content-safety rule, and found 99 files
   that are not usable pictures. 1,540 of the
-  16,373 titles are in Hebrew, Arabic, Cyrillic or Chinese letters: the label of such a record is not English.
+  16,373 titles are in Hebrew, Arabic, Cyrillic or Chinese letters. A set that enters the museum brings such titles; each gets
+  an English one by hand (section 2).
 - The flags come from words and from the picture review list. A picture that nobody looked at and whose record does
   not name what it shows is not flagged: that can be so for the 12,303 pictures of the Met and the 810 of Cleveland
   that the word rules alone cover (objects that end before 30 BCE). Every run of an
@@ -639,7 +660,6 @@ afterwards. "The licence allows" is the number that the `looked` entry of the li
 |---|--:|--:|--:|--:|--:|
 | `bonfils` | 1,081 | 1,070 | 772 | 64 | 234 |
 | `david-roberts-egypt` | 9 | 9 | 0 | 0 | 9 |
-| `description-de-l-egypte` | 3,335 | 3,335 | 0 | 158 | 3,177 |
 | `egyptian-revolution-1919` | 99 | 95 | 0 | 17 | 78 |
 | `egyptian-revolution-1952` | 21 | 19 | 0 | 6 | 13 |
 | `elephantine-papyri` | 743 | 743 | 0 | 1 | 742 |
@@ -649,7 +669,7 @@ afterwards. "The licence allows" is the number that the `looked` entry of the li
 | `lepsius-denkmaeler` | 1 | 1 | 0 | 0 | 1 |
 | `prisse-d-avesnes` | 382 | 382 | 0 | 0 | 382 |
 | `wikidata-leads` | 397 | 397 | 0 | 34 | 363 |
-| **All** | **13,577** | **13,558** | **772** | **900** | **11,886** |
+| **All** | **10,242** | **10,223** | **772** | **742** | **8,709** |
 <!-- sets:end -->
 
 **The look of the first five sets (24 December 2026).** 1,708 pictures on 39 contact sheets of 48 pictures; 31
@@ -693,9 +713,9 @@ against its source.
 **The papyri of Elephantine (24 December 2026).** 743 pictures on ten sheets of 80; nearly all are fragments with
 writing. One is flagged `prophet-depiction` in doubt, one left.
 
-**The three large sets (24 December 2026).** 10,609 pictures on 134 contact sheets of 80 pictures, 160 pixels a
-picture; 244 doubtful ones were enlarged to 170 to 530 pixels. 776 pictures got a `drop` entry, 9 a flag, 12
-lost a flag that the words had given.
+**The two large sets (24 December 2026).** 7,274 pictures on 92 contact sheets of 80 pictures, 160 pixels a
+picture; 136 doubtful ones were enlarged to 170 to 530 pixels. 618 pictures got a `drop` entry, 5 a flag; 9 have a `clear`
+entry, because a word of their title asked for a flag for nothing.
 
 - **Islamic Cairo** (`islamic-architecture-cairo`, 253 left out). Most of what left are close pictures of living
   people and of children whom no caption names (133), and pictures whose subject is a modern work of art, a poster or
@@ -710,12 +730,9 @@ lost a flag that the words had given.
   on their side (21), close pictures of living people and of children (37). A picture of a hanged man and one of
   naked prisoners of war are not shown. Two church interiors are flagged: in the apse sits a figure that is very
   likely Christ; the words flagged a painting of Joseph in Heliopolis. Twelve pictures of mummies have the veil.
-- **Description de l'Égypte** (`description-de-l-egypte`, 158 left out). The set holds up to five copies of one
-  plate, from different libraries. Left out: 49 plates that lie on their side (the same plate stands upright in
-  another copy), 49 empty pages and pages with only the ghost of the plate opposite, 28 covers, 19 details of the map
-  of Palestine, and 10 modern prints with naked figures (decision D140), among them the plate "Almés" of the
-  costumes in all its copies. The plates of the tombs of Thebes that draw a human head, a skull or an arm of a mummy
-  are veiled in every copy (decision D136); the plates of animal mummies, of painted coverings and of vases are not.
+
+The set `description-de-l-egypte` was looked at here too (3,335 pictures on 42 sheets, 108 enlarged) before the plates came
+into the museum by their own tool. `17-plates.md`, section 7, compares the two looks.
 
 **The lead pictures (24 December 2026).** The set `wikidata-leads` is not a category of Commons. Its files were
 asked for by name: each is the image statement (P18) of a record that had no picture. `tools/ingest/lead-titles.ts`
@@ -740,13 +757,18 @@ node tools/ingest/pictures.ts --dry    # the counts, nothing written
 node tools/ingest/pictures.ts          # writes derived/pictures/<class>.jsonl
 ```
 
-**Two rules link a picture to a record**, and both rest on statements that other people made and that the museum
+**Three rules link a picture to a record**, and all rest on statements that other people made and that the museum
 already holds:
 
 1. the file name of the picture is the record's image statement on Wikidata (P18);
 2. one of the picture's categories on Commons is the record's Commons category on Wikidata (P373). This rule
    does not hold for people: the category of a person holds everything about the person, and a picture "of" a
-   person must be the one that Wikidata names.
+   person must be the one that Wikidata names;
+3. a record that the first two rules leave without a picture, and that has none of its own, gets **one plate of the Description
+   de l'Égypte** as its lead picture: a plate whose record says that it shows the record (`depicts`, `17-plates.md`, section 3), else
+   a plate that Commons files under the record's category. A plate with one view comes first, then one that has a view among its drawings,
+   then a detail; a plan or a map comes last. A plate with human remains is never taken, and a person never gets a plate. The
+   other plates of a record stand on its page under "Early pictures", and not in the links.
 
 A record of the Wikidata ingest carries the two statements in `x.p18` and `x.commonscat`. A record of
 islam.museum carries neither; for it the tool reads P18 and P373 of the record's Wikidata entity from the
@@ -782,7 +804,7 @@ show human remains gets none. At most 12 pictures a record (`MAX_PICTURES`).
   the category of the house next door, or a name that Commons uses loosely ("Old Cairo" stands for any old street).
 
 **Where the links live.** One line a record in `derived/pictures/<class>.jsonl`, sorted by id:
-`{"id":"monument/kv2","img":["media/commons-20098846"],"by":["category"]}`; `by` names the rule of each picture.
+`{"id":"monument/kv2","img":["media/commons-20098846"],"by":["category"]}`; `by` names the rule of each picture (`p18`, `category`, `plate`).
 The links are not written into the shards of `data/`: a shard belongs to the one tool that writes it, and the
 records of islam.museum are read-only copies (decision D147). `load()` in `site/lib/store.ts` reads the
 files and adds the pictures to the record's `img`, after the pictures that the record has of its own. The
@@ -799,9 +821,9 @@ The tool writes its counts, and every record that a rule left without pictures, 
 ### The numbers of 24 December 2026
 
 <!-- links:start -->
-11,886 pictures of Commons and 24,103 records with an image statement, a category or a Wikidata
-entity. 717 records get 1,835 picture links: 261 monuments, 282 places, 168 people, 2 events, 3 states, 1 works. 1,388 links
-come from the category and 447 from the image statement. 190 second copies were not linked, 3,161 pictures were
+8,709 pictures of Commons and 24,103 records with an image statement, a category or a Wikidata
+entity. 750 records get 1,711 picture links: 277 monuments, 298 places, 168 people, 3 events, 3 states, 1 works. 1,198 links
+come from the category, 440 from the image statement and 73 are plates. 181 second copies were not linked, 2,995 pictures were
 beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 72 links are
 refused by the list.
 <!-- links:end -->
@@ -814,8 +836,9 @@ were the 48 links that the sets of the two revolutions added; the look gave the 
 above each picture: first the lead picture of every record, then a random sample of 140 pictures of the galleries, then
 all the others, and then what came in the place of the refused ones. In the sample 8 of 140 links were wrong, and of 3 it
 was hard to say; so the look did not end with the sample. Of the 277 lead pictures that no image statement of the lead
-harvest had brought, 15 were wrong or a bad choice. `schema/picture-links.json` refuses 73 links and, for 6 records, a
-whole category. The causes, the most frequent first:
+harvest had brought, 15 were wrong or a bad choice. The 75 plates that the third rule first gave were looked at too; 2 were
+refused (a plate that names a town and shows only its map or its neighbour). `schema/picture-links.json` refuses 75 links and, for
+6 records, a whole category. The causes, the most frequent first:
 
 - the photographer filed the picture under the place of the walk, not under the thing in it: the category "Fustat" holds
   about 200 pictures of the mosques of al-Hakim, al-Azhar and al-Muayyad;
@@ -823,5 +846,5 @@ whole category. The causes, the most frequent first:
 - the name is older or wider than the record: the obelisk of ancient Heliopolis in the category of the modern quarter;
 - Wikidata gives the record the category of its neighbour, or of the city around it.
 
-For 11 records the largest picture was true but a poor first picture (a street sign, a window grille, people at prayer);
+For 12 records the largest picture was true but a poor first picture (a street sign, a window grille, people at prayer);
 their lead picture was chosen by hand.

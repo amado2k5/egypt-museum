@@ -1,0 +1,9 @@
+{
+  "about": "Parts of a scan that are a work of their own: a translation, or a modern study bound before an old text. A citation keeps the address of the scan (the slug, the volume and the page that the index knows), and the page names the work that stands there. `in` and `v` are the scan; `pages` are its first and last page in that volume, when the part does not fill it; `as` is the source record that is shown; `words` is the place in words, with {p} for the page of the scan; `url` is the address of the page, when there is a better one than that of the scan. Every page number of the translation was compared with the files of the University of Liège on 24 December 2026: 44 of 44 cited pages hold the same text.",
+  "parts": [
+    {"in": "source/khitat-maqrizi", "v": "4", "as": "source/maqrizi-khitat-stowasser-2022", "words": "Part I, page {p} of the file", "url": "https://orbi.uliege.be/bitstream/2268/237608/1/MaqriziKhitatPart1.pdf#page={p}"},
+    {"in": "source/khitat-maqrizi", "v": "5", "as": "source/maqrizi-khitat-stowasser-2022", "words": "Part IIa, page {p} of the file", "url": "https://orbi.uliege.be/bitstream/2268/237608/2/MaqriziKhitatPart2a.pdf#page={p}"},
+    {"in": "source/ajaib-athar-jabarti", "v": "1", "pages": [550, 582], "as": "source/ayalon-historian-al-jabarti", "words": "page {p} of the scan of volume 1"},
+    {"in": "source/ajaib-athar-jabarti", "v": "1", "pages": [583, 602], "as": "source/moreh-introduction-al-jabarti-2013", "words": "page {p} of the scan of volume 1"}
+  ]
+}

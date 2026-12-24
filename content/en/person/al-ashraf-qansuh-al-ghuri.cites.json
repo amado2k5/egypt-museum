@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.2 p.391","hash":"f8d1d28cfe426f88","status":"verified","hint":["بالموسيقى والادب"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n390"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.377","hash":"22260021fd8aa6c5","status":"verified","hint":["ten months","water-wheels","boats"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n376"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.377","hash":"4570f0da93144da1","status":"verified","terms":["Qansuh","Ghuri","1501"],"missing":["Ottomans"],"hint":["vigorous old man","elected to the throne"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n376"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.380","hash":"4ba2a789fcb7e834","status":"verified","terms":["Portuguese","India","Chaul","1508","Diu"],"hint":["Chaul","Diu"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n379"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.381","hash":"9810c7af6e7fbf35","status":"verified","terms":["1516","Selim","Aleppo"],"missing":["Ottoman"],"hint":["Aleppo","1516","Selim"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n380"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.238","hash":"08cf7e336a8e7e59","status":"verified","terms":["Iyas","100,000"],"hint":["Ibn Iyas","100,000 dinars"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n237"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.238","hash":"6223b61fa03ce657","status":"verified","terms":["Cairo"],"hint":["madrasa","waqala","Ghuriya"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n237"}
+]}

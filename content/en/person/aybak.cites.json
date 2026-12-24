@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.284","hash":"dc1db1bf775559b3","status":"verified","terms":["Durr"],"missing":["Shajar"],"hint":["husband","sultan of Egypt"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n283"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.285","hash":"67181d2812ef379f","status":"verified","hint":["treasure of the late sultan","finances"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n284"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.288","hash":"bdf9887b4e6647e3","status":"verified","terms":["Aktay","Citadel"],"hint":["citadel of Cairo","head"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n287"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.112","hash":"cd144d06ffc382f7","status":"verified","missing":["Aybak","Turk","Sultan","Salih","Ayyub","1250"],"hint":["أيبك","الجاشنكير"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.148","hash":"e1f78d6ab56280a5","status":"verified","hint":["سفاكا للدماء","بغير ذنب"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.51 p.195","hash":"720e4cddda59d256","status":"verified","hint":["كريما جوادا"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.51 p.195","hash":"c079512ef174815e","status":"verified","missing":["Mosul","1257"],"hint":["الموصل","الحمام","وخنقوه"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

@@ -34,13 +34,14 @@ import type { Rec } from './lib/types.ts';
 /** The set of the lead pictures: files that were harvested by name, each the image statement of a record. */
 export const LEADS = 'wikidata-leads';
 export const SETS: string[] = [
-  'bonfils', 'david-roberts-egypt', 'description-de-l-egypte', 'egyptian-revolution-1919', 'egyptian-revolution-1952', 'elephantine-papyri', 'frith-egypt',
+  'bonfils', 'david-roberts-egypt', 'egyptian-revolution-1919', 'egyptian-revolution-1952', 'elephantine-papyri', 'frith-egypt',
   'history-of-cairo', 'islamic-architecture-cairo', 'lepsius-denkmaeler', 'prisse-d-avesnes',
   LEADS,
 ];
 /**
  * Sets of the harvest that are not in the museum: nobody has looked at every one of their pictures yet.
  * `docs/engineering/13-media.md`, section 10, says why, and why the sets of the two wars and of 2011 wait longest.
+ * The set `description-de-l-egypte` is not here: it has a tool of its own, `tools/ingest/description-plates.ts`.
  */
 export const WAITING: string[] = [
   'egyptian-revolution-2011', 'october-war-1973', 'suez-crisis',

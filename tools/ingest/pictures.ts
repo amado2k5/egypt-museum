@@ -10,10 +10,13 @@
 // that entity in the compact work file of the Wikidata ingest.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, WORK } from './lib/paths.ts';
+import { categoriesOf, type Sidecar } from './lib/commons-media.ts';
+import { libraryNumber, SET as PLATES } from './lib/description-plates.ts';
+import { RAW, ROOT, WORK } from './lib/paths.ts';
 import { loadTargets, records } from './lib/picture-targets.ts';
+import { loadJsonFolder } from './lib/rawcache.ts';
 import sharp from 'sharp';
-import { classOf, LINK_CLASSES, LINK_DIR, linkLine, linkPictures, printOf, readLeads, readRefused, type Picture, type Target } from './lib/pictures.ts';
+import { classOf, LINK_CLASSES, LINK_DIR, linkLine, linkPictures, printOf, readLeads, readRefused, type Picture, type Plate, type Target } from './lib/pictures.ts';
 
 const DRY = process.argv.includes('--dry');
 
@@ -54,11 +57,27 @@ if (read && !DRY) {
   writeFileSync(printsFile, JSON.stringify(Object.fromEntries(Object.entries(prints).sort()), null, 0) + '\n');
 }
 
+// The plates of the Description de l'Égypte, for the records that no other picture fits. Commons holds each plate as
+// several files; the categories of all of them count for the plate.
+const plateCats = new Map<string, Set<string>>();
+for (const { file, data } of loadJsonFolder<Sidecar>(`commons-${PLATES}`, join(RAW, 'images', 'commons', PLATES), (raw) => raw as Sidecar).items) {
+  const key = libraryNumber(data.title) ?? `w${file.slice(0, -5)}`;
+  plateCats.set(key, new Set([...(plateCats.get(key) ?? []), ...categoriesOf(data)]));
+}
+const plates: Plate[] = [];
+for (const m of records('media', 'description-')) {
+  plates.push({
+    id: m.id, categories: [...(plateCats.get(m.id.slice('media/description-'.length)) ?? [])], flags: m.flags ?? [],
+    pixels: (m.file?.ow ?? 0) * (m.file?.oh ?? 0), title: m.names?.find((n) => n.lang === 'fr')?.t ?? m.label,
+    shows: (m.rel ?? []).filter((e) => e[0] === 'depicts' || e[0] === 'plate_of').map((e) => String(e[1])),
+  });
+}
+
 // 2. The records, and the Wikidata entities of the records that carry no statement of their own.
 const targets: Target[] = loadTargets();
 
 // 3. The links.
-const { links, stats, left } = linkPictures(pictures, targets, readRefused(), readLeads());
+const { links, stats, left } = linkPictures(pictures, targets, readRefused(), readLeads(), plates);
 const byClass = new Map<string, string[]>();
 for (const l of links) byClass.set(classOf(l.id), [...(byClass.get(classOf(l.id)) ?? []), linkLine(l)]);
 

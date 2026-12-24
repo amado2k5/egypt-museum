@@ -139,6 +139,42 @@ def build_index(folder: Path) -> Path:
     return index
 
 
+class TheAgeOfABook(unittest.TestCase):
+    def test_the_last_year_that_a_text_can_know_of(self):
+        self.assertEqual(lm.written_by('Baikie, James, 1866-1931', 1924), 1924)
+        self.assertEqual(lm.written_by('Wilkinson, John Gardner, 1797-1875', 1878), 1875, 'printed after his death')
+        self.assertEqual(lm.written_by('Peet, T. Eric (Thomas Eric), 1882-1934', 1830), 1934, 'an impossible year')
+        self.assertEqual(lm.written_by('Birch, Samuel, 1813-1885; Society of Biblical Archaeology', 1890), 1890,
+                         'the years of the second author are not known')
+        self.assertEqual(lm.written_by('Champollion, Jean-François, 1790-1832', None), 1832)
+        self.assertIsNone(lm.written_by('', None))
+
+    def test_the_first_year_in_which_a_record_can_be_named(self):
+        self.assertEqual(lm.named_from('person', {'start': {'y': 1874}}), 1889)
+        self.assertEqual(lm.named_from('person', {'start': {'y': -1507}}), -1507)
+        self.assertEqual(lm.named_from('work', {'start': {'y': 1997}}), 1997)
+        self.assertIsNone(lm.named_from('place', {}))
+
+    def test_the_list_of_books_names_records_that_are_there(self):
+        ids = set()
+        for file in (lm.DATA / 'source').glob('*.jsonl'):
+            ids |= {json.loads(line)['id'] for line in file.read_text(encoding='utf-8').splitlines() if line.strip()}
+        books = json.loads(lm.BOOKS.read_text(encoding='utf-8'))
+        for sid, *rest in books['leave_out'] + books['written']:
+            self.assertIn(sid, ids)
+            self.assertGreater(len(rest[-1]), 20, f'{sid} has a reason')
+        records = {rec['id'] for _, rec in lm.load_records({'work'})}
+        self.assertIn('work/story-of-sinuhe', records)
+        self.assertNotIn('work/destiny', records, 'a film')
+        for rid, reason in books['not_searched']:
+            self.assertNotIn(rid, records)
+            self.assertGreater(len(reason), 20, f'{rid} has a reason')
+        listed = {info[0] for info in lm.load_books().values()}
+        self.assertFalse(listed & {row[0] for row in books['leave_out']})
+        written = lm.load_written()
+        self.assertTrue(all(written[sid] == year for sid, year, _ in books['written']))
+
+
 class WithIndex(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -177,6 +213,17 @@ class WithIndex(unittest.TestCase):
         by_source = {h['s']: h for h in result['hits']}
         self.assertEqual(by_source['source/open-two'], {'s': 'source/open-two', 'v': 2, 'p': 3, 'n': 2})
         self.assertEqual(by_source['source/a-text'], {'s': 'source/a-text', 'n': 1}, 'no page for a text without pages')
+
+    def test_a_book_cannot_name_what_is_younger_than_itself(self):
+        written = {'source/open-one': 1902, 'source/open-two': 1852}
+        def books(since):
+            return {h['s'] for h in lm.match_record(self.lib, ['hatshepsut', 'karnak'], since=since,
+                                                    written=written)['hits']}
+        everything = {'source/open-one', 'source/open-two', 'source/a-text'}
+        self.assertEqual(books(None), everything, 'a record without a beginning')
+        self.assertEqual(books(-1479), everything)
+        self.assertEqual(books(1889), {'source/open-one', 'source/a-text'}, 'the text of unknown age stays')
+        self.assertEqual(books(1997), {'source/a-text'})
 
     def test_a_name_on_too_many_pages_is_left_out(self):
         rules = dict(lm.RULES, max_pages=1)

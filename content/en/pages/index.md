@@ -22,7 +22,7 @@ Everything in Egypt's history has two addresses: a place on the river and a mome
 - **The River** is the *where*: {{n:reaches}} reaches, from the First Cataract down to the sea, and the lands beside the valley.
 - **The Ribbon** is the *when*: the {{n:chapters}} chapters.
 
-Both are on every page. Four directions lead on from every record: earlier, later, upstream and downstream. The River is drawn with the south at the top, so the water flows down the page and "upstream" is up.
+Both are on every page. Many records also lead on in up to four directions: earlier, later, upstream and downstream. The River is drawn with the south at the top, so the water flows down the page and "upstream" is up.
 
 ## Open by design
 

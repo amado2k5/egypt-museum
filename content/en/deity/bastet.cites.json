@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.35","hash":"01e68ab501ab18f7","status":"verified","terms":["Bubastis"],"missing":["Bastet"],"hint":["Bubastis","delighting in dancing and music"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n34"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.35","hash":"d45c1372ab3c06cb","status":"verified","hint":["sistrum","basket"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n34"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"556d565f53b1a943","status":"verified","missing":["Greek"],"hint":["none more than this is a pleasure to the eyes"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"7a7381f6314efee0","status":"verified","missing":["700,000"],"hint":["more wine of grapes is consumed","seventy myriads"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"aadbccd9f889984b","status":"verified","hint":["shave their eyebrows"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.162","hash":"400da9c72067c084","status":"verified","terms":["Philae"],"hint":["terrible is she as"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n161"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.162","hash":"d9505c74761aeeee","status":"verified","missing":["Sekhmet"],"hint":["Kindly is she as Bast"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n161"}
+]}

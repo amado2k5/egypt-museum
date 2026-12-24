@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.1 p.97","hash":"1c004de603945d23","status":"verified","missing":["Banat"],"hint":["وعارض","بقصيدة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-120369/page/n96"},
+{"s":"source/alam-zirikli","loc":"v.1 p.97","hash":"c95eb5227963a764","status":"verified","missing":["Bilbeis","Delta"],"hint":["الشرقية","بلبيس"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-120369/page/n96"},
+{"s":"source/alam-zirikli","loc":"v.1 p.97","hash":"cc0cb7778415810c","status":"verified","missing":["Hamziyya","Muhammad"],"hint":["والهمزية","الانبياء"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-120369/page/n96"},
+{"s":"source/alam-zirikli","loc":"v.1 p.97","hash":"d88de6b090e7f682","status":"verified","missing":["Busiri","Burda","Mantle"],"hint":["البردة","البوصيري"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-120369/page/n96"},
+{"s":"source/wikidata","loc":"Q131736105","hash":"be58cf9618dcabd3","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q2922506","hash":"26254ca8996718c8","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q2922506","hash":"be58cf9618dcabd3","status":"unverifiable-by-index"}
+]}

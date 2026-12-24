@@ -33,15 +33,21 @@
   },
   {
    "name": "pack-0006.tar",
-   "sha256": "6505ab1b9dedbb34cc90bbabf10587cf15dc549044792c409d1826116f065de1",
-   "bytes": 1899657728,
-   "files": 15545
+   "sha256": "dcfff74d96effaa2ab6981a1f4b0860a8e4ee25e840ec6e50bb13c411ea90116",
+   "bytes": 1899938304,
+   "files": 14930
   },
   {
    "name": "pack-0007.tar",
-   "sha256": "3c88318f515eb9448fc4237409999b19b751ea48d475dd6acf9b39cde164449a",
-   "bytes": 1541329920,
-   "files": 13882
+   "sha256": "a1229bdff31393257b7bd962ff8baad49e88d58f63d04b35fa3746bb8d79a0cb",
+   "bytes": 557100544,
+   "files": 5005
+  },
+  {
+   "name": "plates-0001.tar",
+   "sha256": "c88a4f6249e2d4f2b460563ddde0c9440530c6e15cdeebcd918dcb5c4e20daf1",
+   "bytes": 295416320,
+   "files": 2699
   }
  ]
 }

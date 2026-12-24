@@ -16,6 +16,7 @@ import { hasString, t } from '../lib/strings.ts';
 import { partsOf } from '../lib/texts.ts';
 import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, picturesOf, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
+import { earlySection, thenNowSection } from './early.ts';
 import { librarySection } from './library.ts';
 import { mosquesSection, nearbySection } from './nearby.ts';
 import { page } from './shell.ts';
@@ -49,6 +50,11 @@ export type Group = {
 };
 
 /** The related records of a record, in groups: its own edges first, then the edges that point to it. */
+/** Links whose name says already what stands at the other end. */
+const ALONE = new Set(['born_in', 'died_in', 'buried_in', 'lived_in', 'worked_in', 'travelled_to', 'educated_at', 'occurred_at', 'near', 'found_at', 'made_in', 'ruler_of', 'member_of']);
+/** The order of the groups on the page of a place, by the class of what they hold. */
+const PLACE_ORDER = ['monument', 'object', 'person', 'event', 'place', 'holder', 'group', 'work', 'state', 'topic'];
+
 export function connections(store: Store, r: R): Group[] {
   const groups = new Map<string, Group>();
   const add = (key: string, title: string, id: string, cert?: unknown) => {
@@ -82,7 +88,10 @@ export function connections(store: Store, r: R): Group[] {
     }
     // A place or a holder gathers many kinds of record; name the group by what the records are.
     const many = r.cls === 'place' || r.cls === 'holder' || r.cls === 'state' || r.cls === 'topic';
-    add(`i-${e[0]}${many ? '-' + x.cls : ''}`, many ? `${p.in}: ${store.schema.classes[x.cls]?.plural ?? x.cls}` : p.in, e[1], e[2]?.cert);
+    const plural = store.schema.classes[x.cls]?.plural ?? x.cls;
+    // "Monuments and sites here" on the page of a place; "Born here" needs no "people" after it.
+    const title = !many ? p.in : r.cls === 'place' && e[0] === 'located_in' ? t('rec.group.here', sentence(plural)) : ALONE.has(e[0]) ? p.in : `${p.in}: ${plural}`;
+    add(`i-${e[0]}${many ? '-' + x.cls : ''}`, title, e[1], e[2]?.cert);
   }
   const out = [...groups.values()];
   for (const g of out) {
@@ -90,7 +99,9 @@ export function connections(store: Store, r: R): Group[] {
     else g.list.sort(byImportance);
   }
   // The units of a governorate or a district come first: they are what the visitor of such a page looks for.
-  const first = (g: Group) => (g.key === 'i-districts' ? 0 : g.key === 'i-unit-places' || g.key === 'i-gov-places' ? 1 : 2);
+  // On the page of a place follow the monuments, the finds, the people and the events; what holds the place comes last.
+  const first = (g: Group) => (g.key === 'i-districts' ? 0 : g.key === 'i-unit-places' || g.key === 'i-gov-places' ? 1
+    : r.cls !== 'place' ? 2 : g.key.startsWith('o-') ? 20 : 2 + ((PLACE_ORDER.indexOf(g.key.split('-').pop()!) + 1) || 12));
   out.sort((a, b) => first(a) - first(b));
   return out;
 }
@@ -124,6 +135,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   const byKey = new Map<string, Fact[]>();
   for (const f of r.facts ?? []) {
     if (f.k === 'website' || f.k === 'note') continue;
+    // A height is a fact of sport. For a person of long ago the source took it from the mummy, and does not say so.
+    if (f.k === 'height' && r.cls === 'person' && (r.end ?? r.start ?? { y: 2000 }).y < 1850) continue;
     const l = byKey.get(f.k);
     if (l) l.push(f); else byKey.set(f.k, [f]);
   }
@@ -174,12 +187,17 @@ function namePlate(r: R): Raw | '' {
   // Spellings in Latin letters: the source does not state the language, or it is a transliteration.
   const latin = names.filter((n) => n.type === 'variant' && n.lang !== 'en' && /-Latn$/.test(n.lang));
   const variantsOther = names.filter((n) => n.type === 'variant' && n.lang !== 'en' && !/-Latn$/.test(n.lang));
-  const items = main.map((n) => {
+  // A city has twenty ancient names: the names in use stand in the plate, and the older ones open under it.
+  const old = main.filter((n) => n.type === 'ancient');
+  const folded = main.length > 6 && old.length > 3 ? old : [];
+  const item = (n: (typeof main)[number]) => {
     const typeKey = n.type ? `rec.name.${n.type}` : '';
     const what = joinParts([langName(n.lang), n.type && n.type !== 'native' ? t(typeKey) : ''], ', ');
     return h`<li>${foreign(n.t, n.lang)} <span class="lg">${what}</span></li>`;
-  });
+  };
+  const items = main.filter((n) => !folded.includes(n)).map(item);
   return h`<div class="plate">${items.length ? h`<ul class="plate-names">${items}</ul>` : ''}${
+    folded.length ? h`<details class="more-names"><summary>${t('rec.names.old', num(folded.length))}</summary><ul class="plate-names">${folded.map(item)}</ul></details>` : ''}${
     variants.length ? h`<p class="variants">${sentence(t('rec.name.variant'))}: ${variants.join(', ')}</p>` : ''}${
     latin.length ? h`<p class="variants">${t('rec.name.latin')}: ${joinParts(latin.map((n) => foreign(n.t, n.lang)), ', ')}</p>` : ''}${
     variantsOther.length ? h`<p class="variants">${joinParts(variantsOther.map((n) => foreign(n.t, n.lang)), ', ')}</p>` : ''}${
@@ -318,8 +336,9 @@ export function recordPage(store: Store, r: R): RecordPage {
     chapter && r.cls !== 'period' ? h`<a href="${chapter.url}">${chapter.label}</a>` : ''], ' · ');
   const when = years(r);
   // The hieroglyphs of a king's names, or the large sign of a sign page (site/templates/signs.ts).
-  const extra = recordExtras(store, r, notes);
+  // The account comes first, so its sources have the first numbers.
   const body = account(store, r, notes);
+  const extra = recordExtras(store, r, notes);
   const facts = factRows(store, r, notes);
   const groups: Group[] = [...connections(store, r), ...extra.groups.map((g) => ({ ...g, cert: new Map<string, string>() }))];
   // The pictures: the lead picture under the head, the others in the gallery. A person who is never shown has none.
@@ -359,10 +378,13 @@ ${lead}
 ${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
 <div class="rec-cols${facts.length || ids ? '' : ' no-side'}">
+${body ? h`<div class="rec-story">${body}</div>` : ''}
 ${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
 <div class="rec-main">
-${body}
+${extra.names}
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
+${thenNowSection(store, r)}
+${earlySection(store, r)}
 ${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}
 ${extra.main}
 ${nearbySection(store, r)}

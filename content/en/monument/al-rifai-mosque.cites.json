@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.270","hash":"53e377d7bc6e056a","status":"verified","terms":["1912","Ali","Rifa"],"hint":["1912","stands on the site of the tomb"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n269"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.270","hash":"9e76813cb37fbcf5","status":"verified","hint":["burial-vault"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n269"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.270","hash":"c66521966ee42446","status":"verified","terms":["Khedive","Sultan","Hasan"],"missing":["Shah","Iran"],"hint":["two large mosques","Hasan"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n269"},
+{"s":"source/islam-museum","loc":"person/mohammad-reza-pahlavi","hash":"9a6b491c07c0f9fd","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/mohammad-reza-pahlavi","hash":"c66521966ee42446","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q159378","hash":"8ca3d9457e919d52","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q311441","hash":"8ca3d9457e919d52","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q3273670","hash":"93e4aa7ccb0bd0ca","status":"unverifiable-by-index"}
+]}

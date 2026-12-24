@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/evliya-celebi-hammer-1834","loc":"v.1 p.12","hash":"467111e2c859803a","status":"verified","missing":["Çelebi","Istanbul"],"hint":["Egypt","forty"],"offset":0},
+{"s":"source/evliya-celebi-hammer-1834","loc":"v.1 p.12","hash":"ebc11e35d9abdcae","status":"verified","terms":["Vienna"],"hint":["Embassy to Vienna","secretary"],"offset":0},
+{"s":"source/evliya-celebi-hammer-1834","loc":"v.1 p.16","hash":"42af08c043912354","status":"verified","terms":["Mecca","1059"],"missing":["1649"],"hint":["through Egypt","1059"],"offset":0},
+{"s":"source/evliya-celebi-hammer-1834","loc":"v.1 p.19","hash":"b68272aa015c54c7","status":"verified","missing":["147"],"hint":["eighteen","forty-seven different languages"],"offset":0},
+{"s":"source/evliya-celebi-hammer-1834","loc":"v.1 p.19","hash":"bf232ce463eaf7c4","status":"verified","missing":["Hammer","Edirne","Wikidata","Cairo","Istanbul"],"hint":["Adrianople","probably"],"offset":0},
+{"s":"source/evliya-celebi-hammer-1834","loc":"v.1 p.26","hash":"c3af5f01b64a8622","status":"verified","terms":["Cairo","Damascus","Mecca"],"hint":["Cairo, Damascus"],"offset":0},
+{"s":"source/evliya-celebi-hammer-1834","loc":"v.1 p.28","hash":"47a023782c9ec8ff","status":"verified","terms":["Thou"],"hint":["travel through the whole world"],"offset":0},
+{"s":"source/wikidata","loc":"Q202308","hash":"bf232ce463eaf7c4","status":"unverifiable-by-index"}
+]}

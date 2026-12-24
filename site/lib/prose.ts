@@ -6,6 +6,7 @@ import MarkdownIt from 'markdown-it';
 import { date } from './dates.ts';
 import { honorify, newHonState } from './honorific.ts';
 import { esc, raw, type Raw, markScripts } from './html.ts';
+import { partAt } from './source-parts.ts';
 import { t } from './strings.ts';
 import type { Src } from '../../tools/ingest/lib/types.ts';
 
@@ -119,6 +120,9 @@ function withCites(html: string, notes: Notes, leaves?: Leaves): string {
     if (slug === 'quran') return notes.mark({ id: 'source/quran', ...quranRef(locator ?? '') }).s;
     const leaf = leaves?.get(`source/${slug}|${locator ?? ''}`)
       ?? (slug === 'wikidata' && /^Q\d+$/.test(locator ?? '') ? `https://www.wikidata.org/wiki/${locator}` : undefined);
+    const at = /^v\.(\S+)\s+p\.(\d+)$/.exec(locator ?? '');
+    const part = at ? partAt(`source/${slug}`, at[1], Number(at[2])) : undefined;
+    if (part) return notes.mark({ ...part, ...(part.url || leaf ? { url: part.url ?? leaf } : {}) }).s;
     // Only a marker of prose is reworded: the locator of a record can be a printed page, and stays as it is.
     // The text of an e-book has no pages: the note says so, because its address opens the book and not a passage.
     const words = locator ? locWords(locator) : leaf?.startsWith('https://www.gutenberg.org/') ? t('rec.note.ebook') : '';

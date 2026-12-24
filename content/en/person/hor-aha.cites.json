@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.203","hash":"76aa4a89924948cb","status":"verified","terms":["Petrie","Aha"],"missing":["Neithhotep"],"hint":["Nit-hetep"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n202"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.203","hash":"a3318c9daeba505f","status":"verified","terms":["Naqada"],"hint":["Aha"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n202"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.96","hash":"f3afdcf68a3a71a4","status":"verified","terms":["Aha","Narmer"],"missing":["Hall","Menes"],"hint":["jointly the originals"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n95"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.97","hash":"0c05f9a546ebb8ab","status":"verified","terms":["Fighter"],"hint":["the Fighter"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n96"},
+{"s":"source/met-open-access","loc":"547446","hash":"ae63f57bf1f5da15","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"551832","hash":"b155ab0835ee0587","status":"unverifiable-by-index"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.14","hash":"3dd66e1ff3841bf0","status":"verified","terms":["Aha","Menes"],"missing":["Hor"],"hint":["Mena = AHA"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n13"},
+{"s":"source/wikidata","loc":"Q106771","hash":"76aa4a89924948cb","status":"unverifiable-by-index"}
+]}

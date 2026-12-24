@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.913","hash":"2095bf67693660ab","status":"verified","hint":["زئبقا","طبيبة","السهر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n912"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.914","hash":"c724e8abcd2a6367","status":"verified","missing":["Long"],"hint":["لأخذ الزئبق"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n913"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.915","hash":"16c189108ca71b0e","status":"verified","missing":["Zurayq"],"hint":["زريق","أزرق العينين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n914"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.916","hash":"a3b6b9a7bcd8263b","status":"verified","missing":["896","Damascus"],"hint":["بدمشق وزريق غائب"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n915"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.96","hash":"547de201df9564e2","status":"verified","terms":["Khumarawayh","Syria"],"missing":["Ahmad","Tulun"],"hint":["twenty","panic","fled"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n95"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.97","hash":"6eedb4a532ca8fb2","status":"verified","terms":["886","Tigris"],"hint":["Tigris","thirty years"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n96"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.98","hash":"ffcd1ec4c1a3d584","status":"verified","terms":["Qatr","Nada","Dewdrop"],"hint":["Dewdrop","million dinars"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n97"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.99","hash":"a3b6b9a7bcd8263b","status":"verified","terms":["896","Damascus"],"hint":["murdered by","Damascus"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n98"}
+]}

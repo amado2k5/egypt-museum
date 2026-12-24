@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.77","hash":"070c562162754066","status":"verified","missing":["Akhenaten"],"hint":["they were but children","cannot have been more than ten"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n76"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.83","hash":"d7e13ded5f40fea6","status":"verified","missing":["Ankhesenamun","Tutankhamun"],"hint":["Ankh-es-en-Amen","King of the Hittites"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n82"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.83","hash":"f18124d7bfa564bb","status":"verified","hint":["handing him an arrow","fat duck"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n82"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.84","hash":"51b8056fed94e777","status":"verified","hint":["Why should I deceive you"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n83"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.84","hash":"a6e67ebf0bb7dcd7","status":"verified","terms":["Hittite"],"hint":["messenger to Egypt to investigate"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n83"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.84","hash":"c8e288f6764e6773","status":"verified","terms":["Hittite"],"missing":["Turkey"],"hint":["he shall be king over Egypt"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n83"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.85","hash":"390c5389e1c8e064","status":"verified","hint":["Ay, the new king","disappears from the scene"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n84"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.341","hash":"549a4f5c82e2f730","status":"verified","terms":["Dakhamon"],"hint":["Dakhamon"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n340"}
+]}

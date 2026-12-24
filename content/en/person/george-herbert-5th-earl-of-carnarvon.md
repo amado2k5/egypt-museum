@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Lord Carnarvon, a British earl, paid for the digging that found the [tomb of Tutankhamun](/monument/tomb-of-tutankhamun/) in 1922. {cite:carter-and-mace-the-tomb-of-tut-ankh-amen-1923 p.121 "excavate for Lord Carnarvon"} {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.225 "Lord Carnarvon|November 30"} A motor accident in Germany had ruined his health, and in 1903 he came to Egypt for the winter. {cite:carter-and-mace-the-tomb-of-tut-ankh-amen-1923 p.57 "accident|Germany"} {cite:carter-and-mace-the-tomb-of-tut-ankh-amen-1923 p.61 "winter out of England|1903"} His first six weeks of digging brought him one mummified cat. {cite:carter-and-mace-the-tomb-of-tut-ankh-amen-1923 p.62 "six weeks|mummified cat"} From 1907 Howard Carter dug for him. {cite:carter-and-mace-the-tomb-of-tut-ankh-amen-1923 p.121 "excavate for Lord Carnarvon|1907"} When the tomb was opened he gave the news to one paper, The Times of London. {cite:carter-and-mace-the-tomb-of-tut-ankh-amen-1923 p.237 "publicity|The Times"} In spring 1923 a mosquito bit him and the wound was poisoned. {cite:carter-and-mace-the-tomb-of-tut-ankh-amen-1923 p.71 "mosquito"} He died in [Cairo](/place/cairo/) in April, with the work unfinished. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.239 "April|died in Cairo"}

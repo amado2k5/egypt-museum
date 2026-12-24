@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.235","hash":"098d8362cc452423","status":"verified","terms":["Church","Roman"],"missing":["Hanging","Cairo","Babylon"],"hint":["two Roman bastions","suspension"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n234"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.236","hash":"5377d1c55ed64fa1","status":"verified","terms":["Copts","Virgin"],"hint":["Virgin's tooth","palm-trees"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n235"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.237","hash":"c17fb54756071c1a","status":"verified","hint":["entirely domeless","in the air"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n236"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.239","hash":"8c5a9e3917e98a5b","status":"verified","terms":["100","British"],"missing":["Museum"],"hint":["£100","resold to the British"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n238"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.262","hash":"67c4001a05bf6959","status":"verified","terms":["1049","Christodulus"],"hint":["Christodulus","proclaimed"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n261"},
+{"s":"source/wikidata","loc":"Q2422298","hash":"1dbd05f9b5d5e383","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.19","hash":"f16e5af6e1c8c795","status":"verified","hint":["Iron Gate","al-Muallaqa"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n18"}
+]}

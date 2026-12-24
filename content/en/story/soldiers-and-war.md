@@ -42,6 +42,7 @@ Rome kept three legions in Egypt at first, one at [Alexandria](/place/alexandria
 ## Two witnesses of one conquest
 
 :: period period/arab-conquest-rashidun
+:: picture media/description-1268188
 :: see person/amr-ibn-al-as, person/john-of-nikiu, person/ibn-abd-al-hakam
 
 In 639 [Amr ibn al-As](/person/amr-ibn-al-as/) led an Arab army into Egypt, a land of the Byzantine emperor. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.25} The fortress of [Babylon](/monument/babylon-fortress/) fell after about seven months of siege. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.32}

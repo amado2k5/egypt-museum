@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.214","hash":"121847c0464e1bc9","status":"verified","terms":["Venice"],"hint":["bones were removed to Venice"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n213"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.19","hash":"0263105998670bed","status":"verified","terms":["Athanasius"],"hint":["20. Athanasius I"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n18"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.41","hash":"8b48d0fbd964ccba","status":"verified","terms":["Annianus","Mark"],"hint":["shoemaker by trade"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n40"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.43","hash":"77a8a768038cc8ff","status":"verified","terms":["Mark","Serapis"],"hint":["feast to Serapis","dragged him"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n42"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"a10a295773f5cb4a","status":"verified","terms":["Coptic","Church","Mark","Christ"],"hint":["unbroken line of patriarchal"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.246","hash":"fb978608c4b1b20d","status":"verified","terms":["Alexandria"],"hint":["There are no records"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n245"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.153","hash":"a642b43f7abc8eb9","status":"verified","terms":["Mark"],"missing":["Eusebius"],"hint":["traditions of the church"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n152"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.154","hash":"a642b43f7abc8eb9","status":"verified","terms":["Mark","Eusebius"],"hint":["Eusebius, who lived two hundred years later"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n153"}
+]}

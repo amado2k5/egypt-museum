@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Ptolemy III led the greatest campaign of his family, and came home with things that Egypt had long missed. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.220 "greatest military triumph"} From Asia he brought back holy statues that the Persians had carried away, and gave them to their temples. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.237 "images carried off|by the Persians"} When the Nile once stayed too low, he and his wife [Berenice II](/person/berenice-ii/) gave up income and bought grain abroad. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.237 "failed to rise sufficiently|corn for the country from Syria"}
+
+We know this from Egyptian priests, who met at [Canopus](/place/canopus/) to honour the couple and had the text cut in stone. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.236 "Decree of Canopus"} The same stone orders one extra day in every fourth year. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.235 "decree of the|extra day intercalated"} The reform failed, and the world waited for [Julius Caesar](/person/julius-caesar/) to have a leap year. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.235 "reformed calendar|wait for Julius"} One story says that Ptolemy borrowed the official texts of the great plays from Athens for the library of [Alexandria](/place/alexandria/), and returned only copies. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.153 "rolls kept by the|Athenian rolls|sent back the copies"}

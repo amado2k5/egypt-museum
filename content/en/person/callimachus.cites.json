@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.154","hash":"5276a8a4c3301297","status":"verified","missing":["120"],"hint":["papyrus rolls"],"offset":-1,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n152"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.154","hash":"75e7e5fdb8c50b39","status":"verified","terms":["Callimachus","Cyrene","Alexandria"],"hint":["Callimachus of Cyrene","great"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n153"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.154","hash":"8e6bac90c1329d80","status":"verified","hint":["whether he was actually Librarian"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n153"},
+{"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.197","hash":"57c858ef1c104aa7","status":"verified","missing":["Apollonius","Rhodes"],"hint":["Callimachus","open","war"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n196"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.336","hash":"fb3927135cccb9f9","status":"verified","terms":["Musaeum"],"hint":["back street of Alexandria","professor of poetry"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n335"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.336","hash":"fcb481db995d7576","status":"verified","missing":["19"],"hint":["few hymns and epigrams"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n335"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.337","hash":"a2c044b792c49e5b","status":"verified","terms":["Cos"],"missing":["Ptolemy"],"hint":["birthplace of another god"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n336"}
+]}

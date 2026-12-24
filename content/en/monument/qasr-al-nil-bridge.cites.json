@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"7e408546fd063900","status":"verified","terms":["Qasr","Nil","Bridge","Cairo","Nile","Gezira"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"e92af2a7342154d6","status":"verified","hint":["420 yds","peasants","vessels"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.154","hash":"d75b6d6bfb685437","status":"verified","hint":["three Colonels","released"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n153"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.155","hash":"d75b6d6bfb685437","status":"verified","hint":["1881"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n154"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.43","hash":"876c3380c7396a5b","status":"verified","terms":["2011","Tahrir","Square"],"hint":["bridge"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/wikidata","loc":"Q1973889","hash":"78c9a98d58f06a5d","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q5695558","hash":"7e408546fd063900","status":"unverifiable-by-index"}
+]}

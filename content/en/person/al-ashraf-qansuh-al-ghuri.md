@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Qansuh al-Ghuri was about sixty when he was made sultan in 1501, and he ruled Egypt until the Ottomans came. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.377 "vigorous old man|elected to the throne"} He took ten months of taxes at one stroke, even from mills, boats and pious endowments. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.377 "ten months|water-wheels|boats"} With the money he built a [madrasa](/monument/madrasa-of-sultan-al-ghuri/), a tomb and a [trading house](/monument/wakala-of-al-ghuri/) in [Cairo](/place/cairo/). {cite:yeomans-islamic-cairo-2006 p.238 "madrasa|waqala|Ghuriya"} Portuguese ships were drawing the India trade away; his fleet beat them at Chaul in 1508, and lost at Diu a year later. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.380 "Chaul|Diu"} He loved music and literature and wrote songs himself. {cite:alam-zirikli v.2 p.391 "بالموسيقى والادب"} In August 1516 he fell in battle against the Ottoman sultan Selim, north of Aleppo. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.381 "Aleppo|1516|Selim"} His fine tomb stayed without him: the historian Ibn Iyas marvelled that he had spent 100,000 dinars on it. {cite:yeomans-islamic-cairo-2006 p.238 "Ibn Iyas|100,000 dinars"}

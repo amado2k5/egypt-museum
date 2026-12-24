@@ -3,7 +3,7 @@
   "lead": [
     {"id": "monument/al-azhar", "img": "media/commons-95454451", "why": "the mosque with its minarets from outside; the largest pictures show people at prayer"},
     {"id": "monument/amir-taz-palace", "img": "media/commons-189520464", "why": "the court of the palace; the largest picture is a window grille"},
-    {"id": "monument/attarine-mosque-alexandria", "img": "media/commons-49937753", "why": "the court of the mosque; the largest picture is a plate of three columns"},
+    {"id": "monument/attarine-mosque-alexandria", "img": "media/description-1268207", "why": "the court of the mosque; the largest plate shows three columns"},
     {"id": "monument/mausoleum-sabil-kuttab-al-ghouri", "img": "media/commons-107162943", "why": "the front in its court"},
     {"id": "monument/southern-cemetery", "img": "media/commons-79357007", "why": "the tombs from near; the largest picture is a view over the city"},
     {"id": "monument/sulayman-pasha-mosque", "img": "media/commons-184606291", "why": "the building; the largest picture is its sign"},
@@ -11,7 +11,8 @@
     {"id": "place/al-mokattam", "img": "media/commons-11481869", "why": "the hill itself; the largest picture is a modern mosque from inside"},
     {"id": "place/cairo", "img": "media/commons-194454721", "why": "a view over the city with its domes and minarets"},
     {"id": "place/downtown-cairo", "img": "media/commons-11482156", "why": "a street of the quarter; the largest picture is a street sign"},
-    {"id": "place/mokattam", "img": "media/commons-11481869", "why": "the hill itself; the largest picture is a modern mosque from inside"}
+    {"id": "place/mokattam", "img": "media/commons-11481869", "why": "the hill itself; the largest picture is a modern mosque from inside"},
+    {"id": "work/description-de-legypte", "img": "media/description-1267827", "why": "the frontispiece of the book"}
   ],
   "not": [
     {"id": "monument/abu-haggag-mosque", "img": "media/commons-2674629", "why": "Frith's view of the colonnade of Luxor Temple; the mosque is only a corner at the edge"},
@@ -88,8 +89,10 @@
     {"id": "place/old-cairo", "img": "media/commons-139119395", "why": "the complex of Faraj ibn Barquq in the Northern Cemetery; not Old Cairo"},
     {"id": "place/philadelphia", "img": "media/commons-2458290", "why": "a water clock of Ptolemy II Philadelphus; the record is the town Philadelphia in the Fayum"},
     {"id": "place/pithom", "img": "media/commons-29274167", "why": "a relief from the tomb of Horemheb in Saqqara"},
+    {"id": "place/qalyub", "img": "media/description-1268195", "why": "the plate is of Athribis; only two of its fifteen drawings are fragments found at Qalyub"},
     {"id": "place/qasr-el-nil-street", "img": "media/commons-5480385", "why": "the palace of Abdeen with its mosque, by its own title; not this street"},
     {"id": "place/saint-catherine", "img": "media/commons-22179320", "why": "a second file of the same print as media/commons-21995679"},
+    {"id": "place/sebennytos", "img": "media/description-1268198", "why": "the plate shows the temple of Behbeit el-Hagar and pieces at El-Mahalla el-Kubra, \"around Sebennytus\", and nothing of the town itself"},
     {"id": "place/shibin-el-qanater", "img": "media/commons-62276602", "why": "the barrage at El Qanater El Khayreya, another town"},
     {"id": "place/suez", "img": "media/commons-8204519", "why": "its own description says Port Said; the category says a mosque of Suez: the sources do not agree"},
     {"id": "work/the-colors-of-infamy", "img": "media/commons-39260451", "why": "a house in the City of the Dead; not the novel"}

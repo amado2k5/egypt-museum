@@ -6,13 +6,19 @@
 .plate { margin: 0 0 var(--s-3); }
 .plate-names { list-style: none; margin: 0 0 var(--s-2); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); align-items: flex-end; }
 .plate-names li { font-size: var(--t-2); line-height: 1.3; }
+.more-names { margin: 0 0 var(--s-3); }
+.more-names summary { width: fit-content; padding: .35rem 0; font: 500 var(--t--1)/1.4 var(--sans); color: var(--link); cursor: pointer; }
+.more-names .plate-names { margin-top: var(--s-2); }
+.more-names .plate-names li { font-size: var(--t-1); }
 .plate-names .lg { display: block; font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); }
 .plate-names [lang="ar"], .plate-names [lang="arz"] { font-size: 1.1em; }
 .variants { margin: 0; font-size: var(--t--1); color: var(--text-muted); max-width: var(--measure); }
 .rec h2 { font-size: var(--t-2); padding-top: var(--s-3); border-top: 3px double var(--line-strong); }
 .rec h3 { font-size: var(--t-1); }
 .rec-side h2, .rec-side h3 { margin-top: 0; }
-.rec-main > :first-child > h2:first-child, .rec-main > h2:first-child { margin-top: 0; }
+.rec-story > :first-child > h2:first-child, .rec-side + .rec-main > :first-child > h2:first-child, .rec-main:first-child > :first-child > h2:first-child { margin-top: 0; }
+/* The account comes before the table of facts in the page, so a phone and a screen reader meet the story first. */
+.rec-story + .rec-side { margin-top: var(--s-6); }
 .account { max-width: var(--measure); }
 .account p { hyphens: auto; }
 /* Who wrote the account and when: smaller, after the text, in the colour of secondary text. */
@@ -39,6 +45,8 @@
 .books li { padding: var(--s-2) 0; border-top: 1px solid var(--line); line-height: 1.45; }
 .books .by { font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
 .books .at { display: block; font: 400 var(--t--1)/1.6 var(--sans); color: var(--text-muted); }
+/* The link to a page of a book is a target for a finger: 24 px high. */
+.books .at .ext { display: inline-block; line-height: 1.5rem; }
 .sources { max-width: 52rem; clear: both; }
 .sources p, .sources li { font: 400 var(--t--1)/1.5 var(--sans); }
 .src-list { padding-left: 1.6em; }
@@ -50,9 +58,11 @@
 .along { clear: both; }
 
 @media (min-width: 45em) {
-  .rec-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem); gap: 0 var(--s-6); align-items: start; }
-  .rec-side { grid-column: 2; grid-row: 1; padding: var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); }
-  .rec-main { grid-column: 1; grid-row: 1; min-width: 0; }
+  .rec-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem); grid-template-rows: auto 1fr; gap: 0 var(--s-6); align-items: start; }
+  .rec-story { grid-column: 1; grid-row: 1; min-width: 0; }
+  .rec-story + .rec-side { margin-top: 0; }
+  .rec-side { grid-column: 2; grid-row: 1 / span 2; padding: var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); }
+  .rec-main { grid-column: 1; grid-row: 2; min-width: 0; }
   .rec-cols.no-side { display: block; }
 }
 @media (min-width: 80em) {

@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { commonsName, linkLine, leadProblems, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readLeads, readLinks, readRefused, refusedProblems, type LinkLine, type Picture, type Target } from '../tools/ingest/lib/pictures.ts';
+import { commonsName, linkLine, leadProblems, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readLeads, readLinks, readRefused, refusedProblems, type Lead, type LinkLine, type Picture, type Plate, type Refused, type Target } from '../tools/ingest/lib/pictures.ts';
 import { applyPictureLinks } from '../site/lib/store.ts';
 
 const pic = (n: number, x: Partial<Picture> = {}): Picture => ({ id: `media/commons-${n}`, titles: [`File:Picture ${n}.jpg`], categories: [], flags: [], pixels: 1000, ...x });
@@ -340,4 +340,28 @@ test('the list of chosen lead pictures is well formed', () => {
     '"object/met-1" is not a record that gets pictures from the linker', 'place/cairo: "commons-1" is not a media record',
     'place/cairo: the lead picture commons-1 has no reason', 'place/cairo: has two lead pictures']);
   assert.deepEqual(leadProblems({}), ['"lead" is not a list']);
+});
+
+test('a record that no other picture fits is led by one plate of the Description de l\'Égypte', () => {
+  const plate = (n: number, title: string, x: Partial<Plate> = {}): Plate => ({ id: `media/description-${n}`, title, shows: ['place/esna'], categories: [], flags: [], pixels: 1000, ...x });
+  const plates = [
+    plate(1, 'Esné. Plan des environs', { pixels: 9000 }), plate(2, 'Esné. 1. Vue de la ville; 2. Plan', { pixels: 8000 }),
+    plate(3, 'Esné. Détails du portique', { pixels: 7000 }), plate(4, 'Esné. Vue du portique'),
+    plate(5, 'Edfou. Vue du temple', { shows: [], categories: ['Edfu'] }),
+  ];
+  const lead = (t: Target, own = plates, refused: Refused[] = [], leads: Lead[] = []) => linkPictures([], [t], refused, leads, own).links[0];
+  // One picture that is a view, although others are larger; the rule stands beside it.
+  assert.deepEqual(lead(target('place/esna')), { id: 'place/esna', img: ['media/description-4'], by: ['plate'] });
+  assert.deepEqual(lead(target('place/esna'), plates.slice(0, 3))?.img, ['media/description-2']);
+  // Without a plate that depicts the record, the Commons category of the plate counts.
+  assert.deepEqual(lead(target('place/edfu', { commonscat: 'Edfu' }))?.img, ['media/description-5']);
+  // Never for a person, for a record with a picture of its own, for a flagged plate or after a refusal.
+  assert.equal(lead(target('person/esna'), [plate(1, 'Vue', { shows: ['person/esna'] })]), undefined);
+  assert.equal(lead(target('place/esna', { own: true })), undefined);
+  assert.equal(lead(target('place/esna'), [plate(4, 'Vue', { flags: ['human-remains'] })]), undefined);
+  assert.deepEqual(lead(target('place/esna'), plates, [{ id: 'place/esna', img: 'media/description-4', why: 'x' }])?.img, ['media/description-2']);
+  assert.deepEqual(lead(target('place/esna'), plates, [], [{ id: 'place/esna', img: 'media/description-3', why: 'x' }])?.img, ['media/description-3']);
+  // A picture of Commons comes first, and then no plate is added.
+  const both = linkPictures([pic(1, { categories: ['Esna'] })], [target('place/esna', { commonscat: 'Esna' })], [], [], plates);
+  assert.deepEqual(both.links[0], { id: 'place/esna', img: ['media/commons-1'], by: ['category'] });
 });

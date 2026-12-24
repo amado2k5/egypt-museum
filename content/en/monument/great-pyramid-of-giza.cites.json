@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.343","hash":"f368e73952f9892d","status":"verified","hint":["radishes","onions","garlic","sixteen hundred talents","hieroglyphics"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n342"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.345","hash":"6c70cdf72bed1eaf","status":"verified","missing":["147","137"],"hint":["outermost covering","disappeared"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n344"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.346","hash":"6c70cdf72bed1eaf","status":"verified","missing":["147","137"],"hint":["450 ft","481 ft"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n345"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.348","hash":"ea2fe16f61d1e9e1","status":"verified","missing":["Abd","Latif"],"hint":["155 ft","needle","hair"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n347"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"2897542ab1e5608a","status":"verified","terms":["Khufu"],"hint":["Khufu","surprising care"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"8a4693c5c0dfdec3","status":"verified","hint":["thumb","looking at the horizon"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/wikidata","loc":"Q37200","hash":"ba06a7d3229ce143","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.350","hash":"b460b99ed19074b4","status":"verified","terms":["Barquq","Circassian","1382"],"missing":["Crimea"],"hint":["1382","Circassian"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n349"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.354","hash":"c2bf8da0b9962037","status":"verified","terms":["Mintash"],"hint":["tortured","treasure"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n353"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.358","hash":"d29af08701237400","status":"verified","terms":["Jews","Torah","Christians","Gospels"],"hint":["Tora","Gospels"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n357"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.358","hash":"ffed973ca5b3bcef","status":"verified","terms":["1389","Cairo"],"hint":["burst into tears","tailor"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n357"},
+{"s":"source/nujum-zahira","loc":"v.12 p.223","hash":"b460b99ed19074b4","status":"verified","missing":["Barquq","Circassian","Crimea","1382"],"hint":["قرم","وأعتقه"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.12 p.291","hash":"da4a36b672bba6d0","status":"verified","missing":["Barquq"],"hint":["يقوم لفقيه","بالبراطيل"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.209","hash":"921639ec641467ab","status":"verified","missing":["Sufis"],"hint":["Eastern Cemetery","interred"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n208"}
+]}

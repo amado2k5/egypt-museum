@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.333","hash":"0a27d69b06f246f8","status":"verified","terms":["Luna","Park"],"hint":["Luna Park","racecourse"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n332"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.333","hash":"ad2aacf00cf8f5a4","status":"verified","terms":["Heliopolis"],"missing":["Travellers"],"hint":["British officers"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n332"},
+{"s":"source/uk-command-paper-egypt-no-1-1920","loc":"p.46","hash":"83e790023db7121f","status":"verified","terms":["War","Cairo"],"missing":["World"],"hint":["Heliopolis Oasis Company","15s."],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-1914-1919/1920-023840_01-140.pdf"},
+{"s":"source/wikidata","loc":"Q808618","hash":"239013d160dbc508","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q808618","hash":"401122729865e64b","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.2 p.27","hash":"5da1eabde999566d","status":"verified","missing":["Katkhuda","Bridge","Lions"],"hint":["السيدة زينب بقناطر السباع"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.5 p.940","hash":"2efea9d8271f0d6e","status":"verified","missing":["Sultan","Baybars"],"hint":["الظاهر بيبرس","السبع"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.102","hash":"53557e0fc8ddeefa","status":"verified","terms":["Zaynab","Tuesday"],"missing":["1914"],"hint":["fourteen days","Tuesday"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n101"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.102","hash":"84b61e1c88c82d6d","status":"verified","terms":["Husayn","Prophet"],"hint":["Hosein"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n101"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.278","hash":"a01b428915accca2","status":"verified","terms":["1803","1884"],"hint":["1803","1884"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n277"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.278","hash":"ac73a91942219d2f","status":"verified","terms":["Zaynab","Ali","Prophet"],"missing":["Fatima","680"],"hint":["granddaughter of the Prophet"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n277"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.278","hash":"b74ca430ea71d69c","status":"verified","hint":["bronze railing"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n277"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.73","hash":"ac73a91942219d2f","status":"verified","terms":["Zaynab","Ali","Fatima","Prophet","680"],"hint":["Sayyida Zaynab (d. 680)","daughter of Fatima"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n72"}
+]}

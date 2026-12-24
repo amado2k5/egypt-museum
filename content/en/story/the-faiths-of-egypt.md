@@ -12,6 +12,7 @@ Each large town of ancient Egypt had its own form of religion, and some towns ha
 
 :: period period/old-kingdom
 :: place monument/karnak-temple-complex
+:: picture media/description-1268056
 :: see deity/osiris, deity/amun, deity/khnum
 
 New gods joined the old ones, and the old ones stayed. Bubastis learned to worship [Amun](/deity/amun/) and still honoured its own goddess, Bast. {cite:erman-a-handbook-of-egyptian-religion-1907 p.25 "Bubastis|Bast|Amon"}

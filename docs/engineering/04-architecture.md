@@ -224,7 +224,7 @@ Wikidata id) is never minted twice. An id that the run before gave and that no r
 | 4 | `wikidata` | `$EGYPT_WORK/wd/compact.jsonl`, made by `wikidata-compact.ts` from the 135,818 harvested entities, and `wd/measures.json`, made by `wikidata-measures.ts` | people, monuments, events, works, states, deities, groups, topics, holders, objects |
 | 5 | `objects-*` | the Met, Cleveland, the Walters, AIC, the Smithsonian, Wellcome, Penn, the Fitzwilliam | objects and their media records |
 | 6 | `commons` | the Commons sets | plates, photographs and media, linked to monuments and events through Commons categories |
-| 7 | `signs` | Unikemet, JSesh descriptions | hieroglyphic signs |
+| 7 | `signs` | Unikemet; the names of the groups from the names list of Unicode | hieroglyphic signs |
 | 8 | `library` | the book index and the harvest lists | source records; "In the library" matches |
 
 **The order matters once, at the first run.** The id registry is rebuilt from `data/`, and each tool leaves out its

@@ -26,6 +26,8 @@ import { signsIndex } from './templates/signs.ts';
 import { visitPages } from './templates/visit.ts';
 import { storyPages } from './templates/story.ts';
 import { connectionsPage } from './templates/connections.ts';
+import { gallery } from './lib/early.ts';
+import { picturePages } from './templates/pictures.ts';
 import { setHonPages } from './lib/honorific.ts';
 
 const args = process.argv.slice(2);
@@ -46,6 +48,8 @@ const lap = (name: string) => { const now = performance.now(); timings.push([nam
 const store = load();
 // The record pages of people that islam.museum owns: a link to one of them can take an honorific after it.
 setHonPages((store.byClass.get('person') ?? []).filter((r) => typeof r.ext?.im === 'string').map((r) => [`/${r.id}/`, r.ext!.im as string]));
+// The early pictures get their addresses before the first page is made: record pages link to them.
+gallery(store);
 lap('load and derive');
 const assetsOnly = args.includes('--assets');
 const out = new Out(outDir, assetsOnly);
@@ -79,6 +83,11 @@ for (const [cls, list] of store.byClass) {
     }
   }
   lap(`records: ${cls}`);
+}
+
+if (!only || only.includes('media')) {
+  bump('page:pictures', picturePages(store, out));
+  lap('early pictures');
 }
 
 if (!only) {

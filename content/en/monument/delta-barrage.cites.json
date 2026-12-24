@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.336","hash":"2bbd8056fff400d3","status":"verified","terms":["Colin","Scott","Moncrieff","1885"],"missing":["1890"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n335"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.336","hash":"c378fd717d6d0fd0","status":"verified","terms":["Delta"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n335"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.218","hash":"4faab7f97c0c0e88","status":"verified","terms":["Linant"],"hint":["dismantled","quarries"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n217"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.218","hash":"53818c9105cbe17f","status":"verified","terms":["Mougel","Bey","1842"],"hint":["1842","fortifications"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n217"},
+{"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.221","hash":"9303423353c780fe","status":"verified","terms":["1863","Rosetta"],"hint":["1861","1863","settlement"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n220"}
+]}
