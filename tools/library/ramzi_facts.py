@@ -240,6 +240,8 @@ def settle(r: dict, e: dict, known: Known, eye: dict[tuple, dict], near: set[str
 
     old: dict[str, dict] = {}
     for o in r.pop('old', []):
+        # A book that the page of the book itself shows to have another name than Ramzi's words let one think.
+        o['w'] = [w for w in o['w'] if w not in eye.get((r['v'], o['p'], 'not', o['t']), {}).get('w', [])]
         t = right('old', o['t'], o['p'])
         if t is None or key(t) in own:
             continue

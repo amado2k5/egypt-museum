@@ -24,7 +24,7 @@ W = [
     ('ibn-duqmaq-qawanin', r'(?:الانتصار )?وقوانين (?:الدواوين|الد\w+)(?! لابن مماتى)'),
     ('ibn-mammati', r'[قف]وانين (?:الدواوين ل)?ابن مماتى|ق ا م\b'),
     ('mushtarak-irshad', r'مشترك تحفة الارشاد'),
-    ('irshad', r'تحفة الارشاد|ن م د\b'),
+    ('irshad', r'تحفة الارشاد|ن م د\b'),          # "ن م د": the copy of the same book in the Institute of Damietta (part 2, p. 56)
     ('tuhfa', r'(?:كتاب )?التحفة(?: السنية)?'),
     ('ibn-duqmaq', r'(?:كتاب )?الانتصار(?: لابن دقماق)?'),
     ('yaqut-mushtarak', r'(?:كتاب )?المشترك(?: وضعا)?(?: لياقوت)?'),
@@ -126,6 +126,9 @@ def clean(line: str) -> str:
     t = re.sub(r'\bال[إأا]در[يى]س[يى]\b', 'الادريسى', t)
     t = re.sub(r'\bصبح الأعشى\b', 'صبح الاعشى', t)
     t = re.sub(r'\bأوقاف\b', 'اوقاف', t)
+    t = re.sub(r'\bت[أإ]ريخ\b', 'تاريخ', t)
+    t = re.sub(r'\bورد ت\b|\bوردث\b', 'وردت', t)
+    t = re.sub(r'\bوردت بة\b', 'وردت به', t)
     t = re.sub(r'\bال[خحج]طط التوفيقي[ةه]\b', 'الخطط التوفيقية', t)
     t = re.sub(r'\bال[خحج]طط المقريزي[ةه]\b', 'الخطط المقريزية', t)
     t = re.sub(r'\b[أا]عمال\b', 'اعمال', t)
@@ -233,6 +236,16 @@ ANOTHER = re.compile(r'(?:قرية|ناحية|بلدة|مدينة|قرى) (?:ق�
 LATER = re.compile(r'(?:(?:تعرف|تسمى|يعرف|يسمى|المعروفة?) (?:اليوم |الآن )[، ]*|العامة |(?:والظاهر|ف?اشتهرت?|[فو]عرفت?|[فو]سميت?)(?= )[^،.]{0,70}?)$')
 
 
+# "Then its name was corrupted to B, and by it it came in the survey of 933": from here on "it" is B.
+RENAMED = re.compile(r'(?:حرف|حرفت|غير|غيرت|تغير|اختصر|اختصرت|صحف|استبدل|أبدل|عدل|قلب)(?: هذا)?(?: الاسم| اسم(?:ها|ه))?(?: [\u0621-\u064a]+){0,2}? (?:إلى|الى) (?:أن صارت? )?')
+BY_IT = re.compile(r'ورد(?:ت)? به(?:ذا الاسم)? (?:كذلك |أيضا )?(?:فى )?$')
+# "It came by it with X, under the name of the two Y": the register has the two villages in one line.
+BY_IT_WITH = re.compile(r'^[\s،.]*و?ورد(?:ت)? به مع [^.،]{3,60}? باسم منيتى? [^.،]{3,60} (?:فى )?$')
+# "Its original name is A, it came in Ibn Mammati and in the Tuhfa": the first books after the name have the name.
+AFTER = re.compile(r'^[\s،.:")]*(?:كما |و)?وردت? (?:كذلك |أيضا )?(?:فى )?$')
+NAMING = re.compile(r'اسم|عرفت? |[تي]عرف|سميت? |يقال |[تي]سمى|حرف|صواب|صار|أصبح|غير|تغير|اختصر|والظاهر|لأن|نسبة|وكانت?|وهى|وهو|أما|بدليل|يستفاد|مذكور')
+
+
 def read_entry(paragraphs: list, heading: str) -> dict:
     out: dict = {'mentions': [], 'moves': []}
     paras = []
@@ -271,6 +284,7 @@ def read_entry(paragraphs: list, heading: str) -> dict:
 
     seen: set = set()
     last_tari = None
+    direct: bool | None = None         # True while the books that are named still speak of the original name
     gone = next((i for i, (text, _) in enumerate(paras) if GONE.match(text)), len(paras))
     if gone == 0:
         out['gone'] = True
@@ -285,6 +299,8 @@ def read_entry(paragraphs: list, heading: str) -> dict:
             s, base = sent.group(0), sent.start()
             deny = DENIES.search(s)
             groups: list[dict] = []
+            if deny and direct:
+                direct = False
             for m in WITNESS.finditer(s):
                 if deny and m.start() > deny.start():
                     break
@@ -327,6 +343,15 @@ def read_entry(paragraphs: list, heading: str) -> dict:
                 part = re.split(r'\s(?:و?وردت? )?ف[ىي] نسخ', part)[0]
                 bad = (re.search(r'مح\S?[رز][فق]|مص\S?حف|تحريف|تصحيف|مشوه|خطأ|غلط|صواب|بغير نقط|بدون نقط|عند النقل|بسقوط|ناقص', part) is not None
                        or re.search(r'(?:مح\S?[رز][فق]|مص\S?حف|مشوه)\S* (?:أيضا |كذلك )?(?:و?فى )?$', head) is not None)
+                # The words between the original name and this book, and the name that the village took in them.
+                between = text[orig_at[1]:base + g['start']] if orig and i == orig_at[0] and base + g['start'] >= orig_at[1] else ''
+                change = list(RENAMED.finditer(between))[-1:]
+                renamed = name_in(between, change[0].end())[0] if change else ''
+                if change and not renamed or NAMING.search(between[between.rfind(renamed) + len(renamed):]) and renamed:
+                    renamed = '?'
+                if between and direct is None:
+                    direct = bool(AFTER.match(between) or BY_IT_WITH.match(between) or BY_IT.search(between) and not NAMING.search(between))
+                first = bool(between) and direct is True and not NAMING.search(between)
                 if re.search(r'باسم(?:ها|ه) الحالى', part) or re.search(r'باسم(?:ها|ه) الحالى[^،.]*$', head[-30:]):
                     g['name'], g['how'] = heading, 'present'
                 else:
@@ -346,7 +371,9 @@ def read_entry(paragraphs: list, heading: str) -> dict:
                         g['how'] = 'stated'
                         if re.search(r'(?:قرية|ناحية|بلدة|مدينة) $', part[:m.start()]):
                             g['found'] = True
-                    elif orig and wid_early(g) and i == orig_at[0] and not re.search(r'باسم |عرفت? |سميت? |يقال |تسمى ', text[orig_at[1]:base + g['start']]) and re.search(r'ورد(?:ت)? به(?:ذا الاسم)? (?:كذلك )?(?:فى )?$', head):
+                    elif renamed and renamed != '?' and BY_IT.search(between):
+                        g['name'], g['how'] = renamed, 'stated'
+                    elif orig and not renamed and wid_early(g) and i == orig_at[0] and (BY_IT_WITH.match(between) or not re.search(r'باسم |عرفت? |سميت? |يقال |تسمى |(?:إلى|الى) ', between) and BY_IT.search(between)):
                         g['name'], g['how'] = orig, 'original'
                     else:
                         lead = re.match(r'[\s،]*(?:\d+ ?)?(?:ه )?[\s،:]*(?:قال )?', part)
@@ -360,7 +387,13 @@ def read_entry(paragraphs: list, heading: str) -> dict:
                             g['how'] = 'unread'
                         else:
                             g['how'] = 'changed' if changed else 'silent'
+                            if re.match(r'[\s،]*(?:قرية|ناحية|بلدة) \S', part):      # "and in the Tuhfa the village of X"
+                                direct = first = False
+                            if first and not changed and wid_early(g):
+                                g['name'], g['how'] = orig, 'original'
                 g['bad'] = bad
+                if between and (g['how'] not in ('original', 'silent') or bad or NAMING.search(tail)):
+                    direct = False
             # A province that closes a chain of lists stands for the lists before it in the sentence.
             for n in range(len(groups) - 2, -1, -1):
                 g, nxt = groups[n], groups[n + 1]

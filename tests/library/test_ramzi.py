@@ -104,6 +104,25 @@ class Words(unittest.TestCase):
         self.assertIsNone(of('وذكر بعض المؤرخين أن الطور كانت تسمى قديما ، رايتو ، وهذا خطأ .', 'الطور'))
         self.assertIsNone(of('وأهلها يقولون إنها كانت تسمى بنى السيوف .', 'بنى سويف'))
 
+    def test_after_a_change_of_name_the_later_book_has_the_later_name(self):
+        got = said('هى من القرى القديمة، إسمها الأصلى قمبشا ، وردت فى تاريخ الفيوم وبلاده، وفى التحفة من الأعمال الفيومية ، ثم حرف إسمها الى قلمشا ، '
+                   'وردت به فى تربيع سنة ٩٣٣ ه .', name='قلمشاه')
+        self.assertEqual({w: n for w, (n, _) in got.items()}, {'fayyum': 'قمبشا', 'tuhfa': 'قمبشا', 'tarabi-933': 'قلمشا'})
+        got = said('هى من القرى القديمة، اسمها الأصلى شقاقيل ، وردت به فى قوانين ابن مماتى ، ثم حرف إلى شقلقيل ، فوردت به فى تحفة الارشاد .', name='شقلقيل')
+        self.assertEqual({w: n for w, (n, _) in got.items()}, {'ibn-mammati': 'شقاقيل', 'irshad': 'شقلقيل'})
+
+    def test_the_books_right_after_the_original_name_have_it(self):
+        got = said('قرية قديمة اسمها الأصلى بيوقة وردت فى قوانين ابن مماتى وفى تحفة الارشاد من اعمال الغربية وفى التحفة أبيوقة من الاعمال المذكورة وفى تاريع سنة ١٢٢٨ ه باسمها الحالى .', name='أبيوقا')
+        self.assertEqual({w: n for w, (n, _) in got.items()}, {'ibn-mammati': 'بيوقة', 'irshad': 'بيوقة', 'tuhfa': 'أبيوقة', 'tari-1228': 'أبيوقا'})
+        # A sentence between the name and the book tells of something else.
+        got = said('اسمها الأصلى بيوقة نسبة إلى جماعة نزلوا بها ، وردت فى قوانين ابن مماتى من اعمال الغربية .', name='كفر عمار')
+        self.assertEqual(got['ibn-mammati'][0], None)
+
+    def test_two_villages_that_a_register_has_in_one_line(self):
+        got = said('اسمها الأصلى منية السلاميين وردت به مع منية أبو الحارث باسم منيتى السلاميين وأبو الحارث فى قوانين ابن مماتى وفى ن م د من أعمال السمنودية '
+                   'ووردت فى تحفة الإرشاد محرفة باسم منية السلاطين .', name='السلامية')
+        self.assertEqual(got['ibn-mammati'], ('منية السلاميين', 'samannudiyya'))
+
     def test_a_name_ends_where_the_sentence_goes_on(self):
         for tail in ('ثم حرف اسمها', 'لأنها تتاخم النيل', 'وهو اسمها الحالى', 'بمركز بنها', 'المستجدة من ترعة أبو المنجا'):
             self.assertEqual(said(f'وردت فى التحفة باسم منية العطار {tail} .')['tuhfa'][0], 'منية العطار', tail)
