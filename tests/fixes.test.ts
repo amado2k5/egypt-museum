@@ -1,7 +1,7 @@
 // The repairs of single records (schema/record-fixes.json) and the rules of dates that go with them (decision D260).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fixesFile, formerTable, leftOutReader, textReader, withFormer } from '../tools/ingest/lib/fixes.ts';
+import { betterLine, fixesFile, formerTable, leftOutReader, textReader, withFormer } from '../tools/ingest/lib/fixes.ts';
 import { activeText, chaptersOfSpan, signIsMissing, twoParents } from '../tools/ingest/lib/chronology.ts';
 import type { Rel } from '../tools/ingest/lib/types.ts';
 
@@ -74,4 +74,13 @@ test('two fathers of an ancient Egyptian are uncertain; the second father of a R
   assert.deepEqual(old.map((r) => r[2]!.cert), ['uncertain', 'uncertain', undefined]);
   assert.equal(twoParents(two(), 14), 0);
   assert.equal(twoParents(two(), undefined), 0);
+});
+
+test('a join keeps the line that says more', () => {
+  const big = 'The larger of the two temples at Abu Simbel, dedicated to the triad of Amun, Ra-Horakhty, and Ptah. The temple was relocated between 1964 and 1968.';
+  assert.equal(betterLine(undefined, big), 'The larger of the two temples at Abu Simbel, dedicated to the triad of Amun, Ra-Horakhty, and Ptah.');
+  assert.equal(betterLine('temple', big), betterLine(undefined, big));
+  assert.equal(betterLine('ancient Egyptian temple of the time of Ramesses II', big), undefined);
+  assert.equal(betterLine(undefined, 'An ancient place, cited: BAtlas 75 E1 Serapeum'), undefined);
+  assert.equal(betterLine('temple', 'A temple.'), undefined);
 });

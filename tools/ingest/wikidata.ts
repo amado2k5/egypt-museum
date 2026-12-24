@@ -12,7 +12,7 @@ import { loadFormer } from '../check/addresses.ts';
 import { findBlocked } from '../safety/blocked.ts';
 import { COARSE, activeText, addNote, chapterForDate, chaptersOfSpan, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, fitsDates, lifeCannotBe, longLife, sharperDate, shortDate, otherYearInDescription, periodChapters, signIsMissing, twoParents, yearFor, yearsInName } from './lib/chronology.ts';
 import { belongFile, belonging, egyptianPlaces } from './lib/belong.ts';
-import { fixesFile, formerIdsOfFixes } from './lib/fixes.ts';
+import { betterLine, fixesFile, formerIdsOfFixes } from './lib/fixes.ts';
 import { loadDivisions, locate, kmToGovernorate } from './lib/geo.ts';
 import { holderKind, inventoryKey } from './lib/holders.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
@@ -25,14 +25,14 @@ import { WORK } from './lib/paths.ts';
 import { timeInDescription } from './lib/object-date.ts';
 import { Registry } from './lib/registry.ts';
 import { capital } from './lib/house-style.ts';
-import { chapterInOffice, dateOf, officeDates, officeStatements, ruleReader, samePerson } from './lib/rule.ts';
+import { chapterInOffice, dateOf, describedAsNoKing, officeDates, officeStatements, ruleReader, samePerson } from './lib/rule.ts';
 import { slugify } from './lib/slug.ts';
 import { idsInTexts } from './lib/textids.ts';
 import { stateFile, stateReader } from './lib/states.ts';
 import { TOLD_APART, portLabel, tellApart } from './lib/tellapart.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { dynastyNumbers } from './objects/lib.ts';
-import { isValueKind, valueReader, valuesFile } from './lib/values.ts';
+import { isNoGenre, isValueKind, valueReader, valuesFile } from './lib/values.ts';
 import { best, first, HARVESTED, ids, moreEntities, needQualifiers, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
 const DRY = process.argv.includes('--dry');
@@ -376,16 +376,18 @@ const FACT: Record<string, string> = {
 // Eastern Desert, 550 km away.
 const pleiadesPoint = new Map<string, [number, number]>();
 const pleiadesTitle = new Map<string, string>();
-for (const p of readJsonl<{ id: string; title: string; lat: number; lon: number }>(join(WORK, 'places', 'pleiades.jsonl'))) {
+const pleiadesDesc = new Map<string, string>();
+for (const p of readJsonl<{ id: string; title: string; desc?: string; lat: number; lon: number }>(join(WORK, 'places', 'pleiades.jsonl'))) {
   pleiadesPoint.set(p.id, [p.lat, p.lon]);
   pleiadesTitle.set(p.id, p.title);
+  if (p.desc) pleiadesDesc.set(p.id, p.desc);
 }
 // The repairs of single records (schema/record-fixes.json). Each names the label of the source, and it is read back.
 const rowOf = (rows: string[][]) => new Map(rows.map((row) => [row[0]!, row]));
 const LABEL = rowOf(FIXES.labels);
 const DESC = rowOf(FIXES.descs);
 const PLEIADES = rowOf(FIXES.pleiadesOf);
-const DATES = new Map(FIXES.dates.map((d) => [d.wikidata, d]));
+const DATES = new Map(FIXES.dates.filter((d) => d.wikidata).map((d) => [d.wikidata!, d]));
 const fixed = new Set<string>();
 const useFix = (what: string, q: string, label: string, e: WdEntity): void => {
   if (e.en !== label) throw new Error(`schema/record-fixes.json (${what}) expects the label "${label}" for ${q}; the stored file has "${e.en}"`);
@@ -466,6 +468,7 @@ function build(k: Kept, id: string): Rec {
   // "TT263" says nothing, and the category of its pictures is "Tomb of Piay TT263": the source names the owner there only.
   const tomb = k.cls === 'monument' ? tombNameIn(label, first<string>(e, 'P373')) : undefined;
   if (tomb && !names.some((n) => n.t === tomb)) { names.push({ t: tomb, lang: 'en', type: 'variant', s: 0 }); bump('a numbered tomb: the name of the owner from the category of its pictures'); }
+  const bookNames = FIXES.names.filter((row) => row.wikidata === e.q);
   const hiero = (e.c.P7383 ?? []).map((x) => val<string>(x)).filter((x) => typeof x === 'string');
 
   let start: DateV | undefined;
@@ -512,6 +515,19 @@ function build(k: Kept, id: string): Rec {
     // An event with no date in the source: the years that its own name says.
     const said = yearsInName(e.en!);
     if (said) { start = said.start; end = said.end; bump('dates: an event dated by the years in its name'); }
+  }
+  for (const row of bookNames) {
+    useFix('names', e.q, row.label, e);
+    names.push({ t: row.name, lang: 'en', type: 'variant', s: src.push(row.src) - 1 });
+    bump('names: from a page of a book (schema/record-fixes.json)');
+  }
+  for (const n of fixesFile().notes.filter((x) => x.wikidata === e.q)) {
+    useFix('notes', `${e.q} ${n.at}`, n.label, e);
+    const d = n.at === 'start' ? start : end;
+    if (!d || (d.y === n.year && !n.day)) throw new Error(`schema/record-fixes.json (notes): ${e.q} "${e.en}" has ${d ? 'this year already' : 'no such date'}`);
+    if (n.at === 'start') start = addNote(d, n.note); else end = addNote(d, n.note);
+    src.push(n.src);
+    bump('dates: another year from a page of a book, in the note (schema/record-fixes.json)');
   }
   if (k.cls === 'person') {
     const long = longLife(start, end);
@@ -590,6 +606,7 @@ function build(k: Kept, id: string): Rec {
         let label = labelOf(q) ?? nameOnly.get(q);
         if (!label || /^Q\d+$/.test(label)) continue;
         if (findBlocked(label).length) continue;
+        if (factKey === 'genre' && isNoGenre(label)) { bump('genre: a word on what the work shows, no form of a work, left out'); continue; }
         // Only a value that was read is printed as an occupation, an office or a title (schema/values.json).
         if (k.cls === 'person' && isValueKind(factKey)) {
           label = VALUES.read(factKey, label, id);
@@ -620,6 +637,10 @@ function build(k: Kept, id: string): Rec {
   const officeKey = (r: Rel) => `${r[1]}|${r[2]?.of ?? ''}`;
   const withDate = new Set(rel.filter((r) => r[0] === 'held_office' && dated(r[2])).map(officeKey));
   rel = rel.filter((r) => r[0] !== 'held_office' || dated(r[2]) || !withDate.has(officeKey(r)));
+  if (describedAsNoKing(e.den) && rel.some((r) => r[1] === 'topic/pharaoh' && r[0] === 'held_office' && !dated(r[2]))) {
+    rel = rel.filter((r) => r[0] !== 'held_office' || r[1] !== 'topic/pharaoh' || dated(r[2]));
+    bump('held_office: a pharaoh with no year whom the source describes as somebody else, left out'); console.log(`  no king: ${id} "${e.den}"`);
+  }
   // Who came before in an office of rule. The statement of this person says "replaces"; the statement of the one
   // before says "replaced by", and then that entity is the source of the relation.
   if (k.cls === 'person') {
@@ -799,7 +820,10 @@ function build(k: Kept, id: string): Rec {
     // The harvest and the API differ in the first letter of some descriptions.
     if (e.den?.toLowerCase() !== said[2]!.toLowerCase()) throw new Error(`schema/record-fixes.json (descs) expects the description "${said[2]}" for ${e.q}; the stored file has "${e.den}"`);
   }
-  const den = said?.[3] ?? e.den;
+  // Two records became one: the join keeps the better line. "Temple" of Wikidata gives way to "The smaller of the two temples at Abu Simbel …".
+  const other = pl && ext.pleiades && !said ? betterLine(e.den, pleiadesDesc.get(ext.pleiades)) : undefined;
+  if (other) bump('a join with Pleiades: the line of Pleiades, which says more');
+  const den = said?.[3] ?? other ?? e.den;
   const desc = den && !findBlocked(den).length ? den.charAt(0).toUpperCase() + den.slice(1) : undefined;
   // A prophet, a Companion or a figure of the stories of the prophets is never shown: the statements of the
   // entity, or the hand list.

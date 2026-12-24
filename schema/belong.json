@@ -29,6 +29,8 @@
     {"wikidata": "Q28541943", "label": "Abbasid caliph", "years": [[750, 969], [1171, 1250]], "why": "Egypt was a province of the Abbasid caliphs from 750, and Saladin had the Abbasid caliph named in the Friday prayer again in 1171"}
   ],
   "keep": [
+    ["Q859", "Plato", "He studied with the priests of Heliopolis, and the house was shown to travellers (Wilkinson, Manners and Customs of the Ancient Egyptians, vol. 3, p. 77 of the scan; Wilkinson, Topography of Thebes, p. 371 of the scan)"],
+    ["Q8016", "Winston Churchill", "He came to the conferences of Cairo in 1921 and 1943 (Foreign Relations of the United States, The Conferences at Cairo and Tehran, 1943, p. 655 of the scan; the records of both conferences name him)"],
     ["Q26825", "Herodotus", "He saw Egypt about 450 BCE and gave it the second book of his History (Moret, The Nile and Egyptian Civilization, p. 36 of the scan)"],
     ["Q45936", "Strabo", "He travelled up the river to Philae and described the country in his Geography, book 17 (Ebers, Egypt, vol. 2, p. 415 of the scan; Milne, A History of Egypt under Roman Rule, p. 298 of the scan)"],
     ["Q8739", "Archimedes", "Diodorus says that he invented the water screw of the Nile on his travels in Egypt (Laughton, The History of Ancient Egypt, p. 212 of the scan; Kenrick, Ancient Egypt under the Pharaohs, vol. 1, p. 212 of the scan)"],
@@ -55,6 +57,7 @@
     ["Q180548", "neolithic revolution", "The oldest farming villages that Frankfort knew in Egypt lay in the Faiyum (Frankfort, The Birth of Civilization in the Near East; the account of the event)"]
   ],
   "out": [
+    ["Q20669616", "Kelly Steele", "A Canadian actress. The one tie to Egypt is a place of death, Alexandria, that the source gives with no evidence; towns in Canada and in the United States have the same name"],
     ["Q12191626", "Al-Kamil Muhammad", "He ruled Mayyafariqin (Silvan) in the Jazira, and was the last Ayyubid there, killed in 1260 (Encyclopaedia of Islam, new edition, vol. VI, p. 958 of the scan). The source gives him the dynasty and no tie to Egypt"]
   ],
   "lower": [

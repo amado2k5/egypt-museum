@@ -66,7 +66,9 @@ type Pl = { id: string; title: string; desc: string; types: string[]; lat: numbe
 // The hand-written rules (schema/place-notes.json). Each rule names the source that it was read from.
 type PlaceNote = { same?: string; wikidata?: string; kind?: string; desc?: string; note?: string; noteSource?: Src };
 type DistrictNote = { gov?: string; note?: string; noteSource?: Src };
-type EntityNote = { skip?: string; keep?: string; heir?: string; noDesc?: boolean; dropNames?: string[]; kind?: string; desc?: string; noPoint?: boolean; inEgypt?: boolean; label?: string; labelSource?: Src };
+type EntityNote = { skip?: string; keep?: string; heir?: string; noDesc?: boolean; dropNames?: string[]; kind?: string; desc?: string; noPoint?: boolean; inEgypt?: boolean; label?: string; labelSource?: Src;
+  /** More units of the list that the thing lies in, each with a point of it: the district polygons must put the point there. */
+  alsoIn?: { unit: string; at: [number, number]; what: string }[] };
 const NOTES = readJson(join(ROOT, 'schema', 'place-notes.json')) as { units: Record<string, PlaceNote>; districts?: Record<string, DistrictNote>; entities?: Record<string, EntityNote> };
 const placeNotes = NOTES.units;
 const districtNotes = NOTES.districts ?? {};
@@ -1061,6 +1063,7 @@ type Draft = {
   partOfQ?: string[]; sWd?: number;
   /** A wide land: the units that its source names, and no other. */
   statedUnits?: string[];
+  alsoIn?: EntityNote['alsoIn'];
   /** A quarter that Wikidata also types as a city or a town. */
   wasCity?: boolean;
   /** The value of the tag "place" of a node of OpenStreetMap. */
@@ -1704,7 +1707,7 @@ for (const g of entries) {
     // The unit was computed from the point: with the polygons, or (outside every polygon) as the governorate of the nearest district.
     byPosition: (byPosition && Boolean(dist) && parentUnit === dist) || Boolean(wideByPosition) || (Boolean(nearestDistrict) && parentUnit === gov),
     posUnit: wideByPosition ?? (nearestDistrict && parentUnit === gov ? nearestDistrict : undefined),
-    partOfQ: partOfQ.length && !abroad ? partOfQ : undefined, sWd: g.sWd, statedUnits, govVia: govVia && parentUnit === gov ? govVia : undefined,
+    partOfQ: partOfQ.length && !abroad ? partOfQ : undefined, sWd: g.sWd, statedUnits, alsoIn: g.note?.alsoIn, govVia: govVia && parentUnit === gov ? govVia : undefined,
   }, [g]);
   g.role = 'own';
 }
@@ -2184,6 +2187,13 @@ for (const { d, id } of recs) {
   for (const uid of d.statedUnits ?? []) {
     const target = idOfUnit.get(uid);
     if (target && target !== id && !rel.some((r) => r[0] === 'located_in' && r[1] === target)) rel.push(['located_in', target, { s: d.sWd ?? 0 }]);
+  }
+  // A canal through three governorates: the source names one. Each of the others has a point of the canal, and the polygons decide.
+  for (const also of d.alsoIn ?? []) {
+    const loc = locate(also.at[0], also.at[1], divisions);
+    const target = idOfUnit.get(also.unit);
+    if (!target || loc?.governorate !== also.unit) throw new Error(`schema/place-notes.json (alsoIn): ${id}: the point of "${also.what}" lies in ${loc?.governorate}, not in ${also.unit}`);
+    if (!rel.some((r) => r[0] === 'located_in' && r[1] === target)) rel.push(['located_in', target, { s: d.src.push(SRC.gb(loc.district)) - 1, by: 'position' }]);
   }
   const whole = d.partOf ? idOfDraft.get(d.partOf) : undefined;
   if (whole) rel.push(['part_of', whole, { s: 0, by: 'name' }]);

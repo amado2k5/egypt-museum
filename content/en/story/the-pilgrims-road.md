@@ -38,7 +38,7 @@ In the same days the *kiswa* was shown, the cloth for the Kaaba in Mecca. He had
 
 ## The Lake of the Pilgrims
 
-:: place place/birkat-al-hajj
+:: place place/birket-el-haj
 
 :: picture media/description-1268785
 

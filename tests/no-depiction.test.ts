@@ -59,6 +59,14 @@ test('a statement of Wikidata gives the flag, with or without qualifiers', () =>
   assert.deepEqual(wdMarks({ c: {} }, MARKS), []);
 });
 
+test('a statement that the museum leaves out of its lists still forbids a picture', () => {
+  const rows = [['Q900', 'A prophet', 'P106', 'Q168827', 'no occupation in a list'], ['Q901', 'A writer', 'P106', 'Q36180', 'another reason']];
+  assert.deepEqual(wdMarks({ q: 'Q900', c: { P106: [] } }, MARKS, rows), ['Wikidata P106 Q168827 (prophet of Islam)']);
+  assert.deepEqual(wdMarks({ q: 'Q901', c: {} }, MARKS, rows), []);
+  // The two rows of the real table for which this was written.
+  assert.ok(wdMarks({ q: 'Q563644', c: {} }, MARKS).length && wdMarks({ q: 'Q2513598', c: {} }, MARKS).length);
+});
+
 test('the hand list finds a record by its id or by its Wikidata id', () => {
   const marks: Marks = { ...MARKS, records: [{ id: 'person/a', wikidata: 'Q1', label: 'A', why: 'the same person as b' }] };
   assert.deepEqual(listedMark('person/a', undefined, marks), ['named by hand: the same person as b']);
