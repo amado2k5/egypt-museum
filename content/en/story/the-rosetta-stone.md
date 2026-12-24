@@ -4,9 +4,10 @@ kind: exhibit
 line: One decree in three scripts, and how scholars learned to read the hieroglyphs from it.
 by: Claude Fable 5.2
 written: 2026-12-24
+revised: Claude Opus 5.6, 2026-12-24
 ---
 
-The Rosetta Stone is a broken slab that holds one text in three scripts {cite:budge-the-rosetta-stone}. The priests of Egypt passed this text as a decree for King Ptolemy V in 196 BCE {cite:budge-the-rosetta-stone}. A French officer found the stone in 1799, and it came to London in 1802 {cite:budge-the-rosetta-stone}. This exhibit tells what the stone says and how scholars learned to read it. One part shows where writers disagree about the credit.
+The Rosetta Stone is a broken slab that holds one text in three scripts {cite:budge-the-rosetta-stone}. The priests of Egypt passed this text as a decree for King Ptolemy V in 196 BCE {cite:budge-the-rosetta-stone}. A French officer found the stone in 1799, and it came to London in 1802 {cite:budge-the-rosetta-stone}. This exhibit tells what the stone says and how scholars learned to read it. One part shows where writers disagree about the credit, and the last part tells who asks for the stone today. The scholars in this exhibit wrote between 1823 and 1927; the museum has not yet read newer studies of the stone.
 
 ## What is the Rosetta Stone?
 
@@ -56,6 +57,10 @@ Thomas Young and Jean François Champollion both worked on the royal names. Writ
 
 Young wrote that he had shown, with much labour, that the rings on the stone of Rosetta hold the name Ptolemy {cite:young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature}. He claimed nine letters as his own, where Champollion allowed him four {cite:young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature}. He took the results of Champollion as an extension of his own system, not as a new one {cite:young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature}. He granted that the other forms of the letters were due to Champollion {cite:young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature}.
 
+:: view What Champollion wrote in 1829
+
+On 1 January 1829 Champollion wrote from the second cataract of the Nile to Dacier in Paris {cite:champollion-lettres-ecrites-degypte-et-de-nubie-en-1828-et "1er janvier 1829"}. To the same Dacier he had sent his famous letter of 1822 {cite:moret-the-nile-and-egyptian-civilization-1927 p.47 "letter to M. Dacier"}. He was proud to report that nothing in it had to be changed: "our alphabet is good" {cite:champollion-lettres-ecrites-degypte-et-de-nubie-en-1828-et "notre alphabet est bon"}. It worked on the monuments of the Romans and the Ptolemies. It worked also on the temples, palaces and tombs of the pharaohs, and that mattered more to him {cite:champollion-lettres-ecrites-degypte-et-de-nubie-en-1828-et "Lagides"}.
+
 :: view What Renouf said in 1879
 
 Renouf said that the full key came only with the letter of Champollion in September 1822 {cite:renouf-lectures-on-the-origin-and-growth-of-religion-1880 p.28}. He held that Young found two signs of the name Ptolemy and then failed {cite:renouf-lectures-on-the-origin-and-growth-of-religion-1880 p.29}. In his view the work of Young did not help Champollion {cite:renouf-lectures-on-the-origin-and-growth-of-religion-1880 p.29}. If one name stands beside Champollion, he said, it is Åkerblad and not Young {cite:renouf-lectures-on-the-origin-and-growth-of-religion-1880 p.32}.
@@ -64,9 +69,17 @@ Renouf said that the full key came only with the letter of Champollion in Septem
 
 Budge wrote that Young was the first to grasp that hieroglyphs can stand for sounds, and the first to use the idea {cite:budge-the-rosetta-stone}. In his account Young proved that a ring holds a royal name, and Young read the names Ptolemy and Berenice {cite:budge-the-rosetta-stone}. Champollion then corrected and greatly enlarged the list of Young {cite:budge-the-rosetta-stone}. Budge called the later sign list and grammar of Champollion the base of all later work {cite:budge-the-rosetta-stone}.
 
+:: view What Moret wrote in 1927
+
+The French scholar Alexandre Moret put the great step after the royal names of the Greeks {cite:moret-the-nile-and-egyptian-civilization-1927 p.47 "proper names of Greek"}. In September 1822 Champollion received copies from an older temple, and he read the names Ramesses and Thutmose {cite:moret-the-nile-and-egyptian-civilization-1927 p.47 "14th September"} {cite:moret-the-nile-and-egyptian-civilization-1927 p.48 "Ramesses|Thutmosis"}. Until then he and all before him had thought that the signs were only pictures or only sounds {cite:moret-the-nile-and-egyptian-civilization-1927 p.48 "mistake of all his predecessors"}. Now he saw that one word can use both {cite:moret-the-nile-and-egyptian-civilization-1927 p.48 "in the same word"}.
+
+:: view What an Egyptian inspector told his readers
+
+Ahmad Najib was an inspector of antiquities in Egypt, and he told the story in Arabic. A book printed in Cairo in 1901 repeats his words {cite:sad-al-mamn-wa-shambulyn-1901 p.28 "مفتش|احمد بك نجيب"}. In his account Champollion saw the names Ptolemy and Cleopatra in the royal rings and compared them letter by letter {cite:sad-al-mamn-wa-shambulyn-1901 p.29 "بطليموس|يقارن"}. Then he asked what use the letters were without the language, and he studied Coptic {cite:sad-al-mamn-wa-shambulyn-1901 p.29 "القبطية"}. This account does not name Young.
+
 :: end
 
-John Kenrick gave a fourth account: Champollion took the first idea from Young, and Champollion then saw more than Young {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.271}. Kenrick held that neither Young nor Champollion was open about the work of the other {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.272}.
+John Kenrick gave one more account: Champollion took the first idea from Young, and Champollion then saw more than Young {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.271}. Kenrick held that neither Young nor Champollion was open about the work of the other {cite:kenrick-ancient-egypt-under-the-pharaohs-1885 p.272}.
 
 ## What could be read afterwards?
 
@@ -77,3 +90,19 @@ With the sounds from the royal names, Champollion read the names and titles of R
 :: see object/rosetta-stone
 
 The Rosetta Stone went to the British Museum at the end of 1802, and the Museum showed it to the public at once {cite:budge-the-rosetta-stone}. The record of this museum gives the British Museum as its place today, with the number EA24 {cite:wikidata Q48584}. In 1913 the Rosetta Stone stood at the southern end of the Egyptian Gallery {cite:budge-the-rosetta-stone}. Copies went out early. In 1802 the Society of Antiquaries had four plaster casts made, for Oxford, Cambridge, Edinburgh and Dublin {cite:budge-the-rosetta-stone}. Budge wrote in 1913 that the stela from Damanhur, with the same decree, was in the Egyptian Museum in Cairo {cite:budge-the-rosetta-stone}.
+
+## Who asks for the stone today?
+
+In 2022 two petitions in Egypt asked for the return of the stone {cite:pbs-ap-rosetta-stone-petitions-2022 "two petitions"}.
+
+:: view What the petitions say
+
+One petition came from [Zahi Hawass](/person/zahi-hawass/), a former minister of antiquities, and it had more than 100,000 signatures by the end of November {cite:pbs-ap-rosetta-stone-petitions-2022 "more than 100,000"}. He argues that Egypt had no say in the treaty of 1801 {cite:pbs-ap-rosetta-stone-petitions-2022 "no say"}. [Monica Hanna](/person/monica-hanna/), an Egyptologist and dean, started the other. It calls the stone a "spoil of war" {cite:pbs-ap-rosetta-stone-petitions-2022 "spoil of war"}.
+
+:: view What the British Museum answered
+
+The Museum said that the treaty has the signature of a man who stood for Egypt: an Ottoman admiral, for the sultan ruled Egypt in name {cite:pbs-ap-rosetta-stone-petitions-2022 "admiral"}. It said that the government of Egypt had not asked for the stone, and that 21 of the 28 known copies of the decree are still in Egypt {cite:pbs-ap-rosetta-stone-petitions-2022 "28|21"}.
+
+:: end
+
+The news agency asked the Egyptian authorities for their view, and they did not answer {cite:pbs-ap-rosetta-stone-petitions-2022 "did not respond"}. So this museum can tell what two groups of people say, and not what the state says.
