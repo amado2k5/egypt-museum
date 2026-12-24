@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.476","hash":"f1215daee23fd13f","status":"verified","terms":["Nile","1821"],"hint":["swept away by the Nile"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n475"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.649","hash":"3a94f8b9dcbdb350","status":"verified","terms":["Osiris"],"missing":["Philae"],"hint":["Aurelius, and Lucius Verus"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n648"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.213","hash":"06037abfa953350e","status":"verified","terms":["Rome","Harpocration","Alexandria"],"hint":["Greek to the young"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n212"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.213","hash":"22954a108d72e1ef","status":"verified","missing":["Hephaestion"],"hint":["education of Verus"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n212"}
+]}

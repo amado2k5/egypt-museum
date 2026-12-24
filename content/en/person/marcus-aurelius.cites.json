@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.476","hash":"fd04b5bd281d8a99","status":"verified","terms":["Antaeopolis","Verus"],"missing":["Lucius"],"hint":["restored by Marcus Aurelius"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n475"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.80","hash":"64258efddcc0abb9","status":"verified","terms":["172","Isidoros","Roman"],"hint":["Roman troops were defeated"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n79"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.80","hash":"888d30efefb161f9","status":"verified","terms":["Marcus","Cassius"],"hint":["false report"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n79"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.80","hash":"d283142b2cb76681","status":"verified","hint":["sowing dissensions"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n79"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.81","hash":"805fd5f0d0e380f7","status":"verified","missing":["Roman"],"hint":["killed by a centurion"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n80"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.82","hash":"8cc2648030b1627a","status":"verified","hint":["as a philosopher"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n81"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.663","hash":"17804d3bca7740e0","status":"verified","terms":["Hibis","Greek","66"],"missing":["Kharga"],"hint":["inscription of 66 lines"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n662"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.54","hash":"0e491518051d4bc9","status":"verified","terms":["Galba","68","69"],"missing":["Rome"],"hint":["GALBA"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n53"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.54","hash":"18316181911eab52","status":"verified","terms":["Nero","Galba"],"hint":["skilful diplomatist"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n53"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.54","hash":"3b1b095ca3b555c8","status":"verified","terms":["Thebes"],"hint":["Galba: Thebes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n53"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.54","hash":"8f5d15202dbe61ce","status":"verified","terms":["Tiberius","Julius","Alexander","Galba"],"hint":["issued an edict in honour"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n53"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.55","hash":"0fce39a0c4d8e109","status":"verified","terms":["Alexandria","Rome"],"hint":["finally dropped"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n54"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.55","hash":"18316181911eab52","status":"verified","terms":["Nero","Galba"],"hint":["Galba, Otho, Vitellius, and Vespasian"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n54"}
+]}

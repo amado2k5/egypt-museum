@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"133564","hash":"230fbc12a340280f","status":"unverifiable-by-index"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.102","hash":"46d9176212794e70","status":"verified","terms":["Timagenes"],"hint":["army of seventy thousand men"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n101"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.102","hash":"7b461d9f7eac8e19","status":"verified","terms":["Palmyrene"],"hint":["Palmyrenes to enter the country"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n101"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.102","hash":"9d47ad2feb04074b","status":"verified","terms":["Timagenes","Babylon"],"hint":["superior local knowledge"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n101"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.102","hash":"b87df67db8ff91de","status":"verified","hint":["effectively controlled Egypt"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n101"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.102","hash":"deff747ce373ae10","status":"verified","terms":["Official","Claudius"],"hint":["datings ran in the name of Claudius"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n101"}
+]}

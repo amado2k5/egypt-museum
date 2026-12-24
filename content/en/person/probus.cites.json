@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"141506","hash":"d3cd158199730996","status":"unverifiable-by-index"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.104","hash":"688234e7bfacc3b5","status":"verified","terms":["Blemmyes","Koptos","Ptolemais"],"missing":["Nile"],"hint":["overrun Upper Egypt"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n103"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.105","hash":"34ba3af20f1cad09","status":"verified","terms":["Probus"],"hint":["nominated their own commander"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n104"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.105","hash":"78ecca4d9cf6a28e","status":"verified","hint":["accepted by the senate"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n104"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.106","hash":"1708cd01b647b335","status":"verified","hint":["cleansing and restoring the canals"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n105"}
+]}
