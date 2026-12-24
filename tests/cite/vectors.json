@@ -1,0 +1,395 @@
+{
+ "about": "Cases that tools/cite/markers.ts and tools/cite/citelib.py must read in the same way. The hashes were made with shasum -a 256.",
+ "hashes": [
+  {
+   "sentence": "Hatshepsut ruled for about 22 years.",
+   "hash": "c46b8f6ffd735749"
+  },
+  {
+   "sentence": "It stands at Deir el-Bahari.",
+   "hash": "856f7cf82a985b84"
+  },
+  {
+   "sentence": "ذكر المقريزي جامع عمرو.",
+   "hash": "13c78066e93143b6"
+  },
+  {
+   "sentence": "",
+   "hash": "e3b0c44298fc1c14"
+  }
+ ],
+ "markers": [
+  {
+   "body": "breasted-history p.250",
+   "want": {
+    "slug": "breasted-history",
+    "page": 250,
+    "loc": "p.250"
+   }
+  },
+  {
+   "body": "a v.2 p.121",
+   "want": {
+    "slug": "a",
+    "volume": "2",
+    "page": 121,
+    "loc": "v.2 p.121"
+   }
+  },
+  {
+   "body": " a  v.2 ",
+   "want": {
+    "slug": "a",
+    "volume": "2",
+    "loc": "v.2"
+   }
+  },
+  {
+   "body": "met-open-access 546454",
+   "want": {
+    "slug": "met-open-access",
+    "locator": "546454",
+    "loc": "546454"
+   }
+  },
+  {
+   "body": "wikidata Q129234",
+   "want": {
+    "slug": "wikidata",
+    "locator": "Q129234",
+    "loc": "Q129234"
+   }
+  },
+  {
+   "body": "a",
+   "want": {
+    "slug": "a",
+    "loc": ""
+   }
+  },
+  {
+   "body": "a folio 12 recto",
+   "want": {
+    "slug": "a",
+    "locator": "folio 12 recto",
+    "loc": "folio 12 recto"
+   }
+  },
+  {
+   "body": "a p.12 \"word1|word2\"",
+   "want": {
+    "slug": "a",
+    "page": 12,
+    "loc": "p.12",
+    "hint": [
+     "word1",
+     "word2"
+    ]
+   }
+  },
+  {
+   "body": "a \"one word | two\"",
+   "want": {
+    "slug": "a",
+    "loc": "",
+    "hint": [
+     "one word",
+     "two"
+    ]
+   }
+  },
+  {
+   "body": "khitat-maqrizi v.1 p.1961 \"جامع عمرو|الوباء\"",
+   "want": {
+    "slug": "khitat-maqrizi",
+    "volume": "1",
+    "page": 1961,
+    "loc": "v.1 p.1961",
+    "hint": [
+     "جامع عمرو",
+     "الوباء"
+    ]
+   }
+  },
+  {
+   "body": "al-manar v.35-n4-6 p.10 “plate|temple”",
+   "want": {
+    "slug": "al-manar",
+    "volume": "35-n4-6",
+    "page": 10,
+    "loc": "v.35-n4-6 p.10",
+    "hint": [
+     "plate",
+     "temple"
+    ]
+   }
+  },
+  {
+   "body": "A p.1",
+   "error": true
+  },
+  {
+   "body": "bad_slug",
+   "error": true
+  },
+  {
+   "body": "a p.12-14",
+   "error": true
+  },
+  {
+   "body": "a p.0",
+   "error": true
+  },
+  {
+   "body": "a p.1 v.2",
+   "error": true
+  },
+  {
+   "body": "a v.2 p.1 extra",
+   "error": true
+  },
+  {
+   "body": "a p.1 \"x",
+   "error": true
+  },
+  {
+   "body": "a \"\"",
+   "error": true
+  },
+  {
+   "body": "",
+   "error": true
+  }
+ ],
+ "files": [
+  {
+   "name": "a marker after the full stop",
+   "text": "Hatshepsut ruled for about 22 years. {cite:breasted-history p.250}\n",
+   "want": [
+    {
+     "line": 1,
+     "slug": "breasted-history",
+     "loc": "p.250",
+     "sentence": "Hatshepsut ruled for about 22 years."
+    }
+   ]
+  },
+  {
+   "name": "markers before the full stop",
+   "text": "She built at Karnak {cite:a-b v.2 p.12}. Later kings added to it {cite:c}.\n",
+   "want": [
+    {
+     "line": 1,
+     "slug": "a-b",
+     "loc": "v.2 p.12",
+     "sentence": "She built at Karnak"
+    },
+    {
+     "line": 1,
+     "slug": "c",
+     "loc": "",
+     "sentence": "Later kings added to it"
+    }
+   ]
+  },
+  {
+   "name": "two markers for one sentence",
+   "text": "First sentence. Second one here. {cite:a p.1}{cite:b Q123}\n",
+   "want": [
+    {
+     "line": 1,
+     "slug": "a",
+     "loc": "p.1",
+     "sentence": "Second one here."
+    },
+    {
+     "line": 1,
+     "slug": "b",
+     "loc": "Q123",
+     "sentence": "Second one here."
+    }
+   ]
+  },
+  {
+   "name": "initials and abbreviations do not end a sentence",
+   "text": "The mound was dug by W. M. F. Petrie in c. 1890 near St. Mark's church. {cite:x p.3}\n",
+   "want": [
+    {
+     "line": 1,
+     "slug": "x",
+     "loc": "p.3",
+     "sentence": "The mound was dug by W. M. F. Petrie in c. 1890 near St. Mark's church."
+    }
+   ]
+  },
+  {
+   "name": "a small letter after a full stop starts no sentence",
+   "text": "The site is approx. 30 km north of Aswan, i.e. near Kom Ombo. {cite:a p.2}\n",
+   "want": [
+    {
+     "line": 1,
+     "slug": "a",
+     "loc": "p.2",
+     "sentence": "The site is approx. 30 km north of Aswan, i.e. near Kom Ombo."
+    }
+   ]
+  },
+  {
+   "name": "list items are sentences of their own",
+   "text": "The finds:\n\n- Item one has a fact {cite:a p.1}\n- Item two has another fact {cite:b p.2}\n1. A numbered item. With two sentences. {cite:c p.3}\n",
+   "want": [
+    {
+     "line": 3,
+     "slug": "a",
+     "loc": "p.1",
+     "sentence": "Item one has a fact"
+    },
+    {
+     "line": 4,
+     "slug": "b",
+     "loc": "p.2",
+     "sentence": "Item two has another fact"
+    },
+    {
+     "line": 5,
+     "slug": "c",
+     "loc": "p.3",
+     "sentence": "With two sentences."
+    }
+   ]
+  },
+  {
+   "name": "a heading, a paragraph over two lines and a hint",
+   "text": "## The temple\n\nThe temple is old. It was rebuilt\nin 1250. {cite:a p.9 \"rebuilt|1250\"}\n",
+   "want": [
+    {
+     "line": 4,
+     "slug": "a",
+     "loc": "p.9",
+     "hint": [
+      "rebuilt",
+      "1250"
+     ],
+     "sentence": "It was rebuilt in 1250."
+    }
+   ]
+  },
+  {
+   "name": "front matter, code and comments are not prose",
+   "text": "---\ntitle: X {cite:no p.1}\n---\n\nWrite `{cite:slug p.12}` after a sentence. A real one follows. {cite:real p.7}\n\n```\n{cite:in-code p.1}\n```\n\n<!-- {cite:in-comment p.1}\n{cite:in-comment p.2} -->\n\n~~~text\n{cite:in-code p.2}\n~~~\n\nThe last one. {cite:last p.2}\n",
+   "want": [
+    {
+     "line": 5,
+     "slug": "real",
+     "loc": "p.7",
+     "sentence": "A real one follows."
+    },
+    {
+     "line": 18,
+     "slug": "last",
+     "loc": "p.2",
+     "sentence": "The last one."
+    }
+   ]
+  },
+  {
+   "name": "a question and a quotation",
+   "text": "Who built it? \"It was Khufu.\" {cite:a}\n",
+   "want": [
+    {
+     "line": 1,
+     "slug": "a",
+     "loc": "",
+     "sentence": "\"It was Khufu.\""
+    }
+   ]
+  },
+  {
+   "name": "a non-breaking space and Windows line ends",
+   "text": "Built c. 1479 BCE.\r\nIt stands at Deir el-Bahari. {cite:a p.4}\r\n",
+   "want": [
+    {
+     "line": 2,
+     "slug": "a",
+     "loc": "p.4",
+     "sentence": "It stands at Deir el-Bahari."
+    }
+   ]
+  },
+  {
+   "name": "a table row",
+   "text": "| Karnak | The great hall has 134 columns {cite:a p.5} |\n",
+   "want": [
+    {
+     "line": 1,
+     "slug": "a",
+     "loc": "p.5",
+     "sentence": "Karnak | The great hall has 134 columns"
+    }
+   ]
+  },
+  {
+   "name": "hieroglyphs, brackets and curly quotation marks",
+   "text": "The name is written 𓅇𓏠𓈖 (Amun). It means “the hidden one”. {cite:a p.8}\n",
+   "want": [
+    {
+     "line": 1,
+     "slug": "a",
+     "loc": "p.8",
+     "sentence": "It means “the hidden one”."
+    }
+   ]
+  },
+  {
+   "name": "the sentence keeps its Markdown",
+   "text": "See *Karnak* in [the list](../x.md). The **great** hall is of Seti I. {cite:a p.5}\n",
+   "want": [
+    {
+     "line": 1,
+     "slug": "a",
+     "loc": "p.5",
+     "sentence": "The **great** hall is of Seti I."
+    }
+   ]
+  },
+  {
+   "name": "markers that cannot be used",
+   "text": "{cite:a p.5} starts the block.\n\nA fact. {cite:Bad_Slug p.1} Another fact. {cite:a p.12-14} More. {cite:a v.2 p.0}\n",
+   "want": [
+    {
+     "line": 1,
+     "slug": "a",
+     "loc": "p.5",
+     "sentence": "",
+     "error": true
+    },
+    {
+     "line": 3,
+     "slug": "Bad_Slug",
+     "loc": "",
+     "sentence": "A fact.",
+     "error": true
+    },
+    {
+     "line": 3,
+     "slug": "a",
+     "loc": "",
+     "sentence": "Another fact.",
+     "error": true
+    },
+    {
+     "line": 3,
+     "slug": "a",
+     "loc": "",
+     "sentence": "More.",
+     "error": true
+    }
+   ]
+  },
+  {
+   "name": "no marker",
+   "text": "A text with {braces} and no citation.\n",
+   "want": []
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+  "by": "ingest/library-matches",
+  "rules": {
+    "v": 1,
+    "min_letters_one_word": 5,
+    "max_pages": 3000,
+    "max_hits": 8,
+    "licences": [
+      "egypt-pd",
+      "pd"
+    ]
+  },
+  "index": {
+    "books": 1096,
+    "volumes": 1989,
+    "pages": 1184330
+  },
+  "open_books_in_index": 288,
+  "classes": {
+    "deity": {
+      "records": 85,
+      "with_hits": 48,
+      "hits": 282,
+      "no_usable_name": 17
+    },
+    "event": {
+      "records": 534,
+      "with_hits": 34,
+      "hits": 110,
+      "no_usable_name": 0
+    },
+    "group": {
+      "records": 86,
+      "with_hits": 12,
+      "hits": 64,
+      "no_usable_name": 0
+    },
+    "holder": {
+      "records": 29,
+      "with_hits": 8,
+      "hits": 36,
+      "no_usable_name": 0
+    },
+    "monument": {
+      "records": 1987,
+      "with_hits": 262,
+      "hits": 1194,
+      "no_usable_name": 258
+    },
+    "object": {
+      "records": 33,
+      "with_hits": 19,
+      "hits": 91,
+      "no_usable_name": 0
+    },
+    "period": {
+      "records": 30,
+      "with_hits": 13,
+      "hits": 68,
+      "no_usable_name": 0
+    },
+    "person": {
+      "records": 3272,
+      "with_hits": 539,
+      "hits": 2539,
+      "no_usable_name": 24
+    },
+    "reach": {
+      "records": 11,
+      "with_hits": 2,
+      "hits": 10,
+      "no_usable_name": 1
+    },
+    "state": {
+      "records": 82,
+      "with_hits": 35,
+      "hits": 185,
+      "no_usable_name": 0
+    },
+    "topic": {
+      "records": 130,
+      "with_hits": 51,
+      "hits": 257,
+      "no_usable_name": 0
+    },
+    "work": {
+      "records": 66,
+      "with_hits": 33,
+      "hits": 178,
+      "no_usable_name": 0
+    }
+  },
+  "files": [
+    "deity-00.jsonl",
+    "event-00.jsonl",
+    "group-00.jsonl",
+    "holder-00.jsonl",
+    "monument-00.jsonl",
+    "object-00.jsonl",
+    "period-00.jsonl",
+    "person-00.jsonl",
+    "reach-00.jsonl",
+    "state-00.jsonl",
+    "topic-00.jsonl",
+    "work-00.jsonl"
+  ]
+}
