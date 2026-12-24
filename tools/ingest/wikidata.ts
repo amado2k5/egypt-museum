@@ -20,6 +20,7 @@ import { labelFile, labelOnly, WIKIMEDIA_DESC } from './lib/labelonly.ts';
 import { keepRules, typesFile, verdict } from './lib/leftout.ts';
 import { tombNameIn } from './lib/tomb-name.ts';
 import { measureFacts, readMeasures } from './lib/measures.ts';
+import { notableWork } from './lib/notable.ts';
 import { labelProblems, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { WORK } from './lib/paths.ts';
 import { timeInDescription } from './lib/object-date.ts';
@@ -671,14 +672,12 @@ function build(k: Kept, id: string): Rec {
       if (r[2]?.circa) bump('rule: held_office to an office of rule, marked as approximate');
     }
   }
-  // "Notable work" is a book, a picture or a film that the person made. Of a tower or a university it says that the person planned
-  // or founded it, and nobody writes a building: the name stands as a fact.
-  for (const r of rel.filter((x) => x[0] === 'author_of' && !/^(?:work|object)\//.test(x[1]))) {
-    rel.splice(rel.indexOf(r), 1);
-    const q = ids(e, 'P800').find((x) => resolve(x) === r[1]);
-    const v = q && (entityOf.get(q)?.en ?? labelOf(q));
-    if (v) facts.push({ k: 'notable work', v, s: 0 });
-    bump('notable work: a building or an institution is told as a fact');
+  // "Notable work" is said of the book that a writer wrote and of the film that an actor played in (lib/notable.ts).
+  for (const r of rel.filter((x) => x[0] === 'author_of')) {
+    const q = ids(e, 'P800').find((x) => resolve(x) === r[1])!;
+    const says = notableWork(e.q, entityOf.get(q), r[1].slice(0, r[1].indexOf('/')), kindOfQ.get(q));
+    if (says) r[0] = says; else rel.splice(rel.indexOf(r), 1);
+    bump(`notable work: ${says ?? 'the work names the person itself, no second relation'}`);
   }
   // The years of a rule from a museum or a book, where Wikidata has none (schema/rulers.json, reigns).
   if (k.cls === 'person' && RULE.reigns.has(e.q)) {

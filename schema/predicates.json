@@ -37,6 +37,7 @@
     "founded_in": {"out": "Founded in", "in": "Founded here"},
     "named_after": {"out": "Named after", "in": "Gave its name to"},
     "author_of": {"out": "Author of", "in": "Written by"},
+    "notable_work": {"out": "Notable work", "in": "A notable work of"},
     "written_by": {"out": "Written by", "in": "Wrote"},
     "directed_by": {"out": "Directed by", "in": "Directed"},
     "composed_by": {"out": "Composed by", "in": "Composed"},
