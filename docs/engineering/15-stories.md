@@ -114,9 +114,16 @@ you saw" (when the story has three stops or more), and a last slide with the sou
   top has "Leave the show", the title, the count and the theme switch.
 - The type grows with the screen (`clamp(1.05rem, .55rem + 1.25vw + .6vh, 3.2rem)`): about 39 px at 1920 × 1080.
   The content keeps 5% of the screen free at every edge, because a television cuts the edges off.
+- A stop with no picture of its own shows the night map of the home page, close to the stop, with the stops before
+  and after it: from slide to slide the map moves along the river (`routeMap` in `site/lib/night.ts`). "What you
+  saw" shows the whole way on the same map; a story whose stops have no position keeps the gauge of the river.
+- A slide that is taller than the screen gets smaller text, in at most four steps (`data-fit`). The last slide is
+  a list of sources and may be longer than the screen; the visitor scrolls it.
 - `site/scripts/show.js` adds the keys (right, down, space, Page Down for the next slide; left, up, Page Up for
   the one before; Home, End; Escape leaves the show), the count "3 / 12", the progress line, and the theme
-  switch. `?auto=20` moves to the next slide every 20 seconds (5 to 600) for a kiosk; any key or touch stops it.
+  switch. The button "Run by itself" moves
+  to the next slide every 20 seconds, `?auto=<5 to 600>` does the same for a kiosk from the start, and any key or
+  touch stops it. Room mode has no effect on a show: its type is made for a room already.
 - A visitor who asks the system for less motion gets no animated scroll.
 - A slide with a picture has two columns on a wide screen and one column on a phone. The gauge of the river at
   the right edge shows where the stop is; a narrow screen hides it, and "What you saw" has it for everyone.

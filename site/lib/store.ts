@@ -37,7 +37,7 @@ export type R = Rec & {
   nb?: { e?: string; l?: string; u?: string; d?: string };
 };
 
-export type Reach = { id: string; order: number; short: string; label: string; note: string; governorates: string[]; /** Districts that belong to this reach and not to the reach of their governorate. */ districts?: string[]; /** True for a reach on the line of the River. */ river?: boolean; /** True for the lands beside the valley, which are not on the line of the River. */ beside?: boolean };
+export type Reach = { id: string; order: number; short: string; label: string; note: string; governorates: string[]; /** Districts that belong to this reach and not to the reach of their governorate. */ districts?: string[]; /** True for a reach on the line of the River. */ river?: boolean; /** True for the lands beside the valley, which are not on the line of the River. */ beside?: boolean; /** Its point on the night picture of the home page, and the side where its name stands. */ door?: { at: [number, number]; side: 'left' | 'right' | 'top' } };
 
 /** One book that names a record: its source record, the volume and page of the best place, and the pages in all. */
 export type LibraryHit = { s: string; v?: string | number; p?: number; n: number };

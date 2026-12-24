@@ -23,6 +23,15 @@
     "loc": "Budge, A History of Egypt, volume 5, page 145",
     "url": "https://archive.org/details/historyofegyptfr05budg_0/page/n164"
   },
+  "hall_pictures": {
+    "time": "object/met-576278",
+    "collection": "object/met-544227",
+    "people": "object/met-547951",
+    "writing": "object/met-544692",
+    "life": "object/met-545281",
+    "stories": "object/wellcome-res2k98g"
+  },
+  "children": ["walk-the-river", "the-tomb-of-tutankhamun", "the-lighthouse-of-alexandria", "feasts-and-holidays"],
   "parent": {
     "name": "islam.museum",
     "url": "https://islam.museum/"

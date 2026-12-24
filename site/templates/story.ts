@@ -11,6 +11,7 @@ import type { R, Store } from '../lib/store.ts';
 import { longViewFaults, LONG_VIEW, type Part, type Story } from '../lib/story.ts';
 import { t } from '../lib/strings.ts';
 import { plainOf } from '../lib/texts.ts';
+import { routeMap } from '../lib/night.ts';
 import { crumbs, figure, kindLabel, link } from './parts.ts';
 import { sourceItems } from './record.ts';
 import { page } from './shell.ts';
@@ -58,6 +59,13 @@ function views(p: Part, notes: Notes, leaves: Leaves, level: number): Raw | '' {
 <p class="views-note">${t('story.views.note')}</p>`;
 }
 
+/** The position of a stop: its own, or the position of the place that it stands in (a mosque in its quarter). */
+function whereabouts(store: Store, r: R): [number, number] | undefined {
+  if (r.geo) return r.geo;
+  for (const [type, id] of r.rel ?? []) if (type === 'located_in' || type === 'part_of') { const g = store.byId.get(id)?.geo; if (g) return g; }
+  return undefined;
+}
+
 /**
  * The Nile as a line from the southern border (top) to the sea (bottom), with a mark at each stop that lies on
  * the river. The south is at the top, as on the River of every page (decision D41). It is drawn from the river
@@ -82,9 +90,11 @@ function sawSection(store: Store, story: Story, level: 2 | 3, hrefOf: (n: number
   const stops = stopsOf(store, story);
   if (stops.length < 3) return '';
   const list = h`<ol class="stops">${stops.map((s) => h`<li value="${s.n}"><a href="${hrefOf(s.n)}">${s.title}</a>${s.reach ? h` <span class="meta">${s.reach.label}</span>` : ''}</li>`)}</ol>`;
-  const gauge = riverGauge(store, stops);
-  return raw(`<h${level} id="h-saw">${h`${t('story.saw')}`.s}</h${level}><div class="saw">${gauge ? gauge.s : ''}${list.s}</div>
-<p class="saw-note">${h`${t('story.saw.note')}`.s}</p>`);
+  // The whole way on the night picture; the line of the river where the stops have no position.
+  const map = routeMap(stops.map((s) => ({ n: s.n, geo: whereabouts(store, s.rec) })));
+  const gauge = map ? '' : riverGauge(store, stops);
+  return raw(`<h${level} id="h-saw">${h`${t('story.saw')}`.s}</h${level}><div class="saw">${map ? map.s : ''}${gauge ? gauge.s : ''}${list.s}</div>${gauge ? `
+<p class="saw-note">${h`${t('story.saw.note')}`.s}</p>` : ''}`);
 }
 
 function writtenLine(story: Story): Raw {
@@ -171,14 +181,16 @@ function showPage(store: Store, story: Story, r: R): string {
   const slides = story.parts.map((p) => {
     const at = placeOf(store, p);
     const gauge = at && typeof at.rec.rk === 'number' ? riverGauge(store, stops.map((s) => ({ n: s.n, rec: s.rec })), p.n) : '';
-    return raw(`<section class="slide${p.picture ? ' has-pic' : ''}${p.views.length ? ' has-views' : ''}" id="s-${p.n}" aria-labelledby="h-s-${p.n}" data-slide>
+    // A stop without a picture shows where it lies: the night picture comes close to it.
+    const map = !p.picture && at && !p.views.length ? routeMap(stops.map((s) => ({ n: s.n, geo: whereabouts(store, s.rec) })), p.n) : '';
+    return raw(`<section class="slide${p.picture || map ? ' has-pic' : ''}${p.views.length ? ' has-views' : ''}" id="s-${p.n}" aria-labelledby="h-s-${p.n}" data-slide>
 <div class="slide-text"><p class="slide-n">${h`${t('story.slide.n', String(p.n), String(total))}`.s}</p><h2 id="h-s-${p.n}">${h`${p.title}`.s}</h2>
 ${(whereLine(store, p) || raw('')).s}${p.text ? prose(p.text, notes, 1, leaves).s : ''}${(views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}</div>
-${p.picture ? `<div class="slide-pic">${(figure(store, p.picture) || raw('')).s}</div>` : ''}${gauge ? (gauge as Raw).s : ''}</section>`);
+${p.picture || map ? `<div class="slide-pic">${(p.picture ? figure(store, p.picture) || raw('') : (map as Raw)).s}</div>` : ''}${gauge ? (gauge as Raw).s : ''}</section>`);
   });
   const saw = sawSection(store, story, 2, (n) => `#s-${n}`);
   const address = `${String(store.site.origin).replace(/^https?:\/\//, '')}${r.url}`;
-  const body = h`<div class="show" data-show data-total="${String(total)}">
+  const body = h`<div class="show" data-show data-total="${String(total)}" data-play="${t('story.play')}" data-pause="${t('story.pause')}">
 <p class="show-bar"><a class="leave" href="${r.url}">${t('story.leave')}</a> <span class="show-title">${story.title}</span> <span class="show-count" data-show-count></span></p>
 <section class="slide slide-title" id="s-0" aria-labelledby="h-s-0" data-slide><div class="slide-text"><p class="eyebrow">${t('site.title')}</p>
 <h1 id="h-s-0">${story.title}</h1><p class="lede">${story.line}</p>${intro}<p class="keys">${t('story.keys')}</p></div></section>
