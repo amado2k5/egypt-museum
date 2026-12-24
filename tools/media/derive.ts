@@ -8,7 +8,9 @@
 //
 //   node tools/media/derive.ts                 every media record in data/media/
 //   node tools/media/derive.ts --all met       every usable original of the named sources, before the records
-//                                              exist (a head start; the pack tool removes what no record names)
+//                                              exist (a head start; the pack tool leaves out what no record names)
+//   node tools/media/derive.ts --workers 3     pictures in work at a time: 1 to 4, 4 unless given
+//   node tools/media/derive.ts --sets bonfils,frith-egypt     only the media records of these Commons sets (`x.set`)
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import sharp, { type Sharp } from 'sharp';
@@ -20,7 +22,27 @@ import { FAILED_FILE, loadProbe, MEDIA_WORK, usablePictures } from './lib/probe.
 import { isHidden } from './lib/published.ts';
 import { fileKey, VEIL_WIDTH, widthsFor } from './lib/widths.ts';
 
-const WORKERS = 4;
+/** Pictures in work at a time. Never above 4: other jobs run on this Mac. */
+function workerCount(argv: string[]): number {
+  const i = argv.indexOf('--workers');
+  if (i < 0) return 4;
+  const n = Number(argv[i + 1]);
+  if (!Number.isInteger(n) || n < 1 || n > 4) throw new Error('--workers takes a whole number from 1 to 4');
+  argv.splice(i, 2);
+  return n;
+}
+/** The Commons sets to make, when the run is for some sets only. */
+function setsWanted(argv: string[]): Set<string> | undefined {
+  const i = argv.indexOf('--sets');
+  if (i < 0) return undefined;
+  const names = (argv[i + 1] ?? '').split(',').filter(Boolean);
+  if (!names.length) throw new Error('--sets takes the names of Commons sets, with commas between them');
+  argv.splice(i, 2);
+  return new Set(names);
+}
+const ARGS = process.argv.slice(2);
+const WORKERS = workerCount(ARGS);
+const SETS_WANTED = setsWanted(ARGS);
 sharp.concurrency(1);
 sharp.cache(false);
 export const MEDIA_OUT = join(WORK, 'media');
@@ -28,7 +50,7 @@ export const MEDIA_OUT = join(WORK, 'media');
 type Job = { base: string; path: string; widths: number[]; veil: boolean };
 
 function jobs(): Job[] {
-  const args = process.argv.slice(2);
+  const args = ARGS;
   const out: Job[] = [];
   if (args[0] === '--all') {
     const sources = args.slice(1).length ? args.slice(1) : [...SOURCES];
@@ -43,6 +65,7 @@ function jobs(): Job[] {
     // A picture flagged `prophet-depiction` has no file and is never made.
     if (!rec.file || rec.file.fmt !== FORMAT || isHidden(rec)) continue;
     if (!rec.lic || !licences[rec.lic]?.copy) continue;
+    if (SETS_WANTED && !SETS_WANTED.has(String((rec.x as { set?: unknown } | undefined)?.set))) continue;
     const p = probe.get(rec.file.base);
     if (!p) { fail(rec.file.base, 'the original is not in the probe index'); continue; }
     out.push({ base: rec.file.base, path: p.path, widths: rec.file.w, veil: Boolean(rec.flags?.includes('human-remains')) });
