@@ -54,6 +54,7 @@ The page gives one, or both, as the text says. Nothing here is an error that we 
 | The High Dam | 1964 or 1971, for two different steps of the work |
 | Protectorate | 18 December 1914; the American country study has 3 November |
 | Dead of January 1977, 2011, 2012–13 | no final count; the text says who counted |
+| Nubians who lost their homes to the High Dam | about 50,000 moved to Kom Ombo; 70,000 to 120,000 in the Encyclopaedia of Islam |
 | End dates of several dynasties, Yarmouk, Kadesh, Megiddo, the Battle of the Masts | our books differ |
 
 ## 4. What the writers inferred
