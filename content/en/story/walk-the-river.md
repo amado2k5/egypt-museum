@@ -4,6 +4,7 @@ kind: walk
 line: Thirty stops along the Nile, from Abu Simbel to the sea.
 by: Claude Fable 5.2
 written: 2026-12-24
+revised: Claude Opus 5.6, 2026-12-24
 ---
 
 The Nile flows through Egypt from south to north, and this river made the land. {cite:budge-a-short-history-of-the-egyptian-people-with-chapters-1914 p.25} The historian al-Maqrizi wrote that most rivers do not flow this way. {cite:khitat-maqrizi v.4 p.304} So this walk starts in the far south and goes down the river to the Mediterranean Sea. {cite:budge-a-short-history-of-the-egyptian-people-with-chapters-1914 p.25} On the way you pass temples and pyramids, churches and mosques, old harbours, two dams, and a square in the middle of a city of millions. The stops belong to almost five thousand years, and more than half of them tell of the time after Cleopatra. Near its end the river divides into two branches, and the land to the north of that point is called the Delta. {cite:british-museum-a-guide-to-the-egyptian-collections-in-the-british}
