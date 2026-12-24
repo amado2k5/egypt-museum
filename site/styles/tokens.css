@@ -41,6 +41,8 @@
   --d-1: 120ms; --d-2: 200ms; --d-3: 360ms;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --rail: 0rem;
+  /* The right end of a strip that scrolls sideways fades, which says that there is more. */
+  --fade: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
 }
 @supports (color: light-dark(#000, #fff)) {
   :root {

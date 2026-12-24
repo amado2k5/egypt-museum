@@ -131,6 +131,15 @@ export function crumbs(items: [string, string][]): Raw {
     items.map(([href, label]) => h`<li><a href="${href}">${label}</a></li>`)}</ol></nav>`;
 }
 
+/**
+ * The line that a reader copies to cite a page. A script puts the day of the state of the museum into it, because a
+ * day in the HTML would change every page with every build (decisions D18 and D291).
+ */
+export function citeLine(store: Store, name: string, url: string): Raw {
+  return h`<p class="cite-line">“${name}${/[.!?]$/.test(name) ? '' : '.'}” <cite>${t('site.title')}</cite>. ${store.site.origin}${url}</p>
+<p class="cite-how"><a href="/about/cite/">${t('rec.cite.how')}</a></p>`;
+}
+
 /** The links to the pages of a long list. */
 export function pager(base: string, pageNo: number, pages: number): Raw | '' {
   if (pages <= 1) return '';

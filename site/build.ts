@@ -10,6 +10,8 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { Out } from './lib/out.ts';
 import { byImportance, byName, load, type R } from './lib/store.ts';
 import { buildAssets } from './lib/assets.ts';
+import { t } from './lib/strings.ts';
+import { fullName } from './lib/titles.ts';
 import { arabicIndex } from './templates/arabic.ts';
 import { azIndex, listPages } from './templates/lists.ts';
 import { hasThumb } from './templates/parts.ts';
@@ -81,7 +83,7 @@ for (const [cls, list] of store.byClass) {
     for (const g of groups) {
       if (g.list.length <= (g.cap ?? GROUP_CAP)) continue;
       bump('page:connections', listPages(store, out, {
-        base: `${r.url}${groupSlug(g.key)}/`, title: `${r.label}: ${g.title}`, items: g.list, from: r.id, cert: g.cert,
+        base: `${r.url}${groupSlug(g.key)}/`, title: `${fullName(store, r)}: ${g.title}`, items: g.list, from: r.id, cert: g.cert,
         crumbs: [[r.url, r.label]], hall: store.schema.classes[cls].hall, chapter: r.chapter, reach: r.reach,
       }));
     }
@@ -105,7 +107,7 @@ if (!only) {
     const title = c.plural.charAt(0).toUpperCase() + c.plural.slice(1);
     const hallCrumb: [string, string][] = [[`/${c.hall}/`, c.hall.charAt(0).toUpperCase() + c.hall.slice(1)]];
     bump('page:index', azIndex(store, out, {
-      base, title, items: list, crumbs: hallCrumb, hall: c.hall,
+      base, title, full: t('list.az', title), items: list, crumbs: hallCrumb, hall: c.hall,
       featured: list.filter((r) => r.imp === 1).sort(byImportance).slice(0, 100),
       ...(cls === 'place' ? { top: placeWays(store) } : {}),
     }));
@@ -123,7 +125,7 @@ if (!only) {
         const k = store.schema.kinds[cls]?.[kind];
         const kt = (k?.[1] ?? kind).replace(/^./, (ch) => ch.toUpperCase());
         bump('page:kind', listPages(store, out, {
-          base: `${base}kind/${kind}/`, title: kt, items: items.slice().sort(byImportance), hall: c.hall,
+          base: `${base}kind/${kind}/`, title: kt, full: `${title}: ${kt.charAt(0).toLowerCase()}${kt.slice(1)}`, items: items.slice().sort(byImportance), hall: c.hall,
           crumbs: [[`/${c.hall}/`, c.hall.charAt(0).toUpperCase() + c.hall.slice(1)], [base, title]],
         }));
       }

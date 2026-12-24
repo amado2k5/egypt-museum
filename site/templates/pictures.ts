@@ -12,10 +12,11 @@ import { h, join, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { anchorHeadings, leavesOf, Notes, prose, splitFront } from '../lib/prose.ts';
 import type { R, Store } from '../lib/store.ts';
+import { fullName } from '../lib/titles.ts';
 import { t } from '../lib/strings.ts';
 import { partsOf } from '../lib/texts.ts';
 import { EARLY_CAP, EARLY_LIST, howMany, startOf, tiles } from './early.ts';
-import { captionLicence, cards, countHead, crumbs, figure, foreign, pager } from './parts.ts';
+import { captionLicence, cards, citeLine, countHead, crumbs, figure, foreign, pager } from './parts.ts';
 import { sourceItems } from './record.ts';
 import { page } from './shell.ts';
 
@@ -54,7 +55,7 @@ function text(store: Store, name: string, url: string, title: string, notes: Not
 function sources(store: Store, notes: Notes, title: string, url: string): Raw {
   return h`<section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2>${
     notes.list.length ? h`<p>${t('rec.sources.intro')}</p><ol class="src-list">${sourceItems(store, notes)}</ol>` : ''}
-<h3>${t('rec.cite')}</h3><p class="cite-line">“${title}.” <cite>${t('site.title')}</cite>. ${store.site.origin}${url}</p></section>`;
+<h3>${t('rec.cite')}</h3>${citeLine(store, title, url)}</section>`;
 }
 
 /** The picture that stands for a list: the first one that is not behind the notice, a view if there is one. */
@@ -76,7 +77,7 @@ function chapterTile(s: SetPictures, c: Chapter, list: EarlyPicture[]): Raw {
 
 /** Writes a list of pictures, cut into pages. Returns the number of pages. */
 function listOf(store: Store, out: Out, o: {
-  base: string; title: string; lede: string; list: EarlyPicture[]; crumbs: Crumb[]; set?: SetPictures;
+  base: string; title: string; full?: string; lede: string; list: EarlyPicture[]; crumbs: Crumb[]; set?: SetPictures;
   chapter?: string; reach?: string; hall?: string; top?: Raw | ''; foot?: (notes: Notes) => Raw | ''; count?: string;
 }): number {
   const cut = cutPages(o.list, PER_LIST);
@@ -91,8 +92,8 @@ ${first ? o.top ?? '' : ''}
 ${tiles(list)}
 ${pager(o.base, i + 1, cut.length)}
 ${foot}
-${first && notes.list.length ? sources(store, notes, o.title, url) : ''}</div>`;
-    out.page(url, page(store, { url, title: cut.length > 1 ? `${o.title}, page ${i + 1}` : o.title, desc: o.lede, hall: o.hall ?? HALL, chapter: o.chapter, reach: o.reach, image: imageOf(faceOf(list)), layout: 'p-list' }, body));
+${first && notes.list.length ? sources(store, notes, o.full ?? o.title, url) : ''}</div>`;
+    out.page(url, page(store, { url, title: cut.length > 1 ? `${o.full ?? o.title}, page ${i + 1}` : o.full ?? o.title, desc: o.lede, hall: o.hall ?? HALL, chapter: o.chapter, reach: o.reach, image: imageOf(faceOf(list)), layout: 'p-list' }, body));
   });
   return cut.length;
 }
@@ -161,7 +162,7 @@ ${sources(store, notes, s.set.title, url)}</div>`;
     const before = step(near(river[i - 1]), onRiver ? 'u' : 'e', onRiver ? t('compass.upstream') : t('pic.prev', t('pic.chapter').toLowerCase()));
     const after = step(near(river[i + 1]), onRiver ? 'd' : 'l', onRiver ? t('compass.downstream') : t('pic.next', t('pic.chapter').toLowerCase()));
     pages += listOf(store, out, {
-      base: chapterUrl(s, c.id), title: c.label, lede: c.intro, list, count: howMany(list.length, s.set), crumbs: [TOP, HOME, [url, s.set.label]],
+      base: chapterUrl(s, c.id), title: c.label, full: `${c.label}, ${s.set.label}`, lede: c.intro, list, count: howMany(list.length, s.set), crumbs: [TOP, HOME, [url, s.set.label]],
       chapter: BOOK_CHAPTER, reach: onRiver ? reachOf(list) : undefined,
       foot: () => {
         const stories = storiesOf(store, c);
@@ -171,7 +172,7 @@ ${sources(store, notes, s.set.title, url)}</div>`;
     });
   });
   for (const b of parts) pages += listOf(store, out, {
-    base: partUrl(b.slug), title: b.label, lede: t('pic.part', b.label), list: b.list, count: howMany(b.list.length, s.set), crumbs: [TOP, HOME, [url, s.set.label]], chapter: BOOK_CHAPTER,
+    base: partUrl(b.slug), title: b.label, full: `${b.label}, ${s.set.label}`, lede: t('pic.part', b.label), list: b.list, count: howMany(b.list.length, s.set), crumbs: [TOP, HOME, [url, s.set.label]], chapter: BOOK_CHAPTER,
   });
   return pages;
 }
@@ -208,6 +209,10 @@ function wordsOf(p: EarlyPicture): string {
 export function picturePage(store: Store, g: Gallery, s: SetPictures, p: EarlyPicture): string {
   const { r, set } = p;
   const notes = new Notes();
+  // Three photographers stood before the same Sphinx, and one of them came back: the set tells the pictures apart,
+  // then the place in the book or the number of the picture on Commons.
+  const twin = s.list.some((x) => x !== p && x.title.toLowerCase() === p.title.toLowerCase());
+  const full = [p.title, set.label, twin ? placeInBook(p) || `Commons ${p.url.split('/').at(-2)}` : ''].filter(Boolean).join(', ');
   // No address on the page passes by the notice of human remains: the source leads to the page of the holder, not to the file.
   const veiled = r.flags?.includes('human-remains');
   for (const x of r.src) notes.add(veiled && r.page ? { ...x, url: r.page } : x);
@@ -252,7 +257,7 @@ ${more.length && chapter ? h`<section aria-labelledby="h-more"><h2 id="h-more">$
 ${same ? h`<section aria-labelledby="h-same"><h2 id="h-same">${t('pic.of', same.label)}</h2>${tiles(others.slice(0, EARLY_CAP))}${others.length > EARLY_CAP ? h`<p class="more"><a href="${same.url}${EARLY_LIST}">${t('pic.sect.all', num(others.length + 1))}</a></p>` : ''}</section>` : ''}
 </div></div>
 ${steps.some(Boolean) ? h`<nav class="compass" aria-label="${t('compass.label')}"><ul>${steps}</ul></nav>` : ''}
-${sources(store, notes, p.title, p.url)}
+${sources(store, notes, full, p.url)}
 </article>`;
   const f = r.file!;
   const ld = {
@@ -263,7 +268,7 @@ ${sources(store, notes, p.title, p.url)}
   };
   const what = `${set.one.charAt(0).toUpperCase()}${set.one.slice(1)}`;
   return page(store, {
-    url: p.url, title: p.title, desc: `${p.title}. ${set.book ? `${what} of the ${set.label}, ${placeInBook(p)}` : `${what}, ${p.when}`}.`,
+    url: p.url, title: full, desc: `${p.title}. ${set.book ? `${what} of the ${set.label}, ${placeInBook(p)}` : `${what}, ${p.when}`}.`,
     hall: HALL, chapter: chapterOf(p), reach: p.shows.find((x) => x.reach)?.reach, image: imageOf(p), layout: 'p-record',
     head: raw(`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`),
   }, body);
@@ -287,7 +292,7 @@ export function picturePages(store: Store, out: Out): number {
     if (list.length <= EARLY_CAP) continue;
     const r = store.byId.get(id)!;
     pages += listOf(store, out, {
-      base: `${r.url}${EARLY_LIST}`, title: t('pic.of', r.label), lede: t('pic.of.lede', r.label), list, count: howMany(list.length, { one: t('pic.one'), many: t('pic.many') }),
+      base: `${r.url}${EARLY_LIST}`, title: t('pic.of', r.label), full: t('pic.of', fullName(store, r)), lede: t('pic.of.lede', r.label), list, count: howMany(list.length, { one: t('pic.one'), many: t('pic.many') }),
       crumbs: [[r.url, r.label]], hall: store.schema.classes[r.cls].hall, chapter: r.chapter, reach: r.reach,
     });
   }
