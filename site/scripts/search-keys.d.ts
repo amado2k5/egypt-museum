@@ -17,10 +17,21 @@ export type Index = { v: number; records: number; names: number; split: string[]
 export const LOOSE_BELOW: number;
 export function idxUrl(key: string, split: { has(prefix: string): boolean }): string;
 export function skUrl(key: string, split: { has(prefix: string): boolean }): string;
-export function lookup(q: string, index: Index, load: (url: string) => Promise<IndexFile | null> | IndexFile | null, opts?: { loose?: boolean }): Promise<{ hits: Hit[]; loose: Hit[]; more: boolean; short?: boolean }>;
+export function lookup(q: string, index: Index, load: (url: string) => Promise<IndexFile | null> | IndexFile | null, opts?: { loose?: boolean; titles?: boolean }): Promise<{ hits: Hit[]; loose: Hit[]; more: boolean; short?: boolean; /** What was looked up in place of the query: the query without its title. */ as?: string }>;
+export function untitled(q: string): string;
 export const ID_LISTS: string[];
 export function idKeys(query: string): string[];
 export function idUrl(key: string): string;
 export function guideKey(query: string): string;
-/** /search/guides.json: the key of a query, and the number of its guide; each guide is its heading and its pages (address, name, what it is). */
-export type GuideFile = { v: number; k: Record<string, number>; g: [string, [string, string, string][]][] };
+/** A page as the search page shows it: its address, its name, what it is. */
+export type Shown = [url: string, label: string, hint: string];
+/**
+ * /search/guides.json. `k`: the key of a query and the number of its guide, with the number of the page that stands first for this
+ * word when that is not the first. `g`: each guide with its heading and its pages. `f`: the records that stand first for a famous name.
+ */
+export type GuideFile = { v: number; k: Record<string, number | [guide: number, first: number]>; g: [string, Shown[]][]; f: Record<string, Shown[]> };
+export type Answer = {
+  hits: (Partial<Hit> & { url: string; label: string; name: string; hint: string })[]; loose: Hit[]; more: boolean; short?: boolean; as?: string;
+  guide: [string, Shown[]] | null;
+};
+export function answer(q: string, index: Index, load: (url: string) => Promise<IndexFile | null> | IndexFile | null, file: GuideFile | null): Promise<Answer>;

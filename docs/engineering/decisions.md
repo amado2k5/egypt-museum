@@ -1912,3 +1912,15 @@ bare year, month or day of that age. The dates of objects stay as the museums gi
 
 **D320 · A known day has one year of the Hijra.** For a year alone the page gives both ("563–564 AH"). With a day it gives the one that
 holds it. A day near the new year keeps both, because the calendar is computed and old days are counted in two ways.
+
+**D322 · A title before a name is dropped when nothing has the name with it.** "الملك فاروق", "الرئيس السادات" and "President Sadat"
+found nothing, because the records have the bare name. The search asks again without the first word and says so on the page.
+Why: Egyptians write a title before a name. Set aside: titles as stop words of the index. "King Mariout" is a town, and "السيدة زينب" a quarter; their title is part of the name.
+Cost: The list of titles is written by hand (`TITLES`, `KINDS`). The check of the index asks without this help, so that it cannot hide a gap.
+Code: `untitled`, `lookup` in `site/scripts/search-keys.js`; `tests/search.test.ts`.
+
+**D323 · Famous names have a short table by hand, and the guides know Arabic.** 15 rows say which records come first for "صلاح الدين",
+"mary" or "christmas"; 600 Arabic words lead to the 112 guides, and every exhibit and hall can be asked for in Arabic.
+Why: No rule of points can know that "الحسين" is the mosque in Cairo and not Umar Makram, whose full name holds the word. A table is honest: it can be read, and the build stops when a record is gone.
+Cost: 71 KB for the file of the guides, once for each visit of the search page. New exhibits need a guide with Arabic words, or a test fails.
+Code: `schema/search-guides.json` (`ar`, `lead`, `first`), `site/lib/guides.ts`, `answer` in `search-keys.js`; `tests/guides.test.ts`, `TYPED` in `tools/check/search.ts`.
