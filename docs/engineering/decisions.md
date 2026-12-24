@@ -1985,16 +1985,16 @@ no link to the movement's own media, one page and not two, no membership of a li
 
 ## Captions and old pictures (added with Set 09, second part)
 
-**D322 · A caption is made plain by a rule, and by hand where the rule finds nothing.** A reviewer read "121012-N-WO496-004 SUEZ CANAL"
+**D328 · A caption is made plain by a rule, and by hand where the rule finds nothing.** A reviewer read "121012-N-WO496-004 SUEZ CANAL"
 and "... at Luxor - panoramio" under pictures. A rule takes the marks of collections and cameras away from the names of files on Wikimedia
 Commons (`tools/ingest/lib/plain-caption.ts`); it changed 2,328 captions. 218 more were written by hand, from the words of the file page
 and after a look where the page says little. The name of the file stays on the record as its source.
 Cost: a rule can cut a word that a person would keep. The name of the source stands on the page of the picture.
 
-**D323 · An object may borrow a picture that the museum holds, by hand only.** The Narmer Palette, the bust of Nefertiti, the mask of
+**D329 · An object may borrow a picture that the museum holds, by hand only.** The Narmer Palette, the bust of Nefertiti, the mask of
 Tutankhamun and six more objects of Wikidata had no picture, although the museum held one for the page of a king. The linker gives them
 one from the list `add`. For the palette it is a photograph of a copy in Toronto, and the caption says so.
 
-**D324 · A thing that a person left stands for a person without a portrait.** Shoshenq I has a ring with his name, Senusret II a jewel,
+**D330 · A thing that a person left stands for a person without a portrait.** Shoshenq I has a ring with his name, Senusret II a jewel,
 Tawfiq his tomb, Tuman Bay the gate where he was hanged, al-Shafi'i the cemetery that bears his name. The caption says what the picture
 shows, so nobody takes it for a face. When the chosen picture of `schema/pictures-waiting.json` comes, it goes first.
