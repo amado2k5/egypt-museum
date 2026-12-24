@@ -2089,3 +2089,11 @@ is what the file says about a page that is read to be cited: UNESCO forbids trai
 is `schema/closed-sites.json`, and the check `closed` keeps it. Sources inside islam.museum's own records are copied read-only and are not
 judged here. Set aside: a check that asks every site on each run, which would make CI depend on 81 servers. Cost: a site can change its
 file later, and nobody is told.
+
+## Political bodies of our time (added with Set 36)
+
+**D337 · The April 6 Youth Movement, the Supreme Council of the Armed Forces and the Giza church fire of 2022 stay.** The search for missing
+subjects brought them in, and the helper left them to be judged. They are part of the history of the country, no list of terrorist
+organisations names them, and their records hold dates and places and no judgement. The rule for a body like these: a neutral line, no praise and
+no blame, and an account only when sources of more than one side can be cited. Set aside: leaving modern politics out, because the brief gives every
+period its full weight. Cost: such pages must be read again when the country changes.
