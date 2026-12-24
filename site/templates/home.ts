@@ -53,7 +53,7 @@ ${mark ? h`<p class="home-kemet">${raw(renderHiero(mark.text, { label: `${mark.r
 <form class="find find-big" action="/search/" role="search" aria-label="Search the museum"><label for="q2">Find your town, a person, a monument or an object</label><div><input id="q2" name="q" type="search" placeholder="Try: Aswan, أسوان, Hatshepsut, Ibn Tulun" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div></form></div>
 ${night.html}</header>
 ${section('today', t('cal.today.title', country), h`<div data-today><p>${t('home.today.lede')}</p><p class="more"><a href="/day/">${t('cal.days.title')}</a></p></div>`, 'home-today')}
-${picks.length ? section('feat', t('home.ages'), h`<p>${t('home.ages.lede')}</p>${cards(store, picks, { pic: true })}`) : ''}
+${picks.length ? section('feat', t('home.ages'), h`<p>${t('home.ages.lede')}</p>${cards(store, picks, { pic: true, lines: store.site.age_lines as Record<string, string> })}`) : ''}
 ${young.length ? section('young', t('home.young'), h`<p>${t('home.young.lede')}</p>${cards(store, young, { pic: true })}`) : ''}
 <section class="home-axes" aria-labelledby="h-two"><h2 id="h-two">Two ways through everything</h2>
 <p>Everything in Egypt's history has two addresses: a place on the river and a moment in time. Choose a reach of the River, or a chapter of the Ribbon. On every page of the museum the same two lines show where you are. Many pages also take you on: earlier, later, upstream, downstream.</p>

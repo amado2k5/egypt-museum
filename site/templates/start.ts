@@ -78,3 +78,13 @@ export function firstObjects(store: Pick<Store, 'byId'>, lists = JSON.parse(read
     return r;
   }) }));
 }
+
+/** The works and writers that the hall "Writing" shows first, each with a line from its own account: site/config/writing.json. */
+export function firstWritings(store: Pick<Store, 'byId'>, lines = (JSON.parse(readFileSync(join(ROOT, 'site', 'config', 'writing.json'), 'utf8')) as { first: Record<string, string> }).first): { list: R[]; lines: Record<string, string> } {
+  const list = Object.keys(lines).map((id) => {
+    const r = store.byId.get(id);
+    if (!r) throw new Error(`site/config/writing.json: ${id} is not in the museum`);
+    return r;
+  });
+  return { list, lines };
+}

@@ -1,18 +1,18 @@
 // The home page, the seven halls and the search page.
 import { h, num, raw, type Raw } from '../lib/html.ts';
-import { holdings, holdingsLine } from '../lib/holdings.ts';
+import { holdings, holdingsLine, keepersLine } from '../lib/holdings.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { nightFigure } from '../lib/night.ts';
 import { openings } from '../lib/openings.ts';
-import { cards, countHead, crumbs, kindLabel, openingFigure } from './parts.ts';
+import { cards, countHead, crumbs, kindLabel, link, openingFigure } from './parts.ts';
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
 import { guides, peopleToStartWith } from '../lib/guides.ts';
 import { ORIGINS_INDEX } from './origins.ts';
-import { firstObjects, startWith } from './start.ts';
+import { firstObjects, firstWritings, startWith } from './start.ts';
 import { AV_URL, pieces, shapes } from './av.ts';
 import { LONG_VIEW } from '../lib/story.ts';
 import { slideCount } from './story.ts';
@@ -146,7 +146,6 @@ ${start.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">${t('start.ti
   // Collection.
   const objects = store.byClass.get('object') ?? [];
   const held = holdings(store);
-  const unnamed = held.objects - held.named;
   const kinds = new Map<string, number>();
   for (const o of objects) kinds.set(o.kind, (kinds.get(o.kind) ?? 0) + 1);
   const early = gallery(store).byId.size;
@@ -157,7 +156,7 @@ ${start.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">${t('start.ti
       classDoor(store, 'object', 'Every object, by name.'), classDoor(store, 'holder', `The keepers of the objects, and more museums and libraries of Egypt. ${num(held.holders)} of them keep an object of the collection.`),
       ...(shapes(store).length || pieces(store).length ? [[AV_URL, t('av.title'), t('av.door')] as [string, string, string]] : []),
       ...(early ? [[PICTURES, `${t('pic.title')} (${num(early)})`, t('pic.door')] as [string, string, string]] : [])])}</section>
-${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">Where the objects are now</h2>${unnamed ? h`<p>${num(held.named)} of the ${num(held.objects)} objects name their keeper. For the other ${num(unnamed)} the sources of this museum name none.</p>` : ''}<ul class="tally">${held.keepers.slice(0, 40).map((o) => h`<li><a href="${o.x.url}">${o.x.label}</a> <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
+${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">Where the objects are now</h2><p>${keepersLine(store)}</p><ul class="tally">${held.keepers.slice(0, 40).map((o) => h`<li><a href="${o.x.url}">${o.x.label}</a> <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
 <section aria-labelledby="h-kinds"><h2 id="h-kinds">By kind of object</h2><ul class="tally">${[...kinds].sort((a, b) => b[1] - a[1]).map(([k, c]) => h`<li><a href="/collection/all/kind/${k}/">${cap(store.schema.kinds.object[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>
 <section aria-labelledby="h-chap"><h2 id="h-chap">By chapter</h2><ol class="tally">${store.chapters.map((c) => { const k = (store.inChapter.get(c.id) ?? []).filter((r) => r.cls === 'object').length; return k ? h`<li><a href="/${c.id}/${k > 12 ? 'object/' : ''}">${c.label}</a> <span class="count">${num(k)}</span></li>` : ''; })}</ol></section>
 <section aria-labelledby="h-top"><h2 id="h-top">${t('start.objects')}</h2><p>${t('start.objects.note')}</p>${topObj.map(({ age, list }) => h`<h3>${t(`start.${age}`)}</h3>${cards(store, list, { pic: true })}`)}</section>`);
@@ -184,12 +183,14 @@ ${topPeople.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">Across fi
 
   // Writing.
   const langs = (store.byClass.get('topic') ?? []).filter((r) => r.kind === 'language' || r.kind === 'script' || r.kind === 'hieroglyph').sort(byImportance);
+  const first = firstWritings(store);
   hall('/writing/', 'writing', 'Writing', 'Egypt wrote in hieroglyphs, hieratic, Demotic, Greek, Coptic and Arabic. This hall holds the scripts, the works, and the library of sources that the museum cites.',
     h`<section aria-labelledby="h-more"><h2 id="h-more">In this hall</h2>${doors([
       classDoor(store, 'work', 'Texts, books, films, songs and journals.'),
       classDoor(store, 'source', 'Every book, dataset and collection that the museum cites.'),
       ...(n('sign') ? [classDoor(store, 'sign', 'The hieroglyphic signs, each as text, with its code and its meaning.'),
         ['/writing/royal-names/', t('name.index.title'), t('name.index.door')] as [string, string, string]] : [])])}</section>
+<section aria-labelledby="h-first"><h2 id="h-first">${t('writing.first')}</h2><p>${raw(t('writing.first.note', String(link(store.byId.get('story/poems-stories-and-books')!))))}</p>${cards(store, first.list, { pic: true, lines: first.lines })}</section>
 ${langs.length ? h`<section aria-labelledby="h-lang">${countHead(2, 'Languages and scripts', langs.length, 'h-lang')}${cards(store, langs.slice(0, 60))}</section>` : ''}`);
 
   // Life.

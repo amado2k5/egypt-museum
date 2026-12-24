@@ -50,7 +50,7 @@ export function wordFaults(guides: GuideSource[]): string[] {
   return faults;
 }
 
-function resolve(store: Store, target: Target): GuideLink | undefined {
+export function resolve(store: Store, target: Target): GuideLink | undefined {
   if (Array.isArray(target)) return { url: target[0], label: target[1], hint: '' };
   const [id, part] = target.split('#');
   const r: R | undefined = store.byId.get(id);

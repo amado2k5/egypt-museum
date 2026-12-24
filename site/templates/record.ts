@@ -19,6 +19,7 @@ import { listWay } from '../lib/ways.ts';
 import { citedName, fullName } from '../lib/titles.ts';
 import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, keptBy, picturesOf, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
+import { exhibitSection } from './exhibit.ts';
 import { earlySection, thenNowSection } from './early.ts';
 import { filmSection } from './av.ts';
 import { librarySection } from './library.ts';
@@ -404,6 +405,7 @@ ${descCredit(store, r, repeated)}
 ${visitLink(store, r)}${originsLink(r)}
 ${extra.head}
 </header>
+${exhibitSection(store, r)}
 ${lead}
 ${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}

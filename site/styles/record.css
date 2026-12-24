@@ -92,3 +92,10 @@
 .village-list h3 { margin: 0 0 var(--s-2); }
 .village-list p { margin: 0 0 var(--s-2); }
 .village-list .by { display: block; font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
+/* The exhibit on the subject of this page, at its head: the card with a picture that can be seen. */
+.exhibit { max-width: var(--measure); margin: 0 0 var(--s-6); padding: var(--s-3) var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); border-top: .25rem solid var(--accent-carnelian); }
+.exhibit h2 { margin: 0; padding: 0; border: 0; font: 600 var(--t--1)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.exhibit .cards { display: block; margin: 0; }
+.exhibit .card { padding-bottom: 0; border: 0; }
+.exhibit .card > a { font-size: var(--t-1); }
+.exhibit .thumb { width: 7rem; height: 7rem; }
