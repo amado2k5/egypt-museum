@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Hassan al-Banna, a schoolteacher, founded the [Muslim Brotherhood](/group/muslim-brotherhood/) in 1928, when he was twenty-one or twenty-two years old. {cite:encyclopaedia-of-islam-2 v.1 p.1078 "1906|schoolteacher|Brotherhood"} His father was a watchmaker who also edited a great collection of the sayings of the Prophet. {cite:encyclopaedia-of-islam-2 v.1 p.1078 "watch-maker|editor"} He trained as a teacher in Cairo, and in 1927 the state sent him to a school in [Ismailia](/place/ismailia/), on the Suez Canal. {cite:encyclopaedia-of-islam-2 v.1 p.1078 "1927|government schoolteacher"} He held that Muslim society was sick, and that only a return to its first sources could heal it. {cite:encyclopaedia-of-islam-2 v.1 p.1078 "sicknesses|springs"} He preached in mosques and coffee-houses up and down the Canal Zone, and organised his followers in small cells. {cite:encyclopaedia-of-islam-2 v.1 p.1078 "Canal Zone|cell principle"}
+
+After 1933 he led the movement from Cairo, and asked one prime minister after another for reforms. {cite:encyclopaedia-of-islam-2 v.1 p.1078 "1933|prime ministers"} In the Second World War he was arrested more than once, each time for a short period. {cite:encyclopaedia-of-islam-2 v.1 p.1079 "brief periods"} The movement also had a secret branch for underground work. {cite:egypt-a-country-study-1991 p.93 "secret apparatus"} In 1948 the government dissolved it, and a member murdered the prime minister, Nuqrashi. {cite:egypt-a-country-study-1991 p.97 "ordered to dissolve|murdered Nuqrashi"} In February 1949 al-Banna himself was assassinated, probably by agents of the state's security branch. {cite:egypt-a-country-study-1991 p.97 "February 1949|security branch"}

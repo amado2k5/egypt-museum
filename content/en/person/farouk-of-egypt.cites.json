@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"c1e1f55d7cdce7f1","status":"verified","terms":["1942","British","Nahhas"],"hint":["ordered the king","February 2, 1942"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.96","hash":"9362a2b73adf850c","status":"verified","terms":["1948"],"hint":["scandals","inferior equipment"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.354","hash":"7d815168e4bdca46","status":"verified","terms":["Farouk"],"hint":["11 February 1920","28 April 1936"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.354","hash":"841d9d9baf0be411","status":"verified","terms":["1938","Farida"],"hint":["handsome","20 January 1938"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.354","hash":"85a4ef66b8e92459","status":"verified","terms":["1936","England"],"hint":["sixteen","England"],"offset":0},
+{"s":"source/frus-1945v08","loc":"p.4","hash":"e925caafbf25e69d","status":"verified","terms":["1945","Farouk"],"missing":["American"],"hint":["constitutional Monarch","moderation"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1945v08.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1845","hash":"ca8c9536a24676ff","status":"verified","terms":["22","1952","300"],"hint":["approximately 300","July 22"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1845","hash":"ea78498c5c5476cb","status":"verified","hint":["ultimatum","baby son","6:00 p.m."],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1846","hash":"564a304ca4982406","status":"verified","terms":["Alexandria","Italy"],"hint":["yacht","Italy"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/islam-museum","loc":"person/farouk-of-egypt","hash":"fa54ab01db662f6d","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"473402","hash":"37fa0e9e5fbfbf22","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"473402","hash":"5b9f7da372eb50e2","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"473402","hash":"962ebd1a9fe0e405","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"473402","hash":"afff1a3ec733a4bd","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"473402","hash":"c27353e627321d4c","status":"unverifiable-by-index"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.279","hash":"3503eec667d47b46","status":"verified","terms":["Roman","Homer"],"hint":["copies for practice in handwriting"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n278"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.279","hash":"b3e02994781331c1","status":"verified","terms":["Coptic","Bible"],"hint":["seem to have replaced Homer by"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n278"},
+{"s":"source/myers-ancient-history-1904","loc":"p.378","hash":"962ebd1a9fe0e405","status":"verified","terms":["Iliad","Homer","Achilles"],"missing":["Greek"],"hint":["Wrath"],"offset":0,"leaf":"https://archive.org/details/ancienthistory02myergoog/page/n377"}
+]}

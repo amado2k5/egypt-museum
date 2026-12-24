@@ -11,7 +11,10 @@
 .night-doors text { font: 600 21px/1 var(--sans); fill: #f7f0dc; paint-order: stroke; stroke: #0b0a10; stroke-width: 6px; stroke-linejoin: round; }
 .night-doors circle { fill: #0b0a10; stroke: #f7f0dc; stroke-width: 3; }
 .night-doors a:hover text { fill: #ffd97a; text-decoration: underline; }
-.night-doors a:hover circle { fill: #ffd97a; }
+.night-doors a:hover circle, .night-doors a:focus circle { fill: #ffd97a; }
+.night-doors a:focus { outline: none; }
+.night-doors a:focus text { fill: #ffd97a; text-decoration: underline; }
+.night-doors a:focus circle { r: 12px; stroke-width: 6; }
 .night figcaption { margin-top: var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
 @media (min-width: 45em) { .night-doors { display: block; } }
 @media (min-width: 64em) {
@@ -31,7 +34,7 @@
 .find-big button { min-height: 3.25rem; padding: 0 var(--s-5); font-size: var(--t-0); background: var(--bg-raised); }
 .hall-head, .list-head { margin-bottom: var(--s-5); }
 .hall-head h1 { font-size: var(--t-5); margin-bottom: var(--s-3); }
-.hall-head .fig { margin: var(--s-4) 0 0; background: none; border: 0; }
+.hall-head .fig { margin: var(--s-4) 0 0; column-gap: var(--s-4); background: none; border: 0; }
 .hall-head .fig img { max-height: 26rem; margin: 0; }
 .hall-head .fig figcaption { padding: var(--s-2) 0 0; background: none; border: 0; color: var(--text-muted); }
 .hall-of { margin: var(--s-1) 0 0; font: 400 var(--t--1)/1.45 var(--sans); }

@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.119","hash":"20ea7e887b12a0a9","status":"verified","terms":["Haman","Islam"],"missing":["Bible","Persia","Encyclopaedia"],"hint":["HAMAN","confusion with the minister","Esther"],"offset":0},
+{"s":"source/islam-museum","loc":"person/haman","hash":"c07c0b0d661f2132","status":"unverifiable-by-index"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.331","hash":"b3eb8ef36d187117","status":"verified","hint":["Haman","canal of Sardus","one hundred thousand dinars"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.332","hash":"ab2beb58d0f906f1","status":"verified","hint":["Haman","meandering"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/quran","loc":"28:38","hash":"9bad6049a84346a7","status":"unverifiable-by-index","leaf":"https://islam.museum/en/words/quran/28/#v38"}
+]}

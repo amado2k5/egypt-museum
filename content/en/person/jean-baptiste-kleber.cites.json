@@ -1,0 +1,15 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.157","hash":"39d36263b2668d99","status":"verified","missing":["Cairo","Ottomans"],"hint":["الاف الف فرنج"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.170","hash":"e469937e7bdc485c","status":"verified","missing":["French","Turkish","Arabic"],"hint":["الفرنساوية والتركية والعربية"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.171","hash":"a513a2a38d6182eb","status":"verified","hint":["حكومة ومحاكمة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.171","hash":"bfa8007e74adc745","status":"verified","terms":["14"],"missing":["1800","Sulayman","Halabi","24","Aleppo"],"hint":["كانت اربعة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.171","hash":"fcb346a2e0f56a56","status":"verified","missing":["Protain"],"hint":["بروتاين المهندس"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.172","hash":"bfa8007e74adc745","status":"verified","terms":["14","24"],"missing":["1800","Sulayman","Halabi","Aleppo"],"hint":["اربعة وعشرين","كاتب عربى"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.179","hash":"6ded0442b4b47fe8","status":"verified","missing":["Jean","Baptiste","Kléber","French","Napoleon","1799","Cairo"],"hint":["الجنينة","بالسكينة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.190","hash":"f6de72e7e1e8fb9e","status":"verified","missing":["Gaza"],"hint":["تحرق يده","يتخوزق","الغزى"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.36","hash":"cdbb0bd420d38cbb","status":"verified","terms":["1800","10,000","Heliopolis"],"missing":["20","Ottoman"],"hint":["20th of March, 1800","10,000 French"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n35"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.69","hash":"1fbd28b646b07814","status":"verified","terms":["Britain"],"hint":["bankrupt treasury","forced to fight"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.69","hash":"6ded0442b4b47fe8","status":"verified","terms":["Kléber","French","Napoleon","1799","Cairo"],"missing":["Jean","Baptiste"],"hint":["as his successor"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/wikidata","loc":"Q319302","hash":"6ded0442b4b47fe8","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q319302","hash":"bfa8007e74adc745","status":"unverifiable-by-index"}
+]}

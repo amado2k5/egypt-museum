@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"446191","hash":"8aec2db65811e9f4","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"446191","hash":"a8edce3e094fc88f","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"446191","hash":"afbb653a141b1f8a","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"446191","hash":"b59e75d0ab0a11b5","status":"unverifiable-by-index"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.189","hash":"a9602657848e744f","status":"verified","missing":["Good"],"hint":["Imported wood"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n188"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.87","hash":"d156dd6f1db9d082","status":"verified","hint":["greater realism"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n86"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.87","hash":"d4d1d520ceec1d1a","status":"verified","terms":["Museum","Islamic","Art","Cairo"],"hint":["back-to-back"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n86"}
+]}

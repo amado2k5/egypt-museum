@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.158","hash":"6b9bff31f02723f6","status":"verified","hint":["ibis and baboon"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n157"},
+{"s":"source/met-open-access","loc":"544092","hash":"52f35533d772aad5","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544092","hash":"6519c853663fb736","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544092","hash":"65adc76b3b98a7f8","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544092","hash":"b1b4541ecc90d81c","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544092","hash":"ba9848d768c6693d","status":"unverifiable-by-index"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.253","hash":"18b08cc8f61e2def","status":"verified","terms":["Thoth"],"hint":["god of writing","measurement","moon"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n252"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.253","hash":"c5af9b1d37910baa","status":"verified","terms":["Scribes"],"hint":["tutelary deity"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n252"}
+]}

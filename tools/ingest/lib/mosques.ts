@@ -14,7 +14,7 @@ const ARABIC = /^(?:ال)?(?:مسجد|جامع|زاوي[ةه]|مصلى|مصلي|
  */
 export function cleanMosqueName(ar: string | undefined): string | undefined {
   if (!ar) return undefined;
-  const name = stripHonorifics(ar.normalize('NFC')).replace(/\ufd3f/g, '(').replace(/\ufd3e/g, ')').replace(/\u0640/g, '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+  const name = stripHonorifics(ar.normalize('NFC')).replace(/\ufd3f/g, '(').replace(/\ufd3e/g, ')').replace(/\u0640/g, '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069{}]/g, '')
     .replace(/\s+/g, ' ').trim().replace(/[\s\-–_.,]*[0-9\u0660-\u0669]+$/u, '').replace(/[\s\-–_.,،]+$/u, '').trim();
   // An honorific that stood inside brackets can take the closing one with it.
   const whole = (name.match(/\(/g)?.length ?? 0) > (name.match(/\)/g)?.length ?? 0) ? `${name})` : name;

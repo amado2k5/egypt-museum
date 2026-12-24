@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "archives": [
+  {
+   "name": "black-land.pmtiles",
+   "sha256": "8580c64ce65482b6b288894b6ff4f47c465ba2402705ae5719e607863ca97802",
+   "bytes": 30423795
+  },
+  {
+   "name": "papyrus.pmtiles",
+   "sha256": "b5346b28f2236c0dae683159c709e042430b361cafde98da28a6a05e864b0485",
+   "bytes": 55204289
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Saad Zaghloul asked Britain for Egypt's independence, was arrested for it, and saw the whole country rise in answer. {cite:egypt-a-country-study-1991 p.88 "Zaghlul|complete independence"} He had come to Cairo from a Delta village at fifteen to study at al-Azhar. {cite:encyclopaedia-of-islam-2 v.8 p.751 "1873|Cairo"} He became a lawyer, a judge and, in 1906, Minister of Education. {cite:encyclopaedia-of-islam-2 v.8 p.752 "Minister of Education|1906|lawyer"} On 13 November 1918 he and two friends called on the British high commissioner, and the delegation he then led, the [Wafd](/group/wafd-party/), became a party. {cite:egypt-a-country-study-1991 p.88 "November 13|Wingate|Wafd"}
+
+On 8 March 1919 he was arrested and the next day sent to Malta, and the [revolution](/event/1919-egyptian-revolution/) broke out. {cite:egypt-a-country-study-1991 p.89 "deported to Malta|uprising"} In April he was free. {cite:encyclopaedia-of-islam-2 v.8 p.753 "8 March 1919|7 April 1919"} In December 1921 he was sent away again, this time to the Seychelles. {cite:egypt-a-country-study-1991 p.90 "December 23|Seychelles"} The elections of January 1924 gave his party about nine seats in ten, and he formed "the people's cabinet". {cite:encyclopaedia-of-islam-2 v.8 p.753 "90%|people's cabinet"} It lasted less than a year. In November the British commander of the army, Lee Stack, was shot in Cairo; Britain demanded £500,000 and more, and Zaghloul resigned. {cite:egypt-a-country-study-1991 p.92 "Stack|500,000|resigned"} He died in 1927. His wife was [Safiya Zaghloul](/person/safiya-zaghloul/), the daughter of a prime minister. {cite:encyclopaedia-of-islam-2 v.8 p.752 "daughter|Prime Minister|married"}

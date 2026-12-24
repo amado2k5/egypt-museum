@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+In this period two powers shared Egypt: the Hyksos, kings of foreign origin, at [Avaris](/place/avaris/) in the Delta, and Egyptian kings at [Thebes](/place/thebes/). {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.318 "stronghold of Avaris"} {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.325 "in Thebes and probably throughout Upper Egypt"} How it began depends on the teller. [Manetho](/person/manetho/) speaks of men from the east who took the land without a battle. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.318 "without a battle"} The name Hyksos, which he explained as "shepherd kings", is more likely an Egyptian title, "ruler of foreign lands". {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.321 "Shepherd Kings|Ruler of Countries"} Learning did not stop: a famous [book of arithmetic](/object/rhind-mathematical-papyrus/) was copied under the Hyksos king Apepi. {cite:budge-a-short-history-of-the-egyptian-people-with-chapters-1914 p.90 "Rhind Mathematical Papyrus"} The period ended when [Ahmose I](/person/ahmose-i/) of Thebes took Avaris. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.330 "One captured Avaris"} The [chapter on this period](/period/second-intermediate/) says more.

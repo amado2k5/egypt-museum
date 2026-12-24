@@ -1,4 +1,4 @@
-// Checks that need a real browser: accessibility (axe-core, WCAG 2.2 AA), and every layout at thirteen screen
+// Checks that need a real browser: accessibility (axe-core, WCAG 2.2 AA), and every layout at fourteen screen
 // sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode.
 //
 //   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /places/from-here/,/people/]
@@ -23,7 +23,7 @@ if (!existsSync(join(DIST, 'index.html'))) { console.error('The site is not buil
 
 export const SIZES: [string, number, number][] = [
   ['small phone', 320, 568], ['phone', 360, 740], ['phone', 390, 844], ['large phone', 430, 932],
-  ['phone on its side', 844, 390], ['tablet', 768, 1024], ['tablet on its side', 1024, 768],
+  ['small phone on its side', 740, 360], ['phone on its side', 844, 390], ['tablet', 768, 1024], ['tablet on its side', 1024, 768],
   ['small laptop', 1280, 720], ['laptop', 1366, 768], ['laptop', 1440, 900], ['desktop or TV', 1920, 1080],
   ['large desktop', 2560, 1440], ['4K projector', 3840, 2160],
 ];
@@ -47,6 +47,15 @@ const server = createServer((req, res) => {
 await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
 const address = server.address();
 const base = `http://127.0.0.1:${typeof address === 'object' && address ? address.port : 0}`;
+
+/** The addresses of all pages of this build. */
+function sitemapUrls(): string[] {
+  const urls: string[] = [];
+  for (let i = 1; existsSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`)); i++) {
+    for (const m of readFileSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) urls.push(m[1]);
+  }
+  return urls;
+}
 
 /** One page of each template. Record pages: the first record of each class in the sitemap order. */
 function samplePages(): string[] {
@@ -76,10 +85,7 @@ function samplePages(): string[] {
     // Film, sound and shapes: the list, a film with captions in two languages, a sound, and an object with a 3D model.
     '/collection/film-sound-shapes/', '/collection/film-sound-shapes/frogs-ancient-egypt/', '/collection/film-sound-shapes/evening-tahrir-square/',
     '/object/petrie-uc15581/'];
-  const urls: string[] = [];
-  for (let i = 1; existsSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`)); i++) {
-    for (const m of readFileSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) urls.push(m[1]);
-  }
+  const urls = sitemapUrls();
   const first = (re: RegExp) => { const u = urls.find((x) => re.test(x)); if (u) pages.push(u); };
   for (const cls of ['person', 'place', 'monument', 'object', 'event', 'state', 'work', 'source', 'topic', 'deity', 'group', 'holder', 'sign', 'story', 'period', 'reach']) {
     first(new RegExp(`^/${cls}/[^/]+/$`));
@@ -101,6 +107,8 @@ function samplePages(): string[] {
   first(/^\/places\/arabic\/$/);
   first(/^\/places\/arabic\/\d+\/$/);
   for (const u of ['/place/giza-governorate/', '/place/markaz-zagazig/', '/place/cairo/', '/place/abd-al-halim/', '/place/tiran-island/',
+    // A chapter that opens with a picture, an account that begins with the line under the title, a tomb with its owner.
+    '/period/fatimid/', '/person/ibn-khaldun/', '/monument/kv11/', '/story/the-rosetta-stone/show/',
     '/person/hatshepsut/', '/monument/great-pyramid-of-giza/', '/period/new-kingdom/', '/at/thebes/new-kingdom/', '/person/saladin/',
     // Names in hieroglyphs: Hatshepsut above has a serekh and two cartouches; a ruler with a lost sign, and the
     // ruler with the widest cartouche. A sign with a few rulers, and a sign with more rulers than its page lists.
@@ -154,13 +162,20 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
     if (filled) await page.waitForSelector(filled, { state: 'attached', timeout: 60_000 }).catch(() => add('script', `the script of the page did not finish in 60 s (no ${filled})`));
   }
   // A show fits its text 200 ms after a change of size (site/scripts/show.js); a measure before that sees the old text.
-  const settled = async () => { if (js && url.endsWith('/show/')) await page.waitForTimeout(400); };
-  // Without JavaScript three sizes are enough: the layout is the same, less the two switches.
-  const sizes = js ? SIZES : [SIZES[0], SIZES[5], SIZES[10]];
+  const settled = async () => {
+    if (!js || !url.endsWith('/show/')) return;
+    await page.waitForTimeout(400);
+    await page.waitForSelector('[data-fitting]', { state: 'detached', timeout: 30_000 }).catch(() => add('script', 'the slides of the show did not come to rest in 30 s'));
+  };
+  // Without JavaScript four sizes are enough: the layout is the same, less the two switches.
+  const sizes = js ? SIZES : SIZES.filter(([, w]) => w === 320 || w === 740 || w === 768 || w === 1920);
   for (const [label, w, hgt] of sizes) {
     await page.setViewportSize({ width: w, height: hgt });
     await settled();
     for (const message of await layoutProblems(page)) add(`${w}×${hgt} (${label})${js ? '' : ', no JavaScript'}`, message);
+    // On a low screen the header leaves room for the page: its heading begins in the upper half.
+    const top = hgt < 480 ? await page.evaluate("document.querySelector('h1')?.getBoundingClientRect().top + scrollY") as number : 0;
+    if (top > hgt / 2) add(`${w}×${hgt} (${label})`, `the heading of the page begins at ${Math.round(top)}px, below the middle of the screen`);
   }
   if (!js) return;
   // Room mode, on a television and on a projector.
@@ -179,6 +194,8 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
     await page.waitForTimeout(150);
     for (const [w, hgt] of [[390, 844], [1440, 900]]) {
       await page.setViewportSize({ width: w, height: hgt });
+      // axe loses its place when a slide is divided while it reads.
+      await settled();
       const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       for (const v of result.violations) {
         add(`axe, ${scheme}, ${w}×${hgt}`, `${v.id}: ${v.help} (${v.nodes.length} element${v.nodes.length > 1 ? 's' : ''}; first: ${v.nodes[0]?.target.join(' ')})`);
@@ -186,6 +203,49 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
     }
   }
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' });
+}
+
+/** A show in a classroom: on a screen that people sit in front of, no slide but the last is taller than the screen, and no word is small. */
+async function lookAtShow(page: Page, url: string): Promise<void> {
+  await page.goto(base + url, { waitUntil: 'load' });
+  await page.evaluate("for (const i of document.querySelectorAll('img')) i.loading = 'eager'");
+  for (const [w, hgt] of [[1920, 1080], [1280, 720], [1366, 768], [1024, 768]]) {
+    await page.setViewportSize({ width: w!, height: hgt! });
+    await page.waitForTimeout(400);
+    await page.waitForSelector('[data-fitting]', { state: 'detached', timeout: 30_000 }).catch(() => findings.push({ page: url, where: `${w}×${hgt}, the show`, message: 'the slides did not come to rest in 30 s' }));
+    const bad = await page.evaluate(`[...document.querySelectorAll('[data-slide]:not(.slide-end)')].flatMap((s, i) => {
+      const small = [...s.querySelectorAll('h1, h2, h3, h4, p, li, figcaption')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 12).length;
+      return [...(s.scrollHeight > innerHeight + 2 ? ['slide ' + (i + 1) + ' is ' + (s.scrollHeight - innerHeight) + ' pixels taller than the screen'] : []), ...(small ? ['slide ' + (i + 1) + ' has type under 12 pixels'] : [])];
+    })`) as string[];
+    for (const message of bad) findings.push({ page: url, where: `${w}×${hgt}, the show`, message });
+  }
+}
+
+/** The museum with a remote control: from the home page to a story, to a door, along the rulers and back, with arrows and Enter only. */
+async function lookWithRemote(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  const at = () => new URL(page.url()).pathname;
+  const open = async (url: string) => { await page.goto(`${base}${url}?room=1`, { waitUntil: 'load' }); await page.waitForSelector('.room-keys', { timeout: 10_000 }); };
+  const press = async (key: string, want: RegExp | undefined, what: string) => {
+    const from = at();
+    await page.keyboard.press(key);
+    if (!want) return;
+    const there = await page.waitForURL((u) => want.test(u.pathname) && u.pathname !== from, { timeout: 5_000, waitUntil: 'load' }).then(() => true, () => false);
+    if (!there) findings.push({ page: from, where: 'remote control', message: `${what}: the key ${key} led to ${at()}` });
+  };
+  await open('/');
+  if (!(await page.textContent('.room-keys'))?.includes('Enter')) findings.push({ page: '/', where: 'remote control', message: 'no line names the keys' });
+  await press('ArrowRight', /^\/story\/[^/]+\/show\/$/, 'the walk along the river');
+  await open('/');
+  for (const message of await layoutProblems(page)) findings.push({ page: '/', where: '1920×1080, with the line of the keys', message });
+  await press('ArrowDown', undefined, '');
+  await press('Enter', /^\/reach\/[^/]+\/$/, 'a door on the picture of the night');
+  if (existsSync(join(DIST, 'person/hatshepsut/index.html')) && existsSync(join(DIST, 'person/thutmose-iii/index.html'))) {
+    await open('/person/hatshepsut/');
+    await press('ArrowRight', /^\/person\/thutmose-iii\/$/, 'later from Hatshepsut');
+    await page.waitForSelector('.room-keys');
+    await press('ArrowLeft', /^\/person\/hatshepsut\/$/, 'and back again');
+  }
 }
 
 // Several visitors at a time, each with a browser context of its own, take the next page from one list. A page that
@@ -207,6 +267,20 @@ try {
       }
       await context.close();
     }));
+  }
+  // Every show, and the way through the museum with a remote control.
+  const shows = quick ? [] : (only ?? sitemapUrls()).filter((u) => /^\/story\/[^/]+\/show\/$/.test(u));
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(VISITORS, shows.length) }, async () => {
+    const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    while (next < shows.length) await lookAtShow(page, shows[next++]!);
+    await context.close();
+  }));
+  if (!only || only.includes('/')) {
+    const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    await lookWithRemote(await context.newPage()).catch((e) => { findings.push({ page: '/', where: 'remote control', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
+    await context.close();
   }
 } finally {
   await browser.close();

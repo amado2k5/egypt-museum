@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.381","hash":"71a24971cbeaeb36","status":"verified","terms":["1940"],"hint":["Doria","1940"],"offset":0},
+{"s":"source/frus-1955-57v17","loc":"p.176","hash":"180adfdd8e94f08c","status":"verified","terms":["Nasser","Americans"],"hint":["American-inspired"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v17.xml"},
+{"s":"source/frus-1955-57v17","loc":"p.176","hash":"354f302fe841df8f","status":"verified","terms":["Doria","Shafik"],"hint":["Doria Shafik","hunger strike"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v17.xml"},
+{"s":"source/frus-1955-57v17","loc":"p.176","hash":"36608a11579def70","status":"verified","terms":["Indian","Cairo"],"missing":["1957"],"hint":["February 6","Indian Embassy"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v17.xml"},
+{"s":"source/frus-1955-57v17","loc":"p.176","hash":"6e7fbc292dd0c9b8","status":"verified","terms":["Israel","Arab","Nasser"],"hint":["dictatorial","refugee","withdrawal"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v17.xml"},
+{"s":"source/wikidata","loc":"Q108899022","hash":"203ec45ad6e5ee4c","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4120224","hash":"354f302fe841df8f","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4120224","hash":"edd8406009518fae","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4120224","hash":"f84c2c52d0321215","status":"unverifiable-by-index"}
+]}

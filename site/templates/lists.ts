@@ -9,6 +9,8 @@ export type ListOpts = {
   /** The address of the first page; later pages are `<base>2/`, `<base>3/`. */
   base: string;
   title: string;
+  /** The title of the page in a tab and in a search engine, when the heading alone is also the heading of another page. */
+  full?: string;
   intro?: Raw | string;
   items: R[];
   crumbs: [string, string][];
@@ -39,7 +41,7 @@ ${p === 1 && o.top ? o.top : ''}
 ${slice.length ? cards(store, slice, { pic: o.pic, ar: o.ar, from: o.from, cert: o.cert }) : h`<p>Nothing is recorded here yet.</p>`}
 ${pager(o.base, p, pages)}</div>`;
     out.page(url, page(store, {
-      url, title: pages > 1 ? `${o.title}, page ${p}` : o.title, hall: o.hall, chapter: o.chapter, reach: o.reach,
+      url, title: pages > 1 ? `${o.full ?? o.title}, page ${p}` : o.full ?? o.title, hall: o.hall, chapter: o.chapter, reach: o.reach,
       desc: typeof o.intro === 'string' ? o.intro : undefined, layout: 'p-list',
     }, body));
   }
@@ -74,12 +76,12 @@ export function azIndex(store: Store, out: Out, o: ListOpts & { featured?: R[] }
 ${o.top ?? ''}
 ${nav}
 ${featured.length ? h`<h2>Start here</h2>${cards(store, featured, { pic: o.pic })}` : ''}</div>`;
-  out.page(o.base, page(store, { url: o.base, title: o.title, hall: o.hall, chapter: o.chapter, reach: o.reach,
+  out.page(o.base, page(store, { url: o.base, title: o.full ?? o.title, hall: o.hall, chapter: o.chapter, reach: o.reach,
     desc: typeof o.intro === 'string' ? o.intro : undefined, layout: 'p-list' }, body));
   let pages = 1;
   for (const l of letters) {
     pages += listPages(store, out, {
-      ...o, base: `${o.base}${l}/`, title: `${o.title}: ${l.toUpperCase()}`, intro: undefined, top: nav,
+      ...o, base: `${o.base}${l}/`, title: `${o.title}: ${l.toUpperCase()}`, full: undefined, intro: undefined, top: nav,
       items: groups.get(l)!.slice().sort(byName), crumbs: [...o.crumbs, [o.base, o.title]],
     });
   }

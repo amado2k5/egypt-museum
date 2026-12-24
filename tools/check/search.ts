@@ -110,8 +110,12 @@ export async function searchProblems(): Promise<Problem[]> {
   }
   const groups = nameGroups(objects);
   const lists = new Map<string, Set<string>>();
-  /** Looks one record up by each of its names. */
-  const ask = async (r: R, cls: string, file: string, line?: number): Promise<void> => {
+  const store = loadStore();
+  /**
+   * Looks one record up by each of its names: those of the source, and those that the build gives it (`shown`). The
+   * build writes "KV11, tomb of Ramesses III" where the source has "KV11"; a visitor may type either.
+   */
+  const ask = async (r: R, cls: string, file: string, line?: number, shown: R = r): Promise<void> => {
     records++;
     const url = r.url ?? `/${r.id}/`;
     const number = museumNumber(r);
@@ -122,8 +126,9 @@ export async function searchProblems(): Promise<Problem[]> {
       const held = (load(idUrl(key).slice(1)) as unknown as Record<string, string[][]> | null)?.[key];
       if (!held?.some((h) => h[0] === url)) problems.push({ file, ...(line ? { line } : {}), message: `${r.id} is not found by its number "${key}"` });
     }
-    for (const name of namesOf(r)) {
-      names++;
+    const built = namesOf(shown);
+    names += built.length;
+    for (const name of new Set([...namesOf(r), ...built])) {
       const group = cls === 'object' && name !== number ? groups.get(cut(name).sq) : undefined;
       if (group) {
         // The name leads to the list of the group, and the list holds this object.
@@ -171,14 +176,15 @@ export async function searchProblems(): Promise<Problem[]> {
       const lines = readFileSync(join(ROOT, file), 'utf8').split('\n');
       for (let i = 0; i < lines.length; i++) {
         if (!lines[i]) continue;
-        await ask(JSON.parse(lines[i]) as R, cls, file, i + 1);
+        const r = JSON.parse(lines[i]) as R;
+        await ask(r, cls, file, i + 1, store.byId.get(r.id));
       }
     }
   }
   // A story is a file of content/ and not a line of data/: the index has a record for each.
   for (const s of loadStories()) await ask({ ...storyRecord(s, () => true), cls: 'story' } as unknown as R, 'story', s.file);
   // The early pictures have pages of their own in the Collection hall: each is found by its titles and by what it shows.
-  for (const p of gallery(loadStore()).byId.values()) await ask(pictureEntry(p), 'media', 'data/media');
+  for (const p of gallery(store).byId.values()) await ask(pictureEntry(p), 'media', 'data/media');
   if (records !== index.records || names !== index.names) {
     problems.push({ file: 'dist/search/index.json', message: `the index was built from ${index.records} records and ${index.names} names; the data has ${records} and ${names}: build again` });
   }

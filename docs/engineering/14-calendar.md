@@ -178,6 +178,22 @@ out. The name of a dynasty is a link in its first row of a chapter. This keeps t
 A century page and a year page show the rows with years that touch them, with the words "Only a ruler whose years
 of rule a record gives is listed. The list can have gaps."
 
+### How the page looks
+
+The page was 78,500 pixels high at 1440 × 900, under a menu of thirty bare numbers. Now each chapter is a `<details>`
+element, closed at first, and its line says the number, the name and the years of the chapter, how many rulers it
+holds, the first and the last of them, and the number of gaps. The thirty lines are the menu and the overview in one
+(4,150 pixels). A small drawing in each line shows the chapter as a band: a block for each rule, a thin red line for
+the years with no ruler in the records. It repeats what the list says, so a screen reader does not hear it.
+`<details>` works without JavaScript; `site/scripts/fold.js` adds one button for all chapters, opens the chapter that
+an address names (`/time/rulers/#c-fatimid`) and opens all of them for the printer. Decision D299.
+
+### Earlier and later
+
+The compass on the page of a ruler follows this list, so "later" from Hatshepsut is Thutmose III, and "earlier"
+leads back to Hatshepsut (`site/lib/succession.ts`, decision D294). A person stands in the line once, at the first
+rule. Governors under a caliph, a sultan or an emperor have a line of their own beside the one of their lords.
+
 ## 4. Today and Surprise me
 
 `/time/today/` loads `today.js`: three statements that read the month and the day from the clock of the device
@@ -201,7 +217,7 @@ The numbers come from the output of the build and from the built files.
 | Day pages | 366 | `/day/01-01/` | 75,378 |
 | The index of the days | 1 | `/day/` | 25,470 |
 | The index of the centuries | 1 | `/time/centuries/` | 18,660 |
-| The rulers in order | 1 | `/time/rulers/` | 189,690 |
+| The rulers in order | 1 | `/time/rulers/` | 190,768 |
 | Today | 1 | `/time/today/` | 25,485 |
 | Surprise me | 1 | `/surprise/` | 64,580 |
 

@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/crs-r43183-egypt-in-crisis-2013","loc":"p.12","hash":"63cf6f6aa4b0aa8e","status":"verified","terms":["2012","51.7"],"hint":["51.7%","June 2012"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20130912_R43183_50a6b56be773e98752087d486bbd52de1d565a40.pdf"},
+{"s":"source/crs-r43183-egypt-in-crisis-2013","loc":"p.12","hash":"b2db3d403d012edc","status":"verified","terms":["Prices"],"hint":["fuel shortages","former Mubarak regime"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20130912_R43183_50a6b56be773e98752087d486bbd52de1d565a40.pdf"},
+{"s":"source/crs-r43183-egypt-in-crisis-2013","loc":"p.13","hash":"358ac121e7182143","status":"verified","terms":["2013"],"hint":["July 3, 2013","hundreds of thousands"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20130912_R43183_50a6b56be773e98752087d486bbd52de1d565a40.pdf"},
+{"s":"source/crs-r43183-egypt-in-crisis-2013","loc":"p.14","hash":"358ac121e7182143","status":"verified","terms":["2013"],"hint":["arrested Morsi"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20130912_R43183_50a6b56be773e98752087d486bbd52de1d565a40.pdf"},
+{"s":"source/crs-rl33003-egypt-2025-06-12","loc":"p.6","hash":"2862afeef82a5cc0","status":"verified","terms":["Mohamed","Morsi"],"hint":["truly competitive presidential election","one-year presidency"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2025-06-12_RL33003_edab0e9017cf9010d37cd9d0f30f74538ada72b1.pdf"},
+{"s":"source/crs-rl33003-egypt-2025-06-12","loc":"p.6","hash":"dccfdf59f0311dd4","status":"verified","terms":["1,150"],"hint":["1,150 demonstrators"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2025-06-12_RL33003_edab0e9017cf9010d37cd9d0f30f74538ada72b1.pdf"},
+{"s":"source/islam-museum","loc":"person/mohamed-morsi","hash":"82ee96f882fd4905","status":"unverifiable-by-index"},
+{"s":"source/pbs-morsi-2019","loc":"","hash":"2862afeef82a5cc0","status":"unverifiable-by-index"},
+{"s":"source/pbs-morsi-2019","loc":"","hash":"7d43fff9f9805396","status":"unverifiable-by-index"},
+{"s":"source/pbs-morsi-2019","loc":"","hash":"97c44a44aad62c9d","status":"unverifiable-by-index"},
+{"s":"source/pbs-morsi-2019","loc":"","hash":"b56cb448bf60e681","status":"unverifiable-by-index"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.68","hash":"2625301e525a8702","status":"verified","hint":["22 November","judicial supervision"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"}
+]}

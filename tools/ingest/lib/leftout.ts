@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../../safety/blocked.ts';
 import { ROOT } from './paths.ts';
-import { classify, ids, type WdEntity, type WdLabel } from './wd.ts';
+import { classify, ids, isSite, type WdEntity, type WdLabel } from './wd.ts';
 
 /** The reasons, in the words of the brief of the report. */
 export type Why = 'type not in the table' | 'type left out on purpose' | 'the content-safety block' | 'no English label' | 'another reason';
@@ -59,7 +59,8 @@ export function verdict(e: WdEntity, r: KeepRules): Verdict {
   if (cls === 'place') return { keep: true, cls, kind };
   if (r.out.has(e.q)) return out('type left out on purpose', 'skip: an entity that the table names as not of the history of Egypt');
   if (!e.en || /^Q\d+$/.test(e.en)) return out('no English label', 'skip: no English label');
-  if (r.thin.has(kind) && !substance(e)) return out('another reason', `skip: thin ${kind}`);
+  // A numbered tomb of Thebes that the source types as an archaeological site is known to scholars: not thin.
+  if (r.thin.has(kind) && !substance(e) && !(cls === 'monument' && isSite(e))) return out('another reason', `skip: thin ${kind}`);
   if (cls === 'person') {
     if (!(e.sl.en || e.sl.ar || e.sl.arz || e.c.P39 || e.c.P97)) return out('another reason', 'skip: person with no article and no office');
     const occ = ids(e, 'P106').map((q) => r.labelOf(q) ?? '').join(' | ');

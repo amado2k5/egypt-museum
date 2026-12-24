@@ -21,8 +21,9 @@ logpush = false
 [observability]
 enabled = false
 
-# The heartbeat. AuraDB Free pauses an instance after 72 hours without activity and deletes it after more than 30
-# days paused. Once a day is well inside the 72 hours; a cron cannot say "every 36 hours".
+# The heartbeat: one small write a day. AuraDB Free pauses an instance after 72 hours without activity and deletes it
+# after more than 30 days paused. Once a day is well inside the 72 hours; a cron cannot say "every 36 hours".
+# .github/workflows/neo4j-awake.yml writes the same mark when the owner starts it, for the time when no graph Worker is deployed.
 [triggers]
 crons = ["23 4 * * *"]
 

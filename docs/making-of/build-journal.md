@@ -591,3 +591,37 @@ is kept for the next round, beside the errors that the writers found in the reco
 - **The check was slow and not the site.** The browser check stopped at a film page after 30 seconds. The page was sound:
   the test browser lay on a disk that was busy with the upload of the picture packs. From a disk in memory, the same page
   passed in under four seconds.
+
+## 24 December 2026 · Set 26 · What two strangers found, and what we did about it
+
+Two fresh agents with no part in the work read the whole museum as visitors would. One of them wrote: "Not ready today." This
+set closes most of their points; the rest are in work.
+
+- **What to see first.** A list for each of the 27 governorates, chosen by hand: 208 sights. A rule had put hamlets before the
+  pyramids. Twelve famous names can no longer be seen anywhere, such as the tomb of Alexander, and the lists leave them out.
+- **Egypt after the pharaohs.** The first harvest of objects had stopped at the ancient departments of the museums. 7,105
+  objects came in from Christian, Islamic and modern Egypt, 6,305 of them with a picture.
+- **Behind the name of a village.** 525 villages now tell in one sentence why they are called so, who founded them, or what
+  stood there before. 388 villages that no longer exist stand on the pages of the villages that have their land.
+- **Accounts.** 1,087 record pages now open with an account, 150 more than at the last entry. Among the new ones are 21 of
+  monuments, 13 of events, 63 of people from Amr ibn al-As to Nasser, and 51 of places, dynasties and gods.
+- **A better witness.** The thirteen volumes of the Encyclopaedia of Islam lay in the library, but nobody could cite them,
+  because their scans have no title. Now they can be cited by page. They gave the number of the dead of the earthquake of 1992,
+  and what the physician Ibn al-Nafis had written about the blood and the lungs.
+- **Two records for one person.** 54 people, temples and objects stood in the museum twice, under two spellings. Each pair was
+  read with its dates before it was joined. The old addresses still lead to the page.
+- **The way to the live site.** A deploy that is killed in the middle now heals itself at the next start. There is one list of
+  steps for the founder. Nothing in this repository writes to the live services before the founder starts it.
+
+**What went wrong, and what it taught.**
+
+- **`&#39;` on eight pages.** Eight names of makers carried a code instead of an apostrophe. The check of the built site found
+  them in GitHub, not here. Now the repair is in the one place that every record passes, and a data check looks for such codes.
+- **A check that ate the memory.** The new check for double titles kept a piece of every page, and each piece kept its whole
+  page. After 100,000 pages the check ran out of memory. A copy of the title lets the page go.
+- **A workflow that would have started by itself.** A helper wrote a daily job that keeps the free database awake. On the day
+  of the merge it would have begun to write there, before the founder had started anything. It now starts by hand.
+- **Numbers from memory.** This entry first said "185 more accounts" and gave a wrong quotation. The count from the history of
+  the repository gave 150, and the report itself had other words. A number is now counted again on the day it is written.
+- **Memory that was not memory.** The builds suddenly took eight minutes instead of two. The Mac had moved parts of our disks in
+  memory to its swap file. The answer was to run one heavy job at a time.

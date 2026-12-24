@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/archaeology-ahhotep-2026","loc":"","hash":"63522bc182c0d2ec","status":"unverifiable-by-index"},
+{"s":"source/archaeology-ahhotep-2026","loc":"","hash":"9065afdd878990e8","status":"unverifiable-by-index"},
+{"s":"source/archaeology-ahhotep-2026","loc":"","hash":"a15d0298d1c38c57","status":"unverifiable-by-index"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.39","hash":"228e9f92a3a1ad34","status":"verified","terms":["Mariette","Ahhotep","Naga"],"missing":["1859","Auguste","Dra"],"hint":["gilded sarcophagus of the Queen Aahhotep"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n38"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.39","hash":"cd02624114e2dbcd","status":"verified","terms":["Mariette"],"hint":["Boarding the Mudir's boat"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n38"},
+{"s":"source/baikie-history-of-egypt-from-the-earliest-times-to-the-1929","loc":"p.25","hash":"5b838fc19ac4384b","status":"verified","terms":["Ahhotep","Ahmose"],"hint":["mother of both King Aahmes"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34561/page/n24"},
+{"s":"source/baikie-history-of-egypt-from-the-earliest-times-to-the-1929","loc":"p.25","hash":"dfb9600dd68e211d","status":"verified","missing":["Tetisheri"],"hint":["Queen Tetashera"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34561/page/n24"},
+{"s":"source/baikie-history-of-egypt-from-the-earliest-times-to-the-1929","loc":"p.31","hash":"228e9f92a3a1ad34","status":"verified","terms":["1859","Mariette","Ahhotep"],"missing":["Auguste","Dra","Naga"],"hint":["1859","Mariette's workmen"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34561/page/n30"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.31","hash":"5b838fc19ac4384b","status":"verified","terms":["Ahhotep","Ahmose"],"hint":["Ahhotep be shown practically the same deference"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n30"}
+]}

@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Mustafa al-Nahhas led Egypt's largest party for twenty-five years and was prime minister again and again, never for long. {cite:encyclopaedia-of-islam-2 v.7 p.958 "leadership|1927|office"} He was a judge of peasant family. In 1919 he joined [Saad Zaghloul](/person/saad-zaghloul/), and he went with him into exile in the Seychelles. {cite:encyclopaedia-of-islam-2 v.7 p.958 "peasant|judge|Seychelles"} When Zaghloul died in 1927, Nahhas took over the [Wafd](/group/wafd-party/). {cite:encyclopaedia-of-islam-2 v.7 p.958 "1927|took over"} In 1936 he signed the [treaty](/event/anglo-egyptian-treaty-of-1936/) that left 10,000 British soldiers at the Suez Canal. {cite:egypt-a-country-study-1991 p.92 "10,000|August 26"}
+
+In February 1942, with a German army near, the British ambassador ordered King [Farouk](/person/farouk-of-egypt/) to call Nahhas to power. {cite:egypt-a-country-study-1991 p.94 "Rommel|Lampson|ordered"} It hurt his party, and so did the *Black Book* of 1943, in which a former friend listed cases of corruption. {cite:egypt-a-country-study-1991 p.94 "Black Book|1943|corrupt"} In October 1951 he cancelled his own treaty. {cite:egypt-a-country-study-1991 p.97 "October 1951|abrogating"} The king dismissed him the day after the fire of Cairo, in January 1952. {cite:encyclopaedia-of-islam-2 v.7 p.959 "January 1952|dismissed"} He was in Europe when the officers took power in July; he flew home, but his time was over. {cite:encyclopaedia-of-islam-2 v.7 p.959 "Europe|flew back"} He died in 1965. {cite:encyclopaedia-of-islam-2 v.7 p.958 "1965"}

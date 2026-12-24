@@ -290,6 +290,12 @@ for (const s of [...docScans].sort((a, b) => (a.doc < b.doc ? -1 : 1))) {
 
 const written = writeShards('source', 'library', recs);
 mkdirSync(DERIVED, { recursive: true });
+// Books of islam.museum whose scans carry no usable title: the volumes are written down by hand.
+type ByHand = { id: string; book: string; vols: XVol[] };
+for (const b of (JSON.parse(readFileSync(join(ROOT, 'schema', 'im-volumes.json'), 'utf8')) as { books: ByHand[] }).books) {
+  if (imEntries.some((e) => e.id === b.id)) throw new Error(`schema/im-volumes.json: ${b.id} is found without help now; take it out of the list`);
+  imEntries.push({ id: b.id, how: 'schema/im-volumes.json', book: b.book, lic: 'unknown', x: { vols: b.vols, indexed: true, pages: b.vols.reduce((n, v) => n + (v.n ?? 0), 0) } });
+}
 imEntries.sort((a, b) => (a.id < b.id ? -1 : 1));
 writeFileSync(imFile, imEntries.map((e) => JSON.stringify(e)).join('\n') + (imEntries.length ? '\n' : ''));
 

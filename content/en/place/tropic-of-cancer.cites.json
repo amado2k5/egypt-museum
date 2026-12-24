@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.268","hash":"7822303a549f0443","status":"verified","hint":["Tropic of Cancer"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n267"},
+{"s":"source/amelia-edwards-a-thousand-miles-up-the-nile-1888","loc":"p.403","hash":"7822303a549f0443","status":"verified","hint":["limit of the Tropic"],"offset":0,"leaf":"https://archive.org/details/thousandmilesupn01edwa/page/n402"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.632","hash":"4d3226018a7edc0d","status":"verified","hint":["descended perpendicularly"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n631"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.633","hash":"b1bfc90fd70168a5","status":"verified","terms":["Eratosthenes"],"hint":["Eratosthenes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n632"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.679","hash":"7336e36cb277d54d","status":"verified","terms":["Nile","Hor","Kalabsha"],"missing":["1914"],"hint":["tropic of Cancer"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n678"},
+{"s":"source/wikidata","loc":"Q176635","hash":"7cbdbb1eeee2e70f","status":"unverifiable-by-index"}
+]}

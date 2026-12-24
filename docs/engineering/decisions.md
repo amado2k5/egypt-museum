@@ -1696,4 +1696,135 @@ are not known, the name stays in Arabic letters. Why: this is what a visitor fro
 Set aside: sentences made by a rule from the words "named after", which would give thousands, with founders and saints mixed up; and the
 field name `x.told`, which the entries of Ali Mubarak have.
 
-**D310 · The objects to start with are chosen by hand, by age.** A rule showed the first 24 objects of the first rank, and by the alphabet and the size of the collections they were almost all of the New Kingdom. `schema/start-objects.json` names 48 objects in five ages; three quarters come after the pharaohs. The page says that the AI builder chose them. The later objects of Set 20 (D250 to D256) made this possible: before them the museum had hardly a picture of a Coptic or Islamic object.
+**D310 · The objects to start with are chosen by hand, by age.** A rule showed the first 24 objects of the first rank, and by the alphabet and the size of the collections they were almost all of the New Kingdom. `schema/start-objects.json` names 48 objects in five ages; three quarters come after the pharaohs. The page says that the AI builder chose them. The later objects of Set 20 (D250 to D256) made this possible: before them the museum had hardly a picture of a Coptic or Islamic object. A nude figure of ancient art keeps its page (D140) but does not stand in this list: it is the first row that a class sees.
+
+**D311 · Villages that had to move say so, and say whose history the page tells.** The 45 places of Markaz Nasr carry names
+of the old valley of Nubia. `schema/moved.json` puts one note at the head of each page: the lake covered the valley, the
+people moved to new villages near Kom Ombo in 1963 and 1964, and the history on the page is that of the old village. Why:
+without it a visitor reads a history of 1478 under a point where no village stood before 1963. The note rests on one page of
+the American country study, which names no single village; that every place of the district is meant is this museum's reading.
+Set aside: two records for each village, an old one and a new one, because no source gives the points of all the old ones.
+Reversible: the file is the only place where the rule lives.
+
+**D312 · The Encyclopaedia of Islam is cited by volume and page of its scan.** Its thirteen volumes were in the library, but their
+scans carry no title, so the source record of islam.museum had no volumes and nobody could cite a page. `schema/im-volumes.json`
+names the volumes by hand, and `tools/ingest/library.ts` adds them to `derived/library/im-sources.jsonl`. Volume 5 is bound in
+three parts: 5-1, 5-2 and 5-3. Why: it is the best single witness for the people and places of the Islamic era; it gave the number
+of the dead of the earthquake of 1992 and the teaching of Ibn al-Nafis on the blood. The work is in copyright: the museum cites
+it, in its own words, and copies nothing. Reversible: take the entry out of the file.
+
+**D280 · A deploy marks every path that it is about to change before its first upload.** The progress manifest was saved
+after every 10,000 writes and when a run failed. A run that GitHub cancels or kills gets no chance to do that. An independent
+review killed a run before its 10,000th write and deployed the earlier commit: the plan said "0 changed", and the pages of the
+killed run stayed live. Now the first write of a run is the progress manifest with every path to write or delete marked "in
+doubt" (no hash). The next run settles each of them. The tests kill a run at every one of its requests and compare every byte
+after a roll back. Set aside: taking the paths out of the manifest. The kill tests fail with it, because a page that the
+killed run added is then in no list, and no later run deletes it. Cost: one operation for each deploy.
+
+**D281 · The land under the atlas is two files of the media release, with a list of their hashes in git, and a name never gets
+other bytes.** `derived/tiles/tiles.json` holds name, size and SHA-256; `publish-tiles.mjs` brings a missing archive to
+`egypt/tiles/` in the workflow "Media". It refuses changed bytes under a live name, because `/tiles/*` is kept for a year and
+the map reads an archive in ranges: a visitor would get parts of two files. Set aside: a family of packs (a tar file around
+one large file adds a step and nothing else); an upload from this Mac (nobody could repeat it from the repository).
+
+**D282 · The graph Worker is deployed by the same two workflows, before the site Worker, and the state of the database never
+stops a deploy.** The site Worker binds the graph Worker by name, so the order is given. The four connection values travel as
+JSON on the standard input of `wrangler secret bulk` (as D21). The site is complete without the graph, so an empty or paused
+database is a warning in the run summary, and the explorer tells its visitor that the service is resting. Missing or refused
+credentials are red: they are a defect of the deploy and not a state of the database. Set aside: a deploy that waits for the
+sync (a paused Free instance would then stop a correction of a text).
+
+**D283 · The smoke test asks for every part that the museum promises.** The first version tested the home page, a sample of
+pages and three media files. A deploy without the land and without the graph would have ended green. Now `--parts
+atlas,media,texts,graph` asks for each part with the request that a visitor's browser makes, and a missing one is red with one
+sentence. The deploy workflows ask for all four, with no condition around it, and a test holds that.
+
+**D284 · The Free instance is kept awake by the Worker and, independent of it, by a workflow that the owner starts.** The instance pauses after
+72 hours without activity, and the weekly sync is too rare to prevent it. It also skips an empty database, so before the first
+sync it writes nothing at all. "Neo4j keep awake" writes the Worker's own heartbeat statement when the owner starts it. It has no timer: with one, a merge
+would start writes to the database before the owner has started anything. The owner can switch a timer on. A red run
+is the message that the instance is paused. Set aside: a sync on every day (it reads the whole database to write one mark); a
+heartbeat that only reads (one source says that a read does not count).
+
+**D285 · A workflow that holds a secret installs nothing beside it, gives it to no command line, and asks who started it.** The
+check of Neo4j installed an unpinned package in the job that held the password. It uses the museum's own client now. The check
+of Cloudflare gave the token to `curl` as an argument; it goes through standard input now, and the names of the account's other
+buckets are not printed any more, because the log is public. All seven workflows with a secret have the same first step.
+`tests/deploy/workflows.test.js` reads every file of `.github/workflows/`, so a new workflow meets the same rules.
+
+**D286 · "Deploy UAT" fetches `main` before its checks.** The check `addresses` compares the records with the published
+version. A checkout of a branch does not hold it, so the first plan of a branch failed (run 51633607985). A checkout of `main`
+holds it, so the production workflow needs no fetch.
+
+**D287 · The limit of 30 minutes in "Validate" stays.** In the ten last successful runs of 24 December 2026 the
+longest job took 8 min 37 s.
+
+**D313 · A page for the press and a page on how to help; money only by a link.** islam.museum has a press page and a support page
+with seven ways to give. This museum has "For the press" (one sentence, figures read from the data, what may be reused) and
+"Help the museum" (corrections, sources, photographs, use, code). It takes no money of its own: opening an account for gifts is
+the founder's to decide, and a second set of buttons would split what goes to one budget. The page links to islam.museum's
+support page and says so. Reversible: two files in `content/en/pages/` and two links in the footer.
+
+**D290 · No two pages share a title.** Where a label stands on more than one page, the title of the page, its line for search engines and "How to cite" add what tells the records apart: the short name of the museum and the number there for an object, the years for a person, the district or the governorate for a place. The large heading stays short, and the number stands under it. The check `built` fails when two pages have one title.
+Why: 68,739 pages shared a title with another page; 4,138 were called "Amulet". A list of search results, a row of browser tabs and a citation were useless.
+Cost: A title is longer, and a new source of objects needs a short name of its keeper.
+Code: `site/lib/titles.ts`; `tests/titles.test.ts`.
+
+**D291 · The day of the edition is in one small file, not in the pages.** The line "How to cite" ends with the day of the state of the museum that was read. A script reads the day from `/about/cite/edition.json`. Without JavaScript the line says where the day stands.
+Why: A citation needs an edition. A day in the HTML would change 132,000 pages with every build (decision D18).
+Code: `site/lib/edition.ts`, `citeLine()` in `site/templates/parts.ts`.
+
+**D292 · A caption is never the name of a file.** A label or a description that is a raw file name is replaced by the plain words in it, or by the label of the thing that the picture shows. The check `built` fails on a file name in a caption or in an alternative text.
+Why: 180 captions read like "IMG_4312.JPG". A blind visitor heard them letter by letter.
+Code: `site/lib/pictext.ts`; `tests/pictext.test.ts`.
+
+**D293 · The owner stands beside the number of a tomb.** "KV11" is shown as "KV11, tomb of Ramesses III", where a record names the owner: the names and the line of the tomb, the findspot that a museum gives for an object out of it, or a person who was buried in it. Where the records name nobody, the number stays alone. The name of a file is no source: "KV39 Amenhotep I" is a theory.
+Why: Only a specialist knows who lay in KV11.
+Cost: 147 of 491 numbered tombs have an owner in the records. KV10 is not among them.
+Code: `site/lib/tombs.ts`; `tests/tombs.test.ts`.
+
+**D294 · "Later" and then "earlier" leads back.** The compass of a ruler follows the list of the rulers. Each ruler stands in it once, at the first rule, and a governor under a caliph, a sultan or an emperor stands in a line beside it.
+Why: Later from Hatshepsut led to a person who was not the next ruler, and earlier from there led somewhere else. A visitor with a remote control has no other way.
+Cost: People who did not rule still go to the nearest year, and that way is not always the same in both directions.
+Code: `site/lib/succession.ts`; `tests/rulers.test.ts` walks the whole line both ways.
+
+**D295 · Every record has a way on.** A record with no year and no place on the River gets the one before and the one after in its own list, and the list itself.
+Why: 74,630 of 119,158 records had no direction at all. In Room mode they were the end of the road.
+Code: `site/lib/ways.ts`, `compass()` in `site/templates/record.ts`.
+
+**D296 · A remote control with four arrows and Enter is enough.** Room mode loads a small script that gives every key a meaning and names it in a quiet line at the foot of the screen. The browser check walks from the home page into a show, through a door of the night picture, and from Hatshepsut to Thutmose III and back, with these keys only.
+Why: On the home page no arrow did anything, and nothing on the screen said so.
+Cost: In Room mode the arrows move by 70% of a screen and not by a few lines.
+Code: `site/scripts/room.js`.
+
+**D297 · A low screen gives its height to the page, and a large one makes the letters grow.** Below 30 em of height the header has two low rows and no search field. In Room mode the type grows with the screen from 1920 × 1080 up.
+Why: On a phone held sideways the search field was 25 px wide and the heading of the page stood under the fold; on a television of 3840 × 2160 the text was 19 px high.
+Code: `site/styles/shell.css`, `site/styles/locator.css`, `site/styles/room.css`.
+
+**D298 · The show divides a slide that does not fit.** After three steps of smaller type the end of a slide goes on to a slide of its own. The count in the bar counts these slides, and no slide carries a second count.
+Why: One slide of the Rosetta Stone had 507 words and was 398 px taller than a full HD screen: the end of it could not be read in a class. "8 / 12" and "7 of 10" stood on one screen.
+Cost: The number of slides depends on the screen. The writer still keeps a part to 120 words and a view to 90.
+Code: `site/scripts/show.js`.
+
+**D299 · Time opens with pictures and folds its lists.** Each chapter opens with one picture that was chosen by hand and looked at, with a caption that says only what a record or the holder says. The story stands before the facts. The page of the rulers is thirty folded chapters. Of the six pictures at the heads of the halls one is of the pharaohs; the others are Mamluk, Coptic and modern.
+Why: The page of the Fatimids began with a table of two rows. The rulers were a page of 78,500 pixels. Five of six halls showed a pharaonic or Roman object, in a museum that says that all ages weigh the same.
+Cost: The pictures of Beni Hasan, the High Dam and the year 1919 are small files (600 to 800 px). When a harvest brings a better picture for a chapter, somebody has to put it into the file.
+Code: `site/config/openings.json`, `site/lib/openings.ts`, `site/styles/time.css`; `tests/openings.test.ts`.
+
+**D314 · The parts of the River open like the chapters.** Each of the eleven has a picture chosen by hand, a jump list and an
+account; before, a visitor met only lists. `site/config/openings.json` names the pictures.
+
+**D315 · The first row of objects is chosen by a rule, not by the alphabet.** By name alone, five chapters opened with coins of one
+value and one with six bracelets. `site/lib/front.ts` takes the highest rank, then objects with a picture, then one of each name.
+The whole list keeps its order. Set aside: three objects for each chapter chosen by hand, because a list by hand grows old with
+each harvest.
+
+**D316 · "Before 1968" gives no chapter.** Fifteen objects carry only the year in which a museum had them. The museum had put
+textiles of unknown age into the age of Nasser. Such an object has its page and its place in the lists, and no chapter.
+
+**D317 · A title that degrades people is replaced, and the title of the source stays as a name.** One photograph of 1852 is the first
+case. `schema/english-titles.json` takes an English title only with a reason. Titles that name a trade, a faith or slavery as such stay.
+
+**D318 · The Pharaoh of Moses and his minister Haman have the museum's own accounts.** islam.museum's text gave one modern
+preacher's view as the whole story of Haman. The new text tells the Qur'an's words, the Egyptian story of the winding canal, and
+the two views on who he was, and gives no verdict.

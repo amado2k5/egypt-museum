@@ -122,6 +122,14 @@ const NAMED = new Map<string, { cls: string; kind: string }>([...LISTED, ...(TYP
 export const SETTLEMENT_KINDS = new Set(['governorate', 'district', 'city', 'town', 'village', 'quarter', 'hamlet',
   'settlement']);
 
+// "Archaeological site" says that people study the place, and not what stands there. The tomb of Tutankhamun, the Great
+// Pyramid and the temple of Luxor have that type and one that says more: the second one gives the kind.
+const SAYS_LITTLE = 'archaeological-site';
+const SAYS_MORE = new Set(['tomb', 'temple', 'pyramid', 'monastery', 'church', 'mosque', 'fortress', 'citadel', 'palace', 'colossus', 'cemetery']);
+
+/** True for an entity that the source types as an archaeological site, whatever else it is. */
+export const isSite = (e: WdEntity): boolean => ids(e, 'P31').some((t) => TYPE_MAP.get(t)?.[0] === 'monument' && TYPE_MAP.get(t)?.[1] === SAYS_LITTLE);
+
 /** The class and kind of an entity, `'skip'` when one of its types is left out on purpose, or null. */
 export function classify(e: WdEntity): { cls: string; kind: string } | 'skip' | null {
   const named = NAMED.get(e.q);
@@ -131,5 +139,9 @@ export function classify(e: WdEntity): { cls: string; kind: string } | 'skip' | 
   const t = TYPE_ORDER.find((x) => types.includes(x));
   if (!t) return null;
   const [cls, kind] = TYPE_MAP.get(t)!;
+  if (cls === 'monument' && kind === SAYS_LITTLE) {
+    const exact = TYPE_ORDER.find((x) => types.includes(x) && TYPE_MAP.get(x)![0] === 'monument' && SAYS_MORE.has(TYPE_MAP.get(x)![1]));
+    if (exact) return { cls, kind: TYPE_MAP.get(exact)![1] };
+  }
   return { cls, kind };
 }

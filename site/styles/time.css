@@ -1,0 +1,81 @@
+/* The opening of a chapter, and the page of the rulers. See site/templates/axes.ts and calendar.ts. */
+
+/* A chapter opens with its name, its years and one large picture. The colour of the chapter runs along the top. */
+.open { margin-bottom: var(--s-7); padding-top: var(--s-4); border-top: .375rem solid var(--chapter); }
+.open h1 { margin-bottom: var(--s-3); font-size: var(--t-5); line-height: 1.02; text-wrap: balance; }
+.open .when { margin-bottom: var(--s-2); font-size: var(--t-2); font-variant-numeric: tabular-nums; }
+.open .lede { margin-bottom: 0; }
+.open-pic { margin-top: var(--s-5); }
+.open-pic .fig { margin: 0; column-gap: var(--s-4); background: none; border: 0; }
+.open-pic .fig img { width: auto; max-width: 100%; height: auto; max-height: min(36rem, 74vh); margin: 0; }
+.open-pic .fig figcaption { padding: var(--s-3) 0 0; background: none; border: 0; }
+.open-wide .fig img { width: 100%; object-fit: contain; object-position: 0 0; }
+.open-pic .cap { font: 400 var(--t-0)/1.4 var(--serif); }
+.open-pic .credit { display: block; margin-top: var(--s-1); }
+.open-jump { margin-top: var(--s-5); }
+.open-jump ul { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); margin: 0; padding: 0; list-style: none; font: 600 var(--t--1)/1.4 var(--sans); }
+.open-jump a { display: inline-block; padding: .3rem 0; }
+.rec-period .rec-side .along h2 { margin-top: var(--s-6); }
+.rec-period .rec-side h2 { font-size: var(--t-2); }
+.rec-period .rec-side .facts > div { display: block; }
+@media (min-width: 60em), (min-width: 45em) and (max-height: 30em) {
+  .open-wide, .open-tall { display: grid; gap: 0 var(--s-7); align-items: center; }
+  .open-wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .open-tall { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .open-pic { grid-area: 1 / 2 / span 2; margin-top: 0; }
+  .open-words { align-self: end; }
+  .open-jump { align-self: start; }
+}
+/* On a phone held sideways the name stays in the upper half of the screen. */
+@media (min-width: 45em) and (max-height: 30em) {
+  .open { padding-top: var(--s-2); }
+  .open-words { align-self: start; }
+  .open h1 { font-size: var(--t-4); }
+  .open-pic .fig.lead { display: block; }
+  .open-pic .fig.lead figcaption { border: 0; }
+}
+
+/* The rulers: one line for each chapter. Closed, the lines are the menu; open, a line holds its list. */
+.reign-chs { margin: var(--s-5) 0 var(--s-7); border-bottom: 1px solid var(--line); }
+.reign-ch { border-top: 1px solid var(--line); border-inline-start: .5rem solid var(--chapter); }
+.reign-ch summary { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: .1rem var(--s-3); align-items: baseline; padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4); cursor: pointer; list-style: none; }
+.reign-ch summary::-webkit-details-marker { display: none; }
+.reign-ch summary:hover { background: var(--bg-raised); }
+.reign-ch summary:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.reign-ch[open] { background: var(--bg-raised); }
+.reign-ch h2 { grid-column: 2; margin: 0; padding: 0; border: 0; font-size: var(--t-2); line-height: 1.15; }
+.reign-ch summary span { font: 400 var(--t--1)/1.45 var(--sans); }
+.reign-ch .n { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.reign-ch summary .count { grid-column: 3; grid-row: 1; margin: 0; font-weight: 600; color: var(--text); white-space: nowrap; }
+.reign-ch summary .count::after { content: "+"; display: inline-block; width: 1.2em; font: 400 1.35em/1 var(--sans); text-align: end; color: var(--link); }
+.reign-ch[open] summary .count::after { content: "\2212"; }
+.reign-ch .y { grid-column: 2; font-variant-numeric: tabular-nums; }
+.reign-ch .says { grid-column: 2 / -1; color: var(--text-muted); }
+.reign-ch:last-child:not([data-c]) h2 { grid-column: 1 / 3; }
+.reign-line { grid-column: 2 / -1; display: block; width: 100%; height: .6rem; margin-top: .35rem; }
+.reign-line path { fill: none; stroke: var(--chapter); stroke-width: 12; }
+.reign-line .g { stroke: var(--accent-carnelian); stroke-width: 2; }
+.reign-in { padding: 0 var(--s-3) var(--s-4) var(--s-4); }
+.reign-in h3 { font-size: var(--t-1); margin-top: var(--s-5); }
+.reign-in h4 { margin: var(--s-4) 0 var(--s-1); font: 600 var(--t--1)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.to-ch { font: 600 var(--t--1)/1.5 var(--sans); }
+.reign-how { max-width: var(--measure); font: 400 var(--t--1)/1.55 var(--sans); }
+.fold-all { margin: 0 0 var(--s-3); }
+.fold-all button { min-height: 2.5rem; padding: 0 var(--s-4); }
+@media (min-width: 60em) {
+  /* On a wide screen the drawing of the years stands beside the names, so that the thirty lines read as one table. */
+  .reign-ch summary { grid-template-columns: 2.25rem minmax(0, 5fr) minmax(0, 6fr) 7.5rem; gap: 0 var(--s-5); align-items: center; }
+  .reign-ch .n { align-self: baseline; }
+  .reign-ch summary .count { grid-column: 4; grid-row: 1 / span 2; text-align: end; }
+  .reign-ch .y { grid-row: 2; }
+  .reign-ch .says { grid-column: 3; grid-row: 2; }
+  .reign-line { grid-column: 3; grid-row: 1; height: .8rem; margin: 0; }
+  .reign-ch h2 { grid-row: 1; }
+  .reign-in { padding-inline-start: 5rem; }
+}
+/* Room mode: large letters need the simple order. */
+html[data-room] .reign-in { padding-inline-start: var(--s-4); }
+@media print {
+  .open { display: block; }
+  .open-jump, .fold-all { display: none; }
+}

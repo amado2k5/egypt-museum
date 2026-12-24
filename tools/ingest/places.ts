@@ -2155,6 +2155,10 @@ for (const { d, id } of recs) {
 const districtDraft = new Map<string, Draft>();
 for (const d of drafts) if (d.kind === 'district' && d.ext.oad) districtDraft.set(d.ext.oad, d);
 
+const ANCIENT = new Set(['ancient-city', 'ancient-place']);
+const NEAR_TODAY_KM = 2;
+const todayTowns = recs.filter(({ d }) => d.cls === 'place' && d.lat !== undefined && !d.noPos && ['city', 'town', 'village'].includes(d.kind));
+
 const out: Record<string, Rec[]> = {};
 const recOf = new Map<Draft, Rec>();
 for (const { d, id } of recs) {
@@ -2204,6 +2208,21 @@ for (const { d, id } of recs) {
       }
     }
     if (best) rel.push(['near', best.id, { s: 0, km: Math.round(best.km * 10) / 10, by: 'distance' }]);
+  }
+  // An ancient town and the town of today beside it are two records (Latopolis and Esna, Tamiathis and Damietta): each page leads to
+  // the other, and the reader sees which one is the ancient place.
+  if (!d.near && ANCIENT.has(d.kind) && d.cls === 'place' && d.lat !== undefined && !d.noPos) {
+    let best: { id: string; km: number; label: string } | undefined;
+    for (const o of todayTowns) {
+      if (Math.abs(o.d.lat! - d.lat) > 0.03 || Math.abs(o.d.lon! - d.lon!) > 0.03) continue;
+      const dist = km(d.lat, d.lon!, o.d.lat!, o.d.lon!);
+      if (dist <= NEAR_TODAY_KM && (!best || dist < best.km)) best = { id: o.id, km: dist, label: o.d.label };
+    }
+    if (best && !rel.some((r) => r[1] === best!.id)) {
+      rel.push(['near', best.id, { s: d.sWd ?? 0, km: Math.round(best.km * 10) / 10, by: 'distance' }]);
+      if (!d.desc) d.desc = `Ancient ${d.kind === 'ancient-city' ? 'city' : 'place'} near ${best.label}`;
+      bump('an ancient place and the town of today beside it: each page leads to the other');
+    }
   }
   // A town that gives its name to the markaz around it bears the figures of the whole markaz in some statements.
   if (d.cls === 'place' && d.facts.length) {

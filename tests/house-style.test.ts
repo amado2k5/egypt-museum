@@ -1,7 +1,7 @@
 // The house style of labels and descriptions (tools/ingest/lib/house-style.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { capital, eras, opening, houseStyle, linkWords } from '../tools/ingest/lib/house-style.ts';
+import { capital, eras, opening, houseStyle, linkWords, plainFact, rawMarks, saidValue } from '../tools/ingest/lib/house-style.ts';
 
 test('the eras are BCE and CE, after the year', () => {
   for (const [from, to] of [
@@ -52,4 +52,30 @@ test('a description starts with words, and not with a code', () => {
   assert.equal(opening('= Q12211846 — archaeological site in Egypt'), 'Archaeological site in Egypt');
   assert.equal(opening('C. 1246–c. 1316, nagid of Egyptian Jewry'), 'c. 1246–c. 1316, nagid of Egyptian Jewry');
   assert.equal(opening('C.8'), 'C.8');
+});
+
+test('the marks of a wiki, broken letters and a space before a comma do not reach a page', () => {
+  assert.equal(rawMarks('From [[Karnak]]'), 'From Karnak');
+  assert.equal(rawMarks('مسجد {{الحرمين}}'), 'مسجد الحرمين');
+  assert.equal(rawMarks('Church of the Virgin]]'), 'Church of the Virgin');
+  assert.equal(rawMarks('CimetiÃ¨re copte'), 'Cimetière copte');
+  assert.equal(rawMarks('Bequest of A &amp; B'), 'Bequest of A & B');
+  assert.equal(rawMarks('A Citizen ,a Detective and a Thief'), 'A Citizen, a Detective and a Thief');
+  assert.equal(rawMarks('In a Day , In a Month'), 'In a Day, In a Month');
+  assert.equal(rawMarks('A text that is clean, and stays so.'), 'A text that is clean, and stays so.');
+});
+
+test('a word for "nothing" is no value, and a time in a fact has the eras of the museum', () => {
+  assert.equal(saidValue('nan'), '');
+  assert.equal(saidValue('to be done; Antiquities'), 'Antiquities');
+  assert.equal(saidValue('Unknown'), '');
+  assert.equal(saidValue('Unknown man of Thebes'), 'Unknown man of Thebes');
+  assert.equal(plainFact({ k: 'credit line', v: 'nan' }), undefined);
+  assert.deepEqual(plainFact({ k: 'date', v: 'ca. 1400 B.C.' }), { k: 'date', v: 'ca. 1400 BCE' });
+  assert.deepEqual(plainFact({ k: 'inventory number', v: 'BC 12' }), { k: 'inventory number', v: 'BC 12' });
+  assert.deepEqual(plainFact({ k: 'height', v: 12 }), { k: 'height', v: 12 });
+  const rec: Record<string, unknown> = { id: 'object/x', label: 'nubie , a view', facts: [{ k: 'maker', v: 'unknown' }, { k: 'period', v: 'Ptolemaic, 332–30 BC' }] };
+  houseStyle(rec);
+  assert.equal(rec.label, 'Nubie, a view');
+  assert.deepEqual(rec.facts, [{ k: 'period', v: 'Ptolemaic, 332–30 BCE' }]);
 });
