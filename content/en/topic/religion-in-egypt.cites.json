@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/crs-rl33003-egypt-2026-02-25","loc":"p.11","hash":"85379a5641e75b94","status":"verified","terms":["Congress","Sunni","Muslims"],"missing":["2026","American"],"hint":["perhaps 90%"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2026-02-25_RL33003_9d8cc9b3cb48abcb41d4fd33163c7aabb3c7b8d7.pdf"},
+{"s":"source/crs-rl33003-egypt-2026-02-25","loc":"p.11","hash":"95eef6f0e0b230b8","status":"verified","missing":["Copts"],"hint":["professional and social discrimination","won several court cases"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2026-02-25_RL33003_9d8cc9b3cb48abcb41d4fd33163c7aabb3c7b8d7.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"40edc4af46fb1f00","status":"verified","terms":["Copts","1990"],"hint":["3 million to 7 million"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.185","hash":"e6ea681fbda18ea0","status":"verified","terms":["Muslims","Christians","Roman"],"hint":["part of the Roman Empire"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.187","hash":"e251eb7b1ee02c08","status":"verified","terms":["350,000","Greek","Orthodox","200,000","Protestants","175,000","Catholics","1,000","Jews"],"hint":["350,000 adherents","fewer than"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-2014","loc":"p.19","hash":"f8d1abb791bcf5f8","status":"verified","hint":["حرية الاعتقاد مطلقة"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/egypt-constitution-2014","loc":"p.6","hash":"846c9256fdf12287","status":"verified","missing":["Christians","Jews"],"hint":["المسيحيين واليهود"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/egypt-constitution-2014","loc":"p.6","hash":"bc924397f81412c4","status":"verified","terms":["2014"],"missing":["Islam"],"hint":["دين الدولة"],"offset":0,"leaf":"https://manshurat.org/node/4256"}
+]}
