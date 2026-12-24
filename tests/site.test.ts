@@ -4,6 +4,8 @@ import { test } from 'node:test';
 import { esc, h, join, num, raw, markScripts } from '../site/lib/html.ts';
 import { accountSection, leavesOf, locWords, Notes, plain, prose, splitFront, stripCites } from '../site/lib/prose.ts';
 import { t } from '../site/lib/strings.ts';
+import { holdings, holdingsLine } from '../site/lib/holdings.ts';
+import type { R, Store } from '../site/lib/store.ts';
 import { squeezeCss } from '../site/lib/assets.ts';
 import { pageProblems } from '../tools/check/built.ts';
 import { hex, oklch, ratio, readTokens } from '../tools/check/contrast.ts';
@@ -140,4 +142,18 @@ test('a checked book citation links to its scanned page and names the page of th
   assert.equal(locWords('v.3'), 'volume 3');
   assert.equal(locWords('Q129234'), 'Q129234');
   assert.equal(locWords('546454'), '546454');
+});
+
+// The pages said "77,640 objects in 210 museums and libraries": 210 was every holder record, and 21 had an object.
+test('the figures of the holders count only the keepers of an object, and only the objects that name one', () => {
+  const r = (id: string, held: string[] = []): R => ({ id, cls: id.split('/')[0], label: id, rel: held.map((h) => ['held_by', h, { s: 0 }]) }) as unknown as R;
+  const records = [r('object/a', ['holder/met']), r('object/b', ['holder/met', 'holder/louvre']), r('object/c', ['monument/saint-catherine']), r('object/d'),
+    r('work/w', ['holder/library']), r('holder/met'), r('holder/louvre'), r('holder/library'), r('holder/empty'), r('monument/saint-catherine')];
+  const byClass = new Map<string, R[]>();
+  for (const x of records) byClass.set(x.cls, [...(byClass.get(x.cls) ?? []), x]);
+  const store = { byClass, byId: new Map(records.map((x) => [x.id, x])) } as unknown as Store;
+  const s = holdings(store);
+  assert.deepEqual([s.objects, s.named, s.inHolders, s.holders], [4, 3, 2, 2]);
+  assert.deepEqual(s.keepers.map((k) => [k.x.id, k.n]), [['holder/met', 2], ['holder/louvre', 1], ['monument/saint-catherine', 1]]);
+  assert.equal(holdingsLine(store), '4 objects, 2 of them in 2 museums, libraries and collections');
 });

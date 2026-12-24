@@ -119,7 +119,7 @@ if (!only) {
     const items = g.ids.map((id) => store.byId.get(id)!).sort((a, b) => Number(!a.img?.length) - Number(!b.img?.length) || byImportance(a, b));
     bump('page:named', listPages(store, out, {
       base: g.url, title: `Objects named “${g.name}”`, items, hall: 'collection', pic: true,
-      intro: 'Every object of the collection that has this name. Objects with a picture come first. Each line names the museum that holds the object and the number that the museum gave to it.',
+      intro: 'Every object of the collection that has this name. Objects with a picture come first. Each line names the museum that holds the object and the number that the museum gave to it, where the source gives them.',
       crumbs: [['/collection/', 'Collection'], [CLASS_INDEX.object, 'Objects']],
     }));
   }

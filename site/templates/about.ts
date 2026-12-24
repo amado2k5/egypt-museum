@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { esc, h, num, raw, type Raw } from '../lib/html.ts';
+import { holdingsLine } from '../lib/holdings.ts';
 import type { Out } from '../lib/out.ts';
 import { Notes, prose } from '../lib/prose.ts';
 import { dataFiles, licenceName, licenceOf } from '../lib/licence.ts';
@@ -36,6 +37,8 @@ function fill(store: Store, text: string, file: string): string {
     if (name === 'n' && arg === 'chapters') return String(store.chapters.length);
     if (name === 'n' && arg === 'reaches') return String(store.reaches.length);
     if (name === 'n' && arg === 'im') return num([...store.byId.values()].filter((r) => r.own === 'im').length);
+    // "77,637 objects, 77,400 of them in 72 museums, libraries and collections".
+    if (name === 'holdings') return holdingsLine(store);
     if (name === 'n' && arg && store.schema.classes[arg]) return num(store.byClass.get(arg)?.length ?? 0);
     if (name === 'repo') return String(store.site.repository);
     if (name === 'sources-table') return sourcesTable(store);

@@ -9,7 +9,7 @@ It is for everyone who wants to know Egypt: a child, a student, a teacher, a sch
 
 ## What is here
 
-On the day this page was built the museum held {{n:records}} records. Among them are {{n:person}} people, {{n:monument}} monuments and sites, {{n:object}} objects in {{n:holder}} museums and libraries, {{n:event}} events, {{n:state}} states and dynasties, {{n:work}} works and {{n:source}} sources. Every record names where its facts come from.
+On the day this page was built the museum held {{n:records}} records. Among them are {{n:person}} people, {{n:monument}} monuments and sites, {{n:event}} events, {{n:state}} states and dynasties, {{n:work}} works and {{n:source}} sources. The collection has {{holdings}}. Every record names where its facts come from.
 
 ## The whole story, not only the pharaohs
 
