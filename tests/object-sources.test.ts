@@ -25,6 +25,7 @@ test('label: the title, or the object name with the date when the title is empty
   assert.equal(labelFor({ title: 'Scarab', name: 'Scarab', dateText: 'ca. 1479–1458 B.C.' }, 'scarab'), 'Scarab, ca. 1479–1458 BCE');
   assert.equal(labelFor({ title: '', name: 'Ink saucer', dateText: 'ca. 1802–1640 B.C. check' }, 'vessel'), 'Ink saucer, ca. 1802–1640 BCE');
   assert.equal(labelFor({ title: '', name: 'Necklace', dateText: 'ca. 1900–1850 B.C..' }, 'jewellery'), 'Necklace, ca. 1900–1850 BCE');
+  assert.equal(labelFor({ title: '', name: 'Anklet', dateText: 'A.D. 3rd century' }, 'jewellery'), 'Anklet, 3rd century CE');
   assert.equal(labelDate('30 B.C.–A.D. 364'), '30 BCE–364 CE');
   assert.equal(labelDate('A.D. 1913–1916; original ca. 1400 B.C.'), '1913–1916 CE; original ca. 1400 BCE');
   // A doubt on the first term of the name stays in the label.

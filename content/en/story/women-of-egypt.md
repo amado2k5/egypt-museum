@@ -175,15 +175,24 @@ On 16 March 1919 between 150 and 300 women of the upper class, in veils, marched
 
 In the villages of Upper Egypt, Blackman wrote in 1927, a midwife brought her own birth chair. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.71 "midwife|confinement chair"}
 
-## The vote, the law and the wage
+## Marriage and the law
+
+:: period period/republic-sadat-mubarak
+:: see person/nawal-el-saadawi, person/aisha-abd-al-rahman
+
+A decree of 1979 gave a wife the right to sue for divorce if her husband married a second wife. {cite:egypt-a-country-study-1991 p.172 "1979"} {cite:egypt-a-country-study-1991 p.173 "entitled her to sue for divorce"} In 1985 it was ruled unconstitutional, and a new law took back many of the rights of 1979. {cite:egypt-a-country-study-1991 p.173 "1985|unconstitutional|reversed many of the rights"}
+
+Twice, opponents of the writer [Nawal El Saadawi](/person/nawal-el-saadawi/) went to court to end her marriage, because of words in an interview. Both cases failed. {cite:zuhur-egypt-security-political-and-islamist-challenges-2007 p.82 "interview|unsuccessful in two"}
+
+The cutting of girls was still widely accepted in 2008, though the government had tried to end it. {cite:crs-rl33003-egypt-2008-08-12 p.26 "Female genital mutilation|attempts to eliminate"} The law forbids it. {cite:crs-rl33003-egypt-2023-05-02 p.15 "despite laws against them"}
+
+## The vote and the wage
 
 :: period period/republic-sadat-mubarak
 :: picture media/wellcome-pyzupvkh
-:: see topic/minister-of-social-affairs, group/arab-socialist-union, topic/member-of-the-house-of-representatives-of-egypt
+:: see person/hikmat-abu-zayd, group/arab-socialist-union, topic/member-of-the-house-of-representatives-of-egypt
 
-[Hikmat Abu Zayd](/person/hikmat-abu-zayd/) was minister of social affairs from 1962 to 1965. {cite:wikidata Q12052714}
-
-A decree of 1979 gave a wife the right to sue for divorce if her husband married a second wife. {cite:egypt-a-country-study-1991 p.172 "1979"} {cite:egypt-a-country-study-1991 p.173 "entitled her to sue for divorce"} In 1985 it was ruled unconstitutional, and a new law took back many of the rights of 1979. {cite:egypt-a-country-study-1991 p.173 "1985|unconstitutional|reversed many of the rights"}
+[Hikmat Abu Zayd](/person/hikmat-abu-zayd/) was minister of social affairs from 1962 to 1965. {cite:wikidata Q12052714} The physician and writer [Nawal El Saadawi](/person/nawal-el-saadawi/) wanted to run for president in 2005, but the rules admitted only the candidates of recognised parties. {cite:zuhur-egypt-security-political-and-islamist-challenges-2007 p.54 "2005|recognized|feminist writer"}
 
 In 1982 women were 14 percent of all employees. {cite:egypt-a-country-study-1991 p.174 "1982 women accounted for 14 percent"} Of women aged 15 to 49 who had married, 20 percent had finished secondary school in 1992 and 52 percent in 2014. {cite:radovich-fertility-trends-in-egypt-2018 p.3 "52%|20% in 1992"}
 

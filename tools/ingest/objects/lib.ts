@@ -136,7 +136,8 @@ export function plain(text: string | undefined): string {
  * fact "date" keeps the text as the source wrote it.
  */
 export function labelDate(text: string | undefined): string {
-  return tidy((text ?? '').replace(/\s+check\s*$/i, '').replace(/\bB\.\s?C\.(?:\s?E\.)?/g, 'BCE').replace(/\bA\.\s?D\.\s?(\d{1,4}(?:\s?[–-]\s?\d{1,4})?)(?!\d)/g, '$1 CE')
+  return tidy((text ?? '').replace(/\s+check\s*$/i, '').replace(/\bB\.\s?C\.(?:\s?E\.)?/g, 'BCE').replace(/\bA\.\s?D\.\s?(\d+(?:st|nd|rd|th)(?:\s?[–-]\s?\d+(?:st|nd|rd|th))?\s(?:century|centuries))/g, '$1 CE')
+    .replace(/\bA\.\s?D\.\s?(\d{1,4}(?:\s?[–-]\s?\d{1,4})?)(?!\d|st|nd|rd|th)/g, '$1 CE')
     .replace(/\bA\.\s?D\./g, 'CE').replace(/(BCE|CE)\.+$/, '$1'));
 }
 

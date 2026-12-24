@@ -1681,3 +1681,5 @@ Institute of Chicago gave 65 pictures and then refused three times; the harvest 
 from the museum. The works keep their records and links. One of the 65, a painted nude of 1891, is left out by the rule of D140, and so
 are two photographs of the Met, of 1852 and about 1857, of children without clothes. The pictures of the three museums are the family `later` (`later-0001.tar` and on), so the packs of the first run keep their bytes. Why: a
 refusal is an answer; and two helpers can pack at the same time (D215).
+
+**D310 · The objects to start with are chosen by hand, by age.** A rule showed the first 24 objects of the first rank, and by the alphabet and the size of the collections they were almost all of the New Kingdom. `schema/start-objects.json` names 48 objects in five ages; three quarters come after the pharaohs. The page says that the AI builder chose them. The later objects of Set 20 (D250 to D256) made this possible: before them the museum had hardly a picture of a Coptic or Islamic object.

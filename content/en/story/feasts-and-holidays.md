@@ -74,6 +74,16 @@ Nayrouz is the first day of the Coptic year. {cite:khitat-maqrizi v.1 p.785 "ا�
 
 In the streets a mock ruler, the "emir of Nayrouz", rode with a crowd and demanded money at the doors of the great. {cite:khitat-maqrizi v.1 p.785 "بأمير النوروز|دور الأكابر"} People threw water at each other, and in 1196 also eggs. {cite:khitat-maqrizi v.1 p.786 "رش الماء|بالبيض"} Officials and scholars complained of wine and rough play. Al-Maqrizi writes that few of these days passed without a death. {cite:khitat-maqrizi v.1 p.786 "المنكرات|قتيل أو أكثر"} In the 1380s the emir Barquq, not yet sultan, stopped the games in Cairo. {cite:khitat-maqrizi v.1 p.786 "برقوق|فمنع من لعب النوروز"}
 
+## Seven days under palm leaves
+
+:: period period/burji-mamluk
+:: place monument/ben-ezra-synagogue
+:: see person/al-maqrizi, story/the-cairo-geniza, story/the-faiths-of-egypt
+
+In his book on Egypt [al-Maqrizi](/person/al-maqrizi/) also set down the year of the Jews, month by month. For the feast of booths they sat seven days in the shade of green palm leaves and olive boughs. {cite:khitat-maqrizi v.1 p.2510 "المظلة|سعف النخل|الزيتون"} The Rabbanite Jews lit lamps at their doors for Hanukkah. The Karaites, he writes, did not keep it. {cite:khitat-maqrizi v.1 p.2511 "الحنكة|يسرجون على أبوابهم|لا يعملون ذلك"} Purim was a time of joy and gifts, and some burned a figure of the vizier Haman. {cite:khitat-maqrizi v.1 p.2512 "مهاداة|هامان|يحترق"}
+
+At Passover they cleaned their houses and ate flat bread for seven days, in memory of the way out of Egypt. {cite:khitat-maqrizi v.1 p.2512 "الفطير|وينظفون بيوتهم|خرجوا من مصر"} For the feast of weeks they made fine qatayif, a sweet pancake, says al-Qalqashandi. {cite:subh-asha v.3 p.427 "الأسابيع|القطائف"}
+
 ## The nights of Ramadan
 
 :: period period/burji-mamluk

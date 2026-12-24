@@ -343,6 +343,8 @@
   "start.islamic": "Islamic Egypt",
   "start.modern": "Modern Egypt",
   "start.undated": "Also well known",
+  "start.objects": "Objects to start with",
+  "start.objects.note": "A few objects of each age, chosen by the AI that built the museum.",
   "start.undated.note": "The records of these sites do not give a date yet, so they stand in a group of their own.",
   "from.link": "Who came from here, what was found here, and where it is now",
   "from.title": "From {0}",
