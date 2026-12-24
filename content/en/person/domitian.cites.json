@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.489","hash":"016991c7dfc64016","status":"verified","terms":["Dendera"],"hint":["Domitian"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n488"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.628","hash":"57cbd80d1694172d","status":"verified","terms":["Mummies"],"hint":["mummies of sacred crocodiles"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n627"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.61","hash":"ad4fdc7b616f0f02","status":"verified","hint":["Juvenal"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n60"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.62","hash":"24e20d5ca3a46ca7","status":"verified","terms":["Rome","Domitian","Isis","Sarapis"],"hint":["temples of Isis and Sarapis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n61"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.62","hash":"c9c5ac0bf5ed8cba","status":"verified","hint":["eaten by the Tentyrites"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n61"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.62","hash":"e13cb53fdd017a43","status":"verified","missing":["Alexandria"],"hint":["local gods of the nomes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n61"}
+]}

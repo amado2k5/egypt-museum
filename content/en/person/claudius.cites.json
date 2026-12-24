@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"142249","hash":"fa71d555369d5373","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.614","hash":"a8022c643c8f8da5","status":"verified","terms":["Esna","Vespasian"],"hint":["Claudius and Vespasian"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n613"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.650","hash":"4073ef408424458d","status":"verified","terms":["Philae"],"missing":["Harendotes"],"hint":["Emp. Claudius"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n649"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.48","hash":"d0bcabe10bd30cc2","status":"verified","hint":["admonition to both sides"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n47"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.48","hash":"e76ff9968dafeaf5","status":"verified","hint":["no lasting effect"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n47"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.49","hash":"0176e6f5ac91ae44","status":"verified","terms":["Alexandria"],"hint":["rank of martyrs"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n48"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.49","hash":"178bcb9bf1886a50","status":"verified","terms":["India"],"hint":["Alexandria and India"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n48"}
+]}

@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.123","hash":"bbb3d117d2861013","status":"verified","terms":["Theodosius"],"missing":["Serapeum"],"hint":["turned into churches"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n122"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.91","hash":"8888e125d857c21a","status":"verified","missing":["Esna"],"hint":["Caracalla and Geta: Latopolis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n90"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.91","hash":"d1fa06be2509d058","status":"verified","terms":["215","Caracalla"],"missing":["Alexandrians"],"hint":["scoffing at him"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n90"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.92","hash":"d1fa06be2509d058","status":"verified","terms":["Caracalla"],"missing":["Alexandrians","215"],"hint":["murder of his brother Geta"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n91"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.237","hash":"82f637e1616f8557","status":"verified","terms":["Caracalla","Serapis","Geta"],"hint":["slain his brother Geta"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n236"}
+]}

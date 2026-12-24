@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/aic-open-access","loc":"141509","hash":"32f4541195ac1c74","status":"unverifiable-by-index"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.111","hash":"184331fb78be09d1","status":"verified","hint":["eighty ships of war"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n110"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.112","hash":"21545f13e729f68e","status":"verified","terms":["Constantine","Christians"],"hint":["official recognition"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n111"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.275","hash":"c496666a596fbf9f","status":"verified","terms":["Constantine"],"hint":["empire of Egypt and the East"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n274"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.276","hash":"7473e11a6f00d158","status":"verified","hint":["promise was forgotten"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n275"}
+]}

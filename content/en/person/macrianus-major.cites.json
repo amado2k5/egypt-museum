@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.100","hash":"2ade9dcc524f94ec","status":"verified","hint":["money-changers"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n99"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.100","hash":"4aaa1e10c11f0cbc","status":"verified","terms":["Valerian","Persians","Syria"],"hint":["proclaimed as emperors in Syria"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n99"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.100","hash":"e0ff9230b344a085","status":"verified","terms":["Koptos","Quietus"],"hint":["Inscription of Quietus"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n99"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.101","hash":"ca38ca04d6624d58","status":"verified","terms":["261","Hermopolis"],"hint":["distribution of corn"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n100"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.101","hash":"e697a5370dfad4c7","status":"verified","terms":["Rome"],"hint":["recovered for Rome in the early spring"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n100"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.249","hash":"cb80c9121cb023a3","status":"verified","hint":["made himself emperor of the East"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n248"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.250","hash":"0a2371e57f0e6d6b","status":"verified","terms":["Macrianus","Quietus"],"hint":["Macrianus junior and Quietus"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n249"}
+]}
