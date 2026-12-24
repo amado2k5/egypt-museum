@@ -1552,3 +1552,18 @@ every pair decided.
 `reviewed` reads the title and the file name of every picture that is published ("Mummy of Katebet, British Museum.jpg",
 "Yaqub embraces Yusuf square.jpg") and fails when neither the flag nor an entry under `clear` stands beside it. Why: a
 later harvest brings new files, and the name is the one thing that is known before anybody has looked.
+
+**D270 · The films, the sounds and the 3D scans have their own family of packs.** The packs of the pictures were ready and
+uploaded when the 131 files of the gallery came in. A new file in the family `main` would change its last pack; a family
+`av` leaves all others as they are (`tools/media/lib/pack-family.ts`). The same holds for a take-down: one small pack is made
+again and not one of 780 MB.
+
+**D271 · "Surprise me" takes a fair share from each chapter and each part of Egypt.** The first list held every page with a
+picture. With the pictures of places it weighed 234,044 bytes, and most surprises were tombs of the New Kingdom, because that is
+where most pictures are. `surpriseList()` in `site/lib/calendar.ts` takes all exhibits, then at most eight pages of each
+chapter and eight places of each reach. A surprise from the time of the Tulunids is now as likely as one from the time
+of Ramesses.
+
+**D272 · The line under a title is left out when the account below opens with the same words.** The short lines of
+islam.museum are often the beginning of their text, cut with "…". 996 pages said the same sentence twice
+(`opensWith()` in `site/lib/prose.ts`). The line stays in the lists, in the search and in the data.
