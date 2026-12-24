@@ -363,3 +363,112 @@ descriptions and summaries of the records that islam.museum keeps are its text, 
 says so and counts those records in each file (`im_text`). Why: the first version would have filed a record from a
 CC BY-SA dataset under "credit only", without a word.
 
+
+## The calendar (added with Set 8)
+
+The rules of the calendar pages and their numbers are in `14-calendar.md`.
+
+### D-calendar-1 · The addresses of the calendar stay as the first form made them
+
+A year is at `/year/1952/` and `/year/664-bce/`, a century at `/century/15/` and `/century/15-bce/`, a day at
+`/day/07-23/`. The whole list of one group is below its page: `/century/15/people/`, `/year/1952/people/2/`. New
+addresses: `/time/rulers/`, `/time/today/`, `/surprise/`. Why: an address never changes, and the search script and
+`llms.txt` already name the year and the day. The ending `-bce` is legal in an address and a person can read it. Set
+aside: a minus sign (`/century/-15/`), which is easy to lose in a copy. Reverse: no; an address that changes
+needs a redirect.
+
+### D-calendar-2 · A year page takes a date only to the year, the month or the day
+
+A date with the precision "about", decade, century or millennium is never on a year page. A date that does not
+say its precision is not taken as exact (no record has such a date today). Why: a year page says "in this year",
+and "about 1250" does not say that. The century page lists the coarser dates, each in words with its precision.
+A date to the millennium names no century and is on no calendar page. Reverse: the sets `EXACT` and `TO_CENTURY`
+of `site/lib/calendar.ts`.
+
+### D-calendar-3 · The two dates of an object or a work are one statement, not two moments
+
+"664 to 525 BCE" on an object means "made in some year of this span". Such an object is on no year page. It is on
+a century page only when the span is 100 years or shorter; then every century that the span touches lists it. An
+object with one year ("1868"), or with a first date only, is on the page of that year. Why: the first form of the
+year pages listed 23,673 objects under the first year of their span, as if each was made in that year. Set aside:
+every century that a long span touches (an object of "664 to 30 BCE" would stand in seven centuries and say
+little in each; the chapter pages list it). Reverse: `SPAN_CLASSES` and `SPAN_MAX`.
+
+### D-calendar-4 · A person is listed in the century of birth and in the century of death
+
+The centuries between them do not list the person. "Active" is not done: 53 people have a fact `active`, and the
+fact gives a year with no precision, so the museum cannot say which century it names. A person who held an office
+of rule with years is in the list of rulers of the century. Reverse: `centuriesOf`.
+
+### D-calendar-5 · A state, an event, a group and a monument are listed in every century from the first date to the second
+
+Their two dates are a beginning and an end, so the record belongs to each century between them. A record with a
+wrong date in the source is then visible on many pages (the Twenty-second Dynasty has an end in 715 CE in its
+source). The museum shows what the record says and reports the record. Reverse: `centuriesOf`.
+
+### D-calendar-6 · A date after the year of the build gets no calendar page
+
+The build prints each such record. Why: two objects have a first date of 2300 and of 2500, where the text of the
+source means a year BCE. The first form made the pages "2300" and "2500" and the 23rd and 25th centuries for
+them. The record pages still show the date; the cause is in the ingest of the object dates and is not repaired
+here.
+Reverse: the argument `lastYear` of `calendarOf`.
+
+### D-calendar-7 · Beside a record the calendar writes the dates of the record, in the words of its own page
+
+The first form wrote "made", "built or founded", "began" and "ended". No record says these words: the start of
+a monument record can be a foundation, a building or a first mention. The calendar now writes "born … , died …"
+for a person and "… to …" or "until …" for all other records, with the precision of each date. Reverse:
+`whenWords`.
+
+### D-calendar-8 · A Julian date stays under its own day, and the neighbours of a day are the nearest days with a record
+
+The museum does not convert a date: the day page lists the record under the day and month that the record gives,
+and the words "Julian calendar" stand beside that date. All 366 days have a page. The links "before" and "after"
+lead to the nearest day that has a record; in a full build that is the next day, because every day has a record.
+
+### D-calendar-9 · The museum reads who ruled from three statements of a record, with the words in `schema/rulers.json`
+
+(1) An office of rule: a relation `held_office` to one of three office records (Sultan, King, President of
+Egypt), or an `office` fact with a label that names Egypt or a pharaoh. (2) A relation `ruler_of` to a listed
+state. (3) A word of rule ("sovereign", "monarch", "caliph") beside the membership of a ruling house; such a row
+has no years. A label that names no country ("king", "wali", "sultan") counts only for a member of a ruling house.
+A row with no years is left out when the person's own description has a word of doubt ("consort", "prince",
+"nomarch"). Two statements are on a list of exclusions with the reason. Why: no record has a kind "ruler", and
+the family alone is not rule (the records of members of the Ayyubid family describe emirs of Hama and of
+Damascus). Set aside: the
+relation `successor_of` (sources use it also for offices that are not rule); a list of rulers typed by hand (that
+is memory, and the rule is "never from memory"). The generator holds none of these words: the file belongs to the
+country. Reverse: edit the file; a test compares each office id with the label of its record.
+
+### D-calendar-10 · A ruler stands under each chapter in which the rule has a year, and a gap is said in words
+
+A row with years stands under every chapter in whose own years it has a year; a rule that goes on from one
+chapter into the next is in both. A row with no years goes to the chapter of its numbered dynasty, or else to the
+chapter of the person. A gap is a run of whole years, of the years that are the chapter's
+own, that no row with years covers. The list begins with the first row that has years: the years before it are
+no gap. A chapter with no row that has years shows no gap rows; it says that the records give no years, or that
+the museum has no record of its rulers. Why: the brief asks that a gap is shown honestly and never filled from
+memory. A gap means that a record is missing; the page says so. Set aside: a row only under the chapter of its
+first year (the Khedivate then had no row, though a record gives its khedive from 1863 to 1879).
+
+### D-calendar-11 · "Today" and "Surprise me" go on by a script of a few lines, and are lists without it
+
+`/time/today/` reads the date from the clock of the device and goes to that day; `/surprise/` goes to one link of
+its own list, chosen by chance. Both use `location.replace`, so that the Back button leaves them. Nothing is
+stored or sent. Without scripts the pages show the twelve months and the list. The list for "Surprise me" holds
+the records of the first importance that have a picture that the museum may show; today these are objects only,
+because no other class has pictures. Cost: with scripts a visitor cannot read the list at `/surprise/`.
+
+### D-calendar-12 · A page shows the first records of a group, and a long group has its own list
+
+A century page shows 24 records of each group, a year page 48, a day page 300, chosen by importance. Where a
+century or a year has more, the page says how many and links to the whole list, 100 on a page. A day page has
+no such list: it says how many records it shows, and no day has more than 300 in one group today. Why: the page
+limit is 200 KB, and the 20th century has thousands of people.
+
+### D-calendar-13 · A date on a record page links to the page of its year or of its century
+
+An exact date links to the year page, a coarser date to the century page, each only where the page exists. An
+object or a work with a span of years gets the link of a century only where that century lists it. The change in
+`site/templates/record.ts` is one import and one call.

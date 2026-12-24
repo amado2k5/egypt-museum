@@ -18,6 +18,7 @@ can continue without asking.
 | `12-chapters.md` | The guide for the writer of an account: the file, the shape of a chapter, sources and the page reader, old books, the frame and the hard rules, the language, the checks before a commit |
 | `11-search.md` | The names index: the keys of a name, the files, the lookup and its ranking, similar spellings, the check |
 | `10-library-and-citations.md` | The library: source records for the books, the citation markers and their checker, the search helper, the check `cites`, the data for "In the library", the OCR of the books on the LaCie |
+| `14-calendar.md` | The calendar of the Time hall: the pages of the centuries, years and days, the rules that put a record on a page, the rulers in order and their gaps, Today and Surprise me, the numbers, the defects that the calendar makes visible |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson per file. Read the folder again after every compaction |
 | `research/` | Dated notes: the data inventory and other measurements |
