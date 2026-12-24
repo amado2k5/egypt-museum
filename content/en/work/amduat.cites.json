@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/archaeology-thutmose-ii-2026","loc":"","hash":"46550da99505a408","status":"unverifiable-by-index"},
+{"s":"source/budge-the-literature-of-the-ancient-egyptians-1914","loc":"p.284","hash":"ac80f6b1dc788a66","status":"verified","terms":["Seti"],"hint":["most complete copy","Seti I"],"offset":0,"leaf":"https://archive.org/details/literatureofanci00budgrich/page/n283"},
+{"s":"source/murray-ancient-egyptian-legends","loc":"","hash":"5634619b635d51e7","status":"verified","missing":["Copies"],"hint":["found both in papyri and on tomb walls"],"leaf":"https://www.gutenberg.org/ebooks/74354"},
+{"s":"source/murray-ancient-egyptian-legends","loc":"","hash":"9d570e837c8263ae","status":"verified","hint":["Book of that which is in the Other World"],"leaf":"https://www.gutenberg.org/ebooks/74354"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.111","hash":"07b5ea32fbbad24c","status":"verified","hint":["Compartment of the first hour","solar bark"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n110"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.111","hash":"b4955346daa5ade5","status":"verified","hint":["specially favoured ones","remained behind"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n110"}
+]}
