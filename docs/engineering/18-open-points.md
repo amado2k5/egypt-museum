@@ -96,8 +96,8 @@ These sentences join two sources that no author of ours joined.
   group"), modern nude and erotic prints, 13 living people whom Wikidata describes by a crime or by their faith (D273 has the rule for the words).
 - **By a rule of a server**: GeoNames' alternate names and the American archives' catalogue (`robots.txt`). The Art Institute of Chicago's
   picture server refused after 65 pictures: ask the museum before anyone starts again. Wikimedia Commons answered "too many requests"
-  after 78 pictures chosen by hand: `schema/pictures-waiting.json` keeps the 161 that are chosen and not here, and the files that nobody has
-  looked at yet for 182 more records (`13-media.md`, section 12).
+  after 78 pictures chosen by hand; the other 162 came later, slower, without a refusal. `schema/pictures-waiting.json` keeps the files that
+  nobody has looked at yet for 182 more records (`13-media.md`, section 12).
 
 ## 6. Not checked by a person
 
@@ -131,5 +131,6 @@ the audio descriptions and captions of the films. The method page says so.
 - The picture of Philo of Alexandria is an engraving of 1584, taken from a book of 1952. Commons says public domain; the retouching of 1952 is the doubt.
 - al-Mansur, al-Muqtadir, al-Musta'sim, Harun al-Rashid and Hasan-i Sabbah still show a picture that a painter made up centuries later. The
   page of al-Shafi'i lost its own for that reason (D301) and shows the cemetery that bears his name.
-- 22 pages still open with a map or a plan (Damanhur, Gaza, Tahta, Wadi el-Natrun and others): the museum holds no photograph of them. The
-  Narmer Palette is shown by a photograph of a copy, the Serapeum of Saqqara, Kom el-Shoqafa and the White and the Red Monastery by none.
+- 21 pages still open with a map or a plan (Damanhur, Gaza, Tahta and others): the museum holds no photograph of them. The
+  Narmer Palette is shown by a photograph of a copy, and the Red Monastery by none: the photographs show its painted apses.
+- The page of the battle of Ain Jalut opens with a painting of about 1307 that shows Mongol arms, not this battle; its caption says so.

@@ -367,7 +367,11 @@ bytes). 182 pictures left: 163 plates of Prisse d'Avennes with a word printed on
 United States is not known. So `pack-0003.tar`, `pack-0005.tar`, `pack-0006.tar` and `pack-0007.tar` were written again. All packs of the
 family "main": 66,451 files, 5,959,110,656 bytes. With the plates: 69,150 files, 6,254,526,976 bytes.
 
-The state in git after the fifth run:
+**The sixth run, the second harvest by hand.** 154 new pictures made 406 files (`pack-0009.tar`, 46,987,776 bytes). No picture left, so
+no old pack was written again. All packs of the family "main": 66,857 files, 6,006,098,432 bytes. With the plates: 69,556 files,
+6,301,514,752 bytes.
+
+The state in git after the sixth run:
 
 | Source | Media records | Without files (`prophet-depiction`) | Pictures with files | With a veil | Files | Bytes |
 |---|--:|--:|--:|--:|--:|--:|
@@ -375,16 +379,16 @@ The state in git after the fifth run:
 | Cleveland (`cleveland/`) | 882 | 0 | 882 | 0 | 1,983 | 50,255,686 |
 | The Walters (`walters/`) | 19 | 0 | 19 | 0 | 47 | 1,555,239 |
 | Wellcome (`wellcome/`) | 593 | 63 | 530 | 10 | 1,597 | 365,773,325 |
-| Commons, twelve sets (`commons/`) | 8,598 | 9 | 8,589 | 14 | 24,504 | 2,946,785,235 |
+| Commons, twelve sets (`commons/`) | 8,752 | 9 | 8,743 | 14 | 24,910 | 2,993,458,610 |
 | The plates of the Description de l'Égypte (`description/`) | 898 | 0 | 898 | 5 | 2,699 | 293,356,187 |
-| **All** | **24,578** | **72** | **24,506** | **39** | **69,150** | **6,201,411,606** |
+| **All** | **24,732** | **72** | **24,660** | **39** | **69,556** | **6,248,084,981** |
 
 | Width | Files | Bytes |
 |---|--:|--:|
-| 400 | 23,729 | 321,913,716 |
-| 960 | 20,957 | 1,346,811,789 |
-| 1920 | 16,646 | 3,712,622,716 |
-| the width of the original, below 1920 | 7,779 | 820,046,998 |
+| 400 | 23,876 | 324,848,356 |
+| 960 | 21,063 | 1,357,254,968 |
+| 1920 | 16,715 | 3,735,965,563 |
+| the width of the original, below 1920 | 7,863 | 829,999,707 |
 | veil | 39 | 16,387 |
 
 | Pack | Files | Bytes | SHA-256 |
@@ -398,6 +402,7 @@ The state in git after the fifth run:
 | `pack-0006.tar` | 14,913 | 1,898,170,368 | `f359a4ca3d7506fcacfe10330655bb7e52849ba72220bead15c4ed29dd3bb742` |
 | `pack-0007.tar` | 5,000 | 556,763,648 | `08f33b446267a563ccc5a55fad9c69e10d1b1465aec9a72a4f74c12b302686ef` |
 | `pack-0008.tar` | 183 | 18,767,872 | `9bade1d184795fffd4dd67fd4952a3a489a80fa15767fad99ef84dcdfbce3734` |
+| `pack-0009.tar` | 406 | 46,987,776 | `5529ae6997db172c91168e9fd61144070d90fe1cd82188074af2c57b0ab10600` |
 | `plates-0001.tar` | 2,699 | 295,416,320 | `c88a4f6249e2d4f2b460563ddde0c9440530c6e15cdeebcd918dcb5c4e20daf1` |
 <!-- packs:end -->
 
@@ -483,10 +488,10 @@ workflow `media.yml` cannot find it. A picture that is taken down leaves the rel
   has looked at them. They are not to be added by moving a name: their look must ask, picture by picture, whether
   the museum may show a person who is hurt, dead or alive and unnamed, and the founder's rule on human remains
   ("only where the exhibit needs them, behind a notice") decides.
-- **Pictures that were chosen and not fetched.** `schema/pictures-waiting.json` holds them: {CH} under `chosen` (looked at
-  as small pictures, with the caption, the reason and the word on the United States), and {LK} records under `look` whose
-  files nobody has looked at. The harvest of 24 December 2026 stopped with HTTP 429 after 78 files. Section 12 gives the
-  steps for the next run.
+- **Records whose files nobody has looked at.** `schema/pictures-waiting.json` holds 182 records under `look`, with the files that
+  Commons has for them. Under `chosen` (looked at as small pictures, with the caption, the reason and the word on the United
+  States) nothing waits: 0 entries. The first harvest of 24 December 2026 stopped with HTTP 429 after 78 files; the second, the same
+  afternoon with one request in six seconds, brought the other 162 without a refusal. Section 12 gives the steps for the next run.
 - The trial run of 23 December over all fourteen sets, by words alone, flagged 30 Commons pictures
   `human-remains` and 24 `prophet-depiction`, left out 64 records by the content-safety rule, and found 99 files
   that are not usable pictures. 1,540 of the
@@ -693,8 +698,8 @@ afterwards. "The licence allows" is the number that the `looked` entry of the li
 | `lepsius-denkmaeler` | 1 | 1 | 0 | 0 | 1 |
 | `prisse-d-avesnes` | 382 | 382 | 0 | 165 | 217 |
 | `wikidata-leads` | 397 | 397 | 0 | 34 | 363 |
-| `hand-picked` | 80 | 78 | 0 | 9 | 69 |
-| **All** | **10,322** | **10,302** | **772** | **932** | **8,598** |
+| `hand-picked` | 242 | 240 | 0 | 17 | 223 |
+| **All** | **10,484** | **10,464** | **772** | **940** | **8,752** |
 <!-- sets:end -->
 
 **The look of the first five sets (24 December 2026).** 1,708 pictures on 39 contact sheets of 48 pictures; 31
@@ -777,13 +782,21 @@ page opened with a map or with the picture of another page. A person of our time
 has his coin, his building or a book; a king has a statue that the source names. 78 files came before Commons answered
 HTTP 429. All were looked at as small pictures before the harvest and twice
 from the original after it. 9 were dropped: two of them show the dead, and one icon shows the hand of God in a cloud, which
-nobody saw at 240 pixels. So a painting with a holy scene is looked at in at least 800 pixels. Two more pictures come from sets that wait (`suez-crisis`, `egyptian-revolution-2011`):
+nobody saw at 240 pixels. So a painting with a holy scene, and a photograph of a church, is looked at in at least 800 pixels.
+
+The other 162 came the same afternoon with `--pause 6`, and Commons refused none. Each was looked at again from the original, beside the
+record that asked for it. 8 were dropped: three battle pictures (dead, wounded or drowning men), a gate whose small mosaic shows the
+flight into Egypt with the child Jesus, an apse with the Virgin and the child, a print with a naked man, and two photographs whose
+statement on the licence is wrong or empty. All eight had passed the look at the small picture. Seven captions were changed after
+the look: a painting that Commons calls a Mongol siege tells, by its own text, of a siege in Sistan in 393 AH.
+
+Two pictures of the first harvest come from sets that wait (`suez-crisis`, `egyptian-revolution-2011`):
 a picture chosen by hand may leave such a set alone.
 
 To go on with the pictures that wait:
 
 ```
-python3 scripts/commons.py --titles schema/pictures-waiting.json --set hand-picked --pause 5   # stops at the first refusal
+python3 scripts/commons.py --titles schema/pictures-waiting.json --set hand-picked --pause 6   # stops at the first refusal
 node tools/media/probe.ts commons
 node tools/ingest/pictures-waiting.ts          # moves the entries whose file came into the lists by hand
 node tools/ingest/commons-media.ts --list hand-picked
@@ -892,9 +905,9 @@ before. The record of the object says where it was found; the list says why the 
 ### The numbers of 24 December 2026
 
 <!-- links:start -->
-8,598 pictures of Commons and 24,495 records with an image statement, a category or a Wikidata
-entity. 801 records get 1,630 picture links: 243 monuments, 266 places, 251 people, 26 events, 4 states, 2 works, 9 objects. 1,161 links
-come from the category, 413 from the image statement and 56 are plates. 144 second copies were not linked, 3,063 pictures were
+8,752 pictures of Commons and 24,496 records with an image statement, a category or a Wikidata
+entity. 912 records get 2,018 picture links: 289 monuments, 268 places, 299 people, 41 events, 4 states, 2 works, 9 objects. 1,213 links
+come from the category, 420 from the image statement, 342 were given by a person and 43 are plates. 144 second copies were not linked, 3,065 pictures were
 beyond the twelve of their record, 9 pictures are flagged `prophet-depiction`, and 78 links are
 refused by the list.
 <!-- links:end -->

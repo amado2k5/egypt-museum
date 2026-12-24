@@ -9,7 +9,10 @@
   {"id": "monument/karnak-temple-complex", "then": "media/description-1268042", "now": "media/commons-107811844", "why": "the way from the first court into the hypostyle hall"},
   {"id": "monument/luxor-temple", "then": "media/description-1268026", "now": "media/commons-17436756", "why": "the entrance; one of the two obelisks of the plate now stands in Paris"},
   {"id": "monument/masjid-sultan-hasan", "then": "media/description-1268743", "now": "media/commons-189504802", "why": "the mosque from the square"},
+  {"id": "monument/medinet-habu", "then": "media/description-1267933", "now": "media/commons-22697367", "why": "the gates of the temple and the pavilion in front of it; the photograph is from the air"},
   {"id": "monument/meidum-pyramid", "then": "media/description-1268167", "now": "media/commons-19314224", "why": "the pyramid of Meidum is one of the views on the plate"},
+  {"id": "monument/mortuary-temple-of-ramesses-iii", "then": "media/description-1267933", "now": "media/commons-22697367", "why": "the gates of the temple and the pavilion in front of it; the photograph is from the air"},
+  {"id": "monument/mortuary-temple-of-seti-i", "then": "media/description-1267973", "now": "media/commons-87668606", "why": "the front of the temple with its row of columns"},
   {"id": "monument/mosque-of-al-hakim", "then": "media/description-1268739", "now": "media/commons-92830979", "why": "the court with the minaret; on the plate the arcades are in ruins"},
   {"id": "monument/pyramid-of-khafre", "then": "media/description-1268180", "now": "media/commons-778151", "why": "the Sphinx and the second pyramid from the east"},
   {"id": "monument/saint-catherine-monastery", "then": "media/description-1268815", "now": "media/commons-12215773", "why": "the walls of the monastery from above"},
@@ -20,7 +23,7 @@
   {"id": "place/qasr-qarun", "then": "media/description-1268164", "now": "media/commons-22694058", "why": "the front of the temple"}
  ],
  "none": [
-  {"ids": ["monument/athribis", "monument/masjid-ibn-tulun", "monument/nilometer-of-rawda", "monument/temple-of-hathor", "place/deir-el-medina", "place/saqqara", "place/mount-sinai", "place/tohna-el-gabal", "place/el-tod", "place/thebes", "monument/babylon-fortress", "monument/citadel-of-cairo", "place/faiyum-governorate", "place/red-sea-governorate"], "why": "the plate and the photograph show different parts, or different buildings"},
+  {"ids": ["monument/athribis", "monument/masjid-ibn-tulun", "monument/nilometer-of-rawda", "monument/temple-of-hathor", "place/deir-el-medina", "place/saqqara", "place/mount-sinai", "place/tohna-el-gabal", "place/el-tod", "place/thebes", "monument/babylon-fortress", "monument/citadel-of-cairo", "place/faiyum-governorate", "place/red-sea-governorate", "monument/abydos", "monument/attarine-mosque-alexandria", "monument/deir-abu-fana", "monument/dendera-temple-complex", "monument/el-kab", "monument/monastery-of-saint-macarius-of-alexandria", "monument/monastery-of-saint-pishoy", "monument/speos-artemidos", "monument/syrian-monastery", "monument/temple-of-khnum", "place/dendera", "place/wadi-el-natrun"], "why": "the plate and the photograph show different parts, or different buildings"},
   {"ids": ["place/abu-qir", "place/alexandria", "place/armant", "place/asyut", "place/beni-suef", "place/bilbeis", "place/cairo", "place/damietta", "place/faiyum-oasis", "place/giza", "place/luxor", "place/mallawi", "place/qena", "place/roda-island", "place/rosetta"], "why": "the photograph shows another spot of the town or the country than the plate"},
   {"ids": ["place/lake-manzala", "place/suez"], "why": "the photograph was taken from space"},
   {"ids": ["place/boulaq", "place/memphis"], "why": "the picture is an old photograph or an old map; its date is the day of the scan"}

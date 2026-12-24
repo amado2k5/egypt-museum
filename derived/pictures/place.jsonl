@@ -59,7 +59,7 @@
 {"id":"place/damietta-governorate","img":["media/commons-28703027"],"by":["p18"]}
 {"id":"place/deir-el-bersha","img":["media/commons-22678195"],"by":["p18"]}
 {"id":"place/deir-el-medina","img":["media/commons-122615283"],"by":["p18"]}
-{"id":"place/dendera","img":["media/description-1268097"],"by":["plate"]}
+{"id":"place/dendera","img":["media/commons-85528168","media/commons-5684677"],"by":["hand","p18"]}
 {"id":"place/downtown-cairo","img":["media/commons-11482156","media/commons-8672064","media/commons-8674673","media/commons-11482158","media/commons-11481882","media/commons-8734007"],"by":["category","category","category","category","category","category"]}
 {"id":"place/dra-abu-el-naga","img":["media/commons-22682887"],"by":["p18"]}
 {"id":"place/edfu","img":["media/description-1267890"],"by":["plate"]}
@@ -156,6 +156,7 @@
 {"id":"place/medamud","img":["media/description-1268091"],"by":["plate"]}
 {"id":"place/meidum","img":["media/commons-19314224"],"by":["p18"]}
 {"id":"place/memphis","img":["media/commons-85373850","media/commons-25105519","media/commons-11225567"],"by":["hand","category","category"]}
+{"id":"place/memphite-necropolis","img":["media/commons-2258048"],"by":["p18"]}
 {"id":"place/menouf","img":["media/description-1534494"],"by":["plate"]}
 {"id":"place/middle-egypt","img":["media/later-met-261809"],"by":["hand"]}
 {"id":"place/minya","img":["media/description-1268715"],"by":["plate"]}
@@ -180,6 +181,7 @@
 {"id":"place/obour","img":["media/commons-27057040"],"by":["p18"]}
 {"id":"place/old-cairo","img":["media/description-1268729"],"by":["plate"]}
 {"id":"place/oxyrhynchus","img":["media/commons-51420186"],"by":["p18"]}
+{"id":"place/panopolis","img":["media/commons-49831660"],"by":["category"]}
 {"id":"place/patara","img":["media/commons-4965507"],"by":["category"]}
 {"id":"place/pelusium","img":["media/commons-2261499"],"by":["p18"]}
 {"id":"place/pharaohs-island","img":["media/commons-51716279"],"by":["p18"]}
@@ -199,7 +201,7 @@
 {"id":"place/qena-governorate","img":["media/commons-1898140"],"by":["p18"]}
 {"id":"place/qift","img":["media/commons-2328904"],"by":["p18"]}
 {"id":"place/qubbet-el-hawa","img":["media/commons-22694164"],"by":["p18"]}
-{"id":"place/qurnet-murai","img":["media/commons-63420530","media/commons-9518044"],"by":["p18","category"]}
+{"id":"place/qurnet-murai","img":["media/commons-63420530","media/commons-63782220","media/commons-9518044"],"by":["p18","category","category"]}
 {"id":"place/qus","img":["media/commons-22694185"],"by":["p18"]}
 {"id":"place/ras-ghareb","img":["media/commons-44146346"],"by":["p18"]}
 {"id":"place/ras-muhammad-national-park","img":["media/commons-243653"],"by":["p18"]}
@@ -220,7 +222,7 @@
 {"id":"place/san-el-hagar-el-qebliya","img":["media/commons-3228425"],"by":["p18"]}
 {"id":"place/saqqara","img":["media/commons-121352038"],"by":["p18"]}
 {"id":"place/sawada","img":["media/description-1268163"],"by":["plate"]}
-{"id":"place/sayyidah-zainab-district","img":["media/commons-192536989","media/commons-192536988","media/commons-11509910","media/commons-11481864"],"by":["category","category","category","category"]}
+{"id":"place/sayyidah-zainab-district","img":["media/commons-192536988","media/commons-192536989","media/commons-11509910","media/commons-11481864"],"by":["category","category","category","category"]}
 {"id":"place/sehel-island","img":["media/commons-894437"],"by":["p18"]}
 {"id":"place/shadwan-island","img":["media/commons-39916960"],"by":["p18"]}
 {"id":"place/sharqia-governorate","img":["media/commons-60740590","media/commons-60740597","media/commons-60740603","media/commons-60740601"],"by":["category","category","category","category"]}
@@ -256,7 +258,7 @@
 {"id":"place/valley-of-the-kings","img":["media/commons-137169"],"by":["p18"]}
 {"id":"place/valley-of-the-queens","img":["media/commons-122651044"],"by":["p18"]}
 {"id":"place/wadi-el-gemal-national-park","img":["media/commons-22649347"],"by":["p18"]}
-{"id":"place/wadi-el-natrun","img":["media/description-1268816"],"by":["plate"]}
+{"id":"place/wadi-el-natrun","img":["media/description-1268817","media/commons-4233112"],"by":["hand","p18"]}
 {"id":"place/wadi-hammamat","img":["media/commons-194223833"],"by":["p18"]}
 {"id":"place/wadi-mukattab","img":["media/commons-60417716"],"by":["category"]}
 {"id":"place/white-desert-national-park","img":["media/commons-3687261"],"by":["p18"]}
