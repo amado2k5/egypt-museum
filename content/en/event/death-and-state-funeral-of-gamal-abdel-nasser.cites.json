@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/afp-anniversary-of-nassers-death-2020","loc":"","hash":"205a6404d1057563","status":"unverifiable-by-index"},
+{"s":"source/afp-anniversary-of-nassers-death-2020","loc":"","hash":"885cdebd7a668436","status":"unverifiable-by-index"},
+{"s":"source/dawn-nasser-laid-to-rest-1970","loc":"","hash":"32cec37db028ad51","status":"unverifiable-by-index"},
+{"s":"source/dawn-nasser-laid-to-rest-1970","loc":"","hash":"a9256c15e82cbf50","status":"unverifiable-by-index"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.116","hash":"2ff3454f536714a6","status":"verified","hint":["took to the streets"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.116","hash":"6d2581328f0644e0","status":"verified","terms":["British","1967"],"missing":["Arabs"],"hint":["British imperialism","repression","1967"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.116","hash":"d00cd94504e7275a","status":"verified","missing":["52"],"hint":["fourteen-point cease-fire","at the airport"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1969-76v23","loc":"p.554","hash":"d00cd94504e7275a","status":"verified","terms":["52"],"hint":["heart attack"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v23.xml"}
+]}
