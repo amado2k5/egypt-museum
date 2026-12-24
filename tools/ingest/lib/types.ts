@@ -5,8 +5,12 @@ export type Precision = 'day' | 'month' | 'year' | 'circa' | 'decade' | 'century
 /** A date. `y` is the year: negative is BCE as historians count it (-30 is 30 BCE). There is no year 0. `s` is an index into the record's `src`, where the date has another source than the record. */
 export type DateV = { y: number; m?: number; d?: number; p?: Precision; cal?: string; note?: string; s?: number };
 
-/** One form of a name. `lang` is a BCP 47 tag; `s` is an index into the record's `src`. */
-export type Name = { t: string; lang: string; type?: string; mdc?: string; s?: number };
+/**
+ * One form of a name. `lang` is a BCP 47 tag; `s` is an index into the record's `src`. An older name of a place
+ * (`type: "old"`) names the older books that have it (`w`, keys of schema/witnesses.json); `inf` marks one that the
+ * author of the source inferred.
+ */
+export type Name = { t: string; lang: string; type?: string; mdc?: string; w?: string[]; inf?: boolean; s?: number };
 
 /** An edge: predicate, target id, qualifiers. */
 export type Rel = [string, string, Record<string, unknown>?];

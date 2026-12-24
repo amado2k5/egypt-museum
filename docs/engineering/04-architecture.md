@@ -89,7 +89,7 @@ One JSON object per line. Short keys, because there are well over 100,000 record
 | `id` | `<class>/<slug>`, permanent. `aliases` lists former ids |
 | `kind` | A kind from `schema/kinds.json` for the class |
 | `label` | The English name shown as the title |
-| `names[]` | Other forms: `t` text, `lang` a BCP 47 tag (`ar`, `egy`, `egy-Latn` for transliteration, `cop`, `grc`, `la`, `fr`), `type` (official, ancient, throne, birth, Horus, variant, romanised), `mdc` Manuel de Codage for a hieroglyphic form, `s` source index |
+| `names[]` | Other forms: `t` text, `lang` a BCP 47 tag (`ar`, `egy`, `egy-Latn` for transliteration, `cop`, `grc`, `la`, `fr`), `type` (official, ancient, old, throne, birth, Horus, variant, romanised), `mdc` Manuel de Codage for a hieroglyphic form, `s` source index; for an `old` name of a village also `w` and `inf` (`08-places.md`, section 12) |
 | `desc` | One plain sentence saying what this is |
 | `start`, `end` | Dates: `y` year (negative is BCE as historians count it: `-30` is 30 BCE; there is no year 0), optional `m`, `d`; `p` precision (`day`, `month`, `year`, `circa`, `decade`, `century`); optional `cal` (`julian`, `gregorian`, `hijri`) and `note` |
 | `geo` | `[latitude, longitude]`, with optional `geop` (`exact`, `approx`, `centroid`) |

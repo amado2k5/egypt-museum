@@ -1407,3 +1407,52 @@ and a guess would be a fact without a source.
 list, and more than 300 are cut by the letter of the next word; the letter of the next word leads there too. Why: 4,941 names begin
 with "عزبة", and a reader who knows the hamlet by its second word had to open up to 55 pages. "أبو" and "بني" are parts of a name and
 stay under their letter.
+
+
+## The history of the villages (Set 7, second part)
+
+**D188 · The history of a village is data in its record: `old` names with their witnesses, `x.units`, `x.origin`; a
+template writes the sentences.** Why: the founder asks that a visitor finds what a village belonged to in each period.
+As data, each fact carries its page, the search finds the village by its older name, and one correction of the
+wording reaches all pages. Set aside: a written summary for each village (nobody can check 3,753 texts), and
+relations between places (a province of 1477 is no place of the museum). Cost: the sentences are plain and alike.
+
+**D189 · A fact of a machine-read book stands only when two readings of the page agree, and an older name needs a
+second sign besides.** The second sign is the same name elsewhere in the book or in the list of places, or a
+comparison with the picture of the page. Why: in the first sample 4 of about 52 older names were wrong, and in both
+readings alike. Cost: real facts are left out (`08-places.md` 12d gives the numbers).
+
+**D190 · An entry goes to a place only by name and district, and only when one place fits.** Two villages of one name
+in one markaz are both left out. The seat of a district is the city of that name. Why: a history on the wrong
+village is worse than none. Cost: 517 of 4,270 entries have no place.
+
+**D191 · A date of the Hijra is shown with both years of the common era that it touches, by the calendar.** Ramzi
+gives 883 AH, the date of al-Tuhfa al-Saniyya, as 1477; the calendar gives April 1478 to March 1479, and the page says
+"883 AH, 1478-1479". A book without a year of its own has the year in which its author died, and the page says that.
+Why: one rule for all witnesses, and no year that a visitor can prove wrong. Cost: the page differs from the title
+that modern authors give the register ("of 1477").
+
+**D192 · A fact stands under the chapter that holds its year; where two chapters meet, under the one that begins.**
+Why: 923 AH and 1882 are both an end and a beginning, and a register of the new rulers belongs to them. Cost: a
+witness of the first months of a year can stand under the later chapter.
+
+**D193 · The page says that a machine read the book, and leads to the page of the scan.** Why: 3,753 entries cannot
+be read by hand, and the visitor can check their own village in one step. The address names the file of the item
+(`10-library-and-citations.md`, section 1). Cost: a line of doubt on every such page.
+
+**D194 · The numbers of the register of 883 AH are "land" and "assessed for the tax", with the units of the register.**
+The page gives feddans and army dinars and converts neither. Why: the register itself says that the assessed value is
+not the yield, and the museum has no source for the size of its feddan. Cost: a visitor cannot compare the area with
+the area of today.
+
+**D195 · An entry that joins two villages keeps its own words.** The page shows the entry as the register writes it and
+says that the numbers are for all of it. Why: the register gives no share for each. Cost: the same numbers stand on two
+pages.
+
+**D196 · A number of a census stands only when the printed sums prove it.** Men and women must make the sum of the row, and
+the rows of a markaz its printed totals. Why: the scan of 1907 is poor, and single readings confuse 1 with 6 and 2 with 3;
+two sums leave almost no room for a wrong figure. Cost: a row whose sum is wrong in the book itself is left out.
+
+**D197 · The page gives the number of the line of the census, and says so where the line is not the village of today.** The
+museum does not divide a number between two villages and does not estimate. Why: the census gives no share. Cost: the same
+number can stand on two pages, and the numbers of 1897 and 1907 can be of different land.

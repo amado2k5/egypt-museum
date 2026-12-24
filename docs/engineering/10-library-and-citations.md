@@ -63,9 +63,14 @@ was fetched, read with Apple Vision, and compared with the index pages `k-1` to 
 
 Two limits:
 
-- **An item with several PDF files has no leaf address.** The reader address `page/n<k>` opens the first file
-  of the item. The six volumes of al-Jabarti are six files of the item `pdfarabic_106`; for such a volume the
-  tools give the address of the item only.
+- **An item with several PDF files needs the name of the file in the address.** The address `page/n<k>` alone
+  opens the first file of the item. The address `https://archive.org/details/<identifier>/<file>/page/n<k>` opens
+  the file that it names: `<file>` is the name of the PDF without `.pdf`, percent-encoded. This was checked in a
+  browser on part 2 of Ramzi's dictionary (`RMZ1994AR-5`, five files): `n99` opens page 100 of the scan. The
+  volume of the source record keeps the name in `x.vols[].file`, and `leaf_address` (`tools/cite/citelib.py`) and
+  `scanAddress` (`site/lib/scan.ts`) make the address. Where a record does not know the name of the file, the
+  tools give the address of the item only: the six volumes of al-Jabarti are six files of the item
+  `pdfarabic_106`, and their files have other names in the harvest.
 - **A Project Gutenberg text has no pages.** The index holds 68 such texts in pieces of 3,000 characters. A
   marker for such a text has no page (section 4).
 
@@ -811,8 +816,8 @@ marker can cite like a book of one volume: `{cite:frus-1955-57v16 p.1}`.
 | A book and an article | 2 | `lutmar-rubinovitz-the-suez-canal-2023`, `radovich-fertility-trends-in-egypt-2018` | the Suez Canal; births before and after 2011 | `cc-by` | 294 |
 
 The list of every document, with its label, its description and the periods it serves, is
-`tools/library/modern-documents.json`. `reading` in that file warns of a text with many reading errors: six
-documents, all of them typescript or two-column scans.
+`tools/library/modern-documents.json`. `reading` in that file warns of a text with many reading errors: seven
+documents, all of them typescript, damaged or two-column scans.
 
 **What stays thin.** Nearly all of this is foreign: American and British papers about Egypt. From 1922 to 1945 there
 are the constitutions of 1923 and 1930, the treaty debates of 1936 and parts of four FRUS volumes. There is little on
@@ -835,7 +840,7 @@ A document has no Internet Archive leaf address. The tools show the public addre
 
 **A FRUS volume is not taken whole.** The index holds the documents that stand under a heading on Egypt, the United
 Arab Republic, Suez, Cairo, Aswan, Sinai or the Arab-Israeli dispute. When no heading of the volume names one of
-these, it holds the documents that name Egypt twice or more (1882; 1961 to 1963). The description of each record
+these, it holds the documents that name Egypt twice or more (1882; 1961 to 1962). The description of each record
 says how many documents of the volume were taken. A printed page without a taken document has no row.
 
 ### The content-safety rule
@@ -846,8 +851,9 @@ The rule of `tools/safety/blocked.ts` is applied before the text reaches the ind
   index. This is one document, the report RL33003 of 12 September 2024 (8 of 16 pages).
 - In any other document, a page that matches is replaced by the sentence `[This page is not in the index: the
   content-safety rule. Do not cite it.]`. These are 163 pages in 25 documents, most of them CRS reports from 2006 on.
-  The search cannot find such a page and the checker cannot verify a marker on it. The page number of the other
-  pages does not move. `x.pages` counts these pages too.
+  The search cannot find such a page. The checker finds no name on it, but it also reads the pages beside it, so a
+  marker on such a page can still pass: do not write one. The numbers of the other pages do not move. `x.pages` counts
+  these pages too.
 - No label and no description may match the rule; `tests/documents.test.ts` checks this.
 
 ### Adding or changing a document
@@ -869,6 +875,13 @@ uv run --with pyyaml python tools/ingest/library_export.py && node tools/ingest/
   United Nations files that have a text layer, and 34 of them are now read with Vision, which read more of the dates
   right ("of 24 July 1975", where the layer had "of 2-1 Jui~ 1975"). In the Arabic constitution of 2012 the text layer
   had the words of each line in reverse order.
+- The lines of a page that Vision read follow `reading_order` of `tools/library/ocr-vision.py`: two columns are lines
+  that stand side by side at a common gutter, the right column first in Arabic and the left one first in English and
+  French. The usual OCR script has a coarser rule (`columns_order`). In a book that it read, the short last lines of
+  the paragraphs of a page can stand apart from their paragraphs, and the right column of an English page can come first.
+  The words of the page are the same, so the checker is not affected; look at the scan before you quote.
+- An Arabic word with a particle in front of it is another word for the search: the decree of 1956 has `بتأميم` and
+  `لقناة`, so a search for `تأميم قناة` does not find it. Search for the form with the particle too.
 - The builder never removes a volume that is no longer in the folder. Take it out of the index by hand.
 - Run the builder on the stage folder, never on the output of `modern-text.py`: that text has all pages.
 - The address and the licence of a record come from the harvest manifest; for the United Nations files, which have

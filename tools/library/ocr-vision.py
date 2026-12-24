@@ -11,7 +11,8 @@ that the index builder takes. It is for the scans that the usual OCR script cann
     beside its numbers.
 
     uv run --quiet --with pymupdf --with ocrmac python -I tools/library/ocr-vision.py <pdf> --out DIR --lang ar-SA
-        [--lang2 en-US] [--dpi native|200|300] [--min-width 1600] [--rows] [--pages 5,120-124] [--keep-png DIR]
+        [--lang2 en-US] [--dpi native|200|300] [--min-width 1600] [--rows | --order reading] [--boxes]
+        [--pages 5,120-124] [--keep-png DIR]
 
 The runner calls it for a list of books: `tools/library/ocr-queue.py --script tools/library/ocr-vision.py
 --script-args "--rows --lang2 en-US" --lang ar-SA --force-ocr <slug> ...`.
@@ -20,6 +21,10 @@ Output, the same as the usual script: `pages.json` (a list of {page, text, sourc
 and `pages.partial.json` every 25 pages while it works, so a stopped run goes on where it stopped. The page number
 is the page of the PDF counted from 1. The text layer of the PDF is never used. `--force-ocr` and `--no-png` are
 taken and change nothing: the runner gives them to every OCR script.
+
+`--order reading` writes the lines in the order in which a reader takes them (`reading_order`); without it the order is
+the one of the usual script. `--boxes` keeps the place and the size of every line: a full run writes `boxes.jsonl`, one
+page a line, which a parser needs to tell a heading from a paragraph (`tools/library/ramzi.py`).
 
 With `--pages` only these pages are read and the output is a test, not a volume: no `meta.json` is written, so the
 runner and the index builder do not take it for a finished book.
@@ -122,6 +127,69 @@ def columns_order(boxes: list) -> str:
     return '\n'.join(r[0] for r in order)
 
 
+def in_rows(boxes: list, rtl: bool) -> list:
+    """The boxes from the top down; boxes that stand side by side follow in the direction of the script."""
+    def cy(r):
+        return r[2][1] + r[2][3] / 2
+    rows: list[list] = []
+    for r in sorted(boxes, key=lambda r: -cy(r)):
+        if rows and abs(cy(rows[-1][0]) - cy(r)) < 0.5 * min(rows[-1][0][2][3], r[2][3]):
+            rows[-1].append(r)
+        else:
+            rows.append([r])
+    return [r for row in rows for r in sorted(row, key=lambda r: -r[2][0] if rtl else r[2][0])]
+
+
+def reading_order(boxes: list, rtl: bool) -> str:
+    """
+    The lines of a page in the order in which a reader takes them. `columns_order` calls a page two columns when it
+    has eight narrow lines on each side, so the short last lines of the paragraphs of a one-column page become a
+    column. Here two columns are lines that stand side by side at a common gutter. A line that crosses the gutter
+    divides the page into bands, and each band is read by itself: three pairs of lines or more are two columns
+    (the right one first in Arabic, the left one first in English and French), anything else is read from the top down.
+    """
+    def beside(a, b):   # two boxes on one line of the page
+        top, low = min(a[2][1] + a[2][3], b[2][1] + b[2][3]), max(a[2][1], b[2][1])
+        return top - low >= 0.5 * min(a[2][3], b[2][3])
+
+    def split(group, g):
+        left = [r for r in group if r[2][0] + r[2][2] <= g + 0.01]
+        right = [r for r in group if r[2][0] >= g - 0.01 and r not in left]
+        return left, right, [r for r in group if r not in left and r not in right]
+
+    def pairs(left, right):
+        return sum(1 for a in left if any(beside(a, b) for b in right))
+
+    best, gutter = None, 0.5
+    for g in sorted((i / 100 for i in range(30, 71)), key=lambda g: abs(g - 0.5)):
+        left, right, cross = split(boxes, g)
+        score = min(pairs(left, right), pairs(right, left)) - len(cross)
+        if best is None or score > best:
+            best, gutter = score, g
+    left, right, cross = split(boxes, gutter)
+    out: list = []
+
+    def band(group):
+        a, b, _ = split(group, gutter)
+        if min(pairs(a, b), pairs(b, a)) >= 3:
+            for column in ((b, a) if rtl else (a, b)):
+                out.extend(in_rows(column, rtl))
+        else:
+            out.extend(in_rows(group, rtl))
+
+    group: list = []
+    crossing = {id(r) for r in cross}
+    for r in in_rows(boxes, rtl):
+        if id(r) in crossing:
+            band(group)
+            group = []
+            out.append(r)
+        else:
+            group.append(r)
+    band(group)
+    return '\n'.join(r[0] for r in out)
+
+
 def rows_order(boxes: list) -> str:
     """The cells of a table row on one line. Boxes whose middles are at one height are one row. A row with Arabic
     letters is written from right to left, another row from left to right; the cells are divided by ' | '."""
@@ -156,7 +224,8 @@ def main() -> int:
     ap.add_argument('--rows', action='store_true', help='write the cells of a table row on one line')
     ap.add_argument('--pages', default='', help='a test: read only these pages (5,120-124)')
     ap.add_argument('--keep-png', default='', help='a folder that keeps the drawn pages')
-    ap.add_argument('--boxes', action='store_true', help='with --pages: also write the boxes of each reading (boxes.json)')
+    ap.add_argument('--order', default='columns', choices=('columns', 'reading'), help='the order of the lines on a page that is not a table')
+    ap.add_argument('--boxes', action='store_true', help='also write the boxes of each reading (boxes.jsonl; with --pages: boxes.json)')
     ap.add_argument('--force-ocr', action='store_true', help='taken and without effect: every page is read by Vision')
     ap.add_argument('--no-png', action='store_true', help='taken and without effect')
     a = ap.parse_args()
@@ -173,6 +242,9 @@ def main() -> int:
     state = out / 'pages.partial.json'
     pages = json.loads(state.read_text(encoding='utf8')) if state.exists() and not test else []
     done = {p['page'] for p in pages}
+    # The boxes of a full run: one page a line, written as the page is read. A page read twice after a stop is there
+    # twice, and the last line counts.
+    boxes_file = (out / 'boxes.jsonl').open('a' if done else 'w', encoding='utf8') if a.boxes and not test else None
     keep = Path(a.keep_png) if a.keep_png else None
     if keep:
         keep.mkdir(parents=True, exist_ok=True)
@@ -194,11 +266,16 @@ def main() -> int:
         first = read(png, a.lang)
         second = read(png, a.lang2) if a.lang2 else []
         boxes = merge(first, second) if a.lang2 else first
-        text = rows_order(boxes) if a.rows else columns_order(boxes)
+        rtl = a.lang.startswith('ar')
+        text = rows_order(boxes) if a.rows else reading_order(boxes, rtl) if a.order == 'reading' else columns_order(boxes)
         pages.append({'page': pno, 'text': text, 'source': 'ocr'})
-        if a.boxes:
+        if boxes_file:
+            boxes_file.write(json.dumps({'page': pno, 'dpi': dpi, 'first': first, 'second': second}, ensure_ascii=False) + '\n')
+        elif a.boxes:
             boxes_out.append({'page': pno, 'dpi': dpi, 'first': first, 'second': second})
         if not test and pno % 25 == 0:
+            if boxes_file:
+                boxes_file.flush()
             state.write_text(json.dumps(pages, ensure_ascii=False), encoding='utf8')
             print(f'{pno}/{doc.page_count} {time.time() - t0:.0f}s', flush=True)
     work.unlink(missing_ok=True)
@@ -209,11 +286,13 @@ def main() -> int:
             (out / 'boxes.json').write_text(json.dumps(boxes_out, ensure_ascii=False), encoding='utf8')
         print(f'test: {len(pages)} pages in {time.time() - t0:.0f} s, {sum(len(p["text"]) for p in pages)} characters -> {out / "pages.test.json"}')
         return 0
+    if boxes_file:
+        boxes_file.close()
     (out / 'pages.json').write_text(json.dumps(pages, ensure_ascii=False), encoding='utf8')
     (out / 'book.txt').write_text('\n'.join(f"\n\n===== [p{p['page']}] =====\n{p['text']}" for p in pages), encoding='utf8')
     (out / 'meta.json').write_text(json.dumps({
         'pdf': str(pdf), 'pages': len(pages), 'ocr_pages': len(pages), 'chars': sum(len(p['text']) for p in pages),
-        'script': 'tools/library/ocr-vision.py', 'lang': a.lang, 'lang2': a.lang2, 'dpi': a.dpi, 'min_width': a.min_width, 'rows': a.rows,
+        'script': 'tools/library/ocr-vision.py', 'lang': a.lang, 'lang2': a.lang2, 'dpi': a.dpi, 'min_width': a.min_width, 'rows': a.rows, 'order': a.order,
     }, ensure_ascii=False), encoding='utf8')
     state.unlink(missing_ok=True)
     print('done', out, len(pages), 'pages')

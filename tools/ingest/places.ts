@@ -23,6 +23,7 @@ import { RAW, ROOT, WORK } from './lib/paths.ts';
 import { arAgree, arCore, arDistance, arKey, arLoose, arPlain, arSlip, arSpellsLatin, countriesNote, countryOfToday, districtBase, districtType, dropUnitWord, isCodeName, isTerritory, listName, latinMayDecide, latFrame, latKey, latPlain, latSkeleton, likeLabels, namesAHamlet, namesAUnit, pleiadesText, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, translatesNew, unitNameParts } from './lib/placenames.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
+import { addVillages } from './lib/villages.ts';
 import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { best, classify, first, ids, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
@@ -2272,6 +2273,7 @@ for (const { d, id } of recs) {
   stats['pairs of places with a like name near each other: each page leads to the other'] = n;
 }
 
+addVillages(Object.values(out).flat(), stats);
 if (!DRY) {
   for (const [key, list] of Object.entries(out)) {
     const [cls, shard] = key.split('/') as [string, string];
