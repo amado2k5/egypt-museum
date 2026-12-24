@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.358","hash":"8cf7f39ed59f7fb6","status":"verified","hint":["large square shaft","finely-worked red granite sarcophagus"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n357"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.358","hash":"b8e6278a62ac74e1","status":"verified","terms":["Giza"],"missing":["Abusir"],"hint":["Unfinished"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n357"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.358","hash":"fd05dee0bf5060d4","status":"verified","terms":["Nebka"],"missing":["1914"],"hint":["Nebka","excavated by Barsanti"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n357"},
+{"s":"source/petrie-religious-life-in-ancient-egypt-1924","loc":"p.195","hash":"f1deca492893957d","status":"verified","hint":["paved with immense blocks of granite"],"offset":0,"leaf":"https://archive.org/details/religiouslifeina00petr/page/n194"},
+{"s":"source/wikidata","loc":"Q785696","hash":"60e5fae9ed31b860","status":"unverifiable-by-index"}
+]}

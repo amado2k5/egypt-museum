@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.610","hash":"68479b9f8aae4800","status":"verified","hint":["3000 workmen"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n609"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.610","hash":"bafa4d75fff1199f","status":"verified","terms":["Soldiers"],"hint":["returning in triumph"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n609"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.611","hash":"bafa4d75fff1199f","status":"verified","terms":["Soldiers"],"hint":["marching"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n610"},
+{"s":"source/egymonuments-gebel-al-silsila","loc":"","hash":"a6086157a4b46d98","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-nile-stelae","loc":"","hash":"9ea62dae872d7608","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-speos-of-horemheb","loc":"","hash":"b8c437a5e080e534","status":"unverifiable-by-index"}
+]}

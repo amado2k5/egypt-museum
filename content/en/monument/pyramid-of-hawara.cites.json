@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.430","hash":"66a28598cbd88956","status":"verified","hint":["served as a quarry for centuries"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n429"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.430","hash":"85cdb4dadb6f0a10","status":"verified","terms":["Flinders","Petrie","1889"],"hint":["discovered in 1889"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n429"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.430","hash":"b5f87e810b33c23e","status":"verified","terms":["Amenemhat","Hawara"],"hint":["the tomb of Amentmhet"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n429"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.80","hash":"a1fd21d455418b5c","status":"verified","missing":["84"],"hint":["sliding trap-door","leads nowhere"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n79"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.82","hash":"301044f5a8197674","status":"verified","terms":["22"],"hint":["hewn out of a single stone"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n81"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.82","hash":"a1fd21d455418b5c","status":"verified","missing":["84"],"hint":["two false wells"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n81"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.83","hash":"27799cffdd17568f","status":"verified","missing":["Burnt"],"hint":["wholly consumed by fire"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n82"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.83","hash":"b5f87e810b33c23e","status":"verified","terms":["Amenemhat","Hawara"],"hint":["elaborate precautions"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n82"},
+{"s":"source/kings-and-queens-of-ancient-egypt-1924","loc":"p.65","hash":"663487b9bae06f58","status":"verified","missing":["Dirty"],"hint":["foul and brackish water","scraps of calcined bone"],"offset":0,"leaf":"https://archive.org/details/kingsqueensofanc00unse/page/n64"}
+]}

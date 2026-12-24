@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.265","hash":"19f72de904e9753a","status":"verified","hint":["one is still in situ"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n264"},
+{"s":"source/birch-records-of-the-past-1873","loc":"v.4 p.27","hash":"c6257997ec464be6","status":"verified","terms":["Amun"],"hint":["originally set up by Rameses II"],"offset":0,"leaf":"https://archive.org/details/recordsofthepast04unknuoft/page/n26"},
+{"s":"source/wikidata","loc":"Q1503331","hash":"8f21c0a2fdc2c2f7","status":"unverifiable-by-index"},
+{"s":"source/wilson-cleopatras-needle-1877","loc":"p.224","hash":"500a1f9269a09cc0","status":"verified","hint":["arrived at Thebes in August","cholera"],"offset":0,"leaf":"https://archive.org/details/cleopatrasneedle00wils/page/n223"},
+{"s":"source/wilson-cleopatras-needle-1877","loc":"p.225","hash":"94ac32291ae14784","status":"verified","terms":["1832","Nile"],"hint":["bow end of the ship"],"offset":0,"leaf":"https://archive.org/details/cleopatrasneedle00wils/page/n224"},
+{"s":"source/wilson-cleopatras-needle-1877","loc":"p.226","hash":"2eabb33f002daa9f","status":"verified","terms":["1836","Place","Concorde"],"hint":["Place de la Concorde"],"offset":0,"leaf":"https://archive.org/details/cleopatrasneedle00wils/page/n225"}
+]}
