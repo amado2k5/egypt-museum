@@ -1,0 +1,41 @@
+/* Film, sound and shapes: the players, the texts with times, and the viewer of a 3D model. Served alone, to the
+   pages that need it. Design: docs/engineering/13-media.md, section 11. */
+.av-play video { display: block; width: 100%; height: auto; max-height: 80vh; background: #000; }
+.av-play audio { display: block; width: 100%; padding: var(--s-4); }
+.av-play :focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.rec-av .fig { max-width: 60rem; }
+.av-text { max-width: var(--measure); }
+.rec-av .written { max-width: var(--measure); font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
+
+/* A list of moments: the time, and what is seen, heard or said. */
+.timed, .av-years { list-style: none; margin: 0 0 var(--s-5); padding: 0; }
+.timed li, .av-years li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--s-3); padding: var(--s-2) 0; border-top: 1px solid var(--line); line-height: 1.5; }
+.timed .at, .av-years .at { font: 500 var(--t--1)/1.9 var(--sans); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.timed .who { font: 600 var(--t--1)/1.5 var(--sans); }
+.av-years { max-width: 46rem; }
+.av-years li { grid-template-columns: 9.5rem minmax(0, 1fr); }
+.av-years .meta { display: block; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.hall-av .card .thumb { width: 7rem; height: 5.25rem; }
+
+/* The model. The stage has the shape of the still picture, so the page does not move when the viewer opens. */
+.model-stage { position: relative; aspect-ratio: 4 / 3; max-height: 80vh; width: 100%; background: #1b1814; }
+.model-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.model-stage canvas:active { cursor: grabbing; }
+.model-stage canvas:focus-visible { outline: 3px solid #5fd4c0; outline-offset: -3px; }
+.model-bar, .model-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); padding: var(--s-3) var(--s-4); background: var(--bg-raised); border-top: 1px solid var(--line); font: 400 var(--t--1)/1.4 var(--sans); }
+.model-tools { gap: var(--s-2); }
+.model-bar a { display: inline-block; padding: .7rem 0; }
+.model button { min-height: 2.75rem; min-width: 2.75rem; padding: 0 var(--s-4); background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); border-radius: 2px; font: 600 var(--t--1)/1 var(--sans); cursor: pointer; }
+.model button:hover { background: var(--bg-sunken); color: var(--link-hover); }
+.model button[hidden], .model-still[hidden] { display: none; }
+.model-start .n { font-weight: 400; color: var(--text-muted); }
+.model-say, .model-help { margin: 0; padding: var(--s-2) var(--s-4); background: var(--bg-raised); font: 400 var(--t--1)/1.45 var(--sans); }
+.model-say:empty { display: none; }
+.about-model { max-width: var(--measure); }
+.about-model li { padding: .2rem 0; }
+@media (max-width: 40em) {
+  .model-tools button { flex: 1 1 40%; }
+  .av-years li { grid-template-columns: 7rem minmax(0, 1fr); }
+}
+@media print { .model-bar, .model-ui, .av-play audio { display: none; } }
+@media (forced-colors: active) { .model button { border: 1px solid ButtonText; } }

@@ -23,6 +23,7 @@ import { emitAtlas } from './lib/atlas.ts';
 import { atlasPage } from './templates/atlas.ts';
 import { signsIndex } from './templates/signs.ts';
 import { visitPages } from './templates/visit.ts';
+import { avPages } from './templates/av.ts';
 import { storyPages } from './templates/story.ts';
 import { connectionsPage } from './templates/connections.ts';
 import { setHonPages } from './lib/honorific.ts';
@@ -125,6 +126,7 @@ if (!only) {
   bump('page:visit', visitPages(store, out));
   bump('page:story', storyPages(store, out));
   lap('stories');
+  bump('page:film-sound', avPages(store, out));
   bump('page:connections', connectionsPage(store, out));
   bump('page:about', aboutPages(store, out));
   notFoundPage(store, out);

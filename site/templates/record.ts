@@ -15,7 +15,9 @@ import { hasString, t } from '../lib/strings.ts';
 import { partsOf } from '../lib/texts.ts';
 import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
+import { filmSection } from './av.ts';
 import { librarySection } from './library.ts';
+import { modelSection } from './model.ts';
 import { mosquesSection, nearbySection } from './nearby.ts';
 import { page } from './shell.ts';
 import { recordExtras } from './signs.ts';
@@ -339,6 +341,8 @@ ${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2
 <div class="rec-main">
 ${body}
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
+${modelSection(store, r)}
+${filmSection(store, r)}
 ${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}
 ${extra.main}
 ${nearbySection(store, r)}

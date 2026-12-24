@@ -55,7 +55,7 @@ const ORDERED = (list: [string, string][], dur: number, what: string) => {
 };
 
 /** The media record of one film or sound. */
-export function pieceRecord(p: Told, n: FileNote): Rec {
+export function pieceRecord(p: Told, n: FileNote, written: { by: string; on: DateV }): Rec {
   const rec: Rec = {
     id: `media/${p.slug}`, kind: p.kind, label: p.label,
     ...(p.title ? { names: [{ t: p.title, lang: p.title_lang ?? 'en', type: 'title', s: 0 }] } : {}),
@@ -72,7 +72,7 @@ export function pieceRecord(p: Told, n: FileNote): Rec {
       ...(p.licence_url ? { licence_url: p.licence_url } : {}),
       ground: p.ground, ...(p.part ? { part: p.part } : {}), ...(p.silent ? { silent: true } : {}),
       ...(p.seen ? { seen: p.seen } : {}), ...(p.heard ? { heard: p.heard } : {}),
-      ...(p.basis ? { basis: p.basis } : {}), ...(p.speech ? { speech: p.speech } : {}),
+      ...(p.basis ? { basis: p.basis } : {}), ...(p.speech ? { speech: p.speech } : {}), written,
     },
     src: p.src, prov: { by: 'ingest/film-sound', v: 1, model: 'claude-opus-5-6' },
   };
@@ -80,7 +80,7 @@ export function pieceRecord(p: Told, n: FileNote): Rec {
 }
 
 function main(): void {
-  const pieces = (JSON.parse(readFileSync(join(ROOT, 'schema', 'film-sound-shapes.json'), 'utf8')) as { pieces: Told[] }).pieces;
+  const { pieces, written } = JSON.parse(readFileSync(join(ROOT, 'schema', 'film-sound-shapes.json'), 'utf8')) as { pieces: Told[]; written: { by: string; on: DateV } };
   const known = new Set<string>();
   for (const cls of readdirSync(join(ROOT, 'data'))) {
     if (cls === 'media') continue;
@@ -105,7 +105,7 @@ function main(): void {
       const faults = vttFaults(readVtt(readFileSync(join(ROOT, vtt), 'utf8'), vtt), n.dur);
       if (faults.length) throw new Error(`${vtt}:\n  ${faults.join('\n  ')}`);
     }
-    const rec = pieceRecord(p, n);
+    const rec = pieceRecord(p, n, written);
     const faults = playFaults(rec);
     if (faults.length) throw new Error(`${where}: ${faults.join('; ')}`);
     out.push(rec);

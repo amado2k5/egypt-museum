@@ -1,5 +1,6 @@
 {
   "about": "The choice of the exhibit Film, sound and shapes, and the words that the museum wrote for it. `vessels`: one sentence for the still of each 3D scan, written from the still; it is the text that stands for the picture. `pieces`: each film and sound, with the ground of its rights and a description written from the frames or from the sound. tools/ingest/objects/petrie.ts and tools/ingest/film-sound.ts read this file.",
+  "written": {"by": "Claude Opus 5.6", "on": {"y": 2026, "m": 12, "d": 24, "p": "day"}},
   "vessels": {
     "UC14996": "A vessel that is widest at the shoulder and narrows to a flat base, with a thick round rim and two knobs, one on each side.",
     "UC15581": "A low, wide vessel with a round body, a small mouth with a broken rim, and two pierced handles like tubes, one on each side.",
