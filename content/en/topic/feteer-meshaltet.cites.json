@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/blackman-the-fellahin-of-upper-egypt-1927","loc":"v.1 p.184","hash":"e73f8c7337d37d6f","status":"verified","hint":["threshing","friends"],"offset":0,"leaf":"https://archive.org/details/fellahinofuppere0000wini/page/n183"},
+{"s":"source/egyptian-streets-desserts-2019","loc":"","hash":"c9ea16fe9f5f6766","status":"unverifiable-by-index"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.218","hash":"c09043f2ab9e42f4","status":"verified","missing":["People"],"hint":["honey"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n217"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.218","hash":"e4f868ab0a4176b7","status":"verified","terms":["Cairo"],"missing":["1830"],"hint":["napkin"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n217"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.265","hash":"a610922a7fde9db4","status":"verified","hint":["salted"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n264"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.266","hash":"55b1a697eb529d9a","status":"verified","terms":["Women"],"hint":["dates"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n265"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.29","hash":"514393d9aab188a3","status":"verified","hint":["shops"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n28"}
+]}
