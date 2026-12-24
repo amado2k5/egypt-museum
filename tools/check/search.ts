@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { nameGroups, namesOf } from '../../site/lib/search.ts';
 import { museumNumber } from '../../site/templates/parts.ts';
 import type { R } from '../../site/lib/store.ts';
+import { loadStories, storyRecord } from '../../site/lib/story.ts';
 import { cut, lookup, type Index, type IndexFile } from '../../site/scripts/search-keys.js';
 import { passageUrl, textLookup, wordsOf, type Passage, type PassageFile, type TextIndex, type WordFile } from '../../site/scripts/search-text.js';
 import { ROOT, type Check, type Problem } from './lib.ts';
@@ -97,6 +98,42 @@ export async function searchProblems(): Promise<Problem[]> {
   }
   const groups = nameGroups(objects);
   const lists = new Map<string, Set<string>>();
+  /** Looks one record up by each of its names. */
+  const ask = async (r: R, cls: string, file: string, line?: number): Promise<void> => {
+    records++;
+    const url = `/${r.id}/`;
+    const number = museumNumber(r);
+    for (const name of namesOf(r)) {
+      names++;
+      const group = cls === 'object' && name !== number ? groups.get(cut(name).sq) : undefined;
+      if (group) {
+        // The name leads to the list of the group, and the list holds this object.
+        let found = asked.get(name);
+        if (!found) {
+          const res = await lookup(name, index, load, { loose: false });
+          found = { short: Boolean(res.short), at: new Map(res.hits.map((h, n) => [h.url, n])) };
+          asked.set(name, found);
+        }
+        const at = found.at.get(group.url) ?? -1;
+        if (at < 0 || at >= GROUP_WITHIN) problems.push({ file, ...(line ? { line } : {}), message: `the list of the objects named "${group.name}" is ${at < 0 ? 'not found' : `result ${at + 1}`} for the name "${name}" of ${r.id}` });
+        let held = lists.get(group.url);
+        if (!held) { held = listed(group.url); lists.set(group.url, held); }
+        if (!held.has(url)) problems.push({ file, ...(line ? { line } : {}), message: `${r.id} is not on the list ${group.url} of its name "${name}"` });
+        continue;
+      }
+      // Many villages share a name: one lookup answers for all of them.
+      let found = asked.get(name);
+      if (!found) {
+        const res = await lookup(name, index, load, { loose: false });
+        found = { short: Boolean(res.short), at: new Map(res.hits.map((h, n) => [h.url, n])) };
+        asked.set(name, found);
+      }
+      if (found.short) continue;
+      const at = found.at.get(url) ?? -1;
+      if (at < 0) problems.push({ file, ...(line ? { line } : {}), message: `${r.id} is not found by its name "${name}"` });
+      else if (at >= WITHIN) problems.push({ file, ...(line ? { line } : {}), message: `${r.id} is result ${at + 1} for its own name "${name}"` });
+    }
+  };
   for (const cls of readdirSync(join(ROOT, 'data')).sort()) {
     if (classes[cls]?.page === false) continue;
     for (const shard of readdirSync(join(ROOT, 'data', cls)).filter((f) => f.endsWith('.jsonl')).sort()) {
@@ -104,43 +141,12 @@ export async function searchProblems(): Promise<Problem[]> {
       const lines = readFileSync(join(ROOT, file), 'utf8').split('\n');
       for (let i = 0; i < lines.length; i++) {
         if (!lines[i]) continue;
-        const r = JSON.parse(lines[i]) as R;
-        records++;
-        const url = `/${r.id}/`;
-        const number = museumNumber(r);
-        for (const name of namesOf(r)) {
-          names++;
-          const group = cls === 'object' && name !== number ? groups.get(cut(name).sq) : undefined;
-          if (group) {
-            // The name leads to the list of the group, and the list holds this object.
-            let found = asked.get(name);
-            if (!found) {
-              const res = await lookup(name, index, load, { loose: false });
-              found = { short: Boolean(res.short), at: new Map(res.hits.map((h, n) => [h.url, n])) };
-              asked.set(name, found);
-            }
-            const at = found.at.get(group.url) ?? -1;
-            if (at < 0 || at >= GROUP_WITHIN) problems.push({ file, line: i + 1, message: `the list of the objects named "${group.name}" is ${at < 0 ? 'not found' : `result ${at + 1}`} for the name "${name}" of ${r.id}` });
-            let held = lists.get(group.url);
-            if (!held) { held = listed(group.url); lists.set(group.url, held); }
-            if (!held.has(url)) problems.push({ file, line: i + 1, message: `${r.id} is not on the list ${group.url} of its name "${name}"` });
-            continue;
-          }
-          // Many villages share a name: one lookup answers for all of them.
-          let found = asked.get(name);
-          if (!found) {
-            const res = await lookup(name, index, load, { loose: false });
-            found = { short: Boolean(res.short), at: new Map(res.hits.map((h, n) => [h.url, n])) };
-            asked.set(name, found);
-          }
-          if (found.short) continue;
-          const at = found.at.get(url) ?? -1;
-          if (at < 0) problems.push({ file, line: i + 1, message: `${r.id} is not found by its name "${name}"` });
-          else if (at >= WITHIN) problems.push({ file, line: i + 1, message: `${r.id} is result ${at + 1} for its own name "${name}"` });
-        }
+        await ask(JSON.parse(lines[i]) as R, cls, file, i + 1);
       }
     }
   }
+  // A story is a file of content/ and not a line of data/: the index has a record for each.
+  for (const s of loadStories()) await ask({ ...storyRecord(s, () => true), cls: 'story' } as unknown as R, 'story', s.file);
   if (records !== index.records || names !== index.names) {
     problems.push({ file: 'dist/search/index.json', message: `the index was built from ${index.records} records and ${index.names} names; the data has ${records} and ${names}: build again` });
   }

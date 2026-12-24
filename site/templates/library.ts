@@ -26,7 +26,9 @@ export function librarySection(store: Store, id: string): Raw | '' {
     if (!book || !to) continue;
     const fact = (k: string) => book.facts?.find((f) => f.k === k)?.v;
     const author = fact('author');
-    const by = [typeof author === 'string' ? author.split(';')[0].trim() : '', String(fact('year') ?? '')].filter(Boolean).join(', ');
+    // The years of the author's life and the word "author" are for a catalogue: a reader wants the name and the year of the book.
+    const name = typeof author === 'string' ? author.split(';')[0].replace(/,?\s*(?:b\.|d\.|ca\.)?\s*\d{0,4}\??\s*-\s*(?:ca\.)?\s*\d{0,4}\??(?=,|$)/g, '').replace(/,\s*(?:author|editor|ed|translator|tr)\.?$/i, '').replace(/[\s,]+$/, '').trim() : '';
+    const by = [name, String(fact('year') ?? '')].filter(Boolean).join(' · ');
     const vols = Number(fact('volumes') ?? 1);
     const where = hit.p
       ? (vols > 1 && hit.v !== undefined ? t('rec.library.volPage', String(hit.v), String(hit.p)) : t('rec.library.page', String(hit.p)))

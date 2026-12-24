@@ -146,9 +146,8 @@ columns and turns the four arrow keys into the four directions.
   on what follows.
 - **Thirty chapters.** The list is in `04-architecture.md` (the period table). It does not stop at Cleopatra: 20 of
   the 30 chapters come after her.
-- **Mosques, clinics and other small features of Wikidata's bulk imports** (about 65,000 mosque items) are not given
-  a page each. They are listed on the page of the place they stand in, by their Arabic names, and are shown on the
-  atlas. The reason: a page with only a name and a point adds weight and nothing a visitor can read. This can be
+- **The mosques of Wikidata's bulk import** (about 65,000 items) are not given a page each. They are listed on the page of
+  the place they stand in, by their Arabic names (`08-places.md`, section 12). The reason: a page with only a name and a point adds weight and nothing a visitor can read. This can be
   reversed class by class.
 - **Islamic-era records owned by islam.museum** appear here with a "Kept by islam.museum" notice and a link to the
   full record. They are copied in by a sync script and never edited here.

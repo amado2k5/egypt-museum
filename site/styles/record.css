@@ -22,11 +22,16 @@
 .facts > div:first-child { border-top: 0; }
 .facts dt { font: 600 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
 .facts dd { margin: 0; font: 400 var(--t--1)/1.45 var(--sans); }
-.facts .ext { white-space: nowrap; }
 .group { margin-bottom: var(--s-5); }
 .group h3, .group h2 { display: flex; align-items: baseline; gap: var(--s-3); }
 .gallery { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
 .gallery .fig { margin: 0; }
+/* Nearby, and the mosques of a place: short lists in columns. */
+.near, .names-ar { list-style: none; margin: 0 0 var(--s-4); padding: 0; display: grid; gap: 0 var(--s-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.near li, .names-ar li { padding: var(--s-2) 0; border-top: 1px solid var(--line); line-height: 1.45; }
+.near .meta { display: block; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.names-ar a { display: inline-block; min-height: 1.75rem; }
+.mosques summary { padding: var(--s-2) 0; font: 600 var(--t--1)/1.6 var(--sans); cursor: pointer; }
 /* In the library: the books that name the record, each with the page that opens. */
 .library { max-width: 52rem; }
 .library-note { font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); }

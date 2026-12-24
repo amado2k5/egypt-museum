@@ -54,6 +54,8 @@ export type Store = {
   texts: TextPage[];
   /** The pages of open books that name a record, by record (derived/library/, docs/engineering/10, section 7). */
   library: Map<string, LibraryHit[]>;
+  /** The mosques of a place: Arabic name, latitude, longitude, Wikidata id (derived/local/, decision D178). */
+  mosques: Map<string, [string, number, number, string][]>;
   schema: {
     classes: Record<string, { label: string; plural: string; hall: string; page: boolean }>;
     kinds: Record<string, Record<string, [string, string]>>;
@@ -103,6 +105,12 @@ function loadLibrary(): Map<string, LibraryHit[]> {
     }
   }
   return out;
+}
+
+function loadMosques(): Store['mosques'] {
+  const f = join(ROOT, 'derived', 'local', 'mosques-00.jsonl');
+  if (!existsSync(f)) return new Map();
+  return new Map(readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as { id: string; m: [string, number, number, string][] }).map((x) => [x.id, x.m]));
 }
 
 export function load(): Store {
@@ -157,7 +165,7 @@ export function load(): Store {
   const reaches: Reach[] = readJson('schema', 'reaches.json').reaches;
   const store: Store = {
     byId, byClass, chapters: CHAPTERS, reaches,
-    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(), stories, texts: [], library: loadLibrary(),
+    inChapter: new Map(), inReach: new Map(), inCrossing: new Map(), stories, texts: [], library: loadLibrary(), mosques: loadMosques(),
     schema: {
       classes: readJson('schema', 'classes.json').classes,
       kinds: readJson('schema', 'kinds.json').kinds,

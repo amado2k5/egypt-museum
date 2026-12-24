@@ -821,3 +821,12 @@ a text has the answer).
 23 December and no page showed it. It names at most eight books, each with a link to one scanned page, and says that a machine
 made the list and nobody checked it. It stands after the connections and before the sources, because it is not a source of
 the page: nothing in the account rests on it.
+
+**D178 · The mosques of a village stand on its page by name, and are not records.** A visitor from a village knows its mosques,
+and Wikidata has a name and a point for 65,694 of them. As records they would be half of the museum, with one line each.
+As a list under the village they answer "is this my village?" at once. Each name leads to its entry in Wikidata. Limit: the nearest
+point is not always the right village; the section says so. Set aside: a page for each; only a number; the names in Latin letters
+(machine translations).
+
+**D179 · "Nearby" is measured by the build and is not an edge of the graph.** It follows from the points, so it needs no source of
+its own, and it is right again after every correction of a point. An edge for each pair would add about 150,000 lines to the data.
