@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.137","hash":"21ddebfd294f1c99","status":"verified","terms":["Red","Sea","Sudan"],"missing":["22","25"],"hint":["twenty-second parallel"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.812","hash":"259d69afa9a3c759","status":"verified","terms":["London","1925","Lost","Oases"],"hint":["lost oases"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.403","hash":"25a9425a9382ee04","status":"verified","terms":["Hassanein","Bey","1921"],"missing":["1923"],"hint":["Hassanein"],"offset":0},
+{"s":"source/wikidata","loc":"Q1441442","hash":"445b2ea075ab3d58","status":"unverifiable-by-index"}
+]}

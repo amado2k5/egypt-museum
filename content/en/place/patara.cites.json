@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.184","hash":"e02d7bd9ef50e096","status":"verified","terms":["Honey"],"missing":["Lycia"],"hint":["honey"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n183"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.221","hash":"5e972e0c86290811","status":"verified","terms":["Lycia","Ptolemy","Cyprus"],"hint":["Lycia"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n220"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.250","hash":"2154b2c8190a4de9","status":"verified","terms":["Alexandria"],"missing":["Officers"],"hint":["gathered tribute"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n249"},
+{"s":"source/wikidata","loc":"Q233121","hash":"801901a5831c9183","status":"unverifiable-by-index"}
+]}

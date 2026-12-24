@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+In this period Egypt had kings, scribes and officials, but no pyramids yet. It covers the [First Dynasty](/state/first-dynasty-of-egypt/) and the [Second Dynasty](/state/second-dynasty-of-egypt/). {cite:uee-chronology} The kings came from [Thinis](/place/thinis/) and were buried in the desert behind [Abydos](/monument/abydos/), in large square pits lined with brick. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.102 "Thinis"} {cite:petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900 p.18 "square pit, lined with brickwork"} Each year received a name from its great event, such as a feast or a war, because nobody counted the years of a reign yet. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.102 "name the year|important event"} Trade already reached far. The roof beams of the royal tombs are of wood from the Lebanon, and gold, ivory and ebony came through [Nubia](/place/nubia/). {cite:frankfort-the-birth-of-civilization-in-the-near-east "coniferous wood|Lebanon"} {cite:frankfort-the-birth-of-civilization-in-the-near-east "Gold, ivory|ebony"} The chapter on [Early Dynastic Egypt](/period/early-dynastic/) tells the story in full.

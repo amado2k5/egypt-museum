@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Nasr City is a large modern quarter of [Cairo](/place/cairo/), and 732,820 people lived in it in 2023. {cite:wikidata Q1309979} In 1984 it was still being fitted out. An American report lists a store for electric cables here, and a main water pipe that was to run from here to Qattamiya. {cite:status-report-of-united-states-economic-assistance-to-egypt-1984 p.14 "Nasr City"} {cite:status-report-of-united-states-economic-assistance-to-egypt-1984 p.42 "Nasr City"} The writer [Farag Foda](/person/farag-foda/), who defended a state without religious rule, was shot dead in Nasr City on 8 June 1992. {cite:wikidata Q1391733} {cite:zuhur-egypt-security-political-and-islamist-challenges-2007 p.78 "Farag Foda"} In the summer of 2013 supporters of the removed president Morsi camped for weeks around the [mosque of Rabaa al-Adawiya](/monument/rabaa-al-adawiya-mosque/). {cite:crs-r43183-egypt-in-crisis-2013 p.6 "Rabia al"} On 14 August the police and the army cleared the camp by force. The Ministry of Health counted 638 dead. {cite:read-allegiance-egypt-security-forces-2013 p.81 "638"} A later American report speaks of at least 1,150 dead in several squares. {cite:crs-rl33003-egypt-2025-06-12 p.6 "1,150 demonstrators"}

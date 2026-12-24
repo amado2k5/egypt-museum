@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Taba is a small town at the top of the [Gulf of Aqaba](/place/gulf-of-aqaba/), where Egypt meets Israel. In 2006 it had 800 people. {cite:wikidata Q867592} States have quarrelled over it twice. In 1906 the Ottoman sultan claimed it, and Britain, which then held Egypt, spoke for the Egyptian side. {cite:encyclopaedia-of-islam-2 v.1 p.83 "Anglo-Turkish dispute"} A book of 1914 draws the border of Egypt from [Rafah](/place/rafah/) to Taba. {cite:budge-a-short-history-of-the-egyptian-people-with-chapters-1914 p.25 "Tabah"} After the peace of 1979 Israel wanted to keep Taba. {cite:egypt-a-country-study-1991 p.333 "enclave of Taba"} The matter went to arbitration, which means that chosen judges decide. {cite:lutmar-rubinovitz-the-suez-canal-2023 p.22 "Taba arbitration"} Today it is a town of Egypt with an archaeological museum of 1994. {cite:wikidata Q139960154} On 7 October 2004 a car bomb brought down part of the Hilton hotel, and two more bombs went off at a beach camp. Thirty-four people died. The police then held up to 5,000 people. {cite:zuhur-egypt-security-political-and-islamist-challenges-2007 p.89 "Taba Hilton|34 people"} {cite:zuhur-egypt-security-political-and-islamist-challenges-2007 p.91 "5,000 suspects"}

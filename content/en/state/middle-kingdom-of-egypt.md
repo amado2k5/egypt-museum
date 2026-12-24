@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The Middle Kingdom is the age that later Egyptians took as their model of good writing. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.303 "regarded as classic"} From it comes the story of Sinuhe, a noble who fled to Syria and came home as an old man. Another tale sends a shipwrecked sailor to an island where a snake is queen. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.303 "Sinuhe|serpent queen"} Kings of the [Twelfth Dynasty](/state/twelfth-dynasty-of-egypt/) turned the marshes of the [Faiyum](/place/faiyum-oasis/) into fields, with a dam and gates for the water. {cite:quibell-egyptian-history-and-art-1923 p.79 "build a dam"} In [Nubia](/place/nubia/) [Senusret III](/person/senusret-iii/) set his border above the second cataract, with a stone on each bank. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.276 "Semneh"} His people carried scarabs, small beetles of stone with the owner's name, to stamp the clay on boxes and jars. {cite:quibell-egyptian-history-and-art-1923 p.78 "scarab seal"} The [chapter on the Middle Kingdom](/period/middle-kingdom/) has the whole story.

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.107","hash":"cadd2d54751f8c59","status":"verified","terms":["1958","Syria","United","Arab","Republic"],"missing":["1961"],"hint":["plebiscite"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.108","hash":"cadd2d54751f8c59","status":"verified","terms":["1961","Syria","United","Arab"],"missing":["1958","Republic"],"hint":["September 28"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.72","hash":"609f574b6187f53e","status":"verified","terms":["1831","Muhammad","Ali"],"missing":["European"],"hint":["invasion of Syria in 1831"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.73","hash":"609f574b6187f53e","status":"verified","terms":["Muhammad","Ali"],"missing":["1831","European"],"hint":["Treaty of 1841"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-2 p.34","hash":"b0a9af14a6a75808","status":"verified","terms":["Mamluks","Crusaders"],"hint":["expulsion of the Frankish Crusaders"],"offset":0},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.90","hash":"fbf181e310666f77","status":"verified","terms":["Tulun"],"missing":["870","Ahmad","Byzantine","Nile"],"hint":["Syria"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n89"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.91","hash":"fbf181e310666f77","status":"verified","terms":["Ahmad","Tulun","Byzantine","Nile"],"missing":["870"],"hint":["Byzantine empire to Barka"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n90"},
+{"s":"source/wikidata","loc":"Q81483","hash":"3489360c8bfba4bc","status":"unverifiable-by-index"}
+]}

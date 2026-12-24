@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Egypt has carried this name since 11 September 1971, when voters accepted a new constitution under [Anwar Sadat](/person/anwar-sadat/). {cite:egypt-a-country-study-1991 p.122 "September 11, 1971"} {cite:egypt-constitution-1971 p.2 "جمهورية مصر العربية"} Before that the state had been called the [United Arab Republic](/state/united-arab-republic/), even after Syria had left it. {cite:wikidata Q170468} The constitution gave more protection against arrest without a reason, and more work to the parliament, but the president kept the greatest power. {cite:egypt-a-country-study-1991 p.122 "arbitrary arrest|dominant authority"} Three constitutions have carried the name: those of 1971, 2012 and 2014. {cite:egypt-constitution-1971 p.1 "دستور جمهورية مصر العربية"} {cite:egypt-constitution-2012 p.3 "جمهورية مصر العربية"} {cite:egypt-constitution-2014 p.6 "جمهورية مصر العربية"} The last one makes school a duty until the end of secondary education, and the state must offer it free of charge. {cite:egypt-constitution-2014 p.10 "إلزامى حتى نهاية المرحلة الثانوية"} The museum tells these years in two chapters: [Sadat and Mubarak](/period/republic-sadat-mubarak/) and [Egypt today](/period/egypt-today/).
