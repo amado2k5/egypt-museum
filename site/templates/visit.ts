@@ -49,12 +49,26 @@ function otherAncient(store: Store): Map<R, number> {
   return out;
 }
 
+/** Words of a record that say: nothing stands there for a visitor. */
+const GONE = /\b(demolished|destroyed|now submerged|flooded by|now covered by|proposed)\b/i;
+/**
+ * True for a sight that is gone: its own record says so, or it is a bridge or a museum with an end date. The end of a
+ * temple or of a town is the end of its use: its ruins can still be there.
+ */
+export function isGone(r: Pick<R, 'cls' | 'kind' | 'desc' | 'end'>): boolean {
+  return GONE.test(r.desc ?? '') || (Boolean(r.end) && (r.kind === 'bridge' || r.cls === 'holder'));
+}
+
+const found = new WeakMap<Store, Map<R, R[]>>();
 /** The sights of every governorate that has one. */
 export function sightsByGovernorate(store: Store): Map<R, R[]> {
+  const known = found.get(store);
+  if (known) return known;
   const out = new Map<R, R[]>();
+  found.set(store, out);
   for (const cls of ['monument', 'place', 'holder']) {
     for (const r of store.byClass.get(cls) ?? []) {
-      if (!isSight(r)) continue;
+      if (!isSight(r) || isGone(r)) continue;
       const g = governorateOf(store, r);
       if (!g) continue;
       const l = out.get(g);
@@ -83,6 +97,13 @@ function line(store: Store, r: R, gov: R): Raw {
 export function visitLink(store: Store, r: R): Raw | '' {
   if (r.cls !== 'place' || r.kind !== 'governorate') return '';
   return h`<p class="visit-link"><a href="${visitUrl(r)}">${t('visit.link')}</a></p>`;
+}
+
+/** The governorates of a reach, each with the link to its list. */
+export function governorateCards(store: Store, govs: R[]): Raw {
+  const sights = sightsByGovernorate(store);
+  return h`<ul class="cards">${govs.map((g) => h`<li class="card"><a href="${g.url}">${g.label}</a>${arabicName(g) ? h` ${foreign(arabicName(g)!, 'ar')}` : ''}<span class="meta"><a href="${visitUrl(g)}">${
+    t('visit.here', num(sights.get(g)?.length ?? 0))}</a></span></li>`)}</ul>`;
 }
 
 export function visitPages(store: Store, out: Out): number {

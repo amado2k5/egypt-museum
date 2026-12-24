@@ -9,6 +9,7 @@ import { cards, countHead, crumbs, kindLabel, picturesOf } from './parts.ts';
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
+import { startWith } from './start.ts';
 import { LONG_VIEW } from '../lib/story.ts';
 import { slideCount } from './story.ts';
 
@@ -88,9 +89,9 @@ function searchClasses(store: Store): Record<string, string> {
 export function hallPages(store: Store, out: Out): number {
   let pages = 0;
   const n = (cls: string) => store.byClass.get(cls)?.length ?? 0;
-  const hall = (url: string, id: string, title: string, lede: string, body: Raw, extra: { desc?: string; scripts?: string[] } = {}) => {
+  const hall = (url: string, id: string, title: string, lede: string, body: Raw, extra: { desc?: string; scripts?: string[]; top?: Raw } = {}) => {
     out.page(url, page(store, { url, title, hall: id, desc: extra.desc ?? lede, layout: 'p-hall', scripts: extra.scripts },
-      h`<div class="hall hall-${id}">${crumbs([])}<header class="hall-head"><h1>${title}</h1><p class="lede">${lede}</p></header>${body}</div>`));
+      h`<div class="hall hall-${id}">${crumbs([])}<header class="hall-head"><h1>${title}</h1><p class="lede">${lede}</p>${extra.top ?? ''}</header>${body}</div>`));
     pages++;
   };
 
@@ -153,15 +154,18 @@ ${featured.length ? h`<section aria-labelledby="h-feat"><h2 id="h-feat">Start wi
 
   // Places.
   const govs = (store.byClass.get('place') ?? []).filter((p) => p.kind === 'governorate').sort(byName);
-  const topMon = (store.byClass.get('monument') ?? []).filter((r) => r.imp === 1).sort(byImportance).slice(0, 24);
+  const start = startWith(store);
   hall('/places/', 'places', 'Places', `The River: ${store.reaches.length} reaches from the First Cataract to the sea, and the lands beside the valley.`,
     h`<section aria-labelledby="h-river"><h2 id="h-river" class="vh">The reaches of the River</h2>${riverList(store)}</section><section aria-labelledby="h-more"><h2 id="h-more">More ways through the land</h2>${doors([
+      ['/places/to-see/', t('visit.index.title'), t('visit.index.lede')],
       ['/places/atlas/', 'The atlas', 'A map of Egypt with the places and the monuments of the museum. Come closer to see the villages.'],
       classDoor(store, 'place', 'Governorates, districts, cities, towns, villages, ancient places and natural features, by name.'),
       ['/places/arabic/', 'Places by Arabic name', 'Every place that has a name in Arabic, in the order of the Arabic alphabet.'],
       classDoor(store, 'monument', 'Pyramids, temples, tombs, mosques, churches, monasteries, forts, dams and archaeological sites.')])}</section>
 ${govs.length ? h`<section aria-labelledby="h-govs">${countHead(2, 'The governorates, by reach', govs.length, 'h-govs')}<p>Egypt has ${num(govs.length)} governorates. Each governorate is divided into districts: a <i lang="ar-Latn">markaz</i> is a town with the villages around it, and a <i lang="ar-Latn">qism</i> is a district of a city.</p>${governorateList(store)}</section>` : ''}
-${topMon.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">Monuments and sites to start with</h2>${cards(store, topMon, { pic: true })}</section>` : ''}`);
+${start.length ? h`<section aria-labelledby="h-mon"><h2 id="h-mon">${t('start.title')}</h2><p>${t('start.note')}</p>${start.map(({ age, list }) =>
+      h`<h3>${t(`start.${age}`)}</h3>${age === 'undated' ? h`<p>${t('start.undated.note')}</p>` : ''}${cards(store, list, { pic: true })}`)}</section>` : ''}`,
+    { top: h`<p class="visit-link"><a href="/places/to-see/">${t('visit.index.title')}</a></p>` });
 
   // Collection.
   const objects = store.byClass.get('object') ?? [];

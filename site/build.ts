@@ -10,7 +10,8 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { Out } from './lib/out.ts';
 import { byImportance, byName, load, type R } from './lib/store.ts';
 import { buildAssets } from './lib/assets.ts';
-import { arabicIndex, azIndex, listPages } from './templates/lists.ts';
+import { arabicIndex } from './templates/arabic.ts';
+import { azIndex, listPages } from './templates/lists.ts';
 import { hasThumb } from './templates/parts.ts';
 import { CLASS_INDEX, GROUP_CAP, groupSlug, recordPage } from './templates/record.ts';
 import { governorateList, hallPages, placeWays } from './templates/halls.ts';
@@ -99,7 +100,7 @@ if (!only) {
     if (cls === 'place') {
       bump('page:index', arabicIndex(store, out, {
         base: '/places/arabic/', title: 'Places by Arabic name', items: list, crumbs: hallCrumb, hall: c.hall,
-        intro: 'Every place that has a name in Arabic, in the order of the Arabic alphabet. The article "ال" at the start of a name does not count.',
+        intro: 'Every place that has a name in Arabic, in the order of the Arabic alphabet. The article "ال" at the start of a name does not count. Names that begin with a common word, such as "عزبة" or "كفر", have lists of their own, in the order of the next word.',
       }));
     }
     // One list for each kind of the class that has records.
