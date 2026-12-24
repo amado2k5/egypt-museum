@@ -27,6 +27,8 @@ const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.c
   '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
 const server = createServer((req, res) => {
   let path = decodeURIComponent((req.url ?? '/').split('?')[0]);
+  // No graph service stands behind this check: the address answers as the site Worker does when the service is away.
+  if (path.startsWith('/api/graph/')) { res.writeHead(503, { 'content-type': 'application/json' }); res.end('{"error":"the graph service is away"}'); return; }
   if (path.endsWith('/')) path += 'index.html';
   const file = join(DIST, normalize(path));
   if (!file.startsWith(DIST) || !existsSync(file) || !statSync(file).isFile()) {
@@ -55,7 +57,10 @@ function samplePages(): string[] {
     // The atlas: the first view, and a close view of the Delta with its villages.
     '/places/atlas/', '/places/atlas/#12/30.7865/31.0004',
     // The Writing hall: every sign on one page, and the list of the rulers with names in hieroglyphs.
-    '/writing/signs/', '/writing/royal-names/'];
+    '/writing/signs/', '/writing/royal-names/',
+    // The Connections explorer: the first view, and a question. The server of this check has no graph service, so
+    // the second page is measured as a visitor sees it when the service is away.
+    '/connections/', '/connections/?id=person/hatshepsut'];
   const urls: string[] = [];
   for (let i = 1; existsSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`)); i++) {
     for (const m of readFileSync(join(DIST, 'sitemaps', `pages-${String(i).padStart(2, '0')}.xml`), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) urls.push(m[1]);
@@ -125,7 +130,7 @@ try {
       }
       // A page that a script fills is measured when the script has finished. A script that does not finish is a finding.
       if (js) {
-        const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/places/atlas/') ? '#atlas[data-ready]' : '';
+        const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/places/atlas/') ? '#atlas[data-ready]' : url.startsWith('/connections/') ? '#cx[data-ready]' : '';
         if (filled) await page.waitForSelector(filled, { state: 'attached', timeout: 60_000 }).catch(() => findings.push({ page: url, where: 'script', message: `the script of the page did not finish in 60 s (no ${filled})` }));
       }
       // Without JavaScript three sizes are enough: the layout is the same, less the two switches.

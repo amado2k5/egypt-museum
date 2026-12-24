@@ -47,7 +47,8 @@ function start() {
     const query = new URLSearchParams(params).toString();
     let res;
     try { res = await fetch(`${API}${endpoint}${query ? `?${query}` : ''}`, { headers: { accept: 'application/json' } }); } catch { return { away: true }; }
-    if (res.status === 404) return { missing: true };
+    // "No such record" is an answer of the service, in JSON. A 404 page of the site means that the service is not there.
+    if (res.status === 404) return (res.headers.get('content-type') ?? '').includes('json') ? { missing: true } : { away: true };
     if (res.status === 400) return { bad: true };
     if (res.status === 429) return { busy: true };
     if (!res.ok) return { away: true };
@@ -293,9 +294,10 @@ function start() {
   const asked = new URLSearchParams(location.search);
   const id = asked.get('id') ?? '';
   const to = asked.get('to') ?? '';
-  if (id && (!ID.test(id) || (to && !ID.test(to)))) tell(S.bad);
-  else if (id && to && id !== to) showWay(id, to);
-  else if (id) showOne(id);
+  // `data-ready` says that the view is written, or that the page has said why it is not (the browser check waits for it).
+  const view = id && (!ID.test(id) || (to && !ID.test(to))) ? Promise.resolve(tell(S.bad))
+    : id && to && id !== to ? showWay(id, to) : id ? showOne(id) : Promise.resolve();
+  view.finally(() => { root.dataset.ready = ''; });
 
   // What the graph holds, and when it was made. This is also the first sign that the service is away.
   ask('health').then((answer) => {

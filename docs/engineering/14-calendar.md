@@ -6,7 +6,7 @@ of the build of 24 December 2026, and it says what is not done.
 Code: `site/lib/calendar.ts` (the rules, as pure functions), `site/templates/calendar.ts` (the pages),
 `site/styles/calendar.css`, `site/scripts/today.js`, `site/scripts/surprise.js`, `schema/rulers.json` (the words
 and offices of rule that belong to Egypt). Tests: `tests/calendar.test.ts`. Decisions: `decisions.md`,
-D-calendar-1 to D-calendar-13.
+D86 to D98.
 
 ## 1. The pages
 
@@ -256,8 +256,8 @@ here.
 
 ## 8. What is not done
 
-- "Active" for people. A person is listed by birth and by death only (D-calendar-4).
-- The relation `successor_of` is not read for the rulers (D-calendar-9).
+- "Active" for people. A person is listed by birth and by death only (D89).
+- The relation `successor_of` is not read for the rulers (D94).
 - A co-regent ("mitregent") and a regent are not listed as rulers.
 - The rulers page has no pictures and no Arabic names.
 - A visitor with scripts cannot read the list at `/surprise/` or the months at `/time/today/`. The months are also

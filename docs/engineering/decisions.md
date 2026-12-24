@@ -181,7 +181,6 @@ foreign-script text themselves (`<bdi>`), so the marks are not needed.
 read back from Wikidata, and was verified by a tool against the harvested labels (lesson
 `identifiers-from-tools`). The first matching type in the table's order decides the class and the kind.
 
-
 **D40 · Reports go to GitHub issues of this repository and to islam.museum's public address.** The report page
 names `https://github.com/amado2k5/egypt-museum/issues/new` and `discover@islam.museum`. Why: islam.museum's own
 footer uses GitHub for reports and publishes that address for contact; the founder named no other channel for
@@ -406,207 +405,6 @@ itself, and a printed page number that the index does not hold must not be claim
 time, each on its own branch and worktree, and helpers commit to them. A rebase changes the ids of commits that
 another worktree builds on. Why: one rebase of a stacked branch cost an hour of conflict work on 24 December 2026.
 
-## The calendar (added with Set 8)
-
-The rules of the calendar pages and their numbers are in `14-calendar.md`.
-
-### D-calendar-1 · The addresses of the calendar stay as the first form made them
-
-A year is at `/year/1952/` and `/year/664-bce/`, a century at `/century/15/` and `/century/15-bce/`, a day at
-`/day/07-23/`. The whole list of one group is below its page: `/century/15/people/`, `/year/1952/people/2/`. New
-addresses: `/time/rulers/`, `/time/today/`, `/surprise/`. Why: an address never changes, and the search script and
-`llms.txt` already name the year and the day. The ending `-bce` is legal in an address and a person can read it. Set
-aside: a minus sign (`/century/-15/`), which is easy to lose in a copy. Reverse: no; an address that changes
-needs a redirect.
-
-### D-calendar-2 · A year page takes a date only to the year, the month or the day
-
-A date with the precision "about", decade, century or millennium is never on a year page. A date that does not
-say its precision is not taken as exact (no record has such a date today). Why: a year page says "in this year",
-and "about 1250" does not say that. The century page lists the coarser dates, each in words with its precision.
-A date to the millennium names no century and is on no calendar page. Reverse: the sets `EXACT` and `TO_CENTURY`
-of `site/lib/calendar.ts`.
-
-### D-calendar-3 · The two dates of an object or a work are one statement, not two moments
-
-"664 to 525 BCE" on an object means "made in some year of this span". Such an object is on no year page. It is on
-a century page only when the span is 100 years or shorter; then every century that the span touches lists it. An
-object with one year ("1868"), or with a first date only, is on the page of that year. Why: the first form of the
-year pages listed 23,673 objects under the first year of their span, as if each was made in that year. Set aside:
-every century that a long span touches (an object of "664 to 30 BCE" would stand in seven centuries and say
-little in each; the chapter pages list it). Reverse: `SPAN_CLASSES` and `SPAN_MAX`.
-
-### D-calendar-4 · A person is listed in the century of birth and in the century of death
-
-The centuries between them do not list the person. "Active" is not done: 53 people have a fact `active`, and the
-fact gives a year with no precision, so the museum cannot say which century it names. A person who held an office
-of rule with years is in the list of rulers of the century. Reverse: `centuriesOf`.
-
-### D-calendar-5 · A state, an event, a group and a monument are listed in every century from the first date to the second
-
-Their two dates are a beginning and an end, so the record belongs to each century between them. A record with a
-wrong date in the source is then visible on many pages (the Twenty-second Dynasty has an end in 715 CE in its
-source). The museum shows what the record says and reports the record. Reverse: `centuriesOf`.
-
-### D-calendar-6 · A date after the year of the build gets no calendar page
-
-The build prints each such record. Why: two objects have a first date of 2300 and of 2500, where the text of the
-source means a year BCE. The first form made the pages "2300" and "2500" and the 23rd and 25th centuries for
-them. The record pages still show the date; the cause is in the ingest of the object dates and is not repaired
-here.
-Reverse: the argument `lastYear` of `calendarOf`.
-
-### D-calendar-7 · Beside a record the calendar writes the dates of the record, in the words of its own page
-
-The first form wrote "made", "built or founded", "began" and "ended". No record says these words: the start of
-a monument record can be a foundation, a building or a first mention. The calendar now writes "born … , died …"
-for a person and "… to …" or "until …" for all other records, with the precision of each date. Reverse:
-`whenWords`.
-
-### D-calendar-8 · A Julian date stays under its own day, and the neighbours of a day are the nearest days with a record
-
-The museum does not convert a date: the day page lists the record under the day and month that the record gives,
-and the words "Julian calendar" stand beside that date. All 366 days have a page. The links "before" and "after"
-lead to the nearest day that has a record; in a full build that is the next day, because every day has a record.
-
-### D-calendar-9 · The museum reads who ruled from three statements of a record, with the words in `schema/rulers.json`
-
-(1) An office of rule: a relation `held_office` to one of three office records (Sultan, King, President of
-Egypt), or an `office` fact with a label that names Egypt or a pharaoh. (2) A relation `ruler_of` to a listed
-state. (3) A word of rule ("sovereign", "monarch", "caliph") beside the membership of a ruling house; such a row
-has no years. A label that names no country ("king", "wali", "sultan") counts only for a member of a ruling house.
-A row with no years is left out when the person's own description has a word of doubt ("consort", "prince",
-"nomarch"). Two statements are on a list of exclusions with the reason. Why: no record has a kind "ruler", and
-the family alone is not rule (the records of members of the Ayyubid family describe emirs of Hama and of
-Damascus). Set aside: the
-relation `successor_of` (sources use it also for offices that are not rule); a list of rulers typed by hand (that
-is memory, and the rule is "never from memory"). The generator holds none of these words: the file belongs to the
-country. Reverse: edit the file; a test compares each office id with the label of its record.
-
-### D-calendar-10 · A ruler stands under each chapter in which the rule has a year, and a gap is said in words
-
-A row with years stands under every chapter in whose own years it has a year; a rule that goes on from one
-chapter into the next is in both. A row with no years goes to the chapter of its numbered dynasty, or else to the
-chapter of the person. A gap is a run of whole years, of the years that are the chapter's
-own, that no row with years covers. The list begins with the first row that has years: the years before it are
-no gap. A chapter with no row that has years shows no gap rows; it says that the records give no years, or that
-the museum has no record of its rulers. Why: the brief asks that a gap is shown honestly and never filled from
-memory. A gap means that a record is missing; the page says so. Set aside: a row only under the chapter of its
-first year (the Khedivate then had no row, though a record gives its khedive from 1863 to 1879).
-
-### D-calendar-11 · "Today" and "Surprise me" go on by a script of a few lines, and are lists without it
-
-`/time/today/` reads the date from the clock of the device and goes to that day; `/surprise/` goes to one link of
-its own list, chosen by chance. Both use `location.replace`, so that the Back button leaves them. Nothing is
-stored or sent. Without scripts the pages show the twelve months and the list. The list for "Surprise me" holds
-the records of the first importance that have a picture that the museum may show; today these are objects only,
-because no other class has pictures. Cost: with scripts a visitor cannot read the list at `/surprise/`.
-
-### D-calendar-12 · A page shows the first records of a group, and a long group has its own list
-
-A century page shows 24 records of each group, a year page 48, a day page 300, chosen by importance. Where a
-century or a year has more, the page says how many and links to the whole list, 100 on a page. A day page has
-no such list: it says how many records it shows, and no day has more than 300 in one group today. Why: the page
-limit is 200 KB, and the 20th century has thousands of people.
-
-### D-calendar-13 · A date on a record page links to the page of its year or of its century
-
-An exact date links to the year page, a coarser date to the century page, each only where the page exists. An
-object or a work with a span of years gets the link of a century only where that century lists it. The change in
-`site/templates/record.ts` is one import and one call.
-### D-writing-1 · A sign record for each sign of the first Unicode block, from Unikemet alone
-
-`data/sign/unicode-00.jsonl` has 1,072 records, one for each sign of U+13000 to U+1342F. The code, the
-description, the function and the phonetic value are the fields `kEH_UniK`, `kEH_Desc`, `kEH_Func` and `kEH_FVal`
-of Unikemet. The JSesh sign descriptions are not used. Why: the harvest folder of JSesh has no licence file and
-its XML states no licence, and the brief allows them only with one. The source record of Unikemet said "public
-domain"; it now says "Unicode License V3" (class `open-attribution`), because that is the licence in the file.
-`05-hieroglyphs.md`, section 10.
-
-### D-writing-2 · The names of the sign categories are not copied
-
-A sign record has the letter of its category; the pages say "Category A". Why: in the harvest only the Unicode
-code chart has the names of the categories, and its terms of use forbid a copy in a product. The list of signs
-links to a source record for the chart, of the class `link-only`. `NamesList.txt` of the Unicode Character
-Database probably has the same headings under the Unicode License V3; it is not in the harvest and was not read.
-
-### D-writing-3 · The names of rulers are a derived file; an article joins exactly one person record
-
-`tools/ingest/royal-names.ts` writes `derived/names/royal-00.jsonl`, and the generator reads it. The person
-shards are not changed. An article joins a record only when its title is the English Wikipedia title of one
-entity and that entity is the `ext.wikidata` of exactly one person record. 334 of 373 articles join; 39 do not,
-and `derived/names/royal-report.json` lists them. Why: another tool owns the person shards, and a join by a like
-name would put the names of one ruler on the page of another.
-
-### D-writing-4 · The museum draws the cartouche and the serekh that the infobox template draws
-
-The parameters `prenomen_hiero`, `nomen_hiero` and `horus_hiero` hold a code with no frame, because the template
-of the infobox draws it. The tool adds the cartouche or the serekh when the code has none, and records it as
-`frame`. The code that the page shows stays as the source gives it, and the plate says that the museum draws the
-frame. Why: the brief asks for a cartouche where the source has one, and a visitor of the source sees one. The
-statement about the template rests on the note in `tests/fixtures/hiero/test-set.json`; the template pages were
-not read for this set.
-
-### D-writing-5 · Every code of a name parameter is a spelling, and the kind follows the parameter
-
-An older article has several `<hiero>` strings in one parameter. Each is shown as a spelling of that kind; the
-same code twice is shown once. A string of `horus` that is also the value of a `horus_prefix` is the sign before
-a Horus name and is left out. The museum does not move a name to another kind: the cartouche of Khufu is a
-"Throne name" because the source has it under `prenomen`. Why: the museum shows what the source says, and a
-rule that sorts names by their signs would be a guess.
-
-### D-writing-6 · The name plate shows no reading
-
-The fixture holds the `<hiero>` strings only. So the plate shows the kind, the signs and the code, and no
-reading in English letters. A screen reader hears "Throne name of Hatshepsut in hieroglyphs". Why: the brief
-forbids a reading from memory. To add readings, the fetch tool must also take the text parameters of the infobox
-at the same revision.
-
-### D-writing-7 · The name plate stands at the end of the page header, and a long name shrinks to its column
-
-The plate comes after the names in other languages, the years and the description. A cartouche does not break;
-a name gets a class for the width of its widest part, and the stylesheet makes it smaller only where the column
-is narrower. Why: one ruler has 16 spellings, and a plate before the years pushed them far down the page; a
-cartouche of 10 em at full size is wider than a phone.
-
-### D-writing-8 · All signs on one page; the rulers of a sign are a connection group
-
-`/writing/signs/` has all 1,072 signs in 28 sections: about 150,000 bytes of HTML, under the limit of 200,000. A
-section off the screen is not laid out, so its font file waits. The page of a sign lists the first 24 rulers in
-the order of time, and a list page has the rest (N5 has 239). The rings of a name do not count as signs of the
-name. `/writing/royal-names/` lists the 332 rulers with a plate; the brief did not ask for it. Why: a visitor
-scans the sign list by eye, and 28 small pages would break that; the list of rulers gives the plates a door.
-
-### D-writing-9 · The page check reads a language element to its matching closing tag
-
-`pageProblems` in `tools/check/built.ts` took an element with `lang` to end at the first closing tag of its
-name. The hieroglyph engine puts a span for each group and each sign inside the span with `lang`, so the check
-reported every name plate. It now counts the opening and closing tags. An element that is never closed covers
-nothing. Why: the check was wrong about nested elements; it is as strict as before for text outside them.
-
-### D-writing-10 · The wordmark has a page in the book index, but not a dictionary page
-
-The four signs I6, G17, X1, O49 stand in Budge, *A History of Egypt*, volume 5, page 165 of the scan. The
-vocabulary of Budge's *Egyptian Reading Book*, page 624 of the scan, spells the name without G17. The index has
-no hieroglyphic dictionary. The rule of `05-hieroglyphs.md`, section 5, asks for a dictionary page, so the
-wordmark stays unpublished and the lead decides. Both pages were read as images.
-
-### D-writing-11 · A record that must show no figure gets the codes of its names and no drawn sign
-
-`royalPlate` shows text only for a person with the flag `prophet-depiction`. Why: the brief says that a name
-plate that would show a figure shows text only. No person with names has the flag today.
-
-### D-writing-12 · A sample build can name records
-
-`node site/build.ts --sample 300 --with person/hatshepsut,sign/i6` adds the named records to the sample. Why: a
-sample of the first records of each class had no ruler with a cartouche to look at.
-
-### D-writing-13 · The converter warns of a small form only for a code of the WikiHiero table
-
-`mdcToUnicode` warned "the small form … is written as the sign itself" for every phonetic code that ends in `s`:
-185 warnings in the royal names, none true. It now warns only when the code is in the WikiHiero table as a small
-form of a sign. Why: the names file records the warnings, and a false warning in a data file is a fault. The
-text that the converter writes did not change.
 **D79 · An end date that cannot belong to its start is left out, and not repaired.** Wikidata gave "+0715" for
 the end of the Twenty-second Dynasty, which began in 945 BCE, and "+1213" for the death of a vizier of the second
 millennium BCE. The Wikidata tool tests each pair (`endCannotBe` in `tools/ingest/lib/chronology.ts`): a life
@@ -648,3 +446,227 @@ a frozen source, never typed; islam.museum has that source and a reader, so this
 nothing. Set aside: copying the frozen text here (a second copy to keep true), and a free locator without a
 test (a wrong number would go live unseen).
 
+## The calendar (added with Set 8)
+
+The rules of the calendar pages and their numbers are in `14-calendar.md`.
+
+### D86 · The addresses of the calendar stay as the first form made them
+
+A year is at `/year/1952/` and `/year/664-bce/`, a century at `/century/15/` and `/century/15-bce/`, a day at
+`/day/07-23/`. The whole list of one group is below its page: `/century/15/people/`, `/year/1952/people/2/`. New
+addresses: `/time/rulers/`, `/time/today/`, `/surprise/`. Why: an address never changes, and the search script and
+`llms.txt` already name the year and the day. The ending `-bce` is legal in an address and a person can read it. Set
+aside: a minus sign (`/century/-15/`), which is easy to lose in a copy. Reverse: no; an address that changes
+needs a redirect.
+
+### D87 · A year page takes a date only to the year, the month or the day
+
+A date with the precision "about", decade, century or millennium is never on a year page. A date that does not
+say its precision is not taken as exact (no record has such a date today). Why: a year page says "in this year",
+and "about 1250" does not say that. The century page lists the coarser dates, each in words with its precision.
+A date to the millennium names no century and is on no calendar page. Reverse: the sets `EXACT` and `TO_CENTURY`
+of `site/lib/calendar.ts`.
+
+### D88 · The two dates of an object or a work are one statement, not two moments
+
+"664 to 525 BCE" on an object means "made in some year of this span". Such an object is on no year page. It is on
+a century page only when the span is 100 years or shorter; then every century that the span touches lists it. An
+object with one year ("1868"), or with a first date only, is on the page of that year. Why: the first form of the
+year pages listed 23,673 objects under the first year of their span, as if each was made in that year. Set aside:
+every century that a long span touches (an object of "664 to 30 BCE" would stand in seven centuries and say
+little in each; the chapter pages list it). Reverse: `SPAN_CLASSES` and `SPAN_MAX`.
+
+### D89 · A person is listed in the century of birth and in the century of death
+
+The centuries between them do not list the person. "Active" is not done: 53 people have a fact `active`, and the
+fact gives a year with no precision, so the museum cannot say which century it names. A person who held an office
+of rule with years is in the list of rulers of the century. Reverse: `centuriesOf`.
+
+### D90 · A state, an event, a group and a monument are listed in every century from the first date to the second
+
+Their two dates are a beginning and an end, so the record belongs to each century between them. A record with a
+wrong date in the source is then visible on many pages (the Twenty-second Dynasty has an end in 715 CE in its
+source). The museum shows what the record says and reports the record. Reverse: `centuriesOf`.
+
+### D91 · A date after the year of the build gets no calendar page
+
+The build prints each such record. Why: two objects have a first date of 2300 and of 2500, where the text of the
+source means a year BCE. The first form made the pages "2300" and "2500" and the 23rd and 25th centuries for
+them. The record pages still show the date; the cause is in the ingest of the object dates and is not repaired
+here.
+Reverse: the argument `lastYear` of `calendarOf`.
+
+### D92 · Beside a record the calendar writes the dates of the record, in the words of its own page
+
+The first form wrote "made", "built or founded", "began" and "ended". No record says these words: the start of
+a monument record can be a foundation, a building or a first mention. The calendar now writes "born … , died …"
+for a person and "… to …" or "until …" for all other records, with the precision of each date. Reverse:
+`whenWords`.
+
+### D93 · A Julian date stays under its own day, and the neighbours of a day are the nearest days with a record
+
+The museum does not convert a date: the day page lists the record under the day and month that the record gives,
+and the words "Julian calendar" stand beside that date. All 366 days have a page. The links "before" and "after"
+lead to the nearest day that has a record; in a full build that is the next day, because every day has a record.
+
+### D94 · The museum reads who ruled from three statements of a record, with the words in `schema/rulers.json`
+
+(1) An office of rule: a relation `held_office` to one of three office records (Sultan, King, President of
+Egypt), or an `office` fact with a label that names Egypt or a pharaoh. (2) A relation `ruler_of` to a listed
+state. (3) A word of rule ("sovereign", "monarch", "caliph") beside the membership of a ruling house; such a row
+has no years. A label that names no country ("king", "wali", "sultan") counts only for a member of a ruling house.
+A row with no years is left out when the person's own description has a word of doubt ("consort", "prince",
+"nomarch"). Two statements are on a list of exclusions with the reason. Why: no record has a kind "ruler", and
+the family alone is not rule (the records of members of the Ayyubid family describe emirs of Hama and of
+Damascus). Set aside: the
+relation `successor_of` (sources use it also for offices that are not rule); a list of rulers typed by hand (that
+is memory, and the rule is "never from memory"). The generator holds none of these words: the file belongs to the
+country. Reverse: edit the file; a test compares each office id with the label of its record.
+
+### D95 · A ruler stands under each chapter in which the rule has a year, and a gap is said in words
+
+A row with years stands under every chapter in whose own years it has a year; a rule that goes on from one
+chapter into the next is in both. A row with no years goes to the chapter of its numbered dynasty, or else to the
+chapter of the person. A gap is a run of whole years, of the years that are the chapter's
+own, that no row with years covers. The list begins with the first row that has years: the years before it are
+no gap. A chapter with no row that has years shows no gap rows; it says that the records give no years, or that
+the museum has no record of its rulers. Why: the brief asks that a gap is shown honestly and never filled from
+memory. A gap means that a record is missing; the page says so. Set aside: a row only under the chapter of its
+first year (the Khedivate then had no row, though a record gives its khedive from 1863 to 1879).
+
+### D96 · "Today" and "Surprise me" go on by a script of a few lines, and are lists without it
+
+`/time/today/` reads the date from the clock of the device and goes to that day; `/surprise/` goes to one link of
+its own list, chosen by chance. Both use `location.replace`, so that the Back button leaves them. Nothing is
+stored or sent. Without scripts the pages show the twelve months and the list. The list for "Surprise me" holds
+the records of the first importance that have a picture that the museum may show; today these are objects only,
+because no other class has pictures. Cost: with scripts a visitor cannot read the list at `/surprise/`.
+
+### D97 · A page shows the first records of a group, and a long group has its own list
+
+A century page shows 24 records of each group, a year page 48, a day page 300, chosen by importance. Where a
+century or a year has more, the page says how many and links to the whole list, 100 on a page. A day page has
+no such list: it says how many records it shows, and no day has more than 300 in one group today. Why: the page
+limit is 200 KB, and the 20th century has thousands of people.
+
+### D98 · A date on a record page links to the page of its year or of its century
+
+An exact date links to the year page, a coarser date to the century page, each only where the page exists. An
+object or a work with a span of years gets the link of a century only where that century lists it. The change in
+`site/templates/record.ts` is one import and one call.
+## The Writing hall (added with Set 8)
+
+The signs and the names of rulers are described in `05-hieroglyphs.md`, sections 10 to 12.
+
+### D99 · A sign record for each sign of the first Unicode block, from Unikemet alone
+
+`data/sign/unicode-00.jsonl` has 1,072 records, one for each sign of U+13000 to U+1342F. The code, the
+description, the function and the phonetic value are the fields `kEH_UniK`, `kEH_Desc`, `kEH_Func` and `kEH_FVal`
+of Unikemet. The JSesh sign descriptions are not used. Why: the harvest folder of JSesh has no licence file and
+its XML states no licence, and the brief allows them only with one. The source record of Unikemet said "public
+domain"; it now says "Unicode License V3" (class `open-attribution`), because that is the licence in the file.
+`05-hieroglyphs.md`, section 10.
+
+### D100 · The names of the sign categories are not copied
+
+A sign record has the letter of its category; the pages say "Category A". Why: in the harvest only the Unicode
+code chart has the names of the categories, and its terms of use forbid a copy in a product. The list of signs
+links to a source record for the chart, of the class `link-only`. `NamesList.txt` of the Unicode Character
+Database probably has the same headings under the Unicode License V3; it is not in the harvest and was not read.
+
+### D101 · The names of rulers are a derived file; an article joins exactly one person record
+
+`tools/ingest/royal-names.ts` writes `derived/names/royal-00.jsonl`, and the generator reads it. The person
+shards are not changed. An article joins a record only when its title is the English Wikipedia title of one
+entity and that entity is the `ext.wikidata` of exactly one person record. 334 of 373 articles join; 39 do not,
+and `derived/names/royal-report.json` lists them. Why: another tool owns the person shards, and a join by a like
+name would put the names of one ruler on the page of another.
+
+### D102 · The museum draws the cartouche and the serekh that the infobox template draws
+
+The parameters `prenomen_hiero`, `nomen_hiero` and `horus_hiero` hold a code with no frame, because the template
+of the infobox draws it. The tool adds the cartouche or the serekh when the code has none, and records it as
+`frame`. The code that the page shows stays as the source gives it, and the plate says that the museum draws the
+frame. Why: the brief asks for a cartouche where the source has one, and a visitor of the source sees one. The
+statement about the template rests on the note in `tests/fixtures/hiero/test-set.json`; the template pages were
+not read for this set.
+
+### D103 · Every code of a name parameter is a spelling, and the kind follows the parameter
+
+An older article has several `<hiero>` strings in one parameter. Each is shown as a spelling of that kind; the
+same code twice is shown once. A string of `horus` that is also the value of a `horus_prefix` is the sign before
+a Horus name and is left out. The museum does not move a name to another kind: the cartouche of Khufu is a
+"Throne name" because the source has it under `prenomen`. Why: the museum shows what the source says, and a
+rule that sorts names by their signs would be a guess.
+
+### D104 · The name plate shows no reading
+
+The fixture holds the `<hiero>` strings only. So the plate shows the kind, the signs and the code, and no
+reading in English letters. A screen reader hears "Throne name of Hatshepsut in hieroglyphs". Why: the brief
+forbids a reading from memory. To add readings, the fetch tool must also take the text parameters of the infobox
+at the same revision.
+
+### D105 · The name plate stands at the end of the page header, and a long name shrinks to its column
+
+The plate comes after the names in other languages, the years and the description. A cartouche does not break;
+a name gets a class for the width of its widest part, and the stylesheet makes it smaller only where the column
+is narrower. Why: one ruler has 16 spellings, and a plate before the years pushed them far down the page; a
+cartouche of 10 em at full size is wider than a phone.
+
+### D106 · All signs on one page; the rulers of a sign are a connection group
+
+`/writing/signs/` has all 1,072 signs in 28 sections: about 150,000 bytes of HTML, under the limit of 200,000. A
+section off the screen is not laid out, so its font file waits. The page of a sign lists the first 24 rulers in
+the order of time, and a list page has the rest (N5 has 239). The rings of a name do not count as signs of the
+name. `/writing/royal-names/` lists the 332 rulers with a plate; the brief did not ask for it. Why: a visitor
+scans the sign list by eye, and 28 small pages would break that; the list of rulers gives the plates a door.
+
+### D107 · The page check reads a language element to its matching closing tag
+
+`pageProblems` in `tools/check/built.ts` took an element with `lang` to end at the first closing tag of its
+name. The hieroglyph engine puts a span for each group and each sign inside the span with `lang`, so the check
+reported every name plate. It now counts the opening and closing tags. An element that is never closed covers
+nothing. Why: the check was wrong about nested elements; it is as strict as before for text outside them.
+
+### D108 · The wordmark has a page in the book index, but not a dictionary page
+
+The four signs I6, G17, X1, O49 stand in Budge, *A History of Egypt*, volume 5, page 165 of the scan. The
+vocabulary of Budge's *Egyptian Reading Book*, page 624 of the scan, spells the name without G17. The index has
+no hieroglyphic dictionary. The rule of `05-hieroglyphs.md`, section 5, asks for a dictionary page, so the
+wordmark stays unpublished and the lead decides. Both pages were read as images.
+
+### D109 · A record that must show no figure gets the codes of its names and no drawn sign
+
+`royalPlate` shows text only for a person with the flag `prophet-depiction`. Why: the brief says that a name
+plate that would show a figure shows text only. No person with names has the flag today.
+
+### D110 · A sample build can name records
+
+`node site/build.ts --sample 300 --with person/hatshepsut,sign/i6` adds the named records to the sample. Why: a
+sample of the first records of each class had no ruler with a cartouche to look at.
+
+### D111 · The converter warns of a small form only for a code of the WikiHiero table
+
+`mdcToUnicode` warned "the small form … is written as the sign itself" for every phonetic code that ends in `s`:
+185 warnings in the royal names, none true. It now warns only when the code is in the WikiHiero table as a small
+form of a sign. Why: the names file records the warnings, and a false warning in a data file is a fault. The
+text that the converter writes did not change.
+
+## The Connections explorer (added with Set 10)
+
+**D112 · The explorer keeps its state in the address and nowhere else.** `/connections/?id=…&to=…` is the whole
+question. Sending the form goes to a new address. Why: a link to an answer can be shared, the back button works,
+and the script needs no storage. Set aside: a view that changes in place with the History API (more code, and a
+half-written answer on a slow line). To reverse: change `viewOf` and the last lines of `site/scripts/connections.js`.
+
+**D113 · The drawing is small, and the lists are the content.** The drawing shows the record and up to 16 linked
+records, one of each group in turn. It is hidden from screen readers and on narrow screens, and the lists under
+it say everything it says. Why: a graph drawing of 150 links cannot be read, cannot be used with a keyboard, and
+would need a layout library. Set aside: a force-directed drawing with zoom (weight, and no gain for a reader).
+
+**D114 · The shortest way does not run through a museum.** The path question leaves out the link from an object
+to its holder, as it leaves out chapters and reaches, unless the question names a museum or a library; the
+weak links are used only when nothing else connects the two records, and the answer then says `shared`. Why:
+the first answer for Hatshepsut and Cleopatra was "two objects in the Metropolitan Museum", which is true and
+says nothing. Set aside: leaving `held_by` out of the graph (the museum's own page of connections needs it).
+To reverse: remove `KEPT_TYPES` in `workers/graph/src/statements.js`.
