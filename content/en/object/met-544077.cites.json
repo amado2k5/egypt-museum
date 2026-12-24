@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"544077","hash":"264a32df00058867","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544077","hash":"34dca71ff2a4a5c8","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544077","hash":"9f3da67f6c33864c","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544077","hash":"b20c7ea378b4d7c4","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544077","hash":"ef81c88b5e24fdd7","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544077","hash":"f1424f85cb7f940b","status":"unverifiable-by-index"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.25","hash":"b20c7ea378b4d7c4","status":"verified","missing":["3100","2900"],"hint":["union of the two kingdoms"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n24"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.30","hash":"264a32df00058867","status":"verified","terms":["Gebelein"],"missing":["Thebes"],"hint":["Gebelein"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n29"}
+]}

@@ -1,0 +1,17 @@
+{"v":1,"cites":[
+{"s":"source/atlas-egypt-2023-countryside","loc":"","hash":"a3e216865e18e233","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.457","hash":"9e031ec153479247","status":"verified","terms":["Abydos"],"missing":["Asyut","Nile"],"hint":["792,971"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n456"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.458","hash":"d5a266adb3827d13","status":"verified","terms":["Akhmim"],"missing":["Muslim","Dhu","Nun"],"hint":["weavers"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n457"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.473","hash":"9e031ec153479247","status":"verified","terms":["Asyut"],"missing":["Abydos","Nile"],"hint":["fertile plain","Arabian mountains"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n472"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.477","hash":"a05ca75eea3381b7","status":"verified","terms":["Osiris"],"hint":["dead from all parts"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n476"},
+{"s":"source/belzoni-narrative-of-the-operations-and-recent-ia-narrativeofopera00belz","loc":"p.59","hash":"507f3d123ff6c082","status":"verified","terms":["Darfur"],"missing":["19","Asyut"],"hint":["Darfoor","gum"],"offset":0,"leaf":"https://archive.org/details/narrativeofopera00belz/page/n58"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.280","hash":"8b6e47285fff6f12","status":"verified","terms":["Monastery"],"missing":["Sohag","Shenoute","White","Rome"],"hint":["wealthy farmer"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n279"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.282","hash":"8b6e47285fff6f12","status":"verified","terms":["Monastery"],"missing":["Sohag","Shenoute","White","Rome"],"hint":["Roman general","counsel"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n281"},
+{"s":"source/eia-egypt-2024","loc":"","hash":"f01dc75660a8891d","status":"unverifiable-by-index"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.352","hash":"d5a266adb3827d13","status":"verified","terms":["Akhmim","Dhu","Nun"],"missing":["Muslim"],"hint":["birthplace","mystic"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.777","hash":"11ceb2b7bf6c2506","status":"verified","terms":["Asyut"],"missing":["People"],"hint":["sheltered","desert highways"],"offset":0},
+{"s":"source/murray-a-handbook-for-travellers-in-lower-and-upper-1880","loc":"p.121","hash":"5240e92e68b87704","status":"verified","terms":["Girga","Saint","George"],"hint":["monastery","George"],"offset":0,"leaf":"https://archive.org/details/ahandbookfortra00murrgoog/page/n120"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.42","hash":"316d437665b9baef","status":"verified","terms":["Abydos"],"hint":["royal cemetery of Abydos"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n41"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.113","hash":"0709de0db4e5c90e","status":"verified","terms":["Ptolemais","Greek"],"hint":["encampment of Greek soldiers","under Greek laws"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n112"},
+{"s":"source/worldbank-upper-egypt-2025","loc":"","hash":"f01dc75660a8891d","status":"unverifiable-by-index"}
+]}

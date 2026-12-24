@@ -11,6 +11,8 @@ Every record has an address that does not change. Each record page ends with a l
 
 Add the date on which you read the page if your style asks for it.
 
+Records and texts are corrected and added all the time. So the museum has a state: the day of the edition that you read. When scripts are on, the line on each page ends with that day. Two readers who name the same state have read the same words.
+
 ## Cite the source, when you can
 
 The museum is a guide to its sources. For a fact that matters to your work, read the source that the page names under "Sources" and cite that source.

@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+North of Asyut the cliffs draw back and the valley grows wider, up to 22 kilometres, so Middle Egypt is above all farmland. {cite:egypt-a-country-study-1991 p.141 "twenty-two kilometers"} In the rock of the east bank, at [Beni Hasan](/place/beni-hasan/), princes of the Middle Kingdom had their tombs painted with scenes of daily life. {cite:baedeker-egypt-and-the-sudan-1914 p.465 "domestic life|39 in all"} King Akhenaten built his capital at [Amarna](/place/amarna/), and it was empty again within 50 years. {cite:baedeker-egypt-and-the-sudan-1914 p.450 "more than 50 years"}
+
+The dry rubbish heaps of [Oxyrhynchus](/place/oxyrhynchus/) kept the papers of Roman times: letters, a census, sayings of Jesus. {cite:barton-archaeology-and-the-bible "rubbish heaps of the old town|Roman census"} Then the town was famous for its churches and monasteries. {cite:encyclopaedia-of-islam-2 v.1 p.986 "ancient Oxyrhynchus|flourishing and numerous city"} In the Middle Ages, under the name al-Bahnasa, it wove curtains 30 cubits long. {cite:khitat-maqrizi v.1 p.700 "ثلاثين ذراعاً|الستور البهنسية"} At [Mallawi](/place/mallawi/) one family planted 1,500 feddans of sugar cane every year until the sultan's men seized its stores in 1338. {cite:khitat-maqrizi v.5 p.337 "1,500|1338"} [Beni Suef](/place/beni-suef/) was famous for linen. {cite:baedeker-egypt-and-the-sudan-1914 p.444 "linen-manufacture|middle ages"}
+
+Early in the 20th century new canals brought water in every season to over 400,000 acres, and cotton could grow in summer. {cite:cromer-modern-egypt-1908 v.2 p.481 "404,470 acres|perennial irrigation"} In 1914 [Minya](/place/minya/) was a flourishing town of 27,221 people. {cite:baedeker-egypt-and-the-sudan-1914 p.446 "27,221"} Farming still feeds the region, but holdings are tiny: the average in Egypt was 1.6 feddans in 2010. {cite:atlas-egypt-2023-countryside} Since 2020 a programme with the World Bank has helped small workshops and firms in Minya too. {cite:worldbank-upper-egypt-2025}
