@@ -1,6 +1,6 @@
 // Where to begin: for the words that visitors search most, a short list of pages that a person would name first.
 // The list is schema/search-guides.json. The search page shows a guide above its results, and /search/subjects/ shows
-// all of them without a script. Design: docs/engineering/11-search.md, section 8.
+// all of them without a script. Design: docs/engineering/11-search.md, section 9.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';

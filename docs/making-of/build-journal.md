@@ -511,3 +511,41 @@ pages. All of them agree. One phrase was taken out, because it joined two record
 
 **What stays open.** The library has no account yet of the Denshawai affair of 1906 or of the revolution of 1919 from inside.
 The chapter on the British occupation says so. Chapters 27 to 30 wait for the documents of the twentieth century.
+
+## 24 December 2026 · Set 15 · The museum gets its voices: accounts, rulers, pictures, plates and maps
+
+This set joins the work of eight helpers and the main agent. The figures were read from the records and the test runs on
+the day of the merge.
+
+**What was built.**
+
+- **Accounts.** 707 record pages now open with an account: a short text by the museum, each sentence with its page in a
+  source. 213 are of places, 159 of people, 73 of monuments, 69 of events, 54 of subjects, 52 of states and dynasties, 31
+  of gods, 23 of peoples and groups, 22 of works and 11 of museums. The main agent read every one, and set the sentences on
+  faith, killing, slavery and politics beside their pages.
+- **Rulers.** The page of the rulers names who came before and who came after, from the pharaohs to the presidents, with
+  years from museum objects and books. The merge also brought well-known subjects that had no record: Horus, Seth, Thoth,
+  Champollion, the revolution of 1952.
+- **Plates and early pictures.** 898 plates of the *Description de l'Égypte* and other early books hang in a gallery.
+- **Maps.** Every page with a position shows where it lies in Egypt.
+- **English titles.** 288 pictures and objects came with a Dutch, French, German or Danish title. They have an English
+  one now, and the title of the source stays beside it.
+- **Where to begin.** A search for "mummies" or "Suez Canal" is answered first with a few pages that a person chose.
+
+**What went wrong, and what it taught.**
+
+- **Accounts without a record.** 137 accounts told of things that had no record on this branch yet. A link to nothing is a
+  broken promise, so a small script held them back until the rulers were merged. Now a check, `accounts`, asks that every
+  account has its record.
+- **48 people, and all of them early.** The hall of the people was to show "five thousand years" and showed the first 48
+  by date. Nobody had looked at the end of the row. The list is chosen by hand now.
+- **A home page wider than its screen.** In Room mode the menu was 1,869 pixels wide on a screen of 1,280. A look at the
+  page found it; no test had measured it.
+- **The object harvest had stopped too early.** The museum has 14,000 objects of the New Kingdom and fewer than 200 of the
+  Bahri Mamluks, because the harvest took one department of the Metropolitan Museum. A helper now reads the others.
+- **Hidden pictures left a trace.** 233 picture files of photographs that the review had taken out still lay in the work
+  folder. A check found them before a pack could carry them to the site.
+
+**What the writers could not tell.** The library has no fair source for some subjects, and the accounts say so or were not
+written: Studio Misr, the first football clubs, the arbitration on Taba, the canal workers' deaths in numbers. The list
+is kept for the next round, beside the errors that the writers found in the records.

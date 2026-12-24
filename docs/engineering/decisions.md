@@ -1351,6 +1351,12 @@ The table works in `recordLine`, the one place where every tool writes a record,
 a caption in another language comes in. Set aside: a translation by the browser or at build time, which nobody would have read.
 No person has checked the translations.
 
+**D257 · For the words that visitors search most, a person chose the first pages.** `schema/search-guides.json` holds 83
+short lists. The search page shows the matching one above its results, and `/search/subjects/` shows all of them without a
+script. The same file names the people whom the hall of the people shows first. Set aside: a ranking by importance
+alone. It put kings of the first dynasties before Cleopatra, Umm Kulthum and Naguib Mahfouz, because it sorted by date.
+See `11-search.md`, 9.
+
 ## The maps and the hall of the places (added with Set 18)
 
 These seven were decided on the founder's behalf on 24 December 2026.
