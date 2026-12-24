@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.258","hash":"fa64f71bb8952a1d","status":"verified","terms":["Karbala","680"],"hint":["Kerbela in 680"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n257"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.11 p.321","hash":"33910d2eccc52741","status":"verified","terms":["Husayn","Prophet"],"hint":["grandson"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.644","hash":"cb7a94c6b55815be","status":"verified","terms":["Islam","Medina","Damascus"],"missing":["Encyclopaedia"],"hint":["diverse accounts","Damascus"],"offset":0},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1180","hash":"b5092be8992702fb","status":"verified","missing":["Maqrizi","Ascalon","Cairo","548","1153"],"hint":["رأس الحسين","ثمان وأربعين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1179"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1181","hash":"7f288112714a6975","status":"verified","missing":["Tala","Ruzzik","Fatimid"],"hint":["أهل القصر","طلائع"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1180"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1181","hash":"c28dfca1e6710b66","status":"verified","missing":["Saladin"],"hint":["حلقة تدريس"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1180"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.20","hash":"9407fcf6d5cfb07b","status":"verified","terms":["Husayn"],"missing":["Cairo","1830"],"hint":["most sacred of the mosques","reputed burial-place"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n19"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.233","hash":"46c5df16db8ffff9","status":"verified","terms":["Husayn"],"hint":["reciters of romances","thronged"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n232"}
+]}

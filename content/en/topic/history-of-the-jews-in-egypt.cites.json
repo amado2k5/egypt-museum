@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/barton-archaeology-and-the-bible","loc":"","hash":"f76c2dd4b9765c07","status":"verified","terms":["Elephantine","Cambyses"],"hint":["Cambyses","525 B. C.","temple"],"leaf":"https://www.gutenberg.org/ebooks/43070"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.219","hash":"746d2afc204c700c","status":"verified","terms":["Alexandria","Law","Jews","Greek"],"missing":["250"],"hint":["Septuagint","middle of the third century"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n218"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.109","hash":"91a8416a48055c59","status":"verified","terms":["Nasser","Suez"],"hint":["Most Jews left Egypt","expelled"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.174","hash":"437d31581b9efacb","status":"verified","terms":["1990","1,000"],"hint":["1,000 Jews","1990"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.174","hash":"680b8abdb5026cdd","status":"verified","terms":["1948","80,000","Jews"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.140","hash":"696c2e1c33603c0d","status":"verified","terms":["Cairo","Maimonides","Saladin"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n139"}
+]}
