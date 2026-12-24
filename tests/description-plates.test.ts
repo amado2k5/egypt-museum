@@ -55,6 +55,9 @@ test('the names of 1809 lead to the right records', () => {
   assert.ok(!targets('Thèbes. Karnak. Vue de deux colosses situés au devant de l\'un des pylônes.', 'karnak').includes('depicts monument/colossi-of-memnon'));
   // The mosque beside the gate, not the gate.
   assert.deepEqual(targets('Le Kaire. Vue d\'une ancienne mosquée située près de Bâb el-Nasr.', 'cairo'), ['depicts monument/mosque-of-al-hakim', 'depicts place/cairo']);
+  // Two plates of one chapter have the words "topographic plan of the ruins"; only one is a plan of Karnak.
+  assert.ok(targets('Thèbes. Karnak. Plan topographique des ruines.', 'karnak').includes('depicts monument/karnak-temple-complex'));
+  assert.ok(!targets('Thèbes. Med-A\'moud [Medamud]. 1. Plan topographique des ruines.', 'karnak').includes('depicts monument/karnak-temple-complex'));
   // The town of Abu Girg is not the town of Girga.
   assert.deepEqual(targets('Aboû Girgéh [Abû Jirja]', 'maps'), ['depicts place/abu-jurj']);
 });

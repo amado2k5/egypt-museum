@@ -49,7 +49,13 @@ export type EarlyPicture = {
   next?: EarlyPicture;
 };
 
-export type SetPictures = { set: EarlySet; list: EarlyPicture[]; /** The records of the set that are not early pictures by their own words. */ out: number };
+export type SetPictures = {
+  set: EarlySet; list: EarlyPicture[];
+  /** The records of the set that are not early pictures by their own words. */
+  out: number;
+  /** The records of the set that the museum does not show, because they are figures of prophets or Companions. */
+  hidden: number;
+};
 export type Gallery = {
   sets: SetPictures[];
   byId: Map<string, EarlyPicture>;
@@ -175,10 +181,13 @@ export function gallery(store: Store): Gallery {
   for (const set of sets) {
     const all = bySet.get(set.id) ?? [];
     const list: EarlyPicture[] = [];
+    let out = 0;
+    let hidden = 0;
     for (const r of all) {
-      if (!showable(r)) continue;
+      if (r.flags?.includes('prophet-depiction')) { hidden++; continue; }
+      if (!r.file) continue;
       const d: ReturnType<typeof earlyDate> = set.book ? { when: factOf(r, 'date that the library gives') ?? '', year: lastYearOf(factOf(r, 'date that the library gives') ?? '') ?? 1809 } : earlyDate(r, set);
-      if (!d) continue;
+      if (!d) { out++; continue; }
       const linked = (p: string) => (r.rel ?? []).filter((e) => e[0] === p).map((e) => store.byId.get(e[1])).filter((x): x is R => Boolean(x) && !neverShown(x!));
       const shows = linked('depicts');
       for (const x of users.get(r.id) ?? []) if (!shows.includes(x)) shows.push(x);
@@ -210,7 +219,7 @@ export function gallery(store: Store): Gallery {
       g.byId.set(p.r.id, p);
       for (const x of p.shows) { const l = g.of.get(x.id); if (l) l.push(p); else g.of.set(x.id, [p]); }
     });
-    g.sets.push({ set, list, out: all.length - list.length });
+    g.sets.push({ set, list, out, hidden });
   }
   for (const [id, l] of g.of) g.of.set(id, mixed(l));
   cache.set(store, g);

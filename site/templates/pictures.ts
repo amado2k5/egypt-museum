@@ -120,9 +120,13 @@ ${sources(store, notes, title, PICTURES)}</div>`;
   return 1;
 }
 
-/** The records of the set that are not in the gallery, said plainly. */
+/** The records of the set that are not in the gallery, each with its reason, said plainly. */
 function leftLine(s: SetPictures): Raw | '' {
-  return s.out ? h`<p class="library-note">${s.out === 1 ? t('pic.leftOne') : t('pic.left', num(s.out))}</p>` : '';
+  const lines = [
+    s.out === 1 ? t('pic.leftOne') : s.out ? t('pic.left', num(s.out)) : '',
+    s.hidden === 1 ? t('pic.hiddenOne') : s.hidden ? t('pic.hidden', num(s.hidden)) : '',
+  ].filter(Boolean);
+  return lines.length ? h`<p class="library-note">${lines.join(' ')}</p>` : '';
 }
 
 /** The pages of the book: its first page, one page for each chapter, and one list for each part. */

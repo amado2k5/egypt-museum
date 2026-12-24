@@ -436,6 +436,8 @@
   "pic.part": "Plates of the part “{0}”, in the order of the book.",
   "pic.left": "{0} more pictures of this set are not in the gallery, because their records do not say that they are early.",
   "pic.leftOne": "One more picture of this set is not in the gallery, because its record does not say that it is early.",
+  "pic.hidden": "The museum does not show {0} more pictures of this set, because it shows no figures of prophets or of their Companions.",
+  "pic.hiddenOne": "The museum does not show one more picture of this set, because it shows no figures of prophets or of their Companions.",
   "pic.veiled": "Human remains. The picture is behind a notice on its own page.",
   "pic.fr.plate": "Title in the book, read from the plate",
   "pic.fr.library": "Title in the book, as the library gives it",
@@ -470,7 +472,5 @@
   "pic.then": "Then and now",
   "pic.then.note": "An old plate and a photograph of our time of the same monument. They can show it from different sides.",
   "pic.then.old": "Then: a plate dated {0}",
-  "pic.then.new": "Now: a photograph of {0}",
-  "pic.hint.plate": "Plate",
-  "pic.hint": "Early picture"
+  "pic.then.new": "Now: a photograph of {0}"
 }

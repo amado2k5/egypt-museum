@@ -437,7 +437,7 @@
 {"id":"1268468","in":"mammals-and-birds","part":"natural-history","group":"Mammals","pl":"4","en":"Bats of Egypt: skulls and bones of six kinds","fr":"Mammifères. Chauve-souris d'Égypte. Ostéologie. Nyctère de la Thébaïde; Rhinolophe trident; Nyctinôme d'Égypte; Taphien perforé; Vespertilion pipistrelle; Taphien filet."}
 {"id":"1268469","in":"mammals-and-birds","part":"natural-history","group":"Mammals","pl":"5","en":"Mammals: the rat of Alexandria, the 'echimys' of Egypt and the long-eared hedgehog"}
 {"id":"1268470","in":"mammals-and-birds","part":"natural-history","group":"Mammals","pl":"6","en":"Mammals: the Egyptian mongoose (ichneumon) and the hare of Egypt"}
-{"id":"1268471","in":"mammals-and-birds","part":"natural-history","group":"Mammals","pl":"7","en":"Mammals: a fat-tailed ram and a Barbary sheep"}
+{"id":"1268471","in":"mammals-and-birds","part":"natural-history","group":"Mammals","pl":"7","en":"Mammals: a fat-tailed ram and a Barbary sheep","fr":"Zoologie. Mammifères. 1. Bélier à large queue; 2. Moufflon à manchettes."}
 {"id":"1268472","in":"mammals-and-birds","part":"natural-history","group":"Mammals, supplement","pl":"1","en":"Mammals: skulls and teeth of six meat-eating animals of Egypt","fr":"Mammifères (Supplément). Carnassiers."}
 {"id":"1268473","in":"mammals-and-birds","part":"natural-history","group":"Birds","pl":"1","en":"Birds: spotted eagle (Aquila naevia), adult"}
 {"id":"1268474","in":"mammals-and-birds","part":"natural-history","group":"Birds","pl":"2","en":"Birds: spotted eagle (Aquila naevia), young; black-winged kite (Elanus caesius)"}
@@ -886,7 +886,7 @@
 {"id":"1534500","in":"maps","part":"atlas","pl":"35","en":"Map of Egypt: sheet 35, Mansoura and San","kind":"map"}
 {"id":"1534501","in":"maps","part":"atlas","pl":"36","en":"Map of Egypt: sheet 36, Fuwa and Damanhur","kind":"map"}
 {"id":"1534502","in":"maps","part":"atlas","pl":"37","en":"Map of Egypt: sheet 37, Alexandria","kind":"map"}
-{"id":"1534503","in":"maps","part":"atlas","pl":"38","en":"Map of Egypt: sheet 38, the coast near Alexandria","kind":"map"}
+{"id":"1534503","in":"maps","part":"atlas","pl":"38","en":"Map of Egypt: sheet 38, the coast near Alexandria","things":true,"kind":"map"}
 {"id":"1534504","in":"maps","part":"atlas","pl":"39","en":"Map of Egypt: sheet 39, the island of Abu Qir","kind":"map"}
 {"id":"1534505","in":"maps","part":"atlas","pl":"40","en":"Map of Egypt: sheet 40, Rosetta and Lake Burullus","kind":"map"}
 {"id":"1534506","in":"maps","part":"atlas","pl":"41","en":"Map of Egypt: sheet 41, Damietta","kind":"map"}
