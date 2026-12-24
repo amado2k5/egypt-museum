@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.66","hash":"bf276ca759d3842d","status":"verified","hint":["my frontier in Zahi"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n65"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.651","hash":"b1042de06e880c5b","status":"verified","missing":["Medinet","Habu"],"hint":["ox-carts"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n650"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.652","hash":"32a08670e2e0a4ab","status":"verified","terms":["Sea","Ramesses"],"missing":["Peoples"],"hint":["set out for Syria"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n651"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.652","hash":"84faa893b3a19360","status":"verified","terms":["Sherden"],"hint":["fight their own"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n651"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.652","hash":"a99092729a3550ed","status":"verified","missing":["Nobody"],"hint":["unable to determine","vague and general"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n651"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.652","hash":"b1042de06e880c5b","status":"verified","missing":["Medinet","Habu"],"hint":["women and children"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n651"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.690","hash":"17d1902a6e7ad33c","status":"verified","terms":["Peleset","Palestine"],"hint":["Philistines"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n689"}
+]}

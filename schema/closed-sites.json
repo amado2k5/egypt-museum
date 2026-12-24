@@ -1,0 +1,15 @@
+{
+  "about": "Sites whose robots.txt says no to a program that reads a page in order to cite it. The museum reads and cites no page of them. Read robots.txt, comment lines included, before the first request to a new site; when it says no, add a row here. Rows: host, what its robots.txt said, the day it was read. A host stands for its subdomains too.",
+  "sites": [
+    ["aljazeera.com", "Forbids automated reading and use by AI without written permission; names Claude's agents", "2026-12-24"],
+    ["apnews.com", "Names Claude's agents, Claude-User included", "2026-12-24"],
+    ["bbc.com", "Forbids systematic reading and text and data mining; names Claude's agents", "2026-12-24"],
+    ["download.geonames.org", "Closed to all robots", "2026-12-23"],
+    ["dw.com", "Forbids automated reading without written permission; names Claude's agents", "2026-12-24"],
+    ["france24.com", "Names Claude's agents, Claude-User included", "2026-12-24"],
+    ["londonmuseum.org.uk", "Names the agents of AI companies", "2026-12-24"],
+    ["religionunplugged.com", "Names anthropic-ai and ClaudeBot", "2026-12-24"],
+    ["reuters.com", "Closed to all robots without written permission", "2026-12-24"],
+    ["theguardian.com", "Names Claude's agents, Claude-User included; forbids use by AI", "2026-12-24"]
+  ]
+}

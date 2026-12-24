@@ -819,6 +819,12 @@ The fourth field of a row of `schema/wikidata-more.json` is the id that the reco
 made, and its file name is that id. The tool stops when another record has the id already. 33 of the 40 subjects of 24 December
 2026 came in this way; `named` in `schema/wikidata-types.json` gives the class where the type of the source does not say it.
 
+The museum lacked the Egyptian pound, the khopesh, the cataracts of the Nile and Seshat, and no one knew: the type of the entity
+was in no table, and the tool left it out without a word. `schema/gaps.json` is now the list of such subjects, each with its
+record or with the reason why it has none; the ingest and the check `gaps` read it (docs/engineering/04-architecture.md, section
+5c). Set aside: a class for every type of the harvest.
+A type can cover the subjects of every country, and a person decides better which of them belongs here.
+
 ### D267 · The name of a prophet belongs to the prophet
 
 `/person/moses/` was a bishop of Awsim. A person who is no prophet does not have a page whose whole title is a prophet's name: a
@@ -2073,3 +2079,13 @@ takes the best object by itself (it chose a worn grain figure for Osiris). Cost:
 slavery, plunder or persecution, and our text does not. `tools/cite/hard-facts.py` lists such places for all four kinds, and the list is read
 before each launch. It is a list for a reader and not a check that stops a build, because nine lines in ten are another sense of a word. Cost:
 about 270 lines to read each time, and the reader must know the museum's texts.
+
+## Which web pages are read (added with Set 36)
+
+**D336 · A web page is a source only when the site's `robots.txt` lets a program read it to cite it.** The brief says to respect
+`robots.txt` and to stop when a site says no. Harvests did; single news pages were not looked at. The files of all 81 sites were read on
+24 December 2026: five sources, four of Al Jazeera and one of Religion Unplugged, went out, and other sources took their place. What counts
+is what the file says about a page that is read to be cited: UNESCO forbids training and allows reference, so its pages stay. The list
+is `schema/closed-sites.json`, and the check `closed` keeps it. Sources inside islam.museum's own records are copied read-only and are not
+judged here. Set aside: a check that asks every site on each run, which would make CI depend on 81 servers. Cost: a site can change its
+file later, and nobody is told.

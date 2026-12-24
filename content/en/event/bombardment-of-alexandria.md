@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+At seven in the morning on 11 July 1882 British warships opened fire on the forts of [Alexandria](/place/alexandria/). {cite:cromer-modern-egypt-1908 v.1 p.327 "7 A.M"} The admiral had given the garrison one day to hand the forts over. {cite:cromer-modern-egypt-1908 v.1 p.326 "twenty-four hours after"} The sultan in Istanbul, who was still the lord of Egypt, asked for time. He was told that nothing would change. {cite:cromer-modern-egypt-1908 v.1 p.327 "held out no hope"}
+
+The forts were old, and their stone faces flew to pieces under the new shells. The Egyptian gunners fought for hours longer than the British had expected. About a thousand of them were killed or wounded, by one count. {cite:blunt-secret-history-of-the-english-occupation-of-egypt-1907 p.406 "stone work splinters|a thousand"} In the town the Swiss merchant John Ninet saw one shell kill eleven people and two horses near a city gate. {cite:blunt-secret-history-of-the-english-occupation-of-egypt-1907 p.594 "killed eleven persons"}
+
+On the next day Alexandria burned and was robbed. Lord Cromer, who later ruled Egypt for Britain, says that the Egyptian soldiers lit the fire when they left. Ninet swore that houses had burned from the shells. {cite:cromer-modern-egypt-1908 v.1 p.328 "pillaged by the mob"} {cite:blunt-secret-history-of-the-english-occupation-of-egypt-1907 p.594 "burned and destroyed in all directions"} Two months later [Britain held the whole country](/event/anglo-egyptian-war/).

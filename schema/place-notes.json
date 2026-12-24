@@ -56,6 +56,12 @@
     }
   },
   "entities": {
+    "Q649907": {"what": "The Cataracts of the Nile are six places on a long part of the river. Wikidata gives all six the point of the first one, near Aswan, which has a record of its own (Q11942741).", "noPoint": true},
+    "Q768515": {"what": "The Thebaid is a wide land: Wikidata puts its point beside Aswan and Pleiades puts it near Qena, 258 km away. Neither is the place of the land.", "noPoint": true},
+    "Q3469733": {"what": "\"Salahieh\" (الصالحية, Sharqia): a second entity of Wikidata for the village El Salheya (Q5352067). The two points are 600 m apart, both lie in Markaz Faqous, and their Arabic names are the same.", "skip": "one village with Q5352067", "heir": "wikidata:Q5352067"},
+    "osm:node/2083882870": {"what": "\"Blue Hole\" in OpenStreetMap: the houses at the dive site north of Dahab. Wikidata has the site itself (Q885734), 214 m away.", "skip": "the Blue Hole of Q885734", "heir": "wikidata:Q885734"},
+    "Q743282": {"what": "Napata, in the Sudan. Its kings came down the Nile and ruled Egypt as the Twenty-fifth Dynasty (Breasted, A History of Egypt, 1909, p. 68 of the scan), and under the New Kingdom the land of the viceroy of Kush reached to it (p. 365).", "keep": "the city of the kings of the Twenty-fifth Dynasty", "desc": "Ancient city of Kush, below the fourth cataract of the Nile"},
+    "Q1152173": {"what": "Berenice Panchrysos, in the Sudan. Wikidata (the stored copy) types it as an ancient town and gives it the culture of ancient Egypt.", "keep": "a town of ancient Egypt in the Eastern Desert by the source", "desc": "Ancient town in the desert of northern Sudan"},
     "Q899": {"what": "The Suez Canal. Wikidata places it in the governorate of Suez alone. The polygons of the districts put its northern mouth in Port Said and its middle in Ismailia.", "alsoIn": [{"unit": "EG03", "at": [31.2, 32.31], "what": "the canal south of Port Said"}, {"unit": "EG19", "at": [30.705, 32.34417], "what": "the point of the canal that Wikidata gives"}]},
     "Q817286": {
       "what": "Beni Hasan. The objects and the texts of the museum that name it mean the rock tombs, and Wikidata has one entity for the village and the tombs (its Arabic article is \"مقابر بني حسن\", the tombs of Beni Hasan). The line under the name says both.",

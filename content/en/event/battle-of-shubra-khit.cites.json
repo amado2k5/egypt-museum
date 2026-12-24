@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.34","hash":"e5272f574f2bd55d","status":"verified","missing":["Murad","Bey","Nile"],"hint":["ارتحل مراد بيك"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.37","hash":"1de7ab6e85ecd6c0","status":"verified","missing":["Khalil","Kurdli"],"hint":["خليل الكردلي"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.37","hash":"231926706dac606d","status":"verified","missing":["Cairo","Azhar","Bukhari"],"hint":["يقرؤون البخاري"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.37","hash":"2ceaf7e0973d7f43","status":"verified","terms":["1798"],"missing":["Mamluks","French","13"],"hint":["ولم يقع قتال صحيح"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.37","hash":"2f457ff2b480445d","status":"verified","hint":["البيوت الصغار"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.37","hash":"ad47970ac9ddb026","status":"verified","missing":["Murad"],"hint":["وترك الاثقال والمدافع"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.37","hash":"c8908496144b6114","status":"verified","hint":["فاشتعلت جميعها بالنار"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/wikidata","loc":"Q332543","hash":"beb02076f8d83800","status":"unverifiable-by-index"}
+]}

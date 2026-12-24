@@ -1,16 +1,17 @@
 {"v":1,"cites":[
-{"s":"source/aljazeera-mubarak-2020","loc":"","hash":"10fabe6f7b2431b4","status":"unverifiable-by-index"},
-{"s":"source/aljazeera-mubarak-2020","loc":"","hash":"50eb8c1c12e8e12d","status":"unverifiable-by-index"},
-{"s":"source/aljazeera-mubarak-2020","loc":"","hash":"f3457b068a4389fb","status":"unverifiable-by-index"},
-{"s":"source/aljazeera-mubarak-2020","loc":"","hash":"f93a2bade7c03ec6","status":"unverifiable-by-index"},
 {"s":"source/crs-rl33003-egypt-2006-10-04","loc":"p.11","hash":"44d1bfb7ed435362","status":"verified","terms":["2005"],"hint":["2005","multi-candidate"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20061004_RL33003_e5ab3bfc81786b2254c080084a89dfb68e664a3e.pdf"},
 {"s":"source/crs-rl33003-egypt-2011-03-29","loc":"p.4","hash":"d7ec5c6d697752b0","status":"verified","terms":["25","11"],"missing":["2011"],"hint":["January 25","February 11"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20110329_RL33003_e295df3fa5fa4ac8d189c88f1b660331bd7bd1b6.pdf"},
 {"s":"source/crs-rl33003-egypt-2026-02-25","loc":"p.5","hash":"f3457b068a4389fb","status":"verified","terms":["Hosni","Mubarak"],"hint":["Hosni Mubarak","1981","2011"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2026-02-25_RL33003_9d8cc9b3cb48abcb41d4fd33163c7aabb3c7b8d7.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.128","hash":"487fa7acf3f4126d","status":"verified","terms":["Sadat","1981"],"hint":["handpicked successor","October 24, 1981"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
-{"s":"source/egypt-a-country-study-1991","loc":"p.128","hash":"50eb8c1c12e8e12d","status":"verified","terms":["1928","Soviet","Union","1973"],"missing":["Delta"],"hint":["born in 1928","Soviet Union"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.128","hash":"ad14710610871212","status":"verified","terms":["1928","Soviet","Union"],"missing":["Delta"],"hint":["born in 1928","Soviet Union"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.129","hash":"e993261b9c4031a8","status":"verified","terms":["1987","Arab"],"hint":["November 1987","diplomatic relations"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.129","hash":"ecfe140b8dbe5b62","status":"verified","terms":["Israel","Sinai","1982"],"missing":["Taba"],"hint":["April 1982","Sinai"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.333","hash":"ecfe140b8dbe5b62","status":"verified","terms":["Israel","Sinai","1982","Taba"],"hint":["enclave of Taba"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/islam-museum","loc":"person/hosni-mubarak","hash":"ea92bd0790a4068f","status":"unverifiable-by-index"},
-{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.56","hash":"e4c19622633edcb4","status":"verified","hint":["Emergency Law","entire presidency","without trial"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"}
+{"s":"source/middle-east-eye-mubarak-2020","loc":"","hash":"f93a2bade7c03ec6","status":"unverifiable-by-index"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.56","hash":"e4c19622633edcb4","status":"verified","hint":["Emergency Law","entire presidency","without trial"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/the-national-mubarak-2020","loc":"","hash":"01fc72a726415b87","status":"unverifiable-by-index"},
+{"s":"source/the-national-mubarak-2020","loc":"","hash":"ad14710610871212","status":"unverifiable-by-index"},
+{"s":"source/the-national-mubarak-2020","loc":"","hash":"f3457b068a4389fb","status":"unverifiable-by-index"},
+{"s":"source/the-national-mubarak-2020","loc":"","hash":"f93a2bade7c03ec6","status":"unverifiable-by-index"}
 ]}

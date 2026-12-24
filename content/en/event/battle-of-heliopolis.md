@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+In the summer of 640 the army of [Amr ibn al-As](/person/amr-ibn-al-as/) camped in the ruins of the old city of the sun. Little was left there but broken walls, half-buried sphinxes and [one obelisk](/monument/obelisk-of-senusret-i/), which still stands. {cite:butler-the-arab-conquest-of-egypt-1902 p.270 "sphinxes|obelisk"} With the soldiers whom the caliph had sent after him, Amr now had about 15,000 men. {cite:butler-the-arab-conquest-of-egypt-1902 p.271 "15,000"}
+
+The Byzantine general Theodore marched out of the [Babylon Fortress](/monument/babylon-fortress/) to drive them off. {cite:butler-the-arab-conquest-of-egypt-1902 p.272 "Theodore|Babylon"} In the night Amr had hidden two bodies of men beside the road. {cite:butler-the-arab-conquest-of-egypt-1902 p.272 "under cover of night"} The armies met about half way, near today's [Abbassia](/place/abbassia/). At the height of the fight one of the hidden troops came out of the hills behind the Byzantines. {cite:butler-the-arab-conquest-of-egypt-1902 p.274 "Abbasiah|half way"} {cite:butler-the-arab-conquest-of-egypt-1902 p.275 "rear of the Romans"} Their lines broke. Many men died on the way back to the fortress and to the boats. {cite:butler-the-arab-conquest-of-egypt-1902 p.275 "great numbers perished"}
+
+After the battle the garrison of the [Faiyum](/place/faiyum/) fled in the night and did not tell the people. The town was taken, and many were killed. {cite:butler-the-arab-conquest-of-egypt-1902 p.276 "evacuated the city by night|massacre"} The Babylon Fortress held out until April 641. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.32 "9 April, 641"} No old account gives the dead of the battle. {cite:butler-the-arab-conquest-of-egypt-1902 p.275 "silent as regards the losses"} The story here follows the historian Alfred Butler, who had to put together sources that disagree on the order of events. {cite:butler-the-arab-conquest-of-egypt-1902 p.273 "totally at variance"}

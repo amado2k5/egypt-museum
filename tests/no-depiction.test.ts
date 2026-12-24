@@ -87,15 +87,15 @@ test('a statement whose label is another one in the harvest is reported', () => 
 
 test('the schema file: every hand entry names a person or a subject, a label and a reason; every statement has a label', () => {
   for (const r of MARKS.records) {
-    assert.match(r.id, /^(?:person|topic)\/[a-z0-9-]+$/);
+    assert.match(r.id, /^(?:person|topic|event|object)\/[a-z0-9-]+$/);
     assert.ok(r.label.trim() && r.why.trim(), r.id);
     if (r.wikidata !== undefined) assert.match(r.wikidata, /^Q\d+$/);
   }
   assert.equal(new Set(MARKS.records.map((r) => r.id)).size, MARKS.records.length);
   for (const s of MARKS.wikidata) { assert.match(s.p, /^P\d+$/); assert.match(s.v, /^Q\d+$/); assert.ok(s.label.trim()); }
-  // The flag is in the list of flags, for persons, and for the subjects whose pictures show one.
+  // The flag is in the list of flags, for persons, and for the subjects, the events and the objects whose pictures show one.
   const flags = JSON.parse(readFileSync(join(ROOT, 'schema', 'flags.json'), 'utf8')).flags as Record<string, { classes: string[] }>;
-  assert.deepEqual(flags['no-depiction'].classes, ['person', 'topic']);
+  assert.deepEqual(flags['no-depiction'].classes, ['person', 'topic', 'event', 'object']);
 });
 
 test('neverShown reads the flag', () => {
