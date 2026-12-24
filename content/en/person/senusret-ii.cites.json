@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.100","hash":"b92ab45ac6b53bc1","status":"verified","hint":["fifteen rosettes"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n99"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.93","hash":"6895201cf7e8c18c","status":"verified","terms":["Senusret","Lahun"],"hint":["Lahun","outside of the pyramid altogether"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n92"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.94","hash":"7a84ba98183e91b5","status":"verified","hint":["beneath the floor of the tomb"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n93"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.94","hash":"88f0694e58e4e75d","status":"verified","hint":["red granite sarcophagus","thousandths of an inch"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n93"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.94","hash":"9d4528d8cd22318f","status":"verified","missing":["Robbers"],"hint":["proved as helpless"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n93"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.99","hash":"30688d2f9614180b","status":"verified","hint":["within arm's reach"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n98"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.99","hash":"58f6362d57b2470e","status":"verified","terms":["1914"],"missing":["Sithathoriunet"],"hint":["February, 1914","Royal daughter"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n98"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.13","hash":"16e9fd4a21975873","status":"verified","hint":["early wills"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n12"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.13","hash":"dee5ce18ef50eacd","status":"verified","terms":["1889","1890"],"hint":["Kahun","completed in 1890"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n12"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"dee5ce18ef50eacd","status":"verified","missing":["1889","1890"],"hint":["town of the pyramid builders","almost every room"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/wikidata","loc":"Q18722","hash":"58f6362d57b2470e","status":"unverifiable-by-index"}
+]}

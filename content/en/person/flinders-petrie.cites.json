@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.12","hash":"b2ee43bb75c35101","status":"verified","hint":["fifty years of my own work"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n11"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.12","hash":"b50c4069b0f5f312","status":"verified","hint":["payment for objects found"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n11"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.13","hash":"59b570ca2334003f","status":"verified","terms":["Amarna","1892","Howard","Carter"],"hint":["painted pavement","Howard Carter"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n12"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.14","hash":"105caf9443bf4d17","status":"verified","hint":["two thousand tombs","ignored as unintelligible"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n13"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.14","hash":"7f85efd879b04b69","status":"verified","hint":["over a thousand tomb-groups"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n13"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.14","hash":"9daa7bc4da239278","status":"verified","terms":["Thebes","Merneptah","Israel"],"hint":["stele of Merneptah"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n13"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.14","hash":"b2ee43bb75c35101","status":"verified","hint":["Sequence Dates","varieties of pottery"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n13"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"7e26da8132c130d7","status":"verified","hint":["triumph of skill","thumb on them"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"cdd476c1b829bcc5","status":"verified","terms":["1880","Giza"],"hint":["end of 1880","great part of two years"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/wikidata","loc":"Q220130","hash":"2d67560f245cb420","status":"unverifiable-by-index"}
+]}

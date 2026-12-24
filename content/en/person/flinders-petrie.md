@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Flinders Petrie dug in Egypt for some fifty years, and showed that plain pots can put a grave in its place in time. {cite:petrie-ancient-egypt v.15 p.12 "fifty years of my own work"} {cite:petrie-ancient-egypt v.15 p.14 "Sequence Dates|varieties of pottery"} He came in 1880 to measure the pyramids, and he lived in a rock tomb at Giza for most of two years. {cite:petrie-ten-years-digging-in-egypt-1881-1891 "end of 1880|great part of two years"} A thumb, he wrote, would cover the errors in the base of the [Great Pyramid](/monument/great-pyramid-of-giza/). {cite:petrie-ten-years-digging-in-egypt-1881-1891 "triumph of skill|thumb on them"} He paid his workers for what they found. {cite:petrie-ancient-egypt v.15 p.12 "payment for objects found"}
+
+In 1895 he opened some two thousand graves at [Naqada](/place/naqada/). They belonged to people who lived before the first kings, and until then nobody had understood such finds. {cite:petrie-ancient-egypt v.15 p.14 "two thousand tombs|ignored as unintelligible"} With the pots of more than a thousand graves he worked out which came earlier and which later. {cite:petrie-ancient-egypt v.15 p.14 "over a thousand tomb-groups"} At [Amarna](/place/amarna/) in 1892 he uncovered a painted palace floor, and the young Howard Carter began to work with him. {cite:petrie-ancient-egypt v.15 p.13 "painted pavement|Howard Carter"} At Thebes he found the stone on which King [Merneptah](/person/merneptah/) names Israel. {cite:petrie-ancient-egypt v.15 p.14 "stele of Merneptah"} He died in Jerusalem in 1942. {cite:wikidata Q220130}

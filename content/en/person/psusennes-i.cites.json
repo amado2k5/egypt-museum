@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/archaeology-tanis-2005","loc":"","hash":"2de20a65d54e6a1e","status":"unverifiable-by-index"},
+{"s":"source/archaeology-tanis-2005","loc":"","hash":"3635072a287e0870","status":"unverifiable-by-index"},
+{"s":"source/archaeology-tanis-2005","loc":"","hash":"5d1d87d90f369040","status":"unverifiable-by-index"},
+{"s":"source/archaeology-tanis-2005","loc":"","hash":"8bfb6a278b8e5338","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.110","hash":"8bfb6a278b8e5338","status":"verified","terms":["Psusennes","Tanis","Delta"],"hint":["Tanis","Psusennes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n109"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.70","hash":"c7d659afd66005c9","status":"verified","terms":["Tanis","Ramses"],"hint":["wall at Tanis","Pasebkhanu"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n69"},
+{"s":"source/the-past-tanis-2024","loc":"","hash":"5d1d87d90f369040","status":"unverifiable-by-index"},
+{"s":"source/the-past-tanis-2024","loc":"","hash":"b25d184d077253c2","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q380676","hash":"7c6699ae036bc718","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q380676","hash":"8bfb6a278b8e5338","status":"unverifiable-by-index"}
+]}
