@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.762","hash":"2761a170d4036429","status":"verified","hint":["interpreters"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n761"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.141","hash":"2b2b3b9e95ad30a9","status":"verified","hint":["thoroughly reliable"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n140"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.141","hash":"a1a61c9067c4ebc5","status":"verified","terms":["Nile"],"missing":["Persia"],"hint":["Under the rule of the Persians"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n140"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.141","hash":"b6f1136a821e5ec8","status":"verified","terms":["Herodotus"],"hint":["fifth century before Christ"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n140"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"08f1e084bed7a484","status":"verified","terms":["Elephantine"],"hint":["I went myself as an eye-witness as far as the city of Elephantine"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"2b7f6eace32f1741","status":"verified","terms":["Labyrinth"],"hint":["I found it greater than words can say"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"36a4ab0f70f3c821","status":"verified","hint":["how much was spent on radishes and onions and leeks"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"aab3093a28b230c7","status":"verified","hint":["any man may accept them to whom such things appear credible"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"d6d6851dac02ea70","status":"verified","terms":["Halicarnassus","Asia","Minor"],"missing":["Greek"],"hint":["HERODOTUS was born at Halicarnassus"],"leaf":"https://www.gutenberg.org/ebooks/2131"}
+]}
