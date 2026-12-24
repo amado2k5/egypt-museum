@@ -9,6 +9,8 @@ import {
   beyondLandBorder,
   inBox,
   inPolygon,
+  kmToDistrict,
+  kmToGovernorate,
   loadDivisions,
   loadRiver,
   locate,
@@ -196,4 +198,35 @@ test('beyondLandBorder is true south of the 22nd parallel, west of the 25th meri
   // No point beyond a land border is moved to a district.
   assert.equal(locate(30.93083, 34.48111, divisions), null);
   assert.equal(locate(21.99, 31.5, divisions), null);
+});
+
+test('kmToGovernorate is 0 inside a district of the governorate, else the distance to its nearest edge', () => {
+  const small = smallDivisions();
+  // Inside the square (but not in its hole).
+  assert.equal(kmToGovernorate(25.2, 30.2, 'EG90', small), 0);
+  // One degree of latitude north of the square: 111.195 km.
+  assert.ok(Math.abs(kmToGovernorate(28, 31, 'EG90', small) - 111.195) < 0.01);
+  // A governorate that the divisions do not have is infinitely far.
+  assert.equal(kmToGovernorate(25.2, 30.2, 'EG91', small), Infinity);
+  // The real districts: the pyramids of Giza are in Giza, a few km from Cairo, and far from Aswan.
+  const divisions = loadDivisions();
+  assert.equal(kmToGovernorate(29.9792, 31.1342, 'EG21', divisions), 0);
+  const cairo = kmToGovernorate(29.9792, 31.1342, 'EG01', divisions);
+  assert.ok(cairo > 1 && cairo < 20, `Cairo ${cairo}`);
+  assert.ok(kmToGovernorate(29.9792, 31.1342, 'EG28', divisions) > 500);
+});
+
+test('kmToDistrict is 0 inside the district, else the distance to its nearest edge', () => {
+  const small = smallDivisions();
+  assert.equal(kmToDistrict(25.2, 30.2, 'EG9001', small), 0);
+  // One degree of latitude north of the square: 111.195 km.
+  assert.ok(Math.abs(kmToDistrict(28, 31, 'EG9001', small) - 111.195) < 0.01);
+  // A district that the divisions do not have is infinitely far.
+  assert.equal(kmToDistrict(25.2, 30.2, 'EG9002', small), Infinity);
+  // The real districts: a point in a district is 0 km from it, and never farther from its governorate than from it.
+  const divisions = loadDivisions();
+  const here = locate(29.9792, 31.1342, divisions)!;
+  assert.equal(kmToDistrict(29.9792, 31.1342, here.district, divisions), 0);
+  const other = divisions.districts.find((d) => d.governorate === 'EG28')!;
+  assert.ok(kmToDistrict(29.9792, 31.1342, other.id, divisions) >= kmToGovernorate(29.9792, 31.1342, 'EG28', divisions));
 });

@@ -118,8 +118,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   if (r.geo) {
     const [la, lo] = r.geo;
     const text = `${Math.abs(la).toFixed(4)}° ${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(4)}° ${lo >= 0 ? 'E' : 'W'}`;
-    // What kind of point it is, said plainly: the centre of a unit, a rough position, or a point moved to a district.
-    const kindOfPoint = r.flags?.includes('rough-position') ? t('rec.geo.rough') : r.geop === 'centroid' ? t('rec.geo.centroid') : '';
+    // What kind of point it is, said plainly: the centre of a unit, a rough position, or a point that does not agree with the stated unit.
+    const kindOfPoint = r.flags?.includes('doubtful-position') ? t('rec.geo.doubt') : r.flags?.includes('rough-position') ? t('rec.geo.rough') : r.geop === 'centroid' ? t('rec.geo.centroid') : '';
     // Two maps of the same point: the museum's own atlas, and OpenStreetMap for the streets of today.
     const onAtlas = (r.cls === 'place' || r.cls === 'monument') && la >= FRAME.south && la <= FRAME.north && lo >= FRAME.west && lo <= FRAME.east;
     row(t('rec.coords'), h`${text}${onAtlas ? h` <a href="${atlasAt(la, lo)}">${t('rec.onAtlas')}</a> ·` : ''} <a class="ext" href="https://www.openstreetmap.org/?mlat=${la}&amp;mlon=${lo}#map=13/${la}/${lo}" rel="external">${t('rec.openMap')}</a>${

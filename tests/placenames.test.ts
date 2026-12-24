@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { arCore, arKey, arLoose, arPlain, countWords, countriesNote, countryOfToday, districtBase, districtType, isTerritory, latKey, latinWords, latSkeleton, listAnd, namesAHamlet, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, unitNameParts } from '../tools/ingest/lib/placenames.ts';
+import { arAgree, arCore, arKey, arLoose, arPlain, arSlip, arSpellsLatin, dropUnitWord, latinMayDecide, westernDigits, countWords, countriesNote, countryOfToday, districtBase, districtType, isTerritory, latKey, latinWords, latSkeleton, listAnd, namesAHamlet, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, unitNameParts } from '../tools/ingest/lib/placenames.ts';
 
 test('arPlain removes the words that only tell two places apart', () => {
   assert.equal(arPlain('السالمية (دمياط)'), 'السالمية');
@@ -223,4 +223,92 @@ test('saysOneCountryOnly finds a description that names one of the countries onl
   assert.equal(saysOneCountryOnly('Mountain in Bir Tawil', ['Bir Tawil', 'Egypt']), true);
   assert.equal(saysOneCountryOnly('Occasionally dry riverbed in the Negev Desert and the Sinai Peninsula', ['Israel', 'Egypt']), false);
   assert.equal(saysOneCountryOnly('Region along the Nile river, which is located in northern Sudan and southern Egypt', ['Egypt', 'Sudan']), false);
+});
+
+test('westernDigits writes Arabic-Indic and Persian digits as Western digits', () => {
+  assert.equal(westernDigits('عزبة الإسماعيلية ٤'), 'عزبة الإسماعيلية 4');
+  assert.equal(westernDigits('قرية ۱۲'), 'قرية 12');
+  assert.equal(westernDigits('Bir 5'), 'Bir 5');
+});
+
+test('a number is a part of a name: a numbered name is not the name without the number', () => {
+  assert.equal(arKey('عزبة الإسماعيلية ٤'), arKey('عزبة الإسماعيلية 4'));
+  assert.notEqual(arKey('عزبة الإسماعيلية ٤'), arKey('عزبة الإسماعيلية ٣'));
+  assert.notEqual(arCore('عزبة الإسماعيلية ٤'), arCore('عزبة الإسماعيلية'));
+  assert.equal(arAgree(['بئر 5'], ['بئر ٥']), true);
+  assert.equal(arAgree(['بئر 5'], ['بئر 3']), false);
+  assert.equal(arAgree(['بئر 5'], ['بئر']), false);
+});
+
+test('arAgree: two lists of Arabic names agree when one name of each is the same name', () => {
+  assert.equal(arAgree(['الإسكندرية'], ['اسكندرية']), true);
+  assert.equal(arAgree(['كفر الشيخ', 'دمرو'], ['دمرو']), true);
+  // One letter is another name: ʿUmar and ʿAmr, Hasan and Husayn.
+  assert.equal(arAgree(['عزبة حسين عمر'], ['عزبة حسين عمرو']), false);
+  assert.equal(arAgree(['حسن'], ['حسين']), false);
+  assert.equal(arAgree(['سرس الليان'], ['سرس الليانة']), false);
+  assert.equal(arAgree([], ['حسين']), false);
+});
+
+test('latinMayDecide: the consonants of the Latin spelling decide only when one side has no Arabic name', () => {
+  assert.equal(latinMayDecide(['حسن'], ['حسين']), false);
+  assert.equal(latinMayDecide([], ['حسين']), true);
+  assert.equal(latinMayDecide(['حسن'], []), true);
+  assert.equal(latinMayDecide([], []), true);
+});
+
+test('unitNameParts gives the name before a dash, which the list uses for a second name', () => {
+  assert.ok(unitNameParts('حسن - حسن ايات').includes('حسن'));
+  // The whole name still comes first.
+  assert.notEqual(unitNameParts('حسن - حسن ايات')[0], 'حسن');
+  assert.deepEqual(unitNameParts('دمرو'), ['دمرو']);
+});
+
+test('dropUnitWord drops the word for the unit where a name remains', () => {
+  assert.equal(dropUnitWord('Madinet El Ayyat', 'مدينة العياط'), 'El Ayyat');
+  assert.equal(dropUnitWord('Qism El-Khusus', 'قسم الخصوص'), 'El-Khusus');
+  assert.equal(dropUnitWord('Hayy al-Kawthar', 'حى الكوثر'), 'al-Kawthar');
+  // A section that bears a number keeps the word: "Qism Awwal" is "the first section".
+  assert.equal(dropUnitWord('Qism Awwal', 'قسم أول'), 'Qism Awwal');
+  // The Arabic name does not begin with the word: nothing is dropped.
+  assert.equal(dropUnitWord('Madinet Nasr', 'نصر'), 'Madinet Nasr');
+  assert.equal(dropUnitWord('El Ayyat', 'مدينة العياط'), 'El Ayyat');
+});
+
+test('arSpellsLatin: an Arabic name spells a Latin name when the consonants are the same, in order', () => {
+  assert.equal(arSpellsLatin('كفر دنوهيا', 'Kafr Dunūhyā'), true);
+  assert.equal(arSpellsLatin('عزبة حسين عمر', '‘Izbat Ḩusayn ‘Umar'), true);
+  assert.equal(arSpellsLatin('كفر الشيخ', 'Kafr ash Shaykh'), true);
+  assert.equal(arSpellsLatin('بركة السبع', 'Birkat as Sab‘'), true);
+  assert.equal(arSpellsLatin('عزبة عادل عبد العال', '‘Izbat ‘Ādil ‘Abd al ‘Āl'), true);
+  assert.equal(arSpellsLatin('سيدي عبدالرحمن', 'Sīdī ‘Abd ar Raḩmān'), true);
+  assert.equal(arSpellsLatin('عزبة إسحاق', '‘Izbat Isḩāq'), true);
+  assert.equal(arSpellsLatin('أولاد إلياس', 'Awlād Ilyās'), true);
+  assert.equal(arSpellsLatin('عزبة أبو ذكري', '‘Izbat Abū Zikrī'), true);
+  assert.equal(arSpellsLatin('العلاقمة', 'Al ‘Alāqimah'), true);
+});
+
+test('arSpellsLatin says no for a slip of the keyboard and for another name', () => {
+  assert.equal(arSpellsLatin('طفر دنوهيا', 'Kafr Dunūhyā'), false);
+  assert.equal(arSpellsLatin('كقر إبري', 'Kafr Ibrī'), false);
+  assert.equal(arSpellsLatin('شبرا بناص', 'Shubrā Nabāş'), false);
+  assert.equal(arSpellsLatin('كفرشرنجا', 'Kafr Sarnajā'), false);
+  assert.equal(arSpellsLatin('القراقة', 'Al Qarāqrah'), false);
+  assert.equal(arSpellsLatin('دنازة', 'Ar Rawḑah'), false);
+  assert.equal(arSpellsLatin('مصر الجديدة', 'Heliopolis'), false);
+});
+
+test('arSpellsLatin does not judge a name with a number', () => {
+  assert.equal(arSpellsLatin('عزبة الإسماعيلية ٤', 'Izbat al Ismā‘īlīyah Arba‘ah'), true);
+});
+
+test('arSlip: one or two letters of difference, and not the same name', () => {
+  assert.equal(arSlip('طفر دنوهيا', 'كفر دنوهيا'), true);
+  assert.equal(arSlip('شبرا بناص', 'شبرا نباص'), true);
+  assert.equal(arSlip('كفرشرنجا', 'كفر سرنجا'), true);
+  assert.equal(arSlip('كفر دنوهيا', 'كفر دنوهيا'), false);
+  assert.equal(arSlip('دنازة', 'الروضة'), false);
+  assert.equal(arSlip('مكين', 'نزلة مكين'), false);
+  // A short name is not judged.
+  assert.equal(arSlip('حسن', 'حسين'), false);
 });

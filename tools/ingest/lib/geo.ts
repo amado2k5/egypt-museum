@@ -306,6 +306,41 @@ export function locate(lat: number, lon: number, divisions: Divisions = loadDivi
   };
 }
 
+/**
+ * The distance in km from a place to a governorate: 0 when the place is inside a district of that governorate,
+ * else the distance to the nearest edge of a district of it. Infinity when the governorate has no district.
+ * It measures how far a point is from the governorate that a source states for the place (decision D75).
+ */
+export function kmToGovernorate(lat: number, lon: number, governorate: string, divisions: Divisions = loadDivisions()): number {
+  let best = Infinity;
+  for (const district of divisions.districts) {
+    if (district.governorate !== governorate) continue;
+    for (const part of district.parts) {
+      if (inBox(lat, lon, part.box) && inPolygon(lat, lon, part.rings)) return 0;
+      const km = nearestOnLine(lat, lon, part.rings[0]!).km;
+      if (km < best) best = km;
+    }
+  }
+  return best;
+}
+
+/**
+ * How far a point is from a district: 0 inside it, else the distance in km to the nearest point of its outer
+ * rings. Infinity when the list has no district with this code.
+ */
+export function kmToDistrict(lat: number, lon: number, district: string, divisions: Divisions = loadDivisions()): number {
+  let best = Infinity;
+  for (const d of divisions.districts) {
+    if (d.id !== district) continue;
+    for (const part of d.parts) {
+      if (inBox(lat, lon, part.box) && inPolygon(lat, lon, part.rings)) return 0;
+      const km = nearestOnLine(lat, lon, part.rings[0]!).km;
+      if (km < best) best = km;
+    }
+  }
+  return best;
+}
+
 // ---------------------------------------------------------------------------------------------------------
 // The Nile
 // ---------------------------------------------------------------------------------------------------------

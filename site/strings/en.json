@@ -124,6 +124,7 @@
   "rec.onAtlas": "See it on the atlas",
   "rec.geo.centroid": "the centre of the unit",
   "rec.geo.rough": "a rough position, as the source says",
+  "rec.geo.doubt": "this point and the unit that the source states do not agree; the museum cannot tell which is right",
   "rec.river": "Along the Nile",
   "rec.river.km": "river kilometre {0}, counted from Egypt's southern border",
   "rec.river.rosetta": "on the Rosetta branch",

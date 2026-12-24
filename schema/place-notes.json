@@ -1,5 +1,5 @@
 {
-  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join ('wikidata:Q…' or 'geonames:…'; 'pleiades:…' gives the identifier only). 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. 'districts' can move a district to another governorate ('gov') with a note. 'entities' are rules for one Wikidata entity: 'skip' leaves it out, 'noDesc' does not use its description, 'dropNames' does not use the names listed, 'noPoint' does not use its point, 'kind' and 'desc' replace the values that the rules give, 'label' replaces the label and 'labelSource' is the source that spells it so. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide.",
+  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'same' joins a unit of the administrative list to an entry of another source that the name rules do not join ('wikidata:Q…' or 'geonames:…'; 'pleiades:…' gives the identifier only). 'kind' and 'desc' replace the values that the rules give. 'note' is shown on the page with its source. 'districts' can move a district to another governorate ('gov') with a note. 'entities' are rules for one Wikidata entity, or for one row of the gazetteer that has no Wikidata entity (its key, for example 'osm:node/…'): 'skip' leaves it out, 'noDesc' does not use its description, 'dropNames' does not use the names listed, 'noPoint' does not use its point, 'kind' and 'desc' replace the values that the rules give, 'label' replaces the label and 'labelSource' is the source that spells it so. Every identifier here was read from the source with a tool on the date given. Use this file only where two sources of the museum disagree on a matter that the museum must not decide, or for one case that a rule cannot tell from its neighbours; each rule names its evidence.",
   "units": {
     "EG350508": {
       "what": "Tiran Island (Geziret Tiran in the administrative list)",
@@ -26,6 +26,10 @@
     "EG260720": {
       "what": "The village الهماص of Markaz al-Manshah, Sohag. The English spelling of the administrative list meets the content-safety rule of the museum, so the unit had no record. GeoNames has the village as row 445220, \"Al Hīmāş\" (الهيماص), 1.0 km from the point of the list, in the same district; the two Arabic spellings differ in one letter. The spelling of GeoNames is the label; the spelling of the list is not shown. Read from the stored GeoNames file on 24 Dec 2026.",
       "same": "geonames:445220"
+    },
+    "EG171001": {
+      "what": "Sirs al-Layyan, a city of Monufia (سرس الليانة in the administrative list). Wikidata has it as Q12215735 with the Arabic label سرس الليان and the other name مدينة سرس الليان (the city of Sirs al-Layyan): the two spellings differ in the last letter, so the name rule does not join them. The point of Wikidata is 0.09 km from the point of GeoNames row 347883 (Sirs al Layyānah), which the unit has. Read from the stored copy of Wikidata and the stored GeoNames file on 24 Dec 2026.",
+      "same": "wikidata:Q12215735"
     },
     "EG280701": {
       "what": "Abu Simbel, the town beside the temples (Madinat Abu Simbel al-Siyahiya in the administrative list). The point of the list is about 150 km from the town; the point of Wikidata is at the town.",
@@ -96,8 +100,24 @@
       "labelSource": {"id": "source/geonames", "loc": "355029", "url": "https://www.geonames.org/355029", "at": "2026-12-24", "note": "The spelling \"Wadi al Jirafi\" is one of the names of this row"}
     },
     "Q8073157": {
-      "what": "Zoan, the name of Tanis in the Hebrew Bible. Wikidata gives it a point in Brazil. The city has its own record (Tanis).",
-      "skip": "a wrong point; the same city is another record"
+      "what": "Zoan, the name of Tanis in the Hebrew Bible. Wikidata gives it a point in Brazil. Tanis has no record of its own: Wikidata has one entity (Q210598) for the ancient city and the village of today, and it is the record of the village of the administrative list (unit EG130626, San el-Hagar el-Qebliya), which bears the name Tanis.",
+      "skip": "a wrong point; the same city is on the record of the village of San el-Hagar"
+    },
+    "Q6830586": {
+      "what": "Ouled Yahia. The stored entity of Wikidata is described as a \"tunisian tribe\", and it is typed as a human settlement in the district of Dar el-Salam with no point. It is two things in one entity; the museum makes no place of it.",
+      "skip": "the description of the source is of a tribe of Tunisia, not of a place"
+    },
+    "Q984211": {
+      "what": "El Shatt refugee camp. The stored entity of Wikidata describes it as a \"network of refugee camps on the Sinai Peninsula, Egypt during World War II\", and types it as a village too. It is not a village of today.",
+      "kind": "former-settlement"
+    },
+    "osm:node/10600922559": {
+      "what": "\"Schlumberger Karama Base\": a node that OpenStreetMap alone has, tagged as a town, with no Arabic name, in the desert of Matruh. Its name is the name of a company's base, not of a town or a village.",
+      "skip": "a company base, not a settlement"
+    },
+    "osm:node/10606685444": {
+      "what": "\"entercoil\" (إنتركويل): a node that OpenStreetMap alone has, tagged as a town in the district of Dekernes. The second independent review of the records (24 Dec 2026) read it as the name of a company; no other source of the museum has a place of this name.",
+      "skip": "a company name, not a settlement"
     },
     "Q4497166": {
       "what": "Helwan (the district of Cairo). The description of Wikidata is of another thing, an observatory.",

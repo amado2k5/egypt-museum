@@ -9,8 +9,14 @@ export function arPlain(name: string): string {
   return name.replace(MARKS, '').replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*[،,].*$/, '').replace(/\s+/g, ' ').trim();
 }
 
+/** Arabic-Indic and Persian digits as Western digits: "٣" and "3" are one number. */
+export function westernDigits(text: string): string {
+  return text.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) & 0xf));
+}
+
+// A number is a part of a name: "عزبة الإسماعيلية ٣" is not "عزبة الإسماعيلية ٤", and neither is "عزبة الإسماعيلية".
 function fold(name: string): string {
-  return arPlain(name)
+  return westernDigits(arPlain(name))
     .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
     .replace(/[^\u0621-\u064a0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 }
@@ -42,6 +48,99 @@ export function arLoose(name: string): string {
   return cut.split(' ').map(noArticleWord).join('');
 }
 
+/**
+ * True when a name of one list is a spelling of a name of the other, by the loose comparison of this file: the
+ * same letters without marks, forms of alif, spaces, the word for the unit and the article of each word. Two
+ * names that differ in a letter do not agree ("عمر" and "عمرو", "حسن" and "حسين"), and a numbered name does not
+ * agree with another number or with no number.
+ */
+export function arAgree(a: string[], b: string[]): boolean {
+  const keys = new Set(a.flatMap((n) => [arCore(n), arLoose(n)]).filter((k) => k.length >= 2));
+  return b.some((n) => keys.has(arCore(n)) || keys.has(arLoose(n)));
+}
+
+/**
+ * May two entries be one place by the consonants of their Latin spellings? Only when one of them has no Arabic
+ * name. The consonants of "Hasan" and "Husayn", of "ʿUmar" and "ʿAmr" are the same: when both entries have an
+ * Arabic name, the Arabic names decide (decision D72).
+ */
+export function latinMayDecide(arA: string[], arB: string[]): boolean {
+  return arA.length === 0 || arB.length === 0;
+}
+
+// The consonants that a Latin spelling can write for an Arabic letter, for `arSpellsLatin`. The letters that a
+// spelling can leave out are not here: alif, hamza, waw, ya, ʿayn, ha and ḥa.
+const AR_CONSONANT: Record<string, string[]> = {
+  ب: ['b'], پ: ['b'], ت: ['t'], ط: ['t'], ث: ['t', 's'], ج: ['g'], غ: ['g'], گ: ['g'], خ: ['x'], د: ['d'], ض: ['d'], ذ: ['d', 'z'],
+  ر: ['r'], ز: ['z'], ظ: ['z', 'd'], س: ['s'], ص: ['s'], ش: ['c'], چ: ['c'], ف: ['f'], ڤ: ['f'], ق: ['k'], ك: ['k'], ک: ['k'],
+  ل: ['l'], م: ['m'], ن: ['n'],
+};
+const LAT_MARK = '\u0300-\u036f';
+const AYN = /^[‘’ʻʿʾ'`´]/;
+/** The consonants of a Latin spelling as `arSpellsLatin` compares them. "ş" and "ḩ" are letters, not halves of "sh". */
+const latConsonants = (name: string): string =>
+  name.normalize('NFKD').toLowerCase().replace(/(?<=[a-z])[.·](?=[a-z])/g, '').split(/[^a-z‘’ʻʿʾ'`´\u0300-\u036f]+/)
+    .filter((w) => w && !ARTICLE.test(w) && !/^(?:il|ed|en|er|es|esh|et|ez)$/.test(w))
+    .map((w) => w.replace(AYN, '')
+      .replace(new RegExp(`([sc])(?![${LAT_MARK}])h(?![${LAT_MARK}])`, 'g'), 'c').replace(new RegExp(`k(?![${LAT_MARK}])h(?![${LAT_MARK}])`, 'g'), 'x')
+      .replace(new RegExp(`p(?![${LAT_MARK}])h(?![${LAT_MARK}])`, 'g'), 'f')
+      .replace(new RegExp(`[${LAT_MARK}‘’ʻʿʾ'\`´]`, 'g'), '').replace(/[pv]/g, (c) => (c === 'p' ? 'b' : 'f')).replace(/[qk]/g, 'k').replace(/j/g, 'g')
+      .replace(/[aeiouywh]/g, '')).join('').replace(/(.)\1+/g, '$1');
+
+/**
+ * Is this Arabic name a spelling of this Latin name? The consonants are compared, in order: "كفر دنوهيا" spells
+ * "Kafr Dunūhyā", and "طفر دنوهيا" (a slip of the keyboard in a gazetteer) does not; "دنازة" does not spell
+ * "Ar Rawḑah" (it is another name of the village). The comparison is loose where a spelling can differ (the
+ * vowels, waw and ya, ʿayn, h, a doubled letter, the ending of a feminine word, the article), so it says "no"
+ * only when a consonant is another one, is missing, or stands in another place. A name with a number is not
+ * judged: true.
+ */
+export function arSpellsLatin(ar: string, lat: string): boolean {
+  if (/\d/.test(westernDigits(ar)) || /\d/.test(lat)) return true;
+  const want = latConsonants(lat);
+  let forms = [''];
+  const words = arPlain(ar).replace(/\u0640/g, '').replace(/(^|\s)(عبد)(?=ال)/g, '$1$2 ').split(/[^\u0621-\u064a\u067e-\u06af]+/).filter(Boolean);
+  for (const word of words) {
+    // The article: "العال" is "al ʿĀl" or "al-ʿĀl"; "الياس" is "Ilyās". Both readings are tried.
+    const stems = word.startsWith('ال') && word.length >= 4 ? [word.slice(2), word] : [word];
+    const next: string[] = [];
+    for (const stem of stems) {
+      let part = [''];
+      [...stem].forEach((ch, i) => {
+        // The ending of a feminine word is "-ah" at the end and "-at" before another word: with and without the t.
+        const options = i === stem.length - 1 && (ch === 'ة' || ch === 'ه') ? ['', 't'] : AR_CONSONANT[ch] ?? [''];
+        part = part.flatMap((p) => options.map((o) => p + o)).slice(0, 16);
+      });
+      for (const f of forms) for (const p of part) next.push(f + p);
+    }
+    forms = [...new Set(next)].slice(0, 256);
+  }
+  return forms.some((f) => f.replace(/(.)\1+/g, '$1') === want);
+}
+
+/**
+ * Is one Arabic name a slip of the keyboard for the other? True when they are not the same name and one or two
+ * letters differ (one put for another, one missing, two in the wrong order): "طفر دنوهيا" for "كفر دنوهيا". The
+ * caller asks this only for a name that does not spell the Latin name beside it (`arSpellsLatin`): "حسن" and
+ * "حسين" are one letter apart too, and they are two names.
+ */
+export function arSlip(a: string, b: string): boolean {
+  const x = [...fold(a).replace(/ /g, '')];
+  const y = [...fold(b).replace(/ /g, '')];
+  if (x.join('') === y.join('') || Math.abs(x.length - y.length) > 2 || Math.min(x.length, y.length) < 4) return false;
+  // The distance of Damerau and Levenshtein: a change, a gap, or two letters that changed places count one.
+  const d: number[][] = Array.from({ length: x.length + 1 }, (_, i) => [i, ...new Array<number>(y.length).fill(0)]);
+  for (let j = 0; j <= y.length; j++) d[0]![j] = j;
+  for (let i = 1; i <= x.length; i++) {
+    for (let j = 1; j <= y.length; j++) {
+      const cost = x[i - 1] === y[j - 1] ? 0 : 1;
+      d[i]![j] = Math.min(d[i - 1]![j]! + 1, d[i]![j - 1]! + 1, d[i - 1]![j - 1]! + cost);
+      if (i > 1 && j > 1 && x[i - 1] === y[j - 2] && x[i - 2] === y[j - 1]) d[i]![j] = Math.min(d[i]![j]!, d[i - 2]![j - 2]! + 1);
+    }
+  }
+  return d[x.length]![y.length]! <= 2;
+}
+
 // Words that begin with the letter waw and are not "and" with a name after it.
 const NOT_AND = /^و(?:ادي|احه|احات|سط|قف|ابور|رثه)(?:\s|$)/;
 
@@ -54,6 +153,9 @@ export function unitNameParts(ar: string): string[] {
   const f = fold(ar);
   const out = [f];
   const add = (t: string) => { const x = t.trim(); if (x.length >= 3 && !out.includes(x)) out.push(x); };
+  // "مدينة جمصة - مصيف جمصة" (the city of Gamasa - the resort of Gamasa): the name before the dash.
+  const dash = arPlain(ar).split(/\s+[-–—]\s+/);
+  if (dash.length > 1) add(fold(dash[0]!));
   const whole = f.replace(/\s+و\s*(?:تشمل|يشمل)\s.*$/, '').replace(/\s+و\s*حصتها$/, '').replace(/\s+و\s*توابعها$/, '');
   add(whole);
   // "X وY Z": the first of two names, when the second has two words or more.
@@ -355,3 +457,26 @@ export function saysOneCountryOnly(desc: string, countries: string[]): boolean {
   const d = desc.trim().replace(/\.$/, '').toLowerCase();
   return countries.some((c) => d.endsWith(` in ${c.toLowerCase()}`) || d.endsWith(` of ${c.toLowerCase()}`));
 }
+
+const ORDINAL_WORD = /^(?:Awwal|Awal|Than|Thani|Thalith|Thaleth|Rabi|Khamis|Sadis|Sabi|Thamin|Tasi|Ashir)\b/i;
+const UNIT_WORDS: [RegExp, RegExp][] = [
+  [/^مدين[ةه]\s/, /^Mad[iy]n[ae][th]?\s+/i],
+  [/^قسم\s/, /^(?:Qism|Kism|Qesm|Kesm)\s+/i],
+  [/^ح[يى]\s/, /^Ha[iy]y?\s+/i],
+];
+/**
+ * The English name of a unit of the administrative list without its first word, where that word is the word
+ * for the unit ("Madinet El Ayyat" for "مدينة العياط" is "El Ayyat"; "Qism El-Khusus" is "El-Khusus"; "Hayy
+ * al-Kawthar" is "al-Kawthar"). The word stays where no name would remain: a section that bears a number
+ * ("Qism Awwal", the first section), or fewer than three letters.
+ */
+export function dropUnitWord(en: string, ar: string): string {
+  const plain = arPlain(ar);
+  for (const [a, e] of UNIT_WORDS) {
+    if (!a.test(plain) || !e.test(en)) continue;
+    const rest = en.replace(e, '').trim();
+    if (rest.replace(/[^A-Za-z]/g, '').length >= 3 && !ORDINAL_WORD.test(rest)) return rest;
+  }
+  return en;
+}
+
