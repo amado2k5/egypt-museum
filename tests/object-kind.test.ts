@@ -9,6 +9,8 @@ const cases: [string, KindText][] = [
   ['scarab', { name: 'Scarab' }],
   ['mask', { name: 'Mummy mask' }],
   ['mummy', { name: 'Mummy' }],
+  ['artefact', { title: 'Tab from Mummy Band', classification: 'Funerary Equipment' }],
+  ['artefact', { title: 'Mummy Band', classification: 'Funerary Equipment' }],
   ['human-remains', { name: 'Human Skull' }],
   ['sample', { name: 'Animal skull' }],
   ['relief', { name: 'Relief fragment' }],

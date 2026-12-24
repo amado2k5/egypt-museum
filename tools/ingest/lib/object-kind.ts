@@ -19,6 +19,8 @@ export type KindText = {
 const RULES: [string, RegExp][] = [
   // Compound names that would be read wrongly by their first word.
   ['statue', /\bblock statues?\b/],
+  // A leather band or brace that lay on a wrapped mummy is a thing of its own, and not a mummy.
+  ['artefact', /\bmummy[- ](?:bands?|braces|straps?)\b/],
   ['vessel', /\b(?:ring|pot|jar|vessel)[- ]stands?\b|\btumblers?\b/],
   ['mould', /\b(?:(?:bread|amulet|shawabti|shabti|ushabti|bead|ring|pendant|inlay|figurine|scarab|coin|brick|jewelry|jewellery|bezel|plaque|tile|rosette|cartouche|open|casting) )?mou?lds?\b/],
   ['sealing', /\b(?:(?:jar|clay|mud|bulla|papyrus|box|door|seal) )?(?:sealings?|seal impressions?|bullae?)\b|\bstopper with seal/],

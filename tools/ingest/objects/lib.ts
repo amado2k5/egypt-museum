@@ -4,9 +4,10 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chapterForDynasty, chapterForYear, chaptersInText, dynastiesInText } from '../lib/chronology.ts';
-import { flagsFor, isProphetDepiction } from '../lib/flags.ts';
+import { flagsFor, isHumanRemainsCaption, isProphetDepiction, saysNotHumanMummy } from '../lib/flags.ts';
 import { allRecords, tidy, writeShards } from '../lib/jsonl.ts';
 import { normaliseLicence } from '../lib/licence.ts';
+import { MediaReview } from '../lib/media-review.ts';
 import { midYear, spanFromSource } from '../lib/object-date.ts';
 import { objectKind } from '../lib/object-kind.ts';
 import { DATA, ROOT, WORK } from '../lib/paths.ts';
@@ -50,6 +51,11 @@ export type ObjIn = {
   descText?: string;
   /** Subject headings of the source ("Jesus Christ", "Moses (Biblical leader)"). The prophet rule reads each as a title. */
   subjects?: string[];
+  /**
+   * Words that say what the pictures show, where the record is a print or a photograph: its caption and its
+   * subject headings. The caption rule for human remains reads each ("… a mummy in the museum at Naples").
+   */
+  captions?: string[];
   dateText?: string;
   begin?: unknown;
   end?: unknown;
@@ -211,7 +217,9 @@ export function dynastyNumbers(text: string | undefined): number[] {
 type Stats = {
   read: number; written: number; skipped: Record<string, number>; kinds: Record<string, number>;
   flags: Record<string, number>; imp: Record<string, number>; labelsBuilt: number;
-  pictures: { objectsWithPicture: number; mediaRecords: number; notUsable: number; licenceNoCopy: number; flaggedNotShown: number };
+  pictures: { objectsWithPicture: number; mediaRecords: number; notUsable: number; licenceNoCopy: number; flaggedNotShown: number; veiled: number };
+  /** What the picture review list changed: records left out, and flags given to or taken from a picture or an object. */
+  review: { objectsDropped: number; picturesDropped: number; flagged: Record<string, number>; cleared: Record<string, number> };
   wikidata: { given: number; duplicatesOfWikidataTool: number; heldByOtherRecord: number };
   findspot: { stated: number; linked: number; noEdge: number; byLevel: Record<string, number>; none: number; ambiguous: number; tooWide: number };
   reign: { stated: number; linked: number; edges: number };
@@ -228,6 +236,7 @@ export class ObjectRun {
   private probe: Map<string, Probe>;
   private failed: Set<string>;
   private kindLabels: Record<string, string[]>;
+  private review: MediaReview;
   private objects: Rec[] = [];
   private media: Rec[] = [];
   private seen = new Set<string>();
@@ -240,7 +249,8 @@ export class ObjectRun {
   private flagSamples: Record<string, string[]> = {};
   readonly stats: Stats = {
     read: 0, written: 0, skipped: {}, kinds: {}, flags: {}, imp: {}, labelsBuilt: 0,
-    pictures: { objectsWithPicture: 0, mediaRecords: 0, notUsable: 0, licenceNoCopy: 0, flaggedNotShown: 0 },
+    pictures: { objectsWithPicture: 0, mediaRecords: 0, notUsable: 0, licenceNoCopy: 0, flaggedNotShown: 0, veiled: 0 },
+    review: { objectsDropped: 0, picturesDropped: 0, flagged: {}, cleared: {} },
     wikidata: { given: 0, duplicatesOfWikidataTool: 0, heldByOtherRecord: 0 },
     findspot: { stated: 0, linked: 0, noEdge: 0, byLevel: {}, none: 0, ambiguous: 0, tooWide: 0 },
     reign: { stated: 0, linked: 0, edges: 0 },
@@ -249,8 +259,9 @@ export class ObjectRun {
     dates: { withStart: 0, withEnd: 0, none: 0 },
   };
 
-  constructor(def: SourceDef) {
+  constructor(def: SourceDef, review: MediaReview = MediaReview.load()) {
     this.def = def;
+    this.review = review;
     // The tool's own records of the last run are left out, so the same ids come out again.
     const own = (r: Rec) => r.prov?.by === def.by;
     this.registry = Registry.load(own);
@@ -304,6 +315,11 @@ export class ObjectRun {
     }
     this.seen.add(part);
     const id = this.registry.mint('object', [part], [`${def.key}:${o.sid}`]);
+    // The picture review list leaves the record out: no object and no picture of it.
+    if (this.review.dropped(id) !== undefined) {
+      stats.review.objectsDropped++;
+      return this.skip('left out by the picture review list');
+    }
     if (owner) {
       stats.wikidata.duplicatesOfWikidataTool++;
       this.duplicates.push({ mine: id, wikidata: q!, duplicate: owner.id });
@@ -311,13 +327,48 @@ export class ObjectRun {
 
     const src = [{ id: def.source, loc: o.sid, url: o.url, ...(def.at ? { at: def.at } : {}) }];
     const prov = { by: def.by, v: 1 };
-    const flags = flagsFor({ name: o.name, title: o.title, medium: o.medium, desc: o.about });
-    if (!flags.includes('prophet-depiction') && (o.subjects ?? []).some((t) => isProphetDepiction({ title: t }))) flags.push('prophet-depiction');
+
+    // The pictures that could be shown: usable, with a licence that allows copying, and not left out by the list.
+    type Usable = { im: ImageIn; mid: string; p: Probe & { ow: number; oh: number }; cls: string; exact?: { name: string; url: string } };
+    const usable: Usable[] = [];
+    for (const im of o.images ?? []) {
+      const mid = `media/${im.base.replace('/', '-')}`;
+      if (this.review.dropped(mid) !== undefined) { stats.review.picturesDropped++; continue; }
+      const p = this.probe.get(im.base);
+      if (!p || p.err || !p.ow || !p.oh || Math.max(p.ow, p.oh) < MIN_SIDE || this.failed.has(im.base)) { stats.pictures.notUsable++; continue; }
+      const lic = normaliseLicence(im.licence);
+      if (!lic.copy) { stats.pictures.licenceNoCopy++; continue; }
+      // CC BY and CC BY-SA have several versions, and each has its own text. The caption names the exact one, with
+      // the address of that version. A picture whose source does not say which version is not copied.
+      const versioned = lic.cls === 'cc-by' || lic.cls === 'cc-by-sa';
+      if (versioned && !lic.version) { stats.pictures.licenceNoCopy++; continue; }
+      const exact = versioned
+        ? { name: `CC ${lic.cls === 'cc-by' ? 'BY' : 'BY-SA'} ${lic.version}`, url: `https://creativecommons.org/licenses/${lic.cls === 'cc-by' ? 'by' : 'by-sa'}/${lic.version}/` }
+        : undefined;
+      usable.push({ im, mid, p: p as Usable['p'], cls: lic.cls, exact });
+    }
+
+    // The flags: first by the words, then by the picture review list.
+    const flagText = { name: o.name, title: o.title, medium: o.medium, desc: o.about };
+    const words = flagsFor(flagText);
+    if (!words.includes('prophet-depiction') && (o.subjects ?? []).some((t) => isProphetDepiction({ title: t }))) words.push('prophet-depiction');
+    // The caption of a print or of a photograph names what the picture shows.
+    if (!words.includes('human-remains') && (o.captions ?? []).some((c) => isHumanRemainsCaption(c))) words.unshift('human-remains');
+    // An object of the kind "mummy" with a picture is veiled, unless its words say that it is not the body of a
+    // person. Where the words do not say and the picture shows no body, the list clears it.
+    if (!words.includes('human-remains') && usable.length && (kind === 'mummy' || kind === 'human-remains') && !saysNotHumanMummy(flagText)) words.unshift('human-remains');
+    const reviewed = this.review.flagsOf(id, words, usable.map((u) => u.mid));
+    const flags = reviewed.object;
+    const count = (before: string[], after: string[]) => {
+      for (const f of after) if (!before.includes(f)) stats.review.flagged[f] = (stats.review.flagged[f] ?? 0) + 1;
+      for (const f of before) if (!after.includes(f)) stats.review.cleared[f] = (stats.review.cleared[f] ?? 0) + 1;
+    };
+    if (usable.length) for (const u of usable) count(words, reviewed.media.get(u.mid)!);
+    else count(words, flags);
     for (const f of flags) {
       stats.flags[f] = (stats.flags[f] ?? 0) + 1;
       (this.flagSamples[f] ??= []).push(`${id} | ${label}${o.name && o.name !== label ? ` | ${clip(tidy(o.name), 60)}` : ''}${o.medium ? ` | ${clip(tidy(o.medium), 50)}` : ''}`);
     }
-    const hidden = flags.includes('prophet-depiction');
 
     // Dates.
     const span = spanFromSource(o.dateText, o.begin, o.end, o.trustDates ?? 'text');
@@ -410,23 +461,14 @@ export class ObjectRun {
     fact('provenance', o.provenance, 2000);
     for (const f of o.moreFacts ?? []) if (tidy(String(f.v))) facts.push({ ...f, s: 0 });
 
-    // Pictures.
+    // Pictures. Each has its own flags: the list may flag or clear one picture of an object.
     const img: string[] = [];
-    for (const im of o.images ?? []) {
-      const p = this.probe.get(im.base);
-      if (!p || p.err || !p.ow || !p.oh || Math.max(p.ow, p.oh) < MIN_SIDE || this.failed.has(im.base)) { stats.pictures.notUsable++; continue; }
-      const lic = normaliseLicence(im.licence);
-      if (!lic.copy) { stats.pictures.licenceNoCopy++; continue; }
-      // CC BY and CC BY-SA have several versions, and each has its own text. The caption names the exact one, with
-      // the address of that version. A picture whose source does not say which version is not copied.
-      const versioned = lic.cls === 'cc-by' || lic.cls === 'cc-by-sa';
-      if (versioned && !lic.version) { stats.pictures.licenceNoCopy++; continue; }
-      const exact = versioned
-        ? { name: `CC ${lic.cls === 'cc-by' ? 'BY' : 'BY-SA'} ${lic.version}`, url: `https://creativecommons.org/licenses/${lic.cls === 'cc-by' ? 'by' : 'by-sa'}/${lic.version}/` }
-        : undefined;
-      const mid = `media/${im.base.replace('/', '-')}`;
+    for (const { im, mid, p, cls, exact } of usable) {
+      const mflags = reviewed.media.get(mid)!;
+      const hidden = mflags.includes('prophet-depiction');
       const holderName = typeof def.creditName === 'string' ? def.creditName : def.creditName(o);
-      const credit = im.credit ?? [holderName, tidy(o.creditLine ?? '')].filter(Boolean).join(', ');
+      // A credit line of two gifts comes in two lines; in a caption it is one line.
+      const credit = im.credit ?? [holderName, tidy(o.creditLine ?? '').replace(/\s*\n\s*/g, '; ')].filter(Boolean).join(', ');
       const head = nameHead(o.name);
       const alt = head && !label.toLowerCase().includes(head.toLowerCase()) ? `${cap(head)}: ${label}` : label;
       this.media.push({
@@ -437,13 +479,18 @@ export class ObjectRun {
         // that the check can prove that no file of it is in the packs.
         ...(hidden ? { x: { base: im.base, ...(exact ? { licence_url: exact.url } : {}) } }
           : { file: { base: im.base, w: widthsFor(p.ow), ow: p.ow, oh: p.oh, fmt: FORMAT }, ...(exact ? { x: { licence_url: exact.url } } : {}) }),
-        lic: lic.cls, credit, page: o.url,
-        src: [{ id: def.source, loc: o.sid, url: im.url ?? o.url, ...(def.at ? { at: def.at } : {}) }],
-        prov, ...(flags.length ? { flags } : {}),
+        lic: cls, credit, page: o.url,
+        // The record of a hidden picture gives the page of the holder and not the address of the picture file:
+        // the museum does not hand out what it does not show (decision D-objsafe-4).
+        src: [{ id: def.source, loc: o.sid, url: hidden ? o.url : im.url ?? o.url, ...(def.at ? { at: def.at } : {}) }],
+        prov, ...(mflags.length ? { flags: mflags } : {}),
       });
       stats.pictures.mediaRecords++;
       if (hidden) stats.pictures.flaggedNotShown++;
-      else img.push(mid);
+      else {
+        img.push(mid);
+        if (mflags.includes('human-remains')) stats.pictures.veiled++;
+      }
     }
     if (img.length) stats.pictures.objectsWithPicture++;
 
@@ -466,6 +513,13 @@ export class ObjectRun {
   /** Writes the shards and the work files, and prints the counts. */
   finish(): Stats {
     const { def, stats } = this;
+    // An entry of the list that met no record of this source is a slip of the hand, or a record that a rule now
+    // leaves out. A wrong id in `flag` or `drop` would show what must not be shown, so nothing is written.
+    const unused = this.review.unused(def.key);
+    if (unused.length) {
+      throw new Error(`The picture review list names ${unused.length} records that the ${def.key} run did not meet. Correct the list:\n` +
+        unused.map((e) => `  ${e.file}: ${e.list} ${e.id}`).join('\n'));
+    }
     writeShards('object', def.key, this.objects);
     if (this.media.length) writeShards('media', def.key, this.media);
     else {
@@ -487,6 +541,7 @@ export class ObjectRun {
     }, null, 1));
     console.log(`${def.key}: read ${stats.read}, written ${stats.written}, pictures ${stats.pictures.mediaRecords}, ` +
       `findspots linked ${stats.findspot.linked} of ${stats.findspot.stated}, flags ${JSON.stringify(stats.flags)}, ` +
+      `review list ${JSON.stringify(stats.review)}, ` +
       `skipped ${JSON.stringify(stats.skipped)}`);
     return stats;
   }

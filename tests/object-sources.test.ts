@@ -8,10 +8,13 @@ import { paxPath, tarEntries } from '../tools/ingest/lib/tar.ts';
 import { aicSpot } from '../tools/ingest/objects/aic.ts';
 import { dateWords, fitzPlace, inEgypt, isEgyptianPlace } from '../tools/ingest/objects/fitzwilliam.ts';
 import { descFor, dynastyNumbers, isGenericTitle, labelFor, spotCertainty, spotPredicate, spotText, tidyTitle } from '../tools/ingest/objects/lib.ts';
-import { isModernMet, isPlaceholder } from '../tools/ingest/objects/met.ts';
+import { dateWords as clevelandDate, isModernWork, ofEgypt } from '../tools/ingest/objects/cleveland.ts';
+import { address, isModernMet, isPlaceholder, mapMet } from '../tools/ingest/objects/met.ts';
 import { pennList, pennPlace, worthARecord } from '../tools/ingest/objects/penn.ts';
 import { commaParts, siPlace } from '../tools/ingest/objects/smithsonian.ts';
-import { aboutEgypt, splitTitle } from '../tools/ingest/objects/wellcome.ts';
+import { ofAnotherLand } from '../tools/ingest/objects/walters.ts';
+import { aboutEgypt, kindWords, splitTitle } from '../tools/ingest/objects/wellcome.ts';
+import { objectKind } from '../tools/ingest/lib/object-kind.ts';
 import { tarHeader, tarPadding, TAR_END } from '../tools/media/lib/tar-write.ts';
 
 test('label: the title, or the object name with the date when the title is empty or generic', () => {
@@ -98,12 +101,108 @@ test('Wellcome Collection: what a work shows and how it was made; works that do 
   assert.deepEqual(splitTitle('The temple at Karnac, Thebes, Egypt. Coloured lithograph by Louis Haghe, 1849, after David Roberts, 1838.'),
     { shows: 'The temple at Karnac, Thebes, Egypt', made: 'Coloured lithograph by Louis Haghe, 1849, after David Roberts, 1838' });
   assert.deepEqual(splitTitle('A mummy brought from Egypt'), { shows: 'A mummy brought from Egypt', made: '' });
+  assert.equal(splitTitle('Rock tombs at Beni Hassan. This painting, from the tomb of Khnumenhotep, shows him with a draw net.').made, '');
   assert.ok(aboutEgypt('The pyramids at Giza. Photograph.', []));
   assert.ok(aboutEgypt('A street scene', ['Cairo (Egypt)']));
   assert.ok(!aboutEgypt('A Tibetan banner', ['Tibet']));
   assert.ok(!aboutEgypt('General Tom Thumb : exhibiting every day in the Egyptian Hall, Piccadilly', ['Dwarfs']));
   assert.deepEqual(splitTitle('Luxor, Egypt; blacksmith selling his wares. Trades such as smithing are often performed by landless villagers.'),
     { shows: 'Luxor, Egypt; blacksmith selling his wares. Trades such as smithing are often performed by landless villagers.', made: '' });
+});
+
+test('Wellcome Collection: words that only sound Egyptian, another country, and words that count in a title alone', () => {
+  // A bare pyramid or obelisk is not Egypt; the pyramids of a place and a pyramid in a view are.
+  assert.ok(!aboutEgypt('An ornate garden obelisk decorated with urns and cherubs. Etching by J. Schynvoet.', ['Monuments', 'Obelisks', 'Pyramids']));
+  assert.ok(!aboutEgypt('A number of men have formed a pyramid as part of a gymnastic exercise. Process print.', []));
+  assert.ok(aboutEgypt('The outside and inside of the first pyramid', []));
+  assert.ok(aboutEgypt('A jerboa, with pyramids in the background. Etching.', []));
+  // The heading "Mummies" is given to a museum of the Congo; a mummy in a title is what the picture shows.
+  assert.ok(!aboutEgypt('Musée du Congo, Tervuren, Belgium: one of five interior scenes. Collotype.', ['Museums', 'Mummies']));
+  assert.ok(aboutEgypt('Profile view of a mummified male head', []));
+  // Things that only sound Egyptian.
+  assert.ok(!aboutEgypt('The Egyptian or drug bazaar at Constantinople. Watercolour by J. F. Lewis.', ['Istanbul']));
+  assert.ok(!aboutEgypt('London Pavilion : the Egyptian Giant : every evening.', ['Giants (Folklore)', 'Egyptian Giant.']));
+  assert.ok(!aboutEgypt('What the doctor found : in the body of Frank Wilson, who was operated on in a hospital at Cairo (Ill.)', []));
+  assert.ok(!aboutEgypt("Bullock's Museum, (Egyptian Hall or London Museum), Piccadilly. Engraving, 1818.", ['Architecture, Egyptian', 'London']));
+  // Another country, and Egypt itself not named.
+  assert.ok(!aboutEgypt('Battle of Omdurman, Sudan: troops are massing next to the River Nile. Chromolithograph.', ['Nile River', 'Sudan - History']));
+  assert.ok(!aboutEgypt('James Bruce of Kinnaird, having reached a fountain at Gisha (Abyssinia) regarded as the source of the Nile', ['Nile River', 'Ethiopia']));
+  assert.ok(aboutEgypt('A woman in Cairo holding a child, accompanied by an Abyssinian slave woman. Coloured lithograph.', ['Cairo']));
+  assert.ok(aboutEgypt('Egyptian and Sudanese soldiers on the Nile in Egypt, on their way to the Sudan. Wood engraving.', []));
+  // Places and names that the first rule did not know.
+  assert.ok(aboutEgypt('Mortuary temple of Queen Hatshepsut, Deir el-Bahri, Thebes.', []));
+  assert.ok(aboutEgypt('Cloud formation as seen in Thebes, November 3rd 1862.', ['Cloud']));
+  assert.ok(!aboutEgypt('Oedipus, king of Thebes. Engraving.', []));
+  assert.ok(aboutEgypt('The fatal wounding of Sir Ralph Abercrombie at Alexandria, 1801. Line engraving.', ['Battles']));
+  assert.ok(aboutEgypt('The execution of Suleiman Daoud by hanging in the Great Square. Wood engraving.', ['Alexandria']));
+  assert.ok(!aboutEgypt('Smyrnium olusatrum L. The English name may derive from Alexandria or Alexander the Great.', ['Herbal remedies']));
+  assert.ok(!aboutEgypt('Saint Catherine of Alexandria. Engraving.', ['Saints']));
+  assert.ok(aboutEgypt('Goddess Hathorfeeding her son Ihy, wall relief', []));
+  assert.ok(aboutEgypt('Colossal head of the Sphynx, frontal view.', []));
+});
+
+test('Wellcome Collection: a work is a picture or a book unless the catalogue says that it is a museum object', () => {
+  const kind = (shows: string, made = '', genres: string[] = [], number?: string) => objectKind(kindWords({ shows, made, genres, number }));
+  assert.equal(kind('The temple at Karnac', 'Coloured lithograph by Louis Haghe, 1849'), 'print');
+  assert.equal(kind('A mummy brought from Egypt', '', ['Bookplates']), 'print');
+  assert.equal(kind('A voyage to the Levant: or, travels in the principal parts of Asia Minor', '', ['Travel literature']), 'book');
+  assert.equal(kind('The tender mercies of Bonaparte in Egypt! : Britons beware', '', ['Ephemera', 'Broadsides', 'Posters']), 'document');
+  assert.equal(kind('A bazaar in Cairo', '', ['Oil paintings', 'Paintings']), 'painting');
+  assert.equal(kind('Seals: Egyptian and Syrian, Group 16', '', ['Museum object']), 'seal');
+  assert.equal(kind('El-Amarna, Egypt; washing pots and pans in the Nile', '', [], 'N0022561'), 'photograph');
+  assert.equal(kind('Papyros Ebers : das hermetische Buch über die Arzeneimittel der alten Ägypter / herausgegeben von Georg Ebers', '', [], 'L0002145'), 'book');
+  assert.equal(kind('De medicina Ægyptiorum libri quatuor / [Prosper Alpini]', '', [], 'L0005845'), 'book');
+  assert.equal(kind('Nubian Females: Kanoosee Tribe. Philae. In Oriental album : characters, costumes, and modes of life / with descriptions', '', [], 'L0071553'), 'print');
+  assert.equal(kind('Arrival of some foreigners in Egypt. From Beni Hassan Plate XII.', '', [], 'L0027408'), 'print');
+  assert.equal(kind('Limestone jackal-headed canopic jar, used to house removed stomach', '', [], 'L0035525'), 'canopic-jar');
+  assert.equal(kind('Egyptian Papyrus, Hieratic funerary liturgy 300-30 BC', '', [], 'L0015012'), 'papyrus');
+  // A genre of prints comes before "Sketches" and "Photographs": the work is the print of a sketch.
+  assert.equal(kind('Drunken sailors round a table as a man recounts the Battle of the Nile', '', ['Book illustrations', 'Sketches', 'Photomechanical prints', 'Prints']), 'print');
+  assert.equal(kind('Wellcome Historical Medical Museum: casts of Egyptian reliefs', '', [], 'L0014519'), 'photograph');
+  assert.equal(kind('View of friezes in the Egyptian gallery in the WHMM', '', [], 'L0017316'), 'photograph');
+  assert.equal(kind('Cloud formation as seen in Thebes, November 3rd 1862. (Glass negative of a sketch)', '', [], 'L0041083'), 'photograph');
+  assert.equal(kind("Dedication page by Sir James M'Gregor in 'Medical Sketches of the expedition to Egypt, from India'", '', [], 'L0040240'), 'book');
+});
+
+test('the Met: an address with spaces can be followed, and the subject terms reach the prophet rule', () => {
+  assert.equal(address('https://images.metmuseum.org/CRDImages/eg/original/16.10.400  1.jpg'), 'https://images.metmuseum.org/CRDImages/eg/original/16.10.400%20%201.jpg');
+  assert.equal(address('https://images.metmuseum.org/CRDImages/eg/original/DP342611.jpg'), 'https://images.metmuseum.org/CRDImages/eg/original/DP342611.jpg');
+  assert.equal(address(undefined), undefined);
+  const o = mapMet({ objectID: 1, title: 'Fragment of a hanging', tags: ['Christ', 'Virgin Mary'], isPublicDomain: true, primaryImage: 'https://images.metmuseum.org/a  b.jpg' }, { url: 'https://images.metmuseum.org/a  b.jpg', licence: 'CC0' });
+  assert.deepEqual(o.subjects, ['Christ', 'Virgin Mary']);
+  assert.equal(o.images?.[0].url, 'https://images.metmuseum.org/a%20%20b.jpg');
+});
+
+test('Cleveland: a work of Egypt, a modern forgery, and a date without the note of a cataloguer', () => {
+  assert.ok(ofEgypt({ culture: ['Egypt, New Kingdom (1540–1069 BCE), Dynasty 18'] }));
+  assert.ok(ofEgypt({ culture: ['Antonine-era Roman Empire (Egypt), unknown painter'], collection: 'Egypt - Greco-Roman' }));
+  assert.ok(ofEgypt({ culture: [], collection: 'Egypt - Ptolemaic Dynasty' }));
+  assert.ok(!ofEgypt({ culture: ['Iran, Luristan'], collection: 'Near Eastern Art' }));
+  assert.ok(!ofEgypt({ culture: ["Sudan, Napatan; lion's head component: probably Egypt"], collection: 'Egypt - New Kingdom' }));
+  assert.ok(!ofEgypt({ culture: [], collection: 'Near Eastern Art' }));
+  assert.ok(isModernWork({ culture: ['Egypt, Modern forgery'] }));
+  assert.ok(isModernWork({ culture: ['Egypt, Modern forgery (?)'] }));
+  assert.ok(isModernWork({ culture: ['Egypt, Modern pastiche'] }));
+  assert.ok(isModernWork({ culture: ['Egypt, Probably a modern forgery'], type: 'Forgery' }));
+  assert.ok(isModernWork({ culture: ['Egypt, Style of late Dynasty 18 but essentially modern'] }));
+  // A doubt of the museum about an object that may be ancient, and old parts strung in modern times.
+  assert.ok(!isModernWork({ culture: ['Egypt, Roman Empire or modern forgery'] }));
+  assert.ok(!isModernWork({ culture: ['Egypt, elements of various periods, but arrangement is modern'] }));
+  assert.ok(!isModernWork({ culture: ['Egypt, Predynastic (5000–2950 BCE), Naqada III (3200–3000 BCE) jar, with modern painted decoration'] }));
+  assert.equal(clevelandDate('before 1920    this is common era, not BCE'), 'before 1920');
+  assert.equal(clevelandDate('INVALID'), undefined);
+  assert.equal(clevelandDate('c. 1391–1353 BCE'), 'c. 1391–1353 BCE');
+});
+
+test('the Walters: a work of another land that only names Egypt is left out', () => {
+  assert.ok(ofAnotherLand({ Culture: 'Islamic; Persian', DateText: '10th century AH/AD 16th century (Safavid)' }));
+  assert.ok(ofAnotherLand({ Culture: 'Islamic', DateText: 'early 10th century AH/AD 16th century (Safavid)' }));
+  assert.ok(ofAnotherLand({ Culture: 'French', DateText: '1350-1360 (Medieval)' }));
+  assert.ok(ofAnotherLand({ Culture: 'Russian', DateText: '16th century (Early Modern)' }));
+  assert.ok(!ofAnotherLand({ Culture: 'Egyptian', DateText: 'ca. 1350 BC (New Kingdom)' }));
+  assert.ok(!ofAnotherLand({ Culture: 'Islamic', DateText: '14th century (Mamluk)' }));
+  assert.ok(!ofAnotherLand({ Culture: 'Coptic', DateText: '5th-6th century' }));
+  assert.ok(!ofAnotherLand({ Culture: 'Syrian or Egyptian', DateText: '13th century' }));
 });
 
 test('Penn: lists with commas, the place, and the rule for a row that is worth a record', () => {
