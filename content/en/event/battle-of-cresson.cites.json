@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/kamil-tarikh","loc":"v.4 p.143","hash":"9c93c6c050c7b425","status":"verified","missing":["1187","Saladin","Mosul","Syria"],"hint":["وإلى مصر وسائر بلاد الشام"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n142"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.143","hash":"ba7bbbb92fa8af28","status":"verified","missing":["Mecca"],"hint":["طريق العسكر المصري","فنهبوا وخربوا"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n142"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.144","hash":"0c70c3765b3210e3","status":"verified","missing":["Athir","Franks"],"hint":["جمرة الفرنج"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n143"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.144","hash":"74ada85377f0fde8","status":"verified","hint":["وصبحوا صفوريّة","مقدَّم الاسبتارية","وغنموا وسبوا"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n143"},
+{"s":"source/wikidata","loc":"Q577190","hash":"680a35a21bb55707","status":"unverifiable-by-index"}
+]}
