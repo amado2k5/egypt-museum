@@ -1828,3 +1828,10 @@ case. `schema/english-titles.json` takes an English title only with a reason. Ti
 **D318 · The Pharaoh of Moses and his minister Haman have the museum's own accounts.** islam.museum's text gave one modern
 preacher's view as the whole story of Haman. The new text tells the Qur'an's words, the Egyptian story of the winding canal, and
 the two views on who he was, and gives no verdict.
+
+**D319 · A year before 664 BCE from Wikidata is "about" that year.** Wikidata gives 2609 BCE for the death of Sneferu and 16 April for
+the battle of Megiddo as if they were certain, while the chapters say "c.". `tools/ingest/lib/early-years.ts` makes them one: no
+bare year, month or day of that age. The dates of objects stay as the museums give them, because the museum is their witness.
+
+**D320 · A known day has one year of the Hijra.** For a year alone the page gives both ("563–564 AH"). With a day it gives the one that
+holds it. A day near the new year keeps both, because the calendar is computed and old days are counted in two ways.
