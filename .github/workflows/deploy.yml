@@ -1,0 +1,186 @@
+name: Deploy production
+
+# Builds the museum from main and makes it live at https://egypt.islam.museum.
+# Started by hand only, by the repository owner or an admin, and only from main.
+# It uploads only the files that changed. How it works, the guards and the roll-back are in
+# docs/engineering/06-hosting-and-deploy.md.
+#
+# This workflow does not upload media. If the media index (derived/media/) names a file that the
+# bucket does not hold, the workflow stops and asks for the Media workflow first.
+
+on:
+  workflow_dispatch:
+    inputs:
+      plan_only:
+        description: "Plan only: build, print what a deploy would write and delete, and change nothing"
+        type: boolean
+        default: false
+      max_writes:
+        description: "Stop if the publish needs more R2 Class A operations than this (the plan prints the number)"
+        type: string
+        default: "20000"
+      allow_deletes:
+        description: "Allow the publish to delete more than 2% of the live files"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One production deploy at a time. A second run waits for the first; it never cancels it.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  deploy:
+    name: Build, publish and deploy production
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      # github.actor is who started the run; github.triggering_actor is who started this attempt
+      # (it differs when another person re-runs the run). Both must be allowed.
+      - name: Only the repository owner or an admin may start this workflow, and only from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          allowed() {
+            if [ "$1" = "$OWNER" ]; then return 0; fi
+            perm=$(gh api "repos/$GH_REPO/collaborators/$1/permission" --jq .permission 2>/dev/null || echo unknown)
+            [ "$perm" = "admin" ]
+          }
+          for who in "$ACTOR" "$TRIGGERING_ACTOR"; do
+            if ! allowed "$who"; then
+              echo "::error::$who may not start this workflow: only the repository owner or an admin may."
+              exit 1
+            fi
+          done
+          if [ "$REF" != "refs/heads/main" ]; then
+            echo "::error::Production is deployed only from main, not from $REF."
+            exit 1
+          fi
+          echo "Started by $TRIGGERING_ACTOR from $REF."
+
+      - name: Check out the commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the development dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Run the checks
+        run: npm run check
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Build the site
+        run: npm run build
+
+      # Pages name media by address. A page must not go live before its pictures are in the bucket.
+      # In a plan-only run a missing file is reported and the plan is still printed.
+      - name: Check that every media file of the index is in the bucket
+        if: ${{ hashFiles('derived/media/packs.json') != '' }}
+        continue-on-error: ${{ inputs.plan_only }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node tools/deploy/publish-media.mjs --environment production --require-complete
+
+      - name: Publish the changed files to R2 (or print the plan)
+        id: publish
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          PLAN_ONLY: ${{ inputs.plan_only }}
+          MAX_WRITES: ${{ inputs.max_writes }}
+          ALLOW_DELETES: ${{ inputs.allow_deletes }}
+        run: |
+          set -euo pipefail
+          args=(--environment production --dist dist --max-writes "$MAX_WRITES")
+          args+=(--commit "$GITHUB_SHA" --time "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --run "$GITHUB_RUN_ID")
+          args+=(--changed-out "$RUNNER_TEMP/changed-pages.txt")
+          if [ "$PLAN_ONLY" = "true" ]; then args+=(--plan-only); fi
+          if [ "$ALLOW_DELETES" = "true" ]; then args+=(--allow-deletes); fi
+          node tools/deploy/publish.mjs "${args[@]}"
+
+      # The key goes to Wrangler as JSON on standard input: never on a command line, never in a file.
+      - name: Set the Worker's secret (the IndexNow key)
+        if: ${{ !inputs.plan_only }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          INDEXNOW_KEY: ${{ secrets.EGYPT_INDEXNOW_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$INDEXNOW_KEY" ]; then
+            echo "::warning::The secret EGYPT_INDEXNOW_KEY is not set. The Worker gets no IndexNow key, and search engines are not told of changes."
+            exit 0
+          fi
+          node -e 'process.stdout.write(JSON.stringify({ INDEXNOW_KEY: process.env.INDEXNOW_KEY }))' \
+            | npx wrangler secret bulk --config workers/site/wrangler.production.toml
+
+      # The Custom Domain is in the configuration, so the first deploy creates the DNS record and
+      # the certificate of egypt.islam.museum.
+      - name: Deploy the site Worker
+        if: ${{ !inputs.plan_only }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --config workers/site/wrangler.production.toml
+
+      # It asks again for up to ten minutes: a new Custom Domain needs a few minutes for its
+      # certificate, and the edge may answer with a copy of a page for five minutes.
+      - name: Smoke test the live site
+        if: ${{ !inputs.plan_only }}
+        env:
+          INDEXNOW_KEY: ${{ secrets.EGYPT_INDEXNOW_KEY }}
+        run: |
+          set -euo pipefail
+          args=(--origin https://egypt.islam.museum --robots allow --dist dist --wait-seconds 600)
+          args+=(--changed "$RUNNER_TEMP/changed-pages.txt")
+          if [ -f derived/media/packs.json ]; then args+=(--media-index derived/media); fi
+          node tools/deploy/smoke.mjs "${args[@]}"
+
+      - name: Write the deploy record to the run summary
+        if: ${{ !inputs.plan_only }}
+        env:
+          DEPLOY_ID: ${{ steps.publish.outputs.deploy_id }}
+          WRITES: ${{ steps.publish.outputs.writes }}
+          DELETES: ${{ steps.publish.outputs.deletes }}
+          CHANGED_PAGES: ${{ steps.publish.outputs.changed_pages }}
+        run: |
+          {
+            echo "### Deploy record"
+            echo
+            echo "- Environment: production (https://egypt.islam.museum)"
+            echo "- Deploy: \`$DEPLOY_ID\` (in the bucket: \`egypt/_meta/deploys/$DEPLOY_ID.json\`)"
+            echo "- Commit: \`$GITHUB_SHA\`"
+            echo "- Files written: $WRITES. Files deleted: $DELETES. Page addresses changed: $CHANGED_PAGES."
+            echo "- Smoke test: passed"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # A failure of IndexNow is a warning. The pages are live either way.
+      - name: Tell IndexNow which pages changed
+        if: ${{ !inputs.plan_only }}
+        env:
+          INDEXNOW_KEY: ${{ secrets.EGYPT_INDEXNOW_KEY }}
+        run: node tools/deploy/indexnow.mjs --paths "$RUNNER_TEMP/changed-pages.txt"

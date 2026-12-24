@@ -1,0 +1,30 @@
+# The UAT twin of the host of egypt.islam.museum. Deployed only by .github/workflows/deploy-uat.yml, which the
+# founder starts. No agent deploys it. The same Worker code as production, as a second, independent Worker.
+#
+# UAT: https://uat-egypt.islam.museum, Worker egypt-museum-site-uat, bucket islam-museum-uat (folder egypt/).
+# Nothing in this file names a production resource, so a UAT deploy cannot touch egypt.islam.museum or the
+# production bucket. tests/deploy/guard.test.js holds this file to tools/deploy/lib/environments.mjs.
+name = "egypt-museum-site-uat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "uat-egypt.islam.museum", custom_domain = true }]
+workers_dev = false
+preview_urls = false
+logpush = false
+
+[observability]
+enabled = false
+
+[[r2_buckets]]
+binding = "SITE_BUCKET"
+bucket_name = "islam-museum-uat"
+
+[vars]
+# UAT is never offered to a search engine, whatever it serves: every answer carries X-Robots-Tag: noindex, nofollow
+# and /robots.txt disallows everything. UAT has no IndexNow key and never announces a page.
+ROBOTS = "noindex"
+
+# The graph service of UAT, when there is one (see wrangler.production.toml).
+# [[services]]
+# binding = "GRAPH"
+# service = "egypt-museum-graph-uat"
