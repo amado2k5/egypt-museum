@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/bidaya-nihaya","loc":"v.4 p.247","hash":"2a98bbc091db3573","status":"verified","hint":["وشهدا معه صفين","التحكيم"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-146772/page/n246"},
+{"s":"source/bidaya-nihaya","loc":"v.4 p.267","hash":"1d1f8b46d52ea296","status":"verified","missing":["70,000"],"hint":["سبعون ألفاً"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-146772/page/n266"},
+{"s":"source/bidaya-nihaya","loc":"v.4 p.304","hash":"0b4138e384cebce8","status":"verified","missing":["Muawiya","Amr","6,000"],"hint":["فأخذها من محمد"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-146772/page/n303"},
+{"s":"source/bidaya-nihaya","loc":"v.4 p.305","hash":"0b4138e384cebce8","status":"verified","missing":["Muawiya","Amr","6,000"],"hint":["في ستة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-146772/page/n304"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.567","hash":"219e95dd0d0ef4a3","status":"verified","terms":["Siffin","Raqqa","Euphrates"],"hint":["ruined Byzantine village"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.568","hash":"0aaa6dc788ae3300","status":"verified","hint":["arbitration agreement"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.568","hash":"219e95dd0d0ef4a3","status":"verified","terms":["Siffin","Raqqa"],"missing":["Euphrates"],"hint":["ended in Safar"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.568","hash":"ab4015bfcfe81b87","status":"verified","hint":["faced each other"],"offset":0},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.868","hash":"86173bda009902ac","status":"verified","missing":["Ali"],"hint":["كانت من جيش على"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n867"}
+]}
