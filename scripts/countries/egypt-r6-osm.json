@@ -1,0 +1,9 @@
+[
+ [
+  "chatgpt-6",
+  "osm-eg",
+  "https://download.geofabrik.de/africa/egypt-latest.osm.pbf",
+  "datasets/openstreetmap/geofabrik-egypt-2026-12-23.osm.pbf",
+  "ODbL 1.0 (OpenStreetMap contributors; Geofabrik extract)"
+ ]
+]
