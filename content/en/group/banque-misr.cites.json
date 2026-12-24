@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.219","hash":"514909b01e6dad91","status":"verified","terms":["1963","Bank","Misr"],"hint":["Bank Misr"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-2014-amended-2019","loc":"p.1","hash":"5f4c25637b94414c","status":"verified","hint":["طلعت حرب","الاقتصاد"],"offset":0,"leaf":"https://manshurat.org/node/14675"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.462","hash":"082593936201d2fc","status":"verified","hint":["independence was proclaimed"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.462","hash":"29409d9fba5edcf0","status":"verified","terms":["1920"],"missing":["Banque","Misr"],"hint":["Bank of Egypt in 1920"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.6 p.173","hash":"e268ca058bb4563e","status":"verified","terms":["1936","1937","Mecca"],"missing":["Saudi"],"hint":["Banque Misr"],"offset":0},
+{"s":"source/hansard-lords-1936-11-25-anglo-egyptian-treaty","loc":"p.387","hash":"b93cb21f4276dce6","status":"verified","terms":["National","Bank","British"],"hint":["British capital was strongly represented"],"offset":0,"leaf":"https://api.parliament.uk/historic-hansard/lords/1936/nov/25/anglo-egyptian-treaty"},
+{"s":"source/hansard-lords-1936-11-25-anglo-egyptian-treaty","loc":"p.387","hash":"e31ab580a471ae4b","status":"verified","terms":["British"],"missing":["House","Lords"],"hint":["Bank Misr"],"offset":0,"leaf":"https://api.parliament.uk/historic-hansard/lords/1936/nov/25/anglo-egyptian-treaty"},
+{"s":"source/wikidata","loc":"Q2060638","hash":"29409d9fba5edcf0","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q2060638","hash":"71b66db8d18574cc","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q2060638","hash":"aaef13a46484ccb7","status":"unverifiable-by-index"}
+]}

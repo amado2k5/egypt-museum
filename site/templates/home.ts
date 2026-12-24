@@ -50,7 +50,7 @@ export function homePage(store: Store, out: Out): number {
 ${mark ? h`<p class="home-kemet">${raw(renderHiero(mark.text, { label: `${mark.reading}: ${mark.name}`, sizeClass: 'hiero-xl' }))}
 <span class="kemet-note"><i lang="egy-Latn">${mark.reading}</i>, ${mark.name}, “${mark.english}”: ${mark.note}. <a class="ext" href="${mark.url}" rel="external">${mark.loc}</a></span></p>` : ''}
 <p class="lede">${store.site.tagline}</p>
-<form class="find find-big" action="/search/" role="search"><label for="q2">Find your town, a person, a monument or an object</label><div><input id="q2" name="q" type="search" placeholder="Try: Aswan, أسوان, Hatshepsut, Ibn Tulun" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div></form></div>
+<form class="find find-big" action="/search/" role="search" aria-label="Search the museum"><label for="q2">Find your town, a person, a monument or an object</label><div><input id="q2" name="q" type="search" placeholder="Try: Aswan, أسوان, Hatshepsut, Ibn Tulun" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div></form></div>
 ${night.html}</header>
 ${section('today', t('cal.today.title', country), h`<div data-today><p>${t('home.today.lede')}</p><p class="more"><a href="/day/">${t('cal.days.title')}</a></p></div>`, 'home-today')}
 ${picks.length ? section('feat', t('home.ages'), h`<p>${t('home.ages.lede')}</p>${cards(store, picks, { pic: true })}`) : ''}

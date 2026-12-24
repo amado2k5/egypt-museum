@@ -124,10 +124,10 @@ function factRows(store: Store, r: R, notes: Notes, mapped: boolean): Raw[] {
   const mark = (s?: number) => (r.src[s ?? 0] ? notes.mark(r.src[s ?? 0]) : '');
   const row = (k: string, v: Raw | string, m: Raw | '' = '') => rows.push(h`<div><dt>${k}</dt><dd>${v}${m}</dd></div>`);
   // A century or a decade has no Hijri year of its own, so none is worked out from it.
-  const hijri = ({ y, p }: NonNullable<R['start']>) => {
+  const hijri = ({ y, m, d, p }: NonNullable<R['start']>) => {
     if (p === 'century' || p === 'millennium' || p === 'decade') return '';
     const c = r.chapter ? store.chapters.find((x) => x.id === r.chapter) : undefined;
-    const hy = c && c.n >= 13 && c.n <= 22 ? hijriYears(y) : null;
+    const hy = c && c.n >= 13 && c.n <= 22 ? hijriYears(y, p === 'day' || p === 'month' ? m : undefined, p === 'day' ? d : undefined) : null;
     return hy ? h` <span class="derived">${t('rec.hijri', hy)}</span>` : '';
   };
   const dated = (key: string, d: NonNullable<R['start']>) =>

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.847","hash":"9ec4c6e417e6b937","status":"verified","terms":["Euclid","Alexandria","300"],"hint":["Euclid probably lived around"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.848","hash":"e63f504491b1843f","status":"verified","terms":["Muslim"],"hint":["inclusion of the Elements"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.52","hash":"e9b51ba742a15e98","status":"verified","terms":["Hajjaj","Baghdad"],"missing":["Arabic"],"hint":["translator who lived in Baghdad"],"offset":0},
+{"s":"source/fihrist-ibn-nadim","loc":"v.2 p.367","hash":"e9b51ba742a15e98","status":"verified","missing":["Hajjaj","Baghdad","Arabic"],"hint":["الحجاج بن يوسف بن مطر"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-192984/page/n366"},
+{"s":"source/fihrist-ibn-nadim","loc":"v.2 p.368","hash":"f8aad5605fe2788f","status":"verified","missing":["Kindi","Alexandria","Euclid"],"hint":["ملوك الاسكندرانيين"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-192984/page/n367"},
+{"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.132","hash":"5643981bdadcca62","status":"verified","hint":["not so much a discoverer as a teacher"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n131"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.304","hash":"ab900ee97081a7b3","status":"verified","hint":["no royal road to geometry"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n303"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.335","hash":"8af452cc5bf2170e","status":"verified","terms":["Elements"],"hint":["step by step"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n334"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.335","hash":"9ec4c6e417e6b937","status":"verified","terms":["Euclid","Alexandria"],"missing":["300"],"hint":["two thousand years"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n334"}
+]}
