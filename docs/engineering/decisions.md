@@ -2063,3 +2063,8 @@ Set aside: the districts, because a list of 350 names with their Arabic forms wo
 **D333 · A part takes no chapter from a whole that lasted through many.** Seven hieroglyphic signs and the art of Amarna stood in
 the chapter "Before writing", because the script and the art of Egypt began there. The rule for offices (a holder of "pharaoh" takes no
 chapter from the office) now holds for "part of" too. Cost: these eight records have no chapter.
+
+**D334 · Gods, subjects and groups show a thing of the museum, chosen by hand.** The page of Osiris had an account and no picture, while
+the museum holds hundreds of statuettes of Osiris. The picture linker knew only the classes that a Commons category describes. Now a god,
+a subject and a group can have a picture by hand, and 90 have one, chosen from contact sheets by the AI builder. Set aside: a rule that
+takes the best object by itself (it chose a worn grain figure for Osiris). Cost: a new subject has no picture until someone chooses it.

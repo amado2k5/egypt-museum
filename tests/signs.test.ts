@@ -1,7 +1,7 @@
 // The sign records (tools/ingest/lib/signs.ts): the reader of Unikemet.txt and the record of one sign.
 // The values come from tests/fixtures/signs/unikemet-sample.txt, an excerpt of the source file.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { recordLine } from '../tools/ingest/lib/jsonl.ts';
 import { isSlug } from '../tools/ingest/lib/slug.ts';
@@ -151,6 +151,21 @@ test('the head of a sign page draws the sign large and names its category and it
   assert.ok(html.includes('<a href="/writing/signs/#cat-aa">Category Aa: Unclassified</a>'));
   assert.ok(html.includes('U+1340D'));
   assert.ok(!/\sstyle=/.test(html));
+});
+
+test('the style sheet knows the number of signs of each category, so a category off the screen gets nearly its real height', () => {
+  const dir = new URL('../data/sign/', import.meta.url), n = new Map<string, number>();
+  for (const f of readdirSync(dir)) {
+    if (!f.endsWith('.jsonl') || f.startsWith('.')) continue;
+    for (const line of readFileSync(new URL(f, dir), 'utf8').split('\n')) {
+      if (!line) continue;
+      const cat = String(JSON.parse(line).x.cat).toLowerCase();
+      n.set(cat, (n.get(cat) ?? 0) + 1);
+    }
+  }
+  const css = readFileSync(new URL('../site/styles/sign-list.css', import.meta.url), 'utf8');
+  const said = new Map([...css.matchAll(/#cat-([a-z]+) \{ --n: (\d+); \}/g)].map((m) => [m[1]!, Number(m[2])] as const));
+  assert.deepEqual([...said].sort(), [...n].sort());
 });
 
 test('every category of the sign list has a name', () => {
