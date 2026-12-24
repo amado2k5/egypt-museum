@@ -16,7 +16,7 @@ import { RAW, ROOT, WORK } from './lib/paths.ts';
 import { loadTargets, records } from './lib/picture-targets.ts';
 import { loadJsonFolder } from './lib/rawcache.ts';
 import sharp from 'sharp';
-import { classOf, LINK_CLASSES, LINK_DIR, linkLine, linkPictures, printOf, readLeads, readRefused, type Picture, type Plate, type Target } from './lib/pictures.ts';
+import { classOf, LINK_CLASSES, LINK_DIR, linkLine, linkPictures, printOf, readAdded, readLeads, readRefused, type Picture, type Plate, type Target } from './lib/pictures.ts';
 
 const DRY = process.argv.includes('--dry');
 
@@ -74,10 +74,19 @@ for (const m of records('media', 'description-')) {
 }
 
 // 2. The records, and the Wikidata entities of the records that carry no statement of their own.
-const targets: Target[] = loadTargets();
+// A record that a person gave a picture counts too, also without an image statement, a category or an entity.
+const added = readAdded();
+const targets: Target[] = loadTargets(new Set(added.map((a) => a.id)));
+
+// The pictures of the other sources that a person gave to a record: an object of a museum, for example.
+const byHand = new Set(added.map((a) => a.img).filter((m) => !/^media\/(?:commons|description)-/.test(m)));
+const media: Picture[] = [];
+if (byHand.size) for (const m of records('media')) {
+  if (byHand.has(m.id) && m.file) media.push({ id: m.id, titles: [], categories: [], flags: m.flags ?? [], pixels: (m.file.ow ?? 0) * (m.file.oh ?? 0) });
+}
 
 // 3. The links.
-const { links, stats, left } = linkPictures(pictures, targets, readRefused(), readLeads(), plates);
+const { links, stats, left } = linkPictures(pictures, targets, readRefused(), readLeads(), plates, added, media);
 const byClass = new Map<string, string[]>();
 for (const l of links) byClass.set(classOf(l.id), [...(byClass.get(classOf(l.id)) ?? []), linkLine(l)]);
 

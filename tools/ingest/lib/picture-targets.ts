@@ -28,15 +28,15 @@ export function* records(cls: string, prefix = '', only?: string[]): Generator<R
 /** A target with what the harvest order needs: how important the record is, and whether it has a picture of its own. */
 export type TargetRec = Target & { imp: number; own: boolean };
 
-/** Every record of the six classes that has an image statement, a Commons category or a Wikidata entity. */
-export function loadTargets(): TargetRec[] {
+/** Every record of the six classes that has an image statement, a Commons category or a Wikidata entity, and those named in `also`. */
+export function loadTargets(also: Set<string> = new Set()): TargetRec[] {
   const recs: Rec[] = [];
   const ask = new Set<string>();
   for (const cls of LINK_CLASSES) {
-    for (const r of records(cls, '', ['"p18"', '"commonscat"', '"wikidata"'])) {
+    for (const r of records(cls, '', ['"p18"', '"commonscat"', '"wikidata"', ...[...also].map((id) => `"id":"${id}"`)])) {
       const q = r.ext?.wikidata;
       const own = typeof r.x?.p18 === 'string' || typeof r.x?.commonscat === 'string';
-      if (!own && !q) continue;
+      if (!own && !q && !also.has(r.id)) continue;
       recs.push(r);
       // A person who is never shown is asked for too: every image statement of the entity is kept away.
       if (q && (!own || r.flags?.includes('no-depiction'))) ask.add(q);

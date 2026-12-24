@@ -2,8 +2,9 @@
 
   python3 scripts/commons.py egypt                # every set in scripts/countries/<country>-commons.json
   python3 scripts/commons.py egypt <set-name>
-  python3 scripts/commons.py --titles <list.json> [--offset N] [--limit N]
+  python3 scripts/commons.py --titles <list.json> [--set <set-name>] [--offset N] [--limit N]
                                                   # the files of a list of titles, into the set "wikidata-leads"
+                                                  # or, with --set, into another set ("hand-picked")
 
 Keeps files whose LicenseShortName is CC0, public domain, CC BY or CC BY-SA (any version); skips NC, ND and others.
 images/commons/<set>/<pageid>.<ext> (the original if 30 MB or less, else a 3000 px rendition) and <pageid>.json
@@ -22,7 +23,7 @@ from common import RateLimiter, fetch, load_manifest, already_have, write_file, 
 API = "https://commons.wikimedia.org/w/api.php"
 L = RateLimiter(1)
 # Founder approved naming the museum to Wikimedia (23 Dec 2026); used for Wikimedia requests only.
-WM_UA = "islam-museum-egypt-groundwork/1.0 (https://islam.museum; open-access research archive) python-urllib"
+WM_UA = "islam.museum research (https://islam.museum)"
 OK = re.compile(r"^(cc0|cc-?zero|public domain|pd\b|pd-|no restrictions|cc by(-sa)? ?[0-9.]*( [a-z]+)?$|cc-by(-sa)?-[0-9.]+)", re.I)
 BAD = re.compile(r"\b(nc|nd|non-?commercial|no ?derivs?|fair use)\b", re.I)
 
@@ -94,12 +95,12 @@ def save_page(name, pid, p, done, asked=None, strict=False):
 LEADS = "wikidata-leads"
 
 
-def run_titles(path, offset, limit):
-    """The files of a list of titles, into the set wikidata-leads. Stops at the first error; see the head of the file."""
+def run_titles(path, offset, limit, name=LEADS):
+    """The files of a list of titles, into one set. Stops at the first error; see the head of the file."""
     titles = [x["title"] if isinstance(x, dict) else x for x in json.load(open(path, encoding="utf8"))]
     part = titles[offset:offset + limit] if limit else titles[offset:]
     done = load_manifest()
-    n = {"set": LEADS, "asked": len(part), "saved": 0, "kept": 0, "skipped_licence": 0, "not_a_picture": 0,
+    n = {"set": name, "asked": len(part), "saved": 0, "kept": 0, "skipped_licence": 0, "not_a_picture": 0,
          "missing": 0, "not_found_404": 0}
     try:
         for i in range(0, len(part), 50):
@@ -121,7 +122,7 @@ def run_titles(path, offset, limit):
             for pid, p in r["query"]["pages"].items():
                 if int(pid) < 0 or "missing" in p or not p.get("imageinfo"):
                     n["missing"] += 1; print("MISSING", p.get("title"), flush=True); continue
-                got = save_page(LEADS, pid, p, done, asked=asked.get(p["title"], []), strict=True)
+                got = save_page(name, pid, p, done, asked=asked.get(p["title"], []), strict=True)
                 key = {"saved": "saved", "kept": "kept", "skipped": "skipped_licence", "type": "not_a_picture",
                        "error": "not_found_404"}[got]
                 n[key] += 1
@@ -155,7 +156,9 @@ if __name__ == "__main__":
         if not os.environ.get("EGYPT_RAW"):
             sys.exit("--titles: set EGYPT_RAW to the folder of the harvest first")
         opt = lambda k: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else 0
-        run_titles(sys.argv[2], opt("--offset"), opt("--limit"))
+        name = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv else LEADS
+        if not re.fullmatch(r"[a-z0-9-]+", name): sys.exit("--set: a name of small letters, digits and hyphens")
+        run_titles(sys.argv[2], opt("--offset"), opt("--limit"), name)
         sys.exit(0)
     sets = json.load(open(os.path.join(os.path.dirname(__file__), "countries", f"{sys.argv[1]}-commons.json")))
     done = load_manifest()

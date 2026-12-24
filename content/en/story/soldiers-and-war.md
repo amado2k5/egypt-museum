@@ -19,7 +19,7 @@ On the [Narmer Palette](/object/narmer-palette/), a slab of slate for mixing eye
 ## Kadesh, and the captives
 
 :: period period/new-kingdom
-:: picture media/commons-75043785
+:: picture media/commons-75306404
 :: see person/ramesses-ii, monument/abu-simbel, monument/ramesseum
 
 [Ramesses II](/person/ramesses-ii/) marched on Kadesh in Syria and believed two men who said that they had left the enemy. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.587 "Kadesh|story"} The chariots of the Hittites cut one of his divisions to pieces. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.589 "chariotry|pieces"} He fought his way out and had the day carved on temple after temple, but no text of his claims that he took the town. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.593 "Kadesh|temple"} Later Egypt and the Hittites made a peace treaty, the oldest between states that survives. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.597 "treaty"} Other people had no treaty. [Ahmose, son of Ebana](/person/ahmose-son-of-ebana/), wrote that he took two women at Sharuhen and received them as slaves. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.333 "Sharuhen|two women"} Egyptian scribes warned their pupils against the army: the foot soldier was flogged in barracks and loaded like a donkey. {cite:baikie-ancient-egypt-1916 p.47 "scribe"} {cite:baikie-ancient-egypt-1916 p.48 "flogged|donkey"}

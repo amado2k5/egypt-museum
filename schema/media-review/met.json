@@ -5,7 +5,10 @@
     {"set": "met", "pictures": 826, "how": "looked at, on contact sheets of 35 with each picture 224 px wide, one of them again at 1200 px: the picture of every other object that ends after 30 BCE, has no date, or has a word of religion in its text (Claude Fable 5.2); the second look of the entry above", "at": "2026-12-24"},
     {"set": "met", "pictures": 12303, "how": "not looked at; covered by the word rules alone: objects that end before 30 BCE and have no word of religion and no word of remains in their text", "at": "2026-12-24"}
   ],
-  "flag": [],
+  "flag": [
+    {"id": "media/met-567971", "flag": "human-remains", "why": "locks of hair, probably human, laid in a basket in a burial below the tomb of Senenmut; not a wig that was made to be worn"},
+    {"id": "media/met-567972", "flag": "human-remains", "why": "a braid of hair, probably human, laid in a basket in a burial below the tomb of Senenmut; not a wig that was made to be worn"}
+  ],
   "clear": [
     {"id": "media/met-543952", "flag": "human-remains", "why": "a closed stone canopic jar; the remains that it may hold are not in the picture"},
     {"id": "media/met-555729", "flag": "human-remains", "why": "a closed wooden canopic jar; the remains that it may hold are not in the picture"},

@@ -1,5 +1,6 @@
 {
-  "about": "What a person decided about picture links after a look: under \"lead\" the picture that leads the page of a record, under \"not\" the links that are refused. The linker (tools/ingest/pictures.ts) gives a record the pictures of its category on Wikimedia Commons; a category also holds pictures that do not show the thing itself. An entry with \"img\" keeps one picture away from one record, an entry with \"cat\" the whole category (except the pictures under \"but\"); the pictures stay in the museum and may belong to other records. The check `licences` fails when a refused link is in derived/pictures/.",
+  "about": "What a person decided about picture links after a look. Under \"add\" the pictures that a person gave to a record, from any source of the museum: they stand before the others, in the order of this list. Under \"lead\" the picture that leads the page of a record, chosen among the pictures that the rules give it; under \"not\" the links that are refused; under \"none\" the people, events and monuments of the first rank (schema/first-rank.json) for which no free picture was found, with the reason. The linker (tools/ingest/pictures.ts) gives a record the pictures of its category on Wikimedia Commons; a category also holds pictures that do not show the thing itself. An entry with \"img\" keeps one picture away from one record, an entry with \"cat\" the whole category (except the pictures under \"but\"); the pictures stay in the museum and may belong to other records. One picture leads one page only. The check `licences` holds derived/pictures/ to all this.",
+  "add": [],
   "lead": [
     {"id": "event/1919-egyptian-revolution", "img": "media/commons-17117372", "why": "a demonstration of 1919; the largest picture is a typed report"},
     {"id": "monument/al-azhar", "img": "media/commons-95454451", "why": "the mosque with its minarets from outside; the largest pictures show people at prayer"},
@@ -103,5 +104,6 @@
     {"id": "place/shibin-el-qanater", "img": "media/commons-62276602", "why": "the barrage at El Qanater El Khayreya, another town"},
     {"id": "place/suez", "img": "media/commons-8204519", "why": "its own description says Port Said; the category says a mosque of Suez: the sources do not agree"},
     {"id": "work/the-colors-of-infamy", "img": "media/commons-39260451", "why": "a house in the City of the Dead; not the novel"}
-  ]
+  ],
+  "none": []
 }

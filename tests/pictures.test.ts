@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { commonsName, linkLine, leadProblems, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readLeads, readLinks, readRefused, refusedProblems, staleEntries, type Lead, type LinkLine, type Picture, type Plate, type Refused, type Target } from '../tools/ingest/lib/pictures.ts';
+import { addedProblems, commonsName, firstRankProblems, linkLine, leadProblems, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readAdded, readLeads, readLinks, readRefused, readWithout, refusedProblems, staleEntries, withoutProblems, type Added, type Lead, type LinkLine, type Picture, type Plate, type Refused, type Target } from '../tools/ingest/lib/pictures.ts';
 import { applyPictureLinks } from '../site/lib/store.ts';
 
 const pic = (n: number, x: Partial<Picture> = {}): Picture => ({ id: `media/commons-${n}`, titles: [`File:Picture ${n}.jpg`], categories: [], flags: [], pixels: 1000, ...x });
@@ -62,8 +62,10 @@ test('a map or a plan comes after the views, and the rest of a long series after
   assert.deepEqual(linkPictures([...pictures].reverse(), t).links[0].img, want);
   // Where there is only a map, the map leads.
   assert.deepEqual(linkPictures([pictures[0]], t).links[0].img, ['media/commons-1']);
-  // A map that is the image statement leads too.
-  assert.equal(linkPictures(pictures, [target('place/kom-ombo', { commonscat: at, p18: ['Kom Ombo (NYPL 1534467).tif'] })]).links[0].img[0], 'media/commons-1');
+  // A map that is the image statement stands behind the views too; a title that says it is a map is enough.
+  assert.equal(linkPictures(pictures, [target('place/kom-ombo', { commonscat: at, p18: ['Kom Ombo (NYPL 1534467).tif'] })]).links[0].img.at(-1), 'media/commons-1');
+  const titled = [pic(1, { titles: ['File:Kom Ombo map.jpg'], pixels: 9000 }), pic(2, { categories: [at], pixels: 10 })];
+  assert.deepEqual(linkPictures(titled, [target('place/kom-ombo', { commonscat: at, p18: ['Kom Ombo map.jpg'] })]).links[0], { id: 'place/kom-ombo', img: ['media/commons-2', 'media/commons-1'], by: ['category', 'p18'] });
 });
 
 test('a category that names a class of things links nothing', () => {
@@ -237,15 +239,23 @@ test('the check of the link files', () => {
     ({ id, img, by: img.map(() => 'category' as const), file: `derived/pictures/${id.slice(0, id.indexOf('/'))}.jsonl`, line: n, ...x });
   const problems = (links: LinkLine[]) => linkProblems(links, (id) => flags.get(id), (id) => media.get(id)).map((p) => p.message);
   // Human remains may follow a lead picture.
-  assert.deepEqual(problems([line('monument/karnak', ['media/commons-1', 'media/commons-2'], 1), line('monument/philae', ['media/commons-1'], 2)]), []);
+  media.set('media/commons-4', []);
+  assert.deepEqual(problems([line('monument/karnak', ['media/commons-1', 'media/commons-2'], 1), line('monument/philae', ['media/commons-4', 'media/commons-1'], 2)]), []);
+  // One picture leads one page only.
+  assert.deepEqual(problems([line('monument/karnak', ['media/commons-1'], 1), line('monument/philae', ['media/commons-1'], 2)]),
+    ['monument/philae: the lead picture media/commons-1 also leads the page of monument/karnak']);
+  // A picture given by hand stands in the list.
+  const byHand = [line('monument/karnak', ['media/commons-1'], 1, { by: ['hand'] })];
+  assert.deepEqual(problems(byHand), ['monument/karnak: media/commons-1 is given by hand and does not stand under "add" (schema/picture-links.json)']);
+  assert.deepEqual(linkProblems(byHand, () => [], () => [], [], [{ id: 'monument/karnak', img: 'media/commons-1', why: 'x' }]), []);
   assert.deepEqual(problems([line('monument/karnak', ['media/commons-2'], 1)]), ['monument/karnak: the lead picture media/commons-2 shows human remains']);
   assert.deepEqual(problems([line('monument/karnak', ['media/commons-1', 'media/commons-3'], 1)]), ['monument/karnak: media/commons-3 is flagged prophet-depiction']);
   assert.deepEqual(problems([line('monument/karnak', ['media/gone'], 1)]), ['monument/karnak: media/gone is not a media record']);
   assert.deepEqual(problems([line('person/a-companion', ['media/commons-1'], 1)]), ['person/a-companion: is a person who is never shown and has a picture link']);
   assert.deepEqual(problems([line('monument/gone', ['media/commons-1'], 1)]), ['monument/gone: is not a record']);
   assert.deepEqual(problems([line('deity/amun', ['media/commons-1'], 1)]), ['deity/amun: the class deity gets no pictures from the linker']);
-  assert.deepEqual(problems([line('monument/philae', ['media/commons-1'], 1), line('monument/karnak', ['media/commons-1'], 2)]), ['monument/karnak: the file is not sorted by id']);
-  assert.deepEqual(problems([line('monument/karnak', ['media/commons-1'], 1), line('monument/karnak', ['media/commons-1'], 2)]),
+  assert.deepEqual(problems([line('monument/philae', ['media/commons-4'], 1), line('monument/karnak', ['media/commons-1'], 2)]), ['monument/karnak: the file is not sorted by id']);
+  assert.deepEqual(problems([line('monument/karnak', ['media/commons-1'], 1), line('monument/karnak', ['media/commons-4'], 2)]),
     ['monument/karnak: has two lines', 'monument/karnak: the file is not sorted by id']);
   assert.deepEqual(problems([line('monument/karnak', ['media/commons-1', 'media/commons-1'], 1)]), ['monument/karnak: names a picture twice']);
   assert.deepEqual(problems([line('monument/karnak', [], 1)]), ['monument/karnak: has a line and no picture']);
@@ -370,4 +380,63 @@ test('a record that no other picture fits is led by one plate of the Description
   // A picture of Commons comes first, and then no plate is added.
   const both = linkPictures([pic(1, { categories: ['Esna'] })], [target('place/esna', { commonscat: 'Esna' })], [], [], plates);
   assert.deepEqual(both.links[0], { id: 'place/esna', img: ['media/commons-1'], by: ['category'] });
+});
+
+test('one picture leads one page only; the others go on to their next picture, or get none', () => {
+  const at = 'Valley of the Kings';
+  const pictures = [
+    pic(1, { categories: [at], pixels: 9000 }), pic(2, { categories: [at, 'KV8'], pixels: 100 }), pic(3, { titles: ['File:KV10 map.png'], categories: [at], pixels: 50 }),
+  ];
+  const targets = [
+    target('monument/kv10', { commonscat: 'KV10', p18: ['Picture 1.jpg', 'KV10 map.png'] }), target('monument/kv12', { p18: ['Picture 1.jpg'] }),
+    target('monument/kv8', { commonscat: 'KV8', p18: ['Picture 1.jpg'] }), target('place/valley-of-the-kings', { commonscat: at, imp: 1 }),
+  ];
+  const leads = [{ id: 'place/valley-of-the-kings', img: 'media/commons-1', why: 'the valley' }];
+  const { links, stats, left } = linkPictures(pictures, targets, [], leads);
+  assert.deepEqual(links.map((l) => [l.id, l.img[0]]), [
+    // Its own map is better than no picture; the view that leads the page of the valley stands behind it.
+    ['monument/kv10', 'media/commons-3'], ['monument/kv8', 'media/commons-2'], ['place/valley-of-the-kings', 'media/commons-1']]);
+  assert.deepEqual(links[1].img, ['media/commons-2', 'media/commons-1']);
+  assert.equal(stats['record whose every picture leads the page of another record: no picture'], 1);
+  assert.equal(stats['record whose first picture leads the page of another record: its next picture leads'], 2);
+  assert.deepEqual(left, [{ id: 'monument/kv12', why: 'the picture media/commons-1 already leads the page of place/valley-of-the-kings, and there is no other' }]);
+  // The order of the input changes nothing.
+  assert.deepEqual(linkPictures([...pictures].reverse(), [...targets].reverse(), [], leads).links, links);
+  // Without a choice of a person, the record that has no other picture keeps the shared one.
+  assert.deepEqual(linkPictures(pictures, targets).links.map((l) => [l.id, l.img[0]]).filter((l) => l[1] === 'media/commons-1'), [['monument/kv12', 'media/commons-1']]);
+});
+
+test('a person can give a record a picture that no rule gives, from any source, but none that may not be shown', () => {
+  const pictures = [pic(1, { titles: ['File:Statue.jpg'], pixels: 9000 }), pic(2), pic(3, { flags: ['prophet-depiction'] }), pic(4, { titles: ['File:Miniature.jpg'] })];
+  const coin: Picture = { id: 'media/met-1', titles: [], categories: [], flags: [], pixels: 10 };
+  const targets = [target('person/a-sultan', { p18: ['Statue.jpg'] }), target('monument/a-gate'), target('person/a-companion', { flags: ['no-depiction'], p18: ['Miniature.jpg'] })];
+  const why = 'x';
+  const add: Added[] = [{ id: 'person/a-sultan', img: 'media/met-1', why }, { id: 'monument/a-gate', img: 'media/commons-2', why }];
+  const { links, stats } = linkPictures(pictures, targets, [], [], [], add, [coin]);
+  assert.deepEqual(links, [
+    { id: 'monument/a-gate', img: ['media/commons-2'], by: ['hand'] },
+    { id: 'person/a-sultan', img: ['media/met-1', 'media/commons-1'], by: ['hand', 'p18'] }]);
+  assert.equal(stats['lead picture given by a person'], 2);
+  // A figure of a prophet, a picture of a person who is never shown, and any picture for such a person: never, and the run says so.
+  const bad = linkPictures(pictures, targets, [], [], [], [
+    { id: 'monument/a-gate', img: 'media/commons-3', why }, { id: 'monument/a-gate', img: 'media/commons-4', why },
+    { id: 'person/a-companion', img: 'media/commons-2', why }, { id: 'person/gone', img: 'media/commons-2', why }]);
+  assert.deepEqual(bad.links.map((l) => l.id), ['person/a-sultan']);
+  assert.deepEqual([...new Set(bad.left.map((l) => l.id))].sort(), ['media/commons-4', 'monument/a-gate', 'person/a-companion', 'person/gone']);
+});
+
+test('the lists of given pictures and of records without a free picture are well formed', () => {
+  assert.deepEqual(addedProblems({}), ['"add" is not a list']);
+  assert.deepEqual(addedProblems({ add: [{ id: 'object/a', img: 'media/a', why: 'x' }, { id: 'person/a', img: 'a', why: ' ' }, { id: 'person/b', img: 'media/b', why: 'x' }, { id: 'person/b', img: 'media/b', why: 'x' }], not: [{ id: 'person/b', img: 'media/b', why: 'x' }] }), [
+    '"object/a" is not a record that gets pictures from the linker', 'person/a: "a" is not a media record', 'person/a: the picture a has no reason',
+    'person/b: media/b is given and refused', 'person/b: media/b is given twice', 'person/b: media/b is given and refused']);
+  assert.deepEqual(withoutProblems({}), ['"none" is not a list']);
+  assert.deepEqual(withoutProblems({ none: [{ id: 'person/a', why: '' }, { id: 'person/a', why: 'x' }] }), ['person/a: the entry does not say why there is no picture', 'person/a: stands twice under "none"']);
+  assert.ok(Array.isArray(readAdded()) && Array.isArray(readWithout()));
+});
+
+test('a record of the first rank has a picture, or a reason why it has none', () => {
+  const got = firstRankProblems(['person/a', 'person/b', 'person/c', 'person/d', 'person/e'], (id) => id === 'person/a' || id === 'person/e', (id) => id === 'person/b',
+    [{ id: 'person/c', why: 'no free picture' }, { id: 'person/e', why: 'no free picture' }]);
+  assert.deepEqual(got.map((x) => x.slice(0, 40)), ['person/d is of the first rank and has no', 'person/e has a picture and an entry unde']);
 });
