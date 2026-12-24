@@ -101,7 +101,10 @@ not state either view. Leave the point out, and say in your report what you left
 - **No Qur'anic text is typed,** not in Arabic and not in translation. Name the sura and the verse if you
   must, and nothing more.
 - **Honorifics are not typed.** Write "the Prophet Muhammad", "Amr ibn al-As", "Ali ibn Abi Talib", with no
-  formula after the name. The interface adds what it adds.
+  formula after the name. The builder adds them on the page (`site/lib/honorific.ts`, decision D115): the sign
+  after the first mention of the Prophet Muhammad, and the formula after the first mention of each Companion.
+  So write the name of a Companion as islam.museum's record writes it (the English label; the names are in
+  `derived/names/honorifics.json`), or link the record. The check `honorifics` stops a typed formula.
 - **The hard block.** No mention, citation or material of any listed terrorist organisation or of its media, in
   any language. The list is in `tools/safety/blocked.ts` and in islam.museum's `AGENTS.md`. Where a modern
   event involves such a group (1981, the 1990s, Sinai), write "an armed group" or "militants", or leave the

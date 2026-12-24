@@ -23,6 +23,7 @@ import { atlasPage } from './templates/atlas.ts';
 import { signsIndex } from './templates/signs.ts';
 import { storyPages } from './templates/story.ts';
 import { connectionsPage } from './templates/connections.ts';
+import { setHonPages } from './lib/honorific.ts';
 
 const args = process.argv.slice(2);
 const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -40,6 +41,8 @@ let mark = performance.now();
 const lap = (name: string) => { const now = performance.now(); timings.push([name, Math.round(now - mark)]); mark = now; };
 
 const store = load();
+// The record pages of people that islam.museum owns: a link to one of them can take an honorific after it.
+setHonPages((store.byClass.get('person') ?? []).filter((r) => typeof r.ext?.im === 'string').map((r) => [`/${r.id}/`, r.ext!.im as string]));
 lap('load and derive');
 const assetsOnly = args.includes('--assets');
 const out = new Out(outDir, assetsOnly);

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { date } from './dates.ts';
+import { honorify, newHonState } from './honorific.ts';
 import { esc, raw, type Raw, markScripts } from './html.ts';
 import { t } from './strings.ts';
 import type { Src } from '../../tools/ingest/lib/types.ts';
@@ -20,6 +21,8 @@ const CITE = /\s*\{cite:([a-z0-9-]+)(?:\s+([^}]*))?\}/g;
 /** The sources of one page, in the order they are first used. */
 export class Notes {
   readonly list: Src[] = [];
+  /** The honorifics that the page has shown: a name takes its formula once on a page (site/lib/honorific.ts). */
+  readonly hon = newHonState();
   private index = new Map<string, number>();
 
   /** Returns the number (from 1) of a source, adding it when it is new. */
@@ -127,7 +130,7 @@ export function prose(text: string, notes: Notes, down = 0, leaves?: Leaves): Ra
   if (down > 0) {
     html = html.replace(/<(\/?)h([1-6])>/g, (_m, slash: string, n: string) => `<${slash}h${Math.min(6, Number(n) + down)}>`);
   }
-  return raw(withCites(html, notes, leaves));
+  return raw(honorify(withCites(html, notes, leaves), notes.hon));
 }
 
 /** The front part of a prose file: who wrote the text and on which day. */
@@ -172,7 +175,7 @@ export function accountSection(text: string, file: string, notes: Notes, cites: 
 /** Plain text with citation markers (a summary copied from islam.museum) to paragraphs. */
 export function plain(text: string, notes: Notes): Raw {
   const paras = text.split(/\n{1,}/).map((p) => p.trim()).filter(Boolean);
-  return raw(paras.map((p) => `<p>${withCites(markText(esc(p)), notes)}</p>`).join('\n'));
+  return raw(paras.map((p) => `<p>${honorify(withCites(markText(esc(p)), notes), notes.hon)}</p>`).join('\n'));
 }
 
 /** The text without citation markers, for descriptions and search. */

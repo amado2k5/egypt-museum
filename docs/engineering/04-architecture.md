@@ -386,6 +386,7 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:sources` | every record has a source; every fact points to one; every `{cite}` is verified |
 | `check:licences` | every media record has an allowed licence, a credit and a source address; no `link-only` media |
 | `check:safety` | the content-safety patterns find nothing in records, prose or built pages |
+| `check:honorifics` | no typed honorific in a record or a prose file; the builder adds them on the page |
 | `check:quran` | no Qur'anic text in this museum's own records and prose |
 | `check:images` | no media flagged as a prophet depiction is shown; human remains are behind the notice |
 | `check:html` | one `h1`, heading order, `lang` on every foreign string, alt text on every image, labelled controls |
@@ -400,14 +401,14 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:sitemaps` | every indexable page is in exactly one sitemap; no file above 45,000 addresses |
 | `npm test` | unit tests of the Workers, the publisher, the date and name code, the layout engine |
 
-**State on 24 December 2026.** `npm run check` runs 14 checks: `hygiene`, `encoding`, `safety`, `ids`, `schema`,
-`sources`, `doclinks` and `contrast` on the repository (`npm run check:data`), then `html`, `links`, `weight`,
-`shell`, `sitemaps` and `manifest` on the built site (`npm run check:built`; one scan of `dist/` feeds all six).
+**State on 24 December 2026.** `npm run check` runs 19 checks: `hygiene`, `encoding`, `safety`, `honorifics`, `ids`,
+`schema`, `sources`, `licences`, `cites`, `hiero`, `doclinks` and `contrast` on the repository
+(`npm run check:data`), then `html`, `links`, `weight`, `shell`, `sitemaps`, `manifest` and `search` on the built
+site (`npm run check:built`; one scan of `dist/` feeds the first six).
 `check:a11y` and `check:screens` are one tool, `npm run check:browser` (`tools/check/browser.ts`): Playwright and
 axe on one page of every family, 13 sizes from 320×568 to 3840×2160, both themes, Room mode, with and without
 JavaScript. `check:deterministic` is a step of the validate workflow: it builds a sample twice and compares the
-two folders. `licences`, `images`, `quran`, `hiero` and the verification of `{cite}` markers arrive with the sets
-that bring media, prose and hieroglyphs.
+two folders. `images` arrives with the set that brings the pictures of objects, and `quran` is not written yet.
 
 The generator has four flags for work on this Mac: `--out <folder>`, `--only <class,…>`, `--sample <n>` (every page
 family with the n most important records of each class) and `--assets` (only styles, scripts and static files, on

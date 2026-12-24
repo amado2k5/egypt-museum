@@ -179,9 +179,13 @@ for (const r of chosen) {
   if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]);
 
   const facts: Fact[] = [];
-  for (const o of (r.occupations ?? r.roles ?? []) as any[]) {
-    if (typeof o === 'string') facts.push({ k: 'occupation', v: o.replace(/[_-]/g, ' '), s: 0 });
-  }
+  // islam.museum keeps two lists: `roles` (plain words: companion, scholar, ruler) and `occupations` (links to its
+  // job records). The words are the facts here. Both lists are read: a record with an `occupations` list has a
+  // `roles` list too, and reading only the first one lost the roles of a thousand people (the mark of a Companion
+  // among them, which the builder needs for the honorific).
+  const roles = new Set<string>();
+  for (const o of [...(r.roles ?? []), ...(r.occupations ?? [])] as any[]) if (typeof o === 'string') roles.add(o.replace(/[_-]/g, ' '));
+  for (const v of roles) facts.push({ k: 'occupation', v, s: 0 });
   if (typeof r.status_now === 'string') facts.push({ k: 'state today', v: r.status_now.replace(/_/g, ' '), s: 0 });
   for (const m of (r.materials ?? []) as any[]) if (typeof m === 'string') facts.push({ k: 'material', v: m, s: 0 });
 
@@ -194,7 +198,7 @@ for (const r of chosen) {
     ...(geo && typeof geo[0] === 'number' && typeof geo[1] === 'number' ? { geo: [geo[0], geo[1]] as [number, number], geop: 'approx' as const } : {}),
     rel, facts,
     ext: { im: r.id, ...(r.external_ids?.wikidata ? { wikidata: String(r.external_ids.wikidata) } : {}) },
-    x: { ...(summary ? { summary } : {}) },
+    x: { ...(summary ? { summary } : {}), ...(r.class === 'person' && (r.gender === 'female' || r.gender === 'male') ? { gender: r.gender } : {}) },
     src, prov: { by: 'ingest/islam-museum', v: 1 }, own: 'im',
     imp: r.importance === 1 ? 1 : r.importance === 2 || r.class !== 'work' ? 2 : 3,
     ...(r.sensitivity || r.perspectives ? { flags: ['contested'] } : {}),

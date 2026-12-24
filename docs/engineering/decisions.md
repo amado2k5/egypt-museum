@@ -670,3 +670,34 @@ weak links are used only when nothing else connects the two records, and the ans
 the first answer for Hatshepsut and Cleopatra was "two objects in the Metropolitan Museum", which is true and
 says nothing. Set aside: leaving `held_by` out of the graph (the museum's own page of connections needs it).
 To reverse: remove `KEPT_TYPES` in `workers/graph/src/statements.js`.
+
+## Honorifics
+
+**D115 · The builder adds the honorifics, with the rule of islam.museum's interface.** No record and no prose
+file holds a typed honorific. On each page the builder puts the sign ﷺ after the first mention of the Prophet
+Muhammad ("the Prophet Muhammad", "the Prophet", "the Messenger of God") and the formula "(may God be pleased
+with him)" or "(… with her)" after the first mention of each Companion. Headings, tables and the numbers of
+notes are left alone. A name inside a link takes the formula after the link. The sign belongs to Muhammad
+alone: "the Prophet Daniel" and "the Prophet of Atum" (a priest's title in an old translation) take none, and
+the other prophets take no formula, as on islam.museum. Why: the kickoff prompt says "Honorifics are not typed;
+the interface renders them", and for the Islamic era islam.museum's frame applies. The names of the Companions
+come from islam.museum's records (`roles: [companion]`): `tools/ingest/honorifics.ts` copies the id, the English
+label and the gender of each into `derived/names/honorifics.json`, so a Companion with no record in this museum
+takes the formula too. A name of one word ("Salim") is not looked for in running text, because it names many
+other people; it takes the formula through a link to its record. The rule is applied to prose (chapters,
+stories, pages) and to the summary of a record, and not to lists, to search results or to the description of a
+page for search engines. Set aside: typing the formulas in the text (the rule forbids it, and a change of
+policy would need every file changed). To reverse: remove the two calls of `honorify` in `site/lib/prose.ts`.
+
+**D116 · A typed honorific in harvested text is taken away when the record is written.** A Wikidata alias can
+be "… عليه السلام". The function that tidies every label, name and description (`tidyText`) now removes the
+formulas of `tools/ingest/lib/formulas.ts`, and the check `honorifics` reports any that is left in a record or
+a prose file. A file name on Wikimedia Commons and an address stay as the source has them: they are
+identifiers. A praise of God ("عز وجل") is not in the list: it is not an honorific of a person, and the titles
+of old books hold it. A name that the cleaning makes equal to another name of the record is written once.
+
+**D117 · The roles of islam.museum's people are read from both of its lists.** An islam.museum person record
+has `roles` (plain words) and sometimes `occupations` (links to its job records). The ingest read the second
+list where it was present and found no words in it, so 349 of the 907 people lost their roles, the mark of a
+Companion among them. Both lists are read now, and the gender is kept (`x.gender`) for the formula.
+
