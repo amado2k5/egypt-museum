@@ -1,0 +1,9 @@
+@media print {
+  :root { color-scheme: light; --bg: #fff; --bg-raised: #fff; --bg-sunken: #fff; --text: #000; --text-muted: #333; --heading: #000; --link: #000; --line: #999; --line-strong: #555; }
+  body { display: block; border: 0; }
+  .halls, .find, .switches, .ribbon ol, .river ol, .compass, .pager, .az, .site-foot nav, .skip { display: none !important; }
+  main { border: 0; padding: 0; }
+  a { text-decoration: none; }
+  .sources a[rel~="external"]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; }
+  .fig, .card, .facts > div { break-inside: avoid; }
+}

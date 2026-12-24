@@ -118,9 +118,10 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
     'Check out the commit',
     'Set up Node',
     'Install the development dependencies',
-    'Run the checks',
+    'Run the checks of the records and the sources',
     'Run the tests',
     'Build the site',
+    'Run the checks of the built site',
     'Check that every media file of the index is in the bucket',
     'Publish the changed files to R2 (or print the plan)',
     "Set the Worker's secret (the IndexNow key)",
@@ -131,9 +132,11 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
   ]);
   const run = (name) => steps.find((s) => s.name === name).run.trim();
   assert.equal(run('Install the development dependencies'), 'npm ci --no-audit --no-fund');
-  assert.equal(run('Run the checks'), 'npm run check');
+  // The checks of the built site need the build, so they come after it; nothing is published before both pass.
+  assert.equal(run('Run the checks of the records and the sources'), 'npm run check:data');
   assert.equal(run('Run the tests'), 'npm test');
   assert.equal(run('Build the site'), 'npm run build');
+  assert.equal(run('Run the checks of the built site'), 'npm run check:built');
   assert.equal(run('Check that every media file of the index is in the bucket'), 'node tools/deploy/publish-media.mjs --environment production --require-complete');
   assert.match(run('Publish the changed files to R2 (or print the plan)'), /args=\(--environment production --dist dist --max-writes "\$MAX_WRITES"\)/);
   assert.match(run('Publish the changed files to R2 (or print the plan)'), /--commit "\$GITHUB_SHA" --time "\$\(date -u \+%Y-%m-%dT%H:%M:%SZ\)" --run "\$GITHUB_RUN_ID"/);
@@ -173,9 +176,10 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
     'Check out the commit',
     'Set up Node',
     'Install the development dependencies',
-    'Run the checks',
+    'Run the checks of the records and the sources',
     'Run the tests',
     'Build the site',
+    'Run the checks of the built site',
     'Check that every media file of the index is in the bucket',
     'Publish the changed files to R2 (or print the plan)',
     'Deploy the site Worker',

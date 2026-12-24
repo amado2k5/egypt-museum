@@ -1,0 +1,102 @@
+// Tests of the generator's small parts and of the checks that guard the built pages.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { esc, h, join, num, raw, markScripts } from '../site/lib/html.ts';
+import { Notes, plain, prose, stripCites } from '../site/lib/prose.ts';
+import { t } from '../site/lib/strings.ts';
+import { squeezeCss } from '../site/lib/assets.ts';
+import { pageProblems } from '../tools/check/built.ts';
+import { hex, oklch, ratio, readTokens } from '../tools/check/contrast.ts';
+
+test('h escapes every value except Raw, joins arrays and drops null and false', () => {
+  const name = '<b>"A" & B</b>';
+  assert.equal(h`<p title="${name}">${name}</p>`.s, '<p title="&lt;b&gt;&quot;A&quot; &amp; B&lt;/b&gt;">&lt;b&gt;&quot;A&quot; &amp; B&lt;/b&gt;</p>');
+  assert.equal(h`<ul>${['a', 'b'].map((x) => h`<li>${x}</li>`)}</ul>`.s, '<ul><li>a</li><li>b</li></ul>');
+  assert.equal(h`a${null}b${false}c${undefined}d${0}`.s, 'abcd0');
+  assert.equal(h`${raw('<i>x</i>')}`.s, '<i>x</i>');
+  assert.equal(esc("it's"), 'it&#39;s');
+  assert.equal(join(['a', '', 'b'], ' · ').s, 'a · b');
+  assert.equal(num(1234567), '1,234,567');
+});
+
+test('citation markers become numbered notes, and the same source keeps its number', () => {
+  const notes = new Notes();
+  const out = plain('First fact. {cite:book-a p. 12} Second fact. {cite:book-b} Again. {cite:book-a p. 12}', notes).s;
+  assert.equal(notes.list.length, 2);
+  assert.deepEqual(notes.list[0], { id: 'source/book-a', loc: 'p. 12' });
+  assert.match(out, /First fact\.<sup class="cite"><a href="#src-1"/);
+  assert.match(out, /Again\.<sup class="cite"><a href="#src-1"/);
+  assert.equal(stripCites('A fact. {cite:book-a p. 12} More.'), 'A fact. More.');
+});
+
+test('prose moves headings down and refuses a first-level heading', () => {
+  const notes = new Notes();
+  assert.match(prose('## Part\n\nText.', notes, 1).s, /<h3>Part<\/h3>/);
+  assert.match(prose('## Part\n\nText.', notes).s, /<h2>Part<\/h2>/);
+  assert.throws(() => prose('# Title', notes));
+  // Raw HTML in prose is shown as text, never run.
+  assert.doesNotMatch(prose('<script>alert(1)</script>', notes).s, /<script>/);
+});
+
+test('a missing interface string stops the build', () => {
+  assert.equal(t('site.skip'), 'Skip to content');
+  assert.throws(() => t('no.such.key'));
+});
+
+test('squeezeCss removes comments and space and keeps the rules', () => {
+  assert.equal(squeezeCss('/* note */\na { color: red; }\n\n.b > .c { margin: 0 auto; }\n'), 'a{color: red}\n.b>.c{margin: 0 auto}\n');
+  // Text inside a string is never changed.
+  assert.equal(squeezeCss('a::before { content: " > , ; "; }'), 'a::before{content: " > , ; "}\n');
+});
+
+const GOOD = `<!doctype html>
+<html lang="en">
+<head><title>X</title><meta name="description" content="About X."><link rel="canonical" href="https://e.example/x/"></head>
+<body><a class="skip" href="#main">Skip</a><main id="main"><h1>X</h1><h2 id="a">A</h2><h3>B</h3><img src="/media/x-400.avif" width="400" height="300" alt="A jar"></main></body></html>`;
+
+test('the page check accepts a good page and names each defect of a bad one', () => {
+  assert.deepEqual(pageProblems('x/index.html', GOOD, 'https://e.example'), []);
+  const bad = (change: (s: string) => string) => pageProblems('x/index.html', change(GOOD), 'https://e.example').join('; ');
+  assert.match(bad((s) => s.replace('<h2 id="a">A</h2>', '')), /heading order/);
+  assert.match(bad((s) => s.replace('<h1>X</h1>', '<h1>X</h1><h1>Y</h1>')), /2 <h1>/);
+  assert.match(bad((s) => s.replace(' alt="A jar"', '')), /no alt/);
+  assert.match(bad((s) => s.replace(' width="400"', '')), /width and height/);
+  assert.match(bad((s) => s.replace('<h3>B</h3>', '<h3 style="color:red">B</h3>')), /style attribute/);
+  assert.match(bad((s) => s.replace('<h3>B</h3>', '<script>x()</script>')), /inline script/);
+  assert.match(bad((s) => s.replace('<h3>B</h3>', '<h3 id="a">B</h3>')), /used twice/);
+  assert.match(bad((s) => s.replace('<h3>B</h3>', '<a href="#nowhere">z</a>')), /missing anchor/);
+  assert.match(bad((s) => s.replace('https://e.example/x/', 'https://e.example/y/')), /canonical/);
+  assert.match(bad((s) => s.replace('<head>', '<head><meta name="robots" content="noindex">')), /noindex/);
+  assert.match(bad((s) => s.replace('<h3>B</h3>', '<a href="/x/"></a>')), /no text/);
+});
+
+test('contrast: known ratios, the token reader and the colour conversion', () => {
+  const lum = (s: string) => { const [r, g, b] = hex(s).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  assert.equal(Math.round(ratio(lum('#ffffff'), lum('#000000'))), 21);
+  assert.equal(ratio(lum('#777777'), lum('#ffffff')).toFixed(2), '4.48');
+  assert.deepEqual(readTokens('--bg: light-dark(#f6efe0, #0c0a07);'), { bg: { light: '#f6efe0', dark: '#0c0a07' } });
+  // OKLCH white and black.
+  assert.ok(oklch(1, 0, 0).every((x) => Math.abs(x - 1) < 0.001));
+  assert.ok(oklch(0, 0, 0).every((x) => Math.abs(x) < 0.001));
+});
+
+test('h marks words in other scripts in text, and only escapes them in attributes and titles', () => {
+  const name = 'Cairo (\u0627\u0644\u0642\u0627\u0647\u0631\u0629) & more';
+  assert.equal(h`<p>${name}</p>`.s, '<p>Cairo (<bdi lang="ar" dir="rtl">\u0627\u0644\u0642\u0627\u0647\u0631\u0629</bdi>) &amp; more</p>');
+  assert.equal(h`<a href="/x/" title="${name}">x</a>`.s, '<a href="/x/" title="Cairo (\u0627\u0644\u0642\u0627\u0647\u0631\u0629) &amp; more">x</a>');
+  assert.equal(h`<title>${name} \u00b7 ${'Egypt'}</title>`.s, '<title>Cairo (\u0627\u0644\u0642\u0627\u0647\u0631\u0629) &amp; more \u00b7 Egypt</title>');
+  // A value after the tag has closed is text again.
+  assert.equal(h`<a href="${'/x/'}">${'\u0645\u0635\u0631'}</a>`.s, '<a href="/x/"><bdi lang="ar" dir="rtl">\u0645\u0635\u0631</bdi></a>');
+  // An element that already names the language is left as it is.
+  assert.equal(h`<bdi lang="${'ar'}" dir="rtl">${'\u0645\u0635\u0631'}</bdi>`.s, '<bdi lang="ar" dir="rtl">\u0645\u0635\u0631</bdi>');
+  // Two words of one script and what stands between them are one run; other scripts get their own language.
+  assert.equal(markScripts('\u0641\u062a\u0648\u062d \u0645\u0635\u0631, p. 108'), '<bdi lang="ar" dir="rtl">\u0641\u062a\u0648\u062d \u0645\u0635\u0631</bdi>, p. 108');
+  assert.equal(markScripts('\u2c98\u2c81\u2c9b and \u1f08\u03bb\u03b5\u03be'), '<span lang="cop">\u2c98\u2c81\u2c9b</span> and <span lang="el">\u1f08\u03bb\u03b5\u03be</span>');
+  assert.equal(markScripts('plain &amp; simple'), 'plain &amp; simple');
+});
+
+test('pageProblems reports a word in another script that has no language', () => {
+  const page = (body: string) => `<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="d"><link rel="canonical" href="https://x.test/"></head><body><a class="skip" href="#main">Skip</a><main id="main"><h1>T</h1>${body}</main></body></html>`;
+  assert.deepEqual(pageProblems('index.html', page('<p>Cairo <bdi lang="ar" dir="rtl">\u0627\u0644\u0642\u0627\u0647\u0631\u0629</bdi></p>'), 'https://x.test'), []);
+  assert.match(pageProblems('index.html', page('<p>Cairo \u0627\u0644\u0642\u0627\u0647\u0631\u0629</p>'), 'https://x.test').join('|'), /text in another script with no lang/);
+});

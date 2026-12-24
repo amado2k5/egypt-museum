@@ -1,0 +1,41 @@
+---
+title: Download the data
+desc: Every record of the museum as open data, one file for each class of record.
+---
+
+All {{n:records}} records of the museum are open data. They are in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), with one exception: the summaries of the {{n:im}} records kept by islam.museum (the field `x.summary`) are text of islam.museum, under CC BY-SA 4.0.
+
+## The files
+
+Each file is gzip-compressed JSON Lines: one record on each line.
+
+{{data-table}}
+
+A list of the files for programs is at [/data/index.json](/data/index.json).
+
+## What a record holds
+
+| Field | Meaning |
+|---|---|
+| `id` | The identifier, `class/name`. The page of the record is at that address |
+| `kind` | The kind of record inside its class, for example `pyramid` or `city` |
+| `label`, `desc` | The English name and a one-line description |
+| `names` | Names in other languages and scripts, each with its language |
+| `start`, `end` | Dates, each with its precision |
+| `geo` | Latitude and longitude |
+| `rel` | Links to other records, each with a named relation |
+| `facts` | Other facts, each tied to one of the sources |
+| `src` | The sources of the record |
+| `ext` | Identifiers of the same thing elsewhere (Wikidata, Pleiades, GeoNames, museum numbers) |
+| `own` | `im` when the record is kept by islam.museum |
+| `prov` | Which tool or model wrote the record, and when |
+
+The full description of the data model is in the repository: [docs/engineering/04-architecture.md]({{repo}}/blob/main/docs/engineering/04-architecture.md).
+
+## For crawlers and AI systems
+
+Every crawler is welcome. See [/robots.txt](/robots.txt), [/sitemap.xml](/sitemap.xml) and [/llms.txt](/llms.txt).
+
+## The code
+
+The tools that make the records, and the generator that builds the pages, are in the public repository: [{{repo}}]({{repo}}).

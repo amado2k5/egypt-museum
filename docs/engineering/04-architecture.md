@@ -258,7 +258,8 @@ romanised by the museum; a record needs at least one source; the manifest `licen
 4. **Emit data**: the names index for search, the atlas point files, the redirect table, sitemaps, `robots.txt`,
    `llms.txt`, bulk downloads of the records, and `dist/_meta/build.json` (counts and timings).
 5. **Index prose** with Pagefind over pages marked as having prose.
-6. **Manifest**: `dist/_meta/manifest.json`, the SHA-256 and size of every file.
+6. **Manifest**: `dist/_meta/manifest.json`, the SHA-256 and size of every file, written by
+   `tools/deploy/manifest.mjs` after the generator ends (D43).
 
 A build is a function of the commit: no clock, no random numbers, sorted output. Target time: under 10 minutes on a
 GitHub runner for the whole museum.
@@ -300,7 +301,7 @@ and A15). The publisher (`tools/deploy/publish.mjs`):
 1. reads `egypt/_meta/manifest.json` (one read);
 2. compares it with `dist/_meta/manifest.json`;
 3. prints the plan: files to write, bytes, files to delete, and the number of Class A operations;
-4. stops if the plan breaks a guard (`max_writes`, `min_pages`, the 2% delete limit) or if `dry_run` is set;
+4. stops if the plan breaks a guard (`max_writes`, `min_pages`, the 2% delete limit) or if `plan_only` is set;
 5. uploads in the order assets → data → pages, in a pool with time limits and retries, saving a progress manifest
    every 10,000 writes so a failed run resumes;
 6. deletes removed keys, then writes the manifest and the deploy record.
@@ -315,7 +316,7 @@ source and the source's own id, for example `/media/met/546454-960.avif`, and ne
 
 Originals never enter git, and this Mac holds no R2 credentials. So derivatives travel as **packs**: tar files of at
 most 1.9 GB attached to a GitHub release of this repository (`media-packs`), with an index in git
-(`data/media/packs.json`: file → pack, SHA-256, bytes). The deploy workflow downloads only the packs that hold files
+(`derived/media/packs.json` and `derived/media/files-<nn>.jsonl`: file → pack, SHA-256, bytes). The deploy workflow downloads only the packs that hold files
 missing from `egypt/_meta/media-manifest.json`, one pack at a time, and uploads them. Every file in a pack carries an
 open licence recorded in its media record, so the release is lawful to publish. Option set aside: asking the founder
 for R2 keys on the Mac; it would put a production secret on a development machine.
@@ -395,11 +396,24 @@ All run by `npm run check` and in CI. None is ever weakened to pass.
 | `check:sitemaps` | every indexable page is in exactly one sitemap; no file above 45,000 addresses |
 | `npm test` | unit tests of the Workers, the publisher, the date and name code, the layout engine |
 
+**State on 24 December 2026.** `npm run check` runs 14 checks: `hygiene`, `encoding`, `safety`, `ids`, `schema`,
+`sources`, `doclinks` and `contrast` on the repository (`npm run check:data`), then `html`, `links`, `weight`,
+`shell`, `sitemaps` and `manifest` on the built site (`npm run check:built`; one scan of `dist/` feeds all six).
+`check:a11y` and `check:screens` are one tool, `npm run check:browser` (`tools/check/browser.ts`): Playwright and
+axe on one page of every family, 13 sizes from 320×568 to 3840×2160, both themes, Room mode, with and without
+JavaScript. `check:deterministic` is a step of the validate workflow: it builds a sample twice and compares the
+two folders. `licences`, `images`, `quran`, `hiero` and the verification of `{cite}` markers arrive with the sets
+that bring media, prose and hieroglyphs.
+
+The generator has four flags for work on this Mac: `--out <folder>`, `--only <class,…>`, `--sample <n>` (every page
+family with the n most important records of each class) and `--assets` (only styles, scripts and static files, on
+top of the last build). `npm run build` is the generator followed by `tools/deploy/manifest.mjs`.
+
 ## 11. Workflows
 
 | Workflow | Starts | Does |
 |---|---|---|
-| `validate.yml` | every pull request and push to main | checks, tests, the full build, the churn report |
+| `validate.yml` | every pull request and push to main | type check, checks of the records, tests, the full build, checks of the built site, two builds compared; a second job runs the browser check |
 | `deploy.yml` | by hand, owner or admin only, from main | build, publish the difference to R2, deploy the Workers, smoke test, deploy record, IndexNow |
 | `deploy-uat.yml` | by hand, owner or admin only | the same against the UAT bucket and host, never indexed, never announced |
 | `media.yml` | by hand, owner or admin only | upload missing media packs to R2 |
