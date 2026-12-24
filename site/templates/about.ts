@@ -8,6 +8,7 @@ import { esc, h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { Notes, prose } from '../lib/prose.ts';
 import { dataFiles, licenceName, licenceOf } from '../lib/licence.ts';
+import { royalCounts } from '../lib/royal.ts';
 import { byName, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { crumbs } from './parts.ts';
@@ -35,6 +36,7 @@ function fill(store: Store, text: string, file: string): string {
     if (name === 'n' && arg === 'records') return num(store.byId.size);
     if (name === 'n' && arg === 'chapters') return String(store.chapters.length);
     if (name === 'n' && arg === 'reaches') return String(store.reaches.length);
+    if (name === 'n' && (arg === 'royal-kinds' || arg === 'royal-readings')) return num(royalCounts()[arg === 'royal-kinds' ? 'kinds' : 'readings']);
     if (name === 'n' && arg === 'im') return num([...store.byId.values()].filter((r) => r.own === 'im').length);
     if (name === 'n' && arg && store.schema.classes[arg]) return num(store.byClass.get(arg)?.length ?? 0);
     if (name === 'repo') return String(store.site.repository);

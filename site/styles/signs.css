@@ -13,6 +13,9 @@
 .royal-names dt .count { display: block; margin-top: .2rem; font-weight: 400; }
 .royal-names dd { margin: 0; min-width: 0; }
 /* The list is the container that a long name measures itself against. */
+.royal .reading { margin: 0 0 var(--s-3); font-size: var(--t-0); line-height: 1.45; overflow-wrap: anywhere; }
+.royal .reading .say { font-weight: 600; }
+.royal .reading.none { color: var(--text-muted); font-size: var(--t--1); }
 .spellings { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-4) var(--s-6); container-type: inline-size; }
 .spellings li { min-width: 0; max-width: 100%; }
 .spellings .hiero { display: block; font-size: 1.6em; line-height: 1.25; vertical-align: 0; color: var(--text); }

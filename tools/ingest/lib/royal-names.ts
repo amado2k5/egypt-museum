@@ -2,6 +2,7 @@
 // names of a person record. tools/ingest/royal-names.ts reads the files and writes derived/names/.
 // See docs/engineering/05-hieroglyphs.md, section 11.
 import { MdcError, mdcToUnicode } from '../../../site/lib/hiero/mdc.ts';
+import type { Reading } from './royal-readings.ts';
 import type { Src } from './types.ts';
 
 /** One line of tests/fixtures/hiero/wikipedia-royal-names.jsonl: one <hiero> tag of an infobox. */
@@ -62,8 +63,8 @@ export type ArticleNames = {
   skipped: LeftOut[];
 };
 
-/** One line of derived/names/royal-00.jsonl. */
-export type RoyalLine = { id: string } & ArticleNames;
+/** One line of derived/names/royal-00.jsonl. `read` gives the reading of the first spelling of each kind of name. */
+export type RoyalLine = { id: string; read?: Partial<Record<NameKind, Reading>> } & ArticleNames;
 
 /** True when the code has a ring of its own: a "<" that opens a cartouche, a serekh or an enclosure. */
 export function hasRing(mdc: string): boolean {
@@ -169,11 +170,14 @@ export function royalSrc(a: { article: string; revision: number; date: string })
 }
 
 /** One line of the derived file. The keys have a fixed order, so a second run gives the same bytes. */
-export function royalLine(id: string, a: ArticleNames): string {
+export function royalLine(id: string, a: ArticleNames, read: Partial<Record<NameKind, Reading>> = {}): string {
   const name = (n: RoyalName) => ({ kind: n.kind, param: n.param, mdc: n.mdc, ...(n.frame ? { frame: n.frame } : {}), text: n.text, ...(n.warnings?.length ? { warnings: n.warnings } : {}) });
   const left = (l: LeftOut) => ({ param: l.param, mdc: l.mdc, why: l.why });
+  // A reading is kept only for a kind of name whose signs the museum shows.
+  const shown = KINDS.filter((k) => read[k] && a.names.some((n) => n.kind === k));
   return JSON.stringify({
     id, article: a.article, revision: a.revision, date: a.date, names: a.names.map(name),
+    ...(shown.length ? { read: Object.fromEntries(shown.map((k) => [k, read[k]])) } : {}),
     ...(a.refused.length ? { refused: a.refused.map(left) } : {}),
     ...(a.skipped.length ? { skipped: a.skipped.map(left) } : {}),
   });

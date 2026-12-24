@@ -7,23 +7,27 @@ Last updated: 24 December 2026.
 
 ## In short
 
-The museum is a set of files that were built ahead of time. It asks you for no account, no email address and no name. It sets no cookies, loads no tracking code from other companies, and shows no advertising.
+The museum is a set of files that were built ahead of time. It asks you for no account, no email address and no name. It sets no cookies, loads no tracking code, and shows no advertising.
 
 ## What the museum does not collect
 
-The museum collects no personal data about its visitors: no names, no email addresses, no profiles. There is no form that sends your data to the museum. Typefaces, styles and scripts are served from the museum itself, and not from other services.
+The museum collects no personal data about its visitors: no names, no email addresses, no profiles. There is no form that sends your data to the museum. Typefaces, styles, maps and the museum's own scripts are served from the museum itself, and not from other services.
 
 ## What stays on your own device
 
-Two choices are kept in your browser's own storage and are never sent anywhere: the theme (Black Land or Papyrus) and Room mode. You can clear them in your browser's settings. The whole site works without them.
+Two choices are kept in your browser's own storage and are never sent anywhere: the theme (Black Land or Papyrus) and Room mode, which most browsers forget when you close the tab. You can clear them in your browser's settings. The museum works without them.
+
+The search runs on your device: the page fetches parts of the index and compares them there. What you type goes to no search service. When you press Enter, the words become part of the address of the results page. So your browser keeps them in its history, and the network that delivers the page sees that address, as it sees every address you open. The museum keeps no log of it.
 
 ## Who delivers the files
 
-The pages are delivered through the network of Cloudflare, like the pages of islam.museum, and the files are served from the museum's own storage there. Like every service on the internet, the network needs the IP address of your device to send you a file, and it handles that address under its own policy. Cloudflare can count visits at the edge of its network, without cookies and without code in the page; such counts are totals only.
+The pages are delivered through the network of Cloudflare, like the pages of islam.museum, and the files are served from the museum's own storage there. Like every service on the internet, the network needs the IP address of your device to send you a file, and it handles that address under its own policy. Cloudflare can count visits at the edge of its network, without cookies; such counts are totals only.
+
+Cloudflare also adds one small script to every page of islam.museum and its sister sites, at the address `/.webmcp/bridge.js`. It is meant for browsers with a built-in AI assistant, so that the assistant can ask a site questions. In every other browser it stops at once. In a browser of that kind it looks for a service that this museum does not have, and finds nothing. The museum's own pages do not use it.
 
 ## The graph service
 
-One part of the museum asks a small service a question when you use it: the explorer of connections. The service answers a fixed set of questions about the museum's public records. It reads only, it has no accounts, and it stores nothing about you.
+One part of the museum asks a small service a question when you use it: the explorer of connections. The service answers a fixed set of questions about the museum's public records. It only reads, it has no accounts, and it writes nothing about you in its database or in a log. So that no one can overload it, Cloudflare counts the questions that come from one IP address in one minute; the count is not kept after that.
 
 ## When you contact us
 

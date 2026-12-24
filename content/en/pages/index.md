@@ -1,9 +1,9 @@
 ---
 title: About this museum
-desc: A free and open museum of the whole history of Egypt, from the first writing to today.
+desc: A free and open museum of the whole history of Egypt, from the first people in the valley to today.
 ---
 
-egypt.islam.museum is a free, open, all-digital museum of the history of Egypt, from the beginning of recorded history until today. It is a sister museum of [islam.museum](https://islam.museum/), and the first of a family of country museums.
+egypt.islam.museum is a free, open, all-digital museum of the history of Egypt, from the first people in the Nile valley until today. It is a sister museum of [islam.museum](https://islam.museum/), and the first of a family of country museums.
 
 It is for everyone who wants to know Egypt: a child, a student, a teacher, a scholar, a visitor who plans a journey, and every Egyptian who wants to find their own city or village and its past.
 

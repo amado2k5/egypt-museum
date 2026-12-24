@@ -20,7 +20,7 @@ export function parseRoyal(text: string): Map<string, RoyalLine> {
     if (!line) continue;
     const o = JSON.parse(line) as Partial<RoyalLine> & { id: string };
     if (out.has(o.id)) throw new Error(`${ROYAL_DIR}: ${o.id} has two lines`);
-    out.set(o.id, { id: o.id, article: o.article!, revision: o.revision!, date: o.date!, names: o.names ?? [], refused: o.refused ?? [], skipped: o.skipped ?? [] });
+    out.set(o.id, { id: o.id, article: o.article!, revision: o.revision!, date: o.date!, names: o.names ?? [], ...(o.read ? { read: o.read } : {}), refused: o.refused ?? [], skipped: o.skipped ?? [] });
   }
   return out;
 }
@@ -85,6 +85,16 @@ export function royalOf(id: string): RoyalLine | undefined {
 /** Every record that has hieroglyphic names. */
 export function royalIds(): string[] {
   return [...read().names.keys()];
+}
+
+/** How many names the plates show (one for each person and kind of name), and how many of them have a reading in English letters. */
+export function royalCounts(): { kinds: number; readings: number } {
+  let kinds = 0;
+  let readings = 0;
+  for (const line of read().names.values()) {
+    for (const kind of new Set(line.names.map((n) => n.kind))) { kinds++; if (line.read?.[kind]?.say) readings++; }
+  }
+  return { kinds, readings };
 }
 
 /** The ids of the records whose names use the sign. */

@@ -599,12 +599,15 @@ a Horus name and is left out. The museum does not move a name to another kind: t
 "Throne name" because the source has it under `prenomen`. Why: the museum shows what the source says, and a
 rule that sorts names by their signs would be a guess.
 
-### D104 · The name plate shows no reading
+### D104 · The name plate gives the reading of the source, and says so where there is none
 
-The fixture holds the `<hiero>` strings only. So the plate shows the kind, the signs and the code, and no
-reading in English letters. A screen reader hears "Throne name of Hatshepsut in hieroglyphs". Why: the brief
-forbids a reading from memory. To add readings, the fetch tool must also take the text parameters of the infobox
-at the same revision.
+The infoboxes of the English Wikipedia also hold the names as text: in English letters, in transliteration and in
+translation. `tools/hiero/fetch-royal-readings.py` takes that text at the same revisions as the signs, and
+`tools/ingest/lib/royal-readings.ts` tells the three apart. The text is free text, so the rule is strict: a field
+whose lines cannot be told apart gives nothing, a line on doubt ("uncertain", "unknown") ends the reading, and a
+second name in the same field is not mixed in. A name without a reading says so on the page. The counts are in
+`derived/names/royal-report.json`. The first form of the plate had no reading at all, which the brief does not
+allow ("with a Manuel de Codage transliteration and an English reading"); a reading from memory stays forbidden.
 
 ### D105 · The name plate stands at the end of the page header, and a long name shrinks to its column
 

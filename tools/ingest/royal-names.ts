@@ -12,21 +12,30 @@
 //
 // An article joins a person record when its title is the English page of exactly one entity that exactly one
 // person record carries. The tool does not write into the person shards: the generator reads the derived file.
-// The reading of a name in Latin letters is not in the fixture, so the file holds none.
+// - tests/fixtures/hiero/wikipedia-royal-readings.jsonl: the text beside the strings in the same infoboxes, at the
+//   same revisions (made by tools/hiero/fetch-royal-readings.py). lib/royal-readings.ts takes the reading, the
+//   transliteration and the meaning of a name from it, when the lines of the text can be told apart.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { signsIn } from '../../site/lib/hiero/render.ts';
 import { readJsonl } from './lib/jsonl.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { byArticle, joinArticle, KINDS, namesOfArticle, prefixStrings, royalLine, type ArticleNames, type FixtureRow } from './lib/royal-names.ts';
+import { readingsOf, type ReadingRow } from './lib/royal-readings.ts';
 import type { Rec } from './lib/types.ts';
 
 const FIXTURE = 'tests/fixtures/hiero/wikipedia-royal-names.jsonl';
+const READINGS = 'tests/fixtures/hiero/wikipedia-royal-readings.jsonl';
 const OUT_DIR = join(ROOT, 'derived', 'names');
 const dry = process.argv.includes('--dry');
 
 const rows = [...readJsonl<FixtureRow>(join(ROOT, FIXTURE))];
 const articles = byArticle(rows);
+const readingRows = Map.groupBy(readJsonl<ReadingRow>(join(ROOT, READINGS)), (r) => r.article);
+for (const [article, list] of readingRows) {
+  const revision = articles.get(article)?.[0].revision;
+  if (list.some((r) => r.revision !== revision)) throw new Error(`"${article}": the readings and the signs are of two revisions; run tools/hiero/fetch-royal-readings.py again`);
+}
 const prefixes = prefixStrings(rows);
 
 // The entities whose English page is one of the articles.
@@ -66,6 +75,9 @@ for (const [article, list] of [...articles].sort((a, b) => (a[0] < b[0] ? -1 : a
 lines.sort((x, y) => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
 
 const shown = lines.filter((l) => l.a.names.length);
+const readings = (article: string) => readingsOf(readingRows.get(article) ?? []);
+// The kinds of names on the plates, and how many of them have a reading.
+const plates = shown.flatMap((l) => { const read = readings(l.a.article); return [...new Set(l.a.names.map((n) => n.kind))].map((k) => read[k]); });
 const names = shown.flatMap((l) => l.a.names);
 const count = <T extends string>(list: T[]) => Object.fromEntries([...new Set(list)].sort().map((k) => [k, list.filter((x) => x === k).length]));
 const refused = lines.flatMap((l) => l.a.refused.map((r) => ({ id: l.id, article: l.a.article, ...r })));
@@ -77,6 +89,7 @@ const report = {
   fixture: { file: FIXTURE, strings: rows.length, articles: articles.size, firstRevision: dates[0], lastRevision: dates[dates.length - 1] },
   joined: { articles: lines.length, records: shown.length, names: names.length },
   namesByKind: Object.fromEntries(KINDS.map((k) => [k, names.filter((n) => n.kind === k).length])),
+  readings: { namesShown: plates.length, withReading: plates.filter((x) => x?.say).length, withTransliteration: plates.filter((x) => x?.tl).length, withMeaning: plates.filter((x) => x?.means).length },
   recordsByKind: Object.fromEntries(KINDS.map((k) => [k, shown.filter((l) => l.a.names.some((n) => n.kind === k)).length])),
   frames: { fromTheCode: names.filter((n) => !n.frame && n.mdc.includes('<')).length, cartoucheOfTheTemplate: names.filter((n) => n.frame === 'cartouche').length, serekhOfTheTemplate: names.filter((n) => n.frame === 'serekh').length, none: names.filter((n) => !n.frame && !n.mdc.includes('<')).length },
   namesWithWarnings: names.filter((n) => n.warnings?.length).length,
@@ -89,7 +102,7 @@ const report = {
 
 if (!dry) {
   mkdirSync(OUT_DIR, { recursive: true });
-  writeFileSync(join(OUT_DIR, 'royal-00.jsonl'), shown.map((l) => royalLine(l.id, l.a)).join('\n') + '\n');
+  writeFileSync(join(OUT_DIR, 'royal-00.jsonl'), shown.map((l) => royalLine(l.id, l.a, readings(l.a.article))).join('\n') + '\n');
   writeFileSync(join(OUT_DIR, 'royal-report.json'), JSON.stringify(report, null, 1) + '\n');
 }
 console.log(`royal names: ${rows.length} strings of ${articles.size} articles${dry ? ' (not written)' : ''}`);

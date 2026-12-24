@@ -22,7 +22,8 @@ desc: The rules that decide what the museum states, what it shows, and where eac
 
 ## What the museum does not show
 
-- **Qur'an text** is shown only from a fixed, published source. It is never typed, completed or corrected by the museum.
+- **Qur'an text** is not printed in this museum. A page names the sura and the verse and links to the verse in the reader of islam.museum. This museum never types, completes or corrects the text.
+- **Honorifics.** The formulas of respect after the names of prophets and Companions are added by the program that builds the pages, once on a page, and not by a writer.
 - **Prophets and Companions are not pictured.** An icon, a manuscript painting or a relief that shows a prophet or a Companion is described and linked, and not shown. This holds for historical art too.
 - **Human remains** are shown only where an exhibit needs them, behind a notice, with a blurred preview that the visitor chooses to open.
 - **AI pictures.** A picture made by an AI model is always labelled as the model's imagining. The museum never shows an AI portrait of a real person or of a prophet.

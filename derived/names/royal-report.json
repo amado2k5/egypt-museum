@@ -19,6 +19,12 @@
   "throne": 432,
   "birth": 280
  },
+ "readings": {
+  "namesShown": 904,
+  "withReading": 825,
+  "withTransliteration": 693,
+  "withMeaning": 713
+ },
  "recordsByKind": {
   "horus": 181,
   "nebty": 110,

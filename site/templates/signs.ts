@@ -3,8 +3,9 @@
 // The design is in docs/engineering/05-hieroglyphs.md, sections 10 to 12. The styles are site/styles/signs.css.
 import { categoryOrder, codePointLabel } from '../../tools/ingest/lib/signs.ts';
 import { KINDS, royalSrc } from '../../tools/ingest/lib/royal-names.ts';
+import type { Reading } from '../../tools/ingest/lib/royal-readings.ts';
 import { renderHiero, renderHieroReport } from '../lib/hiero/render.ts';
-import { h, num, raw, type Raw } from '../lib/html.ts';
+import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { licenceOf } from '../lib/licence.ts';
 import type { Out } from '../lib/out.ts';
 import type { Notes } from '../lib/prose.ts';
@@ -32,6 +33,15 @@ export function fitClass(text: string): string {
   return `fit-${n}`;
 }
 
+/** The reading of a name: in English letters, in the transliteration of the scholars, and what it means. */
+export function readingLine(read: Reading | undefined): Raw {
+  if (!read) return h`<p class="reading none">${t('name.noreading')}</p>`;
+  return h`<p class="reading">${joinParts([
+    read.say ? h`<b class="say">${read.say}</b>` : '',
+    read.tl ? h`<i lang="egy-Latn">${read.tl}</i>` : '',
+    read.means ? h`<span class="means">“${read.means}”</span>` : ''], ' · ')}</p>`;
+}
+
 /**
  * The hieroglyphic names of a person: each kind of name in words, the signs drawn by the engine, the code of
  * the source and the mark of its source. A screen reader hears the kind of name and whose name it is, not the
@@ -48,6 +58,7 @@ export function royalPlate(store: Store, r: R, notes: Notes): Raw | '' {
     const list = line.names.filter((n) => n.kind === kind);
     if (!list.length) return '';
     const what = t(`name.kind.${kind}`);
+    const read = line.read?.[kind];
     const items = list.map((n, i) => {
       const label = list.length > 1 ? t('name.aria.nth', what, r.label, i + 1, list.length) : t('name.aria', what, r.label);
       let signs: Raw | '' = '';
@@ -58,7 +69,7 @@ export function royalPlate(store: Store, r: R, notes: Notes): Raw | '' {
       }
       return h`<li>${signs}<span class="mdc"><span class="vh">${t('name.code')} </span><code>${n.mdc}</code></span>${notes.mark(src)}</li>`;
     });
-    return h`<div><dt>${what}${list.length > 1 ? h` <span class="count">${t('name.spellings', list.length)}</span>` : ''}</dt><dd><ul class="spellings">${items}</ul></dd></div>`;
+    return h`<div><dt>${what}${list.length > 1 ? h` <span class="count">${t('name.spellings', list.length)}</span>` : ''}</dt><dd>${readingLine(read)}<ul class="spellings">${items}</ul></dd></div>`;
   });
   const framed = !textOnly && line.names.some((n) => n.frame);
   // The codes are the text of their source, so the plate names the source and its licence.

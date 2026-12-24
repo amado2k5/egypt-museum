@@ -543,9 +543,11 @@ the converter writes did not change.
 
 Not done:
 
-- **No reading in English letters.** The fixture holds the `<hiero>` strings only, so the plate shows none.
-  To add readings, `tools/hiero/fetch-royal-names.py` must also fetch the text parameters of the infobox
-  (`prenomen`, `nomen` and their kin), with the same revision.
+- **Some names have no reading.** The text beside the signs in the infoboxes gives a reading for most names
+  (`tools/hiero/fetch-royal-readings.py`, `tools/ingest/lib/royal-readings.ts`, D104). Where the text is missing or
+  its lines cannot be told apart, the plate says that there is no reading. The report file counts them.
+- **A reading belongs to the first spelling.** An infobox gives one text for a kind of name, also when it shows
+  several spellings.
 - **The spelling was not checked against the book index** (Gauthier, Budge). The museum draws what the source
   says, and says so on the plate.
 - **39 articles do not join**, and 16 strings stay refused. They are faults of the source or gaps of the person
