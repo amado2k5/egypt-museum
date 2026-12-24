@@ -129,7 +129,9 @@ export function captionLicence(m: { lic?: string; facts?: { k: string; v: unknow
   const cls = m.lic ? classes[m.lic] : undefined;
   const exact = m.facts?.find((x) => x.k === 'licence')?.v;
   if (!cls && !exact) return undefined;
-  const given = typeof m.x?.licence_url === 'string' && /^https:\/\/creativecommons\.org\//.test(m.x.licence_url) ? m.x.licence_url : undefined;
+  // Only an address of Creative Commons is taken as the address of a licence; an older "http:" form is the same page.
+  const stated = typeof m.x?.licence_url === 'string' ? m.x.licence_url.replace(/^http:\/\//, 'https://') : '';
+  const given = /^https:\/\/creativecommons\.org\//.test(stated) ? stated : undefined;
   const versioned = m.lic === 'cc-by' || m.lic === 'cc-by-sa';
   const url = given ?? (versioned ? undefined : cls?.url);
   return { label: exact ? String(exact) : cls!.label, ...(url ? { url } : {}) };

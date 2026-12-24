@@ -35,5 +35,8 @@ test('the caption names the exact licence and links only to the address of that 
     { label: 'Public domain', url: 'https://creativecommons.org/publicdomain/mark/1.0/' });
   // An address that is not of Creative Commons is not trusted as a licence address.
   assert.deepEqual(captionLicence({ lic: 'cc-by', x: { licence_url: 'https://example.org/licence' } }, CLASSES), { label: 'CC BY' });
+  // The older "http:" address of a Creative Commons licence is the same page.
+  assert.deepEqual(captionLicence({ lic: 'cc-by-sa', facts: [{ k: 'licence', v: 'CC BY-SA 3.0' }], x: { licence_url: 'http://creativecommons.org/licenses/by-sa/3.0/' } }, CLASSES),
+    { label: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/' });
   assert.equal(captionLicence({}, CLASSES), undefined);
 });
