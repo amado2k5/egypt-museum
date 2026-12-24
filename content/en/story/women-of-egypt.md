@@ -166,8 +166,7 @@ On 16 March 1919 between 150 and 300 women of the upper class, in veils, marched
 ## A pilot, a physicist and a voice on the radio
 
 :: period period/kingdom
-:: place group/cairo-university
-:: see person/mufidah-abdul-rahman, person/tawhida-abdel-rahman, person/aisha-abd-al-rahman
+:: see group/cairo-university, person/mufidah-abdul-rahman, person/tawhida-abdel-rahman, person/aisha-abd-al-rahman
 
 [Lotfia Elnadi](/person/lotfia-elnadi/) earned a pilot's licence in 1933. {cite:wikidata Q3260006} The physicist [Sameera Moussa](/person/sameera-moussa/) studied radiation and its use in medicine. She died in a car crash in the United States in 1952. {cite:islam-museum person/sameera-moussa} [Umm Kulthum](/person/umm-kulthum/) sang on the radio each month for some forty years, and listeners across the Arab world followed her. {cite:islam-museum person/umm-kulthum}
 

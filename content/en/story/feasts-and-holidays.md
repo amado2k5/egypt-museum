@@ -58,7 +58,7 @@ The Fatimid caliphs forbade the bathing in some years, as in 978 and 1011. {cite
 :: picture media/wellcome-g9b5qmku
 :: see person/al-mustansir-1029, person/al-amir-bi-ahkam-allah, monument/nilometer-of-rawda
 
-The Fatimids kept a long list of feasts. It held the two Eids and the Shi'i feast of al-Ghadir, but also the Christian Epiphany and Christmas. {cite:khitat-maqrizi v.1 p.1323 "عيد الفطر|وعيد الغدير|الغطاس|الميلاد"} They celebrated six birthdays: those of the Prophet, Ali, Fatima, al-Hasan, al-Husayn and the ruling caliph. {cite:khitat-maqrizi v.1 p.1193 "مولد النبى|فاطمة|الخليفة الحاضر"}
+The Fatimids kept a long list of feasts. It held the two Eids and the Shia feast of al-Ghadir, but also the Christian Epiphany and Christmas. {cite:khitat-maqrizi v.1 p.1323 "عيد الفطر|وعيد الغدير|الغطاس|الميلاد"} They celebrated six birthdays: those of the Prophet, Ali, Fatima, al-Hasan, al-Husayn and the ruling caliph. {cite:khitat-maqrizi v.1 p.1193 "مولد النبى|فاطمة|الخليفة الحاضر"}
 
 At Eid al-Fitr a table of sweet cakes stood in the palace, 300 cubits long. People carried the cakes off, to eat, to keep or to sell. {cite:khitat-maqrizi v.1 p.1089 "عيد الفطر|ثلاثمائة ذراع|فيبيعه"}
 
