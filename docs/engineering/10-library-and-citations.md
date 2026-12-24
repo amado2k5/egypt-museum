@@ -293,6 +293,15 @@ import { cites } from './cites.ts';
 export const CHECKS: Check[] = [hygiene, encoding, safetyCheck, idsCheck, schemaCheck, sourcesCheck, cites, doclinks];
 ```
 
+### A citation of the Qur'an
+
+`{cite:quran 12:21}` cites verse 21 of sura 12, and `{cite:quran 28:7-13}` a run of verses. The museum prints no
+text of the Qur'an, so the checker has no text to compare. It tests the numbers against the table of the suras
+(`schema/quran-suras.json`): a sura or a verse that does not exist is `page-missing`. A verse that exists is
+`unverifiable-by-index`, and the message gives the address of the verse in the reader of islam.museum. **Read
+the verse there before you cite it.** The page prints "sura 12 (Yusuf), verse 21" with that link (decision D85).
+The build makes the same test, so a wrong number cannot reach a page.
+
 ## 5. Finding the page to cite
 
 ```

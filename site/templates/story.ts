@@ -181,6 +181,13 @@ export function storyPages(store: Store, out: Out): number {
   for (const [slug, story] of store.stories) {
     const r = store.byId.get(`story/${slug}`)!;
     if (!store.schema.kinds.story?.[story.kind]) throw new Error(`${story.file}: "${story.kind}" is not a kind of story (schema/kinds.json)`);
+    // A story shows a picture on a classroom screen: the picture must be one that the museum shows to everyone.
+    for (const p of story.parts) {
+      if (!p.picture) continue;
+      const m = store.byId.get(p.picture);
+      if (!m?.file) throw new Error(`${story.file}: the picture ${p.picture} of the part "${p.title}" has no file in the museum`);
+      if (m.flags?.length) throw new Error(`${story.file}: the picture ${p.picture} of the part "${p.title}" has the flag "${m.flags.join(', ')}"; a story does not use it`);
+    }
     out.page(r.url, readingPage(store, story, r));
     out.page(`${r.url}show/`, showPage(store, story, r));
     n += 2;

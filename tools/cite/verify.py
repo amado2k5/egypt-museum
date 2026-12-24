@@ -104,6 +104,13 @@ def verify_marker(marker: dict, sources: dict, books: Books, variants: dict) -> 
         entry.update({k: v for k, v in more.items() if v not in (None, [], '')})
         return entry, say
 
+    if marker['slug'] == 'quran':
+        # A verse is cited by its numbers. The museum prints no text of the Qur'an, so there is no text to compare:
+        # the numbers must be those of a verse that exists, and the page links to the reader of islam.museum.
+        ref = citelib.quran_ref(marker['loc'])
+        if 'error' in ref:
+            return done('page-missing', ref['error'])
+        return done('unverifiable-by-index', 'a verse is cited by its numbers: read it in the reader before you cite it, ' + ref['url'], leaf=ref['url'])
     source = sources.get(sid)
     if source is None:
         return done('source-missing', f'there is no record {sid} in data/source/')

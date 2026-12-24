@@ -1,11 +1,13 @@
 // The format of a story file (content/en/story/<slug>.md) and the record that the museum makes from it.
+// The trial story is a .txt file: a .md file outside content/ is read as a document, and its links are tested as paths.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
-import { parseStory, recordsOf, storyRecord } from '../site/lib/story.ts';
+import { PART_WORDS, VIEW_WORDS, parseStory, recordsOf, storyRecord, wordCount } from '../site/lib/story.ts';
+import { Notes, prose, quranRef } from '../site/lib/prose.ts';
 
-const FILE = resolve(import.meta.dirname, 'fixtures/story/trial-walk.md');
+const FILE = resolve(import.meta.dirname, 'fixtures/story/trial-walk.txt');
 const text = readFileSync(FILE, 'utf8');
 const FRONT = '---\ntitle: A title\nkind: exhibit\nline: One line.\nby: a model\nwritten: 2026-12-24\n---\n\n';
 
@@ -70,4 +72,37 @@ test('the record of a story names what the story features, and refuses a record 
   assert.ok(r.rel?.every((e) => e[0] === 'features'));
   known.delete('place/edfu');
   assert.throws(() => storyRecord(s, (id) => known.has(id)), /place\/edfu/);
+});
+
+test('the text of a part is short enough for one screen', () => {
+  // Markers and the addresses of links are not words that a visitor reads.
+  assert.equal(wordCount('The king [Khufu](/person/khufu/) built it. {cite:some-book p.12 "built|king"}'), 5);
+  const words = (n: number) => Array.from({ length: n }, () => 'word').join(' ') + '.';
+  const story = (part: string) => FRONT + 'Opening.\n\n## Part\n\n' + part + '\n';
+  assert.doesNotThrow(() => parseStory(story(words(PART_WORDS)), 'x.md', 'x'));
+  assert.throws(() => parseStory(story(words(PART_WORDS + 1)), 'x.md', 'x'), /has 121 words; a part has at most 120/);
+  const views = (n: number) => `Text.\n\n:: view One\n\n${words(n)}\n\n:: view Two\n\nText.\n\n:: end`;
+  assert.doesNotThrow(() => parseStory(story(views(VIEW_WORDS)), 'x.md', 'x'));
+  assert.throws(() => parseStory(story(views(VIEW_WORDS + 1)), 'x.md', 'x'), /the view "One" .* has 91 words/);
+});
+
+test('a verse of the Qur\'an is cited by its numbers, linked to the reader, and never printed', () => {
+  assert.deepEqual(quranRef('12:21'), { loc: 'sura 12 (Yusuf), verse 21', url: 'https://islam.museum/en/words/quran/12/#v21' });
+  assert.deepEqual(quranRef('28:7-13'), { loc: 'sura 28 (Al-Qasas), verses 7 to 13', url: 'https://islam.museum/en/words/quran/28/#v7' });
+  // The numbers are tested against the table of the suras: sura 12 has 111 verses, and there are 114 suras.
+  assert.doesNotThrow(() => quranRef('12:111'));
+  assert.throws(() => quranRef('12:112'), /Sura 12 of the Qur'an has 111 verses/);
+  assert.throws(() => quranRef('115:1'), /no sura 115/);
+  assert.throws(() => quranRef('12:0'), /has 111 verses/);
+  assert.throws(() => quranRef('12:30-21'), /has 111 verses/);
+  assert.throws(() => quranRef('Yusuf 21'), /<sura>:<verse>/);
+  assert.throws(() => quranRef(''), /<sura>:<verse>/);
+  // In prose the marker becomes a numbered note; the note carries the words and the address.
+  const notes = new Notes();
+  const html = prose('The sura tells that he was sold in Egypt. {cite:quran 12:21}', notes).s;
+  assert.match(html, /<sup class="cite">/);
+  assert.equal(notes.list.length, 1);
+  assert.equal(notes.list[0].id, 'source/quran');
+  assert.equal(notes.list[0].loc, 'sura 12 (Yusuf), verse 21');
+  assert.equal(notes.list[0].url, 'https://islam.museum/en/words/quran/12/#v21');
 });

@@ -43,6 +43,13 @@ export type Story = {
 };
 
 const DIRECTIVE = /^::\s*([a-z]+)\s*(.*?)\s*$/;
+/** The most words of the text of one part, and of one view: a slide is one screen, also on a television. */
+export const PART_WORDS = 120;
+export const VIEW_WORDS = 90;
+/** The words of a text that a visitor reads: citation markers and the addresses of links do not count. */
+export function wordCount(text: string): number {
+  return text.replace(/\{cite:[^}]*\}/g, ' ').replace(/\]\([^)]*\)/g, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+}
 const ID = /^[a-z]+\/[a-z0-9][a-z0-9-]*$/;
 /** A link of the prose to a record: the address is the id between slashes. */
 const RECORD_LINK = /\]\(\/([a-z]+\/[a-z0-9][a-z0-9-]*)\/\)/g;
@@ -119,6 +126,11 @@ export function parseStory(text: string, file: string, slug: string): Story {
     for (const v of p.views) { v.text = v.text.trim(); if (!v.text) throw new Error(`${file}: the view "${v.label}" of the part "${p.title}" has no text`); }
     if (p.views.length === 1) throw new Error(`${file}: the part "${p.title}" has one view; a matter that is told in more than one way needs at least two`);
     if (!p.text && !p.views.length) throw new Error(`${file}: the part "${p.title}" has no text`);
+    const words = wordCount(p.text) + wordCount(p.after);
+    if (words > PART_WORDS) throw new Error(`${file}: the part "${p.title}" has ${words} words; a part has at most ${PART_WORDS}, so that its slide is one screen`);
+    for (const v of p.views) {
+      if (wordCount(v.text) > VIEW_WORDS) throw new Error(`${file}: the view "${v.label}" of the part "${p.title}" has ${wordCount(v.text)} words; a view has at most ${VIEW_WORDS}`);
+    }
   }
   return story;
 }
