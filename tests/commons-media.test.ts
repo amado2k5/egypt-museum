@@ -231,6 +231,10 @@ test('when Commons names no author and the licence asks for a credit, the line n
   assert.equal(creditOf('This image comes from the Travelers in the Middle East Archive (TIMEA) where it is available at the following Uniform Resource Identifier (URI): 9166'),
     'Travelers in the Middle East Archive (TIMEA)');
   assert.equal(creditOf('SMB-digital : Bild'), 'SMB-digital');
+  assert.equal(creditOf('https://finna.fi/Record/museovirasto.b5d1c87e'), 'Finnish Heritage Agency');
+  assert.equal(creditOf('http://hdl.handle.net/1887.1/item:920648'), 'Leiden University Libraries');
+  assert.equal(creditLine({ artist: 'Unknown, 9th-century mint masters', credit: 'CNG', license: 'CC BY-SA 2.5' }),
+    'Unknown, 9th-century mint masters; credit: CNG, CC BY-SA 2.5, via Wikimedia Commons');
   assert.equal(creditOf('Own work'), '');
   // Nothing to name: the line stays as it was. The public domain asks for no credit.
   assert.equal(creditLine({ artist: '', credit: 'Own work', license: 'CC BY-SA 4.0' }), 'Unknown author, CC BY-SA 4.0, via Wikimedia Commons');

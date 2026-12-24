@@ -48,9 +48,9 @@ export function authorOf(artist: string | undefined): string {
   return clip(a, 140) || 'Unknown author';
 }
 
-/** True when Commons names no author: "Unknown author", "Unknown artist", "Anonymous". */
+/** True when Commons names no author: "Unknown author", "Unknown artist", "Anonymous", "Unknown, 9th-century mint masters". */
 export function authorUnknown(author: string): boolean {
-  return /^(?:unknown(?: (?:author|artist|photographer))?|anonymous|anon\.?)$/i.test(author);
+  return /^(?:unknown(?: (?:author|artist|photographer)|, .+)?|anonymous|anon\.?)$/i.test(author);
 }
 
 /** Where the uploader says the picture comes from: the first line. "Own work" and "Unknown source" say nothing. */
@@ -63,6 +63,8 @@ export function originOf(credit: string | undefined): string {
 const HOLDERS: [RegExp, string][] = [
   [/wellcomeimages\.org|wellcomecollection\.org|wellcome collection/i, 'Wellcome Collection'],
   [/travelers in the middle east archive/i, 'Travelers in the Middle East Archive (TIMEA)'],
+  [/finna\.fi\/Record\/museovirasto/i, 'Finnish Heritage Agency'],
+  [/hdl\.handle\.net\/1887\.1\//i, 'Leiden University Libraries'],
   [/german federal archive/i, 'German Federal Archive (Deutsches Bundesarchiv)'],
 ];
 

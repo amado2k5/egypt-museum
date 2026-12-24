@@ -21,7 +21,8 @@ const read = <T>(file: string): T => JSON.parse(readFileSync(join(ROOT, file), '
 /** The lists of the repository have one entry a line, so that a change can be read. */
 function write(file: string, v: object, pad: number): void {
   const one = ' '.repeat(pad), two = ' '.repeat(pad * 2);
-  const line = (x: unknown) => JSON.stringify(x).replace(/","/g, '", "').replace(/":(?=["[{\dtf])/g, '": ');
+  const line = (x: unknown): string => Array.isArray(x) ? `[${x.map(line).join(', ')}]`
+    : x && typeof x === 'object' ? `{${Object.entries(x).map(([k, y]) => `${JSON.stringify(k)}: ${line(y)}`).join(', ')}}` : JSON.stringify(x);
   const text = Object.entries(v).map(([k, x]) => `${one}${JSON.stringify(k)}: ${Array.isArray(x) && x.length ? `[\n${x.map((e) => two + line(e)).join(',\n')}\n${one}]` : JSON.stringify(x)}`).join(',\n');
   const out = `{\n${text}\n}\n`;
   if (JSON.stringify(JSON.parse(out)) !== JSON.stringify(v)) throw new Error(`${file}: the text that was made does not hold the same data`);
