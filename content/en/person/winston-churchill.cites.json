@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/frus-1943cairotehran","loc":"p.294","hash":"21870ed29980ae78","status":"verified","terms":["Cairo","Chiang","Kai"],"missing":["China","Japan"],"hint":["Mena House"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1943cairotehran","loc":"p.295","hash":"16b77790bc868bfb","status":"verified","hint":["native guides"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1943cairotehran","loc":"p.296","hash":"16b77790bc868bfb","status":"verified","hint":["sun dip behind"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1943cairotehran","loc":"p.330","hash":"76db4aaa85978b85","status":"verified","terms":["Alamein","Tunisia"],"missing":["Churchill"],"hint":["Alamein"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1943cairotehran","loc":"p.657","hash":"9c1f71bcd7bb1a3e","status":"verified","terms":["Turkey","Cairo"],"missing":["Churchill","Roosevelt"],"hint":["Ismet Inonu"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1931","hash":"913854f000804209","status":"verified","terms":["Churchill","Congress","United","States","American"],"hint":["token"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.2014","hash":"9f19c7f7a3e35393","status":"verified","missing":["American"],"hint":["scuttle"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/wikidata","loc":"Q8016","hash":"74131112898eedde","status":"unverifiable-by-index"}
+]}
