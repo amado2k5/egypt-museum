@@ -7,7 +7,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { indexReview, reviewProblems, type Review } from '../ingest/lib/commons-review.ts';
-import { LINK_CLASSES, linkProblems, readLinks } from '../ingest/lib/pictures.ts';
+import { LINK_CLASSES, linkProblems, readLinks, readRefused, REFUSED_FILE, type Refused } from '../ingest/lib/pictures.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { readIndex } from '../media/lib/pack-index.ts';
 import { PACK_LIMIT } from '../media/lib/pack-plan.ts';
@@ -173,7 +173,10 @@ export const licences: Check = {
     // The picture links: the file itself, and then every link as one more `img` under the rules above.
     const links = readLinks();
     const flagsOfMedia = new Map(media.map((m) => [m.rec.id, m.rec.flags ?? []]));
-    const ofLinks: Problem[] = linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id));
+    let refused: Refused[] = [];
+    const ofRefused: Problem[] = [];
+    try { refused = readRefused(); } catch (e) { ofRefused.push({ file: REFUSED_FILE, message: (e as Error).message }); }
+    const ofLinks: Problem[] = [...ofRefused, ...linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id), refused)];
     for (const l of links) pictures.push({ file: l.file, line: l.line, id: l.id, img: l.img, flags: linkable.get(l.id) ?? [] });
     const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy?: boolean }>;
     const reviewFile = join(ROOT, 'schema', 'media-review', 'commons.json');

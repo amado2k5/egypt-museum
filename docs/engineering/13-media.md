@@ -67,7 +67,10 @@ list, from the sidecar file that the harvest wrote beside the picture:
 
 - `id` is `media/commons-<page id>`, `file.base` is `commons/<page id>`;
 - `label` is the title of the file without `File:` and the ending; `desc` is the description of the file when it
-  is in Latin letters, otherwise the title;
+  is in Latin letters and says what the picture shows, otherwise the title. The description of a museum's upload
+  is often the dump of its catalogue card: from a card of the Rijksmuseum or of the Library of Congress the tool
+  takes the title of the object, and a card that says nothing of the picture ("Photograph; Photographs", a
+  digital id) gives way to the title of the file (`captionOf`);
 - `lic` is the licence class; the fact `licence` keeps the licence as Commons names it (`CC BY-SA 4.0`) and
   `x.licence_url` its address (section 12 has the rules of the classes);
 - `credit` is the author, the licence and the words "via Wikimedia Commons"; when Commons names no author and
@@ -316,23 +319,29 @@ release before the commit with its index is deployed, or the workflow `media.yml
 
 ## 10. Not done, and known limits
 
-- **Nine sets of Commons wait.** Their pictures are not derived, so they have no media records yet (the check
-  `licences` asks for every file of every record). In `tools/ingest/commons-media.ts` they are in the list
-  `WAITING`: `description-de-l-egypte` (3,336 pictures, 30 megapixels each on average), `islamic-architecture-cairo`
-  (4,514), `history-of-cairo` (2,902), `october-war-1973` (1,692), `elephantine-papyri` (743),
-  `egyptian-revolution-2011` (588), `suez-crisis` (588), `egyptian-revolution-1919` (168),
-  `egyptian-revolution-1952` (134): 14,665 records in a trial run. With four workers, while other jobs ran, the
-  Mac made 1,233 Commons pictures in 806 seconds (1.5 in a second; 0.9 in the slowest part). So the nine sets
-  need about three to five hours; this is an estimate. About 1,380 of their pictures are made already and wait
-  in `$EGYPT_WORK/media/commons/`; so do not use `--prune` before the sets are added. For each set: look at every one of its pictures first (section 12), then move its name to `SETS`, run
+- **Sets of Commons that wait.** A set enters the museum only after every one of its pictures was looked at
+  (section 12). In `tools/ingest/commons-media.ts` the sets that wait are in the list `WAITING`:
+<!-- waiting:start -->
+  `description-de-l-egypte` (3,336 files of the harvest), `egyptian-revolution-2011` (595 files of the harvest),
+  `elephantine-papyri` (743 files of the harvest), `history-of-cairo` (2,971 files of the harvest),
+  `islamic-architecture-cairo` (4,991 files of the harvest), `october-war-1973` (1,805 files of the harvest),
+  `suez-crisis` (607 files of the harvest).
+<!-- waiting:end -->
+  For each set: list its pictures and look at every one (section 12), move its name to `SETS`, run
   `node tools/ingest/commons-media.ts`, then `node tools/media/derive.ts --sets <name>`, then
-  `node tools/ingest/commons-media.ts` again if a picture failed, then `node tools/media/pack.ts` and
-  `node tools/check/media.ts`.
-- The trial run over all fourteen sets flagged 30 Commons pictures `human-remains` and 24 `prophet-depiction`,
-  left out 64 records by the content-safety rule, and found 99 files that are not usable pictures. 1,540 of the
+  `node tools/ingest/commons-media.ts` again if a picture failed, then `node tools/media/pack.ts`,
+  `node tools/check/media.ts` and `node tools/ingest/pictures.ts`. With four workers, while other jobs ran, the
+  Mac made 1,233 Commons pictures in 806 seconds. Many pictures of the waiting sets are made already and wait in
+  `$EGYPT_WORK/media/commons/`; so do not use `--prune` before the sets are added.
+- **Three sets wait for another reason: `october-war-1973`, `suez-crisis` and `egyptian-revolution-2011`.** They
+  can hold pictures of the wounded and the dead, and pictures of living people whom no caption names, and nobody
+  has looked at them. They are not to be added by moving a name: their look must ask, picture by picture, whether
+  the museum may show a person who is hurt, dead or alive and unnamed, and the founder's rule on human remains
+  ("only where the exhibit needs them, behind a notice") decides.
+- The trial run of 23 December over all fourteen sets, by words alone, flagged 30 Commons pictures
+  `human-remains` and 24 `prophet-depiction`, left out 64 records by the content-safety rule, and found 99 files
+  that are not usable pictures. 1,540 of the
   16,373 titles are in Hebrew, Arabic, Cyrillic or Chinese letters: the label of such a record is not English.
-- The sets of the wars and the revolutions can hold pictures of the wounded and the dead that no caption names.
-  The flag `human-remains` does not find those. Whoever links these pictures to records must look at them.
 - The flags come from words. A picture whose record does not name what it shows is not flagged. Every run of an
   ingest tool writes the flagged records, with the words that gave the flag, to its statistics file in
   `$EGYPT_WORK/objects/` for a person to review. For the pictures of Commons this is no longer the only reader:
@@ -375,7 +384,7 @@ flagged people with the marks that gave the flag to `$EGYPT_WORK/no-depiction/im
 
 **Two tests keep a picture away, as for `prophet-depiction`** (decision D74 is the model):
 
-1. No tool gives a flagged person a picture. The picture linker of section 12 leaves the person out, and it
+1. No tool gives a flagged person a picture. The picture linker of section 13 leaves the person out, and it
    links no picture that stands in the Commons category of a flagged person to any record. The check `licences`
    reports a flagged person with an `img`, in the records and in the link file.
 2. Every template takes the pictures of a record from `picturesOf` (`site/templates/parts.ts`), which gives none
@@ -463,6 +472,11 @@ with the word that did it (`notOfEgypt`), and every picture that the list droppe
   category "PD Egypt" and no other ground: no "PD-old", no "PD US expired"). Such a file is public domain in
   Egypt; its status elsewhere is not checked. That is the museum's class `egypt-pd`, which is read and cited but
   never copied, so the picture gets no record. A file with a second ground stays `pd`.
+- **Public domain by the law of one other country alone.** The same holds when the only grounds are the law of
+  one country that is not the United States ("PD Israel", "PD-Syria", "PD France" alone, "PD China" beside
+  "PD Egypt"): no record. A ground of the United States ("PD US expired", "PD-1996"), an old work ("PD-old-70",
+  "PD Old", the category "Author died more than 70 years ago…"), or the author's own gift ("PD-self") makes the
+  file `pd`. The list of country names is `LOCAL_PD` in `tools/ingest/lib/commons-media.ts`.
 - **A Creative Commons licence without the number of its version** is not copied (decision D73). No harvested
   file has one today; the rule is in the code so that it holds for the next harvest.
 - **A picture that an AI tool made or changed** gets no record: a title or a category with "AI-generated",
@@ -493,21 +507,28 @@ still below `$EGYPT_WORK/media/commons/`.
   before its picture was flagged stays in R2, and the plan only says how many such files there are. After a
   flag, delete the keys that `hidden-files.ts` printed from the bucket by hand.
 
-### The numbers of the look of 24 December 2026
+### The sets in the museum
 
-All 1,708 pictures of the five sets were looked at on 39 contact sheets of 48 pictures; 31 doubtful pictures were
-enlarged.
+"Looked at" counts every picture of the set that was on a contact sheet, also those that a rule left out
+afterwards. "The licence allows" is the number that the `looked` entry of the list holds.
 
-| Set | Looked at | Left out by the licence or as AI-made | Left out by the place words | Dropped after the look | In the museum |
+<!-- sets:start -->
+| Set | Looked at | Of these, the licence allows | Left out by the place words | Dropped after the look | In the museum |
 |---|--:|--:|--:|--:|--:|
-| `bonfils` | 1,081 | 2 | 780 | 65 | 234 |
-| `frith-egypt` | 235 | 2 | 0 | 2 | 231 |
-| `prisse-d-avesnes` | 382 | 0 | 0 | 0 | 382 |
-| `david-roberts-egypt` | 9 | 0 | 0 | 0 | 9 |
-| `lepsius-denkmaeler` | 1 | 0 | 0 | 0 | 1 |
-| **All** | **1,708** | **4** | **780** | **67** | **857** |
+| `bonfils` | 1,081 | 1,070 | 772 | 64 | 234 |
+| `david-roberts-egypt` | 9 | 9 | 0 | 0 | 9 |
+| `egyptian-revolution-1919` | 99 | 95 | 0 | 17 | 78 |
+| `egyptian-revolution-1952` | 21 | 19 | 0 | 6 | 13 |
+| `frith-egypt` | 235 | 233 | 0 | 2 | 231 |
+| `lepsius-denkmaeler` | 1 | 1 | 0 | 0 | 1 |
+| `prisse-d-avesnes` | 382 | 382 | 0 | 0 | 382 |
+| **All** | **1,828** | **1,809** | **772** | **89** | **948** |
+<!-- sets:end -->
 
-- The list has 15 `flag` entries (all `prophet-depiction`: the mosaic of the Chora church, the altars of Calvary,
+**The look of the first five sets (24 December 2026).** 1,708 pictures on 39 contact sheets of 48 pictures; 31
+doubtful pictures were enlarged.
+
+- The list got 15 `flag` entries (all `prophet-depiction`: the mosaic of the Chora church, the altars of Calvary,
   the grotto of the Nativity, the chapel of Ecce Homo, and church interiors hung with icons), 10 `clear` entries
   (the photographs of places that the words had flagged) and 68 `drop` entries. All 25 flagged or cleared
   pictures are of Jerusalem, Bethlehem, Damascus or Istanbul, so none of them is in the museum; their entries
@@ -515,11 +536,107 @@ enlarged.
 - Two pictures of the museum are hidden: David Roberts's "The Israelites Leaving Egypt" in two files (the words
   flagged them; the look kept the flag, because the scene is the story of Moses). Two are veiled as human
   remains: Bonfils's "Mumienhändler" in two files.
-- 3 pictures left as `egypt-pd`, 1 as changed by an AI tool (an "Upscayl" copy); 33 pictures have the class
-  `no-known-restrictions`; 12 credit lines now name whom the file credits.
+- 3 pictures left as `egypt-pd`, 9 as public domain in Israel or Lebanon only, 1 as changed by an AI tool (an
+  "Upscayl" copy); 33 pictures have the class `no-known-restrictions`; 12 credit lines now name whom the file
+  credits.
 - 48 files of 16 pictures were removed from `$EGYPT_WORK/media/commons/` (45 with `hidden-files.ts --remove`,
   3 of `commons/95205274` by name). The files of the other pictures that left stay on the disk until the branch
   of the museums' catalogues, which still has records for them, is merged with this one.
-- The pack tool kept `pack-0001.tar` and `pack-0002.tar` and wrote `pack-0003.tar` again: 2,468 files,
-  281,148,928 bytes, SHA-256 `c7ea2b7eeb2d4b0a6fa099b90836094f3934c4f77ba01efb7a86837e14f45a5c`. The index now
-  has 44,742 files of 15,987 pictures, 3,327,954,220 bytes; 2,465 files and 277,534,834 bytes are of Commons.
+- The pack tool kept `pack-0001.tar` and `pack-0002.tar` and wrote `pack-0003.tar` again without the 2,449 files
+  that left: 2,468 files, 281,148,928 bytes, SHA-256
+  `c7ea2b7eeb2d4b0a6fa099b90836094f3934c4f77ba01efb7a86837e14f45a5c`.
+
+**The revolutions of 1919 and 1952 (24 December 2026).** 120 pictures on four contact sheets, 9 enlarged. Most
+pictures that the harvest holds for these two sets are press photographs that Commons keeps as public domain in
+Egypt only: 182 of them left by that rule before the look, and 6 more as public domain in France, India, Syria
+or China only. No picture shows a prophet, and none shows the dead or the wounded. 23 pictures got a `drop` entry:
+
+- 8 that are not of Egypt or not of the event (London, Tunis, Geneva, a sculpture by Rodin that Commons files
+  under the wrong Dusé, a protest of 2011);
+- 8 whose licence cannot be what the file page says: a studio portrait of the 1930s, photographs of 1942 and of
+  the 1950s and a magazine cover of 1936 that their uploaders give as their own work or as CC0, and two whose
+  ground "the author died seventy years ago" cannot hold for a picture of 1956 or for an undated portrait;
+- 7 that the museum does not need: two close views of the bronze figure with a bare torso at the foot of the
+  monument to Saad Zaghloul (in doubt: left out), a street festival with living people whom no caption names, a
+  heap of rubbish, a printed banner, a drain cover, and a picture whose title is keyboard noise.
+
+The licence was judged only where the look made the doubt plain. Nobody checked the licence of every picture
+against its source.
+
+## 13. The picture linker: pictures for places, monuments, people, states, events and works
+
+A media record of Commons has no edge, so until now only museum objects had pictures. `tools/ingest/pictures.ts`
+gives the records of six classes (`event`, `monument`, `person`, `place`, `state`, `work`) the pictures that
+belong to them. Run it after every run of `commons-media.ts`:
+
+```
+node tools/ingest/pictures.ts --dry    # the counts, nothing written
+node tools/ingest/pictures.ts          # writes derived/pictures/<class>.jsonl
+```
+
+**Two rules link a picture to a record**, and both rest on statements that other people made and that the museum
+already holds:
+
+1. the file name of the picture is the record's image statement on Wikidata (P18);
+2. one of the picture's categories on Commons is the record's Commons category on Wikidata (P373). This rule
+   does not hold for people: the category of a person holds everything about the person, and a picture "of" a
+   person must be the one that Wikidata names.
+
+A record of the Wikidata ingest carries the two statements in `x.p18` and `x.commonscat`. A record of
+islam.museum carries neither; for it the tool reads P18 and P373 of the record's Wikidata entity from the
+compact work file `$EGYPT_WORK/wd/compact.jsonl`.
+
+**The order.** The picture of the image statement leads. The pictures of the category follow, the largest
+original first, and the id decides a tie. A picture flagged `human-remains` goes to the end and never leads; a
+record whose pictures all show human remains gets none. At most 12 pictures a record (`MAX_PICTURES`).
+
+**Never linked:**
+
+- a picture flagged `prophet-depiction`;
+- any picture to a person flagged `no-depiction`; and a picture that is the image statement of such a person, or
+  stands in the person's category, is linked to no record at all;
+- a picture to an event or a work whose name is a scene of a prophet;
+- the back of a card or a print (the categories "Reverses", "Versos");
+- the second copy of a picture among the pictures of one record: a file with the same size and the same
+  fingerprint as an earlier one (two uploads of one scan), and a cropped copy of a file that is there. The
+  fingerprint is 64 bits, read from a grey copy of 9 by 8 pixels of the smallest derivative; the tool keeps the
+  fingerprints in `$EGYPT_WORK/pictures/prints.json`. Two uploads of one plate differ in 0 to 7 bits, two
+  different pictures of one size in 16 or more; the limit is 10 (`SAME_PRINT`). A first rule compared the
+  descriptions, and called eight photographs of one street, with one caption and from one camera, copies of
+  each other. Where the derivatives are not on the disk no fingerprint is read and no second copy is found;
+- a link that a person looked at and refused, in `schema/picture-links.json`: a category also holds pictures
+  that do not show the thing itself (the title page of an album, a view of the neighbouring temple). An entry
+  names the record, the picture and the reason; the picture stays in the museum and may belong to other records.
+
+**Where the links live.** One line a record in `derived/pictures/<class>.jsonl`, sorted by id:
+`{"id":"monument/kv2","img":["media/commons-20098846"],"by":["category"]}`; `by` names the rule of each picture.
+The links are not written into the shards of `data/`: a shard belongs to the one tool that writes it, and the
+records of islam.museum are read-only copies (decision D-pictures-6). `load()` in `site/lib/store.ts` reads the
+files and adds the pictures to the record's `img`, after the pictures that the record has of its own. The
+templates need no change: the first picture is the lead picture of the page, the others are the gallery, lazy.
+
+**The check `licences`** reads the link files too. It fails when a line names a record that does not exist, a
+class that gets no pictures, a person flagged `no-depiction`, a picture that is not a media record, a picture
+flagged `prophet-depiction`, a lead picture flagged `human-remains`, more than 12 pictures, a picture twice, a
+link that `schema/picture-links.json` refuses, or when a file is not sorted.
+
+The tool writes its counts, and every record that a rule left without pictures, to
+`$EGYPT_WORK/pictures/link-stats.json`.
+
+### The numbers of 24 December 2026
+
+<!-- links:start -->
+948 pictures of Commons and 24,005 records with an image statement, a category or a Wikidata
+entity. 63 records get 148 picture links: 50 monuments, 10 places, 3 people. 142 links
+come from the category and 6 from the image statement. 38 second copies were not linked, 14 pictures were
+beyond the twelve of their record, 2 pictures are flagged `prophet-depiction`, and 6 links are
+refused by the list.
+<!-- links:end -->
+
+Every one of the 111 links that the rules first gave for the five sets was looked at on a contact sheet, and so
+were the 48 links that the sets of the two revolutions added; the look gave the 6 refusals of
+`schema/picture-links.json`.
+
+The number is small because the first sets are sets of photographers, not of places: the large sets (Islamic
+Cairo, the history of Cairo, the Description de l'Égypte) wait for their look (section 10), and the lead
+pictures of Wikidata's image statements are not harvested yet.

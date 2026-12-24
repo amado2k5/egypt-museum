@@ -21,7 +21,17 @@ const clip = (s: string, max: number): string => {
 
 /** Text of a sidecar field with no markup, on one line. */
 export function plain(s: string | undefined): string {
-  return tidy((s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+  return tidy(entities((s ?? '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' '));
+}
+
+const ENTITY: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+/** The few character references that the Commons API leaves in its text: "Sinai &amp; Plain" gives "Sinai & Plain". */
+function entities(text: string): string {
+  return text.replace(/&(?:#(\d{1,6})|#x([0-9a-f]{1,5})|(amp|lt|gt|quot|apos|nbsp));/gi, (whole, dec, hex, name) => {
+    if (name) return ENTITY[name.toLowerCase()];
+    const code = dec ? Number(dec) : parseInt(hex, 16);
+    return code > 31 && code < 0x110000 ? String.fromCodePoint(code) : whole;
+  });
 }
 
 /** The title of a file without "File:" and without the ending: "File:Karnak (Bonfils).jpg" gives "Karnak (Bonfils)". */
@@ -105,6 +115,22 @@ export function rawCategories(s: Sidecar): string[] {
   return (s.categories ?? '').split('|').map((c) => plain(c)).filter(Boolean);
 }
 
+/**
+ * What a description says of the picture, when the description is the dump of a catalogue card. The Rijksmuseum
+ * and the Library of Congress give the title of the object inside a row of field names; a card of the New York
+ * Public Library, of the Bibliothèque nationale or of the Met ("Photograph; Photographs") says nothing of the
+ * picture, and then the title of the file serves.
+ */
+export function captionOf(description: string): string | undefined {
+  const desc = plain(description);
+  const rijks = /^Identificatie\s*Titel\(s\):\s*(.+?)\s*Objecttype:/.exec(desc);
+  if (rijks) return rijks[1].replace(/\s*\(titel op object\)\s*$/, '').trim() || undefined;
+  const loc = /^Title:\s*(.+?)\s*Abstract\/medium:/.exec(desc);
+  if (loc) return loc[1].trim() || undefined;
+  if (/^(?:Digital ID:|Sujet :|Identificatie\b)/.test(desc) || /^Photographs?(?:; Photographs?)*$/.test(desc)) return undefined;
+  return desc || undefined;
+}
+
 export type CommonsLicence = { cls: string; copy: boolean; name: string; why?: string };
 
 /**
@@ -114,7 +140,14 @@ export type CommonsLicence = { cls: string; copy: boolean; name: string; why?: s
  * - "No restrictions" is a statement of the holding institution, not the public domain: it has a class of its own.
  * - A file that Commons holds as public domain on the ground of Egyptian law alone ("PD Egypt") is public domain
  *   in Egypt; its status elsewhere is not checked. That is the class `egypt-pd`, which the museum does not copy.
+ *   The same holds for the law of any one country other than the United States ("PD Israel", "PD-Syria",
+ *   "PD France" alone): the museum is read everywhere, so such a file is not copied either.
  */
+/** A ground of the public domain that is the law of one country other than the United States. */
+const LOCAL_PD = /^PD[- ](?:Egypt|France|Israel|Syria|Lebanon|Palestine|Jordan|Iraq|Iran|Turkey|Ottoman|Sudan|Libya|China|India|Japan|Russia|Italy|Germany|Sweden|New Zealand|Australia|Canada)\b/i;
+/** A ground that holds nearly everywhere: the author died seventy years ago or more. */
+const LONG_DEAD = /^Author died more than (?:[7-9]\d|\d{3,}) years ago\b/i;
+
 export function commonsLicence(s: Sidecar): CommonsLicence {
   const name = plain(s.license);
   if (NO_KNOWN.test(name)) return { cls: 'no-known-restrictions', copy: true, name: 'No known copyright restrictions' };
@@ -124,9 +157,13 @@ export function commonsLicence(s: Sidecar): CommonsLicence {
     return { cls: lic.cls, copy: false, name, why: `the licence "${name}" names no version` };
   }
   if (lic.cls === 'pd') {
-    const grounds = rawCategories(s).filter((c) => /^PD(?:[- ]|$)/i.test(c) && !/missing SDC/i.test(c));
-    if (grounds.length && grounds.every((c) => /^PD[- ]Egypt/i.test(c))) {
-      return { cls: 'egypt-pd', copy: false, name, why: 'public domain in Egypt only (the one ground on Commons is "PD Egypt")' };
+    const cats = rawCategories(s);
+    const grounds = cats.filter((c) => /^PD(?:[- ]|$)/i.test(c) && !/missing SDC/i.test(c));
+    if (grounds.length && grounds.every((c) => LOCAL_PD.test(c)) && !cats.some((c) => LONG_DEAD.test(c))) {
+      if (grounds.every((c) => /^PD[- ]Egypt/i.test(c))) {
+        return { cls: 'egypt-pd', copy: false, name, why: 'public domain in Egypt only (the one ground on Commons is "PD Egypt")' };
+      }
+      return { cls: 'read-only', copy: false, name, why: 'public domain by the law of one country only (Commons names no other ground); the status elsewhere is not checked' };
     }
   }
   return { cls: lic.cls, copy: true, name };
@@ -196,7 +233,7 @@ export function commonsMediaRecord(
   if (!s.description_url || !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(s.description_url)) return { why: 'no file page' };
   const label = fileTitle(s.title);
   if (!label) return { why: 'no title' };
-  const desc = plain(s.description);
+  const desc = captionOf(s.description ?? '');
   const flags = flagsAfterLook(commonsFlags(s), look);
   const hidden = flags.includes('prophet-depiction');
   const facts: Fact[] = [];
@@ -209,7 +246,8 @@ export function commonsMediaRecord(
   return {
     rec: {
       id: `media/commons-${id}`, kind: 'image', label: clip(label, 90),
-      // The description of the file is the alternative text when it is in Latin letters; otherwise the title is.
+      // The description of the file is the alternative text when it is in Latin letters and says what the picture
+      // shows; otherwise the title is.
       desc: clip(desc && LATIN.test(desc) ? desc : label, 240),
       facts,
       ...(hidden ? {} : { file: { base: picture.base, w: picture.w, ow: picture.ow, oh: picture.oh, fmt: picture.fmt } }),

@@ -31,11 +31,17 @@ import type { Rec } from './lib/types.ts';
 // schema/media-review/commons.json, move the name from WAITING to SETS, run this tool, then
 // `node tools/media/derive.ts --sets <name>` and `node tools/media/pack.ts`, and commit the records and the pack
 // index together (the check `licences` asks for every file of every record).
-export const SETS: string[] = ['bonfils', 'david-roberts-egypt', 'frith-egypt', 'lepsius-denkmaeler', 'prisse-d-avesnes'];
-/** Sets of the harvest whose pictures are not derived yet. `docs/engineering/13-media.md`, section 10, says why. */
+export const SETS: string[] = [
+  'bonfils', 'david-roberts-egypt', 'egyptian-revolution-1919', 'egyptian-revolution-1952', 'frith-egypt', 'lepsius-denkmaeler',
+  'prisse-d-avesnes',
+];
+/**
+ * Sets of the harvest that are not in the museum: nobody has looked at every one of their pictures yet.
+ * `docs/engineering/13-media.md`, section 10, says why, and why the sets of the two wars and of 2011 wait longest.
+ */
 export const WAITING: string[] = [
-  'description-de-l-egypte', 'egyptian-revolution-1919', 'egyptian-revolution-1952', 'egyptian-revolution-2011',
-  'elephantine-papyri', 'history-of-cairo', 'islamic-architecture-cairo', 'october-war-1973', 'suez-crisis',
+  'description-de-l-egypte', 'egyptian-revolution-2011', 'elephantine-papyri', 'history-of-cairo', 'islamic-architecture-cairo',
+  'october-war-1973', 'suez-crisis',
 ];
 
 /** A JSON file of the repository whose problems stop the tool. */

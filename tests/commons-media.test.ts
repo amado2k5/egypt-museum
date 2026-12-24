@@ -1,9 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import {
-  aiMade, authorOf, authorUnknown, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle,
-  flagsAfterLook, originOf, plain,
-} from '../tools/ingest/lib/commons-media.ts';
+import { aiMade, authorOf, authorUnknown, captionOf, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle, flagsAfterLook, originOf, plain } from '../tools/ingest/lib/commons-media.ts';
 
 const picture = { base: 'commons/123', w: [400, 960], ow: 1500, oh: 1000, fmt: 'avif' };
 const side = {
@@ -72,6 +69,28 @@ test('a Commons record has the licence class, the credit, the file page and the 
   assert.equal(r.flags, undefined);
   assert.equal(r.rel, undefined);
   assert.deepEqual((r.x as { categories: string[] }).categories, ['Karnak', '1867 in Egypt']);
+});
+
+test('the character references that the Commons API leaves in its text are read', () => {
+  assert.equal(plain('Convent of Sinai &amp; Plain of the Assemblage'), 'Convent of Sinai & Plain of the Assemblage');
+  assert.equal(plain('Caire&#160;: l&#39;entr&eacute;e &quot;du&quot; port &lt;1870&gt;'), 'Caire : l\'entr&eacute;e "du" port <1870>');
+  assert.equal(fileTitle('File:Types&amp;Portraits.jpg'), 'Types&Portraits');
+});
+
+test('the dump of a catalogue card gives its title, or nothing', () => {
+  assert.equal(captionOf('IdentificatieTitel(s): Tempel in Nubië (Zuid-Egypte). Nubie Temple de Kerdusch (Egypte) (titel op object)Objecttype: foto Objectnummer: RP-F-F00992-BZ'),
+    'Tempel in Nubië (Zuid-Egypte). Nubie Temple de Kerdusch (Egypte)');
+  assert.equal(captionOf('IdentificatieTitel(s): Poort van de citadel, Caïro, EgypteObjecttype: stereofoto Objectnummer: RP-F-1999-103'), 'Poort van de citadel, Caïro, Egypte');
+  assert.equal(captionOf('Title: Temple at Qirṭāsī, Egypt Abstract/medium: 1 photographic print : albumen.'), 'Temple at Qirṭāsī, Egypt');
+  assert.equal(captionOf('Digital ID: 81485. Beato, Antonio -- Photographer. [186-188-] Source: [Collection of photographs of Egypt and Nubia.]'), undefined);
+  assert.equal(captionOf('Photograph; Photographs'), undefined);
+  assert.equal(captionOf('Sujet : Photographie -- 19e siècle Palestine -- photographie Égypte'), undefined);
+  assert.equal(captionOf('Karnak, the third pylon.'), 'Karnak, the third pylon.');
+  assert.equal(captionOf(''), undefined);
+  // The record takes the title of the file when the card says nothing.
+  const made = commonsMediaRecord({ ...side, description: 'Photograph; Photographs' }, picture);
+  assert.ok('rec' in made);
+  assert.equal(made.rec.desc, 'Karnak. Ruines du 3me pylône (Bonfils)');
 });
 
 test('a description that is not in Latin letters is not the alternative text; the title is', () => {
@@ -213,6 +232,22 @@ test('a file that is public domain on the ground of Egyptian law alone is not co
   assert.deepEqual(why('Karnak'), { cls: 'pd', copy: true, name: 'Public domain' });
   assert.deepEqual(why('CC-Zero|PD Egypt', 'CC0'), { cls: 'cc0', copy: true, name: 'CC0' });
   assert.match((commonsMediaRecord({ ...side, categories: 'PD Egypt|Cairo' }, picture) as { why: string }).why, /public domain in Egypt only/);
+});
+
+test('a file that is public domain by the law of one other country alone is not copied either', () => {
+  const why = (categories: string) => commonsLicence({ license: 'Public domain', categories });
+  for (const c of ['PD Israel|Jaffa', 'PD-Syria', 'PD France|Postcards of Alexandria', 'PD China|PD Egypt', 'PD-New Zealand', 'PD China 1996', 'PD-Ottoman']) {
+    assert.deepEqual({ cls: why(c).cls, copy: why(c).copy }, { cls: 'read-only', copy: false }, c);
+    assert.match(why(c).why!, /law of one country only/);
+  }
+  // A ground of the United States, an old work, or the author's own gift make it the public domain.
+  for (const c of ['PD France|PD US expired', 'PD Sweden|PD-1996', 'PD Israel|PD Old', 'PD-self', 'PD France|PD-old-100-expired', 'PD US|PD-Syria|PD Old']) {
+    assert.deepEqual(why(c), { cls: 'pd', copy: true, name: 'Public domain' }, c);
+  }
+  // Commons names the long death of the author in a category of its own.
+  assert.equal(why('PD Egypt|Author died more than 100 years ago public domain images|CC-PD-Mark').cls, 'pd');
+  assert.equal(why('PD-Ottoman|Author died more than 70 years ago public domain images').cls, 'pd');
+  assert.equal(why('PD Egypt|Author died more than 50 years ago public domain images').cls, 'egypt-pd');
 });
 
 test('a Creative Commons licence without the number of its version is not copied (D73)', () => {

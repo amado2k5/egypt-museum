@@ -12,7 +12,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { readJsonl } from './lib/jsonl.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
-import { classOf, LINK_CLASSES, LINK_DIR, linkLine, linkPictures, type Picture, type Target } from './lib/pictures.ts';
+import sharp from 'sharp';
+import { classOf, LINK_CLASSES, LINK_DIR, linkLine, linkPictures, printOf, readRefused, type Picture, type Target } from './lib/pictures.ts';
 import type { Rec } from './lib/types.ts';
 import { best, val, type WdEntity } from './lib/wd.ts';
 
@@ -32,6 +33,7 @@ function* records(cls: string, prefix = '', only?: string[]): Generator<Rec> {
 
 // 1. The pictures of Commons.
 const pictures: Picture[] = [];
+const smallest = new Map<string, string>();
 for (const m of records('media', 'commons-')) {
   const loc = m.src?.[0]?.loc;
   const also = Array.isArray(m.x?.also) ? (m.x.also as unknown[]).filter((x): x is string => typeof x === 'string') : [];
@@ -39,8 +41,31 @@ for (const m of records('media', 'commons-')) {
   const cats = Array.isArray(m.x?.categories) ? (m.x.categories as unknown[]).filter((x): x is string => typeof x === 'string') : [];
   pictures.push({
     id: m.id, titles, categories: cats, flags: m.flags ?? [], pixels: (m.file?.ow ?? 0) * (m.file?.oh ?? 0),
-    ...(m.desc ? { desc: m.desc } : {}), ...(m.file?.ow && m.file?.oh ? { size: `${m.file.ow}x${m.file.oh}` } : {}),
+    ...(m.file?.ow && m.file?.oh ? { size: `${m.file.ow}x${m.file.oh}` } : {}),
   });
+  if (m.file) smallest.set(m.id, join(WORK, 'media', `${m.file.base}-${Math.min(...m.file.w)}.${m.file.fmt}`));
+}
+
+// The fingerprints of the pictures that share their size with another picture: only those can be two uploads of
+// one scan. A fingerprint is read from the smallest derivative and kept in a work file; where the derivatives
+// are not on the disk the pictures have none, and then no second copy is found.
+const printsFile = join(WORK, 'pictures', 'prints.json');
+const prints: Record<string, string> = existsSync(printsFile) ? JSON.parse(readFileSync(printsFile, 'utf8')) : {};
+const sizes = new Map<string, number>();
+for (const p of pictures) if (p.size) sizes.set(p.size, (sizes.get(p.size) ?? 0) + 1);
+let read = 0;
+for (const p of pictures) {
+  if (!p.size || (sizes.get(p.size) ?? 0) < 2) continue;
+  const file = smallest.get(p.id);
+  if (!prints[p.id] && file && existsSync(file)) {
+    prints[p.id] = printOf(await sharp(file).greyscale().resize(9, 8, { fit: 'fill' }).raw().toBuffer());
+    read++;
+  }
+  if (prints[p.id]) p.print = prints[p.id];
+}
+if (read && !DRY) {
+  mkdirSync(join(WORK, 'pictures'), { recursive: true });
+  writeFileSync(printsFile, JSON.stringify(Object.fromEntries(Object.entries(prints).sort()), null, 0) + '\n');
 }
 
 // 2. The records, and the Wikidata entities of the records that carry no statement of their own.
@@ -76,7 +101,7 @@ const targets: Target[] = recs.map((r) => {
 });
 
 // 3. The links.
-const { links, stats, left } = linkPictures(pictures, targets);
+const { links, stats, left } = linkPictures(pictures, targets, readRefused());
 const byClass = new Map<string, string[]>();
 for (const l of links) byClass.set(classOf(l.id), [...(byClass.get(classOf(l.id)) ?? []), linkLine(l)]);
 

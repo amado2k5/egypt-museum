@@ -441,7 +441,7 @@ caught by the look that every picture gets anyway.
 is not copied.** "No restrictions" (No known copyright restrictions, the statement of a holding institution on
 Flickr) has its own class, `no-known-restrictions`, and is no longer stored as public domain. A file whose one
 ground on Commons is "PD Egypt" has the class `egypt-pd` and gets no record, as `schema/licences.json` rules for
-that class. A picture that an AI tool made or changed gets no record. Why: the founder's rule copies "only
+that class; so does a file whose only grounds are the law of one other country that is not the United States. A picture that an AI tool made or changed gets no record. Why: the founder's rule copies "only
 material whose licence allows reuse", so the record must say truly what the source claims; and the museum had
 already decided for its books that public domain in Egypt, with the status elsewhere unchecked, is read and
 cited but not copied. **Open for the founder:** the rule names the public domain and the Creative Commons
@@ -454,3 +454,13 @@ the class in `schema/licences.json` takes them all out at the next run.
 file credits.** "Unknown artist; credit: Mbzt 2011, CC BY 3.0, via Wikimedia Commons". Why: third-party material
 keeps its credit; for a photograph of an ancient work the "artist" is unknown and the photographer, who holds
 the licence, stands in the other field.
+
+**D-pictures-6 · Picture links are derived data in `derived/pictures/`, made by two rules, and a person can refuse
+one.** A picture of Commons belongs to a record when its file name is the record's image statement on Wikidata,
+or when one of its categories is the record's Commons category (not for people). The links are written to
+`derived/pictures/<class>.jsonl` and the site adds them to the record when it loads; they are not written into
+the shards. A link that a person looked at and found wrong goes into `schema/picture-links.json`. Why: both
+rules rest on statements that are already sourced, so a link needs no new judgement by a model; a shard belongs
+to the one tool that writes it, and islam.museum's records are read-only copies, so a second tool must not write
+into either; and a category on Commons is wide enough to hold the title page of a book beside the fortress it is
+filed under, which only a look finds.

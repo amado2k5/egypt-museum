@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { commonsName, linkLine, linkPictures, linkProblems, MAX_PICTURES, readLinks, type LinkLine, type Picture, type Target } from '../tools/ingest/lib/pictures.ts';
+import { commonsName, linkLine, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readLinks, readRefused, refusedProblems, type LinkLine, type Picture, type Target } from '../tools/ingest/lib/pictures.ts';
 import { applyPictureLinks } from '../site/lib/store.ts';
 
 const pic = (n: number, x: Partial<Picture> = {}): Picture => ({ id: `media/commons-${n}`, titles: [`File:Picture ${n}.jpg`], categories: [], flags: [], pixels: 1000, ...x });
@@ -126,22 +126,34 @@ test('an event or a work whose name is a scene of a prophet gets no picture; a b
 });
 
 test('the second copy of a picture is left out: the same scan twice, and a cropped copy', () => {
-  const plate = 'Tribute to Amenhotep III from Histoire de l\'art égyptien (1878).';
   const pictures = [
-    pic(1, { categories: ['TT57'], desc: plate, size: '2500x2000', pixels: 5_000_000 }),
-    pic(2, { categories: ['TT57'], desc: plate, size: '2500x2000', pixels: 5_000_000 }),
-    // The same words and another size is another scan.
-    pic(3, { categories: ['TT57'], desc: plate, size: '1200x900', pixels: 1_080_000 }),
+    pic(1, { categories: ['TT57'], size: '2500x2000', print: 'ff00ff00ff00ff00', pixels: 5_000_000 }),
+    // A second upload of the scan: one bit of the fingerprint differs.
+    pic(2, { categories: ['TT57'], size: '2500x2000', print: 'ff00ff00ff00ff01', pixels: 5_000_000 }),
+    // The same fingerprint and another size is another scan.
+    pic(3, { categories: ['TT57'], size: '1200x900', print: 'ff00ff00ff00ff00', pixels: 1_080_000 }),
     pic(4, { titles: ['File:Portico LCCN94514511.jpg'], categories: ['TT57'], pixels: 900 }),
     pic(5, { titles: ['File:Portico LCCN94514511 (cropped).jpg'], categories: ['TT57'], pixels: 800 }),
-    // A short description says too little to call two files one picture.
-    pic(6, { categories: ['TT57'], desc: 'Thebes', size: '10x10', pixels: 100 }), pic(7, { categories: ['TT57'], desc: 'Thebes', size: '10x10', pixels: 100 }),
+    // Two photographs of one street from one camera: the same size, another picture (16 bits differ).
+    pic(6, { categories: ['TT57'], size: '4000x3000', print: '0123456789abcdef', pixels: 100 }), pic(7, { categories: ['TT57'], size: '4000x3000', print: '0123456789ab3210', pixels: 100 }),
+    // Without a fingerprint nothing is called a copy.
+    pic(8, { categories: ['TT57'], size: '30x30', pixels: 90 }), pic(9, { categories: ['TT57'], size: '30x30', pixels: 90 }),
   ];
   const { links, stats } = linkPictures(pictures, [target('monument/tt57', { commonscat: 'TT57' })]);
-  assert.deepEqual(links[0].img, ['media/commons-1', 'media/commons-3', 'media/commons-4', 'media/commons-6', 'media/commons-7']);
+  assert.deepEqual(links[0].img, ['media/commons-1', 'media/commons-3', 'media/commons-4', 'media/commons-6', 'media/commons-7', 'media/commons-8', 'media/commons-9']);
   assert.equal(stats['second copy of a picture of the same record, not linked'], 2);
   // A cropped copy alone stays: it is the only picture.
   assert.deepEqual(linkPictures([pictures[4]], [target('monument/tt57', { commonscat: 'TT57' })]).links[0].img, ['media/commons-5']);
+});
+
+test('the fingerprint of a picture and the distance of two fingerprints', () => {
+  // A grey copy of 9 by 8: each row falls from left to right, so every pixel is brighter than the next.
+  const falling = Uint8Array.from({ length: 72 }, (_, i) => 200 - (i % 9) * 10);
+  assert.equal(printOf(falling), 'ffffffffffffffff');
+  assert.equal(printOf(new Uint8Array(72)), '0000000000000000');
+  assert.equal(printDistance('ffffffffffffffff', '0000000000000000'), 64);
+  assert.equal(printDistance('ff00ff00ff00ff00', 'ff00ff00ff00ff01'), 1);
+  assert.equal(printDistance('0123456789abcdef', '0123456789abcdef'), 0);
 });
 
 test('the back of a card is never linked', () => {
@@ -215,4 +227,44 @@ test('the check of the link files', () => {
   const many = Array.from({ length: 13 }, (_, i) => `media/commons-${100 + i}`);
   for (const m of many) media.set(m, []);
   assert.deepEqual(problems([line('monument/karnak', many, 1)]), ['monument/karnak: has 13 pictures; the limit is 12']);
+});
+
+test('a link that a person refused is not made, and the picture stays for other records', () => {
+  const pictures = [pic(1, { categories: ['Luxor Temple'], pixels: 900 }), pic(2, { categories: ['Luxor Temple'], pixels: 100 }), pic(3, { titles: ['File:Lead.jpg'] })];
+  const targets = [
+    target('monument/abu-haggag-mosque', { commonscat: 'Luxor Temple' }), target('monument/luxor-temple', { commonscat: 'Luxor Temple' }),
+    target('person/someone', { p18: ['Lead.jpg'] }),
+  ];
+  const { links, stats } = linkPictures(pictures, targets, [
+    { id: 'monument/abu-haggag-mosque', img: 'media/commons-1', why: 'the temple, not the mosque' },
+    { id: 'person/someone', img: 'media/commons-3', why: 'another person of the same name' },
+  ]);
+  assert.deepEqual(links, [
+    { id: 'monument/abu-haggag-mosque', img: ['media/commons-2'], by: ['category'] },
+    { id: 'monument/luxor-temple', img: ['media/commons-1', 'media/commons-2'], by: ['category', 'category'] },
+  ]);
+  assert.equal(stats['link refused after a look'], 2);
+});
+
+test('the list of refused links: its shape, the file of the repository, and the check of a refused link', () => {
+  assert.deepEqual(refusedProblems({ not: [] }), []);
+  assert.deepEqual(refusedProblems({}), ['"not" is not a list']);
+  assert.deepEqual(refusedProblems({ not: [
+    { id: 'deity/amun', img: 'media/commons-1', why: 'x' },
+    { id: 'monument/karnak', img: 'commons-1', why: 'x' },
+    { id: 'monument/karnak', img: 'media/commons-2', why: ' ' },
+    { id: 'monument/karnak', img: 'media/commons-3', why: 'x' }, { id: 'monument/karnak', img: 'media/commons-3', why: 'x' },
+  ] }), [
+    '"deity/amun" is not a record that gets pictures from the linker',
+    'monument/karnak: "commons-1" is not a media record',
+    'monument/karnak: the entry for media/commons-2 does not say why',
+    'monument/karnak: media/commons-3 is refused twice',
+  ]);
+  // The list of the repository has the right shape.
+  assert.ok(Array.isArray(readRefused()));
+  const line: LinkLine = { id: 'monument/karnak', img: ['media/commons-1'], by: ['category'], file: 'derived/pictures/monument.jsonl', line: 1 };
+  assert.deepEqual(
+    linkProblems([line], () => [], () => [], [{ id: 'monument/karnak', img: 'media/commons-1', why: 'x' }]).map((p) => p.message),
+    ['monument/karnak: the link to media/commons-1 was refused after a look (schema/picture-links.json)'],
+  );
 });
