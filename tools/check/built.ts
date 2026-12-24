@@ -47,6 +47,9 @@ export function pageProblems(file: string, html: string, origin: string): string
     if (!/\salt="/.test(m[0])) { p.push(`an image has no alt attribute: ${m[0].slice(0, 80)}`); break; }
     if (!/\swidth="\d+"/.test(m[0]) || !/\sheight="\d+"/.test(m[0])) { p.push(`an image has no width and height: ${m[0].slice(0, 80)}`); break; }
   }
+  // Text that was escaped twice shows its entity to the visitor (`&quot;` on the page). The cause is in a template.
+  const twice = /&amp;(?:quot|amp|lt|gt|#\d+|#x[0-9a-f]+);/i.exec(html);
+  if (twice) p.push(`text that is escaped twice: "${html.slice(Math.max(0, twice.index - 30), twice.index + twice[0].length)}"`);
   // The content security policy allows no inline style and no inline script.
   if (/<style[\s>]/.test(html)) p.push('a <style> element (inline styles are not allowed)');
   if (/<[a-z][^>]*\sstyle="/.test(html)) p.push('a style attribute (inline styles are not allowed)');
