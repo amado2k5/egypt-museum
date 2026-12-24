@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.563","hash":"f6465c1caa4fa6e3","status":"verified","terms":["Valley","35"],"missing":["1898"],"hint":["conceal them from grave","Siptah"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n562"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.564","hash":"3535df1c8a75b54c","status":"verified","terms":["Isis","Nephthys","Osiris"],"hint":["waiting upon the body of Osiris"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n563"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.564","hash":"5a82e3acfa9e0464","status":"verified","missing":["Siptah","125"],"hint":["19th Dyn"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n563"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.508","hash":"0d9142fd704e73e4","status":"verified","hint":["Edward R. Ayrton","nothing of much interest or value"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n507"},
+{"s":"source/lucas-ancient-egyptian-materials-1926","loc":"p.157","hash":"32b7c0bd2e233779","status":"verified","hint":["tomb of Siptah","looks like orpiment"],"offset":0,"leaf":"https://archive.org/details/AncientEgyptianMaterials/page/n156"},
+{"s":"source/met-open-access","loc":"544717","hash":"8fe3ea0753984f8a","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q366941","hash":"5a82e3acfa9e0464","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q366941","hash":"ac28cef3a96fdc65","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+An obelisk is one single stone with four sides and a small pyramid on top, and Egypt has lost many of its own to other countries. {cite:king-cleopatras-needle-1883 p.23 "single upright stone with four sides|pyramidion"} {cite:king-cleopatras-needle-1883 p.30 "transported to Paris"} It stood for a ray of the sun, turned to stone. {cite:moret-the-nile-and-egyptian-civilization-1927 p.203 "petrified ray"}
+
+The pharaohs had them cut from the red granite of [Aswan](/place/aswan/). {cite:king-cleopatras-needle-1883 p.23 "red granite"} One never left the rock: the builders gave up the [unfinished obelisk](/monument/unfinished-obelisk/) when they found cracks. {cite:engelbach-the-aswan-obelisk-with-some-remarks-on-the-ancient "fissures|abandoned"} For the two of [Hatshepsut](/person/hatshepsut/) at Karnak her official [Senenmut](/person/senenmut/) used forced labour. After seven months the blocks were free. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.395 "levied the necessary forced labour|exactly seven months later"} Their tops were covered with precious metal, so that "their rays flood the Two Lands". {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.395 "Their rays flood the Two Lands"}
+
+Foreign rulers carried obelisks away. The Assyrian king Assurbanipal had two taken to Nineveh in 664 BCE, and others stand in Rome. {cite:king-cleopatras-needle-1883 p.31 "transported from Egypt to Nineveh|taken to Rome"} One of a pair from Luxor is in [Paris](/monument/luxor-obelisk/). {cite:king-cleopatras-needle-1883 p.30 "still standing, but the other"} [Muhammad Ali](/person/muhammad-ali/) gave one to the king of Britain. {cite:king-cleopatras-needle-1883 p.47 "received as a gift the prostrate obelisk"} It was nearly lost in a storm at sea, and now stands beside the Thames in London. {cite:king-cleopatras-needle-1883 p.50 "Bay of Biscay"} {cite:king-cleopatras-needle-1883 p.51 "present position on the Thames Embankment"}

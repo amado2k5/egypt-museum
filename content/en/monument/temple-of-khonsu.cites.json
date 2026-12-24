@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.154","hash":"7cf52191e1f58028","status":"verified","terms":["Ramesses","294","Khonsu","247"],"hint":["Khonsu-Temple"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n153"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.516","hash":"052773d43ca1329b","status":"verified","missing":["1914"],"hint":["characteristic example"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n515"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.516","hash":"05731f1b5d169fc9","status":"verified","terms":["Karnak","Amun","Mut"],"missing":["Khonsu"],"hint":["moon-god","son of Amon and Mut"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n515"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.516","hash":"22eed6467dc148c3","status":"verified","terms":["Herihor"],"hint":["priest-king Herihor"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n515"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.516","hash":"2c26098bb4294e82","status":"verified","terms":["Ramesses"],"hint":["reared the walls"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n515"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.516","hash":"5a8ab7ed1757fbfd","status":"verified","missing":["Pinedjem"],"hint":["high-priest Pinotem I"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n515"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.517","hash":"22eed6467dc148c3","status":"verified","terms":["Herihor"],"hint":["offers incense before the sacred boats"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n516"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.517","hash":"58044887f56e6d9c","status":"verified","hint":["dark chambers"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n516"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.517","hash":"7f48fefa9837974f","status":"verified","hint":["sacred boat of Khons"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n516"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.518","hash":"93a7562d52f2bb06","status":"verified","terms":["Pilgrims"],"hint":["representations of foot-prints"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n517"}
+]}

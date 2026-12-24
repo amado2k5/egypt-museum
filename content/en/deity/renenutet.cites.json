@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.307","hash":"6495c5f611eea82a","status":"verified","hint":["goddess of the harvest","offerings with wine and flowers"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n306"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.473","hash":"0e320d8512fa22df","status":"verified","hint":["offerings to the snake goddess"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n472"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.473","hash":"e95df9d5eb7e0424","status":"verified","hint":["scribe of the granary"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n472"},
+{"s":"source/petrie-religious-life-in-ancient-egypt-1924","loc":"p.211","hash":"10695e8d52d82b74","status":"verified","missing":["Renenutet"],"hint":["figured as a cobra"],"offset":0,"leaf":"https://archive.org/details/religiouslifeina00petr/page/n210"},
+{"s":"source/petrie-religious-life-in-ancient-egypt-1924","loc":"p.211","hash":"1e2717f9f62fe902","status":"verified","hint":["great stack of threshed corn","little shrine"],"offset":0,"leaf":"https://archive.org/details/religiouslifeina00petr/page/n210"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.48","hash":"bea58b191043ba98","status":"verified","hint":["actually dedicated to the goddess"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n47"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.170","hash":"10695e8d52d82b74","status":"verified","missing":["Renenutet"],"hint":["goddess of the harvest"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n169"}
+]}
