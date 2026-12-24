@@ -3,16 +3,16 @@
 This document describes how the museum makes its place records: every governorate, district, city, town, village
 and quarter of Egypt, and the ancient places, with names in English and in Arabic. The tool is
 `tools/ingest/places.ts`. The name rules are in `tools/ingest/lib/placenames.ts`, and their tests are in
-`tests/placenames.test.ts`. The numbers in this document were read from the tool's run of 24 December 2026,
-after the changes that an independent review of the first version asked for (section 11).
+`tests/placenames.test.ts`. The numbers in this document were read from the tool's run of 24 December 2026, after
+the changes that a second independent review asked for (section 11).
 
 ## 1. The promise and the limit
 
 The founder's brief: a visitor from any village in Egypt finds it, with its name in English and in Arabic, where it
 is, and what belongs to it.
 
-What the museum has on 24 December 2026: 17,015 place records of its own. Of these, 14,121 have a name in Arabic
-and 16,838 have a point. The backbone is the administrative list (27 governorates, 365 districts, 5,715 units).
+What the museum has on 24 December 2026: 16,942 place records of its own. Of these, 14,206 have a name in Arabic
+and 16,767 have a point. The backbone is the administrative list (27 governorates, 365 districts, 5,716 units).
 The other records come from Wikidata, GeoNames, Pleiades and OpenStreetMap.
 
 The limit: the administrative list names villages and quarters, not every hamlet. Hamlets (`ʿizba`, `nagʿ`) come
@@ -28,7 +28,7 @@ add; see section 9.
 | Wikidata | Settlements and other places: names, kinds, parents, points, population, links to Wikipedia | CC0 | `wikidata/queries/egypt-settlements.json`; the compact entities |
 | GeoNames | Populated places and administrative rows: names, points, feature codes | CC BY 4.0 | `places/geonames/EG.zip` |
 | Pleiades | Ancient places: names in their languages, kinds, periods, points | CC BY 3.0 | `places/pleiades/` |
-| OpenStreetMap | Settlements that no other source has | ODbL 1.0 | `index/gazetteer/egypt-places.jsonl` (rows with an `osm:` id only) |
+| OpenStreetMap | Settlements that no other source has (446 records), and the Arabic name of 43 records of other sources that had none | ODbL 1.0 | `index/gazetteer/egypt-places.jsonl` (rows with an `osm:` id only) |
 | geoBoundaries (gbOpen, EGY, ADM2) | The district polygons: the museum finds the district of a point with them, and the record names this source for that relation | CC BY 3.0 IGO | `schema/geo/districts.json` |
 | islam.museum | The link to its page of the same place | (a link only) | `$EGYPT_WORK/im/records.jsonl` |
 
@@ -43,49 +43,70 @@ each spelling.
 ## 3. What the tool does, in order
 
 1. **Entries.** One entry for each row of the joined gazetteer and for each Wikidata place that the gazetteer does
-   not have (28,595 entries). A Wikidata entity takes the GeoNames row that Wikidata itself names. A Wikidata
-   entity and a GeoNames row that differ only in spelling ("Ezbet El Qunn", "‘Izbat al Qinn") are one entry when
-   they lie within 1 km of each other (100 pairs). A city does not take the row of its district, and a district
-   does not take the row of a quarter.
-2. **Which entity is a district.** An entity is a district when its own label, the title of its article, or its
+   not have (28,618 entries). A Wikidata entity takes the GeoNames row that Wikidata itself names, when the two
+   fit: they lie within 10 km of each other, or the entity has no point and the names are alike (155 rows joined by
+   this tool; 25 stated identifiers are not used). A Wikidata entity and a GeoNames row are also one entry when
+   they have the same name and lie within 3 km (33), or when their names are alike and they lie within 1 km (94). A
+   city does not take the row of its district, and a district does not take the row of a quarter.
+2. **What "alike" means.** When both entries have an Arabic name, the Arabic names decide, and nothing else does:
+   "Izbat Umar" (عزبة عمر) is not "Izbat Amr" (عزبة عمرو). A number is a part of a name: "Abis 3" is not "Abis 4".
+   Only when one of the two has no Arabic name, the consonants of the Latin spelling decide ("Bilmisht",
+   "Bel-Masht"). One exception: an entry and a unit of one district within 1 km, with the same Latin spelling
+   letter for letter, vowels too, are one place ("San Stefano"; 11). An Arabic name of GeoNames that does not spell
+   the Latin name of its own row is a slip of the keyboard and does not count ("طفر دنوهيا" for Kafr Dunūhyā).
+3. **Which entity is a district.** An entity is a district when its own label, the title of its article, or its
    type says so ("مركز سوهاج", "Sohag District (markaz)"). An alias does not count: the city of Sohag has the alias
-   "مركز سوهاج", and it is the city. Only a district entity joins a district of the list.
-3. **Units.** A village, city or quarter matches a unit of the list in the same district by one of these, in
-   order: the same Arabic name; the same Arabic name but for the article ("كفر الغرين", "كفر غرين"); the first of
-   two joined names ("X and its dependencies"); the same consonants in the Latin spelling ("Bilmisht",
-   "Bel-Masht"), within 3 km when the entry has no Arabic name and within 1 km when it has one. A city or a town
-   does not join a unit whose name says `markaz` or `qism`. 4,659 units have an entry of another source.
-4. **Far entries.** An entry whose point is far from the point of its unit is another place with the same name. It
-   becomes a place of its own (40 entries). "Far" is 5 km in the valley. In a district of the desert, where one
-   unit covers a wide land, it is a quarter of the diagonal of the district, at most 150 km. A city or town with
-   the name of the unit, in the district of the unit, always is the unit.
-5. **Neighbours.** The entries that are left are compared with their neighbours: an entry within 1 km of an entry
-   of a unit, with a like name, joins that unit (20); two entries within 500 m of each other with a like name are
-   one place (15). GeoNames has some places in two rows; the second row is not used (12). Two entities of Wikidata
-   always stay two records.
-6. **Records of units.** One record for each governorate, unit and district. A district gets its label from its
+   "مركز سوهاج", and it is the city. An entity that only its type calls a district, beside one that its name calls
+   a district, is the town. Only a district entity joins a district of the list.
+4. **Units.** A village, city or quarter matches a unit of the list in the same district by one of these, in order:
+   the same Arabic name; the same Arabic name but for the article ("كفر الغرين", "كفر غرين"); the first of two
+   joined names ("X and its dependencies"); and, only for an entry with no Arabic name, the same consonants in the
+   Latin spelling within 3 km (613). Another name of a Wikidata entity (an alias) names a unit only within 2 km of
+   it. A city or a town does not join a unit whose name says `markaz` or `qism`. 4,740 administrative units have an
+   entry of another source.
+5. **The city of the list.** The list names the city of a district "مدينة …" and can give it the middle of a wide
+   district as its point: Dahab is 27 km off, Baris 168 km. The city or town of Wikidata with that name is that
+   city when Wikidata states its district, or when the two points are within 50 km in one governorate. The record
+   shows the point of Wikidata.
+6. **Far entries.** An entry whose point is far from the point of its unit is another place with the same name. It
+   becomes a place of its own (37 entries). "Far" is a quarter of the diagonal of the district of the unit, but at
+   least 5 km and at most 150 km. So it is 5 km in a small district of the valley, and more in a wide one: the
+   greatest distance between a unit and an entry that it has is 182 km (a city of the list, step 5).
+7. **One entity of Wikidata for each record.** Two entities are two subjects. The second one becomes a record of
+   its own (15), or is not used when it has no point (9). One case is an exception: Wikidata has the same village
+   twice, and neither the names, nor the articles, nor the points (2 km) say otherwise. 18 unit records hold two
+   entities for this reason.
+8. **Neighbours.** Two entries with a like name within 300 m are one place, also across the border of a district,
+   and two consonants are enough at that distance ("Abij", "Abbīj"). An entry within 1 km of an entry of a unit
+   joins that unit, and two entries within 500 m of each other are one place, when their names are alike (21 joins
+   in all). GeoNames has some places in two rows; the second row is not used (12). An ancient site stays apart from
+   the town beside it.
+9. **Records of units.** One record for each governorate, unit and district. A district gets its label from its
    city: "Markaz Zagazig", "Qism Zagazig 1".
-7. **Other places.** Settlements that the list does not name, natural features and old cities, with the rules of
-   sections 4, 6 and 8.
-8. **One owner for each identifier.** When two entries name the same Pleiades or GeoNames identifier, the first
-   keeps it.
-9. **Pleiades.** A Pleiades place joins a record by the identifier that Wikidata records, or by the same name
-   within 2 km, or by the same consonants within 1 km. Else it becomes a record of its own (505 places, 251
-   monuments), with the fact `attested`, and a relation `near` to the nearest settled place within 10 km.
-10. **OpenStreetMap last.** A place of OpenStreetMap is used only when no other source has it: an OpenStreetMap
-   place with the name of another record within 2 km (10 km for a city or a town) is not used (92).
-11. **islam.museum.** A place that islam.museum also has gets `ext.im` (100 places): by identifier, or by name within
-   5 km. The link goes to a city or a village, never to the district or the governorate of the same name.
-12. **Ids, relations, river position.** Section 7.
+10. **Other places.** Settlements that the list does not name, natural features and old cities, with the rules of
+    sections 4, 6 and 8.
+11. **Pleiades.** A Pleiades place joins a record by the identifier that Wikidata records, when the points are
+    within 10 km; or by the same name within 2 km, or by the same consonants within 1 km. Else it becomes a record
+    of its own (509 places, 251 monuments), with the fact `attested`, and a relation `near` to the nearest settled
+    place within 10 km.
+12. **OpenStreetMap last.** A place of OpenStreetMap is used only when no other source has it. A node with the name
+    of another record within 2 km is not used, or within 10 km when the node is tagged as a city or a town (119). A
+    node with the whole name of an oasis within 30 km is the oasis (2). A node whose name is a number, a code or
+    "Unknown" is not used (49): it is a mark on a map of plots.
+13. **One owner for each identifier.** When two entries name the same Pleiades or GeoNames identifier, the first
+    keeps it, and the other record does not cite it.
+14. **islam.museum.** A place that islam.museum also has gets `ext.im` (99 places): by identifier, or by name within
+    5 km. The link goes to a city or a village, never to the district or the governorate of the same name.
+15. **Ids and former ids, relations, the links between like names, river position.** Section 7.
 
 ## 4. Kinds
 
 | Where the kind comes from | Rule |
 |---|---|
 | Wikidata | The type of the entity, through `schema/wikidata-types.json` |
-| The administrative list | A unit is a `city` when its Arabic name starts with "مدينة", a `village` in a markaz, a `quarter` in a qism or a new city. In a qism of the desert (a district more than 30 km across: Siwa, Saint Catherine) a unit is a `settlement`, not a quarter. A unit whose name starts with "بحيرة" is a `lake`; "خارج الزمام" is a `region` |
+| The administrative list | A unit is a `city` when its Arabic name starts with "مدينة", a `village` in a markaz, a `quarter` in a qism or a new city. In a qism of the desert (a district more than 30 km across: Siwa, Saint Catherine) a unit is a `settlement`, not a quarter. A unit "city of …" among the quarters of a great city is a `quarter` (4: "مدينة العمال", the Workers' City). A unit whose name starts with "بحيرة" is a `lake`, also when the list writes the name without a space ("بحيرةناصر", Lake Nasser); "خارج الزمام" is a `region` |
 | GeoNames | The feature code (`P.PPL` is a `settlement`, `P.PPLX` a `quarter`, and so on) |
-| OpenStreetMap | The `place` tag (`village`, `hamlet`, `suburb`). A place that OpenStreetMap alone calls a city or a town, with a name that says ezba or nag, is a `hamlet` |
+| OpenStreetMap | The `place` tag (`village`, `hamlet`, `suburb`). A place that OpenStreetMap alone calls a city or a town is a `settlement` (26), or a `hamlet` when its name says ezba or nag |
 | Pleiades | The feature type; the most exact one wins (`river` before `ancient-place`) |
 
 An item of the Wikidata settlement list with a type that the map does not have is a `settlement`, or a `hamlet` when
@@ -96,8 +117,12 @@ village is the old place when it has no population figure and no populated place
 description starts with "ancient" or "archaeological". A unit of the list that is joined to such an entity keeps
 the name of the list as its label ("Kafr al-Meqdam"), and the ancient name ("Leontopolis") is one of its names.
 
-**Wide lands.** A nome, a river, a region or a desert is not placed in the district of its point: the record names
-the governorate of the point, no more. A nome with no point stays a record.
+An ancient site is never a `city` or a `town` of today, and a settlement that Wikidata describes as medieval or
+abandoned is a `former-settlement` (Aydhab).
+
+**Wide lands.** A desert, a region, a river or a canal lies in no one unit; nor does a lake, a depression, a plain
+or a peninsula of 100 km² or more. The museum computes no unit for them (52 records) and names only the units that
+the source names (21 records). A nome with no point stays a record.
 
 ## 5. Names
 
@@ -108,17 +133,32 @@ the governorate of the point, no more. A nome with no point stays a record.
   English under another name (at least 15 Wikimedia site links: "Rosetta" for "Rashid") and is not an old place.
   Else it is the English name of the administrative list, after `tidyOad` removes three kinds of slip (a word
   written twice, a capital letter inside a word, "MIt"). An ancient name never replaces the name of a living town:
-  Armant is "Armant", with "Hermonthis" among its names (57 units keep the name of the list for this reason).
+  Armant is "Armant", with "Hermonthis" among its names (33 units keep the name of the list though their entity has
+  an English article with another title).
+- The word for the unit ("Madinet", "Qism", "Hayy") is not in the label where a name is left (58 units). It stays
+  where it is a part of the name or tells a section from its city ("Qism El-Mansoura").
+- A new city has its English name when a source gives it: "New Aswan" is the title of the article for "Aswan El
+  Gedida" (13 units).
+- The list writes notes into some names: "X, it includes Y", "X, formerly Y", "X and its suburbs", or "_" between
+  two names. The label and the name are the name without the note; the record keeps the words of the list in
+  `x.arList`, and the page shows them (36 units, `listName` in `placenames.ts`).
 - The label of another place is the title of its English article without the words that tell two articles apart
   ("Armant, Egypt", "Abu Simbel (village)"), else the label of Wikidata, else the main spelling of GeoNames. A
   label loses a mark of doubt ("*", "?") and gets a capital first letter.
+- A title of Pleiades is made readable by rule (`pleiadesText`). Letters in brackets inside a word are an optional
+  reading; the longer form, which Pleiades lists among the names, is the label ("Ch(e)imo" is "Cheimo"). An
+  abbreviation of the Barrington Atlas is written out only where the type of the place in Pleiades says the same
+  ("Syna M.", a mountain, is "Syna Mons"; "Zephyrion Pr.", a cape, is "Zephyrion Promontorium").
+- A name that calls the place a markaz, a qism or a governorate does not stay on the record of a village, a city
+  or a quarter ("مركز بيلا" on Abshan): it is the name of the unit (57 names). The list's own name for its own unit
+  stays ("قسم أول العريش").
 - Not a name: a text with a bracket, a question mark or an asterisk; a subject ("آثار الأقصر", the antiquities
   of Luxor); a name with a number at both ends. A name in Greek letters has the tag `grc`, whatever its source
   says.
 - A place with only an Arabic name gets an English spelling from the **romaniser**. The romaniser never spells a
   word by rule. It uses the spelling that GeoNames gives the same Arabic word in other place names, and only when
-  the word was seen at least twice. The record carries the flag `romanised` and the page says so (206 records). A
-  name with a word that GeoNames does not spell is left out (385 entries): the museum does not guess vowels.
+  the word was seen at least twice. The record carries the flag `romanised` and the page says so (208 records). A
+  name with a word that GeoNames does not spell is left out (402 entries): the museum does not guess vowels.
 - The label of a district is the museum's: "Markaz" or "Qism", then the label of its city, then the number.
 
 ### 5b. Arabic names without spaces
@@ -126,8 +166,8 @@ the governorate of the point, no more. A nome with no point stays a record.
 The administrative list writes many Arabic names without spaces ("كفرأبوسعد" for "كفر أبو سعد").
 
 - When another source has the same name with its spaces, that spelling is the name, and the list's spelling is not
-  repeated (4,423 units). This holds for the district records too: the names of the other sources are read first.
-- Else the **spacer** puts the spaces back, when the result is certain (420 units). It learns the words of names
+  repeated (4,485 units). This holds for the district records too: the names of the other sources are read first.
+- Else the **spacer** puts the spaces back, when the result is certain (408 units). It learns the words of names
   that have their spaces (GeoNames, Wikidata). It changes a name only when: the name has as many words as the
   English name of the same list; each word begins as the English word at the same place begins; the words are
   words of other place names (one word may be new, with four letters or more); and there is one way only to cut
@@ -147,11 +187,13 @@ spelling of the list beside the museum's.
   names in many languages; only the main spelling is kept then.
 - An Arabic-script name from GeoNames is kept only when it is a spelling of a name that another source has, because
   GeoNames also holds Persian and Urdu names in the same script.
+- A name in Arabic letters from Pleiades is the name of the place in the Arabic of today ("رشيد" at Bolbitine). It
+  does not have the type "ancient".
 - A transliterated name from Pleiades has the tag of its language with `-Latn` (`grc-Latn`, `egy-Latn`, `cop-Latn`,
   `ar-Latn`, `akk-Latn`). A name with no language in Pleiades is tagged by its letters: Greek letters are `grc`,
   the signs of Egyptology are `egy-Latn`, and any other spelling is `und-Latn` unless Pleiades says English.
 - The Arabic name of a unit comes first on its record: a name of another source that is not a spelling of it goes
-  after it (300 units).
+  after it (280 units).
 - Limits: ten English names, six spellings in each other language, eight names of each other type.
 
 ## 6. What is left out, and why
@@ -161,27 +203,38 @@ examples for each reason.
 
 | Reason | Entries |
 |---|---|
-| A natural feature or an old place with a name and a point only (decision D4) | 8,625 |
-| An OpenStreetMap node that is not a settlement (a `locality`: a beach, a reef, a square) | 951 |
-| No point and no unit that the administrative list has | 602 |
-| An Arabic name only, with a word that GeoNames does not spell | 385 |
+| A natural feature or an old place with a name and a point only (decision D4) | 8,630 |
+| An OpenStreetMap node that is not a settlement (a `locality`: a beach, a reef, a square) | 952 |
+| No point and no unit that the administrative list has | 501 |
+| An Arabic name only, with a word that GeoNames does not spell | 402 |
 | No name | 385 |
-| An OpenStreetMap entry that is an administrative unit (nothing of OpenStreetMap goes into a unit record) | 180 |
-| An administrative entry that the official list does not have (old districts of GeoNames) | 114 |
-| An OpenStreetMap place that another source has | 92 |
-| Outside Egypt, and no entity of another class names it as its place; or outside Egypt with no article | 14 |
-| A hand-written rule (`schema/place-notes.json`, section 8) | 3 |
-| The content-safety rule | 1 |
+| An OpenStreetMap entry that is an administrative unit (nothing of OpenStreetMap goes into a unit record) | 158 |
+| An OpenStreetMap place that another source has | 121 |
+| An administrative entry that the official list does not have (old districts of GeoNames) | 106 |
+| An OpenStreetMap node named with a number, a code or "Unknown" | 49 |
+| Outside Egypt, and no entity of another class names it as its place (13); or outside Egypt with no article (4) | 17 |
+| Another tool keeps the Wikidata entity | 12 |
+| A hand-written rule (`schema/place-notes.json`, section 8) | 10 |
+| A second entity of Wikidata with the name of a unit, and no point of its own | 9 |
+| The content-safety rule | 0 |
 | Pleiades: outside Egypt | 510 |
 | Pleiades: a label, a road, a people, a province, or no type; no name | 177 |
+
+**The content-safety rule** (`tools/safety/blocked.ts`) reads every name and description. In the first version it
+removed one village of the list without a word in this document: unit EG260720 in Sohag, a real village, because
+the Latin spelling of the list meets the rule. The rule is right and is not changed. The village now has its record
+under the spelling of another source, GeoNames row 445220 ("Al Hīmāş", `place/al-himas`), by a hand rule, and the
+spelling of the list is not shown. So all 5,716 units of the list have a record.
 
 **Outside Egypt.** A place beyond a land border is never moved into a district. The polygons end at latitude 22
 north, at longitude 25 east, and at the line from Rafah to Taba; a point outside every polygon and beyond one of
 these lines is abroad, also when it is within the 5 km in which a point on the coast is moved to the nearest
 district (`beyondLandBorder` in `tools/ingest/lib/geo.ts`, with a test). A place that Wikidata puts in Sudan is
-abroad, also when its point is north of latitude 22. A place abroad is a record only when an entity of another
-class names it as the place where it is, was born, died, was buried or was found, or when it is well known and
-lies inside the frame of the museum's map (14 records).
+abroad, also when its point is north of latitude 22. For a point beyond the border the museum computes no
+governorate, no district and no reach: only a unit that a statement of the source names places it (decision D119). A
+place abroad is a record only when an entity of another class names it as the place where it is, was born, died,
+was buried or was found, or when it is well known and lies inside the frame of the museum's map (16 records). It
+carries no picture.
 
 ## 7. Ids, relations and the River
 
@@ -189,16 +242,31 @@ lies inside the frame of the museum's map (14 records).
   slug when it is well known (importance 1 or 2) or when its label is unique; else `<name>-<district>`, then
   `<name>-<governorate>`. The id of a record never changes after the first commit: the tool reads the ids of its own
   records before it writes. `--fresh` forgets them; it is for the time before the first commit only.
+- **Former ids.** When two records turn out to be one place, or when an entry is left out, its id becomes an alias
+  of another record, and the old address leads there (`_meta/redirects.json`). The record of the same place takes it;
+  for an entry that is left out for good, the unit that it lay in takes it. 169 ids of the first published version
+  are aliases now, on 114 records: 114 lead to the record of the same place, and 55 to the unit. The tool stops
+  when an id would be lost (`tools/ingest/lib/formerids.ts`, with tests; decision D130).
 - **Relations.** `located_in` the district (or the governorate, for a city that gives its name to the governorate or
-  to a qism: the qism is a part of the city); `part_of` the city, for a qism named after a city; `on_reach`; `near`.
+  to a qism: the qism is a part of the city); `part_of` the city, for a qism named after a city, and the town that a
+  statement of Wikidata names; `on_reach`; `near`; `namesake_near`.
+- **A place with a like name near here.** Some pairs stay two records though their names are alike. The museum does
+  not know that they are one place, and it does not know that they are two. Each page leads to the other
+  (`namesake_near`, 251 pairs): two places within 1.5 km, or within 3 km in one district, or two cities of one
+  governorate within 10 km. The relation names the source of both points and carries the distance.
 - **The source of a relation and of a point.** Where the museum found the district from the point, `located_in`
-  names the source geoBoundaries and carries `by: "position"` (10,630 place records). Where the point of a unit comes
-  from Wikidata or GeoNames, not from the list, `x.gs` is the index of that source, and the page puts the note of
-  that source beside the position (3,280 records).
+  names the source geoBoundaries and carries `by: "position"` (10,468 place records). Where the governorate comes
+  through the town or the district that Wikidata states, the relation names that entity and carries
+  `by: "parent"` (39). Where the point of a unit comes from Wikidata or GeoNames, not from the list, `x.gs` is the
+  index of that source, and the page puts the note of that source beside the position (3,360 records).
+- **Which point.** Wikidata can give a river its source, its mouth and a point of the whole. The point of the whole
+  comes first (`pointOf`; Wadi Watir).
 - **The point and the statement.** Where the point of a Wikidata entity falls in one governorate and its statement
-  "located in" names another, the statement stands when a district of the stated governorate is within 10 km of
-  the point (23 places: the point is rough, or the polygon is). Else the point stands and the record carries the
-  flag `rough-position` (36 places): the point or the statement is wrong, and the museum cannot tell which.
+  "located in" names another, the statement stands when a district of the stated governorate is within 50 km of the
+  point (53 places). Farther than that, the point is not used (203 entries). An entity that has a page of its own
+  still shows the point, with the flag `doubtful-position` and a sentence on the page. Where the two name two
+  districts of one governorate, the statement stands within 10 km (13), and beyond that the record names the
+  governorate only and carries the same flag (12). 26 records have the flag (decision D123).
 - **Reach.** The reach of the governorate, with two exceptions in `schema/reaches.json`: the districts of Bahariya
   (Giza) and Siwa (Matrouh) belong to the reach of the oases.
 - **River position.** A place within 80 km of the channel, in a reach of the River, carries `x.km` (kilometres along
@@ -220,20 +288,25 @@ the source with a tool. A note of this file is shown on the page with its source
 | Markaz Armant and Markaz Esna | The list is older than the Luxor Governorate and has both under Qena. Wikidata has both in the Luxor Governorate, which it dates from 2009. The museum follows the newer record, and the page of each district says so (decision D66) |
 | Abu Simbel | The unit of the list is the town at the temples. The point of the list is about 150 km away; the point of Wikidata is used |
 | The Nile | No point: the first point of Wikidata is at Khartoum. The record has no district |
-| Six entities of Wikidata | A wrong label, a wrong description or a wrong point of one entity: the names or the description are not used ("Continent (qena)" for Al Qarah; "Alexandria" for the quarter of Wardeyan; an observatory's description on the district of Helwan), or the entity is left out (Zoan, with a point in Brazil; the city has its own record, Tanis) |
+| Labels and names (13 entities of Wikidata) | A wrong or poor name, description or point of one entity: "Barnīs" for "Brnes", "Al Haram" for "Al Ahram", "Hermopolis Parva" without the Arabic name of the other Hermopolis, "Suez (quarter)" for the quarter that bears the name of its city, "Wadi al Jirafi" for "Nahal Paran", "Continent (qena)" not used for Al Qarah |
+| Entries left out (11) | Two settlements of Sinai (below); a camp, two company names and a tribe, which are not places of the museum; Zoan, with a point in Brazil (the city is on the record of the village San el-Hagar el-Qebliya, which bears the name Tanis); a second entry for a place that has a record already (Heliopolis, Smouha, Soma Bay, Ibsheway) |
+| Al Hīmāş | The spelling of another source for a village whose spelling in the list meets the content-safety rule (section 6) |
 
-Three general rules treat matters that the museum must tell neutrally (decision D65):
+Four general rules treat matters that the museum must tell neutrally (decisions D65 and D119):
 
 - **Former Israeli settlements in Sinai.** An entity in North or South Sinai that Wikidata records as an Israeli
   settlement (the types "Israeli settlement" or "Nahal settlement", the region Hevel Yamit, the country Israel or
   the occupied territories, or a description that says so) is a `former-settlement` with the description "Former
-  Israeli settlement in Sinai." (11 records). Two settlements that Wikidata records only as settlements of Egypt
-  founded in 1969 and 1971 (Ofira, Sadot) are left out by a hand rule: no source record of the museum says that
-  they are no more, and the museum does not show them as settlements of today.
+  Israeli settlement in Sinai." (13 records, two of them by a hand rule: Netiv HaAsara and Talmei Yosef). Two
+  settlements that Wikidata records only as settlements of Egypt founded in 1969 and 1971 (Ofira, Sadot) are left
+  out by a hand rule: no source record of the museum says that they are no more, and the museum does not show them
+  as settlements of today.
 - **Places named in scripture.** An entity with the type "biblical place", or a settlement that Wikidata describes
   only from the Bible, is a `scripture-place` (2 records: Elim, Hazeroth). The page says "A place named in the
   Bible. The point is the position that Wikidata gives for it.", and the position carries the mark of a rough
   position. The museum states no identification as a fact.
+- **Two countries.** Where Wikidata names two or more countries of today for an entity, Egypt among them, a note on
+  the page names them as Wikidata does, and a description that names one country only is not used (16 records).
 - **Doubt in Pleiades.** A name that Pleiades writes with a question mark is shown without the mark, with a note
   that the identification is not certain.
 
@@ -242,13 +315,12 @@ triangle inside Egypt (`07-maps.md`).
 
 ## 9. What comes next
 
-- The names index for search: Arabic names with and without spaces, and every spelling in Latin letters.
 - The census gazetteers (1882, 1897, 1907) and Ramzi's *al-Qamus al-jughrafi*, for hamlets, old names and the
   history of each village's district. They need OCR first (`10-library-and-citations.md`).
 - "What it belonged to in each period": the nomes, the Roman and Byzantine provinces, the kuras and the Ottoman
-  wilayas, as relations with dates. The 35 nome records and the Pleiades periods are the start.
+  wilayas, as relations with dates. The 36 nome records and the Pleiades periods are the start.
 - Al-Thurayya and the AWMC layers for the early Islamic and the classical geography.
-- The 602 entries with no point: a point from the unit that a later source gives.
+- The 501 entries with no point and no unit: a point from the unit that a later source gives.
 
 ## 10. How to run
 
@@ -262,41 +334,69 @@ node tools/ingest/wikidata.ts
 ```
 
 `--trace <text>` prints what the tool decides for each entry whose key, identifier or name has the text
-(`--trace Q388108`, `--trace 358825`). The run takes about 7 seconds. Read a sample of the records after each change of a rule: the rules of this tool were
-all found that way (lesson `read-samples-of-ingest-output.md`).
+(`--trace Q388108`, `--trace 358825`). `EGYPT_JOINS=<file>` writes every join that a name decides, one a line. The
+run takes about 12 seconds on a loaded machine. Read a sample of the records after each change of a rule: the rules
+of this tool were all found that way (lesson `read-samples-of-ingest-output.md`).
 
-## 11. The review of the first version, and what is still not right
+## 11. The two reviews, and what is still not right
 
-A fresh agent with no part in the work reviewed the first version against the founder's brief on 24 December 2026
-and said that it must not go live as it was. Each of its findings was checked against the data before it was
-fixed. The main ones:
+Two fresh agents with no part in the work reviewed the place records on 24 December 2026, one after the other. Each
+finding was checked against the data before it was fixed.
+
+**The first review** said that the first version must not go live as it was: cities inside the record of their
+district, pairs of pages for one village, no neutral rule for the borders and for scripture, "2600000 BCE to 2100",
+ancient names on living towns, wrong sources for computed facts. The fixes are the rules of sections 3 to 8.
+
+**The second review** found that some of those fixes were not complete, that some had made new errors, and that this
+document said things that the data contradicted.
 
 | Finding | Cause | Fix |
 |---|---|---|
-| Cities had no page of their own: Sohag and about 20 others were inside the record of their district | Any Arabic alias with "مركز" or "قسم" joined an entity to a district | Section 3, step 2 |
-| About 675 pairs of pages for one village | The list and the other sources spell a name in different ways; the point of the list can be kilometres off | Section 3, steps 1, 3, 5, 9 and 10 |
-| Halayeb with no note; former Israeli settlements shown as settlements of today; sites in Israel and Sudan inside Egyptian districts; places of the Bible stated as fact | No rule | Section 6 (outside Egypt) and section 8 |
-| "Attested 2600000 BCE to 2100" | The bounds of Pleiades' periods were printed as dates | "from prehistoric times", "to modern times" |
-| Living towns under ancient names (Armant as "Hermonthis"); "Continent (qena)" | The label of Wikidata was used as it is | Section 5a |
-| Esna and Armant under Qena; the Luxor Governorate named "the city of Luxor" | The list is older than the governorate | Section 8 |
-| 11,666 relations cited the wrong source for a district that the museum computed; about 2,800 points cited the list for a point of Wikidata or GeoNames | One source index for all | Section 7 |
-| A description of Pleiades under the site's own text licence; no credit line on OpenStreetMap pages | No rule | The page names the source and its licence under the description (`x.ds`), and prints the OpenStreetMap credit |
-| 231 units of the desert called "quarter"; Lake Nasser a "village" | The kind came from the type of the district only | Section 4 |
+| Points beyond the land borders inside Egyptian units | The nearest district was computed for every point | Decision D119, section 6 |
+| A village of the list had no record, and nobody said so | The content-safety rule met the list's spelling | Section 6 |
+| False joins: "Izbat Umar" in "Izbat Amr", the hamlet number 3 in the hamlet number 4 | Latin consonants decided although the Arabic names differed; Arabic digits were not compared | Decision D120: section 3, step 2 |
+| Records with the identifier of a place far away | An identifier of Wikidata joined at any distance | Decision D121 |
+| 40 unit records with two entities of Wikidata; two GeoNames rows in two records each | No limit | Decision D122: 18 remain, each a village that Wikidata has twice; no row is in two records |
+| Places in a governorate that their source does not name; deserts and rivers in one district | The point always won | Decisions D123 and D124 |
+| Lake Nasser a village; ancient sites as cities | A name without a space; the first type won | Section 4 |
+| Five more cities doubled or inside a district; one village on two pages | The list's point of a city can be the middle of a desert; a join stopped at a district border | Decisions D125 and D126 |
+| Names: "73", "Ch(e)imo", "X wa Tashmal Y", "مركز …" on villages, "Isna Site 13" | No rule | Decisions D128 and D129, section 5 |
+| Relations that cited a source which does not say so | One source index for a chain of two | Section 7 |
 
-What a measure of the result shows (the script counts two records of one district within 3 km of each other with
-the same first Arabic name or the same consonants in the label): 135 pairs, 60 of them within 1.5 km and 6 within
-500 m. The 6 are an ancient site beside the town of today (Bolbitine and Rosetta, Coptos and Qift) or a park beside
-the quarter that bears its name. The other pairs are hamlets with a common name ("Izbat al-Islah") that GeoNames
-has twice, 500 m to 3 km apart. The museum cannot tell from its sources whether they are one hamlet or two, and
-keeps both.
+While these were fixed, one more defect came to light, which no review had named: 169 ids of the published version
+had no record any more, and their old addresses would have led nowhere. They are aliases now (section 7).
+
+**A measure of double pages.** The script of the second reviewer counts two records of one district within 3 km of
+each other with the same first Arabic name or the same consonants in the label. It found 256 pairs before the fixes
+(143 within 1.5 km, 32 within 500 m). The first edition of this section said 135, 60 and 6; that was wrong. It
+finds 244 pairs now (142 within 1.5 km, 43 within 500 m). The number within 500 m went up, because false joins were
+taken apart. Of the 43, ten are an ancient site beside the town of today, one is a park and its quarter, and about
+four are places with different names. **The other 28 or so are, by a reading of their names, most likely one
+village on two pages** ("Nashil" and "Nīshil", "Balqina" and "Bulqaynah"): their Arabic names differ by a letter in
+the two sources, and rule D120 keeps them apart. The museum chose this side of the error: a double page with a link
+is a smaller harm than a village that is deleted. A person who knows the places can settle them with one line each
+in `schema/place-notes.json`.
 
 Still not right, and known:
 
-- 2,894 place records have no name in Arabic, and 177 have no point.
-- 202 points are shared by two or more records: GeoNames gives several hamlets the same rounded point.
-- The polygon of a district can be wrong at its edge: the points of Matariya and Ain Shams in Cairo fall in a
-  polygon of Qalyubia. A Wikidata entity with a statement is put right (section 7); a GeoNames row is not.
-- The Valley of the Kings lies in the polygon "Qena desert" of the old list. Its record follows the statement of
-  Wikidata and names Markaz Luxor (section 7). A place there with no such statement would name the Qena desert.
-- Two entities of Wikidata for one quarter (El Zawya El Hamra) stay two records.
-- The label of a Wikidata entity with no English article can be poor ("Brnes" for Barnis).
+- 2,736 place records have no name in Arabic, and 175 have no point.
+- 191 points are shared by two or more records (441 records): GeoNames gives several hamlets the same rounded point.
+- The polygon of a district can be wrong at its edge: a part of Matariya and Ain Shams in Cairo falls in a polygon of
+  Qalyubia, and the town of Baris in the wrong district. A Wikidata entity with a statement is put right (section 7);
+  a GeoNames row is not.
+- 26 records have a point that does not agree with the statement of their source (`doubtful-position`). The museum
+  does not know which is wrong. For Tell el-Balamun it is the statement.
+- Two entities of Wikidata for one quarter (El Zawya El Hamra) stay two records, with a link.
+- 36 units keep a word such as "Madinet" or "Qism" in the label, because it is the name that the list gives them
+  ("Qism Awwal"). Labels such as "… - Tahjir" (resettled villages) and "Qura El-Ganoub - Juz'" are the list's own.
+- The label of a Wikidata entity with no English article can be poor. Four were put right by hand; nobody has read
+  all of them.
+- Some "villages" of OpenStreetMap are resorts or housing compounds. There is no rule for them.
+- Two villages near a larger one have no page of their own. The hamlet Naj' al-Sarawira is inside the record of Beit
+  Khallaf: the GeoNames row that Wikidata names for Beit Khallaf bears the name of the hamlet and lists both names.
+  Abu Qirqas al-Balad (Q12178275) has a name in Arabic only, with a word that the romaniser does not know.
+- "Entercoil" is left out because the second reviewer read it as the name of a company. No source says so.
+- The rule that spells a Hebrew name of a wadi of two countries from its Arabic name acts on no record today: the
+  romaniser does not know the words. One wadi has a hand rule.
+- The check `ids` finds an alias that two records hold or that is a living id. It does not compare the records with
+  the published version; only the places tool does that, for its own records. Another tool can still lose an id.

@@ -13,7 +13,7 @@ Add the date on which you read the page if your style asks for it.
 
 ## Cite the source, when you can
 
-The museum is a guide to its sources. For a fact that matters to your work, read the source that the page names under "How do we know?" and cite that source.
+The museum is a guide to its sources. For a fact that matters to your work, read the source that the page names under "Sources" and cite that source.
 
 ## Cite the data
 

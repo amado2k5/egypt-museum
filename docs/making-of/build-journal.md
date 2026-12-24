@@ -259,6 +259,32 @@ two or more records, because GeoNames gives several hamlets one rounded point. T
 quarter stay two pages. "What it belonged to in each period" is still recorded only for the nomes and the Pleiades
 periods. Lesson: `a-reviewer-with-no-stake-before-the-merge`.
 
+## Set 5, reviewed again · A second look at the places, and 169 lost addresses (24 December 2026)
+
+**What happened.** The first review of the places had led to new rules. A second agent then read the places again,
+with fresh eyes, and found mistakes that those rules had made or left: two hamlets of different names on one page,
+a village left out by the content rule of the museum because of how its name was spelled, code names such as "73"
+taken for villages, and names of one place standing on the page of another.
+
+**What was done.** Again the rules changed, and not the records by hand. Two helpers worked on it, one after the
+other. A join of two sources now needs Arabic names that agree. A statement of a source places a record before its
+point does. Like-named neighbours that may be one place are linked and not joined. The list's own notes are no
+longer part of a name. (`docs/engineering/08-places.md`, decisions D119 to D130.)
+
+**A loss that no test had seen.** The better rules had removed doubles, and with them 169 addresses that the
+published version of the records already had. All tests and all checks were green. The helper found it by comparing
+the ids with the version on the main branch. Each of the 169 is now an alias that leads to the record of the same
+place, or to the unit it lay in, and the tool stops when an id would get lost. The lead agent counted it again from
+the files: 169 gone, 169 aliases, none held by two records.
+
+**The numbers, read from the records on 24 December 2026.** 16,942 place records from the places tool (17,015
+before): 6,108 units of the administrative list and its additions, 9,863 from gazetteers, 446 from OpenStreetMap,
+509 ancient places from Pleiades, and 16 places outside Egypt. 14,206 have a name in Arabic, and 16,767 have a point.
+
+**What is still wrong.** About 28 pairs of pages within 500 metres of each other are probably one village; their
+Arabic names differ by a letter, and a person who knows the place must decide. 2,736 records have no Arabic name.
+175 have no point.
+
 ## Set 6 · Search by name (24 December 2026)
 
 **What was built.** The search page now finds a record by its name. A visitor can type the name of a village in
@@ -320,3 +346,114 @@ passes on 52 pages at 13 screen sizes, two of them atlas views (the first view, 
 
 **Not done in this set.** Names on the basemap itself; the borders of governorates and districts as lines;
 layers by period (the nomes, the provinces of other times).
+
+## Set 7 · The first twelve chapters, from before writing to 641 (24 December 2026)
+
+**What a chapter is.** The Ribbon has thirty chapters. Each chapter page now starts with an account of 1,000 to
+1,200 words: what happened, how the country was ruled, how people lived and worked, what they believed and
+learned, what was built and can still be seen, and a last part "How we know". This set holds the first twelve,
+from the time before writing to the end of Byzantine rule in 641.
+
+**Who wrote them, and how.** AI agents wrote them: three helper agents, each with three or four chapters, and
+the lead agent checked the work. Each page says so under the account ("Written by …", with the day). A writer
+follows the guide `docs/engineering/12-chapters.md`: every sentence that states a fact ends with a citation
+marker; the writer finds the page with the search tool of the library, reads it, and writes only what the page
+says; a checker then looks for the words of the sentence on that page.
+
+**In numbers** (counted from the files on the day):
+
+| | |
+|---|---|
+| Chapters | 12 |
+| Words | 13,344 (1,002 to 1,202 a chapter) |
+| Citation markers | 872 |
+| … found by the checker on the cited page | 806 |
+| … that the index cannot check (a Wikidata statement, the chronology record) | 66 |
+| Sources cited | 26 |
+| Links from the accounts to records of the museum | 411 |
+
+On the page, a citation is a small number. "How do we know?" lists each source with the page of the scan and a
+link that opens that page at the Internet Archive.
+
+**Old books, read with care.** Most of the library was printed before 1931. The writers took events, names and
+buildings from these books. They took no date before 664 BCE from them (those come from the museum's own
+chronology records), and they left out the judgements of the old writers. Where a book and a record of the
+museum differ in a year, the account prints no year or names both.
+
+**Contested matters.** The accounts give no verdict. Three examples from chapter 12: the death of Hypatia in 415
+is told with what Milne writes about the part of the patriarch Cyril, and with Quibell, who calls the causes
+obscure; the dispute after the Council of Chalcedon is told as what each church held; the old writers' names
+for the Egyptian church are given as theirs.
+
+**The lead agent's own reading.** For chapters 10 to 12, 17 sentences were chosen and read beside their cited
+pages: all 17 agree. For chapters 1 to 9, two sentences of each were drawn by chance (18): 16 agree with the
+page, and 2 cite a text that has no page numbers and were not judged.
+
+**The library grew.** A helper read 29 more English history books into the index (the Arab conquest, the Middle
+Ages, the Mamluks, Cairo, the nineteenth century). The index now holds 1,128 books, 2,021 volumes and
+1,198,581 pages. Five writers started on chapters 13 to 26 with them. Chapters 27 to 30 wait for the documents
+of the twentieth century.
+
+**What went wrong and how it was fixed.**
+
+- A story writer saw that a citation with a search hint printed the hint on the page, with `&quot;` around it,
+  and lost its link to the scan. The cause was in the builder: Markdown had escaped the quotation marks before
+  the markers were read. The builder is repaired and has a test.
+- No check had seen it. The check `html` now reports text that is escaped twice. On its first run it found one
+  more case: a web address that Wikidata gives with `&amp;` inside. The Wikidata tool now leaves such an
+  address out.
+- One chapter writer found many records that look wrong (a person who "lived" from 171 to 2026, twins of one
+  monastery, a height in metres that should be centimetres) and well-known subjects with no record. They are on
+  the repair list, and a helper is at work on the missing subjects.
+
+**Checks.** All 17 checks pass on the full build (45,896 pages). 455 tests: 454 pass, 1 is skipped (it needs a
+local Neo4j). The browser check passes on 52 pages at 13 screen sizes.
+
+**An independent review, before the merge.** A second agent, which had not written the text, read 193 sentences of
+the twelve chapters beside their cited pages. No sentence said something else than its page, and no citation led to
+a wrong page. The reviewer still found 27 points. One is a wrong year in the data and waits for the repair of the records; the
+others were worked through: words of an old author that
+stood as plain fact now name that author; three objects that a book of 1902 "sees" in a museum are now said to have
+been there when Budge wrote; hard words are explained where they first stand; two chapters that differ by a year on
+one king now say so. After the repairs the twelve chapters hold 13,292 words (985 to 1,200 a chapter) and 900
+citation markers; the checker finds 820 on the cited page, and 80 are of a kind that it cannot check.
+
+The review also found that a page did not show who had changed a text after its first writer. The line under an
+account now names the model that wrote it, the day, and any model that changed it later. Claude Fable 5.2 wrote
+these chapters; Claude Opus 5.6, which took over the work on 24 December, made the repairs.
+
+After the repairs everything was run again: the 17 checks pass on the full build (45,896 pages), 458 of 459 tests pass
+(1 is skipped, because it needs a local Neo4j), and the browser check finds no problem on 52 pages at 13 sizes.
+
+**Not done in this set.** Chapters 13 to 30. The accounts have no pictures of their own yet. A chapter page
+does not yet list the stories that belong to it.
+
+## 2026-12-24 · Set 6, second part · Chapters 13 to 26: from the Arab conquest to 1922
+
+**What was built.** Fourteen more accounts for the period pages: the Arab conquest, the Umayyads, the Abbasids, the
+Tulunids, the Ikhshidids, the Fatimids, the Ayyubids, the Bahri and the Burji Mamluks, the Ottoman centuries, the French
+expedition, Muhammad Ali, the Khedivate and the British occupation. They hold 17,905 words (1,139 to 1,387 a chapter) and
+1,165 citation markers. Twenty-six of the thirty chapters now have their account.
+
+**An independent review said: not yet.** An agent that had not written the text drew 182 sentences at random and read each
+one beside its page. 180 agreed with the page. It still called the set not ready, for another reason: what the same page
+also said and the chapter had left out. Four findings had to be repaired before a merge, and about twenty more were
+worth a repair:
+
+- One name would have received the honorific of a Companion of the Prophet, although the man was a tax official with the same
+  first names.
+- One link to Medina led to a quarter in South Sinai.
+- The killings of 1321 were told by half: the attacks on the churches, but not all who died after the fires.
+- The killing at Nikiou in 641, and the one at Alexandria a few years later, were missing.
+- The Islamic chapters rested on English books of about 1900, although the library holds the Arabic histories.
+
+**The repair.** Three helpers rewrote the chapters from the Arabic histories: Ibn Abd al-Hakam, al-Maqrizi, Ibn Taghribirdi,
+al-Dhahabi, Ibn al-Athir, al-Jabarti. 523 of the 1,165 markers now lead to a page of an Arabic history. The Arabic page
+changed some facts. An English history says that a chief judge was whipped because he refused a test of belief. The
+Arabic histories say that he had forced the test on others. The chapter follows them and tells the difference.
+
+Then the main agent read all fourteen chapters again, and compared 41 of the most sensitive sentences with their
+pages. All of them agree. One phrase was taken out, because it joined two records and neither of them said it.
+
+**What stays open.** The library has no account yet of the Denshawai affair of 1906 or of the revolution of 1919 from inside.
+The chapter on the British occupation says so. Chapters 27 to 30 wait for the documents of the twentieth century.
