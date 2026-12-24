@@ -30,7 +30,8 @@ heading. Its headings are `##`. No pictures, no tables of dates, no raw HTML.
 
 ## 2. The shape of a chapter
 
-- **Length:** 800 to 1,200 words.
+- **Length:** 800 to 1,200 words. A chapter in which a story has two sides may have up to 1,350: the other side is
+  never what is cut to stay inside the length.
 - **An opening paragraph without a heading:** what this chapter of Egypt's history is, in three to five
   sentences. A visitor who reads only this paragraph knows when it was, who ruled and what changed.
 - **Four to six sections.** Give each a heading in plain words that fits the chapter. Together they answer, in
