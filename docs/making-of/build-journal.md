@@ -740,7 +740,7 @@ set closes most of their points; the rest are in work.
 
 - **A fifth reader, and a search through every text.** A reader with no part in the work compared 40 accounts with their pages. Eleven had to be repaired, and most for one
   reason: the page tells of killing, slavery or plunder, and the account does not. So a program looked for that in all accounts, chapters and exhibits. It
-  gave 325 places. All were read; most were another sense of a word, and 27 texts were truly silent.
+  gave 325 places. All were read; most were another sense of a word, and 28 texts were truly silent.
 - **What they say now.** The first kings had their servants most likely killed for the burial. Hatshepsut's obelisks were cut by forced labour. Saladin's brother
   killed about 3,000 people of Qift. The Black Death took about 40 percent of Egypt. At least 1,150 demonstrators were killed in August 2013. Thousands of pieces from the
   Serapeum went to Paris.

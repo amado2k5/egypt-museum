@@ -36,7 +36,7 @@ dead of Port Said in 1956, of the summer of 1919, of June 1882 and of 14 August 
 
 **A third time, the same evening.** A fresh reader found the fault in 11 of 40 accounts. The tool had looked only for killing and torture. It
 now also looks for slavery and forced labour, for plunder, and for persecution (flogging, prison, expulsion, plague, famine). The wide search gave 325
-places in 280 texts. All were read in one sitting; most were another sense of a word ("the slave of God", "executed repairs"). Twenty-seven
+places in 280 texts. All were read in one sitting; most were another sense of a word ("the slave of God", "executed repairs"). Twenty-eight
 texts were truly silent and were repaired. The worst gap was in a chapter: it said that the first kings had their servants buried around them, and
 not that these people were most likely killed for it, while a page that our account of the First Dynasty cites says so.
 
