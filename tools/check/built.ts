@@ -25,6 +25,35 @@ function walk(dir: string, base: string, out: string[]): void {
 const count = (text: string, re: RegExp) => (text.match(re) ?? []).length;
 
 /** The problems of one page that do not need another file. */
+/**
+ * The HTML without the elements that name their language, each taken out whole. An element can hold elements of
+ * the same name (the hieroglyph engine puts a span for each group and each sign inside the span that carries
+ * `lang`), so the end of an element is the closing tag that matches its opening tag, not the first one.
+ * An element with no closing tag is left as it is.
+ */
+export function withoutLangElements(html: string): string {
+  const open = /<(bdi|span|cite|q|i|em|p|li|div|blockquote)\b[^>]*\slang="[^"]*"[^>]*>/g;
+  let out = '';
+  let at = 0;
+  for (;;) {
+    open.lastIndex = at;
+    const m = open.exec(html);
+    if (!m) break;
+    out += html.slice(at, m.index);
+    const tag = new RegExp(`<(/?)${m[1]}\\b[^>]*>`, 'g');
+    tag.lastIndex = m.index + m[0].length;
+    let depth = 1;
+    let end = -1;
+    for (let t = tag.exec(html); t; t = tag.exec(html)) {
+      depth += t[1] ? -1 : 1;
+      if (depth === 0) { end = t.index + t[0].length; break; }
+    }
+    // An element that is never closed covers nothing: its text stays, and the check reports it.
+    if (end < 0) { out += m[0]; at = m.index + m[0].length; } else at = end;
+  }
+  return out + html.slice(at);
+}
+
 export function pageProblems(file: string, html: string, origin: string): string[] {
   const p: string[] = [];
   if (!html.startsWith('<!doctype html>')) p.push('the page does not start with <!doctype html>');
@@ -79,10 +108,7 @@ export function pageProblems(file: string, html: string, origin: string): string
   // Language of parts (WCAG 3.1.2): a word in another script stands inside an element that names its language,
   // so a screen reader changes its voice and the browser chooses the right typeface.
   const body = html.slice(html.indexOf('<body'));
-  const text = body
-    .replace(/<script\b[\s\S]*?<\/script>/g, '')
-    .replace(/<(bdi|span|cite|q|i|em|p|li|div|blockquote)\b[^>]*\slang="[^"]*"[^>]*>[\s\S]*?<\/\1>/g, '')
-    .replace(/<[^>]*>/g, ' ');
+  const text = withoutLangElements(body.replace(/<script\b[\s\S]*?<\/script>/g, '')).replace(/<[^>]*>/g, ' ');
   const stray = /[\u0370-\u03ff\u0590-\u05ff\u0600-\u06ff\u0750-\u077f\u2c80-\u2cff\u{13000}-\u{1345f}][^<]{0,30}/u.exec(text);
   if (stray) p.push(`text in another script with no lang: "${stray[0].trim().slice(0, 30)}"`);
   if (!/<main id="main"/.test(html)) p.push('no <main id="main">');

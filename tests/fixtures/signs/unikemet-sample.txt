@@ -1,0 +1,66 @@
+# Unikemet-18.0.0.txt
+# Date: 2026-05-19
+# © 2026 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use and license, see https://www.unicode.org/terms_of_use.html
+#
+# An excerpt for the tests of egypt.islam.museum: the lines of eight signs, unchanged. See SOURCE.md.
+U+13000	kEH_Cat	A-01-001
+U+13000	kEH_Core	C
+U+13000	kEH_Desc	Man, seated, right knee raised, right arm raised, left arm in front of body.
+U+13000	kEH_Func	Classifier human being
+U+13000	kEH_UniK	A001
+U+13000	kEH_JSesh	A1
+U+13000	kEH_HG	A1
+U+13000	kEH_IFAO	1,1
+U+13005	kEH_Cat	A-11-003
+U+13005	kEH_Core	C
+U+13005	kEH_Desc	Man, seated, right knee raised, back straight, both arms raised in front, hand palms outwards, under a corner of a wall.
+U+13005	kEH_Func	Logogram (to hide)
+U+13005	kEH_FVal	ꞽmn
+U+13005	kEH_UniK	A005A
+U+13005	kEH_JSesh	A5A
+U+13005	kEH_HG	A5A
+U+13005	kEH_IFAO	15,3
+U+130BB	kEH_Cat	D-34-001
+U+130BB	kEH_Core	C
+U+130BB	kEH_Desc	Legs in a walking posture, feet orientated towards the reading direction.
+U+130BB	kEH_Func	Classifier movement
+U+130BB	kEH_UniK	D054
+U+130BB	kEH_JSesh	D54
+U+130BB	kEH_HG	D54
+U+130BB	kEH_IFAO	118,5
+U+130BB	kEH_NoMirror	Y
+U+1316B	kEH_Cat	G-16-014
+U+1316B	kEH_Core	L
+U+1316B	kEH_UniK	G037A
+U+1316B	kEH_AltSeq	1316A
+U+1318E	kEH_Cat	I-04-008
+U+1318E	kEH_Core	C
+U+1318E	kEH_Desc	A piece of crocodile skin with horizontal spines, or tail of a crocodile.
+U+1318E	kEH_Func	Phonemogram
+U+1318E	kEH_FVal	km
+U+1318E	kEH_UniK	I006
+U+1318E	kEH_JSesh	I6
+U+13220	kEH_Cat	O-05-121
+U+13220	kEH_Core	C
+U+13220	kEH_Desc	A wall, written vertically, with battlements on the corners, and one in the middle of the long sides (O36), in front of a mace with a pear-shaped head, written vertically (T3); on top of a standard used for carrying religious symbols (R12), written on top of a parcel of land with irrigation ditches (N24).
+U+13220	kEH_Func	Logogram (Memphis (the white wall; first nome of Lower Egypt))
+U+13220	kEH_FVal	ꞽnb-ḥḏ
+U+13220	kEH_UniK	NL001
+U+13220	kEH_JSesh	NL1
+U+13403	kEH_Cat	Z-01-032
+U+13403	kEH_Core	L
+U+13403	kEH_Func	Logogram (five)
+U+13403	kEH_FVal	dꞽw
+U+13403	kEH_UniK	Z015I
+U+13403	kEH_AltSeq	133FE
+U+13403	kEH_NoRotate	Y
+U+1340D	kEH_Cat	F-31-003
+U+1340D	kEH_Core	C
+U+1340D	kEH_Desc	A human placenta (a circle with lines written horizontally).
+U+1340D	kEH_Func	Phonemogram
+U+1340D	kEH_FVal	ḫ
+U+1340D	kEH_UniK	AA001
+U+1340D	kEH_JSesh	Aa1
+U+1340D	kEH_IFAO	473,3

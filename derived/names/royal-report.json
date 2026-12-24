@@ -1,0 +1,403 @@
+{
+ "about": "Made by tools/ingest/royal-names.ts. Do not edit by hand.",
+ "fixture": {
+  "file": "tests/fixtures/hiero/wikipedia-royal-names.jsonl",
+  "strings": 1347,
+  "articles": 373,
+  "firstRevision": "2025-05-07",
+  "lastRevision": "2026-12-23"
+ },
+ "joined": {
+  "articles": 334,
+  "records": 332,
+  "names": 1171
+ },
+ "namesByKind": {
+  "horus": 220,
+  "nebty": 125,
+  "golden": 114,
+  "throne": 432,
+  "birth": 280
+ },
+ "recordsByKind": {
+  "horus": 181,
+  "nebty": 110,
+  "golden": 105,
+  "throne": 275,
+  "birth": 233
+ },
+ "frames": {
+  "fromTheCode": 379,
+  "cartoucheOfTheTemplate": 240,
+  "serekhOfTheTemplate": 141,
+  "none": 411
+ },
+ "namesWithWarnings": 20,
+ "signsInUse": 347,
+ "skipped": {
+  "the parameter does not hold a name": 55,
+  "the sign before a Horus name, not a name": 32
+ },
+ "refused": [
+  {
+   "id": "person/ahmose-i",
+   "article": "Ahmose I",
+   "param": "nomen_hiero",
+   "mdc": "iaH-ms-s",
+   "why": "the code \"iaH\" is not a known sign (column 3)"
+  },
+  {
+   "id": "person/amenemhat-iv",
+   "article": "Amenemhat IV",
+   "param": "nebty_hiero",
+   "mdc": "Ba15-s-Ba15a-H-b-W4-N16:N16",
+   "why": "the code \"Ba15\" is not a known sign (column 1)"
+  },
+  {
+   "id": "person/amenhotep-ii",
+   "article": "Amenhotep II",
+   "param": "golden_hiero",
+   "mdc": "m-N17:N17:N17-V30:Z2s",
+   "why": "the code \"Z2s\" is not a known sign (column 19)"
+  },
+  {
+   "id": "person/amenhotep-ii",
+   "article": "Amenhotep II",
+   "param": "prenomen_hiero",
+   "mdc": "N5:O29-L1:Z2s",
+   "why": "the code \"Z2s\" is not a known sign (column 13)"
+  },
+  {
+   "id": "person/nepherites-i",
+   "article": "Nepherites I",
+   "param": "nomen_hiero",
+   "mdc": "N35:G1s-Z4-f:O29:Z7*Z2ss-T12",
+   "why": "the code \"Z2ss\" is not a known sign (column 23)"
+  },
+  {
+   "id": "person/psusennes-i",
+   "article": "Psusennes I",
+   "param": "nebty_hiero",
+   "mdc": "G36:r-mn:n:W24*W24*W24-m-i-p:t-Q1-Z2s:O49-nb:F9*F9",
+   "why": "the code \"Z2s\" is not a known sign (column 35)"
+  },
+  {
+   "id": "person/ptolemy-iii-euergetes",
+   "article": "Ptolemy III Euergetes",
+   "param": "horus",
+   "mdc": "H-k:nw-Z3-nTr-nr:Z3-D2*Z1:f:M-O42-Z9:p-v\\-sw-t-i-i-G20-t:f:Z1:f",
+   "why": "the code \"v\" is not a known sign (column 40)"
+  },
+  {
+   "id": "person/ptolemy-ix-lathyros",
+   "article": "Ptolemy IX Soter",
+   "param": "golden",
+   "mdc": "O42:N17-M17*M17*M17\\*M17\\:Aa18-t:O49-A40-A9-m-A28:D36-nb:?-I1:Z2-wr:r-Z3-mi-t:A9-A9-C19-C18-A23-G7-G7-G7-d:n:f-A43-t:Z2-S3-C2-m-T16\\-nw-A24",
+   "why": "the character \"?\" has no meaning in Manuel de Codage (column 58)"
+  },
+  {
+   "id": "person/ptolemy-ix-lathyros",
+   "article": "Ptolemy IX Soter",
+   "param": "horus",
+   "mdc": "G6:r-ms-s-Z3-D21:V28-Aa5:p-zA-anx-E1-?-xpr:r-A26\\-A26-ms-s-x*nw:N37-nw:t-zA*Z1-Q1:t-B9",
+   "why": "the character \"?\" has no meaning in Manuel de Codage (column 38)"
+  },
+  {
+   "id": "person/ptolemy-x-alexander-i",
+   "article": "Ptolemy X Alexander I",
+   "param": "horus_hiero",
+   "mdc": "C20-M:X-?-n:z:Aa5*p-anx-E1-D2:Z1-ms-s-x:nw-N37:N37-H-wn:n-nw:W-A17-nfr-M30-N36:t:z-xa:n:z-t*G14:f-D2:g-t:f:f-U5\\:Z1:a-?:D40-N25:t*Z3-V15:Aa15-sxm*m:f-N6:Z1-mi-Dd-N8-f:Aa15-N27:t*O1",
+   "why": "the character \"?\" has no meaning in Manuel de Codage (column 12)"
+  },
+  {
+   "id": "person/ptolemy-x-alexander-i",
+   "article": "Ptolemy X Alexander I",
+   "param": "nebty_hiero",
+   "mdc": "z:O4:r-ib-?-wAD-E1:Z9:D40-sxm-N37:H*ra*H",
+   "why": "the character \"?\" has no meaning in Manuel de Codage (column 11)"
+  },
+  {
+   "id": "person/ramesses-i",
+   "article": "Ramesses I",
+   "param": "golden_hiero",
+   "mdc": "s-mn:n-U32-Aa11:M3-Aa1- (-t-D54 - N23)",
+   "why": "a sign is expected here (column 26)"
+  },
+  {
+   "id": "person/shoshenq-i",
+   "article": "Shoshenq I",
+   "param": "golden_hiero",
+   "mdc": "-S42-F9:F9-V28-A24-D40-T10:THREE:THREE*THREE-G36:D21-n:xt:x*t-Z2:D40-N17:N17:N17-V30:Z7*THREE-",
+   "why": "the code \"THREE\" is not a known sign (column 28)"
+  },
+  {
+   "id": "person/smenkhkare",
+   "article": "Smenkhkare",
+   "param": "nomen_hiero",
+   "mdc": "N5-s-mnx-D28-D45-L1:Z2</hiero |Nomen=''Smenkhkare-Djeserkheperu''<br>Vigorous is the Soul of Re, Holy of Forms.<ref>Clayton, P., ''Chronicle of the Pharaohs'' Thames and Hudson, [1994] (2006) p.120. {{ISBN|050050740}}. {{LCCN|94060269}}. {{OL|18393415M}}.</ref> |PrenomenHiero=<hiero>ra-anx-xpr-Z2",
+   "why": "the character \"|\" has no meaning in Manuel de Codage (column 31)"
+  },
+  {
+   "id": "person/thutmose-ii",
+   "article": "Thutmose II",
+   "param": "nomen",
+   "mdc": "G39-N5:Z1-<-G26-F31-S29-F35-N28:Z2s->",
+   "why": "the code \"Z2s\" is not a known sign (column 33)"
+  },
+  {
+   "id": "person/twosret",
+   "article": "Tausret",
+   "param": "nebty_hiero",
+   "mdc": "U17:Y1-I6:Aa13:X1*O49-G43:D40:I9-N25:X1*Z2ss",
+   "why": "the code \"Z2ss\" is not a known sign (column 41)"
+  }
+ ],
+ "joinedWithNoName": [
+  "Horus Sa",
+  "Smenkhkare"
+ ],
+ "notJoined": {
+  "articles": 39,
+  "strings": 65,
+  "byReason": {
+   "no entity": 37,
+   "no record": 2
+  },
+  "list": [
+   {
+    "article": "Adikhalamani",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 3
+   },
+   {
+    "article": "Akhraten",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Aktisanes",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Amaniastabarqa",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Amanibakhi",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Amanikhabale",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Amaninatakilebte",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Amanineteyerike",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Amanishakheto",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Amanislo",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Amanitore",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Amantekha",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Analmaye",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Anlamani",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Arakamani",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Aramatle-qo",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Arnekhamani",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Arqamani",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Aryamani",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Aspelta",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Atlanersa",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 5
+   },
+   {
+    "article": "Baka (prince)",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Baskakeren",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Harsiotef",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Hudjefa I",
+    "why": "no record",
+    "detail": "Q887937 has no record in the museum",
+    "strings": 2
+   },
+   {
+    "article": "Karkamani",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Maatkheperre Shoshenq",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Malewiebamani",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Malonaqen",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Nasakhma",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Nastasen",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Pami II",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 3
+   },
+   {
+    "article": "Ramesses XII",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Sabrakamani",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Senkamanisken",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 2
+   },
+   {
+    "article": "Siaspiqa",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 3
+   },
+   {
+    "article": "Stork (pharaoh)",
+    "why": "no record",
+    "detail": "Q65165370 has no record in the museum",
+    "strings": 1
+   },
+   {
+    "article": "Talakhamani",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   },
+   {
+    "article": "Yanassi",
+    "why": "no entity",
+    "detail": "the harvested Wikidata entities have no English Wikipedia page with this title",
+    "strings": 1
+   }
+  ]
+ }
+}

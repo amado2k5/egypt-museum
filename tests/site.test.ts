@@ -5,7 +5,7 @@ import { esc, h, join, num, raw, markScripts } from '../site/lib/html.ts';
 import { accountSection, leavesOf, locWords, Notes, plain, prose, splitFront, stripCites } from '../site/lib/prose.ts';
 import { t } from '../site/lib/strings.ts';
 import { squeezeCss } from '../site/lib/assets.ts';
-import { pageProblems } from '../tools/check/built.ts';
+import { pageProblems, withoutLangElements } from '../tools/check/built.ts';
 import { hex, oklch, ratio, readTokens } from '../tools/check/contrast.ts';
 
 test('h escapes every value except Raw, joins arrays and drops null and false', () => {
@@ -99,6 +99,26 @@ test('pageProblems reports a word in another script that has no language', () =>
   const page = (body: string) => `<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="d"><link rel="canonical" href="https://x.test/"></head><body><a class="skip" href="#main">Skip</a><main id="main"><h1>T</h1>${body}</main></body></html>`;
   assert.deepEqual(pageProblems('index.html', page('<p>Cairo <bdi lang="ar" dir="rtl">\u0627\u0644\u0642\u0627\u0647\u0631\u0629</bdi></p>'), 'https://x.test'), []);
   assert.match(pageProblems('index.html', page('<p>Cairo \u0627\u0644\u0642\u0627\u0647\u0631\u0629</p>'), 'https://x.test').join('|'), /text in another script with no lang/);
+});
+
+test('the language of an element covers the elements inside it, and nothing after its end', () => {
+  const page = (body: string) => `<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="d"><link rel="canonical" href="https://x.test/"></head><body><a class="skip" href="#main">Skip</a><main id="main"><h1>T</h1>${body}</main></body></html>`;
+  const problems = (body: string) => pageProblems('index.html', page(body), 'https://x.test').join('|');
+  const a = String.fromCodePoint(0x13000), b = String.fromCodePoint(0x13001);
+  // The hieroglyph engine: one span with the language, and a span for each group and each sign inside it.
+  const drawn = `<span class="hiero" lang="egy" role="img" aria-label="A name"><span class="q w98"><span class="s x0 y0 z100">${a}</span></span><span class="e ec"><span class="q w98"><span class="s x0 y0 z100">${b}</span></span></span></span>`;
+  assert.equal(problems(`<p>Name ${drawn} <code>A1-A2</code></p>`), '');
+  assert.equal(withoutLangElements(`x${drawn}y`), 'xy');
+  assert.equal(withoutLangElements(`<p>${drawn}</p><p>${drawn}</p>`), '<p></p><p></p>');
+  // The same spans with no language on any of them are a fault.
+  assert.match(problems(`<p>${drawn.replace(' lang="egy"', '')}</p>`), /text in another script with no lang/);
+  // A sign after the end of the element that names the language is a fault.
+  assert.match(problems(`<p>${drawn}<span class="s">${b}</span></p>`), /text in another script with no lang/);
+  // A sign in an element of another name inside the language element is covered.
+  assert.equal(withoutLangElements(`<span lang="egy"><i>${a}</i><span>${b}</span></span>z`), 'z');
+  // An element that is not closed covers nothing, so its text is still reported.
+  assert.equal(withoutLangElements(`<span lang="egy">${a}<span>${b}</span>`), `<span lang="egy">${a}<span>${b}</span>`);
+  assert.match(problems(`<p><span lang="egy">${a}<span>${b}</span></p>`), /text in another script with no lang/);
 });
 
 test('a prose file of a record says who wrote it and when', () => {

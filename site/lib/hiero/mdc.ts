@@ -217,7 +217,9 @@ export function mdcToUnicode(mdc: string): MdcResult {
       const cp = signForCode(token.value);
       if (cp === undefined) throw new MdcError(`the code "${token.value}" is not a known sign`, token.at + 1);
       // WikiHiero has small forms of some signs ("A1s"). Unicode has one character for both forms.
-      if (/[sS]$/.test(token.value) && t.wikihiero.get(token.value) === signForCode(token.value.slice(0, -1))) {
+      // A phonetic code that ends in "s" ("s", "S", "xpS") is not in that table, and it is no small form.
+      const small = /[sS]$/.test(token.value) ? t.wikihiero.get(token.value) : undefined;
+      if (small !== undefined && small === signForCode(token.value.slice(0, -1))) {
         warnings.push(`the small form "${token.value}" is written as the sign itself`);
       }
       node = { type: 'sign', cp, mirror: false };

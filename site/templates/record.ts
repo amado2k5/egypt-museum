@@ -14,6 +14,7 @@ import { byImportance, byName, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { cards, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, years } from './parts.ts';
 import { page } from './shell.ts';
+import { recordExtras } from './signs.ts';
 
 /** How many related records a group shows on the record page before it links to its own list. */
 export const GROUP_CAP = 12;
@@ -277,9 +278,11 @@ export function recordPage(store: Store, r: R): RecordPage {
   const kicker = joinParts([sentence(kindLabel(store, r)), reach ? h`<a href="${reach.url}">${reach.label}</a>` : '',
     chapter && r.cls !== 'period' ? h`<a href="${chapter.url}">${chapter.label}</a>` : ''], ' · ');
   const when = years(r);
+  // The hieroglyphs of a king's names, or the large sign of a sign page (site/templates/signs.ts).
+  const extra = recordExtras(store, r, notes);
   const body = account(r, notes);
   const facts = factRows(store, r, notes);
-  const groups = connections(store, r);
+  const groups = [...connections(store, r), ...extra.groups];
   const lead = r.img?.[0] ? figure(store, r.img[0], true) : '';
   const more = (r.img ?? []).slice(1, 9).map((m) => figure(store, m));
   const desc = r.desc ? stripCites(r.desc) : '';
@@ -304,10 +307,11 @@ ${crumbs(trail)}
 <header class="rec-head">
 <p class="kicker">${kicker}</p>
 <h1>${r.label}</h1>
-${namePlate(r)}
+${extra.top || namePlate(r)}
 ${when ? h`<p class="when">${when}</p>` : ''}
 ${desc ? h`<p class="lede">${desc}</p>` : ''}
 ${descCredit(store, r)}
+${extra.head}
 </header>
 ${lead}
 ${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
@@ -318,6 +322,7 @@ ${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2
 ${body}
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
 ${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}</section>` : ''}
+${extra.main}
 </div></div>
 ${compass(store, r)}
 ${sourcesSection(store, r, notes)}

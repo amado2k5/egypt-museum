@@ -1,6 +1,8 @@
 // check:hiero. The hieroglyph engine reads its test set and the royal names, has a glyph for every sign, lays
 // out every group or counts it as an SVG fallback, and the committed stylesheet and font subsets agree with
-// the code. No browser is used. tools/check/hiero-render.ts is the browser test; it is run by hand.
+// the code. The names that the pages of rulers show (derived/names/) and the sign records (data/sign/) are
+// checked the same way: each string is laid out or has its fallback, and has its code.
+// No browser is used. tools/check/hiero-render.ts is the browser test; it is run by hand.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -8,6 +10,10 @@ import { hieroLayoutCss } from '../../site/lib/hiero/css.ts';
 import { outlines, tables } from '../../site/lib/hiero/data.ts';
 import { MdcError, mdcToUnicode } from '../../site/lib/hiero/mdc.ts';
 import { fallbackSigns, renderHieroReport, signsIn } from '../../site/lib/hiero/render.ts';
+import { parseRoyal, ROYAL_DIR } from '../../site/lib/royal.ts';
+import {
+  byArticle, framedMdc, INFOBOX_SOURCE, KINDS, namesOfArticle, prefixStrings, type ArticleNames, type RoyalLine,
+} from '../ingest/lib/royal-names.ts';
 import { CORPUS, TEST_SET, readCorpus, readTestSet } from './hiero-set.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
@@ -62,9 +68,79 @@ function htmlProblems(html: string, text: string, classes: ReadonlySet<string>):
   return found;
 }
 
+/** The command that makes the names file again. */
+const ROYAL_TOOL = 'node tools/ingest/royal-names.ts';
+
+/**
+ * Faults of one line of the names file, other than faults of the drawing. A page shows a name only with its
+ * code, so each name must have its code, and the signs must be the signs that the code gives. The line must
+ * also say what the fixture says for its article at its revision: the file is made by a tool, and a file that
+ * is older than the fixture shows names that the source no longer has.
+ */
+export function royalLineProblems(line: RoyalLine, fixture: ArticleNames | undefined, persons: ReadonlySet<string>): string[] {
+  const found: string[] = [];
+  if (!persons.has(line.id)) found.push('is not a person record of the museum');
+  if (!line.article || !Number.isInteger(line.revision) || line.revision <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(line.date ?? '')) {
+    found.push('does not name its article, the revision and the day of the revision');
+  }
+  if (line.names.length === 0) found.push('has no name');
+  for (const n of line.names) {
+    const what = `the ${n.kind} name "${n.mdc}"`;
+    if (!(KINDS as readonly string[]).includes(n.kind)) found.push(`${what} has a kind that the museum does not know`);
+    if (typeof n.mdc !== 'string' || n.mdc.trim() === '') {
+      found.push(`a ${n.kind} name has no code in the Manuel de Codage`);
+      continue;
+    }
+    if (n.frame !== undefined && n.frame !== 'cartouche' && n.frame !== 'serekh') found.push(`${what} has a frame that the museum does not know`);
+    try {
+      if (mdcToUnicode(framedMdc(n.mdc, n.frame)).text !== n.text) found.push(`${what} does not have the signs that its code gives; run ${ROYAL_TOOL}`);
+    } catch (error) {
+      if (!(error instanceof MdcError)) throw error;
+      found.push(`${what} has a code that the converter refuses: ${error.message}`);
+    }
+  }
+  if (!fixture) found.push(`${CORPUS} has no article "${line.article}"`);
+  else if (fixture.revision !== line.revision || fixture.date !== line.date || JSON.stringify(fixture.names) !== JSON.stringify(line.names)) {
+    found.push(`does not have the names that ${CORPUS} gives for "${line.article}"; run ${ROYAL_TOOL}`);
+  }
+  return found;
+}
+
+type SignRecord = { id: string; label?: string; names?: { t: string; lang?: string }[]; ext?: { unicode?: string } };
+
+/**
+ * Faults of one sign record. The page of a sign shows one character and its code, so the record must have
+ * exactly one name in Egyptian of exactly one sign, the code point that the record gives must be that sign, and
+ * the label must be the code that the engine knows for it. Returns the sign too, for the drawing check.
+ */
+export function signRecordProblems(r: SignRecord, codeOf: ReadonlyMap<number, string>): { found: string[]; text?: string } {
+  const egy = (r.names ?? []).filter((n) => n.lang === 'egy');
+  if (egy.length !== 1 || Array.from(egy[0].t).length !== 1) return { found: ['does not have one name in Egyptian of one sign'] };
+  const text = egy[0].t;
+  const cp = text.codePointAt(0)!;
+  const found: string[] = [];
+  if (r.ext?.unicode !== cp.toString(16).toUpperCase()) found.push(`gives the code point ${r.ext?.unicode ?? 'none'}; its sign is ${hex(cp)}`);
+  if (!r.label) found.push('has no code');
+  else if (codeOf.get(cp) !== r.label) found.push(`has the code ${r.label}; the engine knows ${hex(cp)} as ${codeOf.get(cp) ?? 'no sign'}`);
+  return { found, text };
+}
+
+/** The ids of the records of some classes, read from the first field of each line of their data files. */
+function idsOf(...classes: string[]): Set<string> {
+  const ids = new Set<string>();
+  for (const cls of classes) {
+    const dir = resolve(ROOT, 'data', cls);
+    if (!existsSync(dir)) continue;
+    for (const shard of readdirSync(dir).filter((f) => f.endsWith('.jsonl')).sort()) {
+      for (const match of readFileSync(resolve(dir, shard), 'utf8').matchAll(/^\{"id":"([^"]+)"/gm)) ids.add(match[1]);
+    }
+  }
+  return ids;
+}
+
 export const hiero: Check = {
   name: 'hiero',
-  about: 'hieroglyphs: the test set and the royal names parse, have glyphs and lay out; stylesheet and subsets agree',
+  about: 'hieroglyphs: the test set, the royal names and the sign records have glyphs and lay out; each name has its code; stylesheet and subsets agree',
   run() {
     const problems: Problem[] = [];
     const { glyphs } = tables();
@@ -164,6 +240,52 @@ export const hiero: Check = {
         throw error;
       }
       check(CORPUS, `line ${index + 1} (${row.article}, ${row.parameter})`, text, false);
+    }
+
+    // 6. The names that the pages of rulers show. Each name has its code, has the signs that the code gives,
+    //    is what the fixture gives for its article, and is laid out or has an allowed fallback.
+    const royalDir = resolve(ROOT, ROYAL_DIR);
+    const royalFiles = existsSync(royalDir) ? readdirSync(royalDir).filter((f) => /^royal-\d+\.jsonl$/.test(f)).sort() : [];
+    if (royalFiles.length === 0) problems.push({ file: `${ROYAL_DIR}/`, message: `has no names file; run ${ROYAL_TOOL}` });
+    else {
+      const ids = idsOf('person', 'source');
+      if (!ids.has(INFOBOX_SOURCE)) problems.push({ file: `${ROYAL_DIR}/`, message: `the names cite ${INFOBOX_SOURCE}, which is not a record; add it to schema/sources.json` });
+      const rows = readCorpus();
+      const prefixes = prefixStrings(rows);
+      const articles = byArticle(rows);
+      const seen = new Set<string>();
+      for (const name of royalFiles) {
+        const file = `${ROYAL_DIR}/${name}`;
+        let lines: Map<string, RoyalLine>;
+        try {
+          lines = parseRoyal(readFileSync(resolve(royalDir, name), 'utf8'));
+        } catch (error) {
+          problems.push({ file, message: `can not be read: ${(error as Error).message}` });
+          continue;
+        }
+        for (const [id, line] of lines) {
+          if (seen.has(id)) problems.push({ file, message: `${id}: has a line in two files` });
+          seen.add(id);
+          const articleRows = articles.get(line.article);
+          const fixture = articleRows ? namesOfArticle(articleRows, prefixes) : undefined;
+          for (const message of royalLineProblems(line, fixture, ids)) problems.push({ file, message: `${id}: ${message}` });
+          for (const n of line.names) if (typeof n.text === 'string') check(file, `${id}, the ${n.kind} name "${n.mdc}"`, n.text, false);
+        }
+      }
+    }
+
+    // 7. The sign records. The page of a sign shows its character large: the font must have it, the record
+    //    must give its code point, and its code must be the code that the engine knows.
+    const signDir = resolve(ROOT, 'data', 'sign');
+    for (const shard of existsSync(signDir) ? readdirSync(signDir).filter((f) => f.endsWith('.jsonl')).sort() : []) {
+      const file = `data/sign/${shard}`;
+      for (const line of readFileSync(resolve(signDir, shard), 'utf8').split('\n')) {
+        if (!line) continue;
+        const r = JSON.parse(line) as SignRecord;
+        const { found, text } = signRecordProblems(r, tables().codeOf);
+        for (const message of found) problems.push({ file, message: `${r.id}: ${message}` });
+        if (text) check(file, r.id, text, false);
+      }
     }
     return problems;
   },

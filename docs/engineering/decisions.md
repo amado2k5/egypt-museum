@@ -514,3 +514,97 @@ limit is 200 KB, and the 20th century has thousands of people.
 An exact date links to the year page, a coarser date to the century page, each only where the page exists. An
 object or a work with a span of years gets the link of a century only where that century lists it. The change in
 `site/templates/record.ts` is one import and one call.
+### D-writing-1 · A sign record for each sign of the first Unicode block, from Unikemet alone
+
+`data/sign/unicode-00.jsonl` has 1,072 records, one for each sign of U+13000 to U+1342F. The code, the
+description, the function and the phonetic value are the fields `kEH_UniK`, `kEH_Desc`, `kEH_Func` and `kEH_FVal`
+of Unikemet. The JSesh sign descriptions are not used. Why: the harvest folder of JSesh has no licence file and
+its XML states no licence, and the brief allows them only with one. The source record of Unikemet said "public
+domain"; it now says "Unicode License V3" (class `open-attribution`), because that is the licence in the file.
+`05-hieroglyphs.md`, section 10.
+
+### D-writing-2 · The names of the sign categories are not copied
+
+A sign record has the letter of its category; the pages say "Category A". Why: in the harvest only the Unicode
+code chart has the names of the categories, and its terms of use forbid a copy in a product. The list of signs
+links to a source record for the chart, of the class `link-only`. `NamesList.txt` of the Unicode Character
+Database probably has the same headings under the Unicode License V3; it is not in the harvest and was not read.
+
+### D-writing-3 · The names of rulers are a derived file; an article joins exactly one person record
+
+`tools/ingest/royal-names.ts` writes `derived/names/royal-00.jsonl`, and the generator reads it. The person
+shards are not changed. An article joins a record only when its title is the English Wikipedia title of one
+entity and that entity is the `ext.wikidata` of exactly one person record. 334 of 373 articles join; 39 do not,
+and `derived/names/royal-report.json` lists them. Why: another tool owns the person shards, and a join by a like
+name would put the names of one ruler on the page of another.
+
+### D-writing-4 · The museum draws the cartouche and the serekh that the infobox template draws
+
+The parameters `prenomen_hiero`, `nomen_hiero` and `horus_hiero` hold a code with no frame, because the template
+of the infobox draws it. The tool adds the cartouche or the serekh when the code has none, and records it as
+`frame`. The code that the page shows stays as the source gives it, and the plate says that the museum draws the
+frame. Why: the brief asks for a cartouche where the source has one, and a visitor of the source sees one. The
+statement about the template rests on the note in `tests/fixtures/hiero/test-set.json`; the template pages were
+not read for this set.
+
+### D-writing-5 · Every code of a name parameter is a spelling, and the kind follows the parameter
+
+An older article has several `<hiero>` strings in one parameter. Each is shown as a spelling of that kind; the
+same code twice is shown once. A string of `horus` that is also the value of a `horus_prefix` is the sign before
+a Horus name and is left out. The museum does not move a name to another kind: the cartouche of Khufu is a
+"Throne name" because the source has it under `prenomen`. Why: the museum shows what the source says, and a
+rule that sorts names by their signs would be a guess.
+
+### D-writing-6 · The name plate shows no reading
+
+The fixture holds the `<hiero>` strings only. So the plate shows the kind, the signs and the code, and no
+reading in English letters. A screen reader hears "Throne name of Hatshepsut in hieroglyphs". Why: the brief
+forbids a reading from memory. To add readings, the fetch tool must also take the text parameters of the infobox
+at the same revision.
+
+### D-writing-7 · The name plate stands at the end of the page header, and a long name shrinks to its column
+
+The plate comes after the names in other languages, the years and the description. A cartouche does not break;
+a name gets a class for the width of its widest part, and the stylesheet makes it smaller only where the column
+is narrower. Why: one ruler has 16 spellings, and a plate before the years pushed them far down the page; a
+cartouche of 10 em at full size is wider than a phone.
+
+### D-writing-8 · All signs on one page; the rulers of a sign are a connection group
+
+`/writing/signs/` has all 1,072 signs in 28 sections: about 150,000 bytes of HTML, under the limit of 200,000. A
+section off the screen is not laid out, so its font file waits. The page of a sign lists the first 24 rulers in
+the order of time, and a list page has the rest (N5 has 239). The rings of a name do not count as signs of the
+name. `/writing/royal-names/` lists the 332 rulers with a plate; the brief did not ask for it. Why: a visitor
+scans the sign list by eye, and 28 small pages would break that; the list of rulers gives the plates a door.
+
+### D-writing-9 · The page check reads a language element to its matching closing tag
+
+`pageProblems` in `tools/check/built.ts` took an element with `lang` to end at the first closing tag of its
+name. The hieroglyph engine puts a span for each group and each sign inside the span with `lang`, so the check
+reported every name plate. It now counts the opening and closing tags. An element that is never closed covers
+nothing. Why: the check was wrong about nested elements; it is as strict as before for text outside them.
+
+### D-writing-10 · The wordmark has a page in the book index, but not a dictionary page
+
+The four signs I6, G17, X1, O49 stand in Budge, *A History of Egypt*, volume 5, page 165 of the scan. The
+vocabulary of Budge's *Egyptian Reading Book*, page 624 of the scan, spells the name without G17. The index has
+no hieroglyphic dictionary. The rule of `05-hieroglyphs.md`, section 5, asks for a dictionary page, so the
+wordmark stays unpublished and the lead decides. Both pages were read as images.
+
+### D-writing-11 · A record that must show no figure gets the codes of its names and no drawn sign
+
+`royalPlate` shows text only for a person with the flag `prophet-depiction`. Why: the brief says that a name
+plate that would show a figure shows text only. No person with names has the flag today.
+
+### D-writing-12 · A sample build can name records
+
+`node site/build.ts --sample 300 --with person/hatshepsut,sign/i6` adds the named records to the sample. Why: a
+sample of the first records of each class had no ruler with a cartouche to look at.
+
+### D-writing-13 · The converter warns of a small form only for a code of the WikiHiero table
+
+`mdcToUnicode` warned "the small form … is written as the sign itself" for every phonetic code that ends in `s`:
+185 warnings in the royal names, none true. It now warns only when the code is in the WikiHiero table as a small
+form of a sign. Why: the names file records the warnings, and a false warning in a data file is a fault. The
+text that the converter writes did not change.
+
