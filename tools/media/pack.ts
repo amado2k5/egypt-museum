@@ -28,6 +28,12 @@ const MEDIA_WORK = join(WORK, 'media-work');
 const HASHES = join(MEDIA_WORK, 'hashes.jsonl');
 const args = new Set(process.argv.slice(2));
 const dry = args.has('--dry');
+// A word that this tool does not know must not start a real run ("--help" once did, in the shared folder).
+const unknown = [...args].filter((a) => !['--dry', '--verify', '--prune'].includes(a));
+if (unknown.length) {
+  console.error(`pack.ts does not know ${unknown.join(' ')}. It knows --dry (print the plan and change nothing), --verify and --prune.`);
+  process.exit(2);
+}
 
 function sha256File(file: string): { sha256: string; bytes: number } {
   const hash = createHash('sha256');

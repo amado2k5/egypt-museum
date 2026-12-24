@@ -1058,3 +1058,44 @@ rules rest on statements that are already sourced, so a link needs no new judgem
 to the one tool that writes it, and islam.museum's records are read-only copies, so a second tool must not write
 into either; and a category on Commons is wide enough to hold the title page of a book beside the fortress it is
 filed under, which only a look finds.
+
+**D148 · What the look leaves out of a set, besides what the rules forbid.** A close picture of a living person
+or a child whom no caption names; a picture whose subject is a modern work of art, a poster, a banknote or a board of
+photographs, because the maker's rights may still stand although the photographer gave the photograph free; a news
+picture of a visit or a conference with no monument in it; the back of a card, a cover, an empty page; a scan that
+lies on its side, or that is dyed or blurred. What stays: a street or a crowd seen from a distance, performers on a
+public stage, and every historical photograph of people, because there the person is part of the history and the
+museum shows no name. Why: the licence of a photograph covers the photographer's right, not the right of the
+person in it or of the sculptor whose work fills it; a page of the museum gains nothing from the visit of a minister;
+and a picture that is left out can come back by deleting one line.
+
+**D149 · All copies of one plate stay in the museum; the linker shows one.** The set of the Description de
+l'Égypte holds most plates three to five times. The look leaves a copy out only when it cannot be used. The linker
+finds a second copy by its size and fingerprint. Why: the copies differ (hand-coloured, black, with the text of the
+page or cut), and the choice between them is a rule that can be made better later; a deleted copy would have to be
+looked at again. The cost is about a gigabyte in the packs.
+
+**D150 · A picture that nobody could open is not shown.** Eight files of the harvest cannot be read by the picture library
+(a damaged JPEG, a TIFF with a broken field). They stand under `drop` with that reason, although they may be harmless.
+Why: "looked at" must be true for every picture of a set; a file that a later library can read is looked at then.
+
+**D151 · The rules on the looks of Commons live in one place, the shared loader and the check `reviewed`.** Two
+branches had written them twice, once with a reader for Commons alone and a part of the check `licences`, once for
+all sources. The merge kept the shared one and removed the other with its test; every rule of the removed reader is
+in the shared one or in `commons-media.ts` (an entry stands in one list only; a flag or a clear needs a record; a
+`drop` of Commons must meet a picture of the sets; the number of pictures must be the number looked at). Why: two
+readers of one list drift apart, and the five entries that stood under `flag` and `drop` at once showed it.
+
+**D152 · A picture's own category is not proof enough: every link is read beside its record.** The rule of the
+category (D147) gave wrong links in 8 of 140 pictures of a random sample. So all links were read, and three rules were
+added to the linker: a category that names a class of things links nothing; of a long series three pictures come first;
+maps and plans come last. A category that belongs to another thing, or that Commons uses loosely, is refused as a whole
+for that record, and pictures of it that do show the record are named one by one. Why: Commons files a picture by where
+it was taken or by who took it, not by what a visitor sees; twelve photographs of one prayer hide the mosque; and a
+refusal of single pictures comes back with every new upload of the same kind. The size of a file says nothing about
+what it shows, so a person can also choose the lead picture of a record, out of the pictures that the rules give it.
+
+**D153 · A word of human remains or of a prophet in a title or a file name needs a flag or a decision.** The check
+`reviewed` reads the title and the file name of every picture that is published ("Mummy of Katebet, British Museum.jpg",
+"Yaqub embraces Yusuf square.jpg") and fails when neither the flag nor an entry under `clear` stands beside it. Why: a
+later harvest brings new files, and the name is the one thing that is known before anybody has looked.

@@ -17,7 +17,7 @@ export type FlagText = {
   desc?: string;
 };
 
-const ANIMAL = '(?:animal|cat|kitten|dog|puppy|jackal|ibis|falcon|hawk|bird|crocodile|baboon|monkey|ape|fish|snake|' +
+const ANIMAL = '(?:animal|bat|camel|cat|kitten|dog|puppy|jackal|ibis|falcon|hawk|bird|crocodile|baboon|monkey|ape|fish|snake|' +
   'serpent|cobra|lizard|shrew|mouse|rat|ram|sheep|goat|gazelle|antelope|bull|calf|cow|ox|cattle|duck|goose|pigeon|' +
   'eagle|vulture|scarab|beetle|ichneumon|mongoose|lion|horse|donkey|pig|hippopotamus|turtle|frog|eel|beef|meat|food|' +
   'shrewmouse|shrewmice|shrews|canid|feline|reptile|rodent|ibises|fishes|leviathan|mammoth|mastodon|whale|elephant|' +
@@ -35,7 +35,7 @@ const HARMLESS: RegExp[] = [
   new RegExp(`\\b(?:sacred )?${ANIMAL}s? mumm(?:y|ies)\\b`, 'g'),
   new RegExp(`\\bmumm(?:y|ies) of (?:an? |the )?(?:sacred )?${ANIMAL}s?\\b`, 'g'),
   new RegExp(`\\bmummified (?:[a-z]+ ){0,2}${ANIMAL}s?\\b`, 'g'),
-  new RegExp(`\\b${ANIMAL}s? (?:skulls?|skeletons?|crani(?:um|a))\\b`, 'g'),
+  new RegExp(`\\b(?:${ANIMAL}(?:'?s)?|bucrania) (?:skulls?|skeletons?|crani(?:um|a))\\b`, 'g'),
   new RegExp(`\\b(?:skulls?|skeletons?|crani(?:um|a)) of (?:an? |the )?${ANIMAL}s?\\b`, 'g'),
   // A thing that came from a mummy is not the mummy: "Bracelet from mummy of …", "Turban from the head of a mummy".
   /\b(?:from|for|on|with|of) (?:the |an? )?(?:(?:head|body|neck|wrists?|arms?|hands?|fingers?|foot|feet|legs?|chest|breast|wrappings?|bandages?|coffin|burial|tomb) of )(?:the |an? )?mumm(?:y|ies)\b(?: of\b)?/g,
@@ -131,7 +131,7 @@ export function saysNotHumanMummy(x: FlagText): boolean {
 
 // The caption of a photograph or of a plate, and a category of Wikimedia Commons, name what the picture shows.
 // So there a mummy counts wherever it is named ("Egyptian views. Pharaoh's mummy in Cairo Museum",
-// "Seti I (mummy)", "Momie de femme", "Mumienhändler"), and so do a corpse and an execution.
+// "Seti I (mummy)", "Momie de femme", "Mumienhändler"), and so do a skeleton, a corpse and an execution.
 const ANIMAL_FR = '(?:ibis|oiseaux?|chats?|chiens?|chacals?|crocodiles?|serpents?|singes?|animaux|animal|poissons?|' +
   'taureaux?|béliers?|mammifères?|quadrupèdes?|éperviers?|faucons?)';
 const HARMLESS_CAPTION: RegExp[] = [
@@ -146,16 +146,20 @@ const HARMLESS_CAPTION: RegExp[] = [
 ];
 const CAPTION_REMAINS = /\bmumm(?:y|ies)\b|\bmummified\b|\bmomies?\b|\bmumien?|\bcorpses?\b|\bdead bod(?:y|ies)\b|\bcadavres?\b|\bexécutions? capitales?\b|\b(?:public )?executions? (?:in|of|by)\b/;
 
+const CAPTION_BONES = /\bskulls?\b|\bskeletons?\b|\bcrani(?:um|a)\b/;
+
 /**
  * The same question for the caption of a photograph or of a plate, or for a category: true when it names the
  * remains of a person anywhere. An animal mummy and a thing made for a mummy do not count.
+ * A skull or a skeleton counts in a caption; in a category only with the word "human", because the plates of
+ * animals stand under names such as "Taphozous skeletons".
  */
-export function isHumanRemainsCaption(text: string): boolean {
+export function isHumanRemainsCaption(text: string, of: 'caption' | 'category' = 'caption'): boolean {
   let t = strip(text);
   for (const re of HARMLESS_CAPTION) t = t.replace(re, ' ');
   if (EXPLICIT.test(t)) return true;
   if (ANIMAL_REMAINS.test(t)) return false;
-  return CAPTION_REMAINS.test(t);
+  return CAPTION_REMAINS.test(t) || of === 'caption' && CAPTION_BONES.test(t);
 }
 
 // ── Prophets and Companions ──────────────────────────────────────────────────────────────────────────────
@@ -248,7 +252,7 @@ const IN_PROSE: RegExp[] = [
 // "David Roberts", "the scribe Mose") or in the name of a place ("the Well of Joseph").
 const SCENE_AFTER = '(?:and|with|in|on|at|before|among|between|under|by|receiving|striking|parting|crossing|leading|found|saved|rescued|sold|' +
   'interpreting|praying|kneeling|preaching|sacrificing|about|slaying|killing|playing|enthroned|blessing|giving|holding|breaking|' +
-  'presenting|meeting|telling|cast|thrown|escaping|being|is|as|reunited|embracing|explaining|distributing|sitting|seated|' +
+  'presenting|meeting|telling|cast|thrown|escaping|being|is|as|reunited|embracing|embraces|hugs|kisses|greets|welcomes|blesses|explaining|distributing|sitting|seated|' +
   'standing|returning|entering|fleeing|carried|lowered|showing|shows|making|taking|ordering|commanding|summoning|' +
   'anointing|anointed|dancing|fighting|building|dreaming|sleeping|wrestling|lamenting|mourning|weeping|recogni[sz]ed|' +
   'reveals|revealing|makes|made|brings|bringing|turns|turning|changes|changing|stretches|stretching|smites|smiting|' +

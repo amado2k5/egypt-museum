@@ -30,6 +30,18 @@
    "sha256": "6bfda2200666c0b978cefa17a1faf16422e3f31ff64c7fb5fee5424da13e4133",
    "bytes": 278858240,
    "files": 2460
+  },
+  {
+   "name": "pack-0006.tar",
+   "sha256": "6505ab1b9dedbb34cc90bbabf10587cf15dc549044792c409d1826116f065de1",
+   "bytes": 1899657728,
+   "files": 15545
+  },
+  {
+   "name": "pack-0007.tar",
+   "sha256": "3c88318f515eb9448fc4237409999b19b751ea48d475dd6acf9b39cde164449a",
+   "bytes": 1541329920,
+   "files": 13882
   }
  ]
 }

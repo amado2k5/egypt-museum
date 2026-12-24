@@ -134,12 +134,16 @@ test('a caption names the remains of a person wherever they stand', () => {
   assert.equal(isHumanRemainsCaption("Profil et face d'une tête de momie d'homme"), true);
   assert.equal(isHumanRemainsCaption('People with corpses'), true);
   assert.equal(isHumanRemainsCaption('Human skulls in museums'), true);
+  assert.equal(isHumanRemainsCaption('Nazlet Khater Skeleton'), true);
   // Not the remains of a person.
   assert.equal(isHumanRemainsCaption('Mummy coffins in Cairo Museum'), false);
   assert.equal(isHumanRemainsCaption('Mummified animals'), false);
   assert.equal(isHumanRemainsCaption("Momies d'ibis"), false);
   assert.equal(isHumanRemainsCaption('Sarcophage en forme de momie'), false);
   assert.equal(isHumanRemainsCaption('Bat skulls'), false);
+  assert.equal(isHumanRemainsCaption('Skeleton of a crocodile'), false);
+  assert.equal(isHumanRemainsCaption('Taphozous skeletons', 'category'), false);
+  assert.equal(isHumanRemainsCaption('Human skeletons in Egypt', 'category'), true);
   assert.equal(isHumanRemainsCaption('City of the Dead (Cairo)'), false);
   assert.equal(isHumanRemainsCaption('Funerary mask of Tutankhamun'), false);
 });

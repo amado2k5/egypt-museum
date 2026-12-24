@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { ROOT, WORK } from './lib/paths.ts';
 import { loadTargets, records } from './lib/picture-targets.ts';
 import sharp from 'sharp';
-import { classOf, LINK_CLASSES, LINK_DIR, linkLine, linkPictures, printOf, readRefused, type Picture, type Target } from './lib/pictures.ts';
+import { classOf, LINK_CLASSES, LINK_DIR, linkLine, linkPictures, printOf, readLeads, readRefused, type Picture, type Target } from './lib/pictures.ts';
 
 const DRY = process.argv.includes('--dry');
 
@@ -58,7 +58,7 @@ if (read && !DRY) {
 const targets: Target[] = loadTargets();
 
 // 3. The links.
-const { links, stats, left } = linkPictures(pictures, targets, readRefused());
+const { links, stats, left } = linkPictures(pictures, targets, readRefused(), readLeads());
 const byClass = new Map<string, string[]>();
 for (const l of links) byClass.set(classOf(l.id), [...(byClass.get(classOf(l.id)) ?? []), linkLine(l)]);
 
