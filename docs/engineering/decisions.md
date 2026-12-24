@@ -2121,3 +2121,7 @@ The robot policy of Wikimedia (read on 24 December 2026) asks robots to honour `
 use the action API: one request at a time and fewer than five in a second without an account, a clear client name, many items in one request. So
 the tools that still need the API (Commons files with their licences, labels, the test pictures of the hieroglyphs) keep to those rules. Where an
 address that `robots.txt` allows gives the same thing, a tool uses that address.
+
+**D342 · A fact card prints no statement that only a database needs.** `tools/ingest/lib/odd-facts.ts` leaves out facts that a class cannot have
+(the occupation of a legend, the citizenship of a library), "part of: list of …", and words for a period that say less than the date beside them.
+A list of founders names Egypt too, where the source does. The three statements that were simply wrong stand in `schema/record-fixes.json`.

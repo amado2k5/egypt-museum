@@ -119,7 +119,10 @@
     ["Q1394174", "Paphnutius of Thebes", "P570", "+0400-00-00", "The same entity says that he took part in the First Council of Nicaea, in 325."],
     ["Q270376", "Tjuyu", "P569", "-1400-00-00", "Her daughter Tiye was born in 1398 BCE after the dates of the same source (Q152230)."],
     ["Q141572375", "Wakala of Qa’itbay", "P88", "Q34509139", "The source says \"commissioned by: Sultan Qaytbay Roda Mosque\": a building, not a person."],
-    ["Q7172", "Arab League", "P112", "Q1028", "Encyclopaedia of Islam, second edition, v. 12, p. 277 of the scan: the first members were seven states, and Morocco joined later."]
+    ["Q7172", "Arab League", "P112", "Q1028", "Encyclopaedia of Islam, second edition, v. 12, p. 277 of the scan: the first members were seven states, and Morocco joined later."],
+    ["Q1535255", "Mosque of al-Zahir Baybars", "P88", "Q1669415", "Wazir Khan was a governor of the Mughals in Lahore. Baybars built the mosque (Yeomans, Islamic Cairo, p. 127 of the scan)."],
+    ["Q970573", "Allahu Akbar", "P2596", "Q312093", "\"Culture: Camarón de la Isla\" names a singer of flamenco, and no culture."],
+    ["Q2177194", "Deir el-Muharraq", "P112", "Q618057", "\"Founder: Holy Family\": the monastery stands where a tradition lets the Holy Family rest. No person of that family founded it."]
   ],
   "labels": [
     ["Q82245", "Shafi'i", "Shafi'i school", "The title of the English article; the imam al-Shafi'i has a record of this name"],
@@ -438,7 +441,12 @@
     ["person/rabia-khatun-bint-ayyub", "Rabi'a Khatun bint Ayyub", "Q27921911", "Rabia Khatoon", "The sister of Saladin and widow of Gokbori of Irbil; died in 1246 (643 AH) here, in 1245 there"],
     ["person/asiya", "Asiya, wife of Pharaoh", "Q3240241", "Asiya bint Muzahim", "The wife of Pharaoh in the Quran, called Asiya bint Muzahim"],
     ["person/nadia-emara", "Nadia Emara", "Q25454596", "Nadia Amara", "The preacher Nadia Emara of Alexandria, who teaches the law for women, in both"],
-    ["person/al-malik-al-mansur-nasir-al-din-muhammad", "al-Malik al-Mansur Nasir al-Din Muhammad", "Q16148598", "Al Mansur Muhammad", "The Ayyubid ruler of Hama, son of al-Muzaffar Umar; died in 617 AH, which is 1220 or 1221"]
+    ["person/al-malik-al-mansur-nasir-al-din-muhammad", "al-Malik al-Mansur Nasir al-Din Muhammad", "Q16148598", "Al Mansur Muhammad", "The Ayyubid ruler of Hama, son of al-Muzaffar Umar; died in 617 AH, which is 1220 or 1221"],
+    ["building/mosque-of-al-zahir-baybars", "Mosque of al-Zahir Baybars, Cairo", "Q1535255", "Mosque of al-Zahir Baybars", "The mosque of 1266 north of Bab al-Futuh; the same builder, year and Arabic name in both"],
+    ["building/mausoleum-of-the-abbasid-caliphs-cairo", "Mausoleum of the Abbasid Caliphs, Cairo", "Q98729477", "Qubba of Abbasid Caliphs", "The dome near Sayyida Nafisa; the same Arabic name and the same year (1242) in both"],
+    ["building/madrasa-of-sultan-al-ghuri", "Madrasa and Mosque of Sultan al-Ghuri, Cairo", "Q126914811", "Mosque and Madrasa of Sultan al-Ghuri", "The madrasa of Qansuh al-Ghuri in the Ghuriyya; the same Arabic name in both"],
+    ["person/ammar-al-mawsili", "Ammar ibn Ali al-Mawsili", "Q472804", "Ammar ibn Ali al-Mawsili", "The eye doctor from Mosul who worked in Egypt about 1000; the same Arabic name in both"],
+    ["person/ibn-darbas", "Ibn Darbas", "Q63406358", "Ibn Durbas", "Kamal al-Din Muhammad ibn Abd al-Malik ibn Darbas, 1180-1261 in both. The description of Wikidata, a judge from 1171 to 1194, is that of his father"]
   ],
   "imSame": [
     ["person/maria-al-hakima", "Maria Al Hakima", "person/mary-the-jewess", "The alchemist of the Fihrist of Ibn al-Nadim, whose book is \"Mariya the Copt with the sages when they gathered around her\" (p. 494 of the scan): islam.museum says \"her books in dialogue with the sages\", and the Arabic label of the entity is the name in the Fihrist"],
@@ -447,7 +455,8 @@
     ["person/al-adfawi-jafar-ibn-thaalaba", "Al-Adfawi, Ja'far ibn Tha'laba", "person/al-udfawi", "Ja'far ibn Tha'lab al-Udfuwi, the historian of Edfu, 1286-1347 in both"],
     ["person/al-shamni-qistantini", "Taqi al-Din al-Shamni al-Qustantini", "person/al-shamunni", "Taqi al-Din Ahmad al-Shamunni, born in Alexandria, 1399-1468 in both"],
     ["person/zaki-al-din-ibn-abi-al-asba", "Zaki al-Din Ibn Abi al-Asba'", "person/ibn-abi-al-isba", "Ibn Abi al-Isba', author of works on rhetoric, died in 1256 (654 AH) in both"],
-    ["place/al-manara-iskandariyya", "Lighthouse of Alexandria", "monument/lighthouse-of-alexandria", "The one lighthouse of Alexandria; this museum has it among the monuments, with its builder and its years"]
+    ["place/al-manara-iskandariyya", "Lighthouse of Alexandria", "monument/lighthouse-of-alexandria", "The one lighthouse of Alexandria; this museum has it among the monuments, with its builder and its years"],
+    ["place/wadi-al-allaki", "Wadi al-Allaki (gold valley in Lower Nubia)", "place/wadi-allaqi", "The one valley of the gold mines east of Aswan, with the same Arabic name; the record that stays has the Wikidata id"]
   ],
   "onePerson": [
     ["person/abdullah-ibn-sad-ibn-abi-sarh", "Q423552", "Abd Allah ibn Sa'ad", "Both are the governor of Egypt under Uthman, after Amr ibn al-As. Wikidata has his death in 656; islam.museum has 679"]
@@ -668,6 +677,12 @@
     ["place/al-kanais", "monument/al-kanais"],
     ["place/barramiya", "monument/barramiya"],
     ["place/qasr-al-sagha", "monument/qasr-el-sagha"],
-    ["place/monastery-of-saint-anthony", "monument/monastery-of-saint-anthony"]
+    ["place/monastery-of-saint-anthony", "monument/monastery-of-saint-anthony"],
+    ["monument/mosque-of-sultan-al-ghuri", "monument/madrasa-of-sultan-al-ghuri"],
+    ["monument/mosque-and-madrasa-of-sultan-al-ghuri", "monument/madrasa-of-sultan-al-ghuri"],
+    ["monument/mosque-of-al-zahir-baybars-mosque", "monument/mosque-of-al-zahir-baybars"],
+    ["monument/qubba-of-abbasid-caliphs", "monument/mausoleum-of-the-abbasid-caliphs-cairo"],
+    ["person/ammar-ibn-ali-al-mawsili", "person/ammar-al-mawsili"],
+    ["person/ibn-durbas", "person/ibn-darbas"]
   ]
 }
