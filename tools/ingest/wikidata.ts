@@ -9,16 +9,17 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
-import { chapterForDynasty, chapterForYear, chaptersInText, dateFromWikidata, endCannotBe } from './lib/chronology.ts';
+import { COARSE, addNote, chapterForDate, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, lifeCannotBe, longLife, shortDate, otherYearInDescription, yearsInName } from './lib/chronology.ts';
+import { fixesFile, formerIdsOfFixes } from './lib/fixes.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
 import { labelFile, labelOnly, WIKIMEDIA_DESC } from './lib/labelonly.ts';
 import { keepRules, typesFile, verdict } from './lib/leftout.ts';
 import { WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
-import { officeDates, officeStatements, ruleReader, samePerson } from './lib/rule.ts';
+import { chapterInOffice, dateOf, officeDates, officeStatements, ruleReader, samePerson } from './lib/rule.ts';
 import { slugify } from './lib/slug.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
-import { best, first, HARVESTED, ids, needQualifiers, quals, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
+import { best, first, HARVESTED, ids, moreEntities, needQualifiers, quals, unitOf, val, wdEntities, wdLabels, type WdEntity, type WdTime } from './lib/wd.ts';
 
 const DRY = process.argv.includes('--dry');
 const NEW_FILE = process.argv.includes('--new') ? process.argv[process.argv.indexOf('--new') + 1] : undefined;
@@ -46,7 +47,7 @@ const nameKey = (cls: string, label: string, y: number | undefined) => `${cls}|$
 const prev = new Map<string, string>();
 const registry = Registry.load((rec) => {
   if (rec.prov.by === 'ingest/wikidata') {
-    if (rec.ext?.wikidata) prev.set(rec.ext.wikidata, rec.id);
+    if (rec.ext?.wikidata && !formerIdsOfFixes().has(rec.id)) prev.set(rec.ext.wikidata, rec.id);
     return true;
   }
   const cls = rec.id.slice(0, rec.id.indexOf('/'));
@@ -63,6 +64,7 @@ const KEEPING = keepRules(labels);
 // An entity that is the same thing as a record of another source that has no Wikidata id, or another id:
 // `same` in schema/wikidata-types.json names the record. No second record is made, and a relation to the entity
 // leads to that record.
+// The record can also be one that this tool makes: two entities of the source for one mosque.
 const SAME = new Map<string, { id: string; label: string }>((typesFile().same ?? []).map((row) => [row[0]!, { label: row[1]!, id: row[2]! }]));
 // Every entity that the table names (`named`, `out`, `same`) is read back: the stored file must hold it under the
 // label that the table gives (lesson `identifiers-from-tools`).
@@ -73,7 +75,7 @@ const namedSeen = new Set<string>();
 const EDGE: Record<string, string> = {
   P131: 'located_in', P276: 'located_in', P706: 'located_in', P19: 'born_in', P20: 'died_in', P119: 'buried_in',
   P22: 'child_of', P25: 'child_of', P26: 'spouse_of', P3373: 'sibling_of', P53: 'member_of', P1038: 'relative_of',
-  P84: 'designed_by', P112: 'founded_by', P88: 'commissioned_by', P138: 'named_after', P361: 'part_of',
+  P84: 'designed_by', P170: 'designed_by', P112: 'founded_by', P88: 'commissioned_by', P138: 'named_after', P361: 'part_of',
   P155: 'follows', P1365: 'successor_of', P50: 'written_by', P57: 'directed_by', P58: 'written_by', P86: 'composed_by',
   P161: 'features', P921: 'about', P180: 'depicts', P195: 'held_by', P189: 'found_at', P710: 'had_participant',
   P1344: 'participated_in', P607: 'participated_in', P69: 'educated_at', P463: 'member_of', P102: 'member_of',
@@ -84,7 +86,10 @@ const EDGE: Record<string, string> = {
 type Kept = { e: WdEntity; cls: string; kind: string; imp: 1 | 2 | 3 };
 const kept: Kept[] = [];
 const labelOf = (q: string): string | undefined => labels.get(q)?.en;
-const importance = (e: WdEntity): 1 | 2 | 3 => (e.nsl >= 40 ? 1 : e.nsl >= 10 ? 2 : 3);
+// An entity that was fetched because the harvest did not take it (schema/wikidata-more.json) names Egypt in none of
+// its statements: the Gulf War has articles in 115 languages, and it is no main event of the history of Egypt.
+const MORE = new Set(moreEntities().map((row) => row[0]!));
+const importance = (e: WdEntity): 1 | 2 | 3 => (e.nsl >= 40 && !MORE.has(e.q) ? 1 : e.nsl >= 10 ? 2 : 3);
 const push = <K, V>(m: Map<K, V[]>, k: K, v: V): void => { const l = m.get(k); if (l) l.push(v); else m.set(k, [v]); };
 // The offices of rule that are in the stored file, and what the statements of rule of other people say about a
 // person: "replaced by" on the statement of the one before is "successor of" on the record of the one after.
@@ -191,14 +196,7 @@ for (const k of kept) {
 for (const k of kept) {
   if (RULE.byQ.has(k.e.q)) continue;
   const key = `wikidata:${k.e.q}`;
-  const same = SAME.get(k.e.q);
-  if (same) {
-    if (k.e.en !== same.label) throw new Error(`schema/wikidata-types.json (same) expects the label "${same.label}" for ${k.e.q}; the stored file has "${k.e.en}"`);
-    if (!registry.has(same.id)) throw new Error(`schema/wikidata-types.json (same) joins ${k.e.q} to ${same.id}, and no record of another source has that id`);
-    idOf.set(k.e.q, same.id);
-    bump('already kept by another source (a join by name, schema/wikidata-types.json)');
-    continue;
-  }
+  if (SAME.has(k.e.q)) continue;
   if (keptBefore.has(k.e.q)) { idOf.set(k.e.q, prev.get(k.e.q)!); mine.add(k.e.q); bump('id of the last run kept'); continue; }
   const known = registry.lookup([key]);
   if (known) { idOf.set(k.e.q, known); bump('already kept by another source (same Wikidata id)'); continue; }
@@ -216,6 +214,14 @@ for (const k of kept) {
   idOf.set(k.e.q, id);
   mine.add(k.e.q);
 }
+for (const k of kept) {
+  const same = SAME.get(k.e.q);
+  if (!same) continue;
+  if (k.e.en !== same.label) throw new Error(`schema/wikidata-types.json (same) expects the label "${same.label}" for ${k.e.q}; the stored file has "${k.e.en}"`);
+  if (!registry.has(same.id) || formerIdsOfFixes().has(same.id)) throw new Error(`schema/wikidata-types.json (same) joins ${k.e.q} to ${same.id}, and no record has that id`);
+  idOf.set(k.e.q, same.id);
+  bump('one thing with another record (a join by name, schema/wikidata-types.json)');
+}
 for (const [q, , id] of LABELS.same) {
   if (!registry.has(id!)) throw new Error(`schema/label-records.json (same) joins ${q} to ${id}, and no record of another source has that id`);
   if (!idOf.has(q!)) idOf.set(q!, id!);
@@ -229,13 +235,41 @@ const FACT: Record<string, string> = {
   P166: 'award', P39: 'office', P97: 'title', P195: 'collection', P189: 'found at', P69: 'educated at',
   P131: 'located in', P276: 'location', P19: 'born in', P20: 'died in', P119: 'buried in', P53: 'family',
   P84: 'architect', P112: 'founder', P88: 'commissioned by', P50: 'author', P57: 'director', P86: 'composer',
-  P108: 'employer', P463: 'member of', P138: 'named after', P361: 'part of', P206: 'beside',
+  P108: 'employer', P170: 'creator', P463: 'member of', P138: 'named after', P361: 'part of', P206: 'beside',
 };
 // The points of Pleiades: the Pleiades id that Wikidata states belongs to the record only when the two points are
 // within 10 km of each other, as in the places tool (decision D121). "Semna" in Nubia bore the id of a Semna in the
 // Eastern Desert, 550 km away.
 const pleiadesPoint = new Map<string, [number, number]>();
-for (const p of readJsonl<{ id: string; lat: number; lon: number }>(join(WORK, 'places', 'pleiades.jsonl'))) pleiadesPoint.set(p.id, [p.lat, p.lon]);
+const pleiadesTitle = new Map<string, string>();
+for (const p of readJsonl<{ id: string; title: string; lat: number; lon: number }>(join(WORK, 'places', 'pleiades.jsonl'))) {
+  pleiadesPoint.set(p.id, [p.lat, p.lon]);
+  pleiadesTitle.set(p.id, p.title);
+}
+// The repairs of single records (schema/record-fixes.json). Each names the label of the source, and it is read back.
+const FIXES = fixesFile();
+const rowOf = (rows: string[][]) => new Map(rows.map((row) => [row[0]!, row]));
+const LABEL = rowOf(FIXES.labels);
+const DESC = rowOf(FIXES.descs);
+const PLEIADES = rowOf(FIXES.pleiadesOf);
+const DATES = new Map(FIXES.dates.map((d) => [d.wikidata, d]));
+const fixed = new Set<string>();
+const useFix = (what: string, q: string, label: string, e: WdEntity): void => {
+  if (e.en !== label) throw new Error(`schema/record-fixes.json (${what}) expects the label "${label}" for ${q}; the stored file has "${e.en}"`);
+  fixed.add(`${what} ${q}`);
+};
+// The dynasty of a person, by the number in the name of the house (P53), and the chapters of that dynasty.
+const dynastyNumber = (label: string | undefined): number | undefined => {
+  const m = /^(.+?) Dynasty of Egypt$/i.exec(label ?? '');
+  return m ? ORDINALS[m[1]!.toLowerCase()] : undefined;
+};
+const dynastyOf = (e: WdEntity): number | undefined => ids(e, 'P53').map((q) => dynastyNumber(labelOf(q) ?? entityOf.get(q)?.en)).find((n) => n !== undefined);
+/** The chapter of a dynasty. Of the two chapters of Dynasty 11 the one that the years give, and else the first. */
+const chapterOfHouse = (n: number, byYears: string | undefined): string | undefined => {
+  const all = chaptersOfDynasty(n).map((c) => c.id);
+  return byYears && all.includes(byYears) ? byYears : all[0];
+};
+const AREA_UNITS = new Set(['km²', 'm²', 'ha', 'feddan', 'acres', 'sq mi']);
 const kmApart = (a: [number, number], b: [number, number]): number => {
   const r = Math.PI / 180;
   const h = Math.sin(((b[0] - a[0]) * r) / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(((b[1] - a[1]) * r) / 2) ** 2;
@@ -246,9 +280,21 @@ const EDGE_QUALS: Record<string, string> = { P580: 'from', P582: 'to', P585: 'at
 function build(k: Kept, id: string): Rec {
   const e = k.e;
   const names: Name[] = [];
-  if (e.ar) names.push({ t: e.ar, lang: 'ar', s: 0 });
-  for (const a of (e.aen ?? []).slice(0, 8)) if (a !== e.en) names.push({ t: a, lang: 'en', type: 'variant', s: 0 });
-  for (const a of (e.aar ?? []).slice(0, 4)) if (a !== e.ar) names.push({ t: a, lang: 'ar', type: 'variant', s: 0 });
+  const relabel = LABEL.get(e.q);
+  if (relabel) useFix('labels', e.q, relabel[1]!, e);
+  const label = relabel?.[2] ?? e.en!;
+  // A name stands as Arabic only when it is written in Arabic letters. The Arabic field of Wikidata also holds
+  // Latin text ("Hizb Misr El-Fatah", "TT1") and, for the gold dinar, Japanese.
+  const arabic = (t: string) => /\p{Script=Arabic}/u.test(t);
+  if (e.ar && arabic(e.ar)) names.push({ t: e.ar, lang: 'ar', s: 0 });
+  // The label of the source stays among the names of a record that has another label (schema/record-fixes.json).
+  for (const a of [...(relabel ? [e.en!] : []), ...(e.aen ?? []).slice(0, 8)]) if (a !== label && !names.some((n) => n.t === a)) names.push({ t: a, lang: 'en', type: 'variant', s: 0 });
+  for (const a of [e.ar, ...(e.aar ?? []).slice(0, 4)]) {
+    if (!a || names.some((n) => n.t === a)) continue;
+    if (arabic(a)) names.push({ t: a, lang: 'ar', type: 'variant', s: 0 });
+    else if (/^[\p{Script=Latin}\P{L}]+$/u.test(a) && /\p{L}/u.test(a)) { if (a !== label) names.push({ t: a, lang: 'und-Latn', type: 'variant', s: 0 }); }
+    else bump('names: neither Arabic nor Latin letters in the Arabic field');
+  }
   for (const p of ['P1705', 'P1559', 'P1448']) {
     for (const item of e.c[p] ?? []) {
       const v = val<{ mt?: string; l?: string }>(item);
@@ -259,14 +305,49 @@ function build(k: Kept, id: string): Rec {
 
   let start: DateV | undefined;
   let end: DateV | undefined;
+  const at = (...props: string[]) => dateOf(e, RULE.about, ...props);
+  const src: Src[] = [{ id: 'source/wikidata', loc: e.q, url: `https://www.wikidata.org/wiki/${e.q}`, at: HARVESTED }];
   if (k.cls === 'person') {
-    start = dateFromWikidata(first<WdTime>(e, 'P569'));
-    end = dateFromWikidata(first<WdTime>(e, 'P570'));
+    start = at('P569');
+    end = at('P570');
+    const wrong = lifeCannotBe(start, end);
+    if (wrong) {
+      start = undefined;
+      if (wrong === 'both') end = undefined;
+      bump(wrong === 'both' ? 'dates: a life of more than 130 years, both dates left out' : 'dates: a birth in a year of two digits, left out');
+    }
   } else if (k.cls === 'work') {
-    start = dateFromWikidata(first<WdTime>(e, 'P577') ?? first<WdTime>(e, 'P571'));
+    // The first of the two years: a text of the Old Kingdom is not as young as its first edition.
+    const [made, published] = [at('P571'), at('P577')];
+    start = made && published ? (made.y <= published.y ? made : published) : made ?? published;
   } else {
-    start = dateFromWikidata(first<WdTime>(e, 'P571') ?? first<WdTime>(e, 'P580') ?? first<WdTime>(e, 'P585'));
-    end = dateFromWikidata(first<WdTime>(e, 'P576') ?? first<WdTime>(e, 'P582'));
+    // The date of a discovery (P575) is the date of the event and not the age of the tomb that was found.
+    start = at('P571', 'P580', 'P585', ...(k.cls === 'event' ? ['P575'] : []));
+    end = at('P576', 'P582');
+  }
+  // A date from a page of a book, where the source has none, or one that `leftOut` took away.
+  const book = DATES.get(e.q);
+  if (book) {
+    useFix('dates', e.q, book.label, e);
+    if ((book.start && start) || (book.end && end)) throw new Error(`schema/record-fixes.json (dates): ${e.q} "${e.en}" has this date in the stored file now`);
+    const s = src.push(book.src) - 1;
+    if (book.start) start = { ...book.start, s };
+    if (book.end) end = { ...book.end, s };
+    bump('dates: from a page of a book (schema/record-fixes.json)');
+  } else if (k.cls === 'event' && !start && !end) {
+    // An event with no date in the source: the years that its own name says.
+    const said = yearsInName(e.en!);
+    if (said) { start = said.start; end = said.end; bump('dates: an event dated by the years in its name'); }
+  }
+  if (k.cls === 'person') {
+    const long = longLife(start, end);
+    if (long) { end = addNote(end!, long); bump('dates: a life of 111 to 130 years, with a note'); }
+    const other = otherYearInDescription(e.den, start, end);
+    if (other) {
+      const say = `the description of the source gives ${other.year}`;
+      if (other.at === 'start') start = addNote(start!, say); else end = addNote(end!, say);
+      bump('dates: the description of the source gives another year, and the note says so');
+    }
   }
   // An end that cannot belong to the start (a slip of the sign in the source) is left out, and not guessed.
   if (endCannotBe(k.cls, k.kind, start, end)) { end = undefined; bump('dates: an end that cannot belong to the start, left out'); }
@@ -284,6 +365,8 @@ function build(k: Kept, id: string): Rec {
   const seenRel = new Set<string>();
   const seenFact = new Set<string>();
   for (const [p, items] of Object.entries(e.c)) {
+    // The creator of a monument is its sculptor or its maker. Of an object the holder's own record says who made it.
+    if (p === 'P170' && k.cls !== 'monument') continue;
     const pred = EDGE[p];
     const factKey = FACT[p];
     if (!pred && !factKey) continue;
@@ -333,7 +416,6 @@ function build(k: Kept, id: string): Rec {
   rel = rel.filter((r) => r[0] !== 'held_office' || dated(r[2]) || !withDate.has(officeKey(r)));
   // Who came before in an office of rule. The statement of this person says "replaces"; the statement of the one
   // before says "replaced by", and then that entity is the source of the relation.
-  const src: Src[] = [{ id: 'source/wikidata', loc: e.q, url: `https://www.wikidata.org/wiki/${e.q}`, at: HARVESTED }];
   if (k.cls === 'person') {
     const after = (before: string, office: string, from: string) => {
       const target = resolve(before);
@@ -362,15 +444,34 @@ function build(k: Kept, id: string): Rec {
       if (r[2]?.circa) bump('rule: held_office to an office of rule, marked as approximate');
     }
   }
+  // A relation from a page of a book (schema/record-fixes.json).
+  for (const row of FIXES.rels.filter((r) => r.wikidata === e.q)) {
+    useFix('rels', e.q, row.label, e);
+    const isQ = /^Q\d+$/.test(row.target);
+    const target = isQ ? resolve(row.target) : registry.has(row.target) ? row.target : undefined;
+    if (!target) throw new Error(`schema/record-fixes.json (rels): ${e.q} "${e.en}" points to ${row.target}, and no record is behind it`);
+    const said = isQ ? entityOf.get(row.target)?.en ?? labelOf(row.target) : undefined;
+    if (isQ && said !== row.targetLabel) throw new Error(`schema/record-fixes.json (rels) expects the label "${row.targetLabel}" for ${row.target}; the stored file has "${said}"`);
+    if (rel.some((r) => r[0] === row.pred && r[1] === target)) throw new Error(`schema/record-fixes.json (rels): ${e.q} "${e.en}" has the relation ${row.pred} ${target} already`);
+    rel.push([row.pred, target, { s: src.push(row.src) - 1 }]);
+    bump('a relation from a page of a book (schema/record-fixes.json)');
+  }
   // The newest population figure.
   const pops = (e.c.P1082 ?? []).map((x) => ({ n: val<number>(x), y: dateFromWikidata(quals(x).P585 as WdTime | undefined)?.y }))
     .filter((x) => typeof x.n === 'number').sort((a, b) => (b.y ?? -1e9) - (a.y ?? -1e9));
   if (pops.length) facts.push({ k: 'population', v: pops[0].n, ...(pops[0].y ? { at: String(pops[0].y) } : {}), s: 0 });
-  const num = (p: string, kname: string, u: string) => {
-    const v = first<number>(e, p);
-    if (typeof v === 'number' && Number.isFinite(v)) facts.push({ k: kname, v: Math.round(v * 100) / 100, u, s: 0 });
+  // A size in the unit that the statement gives: the Rosetta Stone is 112.3 cm high, and not 112.3 m.
+  const num = (p: string, kname: string) => {
+    const item = best(e, p)[0];
+    const v = val<number>(item);
+    if (typeof v !== 'number' || !Number.isFinite(v)) return;
+    const unit = unitOf(item);
+    // "11 metre" as the area of a mosque is a slip of the source.
+    if ('u' in unit && AREA_UNITS.has(unit.u) !== (p === 'P2046')) bump(`${kname}: left out, "${unit.u}" is no unit of it`);
+    else if ('u' in unit) facts.push({ k: kname, v: Math.round(v * 100) / 100, u: unit.u, s: 0 });
+    else bump(unit.why === 'none' ? `${kname}: left out, the work file gives no unit (run wikidata-compact.ts)` : `${kname}: left out, unknown unit`);
   };
-  num('P2044', 'elevation', 'm'); num('P2048', 'height', 'm'); num('P2043', 'length', 'km'); num('P2046', 'area', 'km²');
+  num('P2044', 'elevation'); num('P2048', 'height'); num('P2043', 'length'); num('P2046', 'area');
   const inv = first<string>(e, 'P217');
   if (typeof inv === 'string') facts.push({ k: 'inventory number', v: inv, s: 0 });
   const site = first<string>(e, 'P856');
@@ -379,36 +480,66 @@ function build(k: Kept, id: string): Rec {
     if (/&(?:amp|quot|lt|gt|#\d+);|\s/.test(site)) bump('website: a broken address, left out');
     else facts.push({ k: 'website', v: site, s: 0 });
   }
+  const found = k.cls === 'event' ? undefined : at('P575');
+  if (found && !COARSE.has(found.p ?? '')) facts.push({ k: 'discovered', v: shortDate(found), s: 0 });
   if (floruit) facts.push({ k: 'active', v: `${floruit[0]?.y ?? ''}/${floruit[1]?.y ?? ''}`, s: 0 });
 
-  // Time: the chapter. A dynasty takes it from its number; other records from their dates or their period words.
+  // Time: the chapter. A dynasty takes it from its number, and a person of a dynasty from the dynasty. Another
+  // person takes it from the years in office, and else from the dates of life. A state takes it from its name, and
+  // every other record from its period words or its dates.
   const x: Record<string, unknown> = {};
   let chapter: string | undefined;
+  let by = 'date';
   if (k.kind === 'dynasty') {
-    const m = /^(.+?) Dynasty of Egypt$/.exec(e.en!);
-    const n = m ? ORDINALS[m[1].toLowerCase()] : undefined;
-    if (n) { x.dynasty = n; chapter = chapterForDynasty(n)?.id; }
+    const n = dynastyNumber(e.en);
+    if (n) { x.dynasty = n; chapter = chapterForDynasty(n)?.id; by = 'dynasty'; }
   }
+  if (!chapter && k.cls === 'person') {
+    const held = officeStatements(e, RULE.about);
+    const inOffice = chapterInOffice(held.filter(RULE.isRule)) ?? chapterInOffice(held);
+    const life = end ? chapterForDate(end, end.y - 10) : start ? chapterForDate(start, start.y + 30) : chapterForDate(floruit?.[0]);
+    const n = dynastyOf(e);
+    if (n) { chapter = chapterOfHouse(n, inOffice ?? life?.id); by = 'dynasty'; }
+    else if (inOffice) { chapter = inOffice; by = 'office'; }
+    if (chapter && chapter !== life?.id) bump(`chapter of a person by the ${by}, where the dates of life give another or none`);
+  }
+  if (!chapter && k.cls === 'state') { chapter = chapterOfState(e.en!, start, end); if (chapter) by = 'name'; }
   if (!chapter) {
     const periodWords = ids(e, 'P2348').map((q) => labelOf(q) ?? '').join(' | ');
     chapter = chaptersInText(periodWords)[0];
+    if (chapter) by = 'period';
+  }
+  // A monument of the time before the common era that a king of a dynasty ordered.
+  if (!chapter && k.cls === 'monument' && (!start || start.y < 0)) {
+    const n = ids(e, 'P88').map((q) => { const p = entityOf.get(q); return p ? dynastyOf(p) : undefined; }).find((d) => d !== undefined);
+    if (n) { chapter = chapterOfHouse(n, chapterForDate(start)?.id); by = 'dynasty'; }
   }
   if (!chapter) {
-    const y = k.cls === 'person' ? (end?.y !== undefined ? end.y - 10 : start?.y !== undefined ? start.y + 30 : floruit?.[0]?.y)
-      : start?.y ?? end?.y;
-    if (y !== undefined) chapter = chapterForYear(y)?.id;
+    chapter = (k.cls === 'person' ? (end ? chapterForDate(end, end.y - 10) : start ? chapterForDate(start, start.y + 30) : chapterForDate(floruit?.[0]))
+      // A state with a last year only: the year before it, for in its last year the next one begins.
+      : start ? chapterForDate(start) : chapterForDate(end, end && end.y !== 1 ? end.y - 1 : end?.y))?.id;
   }
-  if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]);
+  if (chapter) rel.push(['in_period', chapter, { s: 0, by }]);
 
   const geo = first<[number, number]>(e, 'P625');
   const ext: Record<string, string> = { wikidata: e.q };
   const put = (key: string, p: string) => { const v = first<string>(e, p); if (typeof v === 'string') ext[key] = v; };
   put('geonames', 'P1566'); put('pleiades', 'P1584'); put('viaf', 'P214'); put('imdb', 'P345'); put('whs', 'P757');
+  const pl = PLEIADES.get(e.q);
+  if (pl) {
+    useFix('pleiadesOf', e.q, pl[1]!, e);
+    if (pleiadesTitle.get(pl[2]!) !== pl[3]) throw new Error(`schema/record-fixes.json (pleiadesOf) expects the title "${pl[3]}" for ${pl[2]}; the stored file has "${pleiadesTitle.get(pl[2]!)}"`);
+    ext.pleiades = pl[2]!;
+  }
   const plPoint = ext.pleiades ? pleiadesPoint.get(ext.pleiades) : undefined;
   if (plPoint && Array.isArray(geo) && geo.length === 2 && kmApart(geo, plPoint) > 10) {
     console.log(`  ${id} (${e.q}): the Pleiades id ${ext.pleiades} is not used, its point is ${kmApart(geo, plPoint).toFixed(0)} km away`);
     delete ext.pleiades;
     bump('a Pleiades id that Wikidata states is not used: more than 10 km apart');
+  }
+  if (pl && ext.pleiades) {
+    const s = src.push({ id: 'source/pleiades', loc: ext.pleiades, url: `https://pleiades.stoa.org/places/${ext.pleiades}`, at: HARVESTED }) - 1;
+    if (pl[3] !== label && !names.some((n) => n.t === pl[3])) names.push({ t: pl[3]!, lang: 'en', type: 'variant', s });
   }
   if (e.sl.en) ext.enwiki = e.sl.en;
   if (e.sl.ar) ext.arwiki = e.sl.ar;
@@ -418,9 +549,15 @@ function build(k: Kept, id: string): Rec {
   if (typeof cat === 'string') x.commonscat = cat;
   if (hiero.length) x.hiero_markup = hiero;
 
-  const desc = e.den && !findBlocked(e.den).length ? e.den.charAt(0).toUpperCase() + e.den.slice(1) : undefined;
+  const said = DESC.get(e.q);
+  if (said) {
+    useFix('descs', e.q, said[1]!, e);
+    if (e.den !== said[2]) throw new Error(`schema/record-fixes.json (descs) expects the description "${said[2]}" for ${e.q}; the stored file has "${e.den}"`);
+  }
+  const den = said?.[3] ?? e.den;
+  const desc = den && !findBlocked(den).length ? den.charAt(0).toUpperCase() + den.slice(1) : undefined;
   return {
-    id, kind: k.kind, label: e.en!, names, desc, start, end,
+    id, kind: k.kind, label, names, desc, start, end,
     ...(Array.isArray(geo) && geo.length === 2 ? { geo, geop: 'approx' as const } : {}),
     rel, facts, ext, ...(Object.keys(x).length ? { x } : {}),
     src, prov: { by: 'ingest/wikidata', v: 1 }, imp: k.imp,
@@ -435,6 +572,9 @@ for (const k of kept) {
   if (findBlocked(JSON.stringify(rec)).length) { bump('skip: content-safety (finished record)'); continue; }
   (byClass.get(k.cls) ?? byClass.set(k.cls, []).get(k.cls)!).push(rec);
 }
+for (const [what, rows] of [['labels', FIXES.labels], ['descs', FIXES.descs], ['pleiadesOf', FIXES.pleiadesOf], ['dates', FIXES.dates.map((d) => [d.wikidata])], ['rels', FIXES.rels.map((d) => [d.wikidata])]] as [string, string[][]][]) {
+  for (const row of rows) if (!fixed.has(`${what} ${row[0]}`)) throw new Error(`schema/record-fixes.json (${what}) names ${row[0]}, and this tool makes no record of it`);
+}
 // Edges may point to a record that the last test removed. Drop those edges.
 const alive = new Set<string>();
 for (const recs of byClass.values()) for (const r of recs) alive.add(r.id);
@@ -442,6 +582,14 @@ for (const recs of byClass.values()) {
   for (const r of recs) {
     r.rel = (r.rel ?? []).filter(([, target]) => alive.has(target) || registry.has(target));
   }
+}
+// An id is permanent (docs/engineering/04-architecture.md, section 5). An id of the last run must be the id of a record
+// of today, here or in another source, or stand among the former ids of schema/record-fixes.json.
+const given = new Set([...mine].map((q) => idOf.get(q)!));
+const lost = [...prev.values()].filter((id) => !alive.has(id) && (given.has(id) || !registry.has(id))).sort();
+if (lost.length) {
+  const say = `${lost.length} ids of the last run have no record now, and schema/record-fixes.json (former) says of none where it leads:\n  ${lost.join('\n  ')}`;
+  if (DRY) console.log(say); else throw new Error(say);
 }
 // `--new <file>` lists the records that the last run did not have, for reading (lesson
 // `read-samples-of-ingest-output`): sitelinks, Wikidata id, record id, kind, label, dates, description, types.

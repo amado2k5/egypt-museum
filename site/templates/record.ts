@@ -91,7 +91,7 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     return hy ? h` <span class="derived">${t('rec.hijri', hy)}</span>` : '';
   };
   const dated = (key: string, d: NonNullable<R['start']>) =>
-    row(t(key), h`${date(d)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d.y)}${d.note ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark());
+    row(t(key), h`${date(d)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d.y)}${d.note ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark(d.s));
   if (r.cls === 'person') {
     if (r.start) dated('rec.born', r.start);
     if (r.end) dated('rec.died', r.end);

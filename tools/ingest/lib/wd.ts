@@ -1,6 +1,7 @@
 // Shared reading of the compact Wikidata work file and of the harvested labels.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isArabicText, leftOutReader, SAYS_ONLY_A_CONTINENT } from './fixes.ts';
 import { readJsonl } from './jsonl.ts';
 import { RAW, ROOT, WORK } from './paths.ts';
 
@@ -12,9 +13,24 @@ export type WdEntity = {
 };
 export type WdLabel = { q: string; en?: string; ar?: string; den?: string; P31?: string[]; P279?: string[] };
 
+/**
+ * The stored entities, one after the other, as every tool reads them. Three things are taken away: a statement that
+ * schema/record-fixes.json names as wrong, an English description that is written in Arabic letters (it is the
+ * Arabic one where that is missing), and a description that says only a kind and a continent ("building in Africa").
+ */
 export function* wdEntities(): Generator<WdEntity> {
-  yield* readJsonl<WdEntity>(join(WORK, 'wd', 'compact.jsonl'));
+  const leftOut = leftOutReader();
+  for (const e of readJsonl<WdEntity>(join(WORK, 'wd', 'compact.jsonl'))) {
+    leftOut.apply(e);
+    if (e.den && isArabicText(e.den)) { e.dar ??= e.den; delete e.den; }
+    else if (e.den && SAYS_ONLY_A_CONTINENT.test(e.den)) delete e.den;
+    yield e;
+  }
+  leftOut.done();
 }
+
+/** The entities that are fetched from Wikidata because the harvest does not hold them: the id, the label, the reason. */
+export const moreEntities = (): string[][] => (JSON.parse(readFileSync(join(ROOT, 'schema', 'wikidata-more.json'), 'utf8')) as { entities: string[][] }).entities;
 
 /** The month of the harvest, for the field `at` of a source. */
 export const HARVESTED = '2026-12';
@@ -51,6 +67,31 @@ export function val<T = unknown>(item: unknown): T {
 export function quals(item: unknown): Record<string, unknown> {
   return (item && typeof item === 'object' && !Array.isArray(item) && 'q' in (item as object)
     ? (item as { q: Record<string, unknown> }).q : {});
+}
+// The units of the sizes, by the id of the unit in Wikidata. The labels in the comments were read from the
+// Wikidata API (wbgetentities) on 24 December 2026. A unit that is not here gives no size: it is counted.
+const UNITS: Record<string, string> = {
+  Q11573: 'm', // metre
+  Q174728: 'cm', // centimetre
+  Q174789: 'mm', // millimetre
+  Q828224: 'km', // kilometre
+  Q218593: 'in', // inch
+  Q3710: 'ft', // foot
+  Q712226: 'km²', // square kilometre
+  Q25343: 'm²', // square metre
+  Q35852: 'ha', // hectare
+  Q1399890: 'feddan', // feddan
+  Q81292: 'acres', // acre
+  Q232291: 'sq mi', // square mile
+};
+/**
+ * The unit of a quantity as the source states it. `none`: the statement has no unit, or the work file was made
+ * before the unit was kept (run `wikidata-compact.ts` again). `unknown`: a unit that the table does not have.
+ */
+export function unitOf(item: unknown): { u: string } | { why: 'none' | 'unknown' } {
+  const q = item && typeof item === 'object' && !Array.isArray(item) ? (item as { u?: string }).u : undefined;
+  if (!q) return { why: 'none' };
+  return UNITS[q] ? { u: UNITS[q] } : { why: 'unknown' };
 }
 /** All values of a property that are not marked as "normal beside a preferred one". */
 export function best(e: WdEntity, p: string): unknown[] {

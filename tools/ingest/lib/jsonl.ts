@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { formerIdsOfFixes, withFormer } from './fixes.ts';
 import { DATA } from './paths.ts';
 import type { Rec } from './types.ts';
 
@@ -99,6 +100,7 @@ const SHARD_BYTES = 6 * 1024 * 1024;
 /**
  * Writes all records of one class from one source as shards `data/<class>/<source>-<nn>.jsonl`, sorted by id.
  * Shards of that source that are no longer needed are removed. Returns the number of records written.
+ * A record that a join made the heir of a former id (schema/record-fixes.json) gets that id among its aliases.
  */
 export function writeShards(cls: string, source: string, recs: Rec[], shardsWanted?: number): number {
   const dir = join(DATA, cls);
@@ -109,7 +111,9 @@ export function writeShards(cls: string, source: string, recs: Rec[], shardsWant
     if (!r.id.startsWith(cls + '/')) throw new Error(`Record ${r.id} is not of class ${cls}`);
     if (seen.has(r.id)) throw new Error(`Record ${r.id} appears twice in ${cls}/${source}`);
     seen.add(r.id);
-    lines.push({ id: r.id, line: recordLine(r) });
+    if (formerIdsOfFixes().has(r.id)) throw new Error(`Record ${r.id} has an id that schema/record-fixes.json (former) gives to ${formerIdsOfFixes().get(r.id)}`);
+    const aliases = withFormer(r.id, r.aliases);
+    lines.push({ id: r.id, line: recordLine(aliases ? { ...r, aliases } : r) });
   }
   lines.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const bytes = lines.reduce((n, l) => n + Buffer.byteLength(l.line) + 1, 0);

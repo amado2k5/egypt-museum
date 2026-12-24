@@ -4,15 +4,18 @@
 //
 //   node tools/ingest/wikidata-compact.ts
 //
+// Input too: $EGYPT_WORK/wd/more.jsonl.gz, the entities that the harvest does not hold (`wikidata-more.ts` makes it).
+//
 // Output: $EGYPT_WORK/wd/compact.jsonl, $EGYPT_WORK/wd/types.json (type → count), $EGYPT_WORK/wd/refs.json
 // (every entity id that a kept claim points to and that is not in the dump, with a count), and
 // $EGYPT_WORK/wd/compact.meta.json (the qualifiers that this run kept: the next step reads it and stops when the
 // file was made by an older form of this tool).
-import { createWriteStream, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { createWriteStream, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { readJsonl } from './lib/jsonl.ts';
 import { RAW, WORK } from './lib/paths.ts';
+import { moreEntities } from './lib/wd.ts';
 
 // Properties kept. The comment gives the Wikidata label.
 const WANT = new Set([
@@ -20,11 +23,11 @@ const WANT = new Set([
   'P569', 'P570', 'P19', 'P20', 'P119', 'P21', 'P27', 'P106', 'P39', 'P97', 'P140', 'P103', 'P1412', // people
   'P22', 'P25', 'P26', 'P40', 'P3373', 'P53', 'P1038', // family
   'P18', 'P94', 'P41', 'P154', 'P242', 'P373', 'P935', // media, Commons
-  'P571', 'P576', 'P580', 'P582', 'P585', 'P1249', 'P2031', 'P2032', 'P1317', 'P2348', 'P2596', // time
+  'P571', 'P576', 'P580', 'P582', 'P585', 'P575', 'P1249', 'P2031', 'P2032', 'P1317', 'P2348', 'P2596', // time
   'P361', 'P527', 'P138', 'P1705', 'P1559', 'P1448', 'P1476', 'P2561', 'P1813', 'P7383', // part of, names
   'P214', 'P646', 'P1566', 'P1584', 'P402', 'P227', 'P244', 'P345', 'P757', // identifiers
   'P2044', 'P1082', 'P36', 'P1376', 'P150', 'P1435', 'P2046', 'P2048', 'P2043', 'P2049', // geography figures
-  'P84', 'P112', 'P88', 'P127', 'P195', 'P217', 'P189', 'P180', 'P149', 'P186', 'P608', // monuments, objects
+  'P84', 'P170', 'P112', 'P88', 'P127', 'P195', 'P217', 'P189', 'P180', 'P149', 'P186', 'P608', // monuments, objects
   'P50', 'P57', 'P58', 'P161', 'P162', 'P86', 'P577', 'P136', 'P364', 'P407', 'P495', 'P921', 'P179', // works
   'P1365', 'P1366', 'P155', 'P156', 'P793', 'P710', 'P1344', 'P607', 'P166', 'P69', 'P108', 'P463', 'P102', // links
   'P800', 'P737', 'P1066', 'P802', 'P184', 'P185', 'P551', 'P937', 'P159', 'P740', 'P1001', 'P641', 'P54', 'P856',
@@ -58,10 +61,19 @@ function value(s: Snak): unknown {
   }
 }
 
+/** The unit of a quantity as the id of its Wikidata entity ("Q174728"), or undefined for a bare number. */
+function unit(s: Snak): string | undefined {
+  if (s.snaktype !== 'value' || s.datavalue?.type !== 'quantity') return undefined;
+  return /\/(Q\d+)$/.exec(String(s.datavalue.value.unit))?.[1];
+}
+
 mkdirSync(join(WORK, 'wd'), { recursive: true });
 const out = createWriteStream(join(WORK, 'wd', 'compact.jsonl'));
 const dir = join(RAW, 'wikidata', 'entities');
-const parts = readdirSync(dir).filter((f) => /^part-\d+\.jsonl\.gz$/.test(f)).sort();
+const more = join(WORK, 'wd', 'more.jsonl.gz');
+const wanted = moreEntities();
+if (wanted.length && !existsSync(more)) throw new Error(`${more} is missing. Run \`node tools/ingest/wikidata-more.ts\` first: it reads ${wanted.length} entities from the Wikidata API.`);
+const parts = [...readdirSync(dir).filter((f) => /^part-\d+\.jsonl\.gz$/.test(f)).sort().map((f) => join(dir, f)), ...(existsSync(more) ? [more] : [])];
 const types = new Map<string, number>();
 const refs = new Map<string, number>();
 const have = new Set<string>();
@@ -69,7 +81,7 @@ let n = 0;
 let blocked = 0;
 
 for (const part of parts) {
-  for (const e of readJsonl<any>(join(dir, part))) {
+  for (const e of readJsonl<any>(part)) {
     if (!e.id || have.has(e.id)) continue;
     const en = e.labels?.en?.value as string | undefined;
     const ar = e.labels?.ar?.value as string | undefined;
@@ -101,9 +113,11 @@ for (const part of parts) {
           if (qv !== undefined) q[qp] = qv;
         }
         const hasQ = Object.keys(q).length > 0;
-        // A preferred claim comes first; a normal claim beside a preferred one is kept but marked.
-        const item = hasQ || (preferred && cl.rank !== 'preferred')
-          ? { v, ...(hasQ ? { q } : {}), ...(preferred && cl.rank !== 'preferred' ? { n: 1 } : {}) }
+        // A preferred claim comes first; a normal claim beside a preferred one is kept but marked. A size without
+        // its unit is no size, so the unit of a quantity stands beside its number (`unitOf` in lib/wd.ts).
+        const u = unit(cl.mainsnak);
+        const item = hasQ || u || (preferred && cl.rank !== 'preferred')
+          ? { v, ...(u ? { u } : {}), ...(hasQ ? { q } : {}), ...(preferred && cl.rank !== 'preferred' ? { n: 1 } : {}) }
           : v;
         if (cl.rank === 'preferred') vals.unshift(item); else vals.push(item);
       }
@@ -124,6 +138,7 @@ for (const part of parts) {
   }
 }
 await new Promise<void>((res) => out.end(res));
+for (const [q, label] of wanted) if (!have.has(q!)) throw new Error(`schema/wikidata-more.json lists ${q} (${label}), and it is neither in the harvest nor in ${more}, or the hard block stopped it. Run \`node tools/ingest/wikidata-more.ts\` again.`);
 
 // Second pass over what was written: which entity ids are pointed to but are not in the dump?
 for (const rec of readJsonl<any>(join(WORK, 'wd', 'compact.jsonl'))) {

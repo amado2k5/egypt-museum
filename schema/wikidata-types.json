@@ -278,6 +278,7 @@
 
     ["Q10551516", "church council", "event", "council"],
     ["Q111161", "synod", "event", "council"],
+    ["Q51645", "ecumenical council", "event", "council"],
 
     ["Q179461", "religious text", "work", "text"],
     ["Q2986441", "ancient Egyptian funerary texts", "work", "text"],
@@ -446,7 +447,30 @@
     ["Q1471686", "gardens of Ancient Egypt", "topic", "subject", "Its type is \"type of garden\""],
     ["Q846470", "Ancient Egyptian offering formula", "topic", "belief", "Its type is \"religious concept\""],
     ["Q1749234", "Sothic cycle", "topic", "calendar", "Its type is \"cyclic process\""],
-    ["Q20551946", "coinage of Ptolemaic Egypt", "topic", "subject", "Its type is \"coining\""]
+    ["Q20551946", "coinage of Ptolemaic Egypt", "topic", "subject", "Its type is \"coining\""],
+    ["Q133828780", "Al-Masala Obelisk", "monument", "obelisk", "The source types it as a village; its label, its other names and its point say that it is the obelisk of Senusret I at Heliopolis"],
+    ["Q798844", "Badari culture", "topic", "archaeological-culture", "A culture and not a place: the source types it as an archaeological culture and as a site"],
+    ["Q1262502", "Merimde culture", "topic", "archaeological-culture", "A culture and not a place: the source types it as an archaeological culture and as a site"],
+    ["Q2897094", "1977 Egyptian Bread Riots", "event", "protest", "Its type is \"food riot\""],
+    ["Q2355615", "Deir el-Medina strikes", "event", "protest", "Its type is \"strike\""],
+    ["Q136346003", "1947 Egyptian cholera epidemic", "event", "epidemic", "Its type is \"cholera outbreak\""],
+    ["Q4115703", "1992 Cairo earthquake", "event", "earthquake", "Of the three earthquakes of the source, two were in Egypt; the third is labelled \"1202 B.C. Syria Earthshake\" and dated to 1202 CE"],
+    ["Q5922673", "1955 Alexandria earthquake", "event", "earthquake", "See the earthquake of 1992"],
+    ["Q55643354", "Sack of Thebes", "event", "raid", "Its type is \"looting\""],
+    ["Q3623040", "Lost Army of Cambyses", "event", "event", "Its type is \"unexplained disappearance of a human\""],
+    ["Q2387748", "day of Eleusis", "event", "event", "Its type is \"ultimatum\""],
+    ["Q16208124", "Zahiri Revolt", "event", "revolt", "Its type is \"attempted coup d'état\""],
+    ["Q141975429", "Battle of El Qoseir", "event", "battle", "Its type is an entity named \"Battle\""],
+    ["Q106581436", "Rohlfs' expedition 1873–74", "event", "expedition", "Its type is \"research expedition\""],
+    ["Q5017756", "Cairo Congress of Arab Music", "event", "gathering", "Its types are \"academic conference\" and \"music festival\""],
+    ["Q136528730", "1931 Egyptian parliamentary election", "event", "election", "Its type is \"public election\""],
+    ["Q2136664", "1956 Egyptian referendum", "event", "election", "Its type is \"presidential election\""],
+    ["Q2909843", "Egyptian-Czechoslovak arms deal", "event", "treaty", "Its types are \"agreement\" and \"contract\""],
+    ["Q63863", "Operation Focus", "event", "military-operation", "Its type is \"airstrike\""],
+    ["Q114451635", "Death and state funeral of Gamal Abdel Nasser", "event", "death", "Its type is \"certain aspects of a person's life\""],
+    ["Q106185868", "2021 Suez Canal obstruction", "event", "accident", "Its types are \"maritime accident\" and \"grounding\""],
+    ["Q1265674", "Diocletianic Persecution", "event", "persecution", "One of its types is \"massacre\", which is left out; the persecution of 303 is the event from which the church of Egypt counts its years"],
+    ["Q139486762", "Nationalization of the Suez Canal", "event", "event", "One of its types is \"business\", which is left out"]
   ],
   "out": [
     ["Q112070734", "2022–2023 mpox outbreak", "An outbreak in many countries; no statement of the entity names Egypt"],
@@ -507,6 +531,14 @@
     ["Q23976361", "Sabil-kuttab of Qaytbay", "monument/sabil-kuttab-of-qaytbay-cairo", "islam.museum keeps the sabil-kuttab of Qaytbay on Saliba Street. The source has two entities of this name: the other has a wikala in its label (Q12251191) and has its own record"],
     ["Q492487", "Pompey's Pillar", "monument/pompeys-pillar", "The places tool keeps the column from Pleiades, 30 metres from the point of the source"],
     ["Q413993", "Academy of the Arabic Language in Cairo", "group/majma-al-lugha-al-arabiyya-bi-al-qahira", "islam.museum keeps the academy, with the same year (1932)"],
-    ["Q3458323", "Revolt of Cairo", "event/first-cairo-revolt-1213", "islam.museum keeps the revolt, with the same first day (21 October 1798)"]
+    ["Q3458323", "Revolt of Cairo", "event/first-cairo-revolt-1213", "islam.museum keeps the revolt, with the same first day (21 October 1798)"],
+    ["Q4147013", "Tulunid Emirate of Egypt", "state/tulunid-dynasty", "A second entity for the same rulers and the same years; the dynasty has the rulers as its members"],
+    ["Q3973996", "Ikhshidid Emirate of Egypt", "state/ikhshidid-dynasty", "A second entity for the same rulers and the same years; the dynasty has the rulers as its members"],
+    ["Q82073931", "Monastery of St. Simeon", "monument/monastery-of-saint-simeon", "A second entity for the monastery at Aswan"],
+    ["Q19740027", "Saqqara", "place/saqqara", "A second entity for the necropolis"],
+    ["Q133606445", "Al-Tawbah Mosque", "monument/al-tawba-mosque", "A second entity for the mosque in Damanhour"],
+    ["Q138137448", "Sulayman Pasha Mosque", "monument/sulayman-pasha-mosque", "A second entity for the same mosque"],
+    ["Q23938278", "Sadd ar Rawāfi‘ah", "monument/ruafa-dam", "A second entity for the dam: the same Arabic name, 26 m between the points"],
+    ["Q68652787", "Misr Public Library, Port Said / مكتبة مصر العامة - بورسعيد", "holder/misr-public-library-port-said", "A second entity for the library"]
   ]
 }

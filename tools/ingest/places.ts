@@ -12,6 +12,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { dateFromWikidata, yearText } from './lib/chronology.ts';
+import { fixesFile, formerIdsOfFixes } from './lib/fixes.ts';
 import { formerIds, type OldRecord } from './lib/formerids.ts';
 import { beyondLandBorder, kmToDistrict, kmToGovernorate, loadDivisions, loadRiver, locate, pointOf, riverKm, type Location } from './lib/geo.ts';
 import { allRecords, readJsonl, writeShards } from './lib/jsonl.ts';
@@ -186,6 +187,12 @@ const prevRecs = new Map<string, OldRecord>();
 const heirOf = new Map<string, string>();
 const registry = Registry.load((rec) => {
   if (rec.prov.by !== BY) return false;
+  // A record that a join took away (schema/record-fixes.json): its id is an alias of another record now, and so must
+  // be every former id that it held.
+  if (formerIdsOfFixes().has(rec.id)) {
+    for (const a of rec.aliases ?? []) if (formerIdsOfFixes().get(a) !== formerIdsOfFixes().get(rec.id)) throw new Error(`schema/record-fixes.json (former) takes ${rec.id} away, and its former id ${a} has no row`);
+    return true;
+  }
   if (!FRESH) {
     const keys = Registry.keysOf(rec);
     for (const k of keys) if (!prev.has(k)) prev.set(k, rec.id);
@@ -1075,14 +1082,17 @@ class Names {
   list: Name[] = [];
   seen = new Set<string>();
   private label: string;
-  constructor(label: string, list?: Name[]) {
+  /** Names that a note of schema/place-notes.json takes away (`dropNames`). */
+  private drop: Set<string>;
+  constructor(label: string, list?: Name[], drop?: string[]) {
     this.label = label;
+    this.drop = new Set(drop ?? []);
     this.seen.add(`en|${label}`);
     if (list) { this.list = list; for (const n of list) this.seen.add(`${n.lang}|${n.t}`); }
   }
   add(t: string | undefined, lang: string, s: number, type?: string): void {
     const text = (t ?? '').replace(/\s+/g, ' ').trim();
-    if (!text || text.length > 90) return;
+    if (!text || text.length > 90 || this.drop.has(text)) return;
     // Not names: a reading with a gap or a doubt ("Diospoli Q[ - ? - ]tibe"), a subject ("آثار الأقصر": the
     // antiquities of Luxor), a name with a number between words ("8 عزبة 7").
     if (/[\[\]?*{}<>|]/.test(text) || /^(?:آثار|اثار|تاريخ|خريطة|محافظة\s+\S+\s+\S+\s)/.test(text) || /^\d+\s.*\s\d+$/.test(text)) return;
@@ -1875,7 +1885,15 @@ function sameNameNear(lat: number, lon: number, slug: string, title: string): Sp
   return best?.sp;
 }
 
+// The places of Pleiades that are a monument of the Wikidata tool (schema/record-fixes.json, `pleiadesOf`).
+const pleiadesJoined = new Map(fixesFile().pleiadesOf.map((row) => [row[2]!, row[3]!]));
 for (const p of pleiades) {
+  const joined = pleiadesJoined.get(p.id);
+  if (joined !== undefined) {
+    if (joined !== p.title) throw new Error(`schema/record-fixes.json (pleiadesOf) expects the title "${joined}" for ${p.id}; the stored file has "${p.title}"`);
+    bump('Pleiades: a monument of the Wikidata tool, by schema/record-fixes.json');
+    continue;
+  }
   const loc = locate(p.lat, p.lon, divisions);
   if (!loc) { bump('Pleiades: outside Egypt'); continue; }
   let known = byPleiades.get(p.id);
@@ -1898,7 +1916,7 @@ for (const p of pleiades) {
   }
   if (known) {
     const s = known.src.push(SRC.pl(p.id)) - 1;
-    const names = new Names(known.label, known.names);
+    const names = new Names(known.label, known.names, entityNotes[known.ext.wikidata ?? '']?.dropNames);
     names.add(plTitle(p), 'en', s);
     pleiadesNames(p, names, s);
     const a = attested(p);

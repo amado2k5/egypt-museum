@@ -4,7 +4,7 @@
 // tool read statements through this module, so that a statement is carried over in one way.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { dateFromWikidata } from './chronology.ts';
+import { chapterForYear, dateFromWikidata, shortDate } from './chronology.ts';
 import { ROOT } from './paths.ts';
 import type { DateV } from './types.ts';
 import { best, quals, val, type WdEntity, type WdTime } from './wd.ts';
@@ -38,6 +38,51 @@ export type OfficeDates = {
 };
 
 const COARSE = new Set(['decade', 'century', 'millennium']);
+
+/**
+ * The date that the first statement of the first of these properties gives. A year, a month or a day that the source
+ * marks as approximate (the qualifier P1480) is "about" that year. Where another statement of the same rank gives
+ * another year, the date says so in its note: the War of Attrition begins in July 1967 and in March 1969.
+ */
+export function dateOf(e: WdEntity, about: Set<string>, ...props: string[]): DateV | undefined {
+  for (const p of props) {
+    const items = best(e, p);
+    const d = dateFromWikidata(val<WdTime>(items[0]));
+    if (!d) continue;
+    const others = items.slice(1).map((x) => dateFromWikidata(val<WdTime>(x))).filter((x): x is DateV => x !== undefined && x.y !== d.y && !COARSE.has(x.p ?? ''));
+    const note = others.length && !COARSE.has(d.p ?? '') ? `the source also gives ${[...new Set(others.map(shortDate))].slice(0, 3).join(' and ')}` : undefined;
+    const q = quals(items[0]).P1480;
+    const marks = q === undefined ? [] : Array.isArray(q) ? q : [q];
+    const out: DateV = !COARSE.has(d.p ?? '') && marks.some((m) => typeof m === 'string' && about.has(m)) ? { y: d.y, p: 'circa' } : d;
+    return note ? { ...out, note } : out;
+  }
+  return undefined;
+}
+
+/**
+ * The chapter in which a person held an office for the most years; of two with the same number, the earlier. An
+ * office with a first year only counts that year: the source does not say how long it was held. An office with a last
+ * year only counts the year before it. A date to the decade or coarser is no year and does not count.
+ */
+export function chapterInOffice(list: OfficeDates[]): string | undefined {
+  const years = new Set<number>();
+  for (const s of list) {
+    const from = s.from ?? s.at ?? (s.to !== undefined ? (s.to === 1 ? -1 : s.to - 1) : undefined);
+    if (from === undefined) continue;
+    const to = s.from !== undefined && s.to !== undefined ? s.to : from;
+    if (to < from || to - from > 100) continue;
+    // The year in which an office ends belongs to the one who comes after, where the office lasted longer.
+    for (let y = from; y < to || y === from; y++) if (y !== 0) years.add(y);
+  }
+  const n = new Map<string, number>();
+  for (const y of [...years].sort((a, b) => a - b)) {
+    const c = chapterForYear(y)?.id;
+    if (c) n.set(c, (n.get(c) ?? 0) + 1);
+  }
+  let found: string | undefined;
+  for (const [c, k] of n) if (found === undefined || k > n.get(found)!) found = c;
+  return found;
+}
 
 /**
  * The dates of one statement, never sharper than the source: a date to the day or the month gives its year; a
