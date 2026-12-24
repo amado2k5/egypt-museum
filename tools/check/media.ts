@@ -2,8 +2,11 @@
 // `img` points to a picture; and the pack index holds exactly the files that the media records publish. A
 // picture flagged `prophet-depiction` has no file in a pack, and no record shows it. A person flagged
 // `no-depiction` has no picture. The picture links of `derived/pictures/` are held to the same rules as `img`.
+// The records of Wikimedia Commons agree with the list of the pictures that a person looked at
+// (schema/media-review/commons.json): no set without a look, no dropped picture, every flag of a look in place.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { indexReview, reviewProblems, type Review } from '../ingest/lib/commons-review.ts';
 import { LINK_CLASSES, linkProblems, readLinks } from '../ingest/lib/pictures.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { readIndex } from '../media/lib/pack-index.ts';
@@ -98,9 +101,45 @@ export function licenceProblems(
   return problems;
 }
 
+/**
+ * The records of Wikimedia Commons against the list of looks. The Commons tool applies the list when it writes the
+ * records; this is the second test, on the records as they are committed. Pure: the caller reads the files.
+ */
+export function lookProblems(media: Media[], review: unknown, file = 'schema/media-review/commons.json'): Problem[] {
+  const commons = media.filter((m) => m.rec.id.startsWith('media/commons-'));
+  if (review === undefined) {
+    return commons.length ? [{ file, message: `there are ${commons.length} pictures of Wikimedia Commons and no list of the pictures that were looked at` }] : [];
+  }
+  const shape = reviewProblems(review);
+  if (shape.length) return shape.map((message) => ({ file, message }));
+  const idx = indexReview(review as Review);
+  const problems: Problem[] = [];
+  const perSet = new Map<string, number>();
+  for (const { file: f, line, rec } of commons) {
+    const set = String((rec.x as { set?: unknown } | undefined)?.set ?? '');
+    perSet.set(set, (perSet.get(set) ?? 0) + 1);
+    const look = idx.of(rec.id);
+    if (!look) continue;
+    if (look.drop) problems.push({ file: f, line, message: `${rec.id}: the list of looks leaves this picture out (${look.drop}) and it has a record` });
+    for (const flag of look.add) {
+      if (!rec.flags?.includes(flag)) problems.push({ file: f, line, message: `${rec.id}: a look gave the flag ${flag} and the record does not have it` });
+    }
+    for (const flag of look.remove) {
+      if (rec.flags?.includes(flag)) problems.push({ file: f, line, message: `${rec.id}: a look cleared the flag ${flag} and the record still has it` });
+    }
+  }
+  for (const [set, n] of perSet) {
+    const looked = idx.looked(set);
+    if (!set) problems.push({ file, message: `${n} pictures of Wikimedia Commons name no set` });
+    else if (looked === undefined) problems.push({ file, message: `the set "${set}" has ${n} pictures in the museum and the list does not say that anyone looked at them` });
+    else if (n > looked) problems.push({ file, message: `the set "${set}" has ${n} pictures in the museum and the list says that ${looked} were looked at` });
+  }
+  return problems;
+}
+
 export const licences: Check = {
   name: 'licences',
-  about: 'pictures have an open licence, a credit and a source address; img and the pack index agree with the media records',
+  about: 'pictures have an open licence, a credit and a source address; img and the pack index agree with the media records; the pictures of Commons agree with the list of looks',
   run() {
     const media: Media[] = [];
     const pictures: { file: string; line: number; id: string; img: string[]; flags: string[] }[] = [];
@@ -137,7 +176,10 @@ export const licences: Check = {
     const ofLinks: Problem[] = linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id));
     for (const l of links) pictures.push({ file: l.file, line: l.line, id: l.id, img: l.img, flags: linkable.get(l.id) ?? [] });
     const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy?: boolean }>;
-    return [...ofLinks, ...licenceProblems(media, pictures, readIndex(join(ROOT, 'derived', 'media')), classes)];
+    const reviewFile = join(ROOT, 'schema', 'media-review', 'commons.json');
+    let review: unknown;
+    try { review = existsSync(reviewFile) ? JSON.parse(readFileSync(reviewFile, 'utf8')) : undefined; } catch { review = null; }
+    return [...ofLinks, ...lookProblems(media, review), ...licenceProblems(media, pictures, readIndex(join(ROOT, 'derived', 'media')), classes)];
   },
 };
 

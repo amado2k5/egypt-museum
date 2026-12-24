@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { authorOf, categoriesOf, commonsFlags, commonsMediaRecord, creditLine, fileTitle, originOf, plain } from '../tools/ingest/lib/commons-media.ts';
+import {
+  aiMade, authorOf, authorUnknown, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle,
+  flagsAfterLook, originOf, plain,
+} from '../tools/ingest/lib/commons-media.ts';
 
 const picture = { base: 'commons/123', w: [400, 960], ow: 1500, oh: 1000, fmt: 'avif' };
 const side = {
@@ -153,4 +156,97 @@ test('a hidden picture has a record with the flag and no file', () => {
   assert.deepEqual(made.rec.flags, ['prophet-depiction']);
   assert.equal(made.rec.file, undefined);
   assert.equal((made.rec.x as { base: string }).base, 'commons/123');
+});
+
+test('a full stop that ends a sentence leaves the author; the stop of an initial or a short form stays', () => {
+  assert.equal(authorOf('Frith, Francis, photographer.'), 'Frith, Francis, photographer');
+  assert.equal(authorOf('The original uploader was Zerida at English Wikipedia.'), 'The original uploader was Zerida at English Wikipedia');
+  assert.equal(authorOf('No machine-readable author provided. Hajor assumed (based on copyright claims).'), 'No machine-readable author provided. Hajor assumed (based on copyright claims)');
+  assert.equal(authorOf('Schmoranz, F.'), 'Schmoranz, F.');
+  assert.equal(authorOf('L. Scortzis & Co.'), 'L. Scortzis & Co.');
+  assert.equal(authorOf('Rafael Tuck & Sons, Ltd.'), 'Rafael Tuck & Sons, Ltd.');
+  assert.equal(authorOf('Tyrwhitt, Walter S.S.'), 'Tyrwhitt, Walter S.S.');
+  assert.equal(creditLine({ artist: 'Frith, Francis, photographer.', license: 'Public domain' }), 'Frith, Francis, photographer, public domain, via Wikimedia Commons');
+  assert.equal(authorOf('AnonymousUnknown author'), 'Unknown author');
+});
+
+test('when Commons names no author and the licence asks for a credit, the line names whom the file credits', () => {
+  assert.ok(authorUnknown('Unknown author') && authorUnknown('Unknown artist') && authorUnknown('Anonymous'));
+  assert.ok(!authorUnknown('Unknown Egyptian Studio') && !authorUnknown('Félix Bonfils'));
+  // A photograph of an ancient relief: the artist is unknown, the photographer holds the licence.
+  assert.equal(creditLine({ artist: 'Unknown artistUnknown artist', credit: 'Mbzt 2011', license: 'CC BY 3.0' }),
+    'Unknown artist; credit: Mbzt 2011, CC BY 3.0, via Wikimedia Commons');
+  const wellcome = 'https://wellcomeimages.org/indexplus/obf_images/26/e8/ff.jpg Gallery: https://wellcomeimages.org/indexplus/image/V0019291.html Wellcome Collection gallery (2018-03-22): https://wellcomecollection.org/works/ha8vqfre CC-BY-4.0';
+  assert.equal(creditLine({ artist: '', credit: wellcome, license: 'CC BY 4.0' }), 'Unknown author; credit: Wellcome Collection, CC BY 4.0, via Wikimedia Commons');
+  assert.equal(creditOf('Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA. LC-DIG-ppmsca-02745.'),
+    'Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA. LC-DIG-ppmsca-02745');
+  assert.equal(creditOf('This image comes from the Travelers in the Middle East Archive (TIMEA) where it is available at the following Uniform Resource Identifier (URI): 9166'),
+    'Travelers in the Middle East Archive (TIMEA)');
+  assert.equal(creditOf('SMB-digital : Bild'), 'SMB-digital');
+  assert.equal(creditOf('Own work'), '');
+  // Nothing to name: the line stays as it was. The public domain asks for no credit.
+  assert.equal(creditLine({ artist: '', credit: 'Own work', license: 'CC BY-SA 4.0' }), 'Unknown author, CC BY-SA 4.0, via Wikimedia Commons');
+  assert.equal(creditLine({ artist: '', credit: 'Library of Congress', license: 'Public domain' }), 'Unknown author, public domain, via Wikimedia Commons');
+  // A named author is credited as before.
+  assert.equal(creditLine({ artist: 'Charles Bour', credit: wellcome, license: 'CC BY 4.0' }), 'Charles Bour, CC BY 4.0, via Wikimedia Commons');
+});
+
+test('"No restrictions" is the statement of a holder, with a class of its own; it is not the public domain', () => {
+  assert.deepEqual(commonsLicence({ license: 'No restrictions' }), { cls: 'no-known-restrictions', copy: true, name: 'No known copyright restrictions' });
+  const made = commonsMediaRecord({ ...side, license: 'No restrictions', license_url: 'https://www.flickr.com/commons/usage/', artist: 'Cornell University Library' }, picture);
+  assert.ok('rec' in made);
+  assert.equal(made.rec.lic, 'no-known-restrictions');
+  assert.equal(made.rec.credit, 'Cornell University Library, no known copyright restrictions, via Wikimedia Commons');
+  assert.deepEqual(made.rec.facts!.find((f) => f.k === 'licence'), { k: 'licence', v: 'No known copyright restrictions', s: 0 });
+});
+
+test('a file that is public domain on the ground of Egyptian law alone is not copied', () => {
+  const why = (categories: string, license = 'Public domain') => commonsLicence({ license, categories });
+  assert.equal(why('PD Egypt|Egyptian women').cls, 'egypt-pd');
+  assert.equal(why('PD Egypt|Egyptian women').copy, false);
+  assert.equal(why('PD-Egypt-stamp|Stamps of Egypt').cls, 'egypt-pd');
+  assert.equal(why('PD Egypt|PD-old missing SDC copyright status|CC-PD-Mark').cls, 'egypt-pd');
+  // A second ground makes it the public domain; so does a licence that is not the public domain at all.
+  assert.deepEqual(why('PD Egypt|PD US expired'), { cls: 'pd', copy: true, name: 'Public domain' });
+  assert.deepEqual(why('CC-PD-Mark|PD Egypt|PD Old'), { cls: 'pd', copy: true, name: 'Public domain' });
+  assert.deepEqual(why('PD-old-100-expired|Karnak'), { cls: 'pd', copy: true, name: 'Public domain' });
+  assert.deepEqual(why('Karnak'), { cls: 'pd', copy: true, name: 'Public domain' });
+  assert.deepEqual(why('CC-Zero|PD Egypt', 'CC0'), { cls: 'cc0', copy: true, name: 'CC0' });
+  assert.match((commonsMediaRecord({ ...side, categories: 'PD Egypt|Cairo' }, picture) as { why: string }).why, /public domain in Egypt only/);
+});
+
+test('a Creative Commons licence without the number of its version is not copied (D73)', () => {
+  assert.equal(commonsLicence({ license: 'CC BY-SA' }).copy, false);
+  assert.match(commonsLicence({ license: 'CC BY' }).why!, /names no version/);
+  assert.equal(commonsLicence({ license: 'CC BY-SA 2.5' }).copy, true);
+  assert.equal(commonsLicence({ license: 'CC BY 3.0 pl' }).copy, true);
+});
+
+test('a picture that an AI tool made or changed gets no record', () => {
+  assert.equal(aiMade({ title: 'File:Bonfils - 613 - Joueurs de violon bedouins upscayl 1x upscayl-standard-4x.jpg' }), 'upscayl');
+  assert.equal(aiMade({ title: 'File:Khaled.png', categories: 'Al-Azhar University|AI upscaler software unknown' }), 'AI upscaler');
+  assert.equal(aiMade({ title: 'File:Cleopatra.png', categories: 'AI-generated images of women|PD-algorithm' }), 'AI-generated');
+  assert.equal(aiMade({ title: "File:Sama'khana, veduta dalle celle della takiyya.jpg", categories: 'Mevlevi Sama Khana' }), undefined);
+  assert.equal(aiMade(side), undefined);
+  assert.match((commonsMediaRecord({ ...side, categories: 'Karnak|AI-generated images' }, picture) as { why: string }).why, /made or changed by an AI tool/);
+});
+
+test('what a person saw in the picture adds a flag or clears a flag of the words', () => {
+  assert.deepEqual(flagsAfterLook([], undefined), []);
+  assert.deepEqual(flagsAfterLook(['prophet-depiction'], { remove: ['prophet-depiction'] }), []);
+  assert.deepEqual(flagsAfterLook(['prophet-depiction'], { add: ['human-remains'] }), ['human-remains', 'prophet-depiction']);
+  assert.deepEqual(flagsAfterLook(['human-remains'], { add: ['human-remains'] }), ['human-remains']);
+  // A mosaic of Christ that no word names: the record has the flag and no file.
+  const hidden = commonsMediaRecord(side, picture, '2026-12', { add: ['prophet-depiction'] });
+  assert.ok('rec' in hidden);
+  assert.deepEqual(hidden.rec.flags, ['prophet-depiction']);
+  assert.equal(hidden.rec.file, undefined);
+  assert.equal((hidden.rec.x as { base: string }).base, 'commons/123');
+  // A place whose name holds the name of a prophet: the look clears the flag and the picture has its file.
+  const place = { ...side, title: 'File:Flight into Egypt - David Roberts.jpg' };
+  assert.deepEqual((commonsMediaRecord(place, picture) as { rec: { flags?: string[] } }).rec.flags, ['prophet-depiction']);
+  const shown = commonsMediaRecord(place, picture, '2026-12', { remove: ['prophet-depiction'] });
+  assert.ok('rec' in shown);
+  assert.equal(shown.rec.flags, undefined);
+  assert.ok(shown.rec.file);
 });

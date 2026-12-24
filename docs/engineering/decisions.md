@@ -420,3 +420,37 @@ historical art, so a portrait that Wikidata offers for such a person (a miniatur
 a figure, the mosque that bears the name) must never become "the picture of" the person; and a list that a
 person can read and correct is better than a rule hidden in code.
 
+
+**D-pictures-2 · Every picture of Wikimedia Commons is looked at before the museum shows it, and the look is
+written down.** `schema/media-review/commons.json` says which sets were looked at and holds what the look found:
+flags that the words did not give, flags that the words gave wrongly, and pictures to leave out. The Commons
+tool writes no record while a set of its list has a picture that nobody looked at, and the check `licences` reads
+the committed records against the list. When in doubt whether a figure is a prophet, the picture is flagged. Why:
+the review of the objects set found a mosaic of Christ under a title that names only a church, and ten place
+photographs that the words had flagged for the name of a gate or a pool. Words read captions; the rule is about
+what a picture shows.
+
+**D-pictures-3 · A picture that is not of Egypt is left out.** The words of the title and the categories decide
+the clear cases (`schema/commons-places.json`: a place elsewhere and no place of Egypt); a person decides the
+others by looking, with a `drop` entry. The list `elsewhere` holds only names that mean one place. Why: this is a
+museum of Egypt, and 843 of the 1,081 pictures of the set `bonfils` show Jerusalem, Syria, Lebanon, Athens and
+Istanbul; a short list of sure names cannot take a picture of Egypt away in a later set, and what it misses is
+caught by the look that every picture gets anyway.
+
+**D-pictures-4 · The licence of a Commons file is stored as the source states it; Egyptian public domain alone
+is not copied.** "No restrictions" (No known copyright restrictions, the statement of a holding institution on
+Flickr) has its own class, `no-known-restrictions`, and is no longer stored as public domain. A file whose one
+ground on Commons is "PD Egypt" has the class `egypt-pd` and gets no record, as `schema/licences.json` rules for
+that class. A picture that an AI tool made or changed gets no record. Why: the founder's rule copies "only
+material whose licence allows reuse", so the record must say truly what the source claims; and the museum had
+already decided for its books that public domain in Egypt, with the status elsewhere unchecked, is read and
+cited but not copied. **Open for the founder:** the rule names the public domain and the Creative Commons
+licences; "no known copyright restrictions" is neither. The museum copies these pictures for now (33 in the
+museum on 24 December 2026, from the New York Public Library and Cornell University Library), because the
+holder states that it knows of no restriction and Commons accepts the statement; setting `copy` to `false` for
+the class in `schema/licences.json` takes them all out at the next run.
+
+**D-pictures-5 · When Commons names no author and the licence asks for a credit, the credit line names whom the
+file credits.** "Unknown artist; credit: Mbzt 2011, CC BY 3.0, via Wikimedia Commons". Why: third-party material
+keeps its credit; for a photograph of an ancient work the "artist" is unknown and the photographer, who holds
+the licence, stands in the other field.

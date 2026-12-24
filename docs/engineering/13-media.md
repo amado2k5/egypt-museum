@@ -69,12 +69,18 @@ list, from the sidecar file that the harvest wrote beside the picture:
 - `label` is the title of the file without `File:` and the ending; `desc` is the description of the file when it
   is in Latin letters, otherwise the title;
 - `lic` is the licence class; the fact `licence` keeps the licence as Commons names it (`CC BY-SA 4.0`) and
-  `x.licence_url` its address;
-- `credit` is the author, the licence and the words "via Wikimedia Commons"; `page` is the Commons file page;
+  `x.licence_url` its address (section 12 has the rules of the classes);
+- `credit` is the author, the licence and the words "via Wikimedia Commons"; when Commons names no author and
+  the licence asks for a credit, the line also names whom the file credits (section 12); `page` is the Commons
+  file page;
 - the facts `author`, `date` and `origin` (where the uploader says the picture comes from) are the sidecar's own;
 - `x.set` is the harvest set and `x.categories` the categories of the file without the housekeeping ones.
 
-The record has no edge. Linking a picture to a monument or an event is the work of the Commons ingest tool.
+The record has no edge. Linking a picture to a monument, a place or a person is the work of
+`tools/ingest/pictures.ts`.
+
+Words are only the first reader of a picture. **Every picture of Commons is looked at by a person before the
+museum shows it**, and what the look found is in `schema/media-review/commons.json` (section 12).
 
 The two flags read the title, the categories and the description. A title and a category are captions: they
 name what the picture shows. So a mummy counts wherever a caption names it ("Pharaoh's mummy in Cairo Museum",
@@ -83,7 +89,8 @@ the category "Seti I (mummy)", "Momie de femme"). A category is often the name o
 scene ("Moses in art", "Departure of the Israelites") or when it is the whole category ("Moses").
 
 A file that is in two sets belongs to the first set in the alphabet. A record that the content-safety rule
-refuses is left out and counted.
+refuses is left out and counted. So is a picture that names only a place outside Egypt, a picture that an AI tool
+made or changed, and a picture that the list of looks drops (section 12).
 
 A media record is not written for: a file that is not a picture (the Smithsonian harvest holds 245-byte refusal
 pages with a picture's name), a picture smaller than 200 pixels on its longer side, a picture with more than
@@ -214,6 +221,9 @@ media record publishes (do not use it while the derive tool runs).
 - an `img` points to a record that is not a media record, or to a hidden picture; or an object flagged
   `prophet-depiction` has an `img`;
 - a person flagged `no-depiction` has an `img` (section 11);
+- the pictures of Commons do not agree with the list of looks (section 12): a set has pictures in the museum and
+  no `looked` entry, or more pictures than were looked at; a picture that the list drops has a record; a flag
+  that a look gave is missing, or a flag that a look cleared is still there; or the list has a wrong shape;
 - a media record flagged `prophet-depiction` has a `file`, or any file of its base is in the pack index;
 - a file of a media record that is not hidden is missing from the pack index;
 - the index has a file that no media record publishes, a key twice, keys out of order, a pack that
@@ -234,6 +244,9 @@ node tools/check/media.ts && npm run check
 ```
 
 Then commit `data/` and `derived/media/` together, and upload the new packs to the release (section 9).
+
+A set of Commons has two more steps before the first of these commands; section 12 gives them (list the
+pictures, look at every one, write the list of looks).
 
 ## 8. The numbers of the first two runs (23 and 24 December 2026)
 
@@ -311,9 +324,10 @@ release before the commit with its index is deployed, or the workflow `media.yml
   `egyptian-revolution-1952` (134): 14,665 records in a trial run. With four workers, while other jobs ran, the
   Mac made 1,233 Commons pictures in 806 seconds (1.5 in a second; 0.9 in the slowest part). So the nine sets
   need about three to five hours; this is an estimate. About 1,380 of their pictures are made already and wait
-  in `$EGYPT_WORK/media/commons/`; so do not use `--prune` before the sets are added. For each set: move its name to `SETS`, run `node tools/ingest/commons-media.ts`, then
-  `node tools/media/derive.ts --sets <name>`, then `node tools/ingest/commons-media.ts` again if a picture failed,
-  then `node tools/media/pack.ts` and `node tools/check/media.ts`.
+  in `$EGYPT_WORK/media/commons/`; so do not use `--prune` before the sets are added. For each set: look at every one of its pictures first (section 12), then move its name to `SETS`, run
+  `node tools/ingest/commons-media.ts`, then `node tools/media/derive.ts --sets <name>`, then
+  `node tools/ingest/commons-media.ts` again if a picture failed, then `node tools/media/pack.ts` and
+  `node tools/check/media.ts`.
 - The trial run over all fourteen sets flagged 30 Commons pictures `human-remains` and 24 `prophet-depiction`,
   left out 64 records by the content-safety rule, and found 99 files that are not usable pictures. 1,540 of the
   16,373 titles are in Hebrew, Arabic, Cyrillic or Chinese letters: the label of such a record is not English.
@@ -321,7 +335,8 @@ release before the commit with its index is deployed, or the workflow `media.yml
   The flag `human-remains` does not find those. Whoever links these pictures to records must look at them.
 - The flags come from words. A picture whose record does not name what it shows is not flagged. Every run of an
   ingest tool writes the flagged records, with the words that gave the flag, to its statistics file in
-  `$EGYPT_WORK/objects/` for a person to review.
+  `$EGYPT_WORK/objects/` for a person to review. For the pictures of Commons this is no longer the only reader:
+  every one of them is looked at (section 12).
 - The benchmark measures luma SSIM on 40 pictures of one museum. It does not measure plates with fine line work
   or how browsers decode AVIF.
 - The pack tool reads every file once to hash it (about two minutes for 42,274 files) and keeps the hashes in a
@@ -369,3 +384,142 @@ flagged people with the marks that gave the flag to `$EGYPT_WORK/no-depiction/im
 
 The numbers of 24 December 2026: 39 people carry the flag, 22 of islam.museum's records and 17 records from
 Wikidata. 31 have the flag from a mark or a statement and 8 from the hand list alone.
+
+## 12. Every picture of Commons is looked at
+
+The independent review of the objects set looked at pictures and found what words cannot find: a photograph of a
+mosaic with a haloed figure, in a set whose titles name only streets and churches; and, the other way round,
+ten of the twelve Commons pictures that the words had flagged were photographs of places with no figure in them.
+In Islam Jesus is a prophet, so a crucifix, an icon or a mosaic of Christ, a Virgin with the Child, a Nativity,
+and every scene of Moses, Aaron, Joseph, Abraham, Noah, David, Solomon or John the Baptist is a depiction of a
+prophet. No title is bound to say so. So the rule is: **a picture of Commons enters the museum only after a
+person looked at it.**
+
+### The list of looks
+
+`schema/media-review/commons.json` has four lists, one entry a line:
+
+| List | An entry | What it does |
+|---|---|---|
+| `looked` | `set`, `pictures`, `how`, `at` | says that every picture of this set of the harvest was looked at, how many they were, how (the size on the contact sheet) and on which day |
+| `flag` | `id`, `flag`, `why` | gives a flag that the words did not give: `prophet-depiction` or `human-remains` |
+| `clear` | `id`, `flag`, `why` | takes away a flag that the words gave wrongly |
+| `drop` | `id`, `why` | leaves the picture out: not of Egypt, not usable (a blank page, the back of a card), or not needed |
+
+When in doubt whether a figure is a prophet, the picture is flagged: a hidden picture costs little, a shown one
+breaks the rule. A church interior hung with icons that are too small to read is flagged for that reason.
+
+Two tests hold the list, as decision D74 asks for flags:
+
+1. `tools/ingest/commons-media.ts` applies it when it writes the records, and **stops without writing** when a
+   set of `SETS` has no `looked` entry or a different number of pictures than the entry says. The number is the
+   number of pictures of the set that the licence allows. A different number means that the harvest or a rule
+   changed after the look; then the new pictures are looked at and the entry is corrected.
+2. The check `licences` reads the committed records against the list (section 6).
+
+The small reader of the list is `tools/ingest/lib/commons-review.ts`. The folder `schema/media-review/` is shared
+with the museums' catalogues; when the shared reader of that folder is in this branch it takes the place of the
+small one.
+
+### How to look at a set
+
+```
+node tools/ingest/commons-media.ts --list <set>     # writes $EGYPT_WORK/objects/commons-candidates-<set>.json, no record
+```
+
+The file lists every picture of the set that the licence allows, with its title, its categories, the path of the
+original, the place class and the flags of the words. Make contact sheets from it (48 pictures a sheet, 200
+pixels a picture, the page id above each picture), read every sheet, and enlarge every picture that is in doubt.
+Write what you find into the list, then the `looked` entry, then move the set from `WAITING` to `SETS`.
+
+### Not of Egypt
+
+This is a museum of Egypt. Félix Bonfils worked in Beirut, and most of the set `bonfils` shows Jerusalem, Syria,
+Lebanon, Athens and Istanbul. The rule:
+
+- `schema/commons-places.json` has two lists of place words, `egypt` and `elsewhere`. The tool reads the title
+  and the categories of a picture. **A picture that names a place elsewhere and no place of Egypt is left out.**
+- A picture that names both (an album "Palestine, Égypte, Grèce, Syrie"), or neither, stays until the look
+  decides; a picture that the look finds to be of another country gets a `drop` entry ("not of Egypt: Damascus").
+- `elsewhere` holds only names that mean one place (Jerusalem, Baalbek, Athens). A name that can mean something
+  else ("Omar", "Tyre", "Jordan") is in neither list, so that the word rule never takes a picture of Egypt away
+  in a later set; the look decides those.
+- Nubia and Sinai count as Egypt here, as in Frith's and Bonfils's own titles.
+
+The statistics file `$EGYPT_WORK/objects/commons-stats.json` lists every picture that the place rule left out,
+with the word that did it (`notOfEgypt`), and every picture that the list dropped (`dropped`).
+
+### The licences of Commons
+
+`commonsLicence` in `tools/ingest/lib/commons-media.ts` gives the class:
+
+- **"No restrictions"** is the short name of Commons for "No known copyright restrictions", the statement of a
+  library or a museum on Flickr that it knows of no copyright in the picture. It is not the public domain mark,
+  so it has a class of its own, `no-known-restrictions` (`schema/licences.json`). The fact `licence` and the
+  caption say "No known copyright restrictions", the credit line says "no known copyright restrictions", and the
+  link goes to the statement's own page. The museum copies these pictures; decision D-pictures-4 says why, and
+  that the founder may decide otherwise.
+- **"PD Egypt" alone.** Commons holds some files as public domain on the ground of Egyptian law only (the
+  category "PD Egypt" and no other ground: no "PD-old", no "PD US expired"). Such a file is public domain in
+  Egypt; its status elsewhere is not checked. That is the museum's class `egypt-pd`, which is read and cited but
+  never copied, so the picture gets no record. A file with a second ground stays `pd`.
+- **A Creative Commons licence without the number of its version** is not copied (decision D73). No harvested
+  file has one today; the rule is in the code so that it holds for the next harvest.
+- **A picture that an AI tool made or changed** gets no record: a title or a category with "AI-generated",
+  "AI upscaler", "Upscayl", "PD-algorithm" and the like.
+
+**The credit.** Third-party material keeps its credit. Commons has two fields: the author (`artist`) and the
+credit (where the file comes from). The line was "author, licence, via Wikimedia Commons". When Commons names no
+author ("Unknown author", "Unknown artist") and the licence asks for attribution (CC BY, CC BY-SA), the line now
+also names whom the credit field names: "Unknown artist; credit: Mbzt 2011, CC BY 3.0, via Wikimedia Commons" (a
+photograph of an ancient relief: the photographer holds the licence), "Unknown author; credit: Wellcome
+Collection, CC BY 4.0, via Wikimedia Commons". A full stop that ends the author's field goes ("Frith, Francis,
+photographer."), the stop of an initial stays ("Schmoranz, F.").
+
+### The files of a picture that was flagged later
+
+The derivatives are made before anyone looks. When a look flags a picture `prophet-depiction`, its files are
+still below `$EGYPT_WORK/media/commons/`.
+
+- **The packs.** `pack.ts` packs only the files that the media records publish, and a hidden record publishes
+  nothing. When a picture is flagged or loses its record, the pack that held its files is written again without
+  them. The check `licences` fails when a file of a hidden picture is in the index. So no flagged and no dropped
+  picture has a file in a pack.
+- **The local server** answers for every file of the folder, in a pack or not. `node tools/media/hidden-files.ts`
+  lists the files of every Commons picture that is hidden or that the list flags `prophet-depiction`;
+  `--remove` removes exactly those. `pack.ts --prune` removes every file that no record publishes, which is far
+  more: read its list before you use it, and not while another branch still has records for those files.
+- **The bucket.** The publisher (`tools/deploy/publish-media.mjs`) never deletes: a file that was uploaded
+  before its picture was flagged stays in R2, and the plan only says how many such files there are. After a
+  flag, delete the keys that `hidden-files.ts` printed from the bucket by hand.
+
+### The numbers of the look of 24 December 2026
+
+All 1,708 pictures of the five sets were looked at on 39 contact sheets of 48 pictures; 31 doubtful pictures were
+enlarged.
+
+| Set | Looked at | Left out by the licence or as AI-made | Left out by the place words | Dropped after the look | In the museum |
+|---|--:|--:|--:|--:|--:|
+| `bonfils` | 1,081 | 2 | 780 | 65 | 234 |
+| `frith-egypt` | 235 | 2 | 0 | 2 | 231 |
+| `prisse-d-avesnes` | 382 | 0 | 0 | 0 | 382 |
+| `david-roberts-egypt` | 9 | 0 | 0 | 0 | 9 |
+| `lepsius-denkmaeler` | 1 | 0 | 0 | 0 | 1 |
+| **All** | **1,708** | **4** | **780** | **67** | **857** |
+
+- The list has 15 `flag` entries (all `prophet-depiction`: the mosaic of the Chora church, the altars of Calvary,
+  the grotto of the Nativity, the chapel of Ecce Homo, and church interiors hung with icons), 10 `clear` entries
+  (the photographs of places that the words had flagged) and 68 `drop` entries. All 25 flagged or cleared
+  pictures are of Jerusalem, Bethlehem, Damascus or Istanbul, so none of them is in the museum; their entries
+  stay, so that the flags hold if the place rule ever changes.
+- Two pictures of the museum are hidden: David Roberts's "The Israelites Leaving Egypt" in two files (the words
+  flagged them; the look kept the flag, because the scene is the story of Moses). Two are veiled as human
+  remains: Bonfils's "Mumienhändler" in two files.
+- 3 pictures left as `egypt-pd`, 1 as changed by an AI tool (an "Upscayl" copy); 33 pictures have the class
+  `no-known-restrictions`; 12 credit lines now name whom the file credits.
+- 48 files of 16 pictures were removed from `$EGYPT_WORK/media/commons/` (45 with `hidden-files.ts --remove`,
+  3 of `commons/95205274` by name). The files of the other pictures that left stay on the disk until the branch
+  of the museums' catalogues, which still has records for them, is merged with this one.
+- The pack tool kept `pack-0001.tar` and `pack-0002.tar` and wrote `pack-0003.tar` again: 2,468 files,
+  281,148,928 bytes, SHA-256 `c7ea2b7eeb2d4b0a6fa099b90836094f3934c4f77ba01efb7a86837e14f45a5c`. The index now
+  has 44,742 files of 15,987 pictures, 3,327,954,220 bytes; 2,465 files and 277,534,834 bytes are of Commons.

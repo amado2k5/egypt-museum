@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { licenceProblems } from '../tools/check/media.ts';
+import { licenceProblems, lookProblems } from '../tools/check/media.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
 
 const licences = { cc0: { copy: true }, 'egypt-pd': { copy: false } };
@@ -71,4 +71,27 @@ test('many problems of one sort are counted, not all listed', () => {
   const got = messages(m, [], { packs: [], lines: [] }, licences);
   assert.equal(got.length, 26);
   assert.match(got[25], /15 more problems of the sort "missing"/);
+});
+
+test('the pictures of Commons agree with the list of the pictures that a person looked at', () => {
+  const commons = (n: number, more: Partial<Rec> = {}) => media(`media/commons-${n}`, { x: { set: 'bonfils' }, ...more });
+  const review = {
+    looked: [{ set: 'bonfils', pictures: 3, how: 'every picture on a contact sheet', at: '2026-12-24' }],
+    flag: [{ id: 'media/commons-1', flag: 'prophet-depiction', why: 'a mosaic of Christ' }],
+    clear: [{ id: 'media/commons-2', flag: 'prophet-depiction', why: 'a place; no figure' }],
+    drop: [{ id: 'media/commons-3', why: 'not of Egypt: Jerusalem' }],
+  };
+  const say = (m: ReturnType<typeof media>[], r: unknown = review) => lookProblems(m, r).map((p) => p.message);
+  assert.deepEqual(say([commons(1, { flags: ['prophet-depiction'] }), commons(2), commons(4), media('media/met-1')]), []);
+  assert.match(say([commons(1)])[0], /media\/commons-1: a look gave the flag prophet-depiction and the record does not have it/);
+  assert.match(say([commons(2, { flags: ['prophet-depiction'] })])[0], /a look cleared the flag prophet-depiction and the record still has it/);
+  assert.match(say([commons(3)])[0], /the list of looks leaves this picture out \(not of Egypt: Jerusalem\) and it has a record/);
+  // A set that nobody looked at, and a set with more pictures than were looked at.
+  assert.match(say([commons(4, { x: { set: 'history-of-cairo' } })])[0], /the set "history-of-cairo" has 1 pictures in the museum and the list does not say/);
+  assert.match(say([commons(4), commons(5), commons(6), commons(7)])[0], /the set "bonfils" has 4 pictures in the museum and the list says that 3 were looked at/);
+  // No list at all, a list that is not JSON, a list with a wrong shape.
+  assert.match(lookProblems([commons(4)], undefined)[0].message, /there are 1 pictures of Wikimedia Commons and no list/);
+  assert.deepEqual(lookProblems([media('media/met-1')], undefined), []);
+  assert.deepEqual(say([commons(4)], null), ['the list is not an object']);
+  assert.match(say([commons(4)], { ...review, drop: 'none' })[0], /"drop" is not a list/);
 });
