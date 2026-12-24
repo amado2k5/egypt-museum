@@ -15,6 +15,8 @@ import { dateFromWikidata, yearText } from './lib/chronology.ts';
 import { formerIds, type OldRecord } from './lib/formerids.ts';
 import { beyondLandBorder, kmToDistrict, kmToGovernorate, loadDivisions, loadRiver, locate, pointOf, riverKm, type Location } from './lib/geo.ts';
 import { allRecords, readJsonl, writeShards } from './lib/jsonl.ts';
+import { labelFile as labelRecords, labelOnly } from './lib/labelonly.ts';
+import { keepRules } from './lib/leftout.ts';
 import { RAW, ROOT, WORK } from './lib/paths.ts';
 import { arAgree, arCore, arDistance, arKey, arLoose, arPlain, arSlip, arSpellsLatin, countriesNote, countryOfToday, districtBase, districtType, dropUnitWord, isCodeName, isTerritory, listName, latinMayDecide, latFrame, latKey, latPlain, latSkeleton, likeLabels, namesAHamlet, namesAUnit, pleiadesText, Romaniser, saysOneCountryOnly, Spacer, tidyOad, titleName, translatesNew, unitNameParts } from './lib/placenames.ts';
 import { Registry } from './lib/registry.ts';
@@ -116,7 +118,9 @@ const typesOfQ = new Map<string, string[]>();
 // An item of the settlement list whose type is not a kind of place of the museum (a refugee camp): the entity is
 // read only for the countries that it names.
 const settleOther = new Map<string, WdEntity>();
+const storedIds = new Set<string>();
 for (const e of wdEntities()) {
+  storedIds.add(e.q);
   if (e.en) labelOfQ.set(e.q, e.en);
   if (e.c.P31) typesOfQ.set(e.q, ids(e, 'P31'));
   if (ids(e, 'P31').some((t) => t === 'Q582706' || t === 'Q1962175') || ids(e, 'P131').some((t) => t === 'Q7211966' || t === 'Q575187')
@@ -1686,6 +1690,20 @@ for (const g of entries) {
     partOfQ: partOfQ.length && !abroad ? partOfQ : undefined, sWd: g.sWd, statedUnits, govVia: govVia && parentUnit === gov ? govVia : undefined,
   }, [g]);
   g.role = 'own';
+}
+
+// Places abroad that the story of Egypt needs and of which the harvest kept the label only (Damascus, Jerusalem,
+// Mecca, Constantinople): the rows of schema/label-records.json. They have no point.
+const everyLabel = (labelFile ??= wdLabels());
+for (const { e, cls, kind } of labelOnly(labelRecords(), everyLabel, storedIds, new Map(), keepRules(everyLabel))) {
+  if (cls !== 'place') continue;
+  const names = new Names(e.en!);
+  names.add(e.ar, 'ar', 0);
+  pushDraft({
+    cls: 'place', shard: 'world', keys: [`wikidata:${e.q}`], label: e.en!, kind, names: names.list, desc: descOf(e),
+    facts: [], ext: { wikidata: e.q }, x: {}, src: [SRC.wd(e.q)], imp: 2, flags: [], rank: 6, rel: [],
+  }, []);
+  bump('place abroad from the harvest of labels (schema/label-records.json)');
 }
 
 // Districts. A district bears the name of its city, so its label is the kind of district and the English name of

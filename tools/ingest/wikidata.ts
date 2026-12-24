@@ -7,10 +7,13 @@
 //
 // `--dry` writes nothing. `--new <file>` lists the records that the last run did not have.
 import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { chapterForDynasty, chapterForYear, chaptersInText, dateFromWikidata, endCannotBe } from './lib/chronology.ts';
-import { writeShards } from './lib/jsonl.ts';
+import { readJsonl, writeShards } from './lib/jsonl.ts';
+import { labelFile, labelOnly, WIKIMEDIA_DESC } from './lib/labelonly.ts';
 import { keepRules, typesFile, verdict } from './lib/leftout.ts';
+import { WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
 import { officeDates, officeStatements, ruleReader, samePerson } from './lib/rule.ts';
 import { slugify } from './lib/slug.ts';
@@ -25,8 +28,6 @@ needQualifiers(['P1001', 'P1480']);
 // source and whether its entity is in the stored file or only its label: a statement of such an office is then a
 // relation `held_office` with its years, and not a fact that loses them, or nothing at all.
 const RULE = ruleReader();
-// A description that says what the entity is in Wikimedia, and nothing about the office.
-const WIKIMEDIA_DESC = /^Wikimedia (list article|disambiguation page|category|template)$/i;
 const ORDINALS: Record<string, number> = {};
 ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth',
   'Thirteenth', 'Fourteenth', 'Fifteenth', 'Sixteenth', 'Seventeenth', 'Eighteenth', 'Nineteenth', 'Twentieth',
@@ -68,6 +69,18 @@ const SAME = new Map<string, { id: string; label: string }>((typesFile().same ??
 const NAMED_LABEL = new Map<string, string>([...(typesFile().named ?? []), ...(typesFile().out ?? []), ...(typesFile().same ?? [])].map((row) => [row[0]!, row[1]!]));
 const namedSeen = new Set<string>();
 
+// Property → predicate for edges whose target must be a record.
+const EDGE: Record<string, string> = {
+  P131: 'located_in', P276: 'located_in', P706: 'located_in', P19: 'born_in', P20: 'died_in', P119: 'buried_in',
+  P22: 'child_of', P25: 'child_of', P26: 'spouse_of', P3373: 'sibling_of', P53: 'member_of', P1038: 'relative_of',
+  P84: 'designed_by', P112: 'founded_by', P88: 'commissioned_by', P138: 'named_after', P361: 'part_of',
+  P155: 'follows', P1365: 'successor_of', P50: 'written_by', P57: 'directed_by', P58: 'written_by', P86: 'composed_by',
+  P161: 'features', P921: 'about', P180: 'depicts', P195: 'held_by', P189: 'found_at', P710: 'had_participant',
+  P1344: 'participated_in', P607: 'participated_in', P69: 'educated_at', P463: 'member_of', P102: 'member_of',
+  P54: 'member_of', P800: 'author_of', P737: 'influenced_by', P1066: 'student_of', P551: 'lived_in', P937: 'worked_in',
+  P159: 'located_in', P740: 'founded_in', P1376: 'capital_of', P39: 'held_office', P97: 'held_office',
+};
+
 type Kept = { e: WdEntity; cls: string; kind: string; imp: 1 | 2 | 3 };
 const kept: Kept[] = [];
 const labelOf = (q: string): string | undefined => labels.get(q)?.en;
@@ -81,8 +94,17 @@ const cameAfter = new Map<string, { before: string; office: string }[]>();
 // of life contradict (lib/rule.ts). No relation of this tool points to that record through this entity.
 const notSame = new Set<string>();
 const entityOf = new Map<string, WdEntity>();
+// The ids of the stored entities, and by which properties the kept records name an entity that is not stored
+// (lib/labelonly.ts). "Child" makes no relation of its own: for a child that is known by its label only, the
+// statement of the parent gives the relation.
+const storedIds = new Set<string>();
+const namedBy = new Map<string, Set<string>>();
+const childOf = new Map<string, { parent: string }[]>();
+const fromLabel = new Set<string>();
+const NAMING = [...Object.keys(EDGE), 'P40', 'P1366'];
 
 for (const e of wdEntities()) {
+  storedIds.add(e.q);
   const expected = NAMED_LABEL.get(e.q);
   if (expected !== undefined) {
     if (e.en !== expected) throw new Error(`schema/wikidata-types.json expects the label "${expected}" for ${e.q}; the stored file has "${e.en}"`);
@@ -112,6 +134,8 @@ for (const e of wdEntities()) {
   if (v.cls === 'place') { bump('left to the places ingest'); continue; }
   kept.push({ e, cls: v.cls, kind: v.kind, imp: importance(e) });
   entityOf.set(e.q, e);
+  for (const p of NAMING) for (const q of ids(e, p)) (namedBy.get(q) ?? namedBy.set(q, new Set()).get(q)!).add(p);
+  for (const q of ids(e, 'P40')) push(childOf, q, { parent: e.q });
 }
 for (const q of NAMED_LABEL.keys()) if (!namedSeen.has(q)) throw new Error(`schema/wikidata-types.json names ${q}, and the stored file has no such entity`);
 // An office of rule whose entity is not in the stored file: the harvest of labels holds its label and its
@@ -124,6 +148,15 @@ for (const office of RULE.byQ.values()) {
   const den = l.den && !WIKIMEDIA_DESC.test(l.den) ? l.den : undefined;
   kept.push({ e: { q: office.wikidata, en: l.en, ar: l.ar, den, sl: {}, nsl: 0, c: {} }, cls: 'topic', kind: 'office', imp: 3 });
   bump('office of rule (schema/rulers.json): a record from its label, the entity is not in the stored file');
+}
+// The other subjects that only the harvest of labels holds (schema/label-records.json). A place of that table
+// belongs to the places tool.
+const LABELS = labelFile();
+for (const r of labelOnly(LABELS, labels, storedIds, namedBy, KEEPING)) {
+  if (r.cls === 'place' || RULE.byQ.has(r.e.q)) continue;
+  kept.push({ e: r.e, cls: r.cls, kind: r.kind, imp: r.how === 'row' ? 2 : 3 });
+  fromLabel.add(r.e.q);
+  bump(`record from the harvest of labels, by a ${r.how} of schema/label-records.json: ${r.cls}`);
 }
 
 // Mint ids: the most prominent entity gets the plain slug.
@@ -183,19 +216,12 @@ for (const k of kept) {
   idOf.set(k.e.q, id);
   mine.add(k.e.q);
 }
+for (const [q, , id] of LABELS.same) {
+  if (!registry.has(id!)) throw new Error(`schema/label-records.json (same) joins ${q} to ${id}, and no record of another source has that id`);
+  if (!idOf.has(q!)) idOf.set(q!, id!);
+}
 const resolve = (q: string): string | undefined => (notSame.has(q) ? undefined : idOf.get(q) ?? registry.lookup([`wikidata:${q}`]));
 
-// Property → predicate for edges whose target must be a record.
-const EDGE: Record<string, string> = {
-  P131: 'located_in', P276: 'located_in', P706: 'located_in', P19: 'born_in', P20: 'died_in', P119: 'buried_in',
-  P22: 'child_of', P25: 'child_of', P26: 'spouse_of', P3373: 'sibling_of', P53: 'member_of', P1038: 'relative_of',
-  P84: 'designed_by', P112: 'founded_by', P88: 'commissioned_by', P138: 'named_after', P361: 'part_of',
-  P155: 'follows', P1365: 'successor_of', P50: 'written_by', P57: 'directed_by', P58: 'written_by', P86: 'composed_by',
-  P161: 'features', P921: 'about', P180: 'depicts', P195: 'held_by', P189: 'found_at', P710: 'had_participant',
-  P1344: 'participated_in', P607: 'participated_in', P69: 'educated_at', P463: 'member_of', P102: 'member_of',
-  P54: 'member_of', P800: 'author_of', P737: 'influenced_by', P1066: 'student_of', P551: 'lived_in', P937: 'worked_in',
-  P159: 'located_in', P740: 'founded_in', P1376: 'capital_of', P39: 'held_office', P97: 'held_office',
-};
 // Property → fact key, for values that are shown by their label when the target is not a record.
 const FACT: Record<string, string> = {
   P106: 'occupation', P27: 'citizenship', P1412: 'language', P136: 'genre', P364: 'language', P407: 'language',
@@ -204,6 +230,16 @@ const FACT: Record<string, string> = {
   P131: 'located in', P276: 'location', P19: 'born in', P20: 'died in', P119: 'buried in', P53: 'family',
   P84: 'architect', P112: 'founder', P88: 'commissioned by', P50: 'author', P57: 'director', P86: 'composer',
   P108: 'employer', P463: 'member of', P138: 'named after', P361: 'part of', P206: 'beside',
+};
+// The points of Pleiades: the Pleiades id that Wikidata states belongs to the record only when the two points are
+// within 10 km of each other, as in the places tool (decision D121). "Semna" in Nubia bore the id of a Semna in the
+// Eastern Desert, 550 km away.
+const pleiadesPoint = new Map<string, [number, number]>();
+for (const p of readJsonl<{ id: string; lat: number; lon: number }>(join(WORK, 'places', 'pleiades.jsonl'))) pleiadesPoint.set(p.id, [p.lat, p.lon]);
+const kmApart = (a: [number, number], b: [number, number]): number => {
+  const r = Math.PI / 180;
+  const h = Math.sin(((b[0] - a[0]) * r) / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(((b[1] - a[1]) * r) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
 };
 const EDGE_QUALS: Record<string, string> = { P580: 'from', P582: 'to', P585: 'at', P1545: 'ordinal' };
 
@@ -311,6 +347,14 @@ function build(k: Kept, id: string): Rec {
     };
     for (const st of officeStatements(e, RULE.about)) if (st.replaces && RULE.isRule(st)) after(st.replaces, st.office, e.q);
     for (const x of cameAfter.get(e.q) ?? []) after(x.before, x.office, x.before);
+    // The parents of a person who is known by the label only: the statement "child" of the parent is the source.
+    if (fromLabel.has(e.q)) for (const { parent } of childOf.get(e.q) ?? []) {
+      const target = resolve(parent);
+      if (!target || target === id || !target.startsWith('person/') || rel.some((r) => r[0] === 'child_of' && r[1] === target)) continue;
+      const s = src.push({ id: 'source/wikidata', loc: parent, url: `https://www.wikidata.org/wiki/${parent}`, at: HARVESTED }) - 1;
+      rel.push(['child_of', target, { s }]);
+      bump('child_of from the statement "child" of the parent, for a person known by the label only');
+    }
     for (const r of rel) {
       if (r[0] !== 'held_office' || !RULE.offices.has(r[1])) continue;
       bump('rule: held_office to an office of rule');
@@ -360,6 +404,12 @@ function build(k: Kept, id: string): Rec {
   const ext: Record<string, string> = { wikidata: e.q };
   const put = (key: string, p: string) => { const v = first<string>(e, p); if (typeof v === 'string') ext[key] = v; };
   put('geonames', 'P1566'); put('pleiades', 'P1584'); put('viaf', 'P214'); put('imdb', 'P345'); put('whs', 'P757');
+  const plPoint = ext.pleiades ? pleiadesPoint.get(ext.pleiades) : undefined;
+  if (plPoint && Array.isArray(geo) && geo.length === 2 && kmApart(geo, plPoint) > 10) {
+    console.log(`  ${id} (${e.q}): the Pleiades id ${ext.pleiades} is not used, its point is ${kmApart(geo, plPoint).toFixed(0)} km away`);
+    delete ext.pleiades;
+    bump('a Pleiades id that Wikidata states is not used: more than 10 km apart');
+  }
   if (e.sl.en) ext.enwiki = e.sl.en;
   if (e.sl.ar) ext.arwiki = e.sl.ar;
   const p18 = first<string>(e, 'P18');
