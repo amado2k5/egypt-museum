@@ -259,6 +259,32 @@ two or more records, because GeoNames gives several hamlets one rounded point. T
 quarter stay two pages. "What it belonged to in each period" is still recorded only for the nomes and the Pleiades
 periods. Lesson: `a-reviewer-with-no-stake-before-the-merge`.
 
+## Set 5, reviewed again · A second look at the places, and 169 lost addresses (24 December 2026)
+
+**What happened.** The first review of the places had led to new rules. A second agent then read the places again,
+with fresh eyes, and found mistakes that those rules had made or left: two hamlets of different names on one page,
+a village left out by the content rule of the museum because of how its name was spelled, code names such as "73"
+taken for villages, and names of one place standing on the page of another.
+
+**What was done.** Again the rules changed, and not the records by hand. Two helpers worked on it, one after the
+other. A join of two sources now needs Arabic names that agree. A statement of a source places a record before its
+point does. Like-named neighbours that may be one place are linked and not joined. The list's own notes are no
+longer part of a name. (`docs/engineering/08-places.md`, decisions D119 to D130.)
+
+**A loss that no test had seen.** The better rules had removed doubles, and with them 169 addresses that the
+published version of the records already had. All tests and all checks were green. The helper found it by comparing
+the ids with the version on the main branch. Each of the 169 is now an alias that leads to the record of the same
+place, or to the unit it lay in, and the tool stops when an id would get lost. The lead agent counted it again from
+the files: 169 gone, 169 aliases, none held by two records.
+
+**The numbers, read from the records on 24 December 2026.** 16,942 place records from the places tool (17,015
+before): 6,108 units of the administrative list and its additions, 9,863 from gazetteers, 446 from OpenStreetMap,
+509 ancient places from Pleiades, and 16 places outside Egypt. 14,206 have a name in Arabic, and 16,767 have a point.
+
+**What is still wrong.** About 28 pairs of pages within 500 metres of each other are probably one village; their
+Arabic names differ by a letter, and a person who knows the place must decide. 2,736 records have no Arabic name.
+175 have no point.
+
 ## Set 6 · Search by name (24 December 2026)
 
 **What was built.** The search page now finds a record by its name. A visitor can type the name of a village in

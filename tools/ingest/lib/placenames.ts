@@ -65,7 +65,7 @@ export function isCodeName(name: string): boolean {
 }
 
 /**
- * Are the names of two records alike, for the link between two places beside each other (decision D79)? When
+ * Are the names of two records alike, for the link between two places beside each other (decision D127)? When
  * one of them has no Arabic name, the labels have the same consonants: two or more, or one with the letter y
  * after it ("El-Aziziya", "Al ‘Azīzīyah"). This joins nothing: it only says that the visitor of one page should
  * know of the other, so it is wider than every rule that joins.
@@ -91,7 +91,7 @@ export function likeLabels(labelA: string, arA: string[], labelB: string, arB: s
 /**
  * May two entries be one place by the consonants of their Latin spellings? Only when one of them has no Arabic
  * name. The consonants of "Hasan" and "Husayn", of "ʿUmar" and "ʿAmr" are the same: when both entries have an
- * Arabic name, the Arabic names decide (decision D72).
+ * Arabic name, the Arabic names decide (decision D120).
  */
 export function latinMayDecide(arA: string[], arB: string[]): boolean {
   return arA.length === 0 || arB.length === 0;

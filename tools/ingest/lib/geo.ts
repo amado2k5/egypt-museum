@@ -328,7 +328,7 @@ export function pointOf(values: unknown[], inside: (lat: number, lon: number) =>
 /**
  * The distance in km from a place to a governorate: 0 when the place is inside a district of that governorate,
  * else the distance to the nearest edge of a district of it. Infinity when the governorate has no district.
- * It measures how far a point is from the governorate that a source states for the place (decision D75).
+ * It measures how far a point is from the governorate that a source states for the place (decision D123).
  */
 export function kmToGovernorate(lat: number, lon: number, governorate: string, divisions: Divisions = loadDivisions()): number {
   let best = Infinity;

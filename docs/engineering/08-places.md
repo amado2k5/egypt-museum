@@ -231,7 +231,7 @@ north, at longitude 25 east, and at the line from Rafah to Taba; a point outside
 these lines is abroad, also when it is within the 5 km in which a point on the coast is moved to the nearest
 district (`beyondLandBorder` in `tools/ingest/lib/geo.ts`, with a test). A place that Wikidata puts in Sudan is
 abroad, also when its point is north of latitude 22. For a point beyond the border the museum computes no
-governorate, no district and no reach: only a unit that a statement of the source names places it (decision D71). A
+governorate, no district and no reach: only a unit that a statement of the source names places it (decision D119). A
 place abroad is a record only when an entity of another class names it as the place where it is, was born, died,
 was buried or was found, or when it is well known and lies inside the frame of the museum's map (16 records). It
 carries no picture.
@@ -246,7 +246,7 @@ carries no picture.
   of another record, and the old address leads there (`_meta/redirects.json`). The record of the same place takes it;
   for an entry that is left out for good, the unit that it lay in takes it. 169 ids of the first published version
   are aliases now, on 114 records: 114 lead to the record of the same place, and 55 to the unit. The tool stops
-  when an id would be lost (`tools/ingest/lib/formerids.ts`, with tests; decision D82).
+  when an id would be lost (`tools/ingest/lib/formerids.ts`, with tests; decision D130).
 - **Relations.** `located_in` the district (or the governorate, for a city that gives its name to the governorate or
   to a qism: the qism is a part of the city); `part_of` the city, for a qism named after a city, and the town that a
   statement of Wikidata names; `on_reach`; `near`; `namesake_near`.
@@ -266,7 +266,7 @@ carries no picture.
   point (53 places). Farther than that, the point is not used (203 entries). An entity that has a page of its own
   still shows the point, with the flag `doubtful-position` and a sentence on the page. Where the two name two
   districts of one governorate, the statement stands within 10 km (13), and beyond that the record names the
-  governorate only and carries the same flag (12). 26 records have the flag (decision D75).
+  governorate only and carries the same flag (12). 26 records have the flag (decision D123).
 - **Reach.** The reach of the governorate, with two exceptions in `schema/reaches.json`: the districts of Bahariya
   (Giza) and Siwa (Matrouh) belong to the reach of the oases.
 - **River position.** A place within 80 km of the channel, in a reach of the River, carries `x.km` (kilometres along
@@ -292,7 +292,7 @@ the source with a tool. A note of this file is shown on the page with its source
 | Entries left out (11) | Two settlements of Sinai (below); a camp, two company names and a tribe, which are not places of the museum; Zoan, with a point in Brazil (the city is on the record of the village San el-Hagar el-Qebliya, which bears the name Tanis); a second entry for a place that has a record already (Heliopolis, Smouha, Soma Bay, Ibsheway) |
 | Al Hīmāş | The spelling of another source for a village whose spelling in the list meets the content-safety rule (section 6) |
 
-Four general rules treat matters that the museum must tell neutrally (decisions D65 and D71):
+Four general rules treat matters that the museum must tell neutrally (decisions D65 and D119):
 
 - **Former Israeli settlements in Sinai.** An entity in North or South Sinai that Wikidata records as an Israeli
   settlement (the types "Israeli settlement" or "Nahal settlement", the region Hevel Yamit, the country Israel or
@@ -352,15 +352,15 @@ document said things that the data contradicted.
 
 | Finding | Cause | Fix |
 |---|---|---|
-| Points beyond the land borders inside Egyptian units | The nearest district was computed for every point | Decision D71, section 6 |
+| Points beyond the land borders inside Egyptian units | The nearest district was computed for every point | Decision D119, section 6 |
 | A village of the list had no record, and nobody said so | The content-safety rule met the list's spelling | Section 6 |
-| False joins: "Izbat Umar" in "Izbat Amr", the hamlet number 3 in the hamlet number 4 | Latin consonants decided although the Arabic names differed; Arabic digits were not compared | Decision D72: section 3, step 2 |
-| Records with the identifier of a place far away | An identifier of Wikidata joined at any distance | Decision D73 |
-| 40 unit records with two entities of Wikidata; two GeoNames rows in two records each | No limit | Decision D74: 18 remain, each a village that Wikidata has twice; no row is in two records |
-| Places in a governorate that their source does not name; deserts and rivers in one district | The point always won | Decisions D75 and D76 |
+| False joins: "Izbat Umar" in "Izbat Amr", the hamlet number 3 in the hamlet number 4 | Latin consonants decided although the Arabic names differed; Arabic digits were not compared | Decision D120: section 3, step 2 |
+| Records with the identifier of a place far away | An identifier of Wikidata joined at any distance | Decision D121 |
+| 40 unit records with two entities of Wikidata; two GeoNames rows in two records each | No limit | Decision D122: 18 remain, each a village that Wikidata has twice; no row is in two records |
+| Places in a governorate that their source does not name; deserts and rivers in one district | The point always won | Decisions D123 and D124 |
 | Lake Nasser a village; ancient sites as cities | A name without a space; the first type won | Section 4 |
-| Five more cities doubled or inside a district; one village on two pages | The list's point of a city can be the middle of a desert; a join stopped at a district border | Decisions D77 and D78 |
-| Names: "73", "Ch(e)imo", "X wa Tashmal Y", "مركز …" on villages, "Isna Site 13" | No rule | Decisions D80 and D81, section 5 |
+| Five more cities doubled or inside a district; one village on two pages | The list's point of a city can be the middle of a desert; a join stopped at a district border | Decisions D125 and D126 |
+| Names: "73", "Ch(e)imo", "X wa Tashmal Y", "مركز …" on villages, "Isna Site 13" | No rule | Decisions D128 and D129, section 5 |
 | Relations that cited a source which does not say so | One source index for a chain of two | Section 7 |
 
 While these were fixed, one more defect came to light, which no review had named: 169 ids of the published version
@@ -373,7 +373,7 @@ finds 244 pairs now (142 within 1.5 km, 43 within 500 m). The number within 500 
 taken apart. Of the 43, ten are an ancient site beside the town of today, one is a park and its quarter, and about
 four are places with different names. **The other 28 or so are, by a reading of their names, most likely one
 village on two pages** ("Nashil" and "Nīshil", "Balqina" and "Bulqaynah"): their Arabic names differ by a letter in
-the two sources, and rule D72 keeps them apart. The museum chose this side of the error: a double page with a link
+the two sources, and rule D120 keeps them apart. The museum chose this side of the error: a double page with a link
 is a smaller harm than a village that is deleted. A person who knows the places can settle them with one line each
 in `schema/place-notes.json`.
 
