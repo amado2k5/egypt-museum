@@ -118,7 +118,8 @@
     ["Q1394174", "Paphnutius of Thebes", "P569", "+0360-01-01", "The same entity says that he took part in the First Council of Nicaea, in 325."],
     ["Q1394174", "Paphnutius of Thebes", "P570", "+0400-00-00", "The same entity says that he took part in the First Council of Nicaea, in 325."],
     ["Q270376", "Tjuyu", "P569", "-1400-00-00", "Her daughter Tiye was born in 1398 BCE after the dates of the same source (Q152230)."],
-    ["Q141572375", "Wakala of Qa’itbay", "P88", "Q34509139", "The source says \"commissioned by: Sultan Qaytbay Roda Mosque\": a building, not a person."]
+    ["Q141572375", "Wakala of Qa’itbay", "P88", "Q34509139", "The source says \"commissioned by: Sultan Qaytbay Roda Mosque\": a building, not a person."],
+    ["Q7172", "Arab League", "P112", "Q1028", "Encyclopaedia of Islam, second edition, v. 12, p. 277 of the scan: the first members were seven states, and Morocco joined later."]
   ],
   "labels": [
     ["Q82245", "Shafi'i", "Shafi'i school", "The title of the English article; the imam al-Shafi'i has a record of this name"],

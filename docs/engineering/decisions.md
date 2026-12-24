@@ -2117,3 +2117,7 @@ show what is known of each. A drawing that rebuilds a lost building says so in i
 city of Cairo, so it was missing, although it was founded in Cairo and sits there. `schema/wikidata-more.json` is the list of such subjects, and
 `tools/ingest/wikidata-more.ts` asked the API for them under `/w/`, which the `robots.txt` of Wikidata closes to robots. The same file allows
 `/wiki/Special:EntityData/` by name, so the tool reads that address now, one entity at a time with a pause, with the client name of the brief.
+The robot policy of Wikimedia (read on 24 December 2026) asks robots to honour `robots.txt` and, in the same text, gives rules for programs that
+use the action API: one request at a time and fewer than five in a second without an account, a clear client name, many items in one request. So
+the tools that still need the API (Commons files with their licences, labels, the test pictures of the hieroglyphs) keep to those rules. Where an
+address that `robots.txt` allows gives the same thing, a tool uses that address.
