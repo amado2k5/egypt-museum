@@ -6,14 +6,18 @@
 //   uv run --with pyyaml python tools/ingest/library_export.py
 //   node tools/ingest/library.ts
 //
+// The same input also holds the documents on modern Egypt (tools/library/modern-documents.json: reports, diplomatic
+// papers, resolutions, laws, debates). Each becomes one record of the same shard; see lib/documents.ts.
+//
 // Rules: one record for a book, not for a volume; a title, an author and a year are copied only where the
 // material states them; a book with no usable title gets no record; a book that islam.museum already has as a
 // source keeps islam.museum's id and gets no second record. See docs/engineering/10-library-and-citations.md.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { documentRecord, documentSlugs, isDocScan, type DocScan } from './lib/documents.ts';
 import { readJsonl, tidy, writeShards } from './lib/jsonl.ts';
 import {
-  cleanCreator, cleanTitle, compareVolumes, creatorKey, groupScans, hasArabic, hasLatin, langCodes, licenceOf, mainTitle, parseYear, scanKey,
+  cleanCreator, cleanTitle, compareVolumes, creatorKey, groupScans, hasArabic, hasLatin, isPart, langCodes, licenceOf, mainTitle, parseYear, scanKey,
   splitListLabel, stricter, titleKey, type Group, type Scan,
 } from './lib/library.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
@@ -24,23 +28,38 @@ import type { Fact, Name, Rec, Src } from './lib/types.ts';
 const BY = 'ingest/library';
 const DERIVED = join(ROOT, 'derived', 'library');
 const licences = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, unknown>;
-const scans = [...readJsonl<Scan>(join(WORK, 'library', 'scans.jsonl'))];
+const lines = [...readJsonl<Scan | DocScan>(join(WORK, 'library', 'scans.jsonl'))];
+const scans = lines.filter((s): s is Scan => !isDocScan(s));
+const docScans = lines.filter(isDocScan);
 
 // What an earlier run wrote: the id of each scan's book and the label of each cited volume.
 type XVol = { v: string; ia?: string; pg?: string; f?: string; n?: number };
 type X = { ia?: string[]; vols?: XVol[]; indexed?: boolean; pages?: number; alt?: { ia?: string; f?: string }[]; im?: string[]; basis?: string };
 const prevLabel = new Map<string, string>();
 const prevId = new Map<string, string>();
-// The same key as scanKey: the folder for a book of the islam.museum harvest, else the identifier.
-const volKey = (v: XVol, book: string | undefined): string =>
-  (book ? `folder:${v.f ?? book}` : v.ia ? `ia:${v.ia}` : v.pg ? `gutenberg:${v.pg}` : `folder:${v.f}`);
+// The id that an earlier run gave to a document (ext.doc).
+const prevDoc = new Map<string, string>();
+// The same key as scanKey: the folder for a book of the islam.museum harvest and for one of several files of an
+// item, else the identifier.
+const volKey = (v: XVol, book: string | undefined, part: boolean): string =>
+  (book ? `folder:${v.f ?? book}` : part && v.f ? `folder:${v.f}` : v.ia ? `ia:${v.ia}` : v.pg ? `gutenberg:${v.pg}` : `folder:${v.f}`);
 const remember = (id: string, x: X | undefined, book: string | undefined): void => {
-  for (const v of x?.vols ?? []) { prevLabel.set(volKey(v, book), v.v); prevId.set(volKey(v, book), id); }
+  const vols = x?.vols ?? [];
+  for (const v of vols) {
+    const part = v.ia !== undefined && vols.filter((o) => o.ia === v.ia && o.f !== undefined).length > 1;
+    prevLabel.set(volKey(v, book, part), v.v);
+    prevId.set(volKey(v, book, part), id);
+    // The item itself also leads to the record, so that the record keeps its id when more files of it are read.
+    if (!book && v.ia && !prevId.has(`ia:${v.ia}`)) prevId.set(`ia:${v.ia}`, id);
+  }
 };
 const sourceDir = join(DATA, 'source');
 for (const f of existsSync(sourceDir) ? readdirSync(sourceDir).sort() : []) {
   if (!/^library-\d\d\.jsonl$/.test(f)) continue;
-  for (const rec of readJsonl<Rec>(join(sourceDir, f))) remember(rec.id, rec.x as X | undefined, rec.ext?.book);
+  for (const rec of readJsonl<Rec>(join(sourceDir, f))) {
+    if (rec.ext?.doc) prevDoc.set(rec.ext.doc, rec.id);
+    else remember(rec.id, rec.x as X | undefined, rec.ext?.book);
+  }
 }
 const imFile = join(DERIVED, 'im-sources.jsonl');
 if (existsSync(imFile)) for (const e of readJsonl<{ id: string; book?: string; x: X }>(imFile)) remember(e.id, e.x, e.book);
@@ -148,7 +167,7 @@ function buildX(g: Group): X {
   const indexed = vols.some((v) => v.f !== undefined);
   const x: X = { ...(ia.length ? { ia } : {}), vols, indexed };
   if (indexed) x.pages = vols.reduce((n, v) => n + (v.n ?? 0), 0);
-  if (g.alt.length) x.alt = g.alt.map((s) => (s.ia ? { ia: s.ia } : { f: s.folder }));
+  if (g.alt.length) x.alt = g.alt.map((s) => (isPart(s) ? { ia: s.ia, f: s.folder } : s.ia ? { ia: s.ia } : { f: s.folder }));
   return x;
 }
 
@@ -184,7 +203,8 @@ for (const g of [...groups].sort((a, b) => (scanKey(a.vols[0].scan) < scanKey(b.
   x.basis = lic.basis;
 
   // The id: the one an earlier run gave to one of these volumes, else a new one from the title.
-  const keys = g.vols.map((v) => scanKey(v.scan));
+  // One of several files of an item is known by its folder; the id of the record was given to the item.
+  const keys = g.vols.flatMap((v) => (isPart(v.scan) && v.scan.ia ? [scanKey(v.scan), `ia:${v.scan.ia}`] : [scanKey(v.scan)]));
   const years = g.vols.map((v) => yearOf(v.scan)).filter((y): y is number => y !== undefined);
   const y0 = years.length ? Math.min(...years) : undefined;
   const y1 = years.length ? Math.max(...years) : undefined;
@@ -253,6 +273,19 @@ for (const g of [...groups].sort((a, b) => (scanKey(a.vols[0].scan) < scanKey(b.
   report.push({ id, from: g.from, cat, lic: lic.cls, kind: g.kind, indexed: x.indexed === true, vols: g.vols.length, label });
 }
 
+// The documents. One record for each; a document keeps the id of an earlier run.
+for (const s of [...docScans].sort((a, b) => (a.doc < b.doc ? -1 : 1))) {
+  const before = prevDoc.get(s.doc);
+  let id: string;
+  if (before && !usedIds.has(before) && !registry.has(before)) { id = before; registry.claim(id, []); }
+  else id = registry.mint('source', documentSlugs(s), []);
+  const rec = documentRecord(s, id, licences, BY);
+  if (!rec) { bump('document without a public address or a label: no record'); continue; }
+  usedIds.add(id);
+  recs.push(rec);
+  report.push({ id, from: 'documents', cat: s.cat, lic: rec.lic!, kind: rec.kind, indexed: s.indexed, vols: 1, label: rec.label });
+}
+
 const written = writeShards('source', 'library', recs);
 mkdirSync(DERIVED, { recursive: true });
 imEntries.sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -265,7 +298,7 @@ const count = (f: (r: (typeof report)[number]) => string): Record<string, number
   return Object.fromEntries(Object.entries(out).sort());
 };
 const summary = {
-  scans: scans.length, books: groups.length, records_written: written, reused_from_islam_museum: imEntries.length,
+  scans: scans.length, books: groups.length, documents: docScans.length, records_written: written, reused_from_islam_museum: imEntries.length,
   by_category: count((r) => r.cat), by_licence: count((r) => r.lic), by_kind: count((r) => r.kind),
   by_category_and_licence: count((r) => `${r.cat} | ${r.lic}`),
   indexed: report.filter((r) => r.indexed).length, not_indexed: report.filter((r) => !r.indexed).length,

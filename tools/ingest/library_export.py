@@ -11,6 +11,8 @@ What is read (all read-only):
   - the harvest lists  scripts/countries/egypt-books.json and egypt-r*-books.json
   - the harvest manifest  $EGYPT_RAW/manifests/harvest_manifest.jsonl  (licence and rights of each file)
   - $EGYPT_RAW/books-public-domain/archive-org/<identifier>/_meta.json  (the Internet Archive's own metadata)
+  - the list of documents on modern Egypt  tools/library/modern-documents.json  and, for their public address and
+    licence, the manifest lines of the files under modern/ and the harvest lists scripts/countries/egypt*-files.json
   - the microSD harvest: work/egyptology/manifest.jsonl, work/egyptology/gutenberg.jsonl, library/manifest.jsonl and
     raw/library/<category>/<book>/SOURCE.txt
 
@@ -31,6 +33,10 @@ HARVEST = os.environ.get("HARVEST", "/Volumes/exmicroSD/islam-museum-harvest")
 INDEX = os.environ.get("EGYPT_INDEX", os.path.join(RAW, "index", "books.sqlite"))
 # The categories of the index that hold books about Egypt or books the museum is likely to cite.
 CATEGORIES = ("egyptology", "tareekh", "geography", "travel", "extra-architecture")
+# The documents on modern Egypt: the category of the index that holds their text, and the list that names them.
+DOC_CATEGORY = "egypt-modern"
+DOC_LIST = os.path.join(ROOT, "tools", "library", "modern-documents.json")
+DOC_KEYS = ("label", "name_ar", "kind", "year", "year_end", "body", "author", "lang", "covers", "slug", "how")
 META_KEYS = ("title", "creator", "date", "publisher", "language", "volume", "imagecount",
              "possible-copyright_status", "licenseurl", "rights")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
@@ -111,6 +117,56 @@ def register_entry(r):
     if ids:
         out["graph_ids"] = ids
     return {k: v for k, v in out.items() if v}
+
+
+def document_scans(manifest_path, volumes, text_pages):
+    """
+    One line for each document of the list that has a label. The public address and the licence sentence come from
+    the manifest line of the file; a file that the manifest does not name (the United Nations files) takes them
+    from the harvest list that the downloader used. `address_from` in the list names another file whose address is
+    the public address (the page of the document, not the download link of its PDF).
+    """
+    if not os.path.exists(DOC_LIST):
+        return []
+    lines = {}
+    for r in jsonl(manifest_path):
+        path = r.get("local_path") or ""
+        if path.startswith("modern/"):
+            lines[path] = r
+    listed = {}
+    for name in sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "scripts", "countries", "egypt*-files.json"))):
+        data = json.load(open(os.path.join(ROOT, "scripts", "countries", name), encoding="utf8"))
+        for it in (data["items"] if isinstance(data, dict) else data):
+            if isinstance(it, list) and len(it) >= 5 and str(it[3]).startswith("modern/"):
+                listed.setdefault(it[3], {"url": it[2], "licence": str(it[4]).split("|")[0].strip(), "list": name})
+    by_folder = {}
+    for vols in volumes.values():
+        for vol_id, folder, _pdf, pages in vols:
+            if folder.startswith(DOC_CATEGORY + "/"):
+                by_folder[folder] = (vol_id, pages)
+    out = []
+    for d in json.load(open(DOC_LIST, encoding="utf8"))["documents"]:
+        if not d.get("label"):
+            continue
+        s = {"doc": d["key"], "cat": DOC_CATEGORY, "indexed": False}
+        for k in DOC_KEYS:
+            if d.get(k) not in (None, ""):
+                s[k] = d[k]
+        own, own_list = lines.get(d["path"]), listed.get(d["path"])
+        where = d.get("address_from") or d["path"]
+        url = (lines.get(where) or {}).get("source_url") or (listed.get(where) or {}).get("url")
+        if url:
+            s["url"] = url
+        if own and own.get("license"):
+            s["licence"], s["licence_from"] = own["license"], "harvest manifest"
+        elif own_list and own_list.get("licence"):
+            s["licence"], s["licence_from"] = own_list["licence"], "harvest list " + own_list["list"]
+        folder = DOC_CATEGORY + "/" + d["key"]
+        if folder in by_folder:
+            vol_id, pages = by_folder[folder]
+            s.update({"indexed": True, "folder": folder, "pages": pages, "text_pages": text_pages.get(vol_id, 0)})
+        out.append(s)
+    return out
 
 
 def main():
@@ -216,6 +272,9 @@ def main():
         named = source_txt(cat, book_id) if cat != "egyptology" else set()
         for vol_id, folder, pdf, pages in vols:
             s = {**base, "indexed": True, "folder": folder, "pdf": pdf, "pages": pages, "text_pages": text_pages.get(vol_id, 0)}
+            if cat == "egyptology" and len(vols) > 1:
+                # One item with several PDF files (the five parts of Ramzi's dictionary): each file is a scan.
+                s["files"] = len(vols)
             if cat != "egyptology":
                 hit = lib.get(book_id, {}).get(pdf)
                 stem = pdf[:-4] if pdf.lower().endswith(".pdf") else pdf
@@ -257,17 +316,21 @@ def main():
         if md:
             s["ia_meta"] = md
 
+    docs = document_scans(mpath, volumes, text_pages)
+    scans.extend(docs)
+
     def key(s):
-        return (s.get("cat") or "~", s.get("book") or "", s.get("folder") or "", s.get("ia") or "")
+        return (s.get("cat") or "~", s.get("book") or s.get("doc") or "", s.get("folder") or "", s.get("ia") or "")
 
     scans.sort(key=key)
     with open(out_path, "w", encoding="utf8") as f:
         for s in scans:
             f.write(json.dumps(s, ensure_ascii=False, sort_keys=True) + "\n")
-    n_idx = sum(1 for s in scans if s["indexed"])
+    n_idx = sum(1 for s in scans if s["indexed"] and not s.get("doc"))
     print(f"written {len(scans)} scans to {out_path}: {n_idx} indexed volumes of {len(books)} index books; "
           f"{sum(1 for s in scans if not s.get('cat'))} list items outside the index; "
-          f"{sum(1 for s in scans if s.get('ia'))} with an Internet Archive identifier")
+          f"{sum(1 for s in scans if s.get('ia'))} with an Internet Archive identifier; "
+          f"{len(docs)} documents on modern Egypt, {sum(1 for s in docs if s['indexed'])} of them in the index")
 
 
 if __name__ == "__main__":

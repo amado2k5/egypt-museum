@@ -9,6 +9,8 @@ stopped and started again. It writes the text where the index builder and tools/
         butler-the-arab-conquest-of-egypt-1902 cromer-modern-egypt-1908            # two books, two at a time
     uv run --quiet --with pymupdf python -I tools/library/ocr-queue.py --lang fr-FR,en-US @french.txt
     uv run --quiet --with pymupdf python -I tools/library/ocr-queue.py --lang ar-SA --force-ocr AAlexandrina-418878
+    uv run --quiet --with pymupdf python -I tools/library/ocr-queue.py --lang ar-SA --force-ocr \
+        --script tools/library/ocr-vision.py --script-args "--rows --lang2 en-US" census-of-egypt-1917-vol2
     uv run --quiet --with pymupdf python -I tools/library/ocr-queue.py --status @english.txt   # read only: what is done
     uv run --quiet --with pymupdf python -I tools/library/ocr-queue.py --sample cu31924028717324  # three middle pages
 
@@ -23,10 +25,15 @@ Options:
     --status           run nothing; print one line for each PDF: pages, pages from a text layer, pages by Vision
     --sample           run nothing; print the start of three pages from the middle of each finished PDF, and the
                        share of their words that an English word list knows (a broken text layer scores low)
+    --stage DIR        run no OCR; copy the finished volumes of the listed books to DIR, in the same layout, for the
+                       index builder. The builder must not read the books folder while a runner works (a volume
+                       that is half written stops it), so build the index from such a copy.
     --with-bw          also read `<name>_bw.pdf` when `<name>.pdf` is there (see below)
     --books DIR        the books folder (default $EGYPT_WORK/library/ocr/books)
     --log FILE         the log (default $EGYPT_WORK/library/ocr/ocr-queue.log)
-    --script FILE      the OCR script (default: the copy of ocr_book.py that takes --lang)
+    --script FILE      the OCR script (default: the copy of ocr_book.py that takes --lang). tools/library/ocr-vision.py
+                       is the script for a scan with small pages, for a table, and for a page in two scripts.
+    --script-args "…"  more options for the OCR script, as one argument (for example "--rows --lang2 en-US")
 
 What it does for each PDF of a folder:
   - A file `…_text.pdf` is left out: the Internet Archive made it from the scan beside it.
@@ -51,6 +58,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shlex
+import shutil
 import signal
 import subprocess
 import sys
@@ -172,6 +181,8 @@ def log_line(log: Path, entry: dict) -> None:
 def run_one(job: dict, args: argparse.Namespace) -> None:
     pdf, out, ident = job['pdf'], job['out'], job['ident']
     base = {'id': ident, 'pdf': pdf.name, 'out': str(out), 'lang': args.lang, 'force_ocr': args.force_ocr}
+    if args.script != SCRIPT or args.script_args:
+        base |= {'script': Path(args.script).name, 'script_args': args.script_args}
     if stop.is_set():
         return
     n_pdf = pdf_pages(pdf)
@@ -204,6 +215,8 @@ def run_one(job: dict, args: argparse.Namespace) -> None:
     try:
         # A stopped run with other options must not be continued: its pages came from another reading.
         options = {'lang': args.lang, 'force_ocr': args.force_ocr}
+        if args.script != SCRIPT or args.script_args:
+            options |= {'script': Path(args.script).name, 'script_args': args.script_args}
         qj = out / 'queue.json'
         partial = out / 'pages.partial.json'
         if partial.exists():
@@ -216,6 +229,7 @@ def run_one(job: dict, args: argparse.Namespace) -> None:
         qj.write_text(json.dumps(options))
         cmd = ['uv', 'run', '--quiet', '--with', 'pymupdf', '--with', 'ocrmac', 'python', '-I', args.script, str(pdf),
                '--out', str(out), '--no-png', '--lang', args.lang] + (['--force-ocr'] if args.force_ocr else [])
+        cmd += shlex.split(args.script_args)
         t0 = time.time()
         with (out / 'ocr.log').open('a', encoding='utf8') as errlog:
             errlog.write(f'--- {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())} {" ".join(cmd)}\n')
@@ -257,6 +271,28 @@ def status(jobs: list[dict], left: list[tuple[str, Path]], force: bool) -> None:
         print(f'-\t{ident}\t{p.name}\tpdf pages {pdf_pages(p)}\tleft out')
     print(f'total: {tot["pdfs"]} PDFs, {tot["done"]} complete with {tot["pages"]} pages '
           f'({tot["layer"]} from a text layer, {tot["ocr"]} by Vision); {len(left)} PDFs left out')
+
+
+def stage(jobs: list[dict], books_dir: Path, target: Path, force: bool) -> int:
+    """Copies the finished volumes to `target` with their times, so that the index builder sees the same stamp
+    there as in the books folder. Returns the number of volumes that the target holds for these jobs."""
+    n = 0
+    for job in jobs:
+        out = job['out']
+        if (out / 'queue.lock').exists() or not state_of(out, pdf_pages(job['pdf']), force)['complete']:
+            print(f'not finished, not copied: {job["ident"]} / {job["pdf"].name}')
+            continue
+        dest = target / out.relative_to(books_dir)
+        dest.mkdir(parents=True, exist_ok=True)
+        for name in ('pages.json', 'book.txt', 'meta.json'):
+            src = out / name
+            if src.exists():
+                old = dest / name
+                if not (old.exists() and old.stat().st_size == src.stat().st_size and int(old.stat().st_mtime) == int(src.stat().st_mtime)):
+                    shutil.copy2(src, old)
+        n += 1
+    print(f'{n} of {len(jobs)} volumes are in {target}')
+    return n
 
 
 def sample(jobs: list[dict]) -> None:
@@ -306,10 +342,16 @@ def main() -> int:
     ap.add_argument('--status', action='store_true')
     ap.add_argument('--sample', action='store_true')
     ap.add_argument('--with-bw', action='store_true')
+    ap.add_argument('--stage', type=Path)
     ap.add_argument('--books-dir', '--books', dest='books_dir', type=Path, default=WORK / 'library' / 'ocr' / 'books')
     ap.add_argument('--log', type=Path, default=WORK / 'library' / 'ocr' / 'ocr-queue.log')
     ap.add_argument('--script', default=os.environ.get('OCR_BOOK', SCRIPT))
+    ap.add_argument('--script-args', default='')
     args = ap.parse_args()
+    if not Path(args.script).is_file():
+        print(f'{args.script}: the OCR script is not there', file=sys.stderr)
+        return 2
+    args.script = str(Path(args.script).resolve())  # the OCR script runs in the output folder
 
     jobs: list[dict] = []
     left: list[tuple[str, Path]] = []
@@ -324,6 +366,9 @@ def main() -> int:
         return 0
     if args.sample:
         sample(jobs)
+        return 0
+    if args.stage:
+        stage(jobs, args.books_dir, args.stage, args.force_ocr)
         return 0
 
     args.log.parent.mkdir(parents=True, exist_ok=True)
