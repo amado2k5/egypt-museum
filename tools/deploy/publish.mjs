@@ -15,11 +15,14 @@
 //      of Class A operations (the writes that R2 bills);
 //   3. applies the guards and stops if one is broken: --max-writes, --min-pages, the delete limit of 2 % of the
 //      live files (unless --allow-deletes), and any key outside egypt/. With --plan-only it stops here in any case;
-//   4. uploads in the order assets, data, pages, feeds (the sitemaps, then the sitemap index and the other files
+//   4. before the first upload, saves the progress manifest with every path that this run is about to write or
+//      delete marked "in doubt" (no hash). A run can be killed at any moment and gets no chance to say how far it
+//      came; the marks tell the next run, of this commit or of any other, which paths it must settle again;
+//   5. uploads in the order assets, data, pages, feeds (the sitemaps, then the sitemap index and the other files
 //      at the top), redirect table. Each of these steps ends before the next begins, so no page is live before the
-//      files it needs. After every 10,000 writes it saves a progress manifest, so a failed run resumes;
-//   5. deletes the files that are no longer in the build;
-//   6. writes the manifest (last: its presence says that the deploy is complete), then the deploy record
+//      files it needs. After every 10,000 writes it saves the progress manifest again, so the next run sends less;
+//   6. deletes the files that are no longer in the build;
+//   7. writes the manifest (last: its presence says that the deploy is complete), then the deploy record
 //      egypt/_meta/deploys/<id>.json, and writes the changed page addresses to a local file for IndexNow.
 //
 // What it may touch: keys under egypt/ in one of the museum's two buckets, and nothing else (lib/guard.mjs).
@@ -40,7 +43,7 @@ export const PROGRESS_KEY = `${META_PREFIX}manifest.progress.json`;
 export const deployKey = (id) => `${META_PREFIX}deploys/${id}.json`;
 /** The one file under dist/_meta/ that is published: the table of former addresses, read by the Worker. */
 export const REDIRECTS_PATH = '_meta/redirects.json';
-/** A progress manifest is saved after this many writes. */
+/** The progress manifest is saved before the first write, and again after this many writes. */
 export const CHECKPOINT_WRITES = 10_000;
 /** R2 allows one write a second for one key. The progress manifest is the only key written more than once in a run. */
 export const SAME_KEY_SPACING_MS = 2_000;
@@ -105,6 +108,14 @@ function orderWrites(writes) {
   return [...writes].sort((a, b) => stepOf(a) - stepOf(b) || byCodeUnit(a.path, b.path));
 }
 
+/**
+ * The entry of a path in doubt, in a progress manifest: a run was about to write or delete it, and nothing says
+ * whether it did. The bucket may hold the old bytes, the new bytes, or nothing. No file of a build has this hash, so
+ * the next plan writes the path again when the build has it, and deletes it when the build does not.
+ */
+export const IN_DOUBT = Object.freeze({ h: null });
+const inDoubt = (files, path) => Object.hasOwn(files, path) && files[path].h === null;
+
 /** A progress manifest can be trusted only if the manifest it started from is still the live one. */
 export function usableProgress(progress, live) {
   return Boolean(progress && progress.v === 1 && progress.files && typeof progress.files === 'object' && (progress.base ?? null) === (live?.deploy ?? null));
@@ -141,9 +152,11 @@ export function makePlan({ build, live = null, progress = null, checkpointWrites
     fileOps += classA(w.n);
   }
   const changes = writes.length + deletes.length;
+  // The progress manifest is saved before the first change, unless the one in the bucket has every mark already.
+  const marksFirst = [...writes, ...deletes].some(({ path }) => !inDoubt(baseline, path));
   // The manifest is written when anything changed or an unfinished run is completed. The deploy record always.
   const writesManifest = changes > 0 || resumed || !live;
-  const classAOps = fileOps + Math.floor(writes.length / checkpointWrites) + (writesManifest ? 1 : 0) + 1;
+  const classAOps = fileOps + (marksFirst ? 1 : 0) + Math.floor(writes.length / checkpointWrites) + (writesManifest ? 1 : 0) + 1;
 
   // What search engines are told: every page whose bytes differ from the last complete deploy, and every page gone.
   const announced = live?.files ?? {};
@@ -157,16 +170,21 @@ export function makePlan({ build, live = null, progress = null, checkpointWrites
     if (address !== null && !Object.hasOwn(build.files, path)) changedPages.add(address);
   }
 
+  const doubts = Object.keys(baseline).filter((path) => inDoubt(baseline, path)).length;
   return {
     first: !live && !resumed,
     resumed,
     staleProgress: Boolean(progress) && !resumed,
     build: { files: Object.keys(build.files).length, pages, bytes },
     live: live ? { deploy: live.deploy ?? null, commit: live.commit ?? null, files: Object.keys(live.files ?? {}).length } : null,
-    progress: resumed ? { deploy: progress.deploy ?? null, commit: progress.commit ?? null, files: Object.keys(progress.files).length } : null,
-    liveFiles: Object.keys(baseline).length,
+    progress: resumed ? { deploy: progress.deploy ?? null, commit: progress.commit ?? null, files: Object.keys(baseline).length - doubts, inDoubt: doubts } : null,
+    // A path in doubt counts as a live file only when the last complete deploy had it.
+    liveFiles: Object.keys(baseline).filter((path) => !inDoubt(baseline, path) || Object.hasOwn(announced, path)).length,
     writes: orderWrites(writes),
     deletes,
+    // Deletes of files that no complete deploy ever had: an unfinished run added them, or was about to.
+    leftovers: deletes.filter((d) => !Object.hasOwn(announced, d.path)).length,
+    marksFirst,
     byGroup,
     writeBytes,
     writesManifest,
@@ -202,7 +220,7 @@ export function formatPlan(plan, { environmentName, bucket, commit = null } = {}
   if (plan.live) lines.push(`  live:    deploy ${plan.live.deploy ?? '(no id)'}${plan.live.commit ? `, commit ${plan.live.commit.slice(0, 12)}` : ''}, ${count(plan.live.files)} files`);
   else if (plan.resumed) lines.push('  live:    nothing complete. There is no manifest in the bucket: the first deploy did not finish.');
   else lines.push('  live:    nothing. There is no manifest in the bucket: this is the FIRST DEPLOY, and every file is uploaded.');
-  if (plan.resumed) lines.push(`  resume:  an unfinished run (deploy ${plan.progress.deploy ?? '(no id)'}) left a progress manifest of ${count(plan.progress.files)} files; what it recorded is not sent again`);
+  if (plan.resumed) lines.push(`  resume:  an unfinished run (deploy ${plan.progress.deploy ?? '(no id)'}) left a progress manifest: ${count(plan.progress.files)} files are known to be in the bucket and are sent again only if this build changed them; ${count(plan.progress.inDoubt)} are in doubt and are settled by this run`);
   if (plan.staleProgress) lines.push('  note:    a progress manifest of an older run is in the bucket; it is ignored, and removed when this run completes');
   lines.push('');
   lines.push('  to write        files         bytes');
@@ -211,6 +229,7 @@ export function formatPlan(plan, { environmentName, bucket, commit = null } = {}
   lines.push('');
   const share = plan.liveFiles ? ` (${((plan.deletes.length / plan.liveFiles) * 100).toFixed(2)} % of the ${count(plan.liveFiles)} live files; the limit without allow_deletes is ${DELETE_SHARE * 100} %)` : '';
   lines.push(`  to delete: ${count(plan.deletes.length)} files${share}`);
+  if (plan.leftovers) lines.push(`             ${count(plan.leftovers)} of them were never part of a complete deploy: the unfinished run added them, or was about to`);
   lines.push(`  Class A operations: ${count(plan.classA)} (about $${plan.dollars.toFixed(2)} at $${CLASS_A_DOLLARS_PER_MILLION.toFixed(2)} for a million, before the free million of the month)`);
   lines.push(`  page addresses changed since the last complete deploy: ${count(plan.changedPages.length)}`);
   return lines;
@@ -286,9 +305,10 @@ export async function publish({
     if (!found?.isFile() || found.size !== w.n) throw new Error(`${w.path} is ${found ? `${found.size} bytes` : 'missing'} in ${dir}; its manifest gives ${w.n} bytes. Build again.`);
   }, { concurrency: 64 });
 
-  // `current` is what the bucket holds, at every moment of the run: the starting point, plus each write that
-  // succeeded, minus each delete that succeeded.
+  // `current` is what is known of the bucket, at every moment of the run. At the start, every path that this run will
+  // write or delete is in doubt. A write that succeeded gives the path its hash; a delete that succeeded removes it.
   const current = { ...(plan.resumed ? progress.files : (live?.files ?? {})) };
+  for (const { path } of [...plan.writes, ...plan.deletes]) current[path] = IN_DOUBT;
   const base = live?.deploy ?? null;
   let written = 0;
   let sinceCheckpoint = 0;
@@ -317,6 +337,8 @@ export async function publish({
 
   const started = now();
   try {
+    // Nothing is uploaded or deleted before the marks are in the bucket.
+    if (plan.marksFirst) await saveProgress();
     for (const step of [...new Set(plan.writes.map(stepOf))]) {
       const batch = plan.writes.filter((w) => stepOf(w) === step);
       log(`uploading ${batch[0].group}${step % 2 ? ' (the files at the top, after the sitemaps)' : ''}: ${count(batch.length)} files`);
