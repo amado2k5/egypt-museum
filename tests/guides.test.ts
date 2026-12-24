@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { guideFile, guides, wordFaults, type GuideSource } from '../site/lib/guides.ts';
+import { guideFile, guides, peopleToStartWith, wordFaults, type GuideSource } from '../site/lib/guides.ts';
 import { loadStories } from '../site/lib/story.ts';
 import type { Store } from '../site/lib/store.ts';
 import { guideKey } from '../site/scripts/search-keys.js';
 
 const ROOT = join(import.meta.dirname, '..');
-const file = JSON.parse(readFileSync(join(ROOT, 'schema', 'search-guides.json'), 'utf8')) as { guides: GuideSource[]; start: { people: string[] } };
+const file = JSON.parse(readFileSync(join(ROOT, 'schema', 'search-guides.json'), 'utf8')) as { guides: GuideSource[]; start: { people: Record<string, number> } };
 
 test('the words that do not name a subject are left out of a query', () => {
   assert.equal(guideKey('the gods of ancient Egypt'), 'gods');
@@ -52,9 +52,13 @@ test('every page of a guide and every person to start with is in the museum', ()
       } else if (part !== undefined || !ids.has(id)) wrong.push(`${g.title}: ${target}`);
     }
   }
-  for (const id of file.start.people) if (!ids.has(id)) wrong.push(`people: ${id}`);
+  const people = Object.keys(file.start.people);
+  for (const id of people) if (!ids.has(id)) wrong.push(`people: ${id}`);
   assert.deepEqual(wrong, []);
-  assert.equal(new Set(file.start.people).size, file.start.people.length);
+  assert.ok(people.length >= 40);
+  // The hall shows them in the order of time.
+  const years = Object.values(file.start.people);
+  assert.ok(years.every((y, i) => i === 0 || y >= years[i - 1] - 60), 'the people stand in the order of time');
 });
 
 test('the guides of the build: names, the parts of a story, and a page that is missing stops the build', () => {
@@ -70,4 +74,11 @@ test('the guides of the build: names, the parts of a story, and a page that is m
   assert.deepEqual(f.k, { pasha: 0, pashas: 0 });
   assert.equal(f.g[0][0], 'Pashas: where to begin');
   assert.throws(() => guides(store, [{ words: ['x y'], title: 'X', to: ['topic/none', 'story/war#3'] }]), /topic\/none[^]*story\/war#3/);
+});
+
+test('a namesake of another age stops the build', () => {
+  const people = Object.keys(file.start.people);
+  const store = (year?: number) => ({ byId: new Map(people.map((id) => [id, { id, start: { y: year ?? file.start.people[id] } }])) }) as unknown as Store;
+  assert.equal(peopleToStartWith(store()).length, people.length);
+  assert.throws(() => peopleToStartWith(store(1935)), /the list means a person of the year/);
 });

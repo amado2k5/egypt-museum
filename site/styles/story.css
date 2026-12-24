@@ -18,6 +18,7 @@
 .story-part h2 .n, .stops li::marker { font: 600 var(--t-0)/1 var(--sans); color: var(--text-muted); }
 .story-part h2 .n { display: inline-block; min-width: 1.6em; margin-right: .2em; font-size: .6em; vertical-align: .25em; }
 .where, .see { font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); }
+.where .when { font: inherit; margin: 0 1.2em 0 0; }
 .where .k, .see .k, .short-address .k { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-right: .4em; }
 .part-text { max-width: var(--measure); }
 .part-pic .fig { margin-bottom: var(--s-4); }

@@ -1351,8 +1351,8 @@ The table works in `recordLine`, the one place where every tool writes a record,
 a caption in another language comes in. Set aside: a translation by the browser or at build time, which nobody would have read.
 No person has checked the translations.
 
-**D257 · For the words that visitors search most, a person chose the first pages.** `schema/search-guides.json` holds 83
-short lists. The search page shows the matching one above its results, and `/search/subjects/` shows all of them without a
+**D257 · For the words that visitors search most, the first pages are chosen by hand, not by a rule.** The builder (an AI
+agent) chose them; `schema/search-guides.json` holds 84 short lists. The search page shows the matching one above its results, and `/search/subjects/` shows all of them without a
 script. The same file names the people whom the hall of the people shows first. Set aside: a ranking by importance
 alone. It put kings of the first dynasties before Cleopatra, Umm Kulthum and Naguib Mahfouz, because it sorted by date.
 See `11-search.md`, 9.
@@ -1362,6 +1362,13 @@ page of a site lists its own finds; this one adds up all the places of a governo
 `/places/from-here/` sets the 27 side by side. An object whose record names two governorates counts in neither. The
 pages say that they count the records of this museum and not all finds, and that the collections in Egypt are hardly in
 them. Set aside: a map with lines from Egypt to the museums. It would look like the whole truth, and it is a part.
+
+**D259 · An exhibit of open questions, "What nobody knows yet".** A museum that only answers hides how much is open. The
+exhibit names the year of every source, because an answer may come: on 24 November 2026 the Ministry announced
+foundations in Alexandria that may belong to the tomb of Alexander. For questions that are open today a book of 1909 is not
+enough, so nine pages and papers of 2014 to 2026 are among the sources, linked and not copied. The last part names the gaps of the
+museum itself in words, not in figures, because figures change with each build. Set aside: a page made from the data that
+counts every missing date and findspot. It would be long, and it would not help a visitor.
 
 ## The maps and the hall of the places (added with Set 18)
 

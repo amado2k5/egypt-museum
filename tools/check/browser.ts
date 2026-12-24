@@ -45,7 +45,7 @@ const base = `http://127.0.0.1:${typeof address === 'object' && address ? addres
 
 /** One page of each template. Record pages: the first record of each class in the sitemap order. */
 function samplePages(): string[] {
-  const pages = ['/', '/time/', '/places/', '/collection/', '/people/', '/writing/', '/life/', '/stories/', '/search/', '/search/subjects/', '/places/from-here/', '/place/luxor-governorate/from-here/', '/place/red-sea-governorate/from-here/', '/search/?q=mummies',
+  const pages = ['/', '/time/', '/places/', '/collection/', '/people/', '/writing/', '/life/', '/stories/', '/search/', '/search/subjects/', '/places/from-here/', '/story/what-nobody-knows-yet/', '/place/luxor-governorate/from-here/', '/place/red-sea-governorate/from-here/', '/search/?q=mummies',
     '/people/all/', '/people/all/a/', '/time/centuries/', '/day/', '/day/07-23/', '/about/', '/about/licences/',
     '/about/data/', '/404.html',
     // The calendar: the rulers in order, and the two pages whose script sends the visitor on (see SENDS_ON).
