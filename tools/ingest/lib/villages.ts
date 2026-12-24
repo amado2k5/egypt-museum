@@ -91,6 +91,20 @@ export type Told = {
 export type Event = { t: string; s: number };
 
 type EventLine = { id: string; v: number; p: number; t: string };
+
+/**
+ * A place of the older books that is no village any more, and that lay on the land of this one, as Muhammad Ramzi found:
+ * its name, the provinces with the books that give them, the books that give none (`w`), and what stood there in his time.
+ */
+export type Gone = {
+  t: string;
+  units?: { u: string; w: string[] }[];
+  w?: string[];
+  now?: string;
+  s: number;
+};
+
+type GoneLine = Omit<Gone, 's'> & { id: string; p: number };
 type LandLine = Omit<Land, 'w' | 's'> & { id: string; p: number; u: string };
 type CountLine = Omit<Count, 's'> & { id: string; p: number };
 type ToldLine = Omit<Told, 's'> & { id: string; p: number };
@@ -128,10 +142,10 @@ export function witnessOf(id: string, table: Record<string, Witness>): Witness |
 /** A district that al-Khitat al-Tawfiqiyya names. */
 export const districtOf1888 = (m: string, tables: UnitTables): District | undefined => tables.districts1888[m] ?? tables.districts[m];
 
-/** What is wrong with the history of a place: `x.event`, `x.units`, `x.origin`, `x.land`, `x.pop`, `x.told` and its older names. `ids` are all ids of the museum. */
+/** What is wrong with the history of a place: `x.event`, `x.units`, `x.origin`, `x.land`, `x.pop`, `x.told`, `x.gone` and its older names. `ids` are all ids of the museum. */
 export function villageProblems(rec: Rec, tables: UnitTables, ids: ReadonlySet<string>): string[] {
   const out: string[] = [];
-  const x = (rec.x ?? {}) as { event?: Event[]; units?: Unit[]; origin?: Origin; land?: Land[]; pop?: Count[]; told?: Told[] };
+  const x = (rec.x ?? {}) as { event?: Event[]; units?: Unit[]; origin?: Origin; land?: Land[]; pop?: Count[]; told?: Told[]; gone?: Gone[] };
   const witnesses = (w: string[] | undefined, what: string) => {
     for (const id of w ?? []) if (!witnessOf(id, tables.witnesses)) out.push(`${what} names the witness "${id}", which is not in schema/witnesses.json`);
   };
@@ -178,7 +192,17 @@ export function villageProblems(rec: Rec, tables: UnitTables, ids: ReadonlySet<s
     if (b.u !== undefined && !tables.provinces[b.u]) out.push(`x.told names the province "${b.u}", which is not in schema/units.json`);
     if (b.m !== undefined && !(b.u && districtOf1888(b.m, tables))) out.push(`x.told names the district "${b.m}", which ${b.u ? 'is not in schema/units.json' : 'has no province'}`);
   }
-  for (const { s } of [...(x.event ?? []), ...(x.units ?? []), ...(o ? [o] : []), ...(x.land ?? []), ...(x.pop ?? []), ...(x.told ?? [])]) if (!rec.src[s]) out.push(`the history of the village names the source ${s}, which the record does not have`);
+  for (const g of x.gone ?? []) {
+    if (!g.t) out.push('x.gone has a place without a name');
+    witnesses(g.w, `x.gone "${g.t}"`);
+    for (const u of g.units ?? []) {
+      if (!tables.provinces[u.u]) out.push(`x.gone "${g.t}" names the province "${u.u}", which is not in schema/units.json`);
+      if (!u.w?.length) out.push(`x.gone "${g.t}" has a province without a witness`);
+      witnesses(u.w, `x.gone "${g.t}"`);
+    }
+    if (rec.src[g.s] && !(rec.src[g.s].id === RAMZI && /^v\.1 p\.\d+$/.test(rec.src[g.s].loc ?? ''))) out.push(`x.gone "${g.t}": the source ${g.s} is no page of the first part of the dictionary`);
+  }
+  for (const { s } of [...(x.event ?? []), ...(x.units ?? []), ...(o ? [o] : []), ...(x.land ?? []), ...(x.pop ?? []), ...(x.told ?? []), ...(x.gone ?? [])]) if (!rec.src[s]) out.push(`the history of the village names the source ${s}, which the record does not have`);
   return out;
 }
 
@@ -306,6 +330,22 @@ export function addVillageBook(recs: Iterable<Rec>, stats: Record<string, number
   }
 }
 
+/** Adds the places of the older books that lay on the land of a village, from the first part of the dictionary. One that is an older name of the village itself is there already. */
+export function addVillageGone(recs: Iterable<Rec>, stats: Record<string, number>, lines: Iterable<GoneLine> = derived<GoneLine>('lost-villages.jsonl')): void {
+  const byId = new Map<string, Rec>();
+  for (const r of recs) byId.set(r.id, r);
+  const bump = (k: string) => { stats[`village lost: ${k}`] = (stats[`village lost: ${k}`] ?? 0) + 1; };
+  for (const { id, p, t, units, w, now } of lines) {
+    const rec = byId.get(id);
+    if (!rec) { bump('the place of a line does not exist any more'); continue; }
+    if (rec.names?.some((n) => n.type === 'old' && arKey(n.t) === arKey(t))) { bump('left out: an older name of the village itself'); continue; }
+    const x = (rec.x ??= {}) as { gone?: Gone[] };
+    if (!x.gone) bump('villages');
+    x.gone = [...(x.gone ?? []), { t, ...(units ? { units } : {}), ...(w ? { w } : {}), ...(now ? { now } : {}), s: sourcePage(rec, RAMZI, p) }];
+    bump('places');
+  }
+}
+
 /** All that the books of `derived/gazetteer/` say of the villages. */
 export function addVillages(recs: Rec[], stats: Record<string, number>): void {
   addVillageHistory(recs, stats);
@@ -313,4 +353,5 @@ export function addVillages(recs: Rec[], stats: Record<string, number>): void {
   addVillageLand(recs, stats);
   addVillageCounts(recs, stats);
   addVillageBook(recs, stats);
+  addVillageGone(recs, stats);
 }

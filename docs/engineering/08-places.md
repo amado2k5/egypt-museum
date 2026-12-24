@@ -508,6 +508,7 @@ comes from a machine reading, so the rules below are strict and prefer a gap to 
 | `x.land[]` | The land in the register of 883 AH: `w`, the register; `feddan`, the area; `dinar`, the tax value (ʿibra) in dinars of the army; `was`, the value before it was changed; `t`, the entry as the register writes it, where it joins the place with other land (15h). |
 | `x.pop[]` | The inhabitants in a census: `y`, the year, `n`, all, `m`, men, `f`, women; `t`, the words of the line, where it counts more or other land than the place of today (15i). |
 | `x.told[]` | The entry on the place in Ali Mubarak's al-Khitat al-Tawfiqiyya: `part`, the part of the book, and what the entry names: `u`, the province, `m`, the district (15j). |
+| `x.gone[]` | A place of the older books that is no village any more and lay on this land: `t`, its name; `units`, the provinces with their books; `w`, books that name it without a province; `now`, what stood there in Ramzi's time (15l). |
 
 Each of them has `s`, the index of the source with the page: "v.2 p.100" is page 100 of the PDF of part 2. The
 provinces and the districts are in `schema/units.json`, the witnesses with their dates in `schema/witnesses.json`,
@@ -758,3 +759,32 @@ and each year in the text of its entry.
 How good it is: 84 sentences drawn at random (seed 1933) were compared with the picture of the page. No fact was wrong. Two
 spellings of a name were too sure of a vowel and went back to Arabic letters or out, and one word was made more exact. The
 other 441 were compared with the machine text only.
+
+### 15l. The villages that are gone
+
+Part 1 of the dictionary lists the names that the older books have and that no village of 1945 bears, in the order of the
+alphabet. Many entries only lead to another name. In others Ramzi says that the village is gone and on whose land it lay:
+"its place today is the hamlet of Shakir, on the land of Kafr Hijazi in the district of al-Mahalla al-Kubra". The museum
+makes no record for such a place, because the book gives no point on the map for it. It stands on the page of the village
+that has the land, under "Older places on this land", and the search finds the village by its name.
+
+`tools/library/ramzi_lost.py` reads the entries in two readings of the page and takes one only when both name the same
+village and district as the land. That village must be a record that an entry of the parts 2 to 5 was matched to (15c). Books
+that stand after the words "I searched for its place" are no witnesses: there Ramzi speaks of what is left of the name. What
+was read by eye is in `derived/gazetteer/lost-villages-read-by-eye.jsonl` (97 lines), the result in
+`derived/gazetteer/lost-villages.jsonl`.
+
+| Result | Number |
+|---|---|
+| Entries of part 1 | 2,789 |
+| Of them: no village that is gone, or no land named | 2,277 |
+| Places found | 394 |
+| Shown (6 are already an older name of the village itself) | 388, on 306 pages |
+| Left out: the village of the land was not found | 67 |
+| Left out: that village has no record | 33 |
+| Left out: the readings differ, several lands, or a decision by eye | 18 |
+
+How good it is: three samples (48, 40 and 40 places) were compared with the picture of the page. In the first, 3 villages
+of the land, 1 name, 2 places of his time and 2 witnesses were wrong; in the second 1 name was; in the third, drawn from the
+95 that a repair of the rules had added, nothing was. All were repaired. The headings of 358 of them were compared
+with the picture as well, and nearly all values of `now`. The names stand as the book prints them, so a final ه can stand for ة.
