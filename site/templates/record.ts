@@ -1,4 +1,6 @@
 // The page of one record. The order of the parts is the reading order of docs/engineering/02, section 4c.
+import { FRAME } from '../lib/atlas.ts';
+import { atlasAt } from './atlas.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
@@ -118,7 +120,9 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     const text = `${Math.abs(la).toFixed(4)}° ${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(4)}° ${lo >= 0 ? 'E' : 'W'}`;
     // What kind of point it is, said plainly: the centre of a unit, a rough position, or a point moved to a district.
     const kindOfPoint = r.flags?.includes('rough-position') ? t('rec.geo.rough') : r.geop === 'centroid' ? t('rec.geo.centroid') : '';
-    row(t('rec.coords'), h`${text} <a class="ext" href="https://www.openstreetmap.org/?mlat=${la}&amp;mlon=${lo}#map=13/${la}/${lo}" rel="external" aria-label="${t('rec.openMap')}">OpenStreetMap</a>${
+    // Two maps of the same point: the museum's own atlas, and OpenStreetMap for the streets of today.
+    const onAtlas = (r.cls === 'place' || r.cls === 'monument') && la >= FRAME.south && la <= FRAME.north && lo >= FRAME.west && lo <= FRAME.east;
+    row(t('rec.coords'), h`${text}${onAtlas ? h` <a href="${atlasAt(la, lo)}">${t('rec.onAtlas')}</a> ·` : ''} <a class="ext" href="https://www.openstreetmap.org/?mlat=${la}&amp;mlon=${lo}#map=13/${la}/${lo}" rel="external">${t('rec.openMap')}</a>${
       kindOfPoint ? h` <span class="derived">${kindOfPoint}</span>` : ''}`, mark(typeof r.x?.gs === 'number' ? r.x.gs : undefined));
   }
   if (r.rk !== undefined && (r.cls === 'place' || r.cls === 'monument')) {

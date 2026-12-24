@@ -12,10 +12,13 @@ import { byImportance, byName, load, type R } from './lib/store.ts';
 import { buildAssets } from './lib/assets.ts';
 import { arabicIndex, azIndex, listPages } from './templates/lists.ts';
 import { CLASS_INDEX, GROUP_CAP, groupSlug, recordPage } from './templates/record.ts';
-import { hallPages, placeWays } from './templates/halls.ts';
+import { governorateList, hallPages, placeWays } from './templates/halls.ts';
 import { axisPages } from './templates/axes.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
+import { emitSearch } from './lib/search.ts';
+import { emitAtlas } from './lib/atlas.ts';
+import { atlasPage } from './templates/atlas.ts';
 
 const args = process.argv.slice(2);
 const arg = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -106,6 +109,13 @@ if (!only) {
   bump('page:about', aboutPages(store, out));
   notFoundPage(store, out);
   lap('about pages');
+  const atlas = emitAtlas(store, out);
+  bump('page:atlas', atlasPage(store, out, atlas, governorateList(store)));
+  console.log(`atlas: ${atlas.points} points in ${atlas.files} files, the largest ${atlas.largest} bytes`);
+  lap('atlas');
+  const idx = emitSearch(store, out);
+  console.log(`search index: ${idx.names} names of ${idx.records} records in ${idx.files} files, ${idx.bytes} bytes`);
+  lap('search index');
 }
 
 const pages = [...out.files.keys()].filter((f) => f.endsWith('/index.html') || f === 'index.html').length;
