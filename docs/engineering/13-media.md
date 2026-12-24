@@ -869,7 +869,7 @@ not show an object from Egypt whose owner and origin it cannot name. Both sets c
   the description as text on the page and as a `descriptions` track. Browsers do not speak such a track by
   themselves. So the exhibit does not claim that it meets 1.2.5; the page says that there is no spoken description yet.
 - No person has checked the captions, the translation from German, and the descriptions.
-- The 131 files of the exhibit (89 pictures, 20 models, 16 films, 6 sounds) are not in the pack index yet. Until the pack
-  tool runs, the check `licences` names them as missing. That is right.
+- The 131 files of the exhibit (89 pictures, 20 models, 16 films, 6 sounds) are in the pack `av-0001.tar`, a family of its own
+  (section 5). A new or changed film needs `node tools/media/pack.ts --family av`; until then the check `licences` names it.
 - `riq-rhythm` leads to no record: the museum has no record of the riq.
 - "In the public domain" for a work of the United States Government is stated for the United States, and each page says so.
