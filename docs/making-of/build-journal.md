@@ -320,3 +320,68 @@ passes on 52 pages at 13 screen sizes, two of them atlas views (the first view, 
 
 **Not done in this set.** Names on the basemap itself; the borders of governorates and districts as lines;
 layers by period (the nomes, the provinces of other times).
+
+## Set 7 · The first twelve chapters, from before writing to 641 (24 December 2026)
+
+**What a chapter is.** The Ribbon has thirty chapters. Each chapter page now starts with an account of 1,000 to
+1,200 words: what happened, how the country was ruled, how people lived and worked, what they believed and
+learned, what was built and can still be seen, and a last part "How we know". This set holds the first twelve,
+from the time before writing to the end of Byzantine rule in 641.
+
+**Who wrote them, and how.** AI agents wrote them: three helper agents, each with three or four chapters, and
+the lead agent checked the work. Each page says so under the account ("Written by …", with the day). A writer
+follows the guide `docs/engineering/12-chapters.md`: every sentence that states a fact ends with a citation
+marker; the writer finds the page with the search tool of the library, reads it, and writes only what the page
+says; a checker then looks for the words of the sentence on that page.
+
+**In numbers** (counted from the files on the day):
+
+| | |
+|---|---|
+| Chapters | 12 |
+| Words | 13,344 (1,002 to 1,202 a chapter) |
+| Citation markers | 872 |
+| … found by the checker on the cited page | 806 |
+| … that the index cannot check (a Wikidata statement, the chronology record) | 66 |
+| Sources cited | 26 |
+| Links from the accounts to records of the museum | 411 |
+
+On the page, a citation is a small number. "How do we know?" lists each source with the page of the scan and a
+link that opens that page at the Internet Archive.
+
+**Old books, read with care.** Most of the library was printed before 1931. The writers took events, names and
+buildings from these books. They took no date before 664 BCE from them (those come from the museum's own
+chronology records), and they left out the judgements of the old writers. Where a book and a record of the
+museum differ in a year, the account prints no year or names both.
+
+**Contested matters.** The accounts give no verdict. Three examples from chapter 12: the death of Hypatia in 415
+is told with what Milne writes about the part of the patriarch Cyril, and with Quibell, who calls the causes
+obscure; the dispute after the Council of Chalcedon is told as what each church held; the old writers' names
+for the Egyptian church are given as theirs.
+
+**The lead agent's own reading.** For chapters 10 to 12, 17 sentences were chosen and read beside their cited
+pages: all 17 agree. For chapters 1 to 9, two sentences of each were drawn by chance (18): 16 agree with the
+page, and 2 cite a text that has no page numbers and were not judged.
+
+**The library grew.** A helper read 29 more English history books into the index (the Arab conquest, the Middle
+Ages, the Mamluks, Cairo, the nineteenth century). The index now holds 1,128 books, 2,021 volumes and
+1,198,581 pages. Five writers started on chapters 13 to 26 with them. Chapters 27 to 30 wait for the documents
+of the twentieth century.
+
+**What went wrong and how it was fixed.**
+
+- A story writer saw that a citation with a search hint printed the hint on the page, with `&quot;` around it,
+  and lost its link to the scan. The cause was in the builder: Markdown had escaped the quotation marks before
+  the markers were read. The builder is repaired and has a test.
+- No check had seen it. The check `html` now reports text that is escaped twice. On its first run it found one
+  more case: a web address that Wikidata gives with `&amp;` inside. The Wikidata tool now leaves such an
+  address out.
+- One chapter writer found many records that look wrong (a person who "lived" from 171 to 2026, twins of one
+  monastery, a height in metres that should be centimetres) and well-known subjects with no record. They are on
+  the repair list, and a helper is at work on the missing subjects.
+
+**Checks.** All 17 checks pass on the full build (45,896 pages). 455 tests: 454 pass, 1 is skipped (it needs a
+local Neo4j). The browser check passes on 52 pages at 13 screen sizes.
+
+**Not done in this set.** Chapters 13 to 30. The accounts have no pictures of their own yet. A chapter page
+does not yet list the stories that belong to it.
