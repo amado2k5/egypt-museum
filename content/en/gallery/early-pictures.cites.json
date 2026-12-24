@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.60","hash":"3a12aa6ea1d6455b","status":"verified","missing":["1798","Cairo","French","Azhar"],"hint":["الازهر","بالمدافع"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.70","hash":"a7c69f45af516102","status":"verified","missing":["French","Nasiriyya","Cairo"],"hint":["الناصريه","والفلكيين"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.70","hash":"a9ae64442cf7e9a9","status":"verified","hint":["كتبهم","ذهبت"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/jequier-histoire-de-la-civilisation-egyptienne-des-origines-a-la","loc":"","hash":"d04c848bdd3d0581","status":"verified","terms":["Bonaparte"],"missing":["French"],"hint":["savants français","expédition de 1798","richesses"],"leaf":"https://www.gutenberg.org/ebooks/43924"},
+{"s":"source/jequier-histoire-de-la-civilisation-egyptienne-des-origines-a-la","loc":"","hash":"e73e0d42bcb98116","status":"verified","terms":["1809","Description","Égypte"],"hint":["commença à paraître","1809"],"leaf":"https://www.gutenberg.org/ebooks/43924"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.384","hash":"68e706a33ba6ed1b","status":"verified","hint":["for three years"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n383"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.268","hash":"bbc07da858f134ea","status":"verified","terms":["1798","French","General","Bonaparte","Empire"],"missing":["Ottoman"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n267"}
+]}

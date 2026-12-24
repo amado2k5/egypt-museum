@@ -91,3 +91,18 @@
 .az-ar a bdi { font-size: 1.25em; line-height: 1; }
 /* A note of the museum about a name: its own spelling, or spaces that it put back. */
 .note-own { margin-top: var(--s-2); font-style: normal; }
+
+/* Lists of early pictures: the whole picture in a frame of one size, then its title and its place or date. */
+.tiles { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: grid; gap: var(--s-5) var(--s-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); }
+.tile { min-width: 0; }
+.tile a { display: block; line-height: 1.3; }
+.tile img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; margin-bottom: var(--s-2); padding: var(--s-1); background: var(--bg-sunken); border: 1px solid var(--line); }
+.tile a:hover img { border-color: var(--line-strong); }
+.tile .meta, .tile .d { display: block; margin-top: .15rem; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.tile .veiled { padding: var(--s-2); border: 1px solid var(--accent-carnelian); }
+.pictures h3 { margin-top: var(--s-6); }
+.pictures h2 { margin-top: var(--s-7); }
+.old-title { max-width: var(--measure); margin: 0 0 var(--s-2); font-style: normal; }
+.old-title .k { display: block; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.pair { display: grid; gap: 0 var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.pair h3 { margin-top: 0; }

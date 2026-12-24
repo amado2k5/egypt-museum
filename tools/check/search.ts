@@ -4,9 +4,10 @@
 // of them; every object is also found by the number that its museum gave to it.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { nameGroups, namesOf } from '../../site/lib/search.ts';
+import { gallery } from '../../site/lib/early.ts';
+import { nameGroups, namesOf, pictureEntry } from '../../site/lib/search.ts';
 import { museumNumber } from '../../site/templates/parts.ts';
-import type { R } from '../../site/lib/store.ts';
+import { load as loadStore, type R } from '../../site/lib/store.ts';
 import { loadStories, storyRecord } from '../../site/lib/story.ts';
 import { cut, ID_LISTS, idUrl, lookup, type Index, type IndexFile } from '../../site/scripts/search-keys.js';
 import { passageUrl, textLookup, wordsOf, type Passage, type PassageFile, type TextIndex, type WordFile } from '../../site/scripts/search-text.js';
@@ -101,7 +102,7 @@ export async function searchProblems(): Promise<Problem[]> {
   /** Looks one record up by each of its names. */
   const ask = async (r: R, cls: string, file: string, line?: number): Promise<void> => {
     records++;
-    const url = `/${r.id}/`;
+    const url = r.url ?? `/${r.id}/`;
     const number = museumNumber(r);
     // The numbers of other lists: each must lead back to the record.
     for (const [list, id] of Object.entries(r.ext ?? {})) {
@@ -154,6 +155,8 @@ export async function searchProblems(): Promise<Problem[]> {
   }
   // A story is a file of content/ and not a line of data/: the index has a record for each.
   for (const s of loadStories()) await ask({ ...storyRecord(s, () => true), cls: 'story' } as unknown as R, 'story', s.file);
+  // The early pictures have pages of their own in the Collection hall: each is found by its titles and by what it shows.
+  for (const p of gallery(loadStore()).byId.values()) await ask(pictureEntry(p), 'media', 'data/media');
   if (records !== index.records || names !== index.names) {
     problems.push({ file: 'dist/search/index.json', message: `the index was built from ${index.records} records and ${index.names} names; the data has ${records} and ${names}: build again` });
   }

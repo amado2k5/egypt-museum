@@ -5,6 +5,7 @@ import { cut, fileOf, ID_LISTS, idUrl, keysOf, shardOf, skeletonsOf } from '../s
 import { keptBy, kindLabel, museumNumber, years } from '../templates/parts.ts';
 import { num } from './html.ts';
 import type { Out } from './out.ts';
+import { gallery, pictureHint, pictureNames, type EarlyPicture } from './early.ts';
 import type { R, Store } from './store.ts';
 
 /** A file with more entries than this is split by one more letter. */
@@ -69,13 +70,13 @@ export function nameGroups(objects: Iterable<R>): Map<string, NameGroup> {
   return out;
 }
 
-/** The hint of an entry that is a group and not a record. */
-const GROUP_HINT = new WeakMap<object, string>();
+/** The hint of an entry that is not a record with a page of its own: a group of objects, or an early picture. */
+const OWN_HINT = new WeakMap<object, string>();
 
 /** One line that tells two records of one name apart: the kind, where the place is, the holder, the years. */
 export function hintOf(store: Store, r: R): string {
-  const group = GROUP_HINT.get(r);
-  if (group) return group;
+  const own = OWN_HINT.get(r);
+  if (own) return own;
   const parts: string[] = [];
   if (r.kind !== r.cls) parts.push(kindLabel(store, r));
   else parts.push(store.schema.classes[r.cls]?.label ?? r.cls);
@@ -115,6 +116,19 @@ export function namesOf(r: R): string[] {
     out.push(name);
   }
   return out;
+}
+
+/** After every record of equal fit: a place comes before the pictures of the place. */
+const PICTURE_RANK = 4;
+
+/**
+ * An early picture as an entry of the index: its title on the page, the French title of the book, the title of
+ * the source, and the names of what it shows. Undefined for a record that is not in the gallery.
+ */
+export function pictureEntry(p: EarlyPicture): R {
+  const rec = { id: p.r.id, cls: 'media', kind: p.r.kind, label: p.title, names: pictureNames(p, NAME_MAX), url: p.url, imp: PICTURE_RANK } as unknown as R;
+  OWN_HINT.set(rec, pictureHint(p));
+  return rec;
 }
 
 const byRank = (a: Entry, b: Entry) =>
@@ -215,8 +229,11 @@ export function emitSearch(store: Store, out: Out, groups: Map<string, NameGroup
   const loose: Entry[] = [];
   let records = 0;
   let names = 0;
-  for (const r of [...store.byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
-    if (!r.url || store.schema.classes[r.cls]?.page === false) continue;
+  const early = gallery(store).byId;
+  for (const x of [...store.byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    const picture = early.get(x.id);
+    if (!picture && (!x.url || store.schema.classes[x.cls]?.page === false)) continue;
+    const r = picture ? pictureEntry(picture) : x;
     records++;
     const number = museumNumber(r);
     for (const name of namesOf(r)) {
@@ -229,7 +246,7 @@ export function emitSearch(store: Store, out: Out, groups: Map<string, NameGroup
   for (const g of groups.values()) {
     // The entry of a group stands in the index as a record of the first rank: it is the answer to its name.
     const rec = { id: `named/${g.sq}`, cls: 'object', kind: 'object', label: g.name, url: g.url, imp: 1 } as unknown as R;
-    GROUP_HINT.set(rec, `${num(g.ids.length)} objects have this name: see the list`);
+    OWN_HINT.set(rec, `${num(g.ids.length)} objects have this name: see the list`);
     for (const key of keysOf(g.name)) strict.push({ key, rec, name: g.name });
     for (const key of skeletonsOf(g.name)) loose.push({ key, rec, name: g.name });
   }

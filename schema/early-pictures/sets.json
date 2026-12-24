@@ -1,0 +1,56 @@
+{
+ "about": "The sets of the gallery \"Early pictures of Egypt\" (docs/engineering/17-plates.md). A set is every media record with this name in `x.set`. A picture of a set enters the gallery only when its own record says that it is early: `last` is the last year that the date of the source may give; `says` names words in the title, the text or the author of the source that date a picture whose date is only the day of the scan. `strip` holds the parts of the file names of the libraries that are not a part of a title (regular expressions). `one` and `many` are the words for the pictures of the set. `start` names the pictures that the page of the set shows first.",
+ "strip": [
+  " LCCN\\d+( \\(cropped\\))?$", "( -|,)? (Clevelan.*|btv1b\\w+.*)$", ",? RP-F-[\\w-]+(\\(?[\\w-]*\\)?)?$", " \\((titel|ti|tit|tite) op object\\)", " \\(titel op obj.*$", " - Google Art Project.*$",
+  " Wellcome [VL]\\d+$", " - WGA\\d+$", " LCCN\\d*…?$", " - Bonfils\\.?…?$", ", Bestanddeelnr [\\d-]+$", "\\.$"
+ ],
+ "sets": [
+  {
+   "id": "description-de-l-egypte", "label": "Description de l'Égypte", "title": "The plates of the Description de l'Égypte",
+   "one": "plate", "many": "plates", "last": 1829, "book": true,
+   "lede": "Engravings of the monuments, the towns, the crafts, the animals and the plants of Egypt, made for the scholars who came with the French army in 1798. They stand here in the order of the river, from Philae to the sea.",
+   "start": ["1268116", "1267831", "1268220", "1268179", "1267950", "1268072", "1268749", "1268830", "1268860", "1268488", "1268633", "1268202"]
+  },
+  {
+   "id": "david-roberts-egypt", "label": "David Roberts", "title": "Egypt painted by David Roberts",
+   "one": "picture", "many": "pictures", "last": 1900,
+   "lede": "Paintings and watercolours of Egypt by David Roberts."
+  },
+  {
+   "id": "lepsius-denkmaeler", "label": "Lepsius, Denkmäler", "title": "Plates of the Denkmäler of Karl Richard Lepsius",
+   "one": "plate", "many": "plates", "last": 1913,
+   "lede": "Plates of the book \"Denkmäler aus Aegypten und Aethiopien\" (monuments of Egypt and Ethiopia) by Karl Richard Lepsius."
+  },
+  {
+   "id": "prisse-d-avesnes", "label": "Émile Prisse d'Avennes", "title": "Plates by Émile Prisse d'Avennes",
+   "one": "plate", "many": "plates", "last": 1914,
+   "says": [{ "has": "Histoire de l'art égyptien (1878)", "when": "1878", "year": 1878 }],
+   "strip": [" from Histoire de l'art égyptien \\(1878\\).*$", " from Histoire de l'art .*…$", " from( Hist\\w*)?…$"],
+   "lede": "Plates of ancient Egyptian art, most of them from the book \"Histoire de l'art égyptien\" of Émile Prisse d'Avennes. The source says of most files that they were digitally enhanced."
+  },
+  {
+   "id": "frith-egypt", "label": "Francis Frith and his time", "title": "Photographs by Francis Frith and others of his time",
+   "one": "photograph", "many": "photographs", "last": 1914,
+   "says": [
+    { "has": "Frith, Francis (1822-1898)", "when": "not later than 1898", "year": 1898 },
+    { "has": "Francis Frith (1822 – 1898)", "when": "not later than 1898", "year": 1898 }
+   ],
+   "lede": "Early photographs of Egypt, Nubia and Sinai. Many are by Francis Frith; the author that the source names stands on the page of each picture."
+  },
+  {
+   "id": "bonfils", "label": "Maison Bonfils", "title": "Photographs of the Maison Bonfils",
+   "one": "photograph", "many": "photographs", "last": 1920,
+   "lede": "Photographs of Egypt by the Maison Bonfils, a photographic studio in Beirut."
+  },
+  {
+   "id": "egyptian-revolution-1919", "label": "The time of the revolution of 1919", "title": "Pictures from the time of the revolution of 1919",
+   "one": "picture", "many": "pictures", "last": 1927,
+   "lede": "People, newspapers and papers from the years around the revolution of 1919."
+  },
+  {
+   "id": "egyptian-revolution-1952", "label": "The time of the revolution of 1952", "title": "Pictures from the time of the revolution of 1952",
+   "one": "picture", "many": "pictures", "last": 1956,
+   "lede": "People and papers from the years around the revolution of 1952."
+  }
+ ]
+}

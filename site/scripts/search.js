@@ -72,7 +72,8 @@ function start() {
     }));
   }
 
-  const classOf = (url) => url.split('/')[1];
+  // The early pictures are the one kind of result whose address does not begin with its class.
+  const classOf = (url) => (url.startsWith('/collection/pictures/') ? 'pictures' : url.split('/')[1]);
 
   function item(hit) {
     const li = el('li', { class: 'card' }, el('a', { href: hit.url }, hit.label));
