@@ -107,6 +107,7 @@ Richard Yeomans writes that the first choice was a Frenchman, Pascal Coste, and 
 ## A commission made a list of what was left
 
 :: period period/khedivate
+:: picture media/description-1268740
 :: see monument/masjid-ibn-tulun, person/muhammad-tawfiq-pasha, holder/museum-of-islamic-art
 
 By 1878 blocks of stone houses with arcades, like those of a street in Paris, stood around the [Azbakiyya garden](/monument/azbakeya-garden/) {cite:de-leon-the-khedives-egypt-1878 p.72 "Rue de Rivoli|blocks of stone houses"}. New streets and squares had cost Cairo many mosques and other old buildings {cite:lane-poole-the-story-of-cairo-1902 p.326 "destruction of mosques|new streets and squares"}. On 18 December 1881 the Khedive, [Tawfiq](/person/muhammad-tawfiq-pasha/), set up a commission to list, watch and repair the Arab monuments {cite:lane-poole-the-story-of-cairo-1902 p.327 "December, 1881|inventory"}. In 1883 about eighty glass lamps were in its museum. Only two or three still hung in mosques {cite:lane-poole-the-art-of-the-saracens-in-egypt-1886 p.289 "eighty glass lamps|two or three"}. Its architect, Max Herz, had a rule. A building without equal, such as the [mosque of Ibn Tulun](/monument/masjid-ibn-tulun/), must be kept safe but never restored {cite:lane-poole-the-story-of-cairo-1902 p.333 "Herz Bey|No unique"}.

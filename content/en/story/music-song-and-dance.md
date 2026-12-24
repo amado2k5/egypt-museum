@@ -59,6 +59,7 @@ In 1058 a rebel general took Baghdad with help from Cairo. He sent the turban an
 ## Ittifaq played the lute in the Citadel
 
 :: period period/bahri-mamluk
+:: picture media/description-1268860
 :: see person/al-salih-ismail, person/al-kamil-shaban, person/al-ashraf-shaban
 
 Ittifaq was a Black woman, sold as a slave in [Bilbeis](/place/bilbeis/) for less than four hundred dirhams. Her buyer had her taught the lute by the musician Abd Ali {cite:suluk-maqrizi v.7 p.183 "اتفاق"}. Her voice brought her to the Citadel, where the sultan [al-Salih Ismail](/person/al-salih-ismail/) married her {cite:suluk-maqrizi v.7 p.183 "الغناء"}. Three sultans, brothers, added jewels to her headband {cite:nujum-zahira v.11 p.156 "الإخوة"}. Then the emirs complained that the sultan spent too much on her and two other women. She had to leave with only the clothes she wore {cite:nujum-zahira v.11 p.156 "الثياب"}. Singers were taxed too. Before a wedding a family paid five hundred dirhams or more, and no tambourine could sound without a permit {cite:suluk-maqrizi v.8 p.281 "بدف"}. In 1376 the sultan [al-Ashraf Shaban](/person/al-ashraf-shaban/) ended this tax, from Aswan to al-Arish {cite:suluk-maqrizi v.8 p.281 "أسوان"}.
@@ -110,6 +111,7 @@ Georg Ebers called [Almaz](/person/almaz/), whose name means "diamond", by far t
 ## Farmers sang at the water lift, and Umm Kulthum on the screen
 
 :: period period/kingdom
+:: picture media/description-1268823
 :: see person/umm-kulthum, person/riad-al-sunbati, work/weddad
 
 In a book of 1927 Winifred Blackman wrote down songs of men who lifted water to the fields of Upper Egypt {cite:blackman-the-fellahin-of-upper-egypt-1927 p.179 "usually sing at their task"}. One song named the ropes of palm fibre and the buckets of goatskin. Another was a lament about the hard work {cite:blackman-the-fellahin-of-upper-egypt-1927 p.179 "lament on the hard labour"}. In the cities people could now see their singers in the cinema. [Umm Kulthum](/person/umm-kulthum/) played in [Weddad](/work/weddad/) in 1936 {cite:wikidata Q3567032}, and in Fatma in 1947 {cite:wikidata Q12839444}. The dancer [Naima Akef](/person/naima-akef/) of Tanta {cite:wikidata Q3056176} played in Local and Sweet in 1950 {cite:wikidata Q108270014}. Composers stood behind the voices. [Riad al-Sunbati](/person/riad-al-sunbati/), from the Delta town of Faraskur {cite:wikidata Q2384166}, later wrote the music of Umm Kulthum's song [al-Atlal](/work/al-atlal/) {cite:wikidata Q765543}.

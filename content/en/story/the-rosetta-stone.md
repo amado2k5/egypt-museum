@@ -10,6 +10,7 @@ The Rosetta Stone is a broken slab that holds one text in three scripts {cite:bu
 
 ## What is the Rosetta Stone?
 
+:: picture media/description-1268220
 :: see object/rosetta-stone, period/ptolemaic
 
 The [Rosetta Stone](/object/rosetta-stone/) is a slab of dark stone with writing on one face {cite:budge-the-rosetta-stone}. Wallis Budge of the British Museum called the stone black basalt in 1913 {cite:budge-the-rosetta-stone}. The record of this museum gives granodiorite {cite:wikidata Q48584}. The Rosetta Stone is about 114 centimetres long and 72 centimetres wide {cite:budge-the-rosetta-stone}. Both top corners and the right bottom corner of the Rosetta Stone are lost {cite:budge-the-rosetta-stone}. Budge judged that the whole Stone once stood in a temple, near a statue of the king {cite:budge-the-rosetta-stone}.
@@ -25,12 +26,14 @@ The text is a decree of the priests of Egypt, who met at [Memphis](/place/memphi
 ## Where was it found, and how did it come to London?
 
 :: place place/rosetta
+:: picture media/description-1268792
 :: see monument/fort-julien, place/alexandria
 
 A French officer of engineers, named Bouchard or Boussard, found the stone in August 1799 near [Rosetta](/place/rosetta/) {cite:budge-the-rosetta-stone}. Budge gives two accounts: the stone lay on the ground, or French soldiers took it out of an old wall {cite:budge-the-rosetta-stone}. The soldiers were at work on the fort that was later named [Fort Julien](/monument/fort-julien/) {cite:budge-the-rosetta-stone}. The French took the stone to [Alexandria](/place/alexandria/) and then to Cairo, where two printers made ink copies for the scholars of Europe {cite:budge-the-rosetta-stone}. In 1801 a treaty gave the stone to the British general Hutchinson {cite:budge-the-rosetta-stone}. It reached Portsmouth in February 1802 and the British Museum at the end of that year {cite:budge-the-rosetta-stone}.
 
 ## The three scripts
 
+:: picture media/description-1268221
 :: see place/damanhur, place/philae-island
 
 The stone holds two languages, Egyptian and Greek, in three scripts {cite:budge-the-rosetta-stone}. The Egyptian text is cut twice. One form is in hieroglyphs, the old picture writing of the Book of the Dead and of state documents {cite:budge-the-rosetta-stone}. The other form is in demotic, a quick hand that was in use in the Ptolemaic Period {cite:budge-the-rosetta-stone}. The hieroglyphic text has 14 lines left, the demotic text 32 and the Greek text 54 {cite:budge-the-rosetta-stone}. Peter Le Page Renouf noted that a great part of the hieroglyphic text is lost, and the end of the Greek text too {cite:renouf-lectures-on-the-origin-and-growth-of-religion-1880 p.27}. Scholars filled gaps from a stela found at [Damanhur](/place/damanhur/) in 1898 and from a copy on a temple wall at [Philae](/place/philae-island/) {cite:budge-the-rosetta-stone}.
