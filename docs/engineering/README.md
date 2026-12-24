@@ -11,6 +11,7 @@ can continue without asking.
 | `04-architecture.md` | Repository layout, data model, ingest, generator, hosting, media, graph, search, maps, checks, workflows |
 | `05-hieroglyphs.md` | Hieroglyphs and the other scripts as text: what fonts and browsers do, the plan, the test |
 | `09-graph-service.md` | The graph service: what Neo4j holds and what it leaves out, the sync and its guards, the Worker's endpoints, the first sync, the Free limits, a paused or deleted instance |
+| `10-library-and-citations.md` | The library: source records for the books, the citation markers and their checker, the search helper, the check `cites`, the data for "In the library", the OCR of the books on the LaCie |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson per file. Read the folder again after every compaction |
 | `research/` | Dated notes: the data inventory and other measurements |
