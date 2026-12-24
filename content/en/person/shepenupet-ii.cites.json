@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.495","hash":"b1bb7bdec7da7525","status":"verified","hint":["legally gain control"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n494"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.501","hash":"01ddc940813a70e2","status":"verified","hint":["was satisfied with her"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n500"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.502","hash":"b601de6d8b617fb0","status":"verified","hint":["Inventory of the Fortune"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n501"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.537","hash":"b03034a00a4d386b","status":"verified","terms":["Taharqa"],"hint":["along with the princess Shepenupet"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n536"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.538","hash":"867cfd95226d5c55","status":"verified","terms":["Shepenupet"],"missing":["Piye"],"hint":["Shepenupet"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n537"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.538","hash":"e4aa0fe4c1087f81","status":"verified","terms":["Karnak"],"hint":["adorned with palm-columns"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n537"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.738","hash":"633a6c1d2c989cad","status":"verified","terms":["Taharqa"],"missing":["Wife"],"hint":["causing his sister"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n737"}
+]}

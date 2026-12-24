@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.497","hash":"677c0d087b0febeb","status":"verified","terms":["584","Nitocris"],"hint":["Death of Nitocris"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n496"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.522","hash":"4996b77c0ee7c65c","status":"verified","terms":["Psamtik","Thebes","Nitocris"],"hint":["received the title of High Priest of Amon"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n521"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.522","hash":"d1eb020897435d47","status":"verified","hint":["at least eighty years old"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n521"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.523","hash":"22f8069de51e59e9","status":"verified","missing":["Ankhnesneferibre","Wife"],"hint":["crowned with the two plumes"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n522"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.524","hash":"d00407fd9a0f53d4","status":"verified","terms":["Women"],"hint":["Sweet in Love"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n523"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.537","hash":"32caf72b92a0ef0f","status":"verified","terms":["Amun"],"missing":["Karnak","Psamtik"],"hint":["in presence of Amon"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n536"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.770","hash":"eec2a51bbb6d92a1","status":"verified","terms":["Persians"],"hint":["until the advent of the Persians"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n769"},
+{"s":"source/wikidata","loc":"Q125636824","hash":"65529031db5f7976","status":"unverifiable-by-index"}
+]}

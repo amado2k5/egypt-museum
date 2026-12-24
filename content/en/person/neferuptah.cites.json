@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/explore-fayoum-neferuptah","loc":"","hash":"5aa3b376b8dca326","status":"unverifiable-by-index"},
+{"s":"source/explore-fayoum-neferuptah","loc":"","hash":"d913e675ff737509","status":"unverifiable-by-index"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"1e73d063e8c6b8cc","status":"verified","terms":["Amenemhat"],"missing":["Hawara"],"hint":["up to the middle of my body"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"901aa14a24404ed8","status":"verified","hint":["second interment was hers"],"leaf":"https://www.gutenberg.org/ebooks/52570"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"96aca89d6ff75e86","status":"verified","terms":["Neferu"],"hint":["over a hundred in all"],"leaf":"https://www.gutenberg.org/ebooks/52570"}
+]}
