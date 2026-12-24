@@ -4,10 +4,16 @@ import type { DateV } from '../../tools/ingest/lib/types.ts';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
 
+/** The digits of a year without its era: "2686", and "700,000" with a comma, because five digits are hard to read. */
+function digits(y: number): string {
+  const n = Math.abs(y);
+  return n >= 10000 ? n.toLocaleString('en-US') : String(n);
+}
+
 /** "2686 BCE", "30 BCE", "641", "about 700,000 years ago" for the deep past. */
 export function year(y: number): string {
   if (y <= -20000) return `${Math.round(-y / 1000).toLocaleString('en-US')},000 years ago`;
-  if (y < 0) return `${-y} BCE`;
+  if (y < 0) return `${digits(y)} BCE`;
   return y < 1000 ? `${y} CE` : String(y);
 }
 
@@ -29,12 +35,12 @@ export function centuryName(c: number): string {
 /** One date in words, with its precision said in words where it is not exact. */
 export function date(d: DateV): string {
   const era = d.y < 0 ? ' BCE' : d.y < 1000 ? ' CE' : '';
-  const y = Math.abs(d.y);
+  const y = digits(d.y);
   switch (d.p) {
     case 'day': return d.m && d.d ? `${d.d} ${MONTHS[d.m - 1]} ${y}${era}` : `${y}${era}`;
     case 'month': return d.m ? `${MONTHS[d.m - 1]} ${y}${era}` : `${y}${era}`;
     case 'circa': return `about ${year(d.y)}`;
-    case 'decade': return `the ${Math.floor(y / 10) * 10}s${era}`;
+    case 'decade': return `the ${Math.floor(Math.abs(d.y) / 10) * 10}s${era}`;
     case 'century': return `the ${centuryName(centuryOf(d.y))}`;
     case 'millennium': {
       const m = d.y > 0 ? Math.ceil(d.y / 1000) : Math.ceil(-d.y / 1000);
@@ -48,8 +54,8 @@ export function date(d: DateV): string {
 export function span(start?: DateV, end?: DateV, words: { from?: string; until?: string } = {}): string {
   if (start && end) {
     if (start.y === end.y) return year(start.y);
-    if (start.y < 0 && end.y < 0) return `${approx(start)}${-start.y}–${approx(end)}${-end.y} BCE`;
-    if (start.y < 0) return `${approx(start)}${-start.y} BCE–${approx(end)}${end.y} CE`;
+    if (start.y < 0 && end.y < 0) return `${approx(start)}${digits(start.y)}–${approx(end)}${digits(end.y)} BCE`;
+    if (start.y < 0) return `${approx(start)}${digits(start.y)} BCE–${approx(end)}${end.y} CE`;
     return `${approx(start)}${start.y}–${approx(end)}${end.y}${end.y < 1000 ? ' CE' : ''}`;
   }
   if (start) return `${words.from ?? 'from'} ${approx(start)}${year(start.y)}`;

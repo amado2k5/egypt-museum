@@ -837,3 +837,11 @@ shards; `tools/ingest/former.ts` fills it, the site redirects from it, and the c
 nowhere. On its first run it found 189 objects of Wikidata whose place the Met's own records had taken. The places tool keeps
 its own aliases in the lines, because it writes them itself. Set aside: a comparison with the live site (it needs the network, and the site
 is behind the main branch between two deploys).
+
+**D181 · Every name and description passes a guard before it is written.** Aliases of Wikidata carried insults against living people. `recordLine()` now drops a name that holds a word of a hashed list, the alias of a modern person, group or holder that shares nothing with its
+name and was not approved by a reader (`schema/names-guard.json`), notes such as a birthday, and descriptions in Arabic letters. The bad words stand in the file as hashes, not as words. Set aside: no aliases from Wikidata at all (the stage
+name "الزعيم" is how many people look for Adel Emam); a list of words only (it misses "hates religious people").
+
+**D182 · A measure is read together with its unit.** The compact work file of Wikidata kept the number of a quantity and dropped the unit, and the ingest wrote "m" or "km" after it: a footballer stood 183 m tall, and the tomb of Tutankhamun was 30.79 km
+long. `tools/ingest/wikidata-measures.ts` reads amount and unit from the harvest, and `tools/ingest/lib/measures.ts` turns them into one form: people and small things in centimetres, buildings in metres, lands in square kilometres. A unit that
+is not in the table and a size that the kind of thing cannot have give no fact. Run it again after every merge that brings older records. Set aside: leaving all measures out (they are worth having: the size of an amulet tells much).

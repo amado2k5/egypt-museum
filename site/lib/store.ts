@@ -1,4 +1,5 @@
 // The museum in memory: every record, the edges in both directions, and what the build derives from them.
+import { cleanPicture } from './pictext.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
@@ -131,6 +132,7 @@ export function load(): Store {
             r.cls = cls;
             r.slug = r.id.slice(cls.length + 1);
             r.url = `/${r.id}/`;
+            if (cls === 'media') { const c = cleanPicture(r.label, r.desc); r.label = c.label; r.desc = c.desc; }
             r.sort = sortKey(r.label);
             r.inb = [];
             byId.set(r.id, r);
@@ -146,8 +148,11 @@ export function load(): Store {
   // A story is a file of content/, and not a line of data/: it gets its record here, so that the lists, the
   // search and the pages of the records that it names know it.
   const stories = new Map<string, Story>();
-  for (const s of loadStories()) {
-    const r = storyRecord(s, (id) => byId.has(id)) as R;
+  const all = loadStories();
+  // A story may name another story, also one that comes later in the list.
+  const slugs = new Set(all.map((s) => `story/${s.slug}`));
+  for (const s of all) {
+    const r = storyRecord(s, (id) => byId.has(id) || slugs.has(id)) as R;
     r.cls = 'story';
     r.slug = s.slug;
     r.url = `/${r.id}/`;

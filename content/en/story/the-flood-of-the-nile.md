@@ -4,9 +4,10 @@ kind: exhibit
 line: Once a year the Nile rose over its banks, and Egypt measured, taxed and feasted by the height of the water.
 by: Claude Fable 5.2
 written: 2026-12-24
+revised: Claude Opus 5.6, 2026-12-24
 ---
 
-Egypt has almost no rain, and its water comes from the Nile alone {cite:erman-life-in-ancient-egypt-1894 p.31}. Once a year, from June to September, the Nile rose and covered the land {cite:moret-the-nile-and-egyptian-civilization-1927 p.66}. This exhibit asks eight questions about that flood: where it came from, how people measured it, and what a good or a bad year meant. It ends with the barrages and the first dam at Aswan.
+Egypt has almost no rain, and its water comes from the Nile alone {cite:erman-life-in-ancient-egypt-1894 p.31}. Once a year, from June to September, the Nile rose and covered the land {cite:moret-the-nile-and-egyptian-civilization-1927 p.66}. This exhibit asks nine questions about that flood: where it came from, how people measured it, and what a good or a bad year meant. It ends with the barrages and the two dams at Aswan that stopped it.
 
 ## When did the flood come?
 :: picture media/commons-20098856
@@ -67,4 +68,11 @@ Al-Maqrizi wrote that criers called out the rise of the river, by custom from th
 :: picture media/commons-85406913
 :: see place/aswan-reservoir-colony, place/philae-island
 
-[Muhammad Ali](/person/muhammad-ali/) had a barrage built north of Cairo, where the Nile divides {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.45}. It was meant to hold the water up, so that fields within its reach needed no lifting machines {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.46 "irrigating|machinery|unnecessary"}. Ebers found it unfinished and in use only as a bridge {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.46 "unfinished|bridge"}. In 1898 the government of Egypt signed a contract for a dam and a reservoir at Shellal, above Aswan {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.491}. The dam stored water from the time of the flood; its sluices were shut from the end of November {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.491 "storage|flood|November"}. Weigall wrote that the stored water covered about 130 kilometres of Lower Nubia; the people were paid and built their villages again higher up {cite:weigall-the-glory-of-the-pharaohs-1923 p.238 "eighty|compensated|hillsides"}. This exhibit ends here, for want of a source on what came after.
+[Muhammad Ali](/person/muhammad-ali/) had a barrage built north of Cairo, where the Nile divides {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.45}. It was meant to hold the water up, so that fields within its reach needed no lifting machines {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.46 "irrigating|machinery|unnecessary"}. Ebers found it unfinished and in use only as a bridge {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.46 "unfinished|bridge"}. In 1898 the government of Egypt signed a contract for a dam and a reservoir at Shellal, above Aswan {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.491}. The dam stored water from the time of the flood; its sluices were shut from the end of November {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.491 "storage|flood|November"}. Weigall wrote that the stored water covered about 130 kilometres of Lower Nubia; the people were paid and built their villages again higher up {cite:weigall-the-glory-of-the-pharaohs-1923 p.238 "eighty|compensated|hillsides"}.
+
+## When did the floods end?
+:: place place/buhayrat-nasser
+:: period period/republic-nasser
+:: see group/nubian-people, place/kom-ombo, person/gamal-abdel-nasser
+
+The dam of 1902 and the barrages gave some fields water all year, and the farmers could grow two or three crops on them {cite:egypt-a-country-study-1991 p.240 "1902|triple crop"}. But the river still rose. The great flood usually came in August, September and October, and left a layer of rich mud on the fields {cite:egypt-a-country-study-1991 p.141 "fertile mud|August"}. The Aswan High Dam, completed in 1971, ended that {cite:egypt-a-country-study-1991 p.141 "completed in 1971"}. Its lake is about 480 kilometres long {cite:egypt-a-country-study-1991 p.240 "480"}. In the dry years of the 1980s many Egyptians were glad to have it {cite:egypt-a-country-study-1991 p.240 "prolonged drought"}. But the silt now sinks in the lake, and the Nubians of the drowned valley had to move {cite:egypt-a-country-study-1991 p.241 "silt|relocation of the Nubians"}. The gods, the taxes and the feast of the canal had all waited for one thing. It no longer comes.

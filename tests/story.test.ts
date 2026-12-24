@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
-import { longViewFaults, PART_WORDS, VIEW_WORDS, parseStory, recordsOf, storyRecord, wordCount, type Story } from '../site/lib/story.ts';
+import { loadStories, longViewFaults, PART_WORDS, VIEW_WORDS, parseStory, recordsOf, storyRecord, wordCount, type Story } from '../site/lib/story.ts';
 import { Notes, prose, quranRef } from '../site/lib/prose.ts';
 
 const FILE = resolve(import.meta.dirname, 'fixtures/story/trial-walk.txt');
@@ -128,4 +128,9 @@ test('a long view follows the order of time and does not stop at Cleopatra', () 
   assert.match(faults(make([old, old, rom, rom, fat, fat, ott, 'period/none'])), /not a period with a first year/);
   // The rule is for long views only.
   assert.equal(faults(make([rom, old], 'exhibit')), '');
+});
+
+test('every story of the museum can be read by the build', () => {
+  // The build stops at the first fault; here a writer sees it in a second. An empty list would prove nothing.
+  assert.ok(loadStories().length >= 20);
 });

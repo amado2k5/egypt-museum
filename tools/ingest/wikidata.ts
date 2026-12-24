@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { chapterForDynasty, chapterForYear, chaptersInText, dateFromWikidata, endCannotBe } from './lib/chronology.ts';
 import { writeShards } from './lib/jsonl.ts';
+import { measureFacts, readMeasures } from './lib/measures.ts';
 import { ROOT } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
@@ -132,6 +133,7 @@ const FACT: Record<string, string> = {
 };
 const EDGE_QUALS: Record<string, string> = { P580: 'from', P582: 'to', P585: 'at', P1545: 'ordinal' };
 
+const measures = readMeasures();
 function build(k: Kept, id: string): Rec {
   const e = k.e;
   const names: Name[] = [];
@@ -210,11 +212,8 @@ function build(k: Kept, id: string): Rec {
   const pops = (e.c.P1082 ?? []).map((x) => ({ n: val<number>(x), y: dateFromWikidata(quals(x).P585 as WdTime | undefined)?.y }))
     .filter((x) => typeof x.n === 'number').sort((a, b) => (b.y ?? -1e9) - (a.y ?? -1e9));
   if (pops.length) facts.push({ k: 'population', v: pops[0].n, ...(pops[0].y ? { at: String(pops[0].y) } : {}), s: 0 });
-  const num = (p: string, kname: string, u: string) => {
-    const v = first<number>(e, p);
-    if (typeof v === 'number' && Number.isFinite(v)) facts.push({ k: kname, v: Math.round(v * 100) / 100, u, s: 0 });
-  };
-  num('P2044', 'elevation', 'm'); num('P2048', 'height', 'm'); num('P2043', 'length', 'km'); num('P2046', 'area', 'km²');
+  // Heights, lengths and areas come with their own units (decision D182): never take the bare number.
+  facts.push(...measureFacts(measures.get(e.q), k.cls, e.q));
   const inv = first<string>(e, 'P217');
   if (typeof inv === 'string') facts.push({ k: 'inventory number', v: inv, s: 0 });
   const site = first<string>(e, 'P856');

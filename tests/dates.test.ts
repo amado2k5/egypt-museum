@@ -44,3 +44,10 @@ test('Hijri years of well-known years', () => {
   // 2000 CE: 1420–1421 AH.
   assert.equal(hijriYears(2000), '1420–1421');
 });
+
+test('a year of five digits or more has a comma, a shorter year has none', () => {
+  assert.equal(span({ y: -700000, p: 'circa' }, { y: -2950, p: 'circa' }), 'c. 700,000–c. 2950 BCE');
+  assert.equal(year(-12000), '12,000 BCE');
+  assert.equal(year(-2686), '2686 BCE');
+  assert.equal(date({ y: -10500, p: 'year' }), '10,500 BCE');
+});

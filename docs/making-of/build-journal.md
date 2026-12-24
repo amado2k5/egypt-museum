@@ -427,3 +427,57 @@ After the repairs everything was run again: the 17 checks pass on the full build
 
 **Not done in this set.** Chapters 13 to 30. The accounts have no pictures of their own yet. A chapter page
 does not yet list the stories that belong to it.
+
+## Set 10 · The halls: stories, writing, calendar, connections (24 December 2026)
+
+**What was built.**
+
+- **Stories.** A format for feature exhibits (`docs/engineering/15-stories.md`): a page to read, and the same
+  text as a slide show for a classroom screen. A story names its places, periods, pictures and records, and those
+  pages link back to it. The first five: walk the river, the flood of the Nile, Aswan, the Rosetta Stone, and
+  Joseph, Moses and Pharaoh with the two accounts side by side and no verdict.
+- **Writing.** The royal names of the kings as Unicode text, with transliteration and an English reading; a page
+  for each sign of the first Unicode block; the list of signs.
+- **Time.** A calendar: a page for every century, year and day that has something to show, "today", the rulers in
+  order, and a way to be surprised.
+- **Connections.** Two records, and the path between them. The path does not run through a museum that holds
+  both, because that says nothing about Egypt.
+- **Life, Visit, Teach a class, the legal pages.** The legal pages were written from what the code does, line by line.
+
+**Rules made in this set.** The builder adds honorifics; a typed one is cleaned at ingest and a check finds the
+rest. A check looks for text of the Qur'an in records and prose; verses are cited by number and linked, and never
+printed. The numbers and the reasons are in decisions D79 to D118.
+
+## Set 14 · Eighteen more chapters, and the Life hall (24 December 2026)
+
+**The chapters reach today.** Chapters 13 to 30 run from the Umayyads to Egypt today. With the first twelve the
+thirty accounts hold about 37,000 words and 2,431 citation markers.
+
+**Nineteen long views** follow one subject through all ages: fields and water, food, the house, work, science,
+law, schools, languages, faiths, the dead, feasts, women, roads and trade, soldiers and war, the search for
+ancient Egypt, art, music, books, and the stage and the screen. A test holds them to the rule of the museum: at
+least half of the parts of each must be later than 641, so that no subject stops at Cleopatra.
+
+**Eleven exhibits, two tours and one walk.** New in this set: Fustat, Shajar al-Durr, the Black Death in Cairo, a
+walk along al-Mu'izz Street, the monasteries of Wadi Natrun, the press at Bulaq, the digging of the Suez Canal,
+the lighthouse of Alexandria and the tomb of Tutankhamun. The 33 stories and long views hold about 44,000 words and
+2,497 markers.
+
+**How they were checked.** Helper agents wrote each text from pages that they had opened in the library index. A
+tool looks for the words of each citation on the cited page. Then the lead agent read every new text in full, and
+read the sentences on killing, slavery, faith and modern war beside the printed page. That found three
+sentences to put right in about 300: a letter cited from the wrong book, a sentence on Nubia, and a law said more
+broadly than its page says it. One of the lead's own additions had borrowed the citation of its neighbour; it was
+moved.
+
+**What went wrong and how it was fixed.**
+
+- **Insults among the names.** A writer noticed that the Arabic description of one quarter of Cairo was an insult.
+  Wikidata can be edited by anyone, and the harvest had taken malicious "also known as" names for living people.
+  A guard now stands in the path of every record; 125 names were dropped and about 860 bracket notes cut.
+- **The tomb of Tutankhamun was 30.79 kilometres long.** The first ingest kept the number of a measure and lost its
+  unit. 1,628 records are right again, and a test reads every one.
+- **A page that no test had built.** A correction made one part of a text one word longer than a slide can hold. The
+  tests passed and the build stopped. The tests now read every real story.
+
+**Checks.** 591 tests, all pass, and the 14 checks of the data pass.

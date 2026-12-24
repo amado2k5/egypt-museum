@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { stripHonorifics } from './formulas.ts';
+import { guardNames } from './names-guard.ts';
 import { DATA } from './paths.ts';
 import type { Rec } from './types.ts';
 
@@ -101,9 +102,22 @@ function clean(value: unknown): unknown {
   return value;
 }
 
+/**
+ * True for a description that the museum does not show: one that is written in Arabic letters (the museum is in English, and nobody checks these lines at
+ * the source: one of them insulted a whole quarter of Greater Cairo), and one that calls the home of people a slum.
+ */
+export function unfitDescription(id: string, desc: string): boolean {
+  if (/^(?:media|source)\//.test(id)) return false;
+  const arabic = desc.match(/[\u0600-\u06ff]/g)?.length ?? 0;
+  const latin = desc.match(/[A-Za-z]/g)?.length ?? 0;
+  return arabic > latin || (id.startsWith('place/') && /\bslums?\b/i.test(desc));
+}
+
 /** One record as one line: fixed key order, no empty values, NFC. The same record always gives the same bytes. */
 export function recordLine(rec: Rec): string {
   const c = clean(rec) as Record<string, unknown>;
+  guardNames(c);
+  if (typeof c.desc === 'string' && unfitDescription(String(c.id), c.desc)) delete c.desc;
   const out: Record<string, unknown> = {};
   for (const k of ORDER) if (k in c) out[k] = c[k];
   for (const k of Object.keys(c).sort()) if (!(k in out)) out[k] = c[k];
