@@ -101,6 +101,7 @@ test('Wellcome Collection: what a work shows and how it was made; works that do 
   assert.deepEqual(splitTitle('The temple at Karnac, Thebes, Egypt. Coloured lithograph by Louis Haghe, 1849, after David Roberts, 1838.'),
     { shows: 'The temple at Karnac, Thebes, Egypt', made: 'Coloured lithograph by Louis Haghe, 1849, after David Roberts, 1838' });
   assert.deepEqual(splitTitle('A mummy brought from Egypt'), { shows: 'A mummy brought from Egypt', made: '' });
+  assert.equal(splitTitle('Rock tombs at Beni Hassan. This painting, from the tomb of Khnumenhotep, shows him with a draw net.').made, '');
   assert.ok(aboutEgypt('The pyramids at Giza. Photograph.', []));
   assert.ok(aboutEgypt('A street scene', ['Cairo (Egypt)']));
   assert.ok(!aboutEgypt('A Tibetan banner', ['Tibet']));

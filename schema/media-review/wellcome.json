@@ -1,7 +1,7 @@
 {
   "about": "The pictures of Wellcome Collection, looked at one by one. A flag is a flag that the words of the catalogue did not give; a clear takes away a flag that the words gave wrongly; a drop leaves a work or a picture out of the museum. Kept by hand; read by tools/ingest/lib/media-review.ts and checked by tools/check/media-review.ts.",
   "looked": [
-    {"set": "wellcome", "pictures": 640, "how": "every picture of every work that the Egypt rule admits, on contact sheets of 12 with each picture 400 px wide, in the order of the titles and with the title beside it; 30 doubtful pictures again at 1000 to 1920 px", "at": "2026-12-24"}
+    {"set": "wellcome", "pictures": 640, "how": "every picture of every work that the Egypt rule admits, on contact sheets of 12 with each picture 400 px wide, in the order of the titles and with the title beside it; 30 doubtful pictures again at 1000 to 1920 px (Claude Fable 5.2); a second look at all 531 pictures that the site then showed, on sheets of 25 at 300 px, 6 of them again at 900 to 1500 px (Claude Opus 5.6)", "at": "2026-12-24"}
   ],
   "flag": [
     {"id": "media/wellcome-geu4yk68", "flag": "prophet-depiction", "why": "the death of the firstborn, lettered Exod. XII 30: Moses and Aaron stand before Pharaoh"},
@@ -16,9 +16,9 @@
   ],
   "clear": [
     {"id": "object/wellcome-bk3xqrwf", "flag": "prophet-depiction", "why": "strips of Arabic calligraphy; no figure"},
-    {"id": "media/wellcome-bda647ty", "flag": "human-remains", "why": "a closed stone canopic jar; nothing of what it held is in the picture"},
+    {"id": "media/wellcome-bda647ty", "flag": "human-remains", "why": "a stone canopic jar with its lid beside it; nothing of what it held is in the picture"},
     {"id": "media/wellcome-ked4agtx", "flag": "human-remains", "why": "a closed stone canopic jar; nothing of what it held is in the picture"},
-    {"id": "media/wellcome-hpj5mncj", "flag": "human-remains", "why": "a closed stone canopic jar; nothing of what it held is in the picture"},
+    {"id": "media/wellcome-hpj5mncj", "flag": "human-remains", "why": "a stone canopic jar with its lid beside it; nothing of what it held is in the picture"},
     {"id": "media/wellcome-nz6wqsgq", "flag": "human-remains", "why": "a closed stone canopic jar; nothing of what it held is in the picture"},
     {"id": "media/wellcome-afnjjvmq", "flag": "human-remains", "why": "a closed stone canopic jar; nothing of what it held is in the picture"},
     {"id": "object/wellcome-txe7w3sc", "flag": "human-remains", "why": "two closed mummy cases and a jar; no body is in the picture"},
@@ -55,6 +55,7 @@
     {"id": "object/wellcome-q2vfq438", "why": "a print of the modern period with a bare-breasted Cleopatra; left out by the founder's decision"},
     {"id": "object/wellcome-sksfr8wm", "why": "a print of the modern period with a bare-breasted Cleopatra; left out by the founder's decision"},
     {"id": "object/wellcome-rvnw6p8v", "why": "a frontispiece of 1648 with a bare-breasted figure beside Cleopatra; left out by the founder's decision, in doubt"},
+    {"id": "object/wellcome-c985v6rv", "why": "a print of the modern period (1848) with two bare-breasted figures, one of them a young girl; left out by the founder's decision, in doubt"},
     {"id": "object/wellcome-s8ss5ynf", "why": "the picture at the source is not of this work: it is a portrait lettered Prof. Dr. Jacob Vosmaer, not a Nile boat"},
     {"id": "object/wellcome-dphythzn", "why": "the title at the source (Egyptian headrests) is not what the picture shows: it is lettered Boots, shoes, and pattens"},
     {"id": "media/wellcome-kq29y88y", "why": "not of Egypt: a plate of A voyage to the Levant lettered Constantinople, Galata, Pera"},

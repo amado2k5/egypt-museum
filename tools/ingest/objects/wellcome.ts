@@ -61,6 +61,8 @@ const TECHNIQUE = /\b(?:lithographs?|chromolithographs?|engravings?|etchings?|ph
 
 /** True for a sentence that begins with a technique: "Coloured lithograph by Louis Haghe, 1849". */
 function saysTechnique(sentence: string): boolean {
+  // "This painting, from the tomb of Khnumenhotep, shows him …" goes on describing the picture.
+  if (/^(?:this|these)\b/i.test(sentence)) return false;
   const head = sentence.split(/\b(?:by|after|from|of|in|on|with)\b|[,(]/i)[0].trim();
   return head.length > 0 && head.split(/\s+/).length <= 6 && TECHNIQUE.test(head);
 }

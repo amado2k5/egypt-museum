@@ -1,5 +1,5 @@
 // check:reviewed. The picture review list (`schema/media-review/`) and the records agree, and no picture is
-// published that nobody looked at.
+// published that the list does not account for: looked at, or named as covered by the word rules alone.
 //
 //   1. Every file of the list has the right shape.
 //   2. Every id under `flag` and `clear` is the id of a record; a flagged picture carries its flag and a cleared
@@ -7,8 +7,9 @@
 //   3. No file of a picture that is hidden or dropped is in the pack index. Where the work folder of the derived
 //      pictures is on this machine (`$EGYPT_WORK/media`), no file of a picture that the list hides or drops lies
 //      there either.
-//   4. Every picture that the site publishes belongs to a set that the list names under `looked`, and the list
-//      says of at least as many pictures of that set that they were looked at.
+//   4. Every picture that the site publishes belongs to a set that the list names under `looked`, and the counts
+//      of that set there cover at least as many pictures. The words of each entry say how: the check cannot tell
+//      an entry "looked at" from an entry "not looked at; covered by the word rules alone".
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MediaReview, REVIEW_DIR, setOfMedia } from '../ingest/lib/media-review.ts';
@@ -84,7 +85,7 @@ export function reviewProblems(
     if (hiddenByList.has(baseOfKey(k))) problems.push({ file: `$EGYPT_WORK/media/${k}`, message: `a file of a picture that the list hides or drops lies in the work folder of the derived pictures; delete it` });
   }
 
-  // 4. Every published picture was looked at.
+  // 4. Every published picture is covered by the list.
   const published = new Map<string, number>();
   for (const m of media) {
     if (!m.rec.file || isHidden(m.rec)) continue;
@@ -113,7 +114,7 @@ function workFilesOf(dir: string): string[] | undefined {
 
 export const reviewed: Check = {
   name: 'reviewed',
-  about: 'the picture review list and the records agree; every published picture belongs to a set that was looked at',
+  about: 'the picture review list and the records agree; every published picture belongs to a set that the list covers',
   run() {
     let review: MediaReview;
     try { review = MediaReview.load(REVIEW_DIR); } catch (e) {
