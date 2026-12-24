@@ -18,6 +18,7 @@ import { holderKind, inventoryKey } from './lib/holders.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
 import { labelFile, labelOnly, WIKIMEDIA_DESC } from './lib/labelonly.ts';
 import { keepRules, typesFile, verdict } from './lib/leftout.ts';
+import { tombNameIn } from './lib/tomb-name.ts';
 import { measureFacts, readMeasures } from './lib/measures.ts';
 import { labelProblems, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { WORK } from './lib/paths.ts';
@@ -462,6 +463,9 @@ function build(k: Kept, id: string): Rec {
       if (v?.mt && v.l && !names.some((n) => n.t === v.mt) && v.mt !== e.en) names.push({ t: v.mt, lang: v.l, type: 'native', s: 0 });
     }
   }
+  // "TT263" says nothing, and the category of its pictures is "Tomb of Piay TT263": the source names the owner there only.
+  const tomb = k.cls === 'monument' ? tombNameIn(label, first<string>(e, 'P373')) : undefined;
+  if (tomb && !names.some((n) => n.t === tomb)) { names.push({ t: tomb, lang: 'en', type: 'variant', s: 0 }); bump('a numbered tomb: the name of the owner from the category of its pictures'); }
   const hiero = (e.c.P7383 ?? []).map((x) => val<string>(x)).filter((x) => typeof x === 'string');
 
   let start: DateV | undefined;
