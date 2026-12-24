@@ -8,7 +8,7 @@
 //      (If-None-Match, Range, If-Range) are looked at: never an IP address, a browser name or a referring page.
 //   3. No state is kept about a visitor. What is remembered between requests is about the museum only: the redirect
 //      table, the page for an address that is not there, and the size of files that are read in parts.
-//   4. The only bindings are the bucket (SITE_BUCKET) and, when it is connected, the graph service (GRAPH).
+//   4. The only bindings are the bucket (SITE_BUCKET) and the graph service (GRAPH).
 import {
   NOT_FOUND_KEY, NO_CACHE, NO_STORE, REDIRECTS_KEY, REDIRECT_CACHE, ROBOTS_DISALLOW_TEXT, ROBOTS_NOINDEX, cachePolicy,
   contentType, etagMatches, indexNowKey, indexingAllowed, parseRange, parseRedirects, redirectFor, resolve,

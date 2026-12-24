@@ -1,11 +1,14 @@
 name: Media
 
-# Uploads the museum's media (image derivatives, sound, 3D models) to R2, for production or UAT.
+# Uploads the museum's media (image derivatives, sound, film, 3D models) and the land under the atlas
+# (two tile archives) to R2, for production or UAT.
 # Started by hand only, by the repository owner or an admin; production only from main.
 # The media are not in git. They are tar packs attached to the release "media-packs" of this
 # repository, and derived/media/ lists every file. The workflow downloads only the packs that
 # hold a file the bucket does not have yet, one pack at a time, and uploads those files.
-# It never deletes a media file. See docs/engineering/06-hosting-and-deploy.md.
+# derived/tiles/ lists the tile archives, which are files of the same release. The release must be
+# public: GitHub gives no file of a draft. The workflow never deletes a file of the bucket.
+# See docs/engineering/06-hosting-and-deploy.md.
 
 on:
   workflow_dispatch:
@@ -95,6 +98,21 @@ jobs:
 
       - name: Run the tests
         run: npm test
+
+      # Two files, so it comes first: a release that is still a draft stops the run here, within a minute.
+      - name: Upload the land under the atlas (or print the plan)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          ENVIRONMENT: ${{ inputs.environment }}
+          PLAN_ONLY: ${{ inputs.plan_only }}
+        run: |
+          set -euo pipefail
+          args=(--environment "$ENVIRONMENT" --list derived/tiles/tiles.json)
+          args+=(--commit "$GITHUB_SHA" --time "$(date -u +%Y-%m-%dT%H:%M:%SZ)")
+          if [ "$PLAN_ONLY" = "true" ]; then args+=(--plan-only); fi
+          node tools/deploy/publish-tiles.mjs "${args[@]}"
 
       - name: Upload the media that the bucket does not hold (or print the plan)
         env:
