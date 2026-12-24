@@ -10,7 +10,7 @@ import type { R, Store } from '../site/lib/store.ts';
 import { arabicName } from '../site/templates/parts.ts';
 import { chapterOfYear, movedNote, villageSection } from '../site/templates/village.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
-import { addVillageBook, addVillageCounts, addVillageHistory, addVillageLand, CENSUS, districtOf1888, KHITAT, RAMZI, TUHFA, unitTables, villageProblems, witnessOf, type UnitTables } from '../tools/ingest/lib/villages.ts';
+import { addVillageBook, addVillageCounts, addVillageEvents, addVillageHistory, addVillageLand, CENSUS, districtOf1888, KHITAT, RAMZI, TUHFA, unitTables, villageProblems, witnessOf, type UnitTables } from '../tools/ingest/lib/villages.ts';
 
 const root = resolve(import.meta.dirname, '..');
 
@@ -106,6 +106,33 @@ test('the entry in the Khitat goes to the record with its part, its page and wha
   assert.throws(() => addVillageBook([b], {}, [{ id: 'place/b', part: 8, p: 400, u: 'السودان' }], TABLES), /not in schema\/units\.json/);
 });
 
+test('the event behind a name goes to the record with the page of the dictionary', () => {
+  const a = village('place/a', []);
+  const stats: Record<string, number> = {};
+  addVillageEvents([a], stats, [{ id: 'place/a', v: 3, p: 291, t: 'It is named after a sultan.' }, { id: 'place/gone', v: 3, p: 1, t: 'It is gone.' }]);
+  assert.deepEqual(a.x, { event: [{ t: 'It is named after a sultan.', s: 1 }] });
+  assert.deepEqual([a.src[1].id, a.src[1].loc], [RAMZI, 'v.3 p.291']);
+  assert.deepEqual(stats, { 'village event: places': 1, 'village event: the place of a line does not exist any more': 1 });
+  assert.deepEqual(villageProblems(a, TABLES, new Set(['place/a'])), []);
+});
+
+test('each sentence of the file of events has a page inside the entry of its village', () => {
+  const read = <T>(name: string): T[] => readFileSync(join(root, 'derived/gazetteer', name), 'utf8').trim().split('\n').map((l) => JSON.parse(l) as T);
+  const entries = new Map(read<{ id: string; v: number; p: number }>('ramzi.jsonl').map((l) => [l.id, l]));
+  const lines = read<{ id: string; v: number; p: number; t: string }>('ramzi-events.jsonl');
+  assert.ok(lines.length > 500);
+  assert.equal(new Set(lines.map((l) => l.id)).size, lines.length, 'one line for a village');
+  for (const l of lines) {
+    const e = entries.get(l.id);
+    assert.ok(e && e.v === l.v && l.p >= e.p && l.p <= e.p + 6, `${l.id}: page ${l.p} of part ${l.v} is not in its entry (${JSON.stringify(e && [e.v, e.p])})`);
+    for (const [, ah, ce] of l.t.matchAll(/(\d+) AH(?: \((\d+)[^)]*\))?/g)) assert.ok(Math.abs(Number(ce) - (Number(ah) * 0.970224 + 621.57)) < 1.5, `${l.id}: ${ah} AH stands without its year of the common era, or with a wrong one`);
+  }
+  // The two that the review of the content asked for.
+  const of = (id: string) => lines.find((l) => l.id === id)!;
+  assert.deepEqual([of('place/el-dhahriyah-markaz-itay-el-barud').v, of('place/el-dhahriyah-markaz-itay-el-barud').p], [3, 291]);
+  assert.deepEqual([of('place/katamet-el-ghaba').v, of('place/katamet-el-ghaba').p], [3, 149]);
+});
+
 test('each part of the Khitat has a scan in the library, and the tables know every district of the derived file', () => {
   const library = readFileSync(join(root, 'data/source/library-00.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as Rec);
   for (const part of Object.values(KHITAT)) {
@@ -135,6 +162,10 @@ test('the check finds each kind of wrong fact', () => {
   assert.match(wrong({ origin: { of: 'x', ah: 1228, ce: 1813, s: 0 } })[0], /more than one date/);
   assert.match(wrong({ origin: { s: 0 } })[0], /neither/);
   assert.match(wrong({ origin: { ah: 1228, s: 4 } })[0], /source 4/);
+  assert.match(wrong({ event: [{ t: 'It has no full stop', s: 9 }] })[0], /full stop/);
+  assert.match(wrong({ event: [{ t: 'It names a source {cite:x}.', s: 9 }] })[0], /plain sentences/);
+  assert.match(wrong({ event: [{ t: 'It has a page of another book.', s: 0 }] })[0], /no page of parts 2 to 5/);
+  assert.match(wrong({ event: [{ t: 'It has no page.', s: 9 }] })[0], /source 9/);
   assert.match(wrong({ land: [{ w: 'no-book', feddan: 5, s: 0 }] })[0], /witness "no-book"/);
   assert.match(wrong({ land: [{ w: 'tuhfa', s: 0 }] })[0], /neither an area nor a value/);
   assert.match(wrong({ land: [{ w: 'tuhfa', feddan: 5.5, s: 0 }] })[0], /whole number/);
@@ -207,6 +238,18 @@ test('the land and the counts stand under their chapters, each with its page', (
   assert.match(html, /The British occupation<\/h3><p>Census of 1907: 2,888 inhabitants, hamlets included \(1,480 male, 1,408 female\)\. The number is for all that the census lists as <bdi lang="ar" dir="rtl">ناى وطنان/);
   assert.ok(html.includes('al-Tuhfa al-Saniyya: <a href="https://archive.org/details/tuhfa/page/n21" rel="external">page 22 of the scan</a>; Census of 1907: <a href="https://archive.org/details/census/page/n480"'), html);
   assert.ok(!html.includes('Ramzi'), 'the dictionary is not named where it gives nothing');
+});
+
+test('the event behind the name stands above the list, with its page and its Arabic words marked', () => {
+  const store = storeWith({ id: RAMZI, label: 'The dictionary', url: '/source/ramzi/', x: { vols: VOLS } });
+  const r = { id: 'place/a', cls: 'place', kind: 'village', label: 'A', src: [{ id: 'source/list' }, { id: RAMZI, loc: 'v.2 p.100' }], names: [],
+    x: { event: [{ t: 'It took the place of أزرى, a village of the Prophet\'s time.', s: 1 }], units: [{ m: 'قليوب', u: 'of-1945-qalyubia', y: 1945, s: 1 }] } } as unknown as R;
+  const notes = new Notes();
+  const html = (villageSection(store, r, notes) as { s: string }).s;
+  assert.match(html, /<p class="village-event">It took the place of <bdi lang="ar" dir="rtl">أزرى<\/bdi>, a village of the Prophet[^<]*.*<sup class="cite"><a href="#src-1"/);
+  assert.ok(html.indexOf('village-event') < html.indexOf('village-list') && html.indexOf('class="intro"') < html.indexOf('village-event'));
+  assert.equal(notes.list[0].url?.slice(-4), '/n99');
+  assert.ok(html.includes('volume 2, page 100 of the scan'), 'the page is in the last line too');
 });
 
 test('the entry in the Khitat is a line with a link to its page of the scan', () => {
