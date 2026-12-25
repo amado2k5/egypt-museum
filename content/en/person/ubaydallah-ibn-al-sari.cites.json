@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.898","hash":"36738c6d774b84ca","status":"verified","missing":["206","Muslim"],"hint":["بمبايعة الجند"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n897"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.898","hash":"6db19bda90e25d50","status":"verified","missing":["Baghdad"],"hint":["إلى بغداد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n897"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.60","hash":"214531c9bdd71740","status":"verified","terms":["Ubaydallah","Sari"],"hint":["last hope"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n59"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.60","hash":"48eb4e7cabf26145","status":"verified","terms":["Ubaydallah"],"missing":["Hunger"],"hint":["starved"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n59"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.60","hash":"93ff4458a1d7e61e","status":"verified","terms":["826","Abdallah","Tahir"],"hint":["826","trusty"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n59"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.60","hash":"f0a3944b74679794","status":"verified","hint":["thousand slaves","still less by night"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n59"},
+{"s":"source/nujum-zahira","loc":"v.3 p.183","hash":"659f78e9cd010494","status":"verified","hint":["الجَرَوى","المأمون"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.3 p.184","hash":"16fd06173f423176","status":"verified","missing":["Fustat"],"hint":["ألفُ وصيف","كيس حرير","ليلا"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.3 p.184","hash":"6db19bda90e25d50","status":"verified","missing":["Baghdad"],"hint":["وعفا عنه"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.3 p.184","hash":"7d980cb835bde269","status":"verified","missing":["Ubaydallah"],"hint":["الهزيمةٌ","احتفره"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

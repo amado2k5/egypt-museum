@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.180","hash":"47ca86547e1c43bd","status":"verified","terms":["Hatshepsut"],"missing":["Neferure","Senenmut"],"hint":["infant princess Nefrure"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n179"},
+{"s":"source/met-open-access","loc":"549192","hash":"c15a6d7303c58ee3","status":"unverifiable-by-index"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.103","hash":"0ce6e928c7d0f54e","status":"verified","terms":["Neferure","Thutmose"],"hint":["appears next behind"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n102"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.103","hash":"3e676a679a1ea2a4","status":"verified","hint":["never married"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n102"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.103","hash":"6e9866bf59d271b5","status":"verified","missing":["16"],"hint":["16th year of Hatshepsut"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n102"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.113","hash":"46a32d42f2e2a15d","status":"verified","missing":["Ramose","Hatnefer","Senenmut"],"hint":["Rames","the mother, Hat"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n112"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.201","hash":"df7aa22e284ca91b","status":"verified","terms":["Berlin"],"hint":["Berlin","head of the little Princess"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n200"}
+]}

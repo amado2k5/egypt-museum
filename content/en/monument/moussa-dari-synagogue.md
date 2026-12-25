@@ -9,4 +9,4 @@ One report says that the synagogue was built in 1926. {cite:moment-cairo-codex} 
 
 The book was the Cairo Codex, 567 pages of gazelle skin. Its own note says that it was written in 894. Crusaders seized it in Jerusalem in 1099, and a man from Cairo paid a great sum for it. {cite:moment-cairo-codex}
 
-A bomb in the Karaite quarter killed 22 people in June 1948. Later many Karaites were held without trial. Most left the country, the last of them in the 1980s. After that the book was not seen again. {cite:moment-cairo-codex}
+In June 1948, in the year of the war over Palestine, a bomb in the Karaite quarter killed 22 people. The article that tells this does not say who threw it. {cite:moment-cairo-codex} Between 1948 and 1967 the Egyptian state held many Karaites without trial. Most left the country, the last of them in the 1980s. After that the book was not seen again. {cite:moment-cairo-codex}

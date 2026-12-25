@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/bnf-prisse-davennes","loc":"","hash":"161a031df30fc8cb","status":"unverifiable-by-index"},
+{"s":"source/bnf-prisse-davennes","loc":"","hash":"3e070ebb46669c33","status":"unverifiable-by-index"},
+{"s":"source/bnf-prisse-davennes","loc":"","hash":"e59490306425e334","status":"unverifiable-by-index"},
+{"s":"source/college-de-france-oldest-book","loc":"","hash":"1a00051c2f3d34b1","status":"unverifiable-by-index"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.155","hash":"c44368e81f9c52b3","status":"verified","hint":["barbarously destroyed"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n154"},
+{"s":"source/theban-mapping-project-emile-prisse-davennes","loc":"","hash":"99fef017af3bdd99","status":"unverifiable-by-index"}
+]}

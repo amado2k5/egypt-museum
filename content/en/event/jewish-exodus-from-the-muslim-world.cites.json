@@ -1,5 +1,7 @@
 {"v":1,"cites":[
 {"s":"source/egypt-a-country-study-1991","loc":"p.105","hash":"248a781631e2f1af","status":"verified","terms":["1956","Israel","Britain","France","Suez"],"hint":["concealed the cooperation","ultimatum"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.109","hash":"6d488574f0b43d3f","status":"verified","hint":["expelled"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.174","hash":"bc2ca4812136025e","status":"verified","terms":["80,000","1948"],"missing":["American"],"hint":["80,000"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/frus-1955-57v16","loc":"p.1234","hash":"29c0ef267ea93f40","status":"verified","terms":["Nasser"],"hint":["pressures exerted"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml"},
 {"s":"source/frus-1955-57v16","loc":"p.1234","hash":"9c4d6277b230f674","status":"verified","terms":["250","Jews"],"hint":["250 stateless Jews"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml"},
 {"s":"source/jvl-jewish-refugees-from-arab-countries","loc":"","hash":"3a43cb3488274aa7","status":"unverifiable-by-index"},

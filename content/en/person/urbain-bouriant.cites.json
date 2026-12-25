@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.51","hash":"3e12df8ee01b4ea2","status":"verified","terms":["Bouriant"],"hint":["incredibly numerous errors","now missing entirely"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n50"},
+{"s":"source/khitat-maqrizi","loc":"v.4 p.37","hash":"b0b230486480dcdc","status":"verified","terms":["Bouriant","Cairo","French"],"missing":["Urbain","Maqrizi"],"hint":["Bouriant","without having recovered"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/lockyer-the-dawn-of-astronomy-1894","loc":"p.246","hash":"e8b7655defd67de4","status":"verified","terms":["Medinet","Habu"],"hint":["superintending excavations"],"offset":0,"leaf":"https://archive.org/details/dawnofastronomys00lockuoft/page/n245"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"1433429c7bb5ded8","status":"verified","terms":["1881"],"missing":["Cairo","French"],"hint":["Arrivé au Caire le 5 janvier 1881"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"3a1e495fb9295768","status":"verified","missing":["1886"],"hint":["Bouriant y ouvrit une imprimerie"],"leaf":"https://www.gutenberg.org/ebooks/10768"}
+]}

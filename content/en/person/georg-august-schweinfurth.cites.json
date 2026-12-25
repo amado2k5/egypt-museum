@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/andrews-a-descriptive-catalogue-of-the-tertiary-vertebrata-of-1906","loc":"p.19","hash":"2365f65a0ff8dee0","status":"verified","hint":["Schweinfurth","1879"],"offset":0,"leaf":"https://archive.org/details/descriptivecatal00andr/page/n18"},
+{"s":"source/andrews-a-descriptive-catalogue-of-the-tertiary-vertebrata-of-1906","loc":"p.19","hash":"bc8040a1c4f201e8","status":"verified","terms":["Schweinfurth"],"hint":["Schweinfurth","1879"],"offset":0,"leaf":"https://archive.org/details/descriptivecatal00andr/page/n18"},
+{"s":"source/hydria-sadd-al-kafara","loc":"","hash":"1407e0bcf75097d5","status":"unverifiable-by-index"},
+{"s":"source/hydria-sadd-al-kafara","loc":"","hash":"bc8040a1c4f201e8","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.130","hash":"ed063f73eafea189","status":"verified","hint":["Schweinfurth"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n129"},
+{"s":"source/schweinfurth-heart-of-africa-1874","loc":"","hash":"b4f29c9bfdeef8d1","status":"unverifiable-by-index"}
+]}
