@@ -22,7 +22,7 @@ const BEFORE_ARABIC = 600;
  * The wife of a king did not rule, and no more did the king's daughter who was the God's Wife of Amun: the source uses
  * one word for all of them, and its description tells them apart.
  */
-const RULED = new Set(['queen regnant', 'female pharaoh', 'sovereign']);
+const RULED = new Set(['queen regnant', 'female pharaoh', 'sovereign', 'king']);
 const DID_NOT_RULE = /\bqueen consort\b|\bprincess\b.{0,20}\bpriest(?:ess)?\b/i;
 /** Words for a public life of today, which the source puts on kings, their wives and their viziers. Its description names the few who had one. */
 const OF_TODAY = new Set(['politician', 'statesperson']);

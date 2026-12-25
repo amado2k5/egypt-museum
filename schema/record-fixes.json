@@ -741,6 +741,7 @@
   ],
   "former": [
     ["holder/museum-of-islamic-art-q1148353", "holder/museum-of-islamic-art-doha"],
+    ["person/nebkaure-khety-ii", "person/nebkaure-khety"],
     ["holder/museum-of-islamic-art-q1954632", "holder/museum-of-islamic-art-berlin"],
     ["monument/sun-temple-of-niuserre", "monument/sun-temple-of-nyuserre"],
     ["place/gebel-al-silsila", "monument/gebel-el-silsila"],

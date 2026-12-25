@@ -13,7 +13,7 @@ It keeps the museum's rules for other people's sites (D336, D350):
   in words, when it answers 401 or 403, or when it does not answer;
 - a path that robots.txt closes is not asked for;
 - one request at a time to a site, at least three seconds apart, or as long as its Crawl-delay says;
-- a page that says no (401, 403, 429) ends the visit to that site. No page is asked for twice.
+- a page that says no (401, 403, 429) or says nothing ends the visit to that site. No page is asked for twice.
 
 Python standard library only.
 """
@@ -154,8 +154,8 @@ def visit(host: str, pages: list[tuple[str, str]], out: Path) -> tuple[str, str,
             continue
         time.sleep(wait)
         status, kind, body = ask(url)
-        if status in (401, 403, 429):
-            notes.append(f'answered {status}, visit ended')
+        if status in (0, 401, 403, 429):
+            notes.append(f'answered {status or "nothing"}, visit ended')
             break
         if status != 200 or 'html' not in kind:
             notes.append(f'{slug}: {status or "no answer"} {kind[:40]}')

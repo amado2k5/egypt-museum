@@ -34,6 +34,8 @@ test('a queen consort is no queen regnant, and a queen who ruled keeps the word'
   assert.match(oddFact('person', { k: 'occupation', v: 'queen regnant' }, -1700, 'ancient Egyptian queen consort')!, /consort/);
   assert.match(oddFact('person', { k: 'office', v: 'queen regnant' }, undefined, 'Ancient Egyptian queen consort')!, /consort/);
   assert.equal(oddFact('person', { k: 'title', v: 'queen consort' }, -1700, 'ancient Egyptian queen consort'), undefined);
+  assert.match(oddFact('person', { k: 'title', v: 'king' }, undefined, 'Ancient Egyptian queen consort')!, /consort/);
+  assert.equal(oddFact('person', { k: 'title', v: 'king' }, 1951, 'King of Egypt'), undefined);
   assert.equal(oddFact('person', { k: 'occupation', v: 'queen regnant' }, -1760, 'Egyptian queen regnant'), undefined);
   assert.equal(oddFact('person', { k: 'occupation', v: 'queen regnant' }, -115, 'Queen of Egypt from 116–115 BC'), undefined);
   assert.equal(oddFact('person', { k: 'occupation', v: 'queen regnant' }, -115), undefined);
