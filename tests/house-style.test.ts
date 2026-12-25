@@ -108,3 +108,8 @@ test('the names of peoples, lands and faiths have a capital', () => {
     ['the romance of an egyptologist, www.egypt.org/cairo', 'the romance of an egyptologist, www.egypt.org/cairo'],
   ]) assert.equal(properNames(from), to);
 });
+
+test('empty fields of a catalogue leave no row of commas', () => {
+  assert.equal(plainFact({ k: 'object name', v: 'Inlay, eye,,,,asdfsdf' })?.v, 'Inlay, eye');
+  assert.equal(plainFact({ k: 'object name', v: 'Relief,, Tomb of Neferu' })?.v, 'Relief, Tomb of Neferu');
+});
