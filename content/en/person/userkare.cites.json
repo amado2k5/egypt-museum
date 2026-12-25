@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.274","hash":"1f71509d0f088fac","status":"verified","terms":["Wadi","Hammamat","Ity"],"hint":["probably the personal name of this"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n273"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.274","hash":"2277d99861b7ec2a","status":"verified","hint":["200 soldiers and 200 workmen","about July 7th"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n273"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.274","hash":"56046a555e12f334","status":"verified","terms":["Saqqara","Manetho"],"hint":["Abydos List this name is recorded","List omits it, as does Manetho"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n273"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.274","hash":"c67a6a08ebfc0b57","status":"verified","terms":["Userkare"],"missing":["Teti"],"hint":["The murdered king left behind him","the crown was seized"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n273"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.274","hash":"d42ec1868cdf2a14","status":"verified","missing":["Pepi"],"hint":["regarded as a usurper"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n273"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.275","hash":"35b5ab512a0173cf","status":"verified","missing":["Ity"],"hint":["all traces of it have now vanished","we only know its empty name"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n274"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.275","hash":"645901c821816b72","status":"verified","hint":["felt very insecure upon his throne"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n274"},
+{"s":"source/wikidata","loc":"Q258637","hash":"146f3c4907a508b2","status":"unverifiable-by-index"}
+]}

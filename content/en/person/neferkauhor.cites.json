@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"552239","hash":"c22664b6ad109397","status":"unverifiable-by-index"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"709b95bd630dc47b","status":"verified","missing":["Shemai"],"hint":["seems to be the son of the same","only to seven nomes"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"7ab826d0e3af3856","status":"verified","terms":["Coptos"],"missing":["Qift"],"hint":["have been found at Coptos"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"a4e17357311b6390","status":"verified","terms":["Min"],"hint":["for the service of a statue of the King in the Temple of Min"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"d4610e7ec5392bff","status":"verified","terms":["Neferkauhor"],"missing":["Shemai"],"hint":["Director of Upper Egypt","all the twenty-two nomes"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"e516df84bc1d1c6c","status":"verified","hint":["created as a check to the authority","as a hereditary office"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.316","hash":"ff492593434fdc63","status":"verified","hint":["2nd month of the season Pero"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n315"}
+]}

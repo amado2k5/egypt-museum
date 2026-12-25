@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+A wooden figure of King Hor stands in its shrine as if it were about to walk out. {cite:budge-history-of-egypt-1902 v.3 p.95 "as if in the act of walking, in a wooden shrine"} It shows his ka, the double of a man that was thought to live on after his death. The sign for the ka is fixed above its head, and the eyebrows and nails had thin leaves of gold. {cite:budge-history-of-egypt-1902 v.3 p.95 "Above the head of the statue was fixed|covered with thin leaves of gold"} In 1902 [Wallis Budge](/person/e-a-wallis-budge/) knew of no other figure like it. {cite:budge-history-of-egypt-1902 v.3 p.95 "of a dead man is unique"} It is now in [Cairo](/holder/egyptian-museum/). {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.287 "Cairo Museum"}
+
+[Jacques de Morgan](/person/jacques-de-morgan/) found the tomb at [Dahshur](/place/dahshur/) in 1894. {cite:budge-history-of-egypt-1902 v.3 p.94 "by M. de Morgan in 1894"} It is small for a king, and it lies beside the pyramid of [Amenemhat III](/person/amenemhat-iii/). {cite:budge-history-of-egypt-1902 v.3 p.96 "not a suitable"} {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.308 "interred in a tomb beside his pyramid"} So de Morgan thought that Hor had ruled together with Amenemhat and had died before him. {cite:budge-history-of-egypt-1902 v.3 p.96 "co-regent dying soon after"} James Breasted saw a difficulty. A list of kings has the same throne name in a later dynasty. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.308 "of the Thirteenth or Fourteenth Dynasty in the Turin list"} The museum's record puts Hor in the Thirteenth Dynasty. {cite:wikidata Q375353}
