@@ -811,3 +811,43 @@ set closes most of their points; the rest are in work.
   a bishop of Alexandria's quarrel with an emperor told one side's violence, and now tells both.
 - **Three more doors.** The Penn Museum's site shuts out programs like us: we use the data file that it gives to everybody, and do not read its pages. The pages of University College London and of
   Smithsonian Magazine answered in the afternoon and refused in the evening. We do not ask them again, and nobody has compared 26 of our texts with those pages a second time.
+
+
+## 24 December 2026 · Set 38 · Nobody without a story
+
+- **Somebody counted the kings.** Ptolemy XII had a story and Ramesses VII had none. A count showed it: 762 kings, queens, princes and governors had a page with facts and no word on what they did. Five writers looked
+  up the 501 best known of them, from the king whose sign was two falcons to the last queen, who later painted portraits to earn her living. 248 have a story now. After the
+  rulers came the scholars, saints, officers and artists whom most languages of the world know.
+- **1,023 new accounts**, 702 of them on people. The rulers without one are names of which our books know a tomb, a year or a seal and nothing more. They keep their card with facts. We did not write "little is known" five hundred times.
+- **Whom our own texts name.** Readers met the scholar Weigall, the writer Josephus, the city of Byblos and the Land of Punt in our texts and could not open them, because their entries name another country
+  than Egypt. 201 such subjects have a page now.
+- **The name of your village.** A list of places had given us "Abū al Maţāmīr al Baḩrī". Somebody who lives there would write "Abu al-Matamir al-Bahri". 9,293 names stand in plain letters now, and the search still
+  knows the scholar's form.
+- **471 more pages with an account have a picture**, 310 of them on people.
+- The museum has 3,036 texts with 26,696 citations. The tool found the words of 20,429 on the page that they name. The other 6,267 point to web pages and to records, which it cannot open; the writers read those themselves.
+
+**What went wrong, and what it taught.**
+
+- **"501" was not all.** Our own notes said for half a day that 501 rulers had no story. That was the list that went to the writers, and the list had a limit. A second count found 261 more names below the limit, among them the king of
+  "The Eloquent Peasant". The number in a public sentence comes from the whole now, not from a list.
+- **The gap that no reader saw.** Reviewers had read hundreds of texts and found faults in them. Not one could find a text that was not there. Only a list of all rulers, laid beside the list of all texts, showed it.
+- **A tool that said "0" and had read nothing.** Our tool for hard facts was given the names of files and expected something else. It found no file, and it reported no problem. It stops now and says so. Then all 345 texts were
+  read by it again.
+- **One side's dead.** Seven texts on the war of 1973 gave the Egyptian dead, about 8,000, and passed over the 2,523 Israelis. The number stood on the same page of the same book. It stands in the texts now.
+- **Raw code on seven pages.** Seven citations had lost a word and would have been shown to visitors as code. No check looked for a marker that is almost right. One does now.
+- **April is not September.** The school of Bahr el-Baqar was bombed in April 1970, and the museum put it into the years of Sadat, who came to power that autumn. In a year in which one chapter follows another, the day decides now.
+- **Nobody spoke Arabic yet.** The museum said that the vizier Rekhmire spoke Arabic, two thousand years before the language came to Egypt. So did the pages of 16 more people. A rule takes such lines out.
+- **An insult among the names.** Anyone can write an "also known as" at Wikidata. A writer saw that the description of a quarter of Cairo was a sentence that insults it. A search then found obscene words and an accusation of murder among
+  the Arabic names of living actresses, footballers and journalists. No check had looked for malice. All of it is out, and no ingest tool can write such a name past the new guard.
+- **A reason that nobody gave.** For a corrected date we had written a reason of our own, "the first farmers". No page says it. A test asked for the page, and the reason became the words of the page.
+- **A citizenship without a source.** A film star had a page because one line at Wikidata, without any reference, called her a citizen of Egypt. She has none now, and 65 more people who rest on such a line are listed.
+- **The name that we do not write.** Two new texts named a movement whose naming is a question for the founder. The names are out, and the question stands in the list of open points.
+- **The harder half of the page.** A fresh reader laid 132 of the new texts beside their pages: 109 were right, and 11 left out something serious. Thieves confessed to robbing a king's tomb, and the text did not
+  say that they had been beaten first, as the page does. A city's own page passed over the fire that destroyed it. All of it is repaired. Our tool for hard facts now also reads the next page and knows words in Arabic, and two more
+  helpers read the other new texts with it, looking for this one fault only. They changed 81.
+- **A tool that was blind for the web.** One of these helpers told us what the tool could not see: it read books, and 395 of the new texts cite web pages. So we wrote a second small tool. It asks a site for its rules first, waits three
+  seconds between two pages, and goes away when a site says no. It read 510 pages and gave 143 hits. Most were menus and advertisements. Three texts needed one more sentence each, on torture under the emergency law, for example.
+- **Two men called Huy.** The story of the governor who was painted with giraffes and Nubian princes was written on the page of another governor of the same name, a century later. Nobody had compared the two entries. The text is out, and the
+  writer then compared every other name of that round with its namesakes.
+- **Ramesses II was no "statesperson".** Wikidata puts this word, or "politician", on kings, queens and viziers of every age, and we had printed it. 462 people who lived before 641 have lost it. A queen who was the wife of a king is no longer called "king" either.
+- **Two pages too heavy.** The table of sources had grown with every web page that we cite, until two pages were over our own limit for a slow phone. It lists collections and datasets again, and the single web pages have a list of their own.

@@ -91,6 +91,12 @@ The page gives one, or both, as the text says. Nothing here is an error that we 
 | Domitius Domitianus and Achilleus | two rebels, or one man with a nickname (Milne) |
 | Who murdered whom among the children of Sultan al-Nasir Muhammad | Ibn Taghribirdi and Muir differ on the death of Kujuk; both are told |
 | Years of birth of three modern Egyptians | Ahmad Ismail Ali 1917 or 1919; Bahiga Hafez 1908 (two pages) or 1912; Zaynab Fawwaz 1844 or 1846 |
+| Italy's march into Egypt in 1940 | 9 September in Wikidata, 13 September in the histories that the text cites |
+| The capitulation of Alexandria in 1801 | 30 August, 31 August or 2 September |
+| The Eighth Dynasty | about 11 years in Wikidata; 106 years for Manetho |
+| Father of Queen Mutnofret | Ahmose I in Wikidata; Amenhotep I for Petrie. The text gives both |
+| Wadjkare and Segerseni | two kings in Wikidata; one for Weigall. Both texts say so |
+| Death of Ismail Sidqi, of Radwa Ashour, birth of Kurt Sethe and of Edmond Jabès | days or years differ between Wikidata and the pages cited |
 | End dates of several dynasties, Yarmouk, Kadesh, Megiddo, the Battle of the Masts | our books differ |
 
 ## 4. What the writers inferred
@@ -147,6 +153,11 @@ the audio descriptions and captions of the films. The method page says so.
   sampled before their repair, with about 5 wrong of 60 for places and 5 of 50 for monuments.
 - Left out of the library: the census of 1882 (two pictures only), volume 2 of the census of 1917 (no table of villages), and the end of part 8 of the
   Khitat, which the scan does not have.
+- **Records that may mix two people of one name.** Seven records hold an office from after the death or before the birth: Mohammed Sultan, Mustafa Fahmi, Rashwan Mahfouz, Muhammad Mahmoud, Muhammad Abd al-Hadi
+  al-Gindi, Naguib Iskander and Hassan Nashaat. Somebody has to look at the entries of Wikidata one by one.
+- **Records with a weak line that no page of ours settles**: the parents and husband of Hetepheres I; "died in Saqqara" for General Djehuty, whose tomb our books do not know; "successor of Scorpion I" for the ruler Crocodile;
+  Khasekhem and Khasekhemwy as two kings, although Weigall takes them for one; Athanasius and Menas as "buried in" churches of the 20th century that hold their relics.
+- **When a parliament or a council ended.** 451 groups have a first year and no last year. A missing last year does not prove that the group still exists, so the page says nothing about it.
 - Everything that only a real deploy can prove (`06`, section 11).
 - The real Safari, a real phone, a screen reader, a paper printer. The checks use Playwright's builds of Chromium, WebKit (the engine of
   Safari) and Firefox, at fourteen sizes, with and without JavaScript. Four pages were printed to PDF and looked at.

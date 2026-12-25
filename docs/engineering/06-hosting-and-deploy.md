@@ -537,7 +537,7 @@ after a free million in each month. The free million belongs to the whole Cloudf
 | 1 | **Cloudflare secrets check** | `main` | none | Green. Five times "set"; the token is active and sees the Workers, both buckets and the zone; "the R2 keys read it", twice | 2 |
 | 2 | **Neo4j connection check** | `main` | none | Green. "Connected"; "Nodes: 0", or 1 when "Neo4j keep awake" was started before; "Last sync: none" | 0 |
 | 3 | Make the release public (below) | | | `false` | 0 |
-| 4 | **Neo4j sync** | `main` | "Dry run" set | Green. New: 123,077 nodes and 341,161 relationships. Stored before: 0 | 0 |
+| 4 | **Neo4j sync** | `main` | "Dry run" set | Green. New: 123,268 nodes and 341,523 relationships. Stored before: 0 | 0 |
 | 5 | **Neo4j sync** | `main` | "Dry run" **cleared** | Green. The same numbers, now written | 0 |
 | 6 | **Neo4j sync** | `main` | "Dry run" set | Green. Nothing new, nothing changed, nothing to remove | 0 |
 | 7 | **Media** | `main` | `environment: uat`, `plan_only` set | Green. Land: 2 of 2 archives, 3 operations. Media: 88,259 files in 14 packs, 88,273 operations, "would be REFUSED" at 20,000 | 0 |
