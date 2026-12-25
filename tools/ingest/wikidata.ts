@@ -804,7 +804,7 @@ function build(k: Kept, id: string): Rec {
     chapter = (k.cls === 'person'
       ? (end ? chapterForDate(end, yearFor(end) - (rough(end) ? 0 : 10)) : start ? chapterForDate(start, yearFor(start) + (rough(start) ? 0 : 30)) : chapterForDate(floruit?.[0]))
       // A state with a last year only: the year before it, for in its last year the next one begins.
-      : start ? chapterForDate(start, yearFor(start)) : chapterForDate(end, end && end.y !== 1 ? yearFor(end) - 1 : end?.y))?.id;
+      : start ? chapterForDate(start, yearFor(start), end) : chapterForDate(end, end && end.y !== 1 ? yearFor(end) - 1 : end?.y))?.id;
   }
   // A person with no date of any kind, whose description names the dynasty: "18th Dynasty".
   if (!chapter && k.cls === 'person') {
