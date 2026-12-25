@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"545554","hash":"3fabe362f852a392","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"548344","hash":"5e70a68569a1669f","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"548344","hash":"c51b6fd863f4149b","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"551111","hash":"ee133c761e1c172f","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"551784","hash":"af57013dc33e3d74","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"587035","hash":"fd97bb076d7af09f","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"625672","hash":"fd97bb076d7af09f","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.73","hash":"3fabe362f852a392","status":"verified","missing":["Meritamun"],"hint":["the tomb had been reopened","burial of a daughter of Panezem","found in the passage"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n72"},
+{"s":"source/wikidata","loc":"Q290601","hash":"5e70a68569a1669f","status":"unverifiable-by-index"}
+]}

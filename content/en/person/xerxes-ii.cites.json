@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.100","hash":"9da560bb8370fa8f","status":"verified","terms":["Artaxerxes"],"hint":["forty years"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n99"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.103","hash":"67e065c10e91b3e2","status":"verified","hint":["there are no remains in Egypt","could have had no influence on her destinies"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n102"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.103","hash":"6a3435d015a27b29","status":"verified","terms":["Xerxes","Persia","Sogdianus"],"hint":["was murdered by his","Sogdianus"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n102"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.103","hash":"6abfcd96769eb982","status":"verified","missing":["Samuel","Sharpe"],"hint":["from two to twelve months"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n102"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.103","hash":"9395a6f769d2666f","status":"verified","terms":["Ochus","Darius"],"hint":["reigned seven months","under the name of Darius II"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n102"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.238","hash":"6abfcd96769eb982","status":"verified","missing":["Wallis","Budge"],"hint":["for two months"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n237"},
+{"s":"source/wikidata","loc":"Q272043","hash":"9b1517f7f8804e86","status":"unverifiable-by-index"}
+]}
