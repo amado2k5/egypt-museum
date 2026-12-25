@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.372","hash":"9f262497e4b783fd","status":"verified","missing":["James","Breasted"],"hint":["Ugarit","far from showing"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n371"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.582","hash":"5f9d69f9e38b781d","status":"verified","terms":["Kadesh","Ramesses"],"missing":["Hittites"],"hint":["Ugarit"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n581"},
+{"s":"source/krug-the-tell-el-amarna-period-the-relations-of-egypt-1901","loc":"p.59","hash":"6e34d4bfccbe4533","status":"verified","terms":["Half"],"hint":["Fire hath devoured the city"],"offset":0,"leaf":"https://archive.org/details/tellelamarnaperi00kruguoft/page/n58"},
+{"s":"source/pfeiffer-tell-el-amarna-and-the-bible","loc":"","hash":"e805d8ea36a62fb4","status":"verified","terms":["Ugarit","Ras","Shamra"],"missing":["Syria"],"hint":["Ras Shamra","cuneiform alphabet"],"leaf":"https://www.gutenberg.org/ebooks/58065"}
+]}

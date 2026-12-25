@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/maspero-legyptologie","loc":"","hash":"7e21419a9693ba75","status":"verified","missing":["Greek","Menander"],"hint":["le Papyrus de Ménandre"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/petrie-ancient-egypt","loc":"v.4 p.61","hash":"1c1d7b7660b76566","status":"verified","terms":["Asyut","War"],"missing":["World"],"hint":["Lefebvre","still at the War"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34009/page/n60"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.104","hash":"d2d0e17bfaf5be33","status":"verified","missing":["Lefebvre"],"hint":["Petosiris","High Priests of Hermopolis"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n103"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.100","hash":"f4d186b39529a3cd","status":"verified","hint":["untimely death of an infant"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n99"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.104","hash":"e5ddfb3de4f0fb22","status":"verified","hint":["between the poor and the rich"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n103"},
+{"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.108","hash":"5a04d71d38a829bc","status":"verified","terms":["British","Lefebvre"],"missing":["1906"],"hint":["Lefebvre and Weigall"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"}
+]}

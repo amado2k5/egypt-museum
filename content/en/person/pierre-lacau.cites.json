@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.174","hash":"96cba396f7bf81f9","status":"verified","terms":["Pierre","Lacau"],"missing":["Tutankhamun","1922"],"hint":["Pierre Lacau"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n173"},
+{"s":"source/hardwick-grave-matters-2022","loc":"","hash":"49e0b6d01b3a28ee","status":"unverifiable-by-index"},
+{"s":"source/hardwick-grave-matters-2022","loc":"","hash":"8b3e8c21975b86d5","status":"unverifiable-by-index"},
+{"s":"source/hardwick-grave-matters-2022","loc":"","hash":"96cba396f7bf81f9","status":"unverifiable-by-index"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"13b1f5ac11dfc65c","status":"verified","missing":["Museum"],"hint":["les Cercueils du Moyen Empire"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"656f0f785c63b38d","status":"verified","terms":["Lacau","1912"],"missing":["French","Cairo","Rawash"],"hint":["remplacé en juillet suivant par M. Lacau"],"leaf":"https://www.gutenberg.org/ebooks/10768"}
+]}
