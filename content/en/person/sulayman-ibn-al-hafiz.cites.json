@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1021","hash":"18f681ce4d9a096d","status":"verified","hint":["ابنه سليمان","شهرين ومات"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1020"},
+{"s":"source/nujum-zahira","loc":"v.6 p.243","hash":"18f681ce4d9a096d","status":"verified","hint":["شهورا"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.6 p.243","hash":"d823681418a45869","status":"verified","missing":["Hasan"],"hint":["حسن","اعتقال أبيه"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.6 p.243","hash":"e629dc5b8c8f613e","status":"verified","missing":["Sulayman"],"hint":["سليمان وهو أكبرهم","مقاساة الوزراء"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

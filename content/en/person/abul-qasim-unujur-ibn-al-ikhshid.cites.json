@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.949","hash":"98e82ddc445e43a2","status":"verified","missing":["Jerusalem"],"hint":["القدس فدفن عند أبيه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n948"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.109","hash":"cd4bfa0074b74ddc","status":"verified","terms":["Ikhshid","946"],"hint":["July, 946"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n108"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.110","hash":"b0211e4104c7c943","status":"verified","terms":["961"],"missing":["Unujur"],"hint":["946-961"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n109"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.111","hash":"cd4bfa0074b74ddc","status":"verified","terms":["Ikhshid"],"missing":["946"],"hint":["only fourteen"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n110"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.111","hash":"e54025b7c01d378b","status":"verified","terms":["Kafur"],"hint":["slave bought"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n110"},
+{"s":"source/nujum-zahira","loc":"v.4 p.293","hash":"5c0a5233c673735d","status":"verified","missing":["400,000"],"hint":["أربعائة ألف دينار","كافور"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.4 p.294","hash":"1cc494d1e690a379","status":"verified","hint":["ونهب مصر","وقتله"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.4 p.294","hash":"63c5ba5b245b4ad7","status":"verified","missing":["Unujur","Kafur"],"hint":["وأخذ أملاك أبيك"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.4 p.295","hash":"05317128972061fb","status":"verified","missing":["Unujur"],"hint":["أربعَ عشرة سنة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.4 p.295","hash":"43479f848f259d39","status":"verified","missing":["Kafur"],"hint":["الرملة","فأعلمت أمه كافورا","فاصطلحا"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

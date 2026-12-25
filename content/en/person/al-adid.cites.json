@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1024","hash":"7a48b7c49b3385e9","status":"verified","missing":["Saladin"],"hint":["غير فرس واحد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1023"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1025","hash":"267697408188b402","status":"verified","hint":["إحدى وعشرون سنة","بثلاثة أيام"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1024"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1025","hash":"7a48b7c49b3385e9","status":"verified","missing":["Saladin"],"hint":["وأخذ دور الأمراء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1024"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.200","hash":"025c17190016d118","status":"verified","terms":["Adid"],"hint":["childhood made him easy"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n199"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.200","hash":"34cfe2644c0b616c","status":"verified","terms":["1171","Fatimid"],"missing":["Friday","Caliphate"],"hint":["1171"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n199"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.204","hash":"56b4561a830a36ef","status":"verified","hint":["Hugh of","throne"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n203"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.205","hash":"56b4561a830a36ef","status":"verified","hint":["glove","forcing a smile"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n204"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.205","hash":"8b462deccb469be2","status":"verified","terms":["Arabic"],"hint":["William of Tyre","not recorded by the Arabic"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n204"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.208","hash":"d4de664a733e0e63","status":"verified","terms":["Cairo","1168","Nur","Din","Damascus"],"missing":["Crusaders"],"hint":["wives' hair","supplication"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n207"}
+]}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.945","hash":"45dcf0fe7a6d77ce","status":"verified","missing":["Thousands"],"hint":["قتل فيها آلاف من الناس"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n944"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.947","hash":"28da9bf0e7af9d36","status":"verified","missing":["Jerusalem"],"hint":["فحمل إلى بيت المقدس"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n946"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.947","hash":"67d4dd8937ef22b4","status":"verified","missing":["Takin","Fustat"],"hint":["فأسقط كثيراً من الرجالة","أهل الشر والنهب"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n946"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.103","hash":"fcaaf67a22004110","status":"verified","terms":["Baghdad","910"],"hint":["Tekin","910","924"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n102"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.104","hash":"34561997bacfe929","status":"verified","terms":["Takin","Giza"],"missing":["Fatimids"],"hint":["double","Giza"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n103"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.104","hash":"e41ed5f401e0af18","status":"verified","terms":["914","Alexandria"],"missing":["Fatimids","Tunisia"],"hint":["July, 914","Alexandria"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n103"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.105","hash":"e8e79dac140d8871","status":"verified","terms":["Takin","933"],"hint":["March, 933"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n104"},
+{"s":"source/nujum-zahira","loc":"v.4 p.212","hash":"0e384d888b9a9818","status":"verified","missing":["Jerusalem"],"hint":["بإخراج الدينورى"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.4 p.212","hash":"5102167d610dd2af","status":"verified","hint":["خوفا من وقوع فتنة","ولم يصل قبله أحد"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}
