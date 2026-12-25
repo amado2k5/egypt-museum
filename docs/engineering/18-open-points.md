@@ -162,6 +162,10 @@ the audio descriptions and captions of the films. The method page says so.
 - Pictures of new buildings that came with the image statements of Wikidata (D309).
 - Set 36 (D339): the staircase of the Grand Egyptian Museum with the statues of kings, the Suez Canal Bridge and the railway bridge of
   El Ferdan are works of our time in part or whole. The museum shows them as things in use. A person who knows the law should look.
+- Set 38: the word on Egyptian photographs of the 1930s to the 1960s (actors, singers, writers) rests on the same reading of the law (D306).
+  The date of the photograph of Queen Nazli is the one of its file page. For four portraits the National Portrait Gallery in London says that
+  its photographs of old paintings are its own; Wikimedia Commons and the museum follow the law of the United States, which sees no new right.
+- One file can stand for two persons of one name or one statue. It opens only one of the two pages, and the other page has no picture (Heraklonas, Nebettawy).
 - The picture of Philo of Alexandria is an engraving of 1584, taken from a book of 1952. Commons says public domain; the retouching of 1952 is the doubt.
 - al-Mansur, al-Muqtadir, al-Musta'sim, Harun al-Rashid and Hasan-i Sabbah still show a picture that a painter made up centuries later. The
   page of al-Shafi'i lost its own for that reason (D301) and shows the cemetery that bears his name.

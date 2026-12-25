@@ -2183,3 +2183,9 @@ data to everybody under CC BY: the museum uses the data file and reads no page, 
 **D351 · Nobody who died before the Arab conquest spoke Arabic.** Wikidata gave the vizier Rekhmire and the queen Tjuyu "language: Arabic", because someone had filled a table with the
 language of the country today. `tools/ingest/lib/odd-facts.ts` leaves "Arabic" and "Egyptian Arabic" out when the last known year of a person is before 600. 32 lines went. "Old Arabic" stays: Plutarch
 says that Cleopatra spoke the language of the Arabians.
+
+**D352 · A god is shown by an old work, and not by a drawing of our time.** Wikidata names a vector drawing for Aker, Nun, Shai and other gods.
+Such a drawing is neat, but it is somebody's idea of today. Their pages show a relief, a papyrus or a statue whose own file page names the god,
+and a god without such a picture has none. For states and topics the same holds: 19 states show a thing of their time from the museum's own
+collection. An animal that died out millions of years ago can only be shown by a bone or by a painter; then the caption says that an artist
+imagines it. Set aside: a drawing for every god. Cost: Aker, Heka, Hu, Sah, Shai, Wadj-wer and some others still have no picture.
