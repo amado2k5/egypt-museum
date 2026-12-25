@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/amarna-project-central-city","loc":"","hash":"5f83eda4747e8438","status":"unverifiable-by-index"},
+{"s":"source/pfeiffer-tell-el-amarna-and-the-bible","loc":"","hash":"148a8bfc4f7e4670","status":"verified","hint":["never rebuilt"],"leaf":"https://www.gutenberg.org/ebooks/58065"},
+{"s":"source/pfeiffer-tell-el-amarna-and-the-bible","loc":"","hash":"179545f807b9a954","status":"verified","terms":["1931","1937"],"hint":["took over direction of the work in 1930","1931 and 1937"],"leaf":"https://www.gutenberg.org/ebooks/58065"},
+{"s":"source/pfeiffer-tell-el-amarna-and-the-bible","loc":"","hash":"f5c741d5463e94a6","status":"verified","terms":["John","Pendlebury","Amarna","Akhenaten"],"hint":["Pendlebury"],"leaf":"https://www.gutenberg.org/ebooks/58065"},
+{"s":"source/wikidata","loc":"Q6252469","hash":"a2e31be421a7b385","status":"unverifiable-by-index"}
+]}

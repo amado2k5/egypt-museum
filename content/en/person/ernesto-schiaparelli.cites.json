@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.125","hash":"5b55af077678dd7c","status":"verified","terms":["Ernesto","Schiaparelli","Turin"],"missing":["Museo","Egizio","Kha","Nefertari"],"hint":["Director of the Egyptian Museum in Turin"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n124"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.129","hash":"5b55af077678dd7c","status":"verified","terms":["Ernesto","Schiaparelli","Turin","Kha","Nefertari"],"missing":["Museo","Egizio"],"hint":["untouched tomb of the architect Kha","splendid tomb of Nefertari"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n128"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.129","hash":"676e92c318d6a88f","status":"verified","terms":["1903","1920"],"hint":["twelve seasons"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n128"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.81","hash":"cb02cc57fc6e303c","status":"verified","terms":["English"],"missing":["1921"],"hint":["brought much away"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n80"},
+{"s":"source/weigall-the-glory-of-the-pharaohs-1923-ia-gloryofpharaohs0000weig-p7v1","loc":"p.149","hash":"40bc6e5efc4eb5ed","status":"verified","hint":["without finding anything of much importance"],"offset":0,"leaf":"https://archive.org/details/gloryofpharaohs0000weig_p7v1/page/n148"},
+{"s":"source/weigall-the-glory-of-the-pharaohs-1923-ia-gloryofpharaohs0000weig-p7v1","loc":"p.150","hash":"40bc6e5efc4eb5ed","status":"verified","hint":["palm-leaf fan","a few months old"],"offset":0,"leaf":"https://archive.org/details/gloryofpharaohs0000weig_p7v1/page/n149"}
+]}

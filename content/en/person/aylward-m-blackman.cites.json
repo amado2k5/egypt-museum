@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.487","hash":"20f8edaf26e456ac","status":"verified","terms":["1915","Beja"],"hint":["BLACKMAN","Beja herdsmen"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n486"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.487","hash":"3ec559549a70c975","status":"verified","terms":["Aylward","Blackman","Meir"],"hint":["squaring left on the walls"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n486"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.228","hash":"3ec559549a70c975","status":"verified","terms":["Blackman","Meir"],"missing":["Aylward"],"hint":["clearing and copying"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n227"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.23","hash":"d8f11d1aae010a40","status":"verified","terms":["1927","Erman"],"missing":["English","Adolf"],"hint":["translation by A.M. Blackman, 1927"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n22"},
+{"s":"source/petrie-ancient-egypt","loc":"v.3 p.47","hash":"2ebf489290e1a920","status":"verified","terms":["Meir"],"hint":["suffered under official treatment"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34008/page/n46"},
+{"s":"source/wikidata","loc":"Q793089","hash":"d83e2303f8f095b8","status":"unverifiable-by-index"}
+]}

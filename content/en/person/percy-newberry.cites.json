@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.296","hash":"135ed4e9bebe995d","status":"verified","terms":["1900","Rekhmire"],"hint":["first instalment of his complete copies"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n295"},
+{"s":"source/ayrton-pre-dynastic-cemetery-at-el-mahasna-1911","loc":"p.134","hash":"44bad0daf3cd7237","status":"verified","terms":["Beni","Hasan","Archaeological","Survey","1890"],"missing":["91"],"hint":["BENI HASAN","For 1890-1"],"offset":0,"leaf":"https://archive.org/details/predynasticceme00ayrt/page/n133"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.355","hash":"bb8cc93b4dabda59","status":"verified","terms":["Abd","Qurna","Thebes"],"missing":["Sheikh"],"hint":["most ancient remains at Thebes"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n354"},
+{"s":"source/lucas-ancient-egyptian-materials-1926","loc":"p.41","hash":"325bd568b485917e","status":"verified","terms":["Flinders","Petrie","Hawara","Kahun","Gurob"],"hint":["Newberry","Vegetable Remains"],"offset":0,"leaf":"https://archive.org/details/AncientEgyptianMaterials/page/n40"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.109","hash":"786c746a08c59f21","status":"verified","terms":["University","Cairo"],"missing":["1929"],"hint":["Professor Newberry"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n108"},
+{"s":"source/wikidata","loc":"Q1860948","hash":"c82b9515c6c6d3f5","status":"unverifiable-by-index"}
+]}

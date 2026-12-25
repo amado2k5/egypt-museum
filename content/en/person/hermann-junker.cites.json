@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.162","hash":"d8023dba1ad30b9f","status":"verified","terms":["Flints","Fayum"],"hint":["Junker","Merimde"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n161"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.109","hash":"92dc1ffba9e72585","status":"verified","terms":["German","Institute","Cairo"],"missing":["1929"],"hint":["Director of the German Institute"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n108"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.136","hash":"4ee61bcdc8cbcb54","status":"verified","hint":["straw-lined granary pit"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n135"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.136","hash":"7681e60599fc7655","status":"verified","terms":["Junker","Merimde","Delta"],"missing":["Hermann"],"hint":["Merimde","western edge of the Delta"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n135"},
+{"s":"source/smith-the-migrations-of-early-culture-a-study-of-the","loc":"","hash":"6560da43140651cc","status":"verified","terms":["1914","Academy","Vienna","Giza"],"hint":["Excavations of the Vienna Imperial Academy of Sciences at the Pyramids of Gizah"],"leaf":"https://www.gutenberg.org/ebooks/62164"}
+]}

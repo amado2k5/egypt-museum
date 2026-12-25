@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Edward Ayrton led great digs in Egypt and let another man have the credit. {cite:weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1923 p.22 "we all united to give him the credit"} From 1906 he lived in the [Valley of the Kings](/place/valley-of-the-kings/) and led the work that [Theodore Davis](/person/theodore-m-davis/) paid for. {cite:weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1923 p.22 "Ayrton was nominated|lived on the spot"} There he opened the tomb of King [Siptah](/monument/kv47/). {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.508 "Ayrton|Siptah"} He was also in charge when the disputed grave [KV55](/monument/kv55/) was found. In the book about it, Davis printed only a short note by him. {cite:weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1923 p.22 "Mr. Ayrton was in charge"} {cite:weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1923 p.23 "a short note by Mr. Ayrton"} He had learned to dig at [Abydos](/monument/abydos/) with [Flinders Petrie](/person/flinders-petrie/). {cite:petrie-ancient-egypt v.15 p.15 "Weigall, Ayrton"} He died in Sri Lanka in 1914, at the age of 31. {cite:wikidata Q1293410}
