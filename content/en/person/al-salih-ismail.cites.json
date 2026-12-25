@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1852","hash":"96ccd78c49688f79","status":"verified","missing":["500,000","Syria"],"hint":["ألفى حجر بيض وألفى حجر حمر","خمسمائة ألف درهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1851"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1921","hash":"0039a926211d1de6","status":"verified","missing":["1345"],"hint":["ولم يزل يعتاده المرض حتى مات"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1920"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.135","hash":"271347ed507eebb4","status":"verified","terms":["Ismail"],"hint":["seventeen years of age"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n134"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.136","hash":"0039a926211d1de6","status":"verified","terms":["1345"],"hint":["1345"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n135"},
+{"s":"source/nujum-zahira","loc":"v.11 p.71","hash":"62262f7ccd0beb92","status":"verified","hint":["سبع تجاريد"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.93","hash":"4c424908c2bf42dc","status":"verified","missing":["Ahmad","Cairo","Ismail"],"hint":["فاقشعر السلطان"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.96","hash":"1f60c535aa2d1508","status":"verified","hint":["ولم يكن فى أولاد الملك الناصر خيرا منه"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.96","hash":"c14bb0819ffb71ef","status":"verified","missing":["Ittifaq"],"hint":["العوَّادة","السُّود"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.97","hash":"eb3d31b6a943c90d","status":"verified","missing":["Posts"],"hint":["والوظائف لا تُقْضّى إلا"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}
