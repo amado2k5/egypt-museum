@@ -112,8 +112,9 @@ These sentences join two sources that no author of ours joined.
 - **For want of a source**: the operettas of Sayyid Darwish, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae,
   the Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the Blue Qur'an (only its date ties the record to Egypt), the
   stele of Ankh-ef-en-Khonsu, Yuhanna al-Armani. Fourteen others of this line have an account now.
-- **Rulers without a story**: 287 of the 501 who had none before Set 38: 106 early kings, 18 late ones, 143 queens, princes and viceroys, 20 governors and caliphs. Our books know of them a name, a year, a
-  tomb or a seal and nothing that they did. Their pages keep the card with facts (D349).
+- **Rulers without a story**: 539 of the 762 kings, queens, princes, sultans and governors who had none before Set 38. The writers looked for all of the 501 with the most articles in the Wikipedias; 280 of these are left: 106 early kings, 18
+  late ones, 143 queens, princes and viceroys, 13 governors and caliphs. Our books know of them a name, a year, a tomb or a seal and nothing that they did. The other 259, most of them kings of Dynasties 7 to 17, were not
+  looked at one by one. Their pages keep the card with facts (D349).
 - **For the reader's sake or a person's**: the circumstances of the deaths of Asmahan and Soad Hosny, the killing of Princess Fathia, the
   faith of Laila Mourad, the rumour on Maimonides, cannibalism in the famine, scornful words of old books.
 - **By a rule of the museum**: pictures that show a prophet (described and linked), organisations on the block list (told as "an armed
