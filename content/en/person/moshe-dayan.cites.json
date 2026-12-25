@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.121","hash":"cb1e0d6c65c5e2a5","status":"verified","terms":["1974"],"hint":["January 18"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1964-68v19","loc":"p.238","hash":"156c2fbd5f68e2c8","status":"verified","terms":["Moshe","Dayan"],"missing":["Israel","1967","Sinai"],"hint":["Dayan as Defense Minister"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1964-68v19.xml"},
+{"s":"source/frus-1969-76v26","loc":"p.1","hash":"6de885a80745b2c2","status":"verified","terms":["1973","Washington","Israel"],"hint":["Dayan","pullback plan"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v26.xml"},
+{"s":"source/frus-1977-80v09ed2","loc":"p.122","hash":"5b8cefa91c228bf9","status":"verified","terms":["1978","Camp","David"],"hint":["Moshe Dayan, Foreign Minister"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v09Ed2.xml"},
+{"s":"source/jta-bahr-el-baqar-claims-1970","loc":"","hash":"3615c3a82ebf7761","status":"unverifiable-by-index"},
+{"s":"source/jta-dayan-on-bahr-el-baqar-1970","loc":"","hash":"4cc8bf76844ceb23","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q49077","hash":"156c2fbd5f68e2c8","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"p.111","hash":"c4872fcb19e8af29","status":"verified","terms":["Renouf"],"hint":["never been able to find them again"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n110"},
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"p.415","hash":"8997d4c1bf01aad7","status":"verified","terms":["1888","1890"],"hint":["Introduction by Mr. P. le Page Renouf"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n414"},
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"p.416","hash":"8997d4c1bf01aad7","status":"verified","terms":["1888"],"missing":["1890"],"hint":["June 6th, 1888"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n415"},
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"p.416","hash":"b9ac3e042b6f6bd1","status":"verified","terms":["Page","Renouf","Book","Dead","Ani"],"missing":["Peter","Guernsey","British","Museum"],"hint":["newly acquired"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n415"},
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"p.90","hash":"b9ac3e042b6f6bd1","status":"verified","terms":["Renouf","British","Museum"],"missing":["Peter","Page","Guernsey","Book","Dead","Ani"],"hint":["Renouf was appointed Birch's successor"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n89"},
+{"s":"source/naville-the-old-egyptian-faith-1909","loc":"p.369","hash":"403071a6b88e65bd","status":"verified","terms":["Renouf","Book","Dead"],"hint":["Translation and Commentary, continued by"],"offset":0,"leaf":"https://archive.org/details/oldegyptianfaith00navi/page/n368"},
+{"s":"source/wikidata","loc":"Q706076","hash":"b9ac3e042b6f6bd1","status":"unverifiable-by-index"}
+]}
