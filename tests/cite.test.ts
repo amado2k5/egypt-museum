@@ -63,6 +63,11 @@ test('the check passes when every marker has a good result', () => {
   assert.deepEqual(citeProblems('content/en/pages/about.md', 'No citation here.\n', null, SOURCES), []);
 });
 
+test('a marker without its word "cite:" is a problem, and the braces of a page template are not', () => {
+  assert.match(citeProblems('content/en/person/x.md', 'He read it. {budge-the-rosetta-stone "Berenice"}\n', null, SOURCES)[0]?.message ?? '', /is the word "cite:" missing/);
+  assert.deepEqual(citeProblems('content/en/pages/data.md', 'The museum has {{n:records}} records.\n', null, SOURCES), []);
+});
+
 test('the check fails when the results are missing, old or bad', () => {
   const file = 'content/en/person/x.md';
   const messages = (s: string | null, prose = PROSE, sources = SOURCES): string[] =>

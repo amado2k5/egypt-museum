@@ -1,7 +1,8 @@
 {"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.121","hash":"d8f367afcf1059f0","status":"verified","terms":["8,000","2,523","Israelis"],"hint":["8,000 killed","2,523"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.292","hash":"1ba4b1a8a9b551cd","status":"verified","terms":["Sadat","Shazly"],"missing":["Saad"],"hint":["Ismail"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
-{"s":"source/egypt-a-country-study-1991","loc":"p.346","hash":"8285d51494f337fe","status":"verified","missing":["8,000"],"hint":["Bar-Lev"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
-{"s":"source/egypt-a-country-study-1991","loc":"p.347","hash":"8285d51494f337fe","status":"verified","terms":["8,000"],"hint":["8,000 men were killed","isolated the Egyptian Third Army"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.346","hash":"d8f367afcf1059f0","status":"verified","terms":["Israelis"],"missing":["8,000","2,523"],"hint":["Bar-Lev"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.347","hash":"d8f367afcf1059f0","status":"verified","terms":["8,000","Israelis"],"missing":["2,523"],"hint":["8,000 men were killed","isolated the Egyptian Third Army"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/sis-ahmed-ismail-ali","loc":"","hash":"273dde2262e7c591","status":"unverifiable-by-index"},
 {"s":"source/sis-ahmed-ismail-ali","loc":"","hash":"2ed3c76f9fa9afb6","status":"unverifiable-by-index"},
 {"s":"source/sis-ahmed-ismail-ali","loc":"","hash":"4697722e3ade9d9a","status":"unverifiable-by-index"},

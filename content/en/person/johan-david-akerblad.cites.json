@@ -1,4 +1,5 @@
 {"v":1,"cites":[
+{"s":"source/budge-the-rosetta-stone","loc":"","hash":"789ec352dddb06b1","status":"verified","terms":["Alexander","Alexandria","Ptolemy","Isis"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
 {"s":"source/bunsen-egypts-place-in-universal-history-1867","loc":"p.399","hash":"b9c4de856aba46ee","status":"verified","terms":["Young"],"missing":["English","Thomas"],"hint":["sixteen characters"],"offset":0,"leaf":"https://archive.org/details/egyptsplaceinun00unkngoog/page/n398"},
 {"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"84e60d6e98b68d7e","status":"verified","hint":["alphabetical"],"leaf":"https://www.gutenberg.org/ebooks/74347"},
 {"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"aa61abc5d767736c","status":"verified","terms":["Greek"],"hint":["three first numerals"],"leaf":"https://www.gutenberg.org/ebooks/74347"}
