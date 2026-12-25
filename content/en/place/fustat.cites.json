@@ -1,5 +1,6 @@
 {"v":1,"cites":[
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.409","hash":"e69af102b8ebaea8","status":"verified","terms":["Amr","Fustat","Red","Sea","Arabia"],"hint":["grain","Fustat"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n408"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.208","hash":"bc3fd044f3b6a9d9","status":"verified","terms":["Cairo"],"missing":["54"],"hint":["give shelter to the Franks","fifty-four days"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n207"},
 {"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.72","hash":"25eba1aced25982b","status":"verified","terms":["Nile"],"hint":["port","five"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n71"},
 {"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.72","hash":"81cd017ae9ae4658","status":"verified","terms":["Fustat","Cairo"],"missing":["Muslim"],"hint":["Fustat","capital"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n71"},
 {"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.72","hash":"ddf609d48d51f211","status":"verified","missing":["1902"],"hint":["kitchen","debris"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n71"},
