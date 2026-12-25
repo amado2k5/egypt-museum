@@ -179,6 +179,33 @@ test('the smoke test fails when the live site is not the build', async (t) => {
   assert.match(lines.at(-1), /::error::1 of \d+ smoke-test checks failed/);
 });
 
+test('the smoke test names every stylesheet and script that is old, and says when only the edge is old', async (t) => {
+  const files = { ...siteFiles(), 'assets/atlas.css': '.atlas{color:red}', 'assets/atlas.js': 'void "new";', 'assets/vendor/map.js': 'void 0;' };
+  const site = await served(t, { files });
+  assert.ok((await smoke({ origin: site.origin, dist: site.dist })).checks.some((c) => c.ok && /^the other stylesheets and scripts \(\d+\) are those of this build$/.test(c.name)));
+  // The edge gives an old copy of three files to GET. HEAD is answered from the bucket.
+  const old = new Set(['/assets/site.css', '/assets/atlas.css', '/assets/atlas.js']);
+  const oldEdge = async (url, init) => {
+    const response = await fetch(url, init);
+    if (!old.has(new URL(url).pathname) || init?.method === 'HEAD') return response;
+    await response.body?.cancel();
+    const headers = new Headers(response.headers);
+    headers.set('etag', 'W/"0123456789abcdef0123456789abcdef"');
+    headers.delete('content-length');
+    return new Response('old', { status: 200, headers });
+  };
+  const failed = (await smoke({ origin: site.origin, dist: site.dist, fetch: oldEdge })).checks.filter((c) => !c.ok && / of this build$/.test(c.name));
+  assert.deepEqual(failed.map((c) => c.detail), [
+    'the edge still gives an old copy; the bucket holds another file',
+    '/assets/atlas.css: the edge still gives an old copy; the bucket holds another file; /assets/atlas.js: the edge still gives an old copy; the bucket holds another file',
+  ]);
+  // A file of the bucket itself that is not of the build is said to be that; a missing one is named too.
+  const next = await makeFixture({ files: { ...files, 'assets/atlas.js': 'void "newer";', 'assets/more.js': 'void 1;' } });
+  t.after(next.remove);
+  const wrong = (await smoke({ origin: site.origin, dist: next.dist })).checks.filter((c) => !c.ok);
+  assert.deepEqual(wrong.map((c) => c.detail), ['/assets/atlas.js: the file in the bucket differs from the built one; /assets/more.js: HTTP 404']);
+});
+
 /**
  * The edge of the islam.museum zone, as it was measured on the live zone in December 2026: it adds one script tag
  * to the <head> of every HTML answer, before the first <link>, <style> or <script>, and the answer leaves without

@@ -33,6 +33,12 @@ export const SIZES_MAX = 2_000;
  * held, for this host's own addresses, the answer of another origin (docs/engineering/06, "What the zone does").
  */
 export const EDGE_MARK = 'x-museum-object';
+/**
+ * The time at which a copy was made, in milliseconds. The Worker judges the age of a copy by it, because the edge does
+ * not keep to the max-age of the copy: after the second deploy it gave the stylesheets and scripts of the first one
+ * for more than an hour, not for five minutes (docs/engineering/06, "What the zone does to a page").
+ */
+export const EDGE_TIME = 'x-museum-kept';
 
 let redirects = { at: 0, map: null, read: false };
 let notFoundPage = { at: 0, bytes: null, read: false };
@@ -174,8 +180,10 @@ async function handle(request, env, ctx) {
   const edgeKey = edge ? new Request(`${url.origin}${path}`) : null;
   if (edge) {
     const found = await edge.match(edgeKey);
-    const kept = found && found.status === 200 && found.headers.get(EDGE_MARK) === target.key ? found : null;
-    // A copy that is not this Worker's own is left unread; the copy made below takes its place.
+    const own = found && found.status === 200 && found.headers.get(EDGE_MARK) === target.key;
+    // A copy with no time counts as made in 1970: it is too old for every kind of file.
+    const kept = own && now - Number(found.headers.get(EDGE_TIME)) < policy.edgeSeconds * 1000 ? found : null;
+    // A copy that is not this Worker's own, or is too old, is left unread; the copy made below takes its place.
     if (found && !kept) await found.body?.cancel();
     if (kept) {
       const etag = kept.headers.get('etag');
@@ -208,7 +216,7 @@ async function handle(request, env, ctx) {
   if (edge && object.size <= EDGE_MAX_BYTES) {
     const [mine, kept] = object.body.tee();
     body = mine;
-    const copy = new Response(kept, { headers: { 'content-type': base['content-type'], etag: object.httpEtag, 'cache-control': `public, max-age=${policy.edgeSeconds}`, [EDGE_MARK]: target.key } });
+    const copy = new Response(kept, { headers: { 'content-type': base['content-type'], etag: object.httpEtag, 'cache-control': `public, max-age=${policy.edgeSeconds}`, [EDGE_MARK]: target.key, [EDGE_TIME]: String(now) } });
     // A copy that cannot be kept changes nothing for the visitor.
     const keeping = edge.put(edgeKey, copy).catch(() => {});
     ctx?.waitUntil?.(keeping);

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, test } from 'node:test';
 import { memoryBucket } from '../../tools/dev/bucket.mjs';
-import { EDGE_MARK, MEMORY_MS, forget } from '../../workers/site/src/handler.js';
+import { EDGE_MARK, EDGE_TIME, MEMORY_MS, forget } from '../../workers/site/src/handler.js';
 import worker from '../../workers/site/src/index.js';
 import { FILE_CSP, IMMUTABLE, PAGE_CSP, PERMISSIONS_POLICY } from '../../workers/site/src/route.js';
 
@@ -496,6 +496,54 @@ test('a copy at the edge that this Worker did not make is never used', async () 
   assert.equal(response.headers.get(EDGE_MARK), null);
 });
 
+test('a copy that the edge keeps for longer than it was told to is not used', async (t) => {
+  // Measured on the live zone on 25 December 2026: an hour after a deploy the edge still gave the stylesheet of the
+  // deploy before, although its copy said max-age=300. The stand-in keeps a copy for ever, as the zone seemed to.
+  const edge = fakeEdge();
+  globalThis.caches = { default: edge };
+  let now = Date.parse('2026-12-25T02:37:00Z');
+  t.mock.method(Date, 'now', () => now);
+  const bucket = site();
+  const env = production(bucket);
+  const settle = () => new Promise((done) => setTimeout(done, 10));
+  assert.equal(await (await ask(env, '/assets/site.css')).text(), 'body{margin:0}');
+  await (await ask(env, '/assets/fonts/a.woff2')).arrayBuffer();
+  await settle();
+  // A deploy writes a new stylesheet to the bucket.
+  const next = production(site({ 'egypt/site/assets/site.css': 'body{margin:1em}' }));
+  now += 299_000;
+  assert.equal(await (await ask(next, '/assets/site.css')).text(), 'body{margin:0}');
+  now += 1_000;
+  const fresh = await ask(next, '/assets/site.css');
+  assert.equal(await fresh.text(), 'body{margin:1em}');
+  assert.equal(fresh.headers.get(EDGE_TIME), null);
+  await settle();
+  // The new copy took the place of the old one, and is used from now on: no read of the bucket.
+  next.SITE_BUCKET.reads.length = 0;
+  assert.equal(await (await ask(next, '/assets/site.css')).text(), 'body{margin:1em}');
+  assert.deepEqual(next.SITE_BUCKET.reads, []);
+  // A font never means other bytes: its copy is good for a year, and no longer.
+  await (await ask(next, '/assets/fonts/a.woff2')).arrayBuffer();
+  assert.deepEqual(next.SITE_BUCKET.reads, []);
+  now += 31_536_000_000;
+  await (await ask(next, '/assets/fonts/a.woff2')).arrayBuffer();
+  assert.deepEqual(next.SITE_BUCKET.reads, ['get egypt/site/assets/fonts/a.woff2']);
+});
+
+test('a copy with no time, made by the Worker of before, is not used', async () => {
+  const edge = fakeEdge();
+  globalThis.caches = { default: edge };
+  const bucket = site();
+  const env = production(bucket);
+  for (const [path, key] of [['/assets/site.css', 'egypt/site/assets/site.css'], ['/assets/fonts/a.woff2', 'egypt/site/assets/fonts/a.woff2']]) {
+    edge.kept.set(`${ORIGIN}${path}`, { bytes: Buffer.from('old'), headers: { 'content-type': 'text/css; charset=utf-8', etag: '"old"', [EDGE_MARK]: key } });
+    assert.notEqual(await (await ask(env, path)).text(), 'old');
+    // Not even a browser that holds the same old file is told that it is still good.
+    edge.kept.set(`${ORIGIN}${path}`, { bytes: Buffer.from('old'), headers: { etag: '"old"', [EDGE_MARK]: key } });
+    assert.equal((await ask(env, path, { headers: { 'if-none-match': '"old"' } })).status, 200);
+  }
+});
+
 test('the edge keeps fonts and whole media files for a year, and never keeps feeds, parts, 404s or redirects', async () => {
   const edge = fakeEdge();
   globalThis.caches = { default: edge };
@@ -531,10 +579,10 @@ test('the source keeps its promises: no log, no cookie, no visitor data', () => 
   const rules = readFileSync(new URL('../../workers/site/src/route.js', import.meta.url), 'utf8');
   assert.doesNotMatch(rules, /headers\.get|request\./);
   const handler = readFileSync(new URL('../../workers/site/src/handler.js', import.meta.url), 'utf8');
-  // Of a request: three caching headers. Of a copy kept at the edge: its ETag and the Worker's own mark.
+  // Of a request: three caching headers. Of a copy kept at the edge: its ETag, the Worker's own mark and its time.
   const names = (pattern) => [...new Set([...handler.matchAll(pattern)].map((m) => m[1]))].sort();
   assert.deepEqual(names(/request\.headers\.get\(([^)]*)\)/g), ["'if-none-match'", "'if-range'", "'range'"]);
-  assert.deepEqual(names(/headers\.get\(([^)]*)\)/g), ["'etag'", "'if-none-match'", "'if-range'", "'range'", 'EDGE_MARK']);
+  assert.deepEqual(names(/headers\.get\(([^)]*)\)/g), ["'etag'", "'if-none-match'", "'if-range'", "'range'", 'EDGE_MARK', 'EDGE_TIME']);
   assert.deepEqual(names(/(\w+)\.headers\.get\(/g), ['found', 'kept', 'request']);
   assert.doesNotMatch(handler, /request\.headers\.(forEach|entries|keys|values)|\.\.\.request\.headers|new Headers\(request/);
   assert.deepEqual([...new Set([...handler.matchAll(/env\??\.([A-Z_]+)/g)].map((m) => m[1]))].sort(), ['GRAPH', 'SITE_BUCKET']);

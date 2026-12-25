@@ -615,6 +615,26 @@ test('the command line: production goes to the production bucket, and the result
   assert.ok(s3.ops.every((op) => op.op === 'get'));
 });
 
+test('--announce-all: the deploy after one that failed its smoke test tells IndexNow of every page', async (t) => {
+  const fx = await fixture(t);
+  const out = await mkdtemp(join(tmpdir(), 'egypt-out-'));
+  t.after(() => rm(out, { recursive: true, force: true }));
+  const s3 = fakeS3();
+  const makeStore = (target) => testStore(s3, { bucket: target.bucket });
+  const run = async (...more) => {
+    const result = await main(['--environment', 'production', '--dist', fx.dist, '--changed-out', join(out, 'changed.txt'), ...more], { env: {}, log: () => {}, makeStore });
+    return { result, told: (await readFile(join(out, 'changed.txt'), 'utf8')).split('\n').filter(Boolean) };
+  };
+  await run();
+  // The build is live already, so nothing changed and nobody is told.
+  assert.deepEqual((await run()).told, []);
+  const all = await run('--announce-all');
+  assert.deepEqual(all.told, ['/', '/person/hatshepsut/', '/place/aswan/', '/place/luxor/', '/story/the-river/']);
+  // It changes who is told, not what is written: the plan counts no changed page and no file.
+  assert.equal(all.result.plan.changedPages.length, 0);
+  assert.equal(all.result.plan.writes.length, 0);
+});
+
 test('the command line refuses a mistake before it reads the bucket', async (t) => {
   const fx = await fixture(t);
   const s3 = fakeS3();

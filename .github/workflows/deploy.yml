@@ -24,6 +24,10 @@ on:
         description: "Allow the publish to delete more than 2% of the live files"
         type: boolean
         default: false
+      announce_all:
+        description: "Tell IndexNow of every page. For the deploy after one whose smoke test failed"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -126,6 +130,7 @@ jobs:
           PLAN_ONLY: ${{ inputs.plan_only }}
           MAX_WRITES: ${{ inputs.max_writes }}
           ALLOW_DELETES: ${{ inputs.allow_deletes }}
+          ANNOUNCE_ALL: ${{ inputs.announce_all }}
         run: |
           set -euo pipefail
           args=(--environment production --dist dist --max-writes "$MAX_WRITES")
@@ -133,6 +138,7 @@ jobs:
           args+=(--changed-out "$RUNNER_TEMP/changed-pages.txt")
           if [ "$PLAN_ONLY" = "true" ]; then args+=(--plan-only); fi
           if [ "$ALLOW_DELETES" = "true" ]; then args+=(--allow-deletes); fi
+          if [ "$ANNOUNCE_ALL" = "true" ]; then args+=(--announce-all); fi
           node tools/deploy/publish.mjs "${args[@]}"
 
       # The graph Worker comes before the site Worker, which binds it by name: a binding to a Worker that

@@ -896,3 +896,17 @@ set closes most of their points; the rest are in work.
 - **A braid of somebody's hair.** A picture that goes into a chat leaves its notice behind. So a fresh reader looked at the pictures once more, before the cards went out, and found a loose braid of human hair with no notice and four worn figures that may be holy. Our word rule had taken the braid for a wig.
 - **Green here, red in CI.** We ran all tests, then packed the cards, and did not run the tests again. One test knows the packs by name. Nothing that goes into a commit may change after its tests.
 - **A guess about one marriage was wrong.** We thought that the husband's page had the same false years as the wife's. It had the right ones. The part of the rule that we had made for it was taken out again.
+
+## 25 December 2026 · Set 42 · New pages in old clothes
+
+- **Sets 38 to 41 are up.** The founder started the pictures, the graph and the pages by hand. 146,803 files went out in 37 minutes.
+- **And the last check said no.** Of 112 questions to the live museum, one had a wrong answer: the stylesheet was the one of the first deploy. The robot asked again for ten minutes, and then the run was red.
+- **The new file was there; nobody was given it.** Our Worker leaves a copy of each file at the edge of the network, close to the visitor, for five minutes. For stylesheets and scripts the edge kept it for more than 50.
+- **A visitor could see it.** The atlas had four filters called "undefined": an old script was reading a new list of places. No error stood in the console.
+- **Now every copy carries the time at which it was made**, and the Worker itself decides when it is too old. The copies from before have no time, so they count as too old at once.
+
+**What went wrong, and what it taught.**
+
+- **The robot looked at one file and spoke for eight.** Seven more stylesheets and scripts were old, and the smoke test did not say so. It compares every one of them now, and it says whether the bucket is old or only the copy.
+- **We had written "five minutes" and never measured it.** The list of things that only a real deploy can prove had an open line about exactly this. The first deploy could not answer it, because on the first evening nothing was old.
+- **Nobody told the search engines.** The run stopped before that step, and the next deploy would have found nothing new to tell. The deploy form has a new box for this case.
