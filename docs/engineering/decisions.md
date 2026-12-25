@@ -2152,3 +2152,11 @@ them, because the harvest asked for what names the country Egypt, and these enti
 page gave 201 subjects. Each was looked up by its article title, its Wikidata label was read, and `schema/belong.json` says for each person without a tie in the source what ties that person to
 Egypt. A subject gets in for its part in the history or the study of Egypt, not for fame. Names for which no page of Wikidata was found stay plain text
 (James Baikie, J. G. Milne, Edith Butcher). Byblos, Ugarit and Tyre came in for the same reason, by `schema/place-notes.json`.
+
+**D347 · The name of a page stands in plain English letters.** GeoNames wrote "Abū al Maţāmīr al Baḩrī", a library catalogue "ʻAbd al-ʻAzīz Qūṣī",
+and Wikidata gave the poet Khalil Mutran as "Halil Mutran" and a finance minister as "Mustafa Fahmi Paşa". A visitor from that town, or of that
+family, would not know the name. `tools/ingest/lib/plain-names.ts` now writes the label of every place, person, building, group and work without the marks of a
+scholar's alphabet, drops the ayn at the start of a word, and keeps it inside a word ("Abu Za'bal"). The scholar's form stays among the names of the
+record, so nothing is lost and the search finds both. Names in Turkish, French and other Latin alphabets keep their letters. 64 names that a source
+wrote in Turkish, without vowels ("ʿzẗ lṭfī") or with a slip were put right by hand from the Arabic name in the same record
+(`schema/record-fixes.json`, `labels`). Addresses did not change. Objects keep the title of their museum. 9,293 labels changed.
