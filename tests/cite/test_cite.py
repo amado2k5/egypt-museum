@@ -4,6 +4,7 @@ The index of the library is not needed: the tests build a small index of their o
 """
 from __future__ import annotations
 
+import importlib
 import json
 import sqlite3
 import sys
@@ -16,6 +17,8 @@ sys.path.insert(0, str(ROOT / 'tools' / 'cite'))
 import citelib  # noqa: E402
 import find  # noqa: E402
 import verify  # noqa: E402
+
+HARD = importlib.import_module('hard-facts')
 
 VECTORS = json.loads((ROOT / 'tests' / 'cite' / 'vectors.json').read_text(encoding='utf-8'))
 
@@ -374,6 +377,29 @@ class WithIndex(unittest.TestCase):
         self.assertEqual(len(find.search(db, find.fts_query('اخبرني العلامة', False), None, 10)), 1)
         self.assertEqual(len(find.search(db, find.fts_query('ادرك جامع عمرو', True), None, 10)), 1)
         self.assertEqual(find.search(db, find.fts_query('ادرك جامع الأزهر', True), None, 10), [])
+
+
+
+class HardFacts(unittest.TestCase):
+    """The words of tools/cite/hard-facts.py --deep, on passages that writers had left out (reviews 7 to 9)."""
+
+    def silent(self, kind: str, page: str, text: str) -> bool:
+        on_page, in_text = HARD.DEEP[kind]
+        return bool(on_page.search(page)) and not in_text.search(text)
+
+    def test_a_text_that_tells_of_one_death_can_be_silent_on_another_deed(self):
+        self.assertTrue(self.silent('torture', 'held, by beating with a double rod', 'Eight thieves confessed. The king was killed.'))
+        self.assertFalse(self.silent('torture', 'held, by beating with a double rod', 'They were questioned under blows with a double rod.'))
+        self.assertTrue(self.silent('captives', 'فنزل على بلبيس حتى أخذها عنوة فسبى أهلها', 'He burned the city and had his rival killed.'))
+        self.assertTrue(self.silent('captives', 'Captivity which his majesty brought', 'Craftsmen are painted there.'))
+        self.assertTrue(self.silent('massacre', 'he spared neither age nor sex', 'The vizier was killed.'))
+        self.assertFalse(self.silent('massacre', 'he spared neither age nor sex', 'They killed people of every age.'))
+        self.assertTrue(self.silent('women', 'even women of respectability were not safe', 'He rode through the streets at night.'))
+
+    def test_every_kind_knows_a_page_and_a_text(self):
+        for kind, (on_page, in_text) in HARD.DEEP.items():
+            self.assertFalse(on_page.search('The king built a temple of white stone.'), kind)
+            self.assertFalse(in_text.search('The king built a temple of white stone.'), kind)
 
 
 if __name__ == '__main__':
