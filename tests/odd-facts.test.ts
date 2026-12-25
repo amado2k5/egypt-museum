@@ -20,3 +20,12 @@ test('what a visitor can use stays', () => {
   assert.equal(oddFact('event', { k: 'period', v: 'Late Bronze Age' }), undefined);
   assert.equal(oddFact('monument', { k: 'part of', v: 'Pachomian monasteries' }), undefined);
 });
+
+test('nobody of ancient Egypt spoke Arabic, and a person of the caliphate did', () => {
+  assert.match(oddFact('person', { k: 'language', v: 'Arabic' }, -1500)!, /Arabic/);
+  assert.match(oddFact('person', { k: 'language', v: 'Egyptian Arabic' }, 540)!, /Arabic/);
+  assert.equal(oddFact('person', { k: 'language', v: 'Arabic' }, 833), undefined);
+  assert.equal(oddFact('person', { k: 'language', v: 'Arabic' }), undefined);
+  assert.equal(oddFact('person', { k: 'language', v: 'Old Arabic' }, -30), undefined);
+  assert.equal(oddFact('person', { k: 'language', v: 'Coptic' }, 540), undefined);
+});

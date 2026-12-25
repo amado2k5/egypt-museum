@@ -1,6 +1,8 @@
 {
  "about": "Former addresses. \"former\": an id that a record had once, and the record that took its place; the site sends the old address there. \"gone\": an id with no heir, and the reason. Written by tools/ingest/former.ts; a line can be added by hand.",
  "former": {
+  "monument/old-mosque-of-amr": "monument/masjid-amr-fustat",
+  "monument/wikalet-al-ghuri": "monument/wakala-of-al-ghuri",
   "group/amazigh": "group/berbers",
   "group/amazighi": "group/berbers",
   "place/wadi-al-allaki": "place/wadi-allaqi",

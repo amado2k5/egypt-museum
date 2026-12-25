@@ -755,7 +755,7 @@ function build(k: Kept, id: string): Rec {
   if (found && !COARSE.has(found.p ?? '')) facts.push({ k: 'discovered', v: shortDate(found), s: 0 });
   if (floruit) facts.push({ k: 'active', v: activeText(floruit[0], floruit[1]), s: 0 });
   for (let i = facts.length - 1; i >= 0; i--) {
-    const why = oddFact(k.cls, facts[i]!);
+    const why = oddFact(k.cls, facts[i]!, (end ?? start)?.y);
     if (why) { bump(`odd facts, left out: ${why}`); facts.splice(i, 1); }
   }
 

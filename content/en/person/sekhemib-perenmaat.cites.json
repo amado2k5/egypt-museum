@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/raffaele-sekhemib","loc":"","hash":"090ad6480cced32e","status":"unverifiable-by-index"},
+{"s":"source/raffaele-sekhemib","loc":"","hash":"1a4ba5f439c92476","status":"unverifiable-by-index"},
+{"s":"source/raffaele-sekhemib","loc":"","hash":"432a09c8e239fe82","status":"unverifiable-by-index"},
+{"s":"source/raffaele-sekhemib","loc":"","hash":"44fef325ca8266ee","status":"unverifiable-by-index"},
+{"s":"source/raffaele-sekhemib","loc":"","hash":"50115443227b1da5","status":"unverifiable-by-index"},
+{"s":"source/raffaele-sekhemib","loc":"","hash":"8fb852580e242533","status":"unverifiable-by-index"},
+{"s":"source/raffaele-sekhemib","loc":"","hash":"e59c57b684654088","status":"unverifiable-by-index"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.169","hash":"02dd865d8ff604ef","status":"verified","terms":["Sekhemib"],"missing":["1925","Peribsen"],"hint":["by Egyptologists","as Hawk-king he was called Sekhemib"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n168"},
+{"s":"source/wikidata","loc":"Q517429","hash":"663dccf81cacca2f","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.2 p.141","hash":"ea0f8eb681d33ea4","status":"verified","hint":["no inscriptions of this king have been found"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr02budg_0/page/n140"},
+{"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"a5edd2429a3fffb9","status":"verified","hint":["had slain when he was their king"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.303","hash":"e4962eb01afd8596","status":"verified","missing":["Merenre"],"hint":["given in the Turin Papyrus as 90 years"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n302"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.305","hash":"1df880dc75bcc0e4","status":"verified","hint":["no evidence to tell us what relation","up to 80 years of age"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n304"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.305","hash":"2bbf055aa3b6e21e","status":"verified","terms":["Turin"],"hint":["When he died the dynasty collapsed","6 years without a king"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n304"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.305","hash":"9ceaa6dfefd77201","status":"verified","terms":["Abydos","Saqqara"],"missing":["Pepi"],"hint":["Abydos List records him","stops short at"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n304"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.305","hash":"e4962eb01afd8596","status":"verified","terms":["Merenre"],"hint":["the length of the reign, I year"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n304"},
+{"s":"source/wikidata","loc":"Q320908","hash":"818ec293a45f3a62","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q320908","hash":"d7f946894e967312","status":"unverifiable-by-index"}
+]}
