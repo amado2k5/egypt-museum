@@ -1,8 +1,9 @@
 {"v":1,"cites":[
 {"s":"source/ajaib-athar-jabarti","loc":"v.3 p.112","hash":"5f584cc602c6fd5b","status":"verified","missing":["Bonaparte","Nablus"],"hint":["وحرق خمسة بلاد"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
-{"s":"source/grau-bouchon-battle-of-mount-tabor-2022","loc":"","hash":"e2bfce0c0115b73a","status":"unverifiable-by-index"},
+{"s":"source/grau-bouchon-battle-of-mount-tabor-2022","loc":"","hash":"a83f8ad5d10a0edb","status":"unverifiable-by-index"},
 {"s":"source/grau-bouchon-battle-of-mount-tabor-2022","loc":"","hash":"f0cd9519da459feb","status":"unverifiable-by-index"},
 {"s":"source/rickard-french-invasion-of-egypt-2006","loc":"","hash":"667eb06fa5da5047","status":"unverifiable-by-index"},
 {"s":"source/rickard-french-invasion-of-egypt-2006","loc":"","hash":"847f0074d4dfa5f1","status":"unverifiable-by-index"},
+{"s":"source/rickard-french-invasion-of-egypt-2006","loc":"","hash":"fcdc1d48dffc49ff","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q2420811","hash":"0bf2e49fdced25ef","status":"unverifiable-by-index"}
 ]}

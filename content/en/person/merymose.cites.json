@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.369","hash":"da37f93928118895","status":"verified","terms":["Semna","British","Museum"],"hint":["in British Museum"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n368"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.369","hash":"eeb1c19c9bcbf744","status":"verified","terms":["Ibhet"],"hint":["A revolt having occurred in Ibhet"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n368"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.370","hash":"0f87aa87707df6e8","status":"verified","hint":["in one day, in one hour"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n369"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.370","hash":"d38cf5a2358116bf","status":"verified","terms":["312"],"hint":["740 living heads"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n369"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.4 p.113","hash":"d38cf5a2358116bf","status":"verified","missing":["312"],"hint":["hands cut off"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr04budg_0/page/n112"},
+{"s":"source/met-open-access","loc":"554996","hash":"ba21ca44c5f5b932","status":"unverifiable-by-index"}
+]}

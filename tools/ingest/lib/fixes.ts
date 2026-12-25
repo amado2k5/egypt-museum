@@ -23,7 +23,7 @@ export type FixFile = {
   /** Dates that the stored Wikidata does not have, or has wrong (then `leftOut` names the wrong one), from a book; or the right date for a record of islam.museum (`im`), or `null` where that record has the date of a namesake. */
   dates: { wikidata?: string; im?: string; label: string; start?: DateV | null; end?: DateV | null; src: Src; says: string }[];
   /** Relations that the stored Wikidata does not have, from a page of a book. `target` is a Wikidata id or a record. */
-  rels: { wikidata: string; label: string; pred: string; target: string; targetLabel: string; src: Src; says: string }[];
+  rels: { wikidata: string; label: string; pred: string; target: string; targetLabel: string; alone?: boolean; src: Src; says: string }[];
   /** Names that the stored Wikidata does not have, from a page of a book or from another language of Wikidata: the owner of a numbered tomb. */
   names: { wikidata: string; label: string; name: string; src: Src; says: string }[];
   /** Another year (or, with `day`, another day of the same year) for a date of a record of islam.museum (`im`) or of Wikidata: it stands in the note of the date. */

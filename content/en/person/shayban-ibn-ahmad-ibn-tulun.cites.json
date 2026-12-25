@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.928","hash":"217918177c252e45","status":"verified","missing":["Black","Qata"],"hint":["فذبحوا بين يديه","من السودان سكان القطائع"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n927"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.928","hash":"3cf35c55be676ad1","status":"verified","missing":["Fustat"],"hint":["فألقى النار فى القطائع","ونهب أصحابه الفسطاط","وافتضوا الأبكار"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n927"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.928","hash":"52c2f6528a1cd7b6","status":"verified","hint":["وطلب الأمان"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n927"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.928","hash":"76000ed320e04696","status":"verified","missing":["Baghdad"],"hint":["وخالفوا على شيبان"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n927"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.928","hash":"7e5cb551d8f5804c","status":"verified","hint":["اثنى عشر يوماً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n927"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.928","hash":"9c1050d8a1c613b4","status":"verified","missing":["904","Harun"],"hint":["على قتله","وهو ثمل"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n927"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.100","hash":"52c2f6528a1cd7b6","status":"verified","hint":["left his army to its fate"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n99"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.100","hash":"9c1050d8a1c613b4","status":"verified","terms":["904","Harun"],"hint":["intoxicated","904"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n99"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.101","hash":"8ccf19932e7bd099","status":"verified","terms":["Shayban","Baghdad"],"hint":["prisoners to Baghdad"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n100"}
+]}

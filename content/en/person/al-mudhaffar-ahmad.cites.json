@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/daw-lami","loc":"v.2 p.315","hash":"4fc2fb1a18113c9a","status":"verified","missing":["Shaykh"],"hint":["المظفر الشهاب","دفن فيه أبوه"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.2 p.315","hash":"6c00cd694230e70a","status":"verified","missing":["Ahmad","Alexandria"],"hint":["سجن","الاسكندرية","فى الطاعون"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.2 p.315","hash":"eb972fc98f02f4de","status":"verified","missing":["Syria"],"hint":["مع أمه لما تزوجها"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.2 p.316","hash":"cf7119ea660763ba","status":"verified","hint":["حول فاحش","دق الكوسات"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1929","hash":"981d6fd46d05f436","status":"verified","hint":["وخلع المظفر","ثمانية أشهر تنقص سبعة أيام"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1928"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1929","hash":"d4e5be8cd1f64106","status":"verified","missing":["Shaykh"],"hint":["وفرق ما جمعه المؤيد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1928"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.186","hash":"3881107bd649b6c3","status":"verified","hint":["titles of these childish Sultans"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n185"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.186","hash":"4fc2fb1a18113c9a","status":"verified","terms":["Shaykh"],"hint":["1421"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n185"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.186","hash":"858b3c521436680d","status":"verified","hint":["carried down crying","mounted on a horse"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n185"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.186","hash":"ea7fdb3e873418ae","status":"verified","hint":["guided the little Sultan's hand"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n185"}
+]}

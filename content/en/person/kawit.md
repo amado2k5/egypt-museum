@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+A maid puts a pin in Kawit's hair, and a servant brings her a cup. "It is for thee, princess; drink what I give thee," he says. {cite:naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907 p.67 "A maid places a pin|drink what I give thee"} The scene is carved on her limestone coffin, now in the [Egyptian Museum](/holder/egyptian-museum/) in Cairo. The excavators called it the finest of the Middle Kingdom. {cite:naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907 p.43 "finest sarcophagus of the Middle Kingdom"} Close by, a man milks a cow, and a tear falls from the cow's eye. {cite:naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907 p.67 "tear which drops"}
+
+Kawit was a wife of [Mentuhotep II](/person/mentuhotep-ii/) and a priestess of [Hathor](/deity/hathor/). {cite:wikidata Q19291} {cite:naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907 p.66 "the priestess of Hathor"} Her tomb lay under the floor of [his temple](/monument/mortuary-temple-of-mentuhotep-ii/) at Deir el-Bahari. The shaft was so narrow that the coffin went down in six slabs and was put together below. {cite:naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907 p.65 "made of six pieces|put together in the chamber"} Two large eyes are carved on its left side, so that she could look out. {cite:naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907 p.66 "two large eyes"} In the rubbish lay a small model coffin with a wax figure, and the figure has her name on its breast. {cite:naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907 p.61 "small wax figure of a woman"}

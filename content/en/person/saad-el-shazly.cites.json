@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/daily-news-egypt-1973-war-2010","loc":"","hash":"f10234b544e31b66","status":"unverifiable-by-index"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.121","hash":"fddd6e168f889e93","status":"verified","terms":["8,000","2,523","Israelis"],"hint":["8,000 killed","2,523"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.292","hash":"5b8dd34b80eace35","status":"verified","terms":["Officers"],"hint":["wave of purges"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.292","hash":"b49e78027d0d1350","status":"verified","terms":["Israeli"],"hint":["each holding the other responsible"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.346","hash":"8f9053bbea850473","status":"verified","terms":["80,000"],"hint":["80,000 Egyptian troops"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/sis-saad-el-shazly","loc":"","hash":"405d4f1230c6f957","status":"unverifiable-by-index"},
+{"s":"source/sis-saad-el-shazly","loc":"","hash":"54ee52c9215c7515","status":"unverifiable-by-index"},
+{"s":"source/sis-saad-el-shazly","loc":"","hash":"58b2d9eee203abf3","status":"unverifiable-by-index"},
+{"s":"source/sis-saad-el-shazly","loc":"","hash":"ec119b2cfbd834a6","status":"unverifiable-by-index"}
+]}

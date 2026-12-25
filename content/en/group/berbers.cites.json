@@ -1,6 +1,7 @@
 {"v":1,"cites":[
 {"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"9043f0c9d4f44b62","status":"verified","missing":["Siwa","1991"],"hint":["Berber"],"offset":-1,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1233","hash":"4ee5d02410c4d327","status":"verified","terms":["Berbers","Atlantic"],"hint":["Egyptian frontier"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1233","hash":"f334d70f9dd75a81","status":"verified","terms":["Imazighen"],"hint":["Amazigh","Imazighen"],"offset":0},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.319","hash":"70e780e58b4bb9ca","status":"verified","terms":["Hawwara","Arabic"],"hint":["completely arabized"],"offset":0},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.319","hash":"895e27647f791a80","status":"verified","terms":["Barquq","Girga","1380"],"missing":["Sultan"],"hint":["settled in Upper Egypt","sugar"],"offset":0},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.319","hash":"c3faea281d67750e","status":"verified","terms":["1412","Aswan"],"hint":["devastated"],"offset":0},

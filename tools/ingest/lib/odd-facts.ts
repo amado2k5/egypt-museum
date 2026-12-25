@@ -15,13 +15,17 @@ const ONLY: Record<string, ReadonlySet<string>> = {
   elevation: new Set(['place', 'monument']),
 };
 const LIST = /\blist\b/i;
+/** The language of a country today, put on people of its past: Arabic came to Egypt with the conquest of 639–642. */
+const LATER_LANGUAGE = /^(?:Egyptian |Modern Standard |Literary )?Arabic$/;
+const BEFORE_ARABIC = 600;
 const NO_PERIOD = /one-year-period$|^(?:newest history|late modern period|contemporary history)$/;
 
-/** Why a fact is not printed, or nothing when it is. */
-export function oddFact(cls: string, fact: Pick<Fact, 'k' | 'v'>): string | undefined {
+/** Why a fact is not printed, or nothing when it is. `lastYear` is the last year of a life that the record knows. */
+export function oddFact(cls: string, fact: Pick<Fact, 'k' | 'v'>, lastYear?: number): string | undefined {
   const only = ONLY[fact.k];
   if (only && !only.has(cls)) return `${fact.k}: no ${cls} has one`;
   if (fact.k === 'part of' && LIST.test(String(fact.v))) return 'part of: a list and no thing';
+  if (cls === 'person' && fact.k === 'language' && lastYear !== undefined && lastYear < BEFORE_ARABIC && LATER_LANGUAGE.test(String(fact.v))) return 'language: Arabic before the Arab conquest';
   if (fact.k === 'period' && NO_PERIOD.test(String(fact.v))) return 'period: words that say less than the date';
   return undefined;
 }

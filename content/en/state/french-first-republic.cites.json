@@ -1,10 +1,12 @@
 {"v":1,"cites":[
 {"s":"source/ajaib-athar-jabarti","loc":"v.3 p.33","hash":"ed7c9e4c57b6d356","status":"verified","terms":["1798"],"missing":["General","Bonaparte","French","Republic","Alexandria"],"hint":["مراكب","للفرنسيس"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
 {"s":"source/ajaib-athar-jabarti","loc":"v.3 p.36","hash":"1f436bd8d5f0a9ec","status":"verified","hint":["المناصب السامية","تحرق بالنار"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
-{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.60","hash":"cfb86f8acd32252e","status":"verified","missing":["Cairo","1798","French","Azhar"],"hint":["الازهر","بالمدافع"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
-{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.62","hash":"cfb86f8acd32252e","status":"verified","terms":["1798"],"missing":["Cairo","French","Azhar"],"hint":["النيل","قذفوهم"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.60","hash":"6081650e56500092","status":"verified","missing":["Part","Christians","Muslims"],"hint":["نهبوا دور النصارى","وسبوا النسا والبنات"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.60","hash":"f082ed792af21033","status":"verified","missing":["French","Azhar"],"hint":["الازهر","بالمدافع"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.62","hash":"f082ed792af21033","status":"verified","missing":["French","Azhar"],"hint":["النيل","قذفوهم"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.126","hash":"af5cd416b58d56d8","status":"verified","terms":["French"],"missing":["Britain","Ottomans","1801"],"hint":["capitulate in Cairo and Alexandria"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n125"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.126","hash":"e802a495a068185c","status":"verified","terms":["British","India"],"hint":["destroy the British trade"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n125"},
 {"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.34","hash":"c9be709b128f6488","status":"verified","terms":["Description","Égypte"],"hint":["savants to accompany","Description"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n33"},
-{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.384","hash":"036af43d386f59b5","status":"verified","terms":["France"],"hint":["for three years into a province"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n383"}
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.384","hash":"036af43d386f59b5","status":"verified","terms":["France"],"hint":["for three years into a province"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n383"},
+{"s":"source/rickard-french-invasion-of-egypt-2006","loc":"","hash":"e51e4766da141287","status":"unverifiable-by-index"}
 ]}

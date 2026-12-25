@@ -32,8 +32,18 @@ export function chapterForYear(y: number): Chapter | undefined {
       if (span < bestSpan) { best = c; bestSpan = span; }
     }
   }
-  return best;
+  // Between two chapters lie the years 1801 to 1805. The last year of a chapter belongs to it (the French left Egypt in the autumn of 1801),
+  // and the years after it to the next one, which tells how Muhammad Ali came to power.
+  return best ?? CHAPTERS.find((c) => c.end === y) ?? (y > CHAPTERS[0]!.start ? CHAPTERS.filter((c) => c.start > y).sort((a, b) => a.start - b.start)[0] : undefined);
 }
+
+/**
+ * The day on which a chapter began, for the years in which one followed another: the school of Bahr el-Baqar was bombed in April 1970, and Nasser
+ * died in September. The chapter's page tells the event of the day.
+ */
+const FIRST_DAY: Record<number, [month: number, day: number]> = {
+  868: [9, 15], 969: [7, 9], 1171: [9, 13], 1250: [5, 2], 1382: [11, 26], 1517: [1, 22], 1798: [6, 1], 1882: [7, 11], 1922: [2, 28], 1953: [6, 18], 1970: [9, 28], 2011: [1, 25],
+};
 
 /** The chapter of a dynasty number (1 to 31). Dynasty 11 belongs to two chapters; the earlier is returned. */
 export function chapterForDynasty(n: number): Chapter | undefined {
@@ -143,12 +153,16 @@ function latestYear(d: DateV): number {
  * lies in one: "the 5th millennium BCE" is before writing, and "the 2nd millennium BCE" can be the Middle Kingdom,
  * the New Kingdom or the time between them.
  */
-export function chapterForDate(d: DateV | undefined, y: number | undefined = d?.y): Chapter | undefined {
+export function chapterForDate(d: DateV | undefined, y: number | undefined = d?.y, end?: DateV): Chapter | undefined {
   if (!d || y === undefined) return undefined;
   if (d.p === 'millennium' && widthOf(d)) {
     const [a, b] = [chapterForYear(earliestYear(d)), chapterForYear(latestYear(d))];
     return a && a === b ? a : undefined;
   }
+  const first = FIRST_DAY[y];
+  const before = (x: DateV): boolean => x.y < y || (x.y === y && x.m !== undefined && (x.m < first![0] || (x.m === first![0] && x.d !== undefined && x.d < first![1])));
+  // An event that went on over that day belongs to the chapter that it led to: the Fatimids came in February 969 and took the country in July.
+  if (first && d.y === y && before(d) && (!end || before(end))) return chapterForYear(y - 1);
   return chapterForYear(y);
 }
 

@@ -1,7 +1,8 @@
 {"v":1,"cites":[
+{"s":"source/budge-the-rosetta-stone","loc":"","hash":"0f0791759c886bca","status":"verified","terms":["1822","Champollion"],"hint":["Champollion","enlarged"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
 {"s":"source/bunsen-egypts-place-in-universal-history-1867","loc":"p.399","hash":"3c7106f9658bfcb0","status":"verified","terms":["1814"],"missing":["Demotic"],"hint":["November 1814"],"offset":0,"leaf":"https://archive.org/details/egyptsplaceinun00unkngoog/page/n398"},
 {"s":"source/linda-hall-thomas-young-2023","loc":"","hash":"972a273f4223c97e","status":"unverifiable-by-index"},
 {"s":"source/moret-kings-and-gods-of-egypt-1912","loc":"p.311","hash":"e8817428acb94628","status":"verified","terms":["Ptolemy","Berenice"],"hint":["Berenice","identified"],"offset":0,"leaf":"https://archive.org/details/kingsgodsofegypt00more/page/n310"},
 {"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"6c755a4c064a31f1","status":"verified","terms":["Greek","Arab","Thebes","1820"],"hint":["purchased them of an Arab"],"leaf":"https://www.gutenberg.org/ebooks/74347"},
-{"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"a860c7884f3894eb","status":"verified","terms":["Champollion"],"hint":["priority"],"leaf":"https://www.gutenberg.org/ebooks/74347"}
+{"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"d5006baad82d7d8c","status":"verified","hint":["priority"],"leaf":"https://www.gutenberg.org/ebooks/74347"}
 ]}

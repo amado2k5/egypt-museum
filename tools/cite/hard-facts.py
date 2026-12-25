@@ -8,6 +8,7 @@ speaks of another event, or uses the word in another sense. A person or a review
 
     uv run python tools/cite/hard-facts.py                 every text of content/en
     uv run python tools/cite/hard-facts.py event state     only these classes
+    uv run python tools/cite/hard-facts.py content/en/person/apion.md   only these files
     uv run python tools/cite/hard-facts.py --kind slavery  only one kind of hard fact
 
 It writes nothing. Python standard library only.
@@ -52,10 +53,17 @@ BEFORE, AFTER = 450, 550
 
 def main() -> int:
     ap = argparse.ArgumentParser(description='List texts that are silent about a hard fact while their page speaks of it.')
-    ap.add_argument('classes', nargs='*', help='classes of content/en (default: all but objects)')
+    ap.add_argument('classes', nargs='*', help='classes of content/en, or files (default: all classes but objects)')
     ap.add_argument('--index', type=Path, help='the library index (default: $EGYPT_INDEX, then the LaCie)')
     ap.add_argument('--kind', choices=list(KINDS), help='only this kind (default: all four)')
     args = ap.parse_args()
+    texts: list[Path] = []
+    for name in args.classes or CLASSES:
+        files = [ROOT / name] if name.endswith('.md') else sorted((ROOT / 'content' / 'en' / name).glob('*.md'))
+        # A name that leads to no text must stop the tool: "0 passages" would look like a clean list.
+        if not files or not files[0].is_file():
+            ap.error(f'no text at {name}: give a class of content/en or a path such as content/en/person/apion.md')
+        texts += files
     kinds = [args.kind] if args.kind else list(KINDS)
     sources, db = citelib.load_sources(), citelib.open_index(args.index)
     pages: dict[tuple[str, str], str] = {}
@@ -74,28 +82,28 @@ def main() -> int:
         return pages[slug, loc]
 
     found = 0
-    for cls in args.classes or CLASSES:
-        for file in sorted((ROOT / 'content' / 'en' / cls).glob('*.md')):
-            body = file.read_text(encoding='utf-8').split('---', 2)[2]
-            for part in re.split(r'\n## ', body) if cls == 'story' else [body]:
-                said = CITE.sub('', part)
-                open_kinds = [kind for kind in kinds if not KINDS[kind][1].search(said)]
-                for slug, loc, hint in CITE.findall(part) if open_kinds else []:
-                    text = page(slug, loc)
-                    low = text.lower()
-                    at = next((i for h in hint.split('|') if len(h) > 3 and (i := low.find(re.sub(r'\s+', ' ', h.lower()))) >= 0), -1)
-                    if at < 0:
+    for file in texts:
+        cls = file.parent.name
+        body = file.read_text(encoding='utf-8').split('---', 2)[2]
+        for part in re.split(r'\n## ', body) if cls == 'story' else [body]:
+            said = CITE.sub('', part)
+            open_kinds = [kind for kind in kinds if not KINDS[kind][1].search(said)]
+            for slug, loc, hint in CITE.findall(part) if open_kinds else []:
+                text = page(slug, loc)
+                low = text.lower()
+                at = next((i for h in hint.split('|') if len(h) > 3 and (i := low.find(re.sub(r'\s+', ' ', h.lower()))) >= 0), -1)
+                if at < 0:
+                    continue
+                near = text[max(0, at - BEFORE): at + AFTER]
+                for kind in list(open_kinds):
+                    m = KINDS[kind][0].search(near)
+                    if not m:
                         continue
-                    near = text[max(0, at - BEFORE): at + AFTER]
-                    for kind in list(open_kinds):
-                        m = KINDS[kind][0].search(near)
-                        if not m:
-                            continue
-                        open_kinds.remove(kind)
-                        found += 1
-                        where = f'{cls}/{file.stem}' + (f' # {part.splitlines()[0][:40]}' if cls == 'story' else '')
-                        print(f'{kind:<11} {where} [{slug}{loc}] …{near[max(0, m.start() - 110): m.end() + 120]}…')
-    print(f'{found} passages to read beside their texts')
+                    open_kinds.remove(kind)
+                    found += 1
+                    where = f'{cls}/{file.stem}' + (f' # {part.splitlines()[0][:40]}' if cls == 'story' else '')
+                    print(f'{kind:<11} {where} [{slug}{loc}] …{near[max(0, m.start() - 110): m.end() + 120]}…')
+    print(f'{found} passages to read beside their texts; {len(texts)} texts read')
     return 0
 
 

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.123","hash":"642c207543ed22a3","status":"verified","hint":["Khalid Muhi ad Din","only 2"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"13669e6df95629cc","status":"verified","terms":["1963","1964","50,000"],"hint":["50,000 Nubians"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.315","hash":"c89f3a4e69b654f5","status":"verified","hint":["separate peace with Israel","corruption, and inequality"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.98","hash":"020e37ce71a615b7","status":"verified","terms":["1952"],"missing":["Marxist"],"hint":["nine men"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.99","hash":"020e37ce71a615b7","status":"verified","missing":["1952","Marxist"],"hint":["Marxists"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/sis-khaled-mohieddin","loc":"","hash":"5d8e320d988c2cfe","status":"unverifiable-by-index"},
+{"s":"source/sis-khaled-mohieddin","loc":"","hash":"6f34d78345b6346d","status":"unverifiable-by-index"},
+{"s":"source/sis-khaled-mohieddin","loc":"","hash":"ced65f8d5fe17ae4","status":"unverifiable-by-index"}
+]}

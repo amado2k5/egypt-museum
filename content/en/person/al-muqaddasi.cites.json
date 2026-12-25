@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ahsan-taqasim","loc":"v.3 p.163","hash":"5078929c370a56ef","status":"verified","hint":["أمشي على الساحل","من بيت المقدس","لحملتْ أهلها"],"offset":0,"leaf":"https://archive.org/details/ar115voyag85/page/n162"},
+{"s":"source/ahsan-taqasim","loc":"v.3 p.163","hash":"9727c7e275a82bea","status":"verified","missing":["200"],"hint":["أربع طبقات","مائتي نفس"],"offset":0,"leaf":"https://archive.org/details/ar115voyag85/page/n162"},
+{"s":"source/ahsan-taqasim","loc":"v.3 p.163","hash":"c4ef7b994773000f","status":"verified","hint":["عشرة آلاف رجل","فلم أصدّق"],"offset":0,"leaf":"https://archive.org/details/ar115voyag85/page/n162"},
+{"s":"source/ahsan-taqasim","loc":"v.3 p.164","hash":"d63228dbed538a7a","status":"verified","missing":["People","Nile"],"hint":["رطلاً بدرهم","كثير البراغيث","خوفٍ من القحط"],"offset":0,"leaf":"https://archive.org/details/ar115voyag85/page/n163"},
+{"s":"source/ahsan-taqasim","loc":"v.3 p.166","hash":"1b1ccd990fd4405e","status":"verified","missing":["Muslims","Coptic"],"hint":["يتحدَّثون بالقبطيَّة"],"offset":0,"leaf":"https://archive.org/details/ar115voyag85/page/n165"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.544","hash":"364cbe101aee1123","status":"verified","terms":["985"],"missing":["Iran"],"hint":["985","age of forty"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.545","hash":"d19c698b12bdce1e","status":"verified","terms":["Muqaddasi"],"hint":["true geography"],"offset":0}
+]}

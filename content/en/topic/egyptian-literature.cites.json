@@ -6,5 +6,6 @@
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.622","hash":"8ab6976761d8091a","status":"verified","terms":["Taymuriyya","Malak","Hifni","Nasif"],"missing":["Aisha"],"hint":["feminist"],"offset":0},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.622","hash":"ce31c6635d0cd1a3","status":"verified","missing":["1800"],"hint":["periodical press in Egypt"],"offset":0},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.206","hash":"26184fef2ddfeae0","status":"verified","terms":["Muhammad","Haykal"],"missing":["Husayn"],"hint":["poverty-stricken","pseudonym"],"offset":0},
-{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.134","hash":"3def093322d926df","status":"verified","hint":["reciters"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n133"}
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.134","hash":"3def093322d926df","status":"verified","hint":["reciters"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n133"},
+{"s":"source/wikidata","loc":"Q8067569","hash":"1fd8185d823a928b","status":"unverifiable-by-index"}
 ]}

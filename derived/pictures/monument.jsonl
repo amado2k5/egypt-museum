@@ -432,12 +432,11 @@
 {"id":"monument/unfinished-obelisk","img":["media/commons-122615295"],"by":["p18"]}
 {"id":"monument/valley-of-the-golden-mummies","img":["media/commons-22698450"],"by":["p18"]}
 {"id":"monument/wadi-maghareh","img":["media/commons-15766564"],"by":["p18"]}
-{"id":"monument/wakala-of-al-ghuri","img":["media/commons-65212115"],"by":["hand"]}
+{"id":"monument/wakala-of-al-ghuri","img":["media/commons-65212115","media/commons-65212116"],"by":["hand","category"]}
 {"id":"monument/white-chapel","img":["media/commons-9933554"],"by":["p18"]}
 {"id":"monument/white-monastery","img":["media/commons-7519352","media/commons-104994713"],"by":["hand","category"]}
 {"id":"monument/white-pyramid","img":["media/commons-1082248"],"by":["p18"]}
 {"id":"monument/wikala-of-nafisa-al-bayda","img":["media/commons-63566460","media/commons-47129846"],"by":["category","category"]}
-{"id":"monument/wikalet-al-ghuri","img":["media/commons-65212116","media/commons-65212115"],"by":["category","category"]}
 {"id":"monument/wv22","img":["media/met-544492"],"by":["hand"]}
 {"id":"monument/wv23","img":["media/commons-22697353"],"by":["p18"]}
 {"id":"monument/wv24","img":["media/commons-27198483"],"by":["p18"]}

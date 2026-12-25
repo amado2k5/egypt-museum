@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/bayan-mughrib-idhari","loc":"v.2 p.86","hash":"3d6b7edcbd593fb3","status":"verified","hint":["فأنت الكلب والكلب أنت","فضحك زيادة"],"offset":0,"leaf":"https://archive.org/details/elshandawily9182/page/n85"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.124","hash":"0ff6fbf5e9eb9a1d","status":"verified","missing":["Kairouan","Tunisia"],"hint":["born in Egypt","age of fifty"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.124","hash":"1d02a0e7430047c3","status":"verified","terms":["Mahdi"],"missing":["Fatimid"],"hint":["court physician"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.124","hash":"2f15969f7eaa1652","status":"verified","missing":["Saadia","Fayoum"],"hint":["letters consulting him"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.124","hash":"965231cbd16ddb40","status":"verified","terms":["1575"],"missing":["Doctors","Europe","Lyon"],"hint":["1087","great esteem","1575"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.124","hash":"9991a16d1897f579","status":"verified","terms":["955"],"missing":["Encyclopaedia","Islam","932"],"hint":["955"],"offset":0},
+{"s":"source/tarikh-ibn-khaldun","loc":"v.3 p.929","hash":"043da4c2b9278d7e","status":"verified","hint":["إسحاق بن سليمان الإسرائيلي"],"offset":0,"leaf":"https://archive.org/details/Heliopolis1957_gmail_20180516_1044/page/n928"},
+{"s":"source/wikidata","loc":"Q536837","hash":"9991a16d1897f579","status":"unverifiable-by-index"}
+]}

@@ -9,6 +9,9 @@ const BAD = new Set(['page-missing', 'terms-missing', 'source-missing']);
 const STATUSES = new Set(['verified', 'unverifiable-by-index', ...BAD]);
 const RUN = 'run `uv run python tools/cite/verify.py` on the Mac';
 
+/** A pair of single braces that does not begin with "cite:" is a marker with a slip in it, and a visitor would read it as it stands. `{{name}}` belongs to the page templates. */
+const STRAY = /(?<!\{)\{(?!\{|cite:)[^}\n]*\}?/g;
+
 type Entry = { s?: unknown; loc?: unknown; hash?: unknown; status?: unknown };
 
 /** The name of the file that holds the checked results of a prose file. */
@@ -23,6 +26,9 @@ export function citesFile(prose: string): string {
 export function citeProblems(file: string, prose: string, stored: string | null, sources: Set<string>): Problem[] {
   const problems: Problem[] = [];
   const markers = findMarkers(prose);
+  prose.split('\n').forEach((text, i) => {
+    for (const [raw] of text.matchAll(STRAY)) problems.push({ file, line: i + 1, message: `${raw}: not a citation marker; is the word "cite:" missing?` });
+  });
   const results = citesFile(file);
   let entries: Entry[] = [];
   if (stored !== null) {

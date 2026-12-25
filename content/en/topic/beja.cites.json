@@ -3,9 +3,9 @@
 {"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.263","hash":"8a1c12ca65dbf92e","status":"verified","hint":["dealt in spells"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n262"},
 {"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.272","hash":"f4124423786c6269","status":"verified","hint":["Ayam","Awey"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n271"},
 {"s":"source/burckhardt-travels-in-nubia-1819","loc":"p.69","hash":"28f397e217706218","status":"verified","terms":["Esna"],"missing":["Swiss","1813"],"hint":["three weeks"],"offset":0,"leaf":"https://archive.org/details/travelsinnubia00burc/page/n68"},
-{"s":"source/nujum-zahira","loc":"v.3 p.297","hash":"95b57c6f89b179e4","status":"verified","missing":["854"],"hint":["العَبيد والجوارى","وزرافتين وفيلين"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.3 p.297","hash":"53389ce3be84dcdc","status":"verified","hint":["العَبيد والجوارى","وزرافتين وفيلين","فاجتاحوا الجميع"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
 {"s":"source/nujum-zahira","loc":"v.3 p.298","hash":"d366d9ba73a90e2a","status":"verified","missing":["Esna","Edfu"],"hint":["القُرى المتطرفة","وظواهرهما"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
 {"s":"source/nujum-zahira","loc":"v.3 p.300","hash":"84c6a945d6555a72","status":"verified","hint":["الأجراس","ظفروا به منهم"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
-{"s":"source/nujum-zahira","loc":"v.3 p.301","hash":"580c98cb8c57eab6","status":"verified","missing":["Ali","Baba","Iraq","Mutawakkil"],"hint":["لسان الترجمان"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.3 p.301","hash":"815a4d3e509cefeb","status":"verified","missing":["Ali","Baba","Iraq","Mutawakkil"],"hint":["لسان الترجمان"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
 {"s":"source/wikidata","loc":"Q33025","hash":"ca6f77a132be253c","status":"unverifiable-by-index"}
 ]}
