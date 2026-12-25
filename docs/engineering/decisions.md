@@ -2169,10 +2169,11 @@ Fatimid. A record that knows only the year goes to the later chapter, as before.
 expedition and Muhammad Ali had no chapter: 1801 belongs to the expedition now, and 1802 to 1804 to Muhammad Ali. 37 records moved. A person still gets the chapter from the years in office or, without them, from ten years before death, because a life has no single day.
 A row of `schema/record-fixes.json` (`rels`) with `"alone": true` names the only chapter of a record that the rule would put wrong, such as a foreign statesman.
 
-**D349 · Every ruler gets an account, and after them the people whom most languages know.** Counting showed a gap that nobody had seen while reading: 501 kings, queens,
+**D349 · The rulers get their accounts first, and after them the people whom most languages know.** Counting showed a gap that nobody had seen while reading: 501 kings, queens,
 sultans and governors had a page with facts and no story, while many scholars had one. So the rulers came first, from the first dynasty to the last king. After them came the people of
 Egypt with the most articles in the Wikipedias of the world. An account is written only when our sources tell something that the person did or that was done to the person. Where they have a name
-and a year, the page stays a card with facts, and the writer's report says so. Set aside: a short text for everybody, because a text that says "little is known" a hundred times fills
+and a year, the page stays a card with facts, and the open points say so. 287 of the 501 are of this kind, most of them queens
+and princes with a tomb or a title. Set aside: a short text for everybody, because a text that says "little is known" a hundred times fills
 pages and tells nothing.
 
 **D350 · What counts as a "no" in a `robots.txt`.** A file that shuts out ClaudeBot, Claude-User, Claude-Web or anthropic-ai from a page is a no, also when it means only the training of

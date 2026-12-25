@@ -49,6 +49,11 @@ A point that is settled is deleted here, with the commit that settled it.
   killed at the burials of Ballana and Qustul.
 - **Set 37**: most accounts of dishes, fossils, clubs, companies, foreign museums and modern subjects rest on web pages alone. The library is older than
   they are. The numbers of today (visitors, inhabitants, prices) carry their year in the text and age first.
+- **Set 38, the rulers**: many kings before the Middle Kingdom and between the great dynasties rest on Weigall (1925), whose order and identifications are often guesses; each
+  text names him. The early kings of Dynasties 0 to 3 also rest on the site of one scholar, Francesco Raffaele. The weakest pages of the set are a history blog (the door of
+  Senakhtenre at Karnak) and a photographer's site (the pyramid of Ibi).
+- **Set 38, modern Egypt**: writers, painters and film makers rest on pages of the state's information service, of newspapers and of museums of art, almost never on a book. Two church
+  leaders, Cyril V and Matta el-Meskeen, are told mostly by their own church and their own monastery, and the texts say who says it.
 - **The news in "What nobody knows yet"** (2014 to 2026) was read by an agent on news pages. The grave of Alexander may
   change first.
 
@@ -80,6 +85,12 @@ The page gives one, or both, as the text says. Nothing here is an error that we 
 | Church of Abu Serga | 4th or 5th century, or 17th |
 | The Mogamma | finished before the revolution of 1952, or opened after it |
 | Juyushi Mosque | built by Badr al-Jamali in 1085 (the state's page); al-Maqrizi tells of a Juyushi mosque built by al-Afdal. The line of the record comes from islam.museum and has the second |
+| Death of al-Mutawakkil III, the last caliph of Cairo | 1538 (Muir, Lane-Poole); 1543 in Wikidata |
+| Isaac Israeli, the doctor | died about 955 (Encyclopaedia of Islam); 932 in Wikidata |
+| Queen Ahhotep | one woman or two; the page of the second says so |
+| Domitius Domitianus and Achilleus | two rebels, or one man with a nickname (Milne) |
+| Who murdered whom among the children of Sultan al-Nasir Muhammad | Ibn Taghribirdi and Muir differ on the death of Kujuk; both are told |
+| Years of birth of three modern Egyptians | Ahmad Ismail Ali 1917 or 1919; Bahiga Hafez 1908 (two pages) or 1912; Zaynab Fawwaz 1844 or 1846 |
 | End dates of several dynasties, Yarmouk, Kadesh, Megiddo, the Battle of the Masts | our books differ |
 
 ## 4. What the writers inferred
@@ -101,6 +112,8 @@ These sentences join two sources that no author of ours joined.
 - **For want of a source**: the operettas of Sayyid Darwish, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae,
   the Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the Blue Qur'an (only its date ties the record to Egypt), the
   stele of Ankh-ef-en-Khonsu, Yuhanna al-Armani. Fourteen others of this line have an account now.
+- **Rulers without a story**: 287 of the 501 who had none before Set 38: 106 early kings, 18 late ones, 143 queens, princes and viceroys, 20 governors and caliphs. Our books know of them a name, a year, a
+  tomb or a seal and nothing that they did. Their pages keep the card with facts (D349).
 - **For the reader's sake or a person's**: the circumstances of the deaths of Asmahan and Soad Hosny, the killing of Princess Fathia, the
   faith of Laila Mourad, the rumour on Maimonides, cannibalism in the famine, scornful words of old books.
 - **By a rule of the museum**: pictures that show a prophet (described and linked), organisations on the block list (told as "an armed
