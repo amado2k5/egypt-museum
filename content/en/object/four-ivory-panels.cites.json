@@ -1,5 +1,5 @@
 {"v":1,"cites":[
-{"s":"source/wikidata","loc":"Q113578781","hash":"b4b3e3bb7791cf58","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q113578781","hash":"467b6a38abb6b19a","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q113578781","hash":"d1ebd54903038036","status":"unverifiable-by-index"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.88","hash":"23063c2383fb8bfa","status":"verified","terms":["Florence"],"hint":["Bargello in Florence"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n87"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.88","hash":"87e6b381f4712aea","status":"verified","missing":["Fatimid","Cairo"],"hint":["musicians, winedrinkers, grape harvesters and huntsmen"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n87"},
