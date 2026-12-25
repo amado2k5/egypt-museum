@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.103","hash":"a4866cbfe3282954","status":"verified","missing":["24"],"hint":["alphabetic signs","twenty four letters"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n102"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.161","hash":"b070e5d2587ac0bb","status":"verified","hint":["too slow","mere outline"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n160"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.41","hash":"033b3907247e9f7d","status":"verified","terms":["Greek","Demotic"],"hint":["seven signs taken from the demotic"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n40"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.45","hash":"3f20908fce8dc2d8","status":"verified","terms":["Champollion"],"hint":["demotic in its turn was derived"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n44"},
+{"s":"source/wikidata","loc":"Q5592478","hash":"cc7d3cd2ebda2c54","status":"unverifiable-by-index"}
+]}
