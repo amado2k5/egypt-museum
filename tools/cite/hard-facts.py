@@ -59,7 +59,7 @@ DEEP = {
         r'castrat|impal|on the rack|thumb-?screw|عذب|عوقب|المعاصير|سمل|كحل|وسطه|توسيط|سمره|سمروا|قطع (?:يده|أيديهم|لسانه)',
         r'tortur|\bbeat|flogg|whip|scourg|blind|mutilat|castrat|eunuch|impal|nailed|cut (?:in two|off|out)|cut-off|\brod\b'),
     'captives': (
-        r'captiv|\bslaves?\b|slavery|enslav|slave-|forced labou?r|corv[ée]e|sold into|carried (?:off|away) (?:the )?(?:women|inhabitants|people|children|wives)|'
+        r'captives?\b|captivity|\bslaves?\b|slavery|enslav|slave-|forced labou?r|corv[ée]e|sold into|carried (?:off|away) (?:the )?(?:women|inhabitants|people|children|wives)|'
         r'السخرة|سخر|سبايا|سبى|فسبى|\bسبي|الأسرى|أسارى',
         r'captive|slave|enslav|forced (?:labour|to work|to dig|work)|corv[ée]e|prisoner|carried off|deport|had to (?:work|dig)'),
     'massacre': (
@@ -80,7 +80,7 @@ DEEP = {
         KINDS['plunder'][0] + r'|robbed|extort|\bspoil(?:s|ed)\b|burn(?:t|ed) (?:the |down )?(?:town|city|village|library|church|houses|crops)|أحرق|صادر|مصادرة',
         KINDS['plunder'][1] + r'|extort|robber|took (?:all|the money|their)|carried off|seiz|confiscat|forced .{0,30}(?:pay|money)'),
     'persecution': (
-        KINDS['persecution'][0] + r'|fanatic|forcibly|by force to|deport|apostat|\bheretic|riot',
+        KINDS['persecution'][0] + r'|fanatic|forcibly|by force to|deport|apostat|\bheretic|\briot',
         KINDS['persecution'][1] + r'|deport|forced|heretic|riot|attack|hatred|closed (?:the )?(?:church|synagog|temple)'),
     'hunger': (
         r'\bfamine|starv|\bplague\b|pestilence|epidemic|cholera|ate (?:dogs|cats|human)|الغلاء|الطاعون|الوباء|المجاعة',
