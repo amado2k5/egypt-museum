@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.415","hash":"4357a23651530a48","status":"verified","terms":["Mariette","Serapeum"],"missing":["Auguste"],"hint":["Mariette"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n414"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.415","hash":"d596317d7b447583","status":"verified","terms":["Pediese","Memphis"],"hint":["in the second year of Pemou","he conducted the burial of this Apis"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n414"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.416","hash":"06bfc6e47d54cd7e","status":"verified","missing":["Shoshenq"],"hint":["in the year 28 in the time of the majesty of King Sheshonk III"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n415"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.416","hash":"716b3572e65e8286","status":"verified","terms":["Apis","Memphis"],"hint":["He was conducted to Memphis"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n415"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.416","hash":"9661906e5997ac1f","status":"verified","terms":["Delta"],"missing":["Men","Pami"],"hint":["after three months","every district of the Northland"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n415"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.713","hash":"fd3c859d13be5572","status":"verified","hint":["impossible to determine with certainty"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n712"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.133","hash":"173ee3e3149beda5","status":"verified","hint":["contemporaneous monuments of this king are very rare"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n132"},
+{"s":"source/wikidata","loc":"Q386681","hash":"43eb0df6cc2ee884","status":"unverifiable-by-index"}
+]}

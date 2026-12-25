@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Psammuthes was king for about one year, and a [stone](/object/met-550896/) with his names from [Karnak](/monument/karnak-temple-complex/) is now in New York. {cite:budge-history-of-egypt-1902 v.7 p.115 "is said to have reigned one year"} {cite:met-open-access 550896} On another stone from Karnak, in Berlin, he offers bread to the gods [Amun](/deity/amun/) and [Khonsu](/deity/khonsu/). {cite:budge-history-of-egypt-1902 v.7 p.116 "making an offering of a loaf of bread"} In 1884 [Gaston Maspero](/person/gaston-maspero/) found the remains of his small temple there, and in it the damaged name of [Hakor](/person/hakor/). {cite:budge-history-of-egypt-1902 v.7 p.113 "remains of a small temple built by Psammuthis"} The books do not agree which of the two ruled first. {cite:budge-history-of-egypt-1902 v.7 p.113 "places him after Muthes and Psammuthis"} {cite:budge-history-of-egypt-1902 v.7 p.114 "speaks of Haker as his predecessor"} The museum's record dates the end of Psammuthes to 391 BCE. {cite:wikidata Q879122}
+
+The Greek writer [Diodorus](/person/diodorus-siculus/) tells of a king Psammetichus and his old friend Tamos. The king killed him and his children for their money and ships. {cite:budge-history-of-egypt-1902 v.7 p.116 "called Psammetichus by Diodorus|cut the throats of them all"} Wallis Budge took this king for Psammuthes. {cite:budge-history-of-egypt-1902 v.7 p.116 "With Psammuthis must be identified"} Samuel Sharpe took him for [Nepherites I](/person/nepherites-i/). {cite:sharpe-the-history-of-egypt-1859 v.1 p.240 "Nepherites, headed the rebellion|strangled his friend and the children"}
