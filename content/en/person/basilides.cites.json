@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"v.1 p.59","hash":"999bea5d394e97ef","status":"verified","terms":["Church"],"missing":["Coptic"],"hint":["branded as heretics after death","condemned by the Church in their lifetime"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n58"},
+{"s":"source/catholic-encyclopedia-basilides","loc":"","hash":"15e867ab1cd1e447","status":"unverifiable-by-index"},
+{"s":"source/catholic-encyclopedia-basilides","loc":"","hash":"1c8b939116c98338","status":"unverifiable-by-index"},
+{"s":"source/catholic-encyclopedia-basilides","loc":"","hash":"74b3e457c48172f3","status":"unverifiable-by-index"},
+{"s":"source/catholic-encyclopedia-basilides","loc":"","hash":"aeee811f3b976590","status":"unverifiable-by-index"},
+{"s":"source/catholic-encyclopedia-basilides","loc":"","hash":"e3485ba8df69c2b7","status":"unverifiable-by-index"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.195","hash":"86a0ff93d55d9d20","status":"verified","terms":["Abraxas"],"missing":["Greek","365"],"hint":["numerals for three hundred and sixty-five"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n194"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.195","hash":"e1ed7d15678dd321","status":"verified","hint":["charms against diseases and evil spirits"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n194"}
+]}
