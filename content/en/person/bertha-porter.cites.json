@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.138","hash":"549c41406a99196c","status":"verified","terms":["200"],"missing":["Rekhmire"],"hint":["about 280 tombs","nearly 200 entries"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n137"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.138","hash":"705a2cb3642d9ff3","status":"verified","terms":["Thebes","1927"],"hint":["BERTHA PORTER and ROSALIND","1927"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n137"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.138","hash":"9a4e6869c06261b9","status":"verified","terms":["Miss","Porter"],"hint":["bless the diligence of Miss Porter"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n137"},
+{"s":"source/wikidata","loc":"Q16744842","hash":"705a2cb3642d9ff3","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/griffith-a-collection-of-hieroglyphs-a-contribution-to-the-history-1898","loc":"p.14","hash":"501eee6d6d8e0006","status":"verified","missing":["Annie","Quibell"],"hint":["Miss A. Pirie","facsimile drawings"],"offset":0,"leaf":"https://archive.org/details/acollectionhier00grifgoog/page/n13"},
+{"s":"source/griffith-a-collection-of-hieroglyphs-a-contribution-to-the-history-1898","loc":"p.29","hash":"623af58124f08e03","status":"verified","terms":["1896","Kab"],"hint":["winter of 1896 Miss Pirie"],"offset":0,"leaf":"https://archive.org/details/acollectionhier00grifgoog/page/n28"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.83","hash":"66a66132efdc3808","status":"verified","missing":["1927"],"hint":["sudden death of Mrs. Quibell"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n82"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.83","hash":"9922aadb81e51e4e","status":"verified","terms":["Quibell"],"missing":["James"],"hint":["illustrating much of his discoveries"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n82"},
+{"s":"source/petrie-ancient-egypt","loc":"v.3 p.109","hash":"02b16c28ad007b21","status":"verified","terms":["Cairo"],"missing":["World","War"],"hint":["Cairo canteen work"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34008/page/n108"},
+{"s":"source/quibell-egyptian-history-and-art-1923","loc":"p.7","hash":"adfbc0a9c99fd5ba","status":"verified","terms":["1923"],"hint":["WITH REFERENCE TO MUSEUM COLLECTIONS"],"offset":0,"leaf":"https://archive.org/details/egyptianhistorya0000quib/page/n6"},
+{"s":"source/wikidata","loc":"Q23951649","hash":"66a66132efdc3808","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q23951649","hash":"9922aadb81e51e4e","status":"unverifiable-by-index"}
+]}

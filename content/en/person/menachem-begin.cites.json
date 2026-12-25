@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.125","hash":"4aaf146720c866d4","status":"verified","terms":["1978","Camp","David","Accords","1979","Israel"],"hint":["Camp David Accords","March 26, 1979"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.125","hash":"ce3aaa68bcae480f","status":"verified","terms":["1977","Israel","Jerusalem","Sadat"],"hint":["invitation from Begin"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1977-80v08","loc":"p.1169","hash":"b47c1db7a48d17ff","status":"verified","terms":["Weizman"],"missing":["Half","Ezer","Begin"],"hint":["Minister of Defense Weizman"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v08.xml"},
+{"s":"source/frus-1977-80v08","loc":"p.1171","hash":"b47c1db7a48d17ff","status":"verified","terms":["Weizman","Begin"],"missing":["Half","Ezer"],"hint":["Ismailia was a failure"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v08.xml"},
+{"s":"source/frus-1977-80v08","loc":"p.890","hash":"dce7ed2fcd510908","status":"verified","missing":["American"],"hint":["very friendly"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v08.xml"},
+{"s":"source/frus-1977-80v08","loc":"p.890","hash":"f5cf747333f152cd","status":"verified","terms":["Begin","Ismailia","Suez","Canal"],"missing":["Christmas"],"hint":["Ismailia"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v08.xml"},
+{"s":"source/jta-army-clears-yamit-1982","loc":"","hash":"27de96a3ea6f005a","status":"unverifiable-by-index"}
+]}

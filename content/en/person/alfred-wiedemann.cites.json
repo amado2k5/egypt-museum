@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.16","hash":"fe1e69216a50dfbc","status":"verified","missing":["James","Henry","Breasted"],"hint":["Maspero and Wiedemann","indispensable bibliographies"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n15"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.146","hash":"219dd07ffd8b31f8","status":"verified","hint":["nodded an affirmative","sacred animal"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n145"},
+{"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.7","hash":"9a08428acded9f55","status":"verified","terms":["Bonn"],"hint":["Professor in the University of Bonn"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n6"},
+{"s":"source/wikidata","loc":"Q107327","hash":"d1ac42b832672f3d","status":"unverifiable-by-index"}
+]}

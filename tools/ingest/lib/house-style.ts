@@ -55,6 +55,13 @@ export function rawMarks(text: string): string {
 /** "Three mosques on the street.. Painting.": two sentences that a program put together. In a title the two points stay: they are the author's. */
 export const onePoint = (text: string): string => text.replace(/(?<!\.)\.\.(?=\s|$)/g, '.');
 
+/** "21th Sultan of the Ottoman Empire", "the 22th Dynasty": the ending of the number is put right; "11th", "112th" stay. */
+export const ordinals = (text: string): string => text.replace(/(?<!\d)(\d*)([123])th\b/g, (all: string, before: string, last: string) =>
+  before.endsWith('1') ? all : `${before}${last}${{ 1: 'st', 2: 'nd', 3: 'rd' }[last]}`);
+
+/** "coptic, 3rd century", "roman period (egyptian)": the names of peoples, lands and faiths have a capital in English. Not in an address of a page. */
+export const properNames = (text: string): string => text.replace(/(?<![\p{L}\d./@_-])(?:coptic|egyptian|egypt|cairo|roman|ptolemaic|byzantine|islamic|christian)(?![\p{L}\d./@_](?!\s|$))/gu, (w) => w.charAt(0).toUpperCase() + w.slice(1));
+
 /** The words with which a catalogue or a program says that it has nothing to say. */
 const NO_VALUE = /^(?:nan|n\/?a|null|none|undefined|unknown|unidentified|not (?:known|given|recorded)|to be (?:done|identified|confirmed|determined|added)|tb[acd]|\?+|[-–—]+)$/i;
 /** A value without its empty parts: "to be done; Antiquities" gives "Antiquities", "nan" gives nothing. */
@@ -68,7 +75,8 @@ export function plainFact(f: AFact): AFact | undefined {
   if (typeof f.v !== 'string' || /^https?:/.test(f.v)) return f;
   // A number of a catalogue stays as the holder writes it.
   if (/number|licence|author|website/.test(f.k)) return f;
-  let v = onePoint(saidValue(rawMarks(f.v)));
+  // Empty fields that a catalogue put in a row: "Relief,, Tomb of Neferu"; what stands after four of them is a trial entry ("Inlay, eye,,,,asdfsdf").
+  let v = onePoint(saidValue(rawMarks(f.v))).replace(/,{4,}\S*$/, '').replace(/,{2,}/g, ',');
   // The last point of "1400 B.C." belongs to the abbreviation, and goes with it.
   if (TIME_FACTS.has(f.k)) v = /\b(?:B\.\s?C|A\.\s?D)\.$/.test(v) ? eras(v).replace(/\.$/, '') : eras(v);
   return v ? { ...f, v } : undefined;
@@ -78,7 +86,11 @@ export function plainFact(f: AFact): AFact | undefined {
 export function houseStyle(rec: Record<string, unknown>): void {
   const cls = String(rec.id).split('/')[0];
   if (typeof rec.label === 'string') rec.label = cls === 'source' ? capital(cls, rec.label) : capital(cls, rawMarks(cls === 'work' ? rec.label : eras(rec.label)));
-  if (typeof rec.desc === 'string') rec.desc = cls === 'source' ? rawMarks(rec.desc) : onePoint(rawMarks(opening(eras(rec.desc))));
+  if (typeof rec.desc === 'string') rec.desc = cls === 'source' ? rawMarks(rec.desc) : ordinals(onePoint(rawMarks(opening(eras(rec.desc)))));
+  if (cls !== 'source' && cls !== 'media' && cls !== 'work' && cls !== 'sign') {
+    if (typeof rec.label === 'string') rec.label = ordinals(properNames(rec.label));
+    if (typeof rec.desc === 'string') rec.desc = properNames(rec.desc);
+  }
   if (Array.isArray(rec.facts) && cls !== 'source') rec.facts = (rec.facts as AFact[]).map(plainFact).filter((f) => f !== undefined);
   const x = rec.x as Record<string, unknown> | undefined;
   if (x && typeof x.summary === 'string') x.summary = linkWords(x.summary);

@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.204","hash":"8f1ef70e1f855136","status":"verified","hint":["very little is yet known of the language"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n203"},
+{"s":"source/griffith-a-collection-of-hieroglyphs-1898","loc":"p.23","hash":"50b47df589243a2b","status":"verified","hint":["deprived of their bodies and legs","magic motion"],"offset":0,"leaf":"https://archive.org/details/collectionofhier06grif/page/n22"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.409","hash":"ba3f94fb4b1a8ef7","status":"verified","terms":["Griffith","Meroë"],"missing":["Francis","Llewellyn"],"hint":["Meroitic kingdom","which Mr. Griffith has interpreted"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n408"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.109","hash":"4e14fb240fbb10e1","status":"verified","terms":["Philae"],"hint":["Demotic graffiti"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n108"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.121","hash":"1704376399bd05b3","status":"verified","terms":["Wadi","Halfa","Khartoum","London","Oxford"],"hint":["greater part was retained for the museums"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n120"}
+]}
