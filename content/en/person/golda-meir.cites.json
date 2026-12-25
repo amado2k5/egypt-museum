@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.121","hash":"75a614436fe193bc","status":"verified","terms":["18","1974","Sadat","Meir"],"hint":["Golda Meir"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.121","hash":"fe35bbf2623f31be","status":"verified","terms":["8,000","Israel","2,523"],"hint":["2,523","8,000 killed"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1955-57v17","loc":"p.310","hash":"6be1e026323de615","status":"verified","terms":["Gaza","Gulf","Aqaba"],"hint":["withdrawal from Gaza"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v17.xml"},
+{"s":"source/frus-1955-57v17","loc":"p.312","hash":"7065fdbfe88f36ad","status":"verified","terms":["1957","United"],"missing":["Nations"],"hint":["Meir in the Assembly, March 1"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v17.xml"},
+{"s":"source/frus-1969-76v25","loc":"p.1100","hash":"d679d5fc5357a3f8","status":"verified","hint":["It just happens"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v25.xml"}
+]}

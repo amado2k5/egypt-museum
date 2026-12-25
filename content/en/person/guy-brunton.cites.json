@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"544232","hash":"c09a1e1432e9f800","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.122","hash":"23e17d2c4bf15e48","status":"verified","hint":["cubic yard of hard mud","ten thousand beads"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n121"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.122","hash":"9bd9f1524eea0a5a","status":"verified","terms":["Brunton","Lahun"],"missing":["Guy","1914"],"hint":["Brunton slept in the tomb"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n121"},
+{"s":"source/petrie-ancient-egypt","loc":"v.11 p.16","hash":"a3227a25abceb63e","status":"verified","terms":["Qau","2,741","Roman"],"hint":["2,741"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34016/page/n15"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.17","hash":"a1164f86a2c15d9b","status":"verified","hint":["half of the treasure granted to the School"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n16"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.18","hash":"c6b9aaa3698d787c","status":"verified","terms":["Brunton","Tasian"],"hint":["Brunton","Tasian age"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n17"}
+]}
