@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/egypt-museum-tomb-meresankh-iii","loc":"","hash":"2e8c0b8f7c334c79","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-tomb-meresankh-iii","loc":"","hash":"cbfb218d1f6b519c","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.122","hash":"0f6babc80c0c8004","status":"verified","hint":["Beside her marriage to Ka-uab"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n121"},
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.122","hash":"cbfb218d1f6b519c","status":"verified","terms":["Khufu"],"missing":["Kawab"],"hint":["eldest son of Khufu"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n121"}
+]}

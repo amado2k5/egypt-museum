@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/amarna-project-maru-aten","loc":"","hash":"0dfd7f9c68caa1ab","status":"unverifiable-by-index"},
+{"s":"source/amarna-project-maru-aten","loc":"","hash":"9d9359f8ca5d090b","status":"unverifiable-by-index"},
+{"s":"source/kings-and-queens-of-ancient-egypt-1924","loc":"p.148","hash":"c402a8bd1a97ad16","status":"verified","terms":["Smenkhkare"],"hint":["Meritaten was married to Saakere","few brief months or years"],"offset":0,"leaf":"https://archive.org/details/kingsqueensofanc00unse/page/n147"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1923","loc":"p.249","hash":"9f38ea3a31510fca","status":"verified","missing":["Amarna"],"hint":["poking them with a stick"],"offset":0,"leaf":"https://archive.org/details/lifetimesofakhna00weig_0/page/n248"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1923","loc":"p.285","hash":"b44e5664fcb295f3","status":"verified","hint":["now but twelve years of age"],"offset":0,"leaf":"https://archive.org/details/lifetimesofakhna00weig_0/page/n284"}
+]}

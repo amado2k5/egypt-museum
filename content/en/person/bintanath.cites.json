@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-the-ancient-egyptians-1908","loc":"p.353","hash":"be71fb2402054106","status":"verified","terms":["Daughter","Anath"],"missing":["Bintanath","Syria"],"hint":["Daughter of Anath"],"offset":0,"leaf":"https://archive.org/details/ahistoryancient00breagoog/page/n352"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.89","hash":"0e54f81fb1c8b053","status":"verified","hint":["three of his own daughters"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n88"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.125","hash":"080f9628f44586a1","status":"verified","missing":["Isetnofret"],"hint":["Yst-nefert's only daughter"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n124"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.125","hash":"59d68f85935fa660","status":"verified","missing":["Ihnasya","Meritamen"],"hint":["statue of Rameses II at Ehnasya"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n124"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.125","hash":"f10bc9ed551591df","status":"verified","hint":["Bint-anath, was the principal daughter","principal wife"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n124"},
+{"s":"source/wikidata","loc":"Q261213","hash":"0dfe2ed6291a773d","status":"unverifiable-by-index"}
+]}
