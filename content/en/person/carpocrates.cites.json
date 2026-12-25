@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"v.1 p.59","hash":"95d91ad46f2c1a3a","status":"verified","terms":["Carpocrates","Alexandria","Hadrian","131"],"hint":["all natives of Egypt"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n58"},
+{"s":"source/catholic-encyclopedia-gnosticism","loc":"","hash":"00c450236fb78385","status":"unverifiable-by-index"},
+{"s":"source/catholic-encyclopedia-gnosticism","loc":"","hash":"1c24ee98198f1221","status":"unverifiable-by-index"},
+{"s":"source/catholic-encyclopedia-gnosticism","loc":"","hash":"2f201a06296ae5f2","status":"unverifiable-by-index"},
+{"s":"source/catholic-encyclopedia-gnosticism","loc":"","hash":"e69691f8f031823e","status":"unverifiable-by-index"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.196","hash":"3a3f51dbfe47b7a8","status":"verified","terms":["Epiphanes"],"missing":["Plato"],"hint":["his son Epiphanes"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n195"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.197","hash":"c4b6caaa2efcec19","status":"verified","hint":["from the reproaches of their enemies"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n196"}
+]}
