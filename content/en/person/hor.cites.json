@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.287","hash":"24ffab44232c23c2","status":"verified","terms":["Cairo"],"hint":["Cairo Museum"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n286"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.308","hash":"2febc6e8fbac76c4","status":"verified","hint":["of the Thirteenth or Fourteenth Dynasty in the Turin list"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n307"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.308","hash":"e6e0199dcd2f19b7","status":"verified","terms":["Amenemhat"],"hint":["interred in a tomb beside his pyramid"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n307"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.94","hash":"77729b965ed6c3bc","status":"verified","terms":["Morgan","Dahshur","1894"],"missing":["Jacques"],"hint":["by M. de Morgan in 1894"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n93"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.95","hash":"9b8660c413ef8605","status":"verified","hint":["Above the head of the statue was fixed","covered with thin leaves of gold"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n94"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.95","hash":"e3922496b4a0ba38","status":"verified","missing":["Hor"],"hint":["as if in the act of walking, in a wooden shrine"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n94"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.95","hash":"fe9080cf968cd13b","status":"verified","missing":["1902"],"hint":["of a dead man is unique"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n94"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.96","hash":"cabcf9f65e54ecef","status":"verified","terms":["Amenemhat"],"missing":["Morgan","Hor"],"hint":["co-regent dying soon after"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n95"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.96","hash":"e6e0199dcd2f19b7","status":"verified","terms":["Amenemhat"],"hint":["not a suitable"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n95"},
+{"s":"source/wikidata","loc":"Q375353","hash":"2a91f3b0cbf413c2","status":"unverifiable-by-index"}
+]}
