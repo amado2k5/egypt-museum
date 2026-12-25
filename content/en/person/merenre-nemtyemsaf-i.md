@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+King Merenre travelled himself to the southern edge of Egypt, which no pharaoh before him is known to have done. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.225 "did what no Pharaoh before him had ever done"} At the first cataract, the rapids near Aswan, chiefs of Nubia bowed down before him. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.225 "the Nubian chiefs bow down in his presence"} A picture on the rocks shows him there, leaning on his staff. {cite:ancient-records-of-egypt-1906 v.1 p.176 "The king stands leaning upon his staff"}
+
+His governor [Weni](/person/weni-the-elder/) had five channels dug through the rapids. {cite:ancient-records-of-egypt-1906 v.1 p.178 "excavating five channels"} From the south Weni brought the coffin and the granite for the king's [pyramid](/monument/pyramid-of-merenre/). {cite:ancient-records-of-egypt-1906 v.1 p.179 "to Elephantine to bring a false door"} The king also sent [Harkhuf](/person/harkhuf/) three times to the far land of Yam. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.226 "three successive expeditions to distant Yam"} Such journeys were also meant to frighten people in the south, wrote James Breasted. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.226 "which should intimidate"}
+
+Merenre died in his fifth year, Breasted says, and he had no child. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.227 "died early in his fifth year without issue"} His half-brother [Pepi II](/person/pepi-ii/) followed him, although he was still a child. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.227 "half-brother, who, although only a child"} The king's body lay in the pyramid until 1881. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.227 "until its removal to the museum at Gizeh in 1881"} A small [vase](/object/met-543898/) in the shape of a mother monkey with her young comes from his reign. {cite:met-open-access 543898} The museum's record dates it to about 2250 to 2245 BCE. {cite:wikidata Q269209}

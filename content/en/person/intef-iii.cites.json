@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.228","hash":"1a00d9efca5e5b50","status":"verified","hint":["first document from the Eleventh Dynasty clearly"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n227"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.228","hash":"308f3549b83d69ce","status":"verified","terms":["Intef"],"missing":["James","Breasted"],"hint":["chief treasurer of Intef I and II"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n227"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.230","hash":"4d593bfc68b0c3be","status":"verified","terms":["Thethi","Intef"],"hint":["when his son assumed his place","He gave me the function which I had in the time of his father"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n229"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.241","hash":"13bd45ad206f9655","status":"verified","terms":["Intef"],"hint":["of whom we know little beyond the fact"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n240"},
+{"s":"source/met-open-access","loc":"544007","hash":"9e31222096cda1a8","status":"unverifiable-by-index"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.336","hash":"3783e4da49f42e77","status":"verified","terms":["Thebes"],"hint":["followed on the southern throne"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n335"},
+{"s":"source/wikidata","loc":"Q316274","hash":"1ec641c2aa5d86fb","status":"unverifiable-by-index"}
+]}

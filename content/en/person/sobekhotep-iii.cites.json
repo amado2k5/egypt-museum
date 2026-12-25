@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.115","hash":"07235dac015b3d07","status":"verified","terms":["Louvre","Vienna","Seneb"],"missing":["Paris"],"hint":["The stele in the Louvre","The stele in Vienna seems to commemorate a brother"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n114"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.115","hash":"42c2622bfe3babaa","status":"verified","missing":["Sobekhotep"],"hint":["REIGN OF SEBEK-HETEP II"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n114"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.115","hash":"440ba2e79f2c6464","status":"verified","terms":["Min"],"missing":["Iuhetibu","Anketdedet","Sobekhotep"],"hint":["standing in adoration before"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n114"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.115","hash":"5beeddc4f20ff752","status":"verified","missing":["Sobekhotep"],"hint":["by reason of his wife's royal descent"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n114"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.115","hash":"79d0a7c9ae90ec72","status":"verified","missing":["Mentuhotep"],"hint":["divine father"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n114"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.115","hash":"ecdcd80502044de3","status":"verified","hint":["nearly all that is known of this king from two stelae"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n114"},
+{"s":"source/wikidata","loc":"Q459139","hash":"609fc78064f71fa8","status":"unverifiable-by-index"}
+]}

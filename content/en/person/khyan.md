@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The name of King Khyan has been found as far apart as Crete and Baghdad. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.322 "palace of Cnossos in Crete|found many years ago at Bagdad"} In Crete it stood on the lid of a small stone vase, under a wall of the palace of Knossos. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.322 "bearing his name was discovered"} In Baghdad it was on a little stone lion, which George Smith bought for the [British Museum](/holder/british-museum/). {cite:budge-history-of-egypt-1902 v.3 p.182 "small stone lion which was acquired at Baghdad|Mr. George Smith"} In Egypt his monuments reach from the northern Delta to Gebelein in the south. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.322 "Gebelen in southern Egypt"} At [Bubastis](/monument/bubastis/) the legs of a great statue of him came to light. {cite:budge-history-of-egypt-1902 v.3 p.182 "The throne and legs are in a good state"}
+
+Khyan was one of the [Hyksos](/group/hyksos/), kings from Asia who ruled in the Delta. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.321 "Khian, one of the Hyksos kings"} He called himself "ruler of countries", and the word Hyksos may come from that title. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.321 "Ruler of Countries"} {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.321 "a not improbable Greek spelling"}
+
+How far did his power go? James Breasted imagined an empire from the Euphrates to the first cataract of the Nile. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.322 "from the Euphrates to the first cataract"} Another book of that time saw the lid from Crete as a sign of contact between two countries. {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.405 "direct communication with the Cretan|lid of King Khian"} A small [seal](/object/met-544426/) with his name, set in gold, is now in New York. {cite:met-open-access 544426} It is dated to about 1620 to 1581 BCE. {cite:met-open-access 544426}
