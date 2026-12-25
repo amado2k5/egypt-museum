@@ -815,6 +815,9 @@ function build(k: Kept, id: string): Rec {
     const all = chaptersOfSpan(start, end);
     if (all.length) { chapter = undefined; for (const c of all) rel.push(['in_period', c, { s: 0, by }]); bump('chapters of a state from the years that it lived in each'); }
   }
+  // A row with "alone" (schema/record-fixes.json, rels) names the one chapter of a record: the rule would add a wrong one from a foreign office or
+  // from the year of death. The other rows add a chapter to the one that the rule finds.
+  if (FIXES.rels.some((r) => r.wikidata === e.q && r.pred === 'in_period' && r.alone)) chapter = undefined;
   if (chapter) rel.push(['in_period', chapter, { s: 0, by }]);
 
   const geo = first<[number, number]>(e, 'P625');
