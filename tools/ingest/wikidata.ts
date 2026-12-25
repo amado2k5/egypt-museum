@@ -22,7 +22,7 @@ import { labelFile, labelOnly, WIKIMEDIA_DESC } from './lib/labelonly.ts';
 import { keepRules, typesFile, verdict } from './lib/leftout.ts';
 import { tombNameIn } from './lib/tomb-name.ts';
 import { measureFacts, readMeasures } from './lib/measures.ts';
-import { parentMark } from './lib/kinship.ts';
+import { doubtOf, isAdoption, parentMark } from './lib/kinship.ts';
 import { oddFact, outsideLife } from './lib/odd-facts.ts';
 import { notableWork } from './lib/notable.ts';
 import { gapReader, gapsFile } from './lib/gaps.ts';
@@ -157,6 +157,8 @@ const storedIds = new Set<string>();
 const ONE_PERSON = new Set(fixesFile().onePerson.map((row) => row[1]));
 const namedBy = new Map<string, Set<string>>();
 const childOf = new Map<string, { parent: string }[]>();
+/** "child|parent" → the word of doubt on the statement "child" of the parent (lib/kinship.ts). */
+const childDoubt = new Map<string, string>();
 const fromLabel = new Set<string>();
 const NAMING = [...Object.keys(EDGE), 'P40', 'P1366'];
 // An event, a person, a group, a work or a subject has a record when one line can say what it has to do with Egypt
@@ -210,6 +212,7 @@ for (const e of wdEntities()) {
   entityOf.set(e.q, e);
   for (const p of NAMING) for (const q of ids(e, p)) (namedBy.get(q) ?? namedBy.set(q, new Set()).get(q)!).add(p);
   for (const q of ids(e, 'P40')) push(childOf, q, { parent: e.q });
+  for (const x of e.c.P40 ?? []) { const word = doubtOf(quals(x)); if (word) childDoubt.set(`${val<unknown>(x)}|${e.q}`, word); }
 }
 { const idle = BELONG.unused(); if (idle.length) throw new Error(`schema/belong.json names ${idle.join(', ')}, and the harvest keeps no such event, person or subject`); }
 for (const q of NAMED_LABEL.keys()) if (!namedSeen.has(q)) throw new Error(`schema/wikidata-types.json names ${q}, and the stored file has no such entity`);
@@ -592,7 +595,9 @@ function build(k: Kept, id: string): Rec {
     const pred = EDGE[p];
     const factKey = FACT[p];
     if (!pred && !factKey) continue;
-    for (const item of best(e, p)) {
+    // Augustus: the natural father has the preferred rank, and Julius Caesar, who made him his son and heir, the normal one.
+    const stated = p === 'P22' || p === 'P25' ? [...new Set([...best(e, p), ...(e.c[p] ?? []).filter((x) => isAdoption(quals(x)))])] : best(e, p);
+    for (const item of stated) {
       const q = val<unknown>(item);
       if (typeof q !== 'string' || !/^Q\d+$/.test(q) || q === e.q) continue;
       // "Egypt" says nothing on the page of a temple. On the page of a person it is the reason why the person is in this museum.
@@ -627,7 +632,8 @@ function build(k: Kept, id: string): Rec {
         if (p === 'P25') qual.role = 'mother';
         if (p === 'P22') qual.role = 'father';
         if (p === 'P22' || p === 'P25') {
-          const mark = parentMark(quals(item));
+          // Of Caesarion only the statement "child" of Julius Caesar has the word "allegedly".
+          const mark = parentMark(quals(item)) ?? childDoubt.get(`${e.q}|${q}`);
           if (mark) { qual.cert = mark; bump(`child_of: ${mark}`); }
         }
         // The jurisdiction of an office that names no country ("Amir" of the Tulunids), where it is a record.
@@ -703,7 +709,8 @@ function build(k: Kept, id: string): Rec {
       const target = resolve(parent);
       if (!target || target === id || !target.startsWith('person/') || rel.some((r) => r[0] === 'child_of' && r[1] === target)) continue;
       const s = src.push({ id: 'source/wikidata', loc: parent, url: `https://www.wikidata.org/wiki/${parent}`, at: HARVESTED }) - 1;
-      rel.push(['child_of', target, { s }]);
+      const cert = childDoubt.get(`${e.q}|${parent}`);
+      rel.push(['child_of', target, { s, ...(cert ? { cert } : {}) }]);
       bump('child_of from the statement "child" of the parent, for a person known by the label only');
     }
     for (const r of rel) {

@@ -531,14 +531,22 @@ after a free million in each month. The free million belongs to the whole Cloudf
 ### What to start next: sets 38 to 41 (written 25 December 2026, UTC)
 
 The live museum shows set 37. Sets 38 to 41 are on `main`: 1,023 new accounts, 1,012 new pictures, the repairs of many records, pages that stand still while they load (D353), and a preview card for every
-page (D356). The last two changed the head of every page, so this deploy writes all pages once, and `max_writes` is large. Keep the order: a deploy that comes before its pictures stops and writes nothing. Each workflow
-shows its plan first when `plan_only` (or "Dry run") stays set; such a run writes nothing, and its numbers are the right ones.
+page (D356). The last two changed the head of every page, so this deploy writes all pages once, and `max_writes` is large. Keep the order: a deploy that comes before its pictures stops and writes nothing.
+Media and Deploy production write at once: their field `plan_only` is **not** set when the form opens. Set it to see the plan first; such a run writes nothing, and its numbers are the right ones. "Dry run" of the Neo4j sync **is** set when the form opens.
 
 | # | Workflow | Branch | Inputs | What it will do |
 |---:|---|---|---|---|
-| 1 | **Media** | `main` | `environment: production`, `plan_only` cleared, `max_writes: 40000` | 32,687 new files, 1,568 MB: 1,012 pictures and 31,675 preview cards |
-| 2 | **Deploy production** | `main` | `plan_only` cleared, `max_writes: 155000` | About 147,000 files, 2.5 GB, about 20 minutes, about $0.70 at list price; 29 files to delete |
+| 1 | **Media** | `main` | `environment: production`, `plan_only` not set, `max_writes: 40000` | 32,683 new files, 1,568 MB: 1,013 files of pictures and 31,670 preview cards |
+| 2 | **Deploy production** | `main` | `plan_only` not set, `max_writes: 155000` | About 147,000 files, 2.5 GB, about 20 minutes, about $0.70 at list price; 29 files to delete |
 | 3 | **Neo4j sync** | `main` | "Dry run" **cleared** | About 200 new records, 9,300 changed, 12 to remove. If nobody starts it, the run of next Monday does the same |
+
+**One thing by hand, after step 2.** Four pictures were hidden after they had gone to the bucket (D357). No page names them after the deploy, and the publisher never deletes. In the Cloudflare dashboard, open the bucket and
+delete these twelve objects below `egypt/media/later/`, and then purge their twelve addresses `https://egypt.islam.museum/media/later/…` from the cache:
+
+- `cleveland-131998-400.avif`, `cleveland-131998-960.avif`, `cleveland-131998-1920.avif`
+- `cleveland-151044-400.avif`, `cleveland-151044-960.avif`, `cleveland-151044-1920.avif`
+- `met-446224-400.avif`, `met-446224-960.avif`, `met-446224-1200.avif`
+- `met-454699-400.avif`, `met-454699-960.avif`, `met-454699-1200.avif`
 
 ### The first time, from nothing to the whole museum
 

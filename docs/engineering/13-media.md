@@ -232,7 +232,7 @@ the limit of four workers. `--sets bonfils,frith-egypt` makes only the media rec
 
 `node tools/media/share.ts <folder of packs> …` makes the picture that a chat or a feed shows when somebody sends a link (D356): one JPEG of 1200 × 630 for
 each picture that may be shown, `share/<base>.jpg`, with the whole picture on the ground of the dark theme. It reads the derivatives from the packs. After new pictures: pack them first, then make their cards, then
-`node tools/media/pack.ts --family share`. The files are served as "never changes" like all media, so a card with another look needs another name. `shareKey` in `lib/published.ts` says which pictures have one: none that is
+`node tools/media/pack.ts --family share`. The files are served as "never changes" like all media, so a card with another look needs another name. When a picture is flagged later, its card and its files leave the packs with the next `pack.ts`, but nothing leaves the bucket by itself: delete `egypt/media/share/<base>.jpg` and the files of the picture there by hand, and purge their addresses. `shareKey` in `lib/published.ts` says which pictures have one: none that is
 hidden, and none of human remains. `tools/check/built.ts` stops a page that names such a card. The card of pages without a picture is `site/static/share.jpg`; `node tools/dev/share-card.ts` draws it again.
 
 ## 5. The packs and the index

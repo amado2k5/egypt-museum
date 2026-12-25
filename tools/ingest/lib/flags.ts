@@ -61,9 +61,10 @@ const REMAINS: RegExp[] = [
 // Plain statements. "Human head" and "human feet" are not among them: they describe the shape of a jar lid or
 // of a bowl ("Canopic jar with human head", "Bowl with human feet").
 const EXPLICIT = /\bhuman (?:remains?|bones?|skulls?|skeletons?|hair|teeth|tooth|tissue|skin|mandibles?|jaws?|crani(?:um|a)|mumm(?:y|ies))\b|\bmummified human\b|\((?:probably|possibly) human\)/;
-// A wig, a bundle of hair extensions and a braid are things made of cut hair and worn in life. The hair in them
-// does not make the object the remains of a person (decision D135); a plain "human remains" still does.
-const HAIR_WORK = /\bwigs?\b|\bhair ?pieces?\b|\bhair extensions?\b|\bextensions? of hair\b|\bbraids?\b|\bplaits?\b|\bfalse (?:hair|beards?)\b|\bhair ?nets?\b/;
+// A wig and a bundle of hair extensions are things made of cut hair and worn in life. The hair in them does not make
+// the object the remains of a person (decision D135); a plain "human remains" still does. A loose braid is not such a
+// thing: it is the hair of a person, and it stands behind the notice (D308, D357).
+const HAIR_WORK = /\bwigs?\b|\bhair ?pieces?\b|\bhair extensions?\b|\bextensions? of hair\b|\bfalse (?:hair|beards?)\b|\bhair ?nets?\b/;
 const HAIR_WORDS = /\b(?:human )?hair\b(?: \((?:probably|possibly) human\))?/g;
 const ANIMAL_REMAINS = new RegExp(`\\banimal remains\\b|\\bsacred animal\\b|\\banimal mumm|\\b${ANIMAL}s? bones?\\b`);
 // A title that names the remains first, or says that the object holds them.
@@ -84,7 +85,7 @@ function strip(text: string): string {
  * "Turban, mummy of a child"), then a title that names the remains first ("Mummy of Hapimen") or says that the
  * object holds them ("Coffin with the mummy of …"). A mummy that is only the subject of a scene ("Stela showing
  * Anubis and a mummy on a bed") or the place where a thing was found ("Bracelet from the mummy of Wah") does not
- * count. An animal mummy is not the remains of a person, and neither is a wig or a braid of cut hair.
+ * count. An animal mummy is not the remains of a person, and neither is a wig of cut hair. A loose braid is.
  */
 export function isHumanRemains(x: FlagText): boolean {
   const worked = HAIR_WORK.test(` ${(x.name ?? '').toLowerCase()} `) || HAIR_WORK.test(` ${(x.title ?? '').toLowerCase()} `);

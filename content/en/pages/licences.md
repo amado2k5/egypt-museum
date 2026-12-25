@@ -27,7 +27,7 @@ A record names every source that it is made from. Where a source is a dataset th
 
 ## Pictures
 
-Each picture keeps the licence and the credit of its source. Both are named in the caption of the picture, with a link to the record of the museum or library that holds the object. The museum copies a picture only when its licence allows reuse.
+Each picture keeps the licence and the credit of its source. Both are named in the caption of the picture, with a link to the record of the museum or library that holds the object. On a page with many small pictures, a click on a picture opens the page that names them. The museum copies a picture only when its licence allows reuse.
 
 ## Collections and datasets
 

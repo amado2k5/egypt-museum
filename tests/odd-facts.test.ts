@@ -77,5 +77,7 @@ test('an office outside a life belongs to a namesake, and a marriage loses its i
   assert.equal(outsideLife(['held_office', 'topic/pharaoh', { from: -1349, to: -1332 }], { y: -1370, p: 'year' }, { y: -1335, p: 'year' }), undefined, 'two chronologies');
   assert.equal(outsideLife(['member_of', 'holder/institut-degypte', { from: 1898, to: 1941 }], ...life), 'end');
   assert.equal(outsideLife(['held_office', 'topic/pasha', {}], ...life), undefined);
+  assert.equal(outsideLife(['spouse_of', 'person/mohamed-ali-fattouh', { from: 1935, to: 1950 }], { y: 1926, p: 'day' }), 'year', 'a wedding at nine years');
+  assert.equal(outsideLife(['held_office', 'topic/sultan-of-egypt', { from: 1421 }], { y: 1419, p: 'year' }), undefined, 'a sultan of two years');
   assert.equal(outsideLife(['died_in', 'place/cairo', { from: 1950 }], ...life), undefined);
 });

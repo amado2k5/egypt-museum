@@ -2198,17 +2198,25 @@ Set aside: `font-display: optional`, which never moves a word but shows a first 
 deploy writes all pages once.
 
 **D354 · An office outside a life belongs to somebody else.** Wikidata made the prime minister Mustafa Fahmi, who died in 1914, Minister of Public Works in 1949: that was another Mustafa Fahmi. An
-office or a team whose first year lies before the birth, or more than one year after the death, is left out with the whole statement, because nobody can say which half of it is right. A marriage keeps the
-partner and loses the impossible year. A last year after the death goes alone: Berthollet, who died in 1822, was no member of the Institut d'Égypte until 1901. Dates that the source knows only as a century or as "about" are not compared, and no date before our era is: there two chronologies give one king two sets of years. Two people were the other way round: the ministries of Nagib Iskander and Rashwan
+office or a team whose first year lies before the birth, or more than one year after the death, is left out with the whole statement, because nobody can say which half of it is right: it may be a namesake or a slip of the pen (a footballer born in 1995 "since 1920"). A marriage keeps the
+partner and loses the impossible year, and so does a wedding before the age of twelve. A child can be a caliph or a sultan, so an office of a child stays. A last year after the death goes alone: Berthollet, who died in 1822, was no member of the Institut d'Égypte until 1901. Dates that the source knows only as a century or as "about" are not compared, and no date before our era is: there two chronologies give one king two sets of years. Two people were the other way round: the ministries of Nagib Iskander and Rashwan
 Mahfouz have a source and their years of death have none, so the years of death went (`schema/record-fixes.json`). Ten records changed. Facts after a death stay: a grave can move and an honour can come late.
 
 **D355 · A son by adoption is not shown as a son and no more.** The page of Severus Alexander said "Child of Elagabalus", his cousin, who was five years older. Rome's emperors adopted the men who were to follow them.
-Wikidata says so in a qualifier that the ingest had dropped. It is read now (`tools/ingest/lib/kinship.ts`): 13 fathers have the mark "by adoption", and 7 parents have "disputed", among them the mother of
-Cleopatra VII and both parents of Henutmire. The mark stands on the pages of both people, in the place where a doubtful findspot has its own. Set aside: leaving the adoptions out, because they explain who ruled after whom.
+Wikidata says so in a qualifier that the ingest had dropped. It is read now (`tools/ingest/lib/kinship.ts`): 15 parents have the mark "by adoption". Where the natural father has the higher rank, as for Augustus and Justinian, the
+adoptive father is named too. The words of doubt are read in the same way, from the statement of the child or, where only that has one, of the parent: 7 "disputed" (among them the mother of Cleopatra VII and both parents of Henutmire), 8 "presumably", 5 "possibly", 1 "probably" and 1 "allegedly". So the page of Tutankhamun has "in the source:
+possibly" beside Akhenaten, and that of Caesarion "allegedly" beside Julius Caesar. The mark stands on the pages of both people, in the place where a doubtful findspot has its own. Set aside: leaving the adoptions out, because they explain who ruled after whom. Not covered: a
+doubt that Wikidata does not mark.
 
 **D356 · A link to the museum shows a picture everywhere.** The pages named an AVIF file as their preview. A test of December 2024 found that Facebook, WhatsApp, Threads and Pinterest show such a file, and that Bluesky, Discord,
 iMessage, LinkedIn, Mastodon, Slack and X do not ([joost.blog](https://joost.blog/use-avif-webp-share-images/), read on 25 December 2026). So every picture that may be shown has a card now: a JPEG of 1200 × 630, with the whole picture on
 the night ground of the museum, never cut, because a chat that cuts the middle out of a tall statue shows its belly. A page with no picture gets the card of the museum, Egypt at night (`site/static/share.jpg`). Human remains
 and hidden pictures have no card. This breaks the rule "one format" of `13-media.md` for this one use, where the reader is no browser. Set aside: WebP, which all eleven places of the same test show; the documents of Facebook named only JPEG, PNG and GIF
-([ctrl.blog](https://www.ctrl.blog/entry/webp-ogp.html), 2022), and a JPEG of 48 KB is small enough. Set aside too: a card with the title written on it, because the platforms print the title beside it. Cost: 31,675 files, about 1.5 GB in the bucket. We
-have not seen the cards in the real apps yet: that needs an account in each.
+([ctrl.blog](https://www.ctrl.blog/entry/webp-ogp.html), 2022), and a JPEG of 48 KB is small enough. Set aside too: a card with the title written on it, because the platforms print the title beside it. Cost: 31,670 files, about 1.5 GB in the bucket, for every picture that may be shown and not
+only for the 24,000 that a page puts first today: the first picture of a page can change. We have not seen the cards in the real apps yet: that needs an account in each.
+
+**D357 · Five pictures more behind the rules, found by a reader with fresh eyes.** The reviewer of Set 41 looked at 400 objects of late antiquity and at all pictures of people, because a card carries a picture into places where no notice
+stands beside it. A loose braid of human hair (met-479781) was open, although two such braids stand behind the notice (D308): the word rule took every braid for a wig. The rule no longer does. Four pictures are hidden now by
+"a doubt is decided for the flag": a hanging with three figures with raised arms under the sign of Christ (cleveland-151044), a figure with raised arms under Greek letters (cleveland-131998), and two bracelets from Maghagha
+(met-446224, met-454699) of the same kind as two that were hidden before. A third bracelet (met-446225) has squares and circles and no figure, and stays. Their pages stay, with the link to the holder. The four are out of the packs and of the release; the
+bucket still has their files until somebody deletes them there (`06`, section 10).

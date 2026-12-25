@@ -285,7 +285,7 @@ into one shape; the common part makes the record. The rules:
   apart, or when only a hamlet of today's map answers and nothing confirms where it lies. The words of the source
   stay as the fact "place" in every case. Each tool writes the statements that gave no link to its statistics file
   in `$EGYPT_WORK/objects/`, by reason.
-- **A doubt of the source stays** (`cert` on the link): "possibly", "probably", "said to be", "near", "uncertain". A parent can have "by adoption" or "disputed" (D355).
+- **A doubt of the source stays** (`cert` on the link): "possibly", "probably", "said to be", "near", "uncertain". A parent can have "by adoption", or the word of doubt of the source: "disputed", "possibly", "presumably", "probably", "allegedly" (D355).
   "Ballas (uncertain), Naqada (uncertain)" gives two links, each with the doubt. The page of the object and the page
   of the place both show it beside the connection ("in the source: said to be"). A word that doubts something closer
   than the linked place ("near the Tomb of Dagi") is no doubt of the site and gives no `cert`.

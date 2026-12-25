@@ -885,13 +885,14 @@ set closes most of their points; the rest are in work.
 ## 24 December 2026 · Set 41 · A dead minister, adopted sons and an empty box
 
 - **Years that lie outside a life.** Our source made a prime minister who died in 1914 a minister again in 1949. That was another man of the same name. We searched all people for such years: ten records were wrong and are repaired.
-- **Sons by adoption.** The emperor Severus Alexander stood on his page as the child of a cousin five years older. Rome's emperors adopted the men who were to follow them, and 13 pages say so now.
-- **Doubt where the source doubts.** Who was the mother of Cleopatra? The source calls the answer disputed, and now her page does too.
-- **A link that shows something.** Who sends a page of the museum in a chat saw an empty box in many apps, because our pictures are AVIF files. Now each of 31,675 pictures has a card that those apps can read, with the whole object on it. Pages with no picture show Egypt at night.
+- **Sons by adoption.** The emperor Severus Alexander stood on his page as the child of a cousin five years older. Rome's emperors adopted the men who were to follow them, and 15 pages say so now. Julius Caesar is the father of Augustus again, by adoption.
+- **Doubt where the source doubts.** Who was the mother of Cleopatra? The source calls the answer disputed, and now her page does too. Tutankhamun is "possibly" the son of Akhenaten, and Caesarion "allegedly" of Julius Caesar.
+- **A link that shows something.** Who sends a page of the museum in a chat saw an empty box in many apps, because our pictures are AVIF files. Now each of 31,670 pictures has a card that those apps can read, with the whole object on it. Pages with no picture show Egypt at night.
 
 **What went wrong, and what it taught.**
 
 - **The first form of the rule took too much.** It looked at the kings as well, and eight pharaohs lost the last year of their reign: two chronologies date the same king a few years apart. We read the list of all changed records before we kept the rule. Now it compares no year before our era.
 - **Every page was correct, and the link to it was empty.** We had checked how the pages look, and never how a link to them looks in somebody else's window. The first look at the live museum with the eyes of a chat program showed it.
+- **A braid of somebody's hair.** A picture that goes into a chat leaves its notice behind. So a fresh reader looked at the pictures once more, before the cards went out, and found a loose braid of human hair with no notice and four worn figures that may be holy. Our word rule had taken the braid for a wig.
 - **Green here, red in CI.** We ran all tests, then packed the cards, and did not run the tests again. One test knows the packs by name. Nothing that goes into a commit may change after its tests.
 - **A guess about one marriage was wrong.** We thought that the husband's page had the same false years as the wife's. It had the right ones. The part of the rule that we had made for it was taken out again.

@@ -68,6 +68,8 @@ export function outsideLife(rel: Statement, start?: Day, end?: Day): 'statement'
   if (from < 0 || (start?.y ?? 0) < 0 || (end?.y ?? 0) < 0) return undefined;
   const before = start !== undefined && SURE.has(start.p ?? '') && from < start.y;
   const after = end !== undefined && SURE.has(end.p ?? '') && from > end.y + 1;
+  // A wedding at nine years: the marriage stays, and one of the two years is wrong. A child can be a caliph, so an office stays.
+  if (rel[0] === 'spouse_of' && start !== undefined && SURE.has(start.p ?? '') && from < start.y + 12) return 'year';
   if (!before && !after) return typeof to === 'number' && end !== undefined && SURE.has(end.p ?? '') && to > end.y + 1 ? 'end' : undefined;
   return OF_A_NAMESAKE.has(rel[0]) ? 'statement' : 'year';
 }

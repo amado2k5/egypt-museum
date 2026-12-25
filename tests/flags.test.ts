@@ -18,11 +18,14 @@ const remains: [boolean, FlagText][] = [
   [true, { name: 'Skeleton' }],
   [true, { name: 'Hair' }],
   [true, { name: 'Hair, Human Remains' }],
-  // A wig, a bundle of hair extensions and a braid are made things of cut hair, worn in life (D135).
+  // A wig and a bundle of hair extensions are made things of cut hair, worn in life (D135).
   [false, { name: 'Wig', medium: 'Human hair' }],
   [false, { name: 'Wig, Nauny', title: 'Wig', medium: 'Hair (probably human), beeswax' }],
   [false, { name: 'Bundle of Hair Extensions', title: 'Bundle of Hair Extensions', medium: 'Hair (probably human)' }],
-  [false, { name: 'Hair locks', title: 'Braid of Hair and Linen', medium: 'Hair (probably human), linen' }],
+  // A loose braid is the hair of a person (D308, D357).
+  [true, { name: 'Hair locks', title: 'Braid of Hair and Linen', medium: 'Hair (probably human), linen' }],
+  [true, { name: 'Fragments; hair; braid; textile', title: 'Textile Fragments and braid', medium: 'Cotton (?) and human hair' }],
+  [false, { name: 'Mask, woman, plaited hair', title: 'Mask of a woman with a large coil of plaited hair', medium: 'Plaster, paint, glass' }],
   [true, { name: 'Wig, human remains', medium: 'Hair' }],
   // A picture of a mummy shows human remains.
   [true, { name: 'Photograph', title: 'An Egyptian mummy in the Museo Nazionale, Naples' }],
