@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.438","hash":"033cba28f66ab3e3","status":"verified","missing":["Sunni"],"hint":["Mālik","Shāfi"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.438","hash":"34e28824d20d8a27","status":"verified","terms":["Daqiq","1228"],"missing":["Red","Sea","Qus"],"hint":["1228","Kūs"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.438","hash":"466eca7ab46ea2ff","status":"verified","terms":["Daqiq","1302"],"hint":["1302"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.438","hash":"e5d6695bcf5a1e6d","status":"verified","hint":["alchemy"],"offset":0},
+{"s":"source/nujum-zahira","loc":"v.9 p.148","hash":"962bd59573f86faf","status":"verified","hint":["دقيق العيد","هل يصلّح للخلافة","نعم يصلح"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.9 p.79","hash":"59504508003c28af","status":"verified","hint":["دقيق العيد"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.56 p.27","hash":"2b49b733e966a115","status":"verified","hint":["وعزل نفسه غير مرة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.56 p.27","hash":"4b454dc93c12d21d","status":"verified","hint":["الليل"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.56 p.27","hash":"c59fa4a6f3d7b98a","status":"verified","hint":["أمر الماء والطهارة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

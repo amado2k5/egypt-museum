@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1927","hash":"b885097c65429fcc","status":"verified","hint":["وعهد إلى ولده","ابن أخيه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1926"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.733","hash":"6d086c560d76b3f7","status":"verified","missing":["Nasir","Muhammad","Mongols","Syria"],"hint":["هجم التتار الشام","ومعه الخليفة"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n732"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.733","hash":"b6a5c79b0f1019c5","status":"verified","missing":["Sulayman","Mustakfi","Hakim","1302"],"hint":["سليمان بن الحاكم بأمر","بعهد من أبيه"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n732"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.734","hash":"413d3ffd8d079924","status":"verified","missing":["Baybars"],"hint":["وقلَّده الخليفة","السوداء"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n733"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.736","hash":"27502d76c718ce15","status":"verified","missing":["Qus"],"hint":["واعتقله بالبرج","إلىٰ قوص","قريب من مئة نفس"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n735"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.737","hash":"4648166ae280c163","status":"verified","hint":["خط الخليفة","بمجلس الشرع","فغضب من ذلك"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n736"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.737","hash":"8aec750c6e1f838e","status":"verified","missing":["Friday"],"hint":["يخطب له على المنابر","بقوص"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n736"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.737","hash":"c1be886d9ab6dd97","status":"verified","hint":["ويلعب معه الكرة","وكانا كالأخوين"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n736"},
+{"s":"source/wikidata","loc":"Q284627","hash":"b6a5c79b0f1019c5","status":"unverifiable-by-index"}
+]}
