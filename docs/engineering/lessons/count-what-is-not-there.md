@@ -12,5 +12,5 @@ What helped:
 - A name that the books know only as a name keeps its card. The writer's report lists it with the reason, so nobody looks for it a second time.
 
 **A list with a limit is not the whole.** The writers got 501 names, the kings with an article in 16 or more Wikipedias, the queens and princes with 12 or more, and the sultans, governors and viceroys. For half a day the decision, the open points and the draft of the
-journal said "501 rulers had no story", as if these were all. A second count at the end of the set, made to bring the number up to date, found 259 more names below the limit, among them the king of
+journal said "501 rulers had no story", as if these were all. A second count at the end of the set, made to bring the number up to date, found 261 more names below the limit, among them the king of
 "The Eloquent Peasant". So: write the limit into the head of the list ("16 languages or more"), and take the number for a public sentence from the whole, not from the list that went out.

@@ -427,6 +427,10 @@ class FetchCited(unittest.TestCase):
         self.assertEqual(FETCH.delay('User-agent: *\nCrawl-delay: 1'), 3.0)
         self.assertEqual(FETCH.delay('User-agent: *\nCrawl-delay: 10\nDisallow: /x'), 10.0)
 
+    def test_a_picture_is_not_read_as_a_page(self):
+        self.assertIsNone(FETCH.reader('image/jpeg'))
+        self.assertEqual(FETCH.reader('text/plain; charset=utf-8')('Zehn Männer'.encode()), 'Zehn Männer')
+
     def test_only_the_words_of_a_page_are_kept(self):
         page = '<html><head><style>p{}</style><script>x()</script></head><body><nav>Menu</nav><p>Ten men &amp; a boy.</p><footer>End</footer></body></html>'
         self.assertEqual(FETCH.words(page), 'Ten men & a boy.')

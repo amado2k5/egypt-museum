@@ -15,7 +15,7 @@ It keeps the museum's rules for other people's sites (D336, D350):
 - one request at a time to a site, at least three seconds apart, or as long as its Crawl-delay says;
 - a page that says no (401, 403, 429) or says nothing ends the visit to that site. No page is asked for twice.
 
-Python standard library only.
+Python standard library only; a PDF needs pdftotext (poppler) and is left out without it.
 """
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ import concurrent.futures as cf
 import html
 import json
 import re
+import shutil
 import subprocess
 import time
 import urllib.error
@@ -110,10 +111,27 @@ def words(page: str) -> str:
     return re.sub(r'\n\s*\n+', '\n', re.sub(r'[ \t\r\xa0]+', ' ', page)).strip()
 
 
+def pdf_words(body: bytes) -> str:
+    """The text layer of a PDF, read by pdftotext (poppler); nothing when the file is broken or has none."""
+    return subprocess.run(['pdftotext', '-q', '-', '-'], input=body, capture_output=True).stdout.decode('utf-8', 'replace')
+
+
+def reader(kind: str):
+    """What turns the bytes of this content type into words, or nothing."""
+    if 'html' in kind:
+        return lambda body: words(body.decode('utf-8', 'replace'))
+    if kind.startswith('text/plain'):
+        return lambda body: body.decode('utf-8', 'replace')
+    if kind.startswith('application/pdf') and shutil.which('pdftotext'):
+        return pdf_words
+    return None
+
+
 def ask(url: str) -> tuple[int, str, bytes]:
     try:
+        url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")  # an address with Arabic letters
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=25) as r:
-            return r.status, r.headers.get('content-type', ''), r.read(6_000_000)
+            return r.status, r.headers.get('content-type', ''), r.read(40_000_000)
     except urllib.error.HTTPError as e:
         return e.code, '', b''
     except Exception as e:  # a name that does not resolve, a certificate, a timeout
@@ -139,17 +157,17 @@ def cited(since: str | None) -> dict[str, dict]:
 
 def visit(host: str, pages: list[tuple[str, str]], out: Path) -> tuple[str, str, int]:
     status, _, body = ask(f'https://{host}/robots.txt')
-    text = body.decode('utf-8', 'replace') if status == 200 else ''
-    if '<html' in text[:600].lower():
-        text = ''
+    robots = body.decode('utf-8', 'replace') if status == 200 else ''
+    if '<html' in robots[:600].lower():
+        robots = ''
     if status in (0, 401, 403, 429) or status >= 500:
         return host, f'left alone: robots.txt answered {status or "nothing"}', 0
-    if why := shut(text):
+    if why := shut(robots):
         return host, 'left alone: ' + why, 0
-    saved, notes, wait = 0, [], delay(text)
+    saved, notes, wait = 0, [], delay(robots)
     for slug, url in pages:
         parts = urllib.parse.urlsplit(url)
-        if not allowed(text, parts.path + ('?' + parts.query if parts.query else '')):
+        if not allowed(robots, parts.path + ('?' + parts.query if parts.query else '')):
             notes.append(f'closed path {parts.path}')
             continue
         time.sleep(wait)
@@ -157,10 +175,14 @@ def visit(host: str, pages: list[tuple[str, str]], out: Path) -> tuple[str, str,
         if status in (0, 401, 403, 429):
             notes.append(f'answered {status or "nothing"}, visit ended')
             break
-        if status != 200 or 'html' not in kind:
-            notes.append(f'{slug}: {status or "no answer"} {kind[:40]}')
+        text_of = reader(kind) if status == 200 else None
+        if not text_of:
+            notes.append(f'{slug}: {status} {kind[:40]}')
             continue
-        (out / f'{slug}.txt').write_text(words(body.decode('utf-8', 'replace')), encoding='utf-8')
+        if not (page := text_of(body)).strip():
+            notes.append(f'{slug}: no words in it')
+            continue
+        (out / f'{slug}.txt').write_text(page, encoding='utf-8')
         saved += 1
     return host, '; '.join(notes), saved
 
