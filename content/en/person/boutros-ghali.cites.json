@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.769","hash":"5d3276bf96c83217","status":"verified","hint":["indignation in Egypt"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.769","hash":"9f5102a9bb8a7bc2","status":"verified","terms":["Copt"],"missing":["1846"],"hint":["Copt Butrus"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.769","hash":"fc0f2d13ff0ca09f","status":"verified","terms":["British"],"hint":["special court was set up","sentenced four"],"offset":0},
+{"s":"source/uk-command-paper-egypt-no-1-1910","loc":"p.7","hash":"2e49c38fedbf730f","status":"verified","terms":["1910","Boutros","Ghali"],"missing":["20"],"hint":["fatally wounded","20th February"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1910","loc":"p.7","hash":"9f5102a9bb8a7bc2","status":"verified","terms":["1846"],"missing":["Copt"],"hint":["1846"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1910","loc":"p.7","hash":"a1cae44d63114273","status":"verified","terms":["Gorst"],"missing":["British"],"hint":["highest position in the service"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1910","loc":"p.7","hash":"c407cb5b443f20c5","status":"verified","terms":["1893"],"hint":["Minister of Finance"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf"},
+{"s":"source/uk-command-paper-egypt-no-1-1910","loc":"p.7","hash":"e08fde54d0c37c9b","status":"verified","hint":["purely political","morally responsible"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf"},
+{"s":"source/wikidata","loc":"Q262642","hash":"24a439560ab1dc58","status":"unverifiable-by-index"}
+]}

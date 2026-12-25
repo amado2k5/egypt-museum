@@ -37,7 +37,7 @@ Richard Yeomans names a single Ctesibius, who lived from 285 to 222 BCE. He foun
 
 :: view Two men
 
-John Mahaffy counted two men of that name. The first built machines of war. The second, who lived later, built the water organ {cite:mahaffy-the-empire-of-the-ptolemies-1895 p.198 "two scientific men"}.
+[John Mahaffy](/person/john-pentland-mahaffy/) counted two men of that name. The first built machines of war. The second, who lived later, built the water organ {cite:mahaffy-the-empire-of-the-ptolemies-1895 p.198 "two scientific men"}.
 
 :: end
 
@@ -47,7 +47,7 @@ John Mahaffy counted two men of that name. The first built machines of war. The 
 :: period period/byzantine-coptic
 :: see person/athanasius-of-alexandria, person/pachomius-the-great, object/met-551059
 
-About 330 the patriarch [Athanasius](/person/athanasius-of-alexandria/) travelled up the Nile as far as Aswan {cite:butcher-the-story-of-the-church-of-egypt-1897 v.1 p.172 "Assuan"}. At Tabenna the monks of [Pachomius](/person/pachomius-the-great/) came out in procession to meet him, chanting psalms {cite:butcher-the-story-of-the-church-of-egypt-1897 v.1 p.173 "chanting psalms"}. In 1884 Alfred Butler wrote that cymbals went with the chant in every ancient church of Egypt {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.98 "clash of cymbals"}. Triangles and small bells lay ready under the reading desk {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.84 "triangles"}. The bells had no tongue: they were struck with a short iron rod {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.98 "short rod of iron"}. Small [metal cymbals](/object/met-551059/) are also known from Roman Egypt {cite:met-open-access 551059}.
+About 330 the patriarch [Athanasius](/person/athanasius-of-alexandria/) travelled up the Nile as far as Aswan {cite:butcher-the-story-of-the-church-of-egypt-1897 v.1 p.172 "Assuan"}. At Tabenna the monks of [Pachomius](/person/pachomius-the-great/) came out in procession to meet him, chanting psalms {cite:butcher-the-story-of-the-church-of-egypt-1897 v.1 p.173 "chanting psalms"}. In 1884 [Alfred Butler](/person/alfred-joshua-butler/) wrote that cymbals went with the chant in every ancient church of Egypt {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.98 "clash of cymbals"}. Triangles and small bells lay ready under the reading desk {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.84 "triangles"}. The bells had no tongue: they were struck with a short iron rod {cite:butler-the-ancient-coptic-churches-of-egypt-1884 v.2 p.98 "short rod of iron"}. Small [metal cymbals](/object/met-551059/) are also known from Roman Egypt {cite:met-open-access 551059}.
 
 ## Nasab won land with a drum and a song
 
@@ -114,7 +114,7 @@ Georg Ebers called [Almaz](/person/almaz/), whose name means "diamond", by far t
 :: picture media/description-1268823
 :: see person/umm-kulthum, person/riad-al-sunbati, work/weddad
 
-In a book of 1927 Winifred Blackman wrote down songs of men who lifted water to the fields of Upper Egypt {cite:blackman-the-fellahin-of-upper-egypt-1927 p.179 "usually sing at their task"}. One song named the ropes of palm fibre and the buckets of goatskin. Another was a lament about the hard work {cite:blackman-the-fellahin-of-upper-egypt-1927 p.179 "lament on the hard labour"}. In the cities people could now see their singers in the cinema. [Umm Kulthum](/person/umm-kulthum/) played in [Weddad](/work/weddad/) in 1936 {cite:wikidata Q3567032}, and in Fatma in 1947 {cite:wikidata Q12839444}. The dancer [Naima Akef](/person/naima-akef/) of Tanta {cite:wikidata Q3056176} played in Local and Sweet in 1950 {cite:wikidata Q108270014}. Composers stood behind the voices. [Riad al-Sunbati](/person/riad-al-sunbati/), from the Delta town of Faraskur {cite:wikidata Q2384166}, later wrote the music of Umm Kulthum's song [al-Atlal](/work/al-atlal/) {cite:wikidata Q765543}.
+In a book of 1927 [Winifred Blackman](/person/winifred-blackman/) wrote down songs of men who lifted water to the fields of Upper Egypt {cite:blackman-the-fellahin-of-upper-egypt-1927 p.179 "usually sing at their task"}. One song named the ropes of palm fibre and the buckets of goatskin. Another was a lament about the hard work {cite:blackman-the-fellahin-of-upper-egypt-1927 p.179 "lament on the hard labour"}. In the cities people could now see their singers in the cinema. [Umm Kulthum](/person/umm-kulthum/) played in [Weddad](/work/weddad/) in 1936 {cite:wikidata Q3567032}, and in Fatma in 1947 {cite:wikidata Q12839444}. The dancer [Naima Akef](/person/naima-akef/) of Tanta {cite:wikidata Q3056176} played in Local and Sweet in 1950 {cite:wikidata Q108270014}. Composers stood behind the voices. [Riad al-Sunbati](/person/riad-al-sunbati/), from the Delta town of Faraskur {cite:wikidata Q2384166}, later wrote the music of Umm Kulthum's song [al-Atlal](/work/al-atlal/) {cite:wikidata Q765543}.
 
 ## A crowd sang the old songs again
 

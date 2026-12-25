@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/barton-archaeology-and-the-bible","loc":"","hash":"0c393d7dddbfcc3c","status":"verified","terms":["Hyksos"],"missing":["Asia"],"hint":["many Semites came with the Hyksos"],"leaf":"https://www.gutenberg.org/ebooks/43070"},
+{"s":"source/barton-archaeology-and-the-bible","loc":"","hash":"48cc7ffb5b130491","status":"verified","terms":["Jacob"],"missing":["Bible"],"hint":["no positive","nothing has been discovered in Egypt to disprove"],"leaf":"https://www.gutenberg.org/ebooks/43070"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.324","hash":"01475231868b87de","status":"verified","hint":["Jacob-tribes of Israel","hazardous character"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n323"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.324","hash":"3a776f09a6f41ad2","status":"verified","terms":["Hyksos"],"missing":["Asia"],"hint":["evidently belonged to the Hyksos time"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n323"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.324","hash":"48f6687ae3d0c59d","status":"verified","hint":["scarabs of a Pharaoh"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n323"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.324","hash":"8747607de00547cc","status":"verified","terms":["Jacob"],"hint":["Jacob-her or possibly Jacob-El"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n323"},
+{"s":"source/wikidata","loc":"Q888824","hash":"50ceed096c465901","status":"unverifiable-by-index"}
+]}

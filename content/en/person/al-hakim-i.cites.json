@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1926","hash":"aa228240e58058dd","status":"verified","missing":["27"],"hint":["وصار كالمسجون","سبع وعشرين سنة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1925"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1926","hash":"ac1c6c2630646901","status":"verified","missing":["Baybars"],"hint":["فقتل فى محاربتهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1925"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1927","hash":"aeab2cc50a152eb2","status":"verified","missing":["Maqrizi"],"hint":["أربعين سنة","أمر ولا نهى","إنما حظه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1926"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1927","hash":"c9649955843865dc","status":"verified","missing":["Sultan","Lajin","Kabsh"],"hint":["خليل بن قلاوون","سيفا محلى","المنصور لاجين","بمناظر الكبش"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1926"},
+{"s":"source/nujum-zahira","loc":"v.9 p.148","hash":"d326d733e087446a","status":"verified","missing":["Sayyida","Nafisa"],"hint":["تربة الخليفة الحاكم"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.725","hash":"ac1c6c2630646901","status":"verified","missing":["Baybars"],"hint":["فقدم إلى القاهرة","وبايعوه بالخلافة"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n724"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.725","hash":"f7b6cbd44c7c910d","status":"verified","missing":["Aleppo"],"hint":["وقت أخذ بغداد","فرجع إلىٰ حلب","فبايعه صاحبها"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n724"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.726","hash":"6508345f404f6c9f","status":"verified","missing":["Citadel"],"hint":["بالبرج الكبير بالقلعة"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n725"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.727","hash":"4465d8fd7c3f3def","status":"verified","hint":["حجب السلطانُ","في أمر الدولة"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n726"}
+]}

@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.306","hash":"ad42bdab3d5dac76","status":"verified","terms":["Nasser"],"hint":["brought under state control"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.307","hash":"b245503e2dbb7b89","status":"verified","terms":["1989","14","3.5"],"missing":["33"],"hint":["14 million radios","thirty-three languages"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.307","hash":"edea10143d0c6c04","status":"verified","hint":["virtual monopoly at election time"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-2014","loc":"p.54","hash":"b164f3ecf643b670","status":"verified","terms":["2014"],"missing":["National","Media","Authority"],"hint":["الهيئة الوطنية للإعلام"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/maspero-egyptian-radio-1934","loc":"","hash":"08b5d0b7297e5d6b","status":"unverifiable-by-index"},
+{"s":"source/maspero-egyptian-radio-1934","loc":"","hash":"3f72b89582509132","status":"unverifiable-by-index"},
+{"s":"source/maspero-egyptian-radio-1934","loc":"","hash":"99f3ff6d28bfa64a","status":"unverifiable-by-index"},
+{"s":"source/maspero-egyptian-radio-century-2026","loc":"","hash":"697a5b0aa46b76c5","status":"unverifiable-by-index"},
+{"s":"source/maspero-egyptian-radio-century-2026","loc":"","hash":"d8682659cc610d4c","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q6783908","hash":"7b9a985cb82b9f91","status":"unverifiable-by-index"}
+]}

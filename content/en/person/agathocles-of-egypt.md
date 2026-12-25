@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Agathocles stood before the soldiers in [Alexandria](/place/alexandria/) with a child on his arm and tears in his eyes. The child was the new king, [Ptolemy V](/person/ptolemy-v-epiphanes/). The soldiers laughed at him and drove him out. {cite:mahaffy-the-empire-of-the-ptolemies-1895 p.312 "taking the young king in his arms|hooting and loud murmurs"}
+
+He and his sister [Agathoclea](/person/agathoclea/) had been favourites of the dead king, [Ptolemy IV](/person/ptolemy-iv-philopator/). {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.250 "Side by side with Sosibius"} When the king died, he and the minister [Sosibius](/person/sosibius/) kept it secret and had Queen [Arsinoe](/person/arsinoe-iii-of-egypt/) murdered. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.280 "have her murdered in the secrecy"} Then they said that the king's will made them guardians of his son. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.281 "or supposed will, of the dead"} Agathocles sent the leading men away from Egypt. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.282 "personalities at court were got out of Egypt"}
+
+The people hated him for the queen's death and for the way he lived. {cite:mahaffy-the-empire-of-the-ptolemies-1895 p.310 "the old hatred blazed up once more"} In 202 BCE the general of [Pelusium](/place/pelusium/) turned against him, and then the guards in the city did so too. One night crowds filled the streets. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.283 "found in 202|centre of revolt against Agathocles"} Agathocles gave up the boy and begged for his life, but the soldiers killed him in the stadium. {cite:mahaffy-the-empire-of-the-ptolemies-1895 p.316 "only asked that his life"} {cite:mahaffy-the-empire-of-the-ptolemies-1895 p.318 "rushed at him and struck him dead"} The crowd then killed his mother, his sisters and others of his family. {cite:mahaffy-the-empire-of-the-ptolemies-1895 p.318 "torn from the temple of Demeter"}

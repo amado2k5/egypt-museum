@@ -2,5 +2,6 @@
 {"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.140","hash":"127d72d6a668f7dd","status":"verified","hint":["collected a body of men"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n139"},
 {"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.141","hash":"127d72d6a668f7dd","status":"verified","hint":["causing a famine in the city"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n140"},
 {"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.391","hash":"e02efcc2fef4f844","status":"verified","hint":["hospital which he founded"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n390"},
-{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.392","hash":"136e18c0982ff67a","status":"verified","terms":["Alexandria"],"hint":["came down from their pedestals"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n391"}
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.392","hash":"136e18c0982ff67a","status":"verified","terms":["Alexandria"],"hint":["came down from their pedestals"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n391"},
+{"s":"source/smithsonian-open-access","loc":"nmah_1764520","hash":"e93c1d7030d9bf04","status":"unverifiable-by-index"}
 ]}

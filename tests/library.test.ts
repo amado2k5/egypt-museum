@@ -79,6 +79,8 @@ test('periodicals and languages', () => {
   assert.ok(isPeriodical('Annales du Service des antiquités de l\'Égypte'));
   assert.ok(isPeriodical('al-Manar'));
   assert.ok(!isPeriodical('A history of Egypt'));
+  assert.ok(isPeriodical('Ancient Egypt', 'British School of Archaeology in Egypt'));
+  assert.ok(!isPeriodical('Ancient Egypt', 'George Rawlinson'), 'a book with the title of the journal');
   assert.deepEqual(langCodes('eng'), ['en']);
   assert.deepEqual(langCodes('ger; grc'), ['de', 'grc']);
   assert.deepEqual(langCodes('Arabic, French'), ['ar', 'fr']);

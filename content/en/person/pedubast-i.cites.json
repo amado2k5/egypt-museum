@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.426","hash":"784819e8514e43ae","status":"verified","terms":["Karnak","Nile","16"],"missing":["Iuput"],"hint":["Year 16 of King Meriamon-Pedibast, which is year 2 of King Meriamon-Yewepet"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n425"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.426","hash":"9ee7684b874958fc","status":"verified","terms":["23"],"hint":["Year 23 of King Meriamon-Pedibast"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n425"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.713","hash":"52b04883db11b076","status":"verified","missing":["Pedubast"],"hint":["valuable coat-of-mail","Pedibast is unable to prevent"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n712"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.713","hash":"70d29e4bf1d4bd8a","status":"verified","terms":["Mendes"],"hint":["seizure of a valuable coat-of-mail by Kaamenhotep","hostilities among the Delta dynasts"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n712"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.713","hash":"8610accd2c4f99f5","status":"verified","terms":["Vienna"],"hint":["late Demotic papyrus in Vienna"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n712"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.136","hash":"17e5d75d529a38ea","status":"verified","terms":["Manetho","Twenty"],"missing":["Olympic","Games"],"hint":["in his time the Olympiads began"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n135"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.138","hash":"926fd53cb768b8a7","status":"verified","hint":["based on historical facts"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n137"},
+{"s":"source/wikidata","loc":"Q548570","hash":"1a371eb236472be8","status":"unverifiable-by-index"}
+]}

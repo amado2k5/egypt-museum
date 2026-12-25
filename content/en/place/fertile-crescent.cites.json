@@ -2,6 +2,6 @@
 {"s":"source/frankfort-the-birth-of-civilization-in-the-near-east","loc":"","hash":"38f832cea68c9aef","status":"verified","terms":["Syria","Palestine"],"hint":["emmer wheat","wild ancestors"],"leaf":"https://www.gutenberg.org/ebooks/56571"},
 {"s":"source/frankfort-the-birth-of-civilization-in-the-near-east","loc":"","hash":"544c925732f8ae99","status":"verified","hint":["Six-rowed barley and emmer wheat"],"leaf":"https://www.gutenberg.org/ebooks/56571"},
 {"s":"source/moret-from-tribe-to-empire-1926","loc":"p.223","hash":"5557e3b971a5229c","status":"verified","terms":["Fertile","Crescent"],"missing":["Mesopotamia","Syria","Palestine"],"hint":["Fertile Crescent"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n222"},
-{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.286","hash":"941fa45cee798f26","status":"verified","terms":["Hyksos"],"hint":["southern half of this empire"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n285"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.286","hash":"73ad1418e22d0bc5","status":"verified","terms":["Hyksos"],"hint":["southern half of this empire"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n285"},
 {"s":"source/wikidata","loc":"Q170526","hash":"302a5553365b1cea","status":"unverifiable-by-index"}
 ]}

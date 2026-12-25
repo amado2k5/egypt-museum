@@ -1,6 +1,8 @@
 {
  "about": "Former addresses. \"former\": an id that a record had once, and the record that took its place; the site sends the old address there. \"gone\": an id with no heir, and the reason. Written by tools/ingest/former.ts; a line can be added by hand.",
  "former": {
+  "monument/old-mosque-of-amr": "monument/masjid-amr-fustat",
+  "monument/wikalet-al-ghuri": "monument/wakala-of-al-ghuri",
   "group/amazigh": "group/berbers",
   "group/amazighi": "group/berbers",
   "place/wadi-al-allaki": "place/wadi-allaqi",
@@ -8,6 +10,9 @@
   "state/mesolithic": "period/before-writing"
  },
  "gone": {
+  "person/salma-hayek": "The one line that tied it to Egypt, a citizenship, stands in Wikidata without a reference (Q125106, schema/belong.json)",
+  "person/raymond-lefevre": "The one line that tied it to Egypt, a citizenship, stands in Wikidata without a reference (Q1381033, schema/belong.json)",
+  "source/brother-elias-ancient-egypt-book-collection-1900": "A file of several books bound together by an uploader, under the name of a modern encyclopaedia; the catalogue does not say what it holds",
   "event/1956-b-47-disappearance": "Nothing that Wikidata says of it ties it to Egypt (Q4568649, schema/belong.json)",
   "event/1966-palomares-b-52-crash": "Nothing that Wikidata says of it ties it to Egypt (Q113382, schema/belong.json)",
   "event/2023-u-s-army-mh-60-black-hawk-helicopter-crash": "Nothing that Wikidata says of it ties it to Egypt (Q127241530, schema/belong.json)",

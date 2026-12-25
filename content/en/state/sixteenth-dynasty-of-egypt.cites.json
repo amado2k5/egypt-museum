@@ -1,6 +1,6 @@
 {"v":1,"cites":[
-{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.159","hash":"a2c02a1fbf37a78b","status":"verified","terms":["Hyksos"],"hint":["two dynasties of Hyksos"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n158"},
-{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.286","hash":"f61c79697b8fd13c","status":"verified","hint":["dynasties were parallel"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n285"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.159","hash":"36aef3c01da59dad","status":"verified","terms":["Hyksos"],"hint":["two dynasties of Hyksos"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n158"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.286","hash":"ad535846ef912e39","status":"verified","hint":["dynasties were parallel"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n285"},
 {"s":"source/poole-horae-aegyptiacae-1851","loc":"p.196","hash":"ddfd6857f48d8660","status":"verified","terms":["Eusebius","190"],"missing":["Thebes"],"hint":["Five Theban Kings","AFRICANUS"],"offset":0,"leaf":"https://archive.org/details/horaeaegyptiacae00pooluoft/page/n195"},
 {"s":"source/wikidata","loc":"Q737695","hash":"033b035b3f0badf7","status":"unverifiable-by-index"}
 ]}

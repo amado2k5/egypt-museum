@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.462","hash":"0121356725212a5d","status":"verified","terms":["Morgan","1897"],"missing":["Jacques"],"hint":["De Morgan in 1897"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n461"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.462","hash":"707c4be2d047ec08","status":"verified","terms":["Naqada","Menes"],"hint":["large and","Tomb of Menes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n461"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.174","hash":"acee9537872ee22b","status":"verified","hint":["Neith, the goddess of","hereditary rights"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n173"},
+{"s":"source/raffaele-royal-women-early-egypt","loc":"","hash":"2422a9674d9d9737","status":"unverifiable-by-index"},
+{"s":"source/raffaele-royal-women-early-egypt","loc":"","hash":"41cd35f7fb76b9e3","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q255585","hash":"2422a9674d9d9737","status":"unverifiable-by-index"}
+]}

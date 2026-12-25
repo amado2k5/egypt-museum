@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/ayrton-pre-dynastic-cemetery-at-el-mahasna-1911","loc":"p.134","hash":"88ce72fb58ee73c7","status":"verified","terms":["1910"],"missing":["Around"],"hint":["THE OXYRHYNCHUS PAPYRI","A. S. HUNT"],"offset":0,"leaf":"https://archive.org/details/predynasticceme00ayrt/page/n133"},
+{"s":"source/ees-papyri","loc":"","hash":"0dbce6feadad28b1","status":"unverifiable-by-index"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.486","hash":"7cbb5b2c42da11a4","status":"verified","terms":["Alexandria"],"hint":["Theon to his father","fine thing of you"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n485"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.486","hash":"8b01a55fd9fa4e67","status":"verified","terms":["Sayings","Jesus","Menander"],"missing":["Greek"],"hint":["Sayings of Jesus","Menander"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n485"},
+{"s":"source/wikidata","loc":"Q573778","hash":"b270625cd0f39f24","status":"unverifiable-by-index"}
+]}

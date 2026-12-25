@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.303","hash":"edfdfd85649a5eb6","status":"verified","terms":["Sinuhe"],"hint":["literature of entertainment"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n302"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.197","hash":"b9e6bdcca50dc41d","status":"verified","terms":["1988","Naguib","Mahfouz","Nobel","Prize","Literature"],"hint":["Nobel Prize for Literature"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.65","hash":"71c980958d4a5e23","status":"verified","terms":["Ayyubids","Arab"],"hint":["center of Arab scholarship and literature"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.622","hash":"709aad62b03c432f","status":"verified","terms":["Muhammad","Uthman","Jalal","Molière"],"hint":["Egyptian settings and speech"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.622","hash":"8ab6976761d8091a","status":"verified","terms":["Taymuriyya","Malak","Hifni","Nasif"],"missing":["Aisha"],"hint":["feminist"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.622","hash":"ce31c6635d0cd1a3","status":"verified","missing":["1800"],"hint":["periodical press in Egypt"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.206","hash":"26184fef2ddfeae0","status":"verified","terms":["Muhammad","Haykal"],"missing":["Husayn"],"hint":["poverty-stricken","pseudonym"],"offset":0},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.134","hash":"3def093322d926df","status":"verified","hint":["reciters"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n133"},
+{"s":"source/wikidata","loc":"Q8067569","hash":"1fd8185d823a928b","status":"unverifiable-by-index"}
+]}

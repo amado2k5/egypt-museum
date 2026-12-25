@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"7bfc546552fe1593","status":"verified","hint":["not found on the king-lists"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"7dff946b8cd05c8a","status":"verified","hint":["abnormal for the Vizier Idi"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"8c59d93c63dc84dd","status":"verified","missing":["Nobody"],"hint":["statues of the Vizier Idi","all sanctuaries and all temples"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.264","hash":"666b4d538bd05e1f","status":"verified","terms":["Osiris"],"hint":["destruction of the offender","bound prisoners of King Osiris"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n263"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.264","hash":"7dff946b8cd05c8a","status":"verified","hint":["time of anarchy"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n263"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.264","hash":"89df97060c612ca2","status":"verified","terms":["Coptos"],"missing":["Qift"],"hint":["including the King, the Vizier"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n263"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.317","hash":"21189c3e7a86edcc","status":"verified","terms":["Nubia"],"missing":["Wadjkare"],"hint":["Demdibtoui","left a decree at Koptos","name upon a rock"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n316"}
+]}

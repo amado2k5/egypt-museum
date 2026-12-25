@@ -9,4 +9,4 @@ In the days of King [Khufu](/person/khufu/) this was a busy port. Ships crossed 
 
 In 2013 a French team under Pierre Tallet found the papyri between the blocks that closed two of these chambers. One is the diary of Merer, an inspector who led about 200 workers. For three months he wrote down each day's work. His men hauled limestone at Tura, sailed with it to Giza and went back for more. He also noted what they were paid, in measures of grain. People have long argued whether slaves built the pyramid, and these papers speak of paid workers. {cite:natgeo-red-sea-scrolls}
 
-The papers also name a head of the king's works: Ankhhaf, a half-brother of Khufu. {cite:natgeo-red-sea-scrolls} The port was used only for a short time and was given up about the end of Khufu's reign. {cite:natgeo-red-sea-scrolls}
+The papers also name a head of the king's works: [Ankhhaf](/person/ankhhaf/), a half-brother of Khufu. {cite:natgeo-red-sea-scrolls} The port was used only for a short time and was given up about the end of Khufu's reign. {cite:natgeo-red-sea-scrolls}

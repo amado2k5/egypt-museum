@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.33","hash":"55b984ae227330bb","status":"verified","hint":["مكيدة","بكلام خشن"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.33","hash":"9ff579d6c041339f","status":"verified","terms":["1798"],"missing":["English","French","Alexandria"],"hint":["للتفتيش على الفرنسيس"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/rickard-french-invasion-of-egypt-2006","loc":"","hash":"836e59350169a0b6","status":"unverifiable-by-index"},
+{"s":"source/rickard-french-invasion-of-egypt-2006","loc":"","hash":"8649d4959cac9762","status":"unverifiable-by-index"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.270","hash":"fab9ca5b3408f137","status":"verified","missing":["India"],"hint":["would have reached the Indus"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n269"},
+{"s":"source/wikidata","loc":"Q13581715","hash":"9ff579d6c041339f","status":"unverifiable-by-index"}
+]}

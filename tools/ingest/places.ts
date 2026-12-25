@@ -1908,7 +1908,8 @@ for (const p of pleiades) {
   if (joined) {
     if (joined[3] !== p.title) throw new Error(`schema/record-fixes.json (pleiadesOf) expects the title "${joined[3]}" for ${p.id}; the stored file has "${p.title}"`);
     if (!byHand) { bump('Pleiades: a monument of the Wikidata tool, by schema/record-fixes.json'); continue; }
-    if (byHand.ext.pleiades !== p.id) { byHand.ext.pleiades = p.id; byHand.keys.push(`pleiades:${p.id}`); }
+    // A second entry for a place that has one ("Herakleion" and "Thonis"): the first id stays, and the address of the second leads here.
+    if (byHand.ext.pleiades !== p.id) { byHand.ext.pleiades ??= p.id; byHand.keys.push(`pleiades:${p.id}`); }
     bump('Pleiades: joined to a place by schema/record-fixes.json');
   }
   const loc = locate(p.lat, p.lon, divisions);
@@ -1937,7 +1938,7 @@ for (const p of pleiades) {
     names.add(plTitle(p), 'en', s);
     pleiadesNames(p, names, s);
     const a = attested(p);
-    if (a) known.facts.push({ k: 'attested', v: a, s });
+    if (a && (known.ext.pleiades === p.id || !known.facts.some((f) => f.k === 'attested'))) known.facts.push({ k: 'attested', v: a, s });
     bump('Pleiades: ancient names added to a place');
     continue;
   }

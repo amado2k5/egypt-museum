@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/moret-in-the-time-of-the-pharaohs-1911","loc":"p.7","hash":"0e89e275b71d286f","status":"verified","missing":["Madame","English"],"hint":["MME. MORET"],"offset":0,"leaf":"https://archive.org/details/intimeofpharaohs00more/page/n6"},
+{"s":"source/moret-kings-and-gods-of-egypt-1912","loc":"p.9","hash":"0e89e275b71d286f","status":"verified","terms":["Madame"],"missing":["English"],"hint":["TRANSLATED BY MADAME MORET"],"offset":0,"leaf":"https://archive.org/details/kingsgodsofegypt00more/page/n8"},
+{"s":"source/moret-kings-and-gods-of-egypt-1912","loc":"p.9","hash":"a4fa8bea2de5d57d","status":"verified","terms":["Paris","Musée","Guimet"],"missing":["Collège","France"],"hint":["SUB-DIRECTOR"],"offset":0,"leaf":"https://archive.org/details/kingsgodsofegypt00more/page/n8"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.11","hash":"a4fa8bea2de5d57d","status":"verified","terms":["Collège","France","Musée","Guimet"],"missing":["Paris"],"hint":["Professor at the"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n10"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.301","hash":"27c3e74ab1e583fb","status":"verified","terms":["Osiris"],"hint":["the King's salvation"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n300"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.312","hash":"1e83d9fad6d5f3e9","status":"verified","hint":["invading halls of justice"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n311"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.326","hash":"43664d8cae3353d2","status":"verified","hint":["admission of the mass of the people"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n325"}
+]}

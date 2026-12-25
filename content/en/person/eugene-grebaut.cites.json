@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"p.169","hash":"2b99f30d6166de2e","status":"verified","terms":["Papyrus","Ani","Book","Dead"],"hint":["written and painted","unrolled in London"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n168"},
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"p.170","hash":"9a4bd8a937a66a9a","status":"verified","missing":["British","Museum"],"hint":["take possession of every house","arrested"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n169"},
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"p.171","hash":"7b442b3ddf3e67eb","status":"verified","hint":["marriage of his daughter"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n170"},
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"p.178","hash":"2b99f30d6166de2e","status":"verified","terms":["Papyrus","Ani"],"missing":["Book","Dead"],"hint":["Papyrus of Ani","garden wall"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n177"},
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"p.178","hash":"d6bda14cbb5321cb","status":"verified","hint":["saved the Papyrus"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n177"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"65a4424d7e10fe3f","status":"verified","terms":["1890","1891","Boulaq","Giza"],"missing":["Museum"],"hint":["au palais grandiose de Gizéh"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"b2a115fc5dda7a76","status":"verified","terms":["Grébaut","1886"],"hint":["lui succéda à la direction du Service des Antiquités"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/rawnsley-notes-for-the-nile-1892","loc":"p.193","hash":"71693b13a9abcc0a","status":"verified","terms":["Thebes","163"],"hint":["163 bodies"],"offset":0,"leaf":"https://archive.org/details/notesforniletoge00rawniala/page/n192"}
+]}

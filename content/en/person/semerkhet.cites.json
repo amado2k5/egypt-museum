@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.27","hash":"352c81f64cfb3823","status":"verified","missing":["Around","72"],"hint":["two steles of dwarfs"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n26"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.28","hash":"77efa53245c4410b","status":"verified","hint":["filled to three feet deep with sand saturated with ointment"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n27"},
+{"s":"source/petrie-the-royal-tombs-of-the-first-dynasty-1900-1901-1900","loc":"p.28","hash":"f93ca95007cfe3f1","status":"verified","missing":["Semerkhet"],"hint":["it could be smelt over the whole tomb"],"offset":0,"leaf":"https://archive.org/details/royaltombsfirst1petr/page/n27"},
+{"s":"source/raffaele-sekhemkhet","loc":"","hash":"442a0e4b55ebc577","status":"unverifiable-by-index"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.156","hash":"51b95bfa594152e4","status":"verified","hint":["to have lasted only 9 years"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n155"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.156","hash":"ec8051a46357afd4","status":"verified","missing":["Semerkhet","Anedjib"],"hint":["he erased the name of that king"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n155"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.156","hash":"fe4b1595cc4f56ea","status":"verified","hint":["not as the legal heir"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n155"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.157","hash":"352c81f64cfb3823","status":"verified","terms":["Around","72"],"hint":["Around it were some 72 minor graves"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n156"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.157","hash":"3e6582bce15868cb","status":"verified","missing":["Sinai"],"hint":["smiting down the chieftain of the Bedouin"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n156"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.157","hash":"4ec1e5e696464168","status":"verified","hint":["no evidence to confirm the statement"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n156"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.157","hash":"6fdd9d8f7d02ad35","status":"verified","terms":["Manetho"],"hint":["a terrible pestilence afflicted Egypt"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n156"},
+{"s":"source/wikidata","loc":"Q151805","hash":"99313b730ce62d0d","status":"unverifiable-by-index"}
+]}

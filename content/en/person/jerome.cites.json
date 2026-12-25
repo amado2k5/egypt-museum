@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/jerome-letter-84-1893","loc":"","hash":"b00b84397d6bd641","status":"unverifiable-by-index"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.300","hash":"beb2878291b1220e","status":"verified","terms":["Didymus","Christian"],"hint":["the blind Didymus"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n299"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.301","hash":"77e105462db8eb9c","status":"verified","terms":["Origen"],"hint":["copies of the whole of Origen's works"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n300"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.341","hash":"c82794d401e1d6d9","status":"verified","terms":["Pachomius","Latin"],"missing":["Jerome"],"hint":["rules of Pachomius"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n340"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.344","hash":"fe5c8c720c77e94c","status":"verified","terms":["Latin","Bible","Alexandria"],"missing":["Jerome"],"hint":["Latin Vulgate"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n343"}
+]}

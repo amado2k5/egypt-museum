@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/durar-kamina","loc":"v.3 p.178","hash":"b1b830812f782287","status":"verified","missing":["5,000"],"hint":["خمسة آلاف"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.3 p.178","hash":"c3b368ed3805e811","status":"verified","missing":["Mongol","Anatolia","Qalawun"],"hint":["فاشتراه قلاون","الروم والمقل"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.3 p.178","hash":"d52e3b66f5547fc9","status":"verified","missing":["People"],"hint":["وطلب الامان وحضر الى القاهرة فاعتقل","ومات جوما"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.3 p.179","hash":"ca658c7a9f33bcea","status":"verified","missing":["1299","Baybars","Jashankir","Nasir","Muhammad"],"hint":["غير الاسم"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.3 p.179","hash":"cbeb9c8a3330c2f0","status":"verified","missing":["Mecca"],"hint":["واوفى ديون","قوت سنة"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.3 p.179","hash":"fa3675b3053a6f6f","status":"verified","missing":["600,000"],"hint":["سمائة الف اردب","ومات مع ذلك"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.100","hash":"b1b830812f782287","status":"verified","missing":["5,000"],"hint":["carried off their women captive"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n99"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.104","hash":"5489faabc37c6b31","status":"verified","terms":["Salar"],"hint":["half-starved","tortured to death"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n103"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.110","hash":"70759b53621f63d5","status":"verified","terms":["Salar","Cairo"],"missing":["1310"],"hint":["starvation there"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n109"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.96","hash":"ca658c7a9f33bcea","status":"verified","terms":["1299","Baybars","Nasir"],"missing":["Jashankir","Muhammad"],"hint":["Sallar was Regent"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n95"}
+]}

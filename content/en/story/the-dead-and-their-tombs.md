@@ -130,7 +130,7 @@ Poor men, mostly blind, walked in front and chanted the profession of faith. {ci
 
 :: view Copts in the 1830s and the 1920s
 
-Coptic families visited their tombs at Christmas, Epiphany and Easter. They spent the night in houses in the cemetery and gave meat and bread to the poor. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.365 "three times in the year|pass the night|poor"} Winifred Blackman saw a Coptic funeral in Upper Egypt in the 1920s. Copts and Muslims filled the church, and a Muslim gave the speech about the dead man. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.133 "Copts and Muslims|church"} {cite:blackman-the-fellahin-of-upper-egypt-1927 p.134 "funeral oration|himself a Muslim"}
+Coptic families visited their tombs at Christmas, Epiphany and Easter. They spent the night in houses in the cemetery and gave meat and bread to the poor. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.365 "three times in the year|pass the night|poor"} [Winifred Blackman](/person/winifred-blackman/) saw a Coptic funeral in Upper Egypt in the 1920s. Copts and Muslims filled the church, and a Muslim gave the speech about the dead man. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.133 "Copts and Muslims|church"} {cite:blackman-the-fellahin-of-upper-egypt-1927 p.134 "funeral oration|himself a Muslim"}
 
 :: end
 
@@ -143,7 +143,7 @@ The Jewish cemetery of Cairo lay south of the city, near al-Basatin. {cite:baede
 :: picture media/commons-60498910
 :: see person/ramesses-ix, place/valley-of-the-kings, monument/tomb-of-tutankhamun
 
-Tomb robbery is as old as rich tombs. Under Ramesses IX, courts at Thebes tried men who had broken into royal tombs. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.686} Later, officials moved the dead kings from tomb to tomb and hid them near Deir el-Bahri. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.703 "hidden|Der el-Bahri"}
+Tomb robbery is as old as rich tombs. Under [Ramesses IX](/person/ramesses-ix/), courts at Thebes tried men who had broken into royal tombs. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.686} Later, officials moved the dead kings from tomb to tomb and hid them near Deir el-Bahri. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.703 "hidden|Der el-Bahri"}
 
 The collector Giovanni Belzoni wrote of his own work in the tombs: "The purpose of my researches was to rob the Egyptians of their papyri". {cite:belzoni-narrative-of-the-operations-and-recent-discoveries-within-the "rob the Egyptians of their papyri"} In July 1881 a member of the Abd er-Rassul family showed the hidden royal tomb to the antiquities service. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.206} The coffins went by steamer to the museum at Bulaq. Along the river women wailed and men fired rifles, as at a funeral. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.209 "Boulak|women|wailing|rifles"}
 

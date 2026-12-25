@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/arizona-sun-kings","loc":"","hash":"28a1729b92db61c4","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.564","hash":"2b93fd340906a227","status":"verified","hint":["two of its chambers contain representations"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n563"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the","loc":"","hash":"8ba2418de18d4316","status":"verified","terms":["Amenhotep"],"hint":["Amenhotep II","Loret"],"leaf":"https://www.gutenberg.org/ebooks/75684"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the","loc":"","hash":"8dac7cae7c816964","status":"verified","hint":["Thothmes IV","chariot"],"leaf":"https://www.gutenberg.org/ebooks/75684"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.4 p.195","hash":"8ba2418de18d4316","status":"verified","missing":["Amenhotep"],"hint":["mummies of Thothmes IV"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr04budg_0/page/n194"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.92","hash":"dd1cfda88e04d9c8","status":"verified","terms":["Maya"],"missing":["Horemheb"],"hint":["renew the burial of King Thothmes IV"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n91"}
+]}

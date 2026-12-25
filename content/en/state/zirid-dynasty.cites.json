@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.892","hash":"7ba726fbc09753b6","status":"verified","terms":["Cairo"],"missing":["Zirid"],"hint":["returned temporarily"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.892","hash":"b2f1ac49c90b0cda","status":"verified","missing":["1046","1051"],"hint":["complete rupture"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.892","hash":"b45ff59be38f13e9","status":"verified","terms":["Cairo","Yazuri","Hilal"],"missing":["Arab"],"hint":["desire of the Fatimid vizier"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.415","hash":"ab5afff585159f2f","status":"verified","terms":["Hilal","Arabic"],"hint":["better place of abode"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.741","hash":"281a21685d93970a","status":"verified","terms":["Buluggin","972"],"missing":["Ziri","Sanhaja"],"hint":["Buluggin","very palace"],"offset":0},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.131","hash":"281a21685d93970a","status":"verified","terms":["Buluggin","972"],"missing":["Ziri","Sanhaja"],"hint":["Berber tribe","act as his deputy"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n130"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.162","hash":"2200da8836277a43","status":"verified","terms":["Barqa"],"hint":["owned no subjects further west"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n161"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.162","hash":"b2f1ac49c90b0cda","status":"verified","terms":["1046"],"missing":["1051"],"hint":["1046"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n161"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.162","hash":"d9daf5b9c39fc82c","status":"verified","terms":["Mahdia"],"hint":["Hilal occupied","though defeated"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n161"}
+]}

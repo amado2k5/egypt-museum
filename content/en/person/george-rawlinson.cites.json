@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/george-rawlinson-ancient-egypt-1886","loc":"p.2","hash":"178da722befbb35b","status":"verified","terms":["Oxford"],"hint":["Camden Professor","Oxford"],"offset":0,"leaf":"https://archive.org/details/ost-history-ancient_egypt/page/n1"},
+{"s":"source/rawlinson-history-of-ancient-egypt-1881","loc":"v.2 p.550","hash":"96485ab493b815cc","status":"verified","terms":["English","Herodotus","Wilkinson"],"missing":["John","Gardner","Henry"],"hint":["Canon Rawlinson"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34559/page/n549"},
+{"s":"source/rawnsley-notes-for-the-nile-1892","loc":"p.16","hash":"1f34ee6986d072c8","status":"verified","missing":["1892"],"hint":["Books to be read before going to Egypt","Rawlinson"],"offset":0,"leaf":"https://archive.org/details/notesforniletoge00rawniala/page/n15"},
+{"s":"source/wikidata","loc":"Q1355998","hash":"178da722befbb35b","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1355998","hash":"80295fd1522263af","status":"unverifiable-by-index"}
+]}

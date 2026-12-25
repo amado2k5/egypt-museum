@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/futuh-misr-amir-1999","loc":"p.183","hash":"0b28b64c4467fed8","status":"verified","hint":["ما ينبغى للخليفة"],"offset":0,"leaf":"https://archive.org/details/ar118hist131/page/n182"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2167","hash":"3dc4b7716de29ee5","status":"verified","missing":["Friends","Umayyad","Fustat","Marwan"],"hint":["فكاتبوه سراً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2166"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2167","hash":"42a418ac080fd4b3","status":"verified","missing":["Eighty","Zubayr","Marwan"],"hint":["ثمانين رجلاً","فضرب أعناقهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2166"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2474","hash":"726c01843f446793","status":"verified","missing":["Men"],"hint":["المحاريث","حفروه فى شهر واحد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2473"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2474","hash":"c51025eb5f710c61","status":"verified","missing":["Marwan","Nile"],"hint":["شرب ماء النيل"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2473"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2475","hash":"485a6c990e39a1aa","status":"verified","missing":["Marwan","Abd","Aziz"],"hint":["واستخلف ابنه عبدالعزيز"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2474"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2475","hash":"68c96e2281a20e3f","status":"verified","missing":["Maqrizi","Syrians"],"hint":["الستمائة إلى السبعمائة","نحو الثلاثمائة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2474"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.53","hash":"384526cc6f170031","status":"verified","terms":["Marwan","684","Zubayr"],"missing":["Abdullah"],"hint":["party supporting the rival caliph"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n52"}
+]}

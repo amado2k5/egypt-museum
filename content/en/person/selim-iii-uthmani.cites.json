@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.2 p.233","hash":"a19cf3d5bb357288","status":"verified","terms":["1789"],"missing":["Selim"],"hint":["دراهم وعليها اسمه وطرته"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.263","hash":"5bb7f2619545627a","status":"verified","hint":["خنجر مرصع"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.121","hash":"665075d5744e8efb","status":"verified","terms":["1808"],"missing":["1807","Janissaries","Selim","Mustafa"],"hint":["السلطان مصطفي","وقتلوه بالخناجر"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.42","hash":"397e83ff7cf2404a","status":"verified","terms":["1806"],"missing":["Selim","Salonica"],"hint":["بعزل محمد علي باشا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.48","hash":"d4d2dfd77e62ff32","status":"verified","hint":["ابقا محمد علي باشا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.98","hash":"665075d5744e8efb","status":"verified","terms":["1807"],"missing":["Janissaries","Selim","1808","Mustafa"],"hint":["الينكجرية والنظام الجديد"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/dawlat-uthmaniyya-salabi","loc":"v.1 p.330","hash":"a721660be1d878b2","status":"verified","missing":["French","1798","Muslims"],"hint":["يعلن الجهاد ضد فرنسا"],"offset":0,"leaf":"https://archive.org/details/0879p.d.f810/page/n329"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.53","hash":"f4d20cf05b690d03","status":"verified","terms":["British"],"missing":["1801"],"hint":["co-operated with the British"],"offset":0}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/durar-kamina","loc":"v.4 p.397","hash":"579718c48cd52c89","status":"verified","missing":["Zarkashi"],"hint":["من جمع حواشب الروضة"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.4 p.397","hash":"7c6e54046417919b","status":"verified","terms":["745"],"missing":["Turkish"],"hint":["التركى الاصل المصرى"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.4 p.397","hash":"a6f4f18872d0b7f1","status":"verified","missing":["Cairo","Isnawi","Bulqini","Damascus","Kathir"],"hint":["الاسنوى والشيخ سراج الدين"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.4 p.398","hash":"21aaa5567aec34bb","status":"verified","hint":["فينقله الى تصانيفه"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.4 p.398","hash":"2ae256e53ead9825","status":"verified","missing":["Bukhari"],"hint":["فتركه مسودة"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.4 p.398","hash":"581c5836d9bba854","status":"verified","terms":["794"],"missing":["Zarkashi","Cairo"],"hint":["بالقاهرة"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.4 p.398","hash":"aaebbf762b46fc30","status":"verified","missing":["Zarkashi"],"hint":["طول نهاره"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.4 p.398","hash":"c0aefa24dc6e19ac","status":"verified","missing":["Cairo"],"hint":["الا الى سوق الكتب"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"}
+]}

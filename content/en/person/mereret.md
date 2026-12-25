@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Thieves never found the boxes under the floor beside a pyramid at [Dahshur](/place/dahshur/). In them lay the jewels of Mereret and of [Sithathor](/person/sithathor/), who was her sister in the museum's record. {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.143 "buried in boxes in the floor|escaped the notice of plunderers"} {cite:wikidata Q1921598} The workmen of [Jacques de Morgan](/person/jacques-de-morgan/) found them in 1894 or 1895, beside the pyramid of the princesses' father, [Senusret III](/person/senusret-iii/). {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.98 "1894 and 1895|tombs of the princesses"} {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.142 "Sit-hathor and Merit"}
+
+There were 107 objects. Large jewels for the breast carry the names of three kings, and on one the king strikes down his enemies. {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.142 "one hundred and seven objects"} {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.143 "striking down enemies"} The colours are blue, green and red stones, each cut to fit its small cell of gold. {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.143 "lapis lazuli, green felspar, and carnelian"} From Mereret's own tomb come chains of purple amethyst and shells made of gold. {cite:weigall-ancient-egyptian-works-of-art-1924 p.134 "tomb of Princess Merit|amethyst"} All are in Cairo. {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.142 "treasures of the Cairo Museum"}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/historynet-quest-for-zerzura-2009","loc":"","hash":"1b5d5290cc7d2ca7","status":"unverifiable-by-index"},
+{"s":"source/historynet-quest-for-zerzura-2009","loc":"","hash":"52aa52470184e5c9","status":"unverifiable-by-index"},
+{"s":"source/historynet-quest-for-zerzura-2009","loc":"","hash":"8e247145dcd70791","status":"unverifiable-by-index"},
+{"s":"source/historynet-quest-for-zerzura-2009","loc":"","hash":"bd1c61685cbdbc8c","status":"unverifiable-by-index"},
+{"s":"source/wilkinson-topography-of-thebes-and-general-view-of-egypt-1835","loc":"p.412","hash":"bf53ff5db064da00","status":"verified","terms":["Farafra"],"hint":["Wadee Zerzoora"],"offset":0,"leaf":"https://archive.org/details/topographythebe02wilkgoog/page/n411"},
+{"s":"source/wilkinson-topography-of-thebes-and-general-view-of-egypt-1835","loc":"p.413","hash":"abf087a8c53dd405","status":"verified","missing":["Black"],"hint":["carried off at different"],"offset":0,"leaf":"https://archive.org/details/topographythebe02wilkgoog/page/n412"},
+{"s":"source/wilkinson-topography-of-thebes-and-general-view-of-egypt-1835","loc":"p.413","hash":"bf53ff5db064da00","status":"verified","terms":["Farafra"],"hint":["stray camel"],"offset":0,"leaf":"https://archive.org/details/topographythebe02wilkgoog/page/n412"}
+]}

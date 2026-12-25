@@ -1,4 +1,5 @@
 {"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.149","hash":"eafe5aaad3727305","status":"verified","missing":["1800","Cairo","French"],"hint":["بولاق","الفجر","القتلى","واحترقت"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.283","hash":"6c9eef7b3cf9529c","status":"verified","terms":["Cairo"],"missing":["1914"],"hint":["characteristic","proper"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n282"},
 {"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.77","hash":"9d4a1fde319df7c9","status":"verified","terms":["Muhammad","Ali","Boulaq"],"missing":["19"],"hint":["Boolak","printing"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n76"},
 {"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1878","loc":"v.2 p.77","hash":"fdd88c4450715b4d","status":"verified","terms":["Boulaq","Museum"],"hint":["antiquities","harbour"],"offset":0,"leaf":"https://archive.org/details/gri_33125010533756/page/n76"},

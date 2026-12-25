@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.210","hash":"6141080d2b1f4bb0","status":"verified","missing":["Cairo"],"hint":["شحت الغلال"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.212","hash":"17422ce2ad5ee16b","status":"verified","terms":["12"],"missing":["Menou"],"hint":["ولم يرجع من هذه السفرة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.213","hash":"2d9ce11226e7052c","status":"verified","terms":["1801"],"missing":["French"],"hint":["بان الانكليز وصلوا الى ابو قير"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.213","hash":"9d67b0ac377e2889","status":"verified","hint":["ويحصن نواحى الاسكندرية","رينيه"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/nam-egyptian-campaign","loc":"","hash":"a71f474b9968650c","status":"unverifiable-by-index"},
+{"s":"source/rickard-french-invasion-of-egypt-2006","loc":"","hash":"afb5eebd8e49f87d","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q2510511","hash":"2d9ce11226e7052c","status":"unverifiable-by-index"}
+]}

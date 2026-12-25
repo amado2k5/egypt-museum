@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.117","hash":"7c55aeb79be4ae71","status":"verified","terms":["Merneptah"],"hint":["thirteenth son of Rameses II"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n116"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.89","hash":"041a3c1b2f83f7a8","status":"verified","hint":["married his two sisters"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n88"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.90","hash":"af37db50876e7c85","status":"verified","missing":["Khaemwaset"],"hint":["man of great learning"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n89"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.124","hash":"2269b407ac778306","status":"verified","terms":["Ramesses"],"missing":["Princess","Bintanath"],"hint":["all children of Yst-nefert"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n123"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.125","hash":"295e565296f22a34","status":"verified","terms":["Nefertari"],"missing":["Isetnofret"],"hint":["Nefertari-mery-Mut is, however, better known"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n124"},
+{"s":"source/wikidata","loc":"Q256446","hash":"212238d26f442894","status":"unverifiable-by-index"}
+]}

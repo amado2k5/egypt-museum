@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.710","hash":"06e296bc15c957ae","status":"verified","terms":["Osorkon","Thebes"],"hint":["his son Osorkon II was able to regain control of Thebes"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n709"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.710","hash":"19eaea99edab3e01","status":"verified","terms":["Takelot","Sheshonk","Thebes"],"missing":["Delta"],"hint":["his powerful brother Sheshonk as his rival at Thebes","assumed the titles of royalty"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n709"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.710","hash":"ca90bf8dccc68f01","status":"verified","terms":["Sheshonk","Amun"],"hint":["to ensure the succession"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n709"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.119","hash":"a4472303714b1617","status":"verified","missing":["Takelot"],"hint":["monuments supply no information"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n118"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.119","hash":"b7f335c7cea45ba5","status":"verified","terms":["Abydos"],"hint":["near Abydos","high official"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n118"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.119","hash":"e1d8718676ec0898","status":"verified","terms":["Osorkon"],"missing":["Takelot"],"hint":["and the lady Ta-shet-Khensu"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n118"},
+{"s":"source/wikidata","loc":"Q548623","hash":"94656e09cc186d9b","status":"unverifiable-by-index"}
+]}

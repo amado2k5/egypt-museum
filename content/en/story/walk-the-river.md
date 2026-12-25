@@ -63,7 +63,7 @@ King Amenhotep III of the 18th Dynasty (about 1550 to 1292 BCE) built this templ
 :: picture media/commons-122648660
 :: see monument/mortuary-temple-of-hatshepsut, person/hatshepsut, person/senenmut
 
-This temple rises in three wide terraces, one above the other, at the foot of a high cliff. {cite:budge-history-of-egypt-1902 v.4 p.32 "terraces"} {cite:moret-kings-and-gods-of-egypt-1912 p.29 "cliff"} Queen Hatshepsut, who died about 1458 BCE, had it built, and her architect was Senenmut. {cite:budge-history-of-egypt-1902 v.4 p.32 "Hatshepset|architect"} {cite:wikidata Q129234} Look for the carvings of little incense trees, brought from the far land of Punt. {cite:moret-kings-and-gods-of-egypt-1912 p.29 "Punt|trees"}
+This temple rises in three wide terraces, one above the other, at the foot of a high cliff. {cite:budge-history-of-egypt-1902 v.4 p.32 "terraces"} {cite:moret-kings-and-gods-of-egypt-1912 p.29 "cliff"} Queen Hatshepsut, who died about 1458 BCE, had it built, and her architect was Senenmut. {cite:budge-history-of-egypt-1902 v.4 p.32 "Hatshepset|architect"} {cite:wikidata Q129234} Look for the carvings of little incense trees, brought from the far land of [Punt](/state/land-of-punt/). {cite:moret-kings-and-gods-of-egypt-1912 p.29 "Punt|trees"}
 
 ## The Valley of the Kings
 

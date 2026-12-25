@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.336","hash":"3d108cb01d2d3bfe","status":"verified","missing":["James","Breasted","Piankh","Herihor"],"hint":["His eldest son, Payonekh, followed him as High Priest"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n335"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.336","hash":"8519d1f1e9a798e0","status":"verified","terms":["Khonsu"],"missing":["Pinedjem"],"hint":["son of the High Priest of Amon"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n335"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.209","hash":"0eb77d3b2f47651f","status":"verified","hint":["constables who had been"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n208"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.209","hash":"19aceb16e7bec35f","status":"verified","missing":["Nodjmet"],"hint":["scribe of the necropolis","queen-mother"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n208"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.209","hash":"f5c0b86f4dfceff7","status":"verified","missing":["Piankh"],"hint":["letters concerning Pai-onkh","come to light at Berlin"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n208"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.209","hash":"f7556331b644d823","status":"verified","hint":["all rolled together"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n208"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.210","hash":"37a3bb73e31a2b60","status":"verified","hint":["put them in two sacks","into the water by night"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n209"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.210","hash":"3b78a1ceba9b40e9","status":"verified","hint":["write to me how thou art"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n209"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.210","hash":"4e37700fb26aac2f","status":"verified","hint":["business done with"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n209"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.210","hash":"f921b69904445af3","status":"verified","missing":["Nobody"],"hint":["without letting anyone in the"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n209"},
+{"s":"source/wikidata","loc":"Q428633","hash":"abedad184bb4f63f","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q558433","hash":"abedad184bb4f63f","status":"unverifiable-by-index"}
+]}

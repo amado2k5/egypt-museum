@@ -49,6 +49,11 @@ A point that is settled is deleted here, with the commit that settled it.
   killed at the burials of Ballana and Qustul.
 - **Set 37**: most accounts of dishes, fossils, clubs, companies, foreign museums and modern subjects rest on web pages alone. The library is older than
   they are. The numbers of today (visitors, inhabitants, prices) carry their year in the text and age first.
+- **Set 38, the rulers**: many kings before the Middle Kingdom and between the great dynasties rest on Weigall (1925), whose order and identifications are often guesses; each
+  text names him. The early kings of Dynasties 0 to 3 also rest on the site of one scholar, Francesco Raffaele. The weakest pages of the set are a history blog (the door of
+  Senakhtenre at Karnak) and a photographer's site (the pyramid of Ibi).
+- **Set 38, modern Egypt**: writers, painters and film makers rest on pages of the state's information service, of newspapers and of museums of art, almost never on a book. Two church
+  leaders, Cyril V and Matta el-Meskeen, are told mostly by their own church and their own monastery, and the texts say who says it.
 - **The news in "What nobody knows yet"** (2014 to 2026) was read by an agent on news pages. The grave of Alexander may
   change first.
 
@@ -80,6 +85,18 @@ The page gives one, or both, as the text says. Nothing here is an error that we 
 | Church of Abu Serga | 4th or 5th century, or 17th |
 | The Mogamma | finished before the revolution of 1952, or opened after it |
 | Juyushi Mosque | built by Badr al-Jamali in 1085 (the state's page); al-Maqrizi tells of a Juyushi mosque built by al-Afdal. The line of the record comes from islam.museum and has the second |
+| Death of al-Mutawakkil III, the last caliph of Cairo | 1538 (Muir, Lane-Poole); 1543 in Wikidata |
+| Isaac Israeli, the doctor | died about 955 (Encyclopaedia of Islam); 932 in Wikidata |
+| Queen Ahhotep | one woman or two; the page of the second says so |
+| Domitius Domitianus and Achilleus | two rebels, or one man with a nickname (Milne) |
+| Who murdered whom among the children of Sultan al-Nasir Muhammad | Ibn Taghribirdi and Muir differ on the death of Kujuk; both are told |
+| Years of birth of three modern Egyptians | Ahmad Ismail Ali 1917 or 1919; Bahiga Hafez 1908 (two pages) or 1912; Zaynab Fawwaz 1844 or 1846 |
+| Italy's march into Egypt in 1940 | 9 September in Wikidata, 13 September in the histories that the text cites |
+| The capitulation of Alexandria in 1801 | 30 August, 31 August or 2 September |
+| The Eighth Dynasty | about 11 years in Wikidata; 106 years for Manetho |
+| Father of Queen Mutnofret | Ahmose I in Wikidata; Amenhotep I for Petrie. The text gives both |
+| Wadjkare and Segerseni | two kings in Wikidata; one for Weigall. Both texts say so |
+| Death of Ismail Sidqi, of Radwa Ashour, birth of Kurt Sethe and of Edmond Jabès | days or years differ between Wikidata and the pages cited |
 | End dates of several dynasties, Yarmouk, Kadesh, Megiddo, the Battle of the Masts | our books differ |
 
 ## 4. What the writers inferred
@@ -101,6 +118,10 @@ These sentences join two sources that no author of ours joined.
 - **For want of a source**: the operettas of Sayyid Darwish, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae,
   the Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the Blue Qur'an (only its date ties the record to Egypt), the
   stele of Ankh-ef-en-Khonsu, Yuhanna al-Armani. Fourteen others of this line have an account now.
+- **Rulers without a story**: 513 of the 762 kings, queens, princes, sultans and governors who had none before Set 38. The writers looked up the 501 best known of them (kings with an article in 16 or more Wikipedias, queens and princes with 12 or more, sultans, governors and viceroys),
+  and about half of the 513 are of this list: our books know of them a name, a year, a tomb or a seal and nothing that they did. The others, most of them kings of Dynasties 7 to 17, were not looked at one by one. Their pages keep the card with facts (D349).
+- **Muhammad ad-Darazi**: the name of a living faith goes back to this preacher, and the sources that a writer read contradict each other. He has a card with facts and no text.
+- **Al-Nasir Dawud of Karak** has no text yet and could have one: Encyclopaedia of Islam 2, vol. 7, pp. 1043–1044 of the scan, and al-Maqrizi, al-Khitat, vol. 1.
 - **For the reader's sake or a person's**: the circumstances of the deaths of Asmahan and Soad Hosny, the killing of Princess Fathia, the
   faith of Laila Mourad, the rumour on Maimonides, cannibalism in the famine, scornful words of old books.
 - **By a rule of the museum**: pictures that show a prophet (described and linked), organisations on the block list (told as "an armed
@@ -132,6 +153,11 @@ the audio descriptions and captions of the films. The method page says so.
   sampled before their repair, with about 5 wrong of 60 for places and 5 of 50 for monuments.
 - Left out of the library: the census of 1882 (two pictures only), volume 2 of the census of 1917 (no table of villages), and the end of part 8 of the
   Khitat, which the scan does not have.
+- **Records that may mix two people of one name.** Seven records hold an office from after the death or before the birth: Mohammed Sultan, Mustafa Fahmi, Rashwan Mahfouz, Muhammad Mahmoud, Muhammad Abd al-Hadi
+  al-Gindi, Naguib Iskander and Hassan Nashaat. Somebody has to look at the entries of Wikidata one by one.
+- **Records with a weak line that no page of ours settles**: the parents and husband of Hetepheres I; "died in Saqqara" for General Djehuty, whose tomb our books do not know; "successor of Scorpion I" for the ruler Crocodile;
+  Khasekhem and Khasekhemwy as two kings, although Weigall takes them for one; Athanasius and Menas as "buried in" churches of the 20th century that hold their relics.
+- **When a parliament or a council ended.** 451 groups have a first year and no last year. A missing last year does not prove that the group still exists, so the page says nothing about it.
 - Everything that only a real deploy can prove (`06`, section 11).
 - The real Safari, a real phone, a screen reader, a paper printer. The checks use Playwright's builds of Chromium, WebKit (the engine of
   Safari) and Firefox, at fourteen sizes, with and without JavaScript. Four pages were printed to PDF and looked at.
@@ -149,6 +175,10 @@ the audio descriptions and captions of the films. The method page says so.
 - Pictures of new buildings that came with the image statements of Wikidata (D309).
 - Set 36 (D339): the staircase of the Grand Egyptian Museum with the statues of kings, the Suez Canal Bridge and the railway bridge of
   El Ferdan are works of our time in part or whole. The museum shows them as things in use. A person who knows the law should look.
+- Set 38: the word on Egyptian photographs of the 1930s to the 1960s (actors, singers, writers) rests on the same reading of the law (D306).
+  The date of the photograph of Queen Nazli is the one of its file page. For four portraits the National Portrait Gallery in London says that
+  its photographs of old paintings are its own; Wikimedia Commons and the museum follow the law of the United States, which sees no new right.
+- One file can stand for two persons of one name or one statue. It opens only one of the two pages, and the other page has no picture (Heraklonas, Nebettawy).
 - The picture of Philo of Alexandria is an engraving of 1584, taken from a book of 1952. Commons says public domain; the retouching of 1952 is the doubt.
 - al-Mansur, al-Muqtadir, al-Musta'sim, Harun al-Rashid and Hasan-i Sabbah still show a picture that a painter made up centuries later. The
   page of al-Shafi'i lost its own for that reason (D301) and shows the cemetery that bears his name.

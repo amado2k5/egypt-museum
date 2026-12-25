@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.877","hash":"31e62b968d129c29","status":"verified","hint":["ستة عشر يوماً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n876"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.877","hash":"c4ae79ef37e099eb","status":"verified","missing":["Soldiers","Hafs","Walid"],"hint":["الثالثة كرها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n876"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.877","hash":"c5917735cacea12d","status":"verified","missing":["Hafs"],"hint":["فأسقط حسان فروض حفص كلها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n876"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.877","hash":"dbf060c89e6b30bd","status":"verified","missing":["30,000"],"hint":["وأمَّره على ثلاثين ألفا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n876"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.878","hash":"96275f98615b913f","status":"verified","missing":["Hawthara"],"hint":["فقبض عليهم وقيدهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n877"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.878","hash":"9a3607b1264c7313","status":"verified","missing":["Hafs"],"hint":["وقتل حفص بن الوليد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n877"},
+{"s":"source/nujum-zahira","loc":"v.2 p.333","hash":"1595e1f360436c0a","status":"verified","missing":["Hafs"],"hint":["ونهاهم عن ذلك"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.2 p.333","hash":"9a3607b1264c7313","status":"verified","missing":["Hafs"],"hint":["فضرب أعناقهم","حفص بن الوليد فقتله"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.2 p.333","hash":"fabccd4efe7435d9","status":"verified","missing":["Hawthara","7,000"],"hint":["سبعة آلاف فارس"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

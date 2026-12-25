@@ -63,6 +63,11 @@ test('the check passes when every marker has a good result', () => {
   assert.deepEqual(citeProblems('content/en/pages/about.md', 'No citation here.\n', null, SOURCES), []);
 });
 
+test('a marker without its word "cite:" is a problem, and the braces of a page template are not', () => {
+  assert.match(citeProblems('content/en/person/x.md', 'He read it. {budge-the-rosetta-stone "Berenice"}\n', null, SOURCES)[0]?.message ?? '', /is the word "cite:" missing/);
+  assert.deepEqual(citeProblems('content/en/pages/data.md', 'The museum has {{n:records}} records.\n', null, SOURCES), []);
+});
+
 test('the check fails when the results are missing, old or bad', () => {
   const file = 'content/en/person/x.md';
   const messages = (s: string | null, prose = PROSE, sources = SOURCES): string[] =>
@@ -85,6 +90,10 @@ test('the check fails when the results are missing, old or bad', () => {
   assert.match(messages('not json')[0], /not a file of checked citations/);
   assert.match(messages(stored(GOOD), 'A marker with a bad page. {cite:wikidata p.1-2}\n')[0], /not a volume and a page/);
   assert.match(messages(stored(GOOD), 'No citation is left.\n')[0], /holds 2 result\(s\)/);
+  // A marker of Wikidata that names no entity says nothing; one of them stood in a text of set 38.
+  for (const empty of ['{cite:wikidata }', '{cite:wikidata}', '{cite:wikidata P106}']) {
+    assert.match(messages(stored(GOOD), `A philosopher of Egypt. ${empty}\n`)[0], /names one entity/);
+  }
 });
 
 test('the Python side of the citation tools passes its unit tests', () => {

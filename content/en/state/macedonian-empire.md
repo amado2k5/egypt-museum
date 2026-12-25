@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+For eighteen years after 323 BCE Egypt was, on paper, one province of the empire that [Alexander](/person/alexander-the-great/) left behind. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.46 "created a Macedonian Empire|satrap"} It stretched over all the old lands of Persia and more. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.46 "whole extent of the old Persian Empire"} Alexander had divided the power in Egypt among several men, so that each would watch the others. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.44 "elaborate checks"} Cleomenes, who received the taxes, soon held the real power.
+
+Greek writers tell hard stories of him. When there was hunger in the lands around, he sold Egypt's grain at a very high price. He threatened to close temples until the priests paid him. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.44 "severe famine|high a price"} {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.45 "temples and priests must be abolished"} [Bevan](/person/edwyn-bevan/) warns that later kings had a reason to blacken his name. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.45 "memory of Cleomenes blackened"}
+
+Then the general [Ptolemy](/person/ptolemy-i-soter/) came as governor. He had Cleomenes put to death. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.50 "Cleomenes to be arraigned|put to death"} He also met the funeral train of Alexander in Syria and brought the body to [Memphis](/place/memphis/). {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.47 "powerful escort|reached Memphis"} In 321 BCE Perdiccas, the regent of the empire, attacked him. Perdiccas could not cross the Nile, and he was murdered in his own camp. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.51 "failed to get across|assassinated in his own camp"} About 305 BCE Ptolemy called himself king, and the [Ptolemaic Kingdom](/state/ptolemaic-kingdom/) began. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.56 "November 305"}

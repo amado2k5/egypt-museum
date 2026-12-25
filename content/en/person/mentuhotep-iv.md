@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+A gazelle gave birth on a block of stone, and the men of King Mentuhotep IV took it as a wonder. {cite:ancient-records-of-egypt-1906 v.1 p.239 "This wonder which happened|She dropped her young upon it"} They had just chosen that block for the lid of his coffin. {cite:ancient-records-of-egypt-1906 v.1 p.239 "for this lid of this sarcophagus"} They killed the animal there as an offering, and then they moved the stone. {cite:ancient-records-of-egypt-1906 v.1 p.239 "they cut off her neck|soldiers sacrificed the gazelle"} The story is cut on a rock wall in the Eastern Desert, on the old road from the Nile to the Red Sea. {cite:ancient-records-of-egypt-1906 v.1 p.240 "cut on a natural wall of rock"} {cite:weigall-a-history-of-the-pharaohs-1925 p.363 "highroad between the Nile and the Red Sea"}
+
+The king had sent ten thousand men there in his second year. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.242 "ten thousand men, the largest thus far known"} {cite:ancient-records-of-egypt-1906 v.1 p.240 "Year 2"} Eight days after the first record, rain fell in the desert, and it uncovered an old well with clean water. {cite:ancient-records-of-egypt-1906 v.1 p.242 "Eight days after the erection"} {cite:ancient-records-of-egypt-1906 v.1 p.243 "rain was made|a well was found in the midst of the valley"} The leader wrote that not one man and not one donkey was lost. {cite:ancient-records-of-egypt-1906 v.1 p.242 "not a man perished|not an ass died"} Three thousand sailors took the lid home. {cite:ancient-records-of-egypt-1906 v.1 p.243 "sailors of the nomes of the Northland"}
+
+That leader was the vizier, the highest official, and his name was Amenemhat. {cite:ancient-records-of-egypt-1906 v.1 p.240 "city and vizier"} [Arthur Weigall](/person/arthur-weigall/) was sure that he later took the throne as [Amenemhat I](/person/amenemhat-i/). {cite:weigall-a-history-of-the-pharaohs-1925 p.342 "certainly the man who afterwards seized the throne"} The museum's record ends the reign of Mentuhotep IV about 1991 BCE. {cite:wikidata Q313865}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.2 p.269","hash":"b56acdee122878f6","status":"verified","terms":["Coptic"],"hint":["still the language of ritual"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu02butl/page/n268"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.154","hash":"96a1424e46067dde","status":"verified","terms":["1990","Greeks","Armenians","Cairo","Alexandria"],"hint":["small communities of Armenians and Greeks"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.155","hash":"5b3edfc9aa0f8ebc","status":"verified","terms":["Aswan","High","Dam"],"hint":["linguistically separate","Kenuzi"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-1923","loc":"p.3","hash":"a39a806c5120608d","status":"verified","missing":["1923"],"hint":["أية لغة أراد"],"offset":0,"leaf":"https://manshurat.org/node/1676"},
+{"s":"source/egypt-constitution-2014","loc":"p.6","hash":"ef2cf94a81581504","status":"verified","missing":["Arabic"],"hint":["اللغة العربية"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.706","hash":"4df6619045b8e4ce","status":"verified","terms":["Siwa","Siwi","Berber"],"hint":["eastern extremity"],"offset":0},
+{"s":"source/islam-museum","loc":"concept/lahjat-misr","hash":"5d681d6173898cde","status":"unverifiable-by-index"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.41","hash":"b56acdee122878f6","status":"verified","terms":["Coptic"],"hint":["survived in the form of Coptic"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n40"},
+{"s":"source/wikidata","loc":"Q33025","hash":"f568e702c103445c","status":"unverifiable-by-index"}
+]}

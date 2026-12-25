@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.122","hash":"02b0a8bfc95cb10d","status":"verified","terms":["Khufu"],"missing":["Kawab","Ankhhaf"],"hint":["marriage to Ka-uab","great noble"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n121"},
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.122","hash":"ada75dcc3d4093cd","status":"verified","missing":["Meresankh"],"hint":["beneath part of which is the tomb of Meresonkh"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n121"},
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.122","hash":"cea0734da45f3b80","status":"verified","missing":["Djedefre","Khafre"],"hint":["Razedef, or perhaps Khofra"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n121"},
+{"s":"source/petrie-ancient-egypt","loc":"v.12 p.122","hash":"fd600a5c2205f0ea","status":"verified","terms":["Khufu"],"hint":["bright yellow colour"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34017/page/n121"},
+{"s":"source/wikidata","loc":"Q237636","hash":"4d6f99b912145e56","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q74377458","hash":"c81c21b1b449cee7","status":"unverifiable-by-index"}
+]}

@@ -4,6 +4,7 @@ The index of the library is not needed: the tests build a small index of their o
 """
 from __future__ import annotations
 
+import importlib
 import json
 import sqlite3
 import sys
@@ -16,6 +17,9 @@ sys.path.insert(0, str(ROOT / 'tools' / 'cite'))
 import citelib  # noqa: E402
 import find  # noqa: E402
 import verify  # noqa: E402
+
+HARD = importlib.import_module('hard-facts')
+FETCH = importlib.import_module('fetch-cited')
 
 VECTORS = json.loads((ROOT / 'tests' / 'cite' / 'vectors.json').read_text(encoding='utf-8'))
 
@@ -374,6 +378,62 @@ class WithIndex(unittest.TestCase):
         self.assertEqual(len(find.search(db, find.fts_query('اخبرني العلامة', False), None, 10)), 1)
         self.assertEqual(len(find.search(db, find.fts_query('ادرك جامع عمرو', True), None, 10)), 1)
         self.assertEqual(find.search(db, find.fts_query('ادرك جامع الأزهر', True), None, 10), [])
+
+
+
+class HardFacts(unittest.TestCase):
+    """The words of tools/cite/hard-facts.py --deep, on passages that writers had left out (reviews 7 to 9)."""
+
+    def silent(self, kind: str, page: str, text: str) -> bool:
+        on_page, in_text = HARD.DEEP[kind]
+        return bool(on_page.search(page)) and not in_text.search(text)
+
+    def test_a_text_that_tells_of_one_death_can_be_silent_on_another_deed(self):
+        self.assertTrue(self.silent('torture', 'held, by beating with a double rod', 'Eight thieves confessed. The king was killed.'))
+        self.assertFalse(self.silent('torture', 'held, by beating with a double rod', 'They were questioned under blows with a double rod.'))
+        self.assertTrue(self.silent('captives', 'فنزل على بلبيس حتى أخذها عنوة فسبى أهلها', 'He burned the city and had his rival killed.'))
+        self.assertTrue(self.silent('captives', 'Captivity which his majesty brought', 'Craftsmen are painted there.'))
+        self.assertTrue(self.silent('massacre', 'he spared neither age nor sex', 'The vizier was killed.'))
+        self.assertFalse(self.silent('massacre', 'he spared neither age nor sex', 'They killed people of every age.'))
+        self.assertTrue(self.silent('women', 'even women of respectability were not safe', 'He rode through the streets at night.'))
+
+    def test_every_kind_knows_a_page_and_a_text(self):
+        for kind, (on_page, in_text) in HARD.DEEP.items():
+            self.assertFalse(on_page.search('The king built a temple of white stone.'), kind)
+            self.assertFalse(in_text.search('The king built a temple of white stone.'), kind)
+
+
+
+class FetchCited(unittest.TestCase):
+    """The tool that reads the cited web pages obeys robots.txt before anything else."""
+
+    def test_a_site_that_shuts_out_everybody_or_claude_is_closed(self):
+        self.assertTrue(FETCH.shut('User-agent: *\nDisallow: /'))
+        self.assertTrue(FETCH.shut('User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow: /'))
+        self.assertTrue(FETCH.shut('# Text and data mining needs our permission.\nUser-agent: *\nAllow: /'))
+        self.assertFalse(FETCH.shut('User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nDisallow: /admin'))
+        self.assertFalse(FETCH.shut(''))
+
+    def test_the_longest_rule_decides_about_a_path(self):
+        rules = 'User-agent: *\nDisallow: /w/\nDisallow: /*?print=\nAllow: /w/open\nDisallow: /end$'
+        self.assertFalse(FETCH.allowed(rules, '/w/index.php'))
+        self.assertTrue(FETCH.allowed(rules, '/w/open/page'))
+        self.assertFalse(FETCH.allowed(rules, '/a?print=1'))
+        self.assertFalse(FETCH.allowed(rules, '/end'))
+        self.assertTrue(FETCH.allowed(rules, '/ending'))
+        self.assertFalse(FETCH.allowed('User-agent: *\nAllow: /\n\nUser-agent: Claude-User\nDisallow: /news', '/news/1'))
+
+    def test_the_wait_is_never_shorter_than_three_seconds(self):
+        self.assertEqual(FETCH.delay('User-agent: *\nCrawl-delay: 1'), 3.0)
+        self.assertEqual(FETCH.delay('User-agent: *\nCrawl-delay: 10\nDisallow: /x'), 10.0)
+
+    def test_a_picture_is_not_read_as_a_page(self):
+        self.assertIsNone(FETCH.reader('image/jpeg'))
+        self.assertEqual(FETCH.reader('text/plain; charset=utf-8')('Zehn Männer'.encode()), 'Zehn Männer')
+
+    def test_only_the_words_of_a_page_are_kept(self):
+        page = '<html><head><style>p{}</style><script>x()</script></head><body><nav>Menu</nav><p>Ten men &amp; a boy.</p><footer>End</footer></body></html>'
+        self.assertEqual(FETCH.words(page), 'Ten men & a boy.')
 
 
 if __name__ == '__main__':

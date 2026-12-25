@@ -9,4 +9,4 @@ A brick wall of 191 by 111 metres enclosed three courts, one behind the other. F
 
 South of the temple ran a street of bakeries. The broken bread moulds there show that bread for the festivals was baked for the god. {cite:amarna-project-central-city}
 
-The stone was carried away soon after Akhenaten's time and used elsewhere. The plan could still be read, because the lowest blocks had left their marks in a floor of gypsum. John Pendlebury dug the city centre in the 1930s. New limestone blocks now mark the sanctuary on the ground, and a column has been put up again. {cite:amarna-project-central-city}
+The stone was carried away soon after Akhenaten's time and used elsewhere. The plan could still be read, because the lowest blocks had left their marks in a floor of gypsum. [John Pendlebury](/person/john-pendlebury/) dug the city centre in the 1930s. New limestone blocks now mark the sanctuary on the ground, and a column has been put up again. {cite:amarna-project-central-city}

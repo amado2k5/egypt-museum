@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.57","hash":"1dcd0d79e2a8d05f","status":"verified","missing":["English"],"hint":["aide-de-camp","unarmed Minister"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n56"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.58","hash":"1dcd0d79e2a8d05f","status":"verified","missing":["English"],"hint":["never seen again alive","horrified"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n57"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.355","hash":"8f7b12ab82f1d062","status":"verified","terms":["Mustafa","Fahmi","1895"],"missing":["1908"],"hint":["autumn of 1895","Mustapha Pasha Fehmi"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n354"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.367","hash":"efef20a740f39d0a","status":"verified","terms":["British"],"missing":["Lord","Britain"],"hint":["working loyally","instead of opposing"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n366"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.90","hash":"719890fb9dc0da16","status":"verified","terms":["1919"],"missing":["Mustafa","Fahmi"],"hint":["Zaghlul and his colleagues","1919 Revolution"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.752","hash":"09d78b49ef2e746a","status":"verified","terms":["Algeria"],"hint":["father having come from Algeria"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.752","hash":"9a757105da19f6cb","status":"verified","terms":["Safiya","Zaghloul","1896"],"missing":["Saad"],"hint":["1896"],"offset":0},
+{"s":"source/uk-command-paper-egypt-no-1-1910","loc":"p.7","hash":"8f7b12ab82f1d062","status":"verified","terms":["Fahmi","1908"],"missing":["Mustafa","1895"],"hint":["November 1908"],"offset":0,"leaf":"https://archive.org/download/the-finances-administration-and-condition-of-egypt-and-the-sudan-in-1909/1910-012381_01-88.pdf"}
+]}

@@ -33,4 +33,4 @@ desc: The rules that decide what the museum states, what it shows, and where eac
 
 {{sources-table}}
 
-The books and articles that single pages cite are listed in [the library](/writing/library/).
+The books and articles that single pages cite are listed in [the library](/writing/library/). So are the [{{n:web-pages}} web pages](/writing/library/kind/web-page/). The museum links to them and copies nothing from them.

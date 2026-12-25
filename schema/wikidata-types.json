@@ -403,6 +403,7 @@
     ["Q39367", "dog breed", "A breed of animal, not a subject of history"]
   ],
   "named": [
+    ["Q1739282", "Kerma kingdom", "state", "kingdom", "The source types the kingdom as an archaeological culture; the site Kerma has a record of its own"],
     ["Q3362985", "The so-called “Turin Satirical-Erotic Papyrus”", "object", "papyrus", "A papyrus; its type in the table is a find of any kind"],
     ["Q1889662", "The so-called “Goldmine Papyrus” with a map of the Wadi Hammamat on the recto and several texts (letters, administrative, and literary) on the verso", "object", "papyrus", "A papyrus; its type in the table is a find of any kind"],
     ["Q3362981", "Judicial Papyrus of Turin", "object", "papyrus", "A papyrus; its type in the table is a find of any kind"],
@@ -756,6 +757,8 @@
     ["Q7461602", "Shaher Elsohemy", "A person who may be living, and the source tells only a charge or a private matter"]
   ],
   "same": [
+    ["Q879130", "Nebkaure Khety II", "person/nebkaure-khety", "Throne name and birth name are the same, and the time too; the entity is a bare list entry of the Ninth Dynasty, where Weigall puts this king (A History of the Pharaohs, p. 334 of the scan)"],
+    ["Q141324420", "Old mosque of Amr", "monument/masjid-amr-fustat", "The mosque in Fustat with the year 827: that is the year in which the Mosque of Amr got its present size (its own record says so)"],
     ["Q214617", "Hagar", "person/hagar", "Hagar of the Bible, the handmaid of Sarah; the museum has the record of the entity \"Hagar in Islam\" (Q1711668)"],
     ["Q7327026", "Tait", "deity/tait", "Two spellings of the goddess of weaving: Budge has \"Tait\" (The Gods of the Egyptians, vol. 1, p. 107 of the scan); the source says nothing more of this entity"],
     ["Q7326948", "Iusas", "deity/iusas", "The goddess of Heliopolis: Budge, The Gods of the Egyptians, vol. 1, p. 378 of the scan (\"Iusaaset and Nebt-hetep\"); the source says nothing more of this entity"],

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.306","hash":"3a842ed309c20d6c","status":"verified","terms":["Wenamun","Tanis"],"hint":["The Robbery at Dor"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n305"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.306","hash":"3ca75ba4f3b65fea","status":"verified","terms":["Thebes","Amun"],"hint":["bring the timber","Departure from Thebes"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n305"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.306","hash":"a6790dce0e9b7dc8","status":"verified","hint":["read in their presence","I will do","Mengebet"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n305"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.311","hash":"1c9a355137cb2933","status":"verified","terms":["Wenamun","Tentamun"],"hint":["rulers whom Amon hath given to the North"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n310"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.311","hash":"3a842ed309c20d6c","status":"verified","terms":["Wenamun"],"missing":["Tanis"],"hint":["that I may send"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n310"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.312","hash":"138091b38edd1896","status":"verified","terms":["300"],"hint":["The prince rejoiced","300 oxen"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n311"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.312","hash":"1884b4691f93fe49","status":"verified","terms":["Gold","500"],"hint":["Ox-hides","She sent me"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n311"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.312","hash":"c3fc182528a632b2","status":"verified","terms":["Tentamun"],"hint":["sent him a personal present","Lentils"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n311"},
+{"s":"source/wikidata","loc":"Q1318171","hash":"b4d61b56a5aa8901","status":"unverifiable-by-index"}
+]}

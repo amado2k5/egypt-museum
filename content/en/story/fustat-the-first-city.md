@@ -25,7 +25,7 @@ When Amr marched on Alexandria, he gave an order to take down his tent. A dove h
 
 :: view Alfred Butler, historian, 1902
 
-Butler thought that the word was older than the camp. The Byzantine army used the word *fossaton* for a camp. The Arabs, he argued, heard it in Egypt or Syria and took it over. {cite:butler-the-arab-conquest-of-egypt-1902 p.384 "fossatum|camp"}
+[Butler](/person/alfred-joshua-butler/) thought that the word was older than the camp. The Byzantine army used the word *fossaton* for a camp. The Arabs, he argued, heard it in Egypt or Syria and took it over. {cite:butler-the-arab-conquest-of-egypt-1902 p.384 "fossatum|camp"}
 
 :: end
 
@@ -73,7 +73,7 @@ Al-Maqrizi names two causes of the city's ruin. The first is the great hunger un
 ## Fifty-four days of fire
 :: see person/shawar, person/shirkuh, person/al-adid, place/bilbeis
 
-In November 1168 an army of the Franks took Bilbeis, killed many of its people and marched on Cairo. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.208 "Bilbeys|massacre"} The vizier Shawar ordered Fustat to be emptied and [burned](/event/burning-of-fustat/), so that the enemy could not use it. Two historians agree that it burned for 54 days, and differ on the rest. {cite:kamil-tarikh v.4 p.13 "أربعة وخمسين"}
+In November 1168 an army of the Franks took Bilbeis, killed many of its people and marched on Cairo. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.208 "Bilbeys|massacre"} The vizier [Shawar](/person/shawar/) ordered Fustat to be emptied and [burned](/event/burning-of-fustat/), so that the enemy could not use it. Two historians agree that it burned for 54 days, and differ on the rest. {cite:kamil-tarikh v.4 p.13 "أربعة وخمسين"}
 
 :: view Ibn al-Athir, 1160 to 1233
 

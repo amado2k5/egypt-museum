@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/arizona-sun-kings","loc":"","hash":"131dc971464398a9","status":"unverifiable-by-index"},
+{"s":"source/arizona-sun-kings","loc":"","hash":"367df753f8281277","status":"unverifiable-by-index"},
+{"s":"source/arizona-sun-kings","loc":"","hash":"675e235b294df5ea","status":"unverifiable-by-index"},
+{"s":"source/arizona-sun-kings","loc":"","hash":"9fad1bbab9fa326e","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.564","hash":"055b6bb59e4ca8db","status":"verified","terms":["Amenhotep"],"missing":["1914"],"hint":["unimportant"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n563"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.121","hash":"131dc971464398a9","status":"verified","terms":["1914","Naga"],"missing":["Dra"],"hint":["Negga foothills"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n120"},
+{"s":"source/wikidata","loc":"Q1597218","hash":"05c5060958fc4d14","status":"unverifiable-by-index"}
+]}

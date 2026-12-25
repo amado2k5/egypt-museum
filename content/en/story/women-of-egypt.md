@@ -196,4 +196,4 @@ The cutting of girls was still widely accepted in 2008, though the government ha
 
 In 1982 women were 14 percent of all employees. {cite:egypt-a-country-study-1991 p.174 "1982 women accounted for 14 percent"} Of women aged 15 to 49 who had married, 20 percent had finished secondary school in 1992 and 52 percent in 2014. {cite:radovich-fertility-trends-in-egypt-2018 p.3 "52%|20% in 1992"}
 
-Article 11 of the constitution of 2014 promises women and men equal rights. {cite:egypt-constitution-2014 p.7 "المساواة بين|المدنية والسياسية"} In 2022 women held 27.7 percent of the seats in the House of Representatives. {cite:crs-rl33003-egypt-2022-07-13 p.21 "27.7%"}
+Article 11 of the constitution of 2014 promises women and men equal rights. {cite:egypt-constitution-2014 p.7 "المساواة بين|المدنية والسياسية"} In 2022 women held 27.7 percent of the seats in the [House of Representatives](/group/house-of-representatives/). {cite:crs-rl33003-egypt-2022-07-13 p.21 "27.7%"}

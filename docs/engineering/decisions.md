@@ -2139,3 +2139,53 @@ Penn wants its data to be used. Cost: a new export must be fetched by a person.
 answered. Later on the same day both answered 403, UCL with a page that wants to know whether a person is there. The brief says never to
 get around a bot check, so nobody asks them again. The sentences and the links stay: they were true to the page when they were written, and a visitor's
 browser opens it. Cost: nobody but the writer has compared those sentences with their pages; `docs/engineering/18-open-points.md` lists them.
+
+**D345 · A person's page lists the books of the library that the person wrote.** The museum cites more than 500 books, and many of their
+authors have a page: Petrie, al-Jabarti, Lane, Budge. Nothing led from the one to the other. `schema/book-authors.json` names 117 people and 288
+sources, and `tools/ingest/lib/book-authors.ts` puts the relation "Author of" on the person's record, marked as made by the library and not by
+Wikidata. The list was made by matching names and then read row by row, because a match of names is not enough: catalogues name editors,
+translators and writers of forewords as authors, and a professor of our time bears the name of the historian al-Dhahabi. A test demands that each
+person and each book of the list is a record. Set aside: a relation computed from the author field in each build, which would bring those mistakes back.
+
+**D346 · Whom our own texts name gets a page.** Readers met Weigall, Josephus, Rib-Hadda and the Land of Punt in the texts and could not open
+them, because the harvest asked for what names the country Egypt, and these entities name another one. A list of the names in the texts without a
+page gave 201 subjects. Each was looked up by its article title, its Wikidata label was read, and `schema/belong.json` says for each person without a tie in the source what ties that person to
+Egypt. A subject gets in for its part in the history or the study of Egypt, not for fame. Names for which no page of Wikidata was found stay plain text
+(James Baikie, J. G. Milne, Edith Butcher). Byblos, Ugarit and Tyre came in for the same reason, by `schema/place-notes.json`.
+
+**D347 · The name of a page stands in plain English letters.** GeoNames wrote "Abū al Maţāmīr al Baḩrī", a library catalogue "ʻAbd al-ʻAzīz Qūṣī",
+and Wikidata gave the poet Khalil Mutran as "Halil Mutran" and a finance minister as "Mustafa Fahmi Paşa". A visitor from that town, or of that
+family, would not know the name. `tools/ingest/lib/plain-names.ts` now writes the label of every place, person, building, group and work without the marks of a
+scholar's alphabet, drops the ayn at the start of a word, and keeps it inside a word ("Abu Za'bal"). The scholar's form stays among the names of the
+record, so nothing is lost and the search finds both. Names in Turkish, French and other Latin alphabets keep their letters. 64 names that a source
+wrote in Turkish, without vowels ("ʿzẗ lṭfī") or with a slip were put right by hand from the Arabic name in the same record
+(`schema/record-fixes.json`, `labels`). Addresses did not change. Objects keep the title of their museum. 9,293 labels changed.
+
+**D348 · In a year in which one chapter follows another, the day decides.** The chapters of the timeline meet in twelve years: 868, 969, 1171, 1250, 1382,
+1517, 1798, 1882, 1922, 1953, 1970 and 2011. The ingest had put the whole of such a year into the later chapter. So the school of Bahr el-Baqar, bombed in April 1970, stood in the years of
+Sadat, and the battle of Mansurah, fought by the last Ayyubids, in the years of the Mamluks. `FIRST_DAY` in `tools/ingest/lib/chronology.ts` now holds the first day of
+each later chapter, and `chapterForDate` compares the date of the record with it. An event that goes on over that day belongs to the later chapter: the Fatimid conquest of 969 is
+Fatimid. A record that knows only the year goes to the later chapter, as before. The years between the French
+expedition and Muhammad Ali had no chapter: 1801 belongs to the expedition now, and 1802 to 1804 to Muhammad Ali. 37 records moved. A person still gets the chapter from the years in office or, without them, from ten years before death, because a life has no single day.
+A row of `schema/record-fixes.json` (`rels`) with `"alone": true` names the only chapter of a record that the rule would put wrong, such as a foreign statesman.
+
+**D349 · The rulers get their accounts first, and after them the people whom most languages know.** Counting showed a gap that nobody had seen while reading: 762 kings, queens, princes,
+sultans and governors had a page with facts and no story, while many scholars had one. The writers took 501 of them: the kings with an article in 16 or more Wikipedias, the queens and princes with 12 or more, and the sultans, governors and viceroys. So the rulers came first, from the first dynasty to the last king. After them came the people of
+Egypt with the most articles in the Wikipedias of the world. An account is written only when our sources tell something that the person did or that was done to the person. Where they have a name
+and a year, the page stays a card with facts, and the open points say so. 513 of the 762 are of this kind after Set 38, most of them queens
+and princes with a tomb or a title, and kings of the times between the kingdoms who left a name in a list. Set aside: a short text for everybody, because a text that says "little is known" a hundred times fills
+pages and tells nothing.
+
+**D350 · What counts as a "no" in a `robots.txt`.** A file that shuts out ClaudeBot, Claude-User, Claude-Web or anthropic-ai from a page is a no, also when it means only the training of
+models, unless the same file says in words that a program may read a page to answer or to cite. Dawn and UNESCO say that, and their pages stay. Pleiades shuts its pages in the same way and gives its whole
+data to everybody under CC BY: the museum uses the data file and reads no page, as with Penn (D343). A site that cannot be reached, or that answers 403 or 429, is not asked again.
+
+**D351 · Nobody who died before the Arab conquest spoke Arabic.** Wikidata gave the vizier Rekhmire and the queen Tjuyu "language: Arabic", because someone had filled a table with the
+language of the country today. `tools/ingest/lib/odd-facts.ts` leaves "Arabic" and "Egyptian Arabic" out when the last known year of a person is before 600. 32 lines went. "Old Arabic" stays: Plutarch
+says that Cleopatra spoke the language of the Arabians.
+
+**D352 · A god is shown by an old work, and not by a drawing of our time.** Wikidata names a vector drawing for Aker, Nun, Shai and other gods.
+Such a drawing is neat, but it is somebody's idea of today. Their pages show a relief, a papyrus or a statue whose own file page names the god,
+and a god without such a picture has none. For states and topics the same holds: 19 states show a thing of their time from the museum's own
+collection. An animal that died out millions of years ago can only be shown by a bone or by a painter; then the caption says that an artist
+imagines it. Set aside: a drawing for every god. Cost: Aker, Heka, Hu, Sah, Shai, Wadj-wer and some others still have no picture.

@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/crs-rl33003-egypt-2026-02-25","loc":"p.11","hash":"d48ffa2cb2dfc5f6","status":"verified","terms":["90","Sunni","Muslims","Coptic","Christians"],"missing":["American","2026"],"hint":["90%"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2026-02-25_RL33003_9d8cc9b3cb48abcb41d4fd33163c7aabb3c7b8d7.pdf"},
+{"s":"source/islam-museum","loc":"concept/lahjat-misr","hash":"7c89813aa3f1bab9","status":"unverifiable-by-index"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.1 p.367","hash":"9e198852c6fcd203","status":"verified","hint":["celebrated saint"],"offset":0,"leaf":"https://archive.org/details/b29287145_0001/page/n366"},
+{"s":"source/lane-manners-and-customs-of-the-modern-egyptians-1836","loc":"v.2 p.279","hash":"4af186a71538b346","status":"verified","terms":["Sham"],"missing":["Nessim"],"hint":["dine in the country","break an onion"],"offset":0,"leaf":"https://archive.org/details/b29287145_0002/page/n278"},
+{"s":"source/wikidata","loc":"Q3312662","hash":"4af186a71538b346","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.754","hash":"9fd3a8380f642ca2","status":"verified","terms":["Cairo"],"missing":["1309","Qalawun"],"hint":["lived in Cairo and died there","madrasa"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.754","hash":"a1e142e35e19fff5","status":"verified","terms":["Maxims"],"missing":["Hikam"],"hint":["Alexandria","commentaries"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.755","hash":"4436bb0756288bdb","status":"verified","terms":["1308","Ata","Allah"],"hint":["1308","accusations","substantiated"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.179","hash":"1c62110664cf6e92","status":"verified","terms":["Shadhili"],"hint":["important sources"],"offset":0},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.56 p.95","hash":"54d770cac7f0075e","status":"verified","missing":["Ata","Allah","Mursi","Shadhili"],"hint":["تلميذ الشيخ أبي العباس المرسي","صاحب الشاذلي"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.56 p.95","hash":"5d294a9a41201163","status":"verified","missing":["Taymiyya"],"hint":["كبار القائمين","ابن تيمية"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.56 p.95","hash":"9fd3a8380f642ca2","status":"verified","missing":["Cairo","1309","Qalawun"],"hint":["وكانت جنازته مشهودة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.56 p.95","hash":"bf42dcb4b6092a5f","status":"verified","hint":["رأيته بالأسكندرية","يتكلم على الناس","عبارة عذبة"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

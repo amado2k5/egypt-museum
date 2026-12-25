@@ -36,11 +36,11 @@ In 48 BCE [Julius Caesar](/person/julius-caesar/) was under attack in the palace
 
 :: view Ancient writers
 
-Plutarch writes that the fire spread from the docks and destroyed the great library. Seneca speaks of 400,000 books that burned. {cite:butler-the-arab-conquest-of-egypt-1902 p.452 "Plutarch has no doubt|Four hundred thousand"}
+[Plutarch](/person/plutarch/) writes that the fire spread from the docks and destroyed the great library. Seneca speaks of 400,000 books that burned. {cite:butler-the-arab-conquest-of-egypt-1902 p.452 "Plutarch has no doubt|Four hundred thousand"}
 
 :: view John Mahaffy, 1895
 
-Caesar is silent about it. Cicero, who loved books, never speaks of such a loss, and Strabo, who came to Egypt about 25 years later, does not either. Mahaffy took the whole story for an invention. {cite:mahaffy-the-empire-of-the-ptolemies-1895 p.486 "fabrication|Cicero"}
+Caesar is silent about it. Cicero, who loved books, never speaks of such a loss, and Strabo, who came to Egypt about 25 years later, does not either. [Mahaffy](/person/john-pentland-mahaffy/) took the whole story for an invention. {cite:mahaffy-the-empire-of-the-ptolemies-1895 p.486 "fabrication|Cicero"}
 
 :: end
 

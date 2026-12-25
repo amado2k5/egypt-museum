@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+James Quibell found the [Narmer Palette](/object/narmer-palette/) in the fields of [Hierakonpolis](/place/hierakonpolis/), where he dug in 1897 and 1898. {cite:king-history-of-egypt-chaldea-syria-babylonia-and-assyria-in "Returning to the great shield or palette found by Mr. Quibell"} {cite:baedeker-egypt-and-the-sudan-1914 p.609 "1897-98"} Earlier he had opened graves at [Naqada](/place/naqada/) with [Flinders Petrie](/person/flinders-petrie/). They took the dead for Libyan invaders of a "New Race". {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.46 "Quibell|Libyan invaders"} In truth the graves were prehistoric. Quibell admitted the error in print in 1898, and Petrie followed three years later. {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.47 "at once admitted by Mr. Quibell|three years later"} In 1914 he was named curator of the [museum in Cairo](/holder/egyptian-museum/). {cite:petrie-ancient-egypt v.1 p.112 "Brugsch Pasha|Quibell"} His wife, the artist [Annie Quibell](/person/annie-abernethie-pirie-quibell/), drew many of his finds. {cite:petrie-ancient-egypt v.13 p.83 "illustrating much of his discoveries"}

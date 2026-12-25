@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.239","hash":"398fcbf04f6b8cfb","status":"verified","terms":["Delta"],"missing":["1914"],"hint":["and Upper Egypt"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n238"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.463","hash":"d7e911bd98ad57e0","status":"verified","terms":["Bab","Hadid","Iron","Suez"],"missing":["Gate"],"hint":["linking the city with Alexandria"],"offset":0},
+{"s":"source/euronews-cairo-station-2019","loc":"","hash":"cc671539c3939ac4","status":"unverifiable-by-index"},
+{"s":"source/railway-wonders-nile-valley","loc":"","hash":"97648d5c3270444b","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q633754","hash":"99d8eb48b48a7259","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q765535","hash":"80d8a38458fb8397","status":"unverifiable-by-index"}
+]}

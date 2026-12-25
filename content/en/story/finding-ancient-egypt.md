@@ -47,7 +47,7 @@ The writer [al-Mas'udi](/person/al-masudi/) called the pyramids tombs of kings. 
 :: place monument/pyramid-of-menkaure
 :: see person/al-malik-al-aziz-uthman, person/salah-al-din-yusuf-ibn-ayyub, monument/pyramid-of-menkaure
 
-The geographer al-Idrisi heard that the pyramids marked the graves of kings. {cite:nuzhat-mushtaq-idrisi v.1 p.327 "قبور ملوك"} Most of the writing on their walls had worn away, he said. {cite:nuzhat-mushtaq-idrisi v.1 p.327 "كتابات"}
+The geographer [al-Idrisi](/person/muhammad-al-idrisi/) heard that the pyramids marked the graves of kings. {cite:nuzhat-mushtaq-idrisi v.1 p.327 "قبور ملوك"} Most of the writing on their walls had worn away, he said. {cite:nuzhat-mushtaq-idrisi v.1 p.327 "كتابات"}
 
 [Al-Aziz Uthman](/person/al-malik-al-aziz-uthman/), a son of [Saladin](/person/salah-al-din-yusuf-ibn-ayyub/), was talked into pulling the pyramids down. {cite:khitat-maqrizi v.4 p.537 "talked him into"} A foreigner had told him of treasure under the small one. {cite:khitat-maqrizi v.4 p.518 "treasure"} For some eight months his men moved one or two stones a day, and then they gave up. {cite:khitat-maqrizi v.4 p.537 "eight months|one or two stones"} The scholar Abd al-Latif al-Baghdadi asked the foreman of the stonemasons if he could put it together again. {cite:khitat-maqrizi v.4 p.519 "foreman"} Not even for a thousand dinars a stone, the man answered. {cite:khitat-maqrizi v.4 p.519 "thousand dinars"}
 
@@ -72,7 +72,7 @@ Another great statue stood at [Fustat](/place/fustat/). In 1311 an emir had it c
 
 In 1798 a French army under General Bonaparte landed near Alexandria. {cite:russell-history-of-ancient-and-modern-egypt-1852 p.268} In August 1799 a French officer of engineers found the [Rosetta Stone](/object/rosetta-stone/), with one text in three scripts. {cite:budge-the-rosetta-stone "Boussard|1799"} After the defeat of the French, a treaty of 1801 gave it to the British. {cite:budge-the-rosetta-stone "Article XVI"} The French government printed the work of its scholars as the [Description de l'Égypte](/work/description-de-legypte/). {cite:renouf-lectures-on-the-origin-and-growth-of-religion-1880 p.39 "Description|1809"}
 
-In 1822 Jean-François Champollion corrected and enlarged Thomas Young's list of signs. {cite:budge-the-rosetta-stone "Champollion|enlarged"} When he and Ippolito Rosellini surveyed the monuments in 1828, some of the texts could be read again. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.24 "1828|Rosellini"}
+In 1822 Jean-François Champollion corrected and enlarged [Thomas Young](/person/thomas-young/)'s list of signs. {cite:budge-the-rosetta-stone "Champollion|enlarged"} When he and [Ippolito Rosellini](/person/ippolito-rosellini/) surveyed the monuments in 1828, some of the texts could be read again. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.24 "1828|Rosellini"}
 
 ## A shaykh sees the statues, and temples disappear
 
@@ -98,9 +98,9 @@ In a note to the viceroy he listed 13 or 14 ancient buildings recently destroyed
 :: picture media/commons-85528583
 :: see person/auguste-mariette, holder/boulaq-museum, person/ahmed-kamal
 
-In 1858 [Said](/person/said-of-egypt/) put the Frenchman [Auguste Mariette](/person/auguste-mariette/) in charge of the antiquities. {cite:moret-in-the-time-of-the-pharaohs-1911 p.34 "1858|Director"} Mariette could call up peasants to dig. {cite:moret-in-the-time-of-the-pharaohs-1911 p.34 "enlist the services"} To fill his [museum at Bulaq](/holder/boulaq-museum/), Moret wrote, he pillaged Giza, Saqqara and Tanis in a methodical way. {cite:moret-in-the-time-of-the-pharaohs-1911 p.35 "pillaged|methodical"}
+In 1858 [Said](/person/said-of-egypt/) put the Frenchman [Auguste Mariette](/person/auguste-mariette/) in charge of the antiquities. {cite:moret-in-the-time-of-the-pharaohs-1911 p.34 "1858|Director"} Mariette could call up peasants to dig. {cite:moret-in-the-time-of-the-pharaohs-1911 p.34 "enlist the services"} To fill his [museum at Bulaq](/holder/boulaq-museum/), [Moret](/person/alexandre-moret/) wrote, he pillaged Giza, Saqqara and Tanis in a methodical way. {cite:moret-in-the-time-of-the-pharaohs-1911 p.35 "pillaged|methodical"}
 
-In July 1881 Mohammed Abd er-Rasul led two museum men, Emil Brugsch and [Ahmad Kamal](/person/ahmed-kamal/), to a hidden shaft at Deir el-Bahari. {cite:king-cleopatras-needle-a-history-of-the-london-obelisk-with "Ahmed Effendi|Rasoul"} In [TT320](/monument/tt320/) lay the coffins of famous kings. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.208 "Ramses II"} Three hundred workmen brought them up. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.208 "three hundred"} On the banks women wailed as the boat went by. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.209 "wailing"}
+In July 1881 Mohammed Abd er-Rasul led two museum men, [Emil Brugsch](/person/emile-brugsch/) and [Ahmad Kamal](/person/ahmed-kamal/), to a hidden shaft at Deir el-Bahari. {cite:king-cleopatras-needle-a-history-of-the-london-obelisk-with "Ahmed Effendi|Rasoul"} In [TT320](/monument/tt320/) lay the coffins of famous kings. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.208 "Ramses II"} Three hundred workmen brought them up. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.208 "three hundred"} On the banks women wailed as the boat went by. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.209 "wailing"}
 
 ## The men of Quft
 
@@ -109,7 +109,7 @@ In July 1881 Mohammed Abd er-Rasul led two museum men, Emil Brugsch and [Ahmad K
 :: picture media/commons-85406760
 :: see person/ali-suefi, person/ahmed-kamal, place/qift
 
-Digging needed trained eyes. James Quibell took forty workmen to El Kab, nearly all known to him from [Quft](/place/qift/) and Naqada. {cite:gutenberg-27466 "forty workmen|Kuft"} A picked man of Quft earned four piastres a day, twice the local wage. {cite:gutenberg-27466 "picked Kuftis|two piastres"} In 1899 George Reisner took on ten or twelve men who had worked with Flinders Petrie. {cite:hearst-egyptian-the-early-dynastic-cemeteries-of-naga-ed-der-1908 p.9 "1899"} {cite:hearst-egyptian-the-early-dynastic-cemeteries-of-naga-ed-der-1908 p.10 "ten or twelve men"} His photographers were led by Said Ahmed Said, who had charge of the pictures, negatives and prints. {cite:hearst-egyptian-the-early-dynastic-cemeteries-of-naga-ed-der-1908 p.10 "Said Ahmed Said"}
+Digging needed trained eyes. [James Quibell](/person/james-quibell/) took forty workmen to El Kab, nearly all known to him from [Quft](/place/qift/) and Naqada. {cite:gutenberg-27466 "forty workmen|Kuft"} A picked man of Quft earned four piastres a day, twice the local wage. {cite:gutenberg-27466 "picked Kuftis|two piastres"} In 1899 [George Reisner](/person/george-andrew-reisner/) took on ten or twelve men who had worked with Flinders Petrie. {cite:hearst-egyptian-the-early-dynastic-cemeteries-of-naga-ed-der-1908 p.9 "1899"} {cite:hearst-egyptian-the-early-dynastic-cemeteries-of-naga-ed-der-1908 p.10 "ten or twelve men"} His photographers were led by Said Ahmed Said, who had charge of the pictures, negatives and prints. {cite:hearst-egyptian-the-early-dynastic-cemeteries-of-naga-ed-der-1908 p.10 "Said Ahmed Said"}
 
 Foreign diggers gave half of their finds to the museum on request. {cite:baedeker-egypt-and-the-sudan-1914 p.284 "half"} Ahmad Kamal wrote a book on the ancient Egyptians for the young people of his country. {cite:ia-bughyatallibnful00kama p.6 "الشبان"} In 1903 the museum's guide came out in his Arabic. {cite:ia-aalexandrina-066201 p.12 "كمال|١٩٠٣"}
 

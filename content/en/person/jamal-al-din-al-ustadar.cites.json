@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2326","hash":"68b58a608cc6c6fc","status":"verified","hint":["ستمائة دينار"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2325"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2327","hash":"c114be400bc78bd8","status":"verified","hint":["أخذ من الناس غصباً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2326"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2327","hash":"d9345468f9962415","status":"verified","missing":["Hajar","Asqalani"],"hint":["بماء الليمون"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2326"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2329","hash":"91d0a76fce209473","status":"verified","hint":["وكتب اسم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2328"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2331","hash":"c371784071657be2","status":"verified","missing":["Cairo"],"hint":["بإبطال ما صححوه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2330"},
+{"s":"source/nujum-zahira","loc":"v.14 p.102","hash":"4ddcce99a27b79d4","status":"verified","missing":["Sultan","Faraj"],"hint":["من جمال الدين إلى الأمير شيخ"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.14 p.103","hash":"948b4d9224b371a0","status":"verified","hint":["خلائق"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.14 p.105","hash":"6e52188e45fda308","status":"verified","missing":["964,000"],"hint":["وستين ألف دينار"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.14 p.106","hash":"eaa725d848d741b8","status":"verified","hint":["حسام الدين","فقتله خنقاً","رأسه من الغد"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

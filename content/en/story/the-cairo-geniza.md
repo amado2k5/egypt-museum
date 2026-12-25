@@ -48,7 +48,7 @@ Some leaves with large, clear letters were made for children. The child practise
 
 :: picture media/description-1268800
 
-In the 1020s Muslim pirates brought shiploads of captives from Byzantine lands to the ports of Egypt. Greek ships offered captured Muslims on the coast of Palestine, writes the geographer al-Muqaddasi. The price was the same, 33 and a third dinars for each person. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.95 "captives|Byzantine|Mukaddasi|ransom"} One letter from Alexandria speaks of seven Jewish merchants from Antalya. Ten people stood surety for them, because the community was poor. Letters went to [Fustat](/place/fustat/), Tinnis and Damietta to ask for money. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.97 "Antalia|surety|Damietta"} For earlier captives Alexandria had found only 40 dinars, and Fustat had sent 200. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.96 "Fustat|Alexandria"}
+In the 1020s Muslim pirates brought shiploads of captives from Byzantine lands to the ports of Egypt. Greek ships offered captured Muslims on the coast of Palestine, writes the geographer [al-Muqaddasi](/person/al-muqaddasi/). The price was the same, 33 and a third dinars for each person. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.95 "captives|Byzantine|Mukaddasi|ransom"} One letter from Alexandria speaks of seven Jewish merchants from Antalya. Ten people stood surety for them, because the community was poor. Letters went to [Fustat](/place/fustat/), Tinnis and Damietta to ask for money. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.97 "Antalia|surety|Damietta"} For earlier captives Alexandria had found only 40 dinars, and Fustat had sent 200. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.96 "Fustat|Alexandria"}
 
 ## Two families
 
@@ -68,7 +68,7 @@ In 1012 his persecution of Jews and Christians became general. {cite:mann-the-je
 
 :: period period/ayyubid
 
-Two lists of names show where Jews of Fustat had come from. They name Baghdad, Damascus, Aleppo, Tyre, Andalusia and France. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.214 "Bagdad|Damascus|Aleppo|Andalusia"} The great scholar [Moses Maimonides](/person/moshe-ben-maimon/) came to Egypt in 1165. He gained influence at court under [Saladin](/person/salah-al-din-yusuf-ibn-ayyub/). {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.244 "Maimonides|1165|Saladin"} He had charge of the Jewish court of Fustat, and he helped to collect money for captives. He was also a court physician, so he had little time to teach. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.252 "Fustat|ransom-money|court physician"}
+Two lists of names show where Jews of Fustat had come from. They name Baghdad, Damascus, Aleppo, [Tyre](/place/tyre/), Andalusia and France. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.214 "Bagdad|Damascus|Aleppo|Andalusia"} The great scholar [Moses Maimonides](/person/moshe-ben-maimon/) came to Egypt in 1165. He gained influence at court under [Saladin](/person/salah-al-din-yusuf-ibn-ayyub/). {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.244 "Maimonides|1165|Saladin"} He had charge of the Jewish court of Fustat, and he helped to collect money for captives. He was also a court physician, so he had little time to teach. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.252 "Fustat|ransom-money|court physician"}
 
 ## Work for many lives
 

@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/breasted-development-of-religion-and-thought-in-ancient-egypt-1912","loc":"p.206","hash":"57ae7a0b4c62d758","status":"verified","terms":["Imhotep"],"hint":["Imhotep and Hardedef","Their place is no more"],"offset":0,"leaf":"https://archive.org/details/developmentofrel00brea/page/n205"},
+{"s":"source/breasted-development-of-religion-and-thought-in-ancient-egypt-1912","loc":"p.208","hash":"e5922ec59206a30a","status":"verified","terms":["Khufu"],"missing":["Djedefhor"],"hint":["was a son of Khufu"],"offset":0,"leaf":"https://archive.org/details/developmentofrel00brea/page/n207"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.413","hash":"3c45255d2090f095","status":"verified","terms":["110","500"],"missing":["Dedi"],"hint":["110 years","500 cakes"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n412"},
+{"s":"source/giza-project-hordjedef","loc":"","hash":"854727a82ca9e508","status":"unverifiable-by-index"},
+{"s":"source/petrie-egyptian-tales-translated-from-the-papyri-first-series-ivth","loc":"","hash":"7e495a64e8d35cb2","status":"verified","missing":["Djedefhor"],"hint":["of which no man knoweth their truth"],"leaf":"https://www.gutenberg.org/ebooks/7386"},
+{"s":"source/wikidata","loc":"Q542742","hash":"7fe1e19e49247863","status":"unverifiable-by-index"}
+]}

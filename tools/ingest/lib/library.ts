@@ -212,11 +212,15 @@ const PERIODICALS = [
   /^annales du service des antiquit/i, /^bulletin de l['’ ]institut/i, /^bulletin de la soci[eé]t[eé]/i, /^bulletin of the/i,
   /journal of egyptian archaeology/i, /^zeitschrift f[uü]r/i, /^recueil de travaux/i, /^proceedings of the society/i,
   /^revue [eé]gyptologique/i, /^revue de l['’ ][eé]gypte/i, /^al-(manar|hilal|muqtataf)\b/i, /^m[eé]moires de l['’ ]institut/i,
-  /^m[eé]moires pr[eé]sent[eé]s [aà] l['’ ]institut/i, /^sphinx\b/i, /^ancient egypt$/i, /^journal asiatique/i,
+  /^m[eé]moires pr[eé]sent[eé]s [aà] l['’ ]institut/i, /^sphinx\b/i, /^journal asiatique/i,
   /^comptes rendus/i, /^transactions of the society/i, /^the islamic review\b/i,
 ];
 
-export function isPeriodical(title: string): boolean {
+// "Ancient Egypt" is the journal of Flinders Petrie, and also the title of books by Rawlinson, Gliddon and Baikie.
+const PETRIES_JOURNAL = /petrie|british school of arch/i;
+
+export function isPeriodical(title: string, creator?: string): boolean {
+  if (/^ancient egypt$/i.test(title)) return !creator || PETRIES_JOURNAL.test(creator);
   return PERIODICALS.some((p) => p.test(title));
 }
 
@@ -370,7 +374,7 @@ export function groupScans(scans: Scan[], prev: Map<string, string> = new Map())
       const inTitle = volumeInTitle(raw);
       const volume = parseVolume(s.meta?.volume) ?? inTitle.volume;
       const title = inTitle.volume ? inTitle.title : raw;
-      const year = isPeriodical(title) ? '' : String(parseYear(s.meta?.date) ?? '');
+      const year = isPeriodical(title, s.meta?.creator) ? '' : String(parseYear(s.meta?.date) ?? '');
       d = { from: 'egyptology', key: `eg|${titleKey(title)}|${creatorKey(s.meta?.creator)}|${year}`, title, volume, scan: s };
     }
     if (!d.title) { groups.push({ from: d.from, title: '', kind: 'book', vols: [{ v: '1', scan: s }], alt: [] }); continue; }
@@ -400,7 +404,7 @@ export function groupScans(scans: Scan[], prev: Map<string, string> = new Map())
     }
     const first = sorted[0];
     const isMap = first.from === 'list' && splitListLabel(first.scan.list!.label).map === true;
-    groups.push({ from: first.from, title: first.title, kind: isMap ? 'map' : isPeriodical(first.title) ? 'journal' : 'book',
+    groups.push({ from: first.from, title: first.title, kind: isMap ? 'map' : isPeriodical(first.title, first.scan.meta?.creator) ? 'journal' : 'book',
       vols: sorted.map((d) => ({ v: labels.get(d)!, scan: d.scan })).sort((a, b) => compareVolumes(a.v, b.v)), alt: [] });
   }
 
@@ -427,7 +431,7 @@ export function groupScans(scans: Scan[], prev: Map<string, string> = new Map())
     if (numbered.length) for (const d of byVol.get('') ?? []) alt.push(d.scan);
     const first = list.find((d) => d.scan === vols[0].scan)!;
     const isMap = first.from === 'list' && splitListLabel(first.scan.list!.label).map === true;
-    groups.push({ from: first.from, title: first.title, kind: isMap ? 'map' : isPeriodical(first.title) ? 'journal' : 'book', vols,
+    groups.push({ from: first.from, title: first.title, kind: isMap ? 'map' : isPeriodical(first.title, first.scan.meta?.creator) ? 'journal' : 'book', vols,
       alt: alt.sort((a, b) => (scanKey(a) < scanKey(b) ? -1 : 1)) });
   }
 

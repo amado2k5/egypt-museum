@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.112","hash":"e5bbb2db6545319d","status":"verified","terms":["Opet"],"missing":["Thebes"],"hint":["greatest in the Theban calendar"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n111"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.161","hash":"fb7a9df14fb29be9","status":"verified","missing":["Ramesses"],"hint":["24 days long","27 days"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n160"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.514","hash":"16cd7baaf1628666","status":"verified","terms":["Nile"],"hint":["sacred boats"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n513"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.514","hash":"8de4d69af10daae9","status":"verified","terms":["Day"],"missing":["1914"],"hint":["New Year"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n513"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.408","hash":"0cee9552b156ccb5","status":"verified","missing":["Men"],"hint":["eleven days","southern Lebanon","peasant serfs"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n407"},
+{"s":"source/egymonuments-luxor-temple","loc":"","hash":"53831cc95033b4a2","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-luxor-temple","loc":"","hash":"b0d3ce3194ef9447","status":"unverifiable-by-index"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.248","hash":"4e1f5675923c5bdf","status":"verified","terms":["Standard"],"hint":["standard-bearers","musicians"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n247"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.249","hash":"4e1f5675923c5bdf","status":"verified","terms":["Standard"],"hint":["soldiers are seen dancing"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n248"}
+]}

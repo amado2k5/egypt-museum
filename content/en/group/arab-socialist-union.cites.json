@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.109","hash":"be380145c607558c","status":"verified","hint":["support of the masses"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.109","hash":"efd174c6776bf520","status":"verified","terms":["Nasser","1962"],"missing":["Gamal","Abdel"],"hint":["nationalized all private banks"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.118","hash":"0555c4e8d0d1c4c5","status":"verified","terms":["Nasser","1970","Anwar","Sadat"],"hint":["ASU recommended"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.122","hash":"94728b0f2fc46b50","status":"verified","terms":["1976"],"hint":["three groupings","three platforms"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.300","hash":"48f5dfe5eb099bda","status":"verified","hint":["peasant political activism","village headmen"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.304","hash":"f63f90104674bdc8","status":"verified","terms":["Council"],"missing":["Shura"],"hint":["Consultative Council"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.312","hash":"244468992ddeb45c","status":"verified","hint":["ASU was dismantled"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.312","hash":"5467b7743f976e26","status":"verified","terms":["Wafd"],"missing":["Whoever"],"hint":["refused incorporation"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-1971","loc":"p.2","hash":"d5bfaee1f8b36d32","status":"verified","terms":["1971"],"hint":["الاتحاد الاشتراكى العربى هو التنظيم السياسى"],"offset":0,"leaf":"https://manshurat.org/node/1688"},
+{"s":"source/wikidata","loc":"Q624111","hash":"efd174c6776bf520","status":"unverifiable-by-index"}
+]}

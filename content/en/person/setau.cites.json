@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.680","hash":"c22465c8c92bc914","status":"verified","terms":["Gerf","Hussein","House","Ptah"],"hint":["House of Ptah","governor of Ethiopia"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n679"},
+{"s":"source/brugsch-history-of-egypt-under-the-pharaohs-1879","loc":"v.2 p.98","hash":"a1797920d5c034b4","status":"verified","missing":["Nubia"],"hint":["administration of the gold mines"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun02brug/page/n97"},
+{"s":"source/budge-by-nile-and-tigris-1920","loc":"v.1 p.124","hash":"fbd8ca34a7d5229d","status":"verified","terms":["British"],"hint":["a stele of Setau","packed up in cases"],"offset":0,"leaf":"https://archive.org/details/byniletigrisnarr01budguoft/page/n123"},
+{"s":"source/discoveries-nubian-museum-aswan","loc":"","hash":"c22465c8c92bc914","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.138","hash":"bad522c1009b9277","status":"verified","terms":["British","Museum"],"hint":["coffin lid is in the British Museum"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n137"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.142","hash":"fa2a849637afd522","status":"verified","hint":["does not mean an actual son","solely civil"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n141"},
+{"s":"source/wikidata","loc":"Q120284","hash":"89a12b03beb7ebd4","status":"unverifiable-by-index"}
+]}

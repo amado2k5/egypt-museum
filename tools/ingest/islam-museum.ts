@@ -490,7 +490,7 @@ for (const r of chosen) {
   else {
     const said = r.class === 'polity' ? chapterOfState(r.label.en, start, end) : undefined;
     const dated = r.class === 'person' ? (end ? chapterForDate(end, end.y - 10) : start ? chapterForDate(start, start.y + 30) : undefined)
-      : start ? chapterForDate(start) : chapterForDate(end, end && end.y !== 1 ? end.y - 1 : end?.y);
+      : start ? chapterForDate(start, start.y, end) : chapterForDate(end, end && end.y !== 1 ? end.y - 1 : end?.y);
     const own = said || dated ? undefined : PERIOD[(r.periods ?? [])[0]];
     if (own) bump('chapter from the period of islam.museum, for a record with no date');
     const chapter = said ?? dated?.id ?? ((r.periods ?? []).length === 1 ? own : undefined);

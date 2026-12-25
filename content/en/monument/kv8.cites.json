@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.553","hash":"7553915697bc22ba","status":"verified","terms":["Merneptah"],"missing":["Valley"],"hint":["Merenptah","side-gorge"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n552"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.553","hash":"e083348a4f4f7c2e","status":"verified","hint":["the granite lid of the outer sarcophagus"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n552"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.554","hash":"7553915697bc22ba","status":"verified","missing":["Merneptah","Valley"],"hint":["as on a mattress"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n553"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.554","hash":"c71b87d69396df29","status":"verified","hint":["form of a cartouche"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n553"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.104","hash":"066a05c3fda6bf24","status":"verified","terms":["Pococke"],"missing":["Richard"],"hint":["only planned the outer galleries"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n103"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.113","hash":"adfee570e89437b2","status":"verified","terms":["German","Lepsius","1844"],"hint":["part of the tomb of Mer-en-Ptah"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n112"}
+]}

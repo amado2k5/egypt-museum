@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"545318","hash":"cefa9e5a7b0b5e41","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"552053","hash":"8f0bad8ffffcd5dc","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.39","hash":"ae15ae59d4380ab2","status":"verified","missing":["Small"],"hint":["wax ushabti figures in model coffins"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n38"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.39","hash":"c2cca124cbf694f2","status":"verified","terms":["Pieces"],"missing":["Iah"],"hint":["name of the queen's mother is Aoh"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n38"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.138","hash":"4225c281bcccf2de","status":"verified","hint":["replacement of the broken walls","coffin texts"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n137"},
+{"s":"source/wikidata","loc":"Q277524","hash":"8f27b365d860ae17","status":"unverifiable-by-index"}
+]}

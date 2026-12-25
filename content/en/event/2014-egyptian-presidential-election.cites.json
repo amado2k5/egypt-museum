@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/crs-rl33003-egypt-2023-05-02","loc":"p.7","hash":"0d54d89dd5c2c00f","status":"verified","hint":["1,150 demonstrators","threat to national security"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2023-05-02_RL33003_9241865f42286b8359b03512653675efd1d6ac65.pdf"},
+{"s":"source/crs-rl33003-egypt-2023-05-02","loc":"p.7","hash":"5e054d244e819745","status":"verified","terms":["President","Morsi"],"missing":["Mohamed"],"hint":["Defense Minister Sisi","several days of mass public demonstrations"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2023-05-02_RL33003_9241865f42286b8359b03512653675efd1d6ac65.pdf"},
+{"s":"source/crs-rl33003-egypt-2023-05-02","loc":"p.7","hash":"ef4a10cd60dc8d60","status":"verified","hint":["Democracy International"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2023-05-02_RL33003_9241865f42286b8359b03512653675efd1d6ac65.pdf"},
+{"s":"source/kortam-landslide-victory-2014","loc":"","hash":"6285e347444619e0","status":"unverifiable-by-index"},
+{"s":"source/kortam-landslide-victory-2014","loc":"","hash":"9246f116885e3ab4","status":"unverifiable-by-index"},
+{"s":"source/kortam-landslide-victory-2014","loc":"","hash":"93328523629b6b60","status":"unverifiable-by-index"},
+{"s":"source/voa-sisi-wins-2014","loc":"","hash":"93328523629b6b60","status":"unverifiable-by-index"}
+]}

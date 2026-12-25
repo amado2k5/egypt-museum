@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1354","hash":"ba9e0a011cbc5792","status":"verified","missing":["Fatimid"],"hint":["أول وزراء الخلفاء الفاطميين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1353"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1354","hash":"bfe5d5228648ae8d","status":"verified","missing":["50,000"],"hint":["نيف وخمسون ألف دينار"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1353"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1355","hash":"57e073f7242cda6f","status":"verified","missing":["Ismaili"],"hint":["يتناظرون بين يديه","كتاب فى الفقه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1354"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1356","hash":"fda47f7c4cbdb10b","status":"verified","missing":["Cairo"],"hint":["بدمشق لاكل القراصيا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1355"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1357","hash":"c1b07d3ccc5c4719","status":"verified","hint":["فأفديك بولدي"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1356"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1357","hash":"fda47f7c4cbdb10b","status":"verified","missing":["Cairo"],"hint":["على جناحها القراصيا","طبق من ذهب"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1356"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1358","hash":"cce454accb86f2b6","status":"verified","missing":["800","4,000"],"hint":["بأربعة آلاف ألف دينار","حظية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1357"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1359","hash":"cce454accb86f2b6","status":"verified","missing":["800","4,000"],"hint":["أربعة آلاف غلام"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1358"},
+{"s":"source/wafayat-ayan","loc":"v.1 p.27","hash":"eea17fda11e38db7","status":"verified","missing":["Jew","Baghdad","Kafur","Muslim"],"hint":["يهودياً","ببغداد","كافور"],"offset":0,"leaf":"https://archive.org/details/7_20211208_20211208/page/n26"},
+{"s":"source/wafayat-ayan","loc":"v.1 p.28","hash":"ce5bebd529c375f1","status":"verified","missing":["Kafur","Fatimids"],"hint":["الاعتقال","جوهر"],"offset":0,"leaf":"https://archive.org/details/7_20211208_20211208/page/n27"},
+{"s":"source/wafayat-ayan","loc":"v.1 p.28","hash":"eea17fda11e38db7","status":"verified","missing":["Jew","Baghdad","Kafur","Muslim"],"hint":["أسلم"],"offset":0,"leaf":"https://archive.org/details/7_20211208_20211208/page/n27"}
+]}

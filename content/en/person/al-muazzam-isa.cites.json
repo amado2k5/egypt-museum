@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/mirat-zaman","loc":"v.24 p.233","hash":"a32d272e13d6fbb6","status":"verified","hint":["المكوس والخمور"],"offset":0,"leaf":"https://archive.org/details/00-144301"},
+{"s":"source/mirat-zaman","loc":"v.24 p.236","hash":"6ffdc771043c4027","status":"verified","missing":["Girls"],"hint":["ويربطنها على أرجلهن"],"offset":0,"leaf":"https://archive.org/details/00-144301"},
+{"s":"source/mirat-zaman","loc":"v.24 p.236","hash":"f498f97df4e06d46","status":"verified","missing":["Syria"],"hint":["أخرب المُعَظَّم القُدْس"],"offset":0,"leaf":"https://archive.org/details/00-144301"},
+{"s":"source/mirat-zaman","loc":"v.24 p.257","hash":"ac9408e1c2d50d58","status":"verified","hint":["بأسناني وهو كاره"],"offset":0,"leaf":"https://archive.org/details/00-144301"},
+{"s":"source/mirat-zaman","loc":"v.24 p.258","hash":"300adc725b29ec1a","status":"verified","missing":["Damietta"],"hint":["ويسلّمون دمياط"],"offset":0,"leaf":"https://archive.org/details/00-144301"},
+{"s":"source/mirat-zaman","loc":"v.24 p.287","hash":"8a899161adca3f9a","status":"verified","hint":["شمعةً واحدة"],"offset":0,"leaf":"https://archive.org/details/00-144301"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.48 p.203","hash":"044464d037716f66","status":"verified","missing":["Cairo","Damascus"],"hint":["وُلِدَ بالقاهرةِ"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.48 p.204","hash":"56377bd0d617d695","status":"verified","missing":["100"],"hint":["مائة دينار"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

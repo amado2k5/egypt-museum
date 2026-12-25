@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.555","hash":"698056b79bce2c81","status":"verified","terms":["Ramesses"],"hint":["father of Ramses III"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n554"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.557","hash":"131778804a417d17","status":"verified","terms":["Siptah"],"hint":["wife of Siptah"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n556"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.557","hash":"8224747c305bd68a","status":"verified","missing":["Twosret","Setnakhte"],"hint":["covered with stucco"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n556"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.558","hash":"41d41fab5856cf65","status":"verified","terms":["Seti"],"hint":["it resembles Nos. 11 and 14"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n557"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.4 p.195","hash":"379eb4039d27bf43","status":"verified","missing":["Amenhotep"],"hint":["Set-nekht"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr04budg_0/page/n194"},
+{"s":"source/wikidata","loc":"Q158012","hash":"989cd275c95d72ed","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q684908","hash":"567b3b51c720868e","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.373","hash":"71ca2da4938acadf","status":"verified","terms":["Yuya"],"missing":["Tjuyu"],"hint":["her untitled parents"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n372"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.374","hash":"db9495742b74f78c","status":"verified","terms":["Amenhotep","Thuya"],"hint":["the name of her mother is Thuya"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n373"},
+{"s":"source/met-open-access","loc":"550184","hash":"2c10d54c29ed3d2d","status":"unverifiable-by-index"},
+{"s":"source/weigall-the-glory-of-the-pharaohs-1923-ia-gloryofpharaohs0000weig-p7v1","loc":"p.148","hash":"abcb9e2249b366a7","status":"verified","hint":["two lidless gilded coffins","some ancient robber"],"offset":0,"leaf":"https://archive.org/details/gloryofpharaohs0000weig_p7v1/page/n147"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.56","hash":"3e947348d338a2d0","status":"verified","terms":["Akhenaten"],"missing":["Tiye","Anen"],"hint":["maternal grandparents"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n55"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.58","hash":"eeeafe8ba24747e9","status":"verified","terms":["Anen"],"missing":["Tiye"],"hint":["Aanen","Tiy"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n57"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.63","hash":"047c237003fc5e56","status":"verified","hint":["Royal Handmaid","may indicate that she was of royal blood"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n62"}
+]}

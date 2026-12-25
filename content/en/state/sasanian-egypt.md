@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Little is known about the ten years in which Persia ruled Egypt, and later writers did not agree on who welcomed it. {cite:encyclopaedia-of-islam-2 v.7 p.177 "about which little is known"} The conquest itself was cruel. Persian soldiers damaged the churches and monasteries of [Pelusium](/place/pelusium/). {cite:butler-the-arab-conquest-of-egypt-1902 p.111 "havoc"} Around [Alexandria](/place/alexandria/) they stormed monasteries with towers like dovecotes, and killed nearly every monk in them. They took the treasures as plunder. {cite:butler-the-arab-conquest-of-egypt-1902 p.113 "dovecotes"} {cite:butler-the-arab-conquest-of-egypt-1902 p.114 "put to the sword|plunder"} One great monastery, the Ennaton, lay farther off and was spared. {cite:butler-the-arab-conquest-of-egypt-1902 p.114 "Ennaton"}
+
+When the city fell, the Persians killed many of its people. They carried others off to Persia, and left others in peace. {cite:butler-the-arab-conquest-of-egypt-1902 p.120 "slaughter|unmolested"} The Coptic patriarch [Andronicus](/person/andronicus-of-alexandria/) stayed in Alexandria, and most officials kept their posts. {cite:butler-the-arab-conquest-of-egypt-1902 p.120 "Andronicus"} {cite:butler-the-arab-conquest-of-egypt-1902 p.121 "principal officials"} The army then moved up the Nile, and Coptic writers report death there too. {cite:butler-the-arab-conquest-of-egypt-1902 p.123 "death and devastation"}
+
+Older histories said that the Egyptians greeted the Persians as deliverers. [Butler](/person/alfred-joshua-butler/) answered that the monks who died were Copts themselves. {cite:butler-the-arab-conquest-of-egypt-1902 p.121 "hailed as deliverers"} {cite:butler-the-arab-conquest-of-egypt-1902 p.123 "were Copts"} [Al-Maqrizi](/person/al-maqrizi/) wrote that Jews helped the Persians against the Christians; Butler was not sure that he meant Egypt. {cite:butler-the-arab-conquest-of-egypt-1902 p.122 "Makrizi"} {cite:butler-the-arab-conquest-of-egypt-1902 p.123 "confused"} The [Byzantine chapter](/period/byzantine-coptic/) tells what came before and after.

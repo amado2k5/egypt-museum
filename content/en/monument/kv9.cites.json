@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.554","hash":"a7f05a129735b4f6","status":"verified","hint":["coloured reliefs"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n553"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.554","hash":"a97c68eb4791c508","status":"verified","terms":["Greek","Coptic"],"hint":["Tomb of Memnon","Greek and Coptic inscriptions"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n553"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.554","hash":"ce0e89795d02bd8d","status":"verified","terms":["Ramesses"],"hint":["original construction of Ramses V"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n553"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.554","hash":"efe41272c30b16e2","status":"verified","hint":["by day and by night","great granite sarcophagus"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n553"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.100","hash":"eb4f1706dd9b835e","status":"verified","missing":["Tutankhamun"],"hint":["huts, for the use of workmen"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n99"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.137","hash":"2bd3743ad5caac8b","status":"verified","missing":["Workmen"],"hint":["at the foot of the tomb of Rameses VI"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n136"}
+]}

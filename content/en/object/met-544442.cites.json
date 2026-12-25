@@ -1,10 +1,10 @@
 {"v":1,"cites":[
 {"s":"source/met-open-access","loc":"544442","hash":"222ffa0352913c38","status":"unverifiable-by-index"},
 {"s":"source/met-open-access","loc":"544442","hash":"fde860a52e94b87b","status":"unverifiable-by-index"},
-{"s":"source/petrie-ancient-egypt","loc":"v.13 p.139","hash":"64dd1682c8df1eb7","status":"verified","terms":["Winlock"],"missing":["Herbert","York","100,000"],"hint":["tourists' rest-house, had to be removed by Mr. Winlock"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n138"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.139","hash":"c38f95701d275c21","status":"verified","terms":["Winlock"],"missing":["Herbert","York","100,000"],"hint":["tourists' rest-house, had to be removed by Mr. Winlock"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n138"},
 {"s":"source/petrie-ancient-egypt","loc":"v.13 p.139","hash":"c3da41980a63a618","status":"verified","hint":["statues and sphinxes broken up and thrown into the quarry hole"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n138"},
 {"s":"source/petrie-ancient-egypt","loc":"v.14 p.76","hash":"09c32382569b6d1d","status":"verified","hint":["gradually being brought to light and restored"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n75"},
 {"s":"source/petrie-ancient-egypt","loc":"v.14 p.76","hash":"222ffa0352913c38","status":"verified","terms":["Deir","Bahari"],"hint":["all the wealth of statuary which filled the temple"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n75"},
-{"s":"source/petrie-ancient-egypt","loc":"v.14 p.76","hash":"64dd1682c8df1eb7","status":"verified","terms":["Winlock","York","100,000"],"missing":["Herbert"],"hint":["100,000 tons of rubbish"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n75"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.76","hash":"c38f95701d275c21","status":"verified","terms":["Winlock","York","100,000"],"missing":["Herbert"],"hint":["100,000 tons of rubbish"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n75"},
 {"s":"source/petrie-ancient-egypt","loc":"v.14 p.76","hash":"f1363b1f15c2cfa6","status":"verified","hint":["clearing of the Deir el Bahri temple by Naville"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n75"}
 ]}

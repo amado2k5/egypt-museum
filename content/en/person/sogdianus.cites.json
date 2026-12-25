@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.103","hash":"353f39fe8c2882b1","status":"verified","terms":["Sogdianus"],"hint":["there are no remains in Egypt"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n102"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.103","hash":"554e96569b3c5634","status":"verified","terms":["Sogdianus","Xerxes","Persia"],"hint":["was murdered by his","reigned seven months"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n102"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.104","hash":"3a36741abd513faf","status":"verified","terms":["Ochus"],"hint":["satrap of Hyrcania","promised to go to him did not","raised an army"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n103"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.104","hash":"47cda8d738109018","status":"verified","terms":["Ochus","Darius","Sogdianus"],"hint":["soon after put Sogdianus to death"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n103"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.104","hash":"5bf1cc959b323d1c","status":"verified","hint":["three of the great generals","deserted their master"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n103"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.238","hash":"5f268a4a4971f357","status":"verified","hint":["not however","to make the Egyptians independent","choosing a master"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n237"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.238","hash":"611ccdfc6af31bcb","status":"verified","terms":["Ctesias"],"missing":["Greek"],"hint":["Ctesias"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n237"},
+{"s":"source/wikidata","loc":"Q298631","hash":"ff30af813e589ba6","status":"unverifiable-by-index"}
+]}

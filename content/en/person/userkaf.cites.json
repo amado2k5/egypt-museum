@@ -3,8 +3,8 @@
 {"s":"source/cleveland-open-access","loc":"149594","hash":"07b0132edc2122bb","status":"unverifiable-by-index"},
 {"s":"source/met-open-access","loc":"543883","hash":"2160a3ed503f60d6","status":"unverifiable-by-index"},
 {"s":"source/petrie-ancient-egypt","loc":"v.15 p.98","hash":"15c26408c5591f48","status":"verified","hint":["very wide and straight"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n97"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.98","hash":"463472de23164147","status":"verified","terms":["Firth"],"missing":["Saqqara","Cecil"],"hint":["three times life size"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n97"},
 {"s":"source/petrie-ancient-egypt","loc":"v.15 p.98","hash":"63357645b25f3bd5","status":"verified","hint":["as a quarry"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n97"},
-{"s":"source/petrie-ancient-egypt","loc":"v.15 p.98","hash":"aa159d8586bc70f7","status":"verified","terms":["Firth"],"missing":["Saqqara","Cecil"],"hint":["three times life size"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n97"},
 {"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.240","hash":"c8d089537ffe77d8","status":"verified","missing":["Greek"],"hint":["island of Cerigo"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n239"},
 {"s":"source/wikidata","loc":"Q268614","hash":"88b275a6de7725bf","status":"unverifiable-by-index"}
 ]}

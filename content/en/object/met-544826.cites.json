@@ -1,9 +1,9 @@
 {"v":1,"cites":[
-{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.121","hash":"47d8ad7c7bf9e457","status":"verified","terms":["Theodore","Davis"],"missing":["1903","American"],"hint":["Theodore Davis"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n120"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.121","hash":"d5ffdce91d668e74","status":"verified","terms":["Theodore","Davis"],"missing":["1903","American"],"hint":["Theodore Davis"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n120"},
 {"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.390","hash":"40096e3ddd5f0c4e","status":"verified","terms":["Cairo"],"hint":["embossed and gilded leather"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n389"},
 {"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.390","hash":"c47b9b731e3faf1c","status":"verified","terms":["Horemheb","Maya"],"hint":["renew the burial of King"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n389"},
-{"s":"source/met-open-access","loc":"544826","hash":"47d8ad7c7bf9e457","status":"unverifiable-by-index"},
 {"s":"source/met-open-access","loc":"544826","hash":"584dc15c1e20ddfb","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544826","hash":"d5ffdce91d668e74","status":"unverifiable-by-index"},
 {"s":"source/met-open-access","loc":"544826","hash":"e11c1b860d6eb1e3","status":"unverifiable-by-index"},
 {"s":"source/met-open-access","loc":"544826","hash":"ee82c574f76c8b51","status":"unverifiable-by-index"}
 ]}

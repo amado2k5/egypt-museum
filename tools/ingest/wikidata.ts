@@ -755,7 +755,7 @@ function build(k: Kept, id: string): Rec {
   if (found && !COARSE.has(found.p ?? '')) facts.push({ k: 'discovered', v: shortDate(found), s: 0 });
   if (floruit) facts.push({ k: 'active', v: activeText(floruit[0], floruit[1]), s: 0 });
   for (let i = facts.length - 1; i >= 0; i--) {
-    const why = oddFact(k.cls, facts[i]!);
+    const why = oddFact(k.cls, facts[i]!, (end ?? start)?.y, e.den);
     if (why) { bump(`odd facts, left out: ${why}`); facts.splice(i, 1); }
   }
 
@@ -804,7 +804,7 @@ function build(k: Kept, id: string): Rec {
     chapter = (k.cls === 'person'
       ? (end ? chapterForDate(end, yearFor(end) - (rough(end) ? 0 : 10)) : start ? chapterForDate(start, yearFor(start) + (rough(start) ? 0 : 30)) : chapterForDate(floruit?.[0]))
       // A state with a last year only: the year before it, for in its last year the next one begins.
-      : start ? chapterForDate(start, yearFor(start)) : chapterForDate(end, end && end.y !== 1 ? yearFor(end) - 1 : end?.y))?.id;
+      : start ? chapterForDate(start, yearFor(start), end) : chapterForDate(end, end && end.y !== 1 ? yearFor(end) - 1 : end?.y))?.id;
   }
   // A person with no date of any kind, whose description names the dynasty: "18th Dynasty".
   if (!chapter && k.cls === 'person') {
@@ -815,6 +815,9 @@ function build(k: Kept, id: string): Rec {
     const all = chaptersOfSpan(start, end);
     if (all.length) { chapter = undefined; for (const c of all) rel.push(['in_period', c, { s: 0, by }]); bump('chapters of a state from the years that it lived in each'); }
   }
+  // A row with "alone" (schema/record-fixes.json, rels) names the one chapter of a record: the rule would add a wrong one from a foreign office or
+  // from the year of death. The other rows add a chapter to the one that the rule finds.
+  if (FIXES.rels.some((r) => r.wikidata === e.q && r.pred === 'in_period' && r.alone)) chapter = undefined;
   if (chapter) rel.push(['in_period', chapter, { s: 0, by }]);
 
   const geo = first<[number, number]>(e, 'P625');

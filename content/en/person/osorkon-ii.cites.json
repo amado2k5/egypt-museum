@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.394","hash":"07870802ad1f1857","status":"verified","terms":["Priests","Amun"],"hint":["prayed that he might abate the flood"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n393"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.394","hash":"6b116428dd9a4088","status":"verified","terms":["Luxor"],"hint":["over two feet on the temple pavement"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n393"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.394","hash":"b8603cd13468c965","status":"verified","terms":["Osorkon","Thebes"],"missing":["Nile"],"hint":["third year of Osorkon II","were like marshes"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n393"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.395","hash":"f7da71ce844d3958","status":"verified","terms":["Tanis"],"hint":["held by a kneeling statue of Osorkon II, at Tanis"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n394"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.396","hash":"0cd9744cbac9359d","status":"verified","hint":["Thou shalt establish my children","let not the heart of brother be exalted"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n395"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.396","hash":"509e3ded2fa566ba","status":"verified","terms":["Karoma"],"hint":["Queen Kerome"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n395"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.396","hash":"c73f5287bd41eb50","status":"verified","terms":["Bubastis"],"hint":["twenty-second year Osorkon II celebrated his first jubilee","erected a hall"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n395"},
+{"s":"source/archaeology-tanis-2005","loc":"","hash":"980ab775747ec21d","status":"unverifiable-by-index"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.127","hash":"2785677f03033c03","status":"verified","terms":["Osorkon"],"missing":["James","Breasted"],"hint":["in the third year of the reign of Osorkon II"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n126"},
+{"s":"source/penn-museum","loc":"E225","hash":"08bb74c9ffc591fb","status":"unverifiable-by-index"}
+]}

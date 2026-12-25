@@ -1,5 +1,5 @@
 {"v":1,"cites":[
-{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.139","hash":"c4fb9ad24310e253","status":"verified","terms":["Israelites"],"missing":["1902"],"hint":["Exodus","monuments"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n138"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.139","hash":"61625efb06bfe489","status":"verified","terms":["Israelites"],"missing":["1902"],"hint":["Exodus","monuments"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n138"},
 {"s":"source/khitat-maqrizi","loc":"v.4 p.330","hash":"f28d49473970a913","status":"verified","terms":["Copts","Talma","Walid","Mus"],"missing":["Maqrizi","Cairo"],"hint":["Pharaoh of Moses","al-Walid ibn"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/quran","loc":"20:78","hash":"ec1a42118d363533","status":"unverifiable-by-index","leaf":"https://islam.museum/en/words/quran/20/#v78"},
 {"s":"source/quran","loc":"28:4","hash":"accf4fcb2abf36d9","status":"unverifiable-by-index","leaf":"https://islam.museum/en/words/quran/28/#v4"},

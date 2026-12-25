@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.367","hash":"5828b69f371a8adf","status":"verified","terms":["Ameniseneb","Louvre"],"missing":["Paris"],"hint":["now in the Louvre"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n366"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.367","hash":"6ea6e945188445bf","status":"verified","terms":["Ameniseneb"],"missing":["Ankhu"],"hint":["thou cleanse this temple of Abydos"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n366"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.368","hash":"10081a237313399b","status":"verified","hint":["supplied with"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n367"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.368","hash":"8eeb59f071cf18aa","status":"verified","terms":["Painters","Abydos"],"missing":["Khendjer"],"hint":["the painters filling with color"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n367"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.369","hash":"158198d327793dc5","status":"verified","hint":["Spend thy good old age in this temple"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n368"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.325","hash":"88d88a36bd620826","status":"verified","terms":["Hyksos"],"hint":["besides possibly Khenzer"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n324"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.100","hash":"067c8058e0f6fe08","status":"verified","terms":["Trap"],"hint":["system of passages and trap doors inside"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n99"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.100","hash":"481b1b08f828612b","status":"verified","missing":["Khendjer"],"hint":["leads M. Jéquier to ascribe this"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n99"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.100","hash":"51219f2a3543b80e","status":"verified","terms":["Jéquier","Mastabat","Faraun"],"missing":["Gustave","Saqqara"],"hint":["S.E. of the Mastabat Faraun"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n99"},
+{"s":"source/wikidata","loc":"Q380503","hash":"481b1b08f828612b","status":"unverifiable-by-index"}
+]}

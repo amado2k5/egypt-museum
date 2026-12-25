@@ -82,7 +82,7 @@ A coffee-shop was a small room with wooden arches towards the street and a stone
 :: period period/kingdom
 :: see story/house-home-and-dress, story/the-dead-and-their-tombs
 
-Winifred Blackman saw the same drink in the villages of Upper Egypt in the 1920s. At a wedding the men sat under an awning, smoked, and drank coffee with the bridegroom. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.101 "awning|coffee"} After a burial, men came to the house for days to recite the Qur'an, and the family brought them coffee between the recitations. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.122 "coffee and cigarettes"} In the evening the village storyteller, a dyer with blue hands, drank his cup before he began. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.276 "coffee was brought|dyer"}
+[Winifred Blackman](/person/winifred-blackman/) saw the same drink in the villages of Upper Egypt in the 1920s. At a wedding the men sat under an awning, smoked, and drank coffee with the bridegroom. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.101 "awning|coffee"} After a burial, men came to the house for days to recite the Qur'an, and the family brought them coffee between the recitations. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.122 "coffee and cigarettes"} In the evening the village storyteller, a dyer with blue hands, drank his cup before he began. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.276 "coffee was brought|dyer"}
 
 ## And then tea
 :: period period/british-occupation

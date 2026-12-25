@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.123","hash":"291f7c2a8a7d82bf","status":"verified","terms":["Abydos","Ramesses"],"hint":["In his temple","born of the King's Mother"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n122"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.123","hash":"b46f4262ceac3eee","status":"verified","hint":["she who bore the mighty bull"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n122"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.123","hash":"e64bd8222b4ab836","status":"verified","terms":["Tanis","Tuya","Ramesses"],"hint":["reworked under Rameses II"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n122"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.124","hash":"62ed4b9a98d5feac","status":"verified","hint":["Tuya's cartouches three times"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n123"},
+{"s":"source/petrie-ancient-egypt","loc":"v.10 p.124","hash":"7df80bc00c6ad44a","status":"verified","terms":["Vatican"],"missing":["Rome"],"hint":["Tuya now in the Vatican"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34015/page/n123"},
+{"s":"source/wikidata","loc":"Q270381","hash":"6d6b79e465963e0a","status":"unverifiable-by-index"}
+]}

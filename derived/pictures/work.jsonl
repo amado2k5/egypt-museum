@@ -3,13 +3,15 @@
 {"id":"work/amduat","img":["media/met-549650","media/commons-15806314"],"by":["hand","p18"]}
 {"id":"work/book-of-caverns","img":["media/commons-10668566"],"by":["p18"]}
 {"id":"work/book-of-gates","img":["media/commons-8035070"],"by":["p18"]}
-{"id":"work/book-of-the-dead","img":["media/met-548344","media/commons-180736091"],"by":["hand","category"]}
+{"id":"work/book-of-kemyt","img":["media/commons-144812854"],"by":["p18"]}
+{"id":"work/book-of-the-dead","img":["media/met-548344","media/commons-17699180","media/commons-10439016","media/commons-180736091"],"by":["hand","category","category","category"]}
 {"id":"work/book-of-the-heavenly-cow","img":["media/commons-831822"],"by":["p18"]}
 {"id":"work/cairo-geniza","img":["media/commons-354419"],"by":["p18"]}
 {"id":"work/coffin-texts","img":["media/met-544326"],"by":["hand"]}
 {"id":"work/corpus-hermeticum","img":["media/commons-166843930"],"by":["p18"]}
 {"id":"work/decree-of-canopus","img":["media/commons-132616278"],"by":["p18"]}
 {"id":"work/description-de-legypte","img":["media/description-1267827"],"by":["plate"]}
+{"id":"work/gospel-of-thomas","img":["media/commons-17169224"],"by":["p18"]}
 {"id":"work/graffito-of-esmet-akhom","img":["media/commons-89895701"],"by":["p18"]}
 {"id":"work/great-hymn-to-the-aten","img":["media/commons-1171507"],"by":["p18"]}
 {"id":"work/great-karnak-inscription","img":["media/commons-50074024"],"by":["p18"]}
@@ -19,7 +21,7 @@
 {"id":"work/oedipus-aegyptiacus","img":["media/commons-85105090"],"by":["p18"]}
 {"id":"work/one-thousand-and-one-nights","img":["media/commons-11513120"],"by":["hand"]}
 {"id":"work/palermo-stone","img":["media/commons-42367599"],"by":["p18"]}
-{"id":"work/pyramid-texts","img":["media/commons-158626304"],"by":["p18"]}
+{"id":"work/pyramid-texts","img":["media/commons-158626304","media/commons-3120567"],"by":["p18","category"]}
 {"id":"work/saqqara-tablet","img":["media/commons-40501641"],"by":["p18"]}
 {"id":"work/septuagint","img":["media/commons-10961129"],"by":["p18"]}
 {"id":"work/story-of-sinuhe","img":["media/commons-15508361"],"by":["p18"]}

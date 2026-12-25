@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.349","hash":"b32f55cd1f52d656","status":"verified","terms":["Sphinx","Stela","Thutmose","1818"],"missing":["Dream"],"hint":["uncovered by Caviglia in 1818"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n348"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.344","hash":"65bba4747de3c5c0","status":"verified","terms":["Caviglia","1817","Sphinx"],"missing":["Captain","Genoa"],"hint":["1817 Caviglia"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n343"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.103","hash":"333e277e4546fd9c","status":"verified","hint":["one Arab was carried up nearly dead","not to die for him"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n102"},
+{"s":"source/w-harvey-the-seven-wonders-of-the-world-with-their-associations-1878","loc":"p.61","hash":"8c8dbf3f40aab974","status":"verified","hint":["spitting of blood","continues in the same"],"offset":0,"leaf":"https://archive.org/details/ost-art-sevenwondersofwo00lond/page/n60"},
+{"s":"source/wikidata","loc":"Q503402","hash":"65bba4747de3c5c0","status":"unverifiable-by-index"}
+]}

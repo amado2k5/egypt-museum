@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/bidaya-nihaya","loc":"v.1 p.252","hash":"5f41c4bfd371cf80","status":"verified","hint":["إلى الفرنج","فأخرجهما من بلده"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-074483/page/n251"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.813","hash":"19d986c0bb74777c","status":"verified","terms":["Cairo","Mosque","Damascus"],"hint":["taught in Cairo","Great Mosque"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.813","hash":"307eb304a4daed9a","status":"verified","terms":["Rome","1592"],"hint":["commentaries","Rome in 1592"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.813","hash":"47dcc02f1f084de3","status":"verified","terms":["Arabic"],"hint":["two very short works","morphology","syntax"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.813","hash":"9fd110664ddff20c","status":"verified","terms":["Kurd"],"hint":["Kurd","chamberlain","Upper Egypt"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.813","hash":"dbf6a8d7f44b914f","status":"verified","terms":["Alexandria"],"missing":["1249"],"hint":["settle in Alexandria","February"],"offset":0}
+]}

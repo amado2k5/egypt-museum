@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"5969492d833e0660","status":"verified","terms":["1945"],"missing":["1940","Mediterranean"],"hint":["European conflict"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1943cairotehran","loc":"p.656","hash":"2edfb631e598a31d","status":"verified","terms":["George","Greece","President"],"missing":["Roosevelt","1943"],"hint":["governments in exile of Greece and Yugoslavia"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1943cairotehran","loc":"p.660","hash":"2edfb631e598a31d","status":"verified","terms":["George","Greece","President","Roosevelt"],"missing":["1943"],"hint":["King George II of the Hellenes"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1943cairotehran","loc":"p.739","hash":"0ca06bc5a589672b","status":"verified","terms":["Roosevelt"],"missing":["Churchill"],"hint":["perfectly innocent people"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/nam-struggle-for-north-africa","loc":"","hash":"2b5d55d9cba8d3d1","status":"unverifiable-by-index"},
+{"s":"source/nam-struggle-for-north-africa","loc":"","hash":"48e8879f13e217d6","status":"unverifiable-by-index"},
+{"s":"source/nam-struggle-for-north-africa","loc":"","hash":"4c0bb99886fcd8ba","status":"unverifiable-by-index"},
+{"s":"source/rickard-hms-valiant-2007","loc":"","hash":"fbe2afe20dcaf30a","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q696817","hash":"0a19748185cf11dc","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q696817","hash":"5969492d833e0660","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/britannica-1911-apion","loc":"","hash":"47b7f6dc1432858b","status":"unverifiable-by-index"},
+{"s":"source/britannica-1911-apion","loc":"","hash":"8a0686958400aadd","status":"unverifiable-by-index"},
+{"s":"source/britannica-1911-apion","loc":"","hash":"afde0d223f0cbe41","status":"unverifiable-by-index"},
+{"s":"source/josephus-against-apion-book-2","loc":"","hash":"63cfd71d0c605e09","status":"unverifiable-by-index"},
+{"s":"source/josephus-against-apion-book-2","loc":"","hash":"90bfe535931d2bd7","status":"unverifiable-by-index"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.131","hash":"4102527df1ddb606","status":"verified","terms":["Flaccus"],"missing":["Roman","38"],"hint":["four hundred of their houses","burnt in the streets","scourged in the theatre thirty-eight"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n130"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.135","hash":"23a90492d2d0bd2f","status":"verified","terms":["Jews","Philo"],"hint":["to plead against Philo"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n134"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.135","hash":"2cf032ef474e9f6e","status":"verified","terms":["Jews"],"hint":["attacks upon the Jews and their religion"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n134"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.136","hash":"8fb3d2557cc50a9b","status":"verified","hint":["pulling a thorn out","wagged his tail at him"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n135"}
+]}

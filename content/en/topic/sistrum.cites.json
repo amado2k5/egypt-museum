@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.163","hash":"28b5db23e0430106","status":"verified","missing":["Shake"],"hint":["a rattle used by women"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n162"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.167","hash":"ad826ea233bc1565","status":"verified","missing":["Whole"],"hint":["Sistrum Columns"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n166"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.470","hash":"20ba1cb07437d9d0","status":"verified","missing":["Bastet"],"hint":["she holds a sistrum"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n469"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.2 p.348","hash":"18c6d9c16d4149ec","status":"verified","terms":["Plutarch"],"missing":["Greek","Typhon"],"hint":["averts and drives away"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso02budg/page/n347"},
+{"s":"source/erman-a-handbook-of-egyptian-religion-1907","loc":"p.110","hash":"2f999653ff1b7a41","status":"verified","hint":["sistrum"],"offset":0,"leaf":"https://archive.org/details/handbookofegypti00erma/page/n109"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.22","hash":"54e5e8a25f3b2667","status":"verified","terms":["Romans","Isis"],"hint":["noise of the sistrum"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n21"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.313","hash":"5f063974e498faec","status":"verified","hint":["sixteen daughters","sistrum"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n312"},
+{"s":"source/erman-life-in-ancient-egypt-1894","loc":"p.332","hash":"d97806c0d529da9d","status":"verified","terms":["Wife","Amun"],"hint":["play the sistrum before the god","a child could be invested"],"offset":0,"leaf":"https://archive.org/details/lifeinancientegy00ermaiala/page/n331"}
+]}

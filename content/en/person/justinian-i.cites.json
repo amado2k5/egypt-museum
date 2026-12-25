@@ -3,5 +3,6 @@
 {"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.138","hash":"b4a425eda71660ac","status":"verified","terms":["Mount","Sinai"],"missing":["Saint","Catherine"],"hint":["both as a monastery and as a fort"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n137"},
 {"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.139","hash":"23abbed3693679d9","status":"verified","terms":["Alexandria"],"hint":["schools of philosophy"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n138"},
 {"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.139","hash":"4180d4f075676b2a","status":"verified","terms":["Narses","Constantinople"],"hint":["imprison the priests"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n138"},
-{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.382","hash":"2348dbaa656752f6","status":"verified","hint":["levied on his property"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n381"}
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.382","hash":"2348dbaa656752f6","status":"verified","hint":["levied on his property"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n381"},
+{"s":"source/smithsonian-open-access","loc":"nmah_1251014","hash":"0ce85b590df5f074","status":"unverifiable-by-index"}
 ]}

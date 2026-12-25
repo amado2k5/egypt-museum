@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.289","hash":"747045deefc109e0","status":"verified","terms":["23"],"missing":["52"],"hint":["not later than the year 23"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n288"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.290","hash":"747045deefc109e0","status":"verified","terms":["23"],"missing":["52"],"hint":["fifty-second"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n289"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.290","hash":"8fe8d1afc4a7bb74","status":"verified","terms":["Thutmose"],"missing":["Nubia"],"hint":["filling his house with gold","gold, ivory, and ebony"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n289"},
+{"s":"source/petrie-ancient-egypt","loc":"v.2 p.207","hash":"bcb19b5e0e25eacc","status":"verified","terms":["College"],"missing":["London","University"],"hint":["largest one for Nehi"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34007/page/n206"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.177","hash":"fa91ebe48fec269b","status":"verified","terms":["Ibrim"],"missing":["Qasr"],"hint":["completed and adorned by the viceroy Nehi","shrines were carved"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n176"},
+{"s":"source/wikidata","loc":"Q125636835","hash":"5bef36764c6600d9","status":"unverifiable-by-index"}
+]}

@@ -42,3 +42,9 @@ not that these people were most likely killed for it, while a page that our acco
 
 So the order is: write, check the citations, run the tool with all four kinds, read every line of its list, open the page where the line is not
 plainly harmless. One sitting for the whole museum is cheaper than a third reviewer.
+
+**A third time, the same evening.** Among 132 new accounts of rulers and scholars nine were silent in this way: the thieves who "confessed" had been beaten with a double rod, the plotters whose
+plan "failed" were killed, "the sword killed her" hid whose sword it was. The rule stood in the brief of every writer, and the tool had been run. The tool was silent whenever a text spoke of any killing at all,
+and it did not know the words "poison", "captives" or "beating". `tools/cite/hard-facts.py --deep` asks for each kind of deed by itself, knows more words in English and Arabic, and looks at the next page. It
+found 513 passages in 968 texts that the first form had passed. When you read such a list, ask three questions: Who did it? A passive ("was killed") often hides the name that the page gives. How did they come to confess, to pay, to
+move? And what does the page say in the next sentence?

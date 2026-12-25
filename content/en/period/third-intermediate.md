@@ -26,7 +26,7 @@ The lords of the Delta swore loyalty to Esarhaddon; [Necho I](/person/necho-i/),
 
 ## The river, the land and trade
 
-Herihor sent an envoy named Wenamun to Byblos to buy cedar for the sacred barge of Amun. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.691 "Hrihor|Wenamon|cedar"} The prince of Byblos had the logs cut only after silver, gold, linen, rolls of papyrus, ox-hides and rope came from Egypt. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.695 "linen|papyrus|cordage"}
+Herihor sent an envoy named Wenamun to [Byblos](/place/byblos/) to buy cedar for the sacred barge of Amun. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.691 "Hrihor|Wenamon|cedar"} The prince of Byblos had the logs cut only after silver, gold, linen, rolls of papyrus, ox-hides and rope came from Egypt. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.695 "linen|papyrus|cordage"}
 
 Smendes sent many men to Thebes to repair the damage of a very high flood. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.703 "Nesubenebded|inundation|Thebes"} In the third year of [Osorkon II](/person/osorkon-ii/) the flood stood 62 cm deep on the floor of the [Luxor Temple](/monument/luxor-temple/). {cite:ancient-records-of-egypt-1906 v.4 p.394} The priests brought out the image of Amun in its barque and prayed that the water would fall. {cite:ancient-records-of-egypt-1906 v.4 p.394 "Amon|barque|prayed"} Dated levels of the Nile were recorded on the quay at [Karnak](/monument/karnak-temple-complex/) from the Twenty-second Dynasty to the Twenty-sixth. {cite:ancient-records-of-egypt-1906 v.1 p.54}
 

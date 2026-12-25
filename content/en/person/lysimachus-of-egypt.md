@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Lysimachus died because he was the uncle of a king. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.249 "king's uncle Lysimachus|put out of the way"} He was a son of [Ptolemy II Philadelphus](/person/ptolemy-ii-philadelphus/) and [Arsinoe I](/person/arsinoe-i/). {cite:wikidata Q3554962} In 221 BCE his nephew [Ptolemy IV Philopator](/person/ptolemy-iv-philopator/) came to the throne, a young man who loved wine and an easy life. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.249 "young Ptolemy became king|Love of ease, wine"} The minister [Sosibius](/person/sosibius/) wanted the power for himself, and he feared the king's relatives. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.249 "If Sosibius wanted power"} On his advice the king had three of them killed: his uncle, his brother and his mother. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.249 "his uncle, his brother, and his mother killed"}
+
+We know how the other two died. Scalding water was poured over the brother, [Magas](/person/magas-of-egypt/), in his bath, and the mother, [Berenice II](/person/berenice-ii/), was poisoned. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.249 "scalding water|was poisoned"} Our sources do not say what was done to Lysimachus. Many years later people still spoke of his murder. Soldiers forced Sosibius to give up the king's ring, the sign of his office. {cite:sharpe-the-history-of-egypt-1859 v.1 p.386 "murder of Lysimachus|forced by the|give up to Tlepolemus"}

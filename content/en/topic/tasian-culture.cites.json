@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/frankfort-the-birth-of-civilization-in-the-near-east","loc":"","hash":"08abe32373cbf861","status":"verified","terms":["5000"],"missing":["1951"],"hint":["Tasian Period 5000"],"leaf":"https://www.gutenberg.org/ebooks/56571"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.77","hash":"cff7ec5d9e2b7c46","status":"verified","terms":["Tasian"],"missing":["Badari"],"hint":["followed by the Badarian"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n76"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.104","hash":"5b4094af36e0ada3","status":"verified","terms":["1929","Brunton","Tasian"],"missing":["Guy"],"hint":["earlier age, the Tasian"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n103"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.104","hash":"6d5a25717cc5a2d6","status":"verified","hint":["incised black beakers","alabaster or limestone"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n103"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.18","hash":"5b4094af36e0ada3","status":"verified","terms":["Brunton","Tasian"],"missing":["1929","Guy"],"hint":["Brunton"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n17"},
+{"s":"source/ucl-egyptian-chronology","loc":"","hash":"56352b1680112d5f","status":"unverifiable-by-index"}
+]}

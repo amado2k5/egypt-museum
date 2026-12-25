@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.290","hash":"712253704192261b","status":"verified","terms":["Ayn"],"missing":["Jalut","Palestine"],"hint":["Sept. 6"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n289"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.290","hash":"a9b74bb503cdc475","status":"verified","terms":["Baybars","Qutuz"],"hint":["conspired with other nobles","assassinated whilst returning"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n289"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.186","hash":"1bdf92548129869a","status":"verified","hint":["اشتد الغلاء"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.186","hash":"82a301376ad9f4af","status":"verified","missing":["Friday"],"hint":["ستة آلاف","ألف وأربعائة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.186","hash":"dbba339667e1b986","status":"verified","missing":["Homs","Ashraf","Musa"],"hint":["الملك الأشرف موسى"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.186","hash":"fb9e8d1bbd1b98d4","status":"verified","missing":["Damascus"],"hint":["ووردت البشارة إلى مصر"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/wikidata","loc":"Q2726734","hash":"7982ee073e6e564c","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q939358","hash":"eaed252fec7941a6","status":"unverifiable-by-index"}
+]}

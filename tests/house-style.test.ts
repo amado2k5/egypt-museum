@@ -1,7 +1,7 @@
 // The house style of labels and descriptions (tools/ingest/lib/house-style.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { capital, eras, opening, houseStyle, linkWords, onePoint, plainFact, rawMarks, saidValue } from '../tools/ingest/lib/house-style.ts';
+import { capital, eras, opening, houseStyle, linkWords, onePoint, ordinals, plainFact, properNames, rawMarks, saidValue } from '../tools/ingest/lib/house-style.ts';
 
 test('the eras are BCE and CE, after the year', () => {
   for (const [from, to] of [
@@ -88,4 +88,28 @@ test('two full stops in a row are one, three stay, and a title keeps its own', (
   const film = { id: 'work/x', label: 'Too Little Love.. Too Much Violence', desc: 'A film..' };
   houseStyle(film);
   assert.deepEqual(film, { id: 'work/x', label: 'Too Little Love.. Too Much Violence', desc: 'A film.' });
+});
+
+test('the ending of a number is English', () => {
+  for (const [from, to] of [
+    ['21th Sultan of the Ottoman Empire (1691–1695)', '21st Sultan of the Ottoman Empire (1691–1695)'],
+    ['Egyptian pharaoh of the 22th Dynasty', 'Egyptian pharaoh of the 22nd Dynasty'],
+    ['the 3th and the 103th', 'the 3rd and the 103rd'],
+    ['the 11th, 12th, 13th, 20th, 111th and 1st', 'the 11th, 12th, 13th, 20th, 111th and 1st'],
+  ]) assert.equal(ordinals(from), to);
+});
+
+test('the names of peoples, lands and faiths have a capital', () => {
+  for (const [from, to] of [
+    ['Coin (billon), roman period (egyptian), 243-244', 'Coin (billon), Roman period (Egyptian), 243-244'],
+    ['Textile, coptic (historically identified as)', 'Textile, Coptic (historically identified as)'],
+    ['A roman-era fort', 'A Roman-era fort'],
+    ['Social and sports club in cairo, Egypt', 'Social and sports club in Cairo, Egypt'],
+    ['the romance of an egyptologist, www.egypt.org/cairo', 'the romance of an egyptologist, www.egypt.org/cairo'],
+  ]) assert.equal(properNames(from), to);
+});
+
+test('empty fields of a catalogue leave no row of commas', () => {
+  assert.equal(plainFact({ k: 'object name', v: 'Inlay, eye,,,,asdfsdf' })?.v, 'Inlay, eye');
+  assert.equal(plainFact({ k: 'object name', v: 'Relief,, Tomb of Neferu' })?.v, 'Relief, Tomb of Neferu');
 });

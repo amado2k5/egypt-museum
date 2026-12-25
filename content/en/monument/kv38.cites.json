@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/arizona-sun-kings","loc":"","hash":"263ec7699552e8d2","status":"unverifiable-by-index"},
+{"s":"source/arizona-sun-kings","loc":"","hash":"52ba9ec78f1bc323","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.563","hash":"2fa7fc0d4024bac1","status":"verified","hint":["covered with painted stucco"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n562"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.563","hash":"700dc89df02410c9","status":"verified","terms":["Thutmose"],"missing":["1914"],"hint":["earliest royal tomb in the Valley of the Kings"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n562"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.564","hash":"2fa7fc0d4024bac1","status":"verified","hint":["the grave was sometimes under water"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n563"}
+]}

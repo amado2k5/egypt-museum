@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.111","hash":"1cf9d245f05f9154","status":"verified","terms":["Twenty","399"],"missing":["393"],"hint":["first king of the XXIXth Dynasty"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n110"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.112","hash":"af91942530ba7d8c","status":"verified","terms":["Nepherites","Sparta","Persians"],"hint":["despatched 100 ships and 500,000 bushels of wheat"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n111"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.112","hash":"c23a85d2f9fb752d","status":"verified","terms":["Conon"],"hint":["used the corn for victualling the city"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n111"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.112","hash":"e17dc1f09b337236","status":"verified","terms":["Memphis"],"hint":["sphinx from Memphis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n111"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.112","hash":"ea7ec5d8cb8bdaa0","status":"verified","terms":["Rhodes"],"missing":["Persia"],"hint":["knowing nothing of what had happened"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n111"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.116","hash":"6135a4073329b3a8","status":"verified","missing":["Psammuthes"],"hint":["Psammuthis, however, forgot all his friend's kindness"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n115"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.240","hash":"0ce17179e04add39","status":"verified","terms":["Persia"],"hint":["the civil war had weakened his power"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n239"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.240","hash":"68dd6440ca36e15e","status":"verified","terms":["Mendes"],"missing":["Delta"],"hint":["a native of Mendes"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n239"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.240","hash":"debace91e1d9bef2","status":"verified","terms":["Tamos"],"hint":["strangled his friend and the children"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n239"},
+{"s":"source/wikidata","loc":"Q450994","hash":"1cf9d245f05f9154","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q450994","hash":"d605904383085bd6","status":"unverifiable-by-index"}
+]}

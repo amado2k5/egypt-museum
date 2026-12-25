@@ -27,3 +27,8 @@ test('words of Egyptian history are not caught', () => {
     assert.deepEqual(findBlocked(text), [], text);
   }
 });
+
+test('a listed group that the shared list lacked, and the mosque whose name it took', () => {
+  assert.ok(findBlocked("the Al-Aqsa Martyrs' Brigades").length > 0);
+  assert.equal(findBlocked('Saladin prayed in al-Aqsa Mosque; the Church of the Martyrs').length, 0);
+});

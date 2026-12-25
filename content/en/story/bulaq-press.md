@@ -23,7 +23,7 @@ In December came a long printed order from Bonaparte. It spoke of the revolt in 
 :: period period/muhammad-ali
 :: see person/muhammad-ali, monument/sinan-pasha-mosque
 
-The press of 1820 belonged to the state. It stood on the right bank of the Nile, north of Bulaq. It was one part of Muhammad Ali's plan for new industries and new schools. {cite:khitat-maqrizi v.4 p.29 "right shore of the Nile"} Bulaq was the harbour of Cairo. The iron foundries and the industrial schools stood there too. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.77 "harbour of Cairo|iron-foundries"} Wilkinson, whose book came out in 1835, found European managers in the press, the dockyard and the foundries. {cite:wilkinson-topography-of-thebes-and-general-view-of-egypt-1835 p.363 "superintended by Europeans|dock-yard"}
+The press of 1820 belonged to the state. It stood on the right bank of the Nile, north of Bulaq. It was one part of Muhammad Ali's plan for new industries and new schools. {cite:khitat-maqrizi v.4 p.29 "right shore of the Nile"} Bulaq was the harbour of Cairo. The iron foundries and the industrial schools stood there too. {cite:ebers-egypt-descriptive-historical-and-picturesque-1878 v.2 p.77 "harbour of Cairo|iron-foundries"} [Wilkinson](/person/john-gardner-wilkinson/), whose book came out in 1835, found European managers in the press, the dockyard and the foundries. {cite:wilkinson-topography-of-thebes-and-general-view-of-egypt-1835 p.363 "superintended by Europeans|dock-yard"}
 
 The plan had a price. Lane, who lived in Cairo in the 1830s, wrote that the new manufactures had made the people poor. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.380 "impoverished his people"}
 
@@ -61,9 +61,9 @@ So only the government printed. Then two or three persons received leave to use 
 :: picture media/commons-85406427
 :: see person/rifaa-at-tahtawi, person/muhammad-qadri, person/muhammad-farid
 
-New books needed translators. About forty young men from Egypt were studying in Paris under the scholar Jomard. {cite:russell-history-of-ancient-and-modern-egypt-1852 p.325 "forty|Jomard"} One such group took an imam from al-Azhar to lead its prayers, Rifaa al-Tahtawi. He learned French himself, and read geography and history. At home he headed the translators of the medical school. His books include his journey to France, a history of Egypt and the French civil law in Arabic. He also wrote a guide to teaching girls and boys. {cite:alam-zirikli v.3 p.327 "الازهر|للصلاة|الافرنسية"} {cite:alam-zirikli v.3 p.327 "تربية البنات والبنين|القانون"}
+New books needed translators. About forty young men from Egypt were studying in Paris under the scholar [Jomard](/person/edme-francois-jomard/). {cite:russell-history-of-ancient-and-modern-egypt-1852 p.325 "forty|Jomard"} One such group took an imam from al-Azhar to lead its prayers, Rifaa al-Tahtawi. He learned French himself, and read geography and history. At home he headed the translators of the medical school. His books include his journey to France, a history of Egypt and the French civil law in Arabic. He also wrote a guide to teaching girls and boys. {cite:alam-zirikli v.3 p.327 "الازهر|للصلاة|الافرنسية"} {cite:alam-zirikli v.3 p.327 "تربية البنات والبنين|القانون"}
 
-A School of Languages trained others. The judge and minister Muhammad Qadri studied there. {cite:alam-zirikli v.1 p.161 "مدرسة الالسن|قَدْرِى"} So did Muhammad Farid, later the head of the National Party. {cite:alam-zirikli v.1 p.159 "الحزب الوطني|الالسن"}
+A School of Languages trained others. The judge and minister Muhammad Qadri studied there. {cite:alam-zirikli v.1 p.161 "مدرسة الالسن|قَدْرِى"} So did [Muhammad Farid](/person/muhammad-farid/), later the head of the National Party. {cite:alam-zirikli v.1 p.159 "الحزب الوطني|الالسن"}
 
 ## Arabic words for chemistry
 :: place place/abu-zaabal

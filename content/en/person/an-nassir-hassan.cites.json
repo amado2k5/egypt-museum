@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1921","hash":"9c5967ca1a9f1c1b","status":"verified","missing":["1347"],"hint":["وعمره إحدى عشرة سنة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1920"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2111","hash":"2decd16487427b14","status":"verified","missing":["Hasan","100,000"],"hint":["مائة ألف درهم نقرة","الكيمان"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2110"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2111","hash":"8586715aed972e43","status":"verified","hint":["من الأيتام ستة أطفال"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2110"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2111","hash":"f4e1aebe4a62e37c","status":"verified","missing":["1356","20,000"],"hint":["لا تبطل يوماً واحداً","عشرون ألف درهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2110"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2111","hash":"fddd31d5ceeddd08","status":"verified","hint":["لتركت بناء هذا الجامع"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2110"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2113","hash":"d5232f40af391385","status":"verified","missing":["33"],"hint":["بثلاثة وثلاثين يوماً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2112"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.139","hash":"9c98bcd1f72aecb6","status":"verified","terms":["900,000"],"missing":["Reports"],"hint":["900,000"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n138"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.140","hash":"472fe187eb534e80","status":"verified","terms":["1351"],"missing":["1354"],"hint":["1351"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n139"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.141","hash":"472fe187eb534e80","status":"verified","terms":["1351"],"missing":["1354"],"hint":["reappointed Hasan"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n140"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.144","hash":"97e8ddcde978681e","status":"verified","terms":["Yalbugha"],"hint":["1361"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n143"},
+{"s":"source/nujum-zahira","loc":"v.11 p.312","hash":"97e8ddcde978681e","status":"verified","missing":["Yalbugha"],"hint":["حتى قارب السلطان خيمة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.313","hash":"97e8ddcde978681e","status":"verified","missing":["Yalbugha"],"hint":["فقتلهما يليغا فى الحال قبل طلوع الشمس"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}
