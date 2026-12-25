@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Édouard Naville of Geneva freed the [temple of Hatshepsut](/monument/mortuary-temple-of-hatshepsut/) at Deir el-Bahari from the rubble of centuries. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.121 "Naville|rubbish of centuries"} He put a roof over its coloured pictures of the voyage to [Punt](/state/land-of-punt/), because the weather was destroying them. {cite:baikie-a-century-of-excavation-in-the-land-of-the-1924 p.121 "roofed over"} Beside it, in 1903, he and [Henry Hall](/person/henry-hall/) found the older [temple of Mentuhotep II](/monument/mortuary-temple-of-mentuhotep-ii/). {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.359 "entirely new discovery"} But his rubble had been tipped into a hollow, on top of buried sculptures. A generation later [Herbert Winlock](/person/herbert-eustis-winlock/) had to move 100,000 tons of it. {cite:petrie-ancient-egypt v.14 p.76 "100,000 tons of rubbish"} When he died, [Flinders Petrie](/person/flinders-petrie/)'s journal praised him for keeping a friendship "whatever difference of opinions might occur". {cite:petrie-ancient-egypt v.11 p.139 "whatever difference of opinions might occur"}

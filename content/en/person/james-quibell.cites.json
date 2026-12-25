@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.609","hash":"28f31b0fdc7f4e91","status":"verified","terms":["Quibell","Hierakonpolis","1897"],"missing":["James","Narmer","Palette","1898"],"hint":["1897-98"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n608"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.46","hash":"b09b38436451db02","status":"verified","terms":["Libyan","Race"],"hint":["Quibell","Libyan invaders"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n45"},
+{"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.47","hash":"f58b5ce01d4b45a1","status":"verified","terms":["Quibell","1898","Petrie"],"hint":["at once admitted by Mr. Quibell","three years later"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n46"},
+{"s":"source/king-history-of-egypt-chaldea-syria-babylonia-and-assyria-in","loc":"","hash":"28f31b0fdc7f4e91","status":"verified","terms":["Quibell","Narmer","Palette","Hierakonpolis"],"missing":["James","1897","1898"],"hint":["Returning to the great shield or palette found by Mr. Quibell"],"leaf":"https://www.gutenberg.org/ebooks/17321"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.112","hash":"f23839aa7e8794d5","status":"verified","terms":["Cairo"],"missing":["1914"],"hint":["Brugsch Pasha","Quibell"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n111"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.83","hash":"97c7b115d5e24c3e","status":"verified","terms":["Quibell"],"missing":["Annie"],"hint":["illustrating much of his discoveries"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n82"}
+]}

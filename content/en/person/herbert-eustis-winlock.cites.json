@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.123","hash":"e352b8aff406a535","status":"verified","missing":["Tutankhamun"],"hint":["Mr. Winlock noticed them"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n122"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.124","hash":"e352b8aff406a535","status":"verified","missing":["Tutankhamun"],"hint":["funeral ceremonies"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n123"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.81","hash":"82d733ee79d83e62","status":"verified","hint":["detected a lower chamber","cattle are counted"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n80"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.81","hash":"b5e3f764e5309c77","status":"verified","missing":["Mentuhotep","Ashayet"],"hint":["there must be another tomb there","Aashait"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n80"},
+{"s":"source/wikidata","loc":"Q706220","hash":"cfe7c218fd787b18","status":"unverifiable-by-index"}
+]}

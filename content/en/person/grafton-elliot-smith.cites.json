@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/smith-the-ancient-egyptians-and-the-origin-of-civilization-1923","loc":"p.11","hash":"78d56ed888fe408b","status":"verified","terms":["Syria","3000"],"missing":["Nile"],"hint":["alien type"],"offset":0,"leaf":"https://archive.org/details/ancientegyptians00smit/page/n10"},
+{"s":"source/smith-the-ancient-egyptians-and-the-origin-of-civilization-1923","loc":"p.12","hash":"cbdb3a718917e285","status":"verified","hint":["crude copies","bitter opposition"],"offset":0,"leaf":"https://archive.org/details/ancientegyptians00smit/page/n11"},
+{"s":"source/smith-the-ancient-egyptians-and-the-origin-of-civilization-1923","loc":"p.166","hash":"78d56ed888fe408b","status":"verified","terms":["Nile"],"missing":["Syria","3000"],"hint":["infusion of foreign blood"],"offset":0,"leaf":"https://archive.org/details/ancientegyptians00smit/page/n165"},
+{"s":"source/weigall-the-glory-of-the-pharaohs-1923","loc":"p.117","hash":"09fcb3ff88b2dc6d","status":"verified","terms":["Elliot","Smith"],"missing":["Grafton","Australian"],"hint":["thousands of mummies"],"offset":0,"leaf":"https://archive.org/details/gloryofpharaohs0000unse/page/n116"},
+{"s":"source/weigall-the-glory-of-the-pharaohs-1923","loc":"p.190","hash":"e6309efce64c4971","status":"verified","hint":["Are you sure"],"offset":0,"leaf":"https://archive.org/details/gloryofpharaohs0000unse/page/n189"},
+{"s":"source/wikidata","loc":"Q733942","hash":"09fcb3ff88b2dc6d","status":"unverifiable-by-index"}
+]}
