@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.216","hash":"c5a7d62b810f3640","status":"verified","terms":["Mace"],"missing":["Arthur","Tutankhamun"],"hint":["Mace and Lucas"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n215"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.22","hash":"c5a7d62b810f3640","status":"verified","terms":["Mace"],"missing":["Arthur","Tutankhamun"],"hint":["fallen largely on his shoulders"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n21"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.22","hash":"f2736ef91b16d548","status":"verified","hint":["sacrifice that Mr. Mace"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n21"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.83","hash":"6ebd8396b3ca1c4a","status":"verified","terms":["Mace","Lisht"],"missing":["1928"],"hint":["only one tomb has been issued"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n82"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.93","hash":"131bfafb728a15e7","status":"verified","hint":["loom in use to-day in the village"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n92"},
+{"s":"source/wikidata","loc":"Q674031","hash":"6ebd8396b3ca1c4a","status":"unverifiable-by-index"}
+]}

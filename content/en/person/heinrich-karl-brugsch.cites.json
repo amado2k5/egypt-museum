@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/birch-records-of-the-past-1873","loc":"v.8 p.103","hash":"09b614f4b231cd63","status":"verified","terms":["1871","Mendes","Stela"],"missing":["Delta"],"hint":["discovered by Brugsch-Bey in 1871"],"offset":0,"leaf":"https://archive.org/details/recordsofthepast08unknuoft/page/n102"},
+{"s":"source/brugsch-history-of-egypt-under-the-pharaohs-1879","loc":"v.1 p.14","hash":"eb8edcbb924b7234","status":"verified","hint":["long residence in Egypt","length and breadth of the land"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun01brug/page/n13"},
+{"s":"source/brugsch-history-of-egypt-under-the-pharaohs-1879","loc":"v.1 p.318","hash":"428dcf2dbfc9d6d5","status":"verified","terms":["Joseph"],"hint":["tomb of Baba"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun01brug/page/n317"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.189","hash":"2d17b6da6d1c50a1","status":"verified","missing":["1902"],"hint":["far more satisfactory to employ"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n188"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.189","hash":"fd804e4ba659d8c7","status":"verified","terms":["Brugsch"],"hint":["thirty years earlier or later"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n188"},
+{"s":"source/rawnsley-notes-for-the-nile-1892","loc":"p.93","hash":"b9835cd6a84e3622","status":"verified","terms":["Émile","Cairo"],"hint":["sub-curator of the Bulak Museum"],"offset":0,"leaf":"https://archive.org/details/notesforniletoge00rawniala/page/n92"},
+{"s":"source/wikidata","loc":"Q213729","hash":"62c6cc7663ff8f36","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q213729","hash":"b9835cd6a84e3622","status":"unverifiable-by-index"}
+]}
