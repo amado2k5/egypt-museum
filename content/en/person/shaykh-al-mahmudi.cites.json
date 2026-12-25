@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/daw-lami","loc":"v.4 p.308","hash":"1bc1ce6cb491992d","status":"verified","missing":["Circassian","Barquq"],"hint":["اثنتى عشرة سنه"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1929","hash":"2520618d716ac0d7","status":"verified","missing":["Faraj","Musta"],"hint":["سبعة أشهر وخمسة أيام","فسجن الخليفة فى برج بالقلعة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1928"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2144","hash":"05e1c19e1e177d36","status":"verified","hint":["البق والبراغيث","أن يجعل هذه البقعة مسجداً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2143"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2144","hash":"d89c10e97655b211","status":"verified","hint":["ورؤوسهم شئ كثير","ثمان عشرة وثمانمائة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2143"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2145","hash":"1e5e6350e7eced4d","status":"verified","missing":["Hasan","500"],"hint":["بخمسمائة دينار"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2144"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2145","hash":"7575850527064014","status":"verified","hint":["سقط عشرة من الفعلة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2144"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2145","hash":"ece004a7a0363a06","status":"verified","missing":["40,000"],"hint":["أربعين ألف دينار","فأخذت من الدور والمساجد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2144"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.180","hash":"41415417eecdfeb8","status":"verified","terms":["Shaykh"],"hint":["solemn oath","there he was murdered"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n179"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.183","hash":"1259ffe6e015afae","status":"verified","terms":["1421"],"hint":["1421"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n182"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.184","hash":"ff65c0a807a8011f","status":"verified","hint":["clad as a dervish","bare ground"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n183"}
+]}

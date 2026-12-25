@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/aramco-world-the-lost-portfolios-of-robert-hay-2003","loc":"","hash":"460b6b55af266b8a","status":"unverifiable-by-index"},
+{"s":"source/aramco-world-the-lost-portfolios-of-robert-hay-2003","loc":"","hash":"fa085d587f014d67","status":"unverifiable-by-index"},
+{"s":"source/theban-mapping-project-john-gardner-wilkinson","loc":"","hash":"79107485d5bfe01c","status":"unverifiable-by-index"},
+{"s":"source/wilkinson-manners-and-customs-of-the-ancient-egyptians-1878","loc":"v.1 p.530","hash":"028a7fd64437a90b","status":"verified","terms":["Burton","Thebes"],"missing":["James"],"hint":["It only wants the four strings"],"offset":0,"leaf":"https://archive.org/details/mannerscustomsof01wilk_0/page/n529"},
+{"s":"source/wilkinson-topography-of-thebes-and-general-view-of-egypt-1835","loc":"p.13","hash":"799c565f6857ac15","status":"verified","terms":["Alexandria"],"hint":["cholera morbus"],"offset":0,"leaf":"https://archive.org/details/topographythebe02wilkgoog/page/n12"}
+]}

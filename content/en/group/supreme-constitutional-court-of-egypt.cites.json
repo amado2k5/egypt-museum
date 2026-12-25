@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/crs-r43183-egypt-in-crisis-2013","loc":"p.13","hash":"ed151420c372f3ed","status":"verified","terms":["2013","Adly","Mansour"],"hint":["Chief Justice","interim president"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20130912_R43183_50a6b56be773e98752087d486bbd52de1d565a40.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.306","hash":"23e7e58e3e604846","status":"verified","missing":["1991"],"hint":["ignore a Supreme Constitutional Court ruling"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.35","hash":"c96d25d3ce96d263","status":"verified","hint":["Supreme Constitutional Court ruled"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-2014","loc":"p.47","hash":"06e31a3b8ff720f4","status":"verified","hint":["المحكمة الدستورية العليا دون غيرها"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/egypt-constitution-2014","loc":"p.48","hash":"6edee8a4fd14f75b","status":"verified","hint":["غير قابلين للعزل"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/egypt-constitution-2014","loc":"p.48","hash":"ab6797d4c220fbde","status":"verified","hint":["ملزمة للكافة وجميع سلطات الدولة"],"offset":0,"leaf":"https://manshurat.org/node/4256"},
+{"s":"source/egypt-law-48-1979-supreme-constitutional-court","loc":"p.1","hash":"45ff3c40d5cba4dc","status":"verified","terms":["1979"],"missing":["Supreme","Court"],"hint":["المحكمة العليا"],"offset":0,"leaf":"https://manshurat.org/node/63719"},
+{"s":"source/egypt-law-48-1979-supreme-constitutional-court","loc":"p.1","hash":"bc564458ec26643d","status":"verified","terms":["45"],"missing":["Judges"],"hint":["سبعة أعضاء","خمس وأربعين سنة"],"offset":0,"leaf":"https://manshurat.org/node/63719"}
+]}

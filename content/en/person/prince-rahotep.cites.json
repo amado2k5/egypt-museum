@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.289","hash":"bbd9ea4a520e8388","status":"verified","hint":["colouring still remarkably fresh"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n288"},
+{"s":"source/perrot-a-history-of-art-in-ancient-egypt-1883","loc":"v.2 p.213","hash":"8e7290cbfdddc73f","status":"verified","terms":["Mariette","Meidum","1872"],"missing":["Auguste","Sneferu"],"hint":["discovered in January, 1872"],"offset":0,"leaf":"https://archive.org/details/historyofartinan02perruoft/page/n212"},
+{"s":"source/perrot-a-history-of-art-in-ancient-egypt-1883","loc":"v.2 p.213","hash":"a85b295bf85bd9c5","status":"verified","missing":["1.2"],"hint":["single block of limestone","four feet high"],"offset":0,"leaf":"https://archive.org/details/historyofartinan02perruoft/page/n212"},
+{"s":"source/perrot-a-history-of-art-in-ancient-egypt-1883","loc":"v.2 p.213","hash":"aa9d50a1a26ac967","status":"verified","hint":["narrow escape","just in time"],"offset":0,"leaf":"https://archive.org/details/historyofartinan02perruoft/page/n212"},
+{"s":"source/perrot-a-history-of-art-in-ancient-egypt-1883","loc":"v.2 p.213","hash":"f6187c67277ab467","status":"verified","missing":["Rahotep"],"hint":["general of infantry"],"offset":0,"leaf":"https://archive.org/details/historyofartinan02perruoft/page/n212"},
+{"s":"source/rawnsley-notes-for-the-nile-1892","loc":"p.71","hash":"3fe7efe201bc1d11","status":"verified","hint":["eyes of quartz and rock crystal"],"offset":0,"leaf":"https://archive.org/details/notesforniletoge00rawniala/page/n70"},
+{"s":"source/wikidata","loc":"Q746710","hash":"4bcec03c7c1df876","status":"unverifiable-by-index"}
+]}

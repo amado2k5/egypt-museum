@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/daily-news-egypt-egypt-and-iran-2013","loc":"","hash":"4e6a872ac31af1c7","status":"unverifiable-by-index"},
+{"s":"source/daily-news-egypt-egypt-and-iran-2013","loc":"","hash":"5ce1c5b0b43daf05","status":"unverifiable-by-index"},
+{"s":"source/daily-news-egypt-egypt-and-iran-2013","loc":"","hash":"d3960f894959a512","status":"unverifiable-by-index"},
+{"s":"source/encyclopedia-com-pahlavi-1919-1980","loc":"","hash":"32757948973ddd46","status":"unverifiable-by-index"},
+{"s":"source/encyclopedia-com-pahlavi-1919-1980","loc":"","hash":"43fa3f4a803b7de5","status":"unverifiable-by-index"},
+{"s":"source/encyclopedia-com-pahlavi-1919-1980","loc":"","hash":"9a6b491c07c0f9fd","status":"unverifiable-by-index"},
+{"s":"source/frus-1977-80-v11p1-d216","loc":"","hash":"52a8c3ed9e31ee06","status":"unverifiable-by-index"},
+{"s":"source/frus-1977-80v09ed2","loc":"p.581","hash":"32757948973ddd46","status":"verified","hint":["arrived in Aswan on January 16"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v09Ed2.xml"},
+{"s":"source/frus-1977-80v09ed2","loc":"p.581","hash":"a430b6ce282b8d00","status":"verified","terms":["President","Sadat","Nile"],"hint":["secluded hotel"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v09Ed2.xml"},
+{"s":"source/wikidata","loc":"Q238539","hash":"d3960f894959a512","status":"unverifiable-by-index"}
+]}

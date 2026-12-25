@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.154","hash":"96490de1e4caba60","status":"verified","terms":["Ptolemy"],"hint":["from the end of the reign"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n153"},
+{"s":"source/bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927","loc":"p.154","hash":"d6ada5d280cd5a50","status":"verified","terms":["Ephesus"],"missing":["Asia","Minor"],"hint":["Zenodotus of Ephesus"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0004edwy/page/n153"},
+{"s":"source/britannica-1911-zenodotus","loc":"","hash":"0dc376208f5fc9ba","status":"unverifiable-by-index"},
+{"s":"source/britannica-1911-zenodotus","loc":"","hash":"64168785a88ba827","status":"unverifiable-by-index"},
+{"s":"source/britannica-1911-zenodotus","loc":"","hash":"82019d97811ae558","status":"unverifiable-by-index"},
+{"s":"source/britannica-1911-zenodotus","loc":"","hash":"d8d1baff3ec8d726","status":"unverifiable-by-index"},
+{"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.198","hash":"64168785a88ba827","status":"verified","terms":["Alexander","Lycophron","Zenodotus"],"missing":["Aetolia","Chalcis","Homer"],"hint":["to catalogue and classify the tragedies"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n197"},
+{"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.198","hash":"9913f9aacaa2ac11","status":"verified","missing":["Ptolemy"],"hint":["one of the earliest acts of"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n197"}
+]}

@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1920","hash":"329b338659f4a334","status":"verified","missing":["Karak"],"hint":["عشرة من أهل الكرك","واحتجب عن الأمراء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1919"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1920","hash":"fb55c4bbd35210cb","status":"verified","missing":["Bedouin","Karak"],"hint":["ولبس ثياب العرب"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1919"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.135","hash":"2352138acc295529","status":"verified","hint":["carried in chains to Kerak and beheaded"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n134"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.135","hash":"39359a70dcbc3f54","status":"verified","terms":["1342","Ismail"],"hint":["deposed the still absent Ahmed"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n134"},
+{"s":"source/nujum-zahira","loc":"v.11 p.71","hash":"32ef83ce91bd506a","status":"verified","hint":["وهلك مَنْ عنده بالجوع"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.71","hash":"af1d754d6453e386","status":"verified","missing":["Citadel"],"hint":["وأخذ الطائر الذهب"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.71","hash":"fa9f6e679bb1852d","status":"verified","hint":["ما عليها، حتى سلّب أكثرهنّ"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.72","hash":"fd86add6bedd3a20","status":"verified","missing":["Karak","Jordan"],"hint":["فرُبىُ بالكرك وأحبّ أهلها"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.93","hash":"20ff46cd264ef3ad","status":"verified","missing":["Cairo"],"hint":["وقطع رأسه"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.93","hash":"d0147c7abf6f09f8","status":"verified","missing":["Karak"],"hint":["سنتين وشهرا وثلاثة أيام"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

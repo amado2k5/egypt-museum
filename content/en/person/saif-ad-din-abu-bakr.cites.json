@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1920","hash":"724f4c7981bd8693","status":"verified","missing":["Bakr","59"],"hint":["بعد تسعة وخمسين يوما"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1919"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.130","hash":"69ee61c83ef49d89","status":"verified","terms":["Qawsun"],"missing":["Power"],"hint":["married to daughters of the Sultan"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n129"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.130","hash":"82d25724561051df","status":"verified","terms":["Nasir","1341"],"missing":["Muhammad"],"hint":["invested his son, Abu Bekr"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n129"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.132","hash":"0cc09bde23031022","status":"verified","hint":["nailed down on a camel's back","slain before his eyes"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n131"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.132","hash":"6f85ba0566fa9761","status":"verified","terms":["Qawsun"],"hint":["fell foul of Kausun"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n131"},
+{"s":"source/nujum-zahira","loc":"v.11 p.15","hash":"d54f2ee2d1584f93","status":"verified","missing":["Bakr","Nile","Qus"],"hint":["وسادبهم إلى قُوص"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.17","hash":"0211044a39768f4d","status":"verified","missing":["Mustakfi"],"hint":["كان أخرج الخليفة أبا الربيع سليمان المستكفى بأولاده"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.17","hash":"26abd1003c9dcd35","status":"verified","missing":["Qawsun"],"hint":["نحو الشهرين","وحَمَل رأسّه إلى قوصون"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.18","hash":"0eb27dde531d7a37","status":"verified","missing":["Cairo"],"hint":["شوارع القاهرة أياما"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.11 p.18","hash":"c8e3d0e5cf7e26f2","status":"verified","hint":["العشرين سنة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

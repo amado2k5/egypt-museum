@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2558","hash":"83a7452a69cbe3bf","status":"verified","missing":["Wuhayb","Yahsubi"],"hint":["بخط الحمراء","سنة سبع عشرة ومائة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2557"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.876","hash":"0a95441ee9e6ccbe","status":"verified","missing":["Arabs","Qays"],"hint":["نقلت قيس إلى مصر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n875"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.876","hash":"83a7452a69cbe3bf","status":"verified","missing":["Wuhayb","Yahsubi"],"hint":["وهيب اليحصبى","أذن للنصارى","بالحمراء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n875"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.876","hash":"92b4a1d004ac2f84","status":"verified","missing":["Walid"],"hint":["تسع سنين وخمسة أشهر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n875"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.876","hash":"d97b8cd210723cd8","status":"verified","missing":["727"],"hint":["خمس عشرة ليلة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n875"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.52","hash":"1036cbc0c0411db8","status":"verified","terms":["5,000"],"missing":["Nile","Delta"],"hint":["5000 Arabs","treasurer"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n51"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.53","hash":"1036cbc0c0411db8","status":"verified","missing":["5,000","Nile","Delta"],"hint":["revolt"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n52"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.72","hash":"d97b8cd210723cd8","status":"verified","terms":["727"],"hint":["727 El-Welid"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n71"}
+]}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.898","hash":"a7b3f0872b460744","status":"verified","missing":["Mosque","Amr"],"hint":["الجامع العتيق","مثله"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n897"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.898","hash":"d6116ab1d1ee3ce0","status":"verified","missing":["Iraq"],"hint":["سبعة عشر شهراً","متوجها إلى العراق"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n897"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.60","hash":"0db825ddcd21ca87","status":"verified","terms":["826","Ubaydallah","Sari"],"hint":["826","dismissal"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n59"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.60","hash":"2c9447cb982c50ff","status":"verified","terms":["Alexandria","Andalusians"],"missing":["Spain"],"hint":["starved","siege of fourteen days"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n59"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.60","hash":"443668fd2a45ca2b","status":"verified","terms":["Crete","961"],"hint":["Crete","961"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n59"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.61","hash":"36eeb92219d63e05","status":"verified","hint":["friend to poets"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n60"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.61","hash":"48cdf41dfd438115","status":"verified","missing":["Abdallah","Tahir"],"hint":["Abdallawi melons"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n60"},
+{"s":"source/nujum-zahira","loc":"v.3 p.196","hash":"36eeb92219d63e05","status":"verified","hint":["الشاعر"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.3 p.197","hash":"f6ce620613c3f7ed","status":"verified","hint":["ثلاثة آلاف ألف دينار","صعد المنبر"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}
