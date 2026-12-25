@@ -136,6 +136,10 @@ textile, a piece of faience. `tools/ingest/lib/example-of.ts` makes them only fr
 its title, or the material. On 24 December 2026 they were 15,846. The graph service leaves both out when it looks for a way between two
 records (`HUB_TYPES`), because thousands of objects share one material.
 
+`author_of` leads from a person to the books of the library that the person wrote: Petrie, al-Jabarti, Lane. The pairs stand in
+`schema/book-authors.json`, `tools/ingest/lib/book-authors.ts` writes them on the person's record, and they are marked as made by the
+library and not by Wikidata (decision D345).
+
 ### 4d. Time
 
 - **Thirty chapters** (`schema/periods.json`), each a `period` record with start and end years and an accent colour:
