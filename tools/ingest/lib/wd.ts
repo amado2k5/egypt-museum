@@ -27,14 +27,16 @@ export function labelsOf(labels: Words | undefined, enwiki: string | undefined):
 export type WdLabel = { q: string; en?: string; ar?: string; den?: string; P31?: string[]; P279?: string[] };
 
 /**
- * The stored entities, one after the other, as every tool reads them. Three things are taken away: a statement that
- * schema/record-fixes.json names as wrong, an English description that is written in Arabic letters (it is the
+ * The stored entities, one after the other, as every tool reads them. Four things are taken away: a statement that
+ * schema/record-fixes.json names as wrong, an English name in Thai letters, an English description that is written in Arabic letters (it is the
  * Arabic one where that is missing), and a description that says only a kind and a continent ("building in Africa").
  */
 export function* wdEntities(): Generator<WdEntity> {
   const leftOut = leftOutReader();
   for (const e of readJsonl<WdEntity>(join(WORK, 'wd', 'compact.jsonl'))) {
     leftOut.apply(e);
+    // Cyrus the Great has fourteen names in Thai letters in the English field.
+    if (e.aen?.some((x) => /\p{Script=Thai}/u.test(x))) e.aen = e.aen.filter((x) => !/\p{Script=Thai}/u.test(x));
     if (e.den && isArabicText(e.den)) { e.dar ??= e.den; delete e.den; }
     else if (e.den && SAYS_ONLY_A_CONTINENT.test(e.den)) delete e.den;
     yield e;

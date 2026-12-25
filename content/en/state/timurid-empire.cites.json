@@ -6,7 +6,7 @@
 {"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.362","hash":"8bd5862ab4b03cb1","status":"verified","terms":["Damascus"],"hint":["withdrew in haste to Cairo","sacked, ruined, and burnt"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n361"},
 {"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.362","hash":"e3ca19bda21e39a7","status":"verified","terms":["Timur","Asia","Syria"],"missing":["Central"],"hint":["never entered or controlled Egypt"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n361"},
 {"s":"source/nujum-zahira","loc":"v.13 p.226","hash":"ce0b6757e0f2f54a","status":"verified","hint":["حلب","بالقتلى","الجوامع"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
-{"s":"source/nujum-zahira","loc":"v.13 p.247","hash":"136d7f7fc50887ef","status":"verified","hint":["تسعة عشر","والجوع"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.13 p.247","hash":"b7fd77aa8e5b6543","status":"verified","hint":["تسعة عشر","والجوع","مربوطين"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
 {"s":"source/tarikh-ibn-khaldun","loc":"v.3 p.2124","hash":"b3d8dda84e63fec8","status":"verified","missing":["Damascus"],"hint":["السور","تمر"],"offset":0,"leaf":"https://archive.org/details/Heliopolis1957_gmail_20180516_1044/page/n2123"},
 {"s":"source/wikidata","loc":"Q484195","hash":"e3ca19bda21e39a7","status":"unverifiable-by-index"}
 ]}
