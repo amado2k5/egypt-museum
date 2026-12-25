@@ -1,10 +1,11 @@
 {"v":1,"cites":[
-{"s":"source/khitat-maqrizi","loc":"v.1 p.2559","hash":"13214878c830a38b","status":"verified","hint":["المترهبات","أطار رأسها","اختارات الموت"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2558"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2559","hash":"13214878c830a38b","status":"verified","hint":["وراود واحدة","فضربها بسيفه","اختارات الموت"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2558"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.2559","hash":"be800f0f4957aa6f","status":"verified","missing":["Coptic"],"hint":["وأحرق مصر وغلاتها","البطرك والنصارى فى الحديد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2558"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.879","hash":"03769d9c7c398049","status":"verified","missing":["750"],"hint":["مروان بن محمد إلى مصر منهزماً","حتى قتل ببوصير"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n878"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.879","hash":"05436199f4673a88","status":"verified","missing":["Copts","Rashid"],"hint":["وخالفت القبط برشيد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n878"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.879","hash":"554fddf9166878c4","status":"verified","hint":["وقد سود أهل الحوف الشرقى"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n878"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.879","hash":"9c79db00b0249310","status":"verified","hint":["ببوصير من الجيزة","برأس مروان إلى العراق","وقتل كثيراً من شيعة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n878"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.879","hash":"b7463c2df00e2138","status":"verified","missing":["Nile"],"hint":["وأحرق دار آل مروان المذهبة","وخرق الجسرين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n878"},
-{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.52","hash":"13214878c830a38b","status":"verified","hint":["unguent"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n51"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.52","hash":"339d3946d323b132","status":"verified","terms":["Arab"],"hint":["by the Arab soldiers","unguent"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n51"},
 {"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.54","hash":"03769d9c7c398049","status":"verified","terms":["750"],"hint":["750"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n53"}
 ]}

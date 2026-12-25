@@ -6,5 +6,6 @@
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.504","hash":"2c0303ad71e14fb4","status":"verified","terms":["Luxor","Thebes"],"missing":["Nile","Karnak"],"hint":["ruins","Thebes"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n503"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.504","hash":"e3442aca6c7351f8","status":"verified","missing":["Karnak"],"hint":["lanes","trees"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n503"},
 {"s":"source/khitat-maqrizi","loc":"v.5 p.332","hash":"ecedf1b8d4d84334","status":"verified","missing":["15"],"hint":["donkeys","important"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/voa-egypt-tourism-2015","loc":"","hash":"8bda6147519c8eea","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q30797","hash":"8cd8bcc7894e14df","status":"unverifiable-by-index"}
 ]}

@@ -22,7 +22,10 @@ dish, a film. This page is the guide for the writer of one more. The rules of st
 - **Read the page, not the hit.** Then read the page before and the page after, because sentences run on. A sentence of ours says what the page says
   and nothing more.
 - **Then ask what else the page says.** Who was killed, enslaved, driven out or robbed, and by whom? If the page tells it and the text does not, the
-  text is not true yet. `tools/cite/hard-facts.py` lists such words of the cited pages that a text passes over.
+  text is not true yet. `tools/cite/hard-facts.py --deep <file>` lists such words of the cited pages, in English and Arabic, that a text passes over. Run it over every
+  new text and read what it gives.
+- **Look twice at every passive.** "Was killed", "confessed", "the plan failed", "the town was taken": the page often names who did it, and how. Say it.
+- What one page of the museum tells of a town, the page of the town tells too, in one sentence with a link.
 - Two sources that differ: give both, with who says what. A tie, a motive or a "first" that no page states is not written.
 - Old books call names and people in ways that we do not take over: we write "enslaved people", and we quote no scornful word.
 - `{cite:wikidata Q…}` is good for dates and plain statements of the record, with the identifier copied from the record and never typed from memory.

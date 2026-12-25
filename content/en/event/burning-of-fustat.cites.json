@@ -1,8 +1,10 @@
 {"v":1,"cites":[
 {"s":"source/abu-salih-abu-al-makarim-the-churches-and-monasteries-of-1895","loc":"p.149","hash":"6c147b3c8a122524","status":"verified","terms":["Saint","Mercurius"],"missing":["Christian"],"hint":["caused by the mob"],"offset":0,"leaf":"https://archive.org/details/churchesmonaster00abusuoft/page/n148"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.974","hash":"245194130c630718","status":"verified","missing":["Amalric","Jerusalem","Bilbeis"],"hint":["فسبى أهلها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n973"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.974","hash":"e483f86f850d5e5a","status":"verified","missing":["54"],"hint":["أربعة وخمسين يوماً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n973"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.974","hash":"e8d2e393c4bbaf64","status":"verified","missing":["Families"],"hint":["كأنما خرجوا من قبورهم","ثلاثين ديناراً"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n973"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.974","hash":"face64691f933892","status":"verified","missing":["Shawar","Fustat"],"hint":["ألا يقيم بها أحد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n973"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.975","hash":"fd800262fd2c4050","status":"verified","missing":["Amr"],"hint":["وسفه رأى شاور","فتراجع إليها الناس"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n974"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.208","hash":"245194130c630718","status":"verified","terms":["Bilbeis"],"missing":["Amalric","Jerusalem"],"hint":["wholesale massacre","neither age nor sex"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n207"},
 {"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.208","hash":"5821c5abf005610e","status":"verified","terms":["Cairo","Shawar","1168"],"hint":["naphtha barrels"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n207"}
 ]}

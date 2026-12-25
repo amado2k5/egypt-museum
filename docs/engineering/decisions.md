@@ -2169,10 +2169,11 @@ Fatimid. A record that knows only the year goes to the later chapter, as before.
 expedition and Muhammad Ali had no chapter: 1801 belongs to the expedition now, and 1802 to 1804 to Muhammad Ali. 37 records moved. A person still gets the chapter from the years in office or, without them, from ten years before death, because a life has no single day.
 A row of `schema/record-fixes.json` (`rels`) with `"alone": true` names the only chapter of a record that the rule would put wrong, such as a foreign statesman.
 
-**D349 · Every ruler gets an account, and after them the people whom most languages know.** Counting showed a gap that nobody had seen while reading: 501 kings, queens,
+**D349 · The rulers get their accounts first, and after them the people whom most languages know.** Counting showed a gap that nobody had seen while reading: 501 kings, queens,
 sultans and governors had a page with facts and no story, while many scholars had one. So the rulers came first, from the first dynasty to the last king. After them came the people of
 Egypt with the most articles in the Wikipedias of the world. An account is written only when our sources tell something that the person did or that was done to the person. Where they have a name
-and a year, the page stays a card with facts, and the writer's report says so. Set aside: a short text for everybody, because a text that says "little is known" a hundred times fills
+and a year, the page stays a card with facts, and the open points say so. 287 of the 501 are of this kind, most of them queens
+and princes with a tomb or a title. Set aside: a short text for everybody, because a text that says "little is known" a hundred times fills
 pages and tells nothing.
 
 **D350 · What counts as a "no" in a `robots.txt`.** A file that shuts out ClaudeBot, Claude-User, Claude-Web or anthropic-ai from a page is a no, also when it means only the training of
@@ -2182,3 +2183,9 @@ data to everybody under CC BY: the museum uses the data file and reads no page, 
 **D351 · Nobody who died before the Arab conquest spoke Arabic.** Wikidata gave the vizier Rekhmire and the queen Tjuyu "language: Arabic", because someone had filled a table with the
 language of the country today. `tools/ingest/lib/odd-facts.ts` leaves "Arabic" and "Egyptian Arabic" out when the last known year of a person is before 600. 32 lines went. "Old Arabic" stays: Plutarch
 says that Cleopatra spoke the language of the Arabians.
+
+**D352 · A god is shown by an old work, and not by a drawing of our time.** Wikidata names a vector drawing for Aker, Nun, Shai and other gods.
+Such a drawing is neat, but it is somebody's idea of today. Their pages show a relief, a papyrus or a statue whose own file page names the god,
+and a god without such a picture has none. For states and topics the same holds: 19 states show a thing of their time from the museum's own
+collection. An animal that died out millions of years ago can only be shown by a bone or by a painter; then the caption says that an artist
+imagines it. Set aside: a drawing for every god. Cost: Aker, Heka, Hu, Sah, Shai, Wadj-wer and some others still have no picture.

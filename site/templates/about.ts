@@ -44,6 +44,7 @@ function fill(store: Store, text: string, file: string): string {
     if (name === 'n' && arg === 'chapters') return String(store.chapters.length);
     if (name === 'n' && arg === 'reaches') return String(store.reaches.length);
     if (name === 'n' && (arg === 'royal-kinds' || arg === 'royal-readings')) return num(royalCounts()[arg === 'royal-kinds' ? 'kinds' : 'readings']);
+    if (name === 'n' && arg === 'web-pages') return num((store.byClass.get('source') ?? []).filter((r) => r.kind === 'web-page').length);
     if (name === 'n' && arg === 'im') return num([...store.byId.values()].filter((r) => r.own === 'im').length);
     // "77,637 objects, 77,400 of them in 72 museums, libraries and collections".
     if (name === 'holdings') return holdingsLine(store);
@@ -56,15 +57,19 @@ function fill(store: Store, text: string, file: string): string {
   });
 }
 
-/** The collections and datasets that records come from, with the licence of each and the number of records. */
+/** A page or an article that a text cites. It is no collection, so it stands in the library and not in the table. */
+const SINGLE = new Set(['web-page', 'article']);
+
+/** The collections and datasets that records come from, the most used first, with the licence of each and the number of records. */
 function sourcesTable(store: Store): string {
   const uses = new Map<string, number>();
   // One record counts once for a source, also when it cites the source in several places.
   for (const r of store.byId.values()) for (const id of new Set(r.src.map((s) => s.id))) uses.set(id, (uses.get(id) ?? 0) + 1);
-  const rows = (store.byClass.get('source') ?? []).filter((s) => s.prov.by === 'ingest/base').sort(byName).map((s) => {
+  const used = (s: { id: string }): number => uses.get(s.id) ?? 0;
+  const rows = (store.byClass.get('source') ?? []).filter((s) => s.prov.by === 'ingest/base' && !SINGLE.has(s.kind ?? '')).sort((a, b) => used(b) - used(a) || byName(a, b)).map((s) => {
     const lic = licenceOf(store, s);
     const pub = s.facts?.find((f) => f.k === 'publisher')?.v ?? '';
-    return `<tr><th scope="row"><a href="${s.url}">${markScripts(esc(s.label))}</a></th><td>${markScripts(esc(String(pub)))}</td><td>${lic ? (lic.url ? `<a href="${lic.url}" rel="license external">${esc(lic.label)}</a>` : esc(lic.label)) : ''}</td><td class="num">${num(uses.get(s.id) ?? 0)}</td></tr>`;
+    return `<tr><th scope="row"><a href="${s.url}">${markScripts(esc(s.label))}</a></th><td>${markScripts(esc(String(pub)))}</td><td>${lic ? (lic.url ? `<a href="${lic.url}" rel="license external">${esc(lic.label)}</a>` : esc(lic.label)) : ''}</td><td class="num">${num(used(s))}</td></tr>`;
   });
   return `\n\n<div class="table-wrap"><table><caption>Collections and datasets that the records come from</caption><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th><th scope="col">Licence</th><th scope="col">Records that cite it</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>\n\n`;
 }
