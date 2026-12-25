@@ -42,7 +42,7 @@ They called the flooding of Philae an act of vandals. One famous writer mourned 
 
 :: end
 
-Weigall himself regretted the palms, and he expected the last colours on the walls to disappear. {cite:weigall-the-treasury-of-ancient-egypt-1911 p.343 "palms|traces of colour"}
+[Weigall](/person/arthur-weigall/) himself regretted the palms, and he expected the last colours on the walls to disappear. {cite:weigall-the-treasury-of-ancient-egypt-1911 p.343 "palms|traces of colour"}
 
 ## A swim among the gods
 

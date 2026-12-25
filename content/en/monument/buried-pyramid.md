@@ -9,4 +9,4 @@ Sekhemkhet followed [Djoser](/person/djoser/), who built the first pyramid of al
 
 The coffin was cut from alabaster and had a sliding door with unbroken seals. {cite:heritage-key-goneim}
 
-Then his luck turned. Goneim was accused of smuggling a large vessel out of Egypt. There was no hard evidence, but the police questioned him again and again. A colleague, Jean-Philippe Lauer, then found the vessel in a store of the [Egyptian Museum](/holder/egyptian-museum/). It was too late. On 12 January 1959 Goneim had been found dead in Cairo, either murdered or drowned in the Nile. {cite:heritage-key-goneim}
+Then his luck turned. Goneim was accused of smuggling a large vessel out of Egypt. There was no hard evidence, but the police questioned him again and again. A colleague, [Jean-Philippe Lauer](/person/jean-philippe-lauer/), then found the vessel in a store of the [Egyptian Museum](/holder/egyptian-museum/). It was too late. On 12 January 1959 Goneim had been found dead in Cairo, either murdered or drowned in the Nile. {cite:heritage-key-goneim}

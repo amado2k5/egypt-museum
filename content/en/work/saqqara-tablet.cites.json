@@ -3,7 +3,7 @@
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.293","hash":"8b6b52fc622a13ec","status":"verified","terms":["Osiris"],"hint":["hymn to Osiris"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n292"},
 {"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.153","hash":"dcd361097da41181","status":"verified","missing":["Anedjib"],"hint":["carelessness","blunder by the sculptor"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n152"},
 {"s":"source/budge-history-of-egypt-1902","loc":"v.1 p.153","hash":"e236322e36460cd3","status":"verified","missing":["Tjuneroy"],"hint":["overseer of works","royal scribe"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr01budg_0/page/n152"},
-{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.26","hash":"2579df9f665536f5","status":"verified","terms":["Memphis"],"hint":["historians of Memphis"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n25"},
-{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.70","hash":"2579df9f665536f5","status":"verified","missing":["Memphis"],"hint":["did not recognize him"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n69"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.26","hash":"a2413759f039e70a","status":"verified","terms":["Memphis"],"hint":["historians of Memphis"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n25"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.70","hash":"a2413759f039e70a","status":"verified","missing":["Memphis"],"hint":["did not recognize him"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n69"},
 {"s":"source/wikidata","loc":"Q1054563","hash":"c406de47278435f2","status":"unverifiable-by-index"}
 ]}

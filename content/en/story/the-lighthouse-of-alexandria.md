@@ -69,7 +69,7 @@ He believed the story of the trick in its main points. {cite:butler-the-arab-con
 :: period period/ikhshidid
 :: see person/al-masudi, person/ahmad-ibn-tulun, person/khumarawayh-ibn-ahmad-ibn-tulun
 
-[Al-Mas'udi](/person/al-masudi/) described a tower in three parts: a square one of white stone, an eight-sided one of brick, and a round top. {cite:khitat-maqrizi v.5 p.123 "quadrangular|octagonal|round"} People went up by a sloping ramp without steps. {cite:khitat-maqrizi v.5 p.123 "ramp"} It had once been 400 cubits high, he wrote, and was now about 230. {cite:khitat-maqrizi v.5 p.123 "400 cubits|230 cubits"} Butler took 300 cubits as 500 feet, so one cubit was about half a metre. {cite:butler-the-arab-conquest-of-egypt-1902 p.435 "300 cubits|500 feet"}
+[Al-Mas'udi](/person/al-masudi/) described a tower in three parts: a square one of white stone, an eight-sided one of brick, and a round top. {cite:khitat-maqrizi v.5 p.123 "quadrangular|octagonal|round"} People went up by a sloping ramp without steps. {cite:khitat-maqrizi v.5 p.123 "ramp"} It had once been 400 cubits high, he wrote, and was now about 230. {cite:khitat-maqrizi v.5 p.123 "400 cubits|230 cubits"} [Butler](/person/alfred-joshua-butler/) took 300 cubits as 500 feet, so one cubit was about half a metre. {cite:butler-the-arab-conquest-of-egypt-1902 p.435 "300 cubits|500 feet"}
 
 The rulers of Egypt cared for it. [Ahmad ibn Tulun](/person/ahmad-ibn-tulun/) set a wooden dome on top, but the wind took it. {cite:khitat-maqrizi v.5 p.126 "wooden dome"} His son [Khumarawayh](/person/khumarawayh-ibn-ahmad-ibn-tulun/) rebuilt a corner that the sea had brought down. {cite:khitat-maqrizi v.5 p.124 "collapsed"} In January 956 al-Mas'udi was in Fustat when an earthquake came. {cite:khitat-maqrizi v.5 p.124 "earthquake|Fustat"} It threw down some thirty cubits of the top. {cite:khitat-maqrizi v.5 p.124 "thirty cubits"}
 
@@ -126,7 +126,7 @@ Butler thought that the tower lived on in another form. Many minarets of Cairo r
 :: picture media/commons-67458297
 :: see place/ras-al-tin, monument/abusir-pharos-tomb, person/muhammad-ali
 
-In 1848 [Muhammad Ali](/person/muhammad-ali/) built a new lighthouse at [Ras el-Tin](/place/ras-al-tin/), at the western end of the old island. {cite:nujum-zahira v.9 p.202 "١٨٤٨|راس التين"} The fort of Qaytbay still marks the first tower. {cite:nujum-zahira v.9 p.202 "طابية"} Annie Quibell wrote in 1923 that well-cut blocks could be seen where the waves wash the shore below it. {cite:quibell-egyptian-history-and-art-1923 p.170 "finely-dressed blocks"} West of the city, a [tomb at Abusir](/monument/abusir-pharos-tomb/) seems to copy the shape of the lighthouse. {cite:pleiades 648980580}
+In 1848 [Muhammad Ali](/person/muhammad-ali/) built a new lighthouse at [Ras el-Tin](/place/ras-al-tin/), at the western end of the old island. {cite:nujum-zahira v.9 p.202 "١٨٤٨|راس التين"} The fort of Qaytbay still marks the first tower. {cite:nujum-zahira v.9 p.202 "طابية"} [Annie Quibell](/person/annie-abernethie-pirie-quibell/) wrote in 1923 that well-cut blocks could be seen where the waves wash the shore below it. {cite:quibell-egyptian-history-and-art-1923 p.170 "finely-dressed blocks"} West of the city, a [tomb at Abusir](/monument/abusir-pharos-tomb/) seems to copy the shape of the lighthouse. {cite:pleiades 648980580}
 
 The name lived on too. French says *phare*, from Pharos, and the Arabic word *fanar* also goes back to Greek. {cite:nujum-zahira v.9 p.201 "فاروس|المصباح"}
 

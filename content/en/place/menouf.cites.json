@@ -6,6 +6,6 @@
 {"s":"source/wikidata","loc":"Q951268","hash":"655bce9106d33cc1","status":"unverifiable-by-index"},
 {"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"2a62f8b383bc3ca2","status":"verified","hint":["Menouf"],"leaf":"https://www.gutenberg.org/ebooks/74347"},
 {"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"8292d093e085c490","status":"verified","hint":["permission from the merchants"],"leaf":"https://www.gutenberg.org/ebooks/74347"},
-{"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"b13dd600e544b06e","status":"verified","terms":["Rosetta","Greek"],"hint":["Menouf"],"leaf":"https://www.gutenberg.org/ebooks/74347"},
-{"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"e4d8cf60ea75c162","status":"verified","terms":["1821","French","Drovetti"],"missing":["Livorno"],"hint":["Drovetti","Leghorn"],"leaf":"https://www.gutenberg.org/ebooks/74347"}
+{"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"ae6b69f0e957eac3","status":"verified","terms":["1821","French","Drovetti"],"missing":["Livorno"],"hint":["Drovetti","Leghorn"],"leaf":"https://www.gutenberg.org/ebooks/74347"},
+{"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"b13dd600e544b06e","status":"verified","terms":["Rosetta","Greek"],"hint":["Menouf"],"leaf":"https://www.gutenberg.org/ebooks/74347"}
 ]}

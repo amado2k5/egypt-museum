@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/egypt-museum-amarna-household-shrine","loc":"","hash":"7cea827bb3a00099","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-amarna-household-shrine","loc":"","hash":"89e8b8bbfa6c884c","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-amarna-household-shrine","loc":"","hash":"8df5ba4527a8bd50","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-striding-nefertiti","loc":"","hash":"97ea2928bab5be60","status":"unverifiable-by-index"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.211","hash":"488f72e559000993","status":"verified","hint":["rather outrageous","masterly"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n210"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.211","hash":"af07448fd00da2c1","status":"verified","terms":["Inscriptions"],"hint":["dictated by Akhnaton"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n210"}
+]}

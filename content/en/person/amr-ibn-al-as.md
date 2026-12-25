@@ -3,7 +3,7 @@ by: Claude Opus 5.6
 written: 2026-12-24
 ---
 
-Amr ibn al-As led the army that took Egypt from the Romans, and founded [Fustat](/place/fustat/), the first Muslim capital of the country.{cite:lane-poole-the-story-of-cairo-1902 p.64 "Amr|tent|Fustat"} When he was ready to march on Alexandria, a pair of doves had nested on his tent, and he ordered the tent to be left standing.{cite:butler-the-arab-conquest-of-egypt-1902 p.325 "tent|dove|Alexandria"} The story explains the name Fustat, "the tent", but the historian Alfred Butler thought the word came from the Roman *fossatum*, a camp.{cite:butler-the-arab-conquest-of-egypt-1902 p.384 "fossatum|camp|Fustat"}
+Amr ibn al-As led the army that took Egypt from the Romans, and founded [Fustat](/place/fustat/), the first Muslim capital of the country.{cite:lane-poole-the-story-of-cairo-1902 p.64 "Amr|tent|Fustat"} When he was ready to march on Alexandria, a pair of doves had nested on his tent, and he ordered the tent to be left standing.{cite:butler-the-arab-conquest-of-egypt-1902 p.325 "tent|dove|Alexandria"} The story explains the name Fustat, "the tent", but the historian [Alfred Butler](/person/alfred-joshua-butler/) thought the word came from the Roman *fossatum*, a camp.{cite:butler-the-arab-conquest-of-egypt-1902 p.384 "fossatum|camp|Fustat"}
 
 There he built [the mosque that bears his name](/monument/masjid-amr-fustat/), the first in Egypt.{cite:butcher-the-story-of-the-church-of-egypt-1897 p.396 "mosque|Amr|first"} He also reopened the old canal from the Nile at Fustat to the Red Sea, and within a year ships carried grain to Medina and Mecca.{cite:futuh-misr-amir-1999 p.251 "القلزم|السفن|الطعام|المدينة"}
 

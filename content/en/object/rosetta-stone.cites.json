@@ -1,12 +1,12 @@
 {"v":1,"cites":[
-{"s":"source/budge-the-rosetta-stone","loc":"","hash":"156c5d1e79dca221","status":"verified","terms":["French","Rosetta","1799"],"missing":["Wikidata"],"hint":["Officer of Engineers","August, 1799"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
 {"s":"source/budge-the-rosetta-stone","loc":"","hash":"422dd82ebae5a3e3","status":"verified","terms":["French","1801","Article"],"missing":["British"],"hint":["Article XVI","General Hutchinson"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
 {"s":"source/budge-the-rosetta-stone","loc":"","hash":"514e6985b058ff97","status":"verified","terms":["Cairo","Europe"],"hint":["Marcel and Galland","india-rubber rollers"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
 {"s":"source/budge-the-rosetta-stone","loc":"","hash":"54c21a0b173052ea","status":"verified","terms":["Ptolemy","Epiphanes"],"hint":["Memphis","Ptolemy V"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
+{"s":"source/budge-the-rosetta-stone","loc":"","hash":"7aa52bc3eafa2665","status":"verified","terms":["French","Rosetta","1799"],"missing":["Wikidata"],"hint":["Officer of Engineers","August, 1799"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
 {"s":"source/budge-the-rosetta-stone","loc":"","hash":"99e2f6819cf74959","status":"verified","hint":["black basalt","corner"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
 {"s":"source/budge-the-rosetta-stone","loc":"","hash":"ab453365dc232c70","status":"verified","terms":["Rosetta","Stone"],"hint":["hieroglyphs","demotic"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
 {"s":"source/budge-the-rosetta-stone","loc":"","hash":"edcece0d3fa1f94a","status":"verified","hint":["Gifts of money and corn to the temples","languishing in gaol for years"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
-{"s":"source/wikidata","loc":"Q48584","hash":"156c5d1e79dca221","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q48584","hash":"7aa52bc3eafa2665","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q48584","hash":"ceed0d9bdf176682","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q48584","hash":"f03256ca3fe4c542","status":"unverifiable-by-index"}
 ]}

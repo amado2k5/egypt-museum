@@ -52,7 +52,7 @@ In the first ten days of the Muslim year, sellers walked through Cairo with a tr
 
 :: see object/met-552120
 
-The Englishwoman Winifred Blackman lived in villages of Upper Egypt and wrote about them in 1927. Women and children there wore blue beads. In a line of camels the first one had blue beads or red tassels, for the eye would fall on it first. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.229 "Blue beads|red tassels"} {cite:blackman-the-fellahin-of-upper-egypt-1927 p.230 "first camel"} People set a china plate into the wall above the door. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.38 "china plate"}
+The Englishwoman [Winifred Blackman](/person/winifred-blackman/) lived in villages of Upper Egypt and wrote about them in 1927. Women and children there wore blue beads. In a line of camels the first one had blue beads or red tassels, for the eye would fall on it first. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.229 "Blue beads|red tassels"} {cite:blackman-the-fellahin-of-upper-egypt-1927 p.230 "first camel"} People set a china plate into the wall above the door. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.38 "china plate"}
 
 ## Counting the eyes
 

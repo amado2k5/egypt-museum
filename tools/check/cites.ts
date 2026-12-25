@@ -48,6 +48,10 @@ export function citeProblems(file: string, prose: string, stored: string | null,
       problems.push({ file, line: m.line, message: `${m.raw}: ${m.error}` });
       continue;
     }
+    if (m.slug === 'wikidata' && !/^Q[1-9][0-9]*$/.test(m.loc)) {
+      problems.push({ file, line: m.line, message: `${m.raw}: a citation of Wikidata names one entity, for example {cite:wikidata Q560101}` });
+      continue;
+    }
     const source = `source/${m.slug}`;
     if (!sources.has(source)) {
       problems.push({ file, line: m.line, message: `${m.raw}: there is no record ${source} in data/source/` });

@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/crs-rl33003-egypt-2012-02-08","loc":"p.6","hash":"3084645b58392df6","status":"verified","terms":["23","2012"],"hint":["On January 23"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20120208_RL33003_437bd712ef30cc8e4c4d1ab62ec1c1a803cc922d.pdf"},
+{"s":"source/crs-rl33003-egypt-2012-02-08","loc":"p.6","hash":"55887611f6779563","status":"verified","terms":["2011"],"hint":["inaugural session"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20120208_RL33003_437bd712ef30cc8e4c4d1ab62ec1c1a803cc922d.pdf"},
+{"s":"source/crs-rl33003-egypt-2012-02-08","loc":"p.6","hash":"5905b35cbeabdb8f","status":"verified","terms":["12"],"hint":["Only 12 women"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20120208_RL33003_437bd712ef30cc8e4c4d1ab62ec1c1a803cc922d.pdf"},
+{"s":"source/crs-rl33003-egypt-2012-02-08","loc":"p.6","hash":"b1afe6a03611b7a8","status":"verified","hint":["somewhat successful"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20120208_RL33003_437bd712ef30cc8e4c4d1ab62ec1c1a803cc922d.pdf"},
+{"s":"source/crs-rl33003-egypt-2012-02-08","loc":"p.6","hash":"e3d0844064677fbb","status":"verified","terms":["Wafd"],"hint":["235 total","125 seats"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20120208_RL33003_437bd712ef30cc8e4c4d1ab62ec1c1a803cc922d.pdf"},
+{"s":"source/crs-rl33003-egypt-2015-07-24","loc":"p.10","hash":"55887611f6779563","status":"verified","missing":["2011"],"hint":["in June 2012"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20150724_RL33003_23d2b4a907416229b98672e653b5526d226a664f.pdf"},
+{"s":"source/crs-rl33003-egypt-2015-07-24","loc":"p.10","hash":"780ff66b1972282d","status":"verified","hint":["dissolved the lower house"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20150724_RL33003_23d2b4a907416229b98672e653b5526d226a664f.pdf"},
+{"s":"source/dne-party-list-results-2012","loc":"","hash":"13005dca0575fb04","status":"unverifiable-by-index"},
+{"s":"source/dne-party-list-results-2012","loc":"","hash":"5813ebf647a57814","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q1382040","hash":"187c7e2c41407a2c","status":"unverifiable-by-index"}
+]}

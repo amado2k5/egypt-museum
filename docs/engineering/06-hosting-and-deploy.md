@@ -526,7 +526,7 @@ Every workflow is started the same way: GitHub, **Actions**, the name of the wor
 branch, the inputs, the green button. Only the repository owner or an admin can do it. Do the steps in this order. A
 step that is green is never done again for the same commit, unless the table below says so.
 
-The numbers are those of the plans of 24 December 2026 (commit `9e321c8`). A later commit has other numbers. **The plan
+The numbers are those of the plans of 24 December 2026 (commit `41c1101`, set 37). A later commit has other numbers. **The plan
 of the day is right, and this page is only an example.** "Operations" are Class A operations of R2: $4.50 for a million,
 after a free million in each month. The free million belongs to the whole Cloudflare account, so islam.museum uses it too.
 
@@ -537,24 +537,24 @@ after a free million in each month. The free million belongs to the whole Cloudf
 | 1 | **Cloudflare secrets check** | `main` | none | Green. Five times "set"; the token is active and sees the Workers, both buckets and the zone; "the R2 keys read it", twice | 2 |
 | 2 | **Neo4j connection check** | `main` | none | Green. "Connected"; "Nodes: 0", or 1 when "Neo4j keep awake" was started before; "Last sync: none" | 0 |
 | 3 | Make the release public (below) | | | `false` | 0 |
-| 4 | **Neo4j sync** | `main` | "Dry run" set | Green. New: 116,283 nodes and 306,675 relationships. Stored before: 0 | 0 |
+| 4 | **Neo4j sync** | `main` | "Dry run" set | Green. New: 123,077 nodes and 341,161 relationships. Stored before: 0 | 0 |
 | 5 | **Neo4j sync** | `main` | "Dry run" **cleared** | Green. The same numbers, now written | 0 |
 | 6 | **Neo4j sync** | `main` | "Dry run" set | Green. Nothing new, nothing changed, nothing to remove | 0 |
-| 7 | **Media** | `main` | `environment: uat`, `plan_only` set | Green. Land: 2 of 2 archives, 3 operations. Media: 69,635 files in 9 packs, 69,644 operations, "would be REFUSED" at 20,000 | 0 |
-| 8 | **Media** | `main` | `environment: uat`, `plan_only` cleared, `max_writes`: the number of step 7 or a little more (`70000`) | Green. The last line: "media published: 69,635 files uploaded from 9 pack(s)" | 69,647 |
-| 9 | **Deploy UAT** | `main` | `plan_only` set | Green. `FIRST DEPLOY`, 142,362 files, 142,379 operations. The run page shows no error from the media check or the land check | 0 |
-| 10 | **Deploy UAT** | `main` | `plan_only` cleared, `max_writes`: the number of step 9 or a little more (`145000`) | Green, with no warning in the summary. The last test line says that every check passed | 142,379 |
+| 7 | **Media** | `main` | `environment: uat`, `plan_only` set | Green. Land: 2 of 2 archives, 3 operations. Media: 88,259 files in 14 packs, 88,273 operations, "would be REFUSED" at 20,000 | 0 |
+| 8 | **Media** | `main` | `environment: uat`, `plan_only` cleared, `max_writes`: the number of step 7 or a little more (`90000`) | Green. The last line: "media published: 88,259 files uploaded from 14 pack(s)" | 88,276 |
+| 9 | **Deploy UAT** | `main` | `plan_only` set | Green. `FIRST DEPLOY`, 150,610 files, 150,628 operations. The run page shows no error from the media check or the land check | 0 |
+| 10 | **Deploy UAT** | `main` | `plan_only` cleared, `max_writes`: the number of step 9 or a little more (`155000`) | Green, with no warning in the summary. The last test line says that every check passed | 150,628 |
 | 11 | Look at `https://uat-egypt.islam.museum` (below) | | | | 0 |
-| 12 | **Media** | `main` | `environment: production`, `plan_only` set; then cleared with `max_writes` as in step 8 | As steps 7 and 8 | 69,647 |
-| 13 | **Deploy production** | `main` | `plan_only` set; then cleared with `max_writes` as in step 10 | As steps 9 and 10, at `https://egypt.islam.museum`. The last step tells IndexNow | 142,379 |
+| 12 | **Media** | `main` | `environment: production`, `plan_only` set; then cleared with `max_writes` as in step 8 | As steps 7 and 8 | 88,276 |
+| 13 | **Deploy production** | `main` | `plan_only` set; then cleared with `max_writes` as in step 10 | As steps 9 and 10, at `https://egypt.islam.museum`. The last step tells IndexNow | 150,628 |
 | 14 | **Neo4j connection check**, two days later | `main` | none | "Last heartbeat" is less than a day old | 0 |
 
-Both environments together: about 424,000 operations. That is below the free million of a month when the account has
-used little of it before; at list price it is about $1.91.
+Both environments together: about 478,000 operations. That is below the free million of a month when the account has
+used little of it before; at list price it is about $2.15.
 
 **Step 3, the release.** The packs and the two tile archives are files of the release `media-packs`, which is a draft.
 GitHub gives a file of a draft to nobody but the people of the repository, so "Media" cannot download it. Making it public
-shows the packs to everybody. On 24 December 2026 GitHub reported for the nine packs
+shows the packs to everybody. On 24 December 2026 GitHub reported for the fourteen packs
 of the index and the two archives the sizes and the SHA-256 that git holds. The founder does this, or says yes to it:
 
 ```

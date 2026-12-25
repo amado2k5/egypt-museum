@@ -1,8 +1,8 @@
 {"v":1,"cites":[
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.358","hash":"fc14f3e5bc4328c9","status":"verified","missing":["1914"],"hint":["in 1842","entirely demolished"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n357"},
 {"s":"source/king-egypt-and-western-asia-in-the-light-of-recent-1907","loc":"p.121","hash":"8ab17035b071a671","status":"verified","terms":["Memphis"],"missing":["Rawash"],"hint":["Northwards the necropolis extended"],"offset":0,"leaf":"https://archive.org/details/egyptwesternasia00king/page/n120"},
-{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.214","hash":"49490e8e9113a895","status":"verified","terms":["Chassinat","Louvre"],"missing":["Émile"],"hint":["Chassinat","Louvre"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n213"},
 {"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.214","hash":"6e785d59121cffdc","status":"verified","terms":["Cairo"],"hint":["ivory lions"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n213"},
 {"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.214","hash":"bf5680c764e47cbd","status":"verified","missing":["98"],"hint":["320 feet square","cased in granite"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n213"},
-{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.214","hash":"de1df17367e459af","status":"verified","terms":["Heliopolis"],"missing":["Djedefre"],"hint":["opposite On"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n213"}
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.214","hash":"de1df17367e459af","status":"verified","terms":["Heliopolis"],"missing":["Djedefre"],"hint":["opposite On"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n213"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.214","hash":"fba02eb255d89238","status":"verified","terms":["Chassinat","Louvre"],"missing":["Émile"],"hint":["Chassinat","Louvre"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n213"}
 ]}

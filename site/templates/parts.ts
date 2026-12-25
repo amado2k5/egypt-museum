@@ -34,7 +34,7 @@ export function kindLabel(store: Store, r: R, plural = false): string {
 export function years(r: R): string {
   if (r.cls === 'person') return span(r.start, r.end, { from: 'born', until: 'died' });
   if (r.cls === 'period') return '';
-  return span(r.start, r.end, { from: r.cls === 'event' || r.cls === 'work' || r.cls === 'object' ? '' : 'from', until: 'until' }).trim();
+  return span(r.start, r.end, { from: ['event', 'work', 'object', 'source'].includes(r.cls) ? '' : 'from', until: 'until' }).trim();
 }
 
 export function link(r: R): Raw {

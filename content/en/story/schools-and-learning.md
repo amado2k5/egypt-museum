@@ -29,7 +29,7 @@ The scholar Abd al-Latif al-Baghdadi, who died in 1231, is the first known write
 
 :: view Two historians of the 1900s
 
-Alfred Butler held that the great library had perished at least four hundred years before the conquest, and its smaller sister by 391 {cite:butler-the-arab-conquest-of-egypt-1902 p.469}. He called the story a fable {cite:butler-the-arab-conquest-of-egypt-1902 p.469 "mere fable"}. The Egyptian historian Hasan Ibrahim Hasan also rejects it, and notes that Abd al-Latif names no source {cite:tarikh-islam-hasan-ibrahim v.1 p.202 "مصدر|عبد اللطيف"}.
+[Alfred Butler](/person/alfred-joshua-butler/) held that the great library had perished at least four hundred years before the conquest, and its smaller sister by 391 {cite:butler-the-arab-conquest-of-egypt-1902 p.469}. He called the story a fable {cite:butler-the-arab-conquest-of-egypt-1902 p.469 "mere fable"}. The Egyptian historian Hasan Ibrahim Hasan also rejects it, and notes that Abd al-Latif names no source {cite:tarikh-islam-hasan-ibrahim v.1 p.202 "مصدر|عبد اللطيف"}.
 
 :: end
 

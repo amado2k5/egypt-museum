@@ -52,7 +52,7 @@
 {"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.54","hash":"2696e11fe507898b","status":"verified","terms":["750","Abbasids","Fustat"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n53"},
 {"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.54","hash":"f0ee170a72824086","status":"verified","terms":["Fustat","Alexandria"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n53"},
 {"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.68","hash":"08423c6af79e9a3e","status":"verified","hint":["glass weights"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n67"},
-{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.68","hash":"e7684306689e691f","status":"verified","terms":["British","Museum","Cairo"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n67"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.68","hash":"55a19e80d12fa0f5","status":"verified","terms":["British","Museum","Cairo"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n67"},
 {"s":"source/nujum-zahira","loc":"v.2 p.144","hash":"035f883dc2551125","status":"verified","missing":["Amr","Feast","43","664"],"hint":["ليلة عيد الفطر","ثلاث وأربعين"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
 {"s":"source/nujum-zahira","loc":"v.2 p.161","hash":"1afabd3918e194d4","status":"verified","missing":["47","667","Maslama","Mukhallad","Ansari"],"hint":["مسلمة","سنة سبع"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
 {"s":"source/nujum-zahira","loc":"v.2 p.194","hash":"57ae2900fd6ad8af","status":"verified","missing":["Eighty","Zubayr","Marwan"],"hint":["المعافر","ثمانين رجلا"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
@@ -76,7 +76,7 @@
 {"s":"source/nujum-zahira","loc":"v.2 p.97","hash":"791423f11b9a711a","status":"verified","missing":["92","711","Qurra","Walid","712"],"hint":["قرة بن شريك","ثلاث وتسعين"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
 {"s":"source/tarikh-khulafa","loc":"v.1 p.413","hash":"4350196cfd5cbf3d","status":"verified","missing":["Salih","Ali","Marwan","Busir","750"],"hint":["بوصير","صالح"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n412"},
 {"s":"source/wikidata","loc":"Q8575586","hash":"8525a1c7a994bbe9","status":"unverifiable-by-index"},
-{"s":"source/yeomans-islamic-cairo-2006","loc":"p.29","hash":"f9352a24b94c188d","status":"verified","terms":["Creswell"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n28"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.29","hash":"d7192068aaf90da7","status":"verified","terms":["Creswell"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n28"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.30","hash":"54a382f086682810","status":"verified","terms":["827"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n29"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.34","hash":"a452a2205836e5b7","status":"verified","terms":["Mosque","Amr"],"missing":["Muslims"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n33"}
 ]}
