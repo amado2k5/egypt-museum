@@ -7,7 +7,7 @@
     {"set": "egyptian-revolution-1952", "pictures": 20, "how": "every picture on a contact sheet, 200 px a picture; 3 doubtful ones at 530 px", "at": "2026-12-24"},
     {"set": "elephantine-papyri", "pictures": 743, "how": "every picture on contact sheets of 80, 160 px a picture (fragments of papyrus with writing); 6 doubtful ones at 530 px", "at": "2026-12-24"},
     {"set": "frith-egypt", "pictures": 233, "how": "every picture on contact sheets of 48, 200 px a picture; 6 doubtful ones at 530 px", "at": "2026-12-24"},
-    {"set": "hand-picked", "pictures": 690, "how": "every picture as a small picture before the harvest; the first 78 twice from the original on contact sheets of 40, 240 and 260 px a picture, the other 162 once at 330 or 380 px beside the record that asked for them; 11 and 24 doubtful ones at 600 px or more, every painting with a holy scene and every church at 800 px or more; the 353 of Set 36, most of them image statements of Wikidata, on contact sheets of 220 to 300 px, 60 doubtful ones and parts of them at 600 to 1000 px; the files of Set 38 (99), most of them image statements of Wikidata, from the original on contact sheets of 230 px, doubtful ones and every painting with a holy person at 600 px or more", "at": "2026-12-24"},
+    {"set": "hand-picked", "pictures": 822, "how": "every picture as a small picture before the harvest; the first 78 twice from the original on contact sheets of 40, 240 and 260 px a picture, the other 162 once at 330 or 380 px beside the record that asked for them; 11 and 24 doubtful ones at 600 px or more, every painting with a holy scene and every church at 800 px or more; the 353 of Set 36, most of them image statements of Wikidata, on contact sheets of 220 to 300 px, 60 doubtful ones and parts of them at 600 to 1000 px; the files of Set 38 (231), most of them image statements of Wikidata, from the original on contact sheets of 230 px, doubtful ones and every painting with a holy person at 600 px or more", "at": "2026-12-24"},
     {"set": "history-of-cairo", "pictures": 2775, "how": "every picture on contact sheets of 80, 160 px a picture; 49 doubtful ones at 320 to 530 px", "at": "2026-12-24"},
     {"set": "islamic-architecture-cairo", "pictures": 4498, "how": "every picture on contact sheets of 80, 160 px a picture; 87 doubtful ones at 320 to 530 px", "at": "2026-12-24"},
     {"set": "lepsius-denkmaeler", "pictures": 1, "how": "the one picture at 790 px", "at": "2026-12-24"},
@@ -41,7 +41,8 @@
     {"id": "media/commons-10961129", "flag": "prophet-depiction", "why": "the word is the name of the book of the Bible; the picture shows a page of Greek text and nobody"},
     {"id": "media/commons-3936671", "flag": "human-remains", "why": "the words are the history of the tomb; the picture shows only the open shaft in the rock"},
     {"id": "media/commons-74774843", "flag": "prophet-depiction", "why": "the word is the name of the mountains and of the painter; the picture shows Napoleon on a horse"},
-    {"id": "media/commons-133813953", "flag": "prophet-depiction", "why": "the word is the name of the sculptor; the medal shows the writer Volney"}
+    {"id": "media/commons-133813953", "flag": "prophet-depiction", "why": "the word is the name of the sculptor; the medal shows the writer Volney"},
+    {"id": "media/commons-158045978", "flag": "prophet-depiction", "why": "the word is the name of a painter in the text of the file; the picture shows Timur"}
   ],
   "drop": [
     {"id": "media/commons-73991", "why": "not needed: a second, weaker copy of 60499077"},
