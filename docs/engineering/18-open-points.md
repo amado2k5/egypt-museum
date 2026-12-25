@@ -121,7 +121,6 @@ These sentences join two sources that no author of ours joined.
 - **Rulers without a story**: 513 of the 762 kings, queens, princes, sultans and governors who had none before Set 38. The writers looked up the 501 best known of them (kings with an article in 16 or more Wikipedias, queens and princes with 12 or more, sultans, governors and viceroys),
   and about half of the 513 are of this list: our books know of them a name, a year, a tomb or a seal and nothing that they did. The others, most of them kings of Dynasties 7 to 17, were not looked at one by one. Their pages keep the card with facts (D349).
 - **Muhammad ad-Darazi**: the name of a living faith goes back to this preacher, and the sources that a writer read contradict each other. He has a card with facts and no text.
-- **Al-Nasir Dawud of Karak** has no text yet and could have one: Encyclopaedia of Islam 2, vol. 7, pp. 1043–1044 of the scan, and al-Maqrizi, al-Khitat, vol. 1.
 - **For the reader's sake or a person's**: the circumstances of the deaths of Asmahan and Soad Hosny, the killing of Princess Fathia, the
   faith of Laila Mourad, the rumour on Maimonides, cannibalism in the famine, scornful words of old books.
 - **By a rule of the museum**: pictures that show a prophet (described and linked), organisations on the block list (told as "an armed

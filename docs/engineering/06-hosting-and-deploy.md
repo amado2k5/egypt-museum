@@ -540,12 +540,12 @@ after a free million in each month. The free million belongs to the whole Cloudf
 | 4 | **Neo4j sync** | `main` | "Dry run" set | Green. New: 123,268 nodes and 341,523 relationships. Stored before: 0 | 0 |
 | 5 | **Neo4j sync** | `main` | "Dry run" **cleared** | Green. The same numbers, now written | 0 |
 | 6 | **Neo4j sync** | `main` | "Dry run" set | Green. Nothing new, nothing changed, nothing to remove | 0 |
-| 7 | **Media** | `main` | `environment: uat`, `plan_only` set | Green. Land: 2 of 2 archives, 3 operations. Media: 88,259 files in 14 packs, 88,273 operations, "would be REFUSED" at 20,000 | 0 |
-| 8 | **Media** | `main` | `environment: uat`, `plan_only` cleared, `max_writes`: the number of step 7 or a little more (`90000`) | Green. The last line: "media published: 88,259 files uploaded from 14 pack(s)" | 88,276 |
+| 7 | **Media** | `main` | `environment: uat`, `plan_only` set | Green. Land: 2 of 2 archives, 3 operations. Media: 89,271 files in 18 packs, 89,289 operations, "would be REFUSED" at 20,000 | 0 |
+| 8 | **Media** | `main` | `environment: uat`, `plan_only` cleared, `max_writes`: the number of step 7 or a little more (`90000`) | Green. The last line: "media published: 89,271 files uploaded from 18 pack(s)" | 89,292 |
 | 9 | **Deploy UAT** | `main` | `plan_only` set | Green. `FIRST DEPLOY`, 150,610 files, 150,628 operations. The run page shows no error from the media check or the land check | 0 |
 | 10 | **Deploy UAT** | `main` | `plan_only` cleared, `max_writes`: the number of step 9 or a little more (`155000`) | Green, with no warning in the summary. The last test line says that every check passed | 150,628 |
 | 11 | Look at `https://uat-egypt.islam.museum` (below) | | | | 0 |
-| 12 | **Media** | `main` | `environment: production`, `plan_only` set; then cleared with `max_writes` as in step 8 | As steps 7 and 8 | 88,276 |
+| 12 | **Media** | `main` | `environment: production`, `plan_only` set; then cleared with `max_writes` as in step 8 | As steps 7 and 8 | 89,292 |
 | 13 | **Deploy production** | `main` | `plan_only` set; then cleared with `max_writes` as in step 10 | As steps 9 and 10, at `https://egypt.islam.museum`. The last step tells IndexNow | 150,628 |
 | 14 | **Neo4j connection check**, two days later | `main` | none | "Last heartbeat" is less than a day old | 0 |
 
