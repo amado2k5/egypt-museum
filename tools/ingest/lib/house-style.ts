@@ -75,7 +75,8 @@ export function plainFact(f: AFact): AFact | undefined {
   if (typeof f.v !== 'string' || /^https?:/.test(f.v)) return f;
   // A number of a catalogue stays as the holder writes it.
   if (/number|licence|author|website/.test(f.k)) return f;
-  let v = onePoint(saidValue(rawMarks(f.v)));
+  // Empty fields that a catalogue put in a row: "Relief,, Tomb of Neferu"; what stands after four of them is a trial entry ("Inlay, eye,,,,asdfsdf").
+  let v = onePoint(saidValue(rawMarks(f.v))).replace(/,{4,}\S*$/, '').replace(/,{2,}/g, ',');
   // The last point of "1400 B.C." belongs to the abbreviation, and goes with it.
   if (TIME_FACTS.has(f.k)) v = /\b(?:B\.\s?C|A\.\s?D)\.$/.test(v) ? eras(v).replace(/\.$/, '') : eras(v);
   return v ? { ...f, v } : undefined;
