@@ -2220,3 +2220,7 @@ stands beside it. A loose braid of human hair (met-479781) was open, although tw
 "a doubt is decided for the flag": a hanging with three figures with raised arms under the sign of Christ (cleveland-151044), a figure with raised arms under Greek letters (cleveland-131998), and two bracelets from Maghagha
 (met-446224, met-454699) of the same kind as two that were hidden before. A third bracelet (met-446225) has squares and circles and no figure, and stays. Their pages stay, with the link to the holder. The four are out of the packs and of the release; the
 bucket still has their files until somebody deletes them there (`06`, section 10).
+
+**D358 · The Worker judges the age of its edge copies, and the smoke test compares every stylesheet and script.** The deploy of sets 38 to 41 (run 51732654403) went red: the edge of the zone gave the old `site.css` for more than 50 minutes,
+although the copy said five. Seven more stylesheets and scripts were old, and the test named none of them. With them the live atlas showed four filters named "undefined": a new list of places, read by an old script. Each copy now carries the time at
+which it was made, and one that is too old, or has no time, is not used. The deploy form has a new field, `announce_all`, because a run that stops at the smoke test tells IndexNow nothing and the next one finds no change. The reasons and what was set aside: `06`, H26 and H27.

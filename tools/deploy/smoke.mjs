@@ -296,6 +296,14 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
     }
   }
 
+  // A file whose bytes are not those of the build: is the bucket old, or only the copy that the edge gives? HEAD is
+  // answered from the bucket (workers/site/src/handler.js), so its ETag names the file that is really there.
+  const whoIsOld = async (path, etag) => {
+    const label = await get(path, { method: 'HEAD' });
+    if (label.status !== 200 || !header(label, 'etag') || !etag) return 'the live file differs from the built one';
+    return bareEtag(header(label, 'etag')) === bareEtag(etag) ? 'the file in the bucket differs from the built one' : 'the edge still gives an old copy; the bucket holds another file';
+  };
+
   // The stylesheet: a file with a stable name, served like a page.
   if (build && Object.hasOwn(build.files, 'assets/site.css')) {
     const css = await get('/assets/site.css');
@@ -303,13 +311,29 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
     const cssBytes = css.status === 200 ? new Uint8Array(await css.arrayBuffer()) : new Uint8Array();
     if (css.status !== 200) await css.body?.cancel();
     // The edge does not change a stylesheet, so here the ETag and the short answer "not changed" are always asked for.
-    check('/assets/site.css is the stylesheet of this build', sha256(cssBytes) === build.files['assets/site.css'].h, 'the live stylesheet differs from dist/assets/site.css');
+    const cssIsNew = sha256(cssBytes) === build.files['assets/site.css'].h;
+    check('/assets/site.css is the stylesheet of this build', cssIsNew, cssIsNew ? '' : await whoIsOld('/assets/site.css', header(css, 'etag')));
     check('/assets/site.css carries an ETag', Boolean(header(css, 'etag')), 'no ETag header');
     if (header(css, 'etag')) {
       const again = await get('/assets/site.css', { headers: { 'if-none-match': header(css, 'etag') } });
       check('a stylesheet that did not change answers 304 to If-None-Match', again.status === 304, describe(again));
       await again.body?.cancel();
     }
+  }
+  // Every other stylesheet and script. New pages with an old script are a broken page, and no page shows it: on
+  // 25 December 2026 seven of these files were old at the edge, and the test, which read site.css alone, named none.
+  const code = build ? Object.keys(build.files).filter((path) => /^assets\/.+\.(css|js)$/.test(path) && path !== 'assets/site.css').sort(byCodeUnit) : [];
+  if (code.length) {
+    const wrong = [];
+    for (const path of code) {
+      const file = await get(`/${path}`);
+      const bytes = file.status === 200 ? new Uint8Array(await file.arrayBuffer()) : null;
+      if (!bytes) {
+        await file.body?.cancel();
+        wrong.push(`/${path}: ${describe(file)}`);
+      } else if (sha256(bytes) !== build.files[path].h) wrong.push(`/${path}: ${await whoIsOld(`/${path}`, header(file, 'etag'))}`);
+    }
+    check(`the other stylesheets and scripts (${code.length}) are those of this build`, wrong.length === 0, wrong.join('; '));
   }
   const font = build ? Object.keys(build.files).filter((path) => path.startsWith('assets/fonts/')).sort(byCodeUnit)[0] : null;
   if (font) {

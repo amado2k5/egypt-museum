@@ -158,7 +158,7 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
   assert.equal(run('Check that every media file of the index is in the bucket'), 'node tools/deploy/publish-media.mjs --environment production --require-complete');
   assert.match(run('Publish the changed files to R2 (or print the plan)'), /args=\(--environment production --dist dist --max-writes "\$MAX_WRITES"\)/);
   assert.match(run('Publish the changed files to R2 (or print the plan)'), /--commit "\$GITHUB_SHA" --time "\$\(date -u \+%Y-%m-%dT%H:%M:%SZ\)" --run "\$GITHUB_RUN_ID"/);
-  assert.match(run('Publish the changed files to R2 (or print the plan)'), /if \[ "\$PLAN_ONLY" = "true" \]; then args\+=\(--plan-only\); fi\n\s+if \[ "\$ALLOW_DELETES" = "true" \]; then args\+=\(--allow-deletes\); fi\n\s+node tools\/deploy\/publish\.mjs "\$\{args\[@\]\}"$/);
+  assert.match(run('Publish the changed files to R2 (or print the plan)'), /if \[ "\$PLAN_ONLY" = "true" \]; then args\+=\(--plan-only\); fi\n\s+if \[ "\$ALLOW_DELETES" = "true" \]; then args\+=\(--allow-deletes\); fi\n\s+if \[ "\$ANNOUNCE_ALL" = "true" \]; then args\+=\(--announce-all\); fi\n\s+node tools\/deploy\/publish\.mjs "\$\{args\[@\]\}"$/);
   assert.equal(run('Check that the land under the atlas is in the bucket'), 'node tools/deploy/publish-tiles.mjs --environment production --require-complete');
   // The site Worker binds the graph Worker by name, so the graph Worker is there first, with its connection.
   assert.equal(run('Deploy the graph Worker'), `npx wrangler deploy --config ${ENVIRONMENTS.production.graphConfig}`);
@@ -187,8 +187,11 @@ test('the inputs of the deploy workflows', () => {
     assert.match(head, /      plan_only:\n        description: .*\n        type: boolean\n        default: false/);
     assert.match(head, /      max_writes:\n        description: .*\n        type: string\n        default: "20000"/);
     assert.match(head, /      allow_deletes:\n        description: .*\n        type: boolean\n        default: false/);
-    assert.deepEqual([...head.matchAll(/^      ([a-z_]+):$/gm)].map((m) => m[1]), ['plan_only', 'max_writes', 'allow_deletes']);
+    // Only production is announced, so only its workflow can announce every page.
+    const all = file === 'deploy.yml' ? ['announce_all'] : [];
+    assert.deepEqual([...head.matchAll(/^      ([a-z_]+):$/gm)].map((m) => m[1]), ['plan_only', 'max_writes', 'allow_deletes', ...all]);
   }
+  assert.match(headOf(WORKFLOWS['deploy.yml']), /      announce_all:\n        description: .*\n        type: boolean\n        default: false/);
 });
 
 test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, and is never announced', () => {

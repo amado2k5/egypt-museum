@@ -5,7 +5,7 @@
 //
 //   node tools/deploy/publish.mjs --environment <production|uat> [--dist dist] [--plan-only]
 //        [--max-writes 20000] [--min-pages 1] [--allow-deletes] [--concurrency 32]
-//        [--commit <sha>] [--time <ISO time>] [--run <id>] [--changed-out <file>]
+//        [--commit <sha>] [--time <ISO time>] [--run <id>] [--changed-out <file>] [--announce-all]
 //   Environment variables: CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
 //
 // What it does, in order:
@@ -23,7 +23,9 @@
 //      files it needs. After every 10,000 writes it saves the progress manifest again, so the next run sends less;
 //   6. deletes the files that are no longer in the build;
 //   7. writes the manifest (last: its presence says that the deploy is complete), then the deploy record
-//      egypt/_meta/deploys/<id>.json, and writes the changed page addresses to a local file for IndexNow.
+//      egypt/_meta/deploys/<id>.json, and writes the changed page addresses to a local file for IndexNow. With
+//      --announce-all that file holds every page of the build: for the deploy after one whose smoke test failed,
+//      because that one published its pages and told nobody.
 //
 // What it may touch: keys under egypt/ in one of the museum's two buckets, and nothing else (lib/guard.mjs).
 import { appendFileSync, writeFileSync } from 'node:fs';
@@ -400,13 +402,13 @@ export async function publish({
 // ---------------------------------------------------------------------------------------------------------------
 // The command line
 
-const USAGE = 'usage: node tools/deploy/publish.mjs --environment <production|uat> [--dist dist] [--plan-only] [--max-writes 20000] [--min-pages 1] [--allow-deletes] [--concurrency 32] [--commit <sha>] [--time <ISO time>] [--run <id>] [--changed-out <file>]';
+const USAGE = 'usage: node tools/deploy/publish.mjs --environment <production|uat> [--dist dist] [--plan-only] [--max-writes 20000] [--min-pages 1] [--allow-deletes] [--concurrency 32] [--commit <sha>] [--time <ISO time>] [--run <id>] [--changed-out <file>] [--announce-all]';
 
 /** The command line. `makeStore` and `env` are replaced in tests. */
 export async function main(argv, { env = process.env, log = console.log, makeStore = null } = {}) {
   const options = parseArgs(argv, {
     values: ['environment', 'dist', 'max-writes', 'min-pages', 'concurrency', 'commit', 'time', 'run', 'changed-out'],
-    flags: ['plan-only', 'allow-deletes'],
+    flags: ['plan-only', 'allow-deletes', 'announce-all'],
   });
   if (!options.environment) throw Object.assign(new Error('--environment is needed'), { usage: true });
   const target = environment(options.environment);
@@ -427,7 +429,12 @@ export async function main(argv, { env = process.env, log = console.log, makeSto
     concurrency: wholeNumber(options.concurrency, 'concurrency', { fallback: 32, min: 1 }),
     commit: options.commit ?? null, time, run: options.run ?? null, log,
   });
-  if (options['changed-out']) writeFileSync(options['changed-out'], result.plan.changedPages.map((address) => `${address}\n`).join(''));
+  if (options['changed-out']) {
+    const every = options['announce-all'] ? Object.keys((await loadBuild(options.dist ?? 'dist')).files).map(pageAddress).filter((address) => address !== null) : [];
+    const addresses = [...new Set([...result.plan.changedPages, ...every])].sort(byCodeUnit);
+    if (options['announce-all']) log(`IndexNow is to be told of every page, not only of the changed ones: ${count(addresses.length)} addresses`);
+    writeFileSync(options['changed-out'], addresses.map((address) => `${address}\n`).join(''));
+  }
   if (env.GITHUB_OUTPUT) {
     appendFileSync(env.GITHUB_OUTPUT, `published=${result.published}\ndeploy_id=${result.id}\nwrites=${result.plan.writes.length}\ndeletes=${result.plan.deletes.length}\nclass_a=${result.plan.classA}\nfirst=${result.plan.first}\nchanged_pages=${result.plan.changedPages.length}\nrefused=${result.refused.length}\n`);
   }

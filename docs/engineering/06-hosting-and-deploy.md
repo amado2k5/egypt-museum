@@ -148,8 +148,10 @@ visitor's headers are made again for each answer, so a copy can never carry old 
 map view costs one read for each part and not two. A request that asks only "changed?" and finds no copy at the
 edge still leaves a copy there.
 
-Each copy carries a mark of the Worker (the header `x-museum-object` with the key of the object). A copy without
-the mark is never used (decision H8).
+Each copy carries a mark of the Worker (the header `x-museum-object` with the key of the object) and the time at
+which it was made (`x-museum-kept`). A copy without the mark is never used (decision H8). The Worker works out the age
+of a copy itself, and a copy that is too old, or has no time, is not used either (decision H26): the edge does not
+keep to the `max-age` of a copy (section 4, point 6).
 
 After a deploy, a visitor can get the page of before for up to 5 minutes (the edge copy) and a former address can
 miss its redirect for up to 60 seconds (the table in memory).
@@ -211,6 +213,12 @@ facts about a Worker come from `school.islam.museum`, which is a Worker on a Cus
 5. **The other headers of a Worker pass unchanged**: status codes (`308`, `404`), `Cache-Control`, the
    `Content-Security-Policy` (a policy that already allows scripts of the same host is not changed), and the rest.
    The zone adds `Strict-Transport-Security: max-age=2592000`.
+6. **The edge keeps the Worker's copies of `.css` and `.js` files for longer than they say.** Measured on
+   25 December 2026 after the second deploy (run 51732654403). The copies said `max-age=300`. For more than 50 minutes
+   after the upload, all eight stylesheets and scripts that the deploy had changed were still answered with the bytes
+   of the deploy before, in the smoke test and from this machine, while `HEAD`, which is answered from the bucket,
+   named the new files. The `.json` files that were compared were new. The live atlas showed four filters named "undefined"; the same page was right when a test browser got the scripts of the build. The zone's own `max-age=14400` (point 1) makes
+   a setting of the zone the likely cause; the setting itself was not read. Decision H26 makes it harmless.
 
 What this means for this museum:
 
@@ -399,6 +407,9 @@ the deploy, and red.
 give it 600 seconds: a new Custom Domain needs time for its certificate, and the edge may hold a page for 5
 minutes.
 
+Every stylesheet and script of the build is compared, not only `site.css`. When one is not of the build, the test asks
+with `HEAD` what the bucket holds, and says which of the two is old: the bucket or the edge's copy.
+
 ### `indexnow.mjs`
 
 `node tools/deploy/indexnow.mjs --paths <file> [--dry-run]`, with the key in the environment variable
@@ -528,19 +539,16 @@ The numbers are those of the plans of 24 December 2026 for set 38, from an empty
 of the day is right, and this page is only an example.** "Operations" are Class A operations of R2: $4.50 for a million,
 after a free million in each month. The free million belongs to the whole Cloudflare account, so islam.museum uses it too.
 
-### What to start next: sets 38 to 41 (written 25 December 2026, UTC)
+### What to start next (written 25 December 2026, UTC)
 
-The live museum shows set 37. Sets 38 to 41 are on `main`: 1,023 new accounts, 1,012 new pictures, the repairs of many records, pages that stand still while they load (D353), and a preview card for every
-page (D356). The last two changed the head of every page, so this deploy writes all pages once, and `max_writes` is large. Keep the order: a deploy that comes before its pictures stops and writes nothing.
-Media and Deploy production write at once: their field `plan_only` is **not** set when the form opens. Set it to see the plan first; such a run writes nothing, and its numbers are the right ones. "Dry run" of the Neo4j sync **is** set when the form opens.
+The founder started Media (run 51731487701), Neo4j sync (51732501419) and Deploy production (51732654403) for sets 38 to 41. All pictures, the graph and all 146,803 changed files are in place. The deploy ended red at its last check: the edge still
+gave old stylesheets and scripts (section 4, point 6). The repair is in the Worker, so it needs one more deploy, a small one:
 
 | # | Workflow | Branch | Inputs | What it will do |
 |---:|---|---|---|---|
-| 1 | **Media** | `main` | `environment: production`, `plan_only` not set, `max_writes: 40000` | 32,683 new files, 1,568 MB: 1,013 files of pictures and 31,670 preview cards |
-| 2 | **Deploy production** | `main` | `plan_only` not set, `max_writes: 155000` | About 147,000 files, 2.5 GB, about 20 minutes, about $0.70 at list price; 29 files to delete |
-| 3 | **Neo4j sync** | `main` | "Dry run" **cleared** | About 200 new records, 9,300 changed, 12 to remove. If nobody starts it, the run of next Monday does the same |
+| 1 | **Deploy production** | `main` | `plan_only` not set, `max_writes` as it stands (20000), `announce_all` **set** | A few files, the two Workers, the smoke test, then IndexNow for every page |
 
-**One thing by hand, after step 2.** Four pictures were hidden after they had gone to the bucket (D357). No page names them after the deploy, and the publisher never deletes. In the Cloudflare dashboard, open the bucket and
+**One thing by hand, after that deploy.** Four pictures were hidden after they had gone to the bucket (D357). No page names them after the deploy, and the publisher never deletes. In the Cloudflare dashboard, open the bucket and
 delete these twelve objects below `egypt/media/later/`, and then purge their twelve addresses `https://egypt.islam.museum/media/later/…` from the cache:
 
 - `cleveland-131998-400.avif`, `cleveland-131998-960.avif`, `cleveland-131998-1920.avif`
@@ -650,6 +658,8 @@ that lost a page. Merge `main` into the branch first.
 | "Set the graph Worker's secrets" | The message names the secret that is not set |
 | The smoke test | The site is live and something is wrong. The log and the run summary name each failed check in one sentence. A page that "differs from the built file" right after a deploy can be the edge copy of 5 minutes: the test already waited 10 minutes, so look further |
 | A warning about the graph database | The site is complete but for the explorer. Do what the warning says. No new deploy is needed |
+| The smoke test, "the edge still gives an old copy" | The files are right in the bucket. Since decision H26 a copy is at most 5 minutes old, so this should not happen again. A purge of the named addresses in the Cloudflare dashboard clears it |
+| Any step after the publisher | The pages are published and IndexNow was not told of them. Set `announce_all` in the next deploy: it then hears of every page |
 | IndexNow | A warning only. The pages are live |
 
 ## 11. What only a real deploy could prove
@@ -661,7 +671,7 @@ The list was written before the first deploy. The answers come from the runs of 
 | Can `CLOUDFLARE_API_TOKEN` create Workers, add the Custom Domain and set the secrets? | Yes, for the two production Workers. The two of UAT are not made yet |
 | Can a Custom Domain be made while the zone's wildcard record answers for the same name? | Yes |
 | Does R2 accept the publisher's requests as sent? | Yes: 150,610 files, and the pictures and tile archives before them. No error |
-| Does the Cache API work on the edge as in the local runtime? | For the graph service: the second request of the same question said `cf-cache-status: HIT`. For pages it is not measured |
+| Does the Cache API work on the edge as in the local runtime? | For the graph service: the second request of the same question said `cf-cache-status: HIT`. For the museum's files: no, the edge kept copies of `.css` and `.js` files ten times longer than their `max-age` (section 4, point 6) |
 | Does the edge change a page of this Worker in another way than on islam.museum? | No. One script tag, no ETag, as on the school's pages. Files that are not pages keep their ETag |
 | Does a plain `POST /` reach the Worker? | Yes: 405 |
 | How long does the first certificate take? | Less than 13 seconds: the smoke test began 5 seconds after the Worker was up and was over 13 seconds later |
@@ -828,3 +838,17 @@ the build of this second. Set aside: the same caching as production (a changed f
 
 **H25 · IndexNow runs last and cannot fail a deploy.** Why: it is a courtesy to search engines; the pages are
 live either way. UAT is never announced. Set aside: failing the run when IndexNow answers with an error.
+
+**H26 · The Worker judges the age of an edge copy itself (D358).** Why: the second deploy went red because the edge gave
+the old `site.css` for more than 50 minutes (section 4, point 6), so visitors had new pages with seven old files
+beside it. Each copy now carries the time at which it was made, and one older than its kind allows is replaced. A copy
+of the Worker of before has no time and is never used, so the repair works from the first request. Set aside: a purge
+after each deploy (it needs one more permission for the token, and clears the copies of pages that are still good); a
+hash in the names of the files (D17 keeps the names stable, because a changed name rewrites 141,000 pages); no copy of
+these files at the edge (a read of the bucket for each view); a change of the zone's settings (they belong to
+islam.museum too, and the next setting would break it again).
+
+**H27 · `announce_all`: a deploy can tell IndexNow of every page (D358).** Why: a run whose smoke test fails has
+published its pages and stops before IndexNow, and the next deploy compares with those pages and finds no change. Set
+aside: telling IndexNow although the smoke test failed (it would send search engines to a site with a fault); a list of
+pages not yet announced, kept in the bucket (more state for a rare case).
