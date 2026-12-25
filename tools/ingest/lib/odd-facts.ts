@@ -46,3 +46,30 @@ export function oddFact(cls: string, fact: Pick<Fact, 'k' | 'v'>, lastYear?: num
   if (fact.k === 'period' && NO_PERIOD.test(String(fact.v))) return 'period: words that say less than the date';
   return undefined;
 }
+
+/** A year that the source knows as a year, and not as a century or about. */
+const SURE = new Set(['day', 'month', 'year']);
+/** A statement on an office or a team that lies outside a life speaks of a namesake; a marriage is real and its year is not. */
+const OF_A_NAMESAKE = new Set(['held_office', 'member_of']);
+const LIFE = new Set([...OF_A_NAMESAKE, 'spouse_of']);
+
+interface Day { y: number; p?: string }
+type Statement = readonly [string, string, Record<string, unknown>?];
+
+/**
+ * Whether the first year of a statement lies outside the life of the person: 'statement' when all of it goes, 'year'
+ * when only its years go. 'end' when it began in the life and its last year lies after the death: that year goes. One
+ * year after the death is allowed, because two sources count the years in two ways.
+ */
+export function outsideLife(rel: Statement, start?: Day, end?: Day): 'statement' | 'year' | 'end' | undefined {
+  const { from, to } = rel[2] ?? {};
+  if (!LIFE.has(rel[0]) || typeof from !== 'number') return undefined;
+  // Before our era one king has the years of two chronologies: that he "reigned after his death" says nothing.
+  if (from < 0 || (start?.y ?? 0) < 0 || (end?.y ?? 0) < 0) return undefined;
+  const before = start !== undefined && SURE.has(start.p ?? '') && from < start.y;
+  const after = end !== undefined && SURE.has(end.p ?? '') && from > end.y + 1;
+  // A wedding at nine years: the marriage stays, and one of the two years is wrong. A child can be a caliph, so an office stays.
+  if (rel[0] === 'spouse_of' && start !== undefined && SURE.has(start.p ?? '') && from < start.y + 12) return 'year';
+  if (!before && !after) return typeof to === 'number' && end !== undefined && SURE.has(end.p ?? '') && to > end.y + 1 ? 'end' : undefined;
+  return OF_A_NAMESAKE.has(rel[0]) ? 'statement' : 'year';
+}

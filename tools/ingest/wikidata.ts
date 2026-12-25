@@ -22,7 +22,8 @@ import { labelFile, labelOnly, WIKIMEDIA_DESC } from './lib/labelonly.ts';
 import { keepRules, typesFile, verdict } from './lib/leftout.ts';
 import { tombNameIn } from './lib/tomb-name.ts';
 import { measureFacts, readMeasures } from './lib/measures.ts';
-import { oddFact } from './lib/odd-facts.ts';
+import { doubtOf, isAdoption, parentMark } from './lib/kinship.ts';
+import { oddFact, outsideLife } from './lib/odd-facts.ts';
 import { notableWork } from './lib/notable.ts';
 import { gapReader, gapsFile } from './lib/gaps.ts';
 import { labelProblems, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
@@ -156,6 +157,8 @@ const storedIds = new Set<string>();
 const ONE_PERSON = new Set(fixesFile().onePerson.map((row) => row[1]));
 const namedBy = new Map<string, Set<string>>();
 const childOf = new Map<string, { parent: string }[]>();
+/** "child|parent" → the word of doubt on the statement "child" of the parent (lib/kinship.ts). */
+const childDoubt = new Map<string, string>();
 const fromLabel = new Set<string>();
 const NAMING = [...Object.keys(EDGE), 'P40', 'P1366'];
 // An event, a person, a group, a work or a subject has a record when one line can say what it has to do with Egypt
@@ -209,6 +212,7 @@ for (const e of wdEntities()) {
   entityOf.set(e.q, e);
   for (const p of NAMING) for (const q of ids(e, p)) (namedBy.get(q) ?? namedBy.set(q, new Set()).get(q)!).add(p);
   for (const q of ids(e, 'P40')) push(childOf, q, { parent: e.q });
+  for (const x of e.c.P40 ?? []) { const word = doubtOf(quals(x)); if (word) childDoubt.set(`${val<unknown>(x)}|${e.q}`, word); }
 }
 { const idle = BELONG.unused(); if (idle.length) throw new Error(`schema/belong.json names ${idle.join(', ')}, and the harvest keeps no such event, person or subject`); }
 for (const q of NAMED_LABEL.keys()) if (!namedSeen.has(q)) throw new Error(`schema/wikidata-types.json names ${q}, and the stored file has no such entity`);
@@ -591,7 +595,9 @@ function build(k: Kept, id: string): Rec {
     const pred = EDGE[p];
     const factKey = FACT[p];
     if (!pred && !factKey) continue;
-    for (const item of best(e, p)) {
+    // Augustus: the natural father has the preferred rank, and Julius Caesar, who made him his son and heir, the normal one.
+    const stated = p === 'P22' || p === 'P25' ? [...new Set([...best(e, p), ...(e.c[p] ?? []).filter((x) => isAdoption(quals(x)))])] : best(e, p);
+    for (const item of stated) {
       const q = val<unknown>(item);
       if (typeof q !== 'string' || !/^Q\d+$/.test(q) || q === e.q) continue;
       // "Egypt" says nothing on the page of a temple. On the page of a person it is the reason why the person is in this museum.
@@ -625,6 +631,11 @@ function build(k: Kept, id: string): Rec {
         }
         if (p === 'P25') qual.role = 'mother';
         if (p === 'P22') qual.role = 'father';
+        if (p === 'P22' || p === 'P25') {
+          // Of Caesarion only the statement "child" of Julius Caesar has the word "allegedly".
+          const mark = parentMark(quals(item)) ?? childDoubt.get(`${e.q}|${q}`);
+          if (mark) { qual.cert = mark; bump(`child_of: ${mark}`); }
+        }
         // The jurisdiction of an office that names no country ("Amir" of the Tulunids), where it is a record.
         const of = office && typeof quals(item).P1001 === 'string' ? resolve(quals(item).P1001 as string) : undefined;
         if (of && of !== id) qual.of = of;
@@ -659,6 +670,15 @@ function build(k: Kept, id: string): Rec {
     }
     if (twoParents(rel, start?.y ?? end?.y)) bump('child_of: two fathers or two mothers of a person before the Romans, marked as uncertain');
   }
+  // A minister of 1949 who died in 1914 is another man of the same name.
+  if (k.cls === 'person') rel = rel.filter((r) => {
+    const why = outsideLife(r, start, end);
+    if (!why) return true;
+    console.log(`  outside the life: ${id} ${r[0]} ${r[1]} ${String(r[2]?.from)}`);
+    bump(`${r[0]}: a year outside the life of the person, the ${why} left out`);
+    for (const x of why === 'year' ? ['from', 'to', 'fromd', 'tod'] : why === 'end' ? ['to', 'tod'] : []) delete r[2]![x];
+    return why !== 'statement';
+  });
   // The source often gives an office twice, as a position with years and as a title with none. The relation with
   // no date is left out where the same office, in the same jurisdiction, has one with a date.
   const dated = (q: Record<string, unknown> | undefined) => q !== undefined && ['from', 'to', 'fromd', 'tod', 'at', 'atd'].some((x) => q[x] !== undefined);
@@ -689,7 +709,8 @@ function build(k: Kept, id: string): Rec {
       const target = resolve(parent);
       if (!target || target === id || !target.startsWith('person/') || rel.some((r) => r[0] === 'child_of' && r[1] === target)) continue;
       const s = src.push({ id: 'source/wikidata', loc: parent, url: `https://www.wikidata.org/wiki/${parent}`, at: HARVESTED }) - 1;
-      rel.push(['child_of', target, { s }]);
+      const cert = childDoubt.get(`${e.q}|${parent}`);
+      rel.push(['child_of', target, { s, ...(cert ? { cert } : {}) }]);
       bump('child_of from the statement "child" of the parent, for a person known by the label only');
     }
     for (const r of rel) {

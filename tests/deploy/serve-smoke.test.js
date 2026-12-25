@@ -110,7 +110,11 @@ test('the local server serves the built site as the Worker does', async (t) => {
 });
 
 test('the smoke test passes against the local server', async (t) => {
-  const site = await served(t, { serverOptions: { indexNowKey: KEY } });
+  // The home page names its preview card, and the card is there.
+  const files = siteFiles();
+  files['index.html'] = files['index.html'].replace('</head>', '<meta property="og:image" content="https://egypt.islam.museum/share.jpg"></head>');
+  files['share.jpg'] = bytesOf(900, 8);
+  const site = await served(t, { serverOptions: { indexNowKey: KEY }, files });
   const lines = [];
   const code = await smokeMain(['--origin', site.origin, '--dist', site.dist, '--media-index', site.index, '--marker', 'The museum of Egypt'], { env: { INDEXNOW_KEY: KEY }, log: (line) => lines.push(line) });
   const text = lines.join('\n');
@@ -123,10 +127,18 @@ test('the smoke test passes against the local server', async (t) => {
     '/sitemap.xml answers 200 as XML and parses', '/llms.txt answers 200 as text and is not empty', 'an unknown address answers 404, not 200',
     '/person/hatshepsut redirects (301) to /person/hatshepsut/', 'the former address /place/syene/ redirects (301) to /place/aswan/',
     '/media/met/1-960.avif answers 200 and is kept for a year', 'a range request for /media/met/1-960.avif answers 206 with the part',
-    '/place/aswan/ is the page of this build', 'the IndexNow key file answers with the key', 'the home page contains "The museum of Egypt"',
+    '/place/aswan/ is the page of this build', 'the preview card /share.jpg answers 200 as a JPEG', 'the IndexNow key file answers with the key', 'the home page contains "The museum of Egypt"',
   ]) assert.ok(text.includes(`ok    ${name}`), `missing check: ${name}\n${text}`);
   // The key is never printed.
   assert.doesNotMatch(text, new RegExp(KEY));
+});
+
+test('the smoke test fails when the preview card of a page is not there', async (t) => {
+  const files = siteFiles();
+  files['index.html'] = files['index.html'].replace('</head>', '<meta property="og:image" content="https://egypt.islam.museum/media/share/met/9.jpg"></head>');
+  const site = await served(t, { files });
+  const { checks } = await smoke({ origin: site.origin, dist: site.dist });
+  assert.deepEqual(checks.filter((c) => !c.ok).map((c) => c.name), ['the preview card /media/share/met/9.jpg answers 200 as a JPEG']);
 });
 
 test('the smoke test passes with no build at hand: the pages come from the live sitemap', async (t) => {

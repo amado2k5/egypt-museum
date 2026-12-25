@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { familyNamed, familyOfIndexFile, familyOfKey, familyOfPack } from '../tools/media/lib/pack-family.ts';
 import { cutIndex, indexLine, readIndex, writeIndex } from '../tools/media/lib/pack-index.ts';
 import { packName, packNumber, planPacks, tarBytes, type FileEntry, type IndexLine } from '../tools/media/lib/pack-plan.ts';
-import { baseOfKey, keyOfBase, originalOf, publishedKeys } from '../tools/media/lib/published.ts';
+import { baseOfKey, keyOfBase, originalOf, publishedKeys, shareKey } from '../tools/media/lib/published.ts';
 import { TAR_END, tarHeader, tarPadding } from '../tools/media/lib/tar-write.ts';
 import { fileKey, keysOf, widthsFor } from '../tools/media/lib/widths.ts';
 
@@ -27,12 +27,17 @@ test('widths: the standard widths below the original, then the original up to 19
 
 test('a media record publishes its widths, a veil for human remains, and nothing when it is hidden', () => {
   const file = { base: 'met/5', w: [400, 960], fmt: 'avif' };
-  assert.deepEqual(publishedKeys({ file }), ['met/5-400.avif', 'met/5-960.avif']);
+  assert.deepEqual(publishedKeys({ file }), ['met/5-400.avif', 'met/5-960.avif', 'share/met/5.jpg']);
   assert.deepEqual(publishedKeys({ file, flags: ['human-remains'] }), ['met/5-400.avif', 'met/5-960.avif', 'met/5-veil.avif']);
   assert.deepEqual(publishedKeys({ file, flags: ['prophet-depiction'] }), []);
   assert.deepEqual(publishedKeys({}), []);
+  // Human remains and a hidden picture get no preview card: nobody in a chat chose to see them.
+  assert.equal(shareKey({ file, flags: ['human-remains'] }), undefined);
+  assert.equal(shareKey({ file, flags: ['prophet-depiction'] }), undefined);
+  assert.equal(baseOfKey('share/met/5.jpg'), 'met/5');
+  assert.ok(keyOfBase('share/met/5.jpg', 'met/5') && !keyOfBase('share/met/5.jpg', 'met/55'));
   // A model, a film and a sound publish their own file beside the still.
-  assert.deepEqual(publishedKeys({ file, play: { key: 'petrie/uc1.glb', n: 5 } }), ['met/5-400.avif', 'met/5-960.avif', 'petrie/uc1.glb']);
+  assert.deepEqual(publishedKeys({ file, play: { key: 'petrie/uc1.glb', n: 5 } }), ['met/5-400.avif', 'met/5-960.avif', 'share/met/5.jpg', 'petrie/uc1.glb']);
   assert.deepEqual(publishedKeys({ play: { key: 'sound/a.m4a', n: 5 } }), ['sound/a.m4a']);
   assert.deepEqual(publishedKeys({ file, play: { key: 'film/a.mp4', n: 5 }, flags: ['prophet-depiction'] }), []);
   assert.ok(!keyOfBase('petrie/uc1.glb', 'petrie/uc1'));
@@ -139,6 +144,8 @@ test('a family of packs has its own names and numbers', () => {
   assert.equal(familyOfKey('met/5-400.avif').name, 'main');
   assert.equal(familyOfKey('description/1267830-400.avif').name, 'plates');
   assert.equal(familyOfKey('later/met-447000-400.avif').name, 'later');
+  assert.equal(familyOfKey('share/later/met-447000.jpg').name, 'share');
+  assert.equal(familyOfPack('share-0001.tar')?.name, 'share');
   assert.equal(familyOfPack('pack-0003.tar')?.name, 'main');
   assert.equal(familyOfPack('later-0001.tar')?.name, 'later');
   assert.equal(familyOfIndexFile('files-later00.jsonl')?.name, 'later');

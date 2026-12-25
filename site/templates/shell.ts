@@ -21,7 +21,7 @@ export type PageOpts = {
   hall?: string;
   /** Extra elements for the head (JSON-LD, extra styles or scripts for one page family). */
   head?: Raw;
-  /** A picture for link previews (an absolute path). */
+  /** The picture of the page (the path of a derivative). A link preview shows its card (`cardOf`). */
   image?: string;
   /** Layout class on <body>. */
   layout?: string;
@@ -30,6 +30,17 @@ export type PageOpts = {
   /** Extra scripts at the end of the body. */
   scripts?: string[];
 };
+
+/** The card of a page that has no picture of its own (tools/dev/share-card.ts). */
+const MUSEUM_CARD = '/share.jpg';
+/**
+ * The preview card of a picture: `/media/met/5-960.avif` gives `/media/share/met/5.jpg`. Many programs that make a
+ * preview do not show AVIF, and every card has the shape that they ask for (tools/media/share.ts, D356).
+ */
+export function cardOf(image: string | undefined): string {
+  const base = /^\/media\/(.+)-\d+\.avif$/.exec(image ?? '')?.[1];
+  return base ? `/media/share/${base}.jpg` : MUSEUM_CARD;
+}
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 
@@ -145,12 +156,17 @@ ${raw(FIRST_FONTS)}
 ${AV_HEAD}` : ''}
 <script src="/assets/theme.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="${t('site.title')}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${o.title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${canonical}">
-${o.image ? h`<meta property="og:image" content="${site.origin}${o.image}">` : ''}
+<meta property="og:image" content="${site.origin}${cardOf(o.image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${cardOf(o.image) === MUSEUM_CARD ? t('share.alt') : o.title}">
+<meta name="twitter:card" content="summary_large_image">
 ${o.head ?? ''}
 </head>
 <body${o.layout ? raw(` class="${o.layout}"`) : ''}${walk ? h` data-next="/story/${walk.slug}/show/" data-next-title="${walk.title}"` : ''}>

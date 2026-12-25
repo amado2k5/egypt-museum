@@ -131,7 +131,8 @@ test('the check licences reports a person who is never shown and has a picture',
     id: 'media/commons-1', kind: 'image', label: 'A picture', lic: 'cc0', credit: 'A', page: 'https://example.org/1',
     file: { base: 'commons/1', w: [400], fmt: 'avif' }, src: [{ id: 'source/test' }], prov: { by: 'test', v: 1 },
   } }];
-  const index = { packs: [{ name: 'pack-0001.tar', sha256: 'b'.repeat(64), bytes: 4096, files: 1 }], lines: [{ k: 'commons/1-400.avif', h: 'a'.repeat(64), n: 10, p: 'pack-0001.tar' }] };
+  const index = { packs: [{ name: 'pack-0001.tar', sha256: 'b'.repeat(64), bytes: 4096, files: 1 }, { name: 'share-0001.tar', sha256: 'b'.repeat(64), bytes: 4096, files: 1 }],
+    lines: [{ k: 'commons/1-400.avif', h: 'a'.repeat(64), n: 10, p: 'pack-0001.tar' }, { k: 'share/commons/1.jpg', h: 'a'.repeat(64), n: 10, p: 'share-0001.tar' }] };
   const person = (flags: string[], img: string[]) => [{ file: 'data/person/test-00.jsonl', line: 3, id: 'person/a', img, flags }];
   const messages = (flags: string[], img: string[]) => licenceProblems(media, person(flags, img), index, { cc0: { copy: true } }).map((p) => p.message);
   assert.deepEqual(messages(['no-depiction'], ['media/commons-1']), ['person/a: is flagged no-depiction (a person who is never shown) and has a picture in img']);

@@ -217,7 +217,7 @@ test('the parts are asked for by name, and only when they are asked for', async 
 
 test('the media index and the records in git hold what a deploy asks for', async () => {
   const media = await mediaParts(new URL('derived/media', ROOT).pathname);
-  assert.deepEqual(media.pictures.map((p) => p.family), ['av', 'later', 'pack', 'plates']);
+  assert.deepEqual(media.pictures.map((p) => p.family), ['av', 'later', 'pack', 'plates', 'share']);
   assert.match(media.model.k, /\.glb$/);
   assert.match(media.film.k, /\.mp4$/);
   assert.match(media.sound.k, /\.m4a$/);

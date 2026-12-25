@@ -20,6 +20,9 @@ A point that is settled is deleted here, with the commit that settled it.
    (OFAC, recent actions of that day), and islam.museum's document says that no list has it. The museum names the movement neutrally in five chapters
    and one account, says that Egypt's government declared it a terrorist organisation, and links to none of its media. May this
    stay? If not, the account goes and the texts say "a religious movement" (D321).
+7. **The block list has a gap.** One listed group is missing in islam.museum's list of blocked names, and so in this museum's check `safety`, which was made from it. No page here names the group. The final report of the session gives the name.
+8. **A second alarm clock for the graph database.** The Worker asks the database once a day, so that it does not pause (D284). The workflow "Neo4j keep awake" does
+   the same but starts only by hand. Should it have a timer too?
 
 ## 2. Texts that rest on one source, or on a weak one
 
@@ -152,8 +155,6 @@ the audio descriptions and captions of the films. The method page says so.
   sampled before their repair, with about 5 wrong of 60 for places and 5 of 50 for monuments.
 - Left out of the library: the census of 1882 (two pictures only), volume 2 of the census of 1917 (no table of villages), and the end of part 8 of the
   Khitat, which the scan does not have.
-- **Records that may mix two people of one name.** Seven records hold an office from after the death or before the birth: Mohammed Sultan, Mustafa Fahmi, Rashwan Mahfouz, Muhammad Mahmoud, Muhammad Abd al-Hadi
-  al-Gindi, Naguib Iskander and Hassan Nashaat. Somebody has to look at the entries of Wikidata one by one.
 - **Records with a weak line that no page of ours settles**: the parents and husband of Hetepheres I; "died in Saqqara" for General Djehuty, whose tomb our books do not know; "successor of Scorpion I" for the ruler Crocodile;
   Khasekhem and Khasekhemwy as two kings, although Weigall takes them for one; Athanasius and Menas as "buried in" churches of the 20th century that hold their relics.
 - **When a parliament or a council ended.** 451 groups have a first year and no last year. A missing last year does not prove that the group still exists, so the page says nothing about it.
@@ -161,6 +162,7 @@ the audio descriptions and captions of the films. The method page says so.
 - The real Safari, a real phone, a screen reader, a paper printer. The checks use Playwright's builds of Chromium, WebKit (the engine of
   Safari) and Firefox, at fourteen sizes, with and without JavaScript. Four pages were printed to PDF and looked at.
 - Audio description of films with sound (WCAG 1.2.5) is not there. The accessibility page says so.
+- **The preview cards in the real chat apps** (D356). The files and the lines in the pages are checked; how each app shows them is not, because that needs an account in each.
 - What visitors search for. The words of the search guides are the builder's guess.
 
 ## 8. Rights and credits to look at again

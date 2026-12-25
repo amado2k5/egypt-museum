@@ -37,9 +37,10 @@ const WANT = new Set([
 // P1001 and P1480 were added for the statements of rule. Their ids were read from the harvested entities, on
 // statements of the property P39: P1001 is the qualifier that names Egypt on "Mamluk sultan" and the Tulunids on
 // "Amir"; P1480 is the qualifier beside the two years of 17 statements "pharaoh". The harvest holds no label for
-// a property, and none for the value Q5727902 of P1480 (schema/rulers.json, `about_dates`).
+// a property, and none for the value Q5727902 of P1480 (schema/rulers.json, `about_dates`). P1039 and P5102 tell a father
+// by adoption and a disputed father from a plain one (lib/kinship.ts).
 const QUAL = new Set(['P580', 'P582', 'P585', 'P1545', 'P1365', 'P1366', 'P642', 'P1326', 'P1319', 'P518', 'P2241',
-  'P1001', 'P1480']);
+  'P1001', 'P1480', 'P1039', 'P5102']);
 const QUAL_ALL = new Set(['P1480']);
 
 type Snak = { snaktype: string; datatype?: string; datavalue?: { type: string; value: any } };

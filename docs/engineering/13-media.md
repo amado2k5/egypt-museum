@@ -228,6 +228,13 @@ before the records exist. It is a head start for a long run; the packs still tak
 `--workers 3` takes fewer pictures at a time (1 to 4), so that a build or a check can run beside a long run inside
 the limit of four workers. `--sets bonfils,frith-egypt` makes only the media records of those Commons sets.
 
+### The preview cards
+
+`node tools/media/share.ts <folder of packs> …` makes the picture that a chat or a feed shows when somebody sends a link (D356): one JPEG of 1200 × 630 for
+each picture that may be shown, `share/<base>.jpg`, with the whole picture on the ground of the dark theme. It reads the derivatives from the packs. After new pictures: pack them first, then make their cards, then
+`node tools/media/pack.ts --family share`. The files are served as "never changes" like all media, so a card with another look needs another name. When a picture is flagged later, its card and its files leave the packs with the next `pack.ts`, but nothing leaves the bucket by itself: delete `egypt/media/share/<base>.jpg` and the files of the picture there by hand, and purge their addresses. `shareKey` in `lib/published.ts` says which pictures have one: none that is
+hidden, and none of human remains. `tools/check/built.ts` stops a page that names such a card. The card of pages without a picture is `site/static/share.jpg`; `node tools/dev/share-card.ts` draws it again.
+
 ## 5. The packs and the index
 
 The files are not in git and this Mac holds no R2 credentials. They travel as packs.
@@ -450,6 +457,7 @@ ran with. On 24 December 2026 the packs of these families lay in three places on
 |---|---|
 | `pack-0001.tar` to `pack-0008.tar` | `/Volumes/egypt-build/out/scratch-pictures/work/media-packs/` |
 | `plates-0001.tar` | `/Volumes/egypt-build/out/plates/work/media-packs/` |
+| `share-0001.tar` | `/Volumes/egypt-build/out/media-packs/` |
 | `av-0001.tar` | `/Volumes/egypt-build/out/media-packs/` (the packs `pack-0001` to `pack-0003` in this folder are old: never upload them) |
 
 Before an upload, compare each pack with `derived/media/packs.json`: its size and its SHA-256. The packs of an older run can hold
