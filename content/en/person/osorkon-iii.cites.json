@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.723","hash":"e9b4948406bd47d2","status":"verified","terms":["Osorkon","Bubastis"],"missing":["Piye"],"hint":["king Osorkon III of the Twenty Third Dynasty at Bubastis"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n722"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.726","hash":"493d12e3b09958b7","status":"verified","terms":["Takelot"],"hint":["coregent with an otherwise unknown Takelot, the third of the name"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n725"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.726","hash":"6e27314ecc9499d1","status":"verified","terms":["Osorkon"],"missing":["Shepenupet"],"hint":["the daughter of Osorkon III"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n725"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.726","hash":"8d7b77401552f8f7","status":"verified","terms":["Thebes","Amun"],"hint":["the fortune of Amon","sacerdotal princess of Thebes"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n725"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.726","hash":"cd5e425d6ff36dd7","status":"verified","terms":["Nubian"],"missing":["Piye","Amenirdis","Shepenupet"],"hint":["with an appearance of legitimacy","Amenardis, to be adopted by Shepnupet"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n725"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.729","hash":"873f20ed122a8245","status":"verified","terms":["Osorkon","Thebes"],"hint":["a modest chapel, erected under Osorkon III","showing clearly the new capacity"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n728"},
+{"s":"source/wikidata","loc":"Q515584","hash":"6e27314ecc9499d1","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q515584","hash":"a51fb1288fcd0d7f","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q718214","hash":"a51fb1288fcd0d7f","status":"unverifiable-by-index"}
+]}
