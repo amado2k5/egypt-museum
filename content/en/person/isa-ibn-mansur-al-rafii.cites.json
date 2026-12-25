@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.899","hash":"215b3db15f082de6","status":"verified","missing":["Copts"],"hint":["وسبى القبط وقتل مقاتلتهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n898"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.899","hash":"547b78c13d501a64","status":"verified","hint":["وحل لواءه","بلباس البياض","ونسب الحدث إليه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n898"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.899","hash":"cb42f589d9188cbf","status":"verified","hint":["فانتقضت أسفل الأرض","وأخرجوا العمال لسوء سيرتهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n898"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.899","hash":"d3da0129bcc54c40","status":"verified","missing":["Afshin"],"hint":["الأفشين","وأسرا منهم وقتلا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n898"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.901","hash":"a805cb7f5f13724f","status":"verified","missing":["Dome","Air","Citadel"],"hint":["عيسى بن منصور الثانية","فى قبة الهواء بعد عزله"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n900"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.55","hash":"a805cb7f5f13724f","status":"verified","terms":["Dome","Air","Citadel"],"hint":["Citadel of Cairo now stands"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n54"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.62","hash":"8c4c432b33b4b962","status":"verified","hint":["villages burnt","sold as slaves"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n61"}
+]}
