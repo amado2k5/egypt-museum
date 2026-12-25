@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"544207","hash":"412f7d5437f4bcff","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544208","hash":"412f7d5437f4bcff","status":"unverifiable-by-index"},
+{"s":"source/naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907","loc":"p.61","hash":"1deb28c55bae50e7","status":"verified","terms":["Kawit","Kemsit"],"missing":["Mentuhotep"],"hint":["the only royal favourite"],"offset":0,"leaf":"https://archive.org/details/the-xith-dynasty-temple-at-deir-el-bahari-28/page/n60"},
+{"s":"source/naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907","loc":"p.62","hash":"26b3b6c546bc77d3","status":"verified","terms":["Hathor"],"hint":["only royal favourite"],"offset":0,"leaf":"https://archive.org/details/the-xith-dynasty-temple-at-deir-el-bahari-28/page/n61"},
+{"s":"source/naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907","loc":"p.62","hash":"315ebc1d2a7b30e7","status":"verified","hint":["assigned to the Metropolitan Museum"],"offset":0,"leaf":"https://archive.org/details/the-xith-dynasty-temple-at-deir-el-bahari-28/page/n61"},
+{"s":"source/naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907","loc":"p.62","hash":"79a58f0fa01eb1ba","status":"verified","hint":["passage of a man's body","small and delicately formed"],"offset":0,"leaf":"https://archive.org/details/the-xith-dynasty-temple-at-deir-el-bahari-28/page/n61"},
+{"s":"source/naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907","loc":"p.65","hash":"d637087282a64f07","status":"verified","missing":["Henhenet"],"hint":["part of them being painted only"],"offset":0,"leaf":"https://archive.org/details/the-xith-dynasty-temple-at-deir-el-bahari-28/page/n64"}
+]}

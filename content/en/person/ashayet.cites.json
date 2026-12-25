@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/met-open-access","loc":"544533","hash":"5c7818a7e8e1a1b7","status":"unverifiable-by-index"},
+{"s":"source/naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-28-1907","loc":"p.44","hash":"c2017c20ddfacd26","status":"verified","missing":["Ashayet"],"hint":["with his wife, Queen Aashait"],"offset":0,"leaf":"https://archive.org/details/the-xith-dynasty-temple-at-deir-el-bahari-28/page/n43"},
+{"s":"source/naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-30-1907","loc":"p.34","hash":"2cd5e8b6c9837cab","status":"verified","hint":["more than one thousand","done by Mme"],"offset":0,"leaf":"https://archive.org/details/the-xith-dynasty-temple-at-deir-el-bahari-30/page/n33"},
+{"s":"source/naville-edouard-the-xith-dynasty-temple-at-deir-el-bahari-30-1907","loc":"p.34","hash":"4eaad19d69256715","status":"verified","missing":["Ashayet"],"hint":["light green dress"],"offset":0,"leaf":"https://archive.org/details/the-xith-dynasty-temple-at-deir-el-bahari-30/page/n33"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.81","hash":"dc9a47eac0cfa388","status":"verified","missing":["1921"],"hint":["must be another tomb there","wooden statue and mummy"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n80"},
+{"s":"source/wikidata","loc":"Q19280","hash":"c2017c20ddfacd26","status":"unverifiable-by-index"}
+]}
