@@ -157,7 +157,7 @@ the audio descriptions and captions of the films. The method page says so.
 - **Records with a weak line that no page of ours settles**: the parents and husband of Hetepheres I; "died in Saqqara" for General Djehuty, whose tomb our books do not know; "successor of Scorpion I" for the ruler Crocodile;
   Khasekhem and Khasekhemwy as two kings, although Weigall takes them for one; Athanasius and Menas as "buried in" churches of the 20th century that hold their relics.
 - **When a parliament or a council ended.** 451 groups have a first year and no last year. A missing last year does not prove that the group still exists, so the page says nothing about it.
-- Everything that only a real deploy can prove (`06`, section 11).
+- Two things of the live museum: the daily heartbeat of the graph database, and the rate limit of the graph service (`06`, section 11). The UAT copy was never deployed.
 - The real Safari, a real phone, a screen reader, a paper printer. The checks use Playwright's builds of Chromium, WebKit (the engine of
   Safari) and Firefox, at fourteen sizes, with and without JavaScript. Four pages were printed to PDF and looked at.
 - Audio description of films with sound (WCAG 1.2.5) is not there. The accessibility page says so.
