@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.35","hash":"0a57e06b9c2670fe","status":"verified","missing":["Greek"],"hint":["only writer","Sharpe"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n34"},
+{"s":"source/mahaffy-the-empire-of-the-ptolemies-1895","loc":"p.35","hash":"70a659ac827d58a7","status":"verified","hint":["antiquated"],"offset":0,"leaf":"https://archive.org/details/empireofptolemie00maha/page/n34"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.13","hash":"b4d85bd6fe590db9","status":"verified","hint":["moral worth"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n12"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.9","hash":"269452575524d0b2","status":"verified","terms":["Europe"],"hint":["the use of paper"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n8"}
+]}

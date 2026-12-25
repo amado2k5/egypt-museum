@@ -1,0 +1,5 @@
+{"v":1,"cites":[
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.103","hash":"e2cebeff59f0f00c","status":"verified","hint":["Pococke","accurate"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n102"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.104","hash":"b25dcb786ab1a634","status":"verified","terms":["Bandits","Qurna"],"hint":["fourteen","stopped up","bandits"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n103"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.224","hash":"3b8b98faf2f471e4","status":"verified","terms":["Memnon"],"missing":["Greek","Colossi"],"hint":["Pococke","Memnon"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n223"}
+]}

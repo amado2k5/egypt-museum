@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.5-1 p.470","hash":"fa4927609b45f8e5","status":"verified","terms":["Latin"],"hint":["Savary","Marracci"],"offset":0},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.36","hash":"4db0e0cd61bb5823","status":"verified","terms":["Volney"],"missing":["Delta"],"hint":["Savary","Volney"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n35"},
+{"s":"source/savary-letters-on-egypt-1787","loc":"","hash":"02185d1216d80fbf","status":"unverifiable-by-index"},
+{"s":"source/savary-letters-on-egypt-1787","loc":"","hash":"e5f26e2e98e2a0cc","status":"unverifiable-by-index"}
+]}
