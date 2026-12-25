@@ -3,7 +3,7 @@ by: Claude Opus 5.6
 written: 2026-12-24
 ---
 
-In the reign of Muhammad the people of [Cairo](/place/cairo/) kept lamps burning at their doors all night, for fear of the sultan. He walked the streets with his friends, attacked passers-by and broke into houses. {cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.236 "keep lights burning at their doors"}
+In the reign of Muhammad the people of [Cairo](/place/cairo/) kept lamps burning at their doors all night, for fear of the sultan. He walked the streets with his friends, attacked passers-by and broke into houses. Women were not safe from them. {cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.236 "keep lights burning at their doors|women of respectability were not safe"}
 
 He was fourteen or fifteen in 1496, when his father [Qaitbay](/person/qaitbay/) died after 29 years on the throne. {cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.233 "a lad of fourteen or fifteen years|1496"} His mother, Asilbay, was an enslaved woman of the palace who became free through his birth. {cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.238 "slave-girl in Kaitbai's Harem"} Two officers fought over power and over him. For weeks their men fought in the streets and robbed the city. {cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.236 "fought mercilessly for weeks"} To pay his soldiers, money was taken from people with whips and hot irons. {cite:muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896 p.237 "application of burning iron"}
 
