@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.496","hash":"9ae5910bbe50fa00","status":"verified","hint":["usual method of succession"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n495"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.538","hash":"233260e5d4cba9e5","status":"verified","terms":["Karnak","Cairo"],"missing":["1.7"],"hint":["alabaster statue"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n537"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.595","hash":"cc4ae335acf98229","status":"verified","terms":["Amun"],"hint":["Mortuary Temple of Amenertais","sacrificing to Amon"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n594"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.726","hash":"8a6df2faa6e31cf9","status":"verified","hint":["fortune of Amon","adopted by Shepnupet"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n725"},
+{"s":"source/wikidata","loc":"Q270393","hash":"20b93e1ff9649308","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q30891142","hash":"233260e5d4cba9e5","status":"unverifiable-by-index"}
+]}

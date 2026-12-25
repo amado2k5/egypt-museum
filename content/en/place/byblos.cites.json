@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.691","hash":"6ba85a8383bad210","status":"verified","terms":["Wenamun"],"hint":["Wenamon","cedar"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n690"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.692","hash":"6135469a02f6ff0e","status":"verified","missing":["Byblos","Lebanon"],"hint":["timber for the great and august barge"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n691"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.693","hash":"fce3b0d8cad4c2cf","status":"verified","terms":["Lebanon"],"hint":["heavens open","six ships"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n692"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.73","hash":"8cb35f3bcc0dfd8f","status":"verified","terms":["Montet","Menkaure","Unas","Pepi"],"hint":["Unas","Menkaura","Pepy II"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n72"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.337","hash":"4ed298132ef5e90d","status":"verified","terms":["Men"],"missing":["Byblos"],"hint":["people of Gubla are slain","food or grain"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n336"},
+{"s":"source/pfeiffer-tell-el-amarna-and-the-bible","loc":"","hash":"2909cdab09e80796","status":"verified","terms":["Amarna","Rib"],"missing":["Hadda"],"hint":["Rib-Addi of Byblos"],"leaf":"https://www.gutenberg.org/ebooks/58065"}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"1c21207bd7735c41","status":"verified","terms":["18","1953"],"hint":["declared a republic"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.92","hash":"e62654fd695d9ed4","status":"verified","terms":["Farouk","1936"],"hint":["April 28, 1936","Faruk"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.94","hash":"6ad98c55db0fa480","status":"verified","terms":["1942"],"missing":["Farouk"],"hint":["ordered the king","February 2, 1942"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.97","hash":"76b8a30a343c6a67","status":"verified","terms":["1951","Sudan"],"missing":["Britain"],"hint":["king of Egypt and Sudan"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-1923","loc":"p.5","hash":"8cdc439dfcac0c4f","status":"verified","hint":["أسرة محمد على","حل مجلس النواب","بموافقة ثلثى"],"offset":0,"leaf":"https://manshurat.org/node/1676"},
+{"s":"source/egypt-constitution-1923","loc":"p.6","hash":"ed45c7f6282f94e3","status":"verified","hint":["القائد الأعلى"],"offset":0,"leaf":"https://manshurat.org/node/1676"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.976","hash":"39296fff35022b35","status":"verified","terms":["15","1922","Fuad"],"hint":["15 March 1922"],"offset":0},
+{"s":"source/frus-1952-54v09p2","loc":"p.1845","hash":"e425844f7cf9cafe","status":"verified","terms":["1952"],"hint":["ultimatum","baby son"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"}
+]}

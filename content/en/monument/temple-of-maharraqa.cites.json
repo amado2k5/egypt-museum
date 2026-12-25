@@ -1,5 +1,6 @@
 {"v":1,"cites":[
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.683","hash":"1313e8090a6a1a38","status":"verified","terms":["Ptolemies","Romans"],"hint":["town of the sacred sycamore"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n682"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.683","hash":"152bd1b7c53b9ecf","status":"verified","missing":["1914"],"hint":["Byzantine Fortress of Mehendi"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n682"},
-{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.683","hash":"24092b7f92673efe","status":"verified","hint":["The spiral staircase"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n682"}
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.683","hash":"24092b7f92673efe","status":"verified","hint":["The spiral staircase"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n682"},
+{"s":"source/museo-egizio-photo-maharraqa","loc":"","hash":"48d91c5cf2d6f44d","status":"unverifiable-by-index"}
 ]}

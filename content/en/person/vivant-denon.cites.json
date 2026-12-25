@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.497","hash":"97637d4de725b770","status":"verified","terms":["Dendera","Zodiac","Paris"],"hint":["Zodiac of Dendera","Paris"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n496"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.383","hash":"f6e03d11200599c2","status":"verified","missing":["Red","Monastery","Mamluk"],"hint":["Denon","fired"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n382"},
+{"s":"source/linda-hall-dominique-vivant-denon-2015","loc":"","hash":"443f7773e77cfa69","status":"unverifiable-by-index"},
+{"s":"source/linda-hall-dominique-vivant-denon-2015","loc":"","hash":"865615f0c76568c4","status":"unverifiable-by-index"},
+{"s":"source/linda-hall-dominique-vivant-denon-2015","loc":"","hash":"97637d4de725b770","status":"unverifiable-by-index"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.207","hash":"d021ace582398ccd","status":"verified","missing":["Thebes"],"hint":["clapped their hands"],"offset":1,"leaf":"https://archive.org/details/historyofancient0000russ/page/n207"}
+]}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.100","hash":"576fb1bf45eda6c9","status":"verified","hint":["fifteen rosettes","wave slightly"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n99"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.99","hash":"aeb7bc658cd72f68","status":"verified","hint":["February, 1914"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n98"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.99","hash":"d480b8fada740492","status":"verified","missing":["Nobody"],"hint":["is a mystery","within arm's reach"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n98"},
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.99","hash":"e88a0125f04828fb","status":"verified","hint":["flooding of storm water and mud"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n98"},
+{"s":"source/kings-and-queens-of-ancient-egypt-1924","loc":"p.58","hash":"6eb4d8c5964fd152","status":"verified","terms":["Senusret"],"missing":["Sithathoriunet","Lahun"],"hint":["her father Senusert II"],"offset":0,"leaf":"https://archive.org/details/kingsqueensofanc00unse/page/n57"},
+{"s":"source/kings-and-queens-of-ancient-egypt-1924","loc":"p.58","hash":"a52d3526f2bca118","status":"verified","terms":["Cairo","York"],"hint":["Cairo and New York Museums"],"offset":0,"leaf":"https://archive.org/details/kingsqueensofanc00unse/page/n57"},
+{"s":"source/met-open-access","loc":"544232","hash":"70a0db8f5fc5b007","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.122","hash":"6eb4d8c5964fd152","status":"verified","terms":["Lahun"],"missing":["Sithathoriunet","Senusret"],"hint":["south side of the pyramid of Lahun"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n121"},
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.122","hash":"aeb7bc658cd72f68","status":"verified","hint":["After a few cuts of the pick"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n121"}
+]}

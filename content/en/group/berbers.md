@@ -3,7 +3,7 @@ by: Claude Opus 5.6
 written: 2026-12-24
 ---
 
-The people whom others call Berbers live from the Egyptian border to the Atlantic, and Egypt has its own. {cite:encyclopaedia-of-islam-2 v.1 p.1233 "Egyptian frontier"} They are the people of the oasis of [Siwa](/place/siwa-oasis/), and they still spoke their [own language](/topic/siwa/) in 1991. {cite:egypt-a-country-study-1991 p.155 "Berber"}
+The people whom others call Berbers live from the Egyptian border to the Atlantic, and Egypt has its own. {cite:encyclopaedia-of-islam-2 v.1 p.1233 "Egyptian frontier"} Many call themselves Imazighen, "free men". {cite:encyclopaedia-of-islam-2 v.1 p.1233 "Amazigh|Imazighen"} They are the people of the oasis of [Siwa](/place/siwa-oasis/), and they still spoke their [own language](/topic/siwa/) in 1991. {cite:egypt-a-country-study-1991 p.155 "Berber"}
 
 Berbers have also ruled here. The [Fatimids](/state/fatimid-caliphate/) owed the conquest of Egypt in 969 to an army of the Kutama, Berbers from the west. {cite:encyclopaedia-of-islam-2 v.5-3 p.228 "owed their victory"} General [Jawhar](/person/jawhar-al-siqilli/) gave them posts at every level of the state. {cite:encyclopaedia-of-islam-2 v.5-3 p.228 "positions of authority"} Between 972 and 974 they started many riots in [Cairo](/place/cairo/). {cite:encyclopaedia-of-islam-2 v.5-3 p.228 "numerous riots"}
 

@@ -375,7 +375,11 @@ no old pack was written again. All packs of the family "main": 66,857 files, 6,0
 (`pack-0010.tar`, 82,031,616 bytes). No picture left, so no old pack was written again. All packs of the family "main": 67,715 files,
 6,088,130,048 bytes. With the plates: 70,414 files, 6,383,546,368 bytes.
 
-The state in git after the seventh run:
+**The eighth run, the pictures for the subjects of Set 38 and for the pages that had none.** 231 new pictures made 580 files
+(`pack-0011.tar`, 29,552,640 bytes, `pack-0012.tar`, 35,810,304 bytes). No picture left, so no old pack was written again. All packs
+of the family "main": 68,295 files, 6,153,492,992 bytes. With the plates: 70,994 files, 6,448,909,312 bytes.
+
+The state in git after the eighth run:
 
 | Source | Media records | Without files (`prophet-depiction`) | Pictures with files | With a veil | Files | Bytes |
 |---|--:|--:|--:|--:|--:|--:|
@@ -383,16 +387,16 @@ The state in git after the seventh run:
 | Cleveland (`cleveland/`) | 882 | 0 | 882 | 0 | 1,983 | 50,255,686 |
 | The Walters (`walters/`) | 19 | 0 | 19 | 0 | 47 | 1,555,239 |
 | Wellcome (`wellcome/`) | 593 | 63 | 530 | 10 | 1,597 | 365,773,325 |
-| Commons, twelve sets (`commons/`) | 8,752 | 9 | 8,743 | 14 | 24,910 | 2,993,458,610 |
+| Commons, twelve sets (`commons/`) | 9,293 | 9 | 9,284 | 14 | 26,348 | 3,139,745,713 |
 | The plates of the Description de l'Égypte (`description/`) | 898 | 0 | 898 | 5 | 2,699 | 293,356,187 |
-| **All** | **24,732** | **72** | **24,660** | **39** | **69,556** | **6,248,084,981** |
+| **All** | **25,273** | **72** | **25,201** | **39** | **70,994** | **6,394,372,084** |
 
 | Width | Files | Bytes |
 |---|--:|--:|
-| 400 | 23,876 | 324,848,356 |
-| 960 | 21,063 | 1,357,254,968 |
-| 1920 | 16,715 | 3,735,965,563 |
-| the width of the original, below 1920 | 7,863 | 829,999,707 |
+| 400 | 24,406 | 335,482,377 |
+| 960 | 21,433 | 1,390,340,584 |
+| 1920 | 16,914 | 3,800,978,607 |
+| the width of the original, below 1920 | 8,202 | 867,554,129 |
 | veil | 39 | 16,387 |
 
 | Pack | Files | Bytes | SHA-256 |
@@ -408,6 +412,8 @@ The state in git after the seventh run:
 | `pack-0008.tar` | 183 | 18,767,872 | `9bade1d184795fffd4dd67fd4952a3a489a80fa15767fad99ef84dcdfbce3734` |
 | `pack-0009.tar` | 406 | 46,987,776 | `5529ae6997db172c91168e9fd61144070d90fe1cd82188074af2c57b0ab10600` |
 | `pack-0010.tar` | 858 | 82,031,616 | `d32d46c12f545ee4390e458976840989a249c8c540497946b4aa3a9fe8a1d5ea` |
+| `pack-0011.tar` | 253 | 29,552,640 | `f81b158117a42cabd8781cf9c18c8deb3f55ea62c202251cb24e81f2fe59e6d8` |
+| `pack-0012.tar` | 327 | 35,810,304 | `0d03711b631e7e8e684b6d375fad2bbf4b1547bcd595fc46d8a017dd27eeea93` |
 | `plates-0001.tar` | 2,699 | 295,416,320 | `c88a4f6249e2d4f2b460563ddde0c9440530c6e15cdeebcd918dcb5c4e20daf1` |
 <!-- packs:end -->
 
@@ -703,8 +709,8 @@ afterwards. "The licence allows" is the number that the `looked` entry of the li
 | `lepsius-denkmaeler` | 1 | 1 | 0 | 0 | 1 |
 | `prisse-d-avesnes` | 382 | 382 | 0 | 165 | 217 |
 | `wikidata-leads` | 397 | 397 | 0 | 34 | 363 |
-| `hand-picked` | 595 | 591 | 0 | 58 | 533 |
-| **All** | **10,837** | **10,815** | **772** | **981** | **9,062** |
+| `hand-picked` | 826 | 822 | 0 | 58 | 764 |
+| **All** | **11,068** | **11,046** | **772** | **981** | **9,293** |
 <!-- sets:end -->
 
 **The look of the first five sets (24 December 2026).** 1,708 pictures on 39 contact sheets of 48 pictures; 31
@@ -922,10 +928,10 @@ before. The record of the object says where it was found; the list says why the 
 ### The numbers of 24 December 2026
 
 <!-- links:start -->
-9,062 pictures of Commons and 25,022 records with an image statement, a category, a Wikidata entity or a picture given by hand. 1,365
-records get 2,503 picture links: 447 monuments, 299 people, 268 places, 96 events, 75 subjects, 54 states, 36 museums and libraries,
-34 gods, 29 works, 16 groups, 11 objects. 1,240 links come from the category, 697 from the image statement, 524 were given by hand and
-42 are plates. 144 second copies were not linked, 3,065 pictures were beyond the twelve of their record, 9 pictures are flagged
+9,293 pictures of Commons and 25,284 records with an image statement, a category, a Wikidata entity or a picture given by hand. 1,596
+records get 2,727 picture links: 530 people, 446 monuments, 269 places, 96 events, 75 subjects, 54 states, 36 museums and libraries,
+34 gods, 29 works, 16 groups, 11 objects. 1,234 links come from the category, 927 from the image statement, 524 were given by hand and
+42 are plates. 144 second copies were not linked, 3,045 pictures were beyond the twelve of their record, 9 pictures are flagged
 `prophet-depiction`, and 80 links are refused by the list.
 <!-- links:end -->
 

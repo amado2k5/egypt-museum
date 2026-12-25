@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/anthony-political-culture-and-political-participation-in-egypt-1980","loc":"p.66","hash":"a0456c3d712af637","status":"verified","hint":["former Prime Minister Ali Sabri","ending the direct elections"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA091096/DTIC_ADA091096.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.118","hash":"0da22b73a0f0d26f","status":"verified","terms":["Soviet","Union"],"missing":["People"],"hint":["pro-Soviet"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.118","hash":"9c9e3d9d1862d150","status":"verified","hint":["dismissed Ali Sabri","more than 100 others"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.122","hash":"b96c4d39760adeb8","status":"verified","terms":["Sadat","Nasser"],"hint":["without the constraints"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.283","hash":"104a7aa81e4b0c2a","status":"verified","terms":["Sabri","Nasser"],"hint":["Ali Sabri"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.291","hash":"3e1ccca9814ea1a0","status":"verified","hint":["counterweight to the military","unpopularity"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1955-57v15","loc":"p.157","hash":"e788ecf712bf081f","status":"verified","terms":["1956","Arab","Israel"],"missing":["Americans"],"hint":["Ali Sabri","reducing tensions"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v15.xml"},
+{"s":"source/frus-1969-76v23","loc":"p.851","hash":"9b9aa3d4739409a2","status":"verified","terms":["Cairo","Sabri","Sadat","Americans"],"missing":["American"],"hint":["Sabri’s accusation"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v23.xml"},
+{"s":"source/wikidata","loc":"Q446851","hash":"c2c52ec96086cfb9","status":"unverifiable-by-index"}
+]}

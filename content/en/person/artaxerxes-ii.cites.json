@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.122","hash":"00813a36af3b9ba4","status":"verified","terms":["Persians"],"hint":["whilst the generals were quarrelling"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n121"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.122","hash":"1ec75651d1b9cd59","status":"verified","terms":["200,000"],"missing":["Greek"],"hint":["200,000 barbarians"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n121"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.122","hash":"39b07b0bc4b3c296","status":"verified","terms":["Nile"],"missing":["Nectanebo"],"hint":["blocked the passages in all the seven mouths of the Nile"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n121"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.123","hash":"2697398f53e5f979","status":"verified","hint":["the inundation of the Nile, which took place"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n122"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.125","hash":"ef34b1e8efbcaaea","status":"verified","terms":["Artaxerxes"],"missing":["Teos"],"hint":["was forgiven by Artaxerxes II"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n124"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.239","hash":"5c6c52d9f9573c1a","status":"verified","terms":["Cyrus","Greek"],"hint":["hiring a large body of Greek mercenaries"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n238"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.239","hash":"c02b0d41f9358d33","status":"verified","terms":["404","Cyrus"],"hint":["also claimed the kingdom"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n238"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.240","hash":"5f99168fc8080796","status":"verified","terms":["Artaxerxes","Persian"],"hint":["threw off the yoke"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n239"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.240","hash":"d1f686ed9ae645b9","status":"verified","hint":["taking advantage of his trouble"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n239"},
+{"s":"source/wikidata","loc":"Q188472","hash":"1a41ef164f519e82","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q188472","hash":"c02b0d41f9358d33","status":"unverifiable-by-index"}
+]}

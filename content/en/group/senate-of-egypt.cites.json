@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/crs-rl33003-egypt-2022-07-13","loc":"p.21","hash":"8eb0ec4c510df02a","status":"verified","missing":["35"],"hint":["300-member Senate"],"offset":0,"leaf":"https://www.everycrsreport.com/files/2022-07-13_RL33003_016c911408b02d038c1097f0f59ba12259d2cefc.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.304","hash":"1d469025d1b4ec1e","status":"verified","terms":["70","140"],"hint":["all 140 elected seats"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.35","hash":"e702933f09ad458d","status":"verified","terms":["1980","Council"],"missing":["Shura"],"hint":["Consultative Council"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-constitution-1923","loc":"p.9","hash":"d1dd345097b13d01","status":"verified","missing":["1923"],"hint":["مجلس الشيوخ","يعين الملك خمسيهم"],"offset":0,"leaf":"https://manshurat.org/node/1676"},
+{"s":"source/pa-times-egypt-two-houses-2020","loc":"","hash":"3ea9f1ecb7377639","status":"unverifiable-by-index"},
+{"s":"source/pa-times-egypt-two-houses-2020","loc":"","hash":"44d62480ac807e2e","status":"unverifiable-by-index"},
+{"s":"source/pa-times-egypt-two-houses-2020","loc":"","hash":"8eb0ec4c510df02a","status":"unverifiable-by-index"},
+{"s":"source/pa-times-egypt-two-houses-2020","loc":"","hash":"bbacdd34eb143a14","status":"unverifiable-by-index"},
+{"s":"source/pa-times-egypt-two-houses-2020","loc":"","hash":"e702933f09ad458d","status":"unverifiable-by-index"}
+]}
