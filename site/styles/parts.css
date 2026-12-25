@@ -73,7 +73,9 @@
 
 .fig { margin: 0 0 var(--s-5); background: var(--bg-sunken); border: 1px solid var(--line); }
 .fig > a { display: block; }
-.fig img { display: block; margin: 0 auto; max-height: 80vh; width: auto; }
+/* No `width: auto` here: a picture that has not arrived would have no size, and the text under it would jump. The width
+   comes from the attribute; `contain` keeps the shape where the height is cut. */
+.fig img { display: block; margin: 0 auto; max-width: min(100%, 46rem); max-height: 80vh; object-fit: contain; }
 .fig figcaption { padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); background: var(--bg-raised); font: 400 var(--t--1)/1.45 var(--sans); }
 .fig .cap { display: block; color: var(--text); }
 .fig .credit { color: var(--text-muted); }

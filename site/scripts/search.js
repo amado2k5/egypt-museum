@@ -211,6 +211,9 @@ function start() {
     const texts = q.trim() && !found.short && !found.failed ? await findTexts(q).catch(() => null) : null;
     if (mine !== run) return;
     last = { ...last, texts, done: true };
+    // Nothing found: the lists from A to Z come up to the visitor again.
+    if (!last.hits.length && !last.loose.length && !texts?.hits.length) document.documentElement.removeAttribute('data-asked');
+    document.documentElement.setAttribute('data-answered', '');
     // The list of names stays as it is, so that a visitor who has moved into it keeps the place.
     if (last.hits.length || last.loose.length) paintTexts(); else paint();
   }

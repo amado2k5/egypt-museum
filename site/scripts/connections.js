@@ -297,7 +297,11 @@ function start() {
   // `data-ready` says that the view is written, or that the page has said why it is not (the browser check waits for it).
   const view = id && (!ID.test(id) || (to && !ID.test(to))) ? Promise.resolve(tell(S.bad))
     : id && to && id !== to ? showWay(id, to) : id ? showOne(id) : Promise.resolve();
-  view.finally(() => { root.dataset.ready = ''; });
+  view.finally(() => {
+    // No answer: the examples below come up again.
+    if (!root.childElementCount) document.documentElement.removeAttribute('data-asked');
+    root.dataset.ready = '';
+  });
 
   // What the graph holds, and when it was made. This is also the first sign that the service is away.
   ask('health').then((answer) => {

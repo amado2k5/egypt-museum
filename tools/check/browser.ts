@@ -1,5 +1,6 @@
 // Checks that need a real browser: accessibility (axe-core, WCAG 2.2 AA), and every layout at fourteen screen
-// sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode.
+// sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode. In Chromium
+// it also measures how much each page moves while it comes over a slow network.
 //
 //   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /places/from-here/,/people/]
 //                                          [-- --visitors 4] [-- --engine webkit]
@@ -32,19 +33,41 @@ export const SIZES: [string, number, number][] = [
 
 const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
+// The pictures are not in dist/ (they are in the bucket). Each page says how large its pictures are, so the server
+// remembers that and answers with an empty picture of the same shape: a page is measured with its pictures in place.
+const pictures = new Map<string, [string, string]>();
+let pictureWait = 0;
+const remember = (html: string): void => {
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+    const [w, h] = [/\bwidth="(\d+)"/.exec(tag)?.[1], /\bheight="(\d+)"/.exec(tag)?.[1]];
+    if (w && h) for (const [url] of tag.matchAll(/\/media\/[^\s"]+/g)) if (!pictures.has(url)) pictures.set(url, [w, h]);
+  }
+};
 const server = createServer((req, res) => {
   let path = decodeURIComponent((req.url ?? '/').split('?')[0]);
   // No graph service stands behind this check: the address answers as the site Worker does when the service is away.
   if (path.startsWith('/api/graph/')) { res.writeHead(503, { 'content-type': 'application/json' }); res.end('{"error":"the graph service is away"}'); return; }
   if (path.endsWith('/')) path += 'index.html';
   const file = join(DIST, normalize(path));
+  const size = pictures.get(path);
+  if (size && !existsSync(file)) {
+    // A real picture is large and comes after the words. In the part with the slow network this one waits too, so that a page
+    // without room for it is found.
+    setTimeout(() => {
+      res.writeHead(200, { 'content-type': 'image/svg+xml' });
+      res.end(`<svg xmlns="http://www.w3.org/2000/svg" width="${size[0]}" height="${size[1]}"><rect width="100%" height="100%" fill="#777"/></svg>`);
+    }, pictureWait);
+    return;
+  }
   if (!file.startsWith(DIST) || !existsSync(file) || !statSync(file).isFile()) {
     res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
     res.end(readFileSync(join(DIST, '404.html')));
     return;
   }
   res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
-  res.end(readFileSync(file));
+  const body = readFileSync(file);
+  if (extname(file) === '.html') remember(body.toString('utf8'));
+  res.end(body);
 });
 await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
 const address = server.address();
@@ -214,6 +237,28 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' });
 }
 
+/**
+ * A page that comes over a slow network: nothing that the visitor sees jumps while it loads, nor while the visitor scrolls
+ * and the pictures arrive. The number is Chromium's layout shift (0 is still; 0.1 is the limit that web.dev calls good), so
+ * the other two engines skip this part. The first live day showed it: every file on this machine comes at once, and hid it.
+ */
+const STILL = 0.1;
+async function lookAtMovement(page: Page, url: string): Promise<void> {
+  for (const [w, hgt] of [[390, 844], [1440, 900]] as const) {
+    await page.setViewportSize({ width: w, height: hgt });
+    await page.goto('about:blank');
+    await page.goto(base + url, { waitUntil: 'load' });
+    await page.waitForTimeout(700);
+    await page.evaluate("(async () => { for (let i = 0; i < 5 && scrollY + innerHeight < document.documentElement.scrollHeight - 8; i++) { scrollBy({ top: innerHeight * .9, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 260)); } })()");
+    await page.waitForTimeout(700);
+    const moves = await page.evaluate('window.__moves ?? []') as [number, string][];
+    const sum = moves.reduce((a, [v]) => a + v, 0);
+    if (sum > STILL) findings.push({ page: url, where: `${w}×${hgt}, a slow network`, message: `the page moves while it loads (${sum.toFixed(2)}, the limit is ${STILL}); most of all: ${moves.sort((a, b) => b[0] - a[0])[0]![1]}` });
+  }
+}
+const WATCH = `window.__moves = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__moves.push([e.value, e.sources.slice(0, 3).map((s) => {
+  const el = s.node?.nodeType === 1 ? s.node : s.node?.parentElement; return (el ? el.localName + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className ? '.' + el.className.split(' ')[0] : '') : '?') + ' from ' + Math.round(s.previousRect.y) + ' to ' + Math.round(s.currentRect.y); }).join(', ')]); }).observe({ type: 'layout-shift', buffered: true });`;
+
 /** A show in a classroom: on a screen that people sit in front of, no slide but the last is taller than the screen, and no word is small. */
 async function lookAtShow(page: Page, url: string): Promise<void> {
   await page.goto(base + url, { waitUntil: 'load' });
@@ -277,6 +322,26 @@ try {
       await context.close();
     }));
   }
+  // The pages over a slow network. The two pages that send the visitor on are measured as pages of their own kind.
+  if (engine === 'chromium') {
+    const list = pages.filter((u) => !SENDS_ON[u] && !u.endsWith('/show/') && u !== '/404.html');
+    let at = 0;
+    pictureWait = 500;
+    await Promise.all(Array.from({ length: Math.min(VISITORS, list.length) }, async () => {
+      const context = await browser.newContext({ colorScheme: 'dark' });
+      const page = await context.newPage();
+      await page.addInitScript(WATCH);
+      const wire = await context.newCDPSession(page);
+      await wire.send('Network.enable');
+      await wire.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1_250_000, uploadThroughput: 500_000 });
+      while (at < list.length) {
+        const url = list[at++]!;
+        await lookAtMovement(page, url).catch((e) => { findings.push({ page: url, where: 'a slow network', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
+      }
+      await context.close();
+    }));
+  }
+  pictureWait = 0;
   // Every show, and the way through the museum with a remote control.
   const shows = quick ? [] : (only ?? sitemapUrls()).filter((u) => /^\/story\/[^/]+\/show\/$/.test(u));
   let next = 0;

@@ -1,6 +1,6 @@
 // The parts that every page shares: the head, the header, the locator (the Ribbon and the River) and the footer.
 // Nothing here may change between builds of the same schema: no date, no count, no version (decision D18).
-import { HIERO_CSS } from '../lib/assets.ts';
+import { FIRST_FONTS, HIERO_CSS } from '../lib/assets.ts';
 import { h, raw, type Raw } from '../lib/html.ts';
 import { span } from '../lib/dates.ts';
 import { dataTermsLine } from '../lib/licence.ts';
@@ -128,7 +128,8 @@ export function page(store: Store, o: PageOpts, body: Raw): string {
   const scripts = ['/assets/site.js', ...(o.scripts ?? []), ...(model ? [MODEL_JS] : [])];
   // A page that shows hieroglyphs loads their stylesheet (the font subsets and the layout classes).
   const hiero = body.s.includes('class="hiero');
-  // From the home page the walk along the whole river comes next: the right key of a remote control starts it.
+  // From the home page the walk along the whole river comes next: the right key of a remote control starts it. It is no
+  // <link rel="next">: Firefox fetches such a page early, and the Content-Security-Policy refuses that with an error.
   const walk = o.url === '/' ? [...store.stories.values()].find((s) => s.kind === 'walk') : undefined;
   return h`<!doctype html>
 <html lang="${site.lang}"${cSlug ? raw(` data-chapter="${cSlug}"`) : ''}${rSlug ? raw(` data-reach="${rSlug}"`) : ''}>
@@ -139,10 +140,11 @@ export function page(store: Store, o: PageOpts, body: Raw): string {
 <meta name="description" content="${desc}">
 ${o.index === false ? raw('<meta name="robots" content="noindex">') : h`<link rel="canonical" href="${canonical}">`}
 <meta name="color-scheme" content="dark light">
+${raw(FIRST_FONTS)}
 <link rel="stylesheet" href="/assets/site.css">${hiero ? raw(`\n<link rel="stylesheet" href="${HIERO_CSS}">`) : ''}${model ? h`
 ${AV_HEAD}` : ''}
 <script src="/assets/theme.js"></script>
-${walk ? h`<link rel="next" href="/story/${walk.slug}/show/" title="${walk.title}">\n` : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:site_name" content="${t('site.title')}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${o.title}">
@@ -151,7 +153,7 @@ ${walk ? h`<link rel="next" href="/story/${walk.slug}/show/" title="${walk.title
 ${o.image ? h`<meta property="og:image" content="${site.origin}${o.image}">` : ''}
 ${o.head ?? ''}
 </head>
-<body${o.layout ? raw(` class="${o.layout}"`) : ''}>
+<body${o.layout ? raw(` class="${o.layout}"`) : ''}${walk ? h` data-next="/story/${walk.slug}/show/" data-next-title="${walk.title}"` : ''}>
 <a class="skip" href="#main">${t('site.skip')}</a>
 ${header(store, o.hall)}
 ${locator(store, o.chapter, o.reach)}

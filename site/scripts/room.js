@@ -18,11 +18,16 @@ const OWN_KEYS = 'input, textarea, select, video, audio, model-viewer, .leaflet-
 /** The links behind the four directions, the strongest first. */
 const WAYS = {
   left: ['.compass a[data-go="e"]', 'main a[rel~="prev"]'],
-  right: ['.compass a[data-go="l"]', 'main a[rel~="next"]', '.to-show a', 'link[rel="next"]'],
+  right: ['.compass a[data-go="l"]', 'main a[rel~="next"]', '.to-show a'],
   up: ['.compass a[data-go="u"]'],
   down: ['.compass a[data-go="d"]'],
 };
-const way = (dir) => { for (const s of WAYS[dir]) { const el = document.querySelector(s); if (el) return el; } return null; };
+const way = (dir) => {
+  for (const s of WAYS[dir]) { const el = document.querySelector(s); if (el) return el; }
+  // The home page names what comes next in its body.
+  const { next, nextTitle } = document.body.dataset;
+  return dir === 'right' && next ? Object.assign(document.createElement('a'), { href: next, title: nextTitle }) : null;
+};
 const words = (el) => {
   const dir = el.querySelector?.('.dir')?.textContent.trim();
   const to = (el.querySelector?.('.to')?.textContent ?? el.title ?? '').trim() || el.textContent.trim();

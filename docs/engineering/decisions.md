@@ -2189,3 +2189,10 @@ Such a drawing is neat, but it is somebody's idea of today. Their pages show a r
 and a god without such a picture has none. For states and topics the same holds: 19 states show a thing of their time from the museum's own
 collection. An animal that died out millions of years ago can only be shown by a bone or by a painter; then the caption says that an artist
 imagines it. Set aside: a drawing for every god. Cost: Aker, Heka, Hu, Sah, Shai, Wadj-wer and some others still have no picture.
+
+**D353 · Nothing jumps while a page loads.** On the first live evening Chromium measured how far the pages move over a real network: 0.51 on the atlas, 0.24 on the search, 0.17 on the connections and 0.15 on
+the hall of Time, where web.dev calls 0.1 the limit. Every file on the building machine arrives at once, so no local check had seen it. Four causes, four repairs. A picture had `width: auto` and so no size before it came: it takes the
+width of its attribute now, and `object-fit: contain` keeps its shape. What a script writes (the map, the answer to a search, the graph) has its room from the first paint, and a script that does not arrive gives the room back. The four
+switches of the atlas are in the page and not made by the script. The two main typefaces are asked for in the head. `tools/check/browser.ts` now loads every sample page over a slow network, at two sizes, scrolls down, and fails above 0.1.
+Set aside: `font-display: optional`, which never moves a word but shows a first visitor another typeface; and a preload header from the Worker, which the local checks would not see. Cost: the line with the typefaces is in every page, so the next
+deploy writes all pages once.

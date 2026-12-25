@@ -868,3 +868,16 @@ set closes most of their points; the rest are in work.
 - **"The release is still a draft."** We went on saying so after the founder had made it public, because we had looked earlier in the day and not again. A sentence about the state of something needs a look in the same minute.
 - **Two to three days, or one night.** The last step is a link from islam.museum, and that repository wants a full build of its 761,000 pages first. We had said that this takes days on our disk, and had written a question to the founder about it. Then we measured:
   the disk writes 150 pages in a second. Only the copying of the 583,000 source files was slow, and in memory it takes 26 seconds. We should have measured before we wrote the question.
+
+## 24 December 2026 · Set 40 · The page that jumped
+
+- **The first look at the live museum with a slow eye.** Eleven pages were loaded over the real network in three browsers. The largest picture or line of each stood after 0.1 to 0.7 seconds. No page set a cookie or asked another host for anything.
+- **But some pages moved.** Whoever opened the atlas on a phone saw a list, reached for it, and then the map pushed it away. The search, the graph and two halls did the same. Now the room for the map, the answer and the pictures is there from the first moment.
+- **The words stand at once in their own typeface.** The two main typefaces are asked for together with the page.
+- **A small old photograph is no longer blown up.** It is shown as large as it is, and it is sharper.
+
+**What went wrong, and what it taught.**
+
+- **Fourteen sizes, three engines, no problem, and still wrong.** Every check had waited until the page was complete. On the building machine that is a blink, so nobody saw what happens during it. The browser check now slows the network, lets the pictures come late, scrolls, and measures.
+- **The new check had to fail first.** We ran it on the build from before the repair. It found the atlas and the search, but it was silent on two halls that we knew to be wrong: its own empty pictures came too early. With half a second of delay it saw them too.
+- **An error that only Firefox told.** The home page named the first station of the walk as its next page. Firefox wanted to fetch it early, our own security rule said no, and an error stood in the console. The line is somewhere else now.
