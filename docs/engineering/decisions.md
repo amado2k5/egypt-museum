@@ -2170,7 +2170,7 @@ expedition and Muhammad Ali had no chapter: 1801 belongs to the expedition now, 
 A row of `schema/record-fixes.json` (`rels`) with `"alone": true` names the only chapter of a record that the rule would put wrong, such as a foreign statesman.
 
 **D349 · The rulers get their accounts first, and after them the people whom most languages know.** Counting showed a gap that nobody had seen while reading: 762 kings, queens, princes,
-sultans and governors had a page with facts and no story, while many scholars had one. The writers took the 501 of them with the most articles in the Wikipedias of the world. So the rulers came first, from the first dynasty to the last king. After them came the people of
+sultans and governors had a page with facts and no story, while many scholars had one. The writers took 501 of them: the kings with an article in 16 or more Wikipedias, the queens and princes with 12 or more, and the sultans, governors and viceroys. So the rulers came first, from the first dynasty to the last king. After them came the people of
 Egypt with the most articles in the Wikipedias of the world. An account is written only when our sources tell something that the person did or that was done to the person. Where they have a name
 and a year, the page stays a card with facts, and the open points say so. 539 of the 762 are of this kind after Set 38, most of them queens
 and princes with a tomb or a title, and kings of the times between the kingdoms who left a name in a list. Set aside: a short text for everybody, because a text that says "little is known" a hundred times fills

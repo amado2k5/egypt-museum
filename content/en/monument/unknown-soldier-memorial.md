@@ -7,4 +7,4 @@ A hollow pyramid in [Nasr City](/place/nasr-city/) stands for the Egyptians who 
 
 The pyramid is concrete and more than 36 metres high. It is hollow and rests on four pillars, each nearly two metres thick. They carry 71 symbolic names. A cube of basalt in the middle stands for the soldier's tomb. {cite:war-memorial-unknown-soldier-cairo}
 
-Sadat himself lies here. He was murdered in October 1981, and this place was chosen for his grave. {cite:war-memorial-unknown-soldier-cairo}
+Sadat himself lies here. On 6 October 1981 an armed group killed him while he watched a military parade. {cite:egypt-a-country-study-1991 p.128 "observing a military parade"} This place was chosen for his grave. {cite:war-memorial-unknown-soldier-cairo}
