@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.373","hash":"e628a931709e9000","status":"verified","terms":["Valley","1905"],"missing":["Tjuyu","46"],"hint":["discovered this year (1905)"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n372"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.374","hash":"1bf670f67a1c1309","status":"verified","terms":["Amenhotep","Yuya"],"missing":["Tiye"],"hint":["The name of her father is Yuya"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n373"},
+{"s":"source/baikie-history-of-egypt-from-the-earliest-times-to-the-1929","loc":"p.217","hash":"e28c28617831553a","status":"verified","terms":["Gaston","Maspero"],"hint":["Until we have new evidence"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34561/page/n216"},
+{"s":"source/met-open-access","loc":"548343","hash":"02df2b67c088c9c2","status":"unverifiable-by-index"},
+{"s":"source/weigall-the-glory-of-the-pharaohs-1923-ia-gloryofpharaohs0000weig-p7v1","loc":"p.147","hash":"ec310f6d765be687","status":"verified","missing":["Yuya"],"hint":["Three arm-chairs","light chariot","a new pair and an old"],"offset":0,"leaf":"https://archive.org/details/gloryofpharaohs0000weig_p7v1/page/n146"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.58","hash":"0c87c156e4a62f9d","status":"verified","terms":["Syrian"],"missing":["Yuya"],"hint":["Aau, Aay, Aai","Syrian princes"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n57"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.59","hash":"bfaa4cad8ebb4976","status":"verified","terms":["Min"],"hint":["Priest of Min"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n58"},
+{"s":"source/weigall-the-life-and-times-of-akhnaton-pharaoh-of-egypt-1922","loc":"p.63","hash":"6364263bb98e08f0","status":"verified","hint":["Master of the","the mouth and ears of the King"],"offset":0,"leaf":"https://archive.org/details/rslifetimesofakh00weiguoft/page/n62"}
+]}

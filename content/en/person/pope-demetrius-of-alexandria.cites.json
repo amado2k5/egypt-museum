@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.65","hash":"a0fb41bb86b93cd5","status":"verified","terms":["Julian"],"hint":["present of grapes"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n64"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.65","hash":"b2f5a3c44f5157e3","status":"verified","missing":["Demetrius","43"],"hint":["forty-three eventful years"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n64"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.65","hash":"da8a2da51f3b4700","status":"verified","hint":["illiterate Egyptian peasant","learned prelates"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n64"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.67","hash":"8850b1fb1529d33c","status":"verified","hint":["ordain three others"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n66"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.89","hash":"aad6a4589dd9559d","status":"verified","terms":["Palestine","Origen","Demetrius"],"hint":["ordained at Cæsarea"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n88"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.90","hash":"aad6a4589dd9559d","status":"verified","terms":["Origen","Demetrius"],"missing":["Palestine"],"hint":["formally excommunicated Origen"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n89"},
+{"s":"source/coptic-synaxarium-demetrius","loc":"","hash":"0c995d718b274c3d","status":"unverifiable-by-index"}
+]}
