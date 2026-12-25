@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/egy-com-credit-foncier-1997","loc":"","hash":"100fb4d6c487d9d1","status":"unverifiable-by-index"},
+{"s":"source/egy-com-credit-foncier-1997","loc":"","hash":"32cbf972f17f0251","status":"unverifiable-by-index"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.329","hash":"922e6b7588fd0242","status":"verified","missing":["1890"],"hint":["Architect in charge of the work"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n328"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.333","hash":"3af1a9602a49fa5c","status":"verified","hint":["Ibn-Tulun","a few may safely be selected"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n332"},
+{"s":"source/lane-poole-the-story-of-cairo-1902","loc":"p.334","hash":"9c85f213beb6e1b5","status":"verified","hint":["impossible to distinguish them from the originals"],"offset":0,"leaf":"https://archive.org/details/storyofcairo00laneiala/page/n333"},
+{"s":"source/wikidata","loc":"Q2905059","hash":"69403d040428327e","status":"unverifiable-by-index"}
+]}
