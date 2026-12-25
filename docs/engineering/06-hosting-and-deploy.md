@@ -528,18 +528,17 @@ The numbers are those of the plans of 24 December 2026 for set 38, from an empty
 of the day is right, and this page is only an example.** "Operations" are Class A operations of R2: $4.50 for a million,
 after a free million in each month. The free million belongs to the whole Cloudflare account, so islam.museum uses it too.
 
-### What to start next: sets 38 to 40 (written 25 December 2026, UTC)
+### What to start next: sets 38 to 41 (written 25 December 2026, UTC)
 
-The live museum shows set 37. Sets 38 to 40 are on `main`: 1,023 new accounts, 1,012 new pictures, the repairs of many records, and pages that stand still while they load (D353). The last
-one put a line into the head of every page, so this deploy writes all pages once, and `max_writes` is large. The numbers for the pictures and the graph come from plan-only runs on `main`
-([Media](https://github.com/amado2k5/egypt-museum/actions/runs/51710877039), [Neo4j sync](https://github.com/amado2k5/egypt-museum/actions/runs/51710882420)). Keep the order: a deploy that comes
-before its pictures stops and writes nothing.
+The live museum shows set 37. Sets 38 to 41 are on `main`: 1,023 new accounts, 1,012 new pictures, the repairs of many records, pages that stand still while they load (D353), and a preview card for every
+page (D356). The last two changed the head of every page, so this deploy writes all pages once, and `max_writes` is large. Keep the order: a deploy that comes before its pictures stops and writes nothing. Each workflow
+shows its plan first when `plan_only` (or "Dry run") stays set; such a run writes nothing, and its numbers are the right ones.
 
 | # | Workflow | Branch | Inputs | What it will do |
 |---:|---|---|---|---|
-| 1 | **Media** | `main` | `environment: production`, `plan_only` cleared, `max_writes` as it stands (`20000`) | 1,012 new files, 102 MB, 1,016 operations |
-| 2 | **Deploy production** | `main` | `plan_only` cleared, `max_writes: 155000` | About 147,000 files, 2.4 GB, 20 minutes, about $0.70 at list price; 29 files to delete |
-| 3 | **Neo4j sync** | `main` | "Dry run" **cleared** | 203 new records, 9,342 changed, 12 to remove. If nobody starts it, the run of next Monday does the same |
+| 1 | **Media** | `main` | `environment: production`, `plan_only` cleared, `max_writes: 40000` | 32,687 new files, 1,568 MB: 1,012 pictures and 31,675 preview cards |
+| 2 | **Deploy production** | `main` | `plan_only` cleared, `max_writes: 155000` | About 147,000 files, 2.5 GB, about 20 minutes, about $0.70 at list price; 29 files to delete |
+| 3 | **Neo4j sync** | `main` | "Dry run" **cleared** | About 200 new records, 9,300 changed, 12 to remove. If nobody starts it, the run of next Monday does the same |
 
 ### The first time, from nothing to the whole museum
 

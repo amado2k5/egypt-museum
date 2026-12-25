@@ -893,4 +893,5 @@ set closes most of their points; the rest are in work.
 
 - **The first form of the rule took too much.** It looked at the kings as well, and eight pharaohs lost the last year of their reign: two chronologies date the same king a few years apart. We read the list of all changed records before we kept the rule. Now it compares no year before our era.
 - **Every page was correct, and the link to it was empty.** We had checked how the pages look, and never how a link to them looks in somebody else's window. The first look at the live museum with the eyes of a chat program showed it.
+- **Green here, red in CI.** We ran all tests, then packed the cards, and did not run the tests again. One test knows the packs by name. Nothing that goes into a commit may change after its tests.
 - **A guess about one marriage was wrong.** We thought that the husband's page had the same false years as the wife's. It had the right ones. The part of the rule that we had made for it was taken out again.

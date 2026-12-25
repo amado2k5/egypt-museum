@@ -457,6 +457,7 @@ ran with. On 24 December 2026 the packs of these families lay in three places on
 |---|---|
 | `pack-0001.tar` to `pack-0008.tar` | `/Volumes/egypt-build/out/scratch-pictures/work/media-packs/` |
 | `plates-0001.tar` | `/Volumes/egypt-build/out/plates/work/media-packs/` |
+| `share-0001.tar` | `/Volumes/egypt-build/out/media-packs/` |
 | `av-0001.tar` | `/Volumes/egypt-build/out/media-packs/` (the packs `pack-0001` to `pack-0003` in this folder are old: never upload them) |
 
 Before an upload, compare each pack with `derived/media/packs.json`: its size and its SHA-256. The packs of an older run can hold
