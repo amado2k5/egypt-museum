@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.461","hash":"5861d31c95609406","status":"verified","hint":["couches laid with fine linen"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n460"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.156","hash":"08879f7a6faa0e61","status":"verified","terms":["Athribis","Horus"],"missing":["Delta"],"hint":["Athribis"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n155"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.236","hash":"e75b6953b5e23c70","status":"verified","terms":["Banha","Cairo"],"missing":["Alexandria"],"hint":["insignificant ruins"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n235"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.724","hash":"dc3185f4e4b47c89","status":"verified","terms":["Pediese"],"hint":["observing his love for horses"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n723"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.106","hash":"e75b6953b5e23c70","status":"verified","terms":["Banha","Cairo","Alexandria"],"hint":["runs through the ruins"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n105"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.243","hash":"ea342d44282b1d20","status":"verified","terms":["Nekau","Psamtik","Athribis","Assyrian"],"hint":["king of Athribis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n242"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.205","hash":"08879f7a6faa0e61","status":"verified","terms":["Athribis"],"missing":["Delta","Horus"],"hint":["nome of Lower Egypt"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.205","hash":"0b2146ab8d4d3814","status":"verified","terms":["Atrib"],"missing":["Arabic"],"hint":["began in the 14th century"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.205","hash":"c814eb8212759a57","status":"verified","hint":["bronze effigies of devils"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/milne-a-history-of-egypt-under-roman-rule-1924","loc":"p.141","hash":"484725e7f2ef7b80","status":"verified","terms":["609"],"missing":["Around","Roman"],"hint":["invested by the insurgents"],"offset":0,"leaf":"https://archive.org/details/historyofegyptun0000miln_g4u9/page/n140"},
+{"s":"source/wikidata","loc":"Q315695","hash":"21a9cf1edc5306e8","status":"unverifiable-by-index"}
+]}

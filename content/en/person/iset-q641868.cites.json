@@ -1,6 +1,6 @@
 {"v":1,"cites":[
 {"s":"source/baikie-history-of-egypt-from-the-earliest-times-to-the-1929","loc":"p.68","hash":"b2e9d64583dc6d29","status":"verified","terms":["Thutmose"],"missing":["1929"],"hint":["whether of Thothmes I"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34561/page/n67"},
-{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.239","hash":"42819acb920e30bd","status":"verified","terms":["Naville"],"missing":["Édouard"],"hint":["not of royal descent","perhaps a rival or a slave"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n238"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.239","hash":"4fd517734a1a7197","status":"verified","terms":["Naville"],"missing":["Édouard"],"hint":["not of royal descent","perhaps a rival or a slave"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n238"},
 {"s":"source/kings-and-queens-of-ancient-egypt-1924","loc":"p.99","hash":"572d2c11141fb0ef","status":"verified","hint":["king's mummy bandages","very little is known of her"],"offset":0,"leaf":"https://archive.org/details/kingsqueensofanc00unse/page/n98"},
 {"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.21","hash":"56190f542e8a58a6","status":"verified","terms":["Valley"],"hint":["with his mother Aset"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n20"},
 {"s":"source/wikidata","loc":"Q641868","hash":"f5fae97c89ff5f27","status":"unverifiable-by-index"}

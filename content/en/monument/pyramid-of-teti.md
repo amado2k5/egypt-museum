@@ -11,4 +11,4 @@ Pyramid Texts cover the walls of the inner rooms, but the decoration was never f
 
 Robbers broke one corner of the stone coffin and dragged the body out through the hole. [Gaston Maspero](/person/gaston-maspero/) found only an arm and a shoulder. {cite:budge-history-of-egypt-1902 v.2 p.111 "dragged out|arm and shoulder"}
 
-The officials of Teti lie in a large cemetery in front of the pyramid. Two of his viziers, Mereruka and Kagemni, have some of the finest tombs there. {cite:egymonuments-pyramid-complex-of-teti}
+The officials of Teti lie in a large cemetery in front of the pyramid. Two of his viziers, [Mereruka](/person/mereruka/) and Kagemni, have some of the finest tombs there. {cite:egymonuments-pyramid-complex-of-teti}
