@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.348","hash":"c21541c77d8950a5","status":"verified","terms":["Thebes","49"],"hint":["found at Thebes in 1801","Amenemopet, year 49"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n347"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.348","hash":"d7145dc5c1eaf3ef","status":"verified","terms":["Linen","Amun"],"missing":["Amenemope"],"hint":["Linen which the High Priest of Amon"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n347"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.702","hash":"2988cdcd6f9fe841","status":"verified","hint":["we can now discern nothing"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n701"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.47","hash":"d03bae0bbeb6e622","status":"verified","terms":["Khufu"],"hint":["ruins of the temple which Khufu"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n46"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.47","hash":"f209516edcb55d0c","status":"verified","terms":["Isis"],"hint":["act of offering incense to Isis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n46"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.47","hash":"f2332ac3a373d700","status":"verified","terms":["Manetho"],"missing":["Greek","49"],"hint":["King List of Manetho","forty-nine years"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n46"},
+{"s":"source/wikidata","loc":"Q462448","hash":"5f699482f39e1245","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q462448","hash":"882e643b86b497d7","status":"unverifiable-by-index"}
+]}

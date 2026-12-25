@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.349","hash":"2eaaa9b64c2eae3e","status":"verified","terms":["Thebes","Ramesses","Seti"],"hint":["again transferred and deposited for safety","sixteenth year of the Tanite king Siamon"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n348"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.350","hash":"09c646ff89480242","status":"verified","hint":["day of bringing King Menmare-Seti","list of the same men"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n349"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.48","hash":"6d162f00dbe5204e","status":"verified","terms":["London","York"],"missing":["Siamun"],"hint":["added his name in small characters to the two obelisks","the one to London and the other to New York"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n47"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.48","hash":"93659a83f067de0e","status":"verified","terms":["Mariette"],"missing":["Auguste"],"hint":["Mariette found under the floor of the sanctuary","small gold and porcelain tablets"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n47"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.48","hash":"c90d9678dab01899","status":"verified","terms":["Tanis"],"missing":["Delta","959"],"hint":["Tanite king of the XXIst Dynasty"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n47"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.48","hash":"d3abd1af208d4937","status":"verified","hint":["in small characters"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n47"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.49","hash":"d7cb0023c4ffa456","status":"verified","hint":["rebuilding, of the pylons of the temple"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n48"},
+{"s":"source/wikidata","loc":"Q366097","hash":"c90d9678dab01899","status":"unverifiable-by-index"}
+]}

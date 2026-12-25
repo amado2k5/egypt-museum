@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.113","hash":"550463cf0bc6c385","status":"verified","terms":["1884","Maspero"],"missing":["Gaston","Hakor"],"hint":["remains of a small temple built by Psammuthis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n112"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.113","hash":"5f899111a4953b22","status":"verified","hint":["places him after Muthes and Psammuthis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n112"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.114","hash":"5f899111a4953b22","status":"verified","hint":["speaks of Haker as his predecessor"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n113"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.115","hash":"42bd2838d7980308","status":"verified","missing":["Psammuthes","Karnak","York"],"hint":["is said to have reigned one year"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n114"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.116","hash":"919528360a3752a1","status":"verified","hint":["called Psammetichus by Diodorus","cut the throats of them all"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n115"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.116","hash":"9e226225c5101cf7","status":"verified","terms":["Karnak","Berlin","Amun"],"missing":["Khonsu"],"hint":["making an offering of a loaf of bread"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n115"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.7 p.116","hash":"abe0462741557bbe","status":"verified","missing":["Psammuthes"],"hint":["With Psammuthis must be identified"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr07budg_0/page/n115"},
+{"s":"source/met-open-access","loc":"550896","hash":"42bd2838d7980308","status":"unverifiable-by-index"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.240","hash":"846dd0f9cfbad7be","status":"verified","terms":["Nepherites"],"hint":["Nepherites, headed the rebellion","strangled his friend and the children"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n239"},
+{"s":"source/wikidata","loc":"Q879122","hash":"2c54aa7c78719356","status":"unverifiable-by-index"}
+]}

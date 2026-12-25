@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2558","hash":"5e9f07b2a6a9c18c","status":"verified","missing":["Hanzala"],"hint":["وأحصى الناس والبهائم","وزاد فى الخراج"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2557"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2558","hash":"5f760aa730ce84b8","status":"verified","missing":["Whoever"],"hint":["صورة أسد","قطع يده"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2557"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2558","hash":"cfdc2a5e5b77dac6","status":"verified","missing":["Copts"],"hint":["انتقض القبط بالصعيد","وقتل كثير منهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2557"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.875","hash":"d6e3e4a25f14921a","status":"verified","missing":["Africa"],"hint":["باستخلاف أخيه","أفريقية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n874"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.875","hash":"f7e78cef268a0f93","status":"verified","missing":["722","Damascus","Christians"],"hint":["بكسر الأصنام والتماثيل"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n874"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.876","hash":"e23b932db859eed9","status":"verified","missing":["Africa"],"hint":["خمس سنين وثلاثة أشهر","أفريقية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n875"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.877","hash":"e23b932db859eed9","status":"verified","missing":["Africa"],"hint":["وقد أخرجه أهلها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n876"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.51","hash":"f7e78cef268a0f93","status":"verified","terms":["722","Christians"],"missing":["Damascus"],"hint":["722","sacred pictures"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n50"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.72","hash":"3409295445e9c108","status":"verified","terms":["737"],"hint":["737 Handhala"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n71"}
+]}

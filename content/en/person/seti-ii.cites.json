@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.645","hash":"80ef48cf64e37439","status":"verified","terms":["Siptah"],"hint":["a Seti succeeds him as the second of that name"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n644"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.154","hash":"8bb90138c33aec30","status":"verified","terms":["Karnak","Amun","Mut"],"missing":["Khonsu"],"hint":["small sandstone temple","three sanctuaries"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n153"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.155","hash":"434ab17cb134324e","status":"verified","terms":["1898"],"missing":["15"],"hint":["his mummy was found in the tomb of Amen-hetep II","removed there for safety"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n154"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.155","hash":"451d575387efccca","status":"verified","terms":["Anna","Tale","Brothers"],"hint":["Tale of the Two Brothers","either made a copy"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n154"},
+{"s":"source/met-open-access","loc":"545194","hash":"385b15e05d3a3a7d","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.8 p.91","hash":"0f1375b795e38c8e","status":"verified","terms":["Seti"],"hint":["in quest of those two servants","Sety II"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34013/page/n90"},
+{"s":"source/petrie-ancient-egypt","loc":"v.8 p.91","hash":"2d4c31c6098deafb","status":"verified","hint":["Papyrus Anastasi V"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34013/page/n90"},
+{"s":"source/petrie-ancient-egypt","loc":"v.8 p.91","hash":"ce544a628f098a69","status":"verified","terms":["Delta"],"hint":["enclosure-wall of Theku","passed the north wall of the Migdol"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34013/page/n90"},
+{"s":"source/wikidata","loc":"Q8048","hash":"e398efde46c6a9e3","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q8048","hash":"ec070f0bcd44784d","status":"unverifiable-by-index"}
+]}

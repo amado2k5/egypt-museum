@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/linda-hall-athanasius-kircher-2016","loc":"","hash":"17af92b2dbfa65cb","status":"unverifiable-by-index"},
+{"s":"source/moret-kings-and-gods-of-egypt-1912","loc":"p.306","hash":"823a73490e014635","status":"verified","terms":["Greek"],"hint":["Kircher","Coptic"],"offset":0,"leaf":"https://archive.org/details/kingsgodsofegypt00more/page/n305"},
+{"s":"source/moret-kings-and-gods-of-egypt-1912","loc":"p.307","hash":"6429916853ebd5a8","status":"verified","terms":["Kircher","Osiris"],"hint":["Autocrator","Osiris"],"offset":0,"leaf":"https://archive.org/details/kingsgodsofegypt00more/page/n306"},
+{"s":"source/moret-kings-and-gods-of-egypt-1912","loc":"p.312","hash":"fe8dda483b316e71","status":"verified","terms":["Champollion","Coptic"],"hint":["Kircher's inspiration"],"offset":0,"leaf":"https://archive.org/details/kingsgodsofegypt00more/page/n311"}
+]}

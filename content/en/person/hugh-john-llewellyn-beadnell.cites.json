@@ -1,0 +1,5 @@
+{"v":1,"cites":[
+{"s":"source/beadnell-an-egyptian-oasis-preface-1909","loc":"","hash":"6e5ff73c9892eb56","status":"unverifiable-by-index"},
+{"s":"source/beadnell-the-topography-and-geology-of-the-fayum-province-1905","loc":"p.15","hash":"e5f309adabfd1dc3","status":"verified","hint":["commenced in October 1898","unexplored"],"offset":0,"leaf":"https://archive.org/details/topographygeolo00egyp/page/n14"},
+{"s":"source/beadnell-the-topography-and-geology-of-the-fayum-province-1905","loc":"p.16","hash":"44e8d804acc1b272","status":"verified","terms":["1901","1902","Arsinoitherium"],"hint":["Arsinoitherium","horned ungulate"],"offset":0,"leaf":"https://archive.org/details/topographygeolo00egyp/page/n15"}
+]}

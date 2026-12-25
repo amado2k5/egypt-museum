@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/cia-1952-situation-in-egypt-after-the-army-coup","loc":"p.2","hash":"c613d31ff62b58e6","status":"verified","terms":["Ali","Maher"],"missing":["General","Muhammad","Naguib"],"hint":["Regency Council","approved"],"offset":0,"leaf":"https://archive.org/download/CIA-RDP79T00937A000200010053-2/CIA-RDP79T00937A000200010053-2.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.101","hash":"88e1e243141425b1","status":"verified","terms":["Muhammad","Ali"],"hint":["June 18","monarchy was abolished","dynasty"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1845","hash":"1afc2792809af4f5","status":"verified","terms":["Fuad","Sudan","26","1952"],"hint":["baby son","Ahmed Fuad II"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1845","hash":"22ee6fb873e99f7f","status":"verified","terms":["22"],"hint":["July 22","July 26"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1846","hash":"75b3f8ca3e026bb8","status":"verified","terms":["Italy"],"missing":["Farouk"],"hint":["Regency Council","Italy"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"}
+]}
