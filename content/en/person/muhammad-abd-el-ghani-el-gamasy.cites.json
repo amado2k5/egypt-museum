@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.347","hash":"495156ac92a523bf","status":"verified","terms":["1974"],"hint":["January 17, 1974"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.347","hash":"6f3a091c7a7de438","status":"verified","hint":["isolated the Egyptian Third Army"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1969-76v25","loc":"p.998","hash":"e328a5c4263684b9","status":"verified","terms":["Gamasy"],"hint":["disengagement and separation of forces"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v25.xml"},
+{"s":"source/frus-1977-80v08","loc":"p.70","hash":"d93c925c097c19fa","status":"verified","hint":["Kilometer 101","Gamasy","prisoners of war"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v08.xml"},
+{"s":"source/sis-el-gamasy","loc":"","hash":"118ea6eabca408e8","status":"unverifiable-by-index"},
+{"s":"source/sis-el-gamasy","loc":"","hash":"34dfe5ce0cad73e9","status":"unverifiable-by-index"},
+{"s":"source/sis-el-gamasy","loc":"","hash":"bb89d97989e31c44","status":"unverifiable-by-index"},
+{"s":"source/sis-el-gamasy","loc":"","hash":"d4949f5846e4154b","status":"unverifiable-by-index"}
+]}
