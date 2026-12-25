@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.354","hash":"3e8fe82e159e6c45","status":"verified","terms":["Nile"],"missing":["Sudan"],"hint":["Height (r) of the Nile of the year 5"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n353"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.354","hash":"7e1857049df88eef","status":"verified","terms":["Sinai"],"hint":["Year 6"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n353"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.308","hash":"57fa20f71f8de0b9","status":"verified","missing":["Sobekneferu"],"hint":["succeeded by the princess"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n307"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.308","hash":"8bb72670d5c375da","status":"verified","terms":["Amenemhat"],"hint":["after a short coregency with the old king","a little over nine years"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n307"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.308","hash":"f0275408ae342102","status":"verified","hint":["has left few monuments"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n307"},
+{"s":"source/met-open-access","loc":"543867","hash":"e9b1b150e8890beb","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"543955","hash":"e9b1b150e8890beb","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.74","hash":"66f13d200bdeccee","status":"verified","terms":["Amenemhat","Beirut"],"missing":["Lebanon"],"hint":["a sphinx with the name of Amenemhat IV","middle of Beyrut, at the market place"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n73"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.74","hash":"9a048deba0aea28f","status":"verified","terms":["Gold","Byblos"],"hint":["stolen from Byblos"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n73"},
+{"s":"source/petrie-ancient-egypt","loc":"v.14 p.74","hash":"eddef52057fd0e07","status":"verified","terms":["British","Museum"],"hint":["recently bought for the British Museum"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34019/page/n73"},
+{"s":"source/wikidata","loc":"Q19246","hash":"07e8358e569b50cd","status":"unverifiable-by-index"}
+]}

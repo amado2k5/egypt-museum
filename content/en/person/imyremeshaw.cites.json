@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.314","hash":"860b2371fe15b89a","status":"verified","hint":["a military aspirant to the throne"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n313"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.114","hash":"22814b20b294fd42","status":"verified","terms":["Mendes"],"hint":["official title of the high priest of Mendes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n113"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.114","hash":"39ad1f28ffc66fbb","status":"verified","hint":["general of soldiers"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n113"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.114","hash":"4a8803fd5b5a005c","status":"verified","terms":["Mariette"],"missing":["Auguste"],"hint":["excavations made at Tanis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n113"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.114","hash":"6eff66df7091d14e","status":"verified","terms":["Hyksos","Ramesses"],"missing":["Apepi"],"hint":["had his name inscribed upon both of them","usurped by Rameses II"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n113"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.114","hash":"c908cea7082838a8","status":"verified","terms":["Ptah"],"hint":["set up in the great temple of Ptah"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n113"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.114","hash":"ec4d15d8ff96f8c7","status":"verified","terms":["Tanis"],"missing":["Imyremeshaw"],"hint":["two gray granite statues"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n113"},
+{"s":"source/wikidata","loc":"Q641099","hash":"b3d15b8073b809c1","status":"unverifiable-by-index"}
+]}
