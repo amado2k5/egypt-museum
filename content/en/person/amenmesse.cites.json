@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.303","hash":"86151833ead22648","status":"verified","missing":["James","Breasted"],"hint":["was a usurper"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n302"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.303","hash":"e6b4a840dbbc35fb","status":"verified","terms":["Merneptah"],"missing":["Amenmesse"],"hint":["set his own name over that of Merneptah","treated in the same way by his successor"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n302"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.3 p.304","hash":"2f2bbad683733252","status":"verified","missing":["Breasted"],"hint":["applied to any king","does not at all show the actual birthplace"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-3_202012/page/n303"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.555","hash":"3a747d5a897af4be","status":"verified","terms":["10"],"missing":["Somebody"],"hint":["deliberately destroyed"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n554"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.157","hash":"62d6511db51d8550","status":"verified","hint":["nothing is known"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n156"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.158","hash":"4b2b6f225b599941","status":"verified","terms":["Isis","Khebit"],"hint":["Isis nursed him in the city of Khebit"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n157"},
+{"s":"source/met-open-access","loc":"544752","hash":"2aa140d11b65cb6a","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q158065","hash":"99f0ba3d1c06ae9a","status":"unverifiable-by-index"}
+]}
