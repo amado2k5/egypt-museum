@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ap-sisi-third-term-2023","loc":"","hash":"0f5fde517d769a6e","status":"unverifiable-by-index"},
+{"s":"source/ap-sisi-third-term-2023","loc":"","hash":"8be5f1a8e4726e97","status":"unverifiable-by-index"},
+{"s":"source/ap-sisi-third-term-2023","loc":"","hash":"b27041a433eeddad","status":"unverifiable-by-index"},
+{"s":"source/ap-sisi-third-term-2023","loc":"","hash":"bb3d8daed0549e06","status":"unverifiable-by-index"},
+{"s":"source/ap-sisi-third-term-2023","loc":"","hash":"cbd2470dab9dabc7","status":"unverifiable-by-index"},
+{"s":"source/egypt-presidential-election-2024-result","loc":"p.1","hash":"8be5f1a8e4726e97","status":"verified","terms":["2024"],"missing":["2023","Gaza"],"hint":["2024"],"offset":0,"leaf":"https://www.elections.eg/archive/pres-2024/pres-2024-result"},
+{"s":"source/egypt-presidential-election-2024-result","loc":"p.1","hash":"b24fb146d31208e2","status":"verified","terms":["66.8"],"hint":["39,702,451","66.8"],"offset":0,"leaf":"https://www.elections.eg/archive/pres-2024/pres-2024-result"}
+]}
