@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.111","hash":"319deff3b5c8676d","status":"verified","terms":["Nasser"],"missing":["President"],"hint":["strong enough"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.112","hash":"b65577105a2aa6e8","status":"verified","terms":["25","Nasser"],"hint":["August 25, 1967","plotting to overthrow"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.112","hash":"f1885318cd04a823","status":"verified","hint":["forced to resign"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.345","hash":"24991c4837540055","status":"verified","hint":["panicked","rescind his order"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.345","hash":"473f0dd97534b5fd","status":"verified","terms":["Field","Marshal","Hakim","Israel","1967"],"missing":["Abdel","Amer"],"hint":["commander in chief Field Marshal"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.345","hash":"e9cc07e8960df618","status":"verified","hint":["1,500 officers were casualties","thirst or exhaustion"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.98","hash":"e4b2d65bd24a48f2","status":"verified","terms":["1952"],"hint":["nine men","Abd al Hakim Amir"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1964-68v19","loc":"p.819","hash":"53f98ccf681a3e5e","status":"verified","missing":["American"],"hint":["no evidence that Amer was conspiring"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1964-68v19.xml"},
+{"s":"source/the-national-abdel-hakim-amer-2009","loc":"","hash":"9591ae71de0e049f","status":"unverifiable-by-index"},
+{"s":"source/the-national-abdel-hakim-amer-2009","loc":"","hash":"d2dc8c9dbfa47808","status":"unverifiable-by-index"}
+]}
