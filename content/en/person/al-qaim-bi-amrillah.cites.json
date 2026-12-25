@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1009","hash":"77c80dc2792c61e4","status":"verified","missing":["Genoa","Italy"],"hint":["فسبوا وغنموا من بلد جنوة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1008"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1009","hash":"a6b615806d9ed4bc","status":"verified","missing":["Yazid","Mahdia"],"hint":["ونازل المهدية وحصر القائم بها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1008"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1009","hash":"ae10ecd65431ba6d","status":"verified","hint":["وكتم موت أبيه خوفا أن يعلم أبو يزيد"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1008"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.104","hash":"120be9f522aa74bd","status":"verified","terms":["Faiyum"],"hint":["attacked and defeated by the Egyptian army"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n103"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.104","hash":"35c94d40ac4f214b","status":"verified","terms":["Alexandria","Faiyum"],"hint":["their city was sacked, the Fayyum devastated"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n103"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.104","hash":"7b0e2a4ee8ec5ff1","status":"verified","terms":["914","Alexandria"],"hint":["in panic had taken to their ships"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n103"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.104","hash":"c2867b4256533603","status":"verified","missing":["85"],"hint":["vessels were burned with naphtha"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n103"},
+{"s":"source/nujum-zahira","loc":"v.4 p.198","hash":"03cb45746c56bbdf","status":"verified","missing":["Fustat","Fatimid"],"hint":["وضرب أعناقهم"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.4 p.198","hash":"5dfa7bd951044beb","status":"verified","hint":["آعتل بالإسكندريّة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}
