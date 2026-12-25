@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/maspero-legyptologie","loc":"","hash":"a300476f78927e74","status":"verified","terms":["Daressy"],"missing":["1886"],"hint":["aujourd'hui secrétaire général du service"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/moret-in-the-time-of-the-pharaohs-1911","loc":"p.39","hash":"bd96f0c2a529eb98","status":"verified","terms":["1897"],"hint":["Daressy","Coptic houses","1897"],"offset":0,"leaf":"https://archive.org/details/intimeofpharaohs00more/page/n38"},
+{"s":"source/rawnsley-notes-for-the-nile-1892","loc":"p.193","hash":"6f30065057f2706a","status":"verified","terms":["Amun"],"missing":["45"],"hint":["163 bodies","forty-five feet"],"offset":0,"leaf":"https://archive.org/details/notesforniletoge00rawniala/page/n192"},
+{"s":"source/rawnsley-notes-for-the-nile-1892","loc":"p.195","hash":"1ba8212ffbe63932","status":"verified","missing":["Nile"],"hint":["Daressy","single week"],"offset":0,"leaf":"https://archive.org/details/notesforniletoge00rawniala/page/n194"},
+{"s":"source/wikidata","loc":"Q111630541","hash":"c096efb071ce8ab1","status":"unverifiable-by-index"}
+]}
