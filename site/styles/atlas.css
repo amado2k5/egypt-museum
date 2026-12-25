@@ -1,5 +1,9 @@
 /* The atlas. Linked only on the atlas page, after the stylesheet of the site and the stylesheet of Leaflet. */
 .atlas[hidden] { display: none; }
+/* With scripts the frame of the map stands from the first paint, so that nothing moves when the map comes. */
+[data-js]:not([data-broken]) .atlas[hidden]:not([data-off]) { display: block; }
+/* The list of the places in view fills late. The section after it waits, so that nobody sees it come and go. */
+[data-js]:not([data-broken]) .atlas:not([data-ready], [data-off]) ~ section { visibility: hidden; }
 .atlas { margin: var(--s-5) 0; }
 .atlas-map {
   height: min(72vh, 46rem); min-height: 22rem; border: 1px solid var(--line-strong); border-radius: 2px;

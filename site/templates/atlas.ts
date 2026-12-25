@@ -13,7 +13,7 @@ export const ATLAS_URL = '/places/atlas/';
 export const atlasAt = (lat: number, lon: number, zoom = 12) => `${ATLAS_URL}#${zoom}/${lat.toFixed(4)}/${lon.toFixed(4)}`;
 
 function strings(): Record<string, string> {
-  const keys = ['g.s', 'g.a', 'g.m', 'g.n', 'g.ss', 'g.as', 'g.ms', 'g.ns', 'count', 'countZoom', 'countMost'];
+  const keys = ['g.s', 'g.a', 'g.m', 'g.n', 'count', 'countZoom', 'countMost'];
   return Object.fromEntries(keys.map((k) => [k, t(`atlas.${k}`)]));
 }
 
@@ -21,7 +21,7 @@ export function atlasPage(store: Store, out: Out, info: { points: number }, list
   const head = h`<link rel="stylesheet" href="/assets/vendor/leaflet.css"><link rel="stylesheet" href="/assets/atlas.css">`;
   const body = h`<div class="hall hall-places atlas-page">${crumbs([['/places/', t('atlas.crumb')]])}<header class="hall-head"><h1>${t('atlas.title')}</h1><p class="lede">${t('atlas.lede', num(info.points))}</p></header>
 <div class="atlas" id="atlas" hidden data-index="/atlas/index.json" data-tiles-dark="/tiles/black-land.pmtiles" data-tiles-light="/tiles/papyrus.pmtiles" data-strings="${JSON.stringify(strings())}">
-<div class="atlas-tools" id="atlas-tools" role="group" aria-label="${t('atlas.tools')}"></div>
+<div class="atlas-tools" id="atlas-tools" role="group" aria-label="${t('atlas.tools')}">${['s', 'a', 'm', 'n'].map((g) => h`<label for="atlas-g-${g}" class="atlas-g atlas-g-${g}"><input type="checkbox" id="atlas-g-${g}" checked><span class="dot" aria-hidden="true"></span> ${t(`atlas.g.${g}s`)}</label>`)}</div>
 <div class="atlas-map" id="atlas-map" role="region" aria-label="${t('atlas.mapLabel')}"></div>
 <p class="atlas-note" id="atlas-note" hidden>${t('atlas.noBase')}</p>
 <p class="atlas-credit">${t('atlas.credit')} <a href="/about/licences/#a-maps">${t('atlas.creditMore')}</a></p>

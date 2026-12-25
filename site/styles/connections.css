@@ -1,6 +1,7 @@
 /* The Connections explorer (/connections/). Served alone, to that page only. Design: docs/engineering/16-connections.md. */
 .cx-form { display: grid; gap: var(--s-4); max-width: 46rem; margin: var(--s-5) 0; padding: var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); border-top: .2rem solid var(--line-strong); }
 .cx-form[hidden] { display: none; }
+[data-js]:not([data-broken]) .cx-form[hidden] { display: grid; }
 .cx-pick { position: relative; }
 .cx-pick label { display: block; margin-bottom: var(--s-2); font: 600 var(--t--1)/1.3 var(--sans); }
 .cx-pick .opt { font-weight: 400; color: var(--text-muted); }
@@ -18,6 +19,8 @@
 .cx-status, .cx-note { max-width: 46rem; padding: var(--s-3) var(--s-4); border-inline-start: .25rem solid var(--line-strong); background: var(--bg-raised); font: 400 var(--t--1)/1.5 var(--sans); }
 .cx-graph { margin-top: var(--s-5); font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); }
 #cx:empty { display: none; }
+/* A question in the address: the page keeps room for the answer. */
+[data-js][data-asked]:not([data-broken]) #cx { display: block; min-height: 70vh; }
 #cx { margin: var(--s-6) 0; }
 .cx-head h2 { font-size: var(--t-4); margin-bottom: var(--s-2); }
 .cx-head p { margin: var(--s-2) 0; }

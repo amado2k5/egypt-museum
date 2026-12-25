@@ -5,6 +5,17 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Out } from './out.ts';
 import type { Store } from './store.ts';
 
+/**
+ * The two typefaces that every page uses above the fold, asked for in the head: they arrive with the style sheet, so the
+ * words stand in their final form from the first paint and do not jump. `crossorigin` is needed even for our own files.
+ */
+export const FIRST_FONTS = ['Noto Sans', 'Gentium Book Plus'].map((family) => {
+  const font = (JSON.parse(readFileSync(join(ROOT, 'site', 'fonts', 'text', 'fonts.json'), 'utf8')) as { family: string; weight: string; style: string; subset: string; file: string }[])
+    .find((f) => f.family === family && f.style === 'normal' && f.subset === 'latin' && f.weight.startsWith('400'));
+  if (!font) throw new Error(`site/fonts/text/fonts.json has no Latin file of ${family}`);
+  return `<link rel="preload" href="/assets/fonts/text/${font.file}" as="font" type="font/woff2" crossorigin>`;
+}).join('\n');
+
 const SITE = join(ROOT, 'site');
 // The order of the style files in the one stylesheet.
 const STYLE_ORDER = ['tokens.css', 'fonts.css', 'base.css', 'shell.css', 'locator.css', 'parts.css', 'record.css', 'placemap.css',

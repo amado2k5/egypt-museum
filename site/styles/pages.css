@@ -35,7 +35,7 @@
 .hall-head, .list-head { margin-bottom: var(--s-5); }
 .hall-head h1 { font-size: var(--t-5); margin-bottom: var(--s-3); }
 .hall-head .fig { margin: var(--s-4) 0 0; column-gap: var(--s-4); background: none; border: 0; }
-.hall-head .fig img { max-height: 26rem; margin: 0; }
+.hall-head .fig img { max-height: 26rem; margin: 0; object-position: 0 0; }
 .hall-head .fig figcaption { padding: var(--s-2) 0 0; background: none; border: 0; color: var(--text-muted); }
 .hall-of { margin: var(--s-1) 0 0; font: 400 var(--t--1)/1.45 var(--sans); }
 @media (min-width: 60em) {
@@ -64,6 +64,10 @@
 
 /* The search page: what the script writes into the results. */
 .results:empty { display: none; }
+/* A question in the address: the page keeps room for the answer, and the lists below do not jump. */
+[data-js][data-asked]:not([data-broken]) .results { display: block; min-height: 70vh; }
+/* The passages come after the names. Until then a visitor who scrolls down fast would see the lists and lose them again. */
+[data-js][data-asked]:not([data-broken], [data-answered]) .results ~ section { visibility: hidden; }
 .results { margin-top: var(--s-5); }
 .results h2 { margin-top: var(--s-5); }
 .results .find-note { max-width: 40rem; color: var(--text-muted); font: 400 var(--t--1)/1.5 var(--sans); }

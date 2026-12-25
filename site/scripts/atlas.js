@@ -4,7 +4,7 @@
 import { basemapLayer } from './basemap-layer.js';
 
 const box = document.getElementById('atlas');
-if (box) start().catch(() => { box.hidden = true; });
+if (box) start().catch(() => { box.hidden = true; box.dataset.off = ''; });
 
 function loadScript(src) {
   return new Promise((done, fail) => {
@@ -194,12 +194,11 @@ async function start() {
     history.replaceState(null, '', `#${zoom}/${c.lat.toFixed(4)}/${c.lng.toFixed(4)}`);
   }
 
-  // The switches of the four groups.
-  const tools = document.getElementById('atlas-tools');
-  for (const g of ['s', 'a', 'm', 'n']) {
-    const input = el('input', { type: 'checkbox', id: `atlas-g-${g}`, checked: true });
+  // The switches of the four groups. A browser that goes back to this page can bring an open switch back.
+  for (const g of [...groups]) {
+    const input = document.getElementById(`atlas-g-${g}`);
+    if (!input.checked) groups.delete(g);
     input.addEventListener('change', () => { if (input.checked) groups.add(g); else groups.delete(g); draw(); });
-    tools.append(el('label', { for: `atlas-g-${g}`, class: `atlas-g atlas-g-${g}` }, input, el('span', { class: 'dot', 'aria-hidden': 'true' }), ` ${S[`g.${g}s`]}`));
   }
 
   let timer;

@@ -7,9 +7,9 @@
 .open .lede { margin-bottom: 0; }
 .open-pic { margin-top: var(--s-5); }
 .open-pic .fig { margin: 0; column-gap: var(--s-4); background: none; border: 0; }
-.open-pic .fig img { width: auto; max-width: 100%; height: auto; max-height: min(36rem, 74vh); margin: 0; }
+.open-pic .fig img { max-width: 100%; height: auto; max-height: min(36rem, 74vh); margin: 0; object-position: 0 0; }
 .open-pic .fig figcaption { padding: var(--s-3) 0 0; background: none; border: 0; }
-.open-wide .fig img { width: 100%; object-fit: contain; object-position: 0 0; }
+.open-wide .fig img { width: 100%; }
 .open-pic .cap { font: 400 var(--t-0)/1.4 var(--serif); }
 .open-pic .credit { display: block; margin-top: var(--s-1); }
 .open-jump { margin-top: var(--s-5); }
