@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.36","hash":"da1aacb1fbb565e7","status":"verified","missing":["96","54"],"hint":["commission several millions","fifty-four"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n35"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.63","hash":"08b5095c811a28b8","status":"verified","hint":["foreign judges","deprived of his land"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n62"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.63","hash":"c473f0f5157aa586","status":"verified","terms":["Cairo"],"missing":["1879"],"hint":["cashiered","pension"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n62"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.64","hash":"c473f0f5157aa586","status":"verified","missing":["1879","Cairo"],"hint":["assaulted","ears boxed"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n63"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.355","hash":"2144d84f90398ccb","status":"verified","terms":["1884","1888","1894","1895"],"hint":["June 1888","April 1894","autumn of 1895"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n354"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.357","hash":"6ac74d22d8893ea1","status":"verified","missing":["Lord"],"hint":["first Egyptian statesman","reign of law"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n356"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.104","hash":"25bc8b93c82a35df","status":"verified","terms":["Mixed","Courts","1875"],"hint":["Mixed Courts"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.104","hash":"3879ed7749362e5c","status":"verified","terms":["Nubar","Pasha"],"hint":["six viceroys","two subsequent viceroys"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.104","hash":"421fc6e4af02119d","status":"verified","terms":["Nubar"],"hint":["denies all responsibility"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.104","hash":"a1c2bae8b52066a8","status":"verified","terms":["Armenian","Smyrna","France","Switzerland"],"missing":["Izmir","Turkey"],"hint":["Smyrna","Switzerland"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.353","hash":"c473f0f5157aa586","status":"verified","terms":["1879","Cairo"],"hint":["February 1879"],"offset":0}
+]}

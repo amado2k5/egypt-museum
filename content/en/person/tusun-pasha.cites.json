@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.189","hash":"fbf373e4340dd0e2","status":"verified","missing":["Tusun"],"hint":["توسون"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.204","hash":"18d8ac4317ed9be9","status":"verified","terms":["1812"],"missing":["Medina","Cairo"],"hint":["مفاتيح المدينة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.259","hash":"9029e5bb01a7b211","status":"verified","missing":["Mecca","Ghalib"],"hint":["الشريف غالب","توسون باشا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.296","hash":"3b6b1783bc026165","status":"verified","terms":["1815"],"hint":["توسون"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.4 p.337","hash":"d04a37f7c18bc722","status":"verified","missing":["Less","Delta"],"hint":["قصر برنبال","عشر ساعات"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.286","hash":"7a422ab29caa1bb0","status":"verified","hint":["house of Toussoun","beheaded"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n285"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.286","hash":"941cfc5f02dbd872","status":"verified","terms":["Mamluk"],"hint":["Toussoun","investiture"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n285"},
+{"s":"source/russell-history-of-ancient-and-modern-egypt-1852","loc":"p.289","hash":"87d885a6d6fb6db3","status":"verified","terms":["Wahhabis","Medina"],"hint":["Wahabees","Medina"],"offset":0,"leaf":"https://archive.org/details/historyofancient0000russ/page/n288"},
+{"s":"source/wikidata","loc":"Q3497182","hash":"4d1be0e5ec99177a","status":"unverifiable-by-index"}
+]}
