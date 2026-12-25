@@ -18,8 +18,17 @@ const LIST = /\blist\b/i;
 /** The language of a country today, put on people of its past: Arabic came to Egypt with the conquest of 639–642. */
 const LATER_LANGUAGE = /^(?:Egyptian |Modern Standard |Literary )?Arabic$/;
 const BEFORE_ARABIC = 600;
-/** The wife of a king did not rule: the source uses one word for a queen of either sort, and its description tells them apart. */
-const CONSORT = /\bqueen consort\b/i;
+/**
+ * The wife of a king did not rule, and no more did the king's daughter who was the God's Wife of Amun: the source uses
+ * one word for all of them, and its description tells them apart.
+ */
+const RULED = new Set(['queen regnant', 'female pharaoh', 'sovereign']);
+const DID_NOT_RULE = /\bqueen consort\b|\bprincess\b.{0,20}\bpriest(?:ess)?\b/i;
+/** Words for a public life of today, which the source puts on kings, their wives and their viziers. Its description names the few who had one. */
+const OF_TODAY = new Set(['politician', 'statesperson']);
+const BEFORE_CONQUEST = 641;
+const PUBLIC_LIFE = /\b(?:politicians?|states(?:man|men|woman|person)|senators?|consuls?|dictator|triumvir|tribune|minister|prefect|governor|general|orator|usurper)\b/i;
+const ANCIENT = /\bpharaoh\b|\bancient (?:Egyptian|Nubian)\b|\b(?:\w+(?:st|nd|rd|th)|[IVX]+) dynasty\b|\bKush\b|\bBCE?\b/i;
 const NO_PERIOD = /one-year-period$|^(?:newest history|late modern period|contemporary history)$/;
 
 /**
@@ -31,7 +40,9 @@ export function oddFact(cls: string, fact: Pick<Fact, 'k' | 'v'>, lastYear?: num
   if (only && !only.has(cls)) return `${fact.k}: no ${cls} has one`;
   if (fact.k === 'part of' && LIST.test(String(fact.v))) return 'part of: a list and no thing';
   if (cls === 'person' && fact.k === 'language' && lastYear !== undefined && lastYear < BEFORE_ARABIC && LATER_LANGUAGE.test(String(fact.v))) return 'language: Arabic before the Arab conquest';
-  if (cls === 'person' && fact.v === 'queen regnant' && desc !== undefined && CONSORT.test(desc)) return 'queen regnant: the source describes a queen consort';
+  if (cls === 'person' && desc !== undefined && RULED.has(String(fact.v)) && DID_NOT_RULE.test(desc)) return `${fact.v}: the source describes a queen consort, or a princess and priestess`;
+  if (cls === 'person' && fact.k === 'occupation' && OF_TODAY.has(String(fact.v)) && !PUBLIC_LIFE.test(desc ?? '')
+    && (lastYear !== undefined ? lastYear < BEFORE_CONQUEST : ANCIENT.test(desc ?? ''))) return `${fact.v}: a word of today for a person before 641`;
   if (fact.k === 'period' && NO_PERIOD.test(String(fact.v))) return 'period: words that say less than the date';
   return undefined;
 }

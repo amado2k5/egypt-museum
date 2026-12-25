@@ -38,3 +38,28 @@ test('a queen consort is no queen regnant, and a queen who ruled keeps the word'
   assert.equal(oddFact('person', { k: 'occupation', v: 'queen regnant' }, -115, 'Queen of Egypt from 116–115 BC'), undefined);
   assert.equal(oddFact('person', { k: 'occupation', v: 'queen regnant' }, -115), undefined);
 });
+
+test('a God\'s Wife of Amun was no sovereign, and a queen consort no female pharaoh', () => {
+  const wife = 'ancient Egyptian princess and priestess, God\'s Wife of Amun';
+  assert.match(oddFact('person', { k: 'occupation', v: 'sovereign' }, -586, wife)!, /priestess/);
+  assert.match(oddFact('person', { k: 'occupation', v: 'sovereign' }, -600, '6th century BC Egyptian princess, High Priest of Amun')!, /priestess/);
+  assert.match(oddFact('person', { k: 'occupation', v: 'female pharaoh' }, -1525, 'ancient Egyptian queen consort')!, /consort/);
+  assert.equal(oddFact('person', { k: 'office', v: 'God\'s Wife of Amun' }, -586, wife), undefined);
+  assert.equal(oddFact('person', { k: 'occupation', v: 'sovereign' }, -30, 'Queen of Ptolemaic Kingdom of Egypt from 51 to 30 BCE'), undefined);
+  assert.equal(oddFact('person', { k: 'occupation', v: 'sovereign' }, -1186, 'Egyptian pharaoh of the 20th dynasty'), undefined);
+});
+
+test('no king, queen or vizier before 641 is a politician, unless the source describes a public life', () => {
+  assert.match(oddFact('person', { k: 'occupation', v: 'politician' }, -2566, 'Fourth Dynasty ancient Egyptian pharaoh')!, /641/);
+  assert.match(oddFact('person', { k: 'occupation', v: 'statesperson' }, 217, 'Roman emperor from 211 to 217')!, /641/);
+  assert.match(oddFact('person', { k: 'occupation', v: 'politician' }, -2200)!, /641/);
+  assert.match(oddFact('person', { k: 'occupation', v: 'statesperson' }, undefined, 'queen of Egypt during the 4th dynasty')!, /641/);
+  assert.match(oddFact('person', { k: 'occupation', v: 'politician' }, undefined, 'Egyptian pharaoh of XIV dynasty')!, /641/);
+  assert.equal(oddFact('person', { k: 'occupation', v: 'politician' }, -48, 'Ancient Roman politician, consul in 49 BCE'), undefined);
+  assert.equal(oddFact('person', { k: 'occupation', v: 'statesperson' }, -44, 'Roman general and dictator'), undefined);
+  assert.equal(oddFact('person', { k: 'occupation', v: 'politician' }, 682, 'Governor of Egypt'), undefined);
+  assert.equal(oddFact('person', { k: 'occupation', v: 'politician' }, undefined, 'Egyptian politician'), undefined);
+  assert.equal(oddFact('person', { k: 'occupation', v: 'politician' }, undefined, 'Prince of the Muhammad Ali dynasty'), undefined);
+  assert.equal(oddFact('person', { k: 'occupation', v: 'politician' }), undefined);
+  assert.equal(oddFact('person', { k: 'occupation', v: 'vizier' }, -1449, 'ancient Egyptian vizier'), undefined);
+});
