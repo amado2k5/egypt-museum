@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.116","hash":"62d2ac47fd7a2f80","status":"verified","hint":["favora of the Good Goddess"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n115"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.116","hash":"81db184a37a130b7","status":"verified","hint":["master of the royal weapons"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n115"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.103","hash":"ad0200818f273a7b","status":"verified","terms":["Thutmose"],"hint":["on the strength of a statue of Anebni"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n102"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.103","hash":"b15bdafc96d1ecf9","status":"verified","terms":["Thutmose"],"missing":["British","Museum"],"hint":["statue of Anebni"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n102"}
+]}

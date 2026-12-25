@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.350","hash":"0fd6cb03bc235758","status":"verified","terms":["16","Siamun","Inhapy","Place"],"hint":["Year 16","of Inhapi"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n349"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.60","hash":"4507b90765b95ce7","status":"verified","terms":["Ramesses","Seti"],"missing":["Inhapy"],"hint":["Rameses I., Seti I., and Rameses II"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n59"},
+{"s":"source/kings-and-queens-of-ancient-egypt-1924","loc":"p.108","hash":"ed9ddc397935ca74","status":"verified","terms":["Robbers"],"hint":["robberies in the royal tombs"],"offset":0,"leaf":"https://archive.org/details/kingsqueensofanc00unse/page/n107"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.381","hash":"6926b2b7a60328ff","status":"verified","hint":["carried into the burial-place"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n380"},
+{"s":"source/wikidata","loc":"Q402067","hash":"c437e5a14be1f916","status":"unverifiable-by-index"}
+]}
