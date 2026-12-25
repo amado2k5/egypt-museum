@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Maya got an order from King [Horemheb](/person/horemheb/) to put a robbed royal tomb in order again. It was the tomb of [Thutmose IV](/person/thutmose-iv/), and the order stands on a wall inside. {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.390 "that he should renew the burial"} The same lines name his posts. He carried a fan beside the king, and he directed the treasury and the works in the royal cemetery. {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.390 "Fanbearer on the King's Left Hand|Works in the Place of Eternity"} He had served [Tutankhamun](/person/tutankhamun/) as well. {cite:egypt-museum-relief-of-merit "during the reign of Kings Tutankhamun"}
+
+His [own tomb](/monument/tomb-of-maya-and-merit/) lies at [Saqqara](/place/saqqara/). The German scholar [Karl Richard Lepsius](/person/karl-richard-lepsius/) dug out part of it in 1843, and then the sand covered it again. {cite:egypt-museum-relief-of-merit "initially partly excavated in 1843|its location was lost"} A British and Dutch team searched for it from 1975. On 6 February 1986 the archaeologist Geoffrey Martin and a colleague came to the burial room, 18 metres under the ground. {cite:egypt-museum-relief-of-merit "on February 6, 1986|some 18 metres"} The colleague looked at the writing on a wall and said: "My God, it's Maya." {cite:egypt-museum-maya-and-merit "My colleague looked across at an inscribed wall"} A large stone statue of Maya and his wife Merit, side by side, is in Leiden in the Netherlands. {cite:egypt-museum-maya-and-merit "life-sized limestone double-seated statue"}

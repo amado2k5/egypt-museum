@@ -1,0 +1,12 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+The governor Tiberius Julius Alexander had the soldiers at [Alexandria](/place/alexandria/) swear loyalty to [Vespasian](/person/vespasian/) on 1 July 69. {cite:milne-a-history-of-egypt-under-roman-rule-1924 p.56 "administered the oath in his"} That day was later counted as the start of the new emperor's rule. {cite:milne-a-history-of-egypt-under-roman-rule-1924 p.56 "beginning of his principate"}
+
+He came from a rich Jewish family of the city, and the philosopher [Philo](/person/philo-of-alexandria/) was his uncle. {cite:butcher-the-story-of-the-church-of-egypt-1897 v.1 p.29 "social and financial position|Another of his sons"} [Josephus](/person/josephus/) writes that he "did not continue in the religion of his country". {cite:josephus-jewish-antiquities-book-20 "did not continue in the religion"} As governor of Judea he had two brothers crucified, James and Simon, whose father had led a revolt. {cite:josephus-jewish-antiquities-book-20 "caused the people to revolt|commanded to be crucified"}
+
+In 66 Greeks and Jews fought in Alexandria, where he now governed. {cite:milne-a-history-of-egypt-under-roman-rule-1924 p.51 "amphitheatre"} First he sent respected men to the Jews and asked for calm. {cite:josephus-jewish-war-book-2 "some of the principal men"} Then he let two legions into the Jewish quarter, with leave to kill, plunder and burn. {cite:josephus-jewish-war-book-2 "two Roman legions that were in the city|to plunder them of what they had"} Josephus counts fifty thousand dead Jews, old people and babies among them. {cite:josephus-jewish-war-book-2 "no mercy was shown to the infants|fifty thousand"} The historian [Samuel Sharpe](/person/samuel-sharpe/) thought this number very improbable. {cite:sharpe-the-history-of-egypt-1859 v.2 p.148 "very improbable"}
+
+A long Greek inscription in the [Great Oasis](/place/kharga-oasis/) gives his decree of 68 against abuses. {cite:sharpe-the-history-of-egypt-1859 v.2 p.157 "long Greek inscription of the decree"} Nobody was to be forced to collect taxes, or to go to prison for a private debt. {cite:sharpe-the-history-of-egypt-1859 v.2 p.158 "forced to act as a provincial"} Later he commanded the army before Jerusalem under [Titus](/person/titus/), and agreed with him that the Temple should not be burned. {cite:josephus-jewish-war-book-6 "of the whole army|agreed to the opinion of Titus"} It burned all the same. {cite:josephus-jewish-war-book-6 "the holy house burnt down"}
