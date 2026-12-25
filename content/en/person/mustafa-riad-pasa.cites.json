@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.184","hash":"cd29e52f6c2a2bd5","status":"verified","missing":["1879","1881","1888","1891","1893","1894"],"hint":["President of the Council"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n183"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.217","hash":"767826c810a61ed8","status":"verified","missing":["1881","Ahmad","Urabi"],"hint":["all the Ministers should be"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n216"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.76","hash":"86f8480d4d40e16a","status":"verified","terms":["1878","Pasha"],"missing":["Riyad","Ismail"],"hint":["Riaz Pasha","Vice-Presidents"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n75"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.355","hash":"cd29e52f6c2a2bd5","status":"verified","terms":["1888","1891","1894"],"missing":["1879","1881","1893"],"hint":["Riaz Pasha became Prime Minister","May 1891","April 1894"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n354"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.364","hash":"260b7c83bdd41b61","status":"verified","terms":["Europe"],"missing":["Lord"],"hint":["least European assistance"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n363"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.365","hash":"f2f7e578b8888d78","status":"verified","hint":["risk to his life"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n364"},
+{"s":"source/milner-england-in-egypt-1892","loc":"p.196","hash":"59e10e9fefe10376","status":"verified","terms":["1889"],"hint":["doubtful","May, 1889"],"offset":0,"leaf":"https://archive.org/details/englandinegypt03milngoog/page/n195"},
+{"s":"source/milner-england-in-egypt-1892","loc":"p.196","hash":"8b2abf00c70673fc","status":"verified","terms":["1888"],"hint":["in the course of 1888","cruelty"],"offset":0,"leaf":"https://archive.org/details/englandinegypt03milngoog/page/n195"},
+{"s":"source/milner-england-in-egypt-1892","loc":"p.379","hash":"5ce6410dd07a0179","status":"verified","hint":["torture","nineteen people, all innocent"],"offset":0,"leaf":"https://archive.org/details/englandinegypt03milngoog/page/n378"}
+]}

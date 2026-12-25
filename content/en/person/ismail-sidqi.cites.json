@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.92","hash":"a14848fcf9116bfb","status":"verified","hint":["abolished the constitution","power of the monarch"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.92","hash":"a505f21be9c8654a","status":"verified","terms":["People"],"hint":["strong man"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.96","hash":"bd26f90d5e305a7c","status":"verified","terms":["Sudan"],"hint":["seventy-one","issue of Sudan","December 1946"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.210","hash":"0d63de9a8121ce7d","status":"verified","missing":["Fewer"],"hint":["restricting suffrage","People's Party"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.210","hash":"83a5b470275cb4fe","status":"verified","terms":["1923"],"missing":["1922"],"hint":["leading role","Constitution of 1923"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.210","hash":"9ce862e3fe5ba250","status":"verified","terms":["Wafd","British"],"hint":["British troops","silence their"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.210","hash":"9e049fec84e2375f","status":"verified","terms":["Paris"],"hint":["Malta","left for Cairo"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.4 p.211","hash":"08f300d0220d9779","status":"verified","terms":["1950","1948"],"missing":["Encyclopaedia","Islam"],"hint":["died in 1948"],"offset":0},
+{"s":"source/wikidata","loc":"Q2456904","hash":"08f300d0220d9779","status":"unverifiable-by-index"}
+]}

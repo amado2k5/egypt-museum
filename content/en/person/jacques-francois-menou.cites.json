@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.192","hash":"31c6f5cf5439c9fb","status":"verified","missing":["Cairo","Muslim"],"hint":["رشيد","بعبد الله","مسلمة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.192","hash":"59494d1531e95f1f","status":"verified","hint":["الازهر","السلاح","سمروا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.193","hash":"482455987c257dd3","status":"verified","missing":["Cairo"],"hint":["فردة","ملاوين","الحبوس"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/budge-the-rosetta-stone","loc":"","hash":"96e030217af969e0","status":"verified","terms":["Rosetta","Stone"],"hint":["General Menou","his house in Alexandria"],"leaf":"https://www.gutenberg.org/ebooks/48649"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.69","hash":"60ee2accf066f320","status":"verified","terms":["Menou","French","Alexandria","1801"],"hint":["Menou himself surrendered"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}
