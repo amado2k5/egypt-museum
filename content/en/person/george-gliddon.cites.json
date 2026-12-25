@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/gliddon-ancient-egypt-1848","loc":"p.1","hash":"024545e0ebbe4814","status":"verified","missing":["25","1848"],"hint":["TWENTY-FIVE CENTS","Twelfth Edition"],"offset":0,"leaf":"https://archive.org/details/ancientegyptherm00glid/page/n0"},
+{"s":"source/gliddon-ancient-egypt-1848","loc":"p.1","hash":"ba8600305f9391e9","status":"verified","terms":["Cairo"],"missing":["United","States","America"],"hint":["CONSUL AT CAIRO"],"offset":0,"leaf":"https://archive.org/details/ancientegyptherm00glid/page/n0"},
+{"s":"source/gliddon-ancient-egypt-1848","loc":"p.47","hash":"8d2fe8690b32392f","status":"verified","hint":["seven sepulchral localities","one hundred crania"],"offset":0,"leaf":"https://archive.org/details/ancientegyptherm00glid/page/n46"},
+{"s":"source/gliddon-ancient-egypt-1848","loc":"p.73","hash":"550234f94ead2c33","status":"verified","terms":["Alexandria"],"hint":["MANY THOUSAND SQUARE FEET","mummification"],"offset":0,"leaf":"https://archive.org/details/ancientegyptherm00glid/page/n72"},
+{"s":"source/gliddon-ancient-egypt-1848","loc":"p.73","hash":"ba8600305f9391e9","status":"verified","terms":["United","States"],"missing":["Cairo","America"],"hint":["larger cities of the United States"],"offset":0,"leaf":"https://archive.org/details/ancientegyptherm00glid/page/n72"}
+]}

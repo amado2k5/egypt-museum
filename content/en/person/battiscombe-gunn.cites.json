@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.1 p.58","hash":"3a58b5d41c60cd47","status":"verified","terms":["Harageh"],"missing":["1914"],"hint":["Battiscombe Gunn","Harageh"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34006/page/n57"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.73","hash":"dc28d0ed1f87a3d0","status":"verified","terms":["Serapeum"],"missing":["Amasis"],"hint":["Gunn corrects the translation","had not been made in a costly stone"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n72"},
+{"s":"source/petrie-ancient-egypt","loc":"v.8 p.40","hash":"95441f65cc06c61e","status":"verified","terms":["Texts"],"hint":["Gunn points out","numbering of fingers"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34013/page/n39"},
+{"s":"source/wikidata","loc":"Q2891759","hash":"24535e74dea64f4f","status":"unverifiable-by-index"}
+]}
