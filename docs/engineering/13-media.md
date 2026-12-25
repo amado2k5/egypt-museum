@@ -931,9 +931,9 @@ before. The record of the object says where it was found; the list says why the 
 ### The numbers of 24 December 2026
 
 <!-- links:start -->
-9,461 pictures of Commons and 25,387 records with an image statement, a category, a Wikidata entity or a picture given by hand. 1,838
-records get 2,994 picture links: 609 people, 463 monuments, 284 places, 120 subjects, 99 events, 89 gods, 73 states, 38 museums and
-libraries, 31 works, 21 groups, 11 objects. 1,256 links come from the category, 1,046 from the image statement, 650 were given by hand
+9,461 pictures of Commons and 25,388 records with an image statement, a category, a Wikidata entity or a picture given by hand. 1,839
+records get 2,995 picture links: 609 people, 463 monuments, 284 places, 120 subjects, 99 events, 89 gods, 73 states, 38 museums and
+libraries, 31 works, 22 groups, 11 objects. 1,256 links come from the category, 1,046 from the image statement, 651 were given by hand
 and 42 are plates. 144 second copies were not linked, 3,045 pictures were beyond the twelve of their record, 9 pictures are flagged
 `prophet-depiction`, and 81 links are refused by the list.
 <!-- links:end -->
