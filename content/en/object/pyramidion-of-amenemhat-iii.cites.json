@@ -1,11 +1,11 @@
 {"v":1,"cites":[
 {"s":"source/egypt-museum-pyramidion-amenemhat-iii","loc":"","hash":"32e67abb26167626","status":"unverifiable-by-index"},
 {"s":"source/egypt-museum-pyramidion-amenemhat-iii","loc":"","hash":"4b87763363ebec1b","status":"unverifiable-by-index"},
-{"s":"source/egypt-museum-pyramidion-amenemhat-iii","loc":"","hash":"559adbfb7b509c03","status":"unverifiable-by-index"},
 {"s":"source/egypt-museum-pyramidion-amenemhat-iii","loc":"","hash":"ac39f6a336769d0b","status":"unverifiable-by-index"},
 {"s":"source/egypt-museum-pyramidion-amenemhat-iii","loc":"","hash":"aeed0fa18bf134e0","status":"unverifiable-by-index"},
 {"s":"source/egypt-museum-pyramidion-amenemhat-iii","loc":"","hash":"c406de47278435f2","status":"unverifiable-by-index"},
+{"s":"source/egypt-museum-pyramidion-amenemhat-iii","loc":"","hash":"edfdc803232334f8","status":"unverifiable-by-index"},
 {"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.218","hash":"1264fce3ad6e1df8","status":"verified","hint":["eastward face a winged disk","two eyes"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n217"},
 {"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.218","hash":"53e1237471412831","status":"verified","missing":["Very"],"hint":["polished like a mirror","Dahshur"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n217"},
-{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.218","hash":"559adbfb7b509c03","status":"verified","hint":["block of granite"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n217"}
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.218","hash":"edfdc803232334f8","status":"verified","hint":["block of granite"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n217"}
 ]}

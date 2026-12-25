@@ -14,7 +14,7 @@ A museum likes to give answers. This exhibit collects questions. A city is missi
 :: picture media/met-544164
 :: see person/hatshepsut, monument/mortuary-temple-of-hatshepsut, story/roads-boats-and-trade
 
-For centuries ships sailed from Egypt to Punt and came back with incense. Egyptians called it the Land of God, and they never counted it among the countries that they had beaten. {cite:kings-and-queens-of-ancient-egypt-1924 p.86 "conquered countries|frankincense"} In 1924 a book on the queens of Egypt had to say that its place was still uncertain: somewhere down the Red Sea, probably on the coast of Somaliland. {cite:kings-and-queens-of-ancient-egypt-1924 p.86 "Somaliland|uncertain"}
+For centuries ships sailed from Egypt to [Punt](/state/land-of-punt/) and came back with incense. Egyptians called it the Land of God, and they never counted it among the countries that they had beaten. {cite:kings-and-queens-of-ancient-egypt-1924 p.86 "conquered countries|frankincense"} In 1924 a book on the queens of Egypt had to say that its place was still uncertain: somewhere down the Red Sea, probably on the coast of Somaliland. {cite:kings-and-queens-of-ancient-egypt-1924 p.86 "Somaliland|uncertain"}
 
 ## The baboons give evidence
 
@@ -77,7 +77,7 @@ Papyri from the time of [Khufu](/person/khufu/) are part of the log of an inspec
 :: period period/late-period
 :: see person/cambyses-ii, person/petubastis-iii, place/dakhla-oasis, place/siwa-oasis
 
-[Cambyses](/person/cambyses-ii/), king of Persia, sent 50,000 men from Thebes against the oracle of Ammon, in the oasis that is now [Siwa](/place/siwa-oasis/). {cite:budge-history-of-egypt-1902 v.7 p.68 "50,000"} {cite:budge-history-of-egypt-1902 v.7 p.69 "Jupiter Ammon"} After seven days they came to another oasis. They marched on, and nobody heard of them again. People said that a storm from the south had buried them in sand as they were eating their dinner. {cite:budge-history-of-egypt-1902 v.7 p.69 "never more heard of|hurricane|dinner"} Wallis Budge would not decide in 1902. He knew of a caravan of nearly 700 camels that had been lost in the desert only a few years before. {cite:budge-history-of-egypt-1902 v.7 p.69 "may not have been the case|700"}
+[Cambyses](/person/cambyses-ii/), king of Persia, sent 50,000 men from Thebes against the oracle of Ammon, in the oasis that is now [Siwa](/place/siwa-oasis/). {cite:budge-history-of-egypt-1902 v.7 p.68 "50,000"} {cite:budge-history-of-egypt-1902 v.7 p.69 "Jupiter Ammon"} After seven days they came to another oasis. They marched on, and nobody heard of them again. People said that a storm from the south had buried them in sand as they were eating their dinner. {cite:budge-history-of-egypt-1902 v.7 p.69 "never more heard of|hurricane|dinner"} [Wallis Budge](/person/e-a-wallis-budge/) would not decide in 1902. He knew of a caravan of nearly 700 camels that had been lost in the desert only a few years before. {cite:budge-history-of-egypt-1902 v.7 p.69 "may not have been the case|700"}
 
 ## A king in the oasis
 
@@ -93,7 +93,7 @@ In 2014 archaeologists of New York University found a part of a temple at Amheid
 :: picture media/description-1268199
 :: see person/alexander-the-great, monument/tomb-of-alexander-the-great, place/alexandria
 
-The body of [Alexander the Great](/person/alexander-the-great/) lay in [Alexandria](/place/alexandria/) in a coffin of gold. His temple tomb was called the Sema, and a wall shut it off from the city. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.121 "coffin of gold|precinct shut off"} The Arabic writer al-Mas'udi says that a platform of marble blocks could still be seen in the year 332 of the Muslim calendar, which is 943 or 944. People knew it as the tomb of Alexander. {cite:budge-history-of-egypt-1902 v.7 p.177 "Mas"} {cite:budge-history-of-egypt-1902 v.7 p.178 "332|Tomb of Alexander"} When the traveller Frederik Norden asked for it in the 18th century, he could learn nothing: even the story of it was lost among the people. He hoped that the discovery was kept for another traveller. {cite:norden-travels-in-egypt-and-nubia-1757 v.1 p.84 "tradition|traveller"}
+The body of [Alexander the Great](/person/alexander-the-great/) lay in [Alexandria](/place/alexandria/) in a coffin of gold. His temple tomb was called the Sema, and a wall shut it off from the city. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.121 "coffin of gold|precinct shut off"} The Arabic writer al-Mas'udi says that a platform of marble blocks could still be seen in the year 332 of the Muslim calendar, which is 943 or 944. People knew it as the tomb of Alexander. {cite:budge-history-of-egypt-1902 v.7 p.177 "Mas"} {cite:budge-history-of-egypt-1902 v.7 p.178 "332|Tomb of Alexander"} When the traveller [Frederik Norden](/person/frederic-louis-norden/) asked for it in the 18th century, he could learn nothing: even the story of it was lost among the people. He hoped that the discovery was kept for another traveller. {cite:norden-travels-in-egypt-and-nubia-1757 v.1 p.84 "tradition|traveller"}
 
 ## The walls below the garden
 
@@ -126,7 +126,7 @@ Nobody has reported a body, a coffin or an inscription with the name of Alexande
 :: picture media/description-1268211
 :: see person/cleopatra, person/mark-antony, monument/tomb-of-antony-and-cleopatra, place/taposiris-magna
 
-Her enemy let [Cleopatra](/person/cleopatra/) be buried beside [Mark Antony](/person/mark-antony/), "in a splendid and royal style". {cite:budge-history-of-egypt-1902 v.8 p.129 "splendid and royal style"} The Greek writer Plutarch put the tomb in Alexandria. No trace of it has ever been found there. {cite:natgeo-cleopatra-port-2025 "no evidence of her tomb"}
+Her enemy let [Cleopatra](/person/cleopatra/) be buried beside [Mark Antony](/person/mark-antony/), "in a splendid and royal style". {cite:budge-history-of-egypt-1902 v.8 p.129 "splendid and royal style"} The Greek writer [Plutarch](/person/plutarch/) put the tomb in Alexandria. No trace of it has ever been found there. {cite:natgeo-cleopatra-port-2025 "no evidence of her tomb"}
 
 :: view Many archaeologists
 
@@ -147,7 +147,7 @@ In September 2025 the Ministry announced that a harbour lies under the sea off t
 :: picture media/commons-85008251
 :: see topic/meroitic, monument/temple-of-kalabsha, monument/qasr-ibrim, place/meroe, story/languages-and-scripts
 
-More than two thousand inscriptions from Egyptian Nubia and the north of Sudan are in [Meroitic](/topic/meroitic/), the language of the kingdom of [Meroë](/place/meroe/). {cite:rilly-meroitic-2016 "more than two thousand inscriptions"} In 1902 Wallis Budge wrote that nobody had read them yet. {cite:budge-history-of-egypt-1902 v.8 p.189 "deciphered"} Between 1907 and 1911 Francis Llewellyn Griffith found the sounds of the signs. {cite:rilly-meroitic-2016 "deciphered during the years"} So a scholar can say a text aloud and still not know what it tells. No more than a hundred words can be translated with some certainty, most of them titles, places and names of gods. {cite:rilly-meroitic-2016 "no more than a hundred words"}
+More than two thousand inscriptions from Egyptian Nubia and the north of Sudan are in [Meroitic](/topic/meroitic/), the language of the kingdom of [Meroë](/place/meroe/). {cite:rilly-meroitic-2016 "more than two thousand inscriptions"} In 1902 Wallis Budge wrote that nobody had read them yet. {cite:budge-history-of-egypt-1902 v.8 p.189 "deciphered"} Between 1907 and 1911 [Francis Llewellyn Griffith](/person/francis-llewellyn-griffith/) found the sounds of the signs. {cite:rilly-meroitic-2016 "deciphered during the years"} So a scholar can say a text aloud and still not know what it tells. No more than a hundred words can be translated with some certainty, most of them titles, places and names of gods. {cite:rilly-meroitic-2016 "no more than a hundred words"}
 
 ## The last words of Meroitic
 

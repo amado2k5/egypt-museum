@@ -78,7 +78,7 @@ Late payment was an old habit of the offices. Letters of the time are full of su
 
 :: end
 
-Another scholar, Eric Peet, speaks of the disturbed days of the whole dynasty. {cite:peet-great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1-1830 p.24 "disturbed|Twentieth Dynasty"}
+Another scholar, [Eric Peet](/person/t-eric-peet/), speaks of the disturbed days of the whole dynasty. {cite:peet-great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1-1830 p.24 "disturbed|Twentieth Dynasty"}
 
 ## Eight workmen in prison
 :: place place/valley-of-the-queens
@@ -93,4 +93,4 @@ Less than fifty years later the diary tells a darker story. {cite:wikidata Q4009
 
 After the Twentieth Dynasty we lose sight of the workmen. Kings no longer wished to be buried at Thebes. {cite:peet-great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1-1830 p.23 "end of the Twentieth, after which we lose touch|renunciation of Thebes"} The Ptolemies put up a small temple here, and later monks lived in it. The name of the place comes from them, for *deir* means monastery. {cite:baedeker-egypt-and-the-sudan-1914 p.586 "Ptolemy IV"} {cite:baedeker-egypt-and-the-sudan-1914 p.587 "monks|monastery"}
 
-In the 1920s Bernard Bruyère and Jaroslav Černý uncovered the houses. {cite:peet-great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1-1830 p.23 "Rapports sur les fouilles|1922"} Some graves of the workmen had never been robbed, and one report gives the reason: they held no riches. {cite:petrie-ancient-egypt v.14 p.71 "unplundered|no riches"} The writing was the treasure: a list of absent men, a promise of grain, and one sentence about hunger.
+In the 1920s [Bernard Bruyère](/person/bernard-bruyere/) and [Jaroslav Černý](/person/jaroslav-cerny/) uncovered the houses. {cite:peet-great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1-1830 p.23 "Rapports sur les fouilles|1922"} Some graves of the workmen had never been robbed, and one report gives the reason: they held no riches. {cite:petrie-ancient-egypt v.14 p.71 "unplundered|no riches"} The writing was the treasure: a list of absent men, a promise of grain, and one sentence about hunger.

@@ -13,7 +13,7 @@ The Suez Canal is 160 kilometres long and joins the Mediterranean to the Red Sea
 :: picture media/wellcome-q46dbffb
 :: see person/necho-ii, person/darius-i, monument/darius-the-greats-suez-inscriptions, event/digging-of-khalij-amir-al-muminin
 
-The first canals here ran from the Nile to the Red Sea. King Necho II began one. The Greek writer Herodotus says that 120,000 Egyptians died at the work. An oracle, a voice of the gods, told Necho that only strangers would gain by it. Darius of Persia finished it. {cite:baedeker-egypt-and-the-sudan-1914 p.408 "120,000|oracle|Darius"} Wilkinson, a student of old Egypt, did not believe the number. {cite:wilkinson-manners-and-customs-of-the-ancient-egyptians-1837 v.1 p.208 "120,000|cannot attach"}
+The first canals here ran from the Nile to the Red Sea. King Necho II began one. The Greek writer Herodotus says that 120,000 Egyptians died at the work. An oracle, a voice of the gods, told Necho that only strangers would gain by it. Darius of Persia finished it. {cite:baedeker-egypt-and-the-sudan-1914 p.408 "120,000|oracle|Darius"} [Wilkinson](/person/john-gardner-wilkinson/), a student of old Egypt, did not believe the number. {cite:wilkinson-manners-and-customs-of-the-ancient-egyptians-1837 v.1 p.208 "120,000|cannot attach"}
 
 After the Muslim conquest, the caliph Umar ibn al-Khattab ordered a canal to carry food to Medina and Mecca. Ibn Abd al-Hakam writes that the Egyptians feared harm to their country. {cite:futuh-misr-amir-1999 p.250 "ضرر|خليج"} Amr ibn al-As dug it within a year. Later governors neglected it, and sand filled it. {cite:futuh-misr-amir-1999 p.251 "الحول|الرمل"}
 

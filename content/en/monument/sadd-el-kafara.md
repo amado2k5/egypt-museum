@@ -11,4 +11,4 @@ Engineers think that the work took 10 to 12 years. Then, before the end, a flood
 
 Why was it built? One view is that it held back sudden floods. {cite:hydria-sadd-al-kafara} An older view is that it stored winter rain for the men and animals of the alabaster quarries up the valley. {cite:erman-life-in-ancient-egypt-1894 p.514 "winter rain|workmen and draught cattle"} Newer writers doubt this, because the quarries are too far away. {cite:hydria-sadd-al-kafara-construction}
 
-Georg Schweinfurth found the dam in 1885. The Arabic name means "dam of the pagans". {cite:hydria-sadd-al-kafara}
+[Georg Schweinfurth](/person/georg-august-schweinfurth/) found the dam in 1885. The Arabic name means "dam of the pagans". {cite:hydria-sadd-al-kafara}

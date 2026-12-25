@@ -42,7 +42,7 @@ Egyptian texts tell of years of famine and of stored grain. Ameni, a governor un
 
 :: end
 
-Both accounts know years of hunger in Egypt and an officer who had care of the grain. Heinrich Brugsch held that a famine of many years in the tomb of Baba at [El Kab](/monument/el-kab/) was the famine of Joseph {cite:brugsch-history-of-egypt-under-the-pharaohs-1879 v.1 p.318}. George Barton called this text of Baba a parallel to the account of Joseph {cite:barton-archaeology-and-the-bible}. The Egyptian texts read for this exhibit do not name the famine of which the sura tells.
+Both accounts know years of hunger in Egypt and an officer who had care of the grain. [Heinrich Brugsch](/person/heinrich-karl-brugsch/) held that a famine of many years in the tomb of Baba at [El Kab](/monument/el-kab/) was the famine of Joseph {cite:brugsch-history-of-egypt-under-the-pharaohs-1879 v.1 p.318}. George Barton called this text of Baba a parallel to the account of Joseph {cite:barton-archaeology-and-the-bible}. The Egyptian texts read for this exhibit do not name the famine of which the sura tells.
 
 ## The family of Jacob comes to Egypt
 
@@ -70,7 +70,7 @@ Sura 28 tells that Pharaoh held one group of the people down and killed their so
 
 :: view What the Egyptian evidence holds
 
-The books read for this exhibit report no Egyptian text that names Moses, his mother or his sister. They do report forced work by foreigners. Wallis Budge wrote in 1902 that [Thutmose III](/person/thutmose-iii/) began to use foreign captives for building work at Thebes, and that later kings did the same {cite:budge-history-of-egypt-1902 v.5 p.142}.
+The books read for this exhibit report no Egyptian text that names Moses, his mother or his sister. They do report forced work by foreigners. [Wallis Budge](/person/e-a-wallis-budge/) wrote in 1902 that [Thutmose III](/person/thutmose-iii/) began to use foreign captives for building work at Thebes, and that later kings did the same {cite:budge-history-of-egypt-1902 v.5 p.142}.
 
 :: end
 
@@ -140,7 +140,7 @@ The stela holds a hymn for a victory of [Merneptah](/person/merneptah/) in the f
 
 :: end
 
-Barton noted that the hymn lists Israel beside peoples and towns of Palestine {cite:barton-archaeology-and-the-bible}. A late account, which Josephus took from the Egyptian priest [Manetho](/person/manetho/), names Moses as a priest of Heliopolis {cite:budge-history-of-egypt-1902 v.5 p.137}. Budge gave this account of Josephus no value as history {cite:budge-history-of-egypt-1902 v.5 p.136}. The books read here report no Egyptian inscription or papyrus that names Moses.
+Barton noted that the hymn lists Israel beside peoples and towns of Palestine {cite:barton-archaeology-and-the-bible}. A late account, which [Josephus](/person/josephus/) took from the Egyptian priest [Manetho](/person/manetho/), names Moses as a priest of Heliopolis {cite:budge-history-of-egypt-1902 v.5 p.137}. Budge gave this account of Josephus no value as history {cite:budge-history-of-egypt-1902 v.5 p.136}. The books read here report no Egyptian inscription or papyrus that names Moses.
 
 ## Who has been proposed as the Pharaoh
 
@@ -152,7 +152,7 @@ The verses cited in this exhibit give the ruler in the account of Moses his titl
 
 :: view What the Egyptian evidence holds
 
-No Egyptian text in these sources names a king for these events. Budge noted that Pharaoh comes from Egyptian words for Great House, a title of every king {cite:budge-history-of-egypt-1902 v.5 p.141}. Writers who worked from the Book of Exodus made proposals. John Gardner Wilkinson supposed the fourth year of [Thutmose III](/person/thutmose-iii/) {cite:wilkinson-manners-and-customs-of-the-ancient-egyptians-1878 v.1 p.78}. Breasted thought of [Ramesses II](/person/ramesses-ii/), the builder of Pithom, as the king who pressed the Hebrews {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.609}. Budge wrote in 1902 that most Egyptologists named [Merneptah](/person/merneptah/) for the Exodus {cite:budge-history-of-egypt-1902 v.5 p.140}.
+No Egyptian text in these sources names a king for these events. Budge noted that Pharaoh comes from Egyptian words for Great House, a title of every king {cite:budge-history-of-egypt-1902 v.5 p.141}. Writers who worked from the Book of Exodus made proposals. [John Gardner Wilkinson](/person/john-gardner-wilkinson/) supposed the fourth year of [Thutmose III](/person/thutmose-iii/) {cite:wilkinson-manners-and-customs-of-the-ancient-egyptians-1878 v.1 p.78}. Breasted thought of [Ramesses II](/person/ramesses-ii/), the builder of Pithom, as the king who pressed the Hebrews {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.609}. Budge wrote in 1902 that most Egyptologists named [Merneptah](/person/merneptah/) for the Exodus {cite:budge-history-of-egypt-1902 v.5 p.140}.
 
 :: end
 

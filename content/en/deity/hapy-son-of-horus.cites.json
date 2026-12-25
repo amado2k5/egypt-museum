@@ -1,8 +1,8 @@
 {"v":1,"cites":[
 {"s":"source/budge-a-short-history-of-the-egyptian-people-with-chapters-1914","loc":"p.253","hash":"5732e0442b1488c2","status":"verified","terms":["Hapy","Horus"],"hint":["a dog-headed ape"],"offset":0,"leaf":"https://archive.org/details/shorthistoryofeg00budgrich/page/n252"},
 {"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.516","hash":"132fbbd82715a1f4","status":"verified","terms":["Hapy"],"hint":["Hapi represented the north"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n515"},
-{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.516","hash":"4e2d66f3548f3835","status":"verified","missing":["Grafton","Elliot","Smith"],"hint":["protected the small viscerae"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n515"},
+{"s":"source/budge-the-gods-of-the-egyptians-1904","loc":"v.1 p.516","hash":"b18464bb0d1f5f17","status":"verified","missing":["Grafton","Elliot","Smith"],"hint":["protected the small viscerae"],"offset":0,"leaf":"https://archive.org/details/godsofegyptianso00budg/page/n515"},
 {"s":"source/met-open-access","loc":"543953","hash":"d9802ac191b9394a","status":"unverifiable-by-index"},
-{"s":"source/smith-a-contribution-to-the-study-of-mummification-in-egypt-1906","loc":"p.43","hash":"4e2d66f3548f3835","status":"verified","hint":["Hapi was associated with the lung"],"offset":0,"leaf":"https://archive.org/details/b22288661/page/n42"},
+{"s":"source/smith-a-contribution-to-the-study-of-mummification-in-egypt-1906","loc":"p.43","hash":"b18464bb0d1f5f17","status":"verified","hint":["Hapi was associated with the lung"],"offset":0,"leaf":"https://archive.org/details/b22288661/page/n42"},
 {"s":"source/wiedemann-religion-of-the-ancient-egyptians-1897","loc":"p.170","hash":"78f3947780aec11a","status":"verified","terms":["Hapi","Nile"],"hint":["had as his associate deities"],"offset":0,"leaf":"https://archive.org/details/religionofancien00wied/page/n169"}
 ]}

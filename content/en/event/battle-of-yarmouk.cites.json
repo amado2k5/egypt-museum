@@ -1,6 +1,6 @@
 {"v":1,"cites":[
 {"s":"source/khitat-sham-kurd-ali-1925","loc":"v.3 p.134","hash":"35c7bbc0c2f5bfe3","status":"verified","missing":["Baladhuri","Muslims","Homs"],"hint":["البلاذري","ردوا","الخراج"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-033429"},
-{"s":"source/lane-poole-the-mohammedan-dynasties-1894","loc":"p.40","hash":"bf67333db8052bec","status":"verified","terms":["634","Syria"],"missing":["Arabs"],"hint":["634","opened Syria"],"offset":0,"leaf":"https://archive.org/details/mohammedandynast00lane/page/n39"},
+{"s":"source/lane-poole-the-mohammedan-dynasties-1894","loc":"p.40","hash":"3f563c02f530ef5f","status":"verified","terms":["634","Syria"],"missing":["Arabs"],"hint":["634","opened Syria"],"offset":0,"leaf":"https://archive.org/details/mohammedandynast00lane/page/n39"},
 {"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.1 p.189","hash":"a33bf7c1b9c607f4","status":"verified","missing":["Muslim","Yarmouk"],"hint":["فأشار عليهم عمرو","واختار اليرموك"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05590/page/n188"},
 {"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.1 p.189","hash":"cf3db4503574f8d2","status":"verified","missing":["Mahan","Armenian","Christian","Arabs","Ghassan"],"hint":["أرمني","غسان"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05590/page/n188"},
 {"s":"source/tarikh-islam-hasan-ibrahim","loc":"v.1 p.190","hash":"10cb421c1a001391","status":"verified","missing":["Muslim"],"hint":["النساء مع الرجال"],"offset":0,"leaf":"https://archive.org/details/BBib-Alex-05590/page/n189"},

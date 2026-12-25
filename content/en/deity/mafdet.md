@@ -3,7 +3,7 @@ by: Claude Opus 5.6
 written: 2026-12-24
 ---
 
-Whoever feared snakes had a friend with claws. Mafdet attacked snakes, and so she protected the dead. E. A. Wallis Budge took her animal for the lynx, a large cat with tufts of hair on its ears. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.479 "small patch of hair on the tip of each ear|a destroyer of serpents"}
+Whoever feared snakes had a friend with claws. Mafdet attacked snakes, and so she protected the dead. [E. A. Wallis Budge](/person/e-a-wallis-budge/) took her animal for the lynx, a large cat with tufts of hair on its ears. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.479 "small patch of hair on the tip of each ear|a destroyer of serpents"}
 
 In the pyramid of [Unas](/person/unas/) she fights two snakes. In the [Book of the Dead](/work/book-of-the-dead/) she helps the gods to defeat Apep, the enemy of the sun. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.479 "allusion is made to its attack|in overthrowing the fiend Apep"}
 

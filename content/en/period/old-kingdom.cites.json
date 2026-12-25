@@ -38,7 +38,7 @@
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.210","hash":"6c8909af23266295","status":"verified","hint":["fore-court","altar","tall obelisk"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n209"},
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.210","hash":"ccf7eda9505bc7d0","status":"verified","hint":["royal residence","each king erected a magnificent temple","to the sun"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n209"},
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.212","hash":"ffd1510cf9210df6","status":"verified","terms":["Ptahhotep"],"hint":["hereditary","bore the name Ptahhotep"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n211"},
-{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.213","hash":"ba28d212ea8a6ae5","status":"verified","terms":["Sahure","Punt"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n212"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.213","hash":"d1eda2828b09ce9f","status":"verified","terms":["Sahure","Punt"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n212"},
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.214","hash":"62a431a506c71110","status":"verified","terms":["Isesi","Wadi","Hammamat"],"missing":["Djedkare"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n213"},
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.217","hash":"a25014023a38f918","status":"verified","terms":["Isesi"],"missing":["Djedkare"],"hint":["Isesi's vizier and chief judge composed"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n216"},
 {"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.217","hash":"cd6560b64ce2062f","status":"verified","terms":["Abusir","Saqqara"],"hint":["Abusir and Sakkara","loose","low mound"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n216"},
@@ -65,6 +65,6 @@
 {"s":"source/uee-chronology","loc":"","hash":"0b24a828ae8d8fd9","status":"unverifiable-by-index"},
 {"s":"source/uee-chronology","loc":"","hash":"4b85eee990ef11a4","status":"unverifiable-by-index"},
 {"s":"source/uee-chronology","loc":"","hash":"a7e4763e3feb8f81","status":"unverifiable-by-index"},
-{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.68","hash":"bb8c0a03cf43c49f","status":"verified","terms":["Saqqara","Sheikh","Beled","Cairo","Museum"],"missing":["1924"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n67"},
+{"s":"source/weigall-ancient-egyptian-works-of-art-1924","loc":"p.68","hash":"ecd07f9638056c61","status":"verified","terms":["Saqqara","Sheikh","Beled","Cairo","Museum"],"missing":["1924"],"offset":0,"leaf":"https://archive.org/details/ancientegyptianw00weig/page/n67"},
 {"s":"source/wikidata","loc":"Q189371","hash":"dd6e463703eab1eb","status":"unverifiable-by-index"}
 ]}

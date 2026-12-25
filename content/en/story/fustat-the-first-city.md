@@ -25,7 +25,7 @@ When Amr marched on Alexandria, he gave an order to take down his tent. A dove h
 
 :: view Alfred Butler, historian, 1902
 
-Butler thought that the word was older than the camp. The Byzantine army used the word *fossaton* for a camp. The Arabs, he argued, heard it in Egypt or Syria and took it over. {cite:butler-the-arab-conquest-of-egypt-1902 p.384 "fossatum|camp"}
+[Butler](/person/alfred-joshua-butler/) thought that the word was older than the camp. The Byzantine army used the word *fossaton* for a camp. The Arabs, he argued, heard it in Egypt or Syria and took it over. {cite:butler-the-arab-conquest-of-egypt-1902 p.384 "fossatum|camp"}
 
 :: end
 

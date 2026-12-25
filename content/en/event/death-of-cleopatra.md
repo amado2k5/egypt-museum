@@ -3,7 +3,7 @@ by: Claude Opus 5.6
 written: 2026-12-24
 ---
 
-"Her end must always be enveloped in mystery," writes the historian Edwyn Bevan. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.409 "enveloped in mystery"} What is certain is short. In August of 30 BCE [Cleopatra](/person/cleopatra/), about forty years old, was found dead in her royal robes, after Octavian had taken [Alexandria](/place/alexandria/). {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.409 "30 B.C|dead in her royal robes"}
+"Her end must always be enveloped in mystery," writes the historian [Edwyn Bevan](/person/edwyn-bevan/). {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.409 "enveloped in mystery"} What is certain is short. In August of 30 BCE [Cleopatra](/person/cleopatra/), about forty years old, was found dead in her royal robes, after Octavian had taken [Alexandria](/place/alexandria/). {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.409 "30 B.C|dead in her royal robes"}
 
 She had shut herself in a strong tomb with her treasure and two women, Iras and Charmion. [Antony](/person/mark-antony/) was told that she had killed herself. He put his sword into his own body, and was pulled up to her, dying. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.409 "solidly built monument|thrust his sword"} What was said inside, only the women could tell. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.409 "never, of course, be known"}
 
