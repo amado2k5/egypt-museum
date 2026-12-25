@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/griffith-haworth-kennard","loc":"","hash":"20cea805ee357905","status":"unverifiable-by-index"},
+{"s":"source/griffith-haworth-kennard","loc":"","hash":"47f4812e192fadfb","status":"unverifiable-by-index"},
+{"s":"source/manchester-museum-egypt-and-sudan","loc":"","hash":"20cea805ee357905","status":"unverifiable-by-index"},
+{"s":"source/manchester-museum-egypt-and-sudan","loc":"","hash":"51ee505ffb71d970","status":"unverifiable-by-index"},
+{"s":"source/manchester-museum-egypt-and-sudan","loc":"","hash":"c0563b96ccd804aa","status":"unverifiable-by-index"},
+{"s":"source/manchester-museum-egypt-and-sudan","loc":"","hash":"dcde653dd72d4e82","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.3 p.104","hash":"8c2a9d6398ca4e14","status":"verified","hint":["requisitioned for military purposes","Eight classes"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34008/page/n103"},
+{"s":"source/petrie-ten-years-digging-in-egypt-1881-1891","loc":"","hash":"02ade7a3fd722ec7","status":"verified","terms":["Kahun"],"missing":["Lahun"],"hint":["now known as Kahun"],"leaf":"https://www.gutenberg.org/ebooks/52570"}
+]}

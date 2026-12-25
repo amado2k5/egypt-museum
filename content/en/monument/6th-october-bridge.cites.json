@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/arabcont-6-october-bridge","loc":"","hash":"1d7db343ca69ee3a","status":"unverifiable-by-index"},
+{"s":"source/arabcont-6-october-bridge","loc":"","hash":"609e165729dd8383","status":"unverifiable-by-index"},
+{"s":"source/arabcont-6-october-bridge","loc":"","hash":"67926a253450e4c3","status":"unverifiable-by-index"},
+{"s":"source/arabcont-6-october-bridge","loc":"","hash":"dd56c0cba9cbeeb7","status":"unverifiable-by-index"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.76","hash":"eb879f138f9a7359","status":"verified","terms":["27","2013","Morsi"],"missing":["Mohamed"],"hint":["27 July 2013","October Bridge"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.77","hash":"c89ea09066c3cf0b","status":"verified","hint":["aimed at killing people","74 dead"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/wikidata","loc":"Q996111","hash":"309dd37b527367c0","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q996111","hash":"609e165729dd8383","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q996111","hash":"dd56c0cba9cbeeb7","status":"unverifiable-by-index"}
+]}
