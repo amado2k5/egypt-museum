@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/kamil-tarikh","loc":"v.4 p.445","hash":"76afc647b8f008ee","status":"verified","missing":["Saladin","Damascus"],"hint":["مدينة دمشق","ديار مصر"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n444"},
+{"s":"source/kamil-tarikh","loc":"v.4 p.445","hash":"cfd904edc901fcfe","status":"verified","hint":["لم يكن في الملوك مثله","قلّ أن عاقب على ذنب","ورأيت من كتابته"],"offset":0,"leaf":"https://archive.org/details/kamilt00_201908/page/n444"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1910","hash":"1b86914f9f615569","status":"verified","missing":["Afdal","Cairo"],"hint":["تسع سنين","فاستولى على الأمور"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1909"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1910","hash":"2148c252520d9c7d","status":"verified","missing":["Aziz","Damascus","Afdal"],"hint":["لمحاربة الأفضل","حتى أخذاها منه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1909"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1910","hash":"90c42f8b97b30f0d","status":"verified","missing":["1200","Afdal"],"hint":["وواقعه على بلبيس"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1909"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.242","hash":"ede62acea53201b6","status":"verified","hint":["pleasure-loving, wine-bibbing"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n241"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.243","hash":"90c42f8b97b30f0d","status":"verified","terms":["1200","Afdal"],"hint":["deliver up Egypt","1200"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n242"}
+]}

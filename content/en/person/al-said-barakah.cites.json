@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1917","hash":"40de469f1255562c","status":"verified","missing":["Qalawun"],"hint":["سبع سنين","بعد مائة يوم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1916"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1917","hash":"b07b764996ce753e","status":"verified","missing":["Baybars"],"hint":["سنتين وشهرين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1916"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.75","hash":"2a0eb1627aeebbce","status":"verified","missing":["Qalawun"],"hint":["daughter of Kilawun","support"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n74"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.76","hash":"4b91f04e9fb7e4c8","status":"verified","hint":["poisoned his Father's Vizier","began to fear"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n75"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.76","hash":"57b8d31bc3da33ad","status":"verified","terms":["Said","1277"],"missing":["Barakah"],"hint":["nineteen years of age"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n75"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.76","hash":"8a5d4dd6761e3a55","status":"verified","terms":["Citadel"],"hint":["Armenia","by stealth","week's siege"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n75"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.729","hash":"f61516347a8307a2","status":"verified","missing":["Karak","Dead","Sea"],"hint":["خلع الملك السعيد","فمات من عامه"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n728"}
+]}
