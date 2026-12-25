@@ -23,6 +23,7 @@ can continue without asking.
 | `16-connections.md` | The Connections explorer: the two views, the address as the state, what the script asks, a way that means something, no script and no service, the local stand-in service |
 | `17-plates.md` | The plates of the Description de l'Égypte and the gallery of early pictures: the hand-written tables, what a plate shows, what "early" means, the pages, the numbers, the limits |
 | `18-open-points.md` | What is doubtful, missing or not yet proved, and the questions for the founder |
+| `19-short-accounts.md` | How to write the short account of a record, and what went wrong with it |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson per file. Read the folder again after every compaction |
 | `research/` | Dated notes: the data inventory and other measurements |
