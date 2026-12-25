@@ -1,9 +1,10 @@
 {"v":1,"cites":[
 {"s":"source/egymonuments-faraj-khanqah","loc":"","hash":"e006bb0bea4ad8a0","status":"unverifiable-by-index"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.176","hash":"0bf26db84147af0f","status":"verified","hint":["sacred promise that his life should be safe"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n175"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.177","hash":"9a8b65d824f22352","status":"verified","missing":["Damascus"],"hint":["cast into a cell","stabbed to death"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n176"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.213","hash":"e022e07ccbb811c3","status":"verified","terms":["Forty","Sufis"],"hint":["Forty Sufis were appointed"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n212"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.214","hash":"401650dc68b0ca13","status":"verified","missing":["Qur"],"hint":["Qur’an schools placed over public fountains"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n213"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.214","hash":"e8f66e3b8c0e898c","status":"verified","terms":["52"],"hint":["52 metres high"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n213"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.216","hash":"30c6f962890e5b32","status":"verified","terms":["14"],"hint":["largest in Cairo"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n215"},
-{"s":"source/yeomans-islamic-cairo-2006","loc":"p.216","hash":"30e2fcd01c2b5753","status":"verified","hint":["the men are buried in the mausoleum"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n215"},
-{"s":"source/yeomans-islamic-cairo-2006","loc":"p.217","hash":"f6a05950c77e6044","status":"verified","terms":["Faraj"],"hint":["Faraj was eventually assassinated"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n216"}
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.216","hash":"30e2fcd01c2b5753","status":"verified","hint":["the men are buried in the mausoleum"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n215"}
 ]}

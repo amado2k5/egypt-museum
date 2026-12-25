@@ -9,4 +9,4 @@ He was born in 1872 in Manisa, in today's Turkey. In 1908 he became chief rabbi 
 
 In Egypt he was also a scholar. From 1933 he sat in the [Academy of the Arabic Language](/group/majma-al-lugha-al-arabiyya-bi-al-qahira/). He published 1,064 orders that the sultans had sent to the rulers of Egypt between 1597 and 1904, with a French translation. {cite:encyclopaedia-judaica-haim-nahoum "in 1933|1,064 firmans"}
 
-Before 1948 about 80,000 Jews lived in Egypt, and in 1990 about 1,000. {cite:egypt-a-country-study-1991 p.174 "80,000|1,000 Jews"} Nahum stayed, and he died in Cairo in November 1960. {cite:jta-haim-nahum-1960 "died in Cairo yesterday"}
+Before 1948 about 80,000 Jews lived in Egypt, and in 1990 about 1,000. {cite:egypt-a-country-study-1991 p.174 "80,000|1,000 Jews"} In 1956 the Egyptian state [drove out](/event/jewish-exodus-from-the-muslim-world/) thousands of them and took their property. {cite:jvl-jews-of-egypt "confiscating their property"} Nahum stayed, and he died in Cairo in November 1960. {cite:jta-haim-nahum-1960 "died in Cairo yesterday"}
