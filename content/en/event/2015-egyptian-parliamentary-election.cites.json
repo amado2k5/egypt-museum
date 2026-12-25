@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/abdalla-women-and-copts-2015","loc":"","hash":"aa322c3fc547ea4c","status":"unverifiable-by-index"},
+{"s":"source/crs-rl33003-egypt-2016-10-06","loc":"p.7","hash":"0fd15f57db120105","status":"verified","terms":["568","28"],"hint":["568 elected"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20161006_RL33003_02a90294d1a0f476b0cc52603cfbc7b7c1a9630c.pdf"},
+{"s":"source/crs-rl33003-egypt-2016-10-06","loc":"p.7","hash":"7759935a0bd6f5cb","status":"verified","terms":["2015"],"hint":["dissolved since June 2012"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20161006_RL33003_02a90294d1a0f476b0cc52603cfbc7b7c1a9630c.pdf"},
+{"s":"source/crs-rl33003-egypt-2016-10-06","loc":"p.7","hash":"965e866764489d0c","status":"verified","hint":["church construction law"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20161006_RL33003_02a90294d1a0f476b0cc52603cfbc7b7c1a9630c.pdf"},
+{"s":"source/crs-rl33003-egypt-2016-10-06","loc":"p.7","hash":"9d9fca2323b3c8bd","status":"verified","terms":["315"],"missing":["Afterwards"],"hint":["315 of 596"],"offset":0,"leaf":"https://www.everycrsreport.com/files/20161006_RL33003_02a90294d1a0f476b0cc52603cfbc7b7c1a9630c.pdf"},
+{"s":"source/khater-vote-buying-2015","loc":"","hash":"83cbbcd645c20ca6","status":"unverifiable-by-index"},
+{"s":"source/youssef-second-phase-turnout-2015","loc":"","hash":"261cea836e62f2a3","status":"unverifiable-by-index"},
+{"s":"source/youssef-second-phase-turnout-2015","loc":"","hash":"4e02879f3aa4a16e","status":"unverifiable-by-index"},
+{"s":"source/youssef-second-phase-turnout-2015","loc":"","hash":"6fe1a21a9856599d","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/cleary-national-policy-and-refugee-welfare-lebanon-egypt-syria-2008","loc":"p.65","hash":"5a7805ff03e7c462","status":"verified","hint":["several thousand military and civilian refugees"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA493513/DTIC_ADA493513.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.122","hash":"964d3ac9ca6e7b8c","status":"verified","terms":["Rudays","1975"],"hint":["Abu Rudays oil fields"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.125","hash":"004e0251a91c0c57","status":"verified","terms":["1979","Israel"],"hint":["within three years"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.333","hash":"2923f56514688308","status":"verified","terms":["Taba"],"hint":["enclave of Taba"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1977-80v08","loc":"p.941","hash":"b22caac913e82aff","status":"verified","terms":["Prime","Minister","Begin","Yamit","10","3,000"],"missing":["1978","Menachem"],"hint":["3000"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v08.xml"},
+{"s":"source/jta-army-clears-yamit-1982","loc":"","hash":"558512bca4ce8266","status":"unverifiable-by-index"},
+{"s":"source/jvl-yamit-evacuation","loc":"","hash":"b01ef7c74b76da0b","status":"unverifiable-by-index"},
+{"s":"source/mfo-mission-begins","loc":"","hash":"128e0ba1b1a6cee6","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q12022157","hash":"2c213c6561e0db43","status":"unverifiable-by-index"}
+]}

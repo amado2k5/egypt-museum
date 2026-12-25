@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.359","hash":"718045580d78c6bc","status":"verified","hint":["laying mines"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.359","hash":"a255dc86e8f42fb1","status":"verified","terms":["Gabriel"],"missing":["Israelis"],"hint":["superior Gabriel missiles"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1969-76v25","loc":"p.406","hash":"5c897d3c0d3b17a6","status":"verified","terms":["Israelis","Mediterranean"],"hint":["three Egyptian missile boats"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v25.xml"},
+{"s":"source/jvl-missile-boat-flotilla","loc":"","hash":"24d4cb69d7997306","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q2705872","hash":"42c65171340e0a07","status":"unverifiable-by-index"}
+]}
