@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.341","hash":"cfe6d4b9a68d2f4c","status":"verified","terms":["Alamein","Eighth","Army"],"missing":["23"],"hint":["Eighth Army"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1943cairotehran","loc":"p.330","hash":"674a275a362bf6e1","status":"verified","terms":["Tunisia"],"missing":["Churchill","Cairo"],"hint":["Alamein","Tunisia"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/rickard-battle-of-alam-halfa-2017","loc":"","hash":"85b66e3aab7f0849","status":"unverifiable-by-index"},
+{"s":"source/rickard-battle-of-alam-halfa-2017","loc":"","hash":"8e7bff2c5685fb28","status":"unverifiable-by-index"},
+{"s":"source/rickard-operation-bertram-2017","loc":"","hash":"2bbec86403116978","status":"unverifiable-by-index"},
+{"s":"source/rickard-operation-bertram-2017","loc":"","hash":"cfe6d4b9a68d2f4c","status":"unverifiable-by-index"}
+]}

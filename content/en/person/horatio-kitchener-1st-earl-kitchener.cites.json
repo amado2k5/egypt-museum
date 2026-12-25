@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.636","hash":"7149741f2f090789","status":"verified","terms":["Kitchener","Island"],"missing":["Aswan"],"hint":["Kitchener's Island"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n635"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.721","hash":"31e5f84036594050","status":"verified","terms":["25","British","21"],"hint":["22,000 men","10,000"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n720"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.721","hash":"ebaffe0ffee74ae3","status":"verified","terms":["British","Mahdi"],"missing":["Afterwards"],"hint":["the tomb was destroyed"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n720"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.2 p.138","hash":"1ac078c1770769cf","status":"verified","terms":["Sudan","British"],"hint":["British and Egyptian flags"],"offset":0,"leaf":"https://archive.org/details/modernegypt04cromgoog/page/n137"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.85","hash":"81947504d4abfd93","status":"verified","terms":["World","War","London"],"hint":["minister of war"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.85","hash":"99ab25ac67b1f471","status":"verified","terms":["1913"],"hint":["Organic Law of 1913"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+]}
