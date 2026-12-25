@@ -5,6 +5,7 @@
 // its edge on the first run after its record arrives, with no change to this code. The resolver is conservative:
 // it links a name only when one record answers to it. Everything it cannot link is counted, and the tools write
 // the counts to a work file for a person to read.
+import { ruleFile } from './rule.ts';
 import type { Rec } from './types.ts';
 
 /**
@@ -38,6 +39,17 @@ export type Answer = { id?: string; why: 'ok' | 'none' | 'ambiguous'; ids?: stri
 
 const LATIN = /^[\u0000-\u024f\u1e00-\u1eff\u02b0-\u02ff\u2010-\u201f]+$/;
 const RULER_WORDS = /\b(?:pharaoh|king|queen|emperor|empress|sultan|caliph|khedive|ruler|viceroy|wali|high priest of amun)\b/i;
+// "Queen consort", "prince ... likely to have been a son of Pharaoh Merenptah", "eldest son of pharaoh Amenhotep III":
+// the word names the husband or the father. Such a person is a ruler only where the record gives an office of rule.
+const OF_THE_HOUSE = /\bqueen consort\b|\bprince\b|\bson of (?:the )?pharaoh\b/i;
+const OFFICES = new Set(ruleFile().offices.map((o) => o.id));
+
+function isRuler(r: Rec): boolean {
+  const rel = r.rel ?? [];
+  if (rel.some((e) => e[0] === 'ruler_of' || (e[0] === 'held_office' && OFFICES.has(e[1])))) return true;
+  if (OF_THE_HOUSE.test(r.desc ?? '')) return false;
+  return RULER_WORDS.test(r.desc ?? '') || rel.some((e) => e[0] === 'member_of' && /^state\/.*dynasty/.test(e[1]));
+}
 export const INDEXED = ['place', 'monument', 'person', 'state'];
 // Kinds of place that are small settlements of today. One of them is a known site only on other evidence.
 const SMALL_PLACE = new Set(['village', 'hamlet', 'settlement', 'quarter', 'district', 'neighbourhood', 'locality']);
@@ -67,8 +79,7 @@ export class NameIndex {
       const geo = Array.isArray(r.geo) && r.geo.length === 2 ? r.geo : undefined;
       const hit: Hit = {
         id: r.id, cls, kind: r.kind, imp: r.imp ?? 3,
-        ruler: cls === 'person' && (RULER_WORDS.test(r.desc ?? '') ||
-          (r.rel ?? []).some((e) => e[0] === 'ruler_of' || (e[0] === 'member_of' && /^state\/.*dynasty/.test(e[1])))),
+        ruler: cls === 'person' && isRuler(r),
         tier: tierOf(cls, r), ...(geo ? { geo } : {}),
         gov: typeof (r.x as { gov?: unknown } | undefined)?.gov === 'string',
       };

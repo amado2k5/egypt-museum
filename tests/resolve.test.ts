@@ -32,6 +32,10 @@ const records: Rec[] = [
   rec('person/senusret-i', 'human', 'Senusret I', { rel: [['member_of', 'state/twelfth-dynasty-of-egypt']] }),
   rec('person/akhenaten', 'human', 'Akhenaten', { desc: 'pharaoh' }),
   rec('person/wah', 'human', 'Wah', { desc: 'An estate manager' }),
+  // Three of the house of a king, and one of them ruled.
+  rec('person/sobekemsaf-queen', 'human', 'Sobekemsaf', { desc: 'Ancient Egyptian queen consort', rel: [['member_of', 'state/twelfth-dynasty-of-egypt']] }),
+  rec('person/thutmose-prince', 'human', 'Thutmose', { desc: 'Eldest son of pharaoh Amenhotep III and Queen Tiye, High Priest of Ptah' }),
+  rec('person/ptolemy-eupator', 'human', 'Ptolemy Eupator', { desc: 'Egyptian Ptolemaic prince', rel: [['held_office', 'topic/pharaoh']] }),
   rec('state/twelfth-dynasty-of-egypt', 'dynasty', 'Twelfth Dynasty of Egypt', { x: { dynasty: 12 } }),
 ];
 const ix = NameIndex.fromRecords(records);
@@ -280,6 +284,10 @@ test('a ruler is found under the spelling of the museum, and only a person who r
   assert.equal(resolveRuler(ix, 'Amenophis IV').id, 'person/akhenaten');
   assert.equal(resolveRuler(ix, 'Wah').id, undefined);
   assert.equal(resolveRuler(ix, 'Nobody II').id, undefined);
+  // "Sobekemsaf" in the reign text of a museum is a king, and the wife or the son of a king is not taken for one.
+  assert.equal(resolveRuler(ix, 'Sobekemsaf').id, undefined);
+  assert.equal(resolveRuler(ix, 'Thutmose').id, undefined);
+  assert.equal(resolveRuler(ix, 'Ptolemy Eupator').id, 'person/ptolemy-eupator');
 });
 
 test('a dynasty number gives the dynasty record', () => {
