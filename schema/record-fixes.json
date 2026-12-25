@@ -99,6 +99,7 @@
     ["Q563644", "Joseph in Islam", "P106", "Q432386", "The source says \"occupation: preacher\" for a prophet. Prophethood is no occupation in a list."],
     ["Q563644", "Joseph in Islam", "P106", "Q168827", "The source says \"occupation: prophet of Islam\". Prophethood is no occupation in a list; the line under the name says it."],
     ["Q2513598", "Jacob in Islam", "P106", "Q168827", "The source says \"occupation: prophet of Islam\". Prophethood is no occupation in a list; the line under the name says it."],
+    ["Q282350", "Land of Punt", "P625", "9.5,48", "Nobody knows where Punt lay, and a point to the second of a degree says more than anybody knows: Breasted, A History of Egypt (1909), and the study of the baboons of Punt (source/dominy-baboons-punt-2020) name different coasts of the southern Red Sea and the Horn of Africa"],
     ["Q47876129", "Tomb of Hetpet", "P625", "28.76662,29.23208", "The point lies in the desert near Bahariya, 235 km from Giza, where the tomb was found (the description and the place of finding of the source)."],
     ["Q614684", "Cairo Tower", "P131", "Q30832", "The source says \"Giza Governorate\" and also \"Zamalek\"; Zamalek is a part of the island of Gezira in the Governorate of Cairo."],
     ["Q4702814", "Shīrkūh", "P569", "+1227-00-00", "The source marks the year as doubtful and gives the 1190s too. His son al-Ashraf Musa was born in 1229 (Q557870)."],
@@ -179,6 +180,7 @@
     ["Q1364550", "Capital University (Egypt)", "Capital University (Helwan)", "The same university; the source describes it as a \"public university in Helwan\""]
   ],
   "descs": [
+    ["Q282350", "Land of Punt", "ancient kingdom on the northern coast of the Horn of Africa", "Land in the south to which Egyptian ships sailed for incense, gold and baboons; where it lay is not certain", "The description names one place as sure. The voyages and the goods: Breasted, Ancient Records of Egypt, v.2, the expedition of Hatshepsut; the open question: source/dominy-baboons-punt-2020"],
     ["Q496002", "Uronarti", "archaeological site in Northern State, Egypt", "Egyptian fortress of the Middle Kingdom on an island in the Nile, in the Northern State of Sudan", "The Northern State is a state of Sudan, and the Arabic description of the same entity says so; the fortress: Breasted, A History of Egypt (1909), and the Uronarti project (source/jaei-uronarti-2014)"],
     ["Q1312471", "Kefaya", "organization", "Egyptian movement, founded in 2004", "The statements of the same entity: the country Egypt, founded in 2004, and the Arabic name \"the Egyptian movement for change\""],
     ["Q1756125", "SEKEM", "village in Sharqia Governorate, Egypt", "Organisation in Sharqia Governorate, Egypt, founded in 1977", "The statements of the same entity: an organisation, founded in 1977, with a website"],

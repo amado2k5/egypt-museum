@@ -2139,3 +2139,16 @@ Penn wants its data to be used. Cost: a new export must be fetched by a person.
 answered. Later on the same day both answered 403, UCL with a page that wants to know whether a person is there. The brief says never to
 get around a bot check, so nobody asks them again. The sentences and the links stay: they were true to the page when they were written, and a visitor's
 browser opens it. Cost: nobody but the writer has compared those sentences with their pages; `docs/engineering/18-open-points.md` lists them.
+
+**D345 · A person's page lists the books of the library that the person wrote.** The museum cites more than 500 books, and many of their
+authors have a page: Petrie, al-Jabarti, Lane, Budge. Nothing led from the one to the other. `schema/book-authors.json` names 117 people and 288
+sources, and `tools/ingest/lib/book-authors.ts` puts the relation "Author of" on the person's record, marked as made by the library and not by
+Wikidata. The list was made by matching names and then read row by row, because a match of names is not enough: catalogues name editors,
+translators and writers of forewords as authors, and a professor of our time bears the name of the historian al-Dhahabi. A test demands that each
+person and each book of the list is a record. Set aside: a relation computed from the author field in each build, which would bring those mistakes back.
+
+**D346 · Whom our own texts name gets a page.** Readers met Weigall, Josephus, Rib-Hadda and the Land of Punt in the texts and could not open
+them, because the harvest asked for what names the country Egypt, and these entities name another one. A list of the names in the texts without a
+page gave 201 subjects. Each was looked up by its article title, its Wikidata label was read, and `schema/belong.json` says for each person without a tie in the source what ties that person to
+Egypt. A subject gets in for its part in the history or the study of Egypt, not for fame. Names for which no page of Wikidata was found stay plain text
+(James Baikie, J. G. Milne, Edith Butcher). Byblos, Ugarit and Tyre came in for the same reason, by `schema/place-notes.json`.
