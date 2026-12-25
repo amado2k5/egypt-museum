@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/nujum-zahira","loc":"v.12 p.237","hash":"41cfa8e7c1f43080","status":"verified","missing":["Mutawakkil","Citadel"],"hint":["من سجنه بالبُرج"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.12 p.245","hash":"3bbb4fc47a76c2f7","status":"verified","missing":["Zakariyya"],"hint":["عَمِّه المعتضد"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.761","hash":"0bc66c952bb082e6","status":"verified","missing":["Sultan","Barquq","Mutawakkil","Citadel","Cairo"],"hint":["وحبسه بقلعة الجبل"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n760"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.761","hash":"50bc92ac8285f29c","status":"verified","missing":["Umar","Abbasid","Wathiq"],"hint":["الواثق بالله"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n760"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.761","hash":"c7e4f3f6556b8d06","status":"verified","missing":["Barquq","Mutawakkil"],"hint":["فندم برقوق"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n760"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.761","hash":"d542ee42cab4b1b8","status":"verified","missing":["People","Barquq","Mutawakkil"],"hint":["فلم يقبل"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n760"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.761","hash":"f48cca47c1d15ddb","status":"verified","missing":["Wathiq","Zakariyya"],"hint":["زكريا"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n760"},
+{"s":"source/tarikh-khulafa","loc":"v.1 p.763","hash":"2394710094cdbe4e","status":"verified","missing":["Wathiq"],"hint":["ثمان وثمانين"],"offset":0,"leaf":"https://archive.org/details/20231228_20231228_2028/page/n762"}
+]}
