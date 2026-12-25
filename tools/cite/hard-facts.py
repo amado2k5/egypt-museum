@@ -11,6 +11,7 @@ speaks of another event, or uses the word in another sense. A person or a review
     uv run python tools/cite/hard-facts.py content/en/person/apion.md   only these files
     uv run python tools/cite/hard-facts.py --kind slavery  only one kind of hard fact
     uv run python tools/cite/hard-facts.py --deep person   finer kinds, more words, a wider passage and the next page
+    uv run python tools/cite/hard-facts.py --deep --web <folder> person   the cited web pages too, as tools/cite/fetch-cited.py saved them
 
 The first form stays silent when the text speaks of any killing at all. A text that tells how a king was murdered can
 still leave out the people whom he murdered, so --deep asks for each kind by itself: torture, captives, massacre,
@@ -90,6 +91,7 @@ KINDS = {kind: (re.compile(page, re.I), re.compile(text, re.I)) for kind, (page,
 CITE = re.compile(r'\{cite:([a-z0-9-]+)((?: [vp]\.[^ }"]+)*)(?: "([^"]*)")?\}')
 BEFORE, AFTER = 450, 550
 DEEP_BEFORE, DEEP_AFTER = 900, 1100
+WEB_HEAD = 12000
 
 
 def main() -> int:
@@ -98,7 +100,10 @@ def main() -> int:
     ap.add_argument('--index', type=Path, help='the library index (default: $EGYPT_INDEX, then the LaCie)')
     ap.add_argument('--kind', choices=list(KINDS), help='only this kind (default: all four)')
     ap.add_argument('--deep', action='store_true', help='finer kinds, more words, a wider passage and the next page')
+    ap.add_argument('--web', type=Path, help='read the web pages that tools/cite/fetch-cited.py saved in this folder, and no books')
     args = ap.parse_args()
+    if args.web and not any(args.web.glob('*.txt')):
+        ap.error(f'no saved page in {args.web}: run tools/cite/fetch-cited.py first')
     texts: list[Path] = []
     for name in args.classes or CLASSES:
         files = [ROOT / name] if name.endswith('.md') else sorted((ROOT / 'content' / 'en' / name).glob('*.md'))
@@ -120,6 +125,10 @@ def main() -> int:
     def page(slug: str, loc: str) -> str:
         if (slug, loc) not in pages:
             text = ''
+            if args.web:
+                saved = args.web / f'{slug}.txt'
+                pages[slug, loc] = re.sub(r'\s+', ' ', saved.read_text(encoding='utf-8')) if saved.is_file() and not loc else ''
+                return pages[slug, loc]
             volume, number = re.search(r'v\.(\S+)', loc), re.search(r'p\.(\d+)', loc)
             vols = sources.get(f'source/{slug}', {}).get('vols', [])
             vol = next((v for v in vols if volume and v['v'] == volume.group(1)), None) if volume else (vols[0] if len(vols) == 1 else None)
@@ -141,11 +150,12 @@ def main() -> int:
                 text = page(slug, loc)
                 low = text.lower()
                 at = next((i for h in hint.split('|') if len(h) > 3 and (i := low.find(re.sub(r'\s+', ' ', h.lower()))) >= 0), -1)
-                if at < 0:
+                if at < 0 and not args.web:
                     continue
-                near = text[max(0, at - before): at + after]
+                # A web page is cited as a whole. The words of the hint lead to the passage; without them the page is read from its head.
+                near = text[max(0, at - before): at + after] if at >= 0 else text[:WEB_HEAD]
                 # A sentence that runs on, or the next sentence of the same story, stands on the next page.
-                if args.deep and at + after > len(text):
+                if args.deep and not args.web and at + after > len(text):
                     near += ' ⟶ ' + page(slug, following(loc))[:at + after - len(text)]
                 for kind in list(open_kinds):
                     m = table[kind][0].search(near)

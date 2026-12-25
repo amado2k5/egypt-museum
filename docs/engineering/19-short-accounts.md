@@ -24,6 +24,8 @@ dish, a film. This page is the guide for the writer of one more. The rules of st
 - **Then ask what else the page says.** Who was killed, enslaved, driven out or robbed, and by whom? If the page tells it and the text does not, the
   text is not true yet. `tools/cite/hard-facts.py --deep <file>` lists such words of the cited pages, in English and Arabic, that a text passes over. Run it over every
   new text and read what it gives.
+- **The tool reads books, not web pages, unless you bring the pages to it.** `python3 -I tools/cite/fetch-cited.py --out <folder outside git> --since origin/main` saves the words of every cited page once, after it has
+  read the `robots.txt` of the site, and `hard-facts.py --deep --web <folder> <files>` lays them beside the texts. Of the 998 new texts of Set 38, 395 cite a web page, and a helper who opened 60 such pages by hand found ten more silences.
 - **Look twice at every passive.** "Was killed", "confessed", "the plan failed", "the town was taken": the page often names who did it, and how. Say it.
 - What one page of the museum tells of a town, the page of the town tells too, in one sentence with a link.
 - Two sources that differ: give both, with who says what. A tie, a motive or a "first" that no page states is not written.
