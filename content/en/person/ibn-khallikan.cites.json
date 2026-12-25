@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.864","hash":"7769a428fe4cee55","status":"verified","terms":["Cairo"],"hint":["lost his post altogether"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.864","hash":"d61c8524964afa7b","status":"verified","terms":["Irbil"],"missing":["Iraq"],"hint":["went to Egypt"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.865","hash":"3cd69fe3a6aa58aa","status":"verified","terms":["1274"],"hint":["672/1274"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.865","hash":"7f57737d15a17f98","status":"verified","terms":["Cairo"],"hint":["popularity of the book"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.865","hash":"86602d5ece75f3e6","status":"verified","terms":["Khallikan"],"hint":["year of death"],"offset":0},
+{"s":"source/wafayat-ayan","loc":"v.1 p.258","hash":"3cd69fe3a6aa58aa","status":"verified","missing":["1274"],"hint":["اثنتين وسبعين"],"offset":0,"leaf":"https://archive.org/details/7_20211208_20211208/page/n257"},
+{"s":"source/wafayat-ayan","loc":"v.1 p.258","hash":"568dca7c43be9850","status":"verified","missing":["Sultan","Baybars","Damascus","Yahya"],"hint":["يحيى بن خالد"],"offset":0,"leaf":"https://archive.org/details/7_20211208_20211208/page/n257"}
+]}
