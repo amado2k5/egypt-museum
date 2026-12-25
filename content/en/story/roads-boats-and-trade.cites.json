@@ -58,7 +58,7 @@
 {"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"98817477c164483d","status":"verified","terms":["Sea"],"missing":["Necho","Red"],"hint":["Necos","triremes"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
 {"s":"source/herodotus-an-account-of-egypt","loc":"","hash":"e1810d94d2708a28","status":"verified","hint":["oracle","Barbarian"],"leaf":"https://www.gutenberg.org/ebooks/2131"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.1674","hash":"45545d1e09b29e37","status":"verified","missing":["Maqrizi","Copt"],"hint":["القبط","الجزية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1673"},
-{"s":"source/khitat-maqrizi","loc":"v.1 p.1674","hash":"ffcd46a4ed83921f","status":"verified","missing":["Mansur","Medina"],"hint":["المنصور","المدينة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1673"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1674","hash":"736041e8b13dd317","status":"verified","missing":["Mansur","Medina"],"hint":["المنصور","المدينة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1673"},
 {"s":"source/khitat-maqrizi","loc":"v.5 p.328","hash":"9da860a313bc954f","status":"verified","terms":["Mecca","Nile","Qus","Aydhab"],"hint":["Qus","pilgrims"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/khitat-maqrizi","loc":"v.5 p.330","hash":"43718fb2b8170ead","status":"verified","hint":["thirst"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/khitat-maqrizi","loc":"v.5 p.330","hash":"652e691d7e26d5bb","status":"verified","hint":["nail","planks","sewn"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
