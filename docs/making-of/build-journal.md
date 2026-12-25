@@ -851,3 +851,20 @@ set closes most of their points; the rest are in work.
   writer then compared every other name of that round with its namesakes.
 - **Ramesses II was no "statesperson".** Wikidata puts this word, or "politician", on kings, queens and viziers of every age, and we had printed it. 462 people who lived before 641 have lost it. A queen who was the wife of a king is no longer called "king" either.
 - **Two pages too heavy.** The table of sources had grown with every web page that we cite, until two pages were over our own limit for a slow phone. It lists collections and datasets again, and the single web pages have a list of their own.
+
+## 24 December 2026 · Set 39 · The doors open
+
+- **egypt.islam.museum is open.** At 21:37 in the evening (02:37 UTC on 25 December) the address answered for the first time. The founder started every step, by hand: the graph, the pictures, then the pages. The first deploy sent 150,610
+  files in 19 minutes. Then a robot asked the live museum 106 questions, from the first page to the last bytes of a film, and every answer was right.
+- **The builder went through the open door too.** The lights of the towns, the atlas with its land, the web of links around Hatshepsut, a search in Arabic for Aswan, a pot from before writing, the page that says who made all this. Nothing was broken.
+- **What had been a guess is known now.** We had written a list of eleven things that only a real deploy can prove. Nine are proved. Two wait: the daily sign of life of the graph, and the limit that stops a visitor who asks too fast.
+- **Set 38 is ready to follow.** The live museum shows the state of set 37. The 1,023 new accounts wait for the founder's next three clicks.
+- **One more account**: al-Nasir Dawud, who locked up his cousin al-Salih Ayyub at Karak. Eighty of the prisoner's soldiers waited for him, and when he was sultan of Egypt he bought many more. They became the Bahri Mamluks.
+
+**What went wrong, and what it taught.**
+
+- **The first try stopped, and that was right.** The deploy was started before the pictures were up. It named the 88,128 files that were missing and wrote nothing, so no visitor ever met a page with holes. A second try was refused because the
+  number of allowed files was too low. A guard that says no on the first evening has done its work.
+- **"The release is still a draft."** We went on saying so after the founder had made it public, because we had looked earlier in the day and not again. A sentence about the state of something needs a look in the same minute.
+- **Two to three days, or one night.** The last step is a link from islam.museum, and that repository wants a full build of its 761,000 pages first. We had said that this takes days on our disk, and had written a question to the founder about it. Then we measured:
+  the disk writes 150 pages in a second. Only the copying of the 583,000 source files was slow, and in memory it takes 26 seconds. We should have measured before we wrote the question.

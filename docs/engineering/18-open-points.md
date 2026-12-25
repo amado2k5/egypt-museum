@@ -121,7 +121,6 @@ These sentences join two sources that no author of ours joined.
 - **Rulers without a story**: 513 of the 762 kings, queens, princes, sultans and governors who had none before Set 38. The writers looked up the 501 best known of them (kings with an article in 16 or more Wikipedias, queens and princes with 12 or more, sultans, governors and viceroys),
   and about half of the 513 are of this list: our books know of them a name, a year, a tomb or a seal and nothing that they did. The others, most of them kings of Dynasties 7 to 17, were not looked at one by one. Their pages keep the card with facts (D349).
 - **Muhammad ad-Darazi**: the name of a living faith goes back to this preacher, and the sources that a writer read contradict each other. He has a card with facts and no text.
-- **Al-Nasir Dawud of Karak** has no text yet and could have one: Encyclopaedia of Islam 2, vol. 7, pp. 1043–1044 of the scan, and al-Maqrizi, al-Khitat, vol. 1.
 - **For the reader's sake or a person's**: the circumstances of the deaths of Asmahan and Soad Hosny, the killing of Princess Fathia, the
   faith of Laila Mourad, the rumour on Maimonides, cannibalism in the famine, scornful words of old books.
 - **By a rule of the museum**: pictures that show a prophet (described and linked), organisations on the block list (told as "an armed
@@ -158,7 +157,7 @@ the audio descriptions and captions of the films. The method page says so.
 - **Records with a weak line that no page of ours settles**: the parents and husband of Hetepheres I; "died in Saqqara" for General Djehuty, whose tomb our books do not know; "successor of Scorpion I" for the ruler Crocodile;
   Khasekhem and Khasekhemwy as two kings, although Weigall takes them for one; Athanasius and Menas as "buried in" churches of the 20th century that hold their relics.
 - **When a parliament or a council ended.** 451 groups have a first year and no last year. A missing last year does not prove that the group still exists, so the page says nothing about it.
-- Everything that only a real deploy can prove (`06`, section 11).
+- Two things of the live museum: the daily heartbeat of the graph database, and the rate limit of the graph service (`06`, section 11). The UAT copy was never deployed.
 - The real Safari, a real phone, a screen reader, a paper printer. The checks use Playwright's builds of Chromium, WebKit (the engine of
   Safari) and Firefox, at fourteen sizes, with and without JavaScript. Four pages were printed to PDF and looked at.
 - Audio description of films with sound (WCAG 1.2.5) is not there. The accessibility page says so.

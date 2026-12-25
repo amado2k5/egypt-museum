@@ -1,14 +1,12 @@
 # 06 · Hosting and deploy
 
-Written 24 December 2026, before the first deploy. No deploy has run yet. One plan-only run of "Deploy UAT" on
-`main` passed on that day ([run 51569517417](https://github.com/amado2k5/egypt-museum/actions/runs/51569517417)):
-it built the 45,897 pages of commit 8159b9e on GitHub, read the real bucket, found no manifest there (a first
-deploy) and printed a plan of 52,195 Class A operations. It wrote nothing. Everything else here was built and tested
-against stand-ins: a bucket held in memory, an S3 held in memory, the local server, and the real Workers runtime
-(`workerd`) started on this machine. On the evening of 24 December the branch of the set that completed the deploy
-path (D280 to D287) ran four workflows that write nothing: both checks of the secrets, and "Media" and "Deploy UAT" as
-plans. Section 10 gives their numbers. Section 11 lists what only a real deploy can prove. Section 4 is measured on
-the live islam.museum zone.
+**The museum is live since 25 December 2026, 02:37 UTC** (24 December, 21:37 in the founder's time zone). The founder started every
+step by hand. [Run 51707302896](https://github.com/amado2k5/egypt-museum/actions/runs/51707302896) of "Deploy production" put commit
+`41c1101` (set 37) out: 150,610 files, 150,628 Class A operations, 19 minutes of upload, 27 minutes in all. All 106 checks of the live site passed.
+UAT was left out: its bucket is still empty, and its address answers 404. Section 11 says what this first deploy proved and what it did not.
+
+This document was written before that day, against stand-ins: a bucket held in memory, an S3 held in memory, the local server, and the real
+Workers runtime (`workerd`) started on this machine. Section 4 is measured on the live islam.museum zone.
 
 The plan this document carries out is in `04-architecture.md`, section 7. The lessons it answers are in
 `01-lessons-from-islam-museum.md` (A7, A9, A15).
@@ -526,11 +524,27 @@ Every workflow is started the same way: GitHub, **Actions**, the name of the wor
 branch, the inputs, the green button. Only the repository owner or an admin can do it. Do the steps in this order. A
 step that is green is never done again for the same commit, unless the table below says so.
 
-The numbers are those of the plans of 24 December 2026 (commit `41c1101`, set 37). A later commit has other numbers. **The plan
+The numbers are those of the plans of 24 December 2026 for set 38, from an empty bucket. A later commit has other numbers. **The plan
 of the day is right, and this page is only an example.** "Operations" are Class A operations of R2: $4.50 for a million,
 after a free million in each month. The free million belongs to the whole Cloudflare account, so islam.museum uses it too.
 
+### What to start next: set 38 (written 25 December 2026, UTC)
+
+The live museum shows set 37. Set 38 is on `main`: 1,023 new accounts, 1,012 new pictures and the repairs of many records. The numbers come
+from three plan-only runs on `main` ([Media](https://github.com/amado2k5/egypt-museum/actions/runs/51710877039),
+[Deploy production](https://github.com/amado2k5/egypt-museum/actions/runs/51710879714),
+[Neo4j sync](https://github.com/amado2k5/egypt-museum/actions/runs/51710882420)). Keep the order: a deploy that comes before its pictures stops and writes nothing.
+
+| # | Workflow | Branch | Inputs | What it will do |
+|---:|---|---|---|---|
+| 1 | **Media** | `main` | `environment: production`, `plan_only` cleared, `max_writes` as it stands (`20000`) | 1,012 new files, 102 MB, 1,016 operations |
+| 2 | **Deploy production** | `main` | `plan_only` cleared, `max_writes: 40000` | 34,468 files to write, 649 MB; 29 to delete; 34,474 operations |
+| 3 | **Neo4j sync** | `main` | "Dry run" **cleared** | 203 new records, 9,342 changed, 12 to remove. If nobody starts it, the run of next Monday does the same |
+
 ### The first time, from nothing to the whole museum
+
+This was the plan for the first time. The founder took steps 3, 5, 12 and 13 on 25 December 2026 (UTC) and left UAT out. The table stays for the day
+when UAT is wanted, or when a museum of another country starts.
 
 | # | Workflow or command | Branch | Inputs | A good result | Operations |
 |---:|---|---|---|---|---:|
@@ -540,13 +554,13 @@ after a free million in each month. The free million belongs to the whole Cloudf
 | 4 | **Neo4j sync** | `main` | "Dry run" set | Green. New: 123,268 nodes and 341,523 relationships. Stored before: 0 | 0 |
 | 5 | **Neo4j sync** | `main` | "Dry run" **cleared** | Green. The same numbers, now written | 0 |
 | 6 | **Neo4j sync** | `main` | "Dry run" set | Green. Nothing new, nothing changed, nothing to remove | 0 |
-| 7 | **Media** | `main` | `environment: uat`, `plan_only` set | Green. Land: 2 of 2 archives, 3 operations. Media: 88,259 files in 14 packs, 88,273 operations, "would be REFUSED" at 20,000 | 0 |
-| 8 | **Media** | `main` | `environment: uat`, `plan_only` cleared, `max_writes`: the number of step 7 or a little more (`90000`) | Green. The last line: "media published: 88,259 files uploaded from 14 pack(s)" | 88,276 |
-| 9 | **Deploy UAT** | `main` | `plan_only` set | Green. `FIRST DEPLOY`, 150,610 files, 150,628 operations. The run page shows no error from the media check or the land check | 0 |
-| 10 | **Deploy UAT** | `main` | `plan_only` cleared, `max_writes`: the number of step 9 or a little more (`155000`) | Green, with no warning in the summary. The last test line says that every check passed | 150,628 |
+| 7 | **Media** | `main` | `environment: uat`, `plan_only` set | Green. Land: 2 of 2 archives, 3 operations. Media: 89,271 files in 18 packs, 89,289 operations, "would be REFUSED" at 20,000 | 0 |
+| 8 | **Media** | `main` | `environment: uat`, `plan_only` cleared, `max_writes`: the number of step 7 or a little more (`90000`) | Green. The last line: "media published: 89,271 files uploaded from 18 pack(s)" | 89,292 |
+| 9 | **Deploy UAT** | `main` | `plan_only` set | Green. `FIRST DEPLOY`, 151,500 files, 151,518 operations. The run page shows no error from the media check or the land check | 0 |
+| 10 | **Deploy UAT** | `main` | `plan_only` cleared, `max_writes`: the number of step 9 or a little more (`155000`) | Green, with no warning in the summary. The last test line says that every check passed | 151,518 |
 | 11 | Look at `https://uat-egypt.islam.museum` (below) | | | | 0 |
-| 12 | **Media** | `main` | `environment: production`, `plan_only` set; then cleared with `max_writes` as in step 8 | As steps 7 and 8 | 88,276 |
-| 13 | **Deploy production** | `main` | `plan_only` set; then cleared with `max_writes` as in step 10 | As steps 9 and 10, at `https://egypt.islam.museum`. The last step tells IndexNow | 150,628 |
+| 12 | **Media** | `main` | `environment: production`, `plan_only` set; then cleared with `max_writes` as in step 8 | As steps 7 and 8 | 89,292 |
+| 13 | **Deploy production** | `main` | `plan_only` set; then cleared with `max_writes` as in step 10 | As steps 9 and 10, at `https://egypt.islam.museum`. The last step tells IndexNow | 151,518 |
 | 14 | **Neo4j connection check**, two days later | `main` | none | "Last heartbeat" is less than a day old | 0 |
 
 Both environments together: about 478,000 operations. That is below the free million of a month when the account has
@@ -554,7 +568,7 @@ used little of it before; at list price it is about $2.15.
 
 **Step 3, the release.** The packs and the two tile archives are files of the release `media-packs`, which is a draft.
 GitHub gives a file of a draft to nobody but the people of the repository, so "Media" cannot download it. Making it public
-shows the packs to everybody. On 24 December 2026 GitHub reported for the fourteen packs
+shows the packs to everybody. On 24 December 2026 GitHub reported for the eighteen packs
 of the index and the two archives the sizes and the SHA-256 that git holds. The founder does this, or says yes to it:
 
 ```
@@ -631,28 +645,27 @@ that lost a page. Merge `main` into the branch first.
 | A warning about the graph database | The site is complete but for the explorer. Do what the warning says. No new deploy is needed |
 | IndexNow | A warning only. The pages are live |
 
-## 11. What only a real deploy can prove
+## 11. What only a real deploy could prove
 
-1. That `CLOUDFLARE_API_TOKEN` can create the four Workers, add the Custom Domains and set the secrets. The check of
-   24 December 2026 shows that the token is active and reads the Workers, both buckets and the zone. A read does not
-   prove the right to write.
-2. That a Custom Domain can be made while the zone's wildcard record answers for the same name. (The school's
-   Custom Domains suggest yes.)
-3. That R2 accepts the publisher's requests as sent: the signature, the payload hash header, multipart uploads.
-   The tests use an S3 held in memory that was written from the S3 documentation, not R2 itself.
-4. That the Cache API behaves on Cloudflare's edge as it does in the local runtime, and whether it can see the
-   zone's older copies at all (decision H8 covers both answers).
-5. That the zone's edge treats this Worker's pages as it treats the school's (section 4): one tag, no ETag, and
-   no other change. If it changes a page in another way, the smoke test fails and says which page.
-6. That the zone's firewall lets a plain `POST /` through to the Worker (the smoke test expects `405`).
-7. How long the first certificate takes. The smoke test waits 10 minutes.
-8. The real number of Class A operations of the first deploy, and how long the upload takes. The plan prints the
-   first before it starts.
-9. That IndexNow accepts the key file. The smoke test checks that the Worker serves it.
-10. That a public release gives its large files to the runner at a good speed, and how long 70,000 uploads take. "Media"
-    has a limit of 350 minutes and a deploy one of 240. A run that reaches its limit is started again and goes on.
-11. That the service binding, the cron trigger and the rate limit of the graph Worker behave on Cloudflare as in the
-    local runtime (`09-graph-service.md`, section 11).
+The list was written before the first deploy. The answers come from the runs of 25 December 2026 (UTC) and from requests to the live site.
+
+| Question | Answer |
+|---|---|
+| Can `CLOUDFLARE_API_TOKEN` create Workers, add the Custom Domain and set the secrets? | Yes, for the two production Workers. The two of UAT are not made yet |
+| Can a Custom Domain be made while the zone's wildcard record answers for the same name? | Yes |
+| Does R2 accept the publisher's requests as sent? | Yes: 150,610 files, and the pictures and tile archives before them. No error |
+| Does the Cache API work on the edge as in the local runtime? | For the graph service: the second request of the same question said `cf-cache-status: HIT`. For pages it is not measured |
+| Does the edge change a page of this Worker in another way than on islam.museum? | No. One script tag, no ETag, as on the school's pages. Files that are not pages keep their ETag |
+| Does a plain `POST /` reach the Worker? | Yes: 405 |
+| How long does the first certificate take? | Less than 13 seconds: the smoke test began 5 seconds after the Worker was up and was over 13 seconds later |
+| How many operations, and how long? | 150,628, as planned; 1,145 seconds |
+| Does IndexNow accept the key file? | Yes. The first request got a 403 and the second one, 20 seconds later, a 200. 140,234 addresses received |
+| How long does "Media" take? | 24 minutes for 88,259 files (8.3 GB) from the public release |
+| Do the service binding and the secrets of the graph Worker work? | Yes: `/api/graph/health` says `ok` and counts 123,078 nodes |
+| Do the daily heartbeat and the rate limit work? | Not known yet. The heartbeat is set for 04:23 UTC; `/api/graph/health` shows it from then on. The rate limit was not tested on the live site |
+
+Two attempts stopped where they should. "Media" found the release still a draft and said so. "Deploy production", started before the pictures were up,
+named 88,128 missing files and wrote nothing; a later one was refused because `max_writes` was too low.
 
 ## 12. The tests
 
