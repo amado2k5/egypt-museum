@@ -18,14 +18,20 @@ const LIST = /\blist\b/i;
 /** The language of a country today, put on people of its past: Arabic came to Egypt with the conquest of 639–642. */
 const LATER_LANGUAGE = /^(?:Egyptian |Modern Standard |Literary )?Arabic$/;
 const BEFORE_ARABIC = 600;
+/** The wife of a king did not rule: the source uses one word for a queen of either sort, and its description tells them apart. */
+const CONSORT = /\bqueen consort\b/i;
 const NO_PERIOD = /one-year-period$|^(?:newest history|late modern period|contemporary history)$/;
 
-/** Why a fact is not printed, or nothing when it is. `lastYear` is the last year of a life that the record knows. */
-export function oddFact(cls: string, fact: Pick<Fact, 'k' | 'v'>, lastYear?: number): string | undefined {
+/**
+ * Why a fact is not printed, or nothing when it is. `lastYear` is the last year of a life that the record knows, and
+ * `desc` the description of the source.
+ */
+export function oddFact(cls: string, fact: Pick<Fact, 'k' | 'v'>, lastYear?: number, desc?: string): string | undefined {
   const only = ONLY[fact.k];
   if (only && !only.has(cls)) return `${fact.k}: no ${cls} has one`;
   if (fact.k === 'part of' && LIST.test(String(fact.v))) return 'part of: a list and no thing';
   if (cls === 'person' && fact.k === 'language' && lastYear !== undefined && lastYear < BEFORE_ARABIC && LATER_LANGUAGE.test(String(fact.v))) return 'language: Arabic before the Arab conquest';
+  if (cls === 'person' && fact.v === 'queen regnant' && desc !== undefined && CONSORT.test(desc)) return 'queen regnant: the source describes a queen consort';
   if (fact.k === 'period' && NO_PERIOD.test(String(fact.v))) return 'period: words that say less than the date';
   return undefined;
 }
