@@ -1,6 +1,7 @@
 {"v":1,"cites":[
 {"s":"source/khitat-maqrizi","loc":"v.1 p.2326","hash":"c6fbc4bdcf6b905f","status":"verified","missing":["600"],"hint":["بمبلغ ستمائة دينار"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2325"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2327","hash":"8316f0e9fb4ae088","status":"verified","missing":["1409","Jamal","Din"],"hint":["أخذ من الناس غصباً","بأبخس أجره","وقتله فى جمادى الأولى سنة اثنتى عشرة وثمانمائة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2326"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.2328","hash":"fdf213f7b2db600d","status":"verified","hint":["إلى أن قتل جمال الدين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2327"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.2329","hash":"1f42b18e76097759","status":"verified","missing":["Faraj"],"hint":["محى من هذه المدرسة اسم جمال الدين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2328"},
-{"s":"source/khitat-maqrizi","loc":"v.1 p.2331","hash":"040511f414e0fa64","status":"verified","missing":["Maqrizi"],"hint":["وحرصاً على بقاء رياستهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2330"}
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2331","hash":"30e8c4e64e7180da","status":"verified","missing":["Maqrizi"],"hint":["وحرصاً على بقاء رياستهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2330"}
 ]}
