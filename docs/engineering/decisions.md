@@ -2160,3 +2160,26 @@ scholar's alphabet, drops the ayn at the start of a word, and keeps it inside a 
 record, so nothing is lost and the search finds both. Names in Turkish, French and other Latin alphabets keep their letters. 64 names that a source
 wrote in Turkish, without vowels ("ʿzẗ lṭfī") or with a slip were put right by hand from the Arabic name in the same record
 (`schema/record-fixes.json`, `labels`). Addresses did not change. Objects keep the title of their museum. 9,293 labels changed.
+
+**D348 · In a year in which one chapter follows another, the day decides.** The chapters of the timeline meet in twelve years: 868, 969, 1171, 1250, 1382,
+1517, 1798, 1882, 1922, 1953, 1970 and 2011. The ingest had put the whole of such a year into the later chapter. So the school of Bahr el-Baqar, bombed in April 1970, stood in the years of
+Sadat, and the battle of Mansurah, fought by the last Ayyubids, in the years of the Mamluks. `FIRST_DAY` in `tools/ingest/lib/chronology.ts` now holds the first day of
+each later chapter, and `chapterForDate` compares the date of the record with it. An event that goes on over that day belongs to the later chapter: the Fatimid conquest of 969 is
+Fatimid. A record that knows only the year goes to the later chapter, as before. The years between the French
+expedition and Muhammad Ali had no chapter: 1801 belongs to the expedition now, and 1802 to 1804 to Muhammad Ali. 37 records moved. A person still gets the chapter from the years in office or, without them, from ten years before death, because a life has no single day.
+A row of `schema/record-fixes.json` (`rels`) with `"alone": true` names the only chapter of a record that the rule would put wrong, such as a foreign statesman.
+
+**D349 · The rulers get their accounts first, and after them the people whom most languages know.** Counting showed a gap that nobody had seen while reading: 501 kings, queens,
+sultans and governors had a page with facts and no story, while many scholars had one. So the rulers came first, from the first dynasty to the last king. After them came the people of
+Egypt with the most articles in the Wikipedias of the world. An account is written only when our sources tell something that the person did or that was done to the person. Where they have a name
+and a year, the page stays a card with facts, and the open points say so. 287 of the 501 are of this kind, most of them queens
+and princes with a tomb or a title. Set aside: a short text for everybody, because a text that says "little is known" a hundred times fills
+pages and tells nothing.
+
+**D350 · What counts as a "no" in a `robots.txt`.** A file that shuts out ClaudeBot, Claude-User, Claude-Web or anthropic-ai from a page is a no, also when it means only the training of
+models, unless the same file says in words that a program may read a page to answer or to cite. Dawn and UNESCO say that, and their pages stay. Pleiades shuts its pages in the same way and gives its whole
+data to everybody under CC BY: the museum uses the data file and reads no page, as with Penn (D343). A site that cannot be reached, or that answers 403 or 429, is not asked again.
+
+**D351 · Nobody who died before the Arab conquest spoke Arabic.** Wikidata gave the vizier Rekhmire and the queen Tjuyu "language: Arabic", because someone had filled a table with the
+language of the country today. `tools/ingest/lib/odd-facts.ts` leaves "Arabic" and "Egyptian Arabic" out when the last known year of a person is before 600. 32 lines went. "Old Arabic" stays: Plutarch
+says that Cleopatra spoke the language of the Arabians.

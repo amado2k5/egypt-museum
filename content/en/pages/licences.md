@@ -33,6 +33,8 @@ Each picture keeps the licence and the credit of its source. Both are named in t
 
 {{sources-table}}
 
+The [{{n:web-pages}} web pages](/writing/library/kind/web-page/) that single texts cite are linked. The museum copies nothing from them.
+
 ## Typefaces
 
 The museum's typefaces are open, under the [SIL Open Font License 1.1](https://openfontlicense.org/). Until a typeface file is loaded, or where one is not present, the page uses a typeface of your device.

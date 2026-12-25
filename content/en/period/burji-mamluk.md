@@ -4,7 +4,7 @@ written: 2026-12-24
 revised: Claude Opus 5.6, 2026-12-24
 ---
 
-The Burji Mamluk period lasted from 1382 to 1517. {cite:wikidata Q249934} Its sultans, or ruling princes, were mamluks: soldiers who had been bought as slaves. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.270 "slaves|purchased"} All were Circassians, from the Caucasus, except two of Greek origin. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.353} Plague returned several times in the 15th century, and the Portuguese found a direct sea route to India. {cite:yeomans-islamic-cairo-2006 p.206} The period ended in January 1517, when the Ottoman sultan Selim entered [Cairo](/place/cairo/). {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.382}
+The Burji Mamluk period lasted from 1382 to 1517. {cite:wikidata Q249934} Its sultans, or ruling princes, were mamluks: soldiers who had been bought as slaves. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.270 "slaves|purchased"} All were [Circassians](/group/circassians/), from the Caucasus, except two of Greek origin. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.353} Plague returned several times in the 15th century, and the Portuguese found a direct sea route to India. {cite:yeomans-islamic-cairo-2006 p.206} The period ended in January 1517, when the Ottoman sultan Selim entered [Cairo](/place/cairo/). {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.382}
 
 ## From Barquq to Qaitbay
 

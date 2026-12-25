@@ -10,6 +10,11 @@ speaks of another event, or uses the word in another sense. A person or a review
     uv run python tools/cite/hard-facts.py event state     only these classes
     uv run python tools/cite/hard-facts.py content/en/person/apion.md   only these files
     uv run python tools/cite/hard-facts.py --kind slavery  only one kind of hard fact
+    uv run python tools/cite/hard-facts.py --deep person   finer kinds, more words, a wider passage and the next page
+
+The first form stays silent when the text speaks of any killing at all. A text that tells how a king was murdered can
+still leave out the people whom he murdered, so --deep asks for each kind by itself: torture, captives, massacre,
+murder, execution, violence against women. Use it before a review of new texts.
 
 It writes nothing. Python standard library only.
 """
@@ -46,9 +51,45 @@ KINDS = {
         r'persecut|flogg|scourg|beat|whip|maim|mutilat|expel|expulsion|banish|exile|drove|driven|prison|arrest|jail|confiscat|seiz|'
         r'pogrom|plague|famine|epidemic|hunger|Black Death'),
 }
+# For --deep. Here the text must speak of the same kind of deed, and not only of a death.
+DEEP = {
+    'torture': (
+        r'tortur|bastinad|\bflogg|scourg|\bbeating\b|\bbeaten with|double rod|smiting their|\bblinded\b|gouged|put out (?:his|their) eyes|mutilat|'
+        r'castrat|impal|on the rack|thumb-?screw|عذب|عوقب|المعاصير|سمل|كحل|وسطه|توسيط|سمره|سمروا|قطع (?:يده|أيديهم|لسانه)',
+        r'tortur|\bbeat|flogg|whip|scourg|blind|mutilat|castrat|eunuch|impal|nailed|cut (?:in two|off|out)|cut-off|\brod\b'),
+    'captives': (
+        r'captiv|\bslaves?\b|slavery|enslav|slave-|forced labou?r|corv[ée]e|sold into|carried (?:off|away) (?:the )?(?:women|inhabitants|people|children|wives)|'
+        r'السخرة|سخر|سبايا|سبى|فسبى|\bسبي|الأسرى|أسارى',
+        r'captive|slave|enslav|forced (?:labour|to work|to dig|work)|corv[ée]e|prisoner|carried off|deport|had to (?:work|dig)'),
+    'massacre': (
+        r'massacr|slaughter|put to the sword|neither age nor sex|butcher(?:ed|y)|exterminat|razed|whole (?:population|garrison)|'
+        r'thousands? (?:were |was )?(?:killed|slain|perished)|\d[\d,]+ (?:were )?(?:killed|slain|dead|perished)|مقتلة|مذبحة|ذبحوا|قتل(?:وا)? منهم|خلق كثير|بذلوا السيف|وضع السيف',
+        r'massacr|slaughter|butcher|put to the sword|(?:kill|murder|died|dead|lost their lives|cost the lives)\w*\b.{0,40}(?:\d|many|all|thousand|hundred|people|men|soldiers|both sides)|'
+        r'(?:\d|many|all|thousands?|hundreds?|people|men|soldiers) .{0,40}(?:kill|murder|died|dead|perish)'),
+    'murder': (
+        r'poison|strangl|assassin|murder|smother|stabbed|خنق|مسموم|بالسم|سقاه|اغتيل|اغتال',
+        r'poison|strangl|assassin|murder|smother|stab|\bkill'),
+    'execution': (
+        r'behead|decapitat|crucif|\bhanged\b|\bexecuted\b|put to death|impaled|death sentence|sentenced to death|صلب|ضرب عنق|ضربت عنق|شنق|فقتله|أمر بقتل',
+        r'behead|crucif|hanged|execut|put to death|impal|sentenced|had .{0,40}killed|cut-off|\bkill'),
+    'women': (
+        r'\brape|\braped|violat(?:ed|ing) (?:the )?(?:women|wives|virgins|nuns|girls)|ravish|dishonou?r|women of respectab|outrages? (?:on|upon)|فضح|هتك|الحريم',
+        r'\brape|violat|women|girls|nuns|harem'),
+    'plunder': (
+        KINDS['plunder'][0] + r'|robbed|extort|\bspoil(?:s|ed)\b|burn(?:t|ed) (?:the |down )?(?:town|city|village|library|church|houses|crops)|أحرق|صادر|مصادرة',
+        KINDS['plunder'][1] + r'|extort|robber|took (?:all|the money|their)|carried off|seiz|confiscat|forced .{0,30}(?:pay|money)'),
+    'persecution': (
+        KINDS['persecution'][0] + r'|fanatic|forcibly|by force to|deport|apostat|\bheretic|riot',
+        KINDS['persecution'][1] + r'|deport|forced|heretic|riot|attack|hatred|closed (?:the )?(?:church|synagog|temple)'),
+    'hunger': (
+        r'\bfamine|starv|\bplague\b|pestilence|epidemic|cholera|ate (?:dogs|cats|human)|الغلاء|الطاعون|الوباء|المجاعة',
+        r'famine|starv|hung(?:er|ry)|plague|epidemic|cholera|disease|bread'),
+}
+DEEP = {kind: (re.compile(page, re.I), re.compile(text, re.I)) for kind, (page, text) in DEEP.items()}
 KINDS = {kind: (re.compile(page, re.I), re.compile(text, re.I)) for kind, (page, text) in KINDS.items()}
 CITE = re.compile(r'\{cite:([a-z0-9-]+)((?: [vp]\.[^ }"]+)*)(?: "([^"]*)")?\}')
 BEFORE, AFTER = 450, 550
+DEEP_BEFORE, DEEP_AFTER = 900, 1100
 
 
 def main() -> int:
@@ -56,6 +97,7 @@ def main() -> int:
     ap.add_argument('classes', nargs='*', help='classes of content/en, or files (default: all classes but objects)')
     ap.add_argument('--index', type=Path, help='the library index (default: $EGYPT_INDEX, then the LaCie)')
     ap.add_argument('--kind', choices=list(KINDS), help='only this kind (default: all four)')
+    ap.add_argument('--deep', action='store_true', help='finer kinds, more words, a wider passage and the next page')
     args = ap.parse_args()
     texts: list[Path] = []
     for name in args.classes or CLASSES:
@@ -64,9 +106,16 @@ def main() -> int:
         if not files or not files[0].is_file():
             ap.error(f'no text at {name}: give a class of content/en or a path such as content/en/person/apion.md')
         texts += files
-    kinds = [args.kind] if args.kind else list(KINDS)
+    table = DEEP if args.deep else KINDS
+    before, after = (DEEP_BEFORE, DEEP_AFTER) if args.deep else (BEFORE, AFTER)
+    if args.kind and args.kind not in table:
+        ap.error(f'--kind {args.kind} is no kind of --deep: {", ".join(table)}')
+    kinds = [args.kind] if args.kind else list(table)
     sources, db = citelib.load_sources(), citelib.open_index(args.index)
     pages: dict[tuple[str, str], str] = {}
+
+    def following(loc: str) -> str:
+        return re.sub(r'p\.(\d+)', lambda m: f'p.{int(m.group(1)) + 1}', loc)
 
     def page(slug: str, loc: str) -> str:
         if (slug, loc) not in pages:
@@ -87,16 +136,19 @@ def main() -> int:
         body = file.read_text(encoding='utf-8').split('---', 2)[2]
         for part in re.split(r'\n## ', body) if cls == 'story' else [body]:
             said = CITE.sub('', part)
-            open_kinds = [kind for kind in kinds if not KINDS[kind][1].search(said)]
+            open_kinds = [kind for kind in kinds if not table[kind][1].search(said)]
             for slug, loc, hint in CITE.findall(part) if open_kinds else []:
                 text = page(slug, loc)
                 low = text.lower()
                 at = next((i for h in hint.split('|') if len(h) > 3 and (i := low.find(re.sub(r'\s+', ' ', h.lower()))) >= 0), -1)
                 if at < 0:
                     continue
-                near = text[max(0, at - BEFORE): at + AFTER]
+                near = text[max(0, at - before): at + after]
+                # A sentence that runs on, or the next sentence of the same story, stands on the next page.
+                if args.deep and at + after > len(text):
+                    near += ' ⟶ ' + page(slug, following(loc))[:at + after - len(text)]
                 for kind in list(open_kinds):
-                    m = KINDS[kind][0].search(near)
+                    m = table[kind][0].search(near)
                     if not m:
                         continue
                     open_kinds.remove(kind)
