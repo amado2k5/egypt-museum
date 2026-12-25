@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.379","hash":"d914497c8a46f44f","status":"verified","terms":["Thutmose"],"hint":["two sons by other queens","son of a princess Mutnofret"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n378"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.229","hash":"c6e60e0b0b95df6b","status":"verified","terms":["Hatshepsut"],"hint":["the famous queen Hatshepset","Mut-nefert"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n228"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.96","hash":"8163490e4c17bb26","status":"verified","missing":["Mutnofret"],"hint":["married to her half-brother","great queen Hatshepsut"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n95"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.96","hash":"b1f87a5a8c825a73","status":"verified","terms":["Thutmose"],"missing":["Mutnofret"],"hint":["monuments of his mother","fine statue in sandstone"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n95"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.96","hash":"f580e451f7c7c8ba","status":"verified","terms":["Amenhotep"],"hint":["a daughter of Amenhotep","at Karnak"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n95"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.96","hash":"fe67e52dd7bae484","status":"verified","hint":["royal wife, royal mother","was found in the chapel"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n95"},
+{"s":"source/wikidata","loc":"Q181985","hash":"5e0a0c1af9173dd1","status":"unverifiable-by-index"}
+]}
