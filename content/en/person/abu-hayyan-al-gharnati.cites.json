@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/durar-kamina","loc":"v.5 p.303","hash":"7e9f21988ffdb6b2","status":"verified","missing":["450"],"hint":["اربع مائة وخمسون شخصا"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.5 p.303","hash":"cfeb21da43083a6f","status":"verified","missing":["Safadi"],"hint":["او ينظر فى كتاب"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.5 p.304","hash":"328ce6642abba925","status":"verified","missing":["Granada"],"hint":["فاختفى ثم اجاز البحر"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.5 p.304","hash":"97326b141498fb5c","status":"verified","terms":["679"],"hint":["وقدم ابو حيان سنة"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.5 p.308","hash":"0bf5876b65f32709","status":"verified","missing":["Nudar"],"hint":["ولما ماتت بنته نضار"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.5 p.309","hash":"0b2e8456a0f6d936","status":"verified","hint":["يكفي الفقير فى مصر"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.5 p.309","hash":"9686abb9a22cc089","status":"verified","hint":["كما يفتخر الناس بالكرم"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.145","hash":"0a909546730684eb","status":"verified","missing":["Qur","Tulun"],"hint":["disciplines in the Tülüni mosque"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.145","hash":"164636fe21a0bc31","status":"verified","terms":["Turkish","Arab","Granada"],"missing":["Spain"],"hint":["the most ancient grammar of Turkish available"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.145","hash":"513a76135b19371d","status":"verified","terms":["Cairo","1344"],"hint":["died in Cairo, Safar 745/July 1344"],"offset":0}
+]}

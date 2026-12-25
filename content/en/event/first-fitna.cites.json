@@ -1,10 +1,10 @@
 {"v":1,"cites":[
 {"s":"source/bidaya-nihaya","loc":"v.4 p.246","hash":"622bef279d767d5b","status":"verified","missing":["Ali"],"hint":["خربتا","عشرة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-146772/page/n245"},
 {"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.567","hash":"91f214e218d08cac","status":"verified","terms":["Companions","Prophet"],"hint":["number of Companions on each side"],"offset":0},
-{"s":"source/khitat-maqrizi","loc":"v.1 p.867","hash":"71128b5490ddedbd","status":"verified","missing":["People"],"hint":["شيعة عثمان"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n866"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.867","hash":"332a86290dbbfb5b","status":"verified","missing":["People","600"],"hint":["شيعة عثمان","ستمائة رجل"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n866"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.868","hash":"85f62eefb04b139a","status":"verified","missing":["Qays"],"hint":["وبعث إليهم أعطياتهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n867"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.868","hash":"a934df78ea896ca2","status":"verified","missing":["Qays"],"hint":["فأشاع أن قيسا من شيعته"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n867"},
-{"s":"source/khitat-maqrizi","loc":"v.1 p.869","hash":"299f160385bdf8c4","status":"verified","missing":["Muhammad","Muawiya","Hudayj","Amr"],"hint":["فظفر به معاوية","عمرو بن العاص ولايته الثانية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n868"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.869","hash":"6a4069d9384b1e15","status":"verified","missing":["Amr"],"hint":["فظفر به معاوية","وأحرقه بالنار","عمرو بن العاص ولايته الثانية"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n868"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.869","hash":"7421c4369915f370","status":"verified","hint":["فهدم دور شيعة عثمان","وسجن ذراريهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n868"},
 {"s":"source/wikidata","loc":"Q1417059","hash":"5ba4a7418a8792c9","status":"unverifiable-by-index"}
 ]}

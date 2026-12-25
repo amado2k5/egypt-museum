@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/daw-lami","loc":"v.8 p.109","hash":"0ade0621c8265040","status":"verified","hint":["وولى خطابة بلده بعد والده"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.8 p.109","hash":"5fffeb83cbf56278","status":"verified","missing":["Ibshihi","790","Abshuya"],"hint":["بأبشويه"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.8 p.109","hash":"6c43018a4fc296d8","status":"verified","missing":["Qur"],"hint":["وصلى به وهو ابن عشر"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.8 p.109","hash":"731bbc68304d9fa2","status":"verified","missing":["Cairo","Bulqini"],"hint":["ودخل القاهرة غير مرة"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.8 p.109","hash":"b7ae695e01bdb4ba","status":"verified","missing":["Mustatraf"],"hint":["فى جزءين كبار"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.8 p.109","hash":"bf0354f814d88d4c","status":"verified","hint":["يقع فيه وفى كلامه اللحن كثيراً"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.1037","hash":"1483a3de634b0a59","status":"verified","terms":["Cairo","Arabic"],"hint":["proverbs in the popular language of Cairo"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.1037","hash":"2a0f006584b3f426","status":"verified","terms":["Arabic"],"missing":["Nile","Delta"],"hint":["enjoyed an immense popularity"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.1037","hash":"cbe592ea26572284","status":"verified","terms":["Turkish"],"missing":["1840"],"hint":["under the auspices of Mehmed"],"offset":0}
+]}
