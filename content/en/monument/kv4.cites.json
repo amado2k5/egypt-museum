@@ -1,6 +1,6 @@
 {"v":1,"cites":[
 {"s":"source/arizona-creasman-2013","loc":"","hash":"96e28d1b6cb06cb0","status":"unverifiable-by-index"},
-{"s":"source/arizona-sun-kings","loc":"","hash":"b4a8547477c5d779","status":"unverifiable-by-index"},
+{"s":"source/arizona-sun-kings","loc":"","hash":"6e4115836361eac5","status":"unverifiable-by-index"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.552","hash":"478068eadae6aea7","status":"verified","terms":["Ramesses"],"missing":["1914"],"hint":["no representations"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n551"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.552","hash":"663e96711c742dd5","status":"verified","terms":["Ramesses"],"hint":["the last of the Ivamessides"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n551"},
 {"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.104","hash":"f1a2324ef93f2c5c","status":"verified","terms":["Bandits"],"hint":["horde of bandits","haste to go"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n103"},

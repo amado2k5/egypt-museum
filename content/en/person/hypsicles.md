@@ -3,7 +3,7 @@ by: Claude Opus 5.6
 written: 2026-12-24
 ---
 
-A guest from Tyre came to [Alexandria](/place/alexandria/) and sat with Hypsicles' father over a book of geometry. The two men found that its author, Apollonius, had not explained it well. {cite:mactutor-hypsicles "Basilides of Tyre came to Alexandria|not satisfactory"} Hypsicles tells this himself, in the preface to his own book on the same question. {cite:mactutor-hypsicles "related by him in the preface"} Little else is known of his life. {cite:mactutor-hypsicles "What little is known"}
+A guest from [Tyre](/place/tyre/) came to [Alexandria](/place/alexandria/) and sat with Hypsicles' father over a book of geometry. The two men found that its author, Apollonius, had not explained it well. {cite:mactutor-hypsicles "Basilides of Tyre came to Alexandria|not satisfactory"} Hypsicles tells this himself, in the preface to his own book on the same question. {cite:mactutor-hypsicles "related by him in the preface"} Little else is known of his life. {cite:mactutor-hypsicles "What little is known"}
 
 The question was about two solid shapes inside one ball: one with twelve faces and one with twenty. {cite:mactutor-hypsicles "a dodecahedron and an icosahedron in the same sphere"} His book was later copied behind the *Elements* of [Euclid](/person/euclid/) and called its fourteenth book. {cite:mactutor-hypsicles "Book XIV of Euclid"}
 

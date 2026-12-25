@@ -63,7 +63,7 @@ So only the government printed. Then two or three persons received leave to use 
 
 New books needed translators. About forty young men from Egypt were studying in Paris under the scholar [Jomard](/person/edme-francois-jomard/). {cite:russell-history-of-ancient-and-modern-egypt-1852 p.325 "forty|Jomard"} One such group took an imam from al-Azhar to lead its prayers, Rifaa al-Tahtawi. He learned French himself, and read geography and history. At home he headed the translators of the medical school. His books include his journey to France, a history of Egypt and the French civil law in Arabic. He also wrote a guide to teaching girls and boys. {cite:alam-zirikli v.3 p.327 "الازهر|للصلاة|الافرنسية"} {cite:alam-zirikli v.3 p.327 "تربية البنات والبنين|القانون"}
 
-A School of Languages trained others. The judge and minister Muhammad Qadri studied there. {cite:alam-zirikli v.1 p.161 "مدرسة الالسن|قَدْرِى"} So did Muhammad Farid, later the head of the National Party. {cite:alam-zirikli v.1 p.159 "الحزب الوطني|الالسن"}
+A School of Languages trained others. The judge and minister Muhammad Qadri studied there. {cite:alam-zirikli v.1 p.161 "مدرسة الالسن|قَدْرِى"} So did [Muhammad Farid](/person/muhammad-farid/), later the head of the National Party. {cite:alam-zirikli v.1 p.159 "الحزب الوطني|الالسن"}
 
 ## Arabic words for chemistry
 :: place place/abu-zaabal

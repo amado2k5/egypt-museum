@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Userkare took the throne of [Teti](/person/teti/), who is said to have been murdered, and some old lists keep silent about him. {cite:weigall-a-history-of-the-pharaohs-1925 p.274 "The murdered king left behind him|the crown was seized"} The [list at Abydos](/work/abydos-king-list/) has his name. The [list at Saqqara](/work/saqqara-tablet/) and the priest [Manetho](/person/manetho/) leave it out. {cite:weigall-a-history-of-the-pharaohs-1925 p.274 "Abydos List this name is recorded|List omits it, as does Manetho"} [Arthur Weigall](/person/arthur-weigall/) therefore thought that he had pushed aside the rightful heir, the young [Pepi I](/person/pepi-i-meryre/). {cite:weigall-a-history-of-the-pharaohs-1925 p.274 "regarded as a usurper"} The museum's record calls him a son of Teti. {cite:wikidata Q258637}
+
+Weigall gave him one more trace, but this is a guess. In the quarries of [Wadi Hammamat](/place/wadi-hammamat/) a king named Ity had an inscription cut. {cite:weigall-a-history-of-the-pharaohs-1925 p.274 "probably the personal name of this"} It tells of 200 soldiers and 200 workmen who came to get stone for his pyramid. By Weigall's count they arrived in July, in the greatest heat. {cite:weigall-a-history-of-the-pharaohs-1925 p.274 "200 soldiers and 200 workmen|about July 7th"} He imagined a king who hurried because he did not feel safe. {cite:weigall-a-history-of-the-pharaohs-1925 p.275 "felt very insecure upon his throne"} Of the [pyramid of Ity](/monument/pyramid-of-ity/) only the name is left. {cite:weigall-a-history-of-the-pharaohs-1925 p.275 "all traces of it have now vanished|we only know its empty name"}
