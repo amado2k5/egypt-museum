@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1022","hash":"a6a7e779c6becb03","status":"verified","hint":["الوزير عباس"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1021"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1407","hash":"2bf1383811a25290","status":"verified","missing":["1153","Nasr","Sallar","Abbas"],"hint":["عباس بن تميم بيد ولده نصر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1406"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1407","hash":"30df7ac664ccb517","status":"verified","missing":["Maqrizi","Usama","Nasr"],"hint":["ويحرضه على قتل الظافر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1406"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.195","hash":"2bf1383811a25290","status":"verified","terms":["1153","Nasr","Sallar","Abbas"],"hint":["stepfather"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n194"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.196","hash":"1fac1c6d08b190ce","status":"verified","terms":["Abbas"],"hint":["thousand","brothers"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n195"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.196","hash":"30df7ac664ccb517","status":"verified","terms":["Usama","Nasr"],"missing":["Maqrizi"],"hint":["eye-witness Osama"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n195"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.196","hash":"656d7940dc1e17bd","status":"verified","terms":["Bab"],"missing":["Zuwayla"],"hint":["threw stones from the windows","iron cage","crucified alive"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n195"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.197","hash":"9d6254a8295a3b93","status":"verified","missing":["Crusaders"],"hint":["hurried return","summer of 1153"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n196"}
+]}

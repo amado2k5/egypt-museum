@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.950","hash":"3a8a4a888274592f","status":"verified","missing":["Nubia","Akhmim"],"hint":["ملك النوبة","أخميم","وأحرق"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n949"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.950","hash":"b49443c39ba4bb20","status":"verified","missing":["Nile"],"hint":["وعز وجود القمح","وقل ماء النيل"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n949"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.111","hash":"d9e6b85cc011cab2","status":"verified","terms":["961","Kafur"],"missing":["Unujur"],"hint":["twenty-three","pupilage"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n110"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.111","hash":"dfb74930f6c93ca6","status":"verified","terms":["Ali","965"],"missing":["Jerusalem"],"hint":["965"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n110"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.111","hash":"f931d6edd886bba3","status":"verified","terms":["Kafur"],"hint":["ascended the throne"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n110"},
+{"s":"source/nujum-zahira","loc":"v.4 p.328","hash":"55bc3224a6f4afde","status":"verified","missing":["Ali","Kafur"],"hint":["كافور الناس من الاجتماع به"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.4 p.328","hash":"8f5674f4309c5fad","status":"verified","missing":["400,000"],"hint":["أربعمائة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.4 p.328","hash":"ce68766b9308e94f","status":"verified","missing":["Ali","Ikhshid","Kafur"],"hint":["وله الاسم فقط والمعنى لكافور"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.4 p.328","hash":"dfb74930f6c93ca6","status":"verified","missing":["Ali","965","Jerusalem"],"hint":["بعلّة أخيه"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

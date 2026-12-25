@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+In 710 Governor Qurra ibn Sharik had the [Mosque of Amr](/monument/masjid-amr-fustat/) in [Fustat](/place/fustat/) pulled down and built again, larger than before. {cite:encyclopaedia-of-islam-2 v.5-1 p.538 "autumn 710|enlarged"} Until it was ready, people held the Friday prayer in the honey market. {cite:khitat-maqrizi v.1 p.1942 "قيسارية العسل|رمضان سنة ثلاث وتسعين"}
+
+The caliph [al-Walid](/person/al-walid-ibn-abd-al-malik/) had sent him from Syria in 709 to govern Egypt and collect its taxes. {cite:encyclopaedia-of-islam-2 v.5-1 p.538 "Fustat|Syria|governor of Egypt"} He brought dead land by a lake outside the city back to life and planted cane there. {cite:khitat-maqrizi v.1 p.874 "بركة الحبش|القصب"} Al-Maqrizi writes that he laid hardships on the Christians such as they had never known. {cite:khitat-maqrizi v.1 p.2558 "وأنزل بالنصارى شدائد"} A group of rebels planned to kill him in [Alexandria](/place/alexandria/), and the plan failed. {cite:encyclopaedia-of-islam-2 v.5-1 p.538 "plot against his life|failed"}
+
+A later story says that he drank wine in the mosque all night while it was being built. {cite:nujum-zahira v.2 p.246 "فيشرب الحمر فى المسجد"} The Encyclopaedia of Islam does not believe it. It points to papyrus letters of his time, which show a better picture of his work. {cite:encyclopaedia-of-islam-2 v.5-1 p.538 "libellous|papyri"} Qurra died in office in 714. {cite:encyclopaedia-of-islam-2 v.5-1 p.539 "6 December 714"}

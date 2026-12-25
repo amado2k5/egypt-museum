@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1407","hash":"49373e8684aa9571","status":"verified","missing":["Zafir","1154"],"hint":["من قصره متنكرا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1406"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1407","hash":"b9ea96d572b55593","status":"verified","hint":["صبيان الخاص","خمسمائة رجل"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1406"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1408","hash":"5a9c8c5682c9d836","status":"verified","missing":["Tala","Cairo"],"hint":["إحدى وعشرين سنة","بشعور النساء","ومشى طلائع حافيا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1407"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1408","hash":"7e21b5147c32ae06","status":"verified","missing":["Nasr"],"hint":["وثبوا عليه وقتلوه","تحت الأرض"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1407"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1408","hash":"842035a4c8ac2fec","status":"verified","missing":["Mosque","Fakahani"],"hint":["بجامع الفاكهيين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1407"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.195","hash":"49373e8684aa9571","status":"verified","terms":["Zafir","1154"],"hint":["1154","murder of the"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n194"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.195","hash":"eac02430a2158d9b","status":"verified","hint":["youth of 16","songs"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n194"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.197","hash":"7db9abe925b03154","status":"verified","terms":["1153","Ascalon","Palestine"],"missing":["Crusaders"],"hint":["summer of 1153","Ascalon"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n196"}
+]}
