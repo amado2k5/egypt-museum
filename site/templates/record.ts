@@ -27,7 +27,7 @@ import { librarySection } from './library.ts';
 import { modelSection } from './model.ts';
 import { mosquesSection, nearbySection } from './nearby.ts';
 import { mapLinks, placeMap } from './placemap.ts';
-import { page } from './shell.ts';
+import { cardOf, page } from './shell.ts';
 import { recordExtras } from './signs.ts';
 import { originsLink } from './origins.ts';
 import { visitLink } from './visit.ts';
@@ -289,12 +289,13 @@ const LD_TYPE: Record<string, string> = {
   source: 'CreativeWork', story: 'Article', period: 'Thing', reach: 'Place', sign: 'Thing',
 };
 
-function jsonLd(store: Store, r: R): Raw {
+function jsonLd(store: Store, r: R, image: string | undefined): Raw {
   const o: Record<string, unknown> = {
     '@context': 'https://schema.org', '@type': LD_TYPE[r.cls] ?? 'Thing', name: r.label,
     url: `${store.site.origin}${r.url}`,
   };
   if (r.desc) o.description = stripCites(r.desc);
+  if (image) o.image = `${store.site.origin}${cardOf(image)}`;
   const alt = (r.names ?? []).map((n) => n.t);
   if (alt.length) o.alternateName = alt;
   const same: string[] = [];
@@ -444,7 +445,7 @@ ${sourcesSection(store, r, notes)}
   const line = `${desc ? `${desc}${/[.!?…]$/.test(desc) ? '' : '.'}` : plainLine}${kept ? ` ${kept}.` : name !== r.label ? ` ${name}.` : ''}`;
   const html = page(store, {
     url: r.url, title: name, desc: line,
-    chapter: r.chapter, reach: r.reach, hall, head: jsonLd(store, r), image, layout: 'p-record',
+    chapter: r.chapter, reach: r.reach, hall, head: jsonLd(store, r, image), image, layout: 'p-record',
   }, main);
   return { html, groups };
 }

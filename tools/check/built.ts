@@ -64,6 +64,9 @@ export function pageProblems(file: string, html: string, origin: string): string
   if (count(html, /<title>/g) > 1) p.push('more than one <title>');
   const desc = /<meta name="description" content="([^"]*)">/.exec(html);
   if (!desc || !desc[1].trim()) p.push('no description');
+  // What a chat shows when somebody sends this address: a JPEG, because many of those programs show no AVIF (D356).
+  const card = /<meta property="og:image" content="([^"]*)">/.exec(html)?.[1];
+  if (!card?.startsWith(`${origin}/`) || !/^\/(?:share|media\/share\/[\w./-]+)\.jpg$/.test(card.slice(origin.length))) p.push(`no preview card: og:image is "${card ?? ''}"`);
   const h1 = count(html, /<h1[\s>]/g);
   if (h1 !== 1) p.push(`${h1} <h1> elements; a page has exactly one`);
   // Headings in order: a heading may be at most one level deeper than the heading before it.
@@ -154,6 +157,8 @@ export function pictureRules(root = ROOT): PictureRules {
 export function pictureProblems(html: string, rules: PictureRules): string[] {
   if (!rules.size || !html.includes('/media/')) return [];
   const p = new Set<string>();
+  // A preview card goes into chats, where no notice stands before it.
+  for (const m of html.matchAll(/\/media\/share\/([\w./-]+?)\.jpg/g)) if (rules.has(m[1])) p.add(`the preview card of ${m[1]} is on the page, and the picture is hidden or shows human remains`);
   const open = html.replace(/<figure class="[^"]*\bveil\b[^"]*">[\s\S]*?<\/figure>/g, '');
   for (const [text, inNotice] of [[html, true], [open, false]] as const) {
     for (const m of text.matchAll(/\/media\/([\w./-]+?)-(\d+|veil)\.[a-z0-9]+/g)) {

@@ -2196,3 +2196,19 @@ width of its attribute now, and `object-fit: contain` keeps its shape. What a sc
 switches of the atlas are in the page and not made by the script. The two main typefaces are asked for in the head. `tools/check/browser.ts` now loads every sample page over a slow network, at two sizes, scrolls down, and fails above 0.1.
 Set aside: `font-display: optional`, which never moves a word but shows a first visitor another typeface; and a preload header from the Worker, which the local checks would not see. Cost: the line with the typefaces is in every page, so the next
 deploy writes all pages once.
+
+**D354 · An office outside a life belongs to somebody else.** Wikidata made the prime minister Mustafa Fahmi, who died in 1914, Minister of Public Works in 1949: that was another Mustafa Fahmi. An
+office or a team whose first year lies before the birth, or more than one year after the death, is left out with the whole statement, because nobody can say which half of it is right. A marriage keeps the
+partner and loses the impossible year. A last year after the death goes alone: Berthollet, who died in 1822, was no member of the Institut d'Égypte until 1901. Dates that the source knows only as a century or as "about" are not compared, and no date before our era is: there two chronologies give one king two sets of years. Two people were the other way round: the ministries of Nagib Iskander and Rashwan
+Mahfouz have a source and their years of death have none, so the years of death went (`schema/record-fixes.json`). Ten records changed. Facts after a death stay: a grave can move and an honour can come late.
+
+**D355 · A son by adoption is not shown as a son and no more.** The page of Severus Alexander said "Child of Elagabalus", his cousin, who was five years older. Rome's emperors adopted the men who were to follow them.
+Wikidata says so in a qualifier that the ingest had dropped. It is read now (`tools/ingest/lib/kinship.ts`): 13 fathers have the mark "by adoption", and 7 parents have "disputed", among them the mother of
+Cleopatra VII and both parents of Henutmire. The mark stands on the pages of both people, in the place where a doubtful findspot has its own. Set aside: leaving the adoptions out, because they explain who ruled after whom.
+
+**D356 · A link to the museum shows a picture everywhere.** The pages named an AVIF file as their preview. A test of December 2024 found that Facebook, WhatsApp, Threads and Pinterest show such a file, and that Bluesky, Discord,
+iMessage, LinkedIn, Mastodon, Slack and X do not ([joost.blog](https://joost.blog/use-avif-webp-share-images/), read on 25 December 2026). So every picture that may be shown has a card now: a JPEG of 1200 × 630, with the whole picture on
+the night ground of the museum, never cut, because a chat that cuts the middle out of a tall statue shows its belly. A page with no picture gets the card of the museum, Egypt at night (`site/static/share.jpg`). Human remains
+and hidden pictures have no card. This breaks the rule "one format" of `13-media.md` for this one use, where the reader is no browser. Set aside: WebP, which all eleven places of the same test show; the documents of Facebook named only JPEG, PNG and GIF
+([ctrl.blog](https://www.ctrl.blog/entry/webp-ogp.html), 2022), and a JPEG of 48 KB is small enough. Set aside too: a card with the title written on it, because the platforms print the title beside it. Cost: 31,675 files, about 1.5 GB in the bucket. We
+have not seen the cards in the real apps yet: that needs an account in each.

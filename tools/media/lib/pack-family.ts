@@ -21,6 +21,8 @@ export const FAMILIES: Family[] = [
   // Films, sounds and the 3D scans: a film changes its key when it changes, so these packs are never written again.
   { name: 'av', prefix: 'av', tag: 'av', folders: ['film', 'sound', 'petrie'] },
   { name: 'later', prefix: 'later', tag: 'later', folders: ['later'] },
+  // The preview cards of all pictures (tools/media/share.ts).
+  { name: 'share', prefix: 'share', tag: 'share', folders: ['share'] },
 ];
 
 export function familyOfKey(key: string): Family {

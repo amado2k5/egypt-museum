@@ -33,6 +33,9 @@ test('a hidden picture may stand nowhere, and human remains only inside their no
   assert.equal(pictureProblems('<img src="/media/met/1-400.avif">', rules).length, 1);
   assert.equal(pictureProblems('<img src="/media/met/1-veil.avif">', rules).length, 1);
   assert.equal(pictureProblems('<meta property="og:image" content="https://egypt.islam.museum/media/met/2-960.avif">', rules).length, 1);
+  assert.equal(pictureProblems('<meta property="og:image" content="https://egypt.islam.museum/media/share/met/2.jpg">', rules).length, 1);
+  assert.equal(pictureProblems('<meta property="og:image" content="https://egypt.islam.museum/media/share/met/1.jpg">', rules).length, 1);
+  assert.deepEqual(pictureProblems('<meta property="og:image" content="https://egypt.islam.museum/media/share/met/12.jpg">', rules), []);
   assert.equal(pictureProblems(`${veil}<img srcset="/media/met/2-400.avif 400w, /media/met/2-960.avif 960w">`, rules).length, 1);
   // The base must be the whole name: met/12 is another picture than met/1.
   assert.deepEqual(pictureProblems('<img src="/media/met/12-400.avif">', rules), []);

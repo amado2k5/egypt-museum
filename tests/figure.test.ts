@@ -113,7 +113,9 @@ test('the page of a person who is never shown has no picture, even when the reco
   const never = recordPage(store, store.byId.get('person/a-companion')!).html;
   assert.doesNotMatch(never, /<figure/);
   assert.doesNotMatch(never, /commons\/7/);
-  assert.doesNotMatch(never, /og:image/);
+  assert.match(shown, /og:image" content="[^"]*\/media\/share\/commons\/7\.jpg"/);
+  assert.match(never, /og:image" content="[^"]*\/share\.jpg"/, 'the card of the museum, and no picture of the person');
+  assert.doesNotMatch(never, /media\/share/);
 });
 
 // ── The caption, the notices and the small pictures ─────────────────────────────────────────────────────────

@@ -249,14 +249,24 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
   if (build && Object.hasOwn(build.files, 'index.html') && home.status === 200) {
     check('/ is the page of this build', await sameAsBuilt('index.html', home, homeBytes), 'the live page differs from dist/index.html (an older copy at the edge, or the publish did not reach the bucket)');
   }
+  // The preview cards that the pages name: a chat asks for them, and nobody in the museum sees when one is missing.
+  const cards = new Set();
+  const cardIn = (html) => { const m = /<meta property="og:image" content="https?:\/\/[^/"]+(\/[^"]+)"/.exec(html); if (m && safeSegments(m[1])) cards.add(m[1]); };
+  cardIn(homeHtml);
   for (const address of pages) {
     const page = await get(address);
     const bytes = page.status === 200 ? new Uint8Array(await page.arrayBuffer()) : new Uint8Array();
     const html = Buffer.from(bytes).toString('utf8');
+    cardIn(html);
     const good = page.status === 200 && (header(page, 'content-type') ?? '').startsWith('text/html') && looksLikePage(html)
       && (Boolean(header(page, 'etag')) || edgeChanged(address, bytes)) && header(page, 'x-robots-tag') === wantRobots && header(page, 'cache-control') === NO_CACHE;
     check(`${address} answers 200 with a page and the page headers`, good, `${describe(page)}, ${header(page, 'content-type')}, etag ${header(page, 'etag')}, x-robots-tag ${header(page, 'x-robots-tag')}, cache-control ${header(page, 'cache-control')}`);
     if (build && page.status === 200) check(`${address} is the page of this build`, await sameAsBuilt(`${address.slice(1)}index.html`, page, bytes), 'the live page differs from the built file (an older copy at the edge, or the publish did not reach the bucket)');
+  }
+
+  for (const path of [...cards].slice(0, 5)) {
+    const card = await get(path);
+    check(`the preview card ${path} answers 200 as a JPEG`, card.status === 200 && header(card, 'content-type') === 'image/jpeg', `${describe(card)}, ${header(card, 'content-type')}`);
   }
 
   // Addresses that are not pages.

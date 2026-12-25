@@ -68,13 +68,15 @@ test('squeezeCss removes comments and space and keeps the rules', () => {
 
 const GOOD = `<!doctype html>
 <html lang="en">
-<head><title>X</title><meta name="description" content="About X."><link rel="canonical" href="https://e.example/x/"></head>
+<head><title>X</title><meta name="description" content="About X."><link rel="canonical" href="https://e.example/x/"><meta property="og:image" content="https://e.example/media/share/met/1.jpg"></head>
 <body><a class="skip" href="#main">Skip</a><main id="main"><h1>X</h1><h2 id="a">A</h2><h3>B</h3><img src="/media/x-400.avif" width="400" height="300" alt="A jar"></main></body></html>`;
 
 test('the page check accepts a good page and names each defect of a bad one', () => {
   assert.deepEqual(pageProblems('x/index.html', GOOD, 'https://e.example'), []);
   assert.match(pageProblems('x/index.html', GOOD.replace('</main>', '<p>p.9 &amp;quot;a hint&amp;quot;</p></main>'), 'https://e.example').join('; '), /escaped twice/);
   const bad = (change: (s: string) => string) => pageProblems('x/index.html', change(GOOD), 'https://e.example').join('; ');
+  assert.match(bad((h) => h.replace('/media/share/met/1.jpg', '/media/met/1-960.avif')), /no preview card/);
+  assert.match(bad((h) => h.replace(/<meta property="og:image"[^>]*>/, '')), /no preview card/);
   assert.match(bad((s) => s.replace('<h2 id="a">A</h2>', '')), /heading order/);
   assert.match(bad((s) => s.replace('<h1>X</h1>', '<h1>X</h1><h1>Y</h1>')), /2 <h1>/);
   assert.match(bad((s) => s.replace(' alt="A jar"', '')), /no alt/);
@@ -114,13 +116,13 @@ test('h marks words in other scripts in text, and only escapes them in attribute
 });
 
 test('pageProblems reports a word in another script that has no language', () => {
-  const page = (body: string) => `<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="d"><link rel="canonical" href="https://x.test/"></head><body><a class="skip" href="#main">Skip</a><main id="main"><h1>T</h1>${body}</main></body></html>`;
+  const page = (body: string) => `<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="d"><link rel="canonical" href="https://x.test/"><meta property="og:image" content="https://x.test/share.jpg"></head><body><a class="skip" href="#main">Skip</a><main id="main"><h1>T</h1>${body}</main></body></html>`;
   assert.deepEqual(pageProblems('index.html', page('<p>Cairo <bdi lang="ar" dir="rtl">\u0627\u0644\u0642\u0627\u0647\u0631\u0629</bdi></p>'), 'https://x.test'), []);
   assert.match(pageProblems('index.html', page('<p>Cairo \u0627\u0644\u0642\u0627\u0647\u0631\u0629</p>'), 'https://x.test').join('|'), /text in another script with no lang/);
 });
 
 test('the language of an element covers the elements inside it, and nothing after its end', () => {
-  const page = (body: string) => `<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="d"><link rel="canonical" href="https://x.test/"></head><body><a class="skip" href="#main">Skip</a><main id="main"><h1>T</h1>${body}</main></body></html>`;
+  const page = (body: string) => `<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="d"><link rel="canonical" href="https://x.test/"><meta property="og:image" content="https://x.test/share.jpg"></head><body><a class="skip" href="#main">Skip</a><main id="main"><h1>T</h1>${body}</main></body></html>`;
   const problems = (body: string) => pageProblems('index.html', page(body), 'https://x.test').join('|');
   const a = String.fromCodePoint(0x13000), b = String.fromCodePoint(0x13001);
   // The hieroglyph engine: one span with the language, and a span for each group and each sign inside it.

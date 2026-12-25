@@ -22,7 +22,8 @@ import { labelFile, labelOnly, WIKIMEDIA_DESC } from './lib/labelonly.ts';
 import { keepRules, typesFile, verdict } from './lib/leftout.ts';
 import { tombNameIn } from './lib/tomb-name.ts';
 import { measureFacts, readMeasures } from './lib/measures.ts';
-import { oddFact } from './lib/odd-facts.ts';
+import { parentMark } from './lib/kinship.ts';
+import { oddFact, outsideLife } from './lib/odd-facts.ts';
 import { notableWork } from './lib/notable.ts';
 import { gapReader, gapsFile } from './lib/gaps.ts';
 import { labelProblems, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
@@ -625,6 +626,10 @@ function build(k: Kept, id: string): Rec {
         }
         if (p === 'P25') qual.role = 'mother';
         if (p === 'P22') qual.role = 'father';
+        if (p === 'P22' || p === 'P25') {
+          const mark = parentMark(quals(item));
+          if (mark) { qual.cert = mark; bump(`child_of: ${mark}`); }
+        }
         // The jurisdiction of an office that names no country ("Amir" of the Tulunids), where it is a record.
         const of = office && typeof quals(item).P1001 === 'string' ? resolve(quals(item).P1001 as string) : undefined;
         if (of && of !== id) qual.of = of;
@@ -659,6 +664,15 @@ function build(k: Kept, id: string): Rec {
     }
     if (twoParents(rel, start?.y ?? end?.y)) bump('child_of: two fathers or two mothers of a person before the Romans, marked as uncertain');
   }
+  // A minister of 1949 who died in 1914 is another man of the same name.
+  if (k.cls === 'person') rel = rel.filter((r) => {
+    const why = outsideLife(r, start, end);
+    if (!why) return true;
+    console.log(`  outside the life: ${id} ${r[0]} ${r[1]} ${String(r[2]?.from)}`);
+    bump(`${r[0]}: a year outside the life of the person, the ${why} left out`);
+    for (const x of why === 'year' ? ['from', 'to', 'fromd', 'tod'] : why === 'end' ? ['to', 'tod'] : []) delete r[2]![x];
+    return why !== 'statement';
+  });
   // The source often gives an office twice, as a position with years and as a title with none. The relation with
   // no date is left out where the same office, in the same jurisdiction, has one with a date.
   const dated = (q: Record<string, unknown> | undefined) => q !== undefined && ['from', 'to', 'fromd', 'tod', 'at', 'atd'].some((x) => q[x] !== undefined);
