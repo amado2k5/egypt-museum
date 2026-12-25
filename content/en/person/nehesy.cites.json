@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.123","hash":"09257e1317ae2e94","status":"verified","terms":["Naville"],"missing":["Edouard","Nehesy"],"hint":["further examination"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n122"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.123","hash":"0cdfcc9ac58985a3","status":"verified","terms":["Ebers","Salatis"],"missing":["Georg"],"hint":["made by a Hyksos king","called Salatis"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n122"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.123","hash":"b79e103c1ca45c98","status":"verified","terms":["1860","Tell","Mokdam","Delta"],"hint":["ruins of an old house","black granite"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n122"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.124","hash":"09257e1317ae2e94","status":"verified","missing":["Edouard","Naville","Nehesy"],"hint":["of a Hyksos king, but of the king"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n123"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.3 p.124","hash":"4ad88ba363dd2654","status":"verified","missing":["Seth"],"hint":["royal son","lover"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr03budg_0/page/n123"},
+{"s":"source/met-open-access","loc":"556349","hash":"1ff31829f743de38","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q879211","hash":"0eac6a62873aa17a","status":"unverifiable-by-index"}
+]}
