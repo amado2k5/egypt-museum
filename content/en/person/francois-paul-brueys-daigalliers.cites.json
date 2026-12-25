@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.33","hash":"7804154c8e9e80e6","status":"verified","terms":["1798"],"missing":["Alexandria"],"hint":["وردت مراكب وعمارات للفرنسيس"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.47","hash":"0b1e351dcfd66bdc","status":"verified","missing":["English"],"hint":["يرصدون الفرنسيس"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.47","hash":"888127ef08e28115","status":"verified","missing":["French"],"hint":["بنصف الدنيا","بالنحاس الاصفر","اموالهم وذخايرهم"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.232","hash":"ab44fecea7eae50d","status":"verified","terms":["British"],"hint":["Nelson","thirteen","seventeen"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n231"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1881","loc":"v.1 p.98","hash":"1bad82a4c93a5cf9","status":"verified","terms":["Brueys"],"hint":["brave but hapless"],"offset":0,"leaf":"https://archive.org/details/egyptdescriptive01eber/page/n97"},
+{"s":"source/ebers-egypt-descriptive-historical-and-picturesque-1881","loc":"v.1 p.98","hash":"ab44fecea7eae50d","status":"verified","terms":["British"],"hint":["under the command of","Brueys"],"offset":0,"leaf":"https://archive.org/details/egyptdescriptive01eber/page/n97"},
+{"s":"source/wikidata","loc":"Q714627","hash":"eda7712fc75e5a8a","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.179","hash":"987812d82f50464c","status":"verified","missing":["Sufis"],"hint":["northern Morocco","alchemy","mystical"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.180","hash":"7a25d6fb4fa226ee","status":"verified","terms":["Alexandria","1244"],"hint":["denigration","Alexandria in 1244"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.180","hash":"c8864625992ce584","status":"verified","terms":["1258"],"hint":["Holy Places","1258"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.180","hash":"d77e1b3f5347437f","status":"verified","hint":["barley","patience","no writings"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.9 p.183","hash":"1d40a1717ec71200","status":"verified","terms":["Shadhiliyya"],"missing":["Sufis"],"hint":["remain equally active in Egypt"],"offset":0},
+{"s":"source/rihla-ibn-battuta","loc":"v.1 p.43","hash":"0df4c8ea83c43887","status":"verified","missing":["Battuta"],"hint":["الشيخ ياقوت","في آخر سجدة من صلاته"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n42"},
+{"s":"source/rihla-ibn-battuta","loc":"v.1 p.43","hash":"1d40a1717ec71200","status":"verified","missing":["Sufis","Shadhiliyya"],"hint":["أبي العباس المرسي"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n42"},
+{"s":"source/rihla-ibn-battuta","loc":"v.1 p.43","hash":"b2daccf5936b1f97","status":"verified","missing":["Humaythira"],"hint":["استصحب فأساً","في حميثرا سوف ترى"],"offset":0,"leaf":"https://archive.org/details/20200917_20200917_2022/page/n42"}
+]}
