@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.230","hash":"be2846b549c55667","status":"verified","missing":["People"],"hint":["Menas flasks"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n229"},
+{"s":"source/butler-the-ancient-coptic-churches-of-egypt-1884","loc":"v.1 p.98","hash":"ec51f8103473b82a","status":"verified","terms":["Mari","Mina","Cairo"],"hint":["HISTORICAL NOTE ON THE CHURCH OF MÂRI MINA"],"offset":0,"leaf":"https://archive.org/details/ancientcopticchu01butl/page/n97"},
+{"s":"source/catholic-encyclopedia-menas","loc":"","hash":"a431b1bbf47b06d7","status":"unverifiable-by-index"},
+{"s":"source/catholic-encyclopedia-menas","loc":"","hash":"b651c4ce0860e225","status":"unverifiable-by-index"},
+{"s":"source/catholic-encyclopedia-menas","loc":"","hash":"f0ce46e0c1bc6bd9","status":"unverifiable-by-index"},
+{"s":"source/coptic-synaxarium-menas","loc":"","hash":"1dcae24b854086f1","status":"unverifiable-by-index"}
+]}

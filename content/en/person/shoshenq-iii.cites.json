@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.367","hash":"0177575a84dcbedf","status":"verified","terms":["Thebes","Harsiese","39","Osorkon","Takelot"],"hint":["Time of the High Priest of Amon-Re, king of gods, Harsiese","Year 39 of King Sheshonk III"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n366"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.404","hash":"7c4dfa896d840bb6","status":"verified","terms":["Osorkon"],"hint":["in his name alone, with no reference to the Bubastite king"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n403"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.415","hash":"08f2771e6d99f67b","status":"verified","terms":["52"],"missing":["James","Breasted","Shoshenq"],"hint":["Apis lived 26 years","Length of Sheshonk III's reign, 52 years"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n414"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.713","hash":"a2acac37dfec8d12","status":"verified","terms":["Ramesses","Tanis"],"missing":["Shoshenq"],"hint":["vast colossus of Ramses II at Tanis","in the construction of his Tanis pylon"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n712"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.6 p.132","hash":"4a647395540d1d2d","status":"verified","terms":["Petrie"],"missing":["Flinders"],"hint":["At Tanis he built a pylon","found by Professor Petrie"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr06budg_0/page/n131"},
+{"s":"source/wikidata","loc":"Q878396","hash":"8153f25fc0073947","status":"unverifiable-by-index"}
+]}

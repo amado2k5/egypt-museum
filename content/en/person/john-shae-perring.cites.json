@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/baikie-a-century-of-excavation-in-the-land-of-the-1924","loc":"p.24","hash":"c982da6c5b5b4dff","status":"verified","terms":["Perring","Giza","Howard","Vyse"],"missing":["John","Shae"],"hint":["careful measurements of the pyramids"],"offset":0,"leaf":"https://archive.org/details/centuryofexcavat00baik_0/page/n23"},
+{"s":"source/bunsen-egypts-place-in-universal-history-1854","loc":"v.1 p.17","hash":"c982da6c5b5b4dff","status":"verified","terms":["Perring","Giza","Vyse"],"missing":["John","Shae","Howard"],"hint":["Perring's important work","other groups of Pyramids"],"offset":0,"leaf":"https://archive.org/details/egyptsplaceinuni01buns/page/n16"},
+{"s":"source/bunsen-egypts-place-in-universal-history-1854","loc":"v.1 p.17","hash":"fed1eb95656f12d8","status":"verified","hint":["much new and valuable matter"],"offset":0,"leaf":"https://archive.org/details/egyptsplaceinuni01buns/page/n16"},
+{"s":"source/perrot-a-history-of-art-in-ancient-egypt-1883","loc":"v.1 p.297","hash":"22f2812721a6ac5f","status":"verified","terms":["Perring","Saqqara"],"missing":["Dahshur"],"hint":["from the measurements of Perring"],"offset":0,"leaf":"https://archive.org/details/historyofartinan01perruoft/page/n296"},
+{"s":"source/perrot-a-history-of-art-in-ancient-egypt-1883","loc":"v.1 p.311","hash":"172bda6bd9fb5cc2","status":"verified","terms":["Perring","Vyse"],"hint":["at once comprehended their use"],"offset":0,"leaf":"https://archive.org/details/historyofartinan01perruoft/page/n310"},
+{"s":"source/wikidata","loc":"Q382221","hash":"c982da6c5b5b4dff","status":"unverifiable-by-index"}
+]}

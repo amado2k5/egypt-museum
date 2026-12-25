@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.316","hash":"375fae87df07bc00","status":"verified","terms":["Josephus","Manetho"],"hint":["applied to them by Josephus"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n315"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.324","hash":"345def32ca16e220","status":"verified","missing":["Egyptologist"],"hint":["naive assumption"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n323"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.58","hash":"d4986c4ee55c0162","status":"verified","terms":["Manetho"],"hint":["extracts by Josephus"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n57"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.164","hash":"1b1b9f31dee068a1","status":"verified","terms":["Titus","Jerusalem"],"hint":["was then in Alexandria"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n163"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.165","hash":"48be147b7ae3a95a","status":"verified","hint":["ninety-seven thousand men"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n164"}
+]}

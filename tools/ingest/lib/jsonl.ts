@@ -12,6 +12,7 @@ import { guardLiving } from './living.ts';
 import { rankByHand } from './rank.ts';
 import { guardNames } from './names-guard.ts';
 import { DATA } from './paths.ts';
+import { plainLabel } from './plain-names.ts';
 import type { Rec } from './types.ts';
 
 export function* readJsonl<T = unknown>(file: string): Generator<T> {
@@ -168,6 +169,7 @@ export function recordLine(rec: Rec): string {
   linkBooks(c);
   englishTitle(c);
   houseStyle(c);
+  plainLabel(c);
   // "Tiraz, also written: Tiraz" says nothing. An ancient name that is spelled like the label stays: it says who used it.
   if (Array.isArray(c.names)) {
     const others = (c.names as { t?: string; lang?: string; type?: string }[]).filter((n) => !(n.t === c.label && n.lang === 'en' && (!n.type || n.type === 'variant' || n.type === 'native')));

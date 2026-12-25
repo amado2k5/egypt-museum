@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/butler-the-arab-conquest-of-egypt-1902","loc":"p.21","hash":"a0cefc99047d8aa4","status":"verified","terms":["Roger","1154"],"hint":["honoured guest at the court of Roger"],"offset":0,"leaf":"https://archive.org/details/cu31924028717324/page/n20"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.1064","hash":"b3212243f0189ad6","status":"verified","terms":["Roger","Norman","Sicily"],"hint":["silver planisphere"],"offset":0},
+{"s":"source/nuzhat-mushtaq-idrisi","loc":"v.1 p.320","hash":"3247fa2d66437a2e","status":"verified","hint":["توقد النار"],"offset":0,"leaf":"https://archive.org/details/1-2_20240914/page/n319"},
+{"s":"source/nuzhat-mushtaq-idrisi","loc":"v.1 p.320","hash":"91f1a7458f12b96a","status":"verified","missing":["300"],"hint":["ثلثمائة ذراع"],"offset":0,"leaf":"https://archive.org/details/1-2_20240914/page/n319"},
+{"s":"source/nuzhat-mushtaq-idrisi","loc":"v.1 p.326","hash":"89feb2ecf01bc96a","status":"verified","missing":["400"],"hint":["أربعمائة ذراع"],"offset":0,"leaf":"https://archive.org/details/1-2_20240914/page/n325"}
+]}

@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/maspero-legyptologie","loc":"","hash":"2c65674604ae9996","status":"verified","hint":["eu à peine le temps de mettre en train"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"6193337261219650","status":"verified","hint":["premier atelier du monde"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/maspero-legyptologie","loc":"","hash":"e0b052d2d61ce62a","status":"verified","terms":["Chassinat","1912"],"missing":["French","Cairo","1898"],"hint":["démission en janvier 1912"],"leaf":"https://www.gutenberg.org/ebooks/10768"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.214","hash":"65f060241c21c20f","status":"verified","terms":["Louvre"],"hint":["Chassinat","Louvre"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n213"}
+]}

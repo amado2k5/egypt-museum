@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.77","hash":"0f0dd89635cea930","status":"verified","hint":["74 dead","adamantly denied"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.79","hash":"6ba6945a1df430f3","status":"verified","hint":["No one knows who fired first"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.81","hash":"aca3eb91dd19b2f5","status":"verified","terms":["12"],"hint":["about 12 hours","638 people were declared dead"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/read-allegiance-egypt-security-forces-2013","loc":"p.94","hash":"1ad8fad234e321a5","status":"verified","terms":["2013","President","Morsi"],"missing":["Mohamed"],"hint":["approximately six weeks"],"offset":0,"leaf":"https://archive.org/download/DTIC_ADA620384/DTIC_ADA620384.pdf"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.14 p.117","hash":"092ef60d3e893e14","status":"verified","hint":["فلا تأذني"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.14 p.117","hash":"699e5f629126ff27","status":"verified","missing":["Rabi","Adawiyya"],"hint":["العابدة","والزهد"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

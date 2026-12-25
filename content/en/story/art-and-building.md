@@ -77,7 +77,7 @@ In the workshops of Cairo men carved jugs from rock crystal, a clear stone that 
 :: period period/bahri-mamluk
 :: see monument/masjid-sultan-hasan, person/an-nassir-hassan
 
-The [mosque of Sultan Hasan](/monument/masjid-sultan-hasan/) in Cairo was built between 1356 and 1361 {cite:yeomans-islamic-cairo-2006 p.163 "1356|mosque of Sultan Hasan"}. It had rooms for four hundred students {cite:yeomans-islamic-cairo-2006 p.165 "four hundred"}. The doorway is 37 metres high, and some of its panels were never carved {cite:yeomans-islamic-cairo-2006 p.166 "37 metres high|unfinished square"}. In 1361 two minarets over the doorway fell and killed three hundred people {cite:yeomans-islamic-cairo-2006 p.166 "killing three hundred people"}. The mosque had glass lamps with patterns in enamel, which is coloured glass melted onto the surface. One lamp bears the sultan's name {cite:lane-poole-the-art-of-the-saracens-in-egypt-1886 p.289 "titles of Sultan Hasan|enamelled"}. Lane-Poole believed that most lamps of this kind were made in Cairo or at Mansura {cite:lane-poole-the-art-of-the-saracens-in-egypt-1886 p.288 "glass-works|doubtless made in the city"}.
+The [mosque of Sultan Hasan](/monument/masjid-sultan-hasan/) in Cairo was built between 1356 and 1361 {cite:yeomans-islamic-cairo-2006 p.163 "1356|mosque of Sultan Hasan"}. It had rooms for four hundred students {cite:yeomans-islamic-cairo-2006 p.165 "four hundred"}. The doorway is 37 metres high, and some of its panels were never carved {cite:yeomans-islamic-cairo-2006 p.166 "37 metres high|unfinished square"}. In 1361 two minarets over the doorway fell and killed three hundred people {cite:yeomans-islamic-cairo-2006 p.166 "killing three hundred people"}. The mosque had glass lamps with patterns in enamel, which is coloured glass melted onto the surface. One lamp bears the sultan's name {cite:lane-poole-the-art-of-the-saracens-in-egypt-1886 p.289 "titles of Sultan Hasan|enamelled"}. [Lane-Poole](/person/stanley-lane-poole/) believed that most lamps of this kind were made in Cairo or at Mansura {cite:lane-poole-the-art-of-the-saracens-in-egypt-1886 p.288 "glass-works|doubtless made in the city"}.
 
 ## Eleven weavers of Cairo went to Istanbul
 
@@ -100,7 +100,7 @@ The guidebook names Yusuf Boshna, a Greek from Constantinople, who had Greek for
 
 :: view Yeomans, 2006: an Armenian
 
-Richard Yeomans writes that the first choice was a Frenchman, Pascal Coste, and the last an Armenian. He sees another model in Istanbul, the Yeni Cami of 1663 {cite:yeomans-islamic-cairo-2006 p.247 "Pascal Coste|Armenian|Yeni Cami"}.
+Richard Yeomans writes that the first choice was a Frenchman, [Pascal Coste](/person/pascal-coste/), and the last an Armenian. He sees another model in Istanbul, the Yeni Cami of 1663 {cite:yeomans-islamic-cairo-2006 p.247 "Pascal Coste|Armenian|Yeni Cami"}.
 
 :: end
 

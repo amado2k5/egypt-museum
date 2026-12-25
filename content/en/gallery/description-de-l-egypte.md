@@ -9,7 +9,7 @@ The scholars recorded the animals, the plants and the stones of Egypt, the custo
 
 ## What to trust in the plates
 
-The Egyptologist Gustave Jéquier wrote that the scholars were blamed for a choice: they often gave up the exact copy of a hieroglyphic text for the exact drawing of the building. {cite:jequier-histoire-de-la-civilisation-egyptienne-des-origines-a-la "sacrifié|textes hiéroglyphiques|architecture"} The book began in 1809, and the key to the signs came only in 1822, with a letter of Champollion. {cite:renouf-lectures-on-the-origin-and-growth-of-religion-1880 p.28 "Champollion|1822"} So trust the walls and the columns on these plates more than the signs.
+The Egyptologist [Gustave Jéquier](/person/gustave-jequier/) wrote that the scholars were blamed for a choice: they often gave up the exact copy of a hieroglyphic text for the exact drawing of the building. {cite:jequier-histoire-de-la-civilisation-egyptienne-des-origines-a-la "sacrifié|textes hiéroglyphiques|architecture"} The book began in 1809, and the key to the signs came only in 1822, with a letter of Champollion. {cite:renouf-lectures-on-the-origin-and-growth-of-religion-1880 p.28 "Champollion|1822"} So trust the walls and the columns on these plates more than the signs.
 
 ## The old names
 

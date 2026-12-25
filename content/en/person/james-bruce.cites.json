@@ -1,0 +1,5 @@
+{"v":1,"cites":[
+{"s":"source/bruce-travels-to-discover-the-source-of-the-nile-1790","loc":"","hash":"231f59719ae7e6cb","status":"unverifiable-by-index"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.108","hash":"57f01f7755eb16d8","status":"verified","terms":["Thebes"],"missing":["Scottish"],"hint":["which still goes by his name"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n107"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.108","hash":"fe2ebdecf21e9a0b","status":"verified","hint":["dashed their torches"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n107"}
+]}

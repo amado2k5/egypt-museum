@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.188","hash":"11993092e8a889fa","status":"verified","hint":["engraved on wooden tablets"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n187"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.188","hash":"d992a9d636c92a9e","status":"verified","terms":["Athanasius"],"missing":["Christian"],"hint":["headship of the Catechetical School"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n187"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.189","hash":"a1d406d8683aa6ef","status":"verified","terms":["Didymus","Origen"],"hint":["commentary on Origen"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n188"},
+{"s":"source/butcher-the-story-of-the-church-of-egypt-1897","loc":"p.189","hash":"f60ac25220f99208","status":"verified","terms":["Anthony"],"hint":["mosquitoes and flies"],"offset":0,"leaf":"https://archive.org/details/storyofchurchofe01butc/page/n188"},
+{"s":"source/catholic-encyclopedia-didymus-the-blind","loc":"","hash":"15eac8fe2c79c69e","status":"unverifiable-by-index"},
+{"s":"source/catholic-encyclopedia-didymus-the-blind","loc":"","hash":"356c1a656181d923","status":"unverifiable-by-index"},
+{"s":"source/catholic-encyclopedia-didymus-the-blind","loc":"","hash":"f8b05bc19f8547a6","status":"unverifiable-by-index"},
+{"s":"source/palladius-lausiac-history-1918","loc":"","hash":"106856b348a84db1","status":"unverifiable-by-index"},
+{"s":"source/palladius-lausiac-history-1918","loc":"","hash":"a4dc3d344318779c","status":"unverifiable-by-index"},
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.2 p.300","hash":"a4dc3d344318779c","status":"verified","terms":["Didymus","Alexandria"],"hint":["most learned Christian"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0002shar/page/n299"}
+]}

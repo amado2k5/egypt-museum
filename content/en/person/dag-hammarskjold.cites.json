@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.106","hash":"021aa05d0bbdddfc","status":"verified","terms":["Britain","France","Israel"],"hint":["United Nations Emergency Force"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.106","hash":"bcffd174d0010254","status":"verified","terms":["21","1967"],"hint":["November 21","until 1967"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1955-57v16","loc":"p.1120","hash":"4a6b41f1aaa0cec8","status":"verified","terms":["1956","United","Cairo"],"missing":["Nations"],"hint":["visited Cairo"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml"},
+{"s":"source/frus-1955-57v16","loc":"p.1155","hash":"56db14c9b77b74a3","status":"verified","terms":["Hammarskjöld"],"hint":["consent"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml"},
+{"s":"source/frus-1955-57v16","loc":"p.1155","hash":"d8d5e9284ae109ed","status":"verified","terms":["Nasser","British"],"missing":["Canadians"],"hint":["Canadian troops"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v16.xml"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.167","hash":"47bf1e08d8de39f2","status":"verified","terms":["Israeli","1959"],"hint":["March 1959"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"},
+{"s":"source/lutmar-rubinovitz-the-suez-canal-2023","loc":"p.168","hash":"47bf1e08d8de39f2","status":"verified","terms":["Israeli"],"missing":["1959"],"hint":["United Nations Secretary General"],"offset":0,"leaf":"https://link.springer.com/content/pdf/10.1007/978-3-031-15670-0.pdf"}
+]}

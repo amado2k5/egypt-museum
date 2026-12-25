@@ -68,7 +68,7 @@ In 1012 his persecution of Jews and Christians became general. {cite:mann-the-je
 
 :: period period/ayyubid
 
-Two lists of names show where Jews of Fustat had come from. They name Baghdad, Damascus, Aleppo, Tyre, Andalusia and France. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.214 "Bagdad|Damascus|Aleppo|Andalusia"} The great scholar [Moses Maimonides](/person/moshe-ben-maimon/) came to Egypt in 1165. He gained influence at court under [Saladin](/person/salah-al-din-yusuf-ibn-ayyub/). {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.244 "Maimonides|1165|Saladin"} He had charge of the Jewish court of Fustat, and he helped to collect money for captives. He was also a court physician, so he had little time to teach. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.252 "Fustat|ransom-money|court physician"}
+Two lists of names show where Jews of Fustat had come from. They name Baghdad, Damascus, Aleppo, [Tyre](/place/tyre/), Andalusia and France. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.214 "Bagdad|Damascus|Aleppo|Andalusia"} The great scholar [Moses Maimonides](/person/moshe-ben-maimon/) came to Egypt in 1165. He gained influence at court under [Saladin](/person/salah-al-din-yusuf-ibn-ayyub/). {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.244 "Maimonides|1165|Saladin"} He had charge of the Jewish court of Fustat, and he helped to collect money for captives. He was also a court physician, so he had little time to teach. {cite:mann-the-jews-in-egypt-and-in-palestine-under v.1 p.252 "Fustat|ransom-money|court physician"}
 
 ## Work for many lives
 

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.84","hash":"08851a40a8a10f01","status":"verified","missing":["Suppiluliuma"],"hint":["how did he know that the letter was not a trap","messenger to Egypt to investigate","a month’s waiting"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n83"},
+{"s":"source/carter-and-mace-the-tomb-of-tut-ankh-amen-1923","loc":"p.84","hash":"84ab3455d3ff2167","status":"verified","terms":["Send"],"hint":["Send me a son of yours and I will make him king"],"offset":0,"leaf":"https://archive.org/details/tomboftutankhame01cart/page/n83"},
+{"s":"source/hnn-contagion-hittite-empire","loc":"","hash":"4c2178385c16d83e","status":"unverifiable-by-index"},
+{"s":"source/lrc-plague-prayer-mursilis","loc":"","hash":"4c2178385c16d83e","status":"unverifiable-by-index"},
+{"s":"source/lrc-plague-prayer-mursilis","loc":"","hash":"71a75dbc1e72f3fc","status":"unverifiable-by-index"},
+{"s":"source/lrc-plague-prayer-mursilis","loc":"","hash":"ef6a9a7b1cc85bb6","status":"unverifiable-by-index"},
+{"s":"source/moret-from-tribe-to-empire-1926","loc":"p.341","hash":"3936648f6fb22172","status":"verified","terms":["Tutankhamun"],"missing":["Ankhesenamun"],"hint":["childless widow"],"offset":0,"leaf":"https://archive.org/details/fromtribetoempir00more/page/n340"},
+{"s":"source/wikidata","loc":"Q1075313","hash":"e3297b731dc4726a","status":"unverifiable-by-index"}
+]}

@@ -1,8 +1,11 @@
 // An account of a record without its record, and the present ids in the texts.
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { withFormerHits } from '../site/lib/store.ts';
 import { accounts, accountsWithoutRecord, linksToNoRecord, textlinks } from '../tools/check/accounts.ts';
+import { ROOT } from '../tools/check/lib.ts';
 import { presentAccount, withPresentIds } from '../tools/ingest/content-ids.ts';
 
 const heir = new Map([['person/old-name', 'person/new-name']]);
@@ -51,4 +54,17 @@ test('a link of a text to a record that does not exist is a problem, with its li
 
 test('every link of the texts to a record leads to one', async () => {
   assert.deepEqual(await textlinks.run(), []);
+});
+
+test('the texts write years as BCE and CE, outside quotations', () => {
+  const base = join(ROOT, 'content', 'en');
+  const bad: string[] = [];
+  for (const f of (readdirSync(base, { recursive: true }) as string[]).filter((x) => x.endsWith('.md'))) {
+    readFileSync(join(base, f), 'utf8').split('\n').forEach((line, i) => {
+      const own = line.replace(/\{cite:[^{}]*\}/g, '').replace(/["“][^"”]*["”]/g, '').replace(/\]\([^)]*\)/g, ']');
+      const m = /\d (?:BC|AD|B\.C\.|A\.D\.)(?![\w])|\b(?:AD|A\.D\.) \d/.exec(own);
+      if (m) bad.push(`content/en/${f}:${i + 1}: "${m[0]}"`);
+    });
+  }
+  assert.deepEqual(bad, []);
 });

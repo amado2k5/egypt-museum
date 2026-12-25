@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.125","hash":"873ac46db76eef14","status":"verified","hint":["almost broke down"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.125","hash":"967c9e6990d14da2","status":"verified","terms":["1979","Israel","Sinai"],"hint":["March 26, 1979","withdraw from Sinai"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.125","hash":"9dc9a6b717d77886","status":"verified","terms":["1978","Sadat","Menachem","Begin","Camp","David"],"missing":["American","Anwar"],"hint":["Carter invited Sadat and Begin"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.126","hash":"d9deb5c028730b7b","status":"verified","terms":["American"],"missing":["1990"],"hint":["dead letter"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/frus-1977-80v09ed2","loc":"p.106","hash":"a236dcb72a27b707","status":"verified","terms":["White","House"],"missing":["17"],"hint":["Carter, Begin, and Sadat","Signing"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v09Ed2.xml"}
+]}

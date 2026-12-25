@@ -1,8 +1,8 @@
 {"v":1,"cites":[
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.213","hash":"2c2ff9ea46b98edc","status":"verified","terms":["Pharos","280","279"],"missing":["Sostratus","Cnidus"],"hint":["wonders of the world","lighthouses"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n212"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.213","hash":"ff89caacaf54a93c","status":"verified","terms":["1303","1326"],"hint":["1326"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n212"},
-{"s":"source/yeomans-islamic-cairo-2006","loc":"p.69","hash":"154d2a3c0017ade0","status":"verified","terms":["Hillenbrand"],"missing":["Creswell"],"hint":["Hillenbrand"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n68"},
-{"s":"source/yeomans-islamic-cairo-2006","loc":"p.70","hash":"154d2a3c0017ade0","status":"verified","terms":["Creswell"],"missing":["Hillenbrand"],"hint":["Creswell"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n69"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.69","hash":"56110d8b215f03cb","status":"verified","terms":["Hillenbrand"],"missing":["Creswell"],"hint":["Hillenbrand"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n68"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.70","hash":"56110d8b215f03cb","status":"verified","terms":["Creswell"],"missing":["Hillenbrand"],"hint":["Creswell"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n69"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.70","hash":"9cff9f90fb4bc53c","status":"verified","hint":["octagonal and cylindrical"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n69"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.70","hash":"c4908e5f20e1be81","status":"verified","terms":["700","1100","1307"],"hint":["1307"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n69"}
 ]}

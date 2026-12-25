@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.93","hash":"44649844ba81709d","status":"verified","terms":["French","Abd","Latif","Baghdadi"],"missing":["1810","1200"],"hint":["Relation de l'Egypte"],"offset":0},
+{"s":"source/kenrick-ancient-egypt-under-the-pharaohs-1885","loc":"p.91","hash":"44649844ba81709d","status":"verified","terms":["1200"],"missing":["1810","French","Abd","Latif","Baghdadi"],"hint":["Abdollatiph"],"offset":0,"leaf":"https://archive.org/details/ancientegyptunde00kenr/page/n90"},
+{"s":"source/moret-kings-and-gods-of-egypt-1912","loc":"p.310","hash":"dbe52b84095fcae2","status":"verified","terms":["Greek","Ptolemy","Alexander"],"hint":["Silvestre de Sacy","Ptolemy"],"offset":0,"leaf":"https://archive.org/details/kingsgodsofegypt00more/page/n309"},
+{"s":"source/young-an-account-of-some-recent-discoveries-in-hieroglyphical-literature","loc":"","hash":"9a31ad8187738e74","status":"verified","hint":["hopeless"],"leaf":"https://www.gutenberg.org/ebooks/74347"}
+]}

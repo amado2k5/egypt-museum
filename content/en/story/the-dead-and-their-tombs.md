@@ -130,7 +130,7 @@ Poor men, mostly blind, walked in front and chanted the profession of faith. {ci
 
 :: view Copts in the 1830s and the 1920s
 
-Coptic families visited their tombs at Christmas, Epiphany and Easter. They spent the night in houses in the cemetery and gave meat and bread to the poor. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.365 "three times in the year|pass the night|poor"} Winifred Blackman saw a Coptic funeral in Upper Egypt in the 1920s. Copts and Muslims filled the church, and a Muslim gave the speech about the dead man. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.133 "Copts and Muslims|church"} {cite:blackman-the-fellahin-of-upper-egypt-1927 p.134 "funeral oration|himself a Muslim"}
+Coptic families visited their tombs at Christmas, Epiphany and Easter. They spent the night in houses in the cemetery and gave meat and bread to the poor. {cite:lane-manners-and-customs-of-the-modern-egyptians-1836 v.2 p.365 "three times in the year|pass the night|poor"} [Winifred Blackman](/person/winifred-blackman/) saw a Coptic funeral in Upper Egypt in the 1920s. Copts and Muslims filled the church, and a Muslim gave the speech about the dead man. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.133 "Copts and Muslims|church"} {cite:blackman-the-fellahin-of-upper-egypt-1927 p.134 "funeral oration|himself a Muslim"}
 
 :: end
 

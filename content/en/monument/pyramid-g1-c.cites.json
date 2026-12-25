@@ -2,6 +2,6 @@
 {"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.120","hash":"49963f5503c3dd01","status":"verified","terms":["Isis"],"hint":["king's-daughter Henutsen"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n119"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.349","hash":"2ef8cdc76169a9dc","status":"verified","terms":["Cairo"],"missing":["Henutsen"],"hint":["daughter of Kheops"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n348"},
 {"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.349","hash":"a7f9f5afab4f9aff","status":"verified","missing":["1914"],"hint":["few stumps of columns"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n348"},
-{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.212","hash":"1fc17e31b29ef55e","status":"verified","hint":["his daughter Henutsen"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n211"},
+{"s":"source/weigall-a-history-of-the-pharaohs-1925","loc":"p.212","hash":"31f42b2568d30050","status":"verified","hint":["his daughter Henutsen"],"offset":0,"leaf":"https://archive.org/details/b29827802_0001/page/n211"},
 {"s":"source/wikidata","loc":"Q3411256","hash":"782c7dd395a921f6","status":"unverifiable-by-index"}
 ]}

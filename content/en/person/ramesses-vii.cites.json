@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/arizona-sun-kings","loc":"","hash":"c49f42fd6fb6d36f","status":"unverifiable-by-index"},
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.551","hash":"571071d6e3e16bf6","status":"verified","terms":["Ramesses"],"missing":["Older","1914"],"hint":["No. 1. Tomb of Ramses X"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n550"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.214","hash":"45a38a7550d65e25","status":"verified","terms":["Ramesses"],"hint":["lion, crocodile, hippopotamus","tables of the risings of stars"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n213"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.214","hash":"5788bfabd78deb3a","status":"verified","terms":["Valley"],"hint":["not as large as many"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n213"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.5 p.214","hash":"e5a88c308799cb9a","status":"verified","hint":["the Nine Bows","matter of form"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr05budg_0/page/n213"},
+{"s":"source/met-open-access","loc":"549336","hash":"a6468233ff8c09ec","status":"unverifiable-by-index"},
+{"s":"source/peet-great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1-1830","loc":"p.19","hash":"b169c74d4322d133","status":"verified","hint":["Ramesses VII","7 years at least"],"offset":0,"leaf":"https://archive.org/details/great-tomb-robberies-of-the-twentieth-egyptian-dynasty-1/page/n18"},
+{"s":"source/wikidata","loc":"Q6215","hash":"b169c74d4322d133","status":"unverifiable-by-index"}
+]}

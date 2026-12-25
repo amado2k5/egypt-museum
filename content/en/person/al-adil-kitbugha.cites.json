@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/durar-kamina","loc":"v.4 p.262","hash":"e8983252f397cc8e","status":"verified","missing":["Hulagu","Qalawun"],"hint":["اسر من عسكر هلاكو","اشتراه"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.4 p.263","hash":"4d56cf1ac7c286fd","status":"verified","missing":["Hama"],"hint":["حماة إلى ان مات"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/durar-kamina","loc":"v.4 p.263","hash":"91900f753563d53e","status":"verified","hint":["فرق الفقراء على الامراء"],"offset":0,"leaf":"https://archive.org/details/DurarKamina"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1389","hash":"19b93f89a86ac1b9","status":"verified","hint":["يتقوى بهم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1388"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1389","hash":"29c73b218b2dea9b","status":"verified","missing":["Ramadan","Muslims"],"hint":["فابى أن يكرههم على الإسلام"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1388"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1919","hash":"51fe444edeab883e","status":"verified","missing":["Nile"],"hint":["قصور مد النيل، وغلاء الأسعار، وكثرة الوباء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1918"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1919","hash":"7fdce47b84cdf0a4","status":"verified","missing":["1296","Lajin","Kitbugha","Damascus"],"hint":["ففر إلى دمشق، واستولى لاجين على الأمر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1918"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2276","hash":"f7f45dab5b63809a","status":"verified","missing":["Nasir"],"hint":["على باب كنيسة من كنائس عكا","أمر بإتمامها"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2275"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.91","hash":"bf0bbb3d1693da60","status":"verified","terms":["1294"],"hint":["sent away to Kerak","Dec."],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n90"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.91","hash":"c432bc234a20d632","status":"verified","terms":["Nasir"],"missing":["1293","Muhammad","300"],"hint":["Some three hundred were treated thus"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n90"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.92","hash":"6d4ebeb843c5e980","status":"verified","terms":["17,500","Cairo"],"hint":["17,500 died of the pest in a single month"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n91"}
+]}

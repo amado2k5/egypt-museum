@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.125","hash":"9d5e74f9ca9e8792","status":"verified","terms":["Abydos","Seti"],"missing":["Hilda"],"hint":["discovered by her and Miss Murray"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n124"},
+{"s":"source/murray-ancient-egyptian-legends-1913","loc":"p.12","hash":"25202f7901f6e074","status":"verified","hint":["magazine stories in which a mummy"],"offset":0,"leaf":"https://archive.org/details/ancientegyptian13murr/page/n11"},
+{"s":"source/murray-ancient-egyptian-legends-1913","loc":"p.12","hash":"4b938107f8359f25","status":"verified","missing":["1913"],"hint":["except in the Duat"],"offset":0,"leaf":"https://archive.org/details/ancientegyptian13murr/page/n11"},
+{"s":"source/petrie-ancient-egypt","loc":"v.9 p.89","hash":"da9ee9b427386f79","status":"verified","missing":["1924"],"hint":["Miss Murray's Index of the Old Kingdom"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34014/page/n88"},
+{"s":"source/wikidata","loc":"Q242542","hash":"545267c205a96523","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q242542","hash":"9ccb3bd7473c80ec","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,8 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Hakor kept the Persians away from Egypt by helping others to fight them. {cite:sharpe-the-history-of-egypt-1859 v.1 p.241 "able to keep the war at a distance"} When Evagoras of [Cyprus](/place/cyprus/) rose against the king of Persia, Hakor sent him corn, money and fifty warships. {cite:sharpe-the-history-of-egypt-1859 v.1 p.241 "large supply of corn and money, together with fifty ships of war"} He also hired Greek soldiers under the Athenian general Chabrias. {cite:budge-history-of-egypt-1902 v.7 p.115 "number of Greek and other mercenaries|hands of Chabrias"} Persia protested, and Athens called Chabrias home. {cite:budge-history-of-egypt-1902 v.7 p.115 "making the Athenians withdraw him"} When the Persian army came at last, Hakor was dead. {cite:budge-history-of-egypt-1902 v.7 p.115 "they found that Haker was dead"} Wallis Budge warned that some of these events may belong to a later king, [Nectanebo I](/person/nectanebo-i/). {cite:budge-history-of-egypt-1902 v.7 p.114 "probably in the reign of Nectanebus I"}
+
+The Greeks wrote his name Akhoris, and gave him thirteen years. {cite:budge-history-of-egypt-1902 v.7 p.113 "who reigned thirteen years"} He repaired temples at Thebes, and a picture at [Medinet Habu](/monument/medinet-habu/) shows him with an offering for [Amun](/deity/amun/). {cite:budge-history-of-egypt-1902 v.7 p.114 "many of the temples at Thebes|making an offering to this god"} His name also stands in the quarries of Tura, where stone was cut for his buildings. {cite:budge-history-of-egypt-1902 v.7 p.114 "found several times in the quarries"}

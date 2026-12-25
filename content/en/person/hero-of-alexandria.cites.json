@@ -1,9 +1,9 @@
 {"v":1,"cites":[
+{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.426","hash":"4b9a45fdd344475d","status":"verified","missing":["Writers","Yeomans","60"],"hint":["Ptolemy Philometor","Hero"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n425"},
 {"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.426","hash":"51a55ef3dda7ca8c","status":"verified","hint":["automatons","throwing stones and arrows"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n425"},
-{"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.426","hash":"875bdf5f005ae023","status":"verified","missing":["Writers","Yeomans","60"],"hint":["Ptolemy Philometor","Hero"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n425"},
 {"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.426","hash":"894867bdfb84d3d6","status":"verified","terms":["Ctesibius"],"hint":["birds which sang"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n425"},
 {"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.427","hash":"538efddf9badcd3a","status":"verified","missing":["Hero","Alexandria"],"hint":["force of steam"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n426"},
 {"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.427","hash":"5a17f192307ab0ca","status":"verified","hint":["fire placed under one","two holes"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n426"},
-{"s":"source/yeomans-islamic-cairo-2006","loc":"p.197","hash":"875bdf5f005ae023","status":"verified","terms":["60"],"missing":["Writers","Sharpe"],"hint":["Pneumatica"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n196"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.197","hash":"4b9a45fdd344475d","status":"verified","terms":["60"],"missing":["Writers","Sharpe"],"hint":["Pneumatica"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n196"},
 {"s":"source/yeomans-islamic-cairo-2006","loc":"p.197","hash":"8b75a5067a3e4a30","status":"verified","terms":["1206","Arabic","Greek","Alexandria"],"missing":["Jazari"],"hint":["1206 by the Artukid","have their origin"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n196"}
 ]}

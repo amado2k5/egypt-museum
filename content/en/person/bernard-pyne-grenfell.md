@@ -1,0 +1,6 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-24
+---
+
+Bernard Grenfell looked for the history of Egypt in its waste paper. With [Arthur Hunt](/person/arthur-surridge-hunt/) he searched the rubbish heaps outside ancient towns. {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.485 "waste-paper baskets"} He had begun at [Koptos](/place/coptos/) in 1894, on [Flinders Petrie](/person/flinders-petrie/)'s dig. {cite:petrie-ancient-egypt v.15 p.14 "Quibell and Grenfell began here"} In December 1896 Petrie handed him and Hunt the site of [Oxyrhynchus](/place/oxyrhynchus/) and moved on. {cite:british-school-ancient-egypt-1914 v.1914-17 p.400 "handed over the direction of affairs"} Out of the heaps came letters, tax receipts and accounts, and lost pages of Greek authors. {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.485 "tax-assessments"} In the [Fayum](/place/faiyum/) the two men and a colleague found where five ancient towns had stood, Karanis among them. {cite:king-egypt-and-western-asia-in-the-light-of-recent-1907 p.484 "Karanis"} His mother had collected copies of scarabs, and he wanted students in London to use them. {cite:petrie-ancient-egypt v.4 p.157 "copies of scarabs"}

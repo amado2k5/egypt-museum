@@ -1,0 +1,14 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.471","hash":"75f26380268ca5fe","status":"verified","terms":["Nile","Karnak"],"hint":["quai before the great Karnak temple"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n470"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.472","hash":"4aed9405a2db8788","status":"verified","terms":["Amun"],"hint":["crowned as king in the house of Amon"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n471"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.4 p.472","hash":"75f26380268ca5fe","status":"verified","terms":["Nile"],"missing":["Karnak"],"hint":["under the majesty of King Shabataka","granted him in his time"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-4_202012/page/n471"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.733","hash":"fe1766401b6a26c0","status":"verified","terms":["Shabaka"],"missing":["Older"],"hint":["Shabaka was succeeded by Shabataka"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n732"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.733","hash":"ff3b8bb16d369236","status":"verified","terms":["Manetho","Shabaka"],"missing":["Piye"],"hint":["Manetho, who calls him Sebichos"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n732"},
+{"s":"source/breasted-a-history-of-egypt-from-the-earliest-times-to-1909","loc":"p.734","hash":"76deec3d49a8442e","status":"verified","terms":["Manetho","Taharqa"],"hint":["slew Sebichos","without intimation of these events"],"offset":0,"leaf":"https://archive.org/details/historyofegypt00brea/page/n733"},
+{"s":"source/kelsey-el-kurru","loc":"","hash":"ed9c32fa3bec4ceb","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"544881","hash":"27b0dec10be31a14","status":"unverifiable-by-index"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.39","hash":"5c1f497215035fe5","status":"verified","hint":["bronze bed legs resting on a goose"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n38"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.39","hash":"644e725df2d0d40d","status":"verified","missing":["Shebitku"],"hint":["eight each of Shabaka and Shabatoka","buried upright"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n38"},
+{"s":"source/wikidata","loc":"Q434547","hash":"fe1766401b6a26c0","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q434547","hash":"ff3b8bb16d369236","status":"unverifiable-by-index"}
+]}

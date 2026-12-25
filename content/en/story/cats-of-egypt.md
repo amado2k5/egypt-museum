@@ -14,7 +14,7 @@ Everybody knows that ancient Egypt had holy cats. {cite:wilkinson-manners-and-cu
 :: picture media/met-557635
 :: see object/met-557635, object/met-548564
 
-Around 1500 BCE a painter put a cat below a chair in a tomb at Thebes. It is tied to the leg of the chair, and a red bowl stands near it. {cite:met-open-access 557635} Such cats sit beside their owners in many tombs. Others creep through the reeds after birds. Wilkinson thought that hunters had trained them. Gaston Maspero saw animals that were out for themselves, like any cat in a garden. {cite:maspero-egyptian-art-studies "seated near their masters|marauding bent"}
+Around 1500 BCE a painter put a cat below a chair in a tomb at Thebes. It is tied to the leg of the chair, and a red bowl stands near it. {cite:met-open-access 557635} Such cats sit beside their owners in many tombs. Others creep through the reeds after birds. [Wilkinson](/person/john-gardner-wilkinson/) thought that hunters had trained them. Gaston Maspero saw animals that were out for themselves, like any cat in a garden. {cite:maspero-egyptian-art-studies "seated near their masters|marauding bent"}
 
 The great cat of the Book of the Dead is the sun, wrote the Egyptian scholar [Ahmad Kamal](/person/ahmed-kamal/). It fights the enemies of the light. {cite:ia-aalexandrina-143425 p.451 "القط الكبير|المراد بالقط هنا الشمس"} In another tomb a painted cat kills a serpent with a knife. {cite:met-open-access 548564}
 
@@ -33,7 +33,7 @@ Cats that died were wrapped and laid in deep pits. Some had small coffins in the
 :: picture media/met-566488
 :: see object/met-566488, story/law-and-justice
 
-The Greek writer Diodorus says that owners fed their cats on bread, milk and slices of Nile fish. They called them to the meal with special sounds. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.480 "bread and milk|Nile fish|special sounds"} When a cat died, all who lived in the house shaved their eyebrows. {cite:wilkinson-manners-and-customs-of-the-ancient-egyptians-1878 v.3 p.312 "shaved their eyebrows"}
+The Greek writer [Diodorus](/person/diodorus-siculus/) says that owners fed their cats on bread, milk and slices of Nile fish. They called them to the meal with special sounds. {cite:budge-the-gods-of-the-egyptians-1904 v.2 p.480 "bread and milk|Nile fish|special sounds"} When a cat died, all who lived in the house shaved their eyebrows. {cite:wilkinson-manners-and-customs-of-the-ancient-egyptians-1878 v.3 p.312 "shaved their eyebrows"}
 
 He also saw a man die. A Roman had killed a cat by accident, and a crowd attacked him. The king of Egypt sent word to calm the people, and everyone feared Rome. It did not help. {cite:sharpe-the-history-of-egypt-1859 v.2 p.48 "cat unawares|before the eyes of Diodorus"}
 
@@ -93,6 +93,6 @@ Near Beni Hasan a farmer who was looking for antiquities found a cave full of ca
 :: place place/asyut
 :: see story/women-of-egypt, story/house-home-and-dress
 
-Winifred Blackman wrote in 1927 about the farmers of Upper Egypt. All over the country, she says, people believed that the souls of twins leave their bodies at night and enter cats. In one village of Asyut a cat was shut in a grain bin for three days. All that time a boy, one of twins, lay on his bed and did not wake. The cat jumped out, and the boy got up. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.97 "souls of twins|granary|three"}
+[Winifred Blackman](/person/winifred-blackman/) wrote in 1927 about the farmers of Upper Egypt. All over the country, she says, people believed that the souls of twins leave their bodies at night and enter cats. In one village of Asyut a cat was shut in a grain bin for three days. All that time a boy, one of twins, lay on his bed and did not wake. The cat jumped out, and the boy got up. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.97 "souls of twins|granary|three"}
 
 So people were kind to cats, and seldom killed one. {cite:blackman-the-fellahin-of-upper-egypt-1927 p.97 "cats are rarely killed"} If you put out a dish for a street cat tonight, you are in old company.

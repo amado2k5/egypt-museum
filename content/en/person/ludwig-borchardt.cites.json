@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/baedeker-egypt-and-the-sudan-1914","loc":"p.359","hash":"091c2b8a6248b98a","status":"verified","terms":["1902","Abusir"],"missing":["1908","Borchardt"],"hint":["1902-8"],"offset":0,"leaf":"https://archive.org/details/egyptsdnhand00karl/page/n358"},
+{"s":"source/baikie-history-of-egypt-from-the-earliest-times-to-the-1929","loc":"p.287","hash":"55c09ca33fb86804","status":"verified","missing":["1929","Germans"],"hint":["discovered and appropriated"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34561/page/n286"},
+{"s":"source/borchardt-portrats-der-konigin-nofret-ete-aus-den-grabungen-1912-13-in","loc":"","hash":"708e7367eb832569","status":"verified","terms":["Cairo","Berlin"],"hint":["Teilungsurkunde vom 20. Januar 1913"],"leaf":"https://www.gutenberg.org/ebooks/79802"},
+{"s":"source/borchardt-portrats-der-konigin-nofret-ete-aus-den-grabungen-1912-13-in","loc":"","hash":"a1aa65717d14745f","status":"verified","terms":["Amarna","1912"],"missing":["German","Nefertiti"],"hint":["6. Dezember 1912","P 47,2"],"leaf":"https://www.gutenberg.org/ebooks/79802"},
+{"s":"source/borchardt-portrats-der-konigin-nofret-ete-aus-den-grabungen-1912-13-in","loc":"","hash":"cb429bb0f3a6002a","status":"verified","hint":["daß das Stück ein Modell ist"],"leaf":"https://www.gutenberg.org/ebooks/79802"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.33","hash":"1d13502be8b18f59","status":"verified","terms":["Akhenaten"],"hint":["adverse to the heretic king"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n32"},
+{"s":"source/wikidata","loc":"Q60758","hash":"eb77c76788de85fb","status":"unverifiable-by-index"}
+]}

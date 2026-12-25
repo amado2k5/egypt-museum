@@ -1,9 +1,9 @@
 {"v":1,"cites":[
 {"s":"source/khitat-maqrizi","loc":"v.4 p.491","hash":"5f7bf9649e513fe4","status":"verified","missing":["Maqrizi"],"hint":["belong to the Sultan"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/khitat-maqrizi","loc":"v.5 p.146","hash":"3d3d0186f78d5a28","status":"verified","hint":["swallowed by the sand"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
-{"s":"source/khitat-maqrizi","loc":"v.5 p.146","hash":"7d90fc6b47ca2780","status":"verified","missing":["Hawqal"],"hint":["extensive fishing"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
+{"s":"source/khitat-maqrizi","loc":"v.5 p.146","hash":"c7b2587642cfd5a0","status":"verified","missing":["Hawqal"],"hint":["extensive fishing"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332"},
 {"s":"source/nujum-zahira","loc":"v.11 p.201","hash":"af551ec0be0b9455","status":"verified","missing":["Nile"],"hint":["السمك","المراكب"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
-{"s":"source/surat-ard-ibn-hawqal","loc":"p.134","hash":"7d90fc6b47ca2780","status":"verified","hint":["كثيرة الصيد"],"offset":0},
+{"s":"source/surat-ard-ibn-hawqal","loc":"p.134","hash":"c7b2587642cfd5a0","status":"verified","hint":["كثيرة الصيد"],"offset":0},
 {"s":"source/uk-command-paper-egypt-no-1-1906","loc":"p.46","hash":"4e62d46d311dc555","status":"verified","terms":["51"],"missing":["Mecca"],"hint":["mortar","51"],"offset":0,"leaf":"https://archive.org/download/india.history.resource.75435/75435.pdf"},
 {"s":"source/willcocks-egyptian-irrigation-1889","loc":"p.196","hash":"1f373e175b3b47a4","status":"verified","missing":["1889"],"hint":["50 centimetres"],"offset":0,"leaf":"https://archive.org/details/egyptianirrigati00will/page/n195"}
 ]}

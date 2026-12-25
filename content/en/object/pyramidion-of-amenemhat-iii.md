@@ -9,4 +9,4 @@ On the side that faced the sunrise is a sun with wings. Below it are the two eye
 
 His [pyramid at Dahshur](/monument/pyramid-of-amenemhat-iii/) is a ruin today. In 1900 robbers were reported at Saqqara, and Gaston Maspero sent men to look at Dahshur as well. On the east side of the pyramid the stone stuck out of the sand, almost whole. {cite:egypt-museum-pyramidion-amenemhat-iii}
 
-What stone it is has never been tested. Many books say basalt, and Moret wrote granite. {cite:egypt-museum-pyramidion-amenemhat-iii} {cite:moret-the-nile-and-egyptian-civilization-1927 p.218 "block of granite"} It is in the [Egyptian Museum](/holder/egyptian-museum/) in Cairo. {cite:egypt-museum-pyramidion-amenemhat-iii}
+What stone it is has never been tested. Many books say basalt, and [Moret](/person/alexandre-moret/) wrote granite. {cite:egypt-museum-pyramidion-amenemhat-iii} {cite:moret-the-nile-and-egyptian-civilization-1927 p.218 "block of granite"} It is in the [Egyptian Museum](/holder/egyptian-museum/) in Cairo. {cite:egypt-museum-pyramidion-amenemhat-iii}

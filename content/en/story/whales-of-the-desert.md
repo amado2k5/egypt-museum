@@ -14,15 +14,15 @@ A line of round bones lies in the rock of a desert valley. Count them: twelve, t
 
 :: place place/lake-qarun-protected-area
 
-In 1879 the traveller Georg Schweinfurth went to an island in the lake of the [Faiyum](/place/faiyum-oasis/). In its rock he found the bones of fishes and of an early whale. {cite:andrews-a-descriptive-catalogue-of-the-tertiary-vertebrata-of-1906 p.19 "Schweinfurth|1879"} The scholar W. Dames studied them. They were the first bones of ancient animals that anyone had collected in this region. {cite:beadnell-the-topography-and-geology-of-the-fayum-province-1905 p.15 "Dames|earliest vertebrate remains"} People called this whale *Zeuglodon*. {cite:andrews-a-descriptive-catalogue-of-the-tertiary-vertebrata-of-1906 p.278 "Zeuglodon"}
+In 1879 the traveller [Georg Schweinfurth](/person/georg-august-schweinfurth/) went to an island in the lake of the [Faiyum](/place/faiyum-oasis/). In its rock he found the bones of fishes and of an early whale. {cite:andrews-a-descriptive-catalogue-of-the-tertiary-vertebrata-of-1906 p.19 "Schweinfurth|1879"} The scholar W. Dames studied them. They were the first bones of ancient animals that anyone had collected in this region. {cite:beadnell-the-topography-and-geology-of-the-fayum-province-1905 p.15 "Dames|earliest vertebrate remains"} People called this whale *Zeuglodon*. {cite:andrews-a-descriptive-catalogue-of-the-tertiary-vertebrata-of-1906 p.278 "Zeuglodon"}
 
 ## A map with a white space
 
-In October 1898 H. J. L. Beadnell of the Survey Department of Egypt began to map the desert around the Faiyum. It lay close to Cairo, yet the maps called it "unexplored". The country measured 12,000 square kilometres, so he had to work fast. He saw bones of fish and crocodiles, and pieces of other bones higher in the hills. But he had no time to search. {cite:beadnell-the-topography-and-geology-of-the-fayum-province-1905 p.15 "October 1898|unexplored|crocodiles"}
+In October 1898 [H. J. L. Beadnell](/person/hugh-john-llewellyn-beadnell/) of the Survey Department of Egypt began to map the desert around the Faiyum. It lay close to Cairo, yet the maps called it "unexplored". The country measured 12,000 square kilometres, so he had to work fast. He saw bones of fish and crocodiles, and pieces of other bones higher in the hills. But he had no time to search. {cite:beadnell-the-topography-and-geology-of-the-fayum-province-1905 p.15 "October 1898|unexplored|crocodiles"}
 
 ## The tooth of the camel driver
 
-In April 1901 Charles Andrews of the British Museum joined Beadnell. He wanted jackals and hares for a book on the mammals of Egypt. On the way down a cliff they walked into a field of bones. They stayed three weeks. Then one of the camel drivers brought a tooth, which he had picked up some kilometres to the north. It led them to a second layer of bones, higher and younger, and to an unknown early elephant. {cite:beadnell-the-topography-and-geology-of-the-fayum-province-1905 p.16 "jackals|camelmen"} The report does not name the man.
+In April 1901 [Charles Andrews](/person/charles-william-andrews/) of the British Museum joined Beadnell. He wanted jackals and hares for a book on the mammals of Egypt. On the way down a cliff they walked into a field of bones. They stayed three weeks. Then one of the camel drivers brought a tooth, which he had picked up some kilometres to the north. It led them to a second layer of bones, higher and younger, and to an unknown early elephant. {cite:beadnell-the-topography-and-geology-of-the-fayum-province-1905 p.16 "jackals|camelmen"} The report does not name the man.
 
 ## The valley of the whales
 

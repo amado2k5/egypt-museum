@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1171","hash":"2dd2ed49d02f7a31","status":"verified","missing":["Half","Masal","Mahmud","Prince","Nizar","Alexandria"],"hint":["محمود بن مصال"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1170"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1407","hash":"61c7932de361398c","status":"verified","missing":["Masal"],"hint":["وإلى الإسكندرية","لمحاربة ابن مصال فحاربته وقتل"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1406"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.195","hash":"0ca2fb7187d24a09","status":"verified","terms":["Hafiz","1149","Masal","Zafir"],"hint":["October 1149"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n194"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.195","hash":"3e08c24fd2a87079","status":"verified","hint":["nominee","hated"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n194"},
+{"s":"source/nujum-zahira","loc":"v.6 p.247","hash":"0ca2fb7187d24a09","status":"verified","missing":["Hafiz","1149","Masal","Zafir"],"hint":["وصيته"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.6 p.247","hash":"dfe3b24cb3165fb5","status":"verified","hint":["فأحسن السيرة"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.71","hash":"af71a0c82cd8810f","status":"verified","terms":["Mastabet","Faraun"],"hint":["portcullises, never lowered"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n70"},
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.71","hash":"f7f1b6c89dd1a45f","status":"verified","terms":["Pepi"],"missing":["Texts"],"hint":["queen of Pepy II","pyramid text"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n70"},
+{"s":"source/petrie-ancient-egypt","loc":"v.15 p.100","hash":"cabd5a40a1f2dfdd","status":"verified","hint":["temple of Pepy II"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34020/page/n99"},
+{"s":"source/raffaele-south-saqqara-stone","loc":"","hash":"6d54242ff222c008","status":"unverifiable-by-index"}
+]}
