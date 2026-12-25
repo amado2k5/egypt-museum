@@ -2160,3 +2160,9 @@ scholar's alphabet, drops the ayn at the start of a word, and keeps it inside a 
 record, so nothing is lost and the search finds both. Names in Turkish, French and other Latin alphabets keep their letters. 64 names that a source
 wrote in Turkish, without vowels ("ʿzẗ lṭfī") or with a slip were put right by hand from the Arabic name in the same record
 (`schema/record-fixes.json`, `labels`). Addresses did not change. Objects keep the title of their museum. 9,293 labels changed.
+
+**D348 · A god is shown by an old work, and not by a drawing of our time.** Wikidata names a vector drawing for Aker, Nun, Shai and other gods.
+Such a drawing is neat, but it is somebody's idea of today. Their pages show a relief, a papyrus or a statue whose own file page names the god,
+and a god without such a picture has none. For states and topics the same holds: 19 states show a thing of their time from the museum's own
+collection. An animal that died out millions of years ago can only be shown by a bone or by a painter; then the caption says that an artist
+imagines it. Set aside: a drawing for every god. Cost: Aker, Heka, Hu, Sah, Shai, Wadj-wer and some others still have no picture.
