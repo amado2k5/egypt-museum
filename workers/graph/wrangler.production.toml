@@ -28,6 +28,8 @@ enabled = false
 crons = ["23 4 * * *"]
 
 [vars]
+# The stamp that the sync writes into the database: the name in package.json. A database with another stamp is refused.
+MUSEUM = "egypt-museum"
 ENVIRONMENT = "production"
 # The origins that may read an answer from another origin, separated by commas. The word `localhost` allows any
 # port of the developer's own computer over http.

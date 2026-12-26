@@ -8,8 +8,9 @@ name: Neo4j sync
 #
 # Only the repository owner or an admin may start it by hand. Started by hand it is a dry run unless the box is
 # cleared: it reads the database, prints the plan and writes nothing. Every Monday it runs for real, but only on a database that a sync started by hand has filled before:
-# the first load is a person's decision, and until then the Monday run does nothing and says so. A run that writes
-# must run on main.
+# the first load is a person's decision, and until then the Monday run does nothing and says so. Every run is on
+# main: the secrets of the database are never given to the code of another branch. On another branch, read the plan
+# on your own computer: node tools/graph/sync.ts --dry-run --offline.
 #
 # The four secrets are read from the environment of one step and are never printed. The database name always
 # comes from its secret: an Aura database is named after its instance.
@@ -67,6 +68,12 @@ jobs:
             fi
           done
           echo "Started by $TRIGGERING_ACTOR."
+
+      - name: The secrets of the database are for main only
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::The sync runs on main only. This run is on $GITHUB_REF."
+          exit 1
 
       - name: Check out the commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

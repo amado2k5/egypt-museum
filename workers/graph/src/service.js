@@ -3,7 +3,7 @@
 // entry module that exports anything else (a number, a text). Everything that a test needs to import is here.
 // See docs/engineering/09-graph-service.md.
 import { ENDPOINTS, health } from './handlers.js';
-import { GraphUnavailable, connect } from './neo4j.js';
+import { GraphUnavailable, SAYS, assertOwn, connect } from './neo4j.js';
 import { BadRequest, NotFound } from './params.js';
 import { PREFIX, cacheKey, cors, endpointOf } from './route.js';
 import { HEARTBEAT, REVISION } from './statements.js';
@@ -50,6 +50,14 @@ export function forgetRevision() {
   memo = { at: 0, key: '', graph: null };
 }
 
+/** Reads what the database stands for, and whether a sync is changing its rows now. It refuses the database of another museum. */
+async function readRevision(env, deps) {
+  const [row] = await connect(env, deps.fetch).run(REVISION, {});
+  assertOwn(row, env);
+  if (!row?.rev) throw new GraphUnavailable('The graph database is empty: no sync has run yet.');
+  return { loading: Boolean(row.loading), graph: { rev: String(row.rev), commit: row.commit ?? null, at: row.at ?? null } };
+}
+
 /**
  * What the database stands for: `{rev, commit, at}` of the last sync, read from the Meta node at most once a
  * minute in one isolate. If the database does not answer and an older value is known, the older value is used for
@@ -60,10 +68,10 @@ async function graphOf(env, deps) {
   const key = `${env.ENVIRONMENT ?? ''}|${env.NEO4J_DATABASE ?? ''}`;
   if (memo.graph && memo.key === key && now - memo.at < REVISION_MS) return memo.graph;
   try {
-    const [row] = await connect(env, deps.fetch).run(REVISION, {});
-    if (!row?.rev) throw new GraphUnavailable('The graph database is empty: no sync has run yet.');
-    memo = { at: now, key, graph: { rev: String(row.rev), commit: row.commit ?? null, at: row.at ?? null } };
+    memo = { at: now, key, ...(await readRevision(env, deps)) };
   } catch (e) {
+    // The database of another museum is no outage: nothing that is kept may hide it.
+    if (e?.message === SAYS.otherStamp) forgetRevision();
     if (!(memo.graph && memo.key === key)) throw e;
     memo = { ...memo, at: now };
   }
@@ -150,23 +158,29 @@ export async function handleRequest(request, env, ctx, deps = {}) {
     // 3. Ask the database, with constant statements.
     const body = { endpoint: name, query, graph, ...(await endpoint.run(query, { db: connect(env, d.fetch) })), licence: LICENCE };
     const text = JSON.stringify(body);
+    // While a sync runs, the rows are a mixture of two versions. The visitor still gets the answer, and nobody keeps it: the
+    // revision is read once more after the rows, because the one in memory can be a minute old.
+    const settled = seconds > 0 && await readRevision(env, d).then((r) => !r.loading && r.graph.rev === graph.rev, () => false);
     // The stored copy carries no origin, and it may stay for a day: its key holds the revision.
-    if (d.cache && seconds) {
+    if (d.cache && settled) {
       const stored = new Response(text, { status: 200, headers: storedHeaders({ 'cache-control': `public, max-age=${EDGE_SECONDS}` }) });
       const put = Promise.resolve(d.cache.put(key, stored)).catch(() => {});
       if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
     }
-    return finish(new Response(text, { status: 200, headers: baseHeaders({ ...access.headers, 'cache-control': browser, 'x-graph-cache': 'miss' }) }));
+    return finish(new Response(text, { status: 200, headers: baseHeaders({ ...access.headers, 'cache-control': settled ? browser : 'no-store', 'x-graph-cache': 'miss' }) }));
   } catch (e) {
     return failure(e, access.headers);
   }
 }
 
-/** The daily write that keeps the instance active. Returns what happened; it never throws. */
+/** The daily write that keeps the instance active. It writes into this museum's database only. Returns what happened; it never throws. */
 export async function heartbeat(env, deps = {}) {
   try {
     const at = new Date((deps.now ?? Date.now)()).toISOString();
-    const [row] = await connect(env, deps.fetch ?? ((url, init) => fetch(url, init))).run(HEARTBEAT, { at });
+    const db = connect(env, deps.fetch ?? ((url, init) => fetch(url, init)));
+    const [meta] = await db.run(REVISION, {});
+    assertOwn(meta, env);
+    const [row] = await db.run(HEARTBEAT, { at });
     return { ok: true, at: row?.at ?? null };
   } catch (e) {
     return { ok: false, error: e instanceof GraphUnavailable ? e.message : 'The heartbeat failed.' };

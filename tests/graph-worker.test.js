@@ -41,7 +41,7 @@ async function world(options = {}) {
   const fake = new FakeNeo4j({ statements: S.STATEMENTS, lists: S, ...(options.secret ?? {}) });
   const want = options.empty ? null : await load(fake, fixture());
   const env = {
-    ENVIRONMENT: 'uat', ALLOWED_ORIGINS: 'https://egypt.islam.museum,https://uat-egypt.islam.museum,localhost', CACHE_SECONDS: '300',
+    ENVIRONMENT: 'uat', MUSEUM: 'graph-test-fixture', ALLOWED_ORIGINS: 'https://egypt.islam.museum,https://uat-egypt.islam.museum,localhost', CACHE_SECONDS: '300',
     NEO4J_URI: `neo4j+s://${HOST}`, NEO4J_USERNAME: fake.username, NEO4J_PASSWORD: fake.password, NEO4J_DATABASE: fake.database,
   };
   const cache = new FakeCache();
@@ -72,7 +72,7 @@ test('every statement is a constant text: no function makes Cypher, and a value 
     'LINEAGE_FORWARD', 'LINEAGE_EDGES', 'PROVENANCE', 'HEARTBEAT']);
   const parameters = {
     REVISION: [], HEALTH: [], SEARCH: ['limit', 'q', 'word'], RECORDS: ['ids'], NEIGHBOURS: ['id', 'limit'], PATH_DIRECT: ['from', 'limit', 'to'], PATH_HOLDER: ['from', 'limit', 'to'],
-    PATH_ANY: ['from', 'limit', 'to'], LINEAGE_BACK: ['id', 'limit'], LINEAGE_FORWARD: ['id', 'limit'], LINEAGE_EDGES: ['ids'], PROVENANCE: ['id'], HEARTBEAT: ['at'],
+    PATH_ANY: ['from', 'limit', 'to'], LINEAGE_BACK: ['id', 'limit'], LINEAGE_FORWARD: ['id', 'limit'], LINEAGE_EDGES: ['ids'], PROVENANCE: ['chain', 'id', 'limit'], HEARTBEAT: ['at'],
   };
   for (const [name, text] of Object.entries(S.STATEMENTS)) {
     assert.equal(typeof text, 'string', name);
@@ -445,7 +445,8 @@ test('an answer is stored under its revision and served again without a database
   assert.equal(first.headers.get('x-graph-cache'), 'miss');
   assert.equal(first.headers.get('cache-control'), 'public, max-age=300');
   const text = await first.text();
-  assert.deepEqual(w.sent().map((c) => c.statement), [squeeze(S.REVISION), squeeze(S.NEIGHBOURS)]);
+  // The revision is read again after the rows, before the answer is kept.
+  assert.deepEqual(w.sent().map((c) => c.statement), [S.REVISION, S.NEIGHBOURS, S.REVISION].map(squeeze));
   // The key holds the environment, the revision, the endpoint and the question in its fixed form.
   assert.deepEqual([...w.cache.store.keys()], [`https://graph-cache.invalid/uat/${w.want.rev}/neighbours?id=person%2Fsened&limit=25`]);
   const mark = w.mark();
@@ -460,6 +461,45 @@ test('an answer is stored under its revision and served again without a database
   assert.equal(stored.headers.get('access-control-allow-origin'), null);
   assert.equal(stored.headers.get('vary'), null);
   assert.equal(EDGE_SECONDS, 86_400);
+});
+
+test('while a sync runs, an answer is given and nobody keeps it', async () => {
+  const w = await world();
+  await w.get('/neighbours?id=person/sened');
+  w.cache.store.clear();
+  // The Worker still has the old revision in memory when the sync begins.
+  w.fake.meta.get('sync').loading = 'next';
+  const during = await w.get('/neighbours?id=person/sened');
+  assert.equal(during.status, 200);
+  assert.equal(during.headers.get('cache-control'), 'no-store');
+  assert.equal(w.cache.store.size, 0);
+  assert.equal((await w.body('/health')).loading, true);
+  // The sync ended between the rows and the second look: the answer may hold both versions.
+  delete w.fake.meta.get('sync').loading;
+  w.fake.meta.get('sync').rev = 'next';
+  assert.equal((await w.get('/neighbours?id=person/sened')).headers.get('cache-control'), 'no-store');
+  assert.equal(w.cache.store.size, 0);
+  w.clock.now += REVISION_MS;
+  assert.equal((await w.get('/neighbours?id=person/sened')).headers.get('cache-control'), 'public, max-age=300');
+  assert.equal(w.cache.store.size, 1);
+});
+
+test('the database of another museum gives no answer and gets no heartbeat', async () => {
+  const w = await world();
+  await w.get('/neighbours?id=person/sened');
+  w.fake.meta.get('sync').stamp = 'another-museum';
+  const writes = w.fake.writes;
+  w.clock.now += REVISION_MS;
+  for (const path of ['/health', '/neighbours?id=person/sened', '/neighbours?id=person/sened']) {
+    const r = await w.get(path);
+    assert.equal(r.status, 503);
+    assert.match((await r.json()).error.message, /stamp of another museum/);
+  }
+  assert.match((await heartbeat(w.env, w.deps)).error, /stamp of another museum/);
+  assert.equal(w.fake.writes, writes);
+  // The stamp that the Worker expects is the name that the sync writes.
+  const { name } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  for (const file of ['production', 'uat']) assert.match(readFileSync(join(ROOT, 'workers', 'graph', `wrangler.${file}.toml`), 'utf8'), new RegExp(`^MUSEUM = "${name}"$`, 'm'));
 });
 
 test('questions that mean the same share one stored answer', async () => {
@@ -682,7 +722,7 @@ test('the heartbeat writes the time on its own Meta node and nothing else', asyn
   w.clock.now = Date.UTC(2026, 11, 24, 4, 23, 0);
   assert.deepEqual(await heartbeat(w.env, w.deps), { ok: true, at: '2026-12-24T04:23:00.000Z' });
   assert.deepEqual(w.fake.meta.get('heartbeat'), { id: 'heartbeat', at: '2026-12-24T04:23:00.000Z' });
-  assert.deepEqual(w.sent().map((c) => [c.statement, c.parameters]), [[S.HEARTBEAT, { at: '2026-12-24T04:23:00.000Z' }]]);
+  assert.deepEqual(w.sent().map((c) => [c.statement, c.parameters]), [[squeeze(S.REVISION), {}], [S.HEARTBEAT, { at: '2026-12-24T04:23:00.000Z' }]]);
   assert.equal(w.fake.writes, writes + 1);
   assert.equal(w.fake.nodes.size, 22, 'no record was touched');
   assert.equal(w.fake.meta.get('sync').rev, w.want.rev, 'the sync record was not touched');

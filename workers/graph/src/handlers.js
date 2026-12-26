@@ -2,6 +2,7 @@
 // (params.js) and returns the question in one fixed form; it touches no database, so a bad request never reaches
 // Neo4j, and the fixed form is the cache key. `run` sends constant statements (statements.js) with the question
 // as parameters and shapes the rows.
+import { assertOwn } from './neo4j.js';
 import * as P from './params.js';
 import * as S from './statements.js';
 
@@ -20,6 +21,9 @@ export const PATH_LIMIT = 3;
 export const PATH_FETCH = 12;
 /** The most records that one lineage chain returns for one type. */
 export const LINEAGE_NODES = 200;
+/** The most links of one object, and the most steps upward of one link. No object of the museum comes near them; without a limit one crafted record could keep the database busy. */
+export const PROVENANCE_LINKS = 50;
+export const PROVENANCE_CHAIN = 200;
 export const DIRECTIONS = Object.freeze(['back', 'forward', 'both']);
 
 /** `LOCATED_IN` gives `located_in`: answers name a predicate as schema/predicates.json does. */
@@ -155,7 +159,7 @@ export const ENDPOINTS = Object.freeze({
       return { id: P.recordId(input.id, 'id') };
     },
     async run(query, ctx) {
-      const [row] = await ctx.db.run(S.PROVENANCE, { id: query.id });
+      const [row] = await ctx.db.run(S.PROVENANCE, { id: query.id, limit: PROVENANCE_LINKS, chain: PROVENANCE_CHAIN });
       if (!row?.record) throw new P.NotFound(`There is no record "${query.id}" in the graph.`);
       const links = (row.links ?? []).map((link) => {
         // One place can be reached by more than one way upward. Keep each place once, at its shortest distance.
@@ -179,6 +183,7 @@ export const ENDPOINTS = Object.freeze({
 /** GET health: how full the database is, what was synced, and the last heartbeat. Works on an empty database. */
 export async function health(db, env) {
   const [row] = await db.run(S.HEALTH, {});
+  assertOwn(row, env);
   const nodes = Number(row?.nodes ?? 0);
   const relationships = Number(row?.rels ?? 0);
   const percent = (n, max) => Math.round((n / max) * 1000) / 10;
@@ -191,6 +196,7 @@ export async function health(db, env) {
       nodes: FREE_TIER.nodes, relationships: FREE_TIER.relationships,
       nodes_used_percent: percent(nodes, FREE_TIER.nodes), relationships_used_percent: percent(relationships, FREE_TIER.relationships),
     },
+    ...(row?.loading ? { loading: true } : {}),
     graph: tidy({ rev: row?.rev, commit: row?.commit, synced: row?.synced, records: row?.records, edges: row?.edges }),
     heartbeat: tidy({ at: row?.heartbeat, schedule: 'daily' }),
   };

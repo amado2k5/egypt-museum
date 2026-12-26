@@ -53,7 +53,7 @@ function wholeSite() {
 async function graphService(t, { secrets = true } = {}) {
   const fake = new FakeNeo4j({ statements: S.STATEMENTS, lists: S });
   const uri = 'neo4j+s://graph.local.test';
-  const env = { ENVIRONMENT: 'test', ALLOWED_ORIGINS: 'localhost', CACHE_SECONDS: '0', ...(secrets ? { NEO4J_URI: uri, NEO4J_USERNAME: fake.username, NEO4J_PASSWORD: fake.password, NEO4J_DATABASE: fake.database } : {}) };
+  const env = { ENVIRONMENT: 'test', MUSEUM: 'egypt-museum', ALLOWED_ORIGINS: 'localhost', CACHE_SECONDS: '0', ...(secrets ? { NEO4J_URI: uri, NEO4J_USERNAME: fake.username, NEO4J_PASSWORD: fake.password, NEO4J_DATABASE: fake.database } : {}) };
   const server = createServer(async (req, res) => {
     forgetRevision();
     const answer = await handleRequest(new Request(`http://127.0.0.1${req.url}`, { method: req.method }), env, {}, { fetch: fake.fetch, cache: null });
@@ -68,7 +68,7 @@ async function graphService(t, { secrets = true } = {}) {
     const want = project([record(GRAPH_RECORD, 'human', 'Hatshepsut', [['child_of', 'person/thutmose-i'], ['buried_in', 'place/luxor']]), record('person/thutmose-i', 'human', 'Thutmose I'), record('place/luxor', 'city', 'Luxor')]);
     const client = new Neo4jClient({ uri, username: fake.username, password: fake.password, database: fake.database }, { fetch: fake.fetch, sleep: async () => {} });
     await sync(client, want, {
-      dryRun: false, allowLargeDelete: true, minNodes: 1, batch: 500, page: 500, commit: '0'.repeat(40), at: () => new Date().toISOString(), stamp: 'smoke-parts',
+      dryRun: false, allowLargeDelete: true, minNodes: 1, batch: 500, page: 500, commit: '0'.repeat(40), at: () => new Date().toISOString(), stamp: 'egypt-museum',
       schema: splitStatements(readFileSync(new URL('tools/graph/schema.cypher', ROOT), 'utf8')), log: () => {},
     });
   };

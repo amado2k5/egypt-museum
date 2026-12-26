@@ -168,6 +168,7 @@ export async function partChecks({ parts, get, build = null, archives = [], medi
     const why = {
       [SAYS.notConfigured]: 'the graph Worker has no connection to its database: one of the secrets NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE did not reach it',
       [SAYS.refused]: 'the database refused the name or the password: the four NEO4J_ secrets of the repository do not belong to this instance',
+      [SAYS.otherStamp]: 'the four NEO4J_ secrets of the repository belong to the database of another museum',
       'The graph service is not connected.': 'the site Worker has no binding to the graph Worker',
     }[said] ?? `HTTP ${health.status}, ${said ?? 'not an answer of the graph service'}`;
     if (check('the graph service: /api/graph/health is answered by the graph Worker', answers || rests, why)) {

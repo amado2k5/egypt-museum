@@ -9,6 +9,7 @@
  */
 export const SAYS = Object.freeze({
   notConfigured: 'The graph database is not configured.',
+  otherStamp: 'The graph database carries the stamp of another museum.',
   refused: 'The graph database refused the connection.',
   silent: 'The graph database did not answer.',
   resting: 'The graph database is not available. It may be paused or starting.',
@@ -37,6 +38,17 @@ export function queryUrl(uri, database) {
   if (!/^[A-Za-z0-9.\-[\]:]+$/.test(host)) throw new GraphUnavailable(SAYS.notConfigured);
   const base = scheme === 'http' || scheme === 'https' ? `${scheme}://${host}` : `https://${host.replace(/:\d+$/, '')}`;
   return `${base}/db/${database}/query/v2`;
+}
+
+/**
+ * Refuses a database that another museum's sync has stamped. `row` is an answer with `found` and `stamp`, from the node
+ * `Meta {id: 'sync'}`; the stamp of this museum is the variable MUSEUM. A database without that node is one that no sync has
+ * filled yet, and is allowed.
+ * @param {{found?: boolean, stamp?: string | null} | undefined} row
+ * @param {{MUSEUM?: string}} env
+ */
+export function assertOwn(row, env) {
+  if (row?.found === true && (!env.MUSEUM || row.stamp !== env.MUSEUM)) throw new GraphUnavailable(SAYS.otherStamp);
 }
 
 /**
