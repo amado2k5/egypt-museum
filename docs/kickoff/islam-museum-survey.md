@@ -156,7 +156,7 @@ Option (a) keeps one truth but adds about 135k records to a heavy build. Option 
 4. **Hosting.** A Worker plus R2 prefix like `school.islam.museum` (custom domain, `islam-museum-search` bucket; `workers/school/wrangler*.toml`), or a separate Pages project and bucket? It has its own UAT either way, and the founder alone deploys.
 5. **English-only exception.** Record it in AGENTS.md or in the new repository's rules. The school sets a precedent: English content with menus in seven languages (`school/README.md`). Are menus English only too?
 6. **Editorial frame.** islam.museum is "Sunni first". For pharaonic, Coptic and Jewish Egypt, is academic consensus the default? How are Qur'anic narratives about Moses, Joseph and Pharaoh set beside Egyptology?
-7. **Extremism block and modern Egypt.** The block names Egyptian Islamic Jihad, Al-Jama'a al-Islamiyya and Ansar Bayt al-Maqdis. How are 1981, the 1990s and Sinai to be told without naming them? Does the block extend to the Egyptian Muslim Brotherhood? Today only its Lebanese and Sudanese chapters are listed.
+7. **Extremism block and modern Egypt.** The block names three armed groups of modern Egypt. How are 1981, the 1990s and Sinai to be told without naming them? Does the block extend to the Egyptian Muslim Brotherhood? Today only its Lebanese and Sudanese chapters are listed.
 8. **Images.** Does the prophet-image rule cover Egyptian or Christian art showing Moses or Joseph? What policy for human remains and mummies?
 9. **Licences.** Does the VAM-NC and AI-GENERATED whitelist carry over? Should the Egypt site have AI illustrations at all?
 10. **Graph service.** Will the Egypt site have a graph service in v1? If yes, which database tier?
