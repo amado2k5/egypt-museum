@@ -9,7 +9,8 @@
   addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') root.setAttribute('data-broken', ''); }, true);
   try {
     var asked = new URLSearchParams(location.search);
-    if (asked.get('q') || asked.get('id')) root.setAttribute('data-asked', '');
+    // The words of a search stand behind the "#"; an older address has them before it.
+    if (new URLSearchParams(location.hash.slice(1)).get('q') || asked.get('q') || asked.get('id')) root.setAttribute('data-asked', '');
     var theme = localStorage.getItem('theme');
     if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
     var q = asked.get('room');

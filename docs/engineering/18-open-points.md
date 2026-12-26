@@ -20,7 +20,7 @@ A point that is settled is deleted here, with the commit that settled it.
    (OFAC, recent actions of that day), and islam.museum's document says that no list has it. The museum names the movement neutrally in five chapters
    and one account, says that Egypt's government declared it a terrorist organisation, and links to none of its media. May this
    stay? If not, the account goes and the texts say "a religious movement" (D321).
-7. **The block list has a gap.** One listed group is missing in islam.museum's list of blocked names, and so in this museum's check `safety`, which was made from it. No page here names the group. The final report of the session gives the name.
+7. **Closed on 26 December 2026 (D359).** The block list of this museum had a gap; it now has the longer list of the shared engine, with 82 entries.
 8. **A second alarm clock for the graph database.** The Worker asks the database once a day, so that it does not pause (D284). The workflow "Neo4j keep awake" does
    the same but starts only by hand. Should it have a timer too?
 9. **The road by which OpenStreetMap came.** On 23 December 2026 the extract of Egypt was downloaded twice from `download.geofabrik.de`, whose `robots.txt` closes `*.osm.pbf` to every robot

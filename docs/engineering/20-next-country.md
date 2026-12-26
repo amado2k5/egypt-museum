@@ -92,5 +92,8 @@ Eight museums (Turkey, Iraq, Syria, Indonesia, Pakistan, Yemen, Sudan, Algeria) 
 |---|---|---|---|
 | `64c22cbf` | 26 December 2026 | The button beside the search field covered one side of the focus ring | `site/styles/shell.css` (`.find :focus-visible`) |
 | `bfd4edb4` | 25 December 2026 | Cloudflare's edge served old styles and scripts for more than 50 minutes after a deploy. The Worker now judges the age of each copy itself, and the check after a deploy compares every stylesheet and script | `workers/site/src/handler.js`, `tools/deploy/smoke.mjs`, `tools/deploy/publish.mjs`, `.github/workflows/deploy.yml` |
+| Set 48, D360 | 26 December 2026 | A failed load no longer closes the graph service: the Worker answers while the mark `loading` stands, and lets nobody store the answer (the engine lets the service rest) | `workers/graph/src/service.js`, `workers/graph/src/statements.js`, `tools/graph/sync.ts` |
+| Set 48, D359 | 26 December 2026 | Harmless strings that the hard block finds stand word for word in a reviewed list, never as an exception for a file | `tools/safety/blocked.ts`, `schema/blocked-reviewed.json` |
+| Set 48, D364 | 26 December 2026 | The search box of the header asks from the search page too, and an old address with `?q=` is moved behind the `#` | `site/scripts/search.js`, `site/scripts/site.js` |
 
 A change of Egypt's records, texts or pictures is not an engine repair and does not stand here.

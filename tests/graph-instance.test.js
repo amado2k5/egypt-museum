@@ -39,12 +39,24 @@ test('awake writes the heartbeat of the graph Worker, and check then shows it', 
   assert.equal(code, 0, out);
   assert.match(out, /^The heartbeat is written: \d{4}-\d\d-\d\dT[\d:.]+Z\. The 72 hours/);
   assert.equal(db.writes, 1);
-  assert.equal(db.calls[0].statement.replace(/\s+/g, ' '), S.HEARTBEAT.replace(/\s+/g, ' '));
+  // It asks whose database this is, and writes after that.
+  assert.deepEqual(db.calls.map((c) => c.statement.replace(/\s+/g, ' ')), [S.REVISION, S.HEARTBEAT].map((t) => t.replace(/\s+/g, ' ')));
   // A second day changes the same node: the database does not grow.
   await run(['awake'], db);
   assert.deepEqual([...db.meta.keys()], ['heartbeat']);
   assert.equal(db.nodes.size, 0);
   assert.match((await run(['check'], db)).out, /Last heartbeat: \d{4}-/);
+});
+
+test('the database of another museum is refused, and nothing is written there', async () => {
+  for (const command of ['awake', 'check']) {
+    const db = fake();
+    db.meta.set('sync', { id: 'sync', stamp: 'another-museum', rev: 'x' });
+    const { code, out } = await run([command], db);
+    assert.equal(code, 1);
+    assert.match(out, /carries the stamp of another museum/);
+    assert.equal(db.writes, 0);
+  }
 });
 
 test('an instance that does not answer makes the run red, and the message says how to wake it', async () => {

@@ -139,9 +139,11 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
     'Run the checks of the built site',
     'Check that every media file of the index is in the bucket',
     'Check that the land under the atlas is in the bucket',
+    'Check that the cleanup of islam.museum spares the folder of this museum',
+    'Bundle both Workers without a deploy',
     'Publish the changed files to R2 (or print the plan)',
-    'Deploy the graph Worker',
     "Set the graph Worker's secrets (the Neo4j connection)",
+    'Deploy the graph Worker',
     "Set the site Worker's secret (the IndexNow key)",
     'Deploy the site Worker',
     'Smoke test the live site',
@@ -156,7 +158,7 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
   assert.equal(run('Build the site'), 'npm run build');
   assert.equal(run('Run the checks of the built site'), 'npm run check:built');
   assert.equal(run('Check that every media file of the index is in the bucket'), 'node tools/deploy/publish-media.mjs --environment production --require-complete');
-  assert.match(run('Publish the changed files to R2 (or print the plan)'), /args=\(--environment production --dist dist --max-writes "\$MAX_WRITES"\)/);
+  assert.match(run('Publish the changed files to R2 (or print the plan)'), /args=\(--environment production --dist dist --max-writes "\$MAX_WRITES" --min-pages 130000\)/);
   assert.match(run('Publish the changed files to R2 (or print the plan)'), /--commit "\$GITHUB_SHA" --time "\$\(date -u \+%Y-%m-%dT%H:%M:%SZ\)" --run "\$GITHUB_RUN_ID"/);
   assert.match(run('Publish the changed files to R2 (or print the plan)'), /if \[ "\$PLAN_ONLY" = "true" \]; then args\+=\(--plan-only\); fi\n\s+if \[ "\$ALLOW_DELETES" = "true" \]; then args\+=\(--allow-deletes\); fi\n\s+if \[ "\$ANNOUNCE_ALL" = "true" \]; then args\+=\(--announce-all\); fi\n\s+node tools\/deploy\/publish\.mjs "\$\{args\[@\]\}"$/);
   assert.equal(run('Check that the land under the atlas is in the bucket'), 'node tools/deploy/publish-tiles.mjs --environment production --require-complete');
@@ -168,6 +170,17 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
   assert.match(run('Smoke test the live site'), /args=\(--origin https:\/\/egypt\.islam\.museum --robots allow --dist dist --wait-seconds \d+\)/);
   assert.match(run('Smoke test the live site'), EVERY_PART);
   assert.equal(run('Tell IndexNow which pages changed'), 'node tools/deploy/indexnow.mjs --paths "$RUNNER_TEMP/changed-pages.txt"');
+});
+
+test('both deploy workflows bundle the Workers of their environment before anything is published, and never skip the media', () => {
+  for (const [file, env] of [['deploy.yml', 'production'], ['deploy-uat.yml', 'uat']]) {
+    const steps = stepsOf(WORKFLOWS[file]);
+    const step = (name) => steps.find((s) => s.name === name);
+    assert.match(step('Bundle both Workers without a deploy').run, new RegExp(`for worker in graph site; do\\n\\s+npx wrangler deploy --dry-run --outdir "\\$RUNNER_TEMP/bundle-\\$worker" --config "workers/\\$worker/wrangler\\.${env}\\.toml"\\n`));
+    assert.doesNotMatch(step('Bundle both Workers without a deploy').text, /secrets\./);
+    assert.doesNotMatch(step('Check that every media file of the index is in the bucket').text, /\n        if:/);
+    assert.equal(step('Check that the cleanup of islam.museum spares the folder of this museum').run.trim(), 'node tools/deploy/protected-folder.mjs');
+  }
 });
 
 test('a plan-only run stops after the plan: nothing after the publisher runs', () => {
@@ -209,9 +222,11 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
     'Run the checks of the built site',
     'Check that every media file of the index is in the bucket',
     'Check that the land under the atlas is in the bucket',
+    'Check that the cleanup of islam.museum spares the folder of this museum',
+    'Bundle both Workers without a deploy',
     'Publish the changed files to R2 (or print the plan)',
-    'Deploy the graph Worker',
     "Set the graph Worker's secrets (the Neo4j connection)",
+    'Deploy the graph Worker',
     'Deploy the site Worker',
     'Smoke test the live site',
     'Write the deploy record to the run summary',
@@ -221,9 +236,9 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
   assert.equal(steps.find((s) => s.name === 'Fetch the published version').run.trim(), 'git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main');
   // The only secrets that UAT sets are the four of its own graph Worker.
   assert.deepEqual([...text.matchAll(/wrangler secret (.*)$/gm)].map((m) => m[1]), [`bulk --config ${ENVIRONMENTS.uat.graphConfig}`]);
-  assert.deepEqual([...text.matchAll(/npx wrangler deploy (.*)$/gm)].map((m) => m[1]), [`--config ${ENVIRONMENTS.uat.graphConfig}`, `--config ${ENVIRONMENTS.uat.config}`]);
+  assert.deepEqual([...text.matchAll(/npx wrangler deploy (--config .*)$/gm)].map((m) => m[1]), [`--config ${ENVIRONMENTS.uat.graphConfig}`, `--config ${ENVIRONMENTS.uat.config}`]);
   assert.match(steps.find((s) => s.name === 'Smoke test the live site').run.trim(), EVERY_PART);
-  assert.match(text, /args=\(--environment uat --dist dist --max-writes "\$MAX_WRITES"\)/);
+  assert.match(text, /args=\(--environment uat --dist dist --max-writes "\$MAX_WRITES" --min-pages 130000\)/);
   assert.match(text, /args=\(--origin https:\/\/uat-egypt\.islam\.museum --robots noindex --dist dist --wait-seconds \d+\)/);
   assert.match(text, /publish-media\.mjs --environment uat --require-complete/);
   assert.match(text, /publish-tiles\.mjs --environment uat --require-complete/);
@@ -256,7 +271,7 @@ test('media.yml: the inputs, the guard for production, and the two tools', () =>
   // Any other word than the two environments stops the run in the first step.
   assert.match(steps[0].run, /\*\)\n\s+echo "::error::The environment is production or uat[^\n]*\n\s+exit 1/);
   const land = steps.at(-2).run;
-  assert.match(land, /args=\(--environment "\$ENVIRONMENT" --list derived\/tiles\/tiles\.json\)/);
+  assert.match(land, /args=\(--environment "\$ENVIRONMENT" --list derived\/tiles\/tiles\.json --max-writes "\$MAX_WRITES"\)/);
   assert.match(land, /if \[ "\$PLAN_ONLY" = "true" \]; then args\+=\(--plan-only\); fi\n\s+node tools\/deploy\/publish-tiles\.mjs "\$\{args\[@\]\}"\n?$/);
   const upload = steps.at(-1).run;
   assert.match(upload, /args=\(--environment "\$ENVIRONMENT" --index derived\/media --max-writes "\$MAX_WRITES"\)/);

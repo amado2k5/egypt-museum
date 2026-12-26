@@ -12,11 +12,18 @@
 //
 // Both use the museum's own client (neo4j.ts) and the statements of the graph Worker, so no package is installed beside
 // the secrets, and a check that passes has asked exactly what the Worker asks. No connection value is ever printed.
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import { FREE_TIER } from '../../workers/graph/src/handlers.js';
-import { HEALTH, HEARTBEAT } from '../../workers/graph/src/statements.js';
+import { SAYS } from '../../workers/graph/src/neo4j.js';
+import { HEALTH, HEARTBEAT, REVISION } from '../../workers/graph/src/statements.js';
 import { isMain, parseArgs } from '../deploy/lib/args.mjs';
 import { Neo4jClient, configFrom } from './neo4j.ts';
+
+/** The stamp of this museum: the name in package.json, which the sync writes into the database. */
+const MUSEUM = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).name;
+function assertOwn(row) {
+  if (row?.found === true && row.stamp !== MUSEUM) throw new Error(`neo4j: ${SAYS.otherStamp} The four NEO4J_ secrets belong to another instance. Nothing was written.`);
+}
 
 const whole = (n) => Number(n ?? 0).toLocaleString('en-US');
 const share = (n, max) => `${((Number(n ?? 0) / max) * 100).toFixed(1)} %`;
@@ -24,16 +31,19 @@ const share = (n, max) => `${((Number(n ?? 0) / max) * 100).toFixed(1)} %`;
 /** What the instance holds, as lines of text. It reads and never writes. */
 export async function check(db) {
   const [row] = (await db.run(HEALTH)).rows;
+  assertOwn(row);
   return [
     'Connected: the instance answers, and the four secrets belong to it.',
     `Nodes: ${whole(row?.nodes)} (${share(row?.nodes, FREE_TIER.nodes)} of the Free limit). Relationships: ${whole(row?.rels)} (${share(row?.rels, FREE_TIER.relationships)}).`,
     row?.rev ? `Last sync: ${row.synced}, commit ${String(row.commit).slice(0, 12)}, ${whole(row.records)} records and ${whole(row.edges)} links.` : 'Last sync: none. The database is empty: start the workflow "Neo4j sync" on main with "Dry run" off.',
+    ...(row?.loading ? ['A sync has begun and has not ended. If none runs now, start the workflow "Neo4j sync" again: it finishes the work.'] : []),
     row?.heartbeat ? `Last heartbeat: ${row.heartbeat}.` : 'Last heartbeat: none yet.',
   ];
 }
 
 /** Writes the heartbeat: one node, one property, the same one every day. */
 export async function awake(db, now = Date.now) {
+  assertOwn((await db.run(REVISION)).rows[0]);
   const at = new Date(now()).toISOString();
   const [row] = (await db.run(HEARTBEAT, { at })).rows;
   if (row?.at !== at) throw new Error('neo4j: the heartbeat was sent and is not in the database');

@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { Neo4jClient, Neo4jError, configFrom, networkCause, queryUrl, retryDelayMs, splitStatements } from '../tools/graph/neo4j.ts';
 import { project, type Projection } from '../tools/graph/project.ts';
 import {
-  SyncRefused, SyncSkipped, largeDelete, parseArgs, commitOf, plan, readStored, summary, sync, READ_PAGE, WRITE_META, type SyncOptions, type SyncResult,
+  SyncRefused, SyncSkipped, largeDelete, lostRels, parseArgs, commitOf, plan, readStored, summary, sync, READ_PAGE, WRITE_META, type SyncOptions, type SyncResult,
 } from '../tools/graph/sync.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
@@ -113,8 +113,13 @@ test('a run that stopped half way is finished by the next run', async () => {
   });
   await assert.rejects(sync(failing, want(), options({ batch: 3 })), /Neo\.ClientError\.General\.Stop/);
   assert.ok(fake.nodes.size > 0 && fake.nodes.size < 22);
-  assert.equal(fake.meta.has('sync'), false);
+  // The mark of the load is there, and no revision: the graph Worker does not take the database for a whole one, and the
+  // schedule leaves an unfinished first load to a person.
+  assert.deepEqual(fake.meta.get('sync'), { id: 'sync', stamp: 'test-museum', loading: want().rev });
+  await assert.rejects(sync(client, want(), options({ firstLoad: false })), SyncSkipped);
   const r = await sync(client, want(), options());
+  assert.equal(fake.meta.get('sync')?.loading, undefined);
+  assert.equal(fake.meta.get('sync')?.rev, want().rev);
   assert.equal(r.plan.nodeNew, 22 - r.stored.nodes);
   assert.equal(fake.nodes.size, 22);
   assert.equal(fake.rels.length, 34);
@@ -198,6 +203,22 @@ test('the sync refuses a large delete unless it is allowed', async () => {
   assert.ok(!fake.nodes.has('object/loose-bead'));
 });
 
+test('the sync refuses to take away many relationships, and one that only changed is not lost', async () => {
+  const { fake, client, options } = setup();
+  await sync(client, want(), options());
+  const less = want();
+  const writes = fake.writes;
+  const e = await rejects(sync(client, { ...less, rev: 'other', rels: less.rels.slice(3) }, options()));
+  assert.ok(e instanceof SyncRefused);
+  assert.match(e.message, /takes away 3 of 34 stored relationships/);
+  assert.equal(fake.writes, writes);
+  const rel = { a: 'person/a', type: 'CHILD_OF', b: 'person/b' };
+  const old = { ...rel, h: 'old' };
+  const now = { ...rel, key: 'k', props: { h: 'new' } };
+  assert.equal(lostRels({ relAdd: [now], relRemove: [old], relWithNode: 0 }), 0);
+  assert.equal(lostRels({ relAdd: [now], relRemove: [old, { ...rel, h: 'second' }], relWithNode: 2 }), 3);
+});
+
 test('the sync refuses a projection that is too small, before it reads anything', async () => {
   const { fake, client, options } = setup();
   const e = await rejects(sync(client, want(), options({ minNodes: 23 })));
@@ -257,7 +278,7 @@ test('a relationship that the store holds without a hash is removed', async () =
   const { fake, client, options } = setup();
   await sync(client, want(), options());
   fake.rels.push({ a: 'person/meret', type: 'CHILD_OF', b: 'person/hor-aha', props: {} });
-  const r = await sync(client, want(), options());
+  const r = await sync(client, want(), options({ allowLargeDelete: true }));
   assert.equal(r.plan.relRemove, 1);
   assert.equal(fake.rels.length, 34);
 });

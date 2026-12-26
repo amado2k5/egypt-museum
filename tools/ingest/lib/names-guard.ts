@@ -18,10 +18,13 @@ const guard = JSON.parse(readFileSync(join(ROOT, 'schema', 'names-guard.json'), 
 const INSULTS = new Set(guard.insults);
 const SLURS = new Set(guard.slurs);
 
-const ARABIC = /[\u0600-\u06ff]/;
+const ARABIC = /\p{Script=Arabic}/u;
 /** Arabic without vowel marks and with one form of each letter that is written in more than one way. */
-export const plain = (s: string): string => s.replace(/[\u064b-\u065f\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase();
-const words = (s: string): string[] => (plain(s).match(/[\u0621-\u064a\u067e\u0686\u06a4\u06a9\u06af]+|[a-z]+/g) ?? []).filter((w) => w.length > 1);
+export const plain = (s: string): string => s.normalize('NFC').replace(/[\u200b-\u200f\u2060\ufeff]/g, '').replace(/[\u064b-\u065f\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/İ/g, 'i').toLowerCase();
+/** The words of a name in any script. A letter with its marks is inside a word: "Şükrü" is one, "ꦱꦶꦠꦶ" is one, and "خواجہ" keeps its last letter. */
+export const words = (s: string): string[] => (plain(s).match(/\p{L}[\p{L}\p{M}]*/gu) ?? []).filter((w) => [...w].length > 1);
+/** A word of Urdu, Persian or Kurdish with the letters of an Arabic keyboard: the same insult can be typed with either. */
+const arabicKeys = (w: string): string => w.replace(/ی/g, 'ي').replace(/ک/g, 'ك').replace(/[ہھە]/g, 'ه');
 const bare = (w: string): string => w.replace(/^ال/, '');
 export const wordHash = (w: string): string => createHash('sha256').update(`egypt-names:${plain(w)}`).digest('hex').slice(0, 16);
 
@@ -29,10 +32,13 @@ export const wordHash = (w: string): string => createHash('sha256').update(`egyp
 export function holdsInsult(name: string, modern = false): boolean {
   const w = words(name);
   const bad = (x: string) => { const h = wordHash(x); return INSULTS.has(h) || (modern && SLURS.has(h)); };
-  return w.some((x, i) => bad(x) || (i > 0 && bad(`${w[i - 1]} ${x}`)));
+  const either = (x: string) => bad(x) || (arabicKeys(x) !== x && bad(arabicKeys(x)));
+  return w.some((x, i) => either(x) || (i > 0 && either(`${w[i - 1]} ${x}`)));
 }
 
-const SOUND: Record<string, string> = { ب: 'B', پ: 'B', ف: 'F', ڤ: 'F', ت: 'T', ط: 'T', ث: 'S', د: 'D', ض: 'D', ذ: 'S', ز: 'S', ظ: 'S', س: 'S', ص: 'S', ش: 'S', چ: 'G', ج: 'G', غ: 'G', گ: 'G', ق: 'K', ك: 'K', ک: 'K', خ: 'K', ح: 'H', ه: 'H', ر: 'R', ل: 'L', م: 'M', ن: 'N' };
+const SOUND: Record<string, string> = { ب: 'B', پ: 'B', ف: 'F', ڤ: 'F', ت: 'T', ط: 'T', ث: 'S', د: 'D', ض: 'D', ذ: 'S', ز: 'S', ظ: 'S', س: 'S', ص: 'S', ش: 'S', چ: 'G', ج: 'G', غ: 'G', گ: 'G', ق: 'K', ك: 'K', ک: 'K', خ: 'K', ح: 'H', ه: 'H', ر: 'R', ل: 'L', م: 'M', ن: 'N',
+  // The letters that Urdu, Kurdish, Persian and Malay in Arabic letters add.
+  ٹ: 'T', ڈ: 'D', ڑ: 'R', ں: 'N', ہ: 'H', ھ: 'H', ژ: 'S', ڕ: 'R', ڵ: 'L', ڠ: 'N', ڽ: 'N', ݢ: 'G', ڬ: 'G' };
 const sound = (s: string): string => [...plain(s)].map((c) => SOUND[c] ?? '').join('');
 function common(a: string, b: string): number {
   let p = new Array<number>(b.length + 1).fill(0);

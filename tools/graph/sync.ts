@@ -50,7 +50,9 @@ export const addRels = (type: string): string =>
 export const removeRels = (type: string): string =>
   `UNWIND $rows AS row MATCH (a:Record {id: row.a})-[r:${ident(type)}]->(b:Record {id: row.b}) WHERE r.h = row.h OR (row.h IS NULL AND r.h IS NULL) DELETE r`;
 export const REMOVE_NODES = 'UNWIND $ids AS id MATCH (n:Record {id: id}) DETACH DELETE n';
-export const WRITE_META = "MERGE (m:Meta {id: 'sync'}) SET m.stamp = $stamp, m.commit = $commit, m.rev = $rev, m.at = $at, m.nodes = $nodes, m.rels = $rels, m.v = $v";
+/** Set before the first row changes and gone when the last one is written: until then the graph Worker keeps no answer. */
+export const MARK_LOADING = "MERGE (m:Meta {id: 'sync'}) SET m.stamp = $stamp, m.loading = $rev";
+export const WRITE_META = "MERGE (m:Meta {id: 'sync'}) SET m.loading = null, m.stamp = $stamp, m.commit = $commit, m.rev = $rev, m.at = $at, m.nodes = $nodes, m.rels = $rels, m.v = $v";
 
 // ---------- the difference ----------
 
@@ -118,10 +120,25 @@ export function plan(want: Projection, stored: Stored): Plan {
 /** A run that would remove more than this share of the stored records stops, unless the caller allows it. */
 export const DELETE_SHARE = 0.02;
 export const DELETE_COUNT = 500;
+/** The same for the relationships that would be lost. A relationship that only changed is not lost. */
+export const DELETE_RELS = 5_000;
 
 /** True when removing `remove` of `stored` records is a large delete: more than 2% of them, or more than 500. */
 export function largeDelete(remove: number, stored: number): boolean {
   return remove > DELETE_COUNT || remove > stored * DELETE_SHARE;
+}
+
+/** How many stored relationships the plan takes away without writing another between the same records with the same type. */
+export function lostRels(todo: Pick<Plan, 'relAdd' | 'relRemove' | 'relWithNode'>): number {
+  const kept = new Map<string, number>();
+  for (const r of todo.relAdd) { const k = `${r.a}|${r.type}|${r.b}`; kept.set(k, (kept.get(k) ?? 0) + 1); }
+  let lost = todo.relWithNode;
+  for (const r of todo.relRemove) {
+    const k = `${r.a}|${r.type}|${r.b}`;
+    const left = kept.get(k) ?? 0;
+    if (left) kept.set(k, left - 1); else lost++;
+  }
+  return lost;
 }
 
 /**
@@ -228,7 +245,7 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
       throw new SyncRefused(`the database holds ${foreign} nodes that this sync did not write. ` +
         'The four NEO4J secrets may point to another instance. Nothing was written.');
     }
-    if (o.firstLoad === false && meta.found !== true && !o.dryRun) {
+    if (o.firstLoad === false && !meta.rev && !o.dryRun) {
       throw new SyncSkipped('the database has never been synced, and a scheduled run does not do the first load. ' +
         'Start the first sync by hand (docs/engineering/09-graph-service.md, section 6). Nothing was written.');
     }
@@ -256,6 +273,11 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
       `${DELETE_SHARE * 100}% or more than ${DELETE_COUNT}. If the graph in git really lost them, run again with --allow-large-delete.`,
       `The first of them: ${todo.nodeRemove.slice(0, 5).join(', ')}`, result);
   }
+  const lost = lostRels(todo);
+  if ((lost > DELETE_RELS || lost > stored.rels.size * DELETE_SHARE) && !o.allowLargeDelete) {
+    throw new SyncRefused(`the plan takes away ${lost} of ${stored.rels.size} stored relationships: more than ` +
+      `${DELETE_SHARE * 100}% or more than ${DELETE_RELS}. If the graph in git really lost them, run again with --allow-large-delete.`, '', result);
+  }
   if (o.dryRun || !db) {
     o.log('dry run: nothing was written');
     return result;
@@ -267,6 +289,9 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
   };
   for (const statement of o.schema) await write(statement, {});
   o.log(`schema: ${o.schema.length} statements applied`);
+  // From here to the end the rows are a mixture of two versions, and the database says so.
+  const p = result.plan;
+  if (p.nodeNew + p.nodeChanged + p.nodeRemove + p.relAdd + p.relRemove) await write(MARK_LOADING, { stamp: o.stamp, rev: want.rev });
 
   // 1. Removals first, so that the database never holds the old rows and the new rows at once.
   for (const [type, group] of groupBy(todo.relRemove, (r) => r.type)) {
@@ -293,12 +318,7 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
       result.written.rels += rows.length;
     }
   }
-  // 4. What the database now stands for. The graph Worker reads `rev` and puts it in every cache key.
-  await write(WRITE_META, { stamp: o.stamp, commit: o.commit, rev: want.rev, at: o.at(), nodes: want.nodes.length, rels: want.rels.length, v: PROJECTION_VERSION });
-  o.log(`written: ${result.written.nodes} nodes, ${result.written.rels} relationships; removed: ${result.written.nodesRemoved} nodes, ` +
-    `${result.written.relsRemoved} relationships; ${result.written.statements} statements`);
-
-  // 5. Count what is there. A count that differs from the projection is a defect, and the run fails.
+  // 4. Count what is there. A count that differs from the projection is a defect: the run fails, and the mark of the load stays.
   const records = count(await db.run(COUNT_RECORDS));
   result.after = { nodes: count(await db.run(COUNT_NODES)), rels: count(await db.run(COUNT_RELS)) };
   o.log(`the database now holds ${result.after.nodes} nodes and ${result.after.rels} relationships`);
@@ -306,6 +326,10 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
     throw new Error(`sync: after the run the database holds ${records} records and ${result.after.rels} relationships; ` +
       `the projection has ${want.nodes.length} and ${want.rels.length}. Run the sync again; if the counts still differ, this is a defect.`);
   }
+  // 5. What the database now stands for. The graph Worker reads `rev` and puts it in every cache key.
+  await write(WRITE_META, { stamp: o.stamp, commit: o.commit, rev: want.rev, at: o.at(), nodes: want.nodes.length, rels: want.rels.length, v: PROJECTION_VERSION });
+  o.log(`written: ${result.written.nodes} nodes, ${result.written.rels} relationships; removed: ${result.written.nodesRemoved} nodes, ` +
+    `${result.written.relsRemoved} relationships; ${result.written.statements} statements`);
   return result;
 }
 

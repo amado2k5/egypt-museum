@@ -104,7 +104,6 @@ jobs:
       # Pages name media by address. A page must not go live before its pictures are in the bucket.
       # In a plan-only run a missing file is reported and the plan is still printed.
       - name: Check that every media file of the index is in the bucket
-        if: ${{ hashFiles('derived/media/packs.json') != '' }}
         continue-on-error: ${{ inputs.plan_only }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -121,6 +120,19 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: node tools/deploy/publish-tiles.mjs --environment production --require-complete
 
+      # The museums share their buckets with islam.museum, whose cleanup deletes files that nothing names. It spares the
+      # folders of a list in its script; without this folder on it, the museum would lose its files some weeks later.
+      - name: Check that the cleanup of islam.museum spares the folder of this museum
+        run: node tools/deploy/protected-folder.mjs
+
+      # A mistake in a Worker stops the run here, while the host still shows the old version. A dry run asks Cloudflare nothing.
+      - name: Bundle both Workers without a deploy
+        run: |
+          set -euo pipefail
+          for worker in graph site; do
+            npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/bundle-$worker" --config "workers/$worker/wrangler.production.toml"
+          done
+
       - name: Publish the changed files to R2 (or print the plan)
         id: publish
         env:
@@ -133,7 +145,7 @@ jobs:
           ANNOUNCE_ALL: ${{ inputs.announce_all }}
         run: |
           set -euo pipefail
-          args=(--environment production --dist dist --max-writes "$MAX_WRITES")
+          args=(--environment production --dist dist --max-writes "$MAX_WRITES" --min-pages 130000)
           args+=(--commit "$GITHUB_SHA" --time "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --run "$GITHUB_RUN_ID")
           args+=(--changed-out "$RUNNER_TEMP/changed-pages.txt")
           if [ "$PLAN_ONLY" = "true" ]; then args+=(--plan-only); fi
@@ -141,16 +153,8 @@ jobs:
           if [ "$ANNOUNCE_ALL" = "true" ]; then args+=(--announce-all); fi
           node tools/deploy/publish.mjs "${args[@]}"
 
-      # The graph Worker comes before the site Worker, which binds it by name: a binding to a Worker that
-      # does not exist makes the deploy of the site Worker fail. It has no address of its own.
-      - name: Deploy the graph Worker
-        if: ${{ !inputs.plan_only }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler deploy --config workers/graph/wrangler.production.toml
-
       # The four values go to Wrangler as JSON on standard input: never on a command line, never in a file.
+      # They are set before the deploy, so that no version of the Worker runs without them; Wrangler makes a Worker that does not exist yet.
       # The state of the database does not matter here: a deploy passes while it is empty or paused.
       - name: Set the graph Worker's secrets (the Neo4j connection)
         if: ${{ !inputs.plan_only }}
@@ -168,6 +172,15 @@ jobs:
           done
           node -e 'process.stdout.write(JSON.stringify({ NEO4J_URI: process.env.NEO4J_URI, NEO4J_USERNAME: process.env.NEO4J_USERNAME, NEO4J_PASSWORD: process.env.NEO4J_PASSWORD, NEO4J_DATABASE: process.env.NEO4J_DATABASE }))' \
             | npx wrangler secret bulk --config workers/graph/wrangler.production.toml
+
+      # The graph Worker comes before the site Worker, which binds it by name: a binding to a Worker that
+      # does not exist makes the deploy of the site Worker fail. It has no address of its own.
+      - name: Deploy the graph Worker
+        if: ${{ !inputs.plan_only }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --config workers/graph/wrangler.production.toml
 
       # The key goes to Wrangler as JSON on standard input: never on a command line, never in a file.
       - name: Set the site Worker's secret (the IndexNow key)
@@ -205,7 +218,7 @@ jobs:
           set -euo pipefail
           args=(--origin https://egypt.islam.museum --robots allow --dist dist --wait-seconds 600)
           args+=(--changed "$RUNNER_TEMP/changed-pages.txt")
-          args+=(--media-index derived/media --parts "atlas,media,texts,graph")
+          args+=(--media-index derived/media --parts "atlas,media,search,texts,graph")
           node tools/deploy/smoke.mjs "${args[@]}"
 
       - name: Write the deploy record to the run summary

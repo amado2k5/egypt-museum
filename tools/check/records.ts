@@ -7,7 +7,6 @@ import { recordLine } from '../ingest/lib/jsonl.ts';
 import { isSlug } from '../ingest/lib/slug.ts';
 import { CLASSES, type Rec } from '../ingest/lib/types.ts';
 import { unitTables, villageProblems, type Origin, type Unit } from '../ingest/lib/villages.ts';
-import { findBlocked } from '../safety/blocked.ts';
 import { ROOT, trackedFiles, read, isText, type Check, type Problem } from './lib.ts';
 
 const DATA = join(ROOT, 'data');
@@ -40,7 +39,9 @@ function eachLine(fn: (file: string, line: number, text: string, rec: Rec | null
 }
 
 const PRECISIONS = new Set(['day', 'month', 'year', 'circa', 'decade', 'century', 'millennium']);
-function dateProblem(d: unknown, name: string): string | null {
+/** The calendars that a date may name (docs/engineering/04-architecture.md). */
+const CALENDARS = new Set(['julian', 'gregorian', 'hijri']);
+export function dateProblem(d: unknown, name: string): string | null {
   if (d === undefined) return null;
   if (!d || typeof d !== 'object') return `${name} is not a date object`;
   const v = d as Record<string, unknown>;
@@ -48,6 +49,7 @@ function dateProblem(d: unknown, name: string): string | null {
   if (v.m !== undefined && (!Number.isInteger(v.m) || (v.m as number) < 1 || (v.m as number) > 12)) return `${name}.m is not a month`;
   if (v.d !== undefined && (!Number.isInteger(v.d) || (v.d as number) < 1 || (v.d as number) > 31)) return `${name}.d is not a day`;
   if (v.d !== undefined && v.m === undefined) return `${name} has a day and no month`;
+  if (v.cal !== undefined && !CALENDARS.has(v.cal as string)) return `${name}.cal "${v.cal}" is not a calendar`;
   if (v.p !== undefined && !PRECISIONS.has(v.p as string)) return `${name}.p "${v.p}" is not a precision`;
   return null;
 }
@@ -207,44 +209,22 @@ export const sourcesCheck: Check = {
       if (!Array.isArray(rec.src) || rec.src.length === 0) return bad(`${rec.id}: no source`);
       for (const s of rec.src) if (!sources.has(s.id)) bad(`${rec.id}: the source ${s.id} does not exist`);
       const n = rec.src.length;
+      // With one source, a statement without a number comes from that one. With two or more, a page would credit the first
+      // for a statement that nobody traced.
       const idx = (s: unknown, what: string) => {
-        if (s === undefined) return;
+        if (s === undefined) { if (n > 1) bad(`${rec.id}: ${what} names no source, and the record has ${n}: say which one (s)`); return; }
         if (!Number.isInteger(s) || (s as number) < 0 || (s as number) >= n) bad(`${rec.id}: ${what} points to source ${s}, and the record has ${n}`);
       };
       for (const x of rec.names ?? []) idx(x.s, 'a name');
       for (const x of rec.facts ?? []) idx(x.s, `the fact "${x.k}"`);
-      for (const x of rec.rel ?? []) idx(x[2]?.s, `the edge ${x[0]}`);
+      // The library ties a person to a book by the title page of that book: the edge leads to its own source.
+      for (const x of rec.rel ?? []) if (!(x[0] === 'author_of' && x[2]?.by === 'library' && x[2].s === undefined && sources.has(x[1]))) idx(x[2]?.s, `the edge ${x[0]}`);
       if (rec.id.startsWith('place/')) {
         for (const u of (rec.x?.units ?? []) as Unit[]) idx(u.s ?? -1, 'a line of x.units');
         const o = rec.x?.origin as Origin | undefined;
         if (o) idx(o.s ?? -1, 'x.origin');
       }
     });
-    return problems;
-  },
-};
-
-// Files that hold the patterns themselves or test them.
-const SAFETY_EXEMPT = new Set(['tools/safety/blocked.ts', 'tests/safety.test.ts']);
-
-export const safetyCheck: Check = {
-  name: 'safety',
-  about: 'no record, prose file or page source names a listed organisation (the content-safety rule)',
-  run() {
-    const problems: Problem[] = [];
-    eachLine((file, line, text) => {
-      for (const hit of findBlocked(text)) problems.push({ file, line, message: `content-safety: the text matches the blocked entry "${hit.label}"` });
-    });
-    for (const file of trackedFiles()) {
-      if (file.startsWith('data/') || SAFETY_EXEMPT.has(file) || !isText(file)) continue;
-      if (!(file.startsWith('content/') || file.startsWith('site/') || file.startsWith('schema/') ||
-        file.startsWith('workers/') || file.startsWith('docs/engineering/') || file.startsWith('docs/making-of/') ||
-        file.startsWith('changelog.d/'))) continue;
-      const lines = read(file).toString('utf8').split('\n');
-      lines.forEach((text, i) => {
-        for (const hit of findBlocked(text)) problems.push({ file, line: i + 1, message: `content-safety: the text matches the blocked entry "${hit.label}"` });
-      });
-    }
     return problems;
   },
 };

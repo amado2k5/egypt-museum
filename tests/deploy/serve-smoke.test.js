@@ -418,3 +418,23 @@ test('the command starts the server on 127.0.0.1 and refuses a wrong option', as
   const code = await new Promise((done) => bad.on('exit', done));
   assert.equal(code, 2);
 });
+
+test('a "not found" page of another build, and an old script outside assets/, are found', async (t) => {
+  const site = await served(t, { files: { ...siteFiles(), 'games/play.js': 'export const v = 2;\n' } });
+  const swap = (path, body) => async (url, init) => {
+    const answer = await fetch(url, init);
+    if (new URL(url).pathname !== path) return answer;
+    await answer.body?.cancel();
+    const headers = new Headers(answer.headers);
+    headers.delete('content-length');
+    return new Response(init?.method === 'HEAD' ? null : body, { status: answer.status, headers });
+  };
+  const failed = async (options = {}) => (await smoke({ origin: site.origin, dist: site.dist, ...options })).checks.filter((c) => !c.ok).map((c) => `${c.name} ${c.detail}`);
+  assert.deepEqual(await failed(), []);
+  const other = await failed({ fetch: swap('/no-such-page-smoke-test/', '<!doctype html><title>Another museum</title>') });
+  assert.equal(other.length, 1);
+  assert.match(other[0], /^the 404 answer is the 404 page of this build .*differ from the built page/);
+  const old = await failed({ fetch: swap('/games/play.js', 'export const v = 1;\n') });
+  assert.equal(old.length, 1);
+  assert.match(old[0], /\/games\/play\.js/);
+});

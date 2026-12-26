@@ -1,7 +1,7 @@
 // The search page. It looks a name up in the names index: small files that the build wrote, one for each
 // beginning of a key. Nothing is sent to a server but the requests for those files.
 // Design: docs/engineering/11-search.md. The page works without this script: it then shows the A–Z lists.
-import { answer, idKeys, idUrl } from './search-keys.js';
+import { answer, askedIn, idKeys, idUrl, searchAddress } from './search-keys.js';
 import { passageUrl, snippet, textLookup } from './search-text.js';
 
 const box = document.getElementById('results');
@@ -203,9 +203,8 @@ function start() {
     shown = PAGE;
     shownTexts = TEXTS;
     paint();
-    const url = new URL(location.href);
-    if (q.trim()) url.searchParams.set('q', q); else url.searchParams.delete('q');
-    if (push) history.replaceState(null, '', url);
+    // The address can be kept and sent on; its words stand behind the "#", which a browser sends to no server.
+    if (push) history.replaceState(null, '', searchAddress(q));
     document.title = q.trim() ? `${q} · ${S.title}` : S.title;
     // The names are on the page; the texts come after them, and only for the query that is still in the box.
     const texts = q.trim() && !found.short && !found.failed ? await findTexts(q).catch(() => null) : null;
@@ -228,6 +227,15 @@ function start() {
     clearTimeout(timer);
     search(input.value, true);
   });
-  const q = new URL(location.href).searchParams.get('q') ?? '';
-  if (q) { input.value = q; search(q, false); }
+  const asked = () => {
+    const q = askedIn(location);
+    // Another "#" leads to a place on the page ("#main").
+    if (!q || q === input.value) return;
+    clearTimeout(timer);
+    input.value = q;
+    search(q, location.search !== '');
+  };
+  // The search box of the header asks from the search page itself too.
+  addEventListener('hashchange', asked);
+  asked();
 }

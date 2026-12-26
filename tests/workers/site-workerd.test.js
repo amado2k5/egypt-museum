@@ -212,7 +212,7 @@ test('the graph service through the binding: no connection, an empty database, a
   // After it. The Worker needs no new deploy: it reads the database that its secrets name.
   const client = new Neo4jClient({ uri: 'neo4j+s://graph.test', username: database.username, password: database.password, database: database.database }, { fetch: database.fetch, sleep: async () => {} });
   await sync(client, project(fixture()), {
-    dryRun: false, allowLargeDelete: false, minNodes: 1, batch: 500, page: 500, commit: '0'.repeat(40), at: () => new Date().toISOString(), stamp: 'site-workerd', log: () => {},
+    dryRun: false, allowLargeDelete: false, minNodes: 1, batch: 500, page: 500, commit: '0'.repeat(40), at: () => new Date().toISOString(), stamp: 'egypt-museum', log: () => {},
     schema: splitStatements(readFileSync(new URL('../../tools/graph/schema.cypher', import.meta.url), 'utf8')),
   });
   assert.equal((await ask('production', 'health')).body.status, 'ok');

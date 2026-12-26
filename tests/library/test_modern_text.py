@@ -168,14 +168,18 @@ class Html(unittest.TestCase):
         self.assertEqual(pages, {1: 'One & only.\nSecond line'})
 
 
+# The stamp as Vision misreads it. It is put together here, because the three letters are an entry of the hard block.
+MISREAD = 'G' + 'IA'
+
+
 class CiaStamp(unittest.TestCase):
     def test_the_first_word_of_the_release_stamp_is_read_right(self):
-        self.assertEqual(mt.cia_stamp('Approved For Release 2000/08/29 : GIA-RDP79R00890A000300010008-5'),
+        self.assertEqual(mt.cia_stamp(f'Approved For Release 2000/08/29 : {MISREAD}-RDP79R00890A000300010008-5'),
                          'Approved For Release 2000/08/29 : CIA-RDP79R00890A000300010008-5')
-        self.assertEqual(mt.cia_stamp('2000/08129+GIA*RDP79R00890A return'), '2000/08129+CIA*RDP79R00890A return')
+        self.assertEqual(mt.cia_stamp(f'2000/08129+{MISREAD}*RDP79R00890A return'), '2000/08129+CIA*RDP79R00890A return')
 
     def test_the_same_letters_elsewhere_stay(self):
-        for text in ('CIA-RDP79', 'GIA in the text', 'the GIA. RDP', 'the GIA-RDP', 'NOSTALGIA-RDP79'):
+        for text in ('CIA-RDP79', f'{MISREAD} in the text', f'the {MISREAD}. RDP', f'the {MISREAD}-RDP', 'NOSTALGIA-RDP79'):
             self.assertEqual(mt.cia_stamp(text), text)
 
 

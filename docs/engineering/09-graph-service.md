@@ -59,7 +59,7 @@ relationships: a person who held one office in two terms has both. An edge that 
 same way is loaded once.
 
 **Two bookkeeping nodes** have the label `Meta`. `(:Meta {id: 'sync'})` holds the stamp of this museum, the
-commit, the revision of the projection, the time, and the counts. `(:Meta {id: 'heartbeat'})` holds the time of
+commit, the revision of the projection, the time, and the counts; while a sync writes, also `loading`, the revision that is on its way. `(:Meta {id: 'heartbeat'})` holds the time of
 the last heartbeat. They count against the node limit: two nodes.
 
 The revision (`rev`) is a hash of every node hash and every relationship. It reads no clock. A sync that changes
@@ -164,6 +164,7 @@ reports an error, the sync prints the code and the message with every connection
 | Above the limits | the projection is above 200,000 nodes or 400,000 relationships. This cannot occur with the default limits | Lower `--max-nodes`, `--max-rels` |
 | Stamp | the database has a sync record with another stamp than `egypt-museum`. The secrets point to another museum's instance | Correct the secrets |
 | Foreign nodes | the database holds nodes that are neither `Record` nor `Meta` | Correct the secrets, or empty the instance |
+| Lost relationships | the run takes away more than 2 % of the stored relationships, or more than 5,000, beyond those that go with their nodes or only change | Look at the build; when it is right, start again with `allow_large_delete` |
 | Large delete | the plan removes more than 2% of the stored nodes, or more than 500 | Run with `--allow-large-delete`, after you know why |
 
 A refused run writes nothing, not the constraints either, and ends with exit code 1. `--dry-run` reads the
@@ -208,8 +209,9 @@ counts: in the projection, stored, new, changed, to remove.
 [06-hosting-and-deploy.md](06-hosting-and-deploy.md), section 10, has these steps in the order of the whole first deploy.
 
 After that, the workflow runs every Monday at 05:17 UTC and writes what changed. The scheduled run never does
-a first load (it skips an empty database) and never passes `--allow-large-delete`. A run that writes runs on `main` only; a dry run may run
-on any branch.
+a first load (it skips an empty database) and never passes `--allow-large-delete`. Every run is on `main`,
+the dry run too: this workflow does not hand the secrets of the database to the code of another branch. On a branch, read the plan on
+your own computer: `node tools/graph/sync.ts --dry-run --offline`.
 
 ## 7. The Worker
 
@@ -369,6 +371,11 @@ the revision of the last sync, the endpoint and the question in its fixed form, 
 share one stored answer. The Worker reads the revision from the `Meta` node and keeps it in memory for one
 minute. A sync that changes the graph changes the revision, so every stored answer of the old graph is left
 behind within a minute, without a purge. A sync that changes nothing keeps them.
+
+**While a sync runs, or after one that failed, nothing is stored** (D360). The first change of a sync sets the mark `loading`, the
+last one removes it. Until then the Worker answers and says `no-store`, because an answer can hold old and new facts. It reads
+the revision again after the rows; when that changed in between, the answer is not stored either. The Worker also reads the
+stamp: the database of another museum gives a 503 and gets no heartbeat (`MUSEUM` in the two Wrangler files).
 
 The header `x-graph-cache` says `hit` or `miss`. `health` is never stored. An error is never stored. When the
 database stops answering, a stored answer is still served.

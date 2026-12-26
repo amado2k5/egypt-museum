@@ -1,0 +1,13 @@
+{
+  "about": "Strings that the hard block (tools/safety/blocked.ts) would refuse and that a person read and found harmless. Each entry lets one exact string pass, whole and nowhere inside a longer word or address; no pattern is weakened. An entry with `file` counts in that file only. A new entry needs a reason that a reader can check.",
+  "entries": [
+    {"text": "monument/tomb-of-mesu-isis", "why": "Mesu-Isis, the owner of a tomb, named after the goddess"},
+    {"text": "object/amulette-of-isis-harpocrates-and-nephthys-d-0066", "why": "an amulet of the goddess"},
+    {"text": "object/isis-as-a-cobra-a-2004-0080", "why": "a figure of the goddess"},
+    {"text": "object/isis-in-mourning-72-4127", "why": "a figure of the goddess"},
+    {"text": "object/isis-protecting-osiris-n-5004", "why": "a figure of the goddess"},
+    {"text": "object/pakaresi-and-isis-dining-e-8401", "why": "a stela with the goddess"},
+    {"text": "Rūmīyah, Wahb", "why": "the surname of a scholar, in the form of a library catalogue"},
+    {"text": "temples? (van |d['’])?isis", "file": "schema/early-pictures/photograph-names.json", "why": "a pattern for the temple of the goddess in Dutch and French titles"}
+  ]
+}

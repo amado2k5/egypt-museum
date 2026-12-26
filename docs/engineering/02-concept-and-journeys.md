@@ -114,6 +114,11 @@ as an alias that redirects.
 Crossing pages are built from the two axes: `/at/<reach>/<period>/` ("Aswan and Nubia in the New Kingdom").
 Calendar pages: `/century/<n>/`, `/year/<n>/`, `/day/<mm-dd>/`.
 
+The pages that are no record (the halls, the lists, the days, the years, the pages about the museum) have permanent addresses too.
+They stand in `site/addresses.lock`, one on a line; the check `lock` compares the file with the build. After a build with new
+pages, `node tools/check/addresses.ts --write` writes them in. A page that leaves needs a line under `pages` in `schema/former.json`
+with the page that took its place (D363).
+
 ### 4c. The anatomy of a record page
 
 In reading order, which is also the order without styles or scripts:

@@ -9,6 +9,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { idxUrl } from '../../site/scripts/search-keys.js';
 import { wordUrl } from '../../site/scripts/search-text.js';
 import { GRAPH_QUESTION, GRAPH_RECORD, HEARTBEAT_HOURS, PARTS, familyOf, loadParts, mediaParts, partChecks } from '../../tools/deploy/smoke-parts.mjs';
 import { main as smokeMain } from '../../tools/deploy/smoke.mjs';
@@ -43,6 +44,9 @@ function wholeSite() {
     'atlas/index.json': JSON.stringify({ v: 2, points: 2, top: '/atlas/top.json', files: [{ id: 'nile', file: '/atlas/nile.json', n: 1 }] }),
     'atlas/top.json': '[[24.1,32.9,"place/aswan","Aswan","s",1,60,""]]',
     'atlas/nile.json': '[[25.7,32.6,"place/luxor","Luxor","s",1,60,""]]',
+    'search/index.json': JSON.stringify({ v: 1, split: [], common: [], sk: [], skCommon: [], provinces: [] }),
+    'search/guides.json': JSON.stringify({ v: 1, k: {}, g: [] }),
+    [idxUrl('aswan', new Set()).slice(1)]: JSON.stringify({ v: 1, r: [['/place/aswan/', 'Aswan', 'City', 1]], n: [0] }),
     'search/text/index.json': JSON.stringify({ v: 1, n: 2, per: 16, pages: 2, avg: 6, len: [6, 6], page: [0, 1] }),
     [wordUrl('nile').slice(1)]: JSON.stringify({ v: 1, w: { nile: [1, 2] } }),
     'search/text/p/0.json': JSON.stringify({ v: 1, p: [['/place/luxor/', 'Luxor', 'Luxor', '', 'Luxor stands on the east bank.'], ['/place/aswan/#a-river', 'Aswan', 'Aswan', 'The river', 'The Nile leaves the First Cataract here.']] }),
@@ -53,7 +57,7 @@ function wholeSite() {
 async function graphService(t, { secrets = true } = {}) {
   const fake = new FakeNeo4j({ statements: S.STATEMENTS, lists: S });
   const uri = 'neo4j+s://graph.local.test';
-  const env = { ENVIRONMENT: 'test', ALLOWED_ORIGINS: 'localhost', CACHE_SECONDS: '0', ...(secrets ? { NEO4J_URI: uri, NEO4J_USERNAME: fake.username, NEO4J_PASSWORD: fake.password, NEO4J_DATABASE: fake.database } : {}) };
+  const env = { ENVIRONMENT: 'test', MUSEUM: 'egypt-museum', ALLOWED_ORIGINS: 'localhost', CACHE_SECONDS: '0', ...(secrets ? { NEO4J_URI: uri, NEO4J_USERNAME: fake.username, NEO4J_PASSWORD: fake.password, NEO4J_DATABASE: fake.database } : {}) };
   const server = createServer(async (req, res) => {
     forgetRevision();
     const answer = await handleRequest(new Request(`http://127.0.0.1${req.url}`, { method: req.method }), env, {}, { fetch: fake.fetch, cache: null });
@@ -68,7 +72,7 @@ async function graphService(t, { secrets = true } = {}) {
     const want = project([record(GRAPH_RECORD, 'human', 'Hatshepsut', [['child_of', 'person/thutmose-i'], ['buried_in', 'place/luxor']]), record('person/thutmose-i', 'human', 'Thutmose I'), record('place/luxor', 'city', 'Luxor')]);
     const client = new Neo4jClient({ uri, username: fake.username, password: fake.password, database: fake.database }, { fetch: fake.fetch, sleep: async () => {} });
     await sync(client, want, {
-      dryRun: false, allowLargeDelete: true, minNodes: 1, batch: 500, page: 500, commit: '0'.repeat(40), at: () => new Date().toISOString(), stamp: 'smoke-parts',
+      dryRun: false, allowLargeDelete: true, minNodes: 1, batch: 500, page: 500, commit: '0'.repeat(40), at: () => new Date().toISOString(), stamp: 'egypt-museum',
       schema: splitStatements(readFileSync(new URL('tools/graph/schema.cypher', ROOT), 'utf8')), log: () => {},
     });
   };
@@ -112,6 +116,7 @@ test('a whole museum passes, with every part asked for', async (t) => {
     'the land under the atlas: the first part of /tiles/black-land.pmtiles', 'the land under the atlas: the last part of /tiles/papyrus.pmtiles',
     'a picture of the family "pack": /media/met/2-960.avif', 'a picture of the family "plates": /media/description/1-960.avif', 'a picture of the family "av": /media/film/f-320.avif',
     'a 3D model: /media/petrie/m.glb', 'a film: the first part of /media/film/f.mp4', 'a film: the last part of /media/film/f.mp4', 'a sound: the first part of /media/sound/s.m4a',
+    'the search: /search/index.json answers', 'the search: /search/guides.json is the one of this build', 'the search: "Aswan" finds /place/aswan/',
     'the texts: their index /search/text/index.json answers', 'the texts: a search for "Nile" finds passages', 'the texts: the passage found is in /search/text/p/0.json and its page answers',
     'the graph service: /api/graph/health is answered by the graph Worker', `the graph service: a fixed question is answered (${GRAPH_QUESTION})`,
   ]) assert.ok(text.includes(`ok    ${name}`), `missing check: ${name}\n${text}`);
@@ -130,6 +135,8 @@ test('one missing part makes the test red, and the sentence says what is missing
     [['description/1-960.avif'], /a picture of the family "plates": \/media\/description\/1-960\.avif {2}\(it is not in the bucket: run the workflow "Media"/, 1, 'media-sample'],
     [['petrie/m.glb'], /a 3D model: \/media\/petrie\/m\.glb {2}\(it is not in the bucket/, 1, 'media-sample'],
     [['film/f.mp4'], /a film: the first part of \/media\/film\/f\.mp4 {2}\(it is not in the bucket/, 2, 'media-sample'],
+    [['search/index.json'], /the search: \/search\/index\.json answers .*the search would find nothing/, 1],
+    [[idxUrl('aswan', new Set()).slice(1)], /the search: "Aswan" finds \/place\/aswan\/ {2}\(the files of the name are missing/, 1],
     [['search/text/index.json'], /the texts: their index .* the search in the texts would find nothing/, 1],
     [[wordUrl('nile').slice(1)], /the texts: a search for "Nile" finds passages {2}\(no passage was found/, 1],
     [['search/text/p/0.json'], /the texts: the passage found is in \/search\/text\/p\/0\.json/, 1],
@@ -210,7 +217,7 @@ test('the parts are asked for by name, and only when they are asked for', async 
   const calls = [];
   const none = await partChecks({ parts: [], get: async (path) => { calls.push(path); }, ...(await loadParts({ parts: [], tilesList: '/nowhere', mediaIndex: '/nowhere' })) });
   assert.deepEqual([none.checks, none.warnings, calls], [[], [], []]);
-  for (const parts of ['atlas,film', 'graph,', 'Atlas']) await assert.rejects(smokeMain(['--origin', site.origin, '--parts', parts], { env: {}, log: () => {} }), (error) => error.usage === true && /the parts are atlas, media, texts, graph/.test(error.message), parts);
+  for (const parts of ['atlas,film', 'graph,', 'Atlas']) await assert.rejects(smokeMain(['--origin', site.origin, '--parts', parts], { env: {}, log: () => {} }), (error) => error.usage === true && /the parts are atlas, media, search, texts, graph/.test(error.message), parts);
   assert.equal(familyOf('pack-0007.tar'), 'pack');
   assert.equal(familyOf('plates-0001.tar'), 'plates');
 });

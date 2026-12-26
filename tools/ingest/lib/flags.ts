@@ -68,7 +68,7 @@ const HAIR_WORK = /\bwigs?\b|\bhair ?pieces?\b|\bhair extensions?\b|\bextensions
 const HAIR_WORDS = /\b(?:human )?hair\b(?: \((?:probably|possibly) human\))?/g;
 const ANIMAL_REMAINS = new RegExp(`\\banimal remains\\b|\\bsacred animal\\b|\\banimal mumm|\\b${ANIMAL}s? bones?\\b`);
 // A title that names the remains first, or says that the object holds them.
-const TITLE_LEAD = /^\s*(?:(?:the|an?|egyptian|partial|unwrapped|wrapped|naturally|contracted|upper|lower|part of an?) ){0,3}(?:(?:head|hands?|foot|feet|arms?|legs?|body|face|skull|remains) of (?:an? |the )?(?:[a-z]+ )?)?(?:human )?(?:mumm(?:y|ies)|mummified|skulls?|skeletons?|embalmed)\b/;
+const TITLE_LEAD = /^\s*(?:(?:the|an?|[a-z]{3,}(?:ian|ean|ish|ese|itic|[nq]i)|partial|unwrapped|wrapped|naturally|contracted|upper|lower|part of an?) ){0,3}(?:(?:head|hands?|foot|feet|arms?|legs?|body|face|skull|remains) of (?:an? |the )?(?:[a-z]+ )?)?(?:human )?(?:mumm(?:y|ies)|mummified|skulls?|skeletons?|embalmed)\b/;
 const TITLE_HOLDS = /\b(?:and|with|containing|contains|including|holding|enclosing)\s+(?:the |an? |its |his |her |their )?(?:[a-z]+ ){0,2}?(?:mumm(?:y|ies)|mummified (?:bod|remains|human|man|woman|child)|skeletons?|skulls?)\b/;
 
 function strip(text: string): string {

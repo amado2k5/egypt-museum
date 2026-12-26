@@ -1,6 +1,7 @@
 // The media publisher and its tar reader, against an S3 held in memory. The packs are made in a temporary folder
 // by the test; no pack is ever in git.
 import assert from 'node:assert/strict';
+import { uploadRule } from '../../tools/deploy/lib/uploadable.ts';
 import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -15,7 +16,7 @@ import {
 import { bytesOf, fakeS3, jsonOf, sha256, tarOf, testStore, writeTree } from './helpers.js';
 
 const B = 'islam-museum-uat';
-const quiet = { log: () => {}, pause: async () => {}, sameKeySpacingMs: 0 };
+const quiet = { rule: () => undefined, log: () => {}, pause: async () => {}, sameKeySpacingMs: 0 };
 
 const MEDIA = {
   'met/1-960.avif': bytesOf(3000, 1),
@@ -397,11 +398,66 @@ test('the command line reads derived/media by default and goes to the bucket of 
   const fx = await mediaFixture(t);
   const s3 = fakeS3();
   const makeStore = (target) => testStore(s3, { bucket: target.bucket });
-  const result = await main(['--environment', 'production', '--index', fx.index, '--max-writes', '100'], { env: {}, log: () => {}, makeStore, download: fx.download });
+  const result = await main(['--environment', 'production', '--index', fx.index, '--max-writes', '100'], { env: {}, log: () => {}, makeStore, rule: () => undefined, download: fx.download });
   assert.equal(result.published, true);
   assert.ok(s3.objects.has('islam-museum-search/egypt/media/met/1-960.avif'));
   assert.ok(![...s3.objects.keys()].some((key) => key.startsWith('islam-museum-uat/')));
   for (const argv of [[], ['--environment', 'staging'], ['--environment', 'uat', '--delete'], ['--environment', 'uat', '--max-writes', 'x', '--index', fx.index]]) {
-    await assert.rejects(main(argv, { env: {}, log: () => {}, makeStore, download: fx.download }), (error) => error.usage === true, argv.join(' '));
+    await assert.rejects(main(argv, { env: {}, log: () => {}, makeStore, rule: () => undefined, download: fx.download }), (error) => error.usage === true, argv.join(' '));
   }
+});
+
+test('a file that no record may publish is refused, and nothing is written', async (t) => {
+  const fx = await mediaFixture(t);
+  const s3 = fakeS3();
+  const index = await loadMediaIndex(fx.index);
+  const rule = (k) => (k === 'met/1-960.avif' ? 'media/met-1 is flagged prophet-depiction and is never shown' : undefined);
+  for (const more of [{}, { requireComplete: true }]) await assert.rejects(publishMedia({ store: testStore(s3), index, download: fx.download, ...quiet, rule, ...more }), /1 file\(s\) of the index may not be published: met\/1-960\.avif/);
+  await assert.rejects(publishMedia({ store: testStore(s3), index, download: fx.download, ...quiet, rule: undefined }), /the rule on which files may be published is missing/);
+  assert.equal(s3.objects.size, 0);
+  assert.deepEqual(fx.downloads, []);
+});
+
+test('other bytes under a name that is in use are refused', async (t) => {
+  const fx = await mediaFixture(t);
+  const s3 = fakeS3();
+  const index = await loadMediaIndex(fx.index);
+  await publishMedia({ store: testStore(s3), index, download: fx.download, ...quiet });
+  index.files.set('met/1-960.avif', { ...index.files.get('met/1-960.avif'), h: 'd'.repeat(64) });
+  s3.ops.length = 0;
+  await assert.rejects(publishMedia({ store: testStore(s3), index, download: fx.download, ...quiet }), /give each changed file a new name \(met\/1-960\.avif\)/);
+  assert.deepEqual(s3.ops.map((op) => op.op), ['get']);
+});
+
+test('the plan says which files of the bucket belong to pictures that are not shown any more, without their address', async (t) => {
+  const fx = await mediaFixture(t);
+  const index = await loadMediaIndex(fx.index);
+  const one = { h: 'c'.repeat(64), n: 1 };
+  const rule = uploadRule([{ id: 'media/later-9', flags: ['prophet-depiction'], x: { base: 'later/nine' }, lic: 'cc0' }], { cc0: { copy: true } });
+  const plan = makeMediaPlan({ index, live: { v: 1, files: { 'later/nine-960.avif': one, 'old/gone-960.avif': one } }, rule: (k) => (index.files.has(k) ? undefined : rule(k)) });
+  assert.equal(plan.extra, 2);
+  assert.deepEqual(plan.withdrawn.map((w) => w.k), ['later/nine-960.avif']);
+  const text = formatMediaPlan(plan, { environmentName: 'uat', bucket: B }).join('\n');
+  assert.match(text, /media\/later-9 is flagged prophet-depiction/);
+  assert.doesNotMatch(text, /later\/nine/);
+});
+
+test('the rule: a record that publishes the file, a licence to copy, and nobody who is never shown', () => {
+  const file = (base) => ({ base, w: [400], ow: 500, oh: 500, fmt: 'avif' });
+  const rule = uploadRule([
+    { id: 'media/a', file: file('met/1'), lic: 'cc0' },
+    { id: 'media/b', file: file('met/2'), lic: 'nc' },
+    { id: 'media/c', file: file('met/3'), lic: 'cc0', flags: ['prophet-depiction'] },
+    { id: 'media/d', file: file('met/4'), lic: 'cc0', rel: [['depicts', 'person/x', {}]] },
+    { id: 'media/e', file: file('met/5'), lic: 'cc0' },
+    { id: 'person/x', flags: ['no-depiction'], img: ['media/e'] },
+  ], { cc0: { copy: true }, nc: { copy: false } });
+  assert.equal(rule('met/1-400.avif'), undefined);
+  assert.equal(rule('share/met/1.jpg'), undefined);
+  assert.match(rule('met/1-123.avif'), /publishes no file of this name/);
+  assert.match(rule('met/2-400.avif'), /does not allow copying/);
+  assert.match(rule('met/3-400.avif'), /never shown/);
+  assert.match(rule('met/4-400.avif'), /picture of person\/x/);
+  assert.match(rule('met/5-400.avif'), /picture of person\/x/);
+  assert.match(rule('met/6-400.avif'), /no media record names it/);
 });

@@ -15,10 +15,10 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 const workflow = readFileSync(join(ROOT, '.github', 'workflows', 'neo4j-sync.yml'), 'utf8');
 const validate = readFileSync(join(ROOT, '.github', 'workflows', 'validate.yml'), 'utf8');
 const uses = (text: string): string[] => [...text.matchAll(/^\s*uses:\s*(\S+)/gm)].map((m) => m[1]);
-/** The shell script of a step, without its indent. The workflow has two scripts: who may start it, and the sync. */
+/** The shell script of a step, without its indent. The workflow has three scripts: who may start it, main only, and the sync. */
 const scriptOf = (step: string): string => {
   const lines = workflow.split('\n');
-  assert.equal(lines.filter((line) => /^ {8}run: /.test(line)).length, 2, 'the workflow has two scripts');
+  assert.equal(lines.filter((line) => /^ {8}run: /.test(line)).length, 3, 'the workflow has three scripts');
   const at = lines.indexOf(`      - name: ${step}`);
   assert.ok(at > 0, `the workflow has the step "${step}"`);
   const start = lines.findIndex((line, i) => i > at && /^ {8}run: \|$/.test(line));
@@ -120,7 +120,8 @@ test('only a scheduled run, or a run started by hand on main with the box cleare
   // Anything that is not a clear "false" is a dry run.
   for (const value of ['', 'False', 'no', '0', 'true ']) assert.equal(run('workflow_dispatch', value, 'false').args, `${base} --dry-run`, JSON.stringify(value));
   for (const event of ['push', 'pull_request', '']) assert.equal(run(event, 'false', 'true').args, `${base} --dry-run`, event);
-  // A run that writes runs on main only; a dry run may run on any branch.
+  // No run gets the secrets on another branch: a step of its own stops it before the checkout. The script refuses a write too.
+  assert.match(workflow, / {6}- name: The secrets of the database are for main only\n {8}if: \$\{\{ github\.ref != 'refs\/heads\/main' \}\}\n {8}run: \|\n[\s\S]*? {10}exit 1\n\n {6}- name: Check out the commit\n/);
   const branch = run('workflow_dispatch', 'false', 'false', 'refs/heads/set-graph-service');
   assert.deepEqual([branch.status, branch.args], [1, null]);
   assert.match(branch.out, /::error::A sync that writes runs on main only/);

@@ -5,7 +5,7 @@
 //
 //   node tools/deploy/smoke.mjs --origin <https://egypt.islam.museum | https://uat-egypt.islam.museum | http://127.0.0.1:PORT>
 //        [--robots allow|noindex] [--dist dist] [--sample 20] [--changed <file>] [--media-index derived/media]
-//        [--parts atlas,media,texts,graph] [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]
+//        [--parts atlas,media,search,texts,graph] [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]
 //   Environment variable (optional): INDEXNOW_KEY. When it is set, the key file /<key>.txt is checked too.
 //
 //   --robots        the ROBOTS setting the Worker runs with: "allow" (production, the default) or "noindex" (UAT)
@@ -14,7 +14,7 @@
 //   --changed       the list of changed page addresses that the publisher wrote; a few of them are tested too
 //   --media-index   the media index (derived/media). With it, a few media files and a range request are tested
 //   --parts         the parts of the museum that must be there, separated by commas (smoke-parts.mjs). The deploy
-//                   workflows name all four, so a deploy cannot end green with one of them missing. "media" reads
+//                   workflows name all five, so a deploy cannot end green with one of them missing. "media" reads
 //                   the index of --media-index, "atlas" the list of --tiles
 //   --marker        a text that the home page must contain
 //   --wait-seconds  how long to keep asking before a failure is final. A new Custom Domain's DNS record and
@@ -272,8 +272,13 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
   // Addresses that are not pages.
   const missing = await get('/no-such-page-smoke-test/');
   check('an unknown address answers 404, not 200', missing.status === 404, describe(missing));
-  if (build && Object.hasOwn(build.files, '404.html')) check('the 404 answer is the built 404 page', (header(missing, 'content-type') ?? '').startsWith('text/html'), `content-type: ${header(missing, 'content-type')}`);
-  await missing.body?.cancel();
+  const missingBytes = new Uint8Array(await missing.arrayBuffer());
+  if (build) {
+    // The 404 answer has no ETag, so its bytes are compared: as they are, or without the one tag of the zone's edge.
+    const bare = withoutEdgeScript(missingBytes, origin);
+    const same = [missingBytes, ...(bare.count === 1 ? [bare.bytes] : [])].some((bytes) => sha256(bytes) === build.files['404.html']?.h);
+    check('the 404 answer is the 404 page of this build', (header(missing, 'content-type') ?? '').startsWith('text/html') && same, build.files['404.html'] ? `content-type: ${header(missing, 'content-type')}; the bytes ${same ? 'agree' : 'differ from the built page'}` : 'the build has no 404.html');
+  }
   const hidden = await get(`/${MANIFEST_PATH}`);
   check(`/${MANIFEST_PATH} is not served`, hidden.status === 404, describe(hidden));
   await hidden.body?.cancel();
@@ -322,7 +327,7 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
   }
   // Every other stylesheet and script. New pages with an old script are a broken page, and no page shows it: on
   // 25 December 2026 seven of these files were old at the edge, and the test, which read site.css alone, named none.
-  const code = build ? Object.keys(build.files).filter((path) => /^assets\/.+\.(css|js)$/.test(path) && path !== 'assets/site.css').sort(byCodeUnit) : [];
+  const code = build ? Object.keys(build.files).filter((path) => /\.(css|js|mjs)$/.test(path) && path !== 'assets/site.css').sort(byCodeUnit) : [];
   if (code.length) {
     const wrong = [];
     for (const path of code) {
@@ -402,7 +407,7 @@ export async function smoke({ origin, robots = 'allow', dist = null, sample = 20
   }
 }
 
-const USAGE = 'usage: node tools/deploy/smoke.mjs --origin <origin> [--robots allow|noindex] [--dist dist] [--sample 20] [--changed <file>] [--media-index derived/media] [--parts atlas,media,texts,graph] [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]';
+const USAGE = 'usage: node tools/deploy/smoke.mjs --origin <origin> [--robots allow|noindex] [--dist dist] [--sample 20] [--changed <file>] [--media-index derived/media] [--parts atlas,media,search,texts,graph] [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]';
 
 /** The command line. Returns the exit code. */
 export async function main(argv, { env = process.env, log = console.log, fetch: ask = fetch } = {}) {

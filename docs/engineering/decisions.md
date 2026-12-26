@@ -2225,3 +2225,25 @@ bucket still has their files until somebody deletes them there (`06`, section 10
 **D358 · The Worker judges the age of its edge copies, and the smoke test compares every stylesheet and script.** The deploy of sets 38 to 41 (run 51732654403) went red: the edge of the zone gave the old `site.css` for more than 50 minutes,
 although the copy said five. Seven more stylesheets and scripts were old, and the test named none of them. With them the live atlas showed four filters named "undefined": a new list of places, read by an old script. Each copy now carries the time at
 which it was made, and one that is too old, or has no time, is not used. The deploy form has a new field, `announce_all`, because a run that stops at the smoke test tells IndexNow nothing and the next one finds no change. The reasons and what was set aside: `06`, H26 and H27.
+
+**D359 · The hard block is the engine's list, and it reads every file.** The eight museums after this one share an engine, and its builders compared it with our code and named 31 differences. The largest: our block list had 6 patterns and read some folders, line by
+line. The engine's has 82 entries and finds names over two lines, in addresses, in other scripts and with look-alike letters. It now reads every tracked text file and every file name here, and prints the number of an entry, never its name. Eight harmless strings
+that it finds were read one by one and stand word for word in `schema/blocked-reviewed.json`. Set aside: exceptions by file or by pattern, because the next text in that file would pass unread.
+
+**D360 · While the graph database is being loaded, the explorer answers and keeps nothing.** A load writes in many steps, and an answer in between can mix old and new facts. The engine lets its graph service rest during a load. Here it goes on: a load that fails would
+otherwise close the explorer until a person comes. The Worker sees the mark of the load, answers, and lets nobody store the answer. The sync also refuses to take away many relationships, and every part asks first whether the database carries this museum's stamp.
+
+**D361 · The records decide what is uploaded, and a deploy checks more before it writes.** The upload of pictures asks each record: a hidden picture, or one without a licence to copy, is refused, and so are new bytes under an old name. All 120,930 files of today pass.
+The deploy bundles both Workers before the first page goes out, refuses a build with fewer than 130,000 pages, never skips the look for the pictures, and asks whether islam.museum's cleanup spares our folder. After it, the smoke test compares the "not found" page
+and looks one name up in the search.
+
+**D362 · A statement on a record with two sources says which one.** 43 records had one that did not. The order of the chapters now names its source. The library's links from a person to a book need none: the edge leads to the book, and the book is the source. Three Arabic
+names of events had been written by the museum itself; two are gone, and the third has the form that Wikidata gives.
+
+**D363 · The lists have permanent addresses too.** The check `addresses` knew records and stories only. The 5,708 pages that are no record now stand in `site/addresses.lock`. Later pages of a list are left out: their number follows the records.
+
+**D364 · The words of a search stay on the device.** The address of a search was `/search/?q=…`, so the network saw the words. It is `/search/#q=…` now; a browser sends that part to no server. Old addresses are still read. Without scripts the form sends the words as before,
+because it has no other way, and the privacy page says so.
+
+**D365 · Four of the 31 differences stay.** "No known copyright restrictions" is still copied (D145; the question is with the founder). The open data still lists the records of hidden pictures, because the brief says "described and linked", and they give only the page of
+the source (D134). The preview card of a contested record is not blocked by a rule of its own, because none of the 29 has a picture. The files of hidden pictures in the bucket are listed by the Media workflow, and a person deletes them.
