@@ -380,8 +380,8 @@ A probe outside the test (the three browsers, on macOS):
   inverse drops damage marks. A damage mark reaches a text only as Unicode.
 - **568 signs of Extended-A have no glyph** in NewGardiner 3.10 (section 3).
 - **Columns.** Text that runs from top to bottom is not supported.
-- **Real devices.** The test ran in the three Playwright browsers on one Mac. Safari on a phone, Chrome on
-  Android and Windows were not tested. A screen reader was not tested; the markup is `role="img"` with a label.
+- **Real devices.** The test ran in the three Playwright browsers on one Mac. Chrome on
+  Android and Windows were not tested. The names of Hatshepsut and of Ramesses II were looked at in the Safari of iOS 26 (simulator) on 25 December 2026, and are right. A screen reader was not tested; the markup is `role="img"` with a label.
   Print, forced colours and narrow screens were not tested.
 - **The spelling of the names** was not checked against the book index. The engine draws what the source says.
 

@@ -910,3 +910,22 @@ set closes most of their points; the rest are in work.
 - **The robot looked at one file and spoke for eight.** Seven more stylesheets and scripts were old, and the smoke test did not say so. It compares every one of them now, and it says whether the bucket is old or only the copy.
 - **We had written "five minutes" and never measured it.** The list of things that only a real deploy can prove had an open line about exactly this. The first deploy could not answer it, because on the first evening nothing was old.
 - **Nobody told the search engines.** The run stopped before that step, and the next deploy would have found nothing new to tell. The deploy form has a new box for this case.
+
+## 26 December 2026 · Set 43 · A walk with a telephone
+
+- **Green again.** The founder started the deploy with the repair of Set 42. All 113 questions had the right answer, the atlas has its four filters with their names, and the search engines were told of 140,967 pages.
+- **A walk with a telephone.** Until now three test browsers had looked at the museum, and never the Safari of an iPhone. With Apple's simulator the builder walked through the live museum: a search typed on the glass keys, the atlas, the web
+  around Hatshepsut, a pot of basalt turned with one finger, the pyramids of 1897 as a film, the names of Ramesses II in their palace fronts and rings, by day and by night, upright and sideways. One thing was wrong: the button beside the search field
+  covered one side of the ring that shows where you are. The ring lies on top now.
+- **All 947 cards of places, monuments, gods and states, seen by eye.** They lay on nine sheets, buildings beside buildings. Three were enlarged: a bust with a halo, which the Metropolitan Museum calls the head of Spring; a dancer between two men; and a saint's
+  flask from the Kharga oasis, whose figure no museum names. All three stay.
+- **The door from the older sister is open.** islam.museum has a banner for this museum below "Ask islam.museum", with the Nile on it, and a link in its header and its footer, in seven languages. The founder had it merged on 25 December
+  ([pull request 11990](https://github.com/amado2k5/islam-museum/pull/11990)). It is live: the first page of all seven languages leads here. The other way holds too: 2,300 addresses of islam.museum stand on our pages, and all of them are pages of its new build.
+- **A letter to the next museum.** Morocco is being built already, and other countries will follow. What this build learned the hard way stands on a few pages now (`docs/engineering/20-next-country.md`), and what Morocco learned when it copied our engine stands there too.
+
+**What went wrong, and what it taught.**
+
+- **The Mac stopped, and with it an hour of small things.** At 01:23 on 25 December the whole machine restarted while several heavy jobs ran. Every memory disk was empty afterwards, and this set had not been committed. The record of the session still held each
+  edit, so nothing is lost, but that was luck. Small sets go to GitHub at once now.
+- **A disk that was no longer only ours.** The builder ejected its own memory disk, and another session was using it. The list of its folders was on the screen, in the same command that ejected it.
+- **A rule that we had changed only in words.** We had decided long ago that a loose braid of hair is the hair of a person. We repaired the two braids that we knew, by hand, and left the rule as it was. The third braid came in with 6,000 later objects.

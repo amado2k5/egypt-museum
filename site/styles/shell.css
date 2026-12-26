@@ -35,6 +35,8 @@ body {
   border: 1px solid var(--line-strong); border-right: 0; border-radius: 2px 0 0 2px; font: 400 var(--t--1)/1 var(--sans);
 }
 .find input::placeholder { color: var(--text-muted); opacity: 1; }
+/* The field and its button touch. The one with the focus lies on top, or its neighbour covers a side of the ring. */
+.find :focus-visible { position: relative; z-index: 1; }
 .find button, .sw {
   min-height: 2.75rem; padding: 0 var(--s-3); background: var(--bg); color: var(--text);
   border: 1px solid var(--line-strong); border-radius: 0 2px 2px 0; font: 500 var(--t--1)/1 var(--sans);

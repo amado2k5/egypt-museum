@@ -218,7 +218,7 @@ facts about a Worker come from `school.islam.museum`, which is a Worker on a Cus
    after the upload, all eight stylesheets and scripts that the deploy had changed were still answered with the bytes
    of the deploy before, in the smoke test and from this machine, while `HEAD`, which is answered from the bucket,
    named the new files. The `.json` files that were compared were new. The live atlas showed four filters named "undefined"; the same page was right when a test browser got the scripts of the build. The zone's own `max-age=14400` (point 1) makes
-   a setting of the zone the likely cause; the setting itself was not read. Decision H26 makes it harmless.
+   a setting of the zone the likely cause; the setting itself was not read. Decision H26 makes it harmless: in the deploy after the repair every stylesheet and script was new 21 seconds after the new Worker was up.
 
 What this means for this museum:
 
@@ -539,16 +539,18 @@ The numbers are those of the plans of 24 December 2026 for set 38, from an empty
 of the day is right, and this page is only an example.** "Operations" are Class A operations of R2: $4.50 for a million,
 after a free million in each month. The free million belongs to the whole Cloudflare account, so islam.museum uses it too.
 
-### What to start next (written 25 December 2026, UTC)
+### What to start next (written 26 December 2026, UTC)
 
-The founder started Media (run 51731487701), Neo4j sync (51732501419) and Deploy production (51732654403) for sets 38 to 41. All pictures, the graph and all 146,803 changed files are in place. The deploy ended red at its last check: the edge still
-gave old stylesheets and scripts (section 4, point 6). The repair is in the Worker, so it needs one more deploy, a small one:
+The live museum shows commit a4127757. The founder started the pictures (run 51731487701), the graph (51732501419) and the pages (51732654403) of sets 38 to 41. That deploy ended red at its last check (section 4, point 6).
+The deploy with the repair, run 51742255187 of 25 December, passed all 113 checks, and IndexNow received 140,967 addresses. A second run of the same commit on 26 December (51949977994) found nothing to write and passed too.
+
+Nothing is urgent. Set 43 changes one stylesheet; it can wait for the next set:
 
 | # | Workflow | Branch | Inputs | What it will do |
 |---:|---|---|---|---|
-| 1 | **Deploy production** | `main` | `plan_only` not set, `max_writes` as it stands (20000), `announce_all` **set** | A few files, the two Workers, the smoke test, then IndexNow for every page |
+| 1 | **Deploy production** | `main` | all fields as they stand | One file, the two Workers, the smoke test. Media and the Neo4j sync are up to date |
 
-**One thing by hand, after that deploy.** Four pictures were hidden after they had gone to the bucket (D357). No page names them after the deploy, and the publisher never deletes. In the Cloudflare dashboard, open the bucket and
+**One thing by hand, still open on 26 December.** Four pictures were hidden after they had gone to the bucket (D357). No page names them after the deploy, and the publisher never deletes. In the Cloudflare dashboard, open the bucket and
 delete these twelve objects below `egypt/media/later/`, and then purge their twelve addresses `https://egypt.islam.museum/media/later/…` from the cache:
 
 - `cleveland-131998-400.avif`, `cleveland-131998-960.avif`, `cleveland-131998-1920.avif`
