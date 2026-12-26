@@ -703,6 +703,14 @@
   "work/hassan-diwan-elegy-for-hamza-tusail": "Its record at islam.museum does not name Egypt: the letters of the Arabic name of Egypt stand there inside another word (tools/ingest/lib/names-egypt.ts)",
   "work/soka-afrika": "Nothing that Wikidata says of it ties it to Egypt (Q20649314, schema/belong.json)",
   "work/towards-a-just-monetary-system": "Its record at islam.museum does not name Egypt: the letters of the Arabic name of Egypt stand there inside another word (tools/ingest/lib/names-egypt.ts)",
-  "work/you-will-die-at-20": "Nothing that Wikidata says of it ties it to Egypt (Q79359841, schema/belong.json)"
+  "work/you-will-die-at-20": "Nothing that Wikidata says of it ties it to Egypt (Q79359841, schema/belong.json)",
+  "person/adel-abdel-bari": "The source gives no account of this person that the museum can use",
+  "person/hesham-ashmawy": "The source gives no account of this person that the museum can use",
+  "person/mamdouh-ismail": "The source gives no account of this person that the museum can use",
+  "person/shawqi-al-shaykh": "The source gives no account of this person that the museum can use",
+  "group/building-and-development-party": "The source gives no account of this group that the museum can use",
+  "group/safety-and-development-party": "The source gives no account of this group that the museum can use",
+  "group/democratic-jihad-party": "The source gives no account of this group that the museum can use",
+  "group/tagarrod": "The source gives no account of this group that the museum can use"
  }
 }
