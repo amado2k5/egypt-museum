@@ -83,3 +83,14 @@ This note is a summary. The full record is in the public repository `amado2k5/eg
 - Before each large merge, let a fresh agent with no part in the work review it against the brief. In both museums this found faults that every green check had passed.
 - Measure before you tell the founder that something "takes days". We once said that of a copy job; in memory it took 26 seconds.
 - Never write a security risk or a founder's private matter into the public repository. Put it in the report to the founder.
+
+## 9. Repairs of the engine to take over
+
+Eight museums (Turkey, Iraq, Syria, Indonesia, Pakistan, Yemen, Sudan, Algeria) share one engine, `amado2k5/museum-engine`. Morocco has a copy of its own. Since 26 December 2026 every repair of Egypt's engine gets a line here, in the pull request that brings the repair or in the next one: the commit, and what it fixes. The newest stands on top. Whoever keeps another engine reads from the top down to the last line taken over.
+
+| Commit | Date | What it fixes | Files |
+|---|---|---|---|
+| `64c22cbf` | 26 December 2026 | The button beside the search field covered one side of the focus ring | `site/styles/shell.css` (`.find :focus-visible`) |
+| `bfd4edb4` | 25 December 2026 | Cloudflare's edge served old styles and scripts for more than 50 minutes after a deploy. The Worker now judges the age of each copy itself, and the check after a deploy compares every stylesheet and script | `workers/site/src/handler.js`, `tools/deploy/smoke.mjs`, `tools/deploy/publish.mjs`, `.github/workflows/deploy.yml` |
+
+A change of Egypt's records, texts or pictures is not an engine repair and does not stand here.
