@@ -30,6 +30,7 @@ const WANT = new Set([
   'P84', 'P170', 'P112', 'P88', 'P127', 'P195', 'P217', 'P189', 'P180', 'P149', 'P186', 'P608', // monuments, objects
   'P50', 'P57', 'P58', 'P161', 'P162', 'P86', 'P577', 'P136', 'P364', 'P407', 'P495', 'P921', 'P179', // works
   'P1365', 'P1366', 'P155', 'P156', 'P793', 'P710', 'P1344', 'P607', 'P166', 'P69', 'P108', 'P463', 'P102', // links
+  'P945', 'P1416', // allegiance and affiliation: read by the hard block only (lib/leftout.ts)
   'P800', 'P737', 'P1066', 'P802', 'P184', 'P185', 'P551', 'P937', 'P159', 'P740', 'P1001', 'P641', 'P54', 'P856',
 ]);
 // Qualifiers kept on a claim. Where a qualifier has more than one value, the first is kept; of P1480 all are

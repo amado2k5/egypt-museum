@@ -113,7 +113,7 @@ export const NON_MATCHES: NonMatch[] = [
 const LIST: Source[] = [
   {
     label: 'ISIL',
-    acr: ['ISIS', 'ISIL', 'ISID', 'EIIL', 'NIIS', 'DAIS', 'DEAS', 'DAES'], low: ['ISIS', 'ISIL', 'ISID', 'EIIL', 'NIIS', 'DEAS', 'DAES'],
+    acr: ['ISIS', 'ISIL', 'ISKP', 'ISID', 'EIIL', 'NIIS', 'DAIS', 'DEAS', 'DAES'], low: ['ISIS', 'ISIL', 'ISID', 'EIIL', 'NIIS', 'DEAS', 'DAES'],
     cased: `Deas|Daes|Isis (?:${FIGHTERS})|Islamic State|ISLAMIC STATE|(?<!(?:[Uu]n|[Aa]ucun|[Cc]et|[Cc]haque|[Tt]out|[Pp]remier|[Nn]ouvel|[Ff]utur|[Gg]rand) )Etat islamique|ETAT ISLAMIQUE`,
     whole: 'da ?esh|da ?ish',
     latin: 'daesh|daech|islamic state (?:in|of) (?:iraq|syria|al sham|the levant|khorasan|khurasan)|islamic state (?:group|militants?|fighters?)|(?:so called|self (?:styled|proclaimed|declared)) islamic state'
