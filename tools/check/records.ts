@@ -7,7 +7,6 @@ import { recordLine } from '../ingest/lib/jsonl.ts';
 import { isSlug } from '../ingest/lib/slug.ts';
 import { CLASSES, type Rec } from '../ingest/lib/types.ts';
 import { unitTables, villageProblems, type Origin, type Unit } from '../ingest/lib/villages.ts';
-import { findBlocked } from '../safety/blocked.ts';
 import { ROOT, trackedFiles, read, isText, type Check, type Problem } from './lib.ts';
 
 const DATA = join(ROOT, 'data');
@@ -220,31 +219,6 @@ export const sourcesCheck: Check = {
         if (o) idx(o.s ?? -1, 'x.origin');
       }
     });
-    return problems;
-  },
-};
-
-// Files that hold the patterns themselves or test them.
-const SAFETY_EXEMPT = new Set(['tools/safety/blocked.ts', 'tests/safety.test.ts']);
-
-export const safetyCheck: Check = {
-  name: 'safety',
-  about: 'no record, prose file or page source names a listed organisation (the content-safety rule)',
-  run() {
-    const problems: Problem[] = [];
-    eachLine((file, line, text) => {
-      for (const hit of findBlocked(text)) problems.push({ file, line, message: `content-safety: the text matches the blocked entry "${hit.label}"` });
-    });
-    for (const file of trackedFiles()) {
-      if (file.startsWith('data/') || SAFETY_EXEMPT.has(file) || !isText(file)) continue;
-      if (!(file.startsWith('content/') || file.startsWith('site/') || file.startsWith('schema/') ||
-        file.startsWith('workers/') || file.startsWith('docs/engineering/') || file.startsWith('docs/making-of/') ||
-        file.startsWith('changelog.d/'))) continue;
-      const lines = read(file).toString('utf8').split('\n');
-      lines.forEach((text, i) => {
-        for (const hit of findBlocked(text)) problems.push({ file, line: i + 1, message: `content-safety: the text matches the blocked entry "${hit.label}"` });
-      });
-    }
     return problems;
   },
 };

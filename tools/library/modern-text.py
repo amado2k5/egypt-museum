@@ -44,7 +44,7 @@ WORK = Path(os.environ.get('EGYPT_WORK', '/Volumes/egypt-build/out'))
 TABLE = Path(__file__).with_name('modern-documents.json')
 MIN_LAYER = 40
 # The stamp on every page of a released CIA paper carries the number of the document (CIA-RDP…). On a faint scan Vision
-# reads its first letter as G or O: "GIA-RDP…".
+# reads its first letter as G or O.
 CIA_STAMP = re.compile(r'\b[CGO][IL]A(?=[^\w\s]?RDP\d)')
 
 TEI = '{http://www.tei-c.org/ns/1.0}'
