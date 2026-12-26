@@ -9,7 +9,7 @@ name: Neo4j sync
 # Only the repository owner or an admin may start it by hand. Started by hand it is a dry run unless the box is
 # cleared: it reads the database, prints the plan and writes nothing. Every Monday it runs for real, but only on a database that a sync started by hand has filled before:
 # the first load is a person's decision, and until then the Monday run does nothing and says so. Every run is on
-# main: the secrets of the database are never given to the code of another branch. On another branch, read the plan
+# main: this workflow does not hand the secrets of the database to the code of another branch. On another branch, read the plan
 # on your own computer: node tools/graph/sync.ts --dry-run --offline.
 #
 # The four secrets are read from the environment of one step and are never printed. The database name always

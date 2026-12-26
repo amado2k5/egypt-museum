@@ -210,7 +210,7 @@ counts: in the projection, stored, new, changed, to remove.
 
 After that, the workflow runs every Monday at 05:17 UTC and writes what changed. The scheduled run never does
 a first load (it skips an empty database) and never passes `--allow-large-delete`. Every run is on `main`,
-the dry run too: the secrets of the database are never given to the code of another branch. On a branch, read the plan on
+the dry run too: this workflow does not hand the secrets of the database to the code of another branch. On a branch, read the plan on
 your own computer: `node tools/graph/sync.ts --dry-run --offline`.
 
 ## 7. The Worker
