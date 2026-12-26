@@ -1,9 +1,15 @@
 // The check `addresses`: no address of the published version is lost. An id of the museum is permanent, because it is an
 // address on the web (D22, docs/engineering/02-concept-and-journeys.md, section 4b). A record that leaves gives its id to another record as an
 // alias, or stands in schema/former.json with the record that took its place or the reason why it is gone.
+//
+// A record is one half. The other half are the pages that are no record: the halls, the lists, the days and the years, the
+// pages about the museum. Their addresses stand in site/addresses.lock, one on a line. The check `lock` compares the file
+// with the build, and `node tools/check/addresses.ts --write` writes it from a whole build, so that a pull request shows
+// every address that comes or goes. An address that goes needs a line under "pages" in schema/former.json.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 /** The published version: the main branch as GitHub has it. A workflow names another commit here. */
@@ -25,7 +31,7 @@ export function idsOf(text: string): { ids: string[]; aliases: string[] } {
   return { ids, aliases };
 }
 
-export type Former = { former: Record<string, string>; gone: Record<string, string> };
+export type Former = { former: Record<string, string>; gone: Record<string, string>; pages?: Record<string, string> };
 
 /** The list of former addresses (schema/former.json). */
 export function loadFormer(): Former {
@@ -90,3 +96,68 @@ export function addressProblems(base = BASE): Problem[] {
 }
 
 export const addressesCheck: Check = { name: 'addresses', about: 'every address of the published version still leads to a page', run: () => addressProblems() };
+
+export const LOCK = 'site/addresses.lock';
+const DIST = join(ROOT, 'dist');
+const lockLines = (text: string): string[] => text.split('\n').filter(Boolean);
+const lockText = (addresses: Iterable<string>): string => [...new Set(addresses)].sort().map((a) => `${a}\n`).join('');
+
+/**
+ * The addresses to lock: every page that is not the page of a record, less the later pages of a list (`/collection/all/a/2/`), which
+ * come and go with the number of its records. A later page has a number of 2 or more, and the page before it exists.
+ */
+export function ownAddresses(pages: readonly string[], ofRecord: (url: string) => boolean): string[] {
+  const all = new Set(pages);
+  return pages.filter((url) => {
+    if (ofRecord(url)) return false;
+    const [, base, n] = /^(.*\/)([1-9]\d*)\/$/.exec(url) ?? [];
+    return !base || Number(n) < 2 || !all.has(base) || (Number(n) > 2 && !all.has(`${base}${Number(n) - 1}/`));
+  }).sort();
+}
+
+/** The locked addresses that lead nowhere, and the pages that the file does not name yet. */
+export function lockFaults(locked: readonly string[], own: readonly string[], pages: ReadonlySet<string>, redirects: Readonly<Record<string, string>>): string[] {
+  const known = new Set(locked);
+  return [
+    ...locked.filter((a) => !pages.has(a) && !Object.hasOwn(redirects, a)).map((a) => `the address ${a} is not in the build and leads nowhere: name the page that took its place under "pages" in schema/former.json`),
+    ...own.filter((a) => !known.has(a)).map((a) => `the page ${a} is not in the file; run "node tools/check/addresses.ts --write"`),
+  ];
+}
+
+/** The pages of the build, and its redirect table. Null: the site is not built. */
+function built(): { pages: string[]; own: string[]; redirects: Record<string, string> } | null {
+  if (!existsSync(join(DIST, '_meta', 'manifest.json'))) return null;
+  const files = Object.keys((JSON.parse(readFileSync(join(DIST, '_meta', 'manifest.json'), 'utf8')) as { files: Record<string, unknown> }).files);
+  const pages = files.filter((f) => f === 'index.html' || f.endsWith('/index.html')).map((f) => `/${f.slice(0, -'index.html'.length)}`);
+  const ids = new Set<string>();
+  for (const cls of readdirSync(join(ROOT, 'data'))) {
+    for (const f of readdirSync(join(ROOT, 'data', cls))) if (f.endsWith('.jsonl')) for (const id of idsOf(readFileSync(join(ROOT, 'data', cls, f), 'utf8')).ids) ids.add(`/${id}/`);
+  }
+  const redirects = (JSON.parse(readFileSync(join(DIST, '_meta', 'redirects.json'), 'utf8')) as { map: Record<string, string> }).map;
+  return { pages, own: ownAddresses(pages, (url) => ids.has(url)), redirects };
+}
+
+export const lockCheck: Check = {
+  name: 'lock',
+  about: `every page that is no record stands in ${LOCK}, and every address there still leads to a page`,
+  run() {
+    const now = built();
+    if (!now) return [{ file: 'dist/', message: 'the site is not built; run `npm run build` first' }];
+    const text = existsSync(join(ROOT, LOCK)) ? readFileSync(join(ROOT, LOCK), 'utf8') : '';
+    const messages = lockFaults(lockLines(text), now.own, new Set(now.pages), now.redirects);
+    if (text !== lockText(lockLines(text))) messages.push('the addresses are not sorted, or one stands there twice');
+    return messages.map((message) => ({ file: LOCK, message }));
+  },
+};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const now = process.argv.slice(2).join(' ') === '--write' ? built() : null;
+  if (!now) { console.error('usage: node tools/check/addresses.ts --write   (after `npm run build`)'); process.exit(2); }
+  // An address that leads nowhere is an error, also here: the file is written when each of them has its line in former.json.
+  const before = existsSync(join(ROOT, LOCK)) ? lockLines(readFileSync(join(ROOT, LOCK), 'utf8')) : [];
+  const lost = lockFaults(before, [], new Set(now.pages), now.redirects);
+  for (const line of lost) console.error(line);
+  if (lost.length) process.exit(1);
+  writeFileSync(join(ROOT, LOCK), lockText(now.own));
+  console.log(`${LOCK}: ${now.own.length} addresses (${before.length} before)`);
+}

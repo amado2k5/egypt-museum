@@ -5,7 +5,7 @@ import { indexName, nameGroups, namesOf, provincesOf, shards, COMMON_ABOVE, GROU
 import { typedForms } from '../tools/check/search.ts';
 import { museumNumber } from '../site/templates/parts.ts';
 import type { R } from '../site/lib/store.ts';
-import { cut, fileOf, idKeys, idUrl, keysOf, lookup, norm, score, scoreLoose, shardOf, inProvince, skeleton, skeletonsOf, untitled, type Index, type IndexFile } from '../site/scripts/search-keys.js';
+import { cut, fileOf, idKeys, idUrl, keysOf, lookup, norm, score, scoreLoose, shardOf, inProvince, skeleton, skeletonsOf, untitled, type Index, type IndexFile, askedIn, searchAddress } from '../site/scripts/search-keys.js';
 
 test('the plain form: no accents, no vowel marks, one form of alef, ya and ta marbuta', () => {
   assert.equal(norm('Al-Qāhirah'), 'al qahirah');
@@ -358,4 +358,16 @@ test('a village is found with its governorate behind it, in English and in Arabi
   assert.equal(inProvince('Monufia', index.provinces), null);
   assert.equal((await find('Tala')).province, undefined);
   assert.deepEqual((await find('Tala, Qena')).hits, []);
+});
+
+test('the words of a search stand behind the "#", and an older address is still read', () => {
+  const at = (path: string) => { const { hash, search } = new URL(path, 'https://egypt.islam.museum'); return askedIn({ hash, search }); };
+  for (const q of ['Aswan', 'كفر أبو', '26.7.1394', 'a & b = c #d', '100% + 1']) {
+    const address = searchAddress(q);
+    assert.equal(at(address), q);
+    assert.equal(new URL(address, 'https://egypt.islam.museum').search, '', 'no server gets the words');
+  }
+  assert.equal(at('/search/?q=kafr+el'), 'kafr el');
+  assert.equal(at('/search/#main'), '');
+  assert.equal(searchAddress('  '), '/search/');
 });

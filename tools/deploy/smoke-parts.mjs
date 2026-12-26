@@ -1,6 +1,7 @@
 // The parts of the museum that do not come from dist/ alone, as the smoke test asks for them (smoke.mjs, --parts):
 //   atlas   the page of the atlas, its index and its points, and a part of each tile archive under it
 //   media   a file of each family of media packs, a 3D model, a film and a sound (the last two in parts)
+//   search  the search by name: the files that the search page reads first, and one name that is looked up as the page does it
 //   texts   the search in the texts of the museum: a word is looked up as the search page does it
 //   graph   the graph service behind /api/graph/: its health and one fixed question
 // A missing part is a failed check, and its detail says in plain words what is missing and which workflow brings it.
@@ -11,14 +12,19 @@ import { createReadStream } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
+import { answer } from '../../site/scripts/search-keys.js';
 import { passageUrl, textLookup } from '../../site/scripts/search-text.js';
 import { SAYS } from '../../workers/graph/src/neo4j.js';
 import { IMMUTABLE, contentType, safeSegments } from '../../workers/site/src/route.js';
 import { byCodeUnit } from './manifest.mjs';
 
-export const PARTS = Object.freeze(['atlas', 'media', 'texts', 'graph']);
+export const PARTS = Object.freeze(['atlas', 'media', 'search', 'texts', 'graph']);
 export const ATLAS_PAGE = '/places/atlas/';
 export const ATLAS_INDEX = '/atlas/index.json';
+/** The files that the search page reads first. */
+export const SEARCH_FILES = ['/search/index.json', '/search/guides.json'];
+/** The name that the smoke test looks up, and the page it must find. */
+export const SEARCH_NAME = { q: 'Aswan', page: '/place/aswan/' };
 export const TEXTS_INDEX = '/search/text/index.json';
 /** The word that the smoke test looks up in the texts. No museum of Egypt is without it. */
 export const TEXTS_WORD = 'Nile';
@@ -143,6 +149,21 @@ export async function partChecks({ parts, get, build = null, archives = [], medi
     const isMp4 = (bytes) => Buffer.from(bytes.subarray(4, 8)).toString('latin1') === 'ftyp';
     if (check('media: the index lists a film', media?.film, 'the media index of this commit lists no .mp4 file')) await inParts('a film', `/media/${media.film.k}`, media.film.n, isMp4, RUN_MEDIA);
     if (check('media: the index lists a sound', media?.sound, 'the media index of this commit lists no .m4a file')) await inParts('a sound', `/media/${media.sound.k}`, media.sound.n, isMp4, RUN_MEDIA);
+  }
+
+  if (parts.includes('search')) {
+    const files = [];
+    for (const path of SEARCH_FILES) {
+      const file = await json(path);
+      const there = check(`the search: ${path} answers`, file.status === 200 && file.value !== null, `HTTP ${file.status}${file.status === 200 ? ', not a JSON file' : ''}: the search would find nothing`);
+      if (there) check(`the search: ${path} is the one of this build`, isBuilt(path, file.bytes), 'the live file differs from the built one');
+      files.push(there ? file.value : null);
+    }
+    if (files[0] && files[1]) {
+      // The search page's own code looks the name up, so the files of the name are read too.
+      const { hits = [] } = await answer(SEARCH_NAME.q, files[0], async (path) => (await json(path)).value, files[1]);
+      check(`the search: "${SEARCH_NAME.q}" finds ${SEARCH_NAME.page}`, hits.some((hit) => hit.url === SEARCH_NAME.page), 'the files of the name are missing or old: a search would find nothing');
+    }
   }
 
   if (parts.includes('texts')) {

@@ -65,11 +65,13 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
   const heir = new Map<string, string>();
   for (const r of store.byId.values()) for (const a of r.aliases ?? []) { redirects[`/${a}/`] = r.url; heir.set(a, r.url); }
   // The records that left when two were joined (tools/ingest/former.ts). In a part build the heir may be missing.
-  const former = JSON.parse(readFileSync(join(ROOT, 'schema', 'former.json'), 'utf8')).former as Record<string, string>;
+  const { former, pages = {} } = JSON.parse(readFileSync(join(ROOT, 'schema', 'former.json'), 'utf8')) as { former: Record<string, string>; pages?: Record<string, string> };
   for (const [from, to] of Object.entries(former)) {
     const url = store.byId.get(to)?.url ?? heir.get(to);
     if (url) redirects[`/${from}/`] = url;
   }
+  // The pages that are no record and left (site/addresses.lock): each names the page that took its place.
+  for (const [from, to] of Object.entries(pages)) if (!out.has(`${from.slice(1)}index.html`)) redirects[from] = to;
   out.write('_meta/redirects.json', JSON.stringify({ v: 1, map: Object.fromEntries(Object.entries(redirects).sort()) }));
 
   // The open data: the records of each class as one gzipped file, and a second file for the records under the

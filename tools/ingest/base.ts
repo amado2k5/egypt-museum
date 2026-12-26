@@ -25,7 +25,7 @@ const periods: Rec[] = CHAPTERS.map((c, i) => {
     id: c.id, kind: 'chapter', label: c.label, desc: c.long,
     start: { y: c.start, p: c.start < -3000 ? 'millennium' : chapterPrecision(c.start) },
     ...(c.end !== null ? { end: { y: c.end, p: chapterPrecision(c.end) } } : {}),
-    rel: i > 0 ? [['follows', CHAPTERS[i - 1].id]] : [],
+    rel: i > 0 ? [['follows', CHAPTERS[i - 1].id, { s: 0 }]] : [],
     facts: [
       { k: 'years', v: `${c.start < -100000 ? 'about 700,000 years ago' : yearText(c.start)} to ${c.end === null ? 'the present' : yearText(c.end)}`, s: 0 },
       ...(c.src.note ? [{ k: 'note', v: c.src.note, s: 0 }] : []),

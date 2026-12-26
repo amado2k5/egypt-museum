@@ -7,7 +7,7 @@
 // --require-complete, which writes nothing. The tests use an S3 held in memory.
 //
 //   node tools/deploy/publish-tiles.mjs --environment <production|uat> [--list derived/tiles/tiles.json]
-//        [--plan-only] [--require-complete] [--commit <sha>] [--time <ISO time>]
+//        [--plan-only] [--require-complete] [--max-writes 20000] [--commit <sha>] [--time <ISO time>]
 //   Environment variables: CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
 //
 // What it does, in order: reads the list and, from the bucket, egypt/_meta/tiles-manifest.json (one read); finds the
@@ -23,7 +23,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { META_PREFIX, TILES_PREFIX, contentType } from '../../workers/site/src/route.js';
-import { isMain, parseArgs } from './lib/args.mjs';
+import { isMain, parseArgs, wholeNumber } from './lib/args.mjs';
 import { environment } from './lib/environments.mjs';
 import { assertKey } from './lib/guard.mjs';
 import { createS3, r2Endpoint } from './lib/s3.mjs';
@@ -99,9 +99,13 @@ export function formatTilePlan(plan, { environmentName, bucket } = {}) {
   return lines;
 }
 
-/** One sentence for each archive that has other bytes under a name that the bucket has already. */
-export function tileRefusals(plan) {
-  return plan.changed.map((a) => `${a.name} is in the bucket with other bytes: browsers keep the old parts for a year, so give the new archive a new name in ${TILES_LIST} and in site/templates/atlas.ts`);
+/** The most Class A operations of one run: the museums share the free million of a month. */
+const DEFAULT_MAX_WRITES = 20_000;
+
+/** One sentence for each archive that has other bytes under a name that the bucket has already, and one for a run that costs too much. */
+export function tileRefusals(plan, { maxWrites = DEFAULT_MAX_WRITES } = {}) {
+  const out = plan.classA > maxWrites ? [`this upload needs ${plan.classA} Class A operations, more than max_writes (${maxWrites}): if that number is expected, start again with max_writes of at least ${plan.classA}`] : [];
+  return out.concat(plan.changed.map((a) => `${a.name} is in the bucket with other bytes: browsers keep the old parts for a year, so give the new archive a new name in ${TILES_LIST} and in site/templates/atlas.ts`));
 }
 
 /**
@@ -109,7 +113,7 @@ export function tileRefusals(plan) {
  * refused }. With `requireComplete`, nothing is written and the run fails when an archive is not in the bucket.
  */
 export async function publishTiles({
-  store, archives, download, environmentName = 'uat', planOnly = false, requireComplete = false, commit = null,
+  store, archives, download, environmentName = 'uat', planOnly = false, requireComplete = false, maxWrites = DEFAULT_MAX_WRITES, commit = null,
   time = new Date().toISOString(), workDir = null, log = console.log,
 }) {
   const live = await store.readJson(TILES_MANIFEST_KEY);
@@ -118,7 +122,7 @@ export async function publishTiles({
   }
   const plan = makeTilePlan({ archives, live });
   for (const line of formatTilePlan(plan, { environmentName, bucket: store.bucket })) log(line);
-  const refused = tileRefusals(plan);
+  const refused = tileRefusals(plan, { maxWrites: requireComplete ? Infinity : maxWrites });
 
   if (requireComplete) {
     if (plan.missing.length || refused.length) throw new Error(`the land under the atlas is not complete in the bucket (${[...plan.missing.map((a) => `${a.name} is missing`), ...refused].join('; ')}). The atlas would show places on an empty ground: run the Media workflow for ${environmentName} first, then start this again`);
@@ -167,11 +171,11 @@ export async function publishTiles({
   return { published: true, plan, refused: [] };
 }
 
-const USAGE = `usage: node tools/deploy/publish-tiles.mjs --environment <production|uat> [--list ${TILES_LIST}] [--plan-only] [--require-complete] [--commit <sha>] [--time <ISO time>]`;
+const USAGE = `usage: node tools/deploy/publish-tiles.mjs --environment <production|uat> [--list ${TILES_LIST}] [--plan-only] [--require-complete] [--max-writes 20000] [--commit <sha>] [--time <ISO time>]`;
 
 /** The command line. `makeStore`, `download` and `env` are replaced in tests. */
 export async function main(argv, { env = process.env, log = console.log, makeStore = null, download = null } = {}) {
-  const options = parseArgs(argv, { values: ['environment', 'list', 'commit', 'time'], flags: ['plan-only', 'require-complete'] });
+  const options = parseArgs(argv, { values: ['environment', 'list', 'max-writes', 'commit', 'time'], flags: ['plan-only', 'require-complete'] });
   if (!options.environment) throw Object.assign(new Error('--environment is needed'), { usage: true });
   const target = environment(options.environment);
   const archives = await loadTileList(options.list ?? TILES_LIST);
@@ -185,6 +189,7 @@ export async function main(argv, { env = process.env, log = console.log, makeSto
   const result = await publishTiles({
     store, archives, download: download ?? releaseDownloader({ log }), environmentName: target.name,
     planOnly: Boolean(options['plan-only']), requireComplete: Boolean(options['require-complete']),
+    maxWrites: wholeNumber(options['max-writes'], 'max-writes', { fallback: DEFAULT_MAX_WRITES }),
     commit: options.commit ?? null, time: options.time ?? new Date().toISOString(), log,
   });
   if (env.GITHUB_STEP_SUMMARY) {

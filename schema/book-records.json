@@ -49,7 +49,7 @@
     },
     {
       "id": "event/luxor-attack-of-1997", "kind": "event", "label": "Attack at Luxor in November 1997",
-      "names": [{"t": "هجوم الأقصر في نوفمبر 1997", "lang": "ar"}],
+      "names": [{"t": "مذبحة الأقصر", "lang": "ar", "s": 2}],
       "desc": "An armed group attacked visitors at the temple of Hatshepsut at Deir el-Bahari on 17 November 1997. More than 60 people were killed, most of them tourists.",
       "start": {"y": 1997, "m": 11, "d": 17, "p": "day", "s": 2}, "geo": [25.73833, 32.60639], "geop": "approx",
       "rel": [["located_in", "monument/mortuary-temple-of-hatshepsut", {"s": 0}], ["located_in", "place/luxor", {"s": 1}], ["in_period", "period/republic-sadat-mubarak", {"s": 2, "by": "date"}]],
@@ -76,7 +76,6 @@
     },
     {
       "id": "event/attacks-on-churches-of-august-2013", "kind": "event", "label": "Attacks on churches in August 2013",
-      "names": [{"t": "الاعتداءات على الكنائس في أغسطس 2013", "lang": "ar"}],
       "desc": "Churches in nine cities were attacked and destroyed on 14 August 2013, the day on which the sit-ins in Cairo and Giza were cleared. One count has 32 churches, another has 30.",
       "start": {"y": 2013, "m": 8, "d": 14, "p": "day", "s": 0},
       "rel": [["related_to", "event/clearing-of-the-sit-ins-of-2013", {"s": 0}], ["in_period", "period/egypt-today", {"s": 0, "by": "date"}]],
@@ -85,7 +84,6 @@
     },
     {
       "id": "event/burning-of-fustat", "kind": "event", "label": "Burning of Fustat",
-      "names": [{"t": "حريق الفسطاط", "lang": "ar"}],
       "desc": "The vizier Shawar had the old city of Fustat set on fire on 12 November 1168, so that it might not give shelter to the Franks who marched on Cairo. The fire burned for 54 days.",
       "start": {"y": 1168, "m": 11, "d": 12, "p": "day", "s": 0},
       "rel": [["located_in", "place/fustat", {"s": 0}], ["had_participant", "person/shawar", {"s": 0}], ["in_reign_of", "person/al-adid", {"s": 1}], ["in_period", "period/fatimid", {"s": 0, "by": "date"}]],

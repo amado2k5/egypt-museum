@@ -378,6 +378,15 @@ export function idKeys(query) {
 }
 
 /** The file of an identifier: one for each pair of last digits. */
+/**
+ * What the address of the search page asks: `/search/#q=words`. The words stand behind the "#", because a browser sends that
+ * part to no server. An older address (`?q=`), and the one that a browser without scripts makes, is read too.
+ * @param {{ hash: string, search: string }} address the `location` of the page
+ */
+export const askedIn = ({ hash, search }) => new URLSearchParams(hash.replace(/^#/, '')).get('q') ?? new URLSearchParams(search).get('q') ?? '';
+/** The address that asks the search page for these words. */
+export const searchAddress = (q) => (q.trim() ? `/search/#${new URLSearchParams({ q })}` : '/search/');
+
 export const idUrl = (key) => `/search/id/${key.replace(/\D/g, '').padStart(2, '0').slice(-2)}.json`;
 
 // Words of a query that do not name its subject: "the gods of ancient Egypt" asks for "gods".

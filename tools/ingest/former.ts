@@ -41,5 +41,5 @@ console.log(`${got.lost.length} addresses lost; ${added} have an heir; ${open.le
 if (!process.argv.includes('--dry-run') && added) {
   const sorted = Object.fromEntries(Object.entries(list.former).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
   const about = 'Former addresses. "former": an id that a record had once, and the record that took its place; the site sends the old address there. "gone": an id with no heir, and the reason. Written by tools/ingest/former.ts; a line can be added by hand.';
-  writeFileSync(join(ROOT, 'schema', 'former.json'), JSON.stringify({ about, former: sorted, gone: list.gone }, null, 1) + '\n');
+  writeFileSync(join(ROOT, 'schema', 'former.json'), JSON.stringify({ about, former: sorted, gone: list.gone, ...(list.pages ? { pages: list.pages } : {}) }, null, 1) + '\n');
 }

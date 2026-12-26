@@ -71,6 +71,15 @@ for (const now of document.querySelectorAll('.halls [aria-current], .ribbon [ari
   }
 }
 
+// The words of a search stay on this device: they go behind the "#" of the address, which a browser sends to no server.
+// The search page itself answers its own box (search.js).
+addEventListener('submit', (e) => {
+  const form = e.target;
+  if (e.defaultPrevented || form.getAttribute('action') !== '/search/') return;
+  e.preventDefault();
+  location.href = `/search/#${new URLSearchParams({ q: form.elements.q.value })}`;
+});
+
 // Room mode is read from a sofa: the arrow keys and Enter of a remote control lead through the museum.
 const room = () => import('/assets/room.js').then((m) => m.room(root.hasAttribute('data-room')));
 if (root.hasAttribute('data-room')) room();

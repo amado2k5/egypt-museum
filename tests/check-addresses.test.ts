@@ -1,7 +1,7 @@
 // The checks `addresses` and `images`: no published address is lost; no picture that may not be shown is on a page.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { idsOf, loadFormer, lostIds } from '../tools/check/addresses.ts';
+import { idsOf, loadFormer, lostIds, lockFaults, ownAddresses } from '../tools/check/addresses.ts';
 import { pictureProblems, type PictureRules } from '../tools/check/built.ts';
 
 test('the ids and the former ids are read from the lines of a shard', () => {
@@ -39,4 +39,16 @@ test('a hidden picture may stand nowhere, and human remains only inside their no
   assert.equal(pictureProblems(`${veil}<img srcset="/media/met/2-400.avif 400w, /media/met/2-960.avif 960w">`, rules).length, 1);
   // The base must be the whole name: met/12 is another picture than met/1.
   assert.deepEqual(pictureProblems('<img src="/media/met/12-400.avif">', rules), []);
+});
+
+test('the pages that are no record: lists are locked, their later pages are not', () => {
+  const pages = ['/', '/year/1/', '/year/2/', '/place/aswan/', '/collection/all/a/', '/collection/all/a/2/', '/collection/all/a/3/', '/collection/all/b/5/', '/place/aswan/i-born-in-person/'];
+  const own = ownAddresses(pages, (url) => url === '/place/aswan/');
+  // "/year/2/" is a year, because "/year/" is no list; "/collection/all/b/5/" has no page before it.
+  assert.deepEqual(own, ['/', '/collection/all/a/', '/collection/all/b/5/', '/place/aswan/i-born-in-person/', '/year/1/', '/year/2/']);
+  assert.deepEqual(lockFaults(own, own, new Set(pages), {}), []);
+  const left = new Set(pages.filter((p) => p !== '/year/1/'));
+  assert.match(lockFaults(own, own.filter((p) => p !== '/year/1/'), left, {}).join('\n'), /^the address \/year\/1\/ is not in the build and leads nowhere/);
+  assert.deepEqual(lockFaults(own, own.filter((p) => p !== '/year/1/'), left, { '/year/1/': '/century/1/' }), []);
+  assert.match(lockFaults(own.slice(1), own, new Set(pages), {})[0], /^the page \/ is not in the file/);
 });

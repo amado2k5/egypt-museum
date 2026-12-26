@@ -209,13 +209,16 @@ export const sourcesCheck: Check = {
       if (!Array.isArray(rec.src) || rec.src.length === 0) return bad(`${rec.id}: no source`);
       for (const s of rec.src) if (!sources.has(s.id)) bad(`${rec.id}: the source ${s.id} does not exist`);
       const n = rec.src.length;
+      // With one source, a statement without a number comes from that one. With two or more, a page would credit the first
+      // for a statement that nobody traced.
       const idx = (s: unknown, what: string) => {
-        if (s === undefined) return;
+        if (s === undefined) { if (n > 1) bad(`${rec.id}: ${what} names no source, and the record has ${n}: say which one (s)`); return; }
         if (!Number.isInteger(s) || (s as number) < 0 || (s as number) >= n) bad(`${rec.id}: ${what} points to source ${s}, and the record has ${n}`);
       };
       for (const x of rec.names ?? []) idx(x.s, 'a name');
       for (const x of rec.facts ?? []) idx(x.s, `the fact "${x.k}"`);
-      for (const x of rec.rel ?? []) idx(x[2]?.s, `the edge ${x[0]}`);
+      // The library ties a person to a book by the title page of that book: the edge leads to its own source.
+      for (const x of rec.rel ?? []) if (!(x[0] === 'author_of' && x[2]?.by === 'library' && x[2].s === undefined && sources.has(x[1]))) idx(x[2]?.s, `the edge ${x[0]}`);
       if (rec.id.startsWith('place/')) {
         for (const u of (rec.x?.units ?? []) as Unit[]) idx(u.s ?? -1, 'a line of x.units');
         const o = rec.x?.origin as Origin | undefined;

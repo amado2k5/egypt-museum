@@ -36,3 +36,5 @@ export type Answer = {
   guide: [string, Shown[]] | null;
 };
 export function answer(q: string, index: Index, load: (url: string) => Promise<IndexFile | null> | IndexFile | null, file: GuideFile | null): Promise<Answer>;
+export function askedIn(address: { hash: string; search: string }): string;
+export function searchAddress(q: string): string;

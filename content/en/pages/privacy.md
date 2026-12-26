@@ -3,7 +3,7 @@ title: Privacy
 desc: No accounts, no cookies, no tracking, no advertising. What happens when you visit, and what does not.
 ---
 
-Last updated: 24 December 2026.
+Last updated: 26 December 2026.
 
 ## In short
 
@@ -17,7 +17,7 @@ The museum collects no personal data about its visitors: no names, no email addr
 
 Two choices are kept in your browser's own storage and are never sent anywhere: the theme (Black Land or Papyrus) and Room mode, which most browsers forget when you close the tab. You can clear them in your browser's settings. The museum works without them.
 
-The search runs on your device: the page fetches parts of the index and compares them there. What you type goes to no search service. When you press Enter, the words become part of the address of the results page. So your browser keeps them in its history, and the network that delivers the page sees that address, as it sees every address you open. The museum keeps no log of it.
+The search runs on your device: the page fetches parts of the index and compares them there. What you type goes to no search service. When you press Enter, the words become part of the address of the results page, behind the sign `#`. A browser keeps that part in its history and sends it to no server. What the network sees are the names of the index files that the page fetches; such a name holds the first letters of a word. In a browser without scripts, the words are sent as a normal part of the address. The museum keeps no log of either.
 
 ## Who delivers the files
 

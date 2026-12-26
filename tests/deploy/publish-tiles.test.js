@@ -171,3 +171,9 @@ test('the command line goes to the bucket of the environment, and leaves no file
   await publishTiles({ store: testStore(fakeS3()), archives: fx.archives, download: fx.download, workDir: work, ...quiet });
   assert.deepEqual(await readdir(work), []);
 });
+
+test('a run that costs more than its limit is refused, and a limit of 0 stops nothing that costs nothing', () => {
+  const plan = { classA: 12, changed: [] };
+  assert.match(tileRefusals(plan, { maxWrites: 11 })[0], /needs 12 Class A operations, more than max_writes \(11\)/);
+  assert.deepEqual([tileRefusals(plan, { maxWrites: 12 }), tileRefusals(plan), tileRefusals({ classA: 0, changed: [] }, { maxWrites: 0 })], [[], [], []]);
+});
