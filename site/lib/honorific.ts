@@ -23,7 +23,11 @@ export type HonNames = {
 
 // The sign is one Arabic letter form. Without its own <bdi> and the mark after it, the full stop and the number of
 // a note that follow it would jump to its left.
-export const SIGN = '<bdi class="hon" lang="ar">\uFDFA</bdi>&lrm;';
+// Many screen readers have no word for the sign and pass over it. So the sign is a picture of words, and its name is
+// those words: the Arabic that the Unicode Standard gives as the spelling of the sign (its compatibility decomposition).
+// The builder computes them from the sign; nobody types them.
+export const SIGN_WORDS = '\uFDFA'.normalize('NFKD');
+export const SIGN = `<bdi class="hon" lang="ar" role="img" aria-label="${SIGN_WORDS}">\uFDFA</bdi>&lrm;`;
 export const FORMULA = { m: '(may God be pleased with him)', f: '(may God be pleased with her)' };
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

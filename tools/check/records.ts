@@ -39,7 +39,9 @@ function eachLine(fn: (file: string, line: number, text: string, rec: Rec | null
 }
 
 const PRECISIONS = new Set(['day', 'month', 'year', 'circa', 'decade', 'century', 'millennium']);
-function dateProblem(d: unknown, name: string): string | null {
+/** The calendars that a date may name (docs/engineering/04-architecture.md). */
+const CALENDARS = new Set(['julian', 'gregorian', 'hijri']);
+export function dateProblem(d: unknown, name: string): string | null {
   if (d === undefined) return null;
   if (!d || typeof d !== 'object') return `${name} is not a date object`;
   const v = d as Record<string, unknown>;
@@ -47,6 +49,7 @@ function dateProblem(d: unknown, name: string): string | null {
   if (v.m !== undefined && (!Number.isInteger(v.m) || (v.m as number) < 1 || (v.m as number) > 12)) return `${name}.m is not a month`;
   if (v.d !== undefined && (!Number.isInteger(v.d) || (v.d as number) < 1 || (v.d as number) > 31)) return `${name}.d is not a day`;
   if (v.d !== undefined && v.m === undefined) return `${name} has a day and no month`;
+  if (v.cal !== undefined && !CALENDARS.has(v.cal as string)) return `${name}.cal "${v.cal}" is not a calendar`;
   if (v.p !== undefined && !PRECISIONS.has(v.p as string)) return `${name}.p "${v.p}" is not a precision`;
   return null;
 }

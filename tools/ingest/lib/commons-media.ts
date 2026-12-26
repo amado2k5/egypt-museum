@@ -143,7 +143,17 @@ export type CommonsLicence = { cls: string; copy: boolean; name: string; why?: s
  * file that Commons holds by the law of one country is copied.
  */
 /** A ground of the public domain that is the law of one country other than the United States. */
-const LOCAL_PD = /^PD[- ](?:Egypt|France|Israel|Syria|Lebanon|Palestine|Jordan|Iraq|Saudi Arabia|Tunisia|Algeria|Morocco|Iran|Turkey|Ottoman|Sudan|Libya|China|India|Japan|Russia|Italy|Germany|Sweden|New Zealand|Australia|Canada)\b/i;
+// Every country and territory of the world counts, by the table of regions of the platform. The law of the United States is
+// the one that the museum asks for, there and in its territories.
+const US = new Set(['US', 'AS', 'GU', 'MP', 'PR', 'UM', 'VI']);
+/** Names that Commons writes in another way than the table of regions, and states that are no more. */
+const ALSO = ['Turkey', 'Palestine', 'Ottoman', 'Syria', 'Czech Republic', 'Czechoslovakia', 'Yugoslavia', 'Soviet', 'USSR', 'UK', 'Burma', 'Hong Kong', 'Macau', 'Ivory Coast', 'Congo', 'Korea', 'Swaziland', 'Macedonia'];
+function regions(): string[] {
+  const names = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
+  const az = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+  return az.flatMap((a) => az.map((b) => a + b)).filter((c) => !US.has(c) && c !== 'ZZ').map((c) => names.of(c)).filter((n) => n !== undefined);
+}
+const LOCAL_PD = new RegExp(`^PD[- ](?:${[...new Set([...regions(), ...ALSO])].map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}\\d])`, 'iu');
 /** A ground that holds nearly everywhere: the author died seventy years ago or more. */
 const LONG_DEAD = /^Author died more than (?:[7-9]\d|\d{3,}) years ago\b/i;
 
