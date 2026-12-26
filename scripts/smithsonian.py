@@ -71,7 +71,7 @@ else:
             for k, m in enumerate(media):
                 if m.get("type") != "Images" or (m.get("usage") or {}).get("access") != "CC0": continue
                 url = m.get("content") or ""
-                if "ids.si.edu" in url: url += ("&" if "?" in url else "?") + "max=3000"
+                # The pictures stand at ids.si.edu, which is closed to robots: `fetch` refuses it (schema/closed-sites.json, D366).
                 rel = f"museums/smithsonian/{unit}/images/{re.sub(r'[^A-Za-z0-9._-]', '_', rid)}-{k}.jpg"
                 if already_have(done, rel): continue
                 try:

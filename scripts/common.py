@@ -31,9 +31,24 @@ def safe_url(url):
     return urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
 
 
+def closed_hosts():
+    """The hosts whose robots.txt says no (schema/closed-sites.json), each with the reason."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "schema", "closed-sites.json")
+    with open(path, encoding="utf-8") as f: return {row[0]: row[1] for row in json.load(f)["sites"]}
+
+
+def refuse_closed(url):
+    """Stops before a request to such a host. The exact host counts here: a museum that closes its pages may give out its data at another one."""
+    import urllib.parse
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    why = closed_hosts().get(host.removeprefix("www."))
+    if why: raise PermissionError(f"{host} is closed to robots ({why}): nothing is fetched from it")
+
+
 def fetch(url, limiter, timeout=60, tries=6, accept=None, data=None, content_type=None, ua=None):
     """GET with exponential backoff and jitter on 429, 5xx and network errors. Returns (bytes, final_url, headers)."""
     url = safe_url(url)
+    refuse_closed(url)
     delay = 2.0
     for attempt in range(tries):
         limiter.wait()

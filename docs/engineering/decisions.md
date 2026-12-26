@@ -2247,3 +2247,7 @@ because it has no other way, and the privacy page says so.
 
 **D365 · Four of the 31 differences stay.** "No known copyright restrictions" is still copied (D145; the question is with the founder). The open data still lists the records of hidden pictures, because the brief says "described and linked", and they give only the page of
 the source (D134). The preview card of a contested record is not blocked by a rule of its own, because none of the 29 has a picture. The files of hidden pictures in the bucket are listed by the Media workflow, and a person deletes them.
+
+**D366 · The harvest tools refuse a closed host before the first request.** On 23 December 2026 the harvest had fetched 1,328 pictures of the Smithsonian from `ids.si.edu`, whose `robots.txt` closes it to all robots but named search engines, five from `iiif.micr.io` and two
+articles from two journals that name Claude's agents. Nobody had read those files first; another session found it on 26 December. None of these files is on the site: the 4,392 objects of the Smithsonian show their text and a link to the holder. The hosts now stand in
+`schema/closed-sites.json`, and `scripts/common.py` refuses every host of that list. The files stay on the harvest disk, unused, until the founder decides about them.
