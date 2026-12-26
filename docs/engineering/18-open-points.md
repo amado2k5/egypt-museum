@@ -23,6 +23,10 @@ A point that is settled is deleted here, with the commit that settled it.
 7. **The block list has a gap.** One listed group is missing in islam.museum's list of blocked names, and so in this museum's check `safety`, which was made from it. No page here names the group. The final report of the session gives the name.
 8. **A second alarm clock for the graph database.** The Worker asks the database once a day, so that it does not pause (D284). The workflow "Neo4j keep awake" does
    the same but starts only by hand. Should it have a timer too?
+9. **The road by which OpenStreetMap came.** On 23 December 2026 the extract of Egypt was downloaded twice from `download.geofabrik.de`, whose `robots.txt` closes `*.osm.pbf` to every robot
+   but pyosmium. That broke our rule for harvesting. The licence (ODbL 1.0) allows the use, and the credit is given. From this file come: the line of the Nile and with it the river kilometres, the
+   canals and the land border on the maps, 443 places, and the Arabic name of 43 more. Nothing came from `overpass-api.de`. Should the data be fetched again by an open road and all of this built again from it? Found by the sessions of
+   the other museums on 26 December 2026. Do not use either address again.
 
 ## 2. Texts that rest on one source, or on a weak one
 
