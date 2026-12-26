@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { reasonOut, substance, typesFile, verdict, type KeepRules } from '../tools/ingest/lib/leftout.ts';
+import { reasonOut, substance, typesFile, readOutList, verdict, type KeepRules } from '../tools/ingest/lib/leftout.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { classify, wdLabels, type WdEntity } from '../tools/ingest/lib/wd.ts';
 
@@ -74,6 +74,13 @@ test('no English label, a thin kind, a person with no article, the caution and t
   // The hard block: an entity that points to a listed organisation. No list relaxes it.
   assert.equal(why(entity('Q90000002', { c: { P463: ['Q90000020'] } }), rules({ keep: new Set(['Q90000100']) })),
     'the content-safety block: skip: content-safety (linked to a listed organisation)');
+});
+
+test('an entity of the private list is left out, and an import without the list stops without naming an id', () => {
+  const v = verdict(entity('Q90000002'), rules({ readOut: new Set(['Q90000100']) }));
+  assert.deepEqual(v, { keep: false, why: 'the content-safety block', reason: 'skip: content-safety (read and left out)' });
+  assert.equal(verdict(entity('Q90000002'), rules({ readOut: new Set(['Q9000010']) })).keep, true);
+  assert.throws(() => readOutList('/no/such/file.json'), /does not run without it/);
 });
 
 test('the report names the later stops of an entity that the rules keep', () => {

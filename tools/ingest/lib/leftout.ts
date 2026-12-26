@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../../safety/blocked.ts';
-import { ROOT } from './paths.ts';
+import { RAW, ROOT } from './paths.ts';
 import { classify, ids, isSite, moreEntities, type WdEntity, type WdLabel } from './wd.ts';
 
 /** The reasons, in the words of the brief of the report. */
@@ -31,6 +31,8 @@ export type KeepRules = {
   /** The hard block: the properties that are read, and the referenced entities whose label names a listed organisation. */
   sensitive: string[];
   blockedRefs: Set<string>;
+  /** Entities that somebody read and left out, because only an account of them says what they are tied to. The list is private. */
+  readOut?: ReadonlySet<string>;
 };
 
 export const THIN = ['mosque', 'church', 'cemetery', 'street', 'building', 'coin', 'artefact', 'house', 'park', 'square',
@@ -38,7 +40,7 @@ export const THIN = ['mosque', 'church', 'cemetery', 'street', 'building', 'coin
   'government-body', 'institute', 'football-club', 'sports-club', 'bridge', 'cabinet'];
 
 export const SENSITIVE_PROPS = ['P463', 'P102', 'P108', 'P106', 'P1344', 'P607', 'P793', 'P710', 'P39', 'P361', 'P138',
-  'P921', 'P180', 'P54', 'P737', 'P1066', 'P112', 'P127'];
+  'P921', 'P180', 'P54', 'P737', 'P1066', 'P112', 'P127', 'P945', 'P1416'];
 
 /** One more sign that an entity of a thin kind is more than a name and a point. */
 export function substance(e: WdEntity): boolean {
@@ -54,6 +56,7 @@ const out = (why: Why, reason: string): Verdict => ({ keep: false, why, reason }
  * `reason` are the lines of its statistics.
  */
 export function verdict(e: WdEntity, r: KeepRules): Verdict {
+  if (r.readOut?.has(e.q)) return out('the content-safety block', 'skip: content-safety (read and left out)');
   const c = r.classify(e);
   if (c === 'skip') return out('type left out on purpose', 'skip: type left out on purpose');
   if (!c) return out('type not in the table', 'skip: no mapped type');
@@ -86,6 +89,18 @@ export type TypesFile = {
 };
 export const typesFile = (): TypesFile => JSON.parse(readFileSync(join(ROOT, 'schema', 'wikidata-types.json'), 'utf8'));
 
+/**
+ * The private list of the entities that were read and left out ($EGYPT_RAW/private/read-out.json). It is never in git, and neither
+ * is a code made from it: a Wikidata id is a short number, and whoever hashes all of them can read such codes back. An import
+ * without the list would bring the entities back, so it stops.
+ */
+export function readOutList(file = join(RAW, 'private', 'read-out.json')): ReadonlySet<string> {
+  let list: unknown;
+  try { list = (JSON.parse(readFileSync(file, 'utf8')) as { wikidata?: unknown }).wikidata; } catch { throw new Error('the private list of entities left out (private/read-out.json in the harvest folder) cannot be read; the import does not run without it'); }
+  if (!Array.isArray(list) || !list.length || !list.every((q) => typeof q === 'string' && /^Q\d+$/.test(q))) throw new Error('private/read-out.json has no list of Wikidata ids');
+  return new Set(list as string[]);
+}
+
 /** The rules as the Wikidata tool applies them: the tables of `schema/` and the labels of the harvest. */
 export function keepRules(labels: Map<string, WdLabel>): KeepRules {
   const caution = JSON.parse(readFileSync(join(ROOT, 'schema', 'caution.json'), 'utf8'));
@@ -106,6 +121,7 @@ export function keepRules(labels: Map<string, WdLabel>): KeepRules {
     labelOf: (q) => labels.get(q)?.en,
     sensitive: SENSITIVE_PROPS,
     blockedRefs,
+    readOut: readOutList(),
   };
 }
 

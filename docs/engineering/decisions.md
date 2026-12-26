@@ -2252,3 +2252,7 @@ the source (D134). The preview card of a contested record is not blocked by a ru
 articles from two journals that name Claude's agents. Nobody had read those files first; another session found it on 26 December. None of these files is on the site: the 4,392 objects of the Smithsonian show their text and a link to the holder. The hosts now stand in
 `schema/closed-sites.json`, and `scripts/common.py` refuses every host of that list. The founder had the files deleted on the same day. Their lines stay in
 `manifests/harvest_manifest.jsonl`, because that list says what was fetched and when; the files themselves are gone.
+
+**D367 · The content-safety screen of the import reads more links, and a private list.** The screen reads names, descriptions and the links of an entity in Wikidata. It now reads the links "allegiance" and "affiliation" as well. The words of a source do not always
+say what an entity is tied to, so the openings of the articles on modern people, groups and events were read by the same screen, and every hit by a reader. What is left out that way stands in a private file of the harvest folder (`private/read-out.json`), and the
+import stops without it. The repository holds neither the list nor codes made from it: a Wikidata id is a short number, and whoever hashes all of them can read such codes back.
