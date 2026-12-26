@@ -919,6 +919,8 @@ set closes most of their points; the rest are in work.
   covered one side of the ring that shows where you are. The ring lies on top now.
 - **All 947 cards of places, monuments, gods and states, seen by eye.** They lay on nine sheets, buildings beside buildings. Three were enlarged: a bust with a halo, which the Metropolitan Museum calls the head of Spring; a dancer between two men; and a saint's
   flask from the Kharga oasis, whose figure no museum names. All three stay.
+- **The door from the older sister is open.** islam.museum has a banner for this museum below "Ask islam.museum", with the Nile on it, and a link in its header and its footer, in seven languages. The founder had it merged on 25 December
+  ([pull request 11990](https://github.com/amado2k5/islam-museum/pull/11990)). It is live: the first page of all seven languages leads here. The other way holds too: 2,300 addresses of islam.museum stand on our pages, and all of them are pages of its new build.
 - **A letter to the next museum.** Morocco is being built already, and other countries will follow. What this build learned the hard way stands on a few pages now (`docs/engineering/20-next-country.md`), and what Morocco learned when it copied our engine stands there too.
 
 **What went wrong, and what it taught.**
