@@ -929,3 +929,16 @@ set closes most of their points; the rest are in work.
   edit, so nothing is lost, but that was luck. Small sets go to GitHub at once now.
 - **A disk that was no longer only ours.** The builder ejected its own memory disk, and another session was using it. The list of its folders was on the screen, in the same command that ejected it.
 - **A rule that we had changed only in words.** We had decided long ago that a loose braid of hair is the hair of a person. We repaired the two braids that we knew, by hand, and left the rule as it was. The third braid came in with 6,000 later objects.
+
+## 26 December 2026 · Set 48 · Thirty-one notes from the younger sisters
+
+- **The copy teaches the original.** Eight museums are being built on an engine that began as a copy of this one. Its builders repaired what they found, then read our code again and sent a list of 31 faults that we still had. Twenty-seven are repaired here; four stay as they are, with
+  the reasons in the decisions.
+- **What a visitor may notice.** The words of a search no longer leave the device. And a reader who uses a screen reader hears a name for the sign of honour after a name.
+- **What nobody will notice, we hope.** The upload asks the records before a picture goes out. The deploy puts its programs together before the first page changes, and refuses a museum that has lost its pages. The graph database says when it is being loaded, so no half-new answer is kept.
+- **5,708 addresses more under lock.** Every list, year, day and page about the museum is now on a file that a check compares with each build.
+
+**What went wrong, and what it taught.**
+
+- **A guard that was copied once and never again.** Our list of blocked names had 6 patterns, because we took it over on the first day. The list of the sisters had grown to 82. A safeguard that came from somewhere else needs a look back at where it came from.
+- **Three names that we had made up.** Three Arabic names of events had no source, because we had translated them ourselves. A museum may translate a title, but it must not show its own words as a name that others use.

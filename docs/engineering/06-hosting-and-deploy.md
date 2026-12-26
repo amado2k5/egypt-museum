@@ -371,7 +371,7 @@ new name (`07-maps.md`, section 5).
 
 ```
 node tools/deploy/smoke.mjs --origin <origin> [--robots allow|noindex] [--dist dist] [--sample 20]
-     [--changed <file>] [--media-index derived/media] [--parts atlas,media,texts,graph]
+     [--changed <file>] [--media-index derived/media] [--parts atlas,media,search,texts,graph]
      [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]
 ```
 
@@ -381,20 +381,21 @@ asks only `https://egypt.islam.museum`, `https://uat-egypt.islam.museum` or a se
 It checks: the home page and every header of section 3b; no cookie; `304` on `If-None-Match`; `HEAD`; `405` for
 `POST`; `robots.txt` (open in production and naming the sitemap; closed in UAT); the sitemap index and each
 sitemap; `llms.txt`; a sample of pages spread over the build, plus a few of the changed pages; an unknown address
-(`404`, with the built page); `/_meta/manifest.json` (`404`); the redirect of a page asked for without its slash;
+(`404`, with the bytes of the built page); `/_meta/manifest.json` (`404`); the redirect of a page asked for without its slash;
 one former address from the redirect table; the stylesheet (its bytes, its ETag, `304`); a font; three media files
 and one range request; the IndexNow key file when the key is in the environment (the key is never printed).
 
 With `--dist`, each page tested is compared with the built file. This is what proves that the new build is the
 one being served. The comparison allows the one script tag of section 4 and nothing else.
 
-`--parts` asks for the parts that make the museum whole. The deploy workflows ask for all four. A part that is missing
+`--parts` asks for the parts that make the museum whole. The deploy workflows ask for all five. A part that is missing
 makes the run red, with one sentence that says which part and why (D283).
 
 | Part | What is asked |
 |---|---|
 | `atlas` | the page; its index (`/atlas/index.json`), which must be the built one; from each tile archive a range at the start (`206`, the right `Content-Range`, `application/vnd.pmtiles`, the first bytes of a PMTiles file) and one at the end, and the length that the list gives |
 | `media` | one file of each pack family; a 3D model; a film with a range request; each with its size and its type |
+| `search` | the two files that the search page reads first, which must be the built ones, and the name "Aswan", looked up with the museum's own search code |
 | `texts` | the page, its index, one lookup of a word with the museum's own search code, and the page of the passage found |
 | `graph` | `/api/graph/health`, and one fixed question: what is linked to Hatshepsut (`person/hatshepsut`) |
 
@@ -431,8 +432,12 @@ line).
 |---|---|---|
 | The folder | Any read, write or delete of a key that is not `egypt/site/…`, `egypt/media/…`, `egypt/tiles/…` or `egypt/_meta/…` with a plain path. The check sits between the publishers and the S3 client, so no code above it can get past it | `lib/guard.mjs` `assertKey`, called by every method of `lib/store.mjs` |
 | The bucket | Any bucket but `islam-museum-search` and `islam-museum-uat`, by exact name. The tools take an environment name, never a bucket name | `lib/guard.mjs` `assertBucket`, `lib/environments.mjs` |
-| `max_writes` | A publish that needs more Class A operations than the limit (default 20,000). The message gives the number to allow | `publish.mjs`, `publish-media.mjs` |
-| `min_pages` | A build with fewer pages than the limit (default 1): an empty or broken build | `publish.mjs` |
+| `max_writes` | A publish that needs more Class A operations than the limit (default 20,000). The message gives the number to allow | `publish.mjs`, `publish-media.mjs`, `publish-tiles.mjs` |
+| `min_pages` | A build with fewer pages than the limit: an empty or broken build. The deploy workflows give 130,000; the build has 140,967 pages today. The tool's own default is 1 | `publish.mjs`, the two deploy workflows |
+| The records' own word | A picture that no record may publish: hidden by a flag, or with no licence to copy | `publish-media.mjs`, `lib/uploadable.ts` |
+| The bytes of a picture | Other bytes under a name that is live: browsers keep a picture for a year | `publish-media.mjs` |
+| The cleanup next door | A deploy while islam.museum's cleanup of the shared buckets does not spare the folder `egypt/` | `protected-folder.mjs`, before the publish |
+| The bundle | A Worker that cannot be put together: both are bundled before a page is published | the two deploy workflows |
 | The delete limit | A publish that deletes more than 2% of the live files, unless `allow_deletes` is set | `publish.mjs` |
 | Media never deleted | A normal media run has no delete at all | `publish-media.mjs`, `publish-tiles.mjs` |
 | The bytes of a tile archive | Other bytes under a name that is live | `publish-tiles.mjs` |

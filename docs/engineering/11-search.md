@@ -124,7 +124,7 @@ governorates through `provinces` in the index, so another country needs no chang
 
 `/search/` is a complete page without the script: the form, and the lists from A to Z of every class. The script
 adds the results into a live region. The words it shows are in the page (`data-strings`), so the script holds no
-text of the interface. The results can be narrowed to one class. The address keeps the query (`?q=`), so a result
+text of the interface. The results can be narrowed to one class. The address keeps the query behind the sign `#` (`/search/#q=`), which a browser sends to no server (D364); an older address with `?q=` is still read. So a result
 list can be shared; the canonical address stays `/search/`. Nothing is sent to a server but the requests for index
 files, and nothing is stored.
 
