@@ -241,7 +241,8 @@ No other record takes anything from OpenStreetMap.** An OpenStreetMap entry that
 administrative unit or as an entry of another source is used up and not joined. Why: the ODbL asks that a database
 made from OpenStreetMap stays under the ODbL. One file with one licence is a rule that a tool can keep and a reader
 can check; a name from OpenStreetMap inside a CC BY record cannot be taken out again. Cost: 633 places are in a
-second data file. Reverse: delete the shard and the 633 records leave; nothing else changes.
+second data file. Reverse: delete the shard and the 633 records leave; nothing else changes. (Corrected on 26 December 2026: the shard holds 443 records today, and
+43 records of other sources have their Arabic name from OpenStreetMap. The data download has all 486 in its ODbL file. The licences page left the 43 out until this day.)
 
 **D52 · The terms of a data file follow from the data sources of its records; they are not written by hand.**
 The museum's own work on a record is CC0. A record made from a dataset that asks for credit (Open Admin Data,
