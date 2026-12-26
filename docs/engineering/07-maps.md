@@ -341,7 +341,7 @@ licence was not checked: the founder decides.
 
 | Material | Licence | Notice |
 |---|---|---|
-| Copernicus DEM GLO-30 | Copernicus DEM licence (free of charge) | produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. |
+| Copernicus DEM GLO-30 | Copernicus DEM licence (free of charge) | produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The licence (COP-DEM-GLO-30-F, Article 6(c)) asks for a second sentence in a legal notice: "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30." It stands on the licences page since 26 December 2026; the ground-work session found that it was missing |
 | ESA WorldCover 2021 v200 | CC BY 4.0 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium |
 | OpenStreetMap | ODbL 1.0 | © OpenStreetMap contributors. `schema/geo/nile.json` and the canal line of `schema/geo/water.json` are derived databases and stay under the ODbL |
 | Natural Earth | Public domain | Made with Natural Earth. (A credit is not required) |
