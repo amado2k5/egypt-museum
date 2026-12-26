@@ -2250,4 +2250,5 @@ the source (D134). The preview card of a contested record is not blocked by a ru
 
 **D366 · The harvest tools refuse a closed host before the first request.** On 23 December 2026 the harvest had fetched 1,328 pictures of the Smithsonian from `ids.si.edu`, whose `robots.txt` closes it to all robots but named search engines, five from `iiif.micr.io` and two
 articles from two journals that name Claude's agents. Nobody had read those files first; another session found it on 26 December. None of these files is on the site: the 4,392 objects of the Smithsonian show their text and a link to the holder. The hosts now stand in
-`schema/closed-sites.json`, and `scripts/common.py` refuses every host of that list. The files stay on the harvest disk, unused, until the founder decides about them.
+`schema/closed-sites.json`, and `scripts/common.py` refuses every host of that list. The founder had the files deleted on the same day. Their lines stay in
+`manifests/harvest_manifest.jsonl`, because that list says what was fetched and when; the files themselves are gone.
