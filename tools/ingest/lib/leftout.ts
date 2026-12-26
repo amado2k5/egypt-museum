@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../../safety/blocked.ts';
+import { readOut } from '../../safety/read-out.ts';
 import { ROOT } from './paths.ts';
 import { classify, ids, isSite, moreEntities, type WdEntity, type WdLabel } from './wd.ts';
 
@@ -38,7 +39,7 @@ export const THIN = ['mosque', 'church', 'cemetery', 'street', 'building', 'coin
   'government-body', 'institute', 'football-club', 'sports-club', 'bridge', 'cabinet'];
 
 export const SENSITIVE_PROPS = ['P463', 'P102', 'P108', 'P106', 'P1344', 'P607', 'P793', 'P710', 'P39', 'P361', 'P138',
-  'P921', 'P180', 'P54', 'P737', 'P1066', 'P112', 'P127'];
+  'P921', 'P180', 'P54', 'P737', 'P1066', 'P112', 'P127', 'P945', 'P1416'];
 
 /** One more sign that an entity of a thin kind is more than a name and a point. */
 export function substance(e: WdEntity): boolean {
@@ -54,6 +55,7 @@ const out = (why: Why, reason: string): Verdict => ({ keep: false, why, reason }
  * `reason` are the lines of its statistics.
  */
 export function verdict(e: WdEntity, r: KeepRules): Verdict {
+  if (readOut(e.q)) return out('the content-safety block', 'skip: content-safety (read and left out, schema/read-out.json)');
   const c = r.classify(e);
   if (c === 'skip') return out('type left out on purpose', 'skip: type left out on purpose');
   if (!c) return out('type not in the table', 'skip: no mapped type');

@@ -1,7 +1,9 @@
 // The checks `addresses` and `images`: no published address is lost; no picture that may not be shown is on a page.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { idsOf, loadFormer, lostIds, lockFaults, ownAddresses } from '../tools/check/addresses.ts';
+import { codeOf, readOut } from '../tools/safety/read-out.ts';
 import { pictureProblems, type PictureRules } from '../tools/check/built.ts';
 
 test('the ids and the former ids are read from the lines of a shard', () => {
@@ -13,6 +15,16 @@ test('an address is lost when it has no record, no heir that lives, and no reaso
   const today = new Set(['object/met-1', 'place/a']);
   const list = { former: { 'object/old': 'object/met-1', 'object/older': 'object/met-2' }, gone: { 'place/x': 'It was no place.', 'place/y': ' ' } };
   assert.deepEqual(lostIds(['place/a', 'object/old', 'object/older', 'place/x', 'place/y', 'place/z', 'place/z'], today, list), ['object/older', 'place/y', 'place/z']);
+});
+
+test('the list of the entities that were read and left out holds codes only', () => {
+  const { sha256 } = JSON.parse(readFileSync(new URL('../schema/read-out.json', import.meta.url), 'utf8')) as { sha256: string[] };
+  assert.ok(sha256.length > 0);
+  for (const s of sha256) assert.match(s, /^[0-9a-f]{64}$/);
+  assert.deepEqual(sha256, [...new Set(sha256)].sort());
+  const list = new Set([codeOf('person/example')]);
+  assert.equal(readOut('person/example', list), true);
+  assert.equal(readOut('person/examples', list), false);
 });
 
 test('the list of former addresses is well formed', () => {

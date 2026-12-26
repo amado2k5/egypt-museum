@@ -95,5 +95,6 @@ Eight museums (Turkey, Iraq, Syria, Indonesia, Pakistan, Yemen, Sudan, Algeria) 
 | Set 48, D360 | 26 December 2026 | A failed load no longer closes the graph service: the Worker answers while the mark `loading` stands, and lets nobody store the answer (the engine lets the service rest) | `workers/graph/src/service.js`, `workers/graph/src/statements.js`, `tools/graph/sync.ts` |
 | Set 48, D359 | 26 December 2026 | Harmless strings that the hard block finds stand word for word in a reviewed list, never as an exception for a file | `tools/safety/blocked.ts`, `schema/blocked-reviewed.json` |
 | Set 48, D364 | 26 December 2026 | The search box of the header asks from the search page too, and an old address with `?q=` is moved behind the `#` | `site/scripts/search.js`, `site/scripts/site.js` |
+| D367 | 26 December 2026 | The hard block reads "allegiance" and "affiliation" too, and an entity that only its article gives away is left out by a code that names nobody. Screen the openings of the Wikipedia articles of your modern people as well: names, descriptions and links are not enough | `tools/safety/read-out.ts`, `schema/read-out.json`, `tools/ingest/lib/leftout.ts`, `tools/ingest/wikidata.ts`, `tools/check/addresses.ts` |
 
 A change of Egypt's records, texts or pictures is not an engine repair and does not stand here.

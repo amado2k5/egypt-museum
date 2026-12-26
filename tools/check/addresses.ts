@@ -1,6 +1,7 @@
 // The check `addresses`: no address of the published version is lost. An id of the museum is permanent, because it is an
 // address on the web (D22, docs/engineering/02-concept-and-journeys.md, section 4b). A record that leaves gives its id to another record as an
-// alias, or stands in schema/former.json with the record that took its place or the reason why it is gone.
+// alias, or stands in schema/former.json with the record that took its place or the reason why it is gone. A record that the
+// hard block took out stands in schema/read-out.json, which names nobody.
 //
 // A record is one half. The other half are the pages that are no record: the halls, the lists, the days and the years, the
 // pages about the museum. Their addresses stand in site/addresses.lock, one on a line. The check `lock` compares the file
@@ -10,6 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { readOut } from '../safety/read-out.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 /** The published version: the main branch as GitHub has it. A workflow names another commit here. */
@@ -41,7 +43,7 @@ export function loadFormer(): Former {
 
 /** The addresses of the old version that lead nowhere today. */
 export function lostIds(before: Iterable<string>, today: Set<string>, list: Former): string[] {
-  return [...new Set(before)].filter((id) => !today.has(id) && !today.has(list.former[id] ?? '') && !list.gone[id]?.trim()).sort();
+  return [...new Set(before)].filter((id) => !today.has(id) && !today.has(list.former[id] ?? '') && !list.gone[id]?.trim() && !readOut(id)).sort();
 }
 
 /** The ids of today, and the lines of the published version that hold an id that is lost. Null: the version is not in this clone. */

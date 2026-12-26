@@ -11,6 +11,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadFormer } from '../check/addresses.ts';
 import { findBlocked } from '../safety/blocked.ts';
+import { readOut } from '../safety/read-out.ts';
 import { COARSE, activeText, addNote, chapterForDate, chaptersOfSpan, chapterForDynasty, chapterOfState, chaptersInText, chaptersOfDynasty, dateFromWikidata, endCannotBe, fitsDates, lifeCannotBe, longLife, sharperDate, shortDate, otherYearInDescription, periodChapters, signIsMissing, twoParents, withoutLifeYears, yearFor, yearsInName } from './lib/chronology.ts';
 import { exampleEdges } from './lib/example-of.ts';
 import { belongFile, belonging, egyptianPlaces } from './lib/belong.ts';
@@ -941,9 +942,10 @@ for (const [cls, recs] of byClass) {
 // the old id (objects/lib.ts), and schema/record-fixes.json (former) names the others.
 const given = new Set([...mine].map((q) => idOf.get(q)!));
 const FORMER = loadFormer();
-const lost = registry.lost(alive).filter((id) => (given.has(id) || !registry.has(id)) && !FORMER.gone[id]?.trim() && !alive.has(FORMER.former[id] ?? '') && !registry.has(FORMER.former[id] ?? ''));
+const away = registry.lost(alive).filter((id) => given.has(id) || !registry.has(id));
+const lost = away.filter((id) => !readOut(id) && !FORMER.gone[id]?.trim() && !alive.has(FORMER.former[id] ?? '') && !registry.has(FORMER.former[id] ?? ''));
 // A record that has an account, or that a page or a guide of the search leads to, does not go by a rule: a person decides.
-const called = [...new Set([...lost, ...Object.keys(FORMER.gone)])].filter((id) => inTexts.has(id));
+const called = [...new Set([...lost, ...away.filter((id) => readOut(id)), ...Object.keys(FORMER.gone)])].filter((id) => inTexts.has(id));
 if (called.length) throw new Error(`these records go, and a text names them; keep them by a row of the table that takes them out, or change the text:\n  ${called.map((id) => `${id} (${inTexts.get(id)})`).join('\n  ')}`);
 const back = Object.keys(FORMER.gone).filter((id) => alive.has(id));
 if (back.length) throw new Error(`schema/former.json (gone) says that these records are gone, and they are here; take the rows out: ${back.join(', ')}`);

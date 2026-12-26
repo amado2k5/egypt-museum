@@ -2252,3 +2252,9 @@ the source (D134). The preview card of a contested record is not blocked by a ru
 articles from two journals that name Claude's agents. Nobody had read those files first; another session found it on 26 December. None of these files is on the site: the 4,392 objects of the Smithsonian show their text and a link to the holder. The hosts now stand in
 `schema/closed-sites.json`, and `scripts/common.py` refuses every host of that list. The founder had the files deleted on the same day. Their lines stay in
 `manifests/harvest_manifest.jsonl`, because that list says what was fetched and when; the files themselves are gone.
+
+**D367 · The hard block also takes out an entity whose own words do not say what it is tied to.** The screen read names and descriptions, and eighteen kinds of link in Wikidata. Some entities passed all of it: a source can describe a person by a trade
+only, and a party without saying whose political arm it is. On 26 December 2026 every record was compared with all the links of the raw harvest, and the opening of the article on every person, group and event that is modern or has no date was read by the
+same screen (6,083 in English, 3,323 more that exist in Arabic only). Every hit was read. Eight records left. Records of victims, of relatives, of lawyers and negotiators, and of people who had left such a group and spoke against it stay, because the record
+itself names no organisation. The import now reads the links "allegiance" and "affiliation" too. The eight stand in `schema/read-out.json` as SHA-256 codes, without a name or a reason, so that the public repository holds no list of such people; the import
+and the check `addresses` ask that file through `tools/safety/read-out.ts`.
