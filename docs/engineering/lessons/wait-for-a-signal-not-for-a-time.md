@@ -1,5 +1,7 @@
 # A check of a page that changes itself waits for a signal from the page, not for a time
 
+Summary: a page that changes itself says when it is ready (`data-fitting`), and the check waits for that mark; a longer pause only hides the fault until the next slow machine.
+
 The browser check failed in GitHub and passed here. The accessibility tool lost an element ("reading 'nthChild'"), because
 the slide show was still dividing its slides while the tool read them. The layout check had a pause of 400 ms before it, and
 the accessibility check had none. A longer pause would have hidden the fault until the next slow machine.

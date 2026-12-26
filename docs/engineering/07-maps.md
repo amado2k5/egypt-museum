@@ -437,7 +437,7 @@ places to change.
 - The land cover is of 2021. Lake Nasser, the Toshka Lakes and new farmland in the desert change from year to
   year.
 - The browsers were the Playwright builds of Chromium, WebKit and Firefox on the Mac. No phone and no real Safari
-  was used. The time to draw over a real network, from R2 through the Worker, is not measured.
+  was used then; on 25 December 2026 the live atlas was looked at in the Safari of iOS 26 (simulator). The time to draw over a real network, from R2 through the Worker, is not measured.
 - The basemap has no roads, no railways and no names. That is the design: street detail is a link to
   OpenStreetMap.
 - `basemap-layer.js` is in `tools/maps/`. The build copies it to `/assets/basemap-layer.js` (section 8): there is

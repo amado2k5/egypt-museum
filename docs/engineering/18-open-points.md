@@ -159,8 +159,10 @@ the audio descriptions and captions of the films. The method page says so.
   Khasekhem and Khasekhemwy as two kings, although Weigall takes them for one; Athanasius and Menas as "buried in" churches of the 20th century that hold their relics.
 - **When a parliament or a council ended.** 451 groups have a first year and no last year. A missing last year does not prove that the group still exists, so the page says nothing about it.
 - Two things of the live museum: the daily heartbeat of the graph database, and the rate limit of the graph service (`06`, section 11). The UAT copy was never deployed.
-- The real Safari, a real phone, a screen reader, a paper printer. The checks use Playwright's builds of Chromium, WebKit (the engine of
-  Safari) and Firefox, at fourteen sizes, with and without JavaScript. Four pages were printed to PDF and looked at.
+- A phone in the hand, Chrome on Android, Safari on a Mac, a screen reader, a paper printer. The checks use Playwright's builds of Chromium, WebKit (the engine of
+  Safari) and Firefox, at fourteen sizes, with and without JavaScript. Four pages were printed to PDF and looked at. On 25 December 2026 the live museum was walked through by
+  eye in the Safari of iOS 26 (iPhone 17 Pro, in Apple's simulator): home, search, atlas, connections, a vessel in 3D, a film, the notice before human remains, the names of
+  Ramesses II, light and dark, upright and sideways. That is one phone and ten pages, not a test of all.
 - Audio description of films with sound (WCAG 1.2.5) is not there. The accessibility page says so.
 - **The preview cards in the real chat apps** (D356). The files and the lines in the pages are checked; how each app shows them is not, because that needs an account in each.
 - What visitors search for. The words of the search guides are the builder's guess.

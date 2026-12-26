@@ -1,5 +1,7 @@
 # A name is not a person: check the age of the record that a link leads to
 
+Summary: when a link leads to a person or a place, compare the years and the description of the record, not only its id; 14,000 people share names over 5,000 years.
+
 **What happened.** The list of people to start with named `person/pachomius`. The record exists, so every check passed.
 It is a bishop who was born in 1935; the saint of the 4th century is `person/pachomius-the-great`. In the account of
 Minya the name Harun al-Rashid led to another caliph, `person/al-rashid`, and the guide's Heqanakht was a viceroy of Kush
