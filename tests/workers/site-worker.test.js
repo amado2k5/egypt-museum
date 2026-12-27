@@ -566,7 +566,7 @@ test('an edge that cannot keep a copy changes nothing for the visitor', async ()
 });
 
 test('the source keeps its promises: no log, no cookie, no visitor data', () => {
-  for (const file of ['index.js', 'handler.js', 'route.js']) {
+  for (const file of ['index.js', 'handler.js', 'route.js', 'mcp.js']) {
     const source = readFileSync(new URL(`../../workers/site/src/${file}`, import.meta.url), 'utf8');
     const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     assert.doesNotMatch(code, /console\s*\./, `${file} logs`);

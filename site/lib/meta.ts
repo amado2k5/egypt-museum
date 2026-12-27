@@ -4,7 +4,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
-import { CONTENT_SIGNAL } from '../../workers/site/src/route.js';
+import { API_PAGE, CONTENT_SIGNAL, OPENAPI } from '../../workers/site/src/route.js';
+import { TOOLS } from '../../workers/site/src/mcp.js';
 import { holdingsLine } from './holdings.ts';
 import { num } from './html.ts';
 import type { Out } from './out.ts';
@@ -29,7 +30,7 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
   }
   out.write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     maps.map((m) => `<sitemap><loc>${origin}/${m}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
-  out.write('robots.txt', `# Every crawler is welcome, search engines, AI crawlers and AI agents included.\nUser-agent: *\nAllow: /\nContent-Signal: ${CONTENT_SIGNAL}\n\nSitemap: ${origin}/sitemap.xml\n`);
+  out.write('robots.txt', `# Every crawler is welcome, search engines, AI crawlers and AI agents included.\nUser-agent: *\nAllow: /\nContent-Signal: ${CONTENT_SIGNAL}\n\n# For programs and AI assistants: read-only, free, no key.\n# Open API: ${origin}/api/v1/index.json (OpenAPI: ${origin}/openapi/v1.json, guide: ${origin}/about/api/)\n# MCP server: ${origin}/v1/graph/mcp\n# Overview: ${origin}/llms.txt\n\nSitemap: ${origin}/sitemap.xml\n`);
 
   const n = (cls: string) => store.byClass.get(cls)?.length ?? 0;
   out.write('llms.txt', `# ${store.site.title}
@@ -53,6 +54,18 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
 - A year is at \`${origin}/year/<n>/\` and a century at \`${origin}/century/<n>/\` (\`<n>-bce\` before the common era), a day at \`${origin}/day/<mm-dd>/\`.
 - The rulers in the order of time, with the gaps of the records, are at \`${origin}/time/rulers/\`.
 
+## Open API and MCP server
+
+Read-only, free, no key and no account. Every record names its sources: quote those.
+
+- [Guide](${origin}/about/api/), [OpenAPI description](${origin}/openapi/v1.json), [API catalogue](${origin}/.well-known/api-catalog).
+- [Index](${origin}/api/v1/index.json): the classes and every other address.
+- One record: \`${origin}/api/v1/<class>/<slug>.json\`, the address of its page with \`/api/v1\` before it and \`.json\` after it. Example: ${origin}/api/v1/person/hatshepsut.json
+- The records of a class: \`${origin}/api/v1/<class>/index.json\`.
+- The whole graph: ${origin}/api/v1/graph/nodes.ndjson.gz and ${origin}/api/v1/graph/edges.ndjson.gz.
+- Live questions: \`${origin}/v1/graph/search?q=<name>\`, \`neighbours?id=\`, \`path?from=&to=\`, \`lineage?id=\`, \`provenance?id=\`.
+- MCP server for AI assistants (Streamable HTTP, POST): ${origin}/v1/graph/mcp. Tools: ${TOOLS.map((x) => x.name).join(', ')}.
+
 ## Open data
 
 - [Download the records](${origin}/about/data/): JSON Lines, one file for each class; the terms of each file are in ${origin}/data/index.json.
@@ -72,6 +85,9 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
     const url = store.byId.get(to)?.url ?? heir.get(to);
     if (url) redirects[`/${from}/`] = url;
   }
+  // Where a program or a developer looks first.
+  for (const from of ['/openapi.json', '/api/v1/openapi.json']) redirects[from] = OPENAPI;
+  for (const from of ['/developers/', '/api/docs/', '/about/developers/']) redirects[from] = API_PAGE;
   // The pages that are no record and left (site/addresses.lock): each names the page that took its place.
   for (const [from, to] of Object.entries(pages)) if (!out.has(`${from.slice(1)}index.html`)) redirects[from] = to;
   out.write('_meta/redirects.json', JSON.stringify({ v: 1, map: Object.fromEntries(Object.entries(redirects).sort()) }));

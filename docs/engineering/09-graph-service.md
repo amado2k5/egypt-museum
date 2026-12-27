@@ -354,7 +354,7 @@ The chain is empty here because the record of Fort Julien has no `located_in` ed
 | Status | When | Body |
 |---:|---|---|
 | 400 | A parameter is missing or fails its check | `{"error":{"status":400,"message":…,"param":"id"}}` |
-| 403 | A page of another origin asks | A fixed text |
+| 403 | A page of another origin asks, when `ALLOWED_ORIGINS` is a list | A fixed text |
 | 404 | No such endpoint, or no record with that id in the graph | A fixed text |
 | 405 | Not GET, HEAD or OPTIONS | A fixed text |
 | 429 | Too many uncached requests from one address | `retry-after: 60` |
@@ -382,11 +382,13 @@ database stops answering, a stored answer is still served.
 
 ### Other origins
 
-A page of the museum calls `/api/graph/…` on its own origin. A page of another origin may read an answer only
-when its origin is in the variable `ALLOWED_ORIGINS`: `https://egypt.islam.museum`,
-`https://uat-egypt.islam.museum`, and the word `localhost` (any port of the developer's own computer over
-http). The Worker refuses any other origin with 403 before it asks the database. A request without an `Origin`
-header (the same origin, or a command-line tool) passes.
+The service is open to every site since Set 55 (D379): the variable `ALLOWED_ORIGINS` is `*` in production and in UAT, and every answer carries
+`Access-Control-Allow-Origin: *`. A list of exact origins with commas closes it again: then any other origin gets 403 before the database is
+asked, and the word `localhost` in the list allows any port of the developer's own computer over http. A request without an `Origin` header (the same origin, or a
+command-line tool) always passes. What protects the database is the rate limit and the cache, not the origin.
+
+The service has two addresses that mean the same: `/api/graph/…`, which the pages of the museum use, and `/v1/graph/…`, the address that islam.museum has.
+`/v1/graph/mcp` belongs to the MCP server in the site Worker, which asks this service ([21-open-api.md](21-open-api.md)).
 
 ### The rate limit
 
@@ -439,8 +441,8 @@ The graph Worker cannot be asked directly: it has no route, no workers.dev addre
 first sync `GET https://<the site's host>/api/graph/health` answers 200 with the status `not-synced`; after it, `ok`.
 
 The site Worker passes the request on as it is (`env.GRAPH.fetch(request)`), so the graph Worker sees the
-headers `Origin` and `cf-connecting-ip`. The site Worker answers 405 to every method but GET and HEAD, so a
-preflight (`OPTIONS`) never reaches the graph Worker through it; a plain cross-origin GET needs none.
+headers `Origin` and `cf-connecting-ip`. The site Worker answers a
+preflight (`OPTIONS`) itself, with 204, and 405 to every other method but GET and HEAD.
 
 ## 9. What the Free limits mean, and what to do when the instance was paused or deleted
 

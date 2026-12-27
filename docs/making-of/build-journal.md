@@ -997,3 +997,14 @@ set closes most of their points; the rest are in work.
 ## 27 December 2026 · Set 54 · A letter box with its own name
 
 - **One address.** Whoever writes to this museum writes to `egypt@islam.museum`, about a wrong date, a gift, a lesson or an hour of their time. Before, two addresses of the parent museum stood here, and a letter needed the word "Egypt" in its subject.
+
+## 27 December 2026 · Set 55 · The museum answers machines
+
+- **Every record has a second address.** Put `/api/v1` before the address of a page and `.json` after it, and a program reads what a visitor reads: the names, the dates, the article, the pictures with their licences, and the sources of all of it.
+- **An AI assistant can ask the museum.** It gets six tools: find a name, open a record, see what is around it, find the way from one record to another, follow the rulers, and follow an object from the ground to its museum. No AI runs in the museum; it looks things up.
+- **The way is signposted.** The bottom of every page, its invisible head, the guide for AI and the file for robots all name the API.
+
+**What went wrong, and what it taught.**
+
+- **Copying the model would have doubled the museum.** islam.museum keeps one file for each record. For us that is 159,000 more files in every full deploy. The visitor cannot see the difference between a file and a line in a larger file, so we took the larger file.
+- **The river ran over the footer.** On a wide screen the list of reaches stays in view, and at the end of a long page it lay on top of Volunteer and Donate. It had been so on the live museum. Nobody had scrolled to the very end and looked.

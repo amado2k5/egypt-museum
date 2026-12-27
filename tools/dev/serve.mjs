@@ -61,7 +61,8 @@ export function createDevServer({ dist, media = null, tiles = null, robots = 'al
   return createServer(async (req, res) => {
     try {
       if (!remember) forget();
-      const request = new Request(`http://${req.headers.host ?? '127.0.0.1'}${req.url}`, { method: req.method, headers: req.headers });
+      const body = req.method === 'GET' || req.method === 'HEAD' ? {} : { body: Readable.toWeb(req), duplex: 'half' };
+      const request = new Request(`http://${req.headers.host ?? '127.0.0.1'}${req.url}`, { method: req.method, headers: req.headers, ...body });
       const response = await worker.fetch(request, env, ctx);
       res.writeHead(response.status, Object.fromEntries(response.headers));
       if (response.body && req.method !== 'HEAD') await pipeline(Readable.fromWeb(response.body), res);

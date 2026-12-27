@@ -171,6 +171,7 @@ the audio descriptions and captions of the films. The method page says so.
   Ramesses II, light and dark, upright and sideways. That is one phone and ten pages, not a test of all.
 - Audio description of films with sound (WCAG 1.2.5) is not there. The accessibility page says so.
 - **The preview cards in the real chat apps** (D356). The files and the lines in the pages are checked; how each app shows them is not, because that needs an account in each.
+- **A real AI assistant at the MCP server** (D379). The server was tried with messages of our own, in the real Workers runtime. No Claude or ChatGPT was connected to the live address yet.
 - What visitors search for. The words of the search guides are the builder's guess.
 
 ## 8. Rights and credits to look at again

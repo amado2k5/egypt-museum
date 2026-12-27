@@ -26,6 +26,7 @@ import { SAYS } from '../../workers/graph/src/neo4j.js';
 import * as S from '../../workers/graph/src/statements.js';
 import { forget } from '../../workers/site/src/handler.js';
 import worker from '../../workers/site/src/index.js';
+import { packOf } from '../../workers/site/src/route.js';
 import { FakeNeo4j } from '../graph-fake.ts';
 import { fixture } from '../graph-fixture.ts';
 
@@ -44,6 +45,9 @@ const OBJECTS = {
   'egypt/site/assets/site.css': 'body { margin: 0; }\n',
   'egypt/site/assets/fonts/a.woff2': 'font-bytes',
   'egypt/site/data/a.json': '{"a":1}\n',
+  'egypt/site/api/v1/index.json': '{}\n',
+  'egypt/site/.well-known/api-catalog': '{}\n',
+  [`egypt/site/${packOf('place/aswan')}`]: '\nplace/aswan\t{"id":"place/aswan"}\n',
   'egypt/site/robots.txt': 'User-agent: *\nAllow: /\n\nSitemap: https://egypt.islam.museum/sitemap.xml\n',
   'egypt/site/sitemap.xml': '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></sitemapindex>',
   'egypt/_meta/redirects.json': '{"v":1,"map":{"/place/syene/":"/place/aswan/"}}',
@@ -72,10 +76,14 @@ const REQUESTS = [
   ['/place/aswan/', { headers: { 'if-none-match': '"not-the-etag"' } }],
   ['/', { method: 'HEAD' }], ['/nothing/', { method: 'HEAD' }], ['/assets/fonts/a.woff2', { method: 'HEAD' }],
   ['/', { method: 'POST' }], ['/place/aswan/', { method: 'DELETE' }],
+  ['/api/v1/index.json'], ['/api/v1/'], ['/api/v1/place/aswan.json'], ['/api/v1/place/aswan.json', { method: 'HEAD' }], ['/api/v1/place/syene.json'], ['/api/v1/place/none.json'],
+  ['/api/v1/index.json', { method: 'OPTIONS' }], ['/.well-known/api-catalog'], ['/v1/graph/mcp'], ['/v1/graph/nothing'],
+  ['/v1/graph/mcp', { method: 'POST', body: '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' }], ['/v1/graph/mcp', { method: 'POST', body: '{"jsonrpc":"2.0","method":"notifications/initialized"}' }],
+  ['/v1/graph/mcp', { method: 'POST', body: '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_record","arguments":{"slug":"place/aswan"}}}' }],
   ['/api/graph/neighbours?id=x'], ['/api/graph/'], ['/api/graph/nothing'], ['/api/graph/health'], ['/api/graph/health', { method: 'POST' }],
 ];
 /** The headers that must be the same in both runtimes. Content-Length is compared where the handler sets it. */
-const HEADERS = ['content-type', 'cache-control', 'etag', 'location', 'content-range', 'accept-ranges', 'allow', 'retry-after', 'x-robots-tag', 'content-signal', 'content-security-policy', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'set-cookie'];
+const HEADERS = ['content-type', 'cache-control', 'etag', 'location', 'content-range', 'accept-ranges', 'allow', 'retry-after', 'x-robots-tag', 'content-signal', 'content-security-policy', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'set-cookie', 'link', 'access-control-allow-origin'];
 
 let server;
 const handles = {};
@@ -123,7 +131,7 @@ const inRuntime = (name, path, init = {}) => handles[name].handle.fetch(`${handl
 const inNode = (name, bucket, path, init = {}) => {
   forget();
   // The graph Worker's own code behind the binding, with the variables of its configuration file and no secret.
-  const vars = { ENVIRONMENT: name, ALLOWED_ORIGINS: 'https://egypt.islam.museum,https://uat-egypt.islam.museum,localhost', CACHE_SECONDS: '300' };
+  const vars = { ENVIRONMENT: name, ALLOWED_ORIGINS: '*', CACHE_SECONDS: '300' };
   const GRAPH = { fetch: (request) => graphWorker.fetch(request, vars, { waitUntil() {} }) };
   const env = name === 'production' ? { SITE_BUCKET: bucket, GRAPH, ROBOTS: 'allow', INDEXNOW_KEY: KEY } : { SITE_BUCKET: bucket, GRAPH, ROBOTS: 'noindex' };
   return worker.fetch(new Request(`${handles[name].origin}${path}`, init), env, { waitUntil() {} });
@@ -220,6 +228,11 @@ test('the graph service through the binding: no connection, an empty database, a
   assert.equal(answer.status, 200);
   assert.equal(answer.body.record.label, 'Sened');
   assert.ok(answer.body.counts.edges > 0);
+  // The MCP server asks the same service through the same binding.
+  const mcp = await inRuntime('production', '/v1/graph/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_entity_neighborhood', arguments: { slug: 'person/sened' } } }) });
+  const told = (await mcp.json()).result;
+  assert.equal(told.isError, undefined, told.content[0].text);
+  assert.equal(JSON.parse(told.content[0].text).record.label, 'Sened');
   // Paused: an honest 503, and the pages of the museum are served as before.
   databaseRests = true;
   try {

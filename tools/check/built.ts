@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { isFileName } from '../../site/lib/pictext.ts';
-import { CONTENT_SIGNAL } from '../../workers/site/src/route.js';
+import { API_CATALOG, API_PAGE, CONTENT_SIGNAL, MCP_PATH, OPENAPI, packOf, recordAsked } from '../../workers/site/src/route.js';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 const DIST = join(ROOT, 'dist');
@@ -191,6 +191,9 @@ function scan(): Found {
   const exists = (path: string): boolean => {
     if (NOT_BUILT.some((x) => path.startsWith(x))) return true;
     const rel = path.slice(1);
+    // A record of the API is no file: the Worker takes it out of its pack. Every record with a page is in one.
+    const id = recordAsked(path);
+    if (id) return have.has(`${id}/index.html`) && have.has(packOf(id));
     if (path.endsWith('/')) return have.has(`${rel}index.html`) || path in redirects;
     return have.has(rel);
   };
@@ -279,6 +282,12 @@ function scan(): Found {
   if (!robots.split('\n').includes(`Content-Signal: ${CONTENT_SIGNAL}`)) found.sitemaps.push({ file: 'dist/robots.txt', message: 'robots.txt must say yes to AI (Content-Signal, D376)' });
   if (/^Disallow: \S/m.test(robots)) found.sitemaps.push({ file: 'dist/robots.txt', message: 'robots.txt closes a path to crawlers' });
   if (!robots.includes(`Sitemap: ${origin}/sitemap.xml`)) found.sitemaps.push({ file: 'dist/robots.txt', message: 'robots.txt does not name the sitemap' });
+  // The open API, and every place where a program or an AI assistant learns of it (D379).
+  for (const f of ['api/v1/index.json', 'api/v1/meta/index.json', 'openapi/v1.json', '.well-known/api-catalog']) if (!have.has(f)) found.sitemaps.push({ file: `dist/${f}`, message: 'the open API has no such file' });
+  for (const f of ['llms.txt', 'robots.txt', 'about/api/index.html', 'index.html']) {
+    const text = have.has(f) ? readFileSync(join(DIST, f), 'utf8') : '';
+    for (const path of f === 'index.html' ? [API_CATALOG, OPENAPI, API_PAGE, MCP_PATH] : ['/api/v1/', MCP_PATH]) if (!text.includes(path)) found.sitemaps.push({ file: `dist/${f}`, message: `the file does not name ${path}, so AI does not learn of the API` });
+  }
   if (!have.has('llms.txt')) found.sitemaps.push({ file: 'dist/llms.txt', message: 'llms.txt is missing' });
   cache = found;
   return found;

@@ -25,6 +25,7 @@ can continue without asking.
 | `18-open-points.md` | What is doubtful, missing or not yet proved, and the questions for the founder |
 | `19-short-accounts.md` | How to write the short account of a record, and what went wrong with it |
 | `20-next-country.md` | The handover to whoever builds the next country museum: the costly mistakes, what to change in a copy of this engine, what all the museums share, and the list of engine repairs for the other museums (add yours) |
+| `21-open-api.md` | The open API and the MCP server for AI assistants: the addresses, the packs, what an answer holds, how AI learns of it |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson per file. Read the folder again after every compaction |
 | `research/` | Dated notes: the data inventory and other measurements |

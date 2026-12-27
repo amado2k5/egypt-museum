@@ -25,7 +25,7 @@ crons = ["53 4 * * *"]
 # The stamp that the sync writes into the database: the name in package.json. A database with another stamp is refused.
 MUSEUM = "egypt-museum"
 ENVIRONMENT = "uat"
-ALLOWED_ORIGINS = "https://egypt.islam.museum,https://uat-egypt.islam.museum,localhost"
+ALLOWED_ORIGINS = "*"
 CACHE_SECONDS = "300"
 
 # See wrangler.production.toml. Its own namespace, so UAT and production count apart.

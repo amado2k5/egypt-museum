@@ -68,6 +68,8 @@ main {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   padding: var(--s-6) max(var(--gutter), env(safe-area-inset-right)) max(var(--s-6), env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
   background: var(--bg-sunken); border-top: 3px double var(--line-strong);
+  /* The rail of the river stays in view on a wide screen: at the end of a page it slides under the footer, not over it. */
+  position: relative; z-index: 1;
   font: 400 var(--t--1)/1.5 var(--sans);
 }
 .site-foot h2 { font: 600 var(--t--1)/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 var(--s-2); }

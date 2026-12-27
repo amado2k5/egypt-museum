@@ -23,11 +23,13 @@ The search runs on your device: the page fetches parts of the index and compares
 
 The pages are delivered through the network of Cloudflare, like the pages of islam.museum, and the files are served from the museum's own storage there. Like every service on the internet, the network needs the IP address of your device to send you a file, and it handles that address under its own policy. Cloudflare can count visits at the edge of its network, without cookies; such counts are totals only.
 
-Cloudflare also adds one small script to every page of islam.museum and its sister sites, at the address `/.webmcp/bridge.js`. It is meant for browsers with a built-in AI assistant, so that the assistant can ask a site questions. In every other browser it stops at once. In a browser of that kind it looks for a service that this museum does not have, and finds nothing. The museum's own pages do not use it.
+Cloudflare also adds one small script to every page of islam.museum and its sister sites, at the address `/.webmcp/bridge.js`. It is meant for browsers with a built-in AI assistant, so that the assistant can ask a site questions. In every other browser it stops at once. In a browser of that kind it offers the assistant the tools of this museum's [MCP server](/about/api/), which only read public records. The museum's own pages do not use it.
 
 ## The graph service
 
-One part of the museum asks a small service a question when you use it: the explorer of connections. The service answers a fixed set of questions about the museum's public records. It only reads, it has no accounts, and it writes nothing about you in its database or in a log. So that no one can overload it, Cloudflare counts the questions that come from one IP address in one minute; the count is not kept after that.
+One part of the pages asks a small service a question when you use it: the explorer of connections. The service answers a fixed set of questions about the museum's public records. It only reads, it has no accounts, and it writes nothing about you in its database or in a log. So that no one can overload it, Cloudflare counts the questions that come from one IP address in one minute; the count is not kept after that.
+
+The same service answers programs that use the [open API](/about/api/), and the museum's MCP server, to which an AI assistant sends its question. The MCP server reads the question, looks up the records, and keeps nothing. What the assistant itself keeps is a matter between you and its maker.
 
 ## When you contact us
 
