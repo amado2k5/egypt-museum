@@ -4,6 +4,7 @@ kind: exhibit
 line: Open questions of Egypt's history, from a lost land on the Red Sea to the dead of the Suez Canal. For each one, what we have, what is missing, and who is looking.
 by: Claude Opus 5.6
 written: 2026-12-24
+revised: Claude Opus 5.6, 2026-12-27
 ---
 
 A museum likes to give answers. This exhibit collects questions. A city is missing, and the grave of a queen, and the meaning of a language that we can spell. Scholars asked some of these questions a hundred years ago, in books that this museum keeps in its library. We looked for what newer studies say, up to December 2026. An answer may come with the next season of digging, so each part gives the year of its sources.
@@ -147,14 +148,14 @@ In September 2025 the Ministry announced that a harbour lies under the sea off t
 :: picture media/commons-85008251
 :: see topic/meroitic, monument/temple-of-kalabsha, monument/qasr-ibrim, place/meroe, story/languages-and-scripts
 
-More than two thousand inscriptions from Egyptian Nubia and the north of Sudan are in [Meroitic](/topic/meroitic/), the language of the kingdom of [Meroë](/place/meroe/). {cite:rilly-meroitic-2016 "more than two thousand inscriptions"} In 1902 Wallis Budge wrote that nobody had read them yet. {cite:budge-history-of-egypt-1902 v.8 p.189 "deciphered"} Between 1907 and 1911 [Francis Llewellyn Griffith](/person/francis-llewellyn-griffith/) found the sounds of the signs. {cite:rilly-meroitic-2016 "deciphered during the years"} So a scholar can say a text aloud and still not know what it tells. No more than a hundred words can be translated with some certainty, most of them titles, places and names of gods. {cite:rilly-meroitic-2016 "no more than a hundred words"}
+On temples and gravestones of Egyptian Nubia and the north of Sudan stand texts in [Meroitic](/topic/meroitic/), the language of the kingdom of [Meroë](/place/meroe/). {cite:aramco-world-meroitic-mystery-1983} Its people wrote it with 23 signs. {cite:aramco-world-meroitic-mystery-1983} In 1902 Wallis Budge wrote that nobody had read them yet. {cite:budge-history-of-egypt-1902 v.8 p.189 "deciphered"} Then [Francis Llewellyn Griffith](/person/francis-llewellyn-griffith/) found the sounds of the signs. He began with a stone from a site near Meroë that gives the names of a king and a queen twice, in Egyptian and in Meroitic. {cite:aramco-world-meroitic-mystery-1983} So a scholar can say a text aloud and still not know what it tells. Only some words are understood, among them titles that were borrowed from Egyptian. {cite:aramco-world-meroitic-mystery-1983}
 
 ## The last words of Meroitic
 
 :: place monument/temple-of-kalabsha
 :: see object/rosetta-stone, monument/temple-of-kalabsha, monument/qasr-ibrim
 
-What is missing is a second [Rosetta Stone](/object/rosetta-stone/): a long text in Meroitic and in a language that we know. {cite:rilly-meroitic-2016 "lack of bilingual texts"} The latest known text stands in Egypt. King Kharamadoye had it cut on a column of the [temple of Kalabsha](/monument/temple-of-kalabsha/), between 410 and 450. Some 900 more texts were not yet published in 2016, and many of them come from [Qasr Ibrim](/monument/qasr-ibrim/). {cite:rilly-meroitic-2016 "Kharamadoye|approximately 900"}
+What is missing is a second [Rosetta Stone](/object/rosetta-stone/): a long text in Meroitic and in a language that we know. {cite:aramco-world-meroitic-mystery-1983} Machines have tried too. In the 1980s a computer in Paris was given all the known texts. {cite:aramco-world-meroitic-mystery-1983} In 2009 the researcher Reginald Smith compared words by the company they keep, to guess at the meaning of the unknown ones. He did not claim to have read the language. {cite:smith-word-similarities-in-meroitic-2009} Meroitic was carved in Egypt too, for example on the [temple of Kalabsha](/monument/temple-of-kalabsha/). {cite:baedeker-egypt-and-the-sudan-1914 p.676 "Meroitic cursive character"}
 
 ## Who set the fires of 1321?
 

@@ -1,12 +1,16 @@
 {"v":1,"cites":[
+{"s":"source/bland-rethinking-the-coptic-1950s-2026","loc":"","hash":"8a9852051b3ce8f4","status":"unverifiable-by-index"},
+{"s":"source/bland-rethinking-the-coptic-1950s-2026","loc":"","hash":"f7f7402ebe2ab556","status":"unverifiable-by-index"},
+{"s":"source/copticorthodox-pope-cyril-vi","loc":"","hash":"2a58b136644c62e4","status":"unverifiable-by-index"},
+{"s":"source/copticorthodox-pope-cyril-vi","loc":"","hash":"af6f0f0847bf2bf1","status":"unverifiable-by-index"},
+{"s":"source/copticorthodox-pope-cyril-vi","loc":"","hash":"e2f5a6758fab6931","status":"unverifiable-by-index"},
+{"s":"source/copticorthodox-pope-cyril-vi","loc":"","hash":"f9939c40e994db16","status":"unverifiable-by-index"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.186","hash":"251903c374d221ce","status":"verified","terms":["Shenouda"],"hint":["elected in 1971"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
-{"s":"source/wikidata","loc":"Q1477289","hash":"754ca779745b4fbc","status":"unverifiable-by-index"},
-{"s":"source/wikidata","loc":"Q6898337","hash":"a0590c0b6106e2ad","status":"unverifiable-by-index"},
+{"s":"source/vatican-paul-vi-saint-mark-relic-1968","loc":"","hash":"25bc44472e9b93a8","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q733984","hash":"02079bf23dbafd68","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q733984","hash":"251903c374d221ce","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q733984","hash":"49a7ecd58fa1452d","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q733984","hash":"5648f73bfda0a424","status":"unverifiable-by-index"},
-{"s":"source/wikidata","loc":"Q733984","hash":"754ca779745b4fbc","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q733984","hash":"77d8b9a88061f5e0","status":"unverifiable-by-index"},
-{"s":"source/wikidata","loc":"Q733984","hash":"b680c5210c7cf07b","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q733984","hash":"daf600d73b635b9a","status":"unverifiable-by-index"}
 ]}

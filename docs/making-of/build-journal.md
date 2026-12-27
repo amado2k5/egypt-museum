@@ -942,3 +942,15 @@ set closes most of their points; the rest are in work.
 
 - **A guard that was copied once and never again.** Our list of blocked names had 6 patterns, because we took it over on the first day. The list of the sisters had grown to 82. A safeguard that came from somewhere else needs a look back at where it came from.
 - **Three names that we had made up.** Three Arabic names of events had no source, because we had translated them ourselves. A museum may translate a title, but it must not show its own words as a name that others use.
+
+## 27 December 2026 · Set 49 · Asking two other machines where to look
+
+- **Questions, not answers.** The founder let the builder ask ChatGPT and Gemini where better sources could be found. Their answers were treated as a list of addresses. The builder opened the pages, read them, and wrote only from those.
+- **What a visitor finds now.** Nineteen pages say more, or say it better. The Cairo Tower has its builder and the war that stopped the work. Musharrafa has a childhood. The pope Cyril VI was chosen by lot. The Hyksos page tells what the teeth of 75 people show: they did
+  not come as an army. The chapter before writing has the tomb with the small ivory labels, found long after our old book was printed.
+- **A date that a table settled a little.** The dish hawawshi was said to be of the 1930s or of the 1970s. A study of street food lists it as sold in 1950.
+
+**What went wrong, and what it taught.**
+
+- **The best library said no.** The UCLA Encyclopedia of Egyptology and the Arabic library of Hindawi refuse programs that read. The builder did not look for a way round, and both are written down as closed. Then a test of our own found an article of that encyclopedia among our
+  sources, and a page of the Berlin museums. Both are out, and three texts were written again.

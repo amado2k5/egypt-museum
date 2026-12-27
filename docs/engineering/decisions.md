@@ -2262,3 +2262,12 @@ from the bucket `osm-planet-eu-central-1` on AWS, which OpenStreetMap's foundati
 that OpenStreetMap itself draws for Egypt (`egypt_area` in `tools/maps/geodata.py`, and `scripts/gazetteer.py`). The two files were compared, element by element. Inside Egypt all 5,521 lines of the Nile, the canals and the border are the same, point for point; the river
 kilometres, the dams and the line of the Suez Canal are the same; and 3,205 of 3,206 places are the same. One hamlet was mapped after 21 December: its address leads to its district until a later planet file has it. The map tiles were not drawn again, because their lines
 are the same: they differ only by two short canals in Libya, 7 km beyond the border, that a new drawing would leave out. The two files of Geofabrik are out of use.
+
+**D369 · Answers of ChatGPT and Gemini are leads, never sources.** The founder allowed the builder to ask both for sources where our texts are thin. Each lead was opened and read before a sentence was written on it; a lead that could not be opened was left out, and no
+sentence rests on what a model said. The first nineteen of the 23 new records of `schema/sources.json` are the pages and papers that were read. Reverse: take out the sentences that cite them.
+
+**D370 · Where a new study contradicts an old book, the page gives both and says when each was written.** The first cases are the Hyksos (Breasted 1909 and a study of teeth of 2020) and the first writing (Frankfort, and Tomb U-j, found in 1988). An old book is not
+deleted, because many visitors know its story; the newer evidence stands beside it. Reverse: none needed.
+
+**D371 · Eleven more sites are closed.** They refused the first request, asked for a login or name the readers of AI companies in `robots.txt` (`schema/closed-sites.json`, 27 December 2026). Two sources that we had cited since the first days stand on such sites, an article of the UCLA
+Encyclopedia of Egyptology and a page of the museums of Berlin. Their sentences were written again from other sources, and what no open source says was taken out: the number of Meroitic texts, and the date of the last one. A browser is not a way round a refusal.

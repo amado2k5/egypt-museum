@@ -1,7 +1,7 @@
 ---
 by: Claude Fable 5.2
 written: 2026-12-24
-revised: Claude Opus 5.6, 2026-12-24
+revised: Claude Opus 5.6, 2026-12-27
 ---
 
 This chapter covers the long time before Egypt had kings and writing. It begins with the oldest stone tools, about 700,000 years ago, and ends about 2950 BCE. {cite:uee-chronology} Its last part, from about 4500 BCE to about 2950 BCE, is called the Predynastic period. {cite:uee-chronology} In that period the villagers of the [Nile](/place/nile/) valley buried their dead in cemeteries at the edge of the desert. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.84 "cemeteries|margin of the desert"} At the end of the chapter, kings of [Upper Egypt](/place/upper-egypt/) won the Delta, and the first writing appeared. {cite:frankfort-the-birth-of-civilization-in-the-near-east "marshlands of the Delta"}
@@ -44,7 +44,9 @@ Egyptians of later times said that a king named [Menes](/person/menes/) was the 
 
 The [Narmer Palette](/object/narmer-palette/) is a large slate palette that was found at [Hierakonpolis](/place/hierakonpolis/). {cite:weigall-ancient-egyptian-works-of-art-1924 p.35} On one side Narmer wears the crown of Upper Egypt and strikes down a chief of the northern marshes. {cite:frankfort-the-birth-of-civilization-in-the-near-east "Narmer|chieftain of the northern marshes"} On the other side he wears the crown of Lower Egypt. {cite:frankfort-the-birth-of-civilization-in-the-near-east "crown of Lower Egypt"} The palette has a round space for grinding eye paint, like the palettes of the graves, but its size seems too large for use. {cite:frankfort-the-birth-of-civilization-in-the-near-east "round space|preclude"}
 
-It is not certain which object carries the first writing: the macehead of Scorpion, or a palette with a hunting scene and two signs. {cite:frankfort-the-birth-of-civilization-in-the-near-east "moot point|macehead of Scorpion|two signs"} In Egypt, writing first served as short labels on carved scenes, where it gave names and titles. {cite:frankfort-the-birth-of-civilization-in-the-near-east "legends|names and titles"}
+It is not certain which object carries the first writing: the macehead of Scorpion, or a palette with a hunting scene and two signs. {cite:frankfort-the-birth-of-civilization-in-the-near-east "moot point|macehead of Scorpion|two signs"} Frankfort wrote this before the tomb called U-j was found at [Abydos](/monument/abydos/) in 1988. {cite:oimp-33-before-the-pyramids-2011} A ruler was buried there about 150 years before the First Dynasty, in the largest and richest tomb known from a ruler of that early time. {cite:oimp-33-before-the-pyramids-2011} It held some 160 small tags of bone or ivory with signs cut into them, and about 125 pots and pieces of pots with signs in ink. {cite:oimp-33-before-the-pyramids-2011} The excavator says that the tomb moves the beginning of history back by about two hundred years. {cite:oimp-33-before-the-pyramids-2011}
+
+In Egypt, writing first served as short labels on carved scenes, where it gave names and titles. {cite:frankfort-the-birth-of-civilization-in-the-near-east "legends|names and titles"}
 
 When Frankfort wrote, the palette was in the Cairo Museum and the macehead of Scorpion in the Ashmolean Museum in Oxford. {cite:frankfort-the-birth-of-civilization-in-the-near-east "Ashmolean Museum|Cairo Museum"} Many museums in Europe and America show the red and black pottery of the Predynastic villages. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.76} A wall painting from a Predynastic tomb, published in Quibell's report on Hierakonpolis, shows boats, wild animals and hunters. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.75}
 
