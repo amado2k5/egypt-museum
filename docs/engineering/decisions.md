@@ -2274,3 +2274,9 @@ stands on such a site. Its sentences were written again from other sources, and 
 
 **D372 · A name in `robots.txt` is not yet a no.** The builder's script had only listed the names of Claude's agents in a file, and `smb.museum` went onto the list because of its name. Its rule closes to Claude what it closes to everybody: calendars, searches and bare lists. A colleague of
 another museum saw it. The rules of all sites on the list were then read again by a program that joins each name with its lines: `smb.museum` and `bu.edu` (which closes only its calendar) are open, the others stay. The page of the Berlin museums is a source again.
+
+**D373 · A closed site may be read by hand, in the founder's own browser.** On 27 December 2026 the builder asked "May I use the closed sites in your Chrome?", and the founder answered "Yes, use them". So a site whose `robots.txt` shuts out programs may be opened in
+the founder's Chrome, page by page and slowly. Nothing else changes: scripts still keep to `robots.txt`, `scripts/common.py` still refuses every closed host, and a login, a payment page or a check against robots still ends the visit. This replaces, for this one way of
+reading, the last sentence of D371. Each source read in this way stands by its own name in `readByHand` of `schema/closed-sites.json`, with the day. It is always `link-only`: cited in our own words and linked, never copied. The check `closed` lets pass what stands there and nothing else.
+
+**D374 · The ancient chapters set the new study beside the old book.** Set 50 follows D370: where the UCLA Encyclopedia of Egyptology corrects Breasted, Budge or Petrie, the chapter keeps the old view with its author and its year, and says what scholars write now. A point that scholars still dispute is told as disputed.

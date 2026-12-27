@@ -5,5 +5,6 @@
 {"s":"source/petrie-ancient-egypt","loc":"v.7 p.39","hash":"0bdd3036b3da84c6","status":"verified","hint":["weathered heaps"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n38"},
 {"s":"source/petrie-ancient-egypt","loc":"v.7 p.39","hash":"4be234764c89c1a2","status":"verified","terms":["Around","Reisner"],"missing":["1920","George","Kurru","Sudan"],"hint":["covered the tombs of Kashta","Dr. Reisner"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n38"},
 {"s":"source/petrie-ancient-egypt","loc":"v.7 p.39","hash":"9f42fde797395361","status":"verified","missing":["Robbers"],"hint":["rich in gold"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n38"},
+{"s":"source/uee-pope-25th-dynasty-2019","loc":"","hash":"8bada7b07cdc6bfe","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q546639","hash":"fa93aacba693cc6c","status":"unverifiable-by-index"}
 ]}
