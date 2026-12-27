@@ -83,16 +83,16 @@ and `credit` members, so a copy of the file still says where it came from.
 | File | Source | Licence | Credit |
 |---|---|---|---|
 | `egypt-outline.json` | Natural Earth 1:10m, Admin 0 – Countries | Public domain | Not needed. "Made with Natural Earth." |
-| `nile.json` | OpenStreetMap, Geofabrik extract of Egypt of 2026-12-23 | ODbL 1.0 | © OpenStreetMap contributors |
+| `nile.json` | OpenStreetMap, planet file of 2026-12-21, cut to Egypt | ODbL 1.0 | © OpenStreetMap contributors |
 | `governorates.json`, `districts.json` (polygons) | geoBoundaries, gbOpen EGY ADM2. geoBoundaries names its source as "OCHA ROMENA/HDX, Central Agency for Public Mobilization and Statistics (CAPMAS)" | CC BY 3.0 IGO | geoBoundaries; OCHA ROMENA/HDX and CAPMAS |
 | `governorates.json`, `districts.json` (ids and names) | Open Admin Data, Egypt administrative divisions | CC BY 4.0 | Open Admin Data |
 | `water.json` (lakes), `cultivated.json` | ESA WorldCover 2021 v200 | CC BY 4.0 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium |
-| `water.json` (canal line) | OpenStreetMap, Geofabrik extract of Egypt of 2026-12-23 | ODbL 1.0 | © OpenStreetMap contributors |
+| `water.json` (canal line) | OpenStreetMap, planet file of 2026-12-21, cut to Egypt | ODbL 1.0 | © OpenStreetMap contributors |
 
 Source addresses, as the harvest manifest records them:
 
 - Natural Earth: `https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip`
-- OpenStreetMap: `https://download.geofabrik.de/africa/egypt-latest.osm.pbf`
+- OpenStreetMap: `https://osm-planet-eu-central-1.s3.amazonaws.com/planet/pbf/2026/planet-261221.osm.pbf`; a rectangle around Egypt was cut from it with osmium, and the scripts cut that to the border
 - geoBoundaries:
   `https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/EGY/ADM2/geoBoundaries-EGY-ADM2.geojson`
 - Open Admin Data: `https://codeload.github.com/open-admin-data/egypt-administrative-divisions/tar.gz/refs/heads/master`

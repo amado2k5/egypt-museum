@@ -28,7 +28,7 @@ The map has the same content in two styles, one for each theme of the site.
 |---|---|---|---|
 | Copernicus DEM GLO-30 (30 m elevation), 152 tiles of 1 degree | Hill shading | Free, with the credit of section 4 | `https://copernicus-dem-30m.s3.amazonaws.com/` |
 | ESA WorldCover 2021 v200 (10 m land cover), 20 tiles of 3 degrees | Cultivated land, scrub, built land, wetland, water bodies | CC BY 4.0 | `https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/` |
-| OpenStreetMap, Geofabrik extract of Egypt of 2026-12-23 | The lines of the Nile and the canals; the land border | ODbL 1.0 | `https://download.geofabrik.de/africa/egypt-latest.osm.pbf` |
+| OpenStreetMap, planet file of 2026-12-21, cut to Egypt (D368) | The lines of the Nile and the canals; the land border | ODbL 1.0 | `https://osm-planet-eu-central-1.s3.amazonaws.com/planet/pbf/2026/planet-261221.osm.pbf` |
 | Natural Earth 1:10m (countries, lakes, rivers) | Land, sea and rivers outside the data extent | Public domain | `https://naciscdn.org/naturalearth/10m/` |
 | geoBoundaries EGY ADM2 | Only to decide which zoom 11 and 12 tiles are inside Egypt. Nothing of it is drawn | CC BY 3.0 IGO | see `schema/geo/README.md` |
 

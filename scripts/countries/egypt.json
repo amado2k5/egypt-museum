@@ -26,7 +26,6 @@
     37.5,
     32.0
   ],
-  "osm_extract": "https://download.geofabrik.de/africa/egypt-latest.osm.pbf",
   "museum_filters": {
     "met_department": 10,
     "cleveland_department": "Egyptian and Ancient Near Eastern Art",

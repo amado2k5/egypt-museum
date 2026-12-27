@@ -34,6 +34,8 @@ const DRY = process.argv.includes('--dry');
 const FRESH = process.argv.includes('--fresh');
 const BY = 'ingest/places';
 const AT = '2026-12-23';
+/** The day of the planet file from which the extract was cut (tools/maps/geodata.py). */
+const OSM_AT = '2026-12-21';
 const stats: Record<string, number> = {};
 const bump = (k: string, n = 1) => { stats[k] = (stats[k] ?? 0) + n; };
 const readJson = (f: string) => JSON.parse(readFileSync(f, 'utf8'));
@@ -1086,7 +1088,7 @@ const SRC = {
   oad: (u: Unit): Src => ({ id: 'source/open-admin-data', loc: u.id, url: u.url, at: AT }),
   wd: (q: string): Src => ({ id: 'source/wikidata', loc: q, url: `https://www.wikidata.org/wiki/${q}`, at: AT }),
   gn: (r: Gn): Src => ({ id: 'source/geonames', loc: r.id, url: `https://www.geonames.org/${r.id}`, at: AT }),
-  osm: (id: string): Src => ({ id: 'source/openstreetmap', loc: id, url: `https://www.openstreetmap.org/${id}`, at: AT }),
+  osm: (id: string): Src => ({ id: 'source/openstreetmap', loc: id, url: `https://www.openstreetmap.org/${id}`, at: OSM_AT }),
   pl: (id: string): Src => ({ id: 'source/pleiades', loc: id, url: `https://pleiades.stoa.org/places/${id}`, at: AT }),
   gb: (district: string): Src => ({ id: 'source/geoboundaries', loc: `EGY ADM2, ${district}`, url: 'https://www.geoboundaries.org/', at: AT }),
 };

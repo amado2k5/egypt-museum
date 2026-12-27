@@ -28,7 +28,7 @@ add; see section 9.
 | Wikidata | Settlements and other places: names, kinds, parents, points, population, links to Wikipedia | CC0 | `wikidata/queries/egypt-settlements.json`; the compact entities |
 | GeoNames | Populated places and administrative rows: names, points, feature codes | CC BY 4.0 | `places/geonames/EG.zip` |
 | Pleiades | Ancient places: names in their languages, kinds, periods, points | CC BY 3.0 | `places/pleiades/` |
-| OpenStreetMap | Settlements that no other source has (446 records), and the Arabic name of 43 records of other sources that had none | ODbL 1.0 | `index/gazetteer/egypt-places.jsonl` (rows with an `osm:` id only) |
+| OpenStreetMap | Settlements that no other source has (442 records), and the Arabic name of 43 records of other sources that had none | ODbL 1.0 | `index/gazetteer/egypt-places.jsonl` (rows with an `osm:` id only) |
 | geoBoundaries (gbOpen, EGY, ADM2) | The district polygons: the museum finds the district of a point with them, and the record names this source for that relation | CC BY 3.0 IGO | `schema/geo/districts.json` |
 | islam.museum | The link to its page of the same place | (a link only) | `$EGYPT_WORK/im/records.jsonl` |
 
@@ -204,7 +204,7 @@ examples for each reason.
 | Reason | Entries |
 |---|---|
 | A natural feature or an old place with a name and a point only (decision D4) | 8,630 |
-| An OpenStreetMap node that is not a settlement (a `locality`: a beach, a reef, a square) | 952 |
+| An OpenStreetMap node that is not a settlement (a `locality`: a beach, a reef, a square) | 947 |
 | No point and no unit that the administrative list has | 501 |
 | An Arabic name only, with a word that GeoNames does not spell | 402 |
 | No name | 385 |

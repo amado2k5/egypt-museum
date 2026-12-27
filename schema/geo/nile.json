@@ -1,6 +1,6 @@
 {"type":"FeatureCollection",
 "about":"The centre line of the Nile in Egypt, south to north. properties.km gives, for each point of the line, the distance along the river in kilometres from the border with Sudan.",
-"source":"OpenStreetMap, Geofabrik extract of Egypt of 2026-12-23",
+"source":"OpenStreetMap, planet file of 2026-12-21, cut to Egypt",
 "licence":"ODbL 1.0",
 "credit":"© OpenStreetMap contributors",
 "features":[

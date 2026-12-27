@@ -23,10 +23,8 @@ A point that is settled is deleted here, with the commit that settled it.
 7. **Closed on 26 December 2026 (D359).** The block list of this museum had a gap; it now has the longer list of the shared engine, with 82 entries.
 8. **A second alarm clock for the graph database.** The Worker asks the database once a day, so that it does not pause (D284). The workflow "Neo4j keep awake" does
    the same but starts only by hand. Should it have a timer too?
-9. **The road by which OpenStreetMap came.** On 23 December 2026 the extract of Egypt was downloaded twice from `download.geofabrik.de`, whose `robots.txt` closes `*.osm.pbf` to every robot
-   but pyosmium. That broke our rule for harvesting. The licence (ODbL 1.0) allows the use, and the credit is given. From this file come: the line of the Nile and with it the river kilometres, the
-   canals and the land border on the maps, 443 places, and the Arabic name of 43 more. Nothing came from `overpass-api.de`. Should the data be fetched again by an open road and all of this built again from it? Found by the sessions of
-   the other museums on 26 December 2026. Do not use either address again.
+9. **Closed on 27 December 2026 (D368).** The data of OpenStreetMap was built again from the planet file in the public bucket on AWS. Do not ask `download.geofabrik.de`, `planet.openstreetmap.org`
+   or `overpass-api.de` by a program.
 
 ## 2. Texts that rest on one source, or on a weak one
 
