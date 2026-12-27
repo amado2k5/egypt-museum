@@ -1,6 +1,6 @@
 ---
 title: Help the museum
-desc: Five ways to make this museum better. None of them costs money.
+desc: Six ways to make this museum better. Only the last one costs money.
 ---
 
 ## Tell us what is wrong
@@ -23,6 +23,6 @@ Show it in a class, a library or a waiting room: every exhibit can run as a slid
 
 The code and the data are [public on GitHub]({{repo}}). A correction can be sent there as a change, with its source.
 
-## And money?
+## Give time or money
 
-This museum takes none. It sells nothing, shows no advertising and has no account for gifts. islam.museum, its parent, explains its costs and the ways to give on [its own page](https://islam.museum/en/support/). It says there that a gift buys no say over the content.
+[Volunteers](/about/volunteer/) read, photograph, teach and build. [Gifts](/about/donate/) help to pay for the storage and the work; they buy no say over the content. The museum itself stays free, without advertising.

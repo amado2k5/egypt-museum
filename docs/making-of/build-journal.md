@@ -981,3 +981,15 @@ set closes most of their points; the rest are in work.
 ## 27 December 2026 · Set 52 · The door says that it is open
 
 - **An open door without a sign.** Every robot could always read the museum. A robot that asks "may I learn from this?" found no answer. Now the answer is yes, in `robots.txt` and in a header of every page, in the same words as on islam.museum.
+
+## 27 December 2026 · Set 53 · The museum gets a face
+
+- **An emblem.** The Nile cuts through three layers of earth and opens into the Delta: a place and a time in one sign. ChatGPT drew it after a letter that told it everything about the museum. It stands in the menu, in the tab of the browser, on the home screen of a phone, on the About page, in the footer and on the card of a shared link.
+- **Three new doors on every page.** Volunteer says what only people can bring: the memory of a street, a script, a camera in the right place. Donate lists every way to give, and what a gift does not buy. Shop leads to the shop of the family.
+- **A letter box.** The About page says where to write.
+- **For robots.** Every page names the sitemap and the guide for AI, and the home page says in the language of machines what this museum is.
+
+**What went wrong, and what it taught.**
+
+- **A sun became a head.** The first emblem had a gold disc over the river. At the size of a browser tab it was a person in a wide robe. Whoever draws a sign knows what it means; look at it as somebody who does not, and at 16 pixels.
+- **A longer menu broke the widest screens.** Three more links fitted on a laptop and not on a desktop, where the header is one row. The one row now begins at a wider window.

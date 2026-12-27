@@ -1,0 +1,16 @@
+{
+  "name": "Egypt: the whole story",
+  "short_name": "Egypt",
+  "description": "A free and open museum of the whole history of Egypt, along one river and through thirty chapters.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0c0a07",
+  "theme_color": "#0c0a07",
+  "icons": [
+    { "src": "/emblem.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

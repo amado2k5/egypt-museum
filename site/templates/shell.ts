@@ -93,9 +93,13 @@ function header(store: Store, hall?: string): Raw {
   if (hit) return hit;
   const halls = (store.site.halls as { id: string; path: string }[]).map((x) =>
     h`<li><a href="${x.path}"${x.id === hall ? raw(' aria-current="page"') : ''}>${t(`nav.${x.id}`)}</a></li>`);
+  // What a visitor can give stands after the halls, on every page: time, a purchase, money (D377).
+  const give = [h`<li class="give"><a href="/about/volunteer/">${t('nav.volunteer')}</a></li>`,
+    h`<li class="give"><a href="${store.site.shop}" rel="external">${t('nav.shop')}</a></li>`,
+    h`<li class="give"><a href="/about/donate/">${t('nav.donate')}</a></li>`];
   const out = h`<header class="site-head">
-<a class="mark" href="/" aria-label="${t('site.home')}"><span class="mark-g" aria-hidden="true"></span><span class="mark-n">${t('mark.name')}</span> <span class="mark-s">${t('mark.sub')}</span></a>
-<nav class="halls" aria-label="${t('nav.halls')}"><ul>${halls}</ul></nav>
+<a class="mark" href="/" aria-label="${t('site.home')}"><span class="mark-e" aria-hidden="true"></span><span class="mark-g" aria-hidden="true"></span><span class="mark-n">${t('mark.name')}</span> <span class="mark-s">${t('mark.sub')}</span></a>
+<nav class="halls" aria-label="${t('nav.halls')}"><ul>${halls}${give}</ul></nav>
 <a class="find-link" href="/search/"${hall === 'search' ? raw(' aria-current="page"') : ''}>${t('nav.search')}</a>
 <form class="find" action="/search/" role="search" aria-label="${t('find.name')}"><label class="vh" for="q">${t('find.label')}</label><input id="q" name="q" type="search" placeholder="${t('find.placeholder')}" autocomplete="off" spellcheck="false"><button type="submit">${t('find.button')}</button></form>
 <div class="switches" hidden><button type="button" class="sw" data-switch="theme"><span class="sw-i" aria-hidden="true"></span><span class="sw-t">${t('switch.theme')}</span></button><button type="button" class="sw" data-switch="room" aria-pressed="false" title="${t('switch.room.hint')}">${t('switch.room')}</button></div>
@@ -109,10 +113,15 @@ function footer(store: Store): Raw {
   if (footerCache) return footerCache;
   const link = (href: string, key: string) => h`<li><a href="${href}">${t(key)}</a></li>`;
   footerCache = h`<footer class="site-foot">
+<nav aria-label="${t('foot.part')}"><h2>${t('foot.part')}</h2><ul>${[
+    link('/about/volunteer/', 'foot.volunteer'), link('/about/donate/', 'foot.donate'),
+    h`<li><a href="${store.site.shop}" rel="external">${t('foot.shop')}</a></li>`,
+    link('/about/help/', 'foot.help'),
+    h`<li><a href="mailto:${store.site.email}">${store.site.email}</a></li>`]}</ul></nav>
 <nav aria-label="${t('foot.museum')}"><h2>${t('foot.museum')}</h2><ul>${[
     link('/about/', 'foot.about'), link('/about/method/', 'foot.method'), link('/about/sources/', 'foot.sources'),
     link('/about/cite/', 'foot.cite'), link('/about/changelog/', 'foot.changelog'),
-    link('/about/press/', 'foot.press'), link('/about/help/', 'foot.help')]}</ul></nav>
+    link('/about/press/', 'foot.press')]}</ul></nav>
 <nav aria-label="${t('foot.legal')}"><h2>${t('foot.legal')}</h2><ul>${[
     link('/about/privacy/', 'foot.privacy'), link('/about/disclaimer/', 'foot.disclaimer'),
     link('/about/licences/', 'foot.licences'), link('/about/accessibility/', 'foot.accessibility'),
@@ -121,7 +130,7 @@ function footer(store: Store): Raw {
     link('/about/data/', 'foot.data'),
     h`<li><a href="${store.site.repository}" rel="external">${t('foot.code')}</a></li>`,
     h`<li><a href="${store.site.parent.url}" rel="external">${t('foot.parent')}</a></li>`]}</ul></nav>
-<p class="foot-line">${t('foot.line', dataTermsLine(store))}</p>
+<p class="foot-line"><span class="foot-e" aria-hidden="true"></span>${t('foot.line', dataTermsLine(store))}</p>
 </footer>`;
   return footerCache;
 }
@@ -156,7 +165,11 @@ ${raw(FIRST_FONTS)}
 ${AV_HEAD}` : ''}
 <script src="/assets/theme.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="sitemap" href="/sitemap.xml" type="application/xml">
+<link rel="alternate" href="/llms.txt" type="text/plain" title="${t('site.llms')}">
 <meta property="og:site_name" content="${t('site.title')}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${o.title}">

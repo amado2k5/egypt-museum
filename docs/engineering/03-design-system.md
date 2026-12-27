@@ -128,7 +128,7 @@ Breakpoints are in em, so they follow the visitor's text size.
 | Low screen (a phone held sideways) | any width, up to 30 em high | The header is two low rows: the wordmark, the halls and a link "Search" in one, the Ribbon and the River side by side in the other. The search box is left out, because there is no room for a field that a person can read. The heading of the page begins in the upper half of the screen; the browser check measures it at 740 × 360 and 844 × 390. A picture and its text sit side by side |
 | Tablet | 45 to 60 em | Two columns on record pages: the story on the left, the facts on the right. The Ribbon is a full strip |
 | Laptop | 60 to 100 em | Three zones: the River rail on the left edge, the content, the facts. The header has two rows (the wordmark, search and the switches; then the halls). The Ribbon runs under the header as thirty segments; the chapter of the page and its two neighbours are wider and say their names |
-| Desktop | 100 to 120 em | The same with the header in one row, a wider picture area, and the map beside the list on hall pages |
+| Desktop | 100 to 120 em | The same with the header in one row from 130 em on, a wider picture area, and the map beside the list on hall pages |
 | Wide | above 120 em | Content keeps its measure; the extra width goes to pictures, maps and margins. Text grows slowly with the width |
 | Room (TV, projector, kiosk) | by choice, see below | One thing at a time, read from across a room |
 
