@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { CONTENT_SIGNAL } from '../../workers/site/src/route.js';
 import { holdingsLine } from './holdings.ts';
 import { num } from './html.ts';
 import type { Out } from './out.ts';
@@ -28,7 +29,7 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
   }
   out.write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     maps.map((m) => `<sitemap><loc>${origin}/${m}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
-  out.write('robots.txt', `# Every crawler is welcome, search engines and AI crawlers included.\nUser-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+  out.write('robots.txt', `# Every crawler is welcome, search engines, AI crawlers and AI agents included.\nUser-agent: *\nAllow: /\nContent-Signal: ${CONTENT_SIGNAL}\n\nSitemap: ${origin}/sitemap.xml\n`);
 
   const n = (cls: string) => store.byClass.get(cls)?.length ?? 0;
   out.write('llms.txt', `# ${store.site.title}

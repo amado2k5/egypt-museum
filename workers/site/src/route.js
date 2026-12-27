@@ -303,6 +303,11 @@ export const PERMISSIONS_POLICY = [
 
 export const ROBOTS_ALL = 'all';
 export const ROBOTS_NOINDEX = 'noindex, nofollow';
+/**
+ * What a machine may do with the pages, in words that AI crawlers read (contentsignals.org): train on them, search
+ * them, and use them in an answer. The same line stands in robots.txt, as on islam.museum (D376).
+ */
+export const CONTENT_SIGNAL = 'ai-train=yes, search=yes, ai-input=yes';
 export const ROBOTS_DISALLOW_TEXT = 'User-agent: *\nDisallow: /\n';
 
 /**
@@ -319,6 +324,7 @@ export function securityHeaders({ open = false, html = false } = {}) {
     'x-content-type-options': 'nosniff',
     'permissions-policy': PERMISSIONS_POLICY,
     'x-robots-tag': open ? ROBOTS_ALL : ROBOTS_NOINDEX,
+    ...(open ? { 'content-signal': CONTENT_SIGNAL } : {}),
   };
 }
 

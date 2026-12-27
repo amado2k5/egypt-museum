@@ -32,7 +32,7 @@ import { appendFileSync, createReadStream, existsSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { FILE_CSP, IMMUTABLE, NO_CACHE, PAGE_CSP, PERMISSIONS_POLICY, ROBOTS_ALL, ROBOTS_DISALLOW_TEXT, ROBOTS_NOINDEX, contentType, safeSegments } from '../../workers/site/src/route.js';
+import { CONTENT_SIGNAL, FILE_CSP, IMMUTABLE, NO_CACHE, PAGE_CSP, PERMISSIONS_POLICY, ROBOTS_ALL, ROBOTS_DISALLOW_TEXT, ROBOTS_NOINDEX, contentType, safeSegments } from '../../workers/site/src/route.js';
 import { isMain, parseArgs, wholeNumber } from './lib/args.mjs';
 import { ENVIRONMENTS, USER_AGENT } from './lib/environments.mjs';
 import { sleep } from './lib/pool.mjs';
@@ -150,6 +150,7 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
   check('pages are checked with the host on every view (Cache-Control: no-cache)', header(home, 'cache-control') === NO_CACHE, `cache-control: ${header(home, 'cache-control')}`);
   check('pages carry an ETag, or the zone\'s edge changed the page', Boolean(header(home, 'etag')) || edgeChanged('/', homeBytes), NO_ETAG);
   check(`X-Robots-Tag is "${wantRobots}"`, header(home, 'x-robots-tag') === wantRobots, `x-robots-tag: ${header(home, 'x-robots-tag')}`);
+  if (open) check('Content-Signal lets AI in', header(home, 'content-signal') === CONTENT_SIGNAL, `content-signal: ${header(home, 'content-signal')}`);
   check('Content-Security-Policy of a page', header(home, 'content-security-policy') === PAGE_CSP, `got: ${header(home, 'content-security-policy')}`);
   check('X-Content-Type-Options: nosniff', header(home, 'x-content-type-options') === 'nosniff', `got: ${header(home, 'x-content-type-options')}`);
   check('Referrer-Policy: strict-origin-when-cross-origin', header(home, 'referrer-policy') === 'strict-origin-when-cross-origin', `got: ${header(home, 'referrer-policy')}`);
@@ -176,6 +177,7 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
   if (open) {
     check('/robots.txt allows every crawler', /^User-agent:\s*\*\s*$/mi.test(robotsText) && !/^Disallow:\s*\/\s*$/mi.test(robotsText), robotsText.slice(0, 200));
     const named = /^Sitemap:\s*(\S+)\s*$/mi.exec(robotsText)?.[1] ?? null;
+    check('/robots.txt says yes to AI', robotsText.split('\n').includes(`Content-Signal: ${CONTENT_SIGNAL}`), robotsText.slice(0, 200));
     check('/robots.txt names the sitemap', Boolean(named), 'no "Sitemap:" line');
     try {
       if (named) sitemapPath = new URL(named, origin).pathname;

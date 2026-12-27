@@ -977,3 +977,7 @@ set closes most of their points; the rest are in work.
 
 - **An overview hides what it does not know.** Our chapter gave the revolt one sentence, because Budge gave it little room in 1902. Nobody noticed, since the sentence was right. A chapter that rests on one old book needs the question "what is missing here?", and the book itself cannot answer it.
 - **The machine had the year wrong.** Gemini dated the paper to 2014; the last page is signed 2004. The rule to open every lead paid for itself again.
+
+## 27 December 2026 · Set 52 · The door says that it is open
+
+- **An open door without a sign.** Every robot could always read the museum. A robot that asks "may I learn from this?" found no answer. Now the answer is yes, in `robots.txt` and in a header of every page, in the same words as on islam.museum.

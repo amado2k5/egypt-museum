@@ -226,12 +226,14 @@ test('search engines are let in only when ROBOTS is exactly "allow"', () => {
 test('the headers of every answer', () => {
   const open = securityHeaders({ open: true, html: true });
   assert.equal(open['x-robots-tag'], 'all');
+  assert.equal(open['content-signal'], 'ai-train=yes, search=yes, ai-input=yes');
   assert.equal(open['x-content-type-options'], 'nosniff');
   assert.equal(open['referrer-policy'], 'strict-origin-when-cross-origin');
   assert.equal(open['content-security-policy'], PAGE_CSP);
   assert.equal(open['permissions-policy'], PERMISSIONS_POLICY);
   const closed = securityHeaders({ open: false });
   assert.equal(closed['x-robots-tag'], 'noindex, nofollow');
+  assert.equal('content-signal' in closed, false);
   assert.equal(closed['content-security-policy'], FILE_CSP);
   // With nothing said, the answer is the closed one.
   assert.equal(securityHeaders()['x-robots-tag'], 'noindex, nofollow');

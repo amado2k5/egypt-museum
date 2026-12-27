@@ -123,7 +123,7 @@ test('the smoke test passes against the local server', async (t) => {
   assert.match(text, /all \d+ smoke-test checks passed/);
   // The checks that the task names are among them.
   for (const name of [
-    '/ answers 200 with a page', 'X-Robots-Tag is "all"', 'pages carry an ETag', '/robots.txt allows every crawler', '/robots.txt names the sitemap',
+    '/ answers 200 with a page', 'X-Robots-Tag is "all"', 'pages carry an ETag', '/robots.txt allows every crawler', '/robots.txt names the sitemap', 'Content-Signal lets AI in', '/robots.txt says yes to AI',
     '/sitemap.xml answers 200 as XML and parses', '/llms.txt answers 200 as text and is not empty', 'an unknown address answers 404, not 200',
     '/person/hatshepsut redirects (301) to /person/hatshepsut/', 'the former address /place/syene/ redirects (301) to /place/aswan/',
     '/media/met/1-960.avif answers 200 and is kept for a year', 'a range request for /media/met/1-960.avif answers 206 with the part',
@@ -160,6 +160,7 @@ test('a closed environment passes only as a closed environment', async (t) => {
   assert.equal(asProduction.ok, false);
   const failed = asProduction.checks.filter((c) => !c.ok).map((c) => c.name);
   assert.ok(failed.includes('X-Robots-Tag is "all"'));
+  assert.ok(failed.includes('Content-Signal lets AI in'));
   assert.ok(failed.includes('/robots.txt allows every crawler'));
 });
 
