@@ -967,3 +967,13 @@ set closes most of their points; the rest are in work.
 
 - **Old books said "nobody knows", and we had repeated it.** The chapter on the Hyksos opened its last part with Breasted's sentence that nobody could say where Avaris stood, and left it there. A sentence on what is not known ages faster than any other, so it needs the year in which it was true.
 
+## 27 December 2026 · Set 51 · Two forgotten pharaohs
+
+- **What a visitor finds now.** For twenty years the south of Egypt fought the Ptolemies under two pharaohs of its own, Haronnophris and Chaonnophris. No page of the museum had named them. The chapter on the Ptolemies tells their story now, with its causes and with what the government did to the losers.
+- **A statue with a history.** The page on Mahmoud Mokhtar says where he learned, who saw the small model in Paris in 1920, and that private gifts and then the state paid for the large one.
+- **The dead of El Alamein.** The page gives the numbers of the bodies that keep the graves, for the Commonwealth and for Germany. The Italian memorial waits for a source.
+
+**What went wrong, and what it taught.**
+
+- **An overview hides what it does not know.** Our chapter gave the revolt one sentence, because Budge gave it little room in 1902. Nobody noticed, since the sentence was right. A chapter that rests on one old book needs the question "what is missing here?", and the book itself cannot answer it.
+- **The machine had the year wrong.** Gemini dated the paper to 2014; the last page is signed 2004. The rule to open every lead paid for itself again.

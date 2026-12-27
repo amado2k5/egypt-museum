@@ -2280,3 +2280,7 @@ the founder's Chrome, page by page and slowly. Nothing else changes: scripts sti
 reading, the last sentence of D371. Each source read in this way stands by its own name in `readByHand` of `schema/closed-sites.json`, with the day. It is always `link-only`: cited in our own words and linked, never copied. The check `closed` lets pass what stands there and nothing else.
 
 **D374 · The ancient chapters set the new study beside the old book.** Set 50 follows D370: where the UCLA Encyclopedia of Egyptology corrects Breasted, Budge or Petrie, the chapter keeps the old view with its author and its year, and says what scholars write now. A point that scholars still dispute is told as disputed.
+
+**D375 · A source that contradicts itself is used only where it agrees with itself.** Set 51 rests on a paper by Willy Clarysse on the Great Revolt. Its page 4 puts the fifth year of the rebel king Haronnophris in 189/188 BC, and its own table on page 6 has him crowned in 205 and dead by 199.
+The chapter takes the table and leaves that year out. In the same way the page of the Volksbund on El Alamein gives 30 and 31 for the unknown dead, and we give neither. The pages of University College London, the Commonwealth War Graves Commission and the Volksbund were read by hand (D373).
+The host `www.ucl.ac.uk` has no row in `schema/closed-sites.json`, so its source cannot stand in `readByHand`; it refuses programs all the same (D344).

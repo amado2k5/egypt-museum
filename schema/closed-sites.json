@@ -13,7 +13,9 @@
     ["source/uee-pope-25th-dynasty-2019", "2026-12-27"],
     ["source/uee-klotz-persian-period-2015", "2026-12-27"],
     ["source/uee-ladynin-late-dynastic-2013", "2026-12-27"],
-    ["source/rilly-meroitic-2016", "2026-12-27"]
+    ["source/rilly-meroitic-2016", "2026-12-27"],
+    ["source/cwgc-el-alamein-war-cemetery", "2026-12-27"],
+    ["source/volksbund-el-alamein", "2026-12-27"]
   ],
   "sites": [
     ["agbu.org", "Names ClaudeBot", "2026-12-24"],

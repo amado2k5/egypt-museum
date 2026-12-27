@@ -40,11 +40,12 @@ A point that is settled is deleted here, with the commit that settled it.
 - **Living people** (the presidents after Mubarak, ElBaradei, Emam, Diab, Salah, Hawass, Yacoub, Theodoros II, Mansour): written from
   linked web pages, neutrally. These pages age first.
 - **Al-Sallabi's history of the Ottomans** is used for single facts only. Its standing is not settled.
-- **Thin for want of sources**: Mahmoud Mokhtar, Abd al-Basit Abd al-Samad, El Alamein. Set 49 gave Cyril VI, Musharrafa, the Manial Palace
+- **Thin for want of sources**: Abd al-Basit Abd al-Samad. Gemini found nothing on him; ChatGPT named one page of the Ministry of Awqaf (`awkafonline.gov.eg/popular-topics/4/7807/`), which no text uses yet. The Italian memorial at El Alamein is missing for the same reason. Set 49 gave Cyril VI, Musharrafa, the Manial Palace
   and Cairo Tower sources of their own. The page on the tower follows its architect's own site, and the page on Cyril VI partly his own church.
 - **Two rich sources that may be read only by hand** (D373): the UCLA Encyclopedia of Egyptology (`escholarship.org`), of which 13 articles are used and about 200 are not, and the Arabic library of Hindawi (now at `safahat.org`), of which
   none is used yet. A first lead there: *A Generation of Pioneers* by Badr al-Din Abu Ghazi (`safahat.org/books/93974151`), on Mahmoud Mokhtar and the first modern artists.
-- **The ancient chapters still rest mostly on books that are a hundred years old or more.** Set 49 and Set 50 set newer study beside them in eight chapters. The First Intermediate Period and the Ptolemies have had none of it yet.
+- **The ancient chapters still rest mostly on books that are a hundred years old or more.** Set 49 and Set 50 set newer study beside them in eight chapters. Set 51 gave the Ptolemies one paper, on the Great Revolt; their government, taxes and daily life still rest on Budge (1902).
+  The First Intermediate Period has had none of it yet. On 27 December 2026 the search page of `escholarship.org` began with a check against robots, which ends a visit (D373).
 - **Clubs and churches**: Al Ahly and Zamalek rest on one web page each; the Coptic Catholic Church and the Greek Orthodox Patriarchate on the
   page of a Catholic aid agency, which its source record says. A magazine gives 1909 as the founding year of Al Ahly, the African
   football association 1907.
