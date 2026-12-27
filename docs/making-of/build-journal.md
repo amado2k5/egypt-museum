@@ -993,3 +993,7 @@ set closes most of their points; the rest are in work.
 
 - **A sun became a head.** The first emblem had a gold disc over the river. At the size of a browser tab it was a person in a wide robe. Whoever draws a sign knows what it means; look at it as somebody who does not, and at 16 pixels.
 - **A longer menu broke the widest screens.** Three more links fitted on a laptop and not on a desktop, where the header is one row. The one row now begins at a wider window.
+
+## 27 December 2026 · Set 54 · A letter box with its own name
+
+- **One address.** Whoever writes to this museum writes to `egypt@islam.museum`, about a wrong date, a gift, a lesson or an hour of their time. Before, two addresses of the parent museum stood here, and a letter needed the word "Egypt" in its subject.

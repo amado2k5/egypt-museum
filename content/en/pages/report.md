@@ -14,13 +14,13 @@ If a date, a name, a place, a link or a picture is wrong, please tell us. It hel
 Two ways to reach us:
 
 - **Open an issue on GitHub:** [{{repo}}/issues/new]({{repo}}/issues/new). An issue is public.
-- **Send an email:** [discover@islam.museum](mailto:discover@islam.museum). Please put "Egypt" in the subject line.
+- **Send an email:** [egypt@islam.museum](mailto:egypt@islam.museum).
 
 A record that is marked "Kept by islam.museum" is corrected at islam.museum, and the correction comes here with the next copy.
 
 ## Ask for a takedown
 
-If you hold rights in a picture or a text that is shown here, or if a page concerns you as a person, write to [discover@islam.museum](mailto:discover@islam.museum) with:
+If you hold rights in a picture or a text that is shown here, or if a page concerns you as a person, write to [egypt@islam.museum](mailto:egypt@islam.museum) with:
 
 1. the address of the page;
 2. what should be removed or changed, and why;

@@ -45,9 +45,9 @@ The Nile runs from top to bottom, with the south at the top, and opens into the 
 
 ## Write to us
 
-Questions, comments, concerns, ideas, or a school, a library or a newspaper that would like to work with us: [discover@islam.museum](mailto:discover@islam.museum). Please put "Egypt" in the subject line.
+Questions, comments, concerns, ideas, or a school, a library or a newspaper that would like to work with us: [egypt@islam.museum](mailto:egypt@islam.museum).
 
-To give your time, see [Volunteer](/about/volunteer/) or write to [volunteer@islam.museum](mailto:volunteer@islam.museum). To correct a page or to ask for a takedown, see [Report an error](/about/report/).
+To give your time, see [Volunteer](/about/volunteer/) or write to [egypt@islam.museum](mailto:egypt@islam.museum). To correct a page or to ask for a takedown, see [Report an error](/about/report/).
 
 ## Support the museum
 

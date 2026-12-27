@@ -34,4 +34,4 @@ These figures are read from the data on the day the page is built, so they chang
 
 Please write the name as **egypt.islam.museum**. It is a sister museum of [islam.museum](https://islam.museum/), and the first of a family of country museums.
 
-Questions: [discover@islam.museum](mailto:discover@islam.museum). Please put "Egypt" in the subject line.
+Questions: [egypt@islam.museum](mailto:egypt@islam.museum).
