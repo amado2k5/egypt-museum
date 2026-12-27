@@ -57,6 +57,7 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
 
 - [Download the records](${origin}/about/data/): JSON Lines, one file for each class; the terms of each file are in ${origin}/data/index.json.
 - [How to cite](${origin}/about/cite/), [Sources policy](${origin}/about/sources/), [Licences and credits](${origin}/about/licences/), [How it was made](${origin}/about/method/).
+- Every page is in the sitemap: ${origin}/sitemap.xml. Every page is plain HTML and needs no script.
 - Source code and data: ${store.site.repository}
 `);
 

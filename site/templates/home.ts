@@ -14,6 +14,15 @@ import { page } from './shell.ts';
 const rank = (r: R): number => r.imp ?? 3;
 const CLASSES = ['object', 'monument', 'person', 'object', 'monument', 'work', 'object', 'person'];
 
+/** What the museum is, for search engines and AI: its name, its emblem, its address for letters (D377). */
+function museumLd(store: Store): Raw {
+  const { origin, title, tagline, email, parent, repository, lang } = store.site;
+  const museum = { '@type': ['Museum', 'Organization'], '@id': `${origin}/#museum`, name: title, alternateName: store.site.host, url: `${origin}/`, description: tagline,
+    logo: `${origin}/icon-512.png`, email, isAccessibleForFree: true, sameAs: [repository], parentOrganization: { '@type': 'Organization', name: parent.name, url: parent.url } };
+  const site = { '@type': 'WebSite', '@id': `${origin}/#site`, url: `${origin}/`, name: title, inLanguage: lang, publisher: { '@id': `${origin}/#museum` } };
+  return raw(`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [museum, site] }).replace(/</g, '\\u003c')}</script>`);
+}
+
 /**
  * "One from every age": the records that a hand chose (site/config/site.json, `ages`), in the order of time. A rule chose them once, and the
  * twelve faces of Egypt were then a lord of Alamut, two caliphs of Baghdad and a French singer. A record without a picture waits: the
@@ -77,6 +86,6 @@ ${section('halls', 'The halls', doors([
     ['/writing/', 'Writing', `${num(n('work'))} works, ${num(n('source'))} sources, and the scripts of Egypt.`],
     ['/life/', 'Life', `${num(n('topic'))} subjects and ${num(n('deity'))} deities.`],
     ['/stories/', 'Stories', 'Feature exhibits and tours.']]), 'home-halls')}</div>`;
-  out.page('/', page(store, { url: '/', title: store.site.title, desc: store.site.tagline, layout: 'p-home', scripts: ['/assets/home.js'] }, body));
+  out.page('/', page(store, { url: '/', title: store.site.title, desc: store.site.tagline, layout: 'p-home', head: museumLd(store), scripts: ['/assets/home.js'] }, body));
   return 1;
 }

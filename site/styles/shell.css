@@ -12,10 +12,14 @@ body {
   background: var(--bg-raised); view-transition-name: head;
 }
 .mark {
-  display: inline-flex; align-items: baseline; gap: .4em; min-height: 2.75rem; padding: .35rem 0;
+  display: inline-flex; align-items: center; gap: .4em; min-height: 2.75rem; padding: .35rem 0;
   color: var(--heading); text-decoration: none; font-size: var(--t-2); line-height: 1.2; margin-right: auto; white-space: nowrap;
 }
 .mark:hover { color: var(--link-hover); }
+/* The emblem stands on its own dark tile, so one drawing serves both themes (D377). */
+.mark-e, .foot-e { flex: none; align-self: center; width: 1.75em; height: 1.75em; border-radius: 3px; background: url("/emblem.svg") center / contain no-repeat; forced-color-adjust: none; }
+.foot-e { display: inline-block; width: 2rem; height: 2rem; margin-right: var(--s-3); vertical-align: middle; }
+.emblem { display: block; width: 12.5rem; height: 12.5rem; margin: var(--s-4) 0 0; border-radius: 6px; }
 /* The wordmark is a drawing in the colour of the text (tools/hiero/mark.ts): no page loads the sign font for its header. */
 .mark-g { align-self: center; width: 2.35em; height: .95em; background: currentColor; forced-color-adjust: none; -webkit-mask: url("/mark.svg") left center / contain no-repeat; mask: url("/mark.svg") left center / contain no-repeat; }
 .mark-n { letter-spacing: .12em; text-transform: uppercase; font-size: .8em; }
@@ -27,6 +31,8 @@ body {
   font: 500 var(--t--1)/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; text-decoration: none;
   color: var(--text);
 }
+.halls .give a { color: var(--link); }
+.halls .give:not(.give + .give) { margin-left: var(--s-3); border-left: 1px solid var(--line-strong); }
 .halls a:hover { color: var(--link-hover); border-bottom-color: var(--line-strong); }
 .halls a[aria-current] { color: var(--heading); border-bottom-color: var(--heading); }
 .find { display: flex; min-width: 0; }
@@ -85,6 +91,8 @@ main {
   }
   .find-link[aria-current] { border-color: var(--heading); box-shadow: inset 0 -.2rem 0 var(--heading); }
 }
+/* The narrowest phones have room for the emblem and the name, and not for the wordmark between them. */
+@media (max-width: 22.99em) { .mark-g { display: none; } }
 @media (min-width: 45em) {
   .mark-s { display: inline; }
   .find { margin-left: auto; }
@@ -95,8 +103,8 @@ main {
   .halls a { padding: 1rem var(--s-3) .85rem; }
   .find input { width: 16rem; }
 }
-/* Wide screens: the header is one row. */
-@media (min-width: 100em) {
+/* Wide screens: the header is one row, where all ten links of the menu fit beside the search box. */
+@media (min-width: 130em) {
   .site-head { flex-wrap: nowrap; padding-top: 0; }
   .mark { margin-right: var(--s-5); }
   .halls { order: 0; flex: 1 1 auto; margin: 0; }

@@ -39,6 +39,16 @@ AI agents designed, wrote and built this museum, for the founder of islam.museum
 
 This first version of the museum is in English. Names of people and places are also given in Arabic, and in other languages and scripts of Egypt where the sources give them.
 
-## Something wrong?
+## The emblem
 
-Tell us: [report an error or ask for a takedown](/about/report/).
+The Nile runs from top to bottom, with the south at the top, and opens into the Delta. It cuts through three layers of earth, because the ground keeps time in layers. So the emblem shows the two addresses of everything here, the place and the moment. ChatGPT drew it for this museum in December 2026.
+
+## Write to us
+
+Questions, comments, concerns, ideas, or a school, a library or a newspaper that would like to work with us: [discover@islam.museum](mailto:discover@islam.museum). Please put "Egypt" in the subject line.
+
+To give your time, see [Volunteer](/about/volunteer/) or write to [volunteer@islam.museum](mailto:volunteer@islam.museum). To correct a page or to ask for a takedown, see [Report an error](/about/report/).
+
+## Support the museum
+
+The museum is free, and it costs money to run. You can [donate](/about/donate/), visit the [gift shop](https://shop.islam.museum/), or [help in other ways](/about/help/).
