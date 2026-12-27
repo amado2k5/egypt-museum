@@ -2301,3 +2301,17 @@ in 4,096 packs and the Worker takes one out. The graph service, until now for th
 The footer and the head name the API on every page, which rewrites every page once. Pictures obey the same rules as on the pages. All of it is in `21-open-api.md`. Reverse: take `emitApi` out of `site/build.ts`, the two links out of `site/templates/shell.ts`, and put the list of origins back into `ALLOWED_ORIGINS`.
 
 **D380 · All work is documented here, in the same change.** The founder, on 27 December 2026: "all work done should be documented in engineering for the museum". It was the custom; it is now the rule, for every museum.
+
+**D381 · A second search for the rulers without a story, by the old spellings.** The first look (D349) searched our books for the names as we write them. The books of 1900 write Senezemib, Weshptah and Pheretima. Set 56 searched again for all 796 rulers, viziers and
+princes who had no account, with the spellings of the old books, and read the articles of the UCLA Encyclopedia of Egyptology that the founder's browser had fetched by hand (D373). 72 of them have an account now. The rule of D349 stays: no account where the sources give only a name, a tomb or a title.
+Where the record and the books contradict each other, the account names both. Set aside: writing about a person of whom we could not say which of two namesakes the book means; these are listed as left out, not guessed.
+
+**D382 · Five people stood in the museum twice.** The mamluk governor Tankiz, the vizier Ibn Hanna, the sultan Jan Balat, the poets Ibn Qalaqis and Ibn Matruh had one record from islam.museum and one from Wikidata. The writers of the accounts found them, because they looked for a person and not for a string: the
+names are spelled so differently that no rule of ours compared them. The record of islam.museum stays, takes the facts of the other, and the old addresses lead to it (`wikidataOf` and `former` in `schema/record-fixes.json`). Three dates of islam.museum gave way to the books, each with its page. Reverse: take the rows out and run
+`node tools/ingest/islam-museum.ts`, then `node tools/ingest/wikidata.ts`.
+
+**D383 · A picture that is free in one country only leaves the museum, also when it is there already.** The stricter reading of the licence line came on 26 December 2026, but the records of Commons were not made again until Set 56, so three pictures stood in the museum against our own rule for a day.
+One has a ground that we can name (printed in London in 1923) and stays. Two have none and went, with their files. A change of a rule is finished only when the records were made again with it. Reverse: a row in `schema/commons-us-grounds.json` with the ground.
+
+**D384 · The packs in the release are the master copy, and a work folder can be made from them.** On 27 December 2026 the shared disk with the pictures was so busy with the harvests of the other museums that a listing took minutes. The fourteen packs came back from GitHub in a few minutes, and the work of Set 56 was done on another disk. So the work folder may be thrown away at any time.
+The steps are in `13-media.md`, section 9.

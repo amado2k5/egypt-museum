@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.343","hash":"7c762559a1601d49","status":"verified","terms":["Mustafa","Ismail"],"missing":["Fazil"],"hint":["driven out of Egypt","despoiled"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n342"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.343","hash":"c884a90981753b14","status":"verified","missing":["1882","Ahmad","Urabi"],"hint":["at the time of the trial"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n342"},
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.414","hash":"843343065a83c84d","status":"verified","terms":["English","Europeans"],"missing":["1887"],"hint":["Europeans do as they like"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n413"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.868","hash":"59ba385141165ae2","status":"verified","terms":["Khedive","Ismail"],"hint":["niece","Ismail"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.868","hash":"da81d941c4334b53","status":"verified","terms":["Princess","Nazli","Cairo"],"missing":["Fazl"],"hint":["Nazli","Kasim Amin"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.868","hash":"e820beb6ee4dd850","status":"verified","terms":["Muhammad","Abduh","Zaghloul","Qasim","Amin"],"missing":["Saad"],"hint":["Abduh","Kasim Amin"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.8 p.752","hash":"d59ce39d5fab3e87","status":"verified","terms":["Zaghloul","British","Cromer"],"missing":["Lord"],"hint":["salon","Baring"],"offset":0},
+{"s":"source/islam-museum","loc":"person/nazli-fazl","hash":"8ebc9b506a0bf49c","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/nazli-fazl","hash":"b54e443a9502b0bc","status":"unverifiable-by-index"}
+]}

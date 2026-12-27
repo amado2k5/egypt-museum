@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.258","hash":"9bad4989d49937b3","status":"verified","terms":["1248"],"hint":["1248"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n257"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.268","hash":"d546345080149c80","status":"verified","terms":["Venetians"],"hint":["1238","Venetians"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n267"},
+{"s":"source/nujum-zahira","loc":"v.7 p.303","hash":"7beac8bf9e97928b","status":"verified","missing":["1238","Salih","Ayyub"],"hint":["وهو الأكبر"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.7 p.312","hash":"9bad4989d49937b3","status":"verified","missing":["Lane","Poole","1248"],"hint":["ستّ وأربعين"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.7 p.312","hash":"c3aa1b677d6850b3","status":"verified","missing":["Ayyub"],"hint":["الشوبك","تلاث مماليك","شنَق"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.38","hash":"ab071c99186d449f","status":"verified","hint":["شره فى اللعب","وأهل اللهو"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.39","hash":"92aad4b50674d002","status":"verified","missing":["Porters"],"hint":["مدة ملكه سنتين"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.39","hash":"c917177fd5533ecc","status":"verified","missing":["1240","Bilbeis"],"hint":["بدهليز الملك العادل","وقبضوا عليه"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.40","hash":"92aad4b50674d002","status":"verified","missing":["Porters"],"hint":["ستة آلاف ألف دينار مصرية","على أقفاص الحمالين"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.41","hash":"76818be8681ee6b3","status":"verified","missing":["Ayyub","Cairo"],"hint":["العادل فى محفة","واعتقل أخاه"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

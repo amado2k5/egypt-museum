@@ -558,13 +558,18 @@ Nothing is urgent. Set 43 changes one stylesheet; it can wait for the next set:
 |---:|---|---|---|---|
 | 1 | **Deploy production** | `main` | all fields as they stand | One file, the two Workers, the smoke test. Media and the Neo4j sync are up to date |
 
-**One thing by hand, still open on 26 December.** Four pictures were hidden after they had gone to the bucket (D357). No page names them after the deploy, and the publisher never deletes. In the Cloudflare dashboard, open the bucket and
+**One thing by hand, still open on 27 December.** Four pictures were hidden after they had gone to the bucket (D357). No page names them after the deploy, and the publisher never deletes. In the Cloudflare dashboard, open the bucket and
 delete these twelve objects below `egypt/media/later/`, and then purge their twelve addresses `https://egypt.islam.museum/media/later/…` from the cache:
 
 - `cleveland-131998-400.avif`, `cleveland-131998-960.avif`, `cleveland-131998-1920.avif`
 - `cleveland-151044-400.avif`, `cleveland-151044-960.avif`, `cleveland-151044-1920.avif`
 - `met-446224-400.avif`, `met-446224-960.avif`, `met-446224-1200.avif`
 - `met-454699-400.avif`, `met-454699-960.avif`, `met-454699-1200.avif`
+
+Since 27 December 2026 there are eight more, of two photographs whose licence is not certain (D383). Below `egypt/media/`, and at `https://egypt.islam.museum/media/…` in the cache:
+
+- `commons/159573217-400.avif`, `commons/159573217-960.avif`, `commons/159573217-1920.avif`, `share/commons/159573217.jpg`
+- `commons/159573600-400.avif`, `commons/159573600-960.avif`, `commons/159573600-1254.avif`, `share/commons/159573600.jpg`
 
 ### The first time, from nothing to the whole museum
 
@@ -689,7 +694,7 @@ The list was written before the first deploy. The answers come from the runs of 
 | Does IndexNow accept the key file? | Yes. The first request got a 403 and the second one, 20 seconds later, a 200. 140,234 addresses received |
 | How long does "Media" take? | 24 minutes for 88,259 files (8.3 GB) from the public release |
 | Do the service binding and the secrets of the graph Worker work? | Yes: `/api/graph/health` says `ok` and counts 123,078 nodes |
-| Do the daily heartbeat and the rate limit work? | Not known yet. The heartbeat is set for 04:23 UTC; `/api/graph/health` shows it from then on. The rate limit was not tested on the live site |
+| Do the daily heartbeat and the rate limit work? | Yes, both (27 December 2026). `/api/graph/health` shows a heartbeat of 04:23:35 UTC. The limit holds, but loosely, because Cloudflare counts it place by place and approximately: 75 questions one after another all got a 200; of 200 questions, 20 at a time, 169 got a 200 and 31 a 429, and the next ones a 429 with `retry-after: 60`, at `/api/graph` and at `/v1/graph` |
 
 Two attempts stopped where they should. "Media" found the release still a draft and said so. "Deploy production", started before the pictures were up,
 named 88,128 missing files and wrote nothing; a later one was refused because `max_writes` was too low.

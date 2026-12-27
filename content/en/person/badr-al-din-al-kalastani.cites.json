@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/islam-museum","loc":"person/badr-al-din-al-kalastani","hash":"9a32b366fba11779","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/badr-al-din-al-kalastani","hash":"bb4e7c3f4ecb35d1","status":"unverifiable-by-index"},
+{"s":"source/nujum-zahira","loc":"v.13 p.58","hash":"cb2d2259cf0d53f6","status":"verified","missing":["Altunbugha","Jubani"],"hint":["بالعجمى","شيخون","ألزام"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.13 p.58","hash":"f877a557f16bfe1b","status":"verified","missing":["1394"],"hint":["ست وتسعين"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.13 p.60","hash":"b0c779e92bb633d3","status":"verified","hint":["قاضى دمشق","بولاية كتابة سر مصر","وبذلوا له مالا"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.13 p.60","hash":"e89a74c6deed4ad3","status":"verified","missing":["Kalastani"],"hint":["حتى أوصى"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/suluk-maqrizi","loc":"v.9 p.379","hash":"804acb450b687890","status":"verified","hint":["الحوف من القتل"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.9 p.492","hash":"a1b2ab3139223d15","status":"verified","missing":["110"],"hint":["مائة رطل وعشرة أرطال مصرية"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

@@ -1,6 +1,7 @@
 ---
 by: Claude Opus 5.6
 written: 2026-12-24
+revised: Claude Opus 5.6, 2026-12-27
 ---
 
 In ancient Egypt some people belonged to other people. They could be bought, given away and left in a will. Officials branded the workers of the state and the temples with a seal, as they did with cattle. {cite:erman-life-in-ancient-egypt-1894 p.156 "branded them with the seal"} {cite:erman-life-in-ancient-egypt-1894 p.488 "BRANDING OF CATTLE"}
@@ -10,6 +11,8 @@ Most of them were taken in war. The soldier [Ahmose, son of Ebana](/person/ahmos
 They worked in fields and vineyards, in houses and on the great buildings. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.429 "temple estates"} {cite:erman-life-in-ancient-egypt-1894 p.227 "foreign slaves"} We know one by name: Nagatey, a Syrian, son of Sarurat'a and Qede. He was given to a temple as a field worker and was lost on the way. {cite:erman-life-in-ancient-egypt-1894 p.157 "Nagatey"} In the Middle Kingdom a man bought two women from Asia, each with a small child. Later his brother left all four of them to his own wife. {cite:petrie-social-life-in-ancient-egypt-1923 p.135 "bill of purchase"} {cite:petrie-social-life-in-ancient-egypt-1923 p.136 "four Asiatic slaves"} A scribe wrote of such a child: "torn from his mother's arms". {cite:erman-life-in-ancient-egypt-1894 p.156 "torn from his mother"}
 
 A few rose high at the king's court. {cite:erman-life-in-ancient-egypt-1894 p.134 "slaves rose to high positions"} In the 26th Dynasty people in debt signed contracts that made them and their children slaves for ever. {cite:petrie-social-life-in-ancient-egypt-1923 p.46 "contracts of servitude"} The [Book of the Dead](/work/book-of-the-dead/) lets the dead declare that they never had a slave ill-treated by a master. {cite:moret-the-nile-and-egyptian-civilization-1927 p.466 "slave to be ill-treated"}
+
+Scholars argue today whether "slavery" is the right word at all, because no law of the pharaohs defined it. {cite:uee-loprieno-slavery-2012 "subject of debate|absence"} Antonio Loprieno wrote in 2012 that dependence and debt counted for more than a legal status. {cite:uee-loprieno-slavery-2012 "dependency than legal status"} After the Old Kingdom poor families borrowed grain from richer ones and had to give members, above all women, to work in the lender's house. {cite:uee-loprieno-slavery-2012 "poorer families would borrow grains|especially women"} In the 27th year of [Amenhotep III](/person/amenhotep-iii/) a shepherd who had no clothes rented out two days of work of a woman whom he owned, Harit. {cite:uee-loprieno-slavery-2012 "Year 27|I am without clothes|my slave girl Harit"} There were ways out. One childless woman adopted the three children of an enslaved woman, Dienihatiri, and declared them free. {cite:uee-loprieno-slavery-2012 "slave girl Dienihatiri|three children|free citizens"}
 
 Many others were not slaves and still not free. Peasants belonged to the land that they worked, and they were passed on with it. {cite:breasted-a-history-of-egypt-from-the-earliest-times-to-1909 p.144 "belonged to the ground"} The state also called up men for its works. The builders of the [Great Pyramid](/monument/great-pyramid-of-giza/) were paid in grain, papers of the time show. {cite:natgeo-red-sea-scrolls}
 

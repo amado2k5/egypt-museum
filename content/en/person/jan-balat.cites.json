@@ -1,4 +1,5 @@
 {"v":1,"cites":[
+{"s":"source/islam-museum","loc":"person/jan-balat","hash":"9bccb94f5fd76a45","status":"unverifiable-by-index"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.1931","hash":"09ef05023572a6f5","status":"verified","missing":["Janbalat"],"hint":["فكانت مدته ستة شهور وأياما"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1930"},
 {"s":"source/khitat-maqrizi","loc":"v.1 p.1931","hash":"f49facd4ef14a5ad","status":"verified","missing":["Tuman","Bay"],"hint":["فكانت مدته نحو مائة يوم"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1930"},
 {"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.238","hash":"235c57a2e315fd66","status":"verified","terms":["Alexandria"],"missing":["Tuman","Bay"],"hint":["by order of Tumanbai beheaded"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n237"},

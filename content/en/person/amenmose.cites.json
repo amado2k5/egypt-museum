@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.349","hash":"85ea2711775b4a05","status":"verified","terms":["Thutmose","Sphinx"],"missing":["James","Breasted"],"hint":["slept at noonday in his shadow"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n348"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.350","hash":"0da11ede4d8f4efe","status":"verified","terms":["Louvre"],"missing":["Paris"],"hint":["to take a pleasure walk","stone vessel in the Louvre"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n349"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.350","hash":"786de680a6c98528","status":"verified","terms":["Thutmose"],"hint":["Year 4, under the majesty of Thutmose I"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n349"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.350","hash":"8a9e4dc219eaecfa","status":"verified","terms":["Amenmose"],"hint":["There went forth the eldest king"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n349"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.2 p.350","hash":"c79e583977ab030a","status":"verified","terms":["Sphinx"],"missing":["Breasted"],"hint":["enhance the reputation of the Sphinx"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-2_202012/page/n349"},
+{"s":"source/petrie-history-of-egypt-during-the-17th-and-18th-dynasties-1899","loc":"p.78","hash":"c361e17c97f330d2","status":"verified","missing":["Amenmose"],"hint":["if Amenmes was commander of the"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34577/page/n77"},
+{"s":"source/wikidata","loc":"Q329321","hash":"beb63d33a01186c1","status":"unverifiable-by-index"}
+]}

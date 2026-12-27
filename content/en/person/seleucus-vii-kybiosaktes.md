@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+---
+
+The people of [Alexandria](/place/alexandria/) called him Kybiosaktes, "the salt-fish seller", and after a few days as husband of their queen he was dead. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.384 "nicknamed him Kybiosaktes"} The queen was [Berenice IV](/person/berenice-iv-of-egypt/). Her father [Ptolemy XII](/person/ptolemy-xii-auletes/) had fled to Rome, and the Alexandrians wanted a king beside her, so that he could not return. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.383 "trying to block the return of Auletes by finding a king-consort"}
+
+They asked two princes of the royal family of [Syria](/place/syria/). One died, and a Roman governor forbade the other to come. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.383 "died whilst negotiations"} {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.384 "forbidden by Gabinius"} The third man was Seleucus. Edwyn Bevan writes that his looks and manners were rough, and that Berenice had him strangled. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.384 "vulgar appearance and manners|have him strangled"}
+
+Who he really was is not clear. The ancient writer Strabo says that he only pretended to belong to the Syrian royal house. {cite:mahaffy-the-empire-of-the-ptolemies-1895 p.468 "who pretended to be of the Syrian royal house"} Bevan thought that he may have been the son of a Syrian king who was not married to his mother. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.384 "possibly the illegitimate issue of some Seleucid king"} Our record takes him for a son of [Cleopatra Selene](/person/cleopatra-selene-of-egypt-and-syria/), who was a queen of Syria. {cite:wikidata Q40060} Bevan thought that her son was the prince who died before he could come. {cite:bevan-a-history-of-egypt-under-the-ptolemaic-dynasty-1927 p.383 "a son of Selene|died whilst negotiations"}

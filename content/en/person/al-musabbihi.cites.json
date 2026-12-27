@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.704","hash":"65ec5ecad895456f","status":"verified","terms":["Fustat","Muslim","420"],"hint":["420"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.704","hash":"e7572558024e4b90","status":"verified","terms":["Sunni","Fatimid"],"missing":["Shi"],"hint":["Sunni"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.705","hash":"95213617ecf06c97","status":"verified","terms":["Escorial","Spain","1023","1025"],"hint":["thirteen thousand","Escorial"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.705","hash":"96c5eb365656c08a","status":"verified","terms":["Musabbihi","Fustat","Nile"],"hint":["road accidents, thefts","hippopotami wallowing in the Nile"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.706","hash":"1ecc5708de92ec50","status":"verified","hint":["prices","famine"],"offset":0},
+{"s":"source/islam-museum","loc":"person/al-musabbihi","hash":"e42306708feccd3f","status":"unverifiable-by-index"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2013","hash":"0c560d14476cfcc2","status":"verified","missing":["Maqrizi","Mosque","Hakim"],"hint":["المسبحى"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2012"}
+]}

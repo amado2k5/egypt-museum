@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2316","hash":"3d88102a11b291fb","status":"verified","missing":["Maqrizi","1323","Yeomans","1303","1304"],"hint":["ثلاث وعشرين وسبعمائة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2315"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2317","hash":"0718a657997adc1e","status":"verified","missing":["1311","Gaza"],"hint":["إحدى عشرة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2316"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2317","hash":"0efaa1742adeec9a","status":"verified","missing":["Salar"],"hint":["كان مملوك جاولى","وواخاه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2316"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2317","hash":"ad681a6d1cef0451","status":"verified","missing":["Sanjar"],"hint":["أن يبتاعها منه","نحوا من ثمان سنين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2316"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2318","hash":"601a86f8dc4ec269","status":"verified","missing":["Shafi"],"hint":["مسند الشافعى"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2317"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2318","hash":"a2b39350da6bc80a","status":"verified","missing":["Maqrizi","Gaza"],"hint":["وهو الذى مدن غزة","مارستانا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2317"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2318","hash":"bfe339666043564e","status":"verified","missing":["Shafi","1345","Cairo"],"hint":["ودفن بمدرسته"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2317"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2318","hash":"c4252028fe154ce8","status":"verified","missing":["Ahmad","Sultan","Salih","Isma"],"hint":["أنا شيخ نحس","ونقل المنجنيق","وذبحة صبراً","وبعث برأسه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2317"},
+{"s":"source/yeomans-islamic-cairo-2006","loc":"p.154","hash":"3d88102a11b291fb","status":"verified","terms":["1303"],"missing":["Maqrizi","1323","1304"],"hint":["1303"],"offset":0,"leaf":"https://archive.org/details/artandarchitectureofislamiccairo/page/n153"}
+]}

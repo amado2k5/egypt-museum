@@ -7,8 +7,8 @@
     {"set": "egyptian-revolution-1952", "pictures": 20, "how": "every picture on a contact sheet, 200 px a picture; 3 doubtful ones at 530 px", "at": "2026-12-24"},
     {"set": "elephantine-papyri", "pictures": 743, "how": "every picture on contact sheets of 80, 160 px a picture (fragments of papyrus with writing); 6 doubtful ones at 530 px", "at": "2026-12-24"},
     {"set": "frith-egypt", "pictures": 233, "how": "every picture on contact sheets of 48, 200 px a picture; 6 doubtful ones at 530 px", "at": "2026-12-24"},
-    {"set": "hand-picked", "pictures": 990, "how": "every picture as a small picture before the harvest; the first 78 twice from the original on contact sheets of 40, 240 and 260 px a picture, the other 162 once at 330 or 380 px beside the record that asked for them; 11 and 24 doubtful ones at 600 px or more, every painting with a holy scene and every church at 800 px or more; the 353 of Set 36, most of them image statements of Wikidata, on contact sheets of 220 to 300 px, 60 doubtful ones and parts of them at 600 to 1000 px; the files of Set 38 (399), most of them image statements of Wikidata, from the original on contact sheets of 230 px, doubtful ones and every painting with a holy person at 600 px or more", "at": "2026-12-24"},
-    {"set": "history-of-cairo", "pictures": 2775, "how": "every picture on contact sheets of 80, 160 px a picture; 49 doubtful ones at 320 to 530 px", "at": "2026-12-24"},
+    {"set": "hand-picked", "pictures": 1116, "how": "every picture as a small picture before the harvest; the first 78 twice from the original on contact sheets of 40, 240 and 260 px a picture, the other 162 once at 330 or 380 px beside the record that asked for them; 11 and 24 doubtful ones at 600 px or more, every painting with a holy scene and every church at 800 px or more; the 353 of Set 36, most of them image statements of Wikidata, on contact sheets of 220 to 300 px, 60 doubtful ones and parts of them at 600 to 1000 px; the files of Set 38 (399), most of them image statements of Wikidata, from the original on contact sheets of 230 px, doubtful ones and every painting with a holy person at 600 px or more; the 126 of Set 56 among 256 waiting files as small pictures before the harvest, 40 doubtful ones from the original at 780 px", "at": "2026-12-27"},
+    {"set": "history-of-cairo", "pictures": 2773, "how": "every picture on contact sheets of 80, 160 px a picture; 49 doubtful ones at 320 to 530 px", "at": "2026-12-24"},
     {"set": "islamic-architecture-cairo", "pictures": 4498, "how": "every picture on contact sheets of 80, 160 px a picture; 87 doubtful ones at 320 to 530 px", "at": "2026-12-24"},
     {"set": "lepsius-denkmaeler", "pictures": 1, "how": "the one picture at 790 px", "at": "2026-12-24"},
     {"set": "prisse-d-avesnes", "pictures": 382, "how": "every picture on contact sheets of 48, 200 px a picture", "at": "2026-12-24"},
@@ -47,6 +47,9 @@
     {"id": "media/commons-36582552", "flag": "human-remains", "why": "the skull of a dinosaur, a model"}
   ],
   "drop": [
+    {"id": "media/commons-22673461", "why": "living people close by, whom no caption names"},
+    {"id": "media/commons-175671298", "why": "not a drawing of 1895 as its page says: the words Naqada I to III were added later, and nobody names who added them"},
+    {"id": "media/commons-36466268", "why": "not of Egypt: the print itself says Alexandria Troas, a town in today's Turkey; the title at Commons is wrong"},
     {"id": "media/commons-73991", "why": "not needed: a second, weaker copy of 60499077"},
     {"id": "media/commons-357060", "why": "not needed: a page of an old lexicon about a writer"},
     {"id": "media/commons-596902", "why": "not needed: a close view of the bronze figure at the foot of the monument, with a bare torso; modern sculpture, not ancient art (in doubt: left out)"},

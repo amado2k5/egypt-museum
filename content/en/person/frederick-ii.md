@@ -1,0 +1,10 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+---
+
+Emperor Frederick II received Jerusalem from the sultan of Egypt in 1229 without a battle. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.254 "Frederick|1229"} He ruled Sicily, where Muslims also lived. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.254 "Saracens of Sicily"} [Al-Kamil](/person/al-malik-al-kamil/), the sultan in Cairo, had a rival in his own brother, the lord of Damascus. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.253 "rival in his brother|Damascus"} So he sent an embassy and offered Frederick Jerusalem in exchange for help. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.254 "embassy to Frederick|in exchange for his support"} Frederick's envoy, a bishop, came to Cairo with costly presents. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.254 "mission to Cairo|costly presents"}
+
+The treaty was signed on 11 February 1229, for ten and a half years. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.255 "ten years"} Frederick got [Jerusalem](/place/jerusalem/), Bethlehem and Nazareth, but the Muslims kept their holy enclosure in Jerusalem. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.255 "Bethlehem|Nazareth"} Al-Kamil freed his Christian prisoners. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.255 "released all Christian prisoners"} Frederick promised to defend the sultan against all enemies, even Christians. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.255 "even Christians"}
+
+Al-Dhahabi writes that al-Kamil emptied Jerusalem of its Muslims, and that hearts turned against him. {cite:tarikh-islam-dhahabi v.48 p.32 "أخلى الكامل|وتوغّرت القلوب"} Christian leaders were angry too: Jerusalem was put under an interdict, a church ban on services, and Frederick set the crown on his own head. {cite:lane-poole-a-history-of-egypt-in-the-middle-ages-1901 p.256 "interdict|crown upon his own head"}

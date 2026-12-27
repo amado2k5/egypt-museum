@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/cdf-manial-mosque-calligraphy","loc":"","hash":"2845ad2de8683245","status":"unverifiable-by-index"},
+{"s":"source/cdf-manial-mosque-calligraphy","loc":"","hash":"e1ea5153104b5f89","status":"unverifiable-by-index"},
+{"s":"source/egymonuments-manial-palace","loc":"","hash":"5a13ed03b0b9c069","status":"unverifiable-by-index"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.355","hash":"51ad0dbc0616b0b1","status":"verified","terms":["Mohammed","1937"],"missing":["Ali"],"hint":["Regency Council"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.355","hash":"d9bf826d590808bd","status":"verified","terms":["Farouk"],"missing":["Fuad"],"hint":["Regency Council"],"offset":0},
+{"s":"source/frus-1943cairotehran","loc":"p.345","hash":"dd6a940aa296cc36","status":"verified","terms":["1943","Roosevelt","Cairo"],"missing":["American"],"hint":["heir apparent"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1856","hash":"0b015462eabdc27d","status":"verified","terms":["1952","Ali","Maher"],"hint":["Mohamed Ali","funds out of Egypt"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/wikidata","loc":"Q3774203","hash":"30101788771fedb9","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q3774203","hash":"edfb4092acd2bec7","status":"unverifiable-by-index"}
+]}

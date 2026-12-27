@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1920-23 p.294","hash":"879c9d6db01a5d15","status":"verified","terms":["Neb"],"missing":["Weben"],"hint":["END OF SARCOPHAGUS OF PA-RAMESSU","NEB UBEN OVER ERASURE"],"offset":0,"leaf":"https://archive.org/details/ancientegy1920to23brituoft/page/n293"},
+{"s":"source/petrie-ancient-egypt","loc":"v.5 p.89","hash":"d915d1c89bbd32c3","status":"verified","missing":["Gurob","Fayum"],"hint":["granite sarcophagus of a prince"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34010/page/n88"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.23","hash":"4fcef162264dfdbe","status":"verified","hint":["would not have permitted one of his sons to take it"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n22"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.24","hash":"44670dc4e08587d6","status":"verified","terms":["Ramesses"],"hint":["elder brother of Ramessu II"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n23"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.26","hash":"f0e957c77da0fc08","status":"verified","terms":["Ramesses"],"hint":["denied to him burial with the kings"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n25"},
+{"s":"source/wikidata","loc":"Q1245795","hash":"ce57dd5fd095e883","status":"unverifiable-by-index"}
+]}

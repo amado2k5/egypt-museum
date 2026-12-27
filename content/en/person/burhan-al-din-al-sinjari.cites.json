@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/bidaya-nihaya","loc":"v.1 p.313","hash":"3842da571eb38d6a","status":"verified","missing":["1280"],"hint":["أعيد برهان الدين السنجاري"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-074483/page/n312"},
+{"s":"source/islam-museum","loc":"person/burhan-al-din-al-sinjari","hash":"28b00ddd3352c980","status":"unverifiable-by-index"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.393","hash":"5316b5c82929ea31","status":"verified","missing":["300,000"],"hint":["تكملة ثلاثمائة ألف دينار","عداوة ظاهرة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.4 p.27","hash":"4b4fc63771b71fd5","status":"verified","missing":["Citadel"],"hint":["واعتقلا بقلمة الجبل"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.4 p.74","hash":"4e523f20b4a8bbca","status":"verified","hint":["فشق ذلك","فجأة عن سبعين سنة","أربعة وعشرين يوما"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.4 p.8","hash":"cd651059c9de6429","status":"verified","missing":["Cairo"],"hint":["وأخذت خيولما","بمائتى ألف وستة وثلاثين","مدرسة أخيه بالقرافة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

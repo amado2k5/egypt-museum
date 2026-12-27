@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.846","hash":"825d41f0c2e608a1","status":"verified","terms":["Alexandria","1137","Silafi"],"hint":["Alexandria","Silafi"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.846","hash":"8dcc2498797add55","status":"verified","terms":["Sicily","Muslim"],"hint":["Sicily"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.846","hash":"b44d2a1af8ae59a4","status":"verified","terms":["Islam","Yemen"],"missing":["Encyclopaedia","1170"],"hint":["Yemen","Aden","beginning"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.847","hash":"e772351a4aa43323","status":"verified","terms":["1172","Aydhab","Red","Sea"],"hint":["1172"],"offset":0},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.226","hash":"bd023f6eaadb09ea","status":"verified","missing":["Nile"],"hint":["النيل غاربة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n225"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.42 p.301","hash":"50c4a8b4a5aea8d0","status":"verified","missing":["1168","Khallikan"],"hint":["فغرق جميع ما معه"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/umari-masalik-1924","loc":"p.279","hash":"9f03eb2796cc6b02","status":"verified","missing":["Alexandria"],"hint":["المنارة"],"offset":0},
+{"s":"source/wafayat-ayan","loc":"v.2 p.214","hash":"595fe81d6e46c379","status":"verified","missing":["Dahlak","Eritrea","1168"],"hint":["جميع ما كان معه","بالقرب"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-147125/page/n213"},
+{"s":"source/wafayat-ayan","loc":"v.2 p.214","hash":"5afc20d9203e3158","status":"verified","hint":["يصف فيها غرقه"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-147125/page/n213"},
+{"s":"source/wafayat-ayan","loc":"v.2 p.214","hash":"9fbd4ede3266e5d2","status":"verified","missing":["Aden","Yemen"],"hint":["ياسر","عدن"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-147125/page/n213"},
+{"s":"source/wafayat-ayan","loc":"v.2 p.214","hash":"bde9b6cff8421f60","status":"verified","missing":["Qalaqis","Alexandria","Red","Sea"],"hint":["جميع ما كان معه","بالقرب"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-147125/page/n213"}
+]}
