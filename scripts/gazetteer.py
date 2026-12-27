@@ -1,13 +1,14 @@
 """Gazetteer: every settlement and administrative unit of a country, joined from the open place lists on the drive.
 
-Usage: EGYPT_RAW=<root> PYTHONPATH=tools/pylib python3 scripts/gazetteer.py egypt
+Usage: EGYPT_RAW=<root> uv run --with osmium==4.4.0 --with shapely==2.2.0 python scripts/gazetteer.py egypt
 
 Inputs (country settings in scripts/countries/<country>.json, key "gazetteer"):
   - Wikidata: every item in the country whose type is a subclass of human settlement (Q486972), with its English and
     Arabic labels, coordinates, GeoNames id, parent unit, type and population (CC0). Saved raw first.
   - GeoNames: the country dump (CC BY 4.0), feature class P (populated places) and A (administrative units).
-  - OpenStreetMap: place=* nodes and areas from the country extract (ODbL 1.0; share-alike on the database, so the
-    joined file keeps OSM's ids and is credited; nothing of OSM goes into git).
+  - OpenStreetMap: place=* nodes from an extract of the planet file (ODbL 1.0; share-alike on the database, so the
+    joined file keeps OSM's ids and is credited). The extract is a rectangle: only the places inside the border that
+    OpenStreetMap itself draws for the country are read.
   - The administrative divisions list of openadmindata.org (CC BY 4.0): governorates, districts and shiyakhas.
 
 Output: index/gazetteer/<country>-places.jsonl, one line per place, with every source id that matched; and
@@ -19,7 +20,7 @@ import json, math, os, re, sys, tarfile, time, unicodedata, urllib.parse, urllib
 ROOT = os.environ.get("EGYPT_RAW", ".")
 UA = "islam-museum-egypt-groundwork/1.0 (https://islam.museum; open-access research archive) python-urllib"
 DEFAULT = {"egypt": {"wikidata_country": "Q79", "geonames": "places/geonames/EG.zip", "geonames_member": "EG.txt",
-                     "osm": "places/osm/egypt-latest.osm.pbf",
+                     "osm": "datasets/openstreetmap/egypt-planet-261221.osm.pbf", "osm_country": "EG",
                      "divisions": "places/admin-divisions/egypt-administrative-divisions-master.tar.gz"}}
 
 
@@ -109,16 +110,26 @@ def geonames(path, member):
     return out
 
 
-def osm(path):
-    import osmium  # tools/pylib
+def osm(path, country):
+    import osmium
+    import shapely
+    from shapely import wkb
 
+    tag = osmium.filter.TagFilter(("ISO3166-1", country))
+    areas = [wkb.loads(osmium.geom.WKBFactory().create_multipolygon(o), hex=True)
+             for o in osmium.FileProcessor(path).with_areas(tag).with_filter(tag)
+             if o.is_area() and o.tags.get("admin_level") == "2"]
+    if len(areas) != 1:
+        raise SystemExit(f"{path} has {len(areas)} areas of {country}; one is expected")
+    shapely.prepare(areas[0])
     rows = []
 
     class H(osmium.SimpleHandler):
         def node(self, n):
             p = n.tags.get("place")
             if p in ("city", "town", "village", "hamlet", "suburb", "quarter", "neighbourhood", "isolated_dwelling",
-                     "locality", "island") and n.location.valid():
+                     "locality", "island") and n.location.valid() \
+                    and shapely.contains_xy(areas[0], n.location.lon, n.location.lat):
                 rows.append({"osm": f"node/{n.id}", "place": p, "name": n.tags.get("name"),
                              "en": n.tags.get("name:en"), "ar": n.tags.get("name:ar"),
                              "wikidata": n.tags.get("wikidata"), "coord": [n.location.lat, n.location.lon],
@@ -148,7 +159,7 @@ def main():
     wd = wikidata(cfg["wikidata_country"], os.path.join(ROOT, "wikidata", "queries", f"{country}-settlements.json"))
     print("wikidata settlements", len(wd["items"]), flush=True)
     gn = geonames(os.path.join(ROOT, cfg["geonames"]), cfg["geonames_member"]); print("geonames P/A", len(gn), flush=True)
-    om = osm(os.path.join(ROOT, cfg["osm"])) if cfg.get("osm") else []; print("osm places", len(om), flush=True)
+    om = osm(os.path.join(ROOT, cfg["osm"]), cfg["osm_country"]) if cfg.get("osm") else []; print("osm places", len(om), flush=True)
     dv = divisions(os.path.join(ROOT, cfg["divisions"])) if cfg.get("divisions") else []
     print("divisions", {k: len(v) for k, v in dv.items()}, flush=True)
 

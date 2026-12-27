@@ -72,15 +72,14 @@ WORLDCOVER_CREDIT = ("© ESA WorldCover project 2021 / Contains modified Coperni
 CREDIT = {
     "natural-earth": {"source": "Natural Earth 1:10m Admin 0 - Countries", "licence": "public domain",
                       "credit": "Made with Natural Earth."},
-    "openstreetmap": {"source": "OpenStreetMap, Geofabrik extract of Egypt of 2026-12-23", "licence": "ODbL 1.0",
+    "openstreetmap": {"source": geodata.OSM_SOURCE, "licence": "ODbL 1.0",
                       "credit": "© OpenStreetMap contributors"},
     "divisions": {"source": "geoBoundaries gbOpen EGY ADM2 (polygons); Open Admin Data, Egypt administrative "
                             "divisions (ids and names)",
                   "licence": "CC BY 3.0 IGO (polygons); CC BY 4.0 (ids and names)",
                   "credit": "Boundaries: geoBoundaries, from OCHA ROMENA/HDX and CAPMAS. Names and codes: Open Admin "
                             "Data."},
-    "water": {"source": "ESA WorldCover 2021 v200 (lakes); OpenStreetMap, Geofabrik extract of Egypt of 2026-12-23 "
-                        "(canal line)",
+    "water": {"source": f"ESA WorldCover 2021 v200 (lakes); {geodata.OSM_SOURCE} (canal line)",
               "licence": "CC BY 4.0 (lakes); ODbL 1.0 (canal line)",
               "credit": WORLDCOVER_CREDIT + ". Canal line: © OpenStreetMap contributors"},
     "worldcover": {"source": "ESA WorldCover 2021 v200", "licence": "CC BY 4.0", "credit": WORLDCOVER_CREDIT},

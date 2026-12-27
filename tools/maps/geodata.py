@@ -9,13 +9,32 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
-OSM_PBF = "datasets/openstreetmap/geofabrik-egypt-2026-12-23.osm.pbf"
+# A rectangle around Egypt, cut with osmium from the planet file of 21 December 2026 (the
+# public bucket osm-planet-eu-central-1 on AWS; not planet.openstreetmap.org, which is closed to robots). It also holds
+# parts of the neighbours: what is drawn or listed is cut to Egypt (egypt_area).
+OSM_PBF = "datasets/openstreetmap/egypt-planet-261221.osm.pbf"
+OSM_SOURCE = "OpenStreetMap, planet file of 2026-12-21, cut to Egypt"
 NATURAL_EARTH = "datasets/natural-earth"
 DISTRICT_POLYGONS = "datasets/boundaries/geoboundaries-egy-adm2.geojson"
 DIVISIONS = "index/gazetteer/egypt-divisions.json"
 
 # Wikidata ids of the three waterway relations that make the Nile inside Egypt.
 NILE_RELATIONS = {"Q3392": "main", "Q12230579": "rosetta", "Q12230577": "damietta"}
+
+
+def egypt_area(pbf: str):
+    """The area of Egypt in OpenStreetMap, its territorial sea included, as a shapely geometry."""
+    import osmium
+    from shapely import wkb
+
+    country = osmium.filter.TagFilter(("ISO3166-1", "EG"))
+    factory = osmium.geom.WKBFactory()
+    found = [wkb.loads(factory.create_multipolygon(obj), hex=True)
+             for obj in osmium.FileProcessor(pbf).with_areas(country).with_filter(country)
+             if obj.is_area() and obj.tags.get("admin_level") == "2"]
+    if len(found) != 1:
+        raise SystemExit(f"{pbf} has {len(found)} areas of Egypt; one is expected")
+    return found[0]
 
 
 def read_osm(raw: Path) -> dict:
@@ -27,6 +46,7 @@ def read_osm(raw: Path) -> dict:
       border: [[(lon, lat), ...]] the land border of Egypt (members of the national boundary relation
               that are not sea limits)
       dams: {wikidata id: [(lon, lat), ...]} the dams that carry a Wikidata id
+      area: the area of Egypt (shapely)
     """
     import osmium
 
@@ -81,19 +101,24 @@ def read_osm(raw: Path) -> dict:
         if tags.get("maritime") == "yes" or len(coords) < 2:
             continue
         border.append(coords)
-    return {"ways": ways, "relations": relations, "border": border, "dams": dams}
+    return {"ways": ways, "relations": relations, "border": border, "dams": dams,
+            "area": egypt_area(pbf)}
 
 
 def water_line_classes(osm: dict) -> list[dict]:
     """Sort the OpenStreetMap waterways into the classes that the basemap draws.
 
     nile: the main stream of the Nile and of its two branches. canal_main: canals that have a waterway
-    relation, or a name and at least 15 km of length. canal: every other canal. Dry rivers (wadis) are left out.
+    relation, or a name and at least 15 km of length. canal: every other canal. Dry rivers (wadis) are left out, and
+    so is every line that does not touch Egypt.
     """
+    import shapely
     from pyproj import Geod
 
     geod = Geod(ellps="WGS84")
-    ways = osm["ways"]
+    shapely.prepare(osm["area"])
+    ways = {ref: way for ref, way in osm["ways"].items()
+            if shapely.intersects(osm["area"], shapely.LineString(way["coords"]))}
 
     def km(coords) -> float:
         return geod.line_length([c[0] for c in coords], [c[1] for c in coords]) / 1000

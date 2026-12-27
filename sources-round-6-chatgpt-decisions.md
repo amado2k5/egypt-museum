@@ -14,7 +14,8 @@ manifest records each file as it lands, and a failed file shows as `ERROR` in it
   by the European Union and ESA".
 - 16 ESA WorldCover 2021 land-cover tiles at 10 m (CC BY 4.0).
 - 5 Natural Earth layers (public domain).
-- The OpenStreetMap extract for Egypt from Geofabrik (ODbL 1.0; `scripts/countries/egypt-r6-osm.json`).
+- The OpenStreetMap extract for Egypt from Geofabrik (ODbL 1.0). Taken out of use on 27 December 2026: the site's `robots.txt`
+  closes it (D368).
 
 **Maps:** four more public-domain sheets from Wikimedia Commons and the Perry-Castañeda Library. Nine of the maps
 ChatGPT listed were already held.

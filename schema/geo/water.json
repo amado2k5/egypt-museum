@@ -1,6 +1,6 @@
 {"type":"FeatureCollection",
 "about":"The large lakes of Egypt (open water in 2021) and the line of the Suez Canal, for small maps. properties.source names the source of each feature.",
-"source":"ESA WorldCover 2021 v200 (lakes); OpenStreetMap, Geofabrik extract of Egypt of 2026-12-23 (canal line)",
+"source":"ESA WorldCover 2021 v200 (lakes); OpenStreetMap, planet file of 2026-12-21, cut to Egypt (canal line)",
 "licence":"CC BY 4.0 (lakes); ODbL 1.0 (canal line)",
 "credit":"© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Canal line: © OpenStreetMap contributors",
 "features":[
