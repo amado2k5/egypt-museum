@@ -1,5 +1,20 @@
 {
-  "about": "Sites whose robots.txt says no to a program that reads a page in order to cite it. The museum reads and cites no page of them. Read robots.txt, comment lines included, before the first request to a new site; when it says no, add a row here. A file that names Claude is not yet a no: read the lines under the name, for some sites close only their calendar or their search. Rows: host, what its robots.txt said, the day it was read. A host stands for its subdomains too.",
+  "about": "Sites whose robots.txt says no to a program that reads a page in order to cite it. The museum reads and cites no page of them. Read robots.txt, comment lines included, before the first request to a new site; when it says no, add a row here. A file that names Claude is not yet a no: read the lines under the name, for some sites close only their calendar or their search. Rows: host, what its robots.txt said, the day it was read. A host stands for its subdomains too. \"readByHand\": the single pages of closed sites that were read in the founder's own browser with the founder's leave (D373), each with the day; no program ever asks for them.",
+  "readByHand": [
+    ["source/uee-campagno-late-fourth-millennium-2013", "2026-12-27"],
+    ["source/uee-wilkinson-dynasties-2-3-2014", "2026-12-27"],
+    ["source/uee-bussmann-pyramid-age-2015", "2026-12-27"],
+    ["source/uee-barta-radjedef-eighth-dynasty-2017", "2026-12-27"],
+    ["source/uee-mueller-wollermann-end-old-kingdom-2014", "2026-12-27"],
+    ["source/uee-grajetzki-late-middle-kingdom-2013", "2026-12-27"],
+    ["source/uee-ilin-tomich-second-intermediate-2016", "2026-12-27"],
+    ["source/uee-williamson-amarna-2015", "2026-12-27"],
+    ["source/uee-grandet-20th-dynasty-2014", "2026-12-27"],
+    ["source/uee-pope-25th-dynasty-2019", "2026-12-27"],
+    ["source/uee-klotz-persian-period-2015", "2026-12-27"],
+    ["source/uee-ladynin-late-dynastic-2013", "2026-12-27"],
+    ["source/rilly-meroitic-2016", "2026-12-27"]
+  ],
   "sites": [
     ["agbu.org", "Names ClaudeBot", "2026-12-24"],
     ["aljazeera.com", "Forbids automated reading and use by AI without written permission; names Claude's agents", "2026-12-24"],

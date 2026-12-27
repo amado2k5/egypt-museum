@@ -9,6 +9,7 @@
 {"s":"source/met-open-access","loc":"544881","hash":"27b0dec10be31a14","status":"unverifiable-by-index"},
 {"s":"source/petrie-ancient-egypt","loc":"v.7 p.39","hash":"5c1f497215035fe5","status":"verified","hint":["bronze bed legs resting on a goose"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n38"},
 {"s":"source/petrie-ancient-egypt","loc":"v.7 p.39","hash":"644e725df2d0d40d","status":"verified","missing":["Shebitku"],"hint":["eight each of Shabaka and Shabatoka","buried upright"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n38"},
+{"s":"source/uee-pope-25th-dynasty-2019","loc":"","hash":"3209431488e8ada2","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q434547","hash":"fe1766401b6a26c0","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q434547","hash":"ff3b8bb16d369236","status":"unverifiable-by-index"}
 ]}

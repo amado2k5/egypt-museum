@@ -26,6 +26,22 @@ test('the data file that a museum gives out under an open licence is no page of 
   assert.equal(closedProblems([{ ...museum, kind: 'web-page', lic: 'cc-by' }], sites).length, 1);
 });
 
+test('a page read by hand passes by its own name, and only that page', () => {
+  const page = { id: 'source/a', url: 'https://www.example.com/a', lic: 'link-only' };
+  const other = { id: 'source/b', url: 'https://www.example.com/b', lic: 'link-only' };
+  const leave = [['source/a', '2026-12-27']];
+  assert.deepEqual(closedProblems([page], sites, leave), []);
+  assert.match(closedProblems([page, other], sites, leave).join(), /^source\/b is a page of example\.com/);
+});
+
+test('a leave without a day, without a closed source or for a copy is a problem', () => {
+  const page = { id: 'source/a', url: 'https://www.example.com/a', lic: 'link-only' };
+  assert.match(closedProblems([page], sites, [['source/a', '']]).join(), /without a source or a day/);
+  assert.match(closedProblems([{ ...page, url: 'https://other.org/' }], sites, [['source/a', '2026-12-27']]).join(), /no source on a closed site/);
+  assert.match(closedProblems([], sites, [['source/a', '2026-12-27']]).join(), /no source on a closed site/);
+  assert.match(closedProblems([{ ...page, lic: 'cc-by' }], sites, [['source/a', '2026-12-27']]).join(), /never copied/);
+});
+
 test('the sources of today are open', async () => {
   assert.deepEqual(await closedCheck.run(), []);
 });

@@ -955,3 +955,15 @@ set closes most of their points; the rest are in work.
 - **The best library said no.** The UCLA Encyclopedia of Egyptology and the Arabic library of Hindawi refuse programs that read. The builder did not look for a way round, and both are written down as closed. Then a test of our own found an article of that encyclopedia among our
   sources. It is out, and two passages were written again.
 - **A site that we shut out by mistake.** The museums of Berlin name Claude in their rules, and the builder read only the name. The lines below it close no more than they close to everybody. A colleague of another museum noticed it within minutes.
+
+## 27 December 2026 · Set 50 · The best library opens, by hand
+
+- **The founder opened the door.** The UCLA Encyclopedia of Egyptology shuts out programs, and the builder had written it down as closed. The founder allowed the builder to read such sites in the founder's own browser, page by page. Thirteen articles by thirteen scholars are now among our sources.
+- **What a visitor finds now.** Eight chapters of ancient Egypt say where scholars have moved on since the old books. The Hyksos did not invade, most scholars say. Avaris, which Breasted could not find, has been dug since 1966. The Old Kingdom had no single cause of death. A king of Kush has
+  changed places with the next one. The workers of the pyramids slept in long halls, with bakeries beside them.
+- **Facts that came home.** The numbers on the unread Meroitic language, taken out in Set 49 with their source, are back.
+
+**What went wrong, and what it taught.**
+
+- **Old books said "nobody knows", and we had repeated it.** The chapter on the Hyksos opened its last part with Breasted's sentence that nobody could say where Avaris stood, and left it there. A sentence on what is not known ages faster than any other, so it needs the year in which it was true.
+

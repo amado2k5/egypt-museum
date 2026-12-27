@@ -42,9 +42,9 @@ A point that is settled is deleted here, with the commit that settled it.
 - **Al-Sallabi's history of the Ottomans** is used for single facts only. Its standing is not settled.
 - **Thin for want of sources**: Mahmoud Mokhtar, Abd al-Basit Abd al-Samad, El Alamein. Set 49 gave Cyril VI, Musharrafa, the Manial Palace
   and Cairo Tower sources of their own. The page on the tower follows its architect's own site, and the page on Cyril VI partly his own church.
-- **Two rich sources that are closed to us**: the UCLA Encyclopedia of Egyptology (`escholarship.org`) and the Arabic library of Hindawi refuse programs that read. A person
-  can read both. The ancient chapters would gain most from the first.
-- **The ancient chapters still rest mostly on books that are a hundred years old or more.** Set 49 set newer finds beside them in two places: Tomb U-j (before writing) and the teeth of Tell el-Dab'a (the Hyksos).
+- **Two rich sources that may be read only by hand** (D373): the UCLA Encyclopedia of Egyptology (`escholarship.org`), of which 13 articles are used and about 200 are not, and the Arabic library of Hindawi (now at `safahat.org`), of which
+  none is used yet. A first lead there: *A Generation of Pioneers* by Badr al-Din Abu Ghazi (`safahat.org/books/93974151`), on Mahmoud Mokhtar and the first modern artists.
+- **The ancient chapters still rest mostly on books that are a hundred years old or more.** Set 49 and Set 50 set newer study beside them in eight chapters. The First Intermediate Period and the Ptolemies have had none of it yet.
 - **Clubs and churches**: Al Ahly and Zamalek rest on one web page each; the Coptic Catholic Church and the Greek Orthodox Patriarchate on the
   page of a Catholic aid agency, which its source record says. A magazine gives 1909 as the founding year of Al Ahly, the African
   football association 1907.
