@@ -31,7 +31,7 @@ The code and the data are [public on GitHub]({{repo}}). Help with the site, with
 
 ## How to join
 
-Write to [volunteer@islam.museum](mailto:volunteer@islam.museum) and put "Egypt" in the subject line. It is the address of islam.museum, the parent of this museum. Tell us:
+Write to [egypt@islam.museum](mailto:egypt@islam.museum) and put "Volunteer" in the subject line. Tell us:
 
 1. your name, and the country you live in;
 2. which of these roles you would like;

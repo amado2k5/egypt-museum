@@ -40,4 +40,4 @@ A gift buys no access, because everything is open already. It buys no say over t
 
 ## Other ways to help
 
-Time is worth as much as money: [volunteer](/about/volunteer/), or [help in smaller ways](/about/help/). Questions about a gift: [discover@islam.museum](mailto:discover@islam.museum).
+Time is worth as much as money: [volunteer](/about/volunteer/), or [help in smaller ways](/about/help/). Questions about a gift: [egypt@islam.museum](mailto:egypt@islam.museum).

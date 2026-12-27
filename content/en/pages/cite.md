@@ -31,4 +31,4 @@ Details are in [Licences and credits](/about/licences/).
 
 ## Questions
 
-Questions about citation or reuse: [discover@islam.museum](mailto:discover@islam.museum).
+Questions about citation or reuse: [egypt@islam.museum](mailto:egypt@islam.museum).
