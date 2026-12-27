@@ -1,5 +1,5 @@
 {
-  "about": "Sites whose robots.txt says no to a program that reads a page in order to cite it. The museum reads and cites no page of them. Read robots.txt, comment lines included, before the first request to a new site; when it says no, add a row here. Rows: host, what its robots.txt said, the day it was read. A host stands for its subdomains too.",
+  "about": "Sites whose robots.txt says no to a program that reads a page in order to cite it. The museum reads and cites no page of them. Read robots.txt, comment lines included, before the first request to a new site; when it says no, add a row here. A file that names Claude is not yet a no: read the lines under the name, for some sites close only their calendar or their search. Rows: host, what its robots.txt said, the day it was read. A host stands for its subdomains too.",
   "sites": [
     ["agbu.org", "Names ClaudeBot", "2026-12-24"],
     ["aljazeera.com", "Forbids automated reading and use by AI without written permission; names Claude's agents", "2026-12-24"],
@@ -9,7 +9,6 @@
     ["aucpress.com", "Closed to all robots", "2026-12-24"],
     ["bbc.com", "Forbids systematic reading and text and data mining; names Claude's agents", "2026-12-24"],
     ["britishmuseum.org", "Names anthropic-ai, ClaudeBot and Claude-Web", "2026-12-24"],
-    ["bu.edu", "Names ClaudeBot", "2026-12-24"],
     ["cwgc.org", "Refuses the request (403)", "2026-12-27"],
     ["deaps.osu.edu", "Names ClaudeBot and Claude-User; its signal says ai-input=no", "2026-12-24"],
     ["discovery.ucl.ac.uk", "Names ClaudeBot", "2026-12-24"],
@@ -69,7 +68,6 @@
     ["rsglobal.pl", "Names ClaudeBot, anthropic-ai and Claude-Web", "2026-12-26"],
     ["safahat.org", "Names ClaudeBot, anthropic-ai and Claude-Web; its signal says ai-train=no", "2026-12-27"],
     ["sbl-site.org", "Forbids the training of AI; names ClaudeBot", "2026-12-24"],
-    ["smb.museum", "Names Claude-User and ClaudeBot", "2026-12-27"],
     ["swissinfo.ch", "Names ClaudeBot; allows only a reading that cites the page", "2026-12-24"],
     ["taipeitimes.com", "Names anthropic-ai and ClaudeBot", "2026-12-24"],
     ["theguardian.com", "Names Claude's agents, Claude-User included; forbids use by AI", "2026-12-24"],

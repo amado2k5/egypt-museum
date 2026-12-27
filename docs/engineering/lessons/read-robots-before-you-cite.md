@@ -10,3 +10,7 @@ used as a reference (`ai-input=yes, use=reference`). Dawn names Claude-User amon
 first match of a name.
 
 What stops it now: `schema/closed-sites.json` lists the sites that say no, and the check `closed` fails when a source is a page of one.
+
+It happened again three days later. A script listed only the names, and `smb.museum` went onto the list, although its rule for Claude closes
+only calendars, searches and bare lists, as for everybody. Another museum's session read the file and told us; `bu.edu` was a mistake of the
+same kind (D372). A script that reads `robots.txt` must join each name with the lines under it. Write in the row what is closed, not which names stand there.

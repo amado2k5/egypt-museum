@@ -8,5 +8,6 @@
 {"s":"source/ebers-richard-lepsius-a-biography","loc":"","hash":"918e5f22418992c3","status":"verified","hint":["impious Vandals"],"leaf":"https://www.gutenberg.org/ebooks/74815"},
 {"s":"source/ebers-richard-lepsius-a-biography","loc":"","hash":"b6d763a13e5e68d9","status":"verified","missing":["894"],"hint":["eight hundred and ninety-four plates"],"leaf":"https://www.gutenberg.org/ebooks/74815"},
 {"s":"source/ebers-richard-lepsius-a-biography","loc":"","hash":"dafcef6e0cc30dfe","status":"verified","terms":["Giza"],"hint":["fifteen thousand Egyptian antiquities and plaster casts","three tombs"],"leaf":"https://www.gutenberg.org/ebooks/74815"},
-{"s":"source/ebers-richard-lepsius-a-biography","loc":"","hash":"e6632514dad3538b","status":"verified","terms":["Naumburg","1810"],"missing":["Germany"],"hint":["born on the 23d of December, 1810, at Naumburg"],"leaf":"https://www.gutenberg.org/ebooks/74815"}
+{"s":"source/ebers-richard-lepsius-a-biography","loc":"","hash":"e6632514dad3538b","status":"verified","terms":["Naumburg","1810"],"missing":["Germany"],"hint":["born on the 23d of December, 1810, at Naumburg"],"leaf":"https://www.gutenberg.org/ebooks/74815"},
+{"s":"source/smb-egyptian-museum-berlin","loc":"","hash":"eb56c9b64c75ba55","status":"unverifiable-by-index"}
 ]}

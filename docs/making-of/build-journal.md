@@ -953,4 +953,5 @@ set closes most of their points; the rest are in work.
 **What went wrong, and what it taught.**
 
 - **The best library said no.** The UCLA Encyclopedia of Egyptology and the Arabic library of Hindawi refuse programs that read. The builder did not look for a way round, and both are written down as closed. Then a test of our own found an article of that encyclopedia among our
-  sources, and a page of the Berlin museums. Both are out, and three texts were written again.
+  sources. It is out, and two passages were written again.
+- **A site that we shut out by mistake.** The museums of Berlin name Claude in their rules, and the builder read only the name. The lines below it close no more than they close to everybody. A colleague of another museum noticed it within minutes.

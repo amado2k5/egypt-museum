@@ -2269,5 +2269,8 @@ sentence rests on what a model said. The first nineteen of the 23 new records of
 **D370 · Where a new study contradicts an old book, the page gives both and says when each was written.** The first cases are the Hyksos (Breasted 1909 and a study of teeth of 2020) and the first writing (Frankfort, and Tomb U-j, found in 1988). An old book is not
 deleted, because many visitors know its story; the newer evidence stands beside it. Reverse: none needed.
 
-**D371 · Eleven more sites are closed.** They refused the first request, asked for a login or name the readers of AI companies in `robots.txt` (`schema/closed-sites.json`, 27 December 2026). Two sources that we had cited since the first days stand on such sites, an article of the UCLA
-Encyclopedia of Egyptology and a page of the museums of Berlin. Their sentences were written again from other sources, and what no open source says was taken out: the number of Meroitic texts, and the date of the last one. A browser is not a way round a refusal.
+**D371 · Ten more sites are closed.** They refused the first request, asked for a login or name the readers of AI companies in `robots.txt` (`schema/closed-sites.json`, 27 December 2026). An article of the UCLA Encyclopedia of Egyptology that we had cited since the first days
+stands on such a site. Its sentences were written again from other sources, and what no open source says was taken out: the number of Meroitic texts, and the date of the last one. A browser is not a way round a refusal.
+
+**D372 · A name in `robots.txt` is not yet a no.** The builder's script had only listed the names of Claude's agents in a file, and `smb.museum` went onto the list because of its name. Its rule closes to Claude what it closes to everybody: calendars, searches and bare lists. A colleague of
+another museum saw it. The rules of all sites on the list were then read again by a program that joins each name with its lines: `smb.museum` and `bu.edu` (which closes only its calendar) are open, the others stay. The page of the Berlin museums is a source again.
