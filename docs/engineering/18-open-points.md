@@ -28,20 +28,23 @@ A point that is settled is deleted here, with the commit that settled it.
 
 ## 2. Texts that rest on one source, or on a weak one
 
-- **Wikidata alone**: the cities Sheikh Zayed, El Gouna and New Cairo; Manshiyat Naser and El-Zarqa; the end of the Suez Company
-  (1997); the founding day of the feminist union; two films, falafel, the Grand Egyptian Museum and the Bibliotheca Alexandrina in
+- **Wikidata alone**: the cities Sheikh Zayed, El Gouna and New Cairo; Manshiyat Naser and El-Zarqa; the year in which the Suez Company
+  ended (1997); the founding day of the feminist union; two films, falafel, the Grand Egyptian Museum and the Bibliotheca Alexandrina in
   large part; the day (not the year) of the attack at Luxor in 1997. About seventy people died in 2026
   by Wikidata; the press was read for one of them, Mohamed Mounir.
-- **One witness**: the two views on the opera house (Blunt); the revolt of 1800; the clash with Libya in 1977; poison gas in
-  Yemen (American papers); the refugees of 1948 (one American thesis); Denshawai and 1919 (one American handbook); the standing of
+- **One witness**: the two views on the opera house (Blunt); the revolt of 1800; the clash with Libya in 1977 (one American book and, since Set 49, one American intelligence report; no Egyptian or Libyan paper); poison gas in
+  Yemen (American papers); the refugees of 1948 (one American thesis); 1919 (one American handbook); Denshawai (the handbook and, since Set 49, the British papers of 1906; no voice of the village); the standing of
   the Brotherhood (mostly American papers); the end of the case of Tiran and Sanafir (one report of 2018); the attempt on the
   life of Mahfouz (islam.museum's record).
 - **The modern library is mostly American and British.** Napoleon and Kléber rest partly on the Arabic text of al-Jabarti.
 - **Living people** (the presidents after Mubarak, ElBaradei, Emam, Diab, Salah, Hawass, Yacoub, Theodoros II, Mansour): written from
   linked web pages, neutrally. These pages age first.
 - **Al-Sallabi's history of the Ottomans** is used for single facts only. Its standing is not settled.
-- **Thin for want of sources**: Cyril VI, Musharrafa, Mahmoud Mokhtar, Abd al-Basit Abd al-Samad, El Alamein,
-  the Manial Palace, Cairo Tower.
+- **Thin for want of sources**: Mahmoud Mokhtar, Abd al-Basit Abd al-Samad, El Alamein. Set 49 gave Cyril VI, Musharrafa, the Manial Palace
+  and Cairo Tower sources of their own. The page on the tower follows its architect's own site, and the page on Cyril VI partly his own church.
+- **Two rich sources that are closed to us**: the UCLA Encyclopedia of Egyptology (`escholarship.org`) and the Arabic library of Hindawi refuse programs that read. A person
+  can read both. The ancient chapters would gain most from the first.
+- **The ancient chapters still rest mostly on books that are a hundred years old or more.** Set 49 set newer finds beside them in two places: Tomb U-j (before writing) and the teeth of Tell el-Dab'a (the Hyksos).
 - **Clubs and churches**: Al Ahly and Zamalek rest on one web page each; the Coptic Catholic Church and the Greek Orthodox Patriarchate on the
   page of a Catholic aid agency, which its source record says. A magazine gives 1909 as the founding year of Al Ahly, the African
   football association 1907.

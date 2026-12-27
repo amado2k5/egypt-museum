@@ -1,8 +1,14 @@
 {"v":1,"cites":[
-{"s":"source/egypt-a-country-study-1991","loc":"p.86","hash":"0ed627236fe190fa","status":"verified","terms":["British"],"hint":["died of his wounds"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/denshawai-correspondence-1906","loc":"","hash":"4be5680df160ba87","status":"unverifiable-by-index"},
+{"s":"source/denshawai-correspondence-1906","loc":"","hash":"6421cfdd081d67e5","status":"unverifiable-by-index"},
+{"s":"source/denshawai-correspondence-1906","loc":"","hash":"6a79d9e6e5a5fe5f","status":"unverifiable-by-index"},
+{"s":"source/denshawai-correspondence-1906","loc":"","hash":"8c9a528392476944","status":"unverifiable-by-index"},
+{"s":"source/denshawai-correspondence-1906","loc":"","hash":"a2ff6af3ab26f65e","status":"unverifiable-by-index"},
+{"s":"source/denshawai-correspondence-1906","loc":"","hash":"f2f110515f0e8f3d","status":"unverifiable-by-index"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.86","hash":"3766b0255cb7fd8d","status":"verified","terms":["1906","British","Delta"],"missing":["Denshawai"],"hint":["shooting pigeons","1906"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.86","hash":"4a58f8616d08a21b","status":"verified","hint":["wife of the local imam","opened fire"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
-{"s":"source/egypt-a-country-study-1991","loc":"p.87","hash":"0ed627236fe190fa","status":"verified","terms":["British"],"hint":["peasant to death"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.86","hash":"ec0776bc39bd46f0","status":"verified","terms":["British"],"hint":["died of his wounds"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/egypt-a-country-study-1991","loc":"p.87","hash":"4be5680df160ba87","status":"verified","missing":["52"],"hint":["Fifty-two","public flogging","publicly"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
 {"s":"source/egypt-a-country-study-1991","loc":"p.87","hash":"7060a88f3e062815","status":"verified","terms":["Kamil","1907","British"],"missing":["Mustafa"],"hint":["In 1907 two political parties","evacuate Egypt immediately"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
-{"s":"source/egypt-a-country-study-1991","loc":"p.87","hash":"f5ff7c153f2f6eee","status":"verified","hint":["Fifty-two","public flogging","publicly"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
+{"s":"source/egypt-a-country-study-1991","loc":"p.87","hash":"ec0776bc39bd46f0","status":"verified","terms":["British"],"hint":["peasant to death"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"}
 ]}
