@@ -131,7 +131,9 @@ The content type comes from the file name, never from what an upload said. An un
 When `ROBOTS` is not `allow`, `/robots.txt` is the Worker's own `User-agent: *` / `Disallow: /`, whatever the
 bucket holds, and answers passed on from the graph service get `X-Robots-Tag: noindex, nofollow` too.
 
-The Worker sets no cookie and no `Access-Control-Allow-Origin` header.
+The Worker sets no cookie. The open data (`/api/`, `/v1/`, `/data/`, `/openapi/`, `/.well-known/` and `llms.txt`) carries
+`Access-Control-Allow-Origin: *`, so a page of any site may read it; pages, media and tiles do not. Every page carries a `Link` header that names the API
+([21-open-api.md](21-open-api.md), D379).
 
 ### 3c. Caching
 

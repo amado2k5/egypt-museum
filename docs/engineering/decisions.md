@@ -2294,3 +2294,10 @@ The addresses for letters are the two that islam.museum publishes, `discover@isl
 For programs, every page now links the sitemap and `llms.txt`, and the home page describes the museum in JSON-LD with its emblem and its address. Reverse: take the three items out of `give` in `site/templates/shell.ts` and delete the two pages.
 
 **D378 · The museum has an address of its own: `egypt@islam.museum`.** On 27 December 2026 the founder decided for all museums: "the address of each museum is the name of the museum @islam.museum". It replaces `discover@islam.museum` (D40) and `volunteer@islam.museum` (D377) on every page here. Every address at `islam.museum` is received (the founder, the same day), so no mailbox has to be opened first. Reverse: `email` in `site/config/site.json` and the pages of `content/en/pages/`.
+
+**D379 · An open API like that of islam.museum, and an MCP server, named wherever a machine looks.** On 27 December 2026 the founder asked for an open API for every museum, "like the islam museum api one", that AI can find, and then to
+"mention the API and mcp on the landing page bottom navigation and in any headers for AI". The addresses are those of islam.museum. Its one file for each record was set aside: 159,039 more files would double every full deploy, so the records lie
+in 4,096 packs and the Worker takes one out. The graph service, until now for the museum's own pages only, is open to every site; its rate limit stays. The MCP server is in the site Worker, because that one has both the records and the graph.
+The footer and the head name the API on every page, which rewrites every page once. Pictures obey the same rules as on the pages. All of it is in `21-open-api.md`. Reverse: take `emitApi` out of `site/build.ts`, the two links out of `site/templates/shell.ts`, and put the list of origins back into `ALLOWED_ORIGINS`.
+
+**D380 · All work is documented here, in the same change.** The founder, on 27 December 2026: "all work done should be documented in engineering for the museum". It was the custom; it is now the rule, for every museum.

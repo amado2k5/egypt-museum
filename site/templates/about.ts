@@ -1,6 +1,7 @@
 // The pages about the museum: the legal family, the method, the sources and the open data. Their prose is in
 // content/en/pages/<slug>.md. A figure in the prose is never typed: `{{n:person}}` is replaced by the number of
 // records of the class at the time of the build.
+import { TOOLS } from '../../workers/site/src/mcp.js';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
@@ -52,6 +53,7 @@ function fill(store: Store, text: string, file: string): string {
     if (name === 'repo') return String(store.site.repository);
     if (name === 'sources-table') return sourcesTable(store);
     if (name === 'data-table') return dataTable(store);
+    if (name === 'mcp-tools') return TOOLS.map((x) => `| \`${x.name}\` | ${x.description} |`).join('\n');
     if (name === 'changelog') return fill(store, changelog(), 'changelog.d');
     throw new Error(`${file}: unknown token {{${name}${arg ? ':' + arg : ''}}}`);
   });

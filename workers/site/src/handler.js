@@ -6,13 +6,15 @@
 //   1. Nothing is written to a log: no logging call of any kind.
 //   2. No cookie is set and none is read. Of a request, only the method, the address and three caching headers
 //      (If-None-Match, Range, If-Range) are looked at: never an IP address, a browser name or a referring page.
+//      The MCP server (mcp.js) also reads the question that an AI assistant sends to it, and keeps nothing of it.
 //   3. No state is kept about a visitor. What is remembered between requests is about the museum only: the redirect
 //      table, the page for an address that is not there, and the size of files that are read in parts.
 //   4. The only bindings are the bucket (SITE_BUCKET) and the graph service (GRAPH).
+import { answerMcp } from './mcp.js';
 import {
-  NOT_FOUND_KEY, NO_CACHE, NO_STORE, REDIRECTS_KEY, REDIRECT_CACHE, ROBOTS_DISALLOW_TEXT, ROBOTS_NOINDEX, cachePolicy,
-  contentType, etagMatches, indexNowKey, indexingAllowed, parseRange, parseRedirects, redirectFor, resolve,
-  securityHeaders,
+  API_CACHE, API_INDEX, NOT_FOUND_KEY, NO_CACHE, NO_STORE, REDIRECTS_KEY, REDIRECT_CACHE, ROBOTS_DISALLOW_TEXT, ROBOTS_NOINDEX, OPEN_CORS,
+  SITE_PREFIX, cachePolicy, contentType, etagMatches, fromPack, indexNowKey, indexingAllowed, isOpenData, packOf, pageLinks,
+  parseRange, parseRedirects, redirectFor, resolve, securityHeaders,
 } from './route.js';
 
 const TEXT = 'text/plain; charset=utf-8';
@@ -95,22 +97,44 @@ async function sizeOf(bucket, key, now) {
   return entry;
 }
 
+/** One record of the API as JSON text, with the ETag of its pack, or null. */
+async function recordText(bucket, id) {
+  const pack = await bucket.get(`${SITE_PREFIX}${packOf(id)}`);
+  const text = pack ? fromPack(await pack.text(), id) : null;
+  return text === null ? null : { text, etag: pack.httpEtag };
+}
+
 /** Cloudflare's edge cache, or null where there is none (the local server, the unit tests). */
 const edgeCache = () => globalThis.caches?.default ?? null;
 
 async function handle(request, env, ctx) {
   const head = request.method === 'HEAD';
   const open = indexingAllowed(env);
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const target = resolve(path);
+  const shared = isOpenData(path) ? OPEN_CORS : {};
   const respond = (body, status, headers = {}) => {
     const html = (headers['content-type'] ?? '').startsWith('text/html');
-    return new Response(head || status === 304 ? null : body, { status, headers: { ...headers, ...securityHeaders({ open, html }) } });
+    const links = html && status === 200 ? { link: pageLinks(path) } : {};
+    return new Response(head || status === 304 ? null : body, { status, headers: { ...headers, ...shared, ...links, ...securityHeaders({ open, html }) } });
   };
+  // What a browser asks before it lets a page of another site read the open data.
+  if (request.method === 'OPTIONS' && isOpenData(path)) {
+    return respond(null, 204, target.type === 'mcp' ? { allow: 'POST, OPTIONS' } : { allow: 'GET, HEAD, OPTIONS' });
+  }
+  if (target.type === 'mcp') {
+    const { status, body, headers = {} } = await answerMcp(request, {
+      origin: url.origin,
+      record: async (id) => (await recordText(env.SITE_BUCKET, id))?.text ?? null,
+      graph: typeof env.GRAPH?.fetch === 'function' ? (question) => env.GRAPH.fetch(question) : null,
+    });
+    return respond(body, status, { 'content-type': JSON_TYPE, 'cache-control': NO_STORE, ...headers });
+  }
   // Anything that is not a read is refused before the bucket is touched.
   if (request.method !== 'GET' && !head) return respond('Method not allowed\n', 405, { allow: 'GET, HEAD', 'content-type': TEXT, 'cache-control': NO_STORE });
 
   const bucket = env.SITE_BUCKET;
-  const url = new URL(request.url);
-  const path = url.pathname;
   const now = Date.now();
 
   // While search engines are kept out, robots.txt is the host's own, whatever the bucket holds.
@@ -132,7 +156,6 @@ async function handle(request, env, ctx) {
     return location ? redirect(location) : notFound();
   };
 
-  const target = resolve(path);
   if (target.type === 'graph') {
     // The graph service is a second Worker. Every page is complete without it.
     if (typeof env.GRAPH?.fetch !== 'function') {
@@ -144,6 +167,17 @@ async function handle(request, env, ctx) {
     const closed = new Response(answer.body, answer);
     closed.headers.set('x-robots-tag', ROBOTS_NOINDEX);
     return closed;
+  }
+  if (target.type === 'record') {
+    const found = await recordText(bucket, target.id);
+    if (!found) {
+      // The record may have a new id: its page knows the way.
+      const moved = /^\/([a-z]+\/[a-z0-9-]+)\/$/.exec(redirectFor(await redirectTable(bucket, now), `/${target.id}/`) ?? '');
+      if (moved) return redirect(`/api/v1/${moved[1]}.json`);
+      return respond(`${JSON.stringify({ error: { status: 404, message: `There is no record "${target.id}". See ${API_INDEX}.` } })}\n`, 404, { 'content-type': JSON_TYPE, 'cache-control': NO_STORE });
+    }
+    const headers = { 'content-type': JSON_TYPE, 'cache-control': API_CACHE, etag: found.etag };
+    return etagMatches(request.headers.get('if-none-match'), found.etag) ? respond(null, 304, headers) : respond(`${found.text}\n`, 200, headers);
   }
   if (target.type === 'redirect') return redirect(target.location);
   if (target.type === 'missing') return notFound();

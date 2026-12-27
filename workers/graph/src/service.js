@@ -90,6 +90,10 @@ function index(env, origin) {
       health: `${base}/health`,
       ...Object.fromEntries(Object.entries(ENDPOINTS).map(([name, e]) => [name, `${base}/${e.example}`])),
     },
+    records: `${origin}/api/v1/<class>/<slug>.json`,
+    openapi: `${origin}/openapi/v1.json`,
+    mcp: `${origin}/v1/graph/mcp`,
+    documentation: `${origin}/about/api/`,
     licence: LICENCE,
   };
 }

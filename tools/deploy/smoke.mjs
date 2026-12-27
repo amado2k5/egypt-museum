@@ -349,6 +349,26 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
     await file.body?.cancel();
   }
 
+  // The open API, and the MCP server for AI assistants.
+  if (build && Object.hasOwn(build.files, 'api/v1/index.json')) {
+    const front = await get('/api/v1/index.json');
+    const index = front.status === 200 ? await front.json().catch(() => null) : null;
+    check('/api/v1/index.json answers 200 as JSON for every site', Boolean(index) && header(front, 'access-control-allow-origin') === '*' && (header(front, 'content-type') ?? '').startsWith('application/json'), `${describe(front)}, ${header(front, 'content-type')}, access-control-allow-origin ${header(front, 'access-control-allow-origin')}`);
+    const id = index ? new URL(index.example).pathname.slice('/api/v1/'.length, -'.json'.length) : '';
+    if (id) {
+      const one = await get(`/api/v1/${id}.json`);
+      const record = one.status === 200 ? await one.json().catch(() => null) : null;
+      check(`/api/v1/${id}.json is the record`, record?.id === id && Array.isArray(record.sources) && Boolean(record.licence), describe(one));
+    }
+    const catalog = await get('/.well-known/api-catalog');
+    check('/.well-known/api-catalog answers 200 as a link set', catalog.status === 200 && (header(catalog, 'content-type') ?? '').startsWith('application/linkset+json'), `${describe(catalog)}, ${header(catalog, 'content-type')}`);
+    await catalog.body?.cancel();
+    check('a page names the API in its Link header', (header(home, 'link') ?? '').includes('rel="api-catalog"'), `link: ${header(home, 'link')}`);
+    const mcp = await get('/v1/graph/mcp', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' });
+    const tools = mcp.status === 200 ? (await mcp.json().catch(() => null))?.result?.tools : null;
+    check('the MCP server lists its tools', Array.isArray(tools) && tools.length > 0, describe(mcp));
+  }
+
   // Media: a whole file, and a part of one.
   for (const [i, file] of media.entries()) {
     const path = `/media/${file.k}`;

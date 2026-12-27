@@ -56,7 +56,72 @@ export const RESERVED_ROOTS = Object.freeze(['_meta', 'media', 'tiles']);
 /** True when a file of the build would be hidden by a reserved address (the build must not make one). */
 export function isShadowed(path) {
   const [first, second] = path.split('/');
-  return RESERVED_ROOTS.includes(first) || (first === 'api' && second === 'graph');
+  return RESERVED_ROOTS.includes(first) || (second === 'graph' && (first === 'api' || first === 'v1')) || recordAsked(`/${path}`) !== null;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The open API (docs/engineering/21-open-api.md)
+
+export const API_ROOT = '/api/v1/';
+export const API_INDEX = `${API_ROOT}index.json`;
+export const OPENAPI = '/openapi/v1.json';
+export const API_CATALOG = '/.well-known/api-catalog';
+export const API_PAGE = '/about/api/';
+export const MCP_PATH = '/v1/graph/mcp';
+/** The classes whose records have an address in the API. tests/api.test.ts holds the list to the data. */
+export const API_CLASSES = Object.freeze(['period', 'state', 'person', 'place', 'monument', 'object', 'event', 'work', 'topic', 'deity', 'group', 'sign', 'holder', 'source', 'story', 'media', 'reach']);
+
+/** The record id that an address of the API names (`/api/v1/person/hatshepsut.json`), or null. */
+export function recordAsked(pathname) {
+  const m = /^\/api\/v1\/([a-z]+)\/([a-z0-9-]{1,96})\.json$/.exec(pathname);
+  return m && m[2] !== 'index' && API_CLASSES.includes(m[1]) ? `${m[1]}/${m[2]}` : null;
+}
+
+/**
+ * The records lie in 4,096 packs, not in one file each: 159,000 small files would make every build and every deploy
+ * twice as long. A pack is text: a line end, and then for each record its id, a tab, its JSON and a line end. The
+ * pack of a record follows from its id alone (FNV-1a, 12 bits), so the build and this Worker always agree.
+ */
+export const PACKS = 4096;
+export function packOf(id) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 0x01000193);
+  h ^= h >>> 15;
+  return `api/v1/packs/${((h >>> 0) % PACKS).toString(16).padStart(3, '0')}.txt`;
+}
+/** The JSON of one record out of the text of its pack, or null. */
+export function fromPack(text, id) {
+  const at = text.indexOf(`\n${id}\t`);
+  if (at < 0) return null;
+  const from = at + id.length + 2;
+  const to = text.indexOf('\n', from);
+  return text.slice(from, to < 0 ? undefined : to);
+}
+
+/** The open data: any page of any site may read it from a browser, and it has a CORS header for that. */
+export const isOpenData = (path) => /^\/(api|v1|data|openapi|\.well-known)\//.test(path) || path === '/llms.txt' || path === '/openapi.json';
+export const OPEN_CORS = Object.freeze({
+  'access-control-allow-origin': '*',
+  'access-control-allow-methods': 'GET, HEAD, OPTIONS',
+  'access-control-allow-headers': 'content-type, accept, mcp-protocol-version, mcp-session-id',
+  'access-control-max-age': '86400',
+});
+/** How long a reader may keep the answer about one record. */
+export const API_CACHE = 'public, max-age=300, stale-while-revalidate=86400';
+
+/**
+ * The Link header of a page: where a program finds the API (RFC 8288, RFC 9727). A page of a record also names the
+ * same record as JSON. It is a header, so a change of it rewrites no page.
+ */
+export function pageLinks(pathname) {
+  const m = /^\/([a-z]+)\/([a-z0-9-]{1,96})\/$/.exec(pathname);
+  return [
+    ...(m && API_CLASSES.includes(m[1]) ? [`<${API_ROOT}${m[1]}/${m[2]}.json>; rel="alternate"; type="application/json"`] : []),
+    `<${API_CATALOG}>; rel="api-catalog"`,
+    `<${OPENAPI}>; rel="service-desc"; type="application/vnd.oai.openapi+json"`,
+    `<${API_PAGE}>; rel="service-doc"; type="text/html"`,
+    '</llms.txt>; rel="describedby"; type="text/plain"',
+  ].join(', ');
 }
 
 /**
@@ -83,6 +148,8 @@ const MISSING = Object.freeze({ type: 'missing' });
  *                                       then the answer is a redirect to `location`
  *   { type: 'redirect', location }      an address with one right form: ".../index.html" is ".../"
  *   { type: 'graph' }                   the graph service (a second Worker)
+ *   { type: 'mcp' }                     the MCP server for AI assistants (mcp.js)
+ *   { type: 'record', id }              one record of the API, out of its pack
  *   { type: 'missing' }                 nothing this host will ever serve
  * A location is always a path, never a full address, so a cached redirect cannot send a visitor to another host.
  */
@@ -94,7 +161,16 @@ export function resolve(pathname) {
   const last = segments[segments.length - 1];
   // The manifests, the redirect table and the deploy records are for the tools, not for visitors.
   if (first === '_meta') return MISSING;
-  if (first === 'api' && segments[1] === 'graph') return { type: 'graph' };
+  if (pathname === MCP_PATH) return { type: 'mcp' };
+  // The graph service has two addresses: its first one, and the one that islam.museum uses.
+  if ((first === 'api' || first === 'v1') && segments[1] === 'graph') return { type: 'graph' };
+  const id = recordAsked(pathname);
+  if (id) return { type: 'record', id };
+  // A folder of the API is its index.json, not a page.
+  if (pathname === '/api' || pathname === '/api/' || pathname === '/api/v1') return { type: 'redirect', location: API_INDEX };
+  if (pathname.startsWith(API_ROOT) && last === '') return { type: 'redirect', location: `${pathname}index.json` };
+  // A name with no dot that is a file all the same: RFC 9727 fixes it.
+  if (pathname === API_CATALOG) return { type: 'object', key: `${SITE_PREFIX}${rest}`, kind: 'data' };
   if (first === 'media' || first === 'tiles') {
     // Only a file: "/media/" and "/media/met/" list nothing.
     if (segments.length < 2 || last === '') return MISSING;
@@ -162,6 +238,7 @@ export const CONTENT_TYPES = Object.freeze({
 export const OCTET_STREAM = 'application/octet-stream';
 /** The type is decided from the name, never from what the upload said. An unknown kind is never served as a page. */
 export function contentType(path) {
+  if (path.endsWith(API_CATALOG)) return 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"';
   const slash = path.lastIndexOf('/');
   const dot = path.lastIndexOf('.');
   return (dot > slash && CONTENT_TYPES[path.slice(dot).toLowerCase()]) || OCTET_STREAM;

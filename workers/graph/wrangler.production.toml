@@ -31,9 +31,9 @@ crons = ["23 4 * * *"]
 # The stamp that the sync writes into the database: the name in package.json. A database with another stamp is refused.
 MUSEUM = "egypt-museum"
 ENVIRONMENT = "production"
-# The origins that may read an answer from another origin, separated by commas. The word `localhost` allows any
-# port of the developer's own computer over http.
-ALLOWED_ORIGINS = "https://egypt.islam.museum,https://uat-egypt.islam.museum,localhost"
+# The origins that may read an answer from another origin: a list with commas, or `*` for every site. The API is
+# open to everyone (decision D379).
+ALLOWED_ORIGINS = "*"
 # How long a browser may keep an answer, in seconds. Copies in the Workers cache live longer: their key holds the
 # synced revision, so a sync leaves them behind within a minute.
 CACHE_SECONDS = "300"

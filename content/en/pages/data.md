@@ -5,6 +5,8 @@ desc: Every record of the museum as open data, one file for each class of record
 
 All {{n:records}} records of the museum are open data, and so are the {{n:texts}} accounts, chapters and exhibits that were written for it. The museum's own work on them is in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). A record that is made from a source which asks for credit keeps that duty: the table names the terms of each file and the sources to credit. Records from OpenStreetMap are in files of their own, under the ODbL. The texts are under CC BY-SA 4.0. The descriptions and the summaries of the {{n:im}} records kept by islam.museum (the fields `desc` and `x.summary`) are text of islam.museum, under CC BY-SA 4.0.
 
+To read one record at a time, or to let a program or an AI assistant ask questions, use the [open API](/about/api/).
+
 ## The files
 
 Each file is gzip-compressed JSON Lines: one record on each line.
@@ -44,7 +46,7 @@ The full description of the data model is in the repository: [docs/engineering/0
 
 ## For crawlers and AI systems
 
-Every crawler is welcome. See [/robots.txt](/robots.txt), [/sitemap.xml](/sitemap.xml) and [/llms.txt](/llms.txt).
+Every crawler is welcome. See [/robots.txt](/robots.txt), [/sitemap.xml](/sitemap.xml) and [/llms.txt](/llms.txt), and the [open API with its MCP server](/about/api/).
 
 ## The code
 

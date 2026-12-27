@@ -1,5 +1,6 @@
 // The parts that every page shares: the head, the header, the locator (the Ribbon and the River) and the footer.
 // Nothing here may change between builds of the same schema: no date, no count, no version (decision D18).
+import { API_CATALOG, API_PAGE, MCP_PATH, OPENAPI } from '../../workers/site/src/route.js';
 import { FIRST_FONTS, HIERO_CSS } from '../lib/assets.ts';
 import { h, raw, type Raw } from '../lib/html.ts';
 import { span } from '../lib/dates.ts';
@@ -127,7 +128,7 @@ function footer(store: Store): Raw {
     link('/about/licences/', 'foot.licences'), link('/about/accessibility/', 'foot.accessibility'),
     link('/about/report/', 'foot.report')]}</ul></nav>
 <nav aria-label="${t('foot.open')}"><h2>${t('foot.open')}</h2><ul>${[
-    link('/about/data/', 'foot.data'),
+    link('/about/data/', 'foot.data'), link('/about/api/', 'foot.api'), link('/about/api/#a-for-ai-assistants-mcp', 'foot.mcp'),
     h`<li><a href="${store.site.repository}" rel="external">${t('foot.code')}</a></li>`,
     h`<li><a href="${store.site.parent.url}" rel="external">${t('foot.parent')}</a></li>`]}</ul></nav>
 <p class="foot-line"><span class="foot-e" aria-hidden="true"></span>${t('foot.line', dataTermsLine(store))}</p>
@@ -141,6 +142,8 @@ export function page(store: Store, o: PageOpts, body: Raw): string {
   const title = o.url === '/' ? t('site.title') : `${o.title} · ${t('site.title')}`;
   const canonical = `${site.origin}${o.url}`;
   const desc = (o.desc ?? site.tagline).replace(/\s+/g, ' ').trim().slice(0, 300);
+  // The page of a record names the same record in the API, so a program that reads the page need not take it apart (D379).
+  const asJson = store.byId.has(o.url.slice(1, -1)) ? `/api/v1${o.url.slice(0, -1)}.json` : undefined;
   const cSlug = o.chapter ? slugOf(o.chapter) : undefined;
   const rSlug = o.reach ? slugOf(o.reach) : undefined;
   // A page with a 3D model loads the viewer and its style.
@@ -170,6 +173,11 @@ ${AV_HEAD}` : ''}
 <link rel="manifest" href="/site.webmanifest">
 <link rel="sitemap" href="/sitemap.xml" type="application/xml">
 <link rel="alternate" href="/llms.txt" type="text/plain" title="${t('site.llms')}">
+<link rel="api-catalog" href="${API_CATALOG}" type="application/linkset+json">
+<link rel="service-desc" href="${OPENAPI}" type="application/vnd.oai.openapi+json" title="${t('site.api')}">
+<link rel="service-doc" href="${API_PAGE}" type="text/html">
+<meta name="mcp-server" content="${site.origin}${MCP_PATH}">${asJson ? h`
+<link rel="alternate" href="${asJson}" type="application/json">` : ''}
 <meta property="og:site_name" content="${t('site.title')}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${o.title}">

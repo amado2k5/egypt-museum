@@ -589,6 +589,9 @@ test('only the pages of the museum, and this computer, may read an answer from a
     'http://localhost.example.com', 'http://localhost:4321/x', 'null', 'https://islam.museum']) {
     assert.deepEqual(cors(origin, list), { ok: false, headers: {} }, origin);
   }
+  // The live service is open to every site (decision D379).
+  assert.equal(cors('https://example.com', '*').headers['access-control-allow-origin'], '*');
+  assert.equal(endpointOf('/v1/graph/search'), 'search');
   // Without the word `localhost` in the variable, this computer is another origin like any other.
   assert.equal(cors('http://localhost:4321', 'https://egypt.islam.museum').ok, false);
   assert.equal(cors('https://egypt.islam.museum', undefined).ok, false);

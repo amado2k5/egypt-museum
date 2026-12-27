@@ -21,6 +21,7 @@ import { governorateList, hallPages, placeWays } from './templates/halls.ts';
 import { axisPages } from './templates/axes.ts';
 import { calendarPages, surprises } from './templates/calendar.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
+import { emitApi } from './lib/api.ts';
 import { emitMeta } from './lib/meta.ts';
 import { firstNames, guideFile, guides } from './lib/guides.ts';
 import { emitIds, emitSearch, nameGroups } from './lib/search.ts';
@@ -185,6 +186,9 @@ if (!only) {
   const tx = emitTexts(store, out);
   console.log(`text index: ${tx.passages} passages of ${tx.pages} pages, ${tx.words} different words, in ${tx.files} files, ${tx.bytes} bytes`);
   lap('search index');
+  const api = emitApi(store, out);
+  console.log(`open API: ${api.records} records in ${api.packs} packs (the largest ${api.largest} bytes, ${api.bytes} together), ${api.files} files`);
+  lap('open API');
 }
 
 const pages = [...out.files.keys()].filter((f) => f.endsWith('/index.html') || f === 'index.html').length;
