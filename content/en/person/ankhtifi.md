@@ -1,0 +1,12 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+---
+
+Ankhtifi says in his tomb that he fed the hungry in times of famine. {cite:hoflmayer-collapse-2017 "to have fed the hungry during times of famine"} He was a [nomarch](/topic/nomarch/), the governor of a province, and he ruled two of them in the far south, around [Hierakonpolis](/place/hierakonpolis/) and [Edfu](/place/edfu/). {cite:hoflmayer-collapse-2017 "nomarch of Hierakonpolis"} He lived early in the [First Intermediate Period](/period/first-intermediate/), when the kings had lost their hold on the south. {cite:hoflmayer-collapse-2017 "early First Intermediate Period"}
+
+His family ruled the third province of Upper Egypt. {cite:moreno-garcia-archers-2024 "belonged to the family that ruled the third province"} By his own account he was sent to bring order back to Edfu, and he fought the rebels of [Thebes](/place/thebes/) and Coptos. {cite:moreno-garcia-archers-2024 "restore order in the neighbouring province of Edfu|rebellious Coptos and Thebes"} He attacked places with walls and was proud that he marched in front of his men. {cite:moreno-garcia-archers-2024 "attacks on walled settlements|vanguard of his troops"} He acted in the king's name, but he seems to have used his own means. The historian Juan Carlos Moreno García thinks that he also used the war to widen his power. {cite:moreno-garcia-archers-2024 "in the king’s name|relied on his own resources|expand his influence"}
+
+He sent food to Dendera and to Nubia. {cite:moreno-garcia-archers-2024 "delivered foodstuffs to the sixth province (Dendera) and Nubia"} Nubian archers served in his army, and they are painted in his tomb at Mo'alla. {cite:moreno-garcia-archers-2024 "incorporated Nubian soldiers into his army|representation of Nubian archers"} He himself wears a coloured skirt there, as Nubians did and Egyptian high officials did not. {cite:moreno-garcia-archers-2024 "coloured skirt atypical for Egyptian high officials"}
+
+How bad the famine was is an open question. In 1971 Barbara Bell used his text to argue that low Nile floods ended the [Old Kingdom](/period/old-kingdom/). {cite:hoflmayer-collapse-2017 "low Nile floods|Bell 1971"} Other scholars disagree, and the dates alone prove nothing. {cite:hoflmayer-collapse-2017 "only few scholars argued against|not possible to prove any kind of causality"} What we know of Ankhtifi is mostly what he wanted people to read.

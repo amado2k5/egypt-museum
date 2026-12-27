@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/bidaya-nihaya","loc":"v.1 p.248","hash":"6289510e0af6b4ff","status":"verified","missing":["Baybars"],"hint":["ورسم عليه أياماً"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-074483/page/n247"},
+{"s":"source/bidaya-nihaya","loc":"v.1 p.264","hash":"0c4a9b08d335fcc2","status":"verified","missing":["Shama"],"hint":["أخذ الرشا","جواداً كريماً"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-074483/page/n263"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.14","hash":"92e3a7f19d0293c2","status":"verified","missing":["Badr","Sinjari"],"hint":["لحيته، ودلاه من السور"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.14","hash":"b0707a88eaecbfa6","status":"verified","missing":["1238","Mosul","Salih","Ayyub","Baghdad"],"hint":["فى قفص حديد"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.149","hash":"cadf9eb8a9a4c3d6","status":"verified","missing":["1257"],"hint":["استعفى من الوزارة"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.15","hash":"c73edd68d81dfc9f","status":"verified","hint":["واستمالهم وطيب خواطرهم","يقطعوا سنجار"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.53","hash":"63d06e5638e48b05","status":"verified","missing":["Ayyub","Fustat","Cairo"],"hint":["المعروف بقاضى سنجار"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.98","hash":"fbe16c87cb2f38a8","status":"verified","missing":["Damietta","Jerusalem"],"hint":["أن يسلموا دمياط"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

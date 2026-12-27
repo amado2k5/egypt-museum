@@ -387,7 +387,12 @@ no old pack was written again. All packs of the family "main": 66,857 files, 6,0
 bytes). No picture left, so no old pack was written again. All packs of the family "main": 68,727 files, 6,195,409,408 bytes. With the
 plates: 71,426 files, 6,490,825,728 bytes.
 
-The state in git after the eighth run:
+**The ninth run, the last that waited (Set 56, 27 December 2026).** 123 new pictures made 352 files (`pack-0015.tar`, 33,267,200 bytes). Two
+photographs left (section 12), so `pack-0006.tar` was written again without their six files. All packs of the family "main": 69,073 files,
+6,228,119,040 bytes. With the plates: 71,772 files, 6,523,535,360 bytes. The preview cards: `share-0001.tar` without two cards (31,668),
+`share-0002.tar` with the 123 new ones (9,580,032 bytes).
+
+The state in git after the ninth run:
 
 | Source | Media records | Without files (`prophet-depiction`) | Pictures with files | With a veil | Files | Bytes |
 |---|--:|--:|--:|--:|--:|--:|
@@ -395,16 +400,16 @@ The state in git after the eighth run:
 | Cleveland (`cleveland/`) | 882 | 0 | 882 | 0 | 1,983 | 50,255,686 |
 | The Walters (`walters/`) | 19 | 0 | 19 | 0 | 47 | 1,555,239 |
 | Wellcome (`wellcome/`) | 593 | 63 | 530 | 10 | 1,597 | 365,773,325 |
-| Commons, twelve sets (`commons/`) | 9,461 | 9 | 9,452 | 14 | 26,780 | 3,181,330,729 |
+| Commons, twelve sets (`commons/`) | 9,582 | 9 | 9,573 | 14 | 27,126 | 3,213,773,086 |
 | The plates of the Description de l'Égypte (`description/`) | 898 | 0 | 898 | 5 | 2,699 | 293,356,187 |
-| **All** | **25,441** | **72** | **25,369** | **39** | **71,426** | **6,435,957,100** |
+| **All** | **25,562** | **72** | **25,490** | **39** | **71,772** | **6,468,399,457** |
 
 | Width | Files | Bytes |
 |---|--:|--:|
-| 400 | 24,566 | 338,685,589 |
-| 960 | 21,537 | 1,399,998,717 |
-| 1920 | 16,974 | 3,817,586,509 |
-| the width of the original, below 1920 | 8,310 | 879,669,898 |
+| 400 | 24,687 | 340,418,920 |
+| 960 | 21,642 | 1,407,503,298 |
+| 1920 | 17,053 | 3,837,011,570 |
+| the width of the original, below 1920 | 8,351 | 883,449,282 |
 | veil | 39 | 16,387 |
 
 | Pack | Files | Bytes | SHA-256 |
@@ -415,7 +420,7 @@ The state in git after the eighth run:
 | `pack-0003.tar` | 1,956 | 214,940,160 | `73d2e238a108ed07bff43bc4624b1b45b6df7b6a616bdaf07c2982983fc89679` |
 | `pack-0004.tar` | 68 | 15,582,720 | `f023cfd711aaea8aa205c89f5419e2a2590ad321b9211eb1f2a09e2608e0245e` |
 | `pack-0005.tar` | 2,457 | 278,720,000 | `b9c92a1bff28334b5645c79499a58e44416d74f969a6302e2b6c1d3730fc60d8` |
-| `pack-0006.tar` | 14,913 | 1,898,170,368 | `f359a4ca3d7506fcacfe10330655bb7e52849ba72220bead15c4ed29dd3bb742` |
+| `pack-0006.tar` | 14,907 | 1,897,612,800 | `d4de5e07abafa822861c4d78bf5502d8dc3b6fc2f47dfbea796a40a67d7dde1b` |
 | `pack-0007.tar` | 5,000 | 556,763,648 | `08f33b446267a563ccc5a55fad9c69e10d1b1465aec9a72a4f74c12b302686ef` |
 | `pack-0008.tar` | 183 | 18,767,872 | `9bade1d184795fffd4dd67fd4952a3a489a80fa15767fad99ef84dcdfbce3734` |
 | `pack-0009.tar` | 406 | 46,987,776 | `5529ae6997db172c91168e9fd61144070d90fe1cd82188074af2c57b0ab10600` |
@@ -424,6 +429,7 @@ The state in git after the eighth run:
 | `pack-0012.tar` | 327 | 35,810,304 | `0d03711b631e7e8e684b6d375fad2bbf4b1547bcd595fc46d8a017dd27eeea93` |
 | `pack-0013.tar` | 183 | 18,057,728 | `95c58b94da01fe26948593a08d7cdfa8e40dc3f80527440f11c6339346d22362` |
 | `pack-0014.tar` | 249 | 23,858,688 | `fb3964444955edf9bddce8f89dc6fb8bd66dffe1b936bc995ba4bbb39f8836dd` |
+| `pack-0015.tar` | 352 | 33,267,200 | `6ea295987595d7ec28ff7fd816a76e05ea336a2bc8e9bd8f2748fb2764c7e9f2` |
 | `plates-0001.tar` | 2,699 | 295,416,320 | `c88a4f6249e2d4f2b460563ddde0c9440530c6e15cdeebcd918dcb5c4e20daf1` |
 <!-- packs:end -->
 
@@ -457,11 +463,21 @@ ran with. On 24 December 2026 the packs of these families lay in three places on
 |---|---|
 | `pack-0001.tar` to `pack-0008.tar` | `/Volumes/egypt-build/out/scratch-pictures/work/media-packs/` |
 | `plates-0001.tar` | `/Volumes/egypt-build/out/plates/work/media-packs/` |
-| `share-0001.tar` | `/Volumes/egypt-build/out/media-packs/` |
+| `share-0001.tar` (before Set 56) | `/Volumes/egypt-build/out/media-packs/` |
 | `av-0001.tar` | `/Volumes/egypt-build/out/media-packs/` (the packs `pack-0001` to `pack-0003` in this folder are old: never upload them) |
 
 Before an upload, compare each pack with `derived/media/packs.json`: its size and its SHA-256. The packs of an older run can hold
 pictures that must not be shown.
+
+**A work folder can be made from the release** (D384), on any disk with about 14 GB:
+
+```
+mkdir -p $EGYPT_WORK/media $EGYPT_WORK/media-work $EGYPT_WORK/media-packs && cd $EGYPT_WORK/media-packs
+gh release download media-packs --repo amado2k5/egypt-museum --pattern 'pack-*.tar'
+for f in pack-*.tar; do tar -xf $f -C $EGYPT_WORK/media; done
+```
+
+Then `probe.jsonl` goes into `media-work/` (or `probe.ts` makes it again), and `derive.ts` makes only the files that are new.
 
 The publisher downloads `https://github.com/amado2k5/egypt-museum/releases/download/media-packs/<pack name>`, so the packs must be
 assets of the release with the tag `media-packs`, under their own names. A draft of this release was made on
@@ -510,10 +526,8 @@ workflow `media.yml` cannot find it. A picture that is taken down leaves the rel
   has looked at them. They are not to be added by moving a name: their look must ask, picture by picture, whether
   the museum may show a person who is hurt, dead or alive and unnamed, and the founder's rule on human remains
   ("only where the exhibit needs them, behind a notice") decides.
-- **Records whose files nobody has looked at.** `schema/pictures-waiting.json` holds 182 records under `look`, with the files that
-  Commons has for them. Under `chosen` (looked at as small pictures, with the caption, the reason and the word on the United
-  States) nothing waits: 0 entries. The first harvest of 24 December 2026 stopped with HTTP 429 after 78 files; the second, the same
-  afternoon with one request in six seconds, brought the other 162 without a refusal. Section 12 gives the steps for the next run.
+- **Records whose files nobody has looked at: none.** `schema/pictures-waiting.json` is empty since 27 December 2026 (section 12). A
+  new record of the first ranks without a picture goes back in there, with the files that Commons has for it, under `look`.
 - The trial run of 23 December over all fourteen sets, by words alone, flagged 30 Commons pictures
   `human-remains` and 24 `prophet-depiction`, left out 64 records by the content-safety rule, and found 99 files
   that are not usable pictures. 1,540 of the
@@ -715,13 +729,13 @@ afterwards. "The licence allows" is the number that the `looked` entry of the li
 | `egyptian-revolution-1952` | 21 | 20 | 0 | 6 | 14 |
 | `elephantine-papyri` | 743 | 743 | 0 | 1 | 742 |
 | `frith-egypt` | 235 | 233 | 0 | 7 | 226 |
-| `history-of-cairo` | 2,776 | 2,775 | 0 | 369 | 2,406 |
+| `history-of-cairo` | 2,776 | 2,773 | 0 | 369 | 2,404 |
 | `islamic-architecture-cairo` | 4,498 | 4,498 | 0 | 256 | 4,242 |
 | `lepsius-denkmaeler` | 1 | 1 | 0 | 0 | 1 |
 | `prisse-d-avesnes` | 382 | 382 | 0 | 165 | 217 |
 | `wikidata-leads` | 397 | 397 | 0 | 34 | 363 |
-| `hand-picked` | 994 | 990 | 0 | 58 | 932 |
-| **All** | **11,236** | **11,214** | **772** | **981** | **9,461** |
+| `hand-picked` | 1,120 | 1,116 | 0 | 61 | 1,055 |
+| **All** | **11,362** | **11,338** | **772** | **984** | **9,582** |
 <!-- sets:end -->
 
 **The look of the first five sets (24 December 2026).** 1,708 pictures on 39 contact sheets of 48 pictures; 31
@@ -818,10 +832,29 @@ refused none. Each was looked at beside its record, and about 60 of them large. 
 or human remains, a holy person, a modern work of art, a living private person, the wrong subject, a doubtful licence), and 2 have a
 licence that the museum does not take. The rules D338 to D340 say how a museum, a new building and a tomb without a photograph are shown.
 
+**The last that waited (Set 56, 27 December 2026).** `look` held 256 files for 170 records of the first ranks, most of them towns, oases,
+lakes and governorates with only a map. Each was looked at as a small picture beside its record, and 190 were chosen. Commons gave them at
+one request in six seconds without a refusal. 63 of the 190 were in another set of the harvest already, and 56 of those in the museum:
+they had a record, and nobody had tied them to this place. 40 doubtful ones were looked at from the original. What the look and the
+tool then stopped:
+
+- a photograph of a street with living people close by, whom no caption names;
+- a "drawing of 1895" on which somebody had written words of our own time;
+- an engraving that Commons calls the baths of Alexandria in Egypt: the print itself says Alexandria Troas, a town in today's Turkey.
+  **Read what stands on the picture before what stands under it**;
+- an aerial view that its page puts under "AI upscaler" (the rule of the licence step refuses those);
+- two squares with a modern monument, refused already in an earlier set (the rights of the sculptor);
+- four plates of the Description de l'Égypte, which the museum has from its own tool: the places now show the records of the plates.
+
+Two photographs of a Slovenian collection (the Azhar mosque, the obelisk of Heliopolis, "between 1920 and 1950") left the museum in the
+same run. Commons calls them free by the law of Slovenia alone, and since 26 December the licence step asks what holds elsewhere; nobody
+knows when they were made or first printed. The portrait of Lady Evelyn Herbert stays: it was printed on 19 May 1923, and the list
+`schema/commons-us-grounds.json` says so.
+
 Two pictures of the first harvest come from sets that wait (`suez-crisis`, `egyptian-revolution-2011`):
 a picture chosen by hand may leave such a set alone.
 
-To go on with the pictures that wait:
+When pictures wait again:
 
 ```
 python3 scripts/commons.py --titles schema/pictures-waiting.json --set hand-picked --pause 6   # stops at the first refusal
@@ -831,7 +864,7 @@ node tools/ingest/commons-media.ts --list hand-picked
 ```
 
 Look at every new file, correct the number in the `looked` entry of `hand-picked`, run `commons-media.ts` without
-`--list`, and go on as section 7 says. For the records under `look`, look first and choose: an entry moves from `look` to
+`--list`, and go on as section 7 says. For records under `look`, look first and choose: an entry moves from `look` to
 `chosen` with a reason and, where the title says little, a caption.
 
 ## 13. The picture linker: pictures for places, monuments, museums, people, states, events and works
@@ -936,13 +969,13 @@ an object: the picture of a statue may lead the page of the statue and the page 
 A picture of a thing may also stand for a place or a tomb: the statue that was found at Lisht leads the page of Lisht, which showed a map
 before. The record of the object says where it was found; the list says why the picture was chosen.
 
-### The numbers of 24 December 2026
+### The numbers of 27 December 2026
 
 <!-- links:start -->
-9,461 pictures of Commons and 25,388 records with an image statement, a category, a Wikidata entity or a picture given by hand. 1,839
-records get 2,995 picture links: 609 people, 463 monuments, 284 places, 120 subjects, 99 events, 89 gods, 73 states, 38 museums and
-libraries, 31 works, 22 groups, 11 objects. 1,256 links come from the category, 1,046 from the image statement, 651 were given by hand
-and 42 are plates. 144 second copies were not linked, 3,045 pictures were beyond the twelve of their record, 9 pictures are flagged
+9,582 pictures of Commons and 25,383 records with an image statement, a category, a Wikidata entity or a picture given by hand (27 December
+2026). 1,874 records get 3,181 picture links: 612 people, 467 monuments, 312 places, 120 subjects, 99 events, 89 gods, 73 states, 38 museums and
+libraries, 31 works, 22 groups, 11 objects. 1,310 links come from the category, 1,009 from the image statement, 833 were given by hand
+and 29 are plates. 144 second copies were not linked, 3,047 pictures were beyond the twelve of their record, 9 pictures are flagged
 `prophet-depiction`, and 81 links are refused by the list.
 <!-- links:end -->
 

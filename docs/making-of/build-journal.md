@@ -1008,3 +1008,20 @@ set closes most of their points; the rest are in work.
 
 - **Copying the model would have doubled the museum.** islam.museum keeps one file for each record. For us that is 159,000 more files in every full deploy. The visitor cannot see the difference between a file and a line in a larger file, so we took the larger file.
 - **The river ran over the footer.** On a wide screen the list of reaches stays in view, and at the end of a long page it lay on top of Volunteer and Donate. It had been so on the live museum. Nobody had scrolled to the very end and looked.
+
+## 27 December 2026 · Set 56 · The last things that waited
+
+- **72 more rulers have a story.** Ankhtifi feeds his people in a famine, or says so. Prince Nikaure makes his will while he still stands on his two feet. Queen Pheretime comes to Egypt and leaves with an army. Louis IX sits in chains at Mansura, and a poet tells the French not to come back.
+- **123 more pictures**, most of them of towns, oases, lakes and governorates that had only a map: palms by a lake in Siwa, the mouth of the Nile, hot-air balloons at Luxor, Philae before the dams.
+- **The thin pages are thicker.** Slavery in ancient Egypt, the famine of the First Intermediate Period, the taxes of the Ptolemies, the life of the reciter Abd al-Basit and the Italian memorial at El Alamein have newer sources.
+- **Five people were in the museum twice.** Now each has one page, and the old address leads to it.
+- **The keyboard is easier to follow.** In the bar of the halls the outline around the chosen link was cut off on one side.
+
+**What went wrong, and what it taught.**
+
+- **Nobody had searched for Weshptah.** The books of 1900 spell an Egyptian name in their own way. The first search used our spelling, found nothing, and we wrote that the books know nothing. Zero results say something about the search first, and about the books second.
+- **The writers found what the rules had missed.** Two records of one poet lay side by side for weeks: one had him drown in 1168, the other had him die in 1172. No program compared them, because their names are spelled differently. A writer who asked "who was this man" saw it in a minute.
+- **A tidy list hid a missing step.** Joining two records changed the names of the records around them, and two pages of years disappeared. The check of the addresses stopped the build and named both.
+- **The print knew better than its page.** Commons calls an engraving "the Roman baths at Alexandria, Egypt". On the paper itself stands "Alexandria Troas", which is a town in Turkey. We read what is on the picture before we believe what is under it.
+- **A new rule had not reached the old pictures.** The rule on licences became stricter one day, and the pictures already in the museum were not asked again. Two photographs from a Slovenian collection had to go. A rule is only finished when everything has been through it.
+- **The slow disk.** Six museums worked on one disk, and a list of file names took ten minutes. The finished pictures were safe on GitHub, so we fetched them back to another disk in four minutes and went on there.

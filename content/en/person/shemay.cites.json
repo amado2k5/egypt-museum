@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.459","hash":"3dcccc324834fc75","status":"verified","hint":["most necessary document for the geography of ancient Egypt"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n458"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.751","hash":"bb8e893cc7d13f51","status":"verified","terms":["Weill","Moret","Pepi"],"missing":["Raymond","Eighth"],"hint":["misattributed","reign of Pepy II"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n750"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1914-17 p.751","hash":"fc2852d5f6ca9845","status":"verified","terms":["Min"],"hint":["establish the divine offering there"],"offset":0,"leaf":"https://archive.org/details/ancientegy1914to17brituoft/page/n750"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"1e1a7e8d98b7800a","status":"verified","hint":["appoints the Vizier Shemaj Director of Upper Egypt","enumerating them from the first to the last"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"5e2341055cc01379","status":"verified","hint":["as a hereditary office"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"},
+{"s":"source/moret-the-nile-and-egyptian-civilization-1927","loc":"p.263","hash":"798e9894ef6e6da3","status":"verified","missing":["Shemay"],"hint":["jurisdiction extends only to seven nomes"],"offset":0,"leaf":"https://archive.org/details/nileegyptiancivi00more/page/n262"}
+]}

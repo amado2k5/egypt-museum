@@ -1,6 +1,9 @@
 {
   "about": "Repairs of single records, each with its evidence. A fault that many records share is repaired by a rule in the ingest tools and is not listed here. 'leftOut' names a statement of the stored Wikidata that no tool reads: the Wikidata id, the label, the property (or 'desc' for the English description), the value as the stored file has it, the evidence. 'labels' gives a record another label than its source has: the Wikidata id, the label of the source, the label of the record, the reason; the label of the source stays among the names, and the id does not change, unless 'former' takes the old one away: then the id comes from the new label. A fifth value is the Arabic label. 'words' gives a value of a statement other words than the label of its entity, where that entity has no record: the Wikidata id, the label of the source, the words, the reason. 'descs' gives a record another description than its source has: the Wikidata id, the label, the description of the source, the description of the record, the evidence. 'dates' gives an entity of Wikidata a date that it lacks, or that 'leftOut' took away, from a page of a book: 'says' has the words of the book. 'rels' gives it a relation in the same way: the predicate, the target (a Wikidata id or a record) and the label of the target. 'names' gives a thing a name that the stored file does not have, from a page of a book or from another language of Wikidata: the owner of a tomb that the source knows by its number. 'notes' adds to a date of a record of islam.museum the year that another book gives. 'texts' changes words of the English label or summary of islam.museum: the id there, or * for every record, the words there, the words here, the reason. The change is made in this museum only. 'wikidataOf' gives a record of islam.museum the Wikidata id that it lacks: the id at islam.museum, its label, the Wikidata id, the label there, the evidence that the two are one. No second record is made, and what the entity says and the record lacks is added with Wikidata as its source. 'onePerson' says that a record of islam.museum and the entity of its Wikidata id are one person, though their years of life contradict: the id there, the Wikidata id, the label, the evidence. 'pleiadesOf' gives a monument of Wikidata its id in Pleiades: the Wikidata id, the label, the Pleiades id, the title there, the evidence. 'former' lists the ids that a join took away, and the id that each leads to: the tool that writes that record gives it the former id as an alias. Every label is read back from the stored files, and a row that finds nothing stops the run (tools/ingest/lib/fixes.ts).",
   "leftOut": [
+    ["Q2742967", "Senedjemib Mehi", "P569", "-3000-01-01", "He was the son of Senedjemib Inti, the vizier of Djedkare Isesi in the Fifth Dynasty (Breasted, Ancient Records of Egypt, vol. 1). The Fifth Dynasty is some five centuries later than 3000 BCE."],
+    ["Q2742967", "Senedjemib Mehi", "P570", "-3000-01-01", "He was the son of Senedjemib Inti, the vizier of Djedkare Isesi in the Fifth Dynasty (Breasted, Ancient Records of Egypt, vol. 1). The Fifth Dynasty is some five centuries later than 3000 BCE."],
+    ["Q456694", "Ankhesenpepi I", "P22", "Q716021", "Her father was Khui of Abydos, the husband of Nebet (Breasted, Ancient Records of Egypt, vol. 1, the stela of Djau). The entity of the statement is another Khui, who was buried at Dara about the end of the reign of her nephew Pepi II or later."],
     ["Q225845", "Kiya", "P22", "Q42606", "\"No known artifact accords Kiya the title or attribute 'King's daughter'\", and her origin is not known (English Wikipedia, \"Kiya\", read on 24 Dec 2026). The statement has no source."],
     ["Q225845", "Kiya", "P3373", "Q81794", "\"No known artifact accords Kiya the title or attribute 'King's daughter'\", and her origin is not known (English Wikipedia, \"Kiya\", read on 24 Dec 2026). The statement has no source."],
     ["Q42606", "Amenhotep III", "P40", "Q225845", "\"No known artifact accords Kiya the title or attribute 'King's daughter'\", and her origin is not known (English Wikipedia, \"Kiya\", read on 24 Dec 2026). The statement has no source."],
@@ -290,7 +293,6 @@
     ["Q17321124", "Abû Yahyâ Zakarîyâ' al-Lihyânî", "Abu Yahya Zakariya al-Lihyani", "A French spelling of an Arabic name"],
     ["Q20608498", "Muhammad Effendî Al-Bahr", "Muhammad Effendi al-Bahr", "A French spelling of an Arabic name"],
     ["Q2086849", "Az-Zâhir Sayf ad-Dîn Khuchqadam", "Al-Zahir Khushqadam", "The name under which the museum's texts and the books in English know the sultan"],
-    ["Q2386612", "Al-Ashraf Abu al-Nasir Janbalat", "Al-Ashraf Janbalat", "The name under which the museum's texts and the books in English know the sultan"],
     ["Q25452438", "Ibrahim ibn Issa al-Muradí", "Ibrahim ibn Isa al-Muradi", "A Catalan spelling of an Arabic name"],
     ["Q25452443", "Abd-ar-Rahman ibn Qudama al-Maqdissí", "Abd al-Rahman ibn Qudama al-Maqdisi", "A Catalan spelling of an Arabic name"],
     ["Q2829237", "Al-Mansur Fakhr-ad-Din Uthman", "Al-Mansur Uthman", "The name under which the museum's texts and the books in English know the sultan"],
@@ -417,6 +419,10 @@
     ["Q12195251", "Inshirah Moussa and Ibrahim Shaheen", "Egyptian couple who were Israeli spies", "Egyptian woman who was a spy for Israel, together with her husband Ibrahim Shaheen", "The record is of one of the two"]
   ],
   "dates": [
+    {"im": "person/jan-balat", "label": "al-Malik al-Ashraf Jan Balat", "end": {"y": 1501, "p": "year", "note": "AH 906"}, "src": {"id": "source/wikidata", "loc": "Q2386612", "url": "https://www.wikidata.org/wiki/Q2386612", "at": "2026-12"}, "says": "date of death: 1501; sultan from 1500 to 1501"},
+    {"im": "person/nasrallah-ibn-qalaqis", "label": "Nasrallah ibn Qalaqis", "start": {"y": 1137, "p": "year", "note": "Rabi II AH 532"}, "end": {"y": 1172, "p": "year", "note": "Shawwal AH 567; 1168 is the year of his shipwreck"}, "src": {"id": "source/encyclopaedia-of-islam-2", "loc": "v.3 p.847"}, "says": "He died in 'Aydhab in 567/1172"},
+    {"im": "person/jalal-al-din-ibn-matruh", "label": "Jalal al-Din ibn Matruh", "start": {"y": 1196, "p": "year", "note": "AH 592; islam.museum has 582"}, "src": {"id": "source/tarikh-islam-dhahabi", "loc": "v.50 p.433"}, "says": "وُلِد بأسْيوط سنة اثنتين وتسعين وخمسمائة"},
+    {"im": "person/baha-al-din-ibn-hanna", "label": "Baha al-Din ibn Hanna", "end": {"y": 1279, "m": 4, "p": "month", "note": "Dhu al-Qa'da AH 677"}, "src": {"id": "source/khitat-maqrizi", "loc": "vol. 1, p. 2248 of the scan"}, "says": "فى ليلة الجمعة مستهل ذى الحجة سنة سبع وسبعين"},
     {"wikidata": "Q6127631", "label": "Jamal al-Din al-Ustadar", "end": {"y": 1409, "p": "year", "note": "AH 812; Wikidata has 1411"}, "src": {"id": "source/khitat-maqrizi", "loc": "vol. 1, p. 2327 of the scan"}, "says": "وقتله فى جمادى الأولى سنة اثنتى عشرة وثمانمائة"},
     {"wikidata": "Q12181459", "label": "Ayyub ibn Sharhabil", "end": {"y": 720, "p": "year", "note": "Ramadan AH 101"}, "src": {"id": "source/khitat-maqrizi", "loc": "vol. 1, p. 874 of the scan"}, "says": "إلى أن مات لإحدى عشرة، وقيل لسبع عشرة، خلت من رمضان سنة إحدى ومائة"},
     {"wikidata": "Q287145", "label": "An-Nasir Dawud", "end": {"y": 1259, "m": 5, "d": 21, "p": "day", "cal": "julian", "note": "27 Jumada I AH 657; Wikidata has 1256, 1258 and 1261"}, "src": {"id": "source/encyclopaedia-of-islam-2", "loc": "vol. VII, p. 1044 of the scan"}, "says": "died of the plague on 27 Djumada I 657/21 May 1259"},
@@ -536,6 +542,7 @@
     {"im": "person/qasim-amin", "label": "Qasim Amin", "at": "start", "year": 1865, "note": "al-Zirikli, al-Aʿlam, gives 1865", "src": {"id": "source/alam-zirikli", "loc": "vol. 4, p. 381 of the scan"}, "says": "قاسم امين (١٨٦٥ - ١٩٠٨)"}
   ],
   "texts": [
+    ["person/nasrallah-ibn-qalaqis", "then drowned with all he owned when his ship broke up", "and lost all he owned when his ship broke up", "Ibn Khallikan, the source of the sentence, says that his goods sank and that he died later at Aydhab.", "source/wafayat-ayan"],
     ["event/birth-al-maqrizi-765", "after 760", "after 760 AH", "A year of the Hijri calendar with no sign, beside years of the common era"],
     ["event/birth-taj-al-din-subki-727", "gives 728", "gives 728 AH", "A year of the Hijri calendar with no sign, beside years of the common era"],
     ["event/killing-of-mutanabbi-354", "354", "354 AH", "A year of the Hijri calendar with no sign, beside years of the common era"],
@@ -594,6 +601,11 @@
     ["person/firawn", "Pharaoh as Sheikh Omar Abdelkafy mentions him in the series 'Al Fawzu Al Moubeen': his dream, which his counsellors read as the loss of his kingdom to a boy from the Children of Israel; his arrogance in what he said; a comparison between the sending of Musa to him and the sending of the prophets to their peoples; and what the Sheikh says of his words to Musa about his upbringing.", "The king of Egypt in the story of Musa (Moses) that the Qur'an tells.", "The text retold what one preacher of today says in a television series, with his judgement. The exhibit \"Joseph, Moses and Pharaoh\" gives the words of the Qur'an with the verses, beside the Egyptian evidence.", "source/assabile-omar-abdelkafy"]
   ],
   "wikidataOf": [
+    ["person/nasrallah-ibn-qalaqis", "Nasrallah ibn Qalaqis", "Q3791574", "Ibn Qalāqis", "The poet of Alexandria, born there in 532 AH (1137), in both"],
+    ["person/jalal-al-din-ibn-matruh", "Jalal al-Din ibn Matruh", "Q6537743", "Yaḥyá ibn ʻĪsá Ibn Maṭrūḥ", "The poet from Asyut who served al-Salih Ayyub and died in 649 AH (1251), in both"],
+    ["person/tankiz-al-husami", "Tankiz, viceroy of Syria", "Q1316573", "Tankiz", "The governor of Damascus under al-Nasir Muhammad who died in prison in Alexandria in 1340 (741 AH), in both"],
+    ["person/baha-al-din-ibn-hanna", "Baha al-Din ibn Hanna", "Q124015949", "Bahaa el-Din bin Hanna", "The vizier of Baybars and of his son, born in 603 AH and dead in 677 AH, in both"],
+    ["person/jan-balat", "al-Malik al-Ashraf Jan Balat", "Q2386612", "Al-Ashraf Abu al-Nasir Janbalat", "The mamluk of Qaytbay who was sultan from 1500 to 1501 and was killed at Alexandria, in both"],
     ["building/wakala-of-al-ghuri", "Wakala and Rab' of Sultan al-Ghuri, Cairo", "Q3570251", "Wikalet Al-Ghuri", "One building: the caravanserai of sultan al-Ghuri beside al-Azhar, of 1504–1505 in both"],
     ["person/ibn-al-farid", "Ibn al-Farid", "Q203142", "Ibn al-Farid", "The Sufi poet of Cairo; both have his death in 632 AH, which is 1235"],
     ["person/youssef-chahine", "Youssef Chahine", "Q312611", "Youssef Chahine", "The film director; both have his birth in Alexandria in 1926 and his death in Cairo in 2008"],
@@ -744,6 +756,11 @@
     ["Q1536350", "Mersa Gawasis", "164651500", "Saww", "The harbour of the Middle Kingdom; \"Mersa Gawāsīs\" is among the names of the second source, and both have the same point"]
   ],
   "former": [
+    ["person/ibn-qalaqis", "person/nasrallah-ibn-qalaqis"],
+    ["person/yahya-ibn-isa-ibn-matruh", "person/jalal-al-din-ibn-matruh"],
+    ["person/tankiz", "person/tankiz-al-husami"],
+    ["person/bahaa-el-din-bin-hanna", "person/baha-al-din-ibn-hanna"],
+    ["person/al-ashraf-abu-al-nasir-janbalat", "person/jan-balat"],
     ["holder/museum-of-islamic-art-q1148353", "holder/museum-of-islamic-art-doha"],
     ["person/nebkaure-khety-ii", "person/nebkaure-khety"],
     ["holder/museum-of-islamic-art-q1954632", "holder/museum-of-islamic-art-berlin"],

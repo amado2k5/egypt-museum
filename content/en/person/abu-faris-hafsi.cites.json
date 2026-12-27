@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/daw-lami","loc":"v.5 p.214","hash":"06666fadff491b7f","status":"verified","missing":["Hajar","Asqalani","Fath","Bari","Bukhari"],"hint":["فتح البارى"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.5 p.214","hash":"7f26a0daf78f1980","status":"verified","missing":["Faris","Tunis","Cairo"],"hint":["نسخة من فتح البارى"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.5 p.214","hash":"a0678405ced21f7a","status":"verified","missing":["Tunis","Europeans"],"hint":["المكوس","للفرلج"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.5 p.214","hash":"ef6252eda25a1096","status":"verified","missing":["Cairo","Mecca","Medina"],"hint":["صدقاته","بالقاهرة"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.5 p.215","hash":"4e10a20e05be3fe6","status":"verified","hint":["قدر الثلثين"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/daw-lami","loc":"v.5 p.215","hash":"6bf395d5988b4c02","status":"verified","missing":["Hajar"],"hint":["ذهبًا يفرق"],"offset":0,"leaf":"https://archive.org/details/Dawou_Lami"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.77","hash":"00aa7a987a8ed496","status":"verified","terms":["Algiers"],"missing":["1410","1411"],"hint":["Algiers"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.77","hash":"27aad2d90ffad4cd","status":"verified","missing":["Christian"],"hint":["privateering"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.77","hash":"2aa846553a915a4d","status":"verified","terms":["Hafsids","1394","1434"],"missing":["Tunisia"],"hint":["1394","1434"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.78","hash":"ae212b1ad66d07de","status":"verified","terms":["1434"],"hint":["Tlemen","ended his days"],"offset":0}
+]}

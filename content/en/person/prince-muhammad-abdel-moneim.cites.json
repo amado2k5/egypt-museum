@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.675","hash":"3d87782139731bc6","status":"verified","terms":["18","1953"],"hint":["18 June","monarchy"],"offset":0},
+{"s":"source/frus-1952-54v09p2","loc":"p.1764","hash":"9b0de8fcbbd40db0","status":"verified","terms":["1952","London","George"],"missing":["Farouk","British"],"hint":["Abdul Moneim","funeral"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1845","hash":"7a5c8027484415f6","status":"verified","terms":["1952","Farouk","Fuad"],"hint":["abdicate","baby son"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1851","hash":"55d5a8a71aa5c5be","status":"verified","terms":["Moneim"],"missing":["Prince","Muhammad","Abdel"],"hint":["Moneim","regents"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1851","hash":"79d1e6e5966ea095","status":"verified","terms":["Moneim"],"missing":["Abdel"],"hint":["Moneim","regents"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/frus-1952-54v09p2","loc":"p.1873","hash":"6976a8b4cda5b138","status":"verified","terms":["General","Naguib"],"missing":["Soon"],"hint":["regency","Naguib"],"offset":0,"leaf":"https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v09p2.xml"},
+{"s":"source/wikidata","loc":"Q4120248","hash":"3e99121eecb655ca","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4120248","hash":"644ab25bfbfbbe17","status":"unverifiable-by-index"}
+]}

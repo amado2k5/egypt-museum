@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.367","hash":"3f8dc0ecdde99970","status":"verified","terms":["Ameniseneb","Abydos"],"hint":["cleanse this temple of Abydos"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n366"},
+{"s":"source/ancient-records-of-egypt-1906","loc":"v.1 p.368","hash":"818d8a7e40b0bc41","status":"verified","terms":["Ameniseneb"],"hint":["the painters filling with color"],"offset":0,"leaf":"https://archive.org/details/ancient-records-of-egypt-vol-1_202012/page/n367"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1920-23 p.185","hash":"8fb6eb23311f0eee","status":"verified","terms":["Henri","Gauthier"],"missing":["1920"],"hint":["is the same as Onkhu"],"offset":0,"leaf":"https://archive.org/details/ancientegy1920to23brituoft/page/n184"},
+{"s":"source/british-school-ancient-egypt-1914","loc":"v.1920-23 p.185","hash":"ca4f33c44d7462d4","status":"verified","terms":["Iymeru"],"missing":["Ankhu","Resseneb"],"hint":["were both viziers, and sons of the vizier Onkhu"],"offset":0,"leaf":"https://archive.org/details/ancientegy1920to23brituoft/page/n184"},
+{"s":"source/uee-grajetzki-late-middle-kingdom-2013","loc":"","hash":"4ca1be63838464bd","status":"unverifiable-by-index"},
+{"s":"source/uee-grajetzki-late-middle-kingdom-2013","loc":"","hash":"ca4f33c44d7462d4","status":"unverifiable-by-index"},
+{"s":"source/uee-grajetzki-late-middle-kingdom-2013","loc":"","hash":"fa7519cdbbe37e88","status":"unverifiable-by-index"}
+]}

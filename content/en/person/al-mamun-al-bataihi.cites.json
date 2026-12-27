@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1259","hash":"b61532f9f0225ec9","status":"verified","hint":["على أموال الأفضل","دبر فى قتل الأفضل بإشارة الخليفة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1258"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1260","hash":"481a15df8a34c405","status":"verified","missing":["Cairo"],"hint":["ثم صلبه مع اخوته"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1259"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1260","hash":"a5fd3724f8cf404f","status":"verified","hint":["ثلاثين رجلا","يغريه بقتل أخيه"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1259"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1260","hash":"b61532f9f0225ec9","status":"verified","hint":["الوزارة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1259"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1260","hash":"d8c2d4cfd740dcbf","status":"verified","missing":["Mosque","Aqmar","Friday","500"],"hint":["خمسمائة درهم أخرى"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1259"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1261","hash":"2f33a2e33157a25d","status":"verified","hint":["عرفاء السقائين","عشرة من الفعلة","بالعشاء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1260"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1261","hash":"400e64ded5f973a1","status":"verified","missing":["Maqrizi"],"hint":["كريما","سفاكا للدماء"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1260"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1320","hash":"481a15df8a34c405","status":"verified","missing":["Cairo"],"hint":["ظاهر القاهرة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1319"},
+{"s":"source/nujum-zahira","loc":"v.5 p.47","hash":"d8c2d4cfd740dcbf","status":"verified","missing":["Mosque","Aqmar","Friday","500"],"hint":["صاحب الجامع الأقمر"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

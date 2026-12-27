@@ -10,8 +10,7 @@ A point that is settled is deleted here, with the commit that settled it.
    licence. They are shown. May they stay?
 2. **The zone's WebMCP script.** Cloudflare's zone for islam.museum puts a script on every page, this museum's too. The privacy page
    names it. Should it be there?
-3. **The clean-up script of islam.museum** can delete the folder `egypt/` in the shared bucket, because its list of protected
-   folders does not hold that name (`06`, section 10). Do not run it with the dry run off before that is repaired there.
+3. **Closed on 27 December 2026.** The clean-up script of islam.museum could have deleted the folder `egypt/` in the shared bucket. Its list of protected folders now holds the museums of the countries (islam-museum, pull request 11996).
 4. **Companions who are not on islam.museum's list** and so get no honorific here either: Fatima the daughter of the Prophet, Qays ibn
    Sa'd, Maslama ibn Mukhallad, Abdullah ibn al-Zubayr. Mu'awiya ibn Hudayj and Muhammad ibn Abi Bakr are disputed.
 5. **Four objects of ancient art with a nude figure** (met-547676, met-552336, met-553485, met-329899) are shown (D140).
@@ -40,12 +39,13 @@ A point that is settled is deleted here, with the commit that settled it.
 - **Living people** (the presidents after Mubarak, ElBaradei, Emam, Diab, Salah, Hawass, Yacoub, Theodoros II, Mansour): written from
   linked web pages, neutrally. These pages age first.
 - **Al-Sallabi's history of the Ottomans** is used for single facts only. Its standing is not settled.
-- **Thin for want of sources**: Abd al-Basit Abd al-Samad. Gemini found nothing on him; ChatGPT named one page of the Ministry of Awqaf (`awkafonline.gov.eg/popular-topics/4/7807/`), which no text uses yet. The Italian memorial at El Alamein is missing for the same reason. Set 49 gave Cyril VI, Musharrafa, the Manial Palace
+- **Thin for want of sources**: Abd al-Basit Abd al-Samad has one newspaper page of his own since Set 56; the page of the Ministry of Awqaf shows a check against robots. The page contradicts itself on when he came to Cairo, so that date is left out. The Italian memorial at El Alamein rests on a veterans'
+  association and a Cairo historian, because the site of the Italian ministry of defence does not answer. Set 49 gave Cyril VI, Musharrafa, the Manial Palace
   and Cairo Tower sources of their own. The page on the tower follows its architect's own site, and the page on Cyril VI partly his own church.
 - **Two rich sources that may be read only by hand** (D373): the UCLA Encyclopedia of Egyptology (`escholarship.org`), of which 13 articles are used and about 200 are not, and the Arabic library of Hindawi (now at `safahat.org`), of which
   none is used yet. A first lead there: *A Generation of Pioneers* by Badr al-Din Abu Ghazi (`safahat.org/books/93974151`), on Mahmoud Mokhtar and the first modern artists.
-- **The ancient chapters still rest mostly on books that are a hundred years old or more.** Set 49 and Set 50 set newer study beside them in eight chapters. Set 51 gave the Ptolemies one paper, on the Great Revolt; their government, taxes and daily life still rest on Budge (1902).
-  The First Intermediate Period has had none of it yet. On 27 December 2026 the search page of `escholarship.org` began with a check against robots, which ends a visit (D373).
+- **The ancient chapters still rest mostly on books that are a hundred years old or more.** Set 49 and Set 50 set newer study beside them in eight chapters. Set 51 gave the Ptolemies one paper, on the Great Revolt, and Set 56 a study of their taxes (Muhs 2005);
+  their government still rests on Budge (1902). The First Intermediate Period has newer study since Set 56 on its tombs, its famine and its southern governor Ankhtifi. Since 27 December 2026 the pages of `escholarship.org` begin with a check against robots, which ends a visit (D373).
 - **Clubs and churches**: Al Ahly and Zamalek rest on one web page each; the Coptic Catholic Church and the Greek Orthodox Patriarchate on the
   page of a Catholic aid agency, which its source record says. A magazine gives 1909 as the founding year of Al Ahly, the African
   football association 1907.
@@ -127,8 +127,11 @@ These sentences join two sources that no author of ours joined.
 - **For want of a source**: the operettas of Sayyid Darwish, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae,
   the Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the Blue Qur'an (only its date ties the record to Egypt), the
   stele of Ankh-ef-en-Khonsu, Yuhanna al-Armani. Fourteen others of this line have an account now.
-- **Rulers without a story**: 513 of the 762 kings, queens, princes, sultans and governors who had none before Set 38. The writers looked up the 501 best known of them (kings with an article in 16 or more Wikipedias, queens and princes with 12 or more, sultans, governors and viceroys),
-  and about half of the 513 are of this list: our books know of them a name, a year, a tomb or a seal and nothing that they did. The others, most of them kings of Dynasties 7 to 17, were not looked at one by one. Their pages keep the card with facts (D349).
+- **Rulers without a story**: 723 of the 796 kings, queens, princes, viziers, sultans and governors who had none on the morning of 27 December 2026 (a wider count than that of Set 38, which left out the viziers).
+  Set 56 looked for all of them in the books of our library and in the articles of the UCLA Encyclopedia of Egyptology, and wrote 72 accounts. For 540 ancient names the look was a search with the old spellings: 202 were on no page, 272 were judged from up to
+  four excerpts each, so a story can still lie in a book under a spelling that nobody tried. The pages of the others keep the card with facts (D349).
+- **Doubts about single records that wait for a better source**: `person/khasekhem` may be the same king as `person/khasekhemwy` (Weigall thinks so, Hall and King do not; the account says it). The nail in the story of the mosque
+  that Ibn Khallikan tells of Ibn al-Salar was read through errors of the scan (vol. 4, p. 386). The books call `person/jalal-al-din-ibn-matruh` Jamal al-Din; the name is that of islam.museum, and the account says it.
 - **Muhammad ad-Darazi**: the name of a living faith goes back to this preacher, and the sources that a writer read contradict each other. He has a card with facts and no text.
 - **For the reader's sake or a person's**: the circumstances of the deaths of Asmahan and Soad Hosny, the killing of Princess Fathia, the
   faith of Laila Mourad, the rumour on Maimonides, cannibalism in the famine, scornful words of old books.
@@ -136,8 +139,9 @@ These sentences join two sources that no author of ours joined.
   group"), modern nude and erotic prints, 13 living people whom Wikidata describes by a crime or by their faith (D273 has the rule for the words).
 - **By a rule of a server**: GeoNames' alternate names and the American archives' catalogue (`robots.txt`). The Art Institute of Chicago's
   picture server refused after 65 pictures: ask the museum before anyone starts again. Wikimedia Commons answered "too many requests"
-  after 78 pictures chosen by hand; the other 162 came later, slower, without a refusal. `schema/pictures-waiting.json` keeps the files that
-  nobody has looked at yet for 182 more records (`13-media.md`, section 12).
+  after 78 pictures chosen by hand; the other 162 came later, slower, without a refusal. The files that waited for a look were looked at on
+  27 December 2026 (`13-media.md`, section 12); 6 of those 170 records still have no picture
+  (Abu Qirqas, Naqada, Samannud, Shibin el-Kom, the governorate of Monufia and ancient Alexandria as a place), and about ten more only a map or a picture of something near.
 
 - **Two more by a rule of a server**: four sites were closed to us and were not known as such in time (`schema/closed-sites.json` has all). The API of Wikidata
   was used for 790 single entities before we read that its `robots.txt` closes that path; the tool reads another address now (D341).
@@ -164,14 +168,14 @@ the audio descriptions and captions of the films. The method page says so.
 - **Records with a weak line that no page of ours settles**: the parents and husband of Hetepheres I; "died in Saqqara" for General Djehuty, whose tomb our books do not know; "successor of Scorpion I" for the ruler Crocodile;
   Khasekhem and Khasekhemwy as two kings, although Weigall takes them for one; Athanasius and Menas as "buried in" churches of the 20th century that hold their relics.
 - **When a parliament or a council ended.** 451 groups have a first year and no last year. A missing last year does not prove that the group still exists, so the page says nothing about it.
-- Two things of the live museum: the daily heartbeat of the graph database, and the rate limit of the graph service (`06`, section 11). The UAT copy was never deployed.
+- The UAT copy was never deployed. (The heartbeat and the rate limit of the graph service were seen at work on 27 December 2026: `06`, section 11.)
 - A phone in the hand, Chrome on Android, Safari on a Mac, a screen reader, a paper printer. The checks use Playwright's builds of Chromium, WebKit (the engine of
   Safari) and Firefox, at fourteen sizes, with and without JavaScript. Four pages were printed to PDF and looked at. On 25 December 2026 the live museum was walked through by
   eye in the Safari of iOS 26 (iPhone 17 Pro, in Apple's simulator): home, search, atlas, connections, a vessel in 3D, a film, the notice before human remains, the names of
   Ramesses II, light and dark, upright and sideways. That is one phone and ten pages, not a test of all.
 - Audio description of films with sound (WCAG 1.2.5) is not there. The accessibility page says so.
 - **The preview cards in the real chat apps** (D356). The files and the lines in the pages are checked; how each app shows them is not, because that needs an account in each.
-- **A real AI assistant at the MCP server** (D379). The server was tried with messages of our own, in the real Workers runtime. No Claude or ChatGPT was connected to the live address yet.
+- **ChatGPT at the MCP server** (D379). Claude was connected to the live address on 27 December 2026 and answered from it; ChatGPT was not tried.
 - What visitors search for. The words of the search guides are the builder's guess.
 
 ## 8. Rights and credits to look at again

@@ -1,0 +1,15 @@
+{"v":1,"cites":[
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.406","hash":"4fd0e5b6004fc530","status":"verified","terms":["1768"],"missing":["Ali","Bey","Salih","Jazzar"],"hint":["صالح بيك","منة","بشناق"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.406","hash":"a0f3e945e62efbe8","status":"verified","hint":["ما عدا","سيوفهم"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.407","hash":"8130091bee0027ec","status":"verified","missing":["Jazzar"],"hint":["وحذره","يصدقه"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.1 p.407","hash":"ae149b27dc671811","status":"verified","missing":["Cairo"],"hint":["هرب","الاسكندريه"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.426","hash":"3890583a463133c0","status":"verified","missing":["Ahmad","Jazzar","Bosnia","Delta"],"hint":["البشناق","الجزار","البحيرة"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.426","hash":"708f1528bdadd77f","status":"verified","missing":["Acre","Palestine"],"hint":["بحصن عكا"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.426","hash":"a82e8605e7f0382b","status":"verified","missing":["Bedouins","Beheira","Ali","Bey"],"hint":["عرب البحيرة","فقتلوه","كشوفية"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.426","hash":"d7d74ac428168954","status":"verified","missing":["Ottoman"],"hint":["حكيم اوغلى","مصر"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.426","hash":"ec6e1141822183e8","status":"verified","missing":["Jazzar"],"hint":["وخادعهم","وسبعون","الجزار"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.427","hash":"02a34db689a96d1c","status":"verified","hint":["الاناف","والحبس"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/ajaib-athar-jabarti","loc":"v.3 p.427","hash":"2c478869d5db84a0","status":"verified","missing":["Jazzar","Acre","1804"],"hint":["على فراشه"],"offset":0,"leaf":"https://archive.org/details/pdfarabic_106"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.323","hash":"2bd2d0ebe23360f4","status":"verified","missing":["Encyclopaedia","Islam"],"hint":["butcher"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.12 p.324","hash":"6e0ad3217ee51427","status":"verified","terms":["1799","Acre"],"missing":["Napoleon"],"hint":["1799","Bonaparte"],"offset":0}
+]}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.176","hash":"0da9fc35d4aec311","status":"verified","terms":["Berlin"],"missing":["Nastasen","Kush"],"hint":["there is preserved in the Museum at Berlin a grey granite stele"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n175"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.177","hash":"325e03d796be1de3","status":"verified","terms":["Amun","Meroë","Napata"],"hint":["to Napata to rule the land"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n176"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.178","hash":"325e03d796be1de3","status":"verified","terms":["Amun","Napata"],"missing":["Meroë"],"hint":["ascended the golden throne"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n177"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.179","hash":"efa06c6fbf18c298","status":"verified","terms":["Cambyses"],"missing":["1902","Persian"],"hint":["naturally suggests Cambyses"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n178"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.180","hash":"73cd37b840af82d2","status":"verified","terms":["Nastasen","2,236"],"missing":["700,000"],"hint":["head of cattle of various kinds, 2236 women"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n179"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.180","hash":"e203db0ea1a99cb8","status":"verified","terms":["Cambyses","525"],"hint":["about 525 or 524"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n179"},
+{"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.182","hash":"4d91ddb37cb0b3b7","status":"verified","terms":["Pelkha","Sekhmakh"],"hint":["accompanied by his mother Palkha"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n181"},
+{"s":"source/wikidata","loc":"Q709309","hash":"eb71e41b04f7c69f","status":"unverifiable-by-index"}
+]}

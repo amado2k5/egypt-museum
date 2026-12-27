@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.88","hash":"4003b482ef7a5915","status":"verified","missing":["1920"],"hint":["wooden cylinders about a foot high"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n87"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.89","hash":"460f4389133b11ce","status":"verified","hint":["a working model of a loom","perfectly practical machine"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n88"},
+{"s":"source/petrie-ancient-egypt","loc":"v.7 p.89","hash":"e2bdd02853438e99","status":"verified","missing":["Dagi"],"hint":["the sadly damaged Daga picture"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34012/page/n88"},
+{"s":"source/petrie-ancient-egypt","loc":"v.9 p.106","hash":"5233ed7f2773b35d","status":"verified","terms":["Coptic"],"missing":["Christians","Dagi"],"hint":["tomb of Daga at Thebes was cleared","Coptic inscriptions"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34014/page/n105"},
+{"s":"source/wikidata","loc":"Q642895","hash":"e65bec1524ac7cbb","status":"unverifiable-by-index"}
+]}

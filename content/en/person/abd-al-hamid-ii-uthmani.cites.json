@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/blunt-secret-history-of-the-english-occupation-of-egypt-1907","loc":"p.324","hash":"f327ced05b02769c","status":"verified","terms":["Cairo","Dervish","Assad"],"hint":["Dervish","Assad"],"offset":0,"leaf":"https://archive.org/details/in.ernet.dli.2015.52345/page/n323"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.342","hash":"dddb4b728fdb1264","status":"verified","terms":["Turkish"],"missing":["Britain","Urabi"],"hint":["Proclamation","rebel"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n341"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.351","hash":"7ea8a0a9ec11cb1e","status":"verified","missing":["Turkish"],"hint":["Convention","send troops to"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n350"},
+{"s":"source/cromer-modern-egypt-1908","loc":"v.1 p.354","hash":"31da8f17645a2f48","status":"verified","terms":["Tel","Kebir"],"missing":["British","Urabi"],"hint":["totally","September 14"],"offset":0,"leaf":"https://archive.org/details/modernegypt01cromgoog/page/n353"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.82","hash":"09aa9e55b98093c6","status":"verified","terms":["Abdülhamid","1876","1878"],"hint":["constitution","1878"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.83","hash":"8e08edfe373cc5ea","status":"verified","terms":["1909"],"hint":["1909","fatwa"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.83","hash":"9934b51123913734","status":"verified","terms":["Spies"],"missing":["Armenians"],"hint":["Armenia","horrible massacres","espionage"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.410","hash":"c2f39a559cd68cb5","status":"verified","terms":["1879","Ottoman","Ismail","European"],"missing":["Abdülhamid"],"hint":["26 June 1879","deposed"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.208","hash":"032b371449a44f85","status":"verified","terms":["1882","Ahmad","Urabi","Tawfiq"],"hint":["emissaries","Alexandria"],"offset":0},
+{"s":"source/milner-england-in-egypt-1892","loc":"p.108","hash":"3519c604f325f476","status":"verified","hint":["vassal","little control"],"offset":0,"leaf":"https://archive.org/details/englandinegypt03milngoog/page/n107"}
+]}

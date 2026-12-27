@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.10 p.166","hash":"8d5bae9f6a59fe16","status":"verified","terms":["1161"],"hint":["11 September"],"offset":0},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2055","hash":"2d5b4fd1bab06bcd","status":"verified","hint":["بأسعار مقررة","ستة أشهر"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2054"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.197","hash":"8ba56aaac20b46a4","status":"verified","terms":["Zafir"],"missing":["Caliph"],"hint":["cut off their hair in mourning","tresses upon his"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n196"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.197","hash":"951b49167e39b579","status":"verified","hint":["flagstone","interred"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n196"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.199","hash":"006208196dd02709","status":"verified","terms":["Bab"],"missing":["Zuwayla"],"hint":["built a mosque"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n198"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.199","hash":"581870a3d862a252","status":"verified","hint":["in two volumes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n198"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.199","hash":"accb419dc8ed24b2","status":"verified","terms":["Crusaders","Gaza","1158"],"hint":["Gaza over the","1158"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n198"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.200","hash":"97b3395ad823f747","status":"verified","terms":["Ruzzik"],"missing":["Taghribirdi"],"hint":["executed before his eyes"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n199"},
+{"s":"source/nujum-zahira","loc":"v.6 p.316","hash":"8d5bae9f6a59fe16","status":"verified","missing":["1161"],"hint":["الدهليز المظلم"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"},
+{"s":"source/nujum-zahira","loc":"v.6 p.317","hash":"97b3395ad823f747","status":"verified","missing":["Ruzzik"],"hint":["وحلقت لهما"],"offset":0,"leaf":"https://archive.org/details/Nojoom_Zahera"}
+]}

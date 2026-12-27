@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.907","hash":"2c96b2435aaedc58","status":"verified","terms":["Baha","Din"],"missing":["Qus","Zuhayr"],"hint":["friend","poetry"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.907","hash":"49102871a9b4750d","status":"verified","terms":["Cairo","Khallikan"],"missing":["1251"],"hint":["was present at his burial"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.907","hash":"c84b56edea4a8562","status":"verified","terms":["Sultan","Salih","Ayyub","Cairo","Damascus"],"hint":["treasurer","Damascus","relieved"],"offset":0},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.661","hash":"1b31622046199102","status":"verified","missing":["Matruh","French"],"hint":["بن مطروح","للفرنسيس"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n660"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.661","hash":"b2efc17057e375ee","status":"verified","missing":["Jamal","Din","Jalal"],"hint":["جمال الدين"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n660"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.662","hash":"03323bf9919b9f47","status":"verified","missing":["Luqman"],"hint":["دار ابن لقمان على حالها","والقيد باق"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n661"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.50 p.433","hash":"37f669d6b392130d","status":"verified","missing":["Asyut","592","1196"],"hint":["بأسْيوط"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.50 p.433","hash":"d5ca5a7d5991856d","status":"verified","hint":["شمس الخلافة"],"offset":1,"leaf":"https://archive.org/details/01.-_20240823"},
+{"s":"source/tarikh-islam-dhahabi","loc":"v.52 p.90","hash":"43694e8c5b308089","status":"verified","missing":["Louis","1249","Mansura"],"hint":["المنصورة","لقمان","مطروح"],"offset":0,"leaf":"https://archive.org/details/01.-_20240823"}
+]}

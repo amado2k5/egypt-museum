@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.1154","hash":"8c16e7d2354c163c","status":"verified","terms":["Mongol","1265","1282"],"missing":["Ilkhanate","Iran"],"hint":["1265","1282"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.3 p.1155","hash":"ad89536a01e034f3","status":"verified","hint":["1282"],"offset":0},
+{"s":"source/islam-museum","loc":"person/abaga-ibn-hulagu","hash":"1b3c4a32f9793044","status":"unverifiable-by-index"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.71","hash":"8b33561c491677cc","status":"verified","terms":["1277","Baybars","Mongol"],"missing":["Anatolia","Turkey","Elbistan"],"hint":["Ablestin","Mongol"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n70"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.72","hash":"467439ca587b4557","status":"verified","terms":["200,000","500,000"],"hint":["200,000","500,000"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n71"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.72","hash":"cafe483b4aa725cb","status":"verified","terms":["Baybars"],"missing":["Abaqa"],"hint":["slaughtering multitudes"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n71"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.79","hash":"9ff0e7339754a51e","status":"verified","terms":["Mongol"],"missing":["Abaqa","Iran","Europe"],"hint":["Abagha","the Pope"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n78"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.79","hash":"a2fad9f867085f24","status":"verified","terms":["1281","Sultan","Mongols","Syria"],"missing":["Qalawun","Homs"],"hint":["Hims","Kilawun"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n78"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.80","hash":"961375625940bc6a","status":"verified","terms":["Pope"],"hint":["Crusade and war with Egypt"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n79"},
+{"s":"source/suluk-maqrizi","loc":"v.3 p.297","hash":"be549fe7aff99f82","status":"verified","missing":["Sultan","Baybars"],"hint":["رسل الملك أبغا","بهدايا"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.4 p.38","hash":"c0faca09ae7b29b1","status":"verified","missing":["Abaqa","Rahba","Euphrates","Baghdad"],"hint":["الرحبة","بغداد"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

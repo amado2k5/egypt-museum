@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/egypt-a-country-study-1991","loc":"p.66","hash":"9710c70dc5178566","status":"verified","terms":["Selim"],"hint":["Selim","1517","Mamluk"],"offset":0,"leaf":"https://archive.org/download/egyptcountrystud00metz/egyptcountrystud00metz.pdf"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1179","hash":"42467f3d868e7215","status":"verified","terms":["Ottoman","Bayezid","Syria","1485","1491"],"hint":["1485","1491","Mamlüks"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1179","hash":"668669790862599c","status":"verified","terms":["1488","Sultan","Ottomans","Adana"],"missing":["Qaitbay"],"hint":["Agha","1488"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1179","hash":"ed8967651d03c57a","status":"verified","terms":["Peace","1491","Ottomans"],"hint":["peace was made","failure of the Ottomans"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.1180","hash":"3f5ad46ca76d6bb1","status":"verified","terms":["1512","Selim"],"hint":["abdicate in favour of Selim"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.2 p.557","hash":"0621c4709a4010f6","status":"verified","terms":["Bayezid","1482"],"missing":["Jem"],"hint":["Oghuz","three years old"],"offset":0},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.375","hash":"fb51fa9cfb5122b9","status":"verified","terms":["Cairo"],"missing":["Jem"],"hint":["royal honours at Cairo"],"offset":1,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n375"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.376","hash":"ec75010d5c645b83","status":"verified","terms":["Bayezid","Tarsus"],"missing":["Anatolia","Turkey","Adana"],"hint":["Tarsus","Adhana"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n375"},
+{"s":"source/muir-the-mameluke-or-slave-dynasty-of-egypt-1260-1517-1896","loc":"p.230","hash":"d72994c932fcb58c","status":"verified","terms":["Cairo"],"hint":["multitude of captives","heads of the slain"],"offset":0,"leaf":"https://archive.org/details/mamelukeorslave00muirgoog/page/n229"}
+]}

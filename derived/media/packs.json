@@ -57,9 +57,9 @@
   },
   {
    "name": "pack-0006.tar",
-   "sha256": "f359a4ca3d7506fcacfe10330655bb7e52849ba72220bead15c4ed29dd3bb742",
-   "bytes": 1898170368,
-   "files": 14913
+   "sha256": "d4de5e07abafa822861c4d78bf5502d8dc3b6fc2f47dfbea796a40a67d7dde1b",
+   "bytes": 1897612800,
+   "files": 14907
   },
   {
    "name": "pack-0007.tar",
@@ -110,6 +110,12 @@
    "files": 249
   },
   {
+   "name": "pack-0015.tar",
+   "sha256": "6ea295987595d7ec28ff7fd816a76e05ea336a2bc8e9bd8f2748fb2764c7e9f2",
+   "bytes": 33267200,
+   "files": 352
+  },
+  {
    "name": "plates-0001.tar",
    "sha256": "c88a4f6249e2d4f2b460563ddde0c9440530c6e15cdeebcd918dcb5c4e20daf1",
    "bytes": 295416320,
@@ -117,9 +123,15 @@
   },
   {
    "name": "share-0001.tar",
-   "sha256": "c18a464443ca1659ff7371aa254d59917e87f789a92a4ec5acc8bd36f5a4721f",
-   "bytes": 1490696192,
-   "files": 31670
+   "sha256": "48dd84abd8182c532af4a1ffe05cb0308f70f8a478f41fe2c231343f51840333",
+   "bytes": 1490554368,
+   "files": 31668
+  },
+  {
+   "name": "share-0002.tar",
+   "sha256": "9759642603aed9693d41ebb30c33701300775b239eeeb1d07d34b57b3fab7044",
+   "bytes": 9580032,
+   "files": 123
   }
  ]
 }

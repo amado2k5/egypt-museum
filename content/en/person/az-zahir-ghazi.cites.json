@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/alam-zirikli","loc":"v.2 p.359","hash":"ac592a828aac2df7","status":"verified","missing":["Zahir","Ghazi","Saladin","Cairo","Aleppo","Syria"],"hint":["ولد بالقاهرة","حلب"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-155680/page/n358"},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.11 p.405","hash":"1df513b4ce2c0023","status":"verified","terms":["1200","Adil","Cairo","1202","Zahir"],"hint":["1200","1202","suzerainty"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.11 p.405","hash":"849a1775641111a0","status":"verified","terms":["Mammati","Qifti"],"hint":["Mammāti","Kifti"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.11 p.405","hash":"9ca7c7e6bcd86dd5","status":"verified","terms":["Saladin","Syria"],"hint":["Aleppo","Egypt"],"offset":0},
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.11 p.405","hash":"e5279bfe874cff86","status":"verified","terms":["Aleppo","1216"],"hint":["1216"],"offset":0},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.242","hash":"b749d6a816d80921","status":"verified","terms":["Zahir","Afdal","Aziz"],"hint":["Aleppo","coins"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n241"},
+{"s":"source/suluk-maqrizi","loc":"v.2 p.168","hash":"56be09cad4b4e27d","status":"verified","missing":["Aziz","Zahir","Afdal","Damascus","Adil"],"hint":["دمشق","الأفضل"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.2 p.169","hash":"0c8d9ec8bd4935fb","status":"verified","hint":["البساتين والدور","وأحرقت"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"},
+{"s":"source/suluk-maqrizi","loc":"v.2 p.170","hash":"be55415c0b13f35c","status":"verified","missing":["Adil"],"hint":["مكيدة بين الأخوين"],"offset":0,"leaf":"https://archive.org/details/iB_Sl"}
+]}

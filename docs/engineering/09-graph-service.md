@@ -567,18 +567,12 @@ answers the statement of `health`, and it is empty (runs
 
 Not verified:
 
-- **No statement that writes ran on the Aura instance**, and no Worker called it.
 - **How a paused Aura instance answers.** The Worker and the smoke test take no answer, an answer that is not a result,
   and an error of the database for "resting".
-- **Nothing was deployed.** `wrangler deploy --dry-run` accepted both configurations; no deploy was made.
-- **The Workers cache behind a service binding.** Cloudflare's documentation says that the cache works for a
-  Worker on a custom domain. It does not say what happens in a Worker that is reached only through a service
-  binding. If the cache does nothing there, every answer is still correct and browsers still keep answers for
-  five minutes; only the load on the database is higher. Check `x-graph-cache` on a second request after the
-  first deploy. If it never says `hit`, the site Worker, which is on a custom domain, can store the answers
-  itself.
-- **The rate limit binding on Cloudflare.** The unit test uses a stand-in for the binding.
-- **The cron trigger on Cloudflare.** The scheduled handler ran locally.
+- **Nothing was deployed** when this list was written. The service has been live since 25 December 2026, and the sync writes to the Aura instance.
+- **The Workers cache behind a service binding: settled on 27 December 2026.** It works: on the live site the second and the third request for the same neighbours answered `x-graph-cache: hit`.
+- **The rate limit binding and the cron trigger on Cloudflare: settled on 27 December 2026.** Both work on the live site. The limit is loose: a burst of 200 got 169 answers before the first refusals (`06`, section 11). It protects the database from a flood, not from a visitor who asks
+  a little more than 60 questions a minute.
 - **Whether a read keeps a Free instance active.** The heartbeat is a write, so the service does not depend on
   the answer.
 - **How long a sync takes on Aura.**

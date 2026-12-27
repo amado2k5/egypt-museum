@@ -88,4 +88,5 @@ example record (`person/hatshepsut`), and `API_CLASSES`.
 ## 9. What was verified, and what was not
 
 Verified on 27 December 2026: all 159,039 records read back out of their packs; the addresses in the local server; the API and MCP in the real Workers runtime on this machine, with a stand-in for the
-database. Not verified: a real assistant (Claude, ChatGPT) connected to the live address, because it is not deployed yet.
+database. Verified on the live site on the same day: the API, the six tools, and a real assistant. Claude (the command-line tool, with `https://egypt.islam.museum/v1/graph/mcp` as its only server) called `find_entity`, `get_record` and `find_historical_connection` and answered
+from what they returned. Not verified: ChatGPT and other assistants.

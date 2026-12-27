@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.1 p.237","hash":"7e4ff8a43c49a891","status":"verified","terms":["Hafiz"],"hint":["commemorated"],"offset":0},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1377","hash":"0924af5164058183","status":"verified","hint":["فثار الجند","وقتل عزبر الملوك"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1376"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1377","hash":"71d29e722a34d0a4","status":"verified","missing":["Hafiz"],"hint":["وسجنه بالقصر مقيدا"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1376"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.1999","hash":"71d29e722a34d0a4","status":"verified","missing":["Hafiz"],"hint":["إلى دار الوزارة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n1998"},
+{"s":"source/khitat-maqrizi","loc":"v.1 p.2180","hash":"d805326ea5771995","status":"verified","missing":["Sunni","Shi"],"hint":["أربعة قضاة"],"offset":0,"leaf":"https://archive.org/details/20221202_20221202_0332/page/n2179"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.191","hash":"98cdd89660d741db","status":"verified","terms":["Fatimid"],"missing":["Kutayfat"],"hint":["Twelve-Imams-man","complete sceptic"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n190"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.191","hash":"a14d6311ffc48ff4","status":"verified","terms":["Copts"],"hint":["generous to the Copts"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n190"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.191","hash":"a5b8da2c2741a119","status":"verified","missing":["Kutayfat"],"hint":["shut up the regent","coinage"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n190"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.191","hash":"a8fe8e9bae45c42f","status":"verified","terms":["1131"],"hint":["December, 1131","play polo"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n190"},
+{"s":"source/wafayat-ayan","loc":"v.4 p.325","hash":"508c59b2530bcac5","status":"verified","missing":["Caliph","Amir","Afdal"],"hint":["الافضل"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-224013/page/n324"},
+{"s":"source/wafayat-ayan","loc":"v.4 p.325","hash":"a14d6311ffc48ff4","status":"verified","missing":["Copts"],"hint":["لمسادرين"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-224013/page/n324"}
+]}

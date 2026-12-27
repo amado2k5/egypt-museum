@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/petrie-ancient-egypt","loc":"v.13 p.25","hash":"8162e8e8f4a4f0a8","status":"verified","terms":["1920","Senet"],"hint":["The Tomb of Antefoker and his Wife Senet"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34018/page/n24"},
+{"s":"source/petrie-ancient-egypt","loc":"v.6 p.102","hash":"3b26352c2a3eef52","status":"verified","terms":["Nile"],"hint":["sniff the breeze out of the Netherworld"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34011/page/n101"},
+{"s":"source/petrie-ancient-egypt","loc":"v.8 p.60","hash":"cb53662f7a5a73cb","status":"verified","hint":["dragged by men upon a small sledge","a bull"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34013/page/n59"},
+{"s":"source/petrie-ancient-egypt","loc":"v.8 p.61","hash":"4e95e010240bcdba","status":"verified","terms":["Thebes"],"missing":["Intefiqer","1920"],"hint":["earliest representation of the Tekenu known"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34013/page/n60"},
+{"s":"source/petrie-ancient-egypt","loc":"v.8 p.61","hash":"aa433417234f38fe","status":"verified","hint":["throws no light on its significance"],"offset":0,"leaf":"https://archive.org/details/in.gov.ignca.34013/page/n60"},
+{"s":"source/wikidata","loc":"Q571708","hash":"6ceb70f7dbe78eab","status":"unverifiable-by-index"}
+]}
