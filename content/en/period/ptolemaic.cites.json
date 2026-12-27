@@ -78,6 +78,19 @@
 {"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.96","hash":"44267cb0517b0edd","status":"verified","terms":["Ptolemy","Auletes","80","51"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n95"},
 {"s":"source/budge-history-of-egypt-1902","loc":"v.8 p.96","hash":"d402fccdcac8f7f3","status":"verified","terms":["Ptolemy","Auletes"],"hint":["PTOLEMY XIII","AULETES"],"offset":0,"leaf":"https://archive.org/details/historyofegyptfr08budg_0/page/n95"},
 {"s":"source/budge-the-dwellers-on-the-nile-1893","loc":"p.24","hash":"a4ef903ee2a2f3e3","status":"verified","terms":["Rosetta","Stone","1799","British","Museum"],"offset":0,"leaf":"https://archive.org/details/dwellersonnileor0000budg/page/n23"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"0a412aa055f4c60a","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"11d7a3515bf4b158","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"2eae7d56885fc769","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"348c2b46b824d237","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"3ae96e14f9ebd086","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"4c6c4a2fdc29f1fb","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"78ce4c9a6d095b8e","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"85660b698f0cd500","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"9beec040c42c2a04","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"aacbdb27e06e87ce","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"d4c7fec6a7713a8a","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"f4079f2b89ff2ed4","status":"unverifiable-by-index"},
+{"s":"source/clarysse-great-revolt-2004","loc":"","hash":"fb0809ec5f40b741","status":"unverifiable-by-index"},
 {"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.334","hash":"bfcc9bafd3c62b58","status":"verified","terms":["Euclid"],"missing":["Elements"],"hint":["mathematical school","Euclid"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n333"},
 {"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.335","hash":"bfcc9bafd3c62b58","status":"verified","terms":["Euclid","Elements"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n334"},
 {"s":"source/sharpe-the-history-of-egypt-1859","loc":"v.1 p.369","hash":"4ee277f3c7165c73","status":"verified","terms":["Eratosthenes","Alexandria","Syene"],"offset":0,"leaf":"https://archive.org/details/historyofegypt0001shar/page/n368"},
@@ -85,5 +98,6 @@
 {"s":"source/wikidata","loc":"Q131976","hash":"2288489abc7ab931","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q39952","hash":"51ea3f3c43577f0c","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q39991","hash":"51ea3f3c43577f0c","status":"unverifiable-by-index"},
-{"s":"source/wikidata","loc":"Q48584","hash":"a4ef903ee2a2f3e3","status":"unverifiable-by-index"}
+{"s":"source/wikidata","loc":"Q48584","hash":"a4ef903ee2a2f3e3","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q97196973","hash":"82f48045fd3f895f","status":"unverifiable-by-index"}
 ]}
