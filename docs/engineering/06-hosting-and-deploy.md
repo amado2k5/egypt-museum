@@ -114,6 +114,7 @@ Every answer, errors included, carries:
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `Permissions-Policy` | every feature off (26 names, each `=()`) |
 | `X-Robots-Tag` | `all` when the variable `ROBOTS` is exactly `allow`; `noindex, nofollow` in every other case |
+| `Content-Signal` | `ai-train=yes, search=yes, ai-input=yes` when `ROBOTS` is `allow`; not sent in any other case. `robots.txt` has the same line (D376) |
 | `Content-Security-Policy` | the page policy for HTML, the file policy for everything else |
 
 The page policy: `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src

@@ -75,7 +75,7 @@ const REQUESTS = [
   ['/api/graph/neighbours?id=x'], ['/api/graph/'], ['/api/graph/nothing'], ['/api/graph/health'], ['/api/graph/health', { method: 'POST' }],
 ];
 /** The headers that must be the same in both runtimes. Content-Length is compared where the handler sets it. */
-const HEADERS = ['content-type', 'cache-control', 'etag', 'location', 'content-range', 'accept-ranges', 'allow', 'retry-after', 'x-robots-tag', 'content-security-policy', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'set-cookie'];
+const HEADERS = ['content-type', 'cache-control', 'etag', 'location', 'content-range', 'accept-ranges', 'allow', 'retry-after', 'x-robots-tag', 'content-signal', 'content-security-policy', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'set-cookie'];
 
 let server;
 const handles = {};

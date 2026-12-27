@@ -32,7 +32,7 @@ export function siteFiles() {
     'assets/site.js': 'document.documentElement.dataset.ready = "1";\n',
     'assets/fonts/test-regular.woff2': bytesOf(2048, 3),
     'data/search/as.json': '{"v":1,"names":["Aswan"]}\n',
-    'robots.txt': 'User-agent: *\nAllow: /\n\nSitemap: https://egypt.islam.museum/sitemap.xml\n',
+    'robots.txt': 'User-agent: *\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\n\nSitemap: https://egypt.islam.museum/sitemap.xml\n',
     'llms.txt': '# egypt.islam.museum\n\nA free, open museum of the whole history of Egypt.\n',
     'sitemap.xml': '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<sitemap><loc>https://egypt.islam.museum/sitemaps/pages-1.xml</loc></sitemap>\n</sitemapindex>\n',
     'sitemaps/pages-1.xml': '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://egypt.islam.museum/</loc></url>\n<url><loc>https://egypt.islam.museum/place/aswan/</loc></url>\n<url><loc>https://egypt.islam.museum/place/luxor/</loc></url>\n<url><loc>https://egypt.islam.museum/person/hatshepsut/</loc></url>\n<url><loc>https://egypt.islam.museum/story/the-river/</loc></url>\n</urlset>\n',

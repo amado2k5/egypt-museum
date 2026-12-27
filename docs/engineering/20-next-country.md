@@ -96,5 +96,6 @@ Eight museums (Turkey, Iraq, Syria, Indonesia, Pakistan, Yemen, Sudan, Algeria) 
 | Set 48, D359 | 26 December 2026 | Harmless strings that the hard block finds stand word for word in a reviewed list, never as an exception for a file | `tools/safety/blocked.ts`, `schema/blocked-reviewed.json` |
 | Set 48, D364 | 26 December 2026 | The search box of the header asks from the search page too, and an old address with `?q=` is moved behind the `#` | `site/scripts/search.js`, `site/scripts/site.js` |
 | D367 | 26 December 2026 | The content-safety screen reads the links "allegiance" and "affiliation" too, and a private list outside the repository; the import stops without it. Never publish such a list, not as hashes either. Screen the openings of the articles on modern people as well | `tools/ingest/lib/leftout.ts`, `tools/ingest/wikidata-compact.ts` |
+| Set 52, D376 | 27 December 2026 | `Content-Signal` says yes to AI (training, search, answers) in `robots.txt` and in a response header; the check of the build and the check after a deploy ask for both | `workers/site/src/route.js`, `site/lib/meta.ts`, `tools/check/built.ts`, `tools/deploy/smoke.mjs` |
 
 A change of Egypt's records, texts or pictures is not an engine repair and does not stand here.

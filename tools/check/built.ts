@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { isFileName } from '../../site/lib/pictext.ts';
+import { CONTENT_SIGNAL } from '../../workers/site/src/route.js';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 const DIST = join(ROOT, 'dist');
@@ -275,6 +276,7 @@ function scan(): Found {
   for (const f of files.filter((x) => x.startsWith('sitemaps/'))) if (!index.includes(`${origin}/${f}`)) found.sitemaps.push({ file: 'dist/sitemap.xml', message: `${f} is not in the sitemap index` });
   const robots = have.has('robots.txt') ? readFileSync(join(DIST, 'robots.txt'), 'utf8') : '';
   if (!/^User-agent: \*$/m.test(robots) || !/^Allow: \/$/m.test(robots)) found.sitemaps.push({ file: 'dist/robots.txt', message: 'robots.txt must allow every crawler' });
+  if (!robots.split('\n').includes(`Content-Signal: ${CONTENT_SIGNAL}`)) found.sitemaps.push({ file: 'dist/robots.txt', message: 'robots.txt must say yes to AI (Content-Signal, D376)' });
   if (/^Disallow: \S/m.test(robots)) found.sitemaps.push({ file: 'dist/robots.txt', message: 'robots.txt closes a path to crawlers' });
   if (!robots.includes(`Sitemap: ${origin}/sitemap.xml`)) found.sitemaps.push({ file: 'dist/robots.txt', message: 'robots.txt does not name the sitemap' });
   if (!have.has('llms.txt')) found.sitemaps.push({ file: 'dist/llms.txt', message: 'llms.txt is missing' });
