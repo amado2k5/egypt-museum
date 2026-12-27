@@ -148,7 +148,8 @@
   }
   .site-head { flex-wrap: nowrap; }
   .halls { order: 0; flex: 1 1 auto; margin: 0; }
-  .mark { margin-right: var(--s-3); }
+  .mark { min-height: 2.25rem; padding: 0; margin-right: var(--s-3); }
+  .mark-e { width: 1.3em; height: 1.3em; }
   .mark-s { display: none; }
   .ribbon { border-bottom: 1px solid var(--line); padding-right: var(--s-2); }
   .river { padding-left: var(--s-2); }

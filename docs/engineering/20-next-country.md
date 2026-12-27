@@ -101,5 +101,6 @@ Eight museums (Turkey, Iraq, Syria, Indonesia, Pakistan, Yemen, Sudan, Algeria) 
 | Set 55 | 27 December 2026 | On a wide screen the rail of the river lay over the first column of the footer at the end of a page | `site/styles/shell.css` (`.site-foot`) |
 | Set 55, D379 | 27 December 2026 | An open API with the addresses of islam.museum, an MCP server for AI assistants at `/v1/graph/mcp`, and both named in the footer, the head, the `Link` header, `llms.txt` and `robots.txt`. The records lie in packs, not in one file each. The guide is `21-open-api.md`, section 8 | `site/lib/api.ts`, `site/lib/openapi.ts`, `workers/site/src/mcp.js`, `route.js`, `handler.js`, `workers/graph/src/route.js`, `site/templates/shell.ts`, `site/lib/meta.ts`, `tools/check/built.ts`, `tools/deploy/smoke.mjs` |
 | Set 56 | 27 December 2026 | In the bar of the halls the outline of the focused link was cut off by the link beside it | `site/styles/shell.css` (`.halls a:focus-visible`) |
+| Set 57 | 27 December 2026 | On a phone on its side the emblem of the header (D377) pushed the heading of a page below the middle of the screen; it is smaller there | `site/styles/locator.css` (`.mark-e` in the last block) |
 
 A change of Egypt's records, texts or pictures is not an engine repair and does not stand here.
