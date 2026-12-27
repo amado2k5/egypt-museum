@@ -1007,3 +1007,4 @@ set closes most of their points; the rest are in work.
 **What went wrong, and what it taught.**
 
 - **Copying the model would have doubled the museum.** islam.museum keeps one file for each record. For us that is 159,000 more files in every full deploy. The visitor cannot see the difference between a file and a line in a larger file, so we took the larger file.
+- **The river ran over the footer.** On a wide screen the list of reaches stays in view, and at the end of a long page it lay on top of Volunteer and Donate. It had been so on the live museum. Nobody had scrolled to the very end and looked.
