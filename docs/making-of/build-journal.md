@@ -1037,3 +1037,15 @@ set closes most of their points; the rest are in work.
 - **A footnote named the victim.** Tuman Bay's violence against Assilbai stood in a footnote of the cited page, not in its main lines. A review that asks only "is this sentence on the page?" passes the omission; one that asks "whom does the page name?" does not.
 - **A citation behind a paragraph is not a citation behind each sentence.** The first draft sometimes put one marker after two or three factual sentences. The sentences were joined or given their own markers, and the checker wrote the proofs again.
 
+## 1 January 2027 · Set 59 · The Ottoman chapter has no empty chair
+
+- **Twelve more rulers have a story.** Mahmud Pasha is assassinated in Cairo. Üveys Pasha raises the remittance to Istanbul. Mehmed III, Mustafa I, Osman II, Suleiman II, Ahmed II, Mustafa II and Osman III pass through wars, mutinies and depositions. Divitdar Mehmed Emin Pasha dies on the day he reaches Egypt. Köprülü Hafız Ahmed Pasha governs Egypt near the end of a long provincial career, and Ismail Bey survives the wars of the Mamluk households until plague decides the contest.
+- **The hard parts are not passed over.** Mehmed III's page begins with the execution of his nineteen half-brothers. Osman II's page ends with his killing at Yedi Kule. Mustafa I's page says plainly that he was unable to rule. Ahmed II's page tells of the murdered grain tribune and Cairo's famine. Ismail Bey's page tells of extortion, oppression and anarchy in the countryside.
+- **A truer count.** After this set 357 of the 796 people of the rulers page still have no account, counted by the tool of the page itself against the files of `content/en/person/`.
+- **A new book joins the verifiable library.** The six volumes of the `Sicill-i Osmani` are linked for citation checking, so the Ottoman register can be cited and mechanically verified like the encyclopaedia.
+
+**What went wrong, and what it taught.**
+
+- **Two pashas shared one name.** Köprülü Hafız Ahmed Pasha of Egypt is Köprülüzade Hafız Ahmed Pasha, son of Nu'man Pasha, not the earlier grand vizier of the same name. A person is not ready to write until the question "which one is this?" has an answer.
+- **The scan page is not always the printed page.** In the `Sicill`, the text of a printed page can stand on the scan leaf before or after it. The citation checker caught what the page numbers alone did not.
+- **Ottoman OCR speaks in broken words.** Mısır appears as `Msir`, başdefterdar as `basclefterdar` and Receb as `Receh`. A citation hint quotes the scan as it is, not as the writer wishes it were.

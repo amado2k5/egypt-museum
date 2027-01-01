@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.202","hash":"66ed4799a993dded","status":"verified","hint":["viceroy","influence","playing"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.2 p.143","hash":"18f012be612fc715","status":"verified","terms":["1753"],"hint":["Misir","valisi"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.2 p.143","hash":"206fdeab945d7f4d","status":"verified","terms":["1752","Resmo"],"hint":["azledilerek","Resmo"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.2 p.143","hash":"37cbcc9780ebe23d","status":"verified","terms":["Receb","1166","1753"],"missing":["Ottoman"],"hint":["Receh","1166","Mayis"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.2 p.143","hash":"d236d43fc372c009","status":"verified","terms":["1750"],"missing":["Janissary"],"hint":["sehremini","tersane","sadrazam"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.2 p.143","hash":"e85ff0e816d70709","status":"verified","hint":["vakûr","bilgili","sebil"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.2 p.143","hash":"f06e7ea222e5ca7d","status":"verified","terms":["Divitdar","Emin"],"missing":["Pasha"],"hint":["Misira","ayak","vefat"],"offset":0}
+]}
