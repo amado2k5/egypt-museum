@@ -1025,3 +1025,15 @@ set closes most of their points; the rest are in work.
 - **The print knew better than its page.** Commons calls an engraving "the Roman baths at Alexandria, Egypt". On the paper itself stands "Alexandria Troas", which is a town in Turkey. We read what is on the picture before we believe what is under it.
 - **A new rule had not reached the old pictures.** The rule on licences became stricter one day, and the pictures already in the museum were not asked again. Two photographs from a Slovenian collection had to go. A rule is only finished when everything has been through it.
 - **The slow disk.** Six museums worked on one disk, and a list of file names took ten minutes. The finished pictures were safe on GitHub, so we fetched them back to another disk in four minutes and went on there.
+
+## 1 January 2027 · Set 58 · Ten rulers, and the worst parts of their pages
+
+- **Ten more rulers have a story.** Abu'l-Fawaris Ahmad is chosen while still a child. Jaysh and Harun inherit the breaking Tulunid state. Al-Aziz Uthman fights his brother for the Ayyubid inheritance. Salamish, Muhammad Tatar, Timurbugha and Tuman Bay I rise and fall in the Mamluk order. Al-Musta'in is caliph and briefly sultan, and Sufi Abu Taleb keeps the presidency for eight days.
+- **The hard parts are not passed over.** Harun's page tells of the sack of al-Qatai, the assaulted women and the seventeen Tulunids sent in chains to Baghdad. Jaysh's page tells of the uncles he killed, the unrest and the plunder and fire. Tuman Bay's page tells of the judge paraded half naked, Jan Balat's widow Assilbai robbed and ill-treated, 300 captives hanged and women sold into slavery.
+- **A truer count.** The rulers page holds 796 people. After this set 369 of them still have no account, counted by the tool of the page itself against the files of `content/en/person/`; the number in the open points now comes from that count.
+
+**What went wrong, and what it taught.**
+
+- **A footnote named the victim.** Tuman Bay's violence against Assilbai stood in a footnote of the cited page, not in its main lines. A review that asks only "is this sentence on the page?" passes the omission; one that asks "whom does the page name?" does not.
+- **A citation behind a paragraph is not a citation behind each sentence.** The first draft sometimes put one marker after two or three factual sentences. The sentences were joined or given their own markers, and the checker wrote the proofs again.
+

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/islam-museum","loc":"person/timurbugha","hash":"9d82d5e175573e8d","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/timurbugha","hash":"a55a646bb8ba3111","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/timurbugha","hash":"a6ae81e63ede5ce8","status":"unverifiable-by-index"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.369","hash":"127038c144fad8bc","status":"verified","hint":["highly cultivated","philology"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n368"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.370","hash":"a601c59ac5417e26","status":"verified","terms":["Citadel","Khayr","Bek"],"hint":["no friends","money","citadel","locked"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n369"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.370","hash":"c71ff5d890e8992c","status":"verified","terms":["Timurbugha"],"hint":["diffidence"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n369"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.370","hash":"f2fa38ded92cf873","status":"verified","terms":["Ahmad","Uthman"],"hint":["imprisoned emirs","Ahmad","Othman"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n369"}
+]}

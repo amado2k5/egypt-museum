@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/islam-museum","loc":"person/al-malik-al-aziz-uthman","hash":"506bc2659a42e267","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/al-malik-al-aziz-uthman","hash":"f2ee94f82e177926","status":"unverifiable-by-index"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.241","hash":"5f84692938a74668","status":"verified","terms":["Saladin","Aziz","Damascus"],"missing":["Uthman"],"hint":["Aziz besieged his brother in Damascus"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n240"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.241","hash":"a16955b9baa540bc","status":"verified","terms":["Saladin","1193","Damascus"],"hint":["Egypt","supreme province","coin"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n240"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.242","hash":"8a801598799aa825","status":"verified","terms":["Afdal","Bilbeis","Adil","Fadil"],"hint":["Afdal pursued","Bilbeys","Fadil"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n241"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.242","hash":"9a6a6d6c5d87e242","status":"verified","terms":["1198","Fayyum"],"hint":["fever caught whilst hunting","Fayyum"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n241"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.242","hash":"ee13b4a58afafdf9","status":"verified","terms":["Adil","Cairo","Afdal","Damascus","1196"],"hint":["minister at Cairo","city was easily occupied"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n241"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.242","hash":"fe6417b5563d2185","status":"verified","terms":["Aziz","Adil"],"hint":["brave and modest","knew not how to say no","proper instrument"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n241"}
+]}

@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/islam-museum","loc":"event/fall-of-tulunids-292","hash":"061320d95c288e3a","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"event/fall-of-tulunids-292","hash":"1c4724bdc37dd978","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"event/fall-of-tulunids-292","hash":"539f3afbcdb8b421","status":"unverifiable-by-index"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.100","hash":"043f1514a23a7766","status":"verified","terms":["Sheyban","Muhammad","Sulayman","Qatai"],"hint":["Sheyban surrendered","Mohammad b. Suleyman","entered Katai"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n99"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.100","hash":"6a90415521410408","status":"verified","terms":["Syria","Damascus"],"missing":["Qarmatians"],"hint":["overran Syria","siege to Damascus","heavy losses"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n99"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.100","hash":"7c493a21582d5573","status":"verified","terms":["Abbasa","904","Harun","Maghrabi"],"hint":["intoxicated","two of his uncles","Other accounts"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n99"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.100","hash":"a4a53b59eec7f340","status":"verified","hint":["houses were sacked","women","outraged"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n99"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.100","hash":"e51cf413388c4422","status":"verified","terms":["Tulun"],"hint":["butchered","burnt","demolished"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n99"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.100","hash":"eef2294234f9b1d9","status":"verified","terms":["898","Harun","Syria"],"hint":["patent","yearly tribute","northern districts"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n99"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.101","hash":"a4a53b59eec7f340","status":"verified","hint":["extortion","four months"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n100"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.99","hash":"539f3afbcdb8b421","status":"verified","terms":["Harun","Khumarawayh","Abali"],"missing":["Jaysh","Abbasid"],"hint":["younger brother","set on the throne","regent"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n98"}
+]}
