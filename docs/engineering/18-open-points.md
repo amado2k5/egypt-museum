@@ -127,8 +127,8 @@ These sentences join two sources that no author of ours joined.
 - **For want of a source**: the operettas of Sayyid Darwish, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae,
   the Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the Blue Qur'an (only its date ties the record to Egypt), the
   stele of Ankh-ef-en-Khonsu, Yuhanna al-Armani. Fourteen others of this line have an account now.
-- **Rulers without a story**: 723 of the 796 kings, queens, princes, viziers, sultans and governors who had none on the morning of 27 December 2026 (a wider count than that of Set 38, which left out the viziers).
-  Set 56 looked for all of them in the books of our library and in the articles of the UCLA Encyclopedia of Egyptology, and wrote 72 accounts. For 540 ancient names the look was a search with the old spellings: 202 were on no page, 272 were judged from up to
+- **Rulers without a story**: 369 of the 796 people of the rulers page had no account on 1 January 2027, counted from `node tools/dev/rulers.ts --rows` and the files of `content/en/person/`.
+  Set 56 looked for them in the books of our library and in the articles of the UCLA Encyclopedia of Egyptology, and wrote 72 accounts; Set 58 wrote ten more. For 540 ancient names the look was a search with the old spellings: 202 were on no page, 272 were judged from up to
   four excerpts each, so a story can still lie in a book under a spelling that nobody tried. The pages of the others keep the card with facts (D349).
 - **Doubts about single records that wait for a better source**: `person/khasekhem` may be the same king as `person/khasekhemwy` (Weigall thinks so, Hall and King do not; the account says it). The nail in the story of the mosque
   that Ibn Khallikan tells of Ibn al-Salar was read through errors of the scan (vol. 4, p. 386). The books call `person/jalal-al-din-ibn-matruh` Jamal al-Din; the name is that of islam.museum, and the account says it.

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/islam-museum","loc":"person/al-jaysh-ibn-khumarawayh","hash":"19f524bfd497dc64","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/al-jaysh-ibn-khumarawayh","hash":"6d0f2dd2473e33c9","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/al-jaysh-ibn-khumarawayh","hash":"a01174ce92e8c138","status":"unverifiable-by-index"},
+{"s":"source/islam-museum","loc":"person/al-jaysh-ibn-khumarawayh","hash":"edbf81336f0e9660","status":"unverifiable-by-index"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.99","hash":"3b7a9e1bb7304626","status":"verified","terms":["Khumarawayh"],"missing":["Jaysh"],"hint":["boy of fourteen","assassinated by his troops"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n98"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.99","hash":"42d53a47d4abbc72","status":"verified","hint":["murdering three of his uncles","heads to the mutineers"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n98"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.99","hash":"7dff206541d1de9d","status":"verified","terms":["Syria"],"hint":["Syria and the northern frontier","army and government","treasury empty"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n98"},
+{"s":"source/lane-poole-a-history-of-egypt-in-the-middle-ages-1901","loc":"p.99","hash":"b24e670e606b4b13","status":"verified","terms":["Khumarawayh","Damascus","896"],"hint":["murdered by his slaves","murderers were crucified"],"offset":0,"leaf":"https://archive.org/details/historyofegyptin00lane/page/n98"}
+]}
