@@ -17,6 +17,14 @@
     {"v": "11", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_11_W-Z", "n": 604},
     {"v": "12", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_12_Supplement", "n": 921},
     {"v": "13", "f": "encyclopaedia-of-islam-2/Encyclopaedia_of_Islam_vol_13_Index", "n": 587}
+  ]},
+  {"id": "source/sicill-i-osmani", "book": "tabaqat/sicill-osmani", "vols": [
+    {"v": "1", "f": "tabaqat/sicill-osmani/sicill-i.osmani_01", "n": 352},
+    {"v": "2", "f": "tabaqat/sicill-osmani/sicill-i.osmani_02", "n": 350},
+    {"v": "3", "f": "tabaqat/sicill-osmani/sicill-i.osmani_03", "n": 350},
+    {"v": "4", "f": "tabaqat/sicill-osmani/sicill-i.osmani_04", "n": 350},
+    {"v": "5", "f": "tabaqat/sicill-osmani/sicill-i.osmani_05", "n": 349},
+    {"v": "6", "f": "tabaqat/sicill-osmani/sicill-i.osmani_06", "n": 350}
   ]}
  ]
 }

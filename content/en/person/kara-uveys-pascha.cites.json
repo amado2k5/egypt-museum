@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.202","hash":"f43ce3c80d16658a","status":"verified","terms":["1586","Citadel"],"hint":["military revolt","deposed"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.5 p.273","hash":"3c29ecc1132abde1","status":"verified","terms":["Üveys","Istanbul"],"missing":["Pasha","500,000"],"hint":["500","irsaliveyi"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.5 p.273","hash":"93d68558edf2af97","status":"verified","terms":["Murad","1585"],"missing":["Güzelhisar","Aydın","Buda"],"hint":["basclefterdar","Bucin"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.5 p.273","hash":"f5277ef61420493c","status":"verified","terms":["1587"],"hint":["Msir","beylerbeyi"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.5 p.274","hash":"014082103e3cc439","status":"verified","terms":["Istanbul","Hoca","Camii"],"missing":["Pasha"],"hint":["Hoca","Pasa","Cami"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.5 p.274","hash":"13b467f47da93c20","status":"verified","terms":["Hoca"],"missing":["Ottoman","Pasha"],"hint":["maliye","bilirdi"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.5 p.274","hash":"5442c3dd4ff4fc59","status":"verified","terms":["Karafa"],"hint":["Karafe","medfundur"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.5 p.274","hash":"79cfbd89c058b132","status":"verified","terms":["Üveys","1590"],"hint":["vezir","998","vefat"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.5 p.274","hash":"eb315182adbf6b63","status":"verified","missing":["600,000"],"hint":["600","yükseltilmistir"],"offset":0}
+]}

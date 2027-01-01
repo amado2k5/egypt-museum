@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/encyclopaedia-of-islam-2","loc":"v.7 p.203","hash":"d40c05dafcf210d6","status":"verified","terms":["Ali","Bey","Shaykh","Humam","1769"],"hint":["Ali Bey","shaykh al-balad","Humam"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.1 p.229","hash":"4aae8342475c0b89","status":"verified","terms":["Ahmed","1769"],"missing":["Hafız","1770"],"hint":["1183","orada","vefat"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.1 p.229","hash":"6932f0640e5bbd1e","status":"verified","missing":["Kazgancı"],"hint":["cesur","çesme"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.1 p.229","hash":"9590bd2b035c6f79","status":"verified","terms":["1768","1769"],"hint":["1182","Musir","valisi"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.1 p.229","hash":"a439df1f75566ff2","status":"verified","terms":["Köprülüzade","Ahmed"],"missing":["Hafız","Pasha"],"hint":["Musir","valisi","vefat"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.1 p.229","hash":"ada9471e7d39a539","status":"verified","terms":["1730","1731"],"hint":["kapicilar","kubbe","1731"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.1 p.229","hash":"d034a30486592a64","status":"verified","terms":["Vidin","Rumeli","Candia","Silistre"],"missing":["Thessaloniki","Crete","Belgrade","Bosnia","Aleppo"],"hint":["Vidin","Belgrad","Bosna"],"offset":0},
+{"s":"source/sicill-i-osmani","loc":"v.1 p.229","hash":"f43bce300aa5b687","status":"verified","missing":["Pasha"],"hint":["Nu'man","ogludur"],"offset":0}
+]}
