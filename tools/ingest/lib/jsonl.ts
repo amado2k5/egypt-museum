@@ -78,7 +78,7 @@ export function tidyText(text: string): string {
 // Keys whose value is text for a reader, and keys whose value is an identifier that must stay exactly as it is
 // (a file name on Wikimedia Commons is one: a changed character is another file).
 const TEXT_KEYS = new Set(['label', 'desc', 't']);
-const VERBATIM_KEYS = new Set(['p18']);
+const VERBATIM_KEYS = new Set(['p18', 'f', 'file', 'folder', 'pdf']);
 
 /**
  * The names of a record after the cleaning: a name that is equal to an earlier one (the same text in the same
@@ -181,7 +181,17 @@ export function recordLine(rec: Rec): string {
   const out: Record<string, unknown> = {};
   for (const k of ORDER) if (k in c) out[k] = c[k];
   for (const k of Object.keys(c).sort()) if (!(k in out)) out[k] = c[k];
-  return JSON.stringify(out);
+  const line = JSON.stringify(out);
+  // A scan folder must keep its exact Unicode bytes for the index, while the file in git must be NFC.
+  // In the few lines where those bytes are not NFC, write every non-ASCII character as a JSON escape: the
+  // file is ASCII (and so NFC), and JSON.parse gives the exact folder back.
+  if (line.normalize('NFC') === line) return line;
+  return line.replace(/[^\x00-\x7f]/g, (ch) => {
+    const cp = ch.codePointAt(0)!;
+    if (cp <= 0xffff) return '\\u' + cp.toString(16).padStart(4, '0');
+    const n = cp - 0x10000;
+    return '\\u' + (0xd800 + (n >> 10)).toString(16) + '\\u' + (0xdc00 + (n & 0x3ff)).toString(16);
+  });
 }
 
 function fnv1a(s: string): number {

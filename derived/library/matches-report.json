@@ -16,49 +16,49 @@
   },
   "mode": "add: the lists that were there, and new ones from sure names",
   "index": {
-    "books": 1294,
-    "volumes": 2176,
-    "pages": 1211508
+    "books": 1296,
+    "volumes": 2178,
+    "pages": 1212649
   },
-  "open_books_in_index": 395,
+  "open_books_in_index": 397,
   "classes": {
     "deity": {
-      "records": 125,
+      "records": 165,
       "with_hits": 69,
       "hits": 411,
       "no_usable_name": 0,
       "name_not_its_own": 0
     },
     "event": {
-      "records": 613,
+      "records": 614,
       "with_hits": 81,
       "hits": 339,
       "no_usable_name": 0,
       "name_not_its_own": 0
     },
     "group": {
-      "records": 126,
+      "records": 150,
       "with_hits": 55,
       "hits": 287,
       "no_usable_name": 0,
       "name_not_its_own": 0
     },
     "holder": {
-      "records": 64,
+      "records": 66,
       "with_hits": 20,
       "hits": 79,
       "no_usable_name": 0,
       "name_not_its_own": 0
     },
     "monument": {
-      "records": 2255,
-      "with_hits": 297,
-      "hits": 1155,
+      "records": 2357,
+      "with_hits": 296,
+      "hits": 1152,
       "no_usable_name": 0,
       "name_not_its_own": 0
     },
     "object": {
-      "records": 32,
+      "records": 48,
       "with_hits": 15,
       "hits": 78,
       "no_usable_name": 0,
@@ -72,16 +72,16 @@
       "name_not_its_own": 0
     },
     "person": {
-      "records": 3511,
-      "with_hits": 798,
-      "hits": 3547,
+      "records": 3599,
+      "with_hits": 919,
+      "hits": 4023,
       "no_usable_name": 0,
       "name_not_its_own": 0
     },
     "place": {
-      "records": 5598,
-      "with_hits": 656,
-      "hits": 2360,
+      "records": 5613,
+      "with_hits": 661,
+      "hits": 2389,
       "no_usable_name": 0,
       "name_not_its_own": 0
     },
@@ -93,21 +93,21 @@
       "name_not_its_own": 0
     },
     "state": {
-      "records": 119,
+      "records": 121,
       "with_hits": 78,
       "hits": 425,
       "no_usable_name": 0,
       "name_not_its_own": 0
     },
     "topic": {
-      "records": 191,
+      "records": 251,
       "with_hits": 101,
       "hits": 602,
       "no_usable_name": 0,
       "name_not_its_own": 0
     },
     "work": {
-      "records": 38,
+      "records": 53,
       "with_hits": 19,
       "hits": 97,
       "no_usable_name": 0,
