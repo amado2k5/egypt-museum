@@ -127,7 +127,7 @@ These sentences join two sources that no author of ours joined.
 - **For want of a source**: the operettas of Sayyid Darwish, the mills of Mahalla, the ban of coffee in Mecca, the moving of Philae,
   the Nubians of Sudan, the unveiling of 1923, the killing of prisoners at Jaffa, the Blue Qur'an (only its date ties the record to Egypt), the
   stele of Ankh-ef-en-Khonsu, Yuhanna al-Armani. Fourteen others of this line have an account now.
-- **Rulers without a story**: 357 of the 796 people of the rulers page had no account on 1 January 2027, counted from `node tools/dev/rulers.ts --rows` and the files of `content/en/person/`.
+- **Rulers without a story**: 348 of the 796 people of the rulers page had no account after Set 60 on 1 January 2027, counted from `node tools/dev/rulers.ts --rows` and the files of `content/en/person/`.
   Set 56 looked for them in the books of our library and in the articles of the UCLA Encyclopedia of Egyptology, and wrote 72 accounts; Set 58 wrote ten more, and Set 59 wrote the twelve missing rulers of the Ottoman chapter. For 540 ancient names the look was a search with the old spellings: 202 were on no page, 272 were judged from up to
   four excerpts each, so a story can still lie in a book under a spelling that nobody tried. The pages of the others keep the card with facts (D349).
 - **Doubts about single records that wait for a better source**: `person/khasekhem` may be the same king as `person/khasekhemwy` (Weigall thinks so, Hall and King do not; the account says it). The nail in the story of the mosque
@@ -209,6 +209,7 @@ islam.museum still has the fault. Its keeper may want to repair these there:
 - `building/mosque-of-al-zahir-baybars` is "ruined" there. The Ministry of Tourism and Antiquities says that the repair ended in 2022.
 - The line on the Juyushi mosque of Cairo seems to mix two buildings (section 3).
 - Three records carry the Wikidata id of another person: al-Qa'id Fadl ibn Salih, al-Qayati, Muhammad al-Subay' al-Dhahabi.
+- `person/al-sari-ibn-al-hakam` has no Wikidata id there. Q4703191 is the same man and holds his two governorships of Egypt; until the join is made and ingested, our copy has no office of rule and the rulers page does not list him.
 - Eight pairs of records are one person or one thing (`imSame`), Piri Reis, Ibn Iyas and Wadi al-Allaki among them.
 - 46 texts give a year of the Hijra without a sign, beside years of the common era ("in 378" for 988–989).
 - `person/muhammad-salah`, a scholar, has the year of birth of the footballer (1992), and `person/abd-al-rahman-mansour`, a preacher, that of an activist of the same name

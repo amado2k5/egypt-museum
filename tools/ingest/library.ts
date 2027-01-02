@@ -30,10 +30,11 @@ const DERIVED = join(ROOT, 'derived', 'library');
 const licences = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, unknown>;
 // Years that the catalogue of a scan has wrong, read on the page of the book itself, and lines about a source that
 // its reader must know (schema/library-books.json, schema/source-parts.json).
-const books = JSON.parse(readFileSync(join(ROOT, 'schema', 'library-books.json'), 'utf8')) as { years: { scan: string; stored: number; year: number; says: string }[] };
+const books = JSON.parse(readFileSync(join(ROOT, 'schema', 'library-books.json'), 'utf8')) as { years: { scan: string; stored: number; year: number; says: string }[]; no_record?: [string, string][] };
 const sourceNotes = new Map((JSON.parse(readFileSync(join(ROOT, 'schema', 'source-parts.json'), 'utf8')) as { notes: [string, string][] }).notes);
 const lines = [...readJsonl<Scan | DocScan>(join(WORK, 'library', 'scans.jsonl'))];
-const scans = lines.filter((s): s is Scan => !isDocScan(s));
+const noRecord = new Set((books.no_record ?? []).map(([scan]) => scan));
+const scans = lines.filter((s): s is Scan => !isDocScan(s) && !noRecord.has(s.ia ?? s.book ?? ''));
 const docScans = lines.filter(isDocScan);
 
 // What an earlier run wrote: the id of each scan's book and the label of each cited volume.

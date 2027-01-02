@@ -1,0 +1,8 @@
+---
+by: Devin (SWE-2.1 Medium)
+written: 2027-01-01
+---
+
+Isa ibn Yazid al-Juludi first governed Egypt as [Abdallah ibn Tahir](/person/abdallah-ibn-tahir-al-khurasani/)'s deputy. {cite:al-kindi-al-wulat-wa-l-qudat p.138 "باستخلاف|ابن طاهر|الجلودى"} When the finance official Salih ibn Shirzad oppressed the people and increased their land tax, lower Egypt rose in revolt. {cite:al-kindi-al-wulat-wa-l-qudat p.138 "فظلم|الناس|فانتقض"} The rebels defeated Isa's son Muhammad at Bilbeis; he escaped alone, al-Kindi says. {cite:al-kindi-al-wulat-wa-l-qudat p.138 "ببلبيس|هزموه|أصحابه"}
+
+After the death of Umayr ibn al-Walid, Isa produced a letter of appointment and became governor a second time. {cite:al-kindi-al-wulat-wa-l-qudat p.140 "الجلودى|كتابًا|بولايته"} He marched against the people of the Hawf, then dug a trench around himself and his army at al-Nuwayra. {cite:al-kindi-al-wulat-wa-l-qudat p.140 "أهل الحوف|النويرة|خندقًا"} When they surprised him, he fled by night toward Fustat, burning the baggage that slowed him, and then fortified the city itself. {cite:al-kindi-al-wulat-wa-l-qudat p.140 "تحمل|منهزمًا|وأحرق"} The poet Abu Tammam mocked a commander who had saved himself in the dark while leaving his army to the spears. {cite:al-kindi-al-wulat-wa-l-qudat p.140 "الهزيمة|جندك|للقنا"} [Abu Ishaq](/person/al-mutasim-abi-ishaq/) then came with four thousand Turks, defeated the people of the Hawf, and had their leaders Abdallah ibn Hulays and Abd al-Salam ibn Abi al-Madi beheaded and crucified. {cite:al-kindi-al-wulat-wa-l-qudat p.141 "أربعة آلاف|فضرب أعناقهما|وصلبهما"} When Abu Ishaq left for Syria, he took a crowd of captives in misery and hardship. {cite:al-kindi-al-wulat-wa-l-qudat p.141 "وبجمع من الأسارى|ضر وجهد شديد"}
